@@ -13,6 +13,8 @@ const STARTS = [
     '2099-12-31T08:30:00Z',
 ];
 
+type SlotFinder = ReturnType<typeof createSlotFinder>;
+
 function ruleFrom(text: string, start: string): RRule {
     const options = RRule.parseString(text);
     options.dtstart ??= new Date(start);
@@ -21,7 +23,7 @@ function ruleFrom(text: string, start: string): RRule {
 }
 
 /** Up to `count` answers in a row, each searched from the one before. */
-function walk(next: (cursor: Date) => Date | null, start: string, count: number): string[] {
+function walk(next: SlotFinder, start: string, count: number): string[] {
     const slots: string[] = [];
     let cursor = new Date(start);
     while (slots.length < count) {

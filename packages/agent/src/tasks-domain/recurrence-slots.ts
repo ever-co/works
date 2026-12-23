@@ -80,10 +80,10 @@ const ZONE_STEP_SECONDS = 900;
  * The first slot of `rule` strictly after `cursor`, like `rule.after(cursor)`.
  * One finder serves one walk: a cursor is never earlier than the one before.
  */
-export function createSlotFinder(rule: RRule): (cursor: Date) => Date | null {
+export function createSlotFinder(rule: RRule) {
     let slots: Generator<Date> | null = null;
     let slot: Date | null = null;
-    return (cursor) => {
+    return (cursor: Date): Date | null => {
         slots ??= ruleSlots(rule.options, cursor);
         while (!slot || slot.getTime() <= cursor.getTime()) {
             const result = slots.next();
@@ -98,11 +98,23 @@ export function createSlotFinder(rule: RRule): (cursor: Date) => Date | null {
 
 /** The slots of a rule, without the periods that are over at `searchFrom`. */
 function* ruleSlots(options: RuleOptions, searchFrom: Date): Generator<Date> {
+    const until = lastSecond(options.until);
+    const shiftOf = createZoneShift(options.tzid);
+    let searchStart = toSeconds(searchFrom);
+    if (options.tzid) {
+        searchStart -= ZONE_MARGIN_SECONDS;
+    }
+    for (const slot of slotsFromStart(options, searchStart)) {
+        if (slot > until) {
+            return;
+        }
+        yield new Date((slot + shiftOf(slot)) * 1000);
+    }
+}
+
+/** COUNT slots from the start of the rule on. The ones of a period over at `searchStart` are only counted. */
+function* slotsFromStart(options: RuleOptions, searchStart: number): Generator<number> {
     const start = toSeconds(options.dtstart);
-    const until = options.until ? toSeconds(options.until) : Infinity;
-    const zoneShift = options.tzid ? createZoneShift(options.tzid) : null;
-    const margin = zoneShift ? ZONE_MARGIN_SECONDS : 0;
-    const searchStart = toSeconds(searchFrom) - margin;
     let slotsLeft = slotLimit(options.count);
     if (slotsLeft === 0 || options.interval === 0) {
         return;
@@ -112,32 +124,35 @@ function* ruleSlots(options: RuleOptions, searchFrom: Date): Generator<Date> {
         if (lastSlot < start) {
             continue;
         }
-        const isOver = lastSlot < searchStart;
-        if (isOver && slotsLeft === Infinity) {
-            continue;
+        if (lastSlot < searchStart) {
+            slotsLeft = slotsAfterPeriod(slotsLeft, period, start);
+        } else {
+            for (const slot of slotsSince(period, start)) {
+                yield slot;
+                slotsLeft -= 1;
+                if (slotsLeft === 0) {
+                    return;
+                }
+            }
         }
-        if (isOver) {
-            slotsLeft -= countSlots(period, start);
-            if (slotsLeft <= 0) {
-                return;
-            }
-            continue;
-        }
-        for (const slot of slotsOf(period)) {
-            if (slot > until) {
-                return;
-            }
-            if (slot < start) {
-                continue;
-            }
-            const shift = zoneShift ? zoneShift(slot) : 0;
-            yield new Date((slot + shift) * 1000);
-            slotsLeft -= 1;
-            if (slotsLeft === 0) {
-                return;
-            }
+        if (slotsLeft <= 0) {
+            return;
         }
     }
+}
+
+function slotsAfterPeriod(slotsLeft: number, period: Period, start: number): number {
+    if (slotsLeft === Infinity) {
+        return Infinity;
+    }
+    return slotsLeft - countSlots(period, start);
+}
+
+function lastSecond(until: Date | null): number {
+    if (!until) {
+        return Infinity;
+    }
+    return toSeconds(until);
 }
 
 /** COUNT as `rrule` counts it down: a negative one never runs out, a word is used up at once. */
@@ -149,7 +164,10 @@ function slotLimit(count: number | null | undefined): number {
         return 1;
     }
     const isLimit = Number.isInteger(count) && count >= 0;
-    return isLimit ? count : Infinity;
+    if (!isLimit) {
+        return Infinity;
+    }
+    return count;
 }
 
 /** The periods with at least one slot. */
@@ -167,9 +185,13 @@ function* rulePeriods(options: RuleOptions): Generator<Period> {
 }
 
 function* longerPeriods(options: RuleOptions, calendar: RuleCalendar): Generator<Period> {
-    const positions = isEmpty(options.bysetpos) ? null : options.bysetpos;
-    const listed = listedTimes(options);
-    const times = summarize(positions ? listed : listed.filter(isSlot));
+    let positions: number[] | null = options.bysetpos;
+    let listed = listedTimes(options);
+    if (isEmpty(options.bysetpos)) {
+        positions = null;
+        listed = listed.filter(isSlot);
+    }
+    const times = summarize(listed);
     const periodsInCycle = cycleLength(options);
     let withoutSlot = 0;
     for (const { year, from, to } of dayRanges(options)) {
@@ -253,49 +275,86 @@ function* weeks(options: RuleOptions): Generator<DayRange> {
 
 /** The days a daily, hourly or finer rule stops on. */
 function* singleDays(options: RuleOptions, calendar: RuleCalendar): Generator<Period> {
-    const plans = new Map<number, DayPlan>();
+    const plans = new DayPlans(options);
     const start = toSeconds(options.dtstart);
     let day = Math.floor(start / DAY_SECONDS);
     let enteredAt = start - day * DAY_SECONDS;
-    let year = options.dtstart.getUTCFullYear();
-    let yearStart = firstDayOf(year);
-    let nextYearStart = firstDayOf(year + 1);
+    const years = new YearCursor(options.dtstart.getUTCFullYear());
     let countsEveryStop = false;
     let withoutSlot = 0;
-    for (;;) {
-        while (day >= nextYearStart) {
-            year += 1;
-            yearStart = nextYearStart;
-            nextYearStart = firstDayOf(year + 1);
-            if (year > LAST_YEAR) {
-                return;
-            }
-        }
-        let plan = plans.get(enteredAt);
-        if (!plan) {
-            plan = planDay(options, enteredAt);
-            plans.set(enteredAt, plan);
-        }
-        const isAllowed = calendar.allows(year, day - yearStart);
+    while (years.reach(day)) {
+        const plan = plans.at(enteredAt);
+        const isAllowed = calendar.allows(years.year, day - years.start);
+        withoutSlot += 1;
         if (isAllowed && plan.times.list.length > 0) {
             withoutSlot = 0;
             yield { days: [day], times: plan.times, positions: null };
-        } else {
-            withoutSlot += 1;
         }
-        const cannotPassOver = !isAllowed && !plan.nextWhenPassedOver;
-        if (cannotPassOver && !countsEveryStop) {
+        if (!isAllowed && !plan.nextWhenPassedOver) {
             countsEveryStop = true;
-            withoutSlot = 0;
         }
-        // All that follows depends on the day of the calendar and on when the rule enters it.
-        const differentDays = CALENDAR_CYCLE.days * plans.size;
-        const next = isAllowed || countsEveryStop ? plan.next : plan.nextWhenPassedOver;
-        if (!next || withoutSlot > differentDays) {
+        let next = plan.next;
+        if (!isAllowed && !countsEveryStop) {
+            next = plan.nextWhenPassedOver;
+        }
+        if (!next || withoutSlot > plans.differentDays(countsEveryStop)) {
             return;
         }
         day += next.days;
         enteredAt = next.second;
+    }
+}
+
+/** The year of a day that only moves forward. */
+class YearCursor {
+    start: number;
+    private nextStart: number;
+
+    constructor(public year: number) {
+        this.start = firstDayOf(year);
+        this.nextStart = firstDayOf(year + 1);
+    }
+
+    /** False for a day after the last year. */
+    reach(day: number): boolean {
+        while (day >= this.nextStart && this.year <= LAST_YEAR) {
+            this.year += 1;
+            this.start = this.nextStart;
+            this.nextStart = firstDayOf(this.year + 1);
+        }
+        return this.year <= LAST_YEAR;
+    }
+}
+
+/** What a rule does on a day, by the second it enters it. */
+class DayPlans {
+    private readonly plans = new Map<number, DayPlan>();
+    private readonly options: RuleOptions;
+
+    constructor(options: RuleOptions) {
+        this.options = options;
+    }
+
+    at(enteredAt: number): DayPlan {
+        let plan = this.plans.get(enteredAt);
+        if (!plan) {
+            plan = planDay(this.options, enteredAt);
+            this.plans.set(enteredAt, plan);
+        }
+        return plan;
+    }
+
+    /**
+     * How many days it takes to see all the different ones. All that follows
+     * depends on the day of the calendar and on when the rule enters it. A
+     * rule that came to count every stop did not do so on its first days.
+     */
+    differentDays(countsEveryStop: boolean): number {
+        const days = CALENDAR_CYCLE.days * this.plans.size;
+        if (countsEveryStop) {
+            return 2 * days;
+        }
+        return days;
     }
 }
 
@@ -349,12 +408,20 @@ function timesOfStop(options: RuleOptions, stop: number): number[] {
         const times = bysecond.map((second) => secondOfDay(hour, minute, second));
         return withoutTooLate(times.sort(ascending));
     }
-    return isListed(bysecond, stop % 60) ? [stop] : [];
+    if (!isListed(bysecond, stop % 60)) {
+        return [];
+    }
+    return [stop];
 }
 
 /** A time that gives no slot is NaN and keeps its place in the list, for BYSETPOS. */
 function withoutTooLate(times: number[]): number[] {
-    return times.map((time) => (time < LATEST_TIME ? time : NaN));
+    return times.map((time) => {
+        if (time < LATEST_TIME) {
+            return time;
+        }
+        return NaN;
+    });
 }
 
 /** BYSETPOS of a rule that looks at one day or at a part of it. */
@@ -367,16 +434,23 @@ function pickedTimes(options: RuleOptions, times: number[]): number[] {
 
 /** The slots at `positions` among all `times` on `days`: from 1, or from -1 at the end. */
 function pickPositions(days: number[], times: number[], positions: number[]): number[] {
-    const picked = positions.map((position) => {
-        const index = position > 0 ? position - 1 : position;
-        const dayIndex = Math.floor(index / times.length);
-        const time = times[modulo(index, times.length)];
-        // Too far from the end means the first day to `rrule`, too far from the start no day.
-        const day = dayIndex < 0 ? days[Math.max(days.length + dayIndex, 0)] : days[dayIndex];
-        return day * DAY_SECONDS + time;
-    });
+    const picked = positions.map((position) => slotAt(position, days, times));
     // A position without a slot is NaN. It leaves after the sort: `rrule` sorts it with the rest.
     return picked.sort(ascending).filter(isSlot);
+}
+
+function slotAt(position: number, days: number[], times: number[]): number {
+    let index = position;
+    if (position > 0) {
+        index -= 1;
+    }
+    let dayIndex = Math.floor(index / times.length);
+    if (dayIndex < 0) {
+        // Too far from the end means the first day to `rrule`, too far from the start no day.
+        dayIndex = Math.max(days.length + dayIndex, 0);
+    }
+    const time = times[modulo(index, times.length)];
+    return days[dayIndex] * DAY_SECONDS + time;
 }
 
 function slotsOf({ days, times, positions }: Period): number[] {
@@ -384,6 +458,10 @@ function slotsOf({ days, times, positions }: Period): number[] {
         return pickPositions(days, times.list, positions);
     }
     return days.flatMap((day) => times.list.map((time) => day * DAY_SECONDS + time));
+}
+
+function slotsSince(period: Period, start: number): number[] {
+    return slotsOf(period).filter((slot) => slot >= start);
 }
 
 function hasSlots(period: Period): boolean {
@@ -397,7 +475,7 @@ function hasSlots(period: Period): boolean {
 function countSlots(period: Period, start: number): number {
     const { days, times, positions } = period;
     if (positions) {
-        return slotsOf(period).filter((slot) => slot >= start).length;
+        return slotsSince(period, start).length;
     }
     if (firstSlotOf(period) >= start) {
         return days.length * times.list.length;
@@ -405,8 +483,9 @@ function countSlots(period: Period, start: number): number {
     let count = 0;
     for (const day of days) {
         for (const time of times.list) {
-            const isAfterStart = day * DAY_SECONDS + time >= start;
-            count += isAfterStart ? 1 : 0;
+            if (day * DAY_SECONDS + time >= start) {
+                count += 1;
+            }
         }
     }
     return count;
@@ -430,10 +509,13 @@ function summarize(list: number[]): TimesOfDay {
     return { list, earliest, latest };
 }
 
-/** How far `rrule` moves a slot of a rule that names its own zone. */
-function createZoneShift(tzid: string): (slot: number) => number {
+/** How far `rrule` moves a slot: only that of a rule that names its own zone. */
+function createZoneShift(tzid: string | null) {
     const shifts = new Map<number, number>();
-    return (slot) => {
+    return (slot: number): number => {
+        if (!tzid) {
+            return 0;
+        }
         const step = Math.floor(slot / ZONE_STEP_SECONDS);
         const known = shifts.get(step);
         if (known !== undefined) {
@@ -450,7 +532,10 @@ function createZoneShift(tzid: string): (slot: number) => number {
 /** INTERVAL, or Infinity where it is no number to count with: such a rule has its first period only. */
 function wholeInterval({ interval }: RuleOptions): number {
     const isUsable = Number.isInteger(interval) && interval > 0;
-    return isUsable ? interval : Infinity;
+    if (!isUsable) {
+        return Infinity;
+    }
+    return interval;
 }
 
 function secondOfDay(hour: number, minute: number, second: number): number {
