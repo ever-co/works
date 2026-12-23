@@ -76,7 +76,7 @@ describeAreaStrings({
             'vi',
             'zh',
         ],
-        'tabs.plugins': ['de', 'pt'],
+        'tabs.plugins': ['de', 'fr', 'pt'],
         'tabs.kb': [
             'ar',
             'bg',
