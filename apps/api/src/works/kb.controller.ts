@@ -993,7 +993,7 @@ export class KbController {
         // Security: `filename` is the raw multipart `originalFilename`
         // stored verbatim (unlike the sibling `uploads.controller.ts`
         // serve route whose filename is the validated `<hex64>.<ext>`
-        // shape). `contentDisposition` replaces `"`/CR/LF so an
+        // shape). `contentDisposition` replaces `"`/`\`/CR/LF so an
         // attacker-chosen filename containing a double quote can't
         // terminate the quoted-string and inject additional
         // `Content-Disposition` parameters (disposition / filename spoof).

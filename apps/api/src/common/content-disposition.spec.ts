@@ -14,6 +14,7 @@ describe('contentDisposition', () => {
         expect(contentDisposition('attachment', 'evil".txt')).toBe(
             'attachment; filename="evil_.txt"',
         );
+        expect(contentDisposition('attachment', 'evil\\')).toBe('attachment; filename="evil_"');
     });
 
     it('sends a name beyond ASCII in full, with a readable fallback', () => {

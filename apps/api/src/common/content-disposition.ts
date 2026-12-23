@@ -18,10 +18,11 @@ function percentEncode(name: string): string {
  *
  * A header value takes no character above U+00FF (Node throws, the download fails), so a name
  * beyond ASCII is sent twice: with `_` in `filename` for old clients, and in full in `filename*`.
- * Quotes and line breaks become `_`, so a name cannot end the value and add its own parameters.
+ * Quotes, backslashes and line breaks become `_`, so a name cannot end the value, or swallow its
+ * closing quote, and add its own parameters.
  */
 export function contentDisposition(type: 'inline' | 'attachment', fileName: string): string {
-    const name = replaceNameDisguisingCharacters(fileName).replace(/["\r\n]/g, '_');
+    const name = replaceNameDisguisingCharacters(fileName).replace(/["\\\r\n]/g, '_');
     const asciiName = name.replace(/[^\x20-\x7e]+/g, '_');
     const header = `${type}; filename="${asciiName}"`;
     if (asciiName === name) return header;
