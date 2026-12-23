@@ -81,5 +81,23 @@
         "confirmButton": "Tak, to ja",
         "secureButton": "Nie, zabezpiecz moje konto",
         "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
+    },
+    "account-deletion": {
+        "subject": "Potwierdź usunięcie konta w {appName}",
+        "title": "Potwierdź usunięcie konta",
+        "byline": "od {companyOwner}",
+        "heading": "Usunąć konto?",
+        "intro": "{firstName}, przykro nam, że odchodzisz. Potwierdź, że chcesz trwale usunąć swoje konto w {appName}.",
+        "introNoName": "Przykro nam, że odchodzisz. Potwierdź, że chcesz trwale usunąć swoje konto w {appName}.",
+        "warning": "Tej operacji nie można cofnąć!",
+        "removes": "Po usunięciu konta trwale stracisz:",
+        "removesData": "Wszystkie Twoje projekty i dane",
+        "removesProfile": "Twój profil i ustawienia",
+        "removesAccess": "Dostęp do usług {appName}",
+        "expiry": "Ta prośba o usunięcie jest ważna przez ograniczony czas: {expiresIn}.",
+        "deleteButton": "Tak, usuń moje konto",
+        "keepButton": "Zachowaj moje konto",
+        "ignore": "Jeśli ta prośba nie pochodzi od Ciebie, zignoruj tę wiadomość.",
+        "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
     }
 }

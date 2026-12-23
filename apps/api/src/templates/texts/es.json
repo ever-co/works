@@ -81,5 +81,23 @@
         "confirmButton": "Sí, fui yo",
         "secureButton": "No, proteger mi cuenta",
         "copyright": "© {currentYear} {companyOwner} Todos los derechos reservados."
+    },
+    "account-deletion": {
+        "subject": "Confirma la eliminación de tu cuenta de {appName}",
+        "title": "Confirmar la eliminación de la cuenta",
+        "byline": "por {companyOwner}",
+        "heading": "¿Eliminar tu cuenta?",
+        "intro": "{firstName}, lamentamos que te vayas. Confirma que quieres eliminar tu cuenta de {appName} de forma permanente.",
+        "introNoName": "Lamentamos que te vayas. Confirma que quieres eliminar tu cuenta de {appName} de forma permanente.",
+        "warning": "¡Esta acción no se puede deshacer!",
+        "removes": "Al eliminar tu cuenta se borrará de forma permanente:",
+        "removesData": "Todos tus proyectos y datos",
+        "removesProfile": "Tu perfil y tu configuración",
+        "removesAccess": "El acceso a los servicios de {appName}",
+        "expiry": "Esta solicitud de eliminación caduca en {expiresIn}.",
+        "deleteButton": "Sí, eliminar mi cuenta",
+        "keepButton": "Conservar mi cuenta",
+        "ignore": "Si no lo solicitaste, ignora este correo.",
+        "copyright": "© {currentYear} {companyOwner} Todos los derechos reservados."
     }
 }

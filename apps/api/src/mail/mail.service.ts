@@ -37,6 +37,7 @@ const PERSONAL_MAIL = { redactRecipient: true };
 /** How long a link lasts when the event does not say it in minutes, as in the English default. */
 const PASSWORD_RESET_DEFAULT_MINUTES = 60;
 const MAGIC_LINK_DEFAULT_MINUTES = 15;
+const ACCOUNT_DELETION_DEFAULT_MINUTES = 24 * 60;
 
 @Injectable()
 export class MailService {
@@ -377,26 +378,35 @@ export class MailService {
     @OnEvent(UserAccountDeletionEvent.EVENT_NAME)
     async sendAccountDeletionConfirmation(data: UserAccountDeletionEvent): Promise<void> {
         try {
-            const deleteUrl = data.deleteUrl;
-            const keepAccountUrl = data.keepAccountUrl;
-
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
+            const locale = pickEmailLocale(data.user.locale);
+            // A length the event names is kept as it came; the default one is written in the language.
+            let expiresIn = lengthOfTime(locale, '24 hours', ACCOUNT_DELETION_DEFAULT_MINUTES);
+            if (data.expiresIn) {
+                expiresIn = data.expiresIn;
+            }
+            const written = this.writtenIn(
+                'account-deletion',
+                locale,
+                {
+                    firstName: data.user.username,
+                    deleteUrl: data.deleteUrl,
+                    deleteToken: data.deleteToken,
+                    keepAccountUrl: data.keepAccountUrl,
+                    expiresIn,
+                },
+                // This sender's subject line has always been the page title.
+                { subject: 'title' },
+            );
             await this.mailerService.sendMail(
                 {
                     to: recipient,
-                    subject: 'Confirm account deletion',
+                    subject: written.subject,
                     template: 'account-deletion',
-                    context: {
-                        ...this.getBrandingContext(),
-                        firstName: data.user.username,
-                        deleteUrl,
-                        deleteToken: data.deleteToken,
-                        keepAccountUrl,
-                        expiresIn: data.expiresIn || '24 hours',
-                    },
+                    context: written.context,
                 },
                 PERSONAL_MAIL,
             );

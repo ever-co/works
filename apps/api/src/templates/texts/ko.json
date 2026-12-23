@@ -81,5 +81,23 @@
         "confirmButton": "네, 본인입니다",
         "secureButton": "아니요, 내 계정 보호하기",
         "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
+    },
+    "account-deletion": {
+        "subject": "{appName} 계정 삭제를 확인해 주세요",
+        "title": "계정 삭제 확인",
+        "byline": "{companyOwner} 제공",
+        "heading": "계정을 삭제하시겠습니까?",
+        "intro": "{firstName}님, 떠나신다니 아쉽습니다. {appName} 계정을 영구적으로 삭제할지 확인해 주세요.",
+        "introNoName": "떠나신다니 아쉽습니다. {appName} 계정을 영구적으로 삭제할지 확인해 주세요.",
+        "warning": "이 작업은 되돌릴 수 없습니다!",
+        "removes": "계정을 삭제하면 다음 항목이 영구적으로 삭제됩니다:",
+        "removesData": "모든 프로젝트와 데이터",
+        "removesProfile": "프로필 및 설정",
+        "removesAccess": "{appName} 서비스 이용 권한",
+        "expiry": "이 삭제 요청은 {expiresIn} 후에 만료됩니다.",
+        "deleteButton": "네, 계정을 삭제합니다",
+        "keepButton": "계정 유지하기",
+        "ignore": "요청한 적이 없다면 이 이메일은 무시해 주세요.",
+        "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
     }
 }

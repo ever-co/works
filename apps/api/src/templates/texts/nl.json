@@ -81,5 +81,23 @@
         "confirmButton": "Ja, dat was ik",
         "secureButton": "Nee, mijn account beveiligen",
         "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
+    },
+    "account-deletion": {
+        "subject": "Bevestig het verwijderen van je {appName}-account",
+        "title": "Verwijderen van je account bevestigen",
+        "byline": "door {companyOwner}",
+        "heading": "Je account verwijderen?",
+        "intro": "{firstName}, jammer dat je weggaat. Bevestig dat je je {appName}-account definitief wilt verwijderen.",
+        "introNoName": "Jammer dat je weggaat. Bevestig dat je je {appName}-account definitief wilt verwijderen.",
+        "warning": "Dit kan niet ongedaan worden gemaakt!",
+        "removes": "Als je je account verwijdert, wordt het volgende definitief verwijderd:",
+        "removesData": "Al je projecten en gegevens",
+        "removesProfile": "Je profiel en instellingen",
+        "removesAccess": "Je toegang tot de diensten van {appName}",
+        "expiry": "Dit verwijderverzoek verloopt over {expiresIn}.",
+        "deleteButton": "Ja, verwijder mijn account",
+        "keepButton": "Mijn account behouden",
+        "ignore": "Heb je dit niet aangevraagd? Negeer deze e-mail dan.",
+        "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
     }
 }

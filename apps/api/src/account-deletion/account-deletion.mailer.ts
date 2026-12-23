@@ -1,6 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { config } from '../config/constants';
 import { MailerService } from '../mail/providers/mailer.service';
+import { pickEmailLocale } from '../mail/email-locale';
+import { lengthOfTime, writtenEmail } from '../mail/email-texts';
 import type { AccountDeletionSummary } from '@ever-works/agent/entities';
 
 /**
@@ -21,19 +23,24 @@ export class AccountDeletionMailer {
         deleteUrl: string;
         keepAccountUrl: string;
         expiresInMinutes: number;
+        /** The language stored for the account; none means English. */
+        locale?: string | null;
     }): Promise<void> {
+        const locale = pickEmailLocale(input.locale);
+        const minutes = input.expiresInMinutes;
+        const written = writtenEmail('account-deletion', locale, {
+            ...this.branding(),
+            firstName: input.firstName,
+            deleteUrl: input.deleteUrl,
+            keepAccountUrl: input.keepAccountUrl,
+            expiresIn: lengthOfTime(locale, `${minutes} minutes`, minutes),
+        });
         await this.mailer.sendMail(
             {
                 to: input.to,
-                subject: `Confirm the deletion of your ${config.branding.appName()} account`,
+                subject: written.subject,
                 template: 'account-deletion',
-                context: {
-                    ...this.branding(),
-                    firstName: input.firstName,
-                    deleteUrl: input.deleteUrl,
-                    keepAccountUrl: input.keepAccountUrl,
-                    expiresIn: `${input.expiresInMinutes} minutes`,
-                },
+                context: written.context,
             },
             { strict: true, redactRecipient: true },
         );

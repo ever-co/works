@@ -81,5 +81,23 @@
         "confirmButton": "はい、本人です",
         "secureButton": "いいえ、アカウントを保護する",
         "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
+    },
+    "account-deletion": {
+        "subject": "{appName} アカウント削除の確認",
+        "title": "アカウント削除の確認",
+        "byline": "提供：{companyOwner}",
+        "heading": "アカウントを削除しますか？",
+        "intro": "{firstName} さん、ご退会とのことで、とても残念です。{appName} アカウントを完全に削除してよろしいか、ご確認ください。",
+        "introNoName": "ご退会とのことで、とても残念です。{appName} アカウントを完全に削除してよろしいか、ご確認ください。",
+        "warning": "この操作は元に戻せません！",
+        "removes": "アカウントを削除すると、次のものが完全に削除されます：",
+        "removesData": "すべてのプロジェクトとデータ",
+        "removesProfile": "プロフィールと設定",
+        "removesAccess": "{appName} のサービスへのアクセス",
+        "expiry": "この削除リクエストの有効期限は {expiresIn} です。",
+        "deleteButton": "はい、アカウントを削除します",
+        "keepButton": "アカウントを残す",
+        "ignore": "お心当たりがない場合は、このメールを無視してください。",
+        "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
     }
 }

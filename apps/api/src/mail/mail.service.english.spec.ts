@@ -176,6 +176,7 @@ const EMAILS: Record<string, EnglishEmail> = {
                 deleteUrl: URL_WITH_QUERY,
                 keepAccountUrl: OTHER_URL,
                 expiresInMinutes: 30,
+                locale: user.locale,
             }),
     },
     'account-deleted': {

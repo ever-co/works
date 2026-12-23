@@ -4,8 +4,10 @@ import * as fs from 'fs';
 import Handlebars from 'handlebars';
 import type { User } from '@ever-works/agent/entities';
 import { MailService } from './mail.service';
+import { AccountDeletionMailer } from '../account-deletion/account-deletion.mailer';
 import { resolveTemplatePath } from './templates';
 import {
+    UserAccountDeletionEvent,
     UserConfirmedEvent,
     UserCreatedEvent,
     UserForgotPasswordEvent,
@@ -109,6 +111,32 @@ describe('MailService: the account e-mails in the language of the person', () =>
         const html = render(mail);
         expect(html).toContain('<html lang="he" dir="rtl">');
         expect(html).toContain('<bdi>Mara Lind</bdi>');
+    });
+
+    it('writes the deletion link in the stored language, its length too', async () => {
+        const mailer = new AccountDeletionMailer({ sendMail } as unknown as MailerService);
+        await mailer.sendDeletionLink({
+            to: 'mara.lind@example.com',
+            firstName: 'Mara Lind',
+            deleteUrl: LINK,
+            keepAccountUrl: LINK,
+            expiresInMinutes: 30,
+            locale: 'de',
+        });
+
+        const mail = sent();
+        expect(mail.subject).toBe('Bestätigen Sie die Löschung Ihres Ever Works-Kontos');
+        expect(render(mail)).toContain('Diese Löschanfrage läuft in 30 Minuten ab.');
+    });
+
+    it('writes the deletion request of the account e-mail handler in the stored language', async () => {
+        await service.sendAccountDeletionConfirmation(
+            new UserAccountDeletionEvent(person('de'), 'abc123', LINK, LINK),
+        );
+
+        const mail = sent();
+        expect(mail.subject).toBe('Kontolöschung bestätigen');
+        expect(mail.context?.expiresIn).toBe('24 Stunden');
     });
 
     it('writes an Arabic e-mail from right to left', async () => {

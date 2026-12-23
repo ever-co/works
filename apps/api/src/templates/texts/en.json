@@ -81,5 +81,23 @@
         "confirmButton": "Yes, this was me",
         "secureButton": "No, secure my account",
         "copyright": "© {currentYear} {companyOwner} All rights reserved."
+    },
+    "account-deletion": {
+        "subject": "Confirm the deletion of your {appName} account",
+        "title": "Confirm account deletion",
+        "byline": "by {companyOwner}",
+        "heading": "Delete Your Account?",
+        "intro": "{firstName}, we're\n                sorry to see you go. Please confirm that you want to permanently delete your\n                {appName} account.",
+        "introNoName": "We're\n                sorry to see you go. Please confirm that you want to permanently delete your\n                {appName} account.",
+        "warning": "This action cannot be undone!",
+        "removes": "Deleting your account will permanently remove:",
+        "removesData": "All your projects and data",
+        "removesProfile": "Your profile and settings",
+        "removesAccess": "Access to {appName} services",
+        "expiry": "This deletion request expires in\n                {expiresIn}.",
+        "deleteButton": "Yes, delete my account",
+        "keepButton": "Keep my account",
+        "ignore": "If you didn't request this, please ignore this email.",
+        "copyright": "© {currentYear} {companyOwner} All rights reserved."
     }
 }

@@ -81,5 +81,23 @@
         "confirmButton": "Đúng, đó là tôi",
         "secureButton": "Không, bảo vệ tài khoản của tôi",
         "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
+    },
+    "account-deletion": {
+        "subject": "Xác nhận xóa tài khoản {appName} của bạn",
+        "title": "Xác nhận xóa tài khoản",
+        "byline": "của {companyOwner}",
+        "heading": "Xóa tài khoản của bạn?",
+        "intro": "{firstName}, chúng tôi rất tiếc khi bạn rời đi. Vui lòng xác nhận rằng bạn muốn xóa vĩnh viễn tài khoản {appName} của mình.",
+        "introNoName": "Chúng tôi rất tiếc khi bạn rời đi. Vui lòng xác nhận rằng bạn muốn xóa vĩnh viễn tài khoản {appName} của mình.",
+        "warning": "Không thể hoàn tác thao tác này!",
+        "removes": "Việc xóa tài khoản sẽ xóa vĩnh viễn:",
+        "removesData": "Tất cả dự án và dữ liệu của bạn",
+        "removesProfile": "Hồ sơ và cài đặt của bạn",
+        "removesAccess": "Quyền truy cập vào các dịch vụ của {appName}",
+        "expiry": "Yêu cầu xóa này sẽ hết hạn sau {expiresIn}.",
+        "deleteButton": "Có, xóa tài khoản của tôi",
+        "keepButton": "Giữ lại tài khoản của tôi",
+        "ignore": "Nếu bạn không yêu cầu việc này, vui lòng bỏ qua email này.",
+        "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
     }
 }

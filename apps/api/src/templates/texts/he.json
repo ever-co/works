@@ -81,5 +81,23 @@
         "confirmButton": "כן, זה הייתי אני",
         "secureButton": "לא, לאבטח את החשבון שלי",
         "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
+    },
+    "account-deletion": {
+        "subject": "אשרו את מחיקת החשבון שלכם ב-{appName}",
+        "title": "אישור מחיקת החשבון",
+        "byline": "מאת {companyOwner}",
+        "heading": "למחוק את החשבון שלכם?",
+        "intro": "{firstName}, צר לנו שאתם עוזבים. אשרו שאתם רוצים למחוק לצמיתות את החשבון שלכם ב-{appName}.",
+        "introNoName": "צר לנו שאתם עוזבים. אשרו שאתם רוצים למחוק לצמיתות את החשבון שלכם ב-{appName}.",
+        "warning": "אי אפשר לבטל את הפעולה הזו!",
+        "removes": "מחיקת החשבון תסיר לצמיתות:",
+        "removesData": "את כל הפרויקטים והנתונים שלכם",
+        "removesProfile": "את הפרופיל וההגדרות שלכם",
+        "removesAccess": "את הגישה לשירותי {appName}",
+        "expiry": "תוקף בקשת המחיקה יפוג בעוד {expiresIn}.",
+        "deleteButton": "כן, למחוק את החשבון שלי",
+        "keepButton": "להשאיר את החשבון שלי",
+        "ignore": "אם לא ביקשתם זאת, התעלמו מהאימייל הזה.",
+        "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
     }
 }

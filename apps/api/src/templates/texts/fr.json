@@ -81,5 +81,23 @@
         "confirmButton": "Oui, c’était moi",
         "secureButton": "Non, sécuriser mon compte",
         "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
+    },
+    "account-deletion": {
+        "subject": "Confirmez la suppression de votre compte {appName}",
+        "title": "Confirmer la suppression du compte",
+        "byline": "par {companyOwner}",
+        "heading": "Supprimer votre compte ?",
+        "intro": "{firstName}, nous sommes désolés de vous voir partir. Confirmez que vous souhaitez supprimer définitivement votre compte {appName}.",
+        "introNoName": "Nous sommes désolés de vous voir partir. Confirmez que vous souhaitez supprimer définitivement votre compte {appName}.",
+        "warning": "Cette action est irréversible !",
+        "removes": "La suppression de votre compte effacera définitivement :",
+        "removesData": "Tous vos projets et toutes vos données",
+        "removesProfile": "Votre profil et vos paramètres",
+        "removesAccess": "L’accès aux services {appName}",
+        "expiry": "Cette demande de suppression expire dans {expiresIn}.",
+        "deleteButton": "Oui, supprimer mon compte",
+        "keepButton": "Conserver mon compte",
+        "ignore": "Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail.",
+        "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
     }
 }

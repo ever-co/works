@@ -81,5 +81,23 @@
         "confirmButton": "نعم، كنت أنا",
         "secureButton": "لا، أمّن حسابي",
         "copyright": "© {currentYear} {companyOwner} جميع الحقوق محفوظة."
+    },
+    "account-deletion": {
+        "subject": "أكّد حذف حسابك في {appName}",
+        "title": "تأكيد حذف الحساب",
+        "byline": "من {companyOwner}",
+        "heading": "هل تريد حذف حسابك؟",
+        "intro": "{firstName}، يؤسفنا رحيلك. يرجى تأكيد رغبتك في حذف حسابك في {appName} نهائيًا.",
+        "introNoName": "يؤسفنا رحيلك. يرجى تأكيد رغبتك في حذف حسابك في {appName} نهائيًا.",
+        "warning": "لا يمكن التراجع عن هذا الإجراء!",
+        "removes": "سيؤدي حذف حسابك إلى إزالة ما يلي نهائيًا:",
+        "removesData": "جميع مشاريعك وبياناتك",
+        "removesProfile": "ملفك الشخصي وإعداداتك",
+        "removesAccess": "الوصول إلى خدمات {appName}",
+        "expiry": "تنتهي صلاحية طلب الحذف هذا بعد {expiresIn}.",
+        "deleteButton": "نعم، احذف حسابي",
+        "keepButton": "الإبقاء على حسابي",
+        "ignore": "إذا لم تطلب ذلك، يرجى تجاهل هذه الرسالة.",
+        "copyright": "© {currentYear} {companyOwner} جميع الحقوق محفوظة."
     }
 }

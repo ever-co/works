@@ -81,5 +81,23 @@
         "confirmButton": "Ja, das war ich",
         "secureButton": "Nein, mein Konto sichern",
         "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
+    },
+    "account-deletion": {
+        "subject": "Bestätigen Sie die Löschung Ihres {appName}-Kontos",
+        "title": "Kontolöschung bestätigen",
+        "byline": "von {companyOwner}",
+        "heading": "Konto löschen?",
+        "intro": "{firstName}, schade, dass Sie gehen. Bitte bestätigen Sie, dass Sie Ihr {appName}-Konto endgültig löschen möchten.",
+        "introNoName": "Schade, dass Sie gehen. Bitte bestätigen Sie, dass Sie Ihr {appName}-Konto endgültig löschen möchten.",
+        "warning": "Diese Aktion kann nicht rückgängig gemacht werden!",
+        "removes": "Mit der Löschung Ihres Kontos wird Folgendes endgültig entfernt:",
+        "removesData": "Alle Ihre Projekte und Daten",
+        "removesProfile": "Ihr Profil und Ihre Einstellungen",
+        "removesAccess": "Ihr Zugang zu den Diensten von {appName}",
+        "expiry": "Diese Löschanfrage läuft in {expiresIn} ab.",
+        "deleteButton": "Ja, mein Konto löschen",
+        "keepButton": "Mein Konto behalten",
+        "ignore": "Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail bitte.",
+        "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
     }
 }

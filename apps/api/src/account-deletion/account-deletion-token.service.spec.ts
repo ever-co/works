@@ -111,7 +111,12 @@ function setup(options: { users?: DeletionLinkRecipient[]; sendFails?: boolean }
     const lookup: DeletionRecipientLookup = {
         findByEmail: jest.fn(async (email: string) => users.find((u) => u.email === email) ?? null),
     };
-    const sent: Array<{ to: string; deleteUrl: string; expiresInMinutes: number }> = [];
+    const sent: Array<{
+        to: string;
+        deleteUrl: string;
+        expiresInMinutes: number;
+        locale?: string | null;
+    }> = [];
     const sender: DeletionLinkSender = {
         send: jest.fn(async (input) => {
             if (options.sendFails) throw new Error('smtp down');
@@ -220,6 +225,18 @@ describe('AccountDeletionTokenService', () => {
             expect(sent).toHaveLength(1);
             expect(sent[0].to).toBe('jane@example.com');
             expect(store.rows).toHaveLength(1);
+        });
+
+        it('writes the link in the language stored for the account, English without one', async () => {
+            const known = setup({ users: [{ ...JANE, locale: 'fr' }] });
+            known.service.acceptRequest({ email: 'jane@example.com' });
+            for (const task of known.scheduled) await task();
+            const unknown = setup();
+            unknown.service.acceptRequest({ email: 'jane@example.com' });
+            for (const task of unknown.scheduled) await task();
+
+            expect(known.sent[0].locale).toBe('fr');
+            expect(unknown.sent[0].locale).toBeUndefined();
         });
 
         it('stores only sha256(token), never the token or the address', async () => {

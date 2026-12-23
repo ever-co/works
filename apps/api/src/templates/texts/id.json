@@ -81,5 +81,23 @@
         "confirmButton": "Ya, ini saya",
         "secureButton": "Bukan, amankan akun saya",
         "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
+    },
+    "account-deletion": {
+        "subject": "Konfirmasi penghapusan akun {appName} Anda",
+        "title": "Konfirmasi penghapusan akun",
+        "byline": "oleh {companyOwner}",
+        "heading": "Hapus Akun Anda?",
+        "intro": "{firstName}, kami sedih melihat Anda pergi. Konfirmasi bahwa Anda ingin menghapus akun {appName} Anda secara permanen.",
+        "introNoName": "Kami sedih melihat Anda pergi. Konfirmasi bahwa Anda ingin menghapus akun {appName} Anda secara permanen.",
+        "warning": "Tindakan ini tidak dapat dibatalkan!",
+        "removes": "Menghapus akun Anda akan menghapus secara permanen:",
+        "removesData": "Semua proyek dan data Anda",
+        "removesProfile": "Profil dan pengaturan Anda",
+        "removesAccess": "Akses ke layanan {appName}",
+        "expiry": "Permintaan penghapusan ini kedaluwarsa dalam {expiresIn}.",
+        "deleteButton": "Ya, hapus akun saya",
+        "keepButton": "Pertahankan akun saya",
+        "ignore": "Jika Anda tidak meminta ini, abaikan saja email ini.",
+        "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
     }
 }

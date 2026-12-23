@@ -81,5 +81,23 @@
         "confirmButton": "Evet, bendim",
         "secureButton": "Hayır, hesabımı güvence altına al",
         "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
+    },
+    "account-deletion": {
+        "subject": "{appName} hesabınızın silinmesini onaylayın",
+        "title": "Hesap silme işlemini onaylayın",
+        "byline": "{companyOwner} tarafından",
+        "heading": "Hesabınız silinsin mi?",
+        "intro": "{firstName}, ayrıldığınızı gördüğümüz için üzgünüz. Lütfen {appName} hesabınızı kalıcı olarak silmek istediğinizi onaylayın.",
+        "introNoName": "Ayrıldığınızı gördüğümüz için üzgünüz. Lütfen {appName} hesabınızı kalıcı olarak silmek istediğinizi onaylayın.",
+        "warning": "Bu işlem geri alınamaz!",
+        "removes": "Hesabınızı silmek şunları kalıcı olarak kaldırır:",
+        "removesData": "Tüm projeleriniz ve verileriniz",
+        "removesProfile": "Profiliniz ve ayarlarınız",
+        "removesAccess": "{appName} hizmetlerine erişiminiz",
+        "expiry": "Bu silme isteğinin süresi {expiresIn} içinde dolar.",
+        "deleteButton": "Evet, hesabımı sil",
+        "keepButton": "Hesabımı koru",
+        "ignore": "Bu isteği siz yapmadıysanız lütfen bu e-postayı yok sayın.",
+        "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
     }
 }

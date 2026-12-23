@@ -81,5 +81,23 @@
         "confirmButton": "是，是我本人",
         "secureButton": "不是，保护我的账户",
         "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
+    },
+    "account-deletion": {
+        "subject": "确认删除您的 {appName} 账户",
+        "title": "确认删除账户",
+        "byline": "由 {companyOwner} 提供",
+        "heading": "删除您的账户？",
+        "intro": "{firstName}，很遗憾您要离开。请确认您要永久删除您的 {appName} 账户。",
+        "introNoName": "很遗憾您要离开。请确认您要永久删除您的 {appName} 账户。",
+        "warning": "此操作无法撤销！",
+        "removes": "删除账户将永久移除：",
+        "removesData": "您的所有项目和数据",
+        "removesProfile": "您的个人资料和设置",
+        "removesAccess": "对 {appName} 服务的访问权限",
+        "expiry": "此删除请求将在 {expiresIn}后失效。",
+        "deleteButton": "是，删除我的账户",
+        "keepButton": "保留我的账户",
+        "ignore": "如果您没有发起此请求，请忽略此邮件。",
+        "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
     }
 }
