@@ -408,13 +408,20 @@ export function TaskDetailClient({
                         <div className="text-[11px] font-mono text-text-muted mb-1.5">
                             {task.slug}
                         </div>
-                        {/* The title keeps 22rem, so buttons without room beside it take the next line.
-                            They fill that line, but beside the title nearly all free room is the
-                            title's (999 to 1), so they stay at the end. */}
+                        {/* The title asks for the smaller of its own width and 22rem, so buttons
+                            without room beside it take the next line. Its width comes from the
+                            invisible copy: the heading itself would ask for the whole of a long
+                            title. Buttons fill that line, but beside the title nearly all free
+                            room is the title's (999 to 1), so they stay at the end. */}
                         <div className="flex flex-wrap items-start justify-between gap-3">
-                            <h1 className="min-w-0 flex-[999_1_22rem] text-2xl font-semibold leading-tight text-text dark:text-text-dark">
-                                {task.title}
-                            </h1>
+                            <div
+                                data-title={task.title}
+                                className="min-w-0 flex-[999_1_auto] text-2xl font-semibold leading-tight before:invisible before:block before:h-0 before:max-w-[22rem] before:overflow-hidden before:whitespace-nowrap before:content-[attr(data-title)]"
+                            >
+                                <h1 className="w-0 min-w-full text-text dark:text-text-dark">
+                                    {task.title}
+                                </h1>
+                            </div>
                             <div className="relative flex grow flex-wrap items-center gap-1.5">
                                 {/* Keyed on the assignment: the picker
                                     caches its candidate list on first open,
