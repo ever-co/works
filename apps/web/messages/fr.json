@@ -2861,6 +2861,15 @@
             "scopedSection": {
                 "addExisting": "Ajouter une existante",
                 "newTask": "Nouvelle Tâche",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> terminées",
+                "openCount": "{count, plural, one {# Tâche ouverte} other {# Tâches ouvertes}}",
+                "noneYet": "Aucune Tâche pour l’instant",
+                "allComplete": "Toutes les Tâches sont terminées",
+                "scopes": {
+                    "workId": "dans ce Work",
+                    "missionId": "dans cette Mission",
+                    "ideaId": "dans cette Idée"
+                },
                 "assignTitle": "Ajouter une Tâche existante",
                 "assignSubtitle": "Choisissez une Tâche dans « En attente » au lieu d’en créer une autre.",
                 "assignSearchPlaceholder": "Rechercher des Tâches…",
@@ -5588,6 +5597,12 @@
                     "worksUpdated": "Works mis à jour",
                     "worksSkipped": "Works ignorés",
                     "pluginsImported": "Plugins importés",
+                    "agentsImported": "Agents importés",
+                    "agentsSkipped": "Agents ignorés",
+                    "skillsImported": "Compétences importées",
+                    "skillsSkipped": "Compétences ignorées",
+                    "tasksImported": "Tâches importées",
+                    "tasksSkipped": "Tâches ignorées",
                     "warnings": "Avertissements",
                     "errors": "Erreurs"
                 },
@@ -6608,7 +6623,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON des identifiants (à titre indicatif)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Les formulaires par fournisseur générés à partir de schémas arriveront dans une sous-story ultérieure. En attendant, collez la structure JSON de providers.md à titre indicatif, en format libre."
+                    "jsonHelper": "Les formulaires par fournisseur générés à partir de schémas arriveront dans une sous-story ultérieure. En attendant, collez la structure JSON de providers.md à titre indicatif, en format libre.",
+                    "noTenantCredentialsTitle": "Aucun identifiant fourni par le client",
+                    "noTenantCredentialsDescription": "Seul l’opérateur configure ce fournisseur : il n’accepte pas d’identifiants d’un client.",
+                    "noSchema": "Aucun champ d’identifiants n’est connu pour le fournisseur <code>{provider}</code>. Seul l’opérateur peut peut-être le configurer.",
+                    "required": "obligatoire",
+                    "revealSecret": "Afficher le secret",
+                    "hideSecret": "Masquer le secret"
                 },
                 "trigger": {
                     "banner": {
@@ -6625,6 +6646,53 @@
                         "projectRefHelper": "Référence du projet Trigger.dev (par ex. proj_abc123). Requise pour BYO / Remplacer.",
                         "apiUrlLabel": "URL de l’API (auto-hébergé uniquement)",
                         "apiUrlHelper": "Remplace le point de terminaison de l’API Trigger.dev pour une instance auto-hébergée. Laissez vide pour utiliser https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Chaîne de connexion Redis pour BullMQ. Requise pour BYO / Remplacer.",
+                        "queuePrefixLabel": "Préfixe des files",
+                        "queuePrefixHelper": "Préfixe des clés Redis qui sépare les files de ce client. Laissez vide pour utiliser une valeur par défaut tirée du client."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Chaîne de connexion Postgres",
+                        "connectionStringHelper": "Chaîne de connexion pg-boss. Requise pour BYO / Remplacer.",
+                        "schemaLabel": "Schéma pg-boss",
+                        "schemaHelper": "Schéma Postgres qui sépare les files de ce client. Laissez vide pour utiliser le schéma par défaut de l’instance."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace Temporal de ce client : chaque client a le sien.",
+                        "addressLabel": "Adresse Temporal",
+                        "addressHelper": "Point de terminaison gRPC du cluster Temporal du client.",
+                        "tlsCertLabel": "Certificat client TLS (PEM)",
+                        "tlsCertHelper": "Certificat client mTLS utilisé pour se connecter au cluster du client. Collez le bloc PEM entier.",
+                        "tlsKeyLabel": "Clé client TLS (PEM)",
+                        "tlsKeyHelper": "Clé client mTLS associée au certificat ci-dessus."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Publie des événements dans le projet Inngest du client. Inngest hébergé uniquement.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Vérifie les requêtes webhook qu’envoie Inngest. Inngest hébergé uniquement."
+                    }
+                },
+                "node": {
+                    "providerName": "Nœuds Fleet",
+                    "fields": {
+                        "apiUrlLabel": "URL de l’API de la plateforme",
+                        "apiUrlHelper": "Adresse à laquelle les nœuds demandent du travail, par exemple https://api.ever.works. Les nœuds se connectent uniquement vers l’extérieur : aucun port n’est ouvert sur la machine.",
+                        "leaseTtlSecondsLabel": "Durée de réservation (secondes)",
+                        "leaseTtlSecondsHelper": "Durée pendant laquelle un nœud garde un job avant de devoir renouveler sa réservation. Si un nœud s’arrête au milieu d’un job, le job est proposé de nouveau après ce délai.",
+                        "requiredCapabilitiesLabel": "Étiquettes de capacités requises",
+                        "requiredCapabilitiesHelper": "Étiquettes séparées par des virgules qu’un nœud doit avoir pour prendre ce travail, par exemple workspace,git. Laissez vide pour accepter tout nœud inscrit."
                     }
                 },
                 "actions": {
@@ -11704,6 +11772,7 @@
                     "tooShort": "Doit comporter au moins {min} caractères.",
                     "tooLong": "Doit comporter au maximum {max} caractères.",
                     "patternMismatch": "Cela ne correspond pas au format demandé par cette app.",
+                    "patternUnsupported": "Le format demandé par cette app ne peut pas servir à vérifier la valeur. Simplifiez-le dans la spéc. d'App.",
                     "generatedValueUseRotate": "Cette valeur est générée. Faites-la pivoter pour la remplacer.",
                     "neverRotateNotAcknowledged": "Cette app indique que cette valeur ne doit jamais changer. Confirmez que vous l'avez compris avant de la faire pivoter.",
                     "rotateConfirmationMismatch": "Le nom saisi ne correspond pas au nom de cette valeur.",
@@ -14094,6 +14163,55 @@
             "project": "Projet",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Politique de fusion",
+            "workSubtitle": "Détermine si les agents peuvent fusionner les pull requests qu'ils ouvrent pour ce Work, et à quelles conditions. Chaque champ hérite de l'organisation, sauf si ce Work le définit.",
+            "origin": {
+                "here": "Défini ici",
+                "default": "Par défaut de la plateforme",
+                "tenant": "Hérité du locataire",
+                "organization": "Hérité de l'organisation",
+                "work": "Hérité du Work",
+                "agent": "Hérité de l'agent"
+            },
+            "reset": "Rétablir la valeur héritée",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Les agents peuvent fusionner des pull requests",
+                    "hint": "Ouvrir une pull request est une autorisation distincte de l'agent. Ce réglage concerne sa fusion."
+                },
+                "requireGreenGate": {
+                    "label": "Exiger une barrière qualité franchie",
+                    "hint": "Tous les contrôles d'acceptation de l'exécution doivent réussir avant qu'un agent puisse fusionner."
+                },
+                "requireHumanApproval": {
+                    "label": "Exiger l'approbation d'une personne",
+                    "hint": "Qu'un agent termine son propre travail ne vaut pas approbation. Laissez ce réglage activé pour qu'une personne reste impliquée."
+                },
+                "allowedMergeMethods": {
+                    "label": "Méthodes de fusion autorisées",
+                    "hint": "Si aucune n'est sélectionnée, toute fusion par un agent est refusée."
+                },
+                "protectedBranches": {
+                    "label": "Branches protégées",
+                    "hint": "Une par ligne. Les agents ne peuvent jamais fusionner dans ces branches (sans distinction entre majuscules et minuscules)."
+                }
+            },
+            "summary": {
+                "loading": "Chargement de la politique en vigueur…",
+                "notAllowed": "Les agents peuvent ouvrir des pull requests ici, mais pas les fusionner.",
+                "noMethod": "Aucune méthode de fusion n'est autorisée, les agents ne peuvent donc pas fusionner ici.",
+                "always": "Les agents peuvent fusionner avec {methods}.",
+                "afterGate": "Les agents peuvent fusionner avec {methods} lorsque la barrière qualité est franchie.",
+                "afterApproval": "Les agents peuvent fusionner avec {methods} lorsqu'une personne a donné son approbation.",
+                "afterGateAndApproval": "Les agents peuvent fusionner avec {methods} lorsque la barrière qualité est franchie et qu'une personne a donné son approbation."
+            },
+            "saveBranches": "Enregistrer les branches",
+            "errors": {
+                "loadFailed": "Impossible de charger la politique de fusion en vigueur.",
+                "saveFailed": "Impossible d'enregistrer la politique de fusion."
+            }
+        },
         "meetingsPage": {
             "title": "Réunions",
             "subtitle": "Toutes les réunions enregistrées par la plateforme, de la plus récente à la plus ancienne. Joignez une transcription : elle est résumée, mémorisée et publiée dans votre fil d’activité.",
@@ -16483,7 +16601,21 @@
                     "warn": "Avertissement",
                     "info": "Remarque"
                 },
-                "since": "apparu {time}"
+                "since": "apparu {time}",
+                "actions": {
+                    "open": "Ouvrir",
+                    "answer": "Répondre",
+                    "showCommand": "Afficher la commande",
+                    "changeLimits": "Modifier les limites",
+                    "clearLimit": "Lever la limite maintenant",
+                    "clearLimits": "Lever les limites maintenant",
+                    "start": "Démarrer",
+                    "cancelRun": "Annuler l’exécution du workflow…",
+                    "powerOn": "Allumer…",
+                    "powerOff": "Éteindre…",
+                    "destroy": "Détruire…",
+                    "remove": "Retirer…"
+                }
             },
             "computers": {
                 "heading": "Ordinateurs",
@@ -17124,6 +17256,11 @@
                 "output": "sortie",
                 "fullOutput": "Ouvrir la sortie complète",
                 "truncated": "la partie centrale est conservée sur l’ordinateur"
+            },
+            "neverRuns": {
+                "consent-missing": "NE S’EXÉCUTE JAMAIS · la gestion de la machine n’est pas activée : exécutez `ever-works-node start --manage` sur {computer}",
+                "node-removed": "NE S’EXÉCUTE JAMAIS · ordinateur retiré : déplacez la planification vers un autre ordinateur",
+                "node-unsupported": "NE S’EXÉCUTE JAMAIS · mettez à jour le nœud sur {computer}"
             }
         },
         "commands": {

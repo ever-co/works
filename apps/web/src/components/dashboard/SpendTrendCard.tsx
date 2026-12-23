@@ -60,7 +60,7 @@ export function SpendTrendCard({ buckets, currency, periodLabel }: SpendTrendCar
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart
                                 data={chartData}
-                                margin={{ top: 0, right: 0, left: -10, bottom: 0 }}
+                                margin={{ top: 0, right: 0, left: 0, bottom: 0 }}
                             >
                                 <XAxis
                                     dataKey="day"
@@ -71,7 +71,7 @@ export function SpendTrendCard({ buckets, currency, periodLabel }: SpendTrendCar
                                 />
                                 <YAxis
                                     tick={{ fontSize: 10 }}
-                                    width={32}
+                                    width="auto"
                                     axisLine={false}
                                     tickLine={false}
                                     tickFormatter={(v: number) => `$${(v / 100).toFixed(0)}`}

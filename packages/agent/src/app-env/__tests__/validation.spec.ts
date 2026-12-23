@@ -5,10 +5,12 @@ import {
     APP_ENV_VALUE_MAX_BYTES,
 } from '@ever-works/contracts';
 import {
+    APP_ENV_PATTERN_CACHE_MAX_ENTRIES,
     AppEnvPatternError,
     appEnvPatternCacheSize,
     clearAppEnvPatternCache,
     compileAppEnvPattern,
+    createAppEnvPatternAllowance,
     isAppEnvPatternError,
     validateAppEnvValue,
 } from '../validation';
@@ -487,7 +489,75 @@ describe('AppEnv validation (T11, plan §4.4:404-411)', () => {
         });
     });
 
+    describe('how large a pattern may be', () => {
+        const UNSUPPORTED = expect.objectContaining({ code: 'patternUnsupported' });
+        const LONGEST_VALUE = 'a'.repeat(APP_ENV_VALUE_MAX_BYTES);
+
+        it.each(['^[0-9a-f]{64}$', '^[a-z0-9-]{1,80}$', '^https?://[^\\s/?#]+$', '^\\w+$'])(
+            '%s checks a value of the full length',
+            (pattern) => {
+                const result = validateAppEnvValue('APP_LABEL', LONGEST_VALUE, { pattern });
+                expect(result.ok).toBe(pattern === '^\\w+$');
+            },
+        );
+
+        it('a pattern with long counts checks a value as long as its counts', () => {
+            const pattern = '^[a-z]{1,1000}$';
+            expect(validateAppEnvValue('APP_LABEL', 'a'.repeat(1000), { pattern })).toEqual({
+                ok: true,
+            });
+        });
+
+        it('a pattern that is too large is not run', () => {
+            const pattern = '\\w{0,1000}'.repeat(6);
+            expect(() => validateAppEnvValue('APP_LABEL', 'abc', { pattern })).toThrow(UNSUPPORTED);
+        });
+
+        it('a larger pattern is not run on a value that is far longer than its counts', () => {
+            const pattern = '^[a-z]{1,1000}$';
+            expect(() => validateAppEnvValue('APP_LABEL', LONGEST_VALUE, { pattern })).toThrow(
+                UNSUPPORTED,
+            );
+        });
+
+        it('the values of one request share what larger patterns may use', () => {
+            const patternAllowance = createAppEnvPatternAllowance();
+            const check = (pattern: string) =>
+                validateAppEnvValue(
+                    'APP_LABEL',
+                    'a'.repeat(1000),
+                    { pattern },
+                    { patternAllowance },
+                );
+
+            for (let index = 0; index < 7; index += 1) {
+                expect(check('^[a-z]{1,1000}$')).toEqual({ ok: true });
+            }
+            expect(() => check('^[a-z]{1,1000}$')).toThrow(UNSUPPORTED);
+            expect(check('^[a-z]+$')).toEqual({ ok: true });
+        });
+    });
+
     describe('the pattern cache is per App spec hash (plan §4.4:408)', () => {
+        it('holds a limited number of patterns, the oldest one out first', () => {
+            const oldest = compileAppEnvPattern('^first$', 'h1');
+            const second = compileAppEnvPattern('^second$', 'h1');
+            for (let index = 2; index < APP_ENV_PATTERN_CACHE_MAX_ENTRIES + 1; index += 1) {
+                compileAppEnvPattern(`^entry${index}$`, 'h1');
+            }
+
+            expect(appEnvPatternCacheSize()).toBe(APP_ENV_PATTERN_CACHE_MAX_ENTRIES);
+            expect(compileAppEnvPattern('^second$', 'h1')).toBe(second);
+            expect(compileAppEnvPattern('^first$', 'h1')).not.toBe(oldest);
+        });
+
+        it('holds fewer patterns when they are large', () => {
+            for (let index = 0; index < 30; index += 1) {
+                compileAppEnvPattern(`^${index}${'\\w{0,1000}'.repeat(4)}$`, 'h1');
+            }
+            expect(appEnvPatternCacheSize()).toBe(12);
+        });
+
         it('compiles once per (specHash, pattern) and returns the SAME engine', () => {
             clearAppEnvPatternCache();
             const first = compileAppEnvPattern('^[a-z]+$', 'spec-hash-1');

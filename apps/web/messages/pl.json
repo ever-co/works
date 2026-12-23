@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "Dodaj istniejące",
                 "newTask": "Nowe Zadanie",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> ukończone",
+                "openCount": "{count, plural, one {# otwarte zadanie} few {# otwarte zadania} many {# otwartych zadań} other {# otwartego zadania}}",
+                "noneYet": "Nie ma jeszcze zadań",
+                "allComplete": "Wszystkie zadania ukończone",
+                "scopes": {
+                    "workId": "w tym Work",
+                    "missionId": "w tej Misji",
+                    "ideaId": "w tym Pomyśle"
+                },
                 "assignTitle": "Dodaj istniejące Zadanie",
                 "assignSubtitle": "Wybierz Zadanie ze swojego backlogu zamiast tworzyć nowe.",
                 "assignSearchPlaceholder": "Szukaj Zadań…",
@@ -5347,6 +5356,12 @@
                     "worksUpdated": "Works zaktualizowane",
                     "worksSkipped": "Works pominięte",
                     "pluginsImported": "Wtyczki zaimportowane",
+                    "agentsImported": "Agenci zaimportowani",
+                    "agentsSkipped": "Agenci pominięci",
+                    "skillsImported": "Umiejętności zaimportowane",
+                    "skillsSkipped": "Umiejętności pominięte",
+                    "tasksImported": "Zadania zaimportowane",
+                    "tasksSkipped": "Zadania pominięte",
                     "warnings": "Ostrzeżenia",
                     "errors": "Błędy"
                 },
@@ -6367,7 +6382,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON poświadczeń (tylko informacyjnie)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Formularze dla poszczególnych dostawców oparte na schemacie pojawią się w kolejnym etapie. Na razie wklej strukturę JSON z providers.md jako dowolny wzorzec."
+                    "jsonHelper": "Formularze dla poszczególnych dostawców oparte na schemacie pojawią się w kolejnym etapie. Na razie wklej strukturę JSON z providers.md jako dowolny wzorzec.",
+                    "noTenantCredentialsTitle": "Brak poświadczeń od dzierżawcy",
+                    "noTenantCredentialsDescription": "Tego dostawcę konfiguruje tylko operator: nie przyjmuje on poświadczeń od dzierżawcy.",
+                    "noSchema": "Dla dostawcy <code>{provider}</code> nie są znane pola poświadczeń. Być może tylko operator może go skonfigurować.",
+                    "required": "wymagane",
+                    "revealSecret": "Pokaż sekret",
+                    "hideSecret": "Ukryj sekret"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6405,53 @@
                         "projectRefHelper": "Identyfikator projektu Trigger.dev (np. proj_abc123). Wymagany w trybach BYO / Nadpisanie.",
                         "apiUrlLabel": "URL API (tylko własna instalacja)",
                         "apiUrlHelper": "Nadpisz punkt końcowy API Trigger.dev dla własnej instalacji. Zostaw puste, aby używać https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Ciąg połączenia z Redis dla BullMQ. Wymagany w trybach BYO / Nadpisanie.",
+                        "queuePrefixLabel": "Prefiks kolejek",
+                        "queuePrefixHelper": "Prefiks kluczy Redis, który oddziela kolejki tego dzierżawcy. Zostaw puste, aby użyć wartości domyślnej wyprowadzonej z dzierżawcy."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Ciąg połączenia z Postgres",
+                        "connectionStringHelper": "Ciąg połączenia pg-boss. Wymagany w trybach BYO / Nadpisanie.",
+                        "schemaLabel": "Schemat pg-boss",
+                        "schemaHelper": "Schemat Postgres, który oddziela kolejki tego dzierżawcy. Zostaw puste, aby użyć domyślnego schematu instancji."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace Temporal tego dzierżawcy: każdy dzierżawca ma własny.",
+                        "addressLabel": "Adres Temporal",
+                        "addressHelper": "Punkt końcowy gRPC klastra Temporal dzierżawcy.",
+                        "tlsCertLabel": "Certyfikat klienta TLS (PEM)",
+                        "tlsCertHelper": "Certyfikat klienta mTLS do łączenia się z klastrem dzierżawcy. Wklej cały blok PEM.",
+                        "tlsKeyLabel": "Klucz klienta TLS (PEM)",
+                        "tlsKeyHelper": "Klucz klienta mTLS pasujący do certyfikatu powyżej."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Publikuje zdarzenia w projekcie Inngest dzierżawcy. Tylko dla hostowanego Inngest.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Weryfikuje żądania webhook wysyłane przez Inngest. Tylko dla hostowanego Inngest."
+                    }
+                },
+                "node": {
+                    "providerName": "Węzły Fleet",
+                    "fields": {
+                        "apiUrlLabel": "URL API platformy",
+                        "apiUrlHelper": "Adres, pod który węzły zgłaszają się po pracę, na przykład https://api.ever.works. Węzły łączą się tylko na zewnątrz: na maszynie nie jest otwierany żaden port.",
+                        "leaseTtlSecondsLabel": "Czas rezerwacji (sekundy)",
+                        "leaseTtlSecondsHelper": "Jak długo węzeł trzyma zadanie, zanim musi odnowić rezerwację. Gdy węzeł zatrzyma się w trakcie zadania, zadanie zostanie zaoferowane ponownie po tym czasie.",
+                        "requiredCapabilitiesLabel": "Wymagane tagi możliwości",
+                        "requiredCapabilitiesHelper": "Tagi rozdzielone przecinkami, które węzeł musi mieć, aby przejąć tę pracę, na przykład workspace,git. Zostaw puste, aby dopuścić każdy zarejestrowany węzeł."
                     }
                 },
                 "actions": {
@@ -11463,6 +11531,7 @@
                     "tooShort": "Musi mieć co najmniej {min} znaków.",
                     "tooLong": "Może mieć najwyżej {max} znaków.",
                     "patternMismatch": "To nie pasuje do wzorca wymaganego przez tę aplikację.",
+                    "patternUnsupported": "Wzorca wymaganego przez tę aplikację nie można użyć do sprawdzenia wartości. Uprość wzorzec w specyfikacji App.",
                     "generatedValueUseRotate": "Ta wartość jest generowana. Użyj rotacji, aby ją zastąpić.",
                     "neverRotateNotAcknowledged": "Ta aplikacja wymaga, aby ta wartość nigdy się nie zmieniała. Potwierdź, że rozumiesz, zanim wykonasz rotację.",
                     "rotateConfirmationMismatch": "Wpisana nazwa nie pasuje do nazwy tej wartości.",
@@ -14064,6 +14133,55 @@
             "project": "Projekt",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Zasady scalania",
+            "workSubtitle": "Określają, czy agenci mogą scalać pull requesty, które otwierają dla tego Work, i na jakich warunkach. Każde pole dziedziczy wartość z organizacji, chyba że ten Work ustawi własną.",
+            "origin": {
+                "here": "Ustawione tutaj",
+                "default": "Domyślne dla platformy",
+                "tenant": "Dziedziczone z konta",
+                "organization": "Dziedziczone z organizacji",
+                "work": "Dziedziczone z Work",
+                "agent": "Dziedziczone z agenta"
+            },
+            "reset": "Przywróć wartość dziedziczoną",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agenci mogą scalać pull requesty",
+                    "hint": "Otwieranie pull requesta to osobne uprawnienie agenta. To ustawienie dotyczy jego scalania."
+                },
+                "requireGreenGate": {
+                    "label": "Wymagaj zaliczonej bramki jakości",
+                    "hint": "Wszystkie kontrole akceptacyjne uruchomienia muszą zakończyć się powodzeniem, zanim agent będzie mógł scalać."
+                },
+                "requireHumanApproval": {
+                    "label": "Wymagaj zatwierdzenia przez człowieka",
+                    "hint": "To, że agent skończył własną pracę, nie jest zatwierdzeniem. Pozostaw tę opcję włączoną, aby w procesie uczestniczył człowiek."
+                },
+                "allowedMergeMethods": {
+                    "label": "Dozwolone metody scalania",
+                    "hint": "Jeśli żadna nie jest wybrana, każde scalenie przez agenta jest odrzucane."
+                },
+                "protectedBranches": {
+                    "label": "Chronione gałęzie",
+                    "hint": "Po jednej w wierszu. Agenci nigdy nie mogą scalać do tych gałęzi (wielkość liter nie ma znaczenia)."
+                }
+            },
+            "summary": {
+                "loading": "Wczytywanie obowiązujących zasad…",
+                "notAllowed": "Agenci mogą tu otwierać pull requesty, ale nie mogą ich scalać.",
+                "noMethod": "Żadna metoda scalania nie jest dozwolona, więc agenci nie mogą tu scalać.",
+                "always": "Agenci mogą scalać metodą {methods}.",
+                "afterGate": "Agenci mogą scalać metodą {methods}, gdy bramka jakości jest zaliczona.",
+                "afterApproval": "Agenci mogą scalać metodą {methods}, gdy zatwierdził to człowiek.",
+                "afterGateAndApproval": "Agenci mogą scalać metodą {methods}, gdy bramka jakości jest zaliczona i zatwierdził to człowiek."
+            },
+            "saveBranches": "Zapisz gałęzie",
+            "errors": {
+                "loadFailed": "Nie udało się wczytać obowiązujących zasad scalania.",
+                "saveFailed": "Nie udało się zapisać zasad scalania."
+            }
+        },
         "meetingsPage": {
             "title": "Spotkania",
             "subtitle": "Wszystkie spotkania zarejestrowane przez platformę, od najnowszych. Dołącz transkrypcję, a zostanie podsumowana, zapamiętana i opublikowana w Twoim strumieniu aktywności.",
@@ -16484,7 +16602,21 @@
                     "warn": "Ostrzeżenie",
                     "info": "Uwaga"
                 },
-                "since": "zaczęło się {time}"
+                "since": "zaczęło się {time}",
+                "actions": {
+                    "open": "Otwórz",
+                    "answer": "Odpowiedz",
+                    "showCommand": "Pokaż polecenie",
+                    "changeLimits": "Zmień limity",
+                    "clearLimit": "Wyczyść limit teraz",
+                    "clearLimits": "Wyczyść limity teraz",
+                    "start": "Uruchom",
+                    "cancelRun": "Anuluj uruchomienie przepływu pracy…",
+                    "powerOn": "Włącz…",
+                    "powerOff": "Wyłącz…",
+                    "destroy": "Zniszcz…",
+                    "remove": "Usuń…"
+                }
             },
             "computers": {
                 "heading": "Komputery",
@@ -17125,6 +17257,11 @@
                 "output": "dane wyjściowe",
                 "fullOutput": "Otwórz pełne dane wyjściowe",
                 "truncated": "środek jest przechowywany na komputerze"
+            },
+            "neverRuns": {
+                "consent-missing": "NIE URUCHOMI SIĘ · zarządzanie jest wyłączone: uruchom `ever-works-node start --manage` na komputerze {computer}",
+                "node-removed": "NIE URUCHOMI SIĘ · komputer został usunięty: przenieś harmonogram na inny komputer",
+                "node-unsupported": "NIE URUCHOMI SIĘ · zaktualizuj węzeł na komputerze {computer}"
             }
         },
         "commands": {

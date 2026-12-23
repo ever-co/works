@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -140,6 +141,41 @@ describe('FL-06 — relevance rules (spec FR-15)', () => {
 	it('marks every offer read-as-answer while the session waits on someone', () => {
 		const actions = availableFleetSessionActions({ ...base, state: 'needs_you' });
 		expect(actions.filter((action) => action.available).every((action) => action.readAsAnswer)).toBe(true);
+	});
+
+	it.each([
+		['main', 'main', true],
+		['main', 'Main', false],
+		['main', ' main ', true],
+		['release/1.2', 'release/*', true],
+		['release/1/2', 'release/*', true],
+		['release/', 'release/*', true],
+		['release', 'release/*', false],
+		['hotfix/release', '*/release', true],
+		['hotfix/release-1', '*/release', false],
+		['team/a/release/1', '*/release/*', true],
+		['feature/x', '**', true],
+		['release/1/2', 'release/**', true],
+		['v1.2', 'v1.*', true],
+		['v132', 'v1.*', false],
+		['c++/main', 'c++/*', true],
+		['ccc/main', 'c++/*', false],
+		['fix(web)/x', 'fix(web)/*', true],
+		['[old]/x', '[old]/*', true],
+		['a|b/x', 'a|b/*', true],
+		['a', 'a|b*', false],
+		['$x^/y', '$x^/*', true],
+		['x\\\\y/z', 'x\\\\y/*', true]
+	])('on branch %s the entry "%s" protects it: %s', (branch, entry, expected) => {
+		expect(isFleetProtectedBranch(branch, [entry])).toBe(expected);
+	});
+
+	it.each([
+		[`${'*a'.repeat(12)}*b`, false],
+		[`${'*a'.repeat(12)}*`, true]
+	])('reads the entry %s with many stars', (entry, expected) => {
+		const isProtected = () => isFleetProtectedBranch('a'.repeat(60), [entry]);
+		expect(runInNewContext('isProtected()', { isProtected }, { timeout: 3_000 })).toBe(expected);
 	});
 
 	it('matches protected patterns and guesses the default branch', () => {

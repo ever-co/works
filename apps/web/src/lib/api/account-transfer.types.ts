@@ -67,6 +67,16 @@ export interface ImportResult {
     userPluginsImported: number;
     /** True when the payload's onboarding answers / preferences were applied. */
     profileImported?: boolean;
+    /**
+     * What the file's Agents, Skills and Tasks gave, present only when the file carries some.
+     * A row that could not be imported is listed in `warnings`.
+     */
+    agentsImported?: number;
+    agentsSkipped?: number;
+    skillsImported?: number;
+    skillsSkipped?: number;
+    tasksImported?: number;
+    tasksSkipped?: number;
     errors: string[];
     warnings: string[];
 }

@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "Thêm Task có sẵn",
                 "newTask": "Task mới",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> hoàn thành",
+                "openCount": "{count, plural, other {# Task đang mở}}",
+                "noneYet": "Chưa có Task nào",
+                "allComplete": "Đã hoàn thành mọi Task",
+                "scopes": {
+                    "workId": "trong Work này",
+                    "missionId": "trong Sứ mệnh này",
+                    "ideaId": "trong Ý tưởng này"
+                },
                 "assignTitle": "Thêm một Task có sẵn",
                 "assignSubtitle": "Chọn một Task từ Hàng đợi của bạn thay vì tạo thêm Task mới.",
                 "assignSearchPlaceholder": "Tìm Task…",
@@ -5347,6 +5356,12 @@
                     "worksUpdated": "Works được cập nhật",
                     "worksSkipped": "Works bị bỏ qua",
                     "pluginsImported": "Plugin được nhập",
+                    "agentsImported": "Agents được nhập",
+                    "agentsSkipped": "Agents bị bỏ qua",
+                    "skillsImported": "Skills được nhập",
+                    "skillsSkipped": "Skills bị bỏ qua",
+                    "tasksImported": "Tasks được nhập",
+                    "tasksSkipped": "Tasks bị bỏ qua",
                     "warnings": "Cảnh báo",
                     "errors": "Lỗi"
                 },
@@ -6367,7 +6382,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON thông tin xác thực (chỉ để tham khảo)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Biểu mẫu theo schema cho từng nhà cung cấp sẽ có trong một hạng mục con tiếp theo. Hiện tại, hãy dán cấu trúc JSON từ providers.md làm tài liệu tham khảo dạng tự do."
+                    "jsonHelper": "Biểu mẫu theo schema cho từng nhà cung cấp sẽ có trong một hạng mục con tiếp theo. Hiện tại, hãy dán cấu trúc JSON từ providers.md làm tài liệu tham khảo dạng tự do.",
+                    "noTenantCredentialsTitle": "Không có thông tin xác thực từ tenant",
+                    "noTenantCredentialsDescription": "Chỉ người vận hành cấu hình nhà cung cấp này: nhà cung cấp không nhận thông tin xác thực từ tenant.",
+                    "noSchema": "Không có trường thông tin xác thực nào được biết cho nhà cung cấp <code>{provider}</code>. Có thể chỉ người vận hành mới cấu hình được.",
+                    "required": "bắt buộc",
+                    "revealSecret": "Hiện khóa bí mật",
+                    "hideSecret": "Ẩn khóa bí mật"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6405,53 @@
                         "projectRefHelper": "Mã tham chiếu dự án Trigger.dev (ví dụ proj_abc123). Bắt buộc với BYO / Ghi đè.",
                         "apiUrlLabel": "URL API (chỉ khi tự lưu trữ)",
                         "apiUrlHelper": "Ghi đè điểm cuối API của Trigger.dev cho một bản cài đặt tự lưu trữ. Để trống để dùng https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Chuỗi kết nối Redis cho BullMQ. Bắt buộc với BYO / Ghi đè.",
+                        "queuePrefixLabel": "Tiền tố hàng đợi",
+                        "queuePrefixHelper": "Tiền tố khóa Redis giúp tách riêng các hàng đợi của tenant này. Để trống để dùng giá trị mặc định suy ra từ tenant."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Chuỗi kết nối Postgres",
+                        "connectionStringHelper": "Chuỗi kết nối pg-boss. Bắt buộc với BYO / Ghi đè.",
+                        "schemaLabel": "Schema của pg-boss",
+                        "schemaHelper": "Schema Postgres giúp tách riêng các hàng đợi của tenant này. Để trống để dùng schema mặc định của instance."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace Temporal của tenant này: mỗi tenant có một namespace riêng.",
+                        "addressLabel": "Địa chỉ Temporal",
+                        "addressHelper": "Endpoint gRPC của cụm Temporal của tenant.",
+                        "tlsCertLabel": "Chứng chỉ máy khách TLS (PEM)",
+                        "tlsCertHelper": "Chứng chỉ máy khách mTLS để kết nối tới cụm của tenant. Dán toàn bộ khối PEM.",
+                        "tlsKeyLabel": "Khóa máy khách TLS (PEM)",
+                        "tlsKeyHelper": "Khóa máy khách mTLS đi cùng chứng chỉ ở trên."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Phát hành sự kiện vào dự án Inngest của tenant. Chỉ dành cho Inngest được lưu trữ.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Xác minh các yêu cầu webhook mà Inngest gửi. Chỉ dành cho Inngest được lưu trữ."
+                    }
+                },
+                "node": {
+                    "providerName": "Node Fleet",
+                    "fields": {
+                        "apiUrlLabel": "URL API của nền tảng",
+                        "apiUrlHelper": "Địa chỉ mà các node hỏi việc, ví dụ https://api.ever.works. Các node chỉ kết nối ra ngoài: không mở cổng nào trên máy.",
+                        "leaseTtlSecondsLabel": "Thời gian giữ việc (giây)",
+                        "leaseTtlSecondsHelper": "Thời gian một node giữ một tác vụ trước khi phải gia hạn. Nếu một node dừng giữa chừng, tác vụ được giao lại sau khoảng thời gian này.",
+                        "requiredCapabilitiesLabel": "Thẻ khả năng bắt buộc",
+                        "requiredCapabilitiesHelper": "Các thẻ cách nhau bằng dấu phẩy mà một node phải có để nhận việc này, ví dụ workspace,git. Để trống để cho phép mọi node đã đăng ký."
                     }
                 },
                 "actions": {
@@ -11463,6 +11531,7 @@
                     "tooShort": "Phải có ít nhất {min} ký tự.",
                     "tooLong": "Chỉ được tối đa {max} ký tự.",
                     "patternMismatch": "Giá trị không khớp với mẫu mà ứng dụng này yêu cầu.",
+                    "patternUnsupported": "Không thể dùng mẫu mà ứng dụng này yêu cầu để kiểm tra giá trị. Hãy đơn giản hóa mẫu trong Spec ứng dụng.",
                     "generatedValueUseRotate": "Giá trị này được tạo tự động. Hãy xoay vòng (rotate) để thay thế nó.",
                     "neverRotateNotAcknowledged": "Ứng dụng này cho biết giá trị này không bao giờ được thay đổi. Hãy xác nhận rằng bạn hiểu điều đó trước khi xoay vòng.",
                     "rotateConfirmationMismatch": "Tên bạn nhập không khớp với tên của giá trị này.",
@@ -14064,6 +14133,55 @@
             "project": "Dự án",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Chính sách hợp nhất",
+            "workSubtitle": "Quy định việc tác nhân có được hợp nhất các pull request do chính chúng mở cho Work này hay không, và với điều kiện nào. Mỗi trường kế thừa giá trị của tổ chức, trừ khi Work này tự đặt giá trị.",
+            "origin": {
+                "here": "Đã đặt tại đây",
+                "default": "Mặc định của nền tảng",
+                "tenant": "Kế thừa từ tenant",
+                "organization": "Kế thừa từ tổ chức",
+                "work": "Kế thừa từ Work",
+                "agent": "Kế thừa từ tác nhân"
+            },
+            "reset": "Đặt lại về giá trị kế thừa",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Tác nhân được hợp nhất pull request",
+                    "hint": "Mở pull request là một quyền riêng của tác nhân. Cài đặt này quy định việc hợp nhất."
+                },
+                "requireGreenGate": {
+                    "label": "Yêu cầu vượt qua cổng chất lượng",
+                    "hint": "Tất cả kiểm tra chấp nhận của lượt chạy phải đạt trước khi tác nhân được hợp nhất."
+                },
+                "requireHumanApproval": {
+                    "label": "Yêu cầu có người phê duyệt",
+                    "hint": "Việc tác nhân hoàn thành phần việc của chính nó không phải là phê duyệt. Hãy để bật cài đặt này để luôn có người tham gia."
+                },
+                "allowedMergeMethods": {
+                    "label": "Phương thức hợp nhất được phép",
+                    "hint": "Nếu không chọn phương thức nào, mọi lần hợp nhất của tác nhân đều bị từ chối."
+                },
+                "protectedBranches": {
+                    "label": "Nhánh được bảo vệ",
+                    "hint": "Mỗi dòng một nhánh. Tác nhân không bao giờ được hợp nhất vào các nhánh này (không phân biệt chữ hoa, chữ thường)."
+                }
+            },
+            "summary": {
+                "loading": "Đang tải chính sách đang áp dụng…",
+                "notAllowed": "Tác nhân được mở pull request ở đây, nhưng không được hợp nhất chúng.",
+                "noMethod": "Không có phương thức hợp nhất nào được phép, nên tác nhân không thể hợp nhất ở đây.",
+                "always": "Tác nhân được hợp nhất bằng {methods}.",
+                "afterGate": "Tác nhân được hợp nhất bằng {methods} khi cổng chất lượng đã đạt.",
+                "afterApproval": "Tác nhân được hợp nhất bằng {methods} khi đã có người phê duyệt.",
+                "afterGateAndApproval": "Tác nhân được hợp nhất bằng {methods} khi cổng chất lượng đã đạt và đã có người phê duyệt."
+            },
+            "saveBranches": "Lưu nhánh",
+            "errors": {
+                "loadFailed": "Không thể tải chính sách hợp nhất đang áp dụng.",
+                "saveFailed": "Không thể lưu chính sách hợp nhất."
+            }
+        },
         "meetingsPage": {
             "title": "Cuộc họp",
             "subtitle": "Mọi cuộc họp nền tảng đã ghi nhận, mới nhất trước. Khi bạn đính kèm bản ghi, nội dung sẽ được tóm tắt, ghi nhớ và đăng lên bảng tin hoạt động của bạn.",
@@ -16484,7 +16602,21 @@
                     "warn": "Cảnh báo",
                     "info": "Lưu ý"
                 },
-                "since": "từ {time}"
+                "since": "từ {time}",
+                "actions": {
+                    "open": "Mở",
+                    "answer": "Trả lời",
+                    "showCommand": "Hiện lệnh",
+                    "changeLimits": "Thay đổi giới hạn",
+                    "clearLimit": "Gỡ giới hạn ngay",
+                    "clearLimits": "Gỡ tất cả giới hạn ngay",
+                    "start": "Khởi động",
+                    "cancelRun": "Hủy lượt chạy quy trình…",
+                    "powerOn": "Bật nguồn…",
+                    "powerOff": "Tắt nguồn…",
+                    "destroy": "Xóa vĩnh viễn…",
+                    "remove": "Gỡ…"
+                }
             },
             "computers": {
                 "heading": "Máy tính",
@@ -17125,6 +17257,11 @@
                 "output": "kết quả",
                 "fullOutput": "Mở toàn bộ kết quả",
                 "truncated": "phần giữa được giữ trên máy tính"
+            },
+            "neverRuns": {
+                "consent-missing": "KHÔNG BAO GIỜ CHẠY · quản lý chưa được bật: hãy chạy `ever-works-node start --manage` trên {computer}",
+                "node-removed": "KHÔNG BAO GIỜ CHẠY · máy tính đã bị gỡ: hãy chuyển lịch chạy sang máy tính khác",
+                "node-unsupported": "KHÔNG BAO GIỜ CHẠY · hãy cập nhật node trên {computer}"
             }
         },
         "commands": {

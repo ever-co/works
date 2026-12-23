@@ -2861,6 +2861,15 @@
             "scopedSection": {
                 "addExisting": "إضافة مهمة موجودة",
                 "newTask": "مهمة جديدة",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> مكتملة",
+                "openCount": "{count, plural, zero {لا مهام مفتوحة} one {مهمة مفتوحة واحدة} two {مهمتان مفتوحتان} few {# مهام مفتوحة} many {# مهمة مفتوحة} other {# مهمة مفتوحة}}",
+                "noneYet": "لا توجد مهام بعد",
+                "allComplete": "اكتملت كل المهام",
+                "scopes": {
+                    "workId": "في هذا الـ Work",
+                    "missionId": "في هذه المبادرة",
+                    "ideaId": "في هذه الفكرة"
+                },
                 "assignTitle": "إضافة مهمة موجودة",
                 "assignSubtitle": "اختر مهمة من قائمة الانتظار بدلاً من إنشاء مهمة جديدة.",
                 "assignSearchPlaceholder": "البحث في المهام…",
@@ -4734,7 +4743,7 @@
                 "noAuthoredForm": "ليس لهذا الجدول الزمني تعريف يمكن نسخه أو نقله",
                 "notAvailableYet": "غير متاح لهذا الجدول الزمني بعد",
                 "nodeOffline": "الحاسوب غير متصل",
-                "consentMissing": "لم يبدأ تشغيل الحاسوب باستخدام --manage"
+                "consentMissing": "لم يبدأ تشغيل الحاسوب باستخدام ‎--manage‎"
             },
             "nextReasons": {
                 "paused": "موقوف مؤقتًا: التكرار محفوظ",
@@ -4775,7 +4784,7 @@
                     "unparseable": "تعذّرت قراءة تكراره",
                     "noAgent": "لا يوجد وكيل مُسند لتشغيله",
                     "ownerArchived": "الوكيل الذي يشغّله مؤرشف أو لم يعد موجودًا",
-                    "consentMissing": "لم يبدأ تشغيل حاسوبه باستخدام --manage",
+                    "consentMissing": "لم يبدأ تشغيل حاسوبه باستخدام ‎--manage‎",
                     "nodeRemoved": "أُزيل حاسوبه، انقله إلى حاسوب آخر",
                     "nodeUnsupported": "العقدة على حاسوبه قديمة جدًا، حدّثها"
                 },
@@ -5588,6 +5597,12 @@
                     "worksUpdated": "الـ Works المُحدثة",
                     "worksSkipped": "الـ Works المُتجاهلة",
                     "pluginsImported": "الإضافات المستوردة",
+                    "agentsImported": "الوكلاء المستوردون",
+                    "agentsSkipped": "الوكلاء المُتجاهَلون",
+                    "skillsImported": "المهارات المستوردة",
+                    "skillsSkipped": "المهارات المُتجاهلة",
+                    "tasksImported": "المهام المستوردة",
+                    "tasksSkipped": "المهام المُتجاهلة",
                     "warnings": "التحذيرات",
                     "errors": "الأخطاء"
                 },
@@ -6550,9 +6565,9 @@
                 },
                 "limits": {
                     "title": "حدود الموارد",
-                    "hint": "تفرض العقدة القيمة الأدنى بين خيارات بدء تشغيلها (--concurrency و--max-cpu و--max-memory) وهذا السقف، بدءًا من نبضتها التالية. لا يمكن للسقف إلا أن يخفّض ما تفعله الآلة، ولا تستطيع إعادة التثبيت على تلك الآلة إلغاءه. اترك الحقل فارغًا لعدم وضع سقف عليه.",
+                    "hint": "تفرض العقدة القيمة الأدنى بين خيارات بدء تشغيلها (‎--concurrency‎ و‎--max-cpu‎ و‎--max-memory‎) وهذا السقف، بدءًا من نبضتها التالية. لا يمكن للسقف إلا أن يخفّض ما تفعله الآلة، ولا تستطيع إعادة التثبيت على تلك الآلة إلغاءه. اترك الحقل فارغًا لعدم وضع سقف عليه.",
                     "enforcing": "المطبَّق: وظائف متزامنة {jobs} · المعالج {cpu} · الذاكرة {memory}",
-                    "notReported": "لم تُبلغ هذه العقدة عن حدودها (خدمة خلفية أقدم، أو لم تُشغَّل بالخيار --work).",
+                    "notReported": "لم تُبلغ هذه العقدة عن حدودها (خدمة خلفية أقدم، أو لم تُشغَّل بالخيار ‎--work‎).",
                     "noCeilingValue": "بلا سقف",
                     "ceilingSummary": "سقف المنصة: وظائف متزامنة {jobs} · المعالج {cpu} · الذاكرة {memory}",
                     "noCeiling": "لا يوجد سقف للمنصة: تعمل العقدة وفق حدودها الخاصة.",
@@ -6608,7 +6623,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "بيانات الاعتماد بصيغة JSON (للمرجع فقط)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "ستصل نماذج مبنية على المخطط لكل مزوّد في مرحلة فرعية لاحقة. حاليًا، الصق بنية JSON من providers.md كمرجع حر."
+                    "jsonHelper": "ستصل نماذج مبنية على المخطط لكل مزوّد في مرحلة فرعية لاحقة. حاليًا، الصق بنية JSON من providers.md كمرجع حر.",
+                    "noTenantCredentialsTitle": "لا توجد بيانات اعتماد من المستأجر",
+                    "noTenantCredentialsDescription": "يضبط مسؤول التشغيل وحده هذا المزوّد: لا يقبل بيانات اعتماد من مستأجر.",
+                    "noSchema": "لا توجد حقول بيانات اعتماد معروفة للمزوّد <code>{provider}</code>. قد لا يتمكن من ضبطه إلا مسؤول التشغيل.",
+                    "required": "مطلوب",
+                    "revealSecret": "إظهار السرّ",
+                    "hideSecret": "إخفاء السرّ"
                 },
                 "trigger": {
                     "banner": {
@@ -6625,6 +6646,53 @@
                         "projectRefHelper": "مرجع مشروع Trigger.dev (مثل proj_abc123). مطلوب في BYO / التجاوز.",
                         "apiUrlLabel": "رابط API (للاستضافة الذاتية فقط)",
                         "apiUrlHelper": "تجاوز نقطة نهاية API الخاصة بـ Trigger.dev لنسخة مستضافة ذاتيًا. اتركه فارغًا لاستخدام https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "سلسلة اتصال Redis الخاصة بـ BullMQ. مطلوبة في BYO / التجاوز.",
+                        "queuePrefixLabel": "بادئة قوائم الانتظار",
+                        "queuePrefixHelper": "بادئة مفاتيح Redis التي تفصل قوائم انتظار هذا المستأجر عن غيرها. اتركها فارغة لاستخدام قيمة افتراضية مشتقة من المستأجر."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "سلسلة اتصال Postgres",
+                        "connectionStringHelper": "سلسلة اتصال pg-boss. مطلوبة في BYO / التجاوز.",
+                        "schemaLabel": "مخطط pg-boss",
+                        "schemaHelper": "مخطط Postgres الذي يفصل قوائم انتظار هذا المستأجر عن غيرها. اتركه فارغًا لاستخدام المخطط الافتراضي للخادم."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "مساحة أسماء Temporal الخاصة بهذا المستأجر: لكل مستأجر مساحته.",
+                        "addressLabel": "عنوان Temporal",
+                        "addressHelper": "نقطة نهاية gRPC لعنقود Temporal الخاص بالمستأجر.",
+                        "tlsCertLabel": "شهادة عميل TLS (PEM)",
+                        "tlsCertHelper": "شهادة عميل mTLS المستخدمة للاتصال بعنقود المستأجر. الصق كتلة PEM كاملة.",
+                        "tlsKeyLabel": "مفتاح عميل TLS (PEM)",
+                        "tlsKeyHelper": "مفتاح عميل mTLS المرافق للشهادة أعلاه."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "ينشر الأحداث في مشروع Inngest الخاص بالمستأجر. لخدمة Inngest المستضافة فقط.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "يتحقق من طلبات webhook التي يرسلها Inngest. لخدمة Inngest المستضافة فقط."
+                    }
+                },
+                "node": {
+                    "providerName": "عُقد Fleet",
+                    "fields": {
+                        "apiUrlLabel": "رابط API للمنصة",
+                        "apiUrlHelper": "العنوان الذي تطلب منه العُقد العمل، مثل https://api.ever.works. تتصل العُقد إلى الخارج فقط: لا يُفتح أي منفذ على الجهاز.",
+                        "leaseTtlSecondsLabel": "مدة الحجز (بالثواني)",
+                        "leaseTtlSecondsHelper": "المدة التي تحتفظ فيها العقدة بالوظيفة قبل أن تجدد حجزها. إذا توقفت عقدة في منتصف وظيفة، تُعرض الوظيفة من جديد بعد هذه المدة.",
+                        "requiredCapabilitiesLabel": "وسوم القدرات المطلوبة",
+                        "requiredCapabilitiesHelper": "وسوم مفصولة بفواصل يجب أن تملكها العقدة لتتولى هذا العمل، مثل workspace,git. اتركها فارغة للسماح لأي عقدة مسجلة."
                     }
                 },
                 "actions": {
@@ -6842,7 +6910,7 @@
                     "url": "رابط المستودع",
                     "name": "الاسم",
                     "mountPath": "مسار التركيب",
-                    "mountPathHint": "يُركَّب في /workspace/{path}",
+                    "mountPathHint": "يُركَّب في ‎/workspace/{path}‎",
                     "defaultBranch": "الفرع الافتراضي",
                     "credentialKey": "مفتاح بيانات الاعتماد",
                     "credentialInstallation": "اختر التثبيت",
@@ -6868,7 +6936,7 @@
                     "masked": "ملفات env المخزّنة: {count}. يبقى المحتوى مخفيًا حتى تكشفه.",
                     "reveal": "كشف",
                     "revealError": "فشل تحميل ملفات env",
-                    "add": "إضافة ملف .env",
+                    "add": "إضافة ملف ‎.env‎",
                     "remove": "إزالة الملف",
                     "saveAll": "حفظ الكل",
                     "saved": "تم حفظ ملفات env",
@@ -11704,6 +11772,7 @@
                     "tooShort": "يجب ألا تقل عن {min} حرفًا.",
                     "tooLong": "يجب ألا تزيد على {max} حرفًا.",
                     "patternMismatch": "لا تطابق هذه القيمة النمط الذي يطلبه هذا التطبيق.",
+                    "patternUnsupported": "لا يمكن استخدام النمط الذي يطلبه هذا التطبيق للتحقق من القيمة. بسّط النمط في مواصفات التطبيق.",
                     "generatedValueUseRotate": "هذه القيمة مولّدة. دوّرها لاستبدالها.",
                     "neverRotateNotAcknowledged": "يشير هذا التطبيق إلى أن هذه القيمة يجب ألا تتغير أبدًا. أكّد أنك تفهم ذلك قبل التدوير.",
                     "rotateConfirmationMismatch": "الاسم الذي كتبته لا يطابق اسم هذه القيمة.",
@@ -14094,6 +14163,55 @@
             "project": "مشروع",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "سياسة الدمج",
+            "workSubtitle": "تحدد ما إذا كان يجوز للوكلاء دمج طلبات السحب التي يفتحونها لهذا الـ Work، وبأي شروط. يرث كل حقل قيمته من المؤسسة ما لم يحدد لها هذا الـ Work قيمة خاصة به.",
+            "origin": {
+                "here": "محدد هنا",
+                "default": "الإعداد الافتراضي للمنصة",
+                "tenant": "موروث من المستأجر",
+                "organization": "موروث من المؤسسة",
+                "work": "موروث من الـ Work",
+                "agent": "موروث من الوكيل"
+            },
+            "reset": "إعادة التعيين إلى القيمة الموروثة",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "يجوز للوكلاء دمج طلبات السحب",
+                    "hint": "فتح طلب سحب صلاحية منفصلة للوكيل. أما هذا الإعداد فيتحكم في دمجه."
+                },
+                "requireGreenGate": {
+                    "label": "اشتراط اجتياز بوابة الجودة",
+                    "hint": "يجب أن تنجح كل فحوصات القبول الخاصة بالتشغيل قبل أن يُسمح للوكيل بالدمج."
+                },
+                "requireHumanApproval": {
+                    "label": "اشتراط موافقة شخص",
+                    "hint": "إنهاء الوكيل لعمله لا يُعد موافقة. اترك هذا الخيار مفعّلًا ليبقى شخص مشاركًا في القرار."
+                },
+                "allowedMergeMethods": {
+                    "label": "طرق الدمج المسموح بها",
+                    "hint": "إذا لم تُحدَّد أي طريقة، يُرفض كل دمج يجريه الوكلاء."
+                },
+                "protectedBranches": {
+                    "label": "الفروع المحمية",
+                    "hint": "فرع واحد في كل سطر. لا يجوز للوكلاء أبدًا الدمج في هذه الفروع (دون تمييز بين الأحرف الكبيرة والصغيرة)."
+                }
+            },
+            "summary": {
+                "loading": "جارٍ تحميل السياسة السارية…",
+                "notAllowed": "يجوز للوكلاء فتح طلبات السحب هنا، لكن لا يجوز لهم دمجها.",
+                "noMethod": "لا توجد طريقة دمج مسموح بها، لذلك لا يمكن للوكلاء الدمج هنا.",
+                "always": "يجوز للوكلاء الدمج باستخدام {methods}.",
+                "afterGate": "يجوز للوكلاء الدمج باستخدام {methods} عند اجتياز بوابة الجودة.",
+                "afterApproval": "يجوز للوكلاء الدمج باستخدام {methods} بعد موافقة شخص.",
+                "afterGateAndApproval": "يجوز للوكلاء الدمج باستخدام {methods} عند اجتياز بوابة الجودة وبعد موافقة شخص."
+            },
+            "saveBranches": "حفظ الفروع",
+            "errors": {
+                "loadFailed": "تعذر تحميل سياسة الدمج السارية.",
+                "saveFailed": "تعذر حفظ سياسة الدمج."
+            }
+        },
         "meetingsPage": {
             "title": "الاجتماعات",
             "subtitle": "كل اجتماع التقطته المنصة، الأحدث أولًا. أرفق نصًا مدوّنًا ليُلخَّص ويُخزَّن في الذاكرة ويُنشر في سجل نشاطك.",
@@ -15949,11 +16067,11 @@
             "errors": {
                 "failed": "تعذّر ضبط هوية git.",
                 "readFailed": "تعذّرت قراءة إعدادات git.",
-                "needsManage": "شغّل العقدة مع --manage على {node} لقراءة إعدادات git الخاصة به."
+                "needsManage": "شغّل العقدة مع ‎--manage‎ على {node} لقراءة إعدادات git الخاصة به."
             },
             "line": {
                 "loading": "جارٍ قراءة git على {node}…",
-                "needsManage": "Git على {node}: يتطلب التحقق منه --manage",
+                "needsManage": "Git على {node}: يتطلب التحقق منه ‎--manage‎",
                 "unknown": "Git على {node}: تعذّر التحقق منه",
                 "summary": "Git على {node}   الاسم {name} · البريد الإلكتروني {email} · يمكن لـ Ever Works الدفع نيابةً عن الوكلاء {push}"
             }
@@ -16000,7 +16118,7 @@
             },
             "reasons": {
                 "offline": "غير متصل",
-                "needsWork": "يتطلب --work على {node}",
+                "needsWork": "يتطلب ‎--work‎ على {node}",
                 "missingCli": "يحتاج {agent} إلى {cli}",
                 "noSlot": "لا توجد خانة شاغرة لوكيل",
                 "notPinned": "ليس الحاسوب المثبّت عليه {agent}",
@@ -16279,7 +16397,7 @@
                 "internal": "حدث خطأ ما"
             },
             "states": {
-                "consentMissing": "تتطلب إدارة نسخ العمل الخيار --manage على {name}. شغّل هذا الأمر على {name}:",
+                "consentMissing": "تتطلب إدارة نسخ العمل الخيار ‎--manage‎ على {name}. شغّل هذا الأمر على {name}:",
                 "offline": "{name} غير متصل: {count, plural, zero {لا نسخ عمل} one {نسخة عمل واحدة} two {نسختا عمل} few {# نسخ عمل} many {# نسخة عمل} other {# نسخة عمل}} بحسب آخر حالة معروفة ({age}).",
                 "lastKnown": "معروضة بحسب آخر حالة معروفة: {hint}",
                 "empty": "لا توجد نسخ عمل بعد. أضف مجلد شيفرة على أحد الحواسيب ثم افحصه.",
@@ -16324,11 +16442,11 @@
                 "credentialStripped": "كان عنوان المستودع البعيد يتضمن بيانات اعتماد، وقد أُزيلت",
                 "reaperNote": "{note}"
             },
-            "confirmArchive": "هل تريد نقل {name} إلى السلة؟ لن يُمسّ المجلد.",
+            "confirmArchive": "هل تريد نقل ‎{name}‎ إلى السلة؟ لن يُمسّ المجلد.",
             "disabled": {
-                "scan": "يتطلب الفحص أن يكون الحاسوب متصلًا ويعمل مع --manage",
+                "scan": "يتطلب الفحص أن يكون الحاسوب متصلًا ويعمل مع ‎--manage‎",
                 "offline": "{name} غير متصل",
-                "consentMissing": "يتطلب --manage على {name}",
+                "consentMissing": "يتطلب ‎--manage‎ على {name}",
                 "notAllowed": "وحده مالك {name} يمكنه إدارة نسخ العمل عليه",
                 "killSwitch": "كل الحواسيب متوقفة",
                 "missing": "المجلد لم يعد موجودًا",
@@ -16367,7 +16485,7 @@
                 "title": "نسخة عمل جديدة",
                 "where": "الحاسوب",
                 "offline": "غير متصل",
-                "needsManage": "يتطلب --manage",
+                "needsManage": "يتطلب ‎--manage‎",
                 "how": "الطريقة",
                 "clone": "نسخة مستنسخة جديدة",
                 "worktree": "worktree من نسخة عمل موجودة هنا",
@@ -16380,7 +16498,7 @@
                 "branchNote": "إذا كان الاسم مستخدمًا في المستودع البعيد أو في نسخة عمل أخرى، يُضاف إليه -2 أو -3 …",
                 "branchPlaceholderClone": "الفرع الافتراضي للمستودع",
                 "branchNoteClone": "اتركه فارغًا للبقاء على الفرع الافتراضي للمستودع.",
-                "container": "تشغيل الجلسات في حاوية (يُركَّب المجلد في /workspace)",
+                "container": "تشغيل الجلسات في حاوية (يُركَّب المجلد في ‎/workspace‎)",
                 "containerWindows": "غير متاح على حواسيب Windows",
                 "containerNoDocker": "يتطلب Docker على {name}",
                 "sharedFolders": "المجلدات المشتركة (تُربط ولا تُنسخ)",
@@ -16483,7 +16601,21 @@
                     "warn": "تحذير",
                     "info": "ملاحظة"
                 },
-                "since": "بدأ {time}"
+                "since": "بدأ {time}",
+                "actions": {
+                    "open": "فتح",
+                    "answer": "الرد",
+                    "showCommand": "عرض الأمر",
+                    "changeLimits": "تغيير الحدود",
+                    "clearLimit": "إزالة الحد الآن",
+                    "clearLimits": "إزالة الحدود الآن",
+                    "start": "بدء",
+                    "cancelRun": "إلغاء تشغيل سير العمل…",
+                    "powerOn": "تشغيل…",
+                    "powerOff": "إطفاء…",
+                    "destroy": "إتلاف…",
+                    "remove": "إزالة…"
+                }
             },
             "computers": {
                 "heading": "الحواسيب",
@@ -17124,6 +17256,11 @@
                 "output": "الناتج",
                 "fullOutput": "فتح الناتج الكامل",
                 "truncated": "الجزء الأوسط محفوظ على الحاسوب"
+            },
+            "neverRuns": {
+                "consent-missing": "لا تعمل أبدًا · الإدارة غير مفعّلة: شغّل `ever-works-node start --manage` على {computer}",
+                "node-removed": "لا تعمل أبدًا · أُزيل الحاسوب: انقلها إلى حاسوب آخر",
+                "node-unsupported": "لا تعمل أبدًا · حدّث العقدة على {computer}"
             }
         },
         "commands": {
@@ -17148,7 +17285,7 @@
                 "reasons": {
                     "offline": "غير متصل · آخر ظهور منذ {time}",
                     "offlineNever": "غير متصل",
-                    "manageOff": "الإدارة غير مفعّلة: شغّل العقدة مع --manage",
+                    "manageOff": "الإدارة غير مفعّلة: شغّل العقدة مع ‎--manage‎",
                     "notAllowed": "لم يسمح لك مالك {name} بتشغيل الأوامر عليه",
                     "paused": "متوقف مؤقتًا",
                     "disabled": "معطّل",
@@ -17256,7 +17393,7 @@
                 "consentWork": "يحتاج الوكلاء إلى تفعيل العمل على هذا الحاسوب: ever-works-node start --work",
                 "daemonDown": "خدمة الجلسات الخلفية لا تعمل على {node}: {reason}",
                 "daemonDownNoReason": "خدمة الجلسات الخلفية لا تعمل على {node}.",
-                "daemonDownBody": "تبدأ الخدمة تلقائيًا ما دامت العقدة تعمل مع --manage أو --work. إذا تكرر الفشل، فشغّل ever-works-node doctor على {node} لمعرفة السبب.",
+                "daemonDownBody": "تبدأ الخدمة تلقائيًا ما دامت العقدة تعمل مع ‎--manage‎ أو ‎--work‎. إذا تكرر الفشل، فشغّل ever-works-node doctor على {node} لمعرفة السبب.",
                 "offline": "{node} غير متصل، آخر ظهور {relative}. جلساته مدرجة أدناه مع آخر شاشة لكل منها.",
                 "offlineNever": "{node} غير متصل. جلساته مدرجة أدناه مع آخر شاشة لكل منها.",
                 "retry": "إعادة المحاولة",
@@ -17294,7 +17431,7 @@
                 "what": "ماذا",
                 "where": "أين",
                 "folderLabel": "المجلد على {node}",
-                "folderPlaceholder": "~/code/app",
+                "folderPlaceholder": "‎~/code/app‎",
                 "recent": "الأخيرة",
                 "inFolder": "في هذا المجلد",
                 "worktreeLater": "ستتوفر الـ worktrees الجديدة مع ميزة نسخ العمل",
@@ -17311,7 +17448,7 @@
                 "costOwner": "تستخدم هذه الجلسة تسجيل دخولك الخاص إلى {provider} على {node}. لا تحتسب Ever Works أي رموز مقابلها.",
                 "costShell": "جلسة shell على {node} ضمن تسجيل دخولك الخاص. لا تُحتسب عليها أي رسوم.",
                 "costAgent": "يعمل {agent} معزولًا على {node}: بإعداداته الخاصة، لا بإعداداتك أبدًا. يظهر التشغيل في النشاط ← التشغيلات مع تكلفته.",
-                "noConsent": "تتطلب جلسات المالك الخيار --manage على {node}.",
+                "noConsent": "تتطلب جلسات المالك الخيار ‎--manage‎ على {node}.",
                 "failed": "تعذّر بدء الجلسة.",
                 "agentPick": "الوكيل",
                 "noAgents": "ليس لديك وكلاء بعد. أنشئ وكيلًا أولًا من صفحة الوكلاء.",
@@ -17807,7 +17944,7 @@
                 "gone": "لم يعد موجودًا",
                 "failed": "فشل",
                 "openFile": "فتح ملف…",
-                "openFilePlaceholder": "فتح ملف… مثل /var/log/nginx/error.log",
+                "openFilePlaceholder": "فتح ملف… مثل ‎/var/log/nginx/error.log‎",
                 "openFileNotAbsolute": "اكتب مسارًا كاملًا يبدأ بـ / أو بحرف محرك الأقراص."
             },
             "viewer": {
@@ -17859,7 +17996,7 @@
                 "listError": "تعذّر سرد السجلات على {node}.",
                 "tryAgain": "إعادة المحاولة",
                 "empty": "لا يوجد ما يُقرأ على {node} بعد",
-                "emptyBody": "لا توجد ملفات سجلات في المجلدات المشتركة لهذا الحاسوب ولا حاويات، ولا يستطيع مستخدم العقدة قراءة سجل النظام. شارك مجلدًا باستخدام --files-root أو ثبّت Docker، ثم عُد إلى هنا.",
+                "emptyBody": "لا توجد ملفات سجلات في المجلدات المشتركة لهذا الحاسوب ولا حاويات، ولا يستطيع مستخدم العقدة قراءة سجل النظام. شارك مجلدًا باستخدام ‎--files-root‎ أو ثبّت Docker، ثم عُد إلى هنا.",
                 "offline": "{node} غير متصل، آخر ظهور {relative}.",
                 "offlineNever": "{node} غير متصل.",
                 "unreachable": "لا يوجد اتصال بـ {node} حاليًا.",
@@ -18055,7 +18192,7 @@
             "menu": {
                 "addItem": "حاسوب افتراضي جديد…",
                 "newOnHost": "حاسوب افتراضي جديد…",
-                "noHost": "لا يمكن بعد لأي حاسوب في Fleet لديك استضافة حواسيب افتراضية: يلزم حاسوب يعمل بنظام Linux أو macOS وعليه Docker، وتكون العقدة مشغّلة عليه مع --manage"
+                "noHost": "لا يمكن بعد لأي حاسوب في Fleet لديك استضافة حواسيب افتراضية: يلزم حاسوب يعمل بنظام Linux أو macOS وعليه Docker، وتكون العقدة مشغّلة عليه مع ‎--manage‎"
             },
             "create": {
                 "title": "حاسوب افتراضي جديد",
@@ -18084,9 +18221,9 @@
             },
             "reasons": {
                 "offline": "{name} غير متصل",
-                "consentMissing": "إذن الإدارة غير مفعّل: شغّل العقدة مع --manage على {name}",
+                "consentMissing": "إذن الإدارة غير مفعّل: شغّل العقدة مع ‎--manage‎ على {name}",
                 "noDocker": "لم يُعثر على Docker على {name}",
-                "noKvm": "تتطلب آلات Windows الافتراضية وجود /dev/kvm على مضيف Linux x86-64",
+                "noKvm": "تتطلب آلات Windows الافتراضية وجود ‎/dev/kvm‎ على مضيف Linux x86-64",
                 "windowsHost": "لا يمكن لـ {name} استضافة حواسيب افتراضية",
                 "isVirtual": "لا يمكن لـ {name} الاستضافة: فهو نفسه حاسوب افتراضي",
                 "limit": "يستضيف {name} بالفعل {limit} من الحواسيب الافتراضية",

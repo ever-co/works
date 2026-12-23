@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "기존 작업 추가",
                 "newTask": "새 작업",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> 완료",
+                "openCount": "{count, plural, other {열린 작업 #개}}",
+                "noneYet": "아직 작업이 없습니다",
+                "allComplete": "모든 작업 완료",
+                "scopes": {
+                    "workId": "이 Work에서",
+                    "missionId": "이 미션에서",
+                    "ideaId": "이 아이디어에서"
+                },
                 "assignTitle": "기존 작업 추가",
                 "assignSubtitle": "새로 만드는 대신 대기열에서 작업을 선택하세요.",
                 "assignSearchPlaceholder": "작업 검색…",
@@ -5347,6 +5356,12 @@
                     "worksUpdated": "Works 업데이트됨",
                     "worksSkipped": "Works 건너뜀",
                     "pluginsImported": "플러그인 가져와짐",
+                    "agentsImported": "에이전트 가져와짐",
+                    "agentsSkipped": "에이전트 건너뜀",
+                    "skillsImported": "기술 가져와짐",
+                    "skillsSkipped": "기술 건너뜀",
+                    "tasksImported": "작업 가져와짐",
+                    "tasksSkipped": "작업 건너뜀",
                     "warnings": "경고",
                     "errors": "오류"
                 },
@@ -6367,7 +6382,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "자격 증명 JSON(참고용)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "제공자별 스키마 기반 양식은 후속 하위 스토리에서 추가됩니다. 지금은 providers.md의 JSON 형식을 자유 형식 참고 자료로 붙여넣으세요."
+                    "jsonHelper": "제공자별 스키마 기반 양식은 후속 하위 스토리에서 추가됩니다. 지금은 providers.md의 JSON 형식을 자유 형식 참고 자료로 붙여넣으세요.",
+                    "noTenantCredentialsTitle": "테넌트가 제공한 자격 증명이 없습니다",
+                    "noTenantCredentialsDescription": "이 제공자는 운영자만 설정합니다. 테넌트의 자격 증명은 받지 않습니다.",
+                    "noSchema": "제공자 <code>{provider}</code>에 대해 알려진 자격 증명 필드가 없습니다. 운영자만 설정할 수 있는 제공자일 수 있습니다.",
+                    "required": "필수",
+                    "revealSecret": "시크릿 표시",
+                    "hideSecret": "시크릿 숨기기"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6405,53 @@
                         "projectRefHelper": "Trigger.dev 프로젝트 참조(예: proj_abc123)입니다. BYO / 재정의 모드에서는 필수입니다.",
                         "apiUrlLabel": "API URL(셀프 호스팅 전용)",
                         "apiUrlHelper": "셀프 호스팅 인스턴스용 Trigger.dev API 엔드포인트를 재정의합니다. https://api.trigger.dev를 사용하려면 비워 두세요."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "BullMQ용 Redis 연결 문자열입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "queuePrefixLabel": "큐 접두사",
+                        "queuePrefixHelper": "이 테넌트의 큐를 분리하는 Redis 키 접두사입니다. 비워 두면 테넌트에서 만든 기본값을 사용합니다."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres 연결 문자열",
+                        "connectionStringHelper": "pg-boss 연결 문자열입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "schemaLabel": "pg-boss 스키마",
+                        "schemaHelper": "이 테넌트의 큐를 분리하는 Postgres 스키마입니다. 비워 두면 인스턴스 기본 스키마를 사용합니다."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "이 테넌트의 Temporal namespace입니다. 테넌트마다 하나씩 있습니다.",
+                        "addressLabel": "Temporal 주소",
+                        "addressHelper": "테넌트 Temporal 클러스터의 gRPC 엔드포인트입니다.",
+                        "tlsCertLabel": "TLS 클라이언트 인증서(PEM)",
+                        "tlsCertHelper": "테넌트 클러스터에 연결할 때 쓰는 mTLS 클라이언트 인증서입니다. PEM 블록 전체를 붙여 넣으세요.",
+                        "tlsKeyLabel": "TLS 클라이언트 키(PEM)",
+                        "tlsKeyHelper": "위 인증서와 짝을 이루는 mTLS 클라이언트 키입니다."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "테넌트의 Inngest 프로젝트에 이벤트를 게시합니다. 호스팅형 Inngest 전용입니다.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Inngest가 보내는 webhook 요청을 검증합니다. 호스팅형 Inngest 전용입니다."
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet 노드",
+                    "fields": {
+                        "apiUrlLabel": "플랫폼 API URL",
+                        "apiUrlHelper": "노드가 작업을 요청하는 주소입니다(예: https://api.ever.works). 노드는 바깥으로만 연결하며 머신에서 포트를 열지 않습니다.",
+                        "leaseTtlSecondsLabel": "점유 시간(초)",
+                        "leaseTtlSecondsHelper": "노드가 작업을 점유한 뒤 점유를 갱신해야 하기까지의 시간입니다. 노드가 작업 도중 멈추면 이 시간이 지난 뒤 작업이 다시 배정됩니다.",
+                        "requiredCapabilitiesLabel": "필수 기능 태그",
+                        "requiredCapabilitiesHelper": "노드가 이 작업을 맡으려면 가져야 하는 태그를 쉼표로 구분해 입력합니다(예: workspace,git). 비워 두면 등록된 모든 노드가 맡을 수 있습니다."
                     }
                 },
                 "actions": {
@@ -11463,6 +11531,7 @@
                     "tooShort": "{min}자 이상이어야 합니다.",
                     "tooLong": "{max}자 이하여야 합니다.",
                     "patternMismatch": "이 앱이 요구하는 패턴과 일치하지 않습니다.",
+                    "patternUnsupported": "이 앱이 요구하는 패턴으로는 값을 확인할 수 없습니다. 앱 스펙에서 패턴을 단순하게 바꾸세요.",
                     "generatedValueUseRotate": "이 값은 생성된 값입니다. 교체하려면 로테이션하세요.",
                     "neverRotateNotAcknowledged": "이 앱에서는 이 값을 절대 변경하면 안 된다고 합니다. 로테이션하기 전에 이를 이해했음을 확인하세요.",
                     "rotateConfirmationMismatch": "입력한 이름이 이 값의 이름과 일치하지 않습니다.",
@@ -14064,6 +14133,55 @@
             "project": "프로젝트",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "병합 정책",
+            "workSubtitle": "에이전트가 이 Work를 위해 자신이 연 풀 리퀘스트를 병합할 수 있는지, 어떤 조건에서 병합할 수 있는지 정합니다. 이 Work에서 직접 설정하지 않으면 각 필드는 조직의 값을 상속합니다.",
+            "origin": {
+                "here": "여기에서 설정됨",
+                "default": "플랫폼 기본값",
+                "tenant": "테넌트에서 상속됨",
+                "organization": "조직에서 상속됨",
+                "work": "Work에서 상속됨",
+                "agent": "에이전트에서 상속됨"
+            },
+            "reset": "상속값으로 초기화",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "에이전트의 풀 리퀘스트 병합 허용",
+                    "hint": "풀 리퀘스트를 여는 것은 에이전트의 별도 권한입니다. 이 설정은 병합 여부를 정합니다."
+                },
+                "requireGreenGate": {
+                    "label": "품질 게이트 통과 필수",
+                    "hint": "에이전트가 병합하려면 실행의 인수 검사를 모두 통과해야 합니다."
+                },
+                "requireHumanApproval": {
+                    "label": "사람의 승인 필수",
+                    "hint": "에이전트가 자신의 작업을 마쳤다고 해서 승인된 것은 아닙니다. 사람이 계속 참여하도록 이 설정을 켜 두세요."
+                },
+                "allowedMergeMethods": {
+                    "label": "허용된 병합 방식",
+                    "hint": "아무것도 선택하지 않으면 에이전트의 모든 병합이 거부됩니다."
+                },
+                "protectedBranches": {
+                    "label": "보호된 브랜치",
+                    "hint": "한 줄에 하나씩 입력합니다. 에이전트는 이 브랜치에 절대 병합할 수 없습니다(대소문자 구분 없음)."
+                }
+            },
+            "summary": {
+                "loading": "적용 중인 정책을 불러오는 중…",
+                "notAllowed": "에이전트는 여기에서 풀 리퀘스트를 열 수 있지만 병합할 수는 없습니다.",
+                "noMethod": "허용된 병합 방식이 없어 에이전트가 여기에서 병합할 수 없습니다.",
+                "always": "에이전트는 {methods} 방식으로 병합할 수 있습니다.",
+                "afterGate": "품질 게이트를 통과하면 에이전트는 {methods} 방식으로 병합할 수 있습니다.",
+                "afterApproval": "사람이 승인하면 에이전트는 {methods} 방식으로 병합할 수 있습니다.",
+                "afterGateAndApproval": "품질 게이트를 통과하고 사람이 승인하면 에이전트는 {methods} 방식으로 병합할 수 있습니다."
+            },
+            "saveBranches": "브랜치 저장",
+            "errors": {
+                "loadFailed": "적용 중인 병합 정책을 불러올 수 없습니다.",
+                "saveFailed": "병합 정책을 저장할 수 없습니다."
+            }
+        },
         "meetingsPage": {
             "title": "회의",
             "subtitle": "플랫폼이 기록한 모든 회의를 최신순으로 표시합니다. 대화록을 첨부하면 요약하고 기억하며 활동 피드에 게시합니다.",
@@ -16484,7 +16602,21 @@
                     "warn": "경고",
                     "info": "참고"
                 },
-                "since": "{time}부터"
+                "since": "{time}부터",
+                "actions": {
+                    "open": "열기",
+                    "answer": "답변",
+                    "showCommand": "명령 보기",
+                    "changeLimits": "한도 변경",
+                    "clearLimit": "지금 한도 해제",
+                    "clearLimits": "지금 모든 한도 해제",
+                    "start": "시작",
+                    "cancelRun": "워크플로 실행 취소…",
+                    "powerOn": "전원 켜기…",
+                    "powerOff": "전원 끄기…",
+                    "destroy": "폐기…",
+                    "remove": "제거…"
+                }
             },
             "computers": {
                 "heading": "컴퓨터",
@@ -17125,6 +17257,11 @@
                 "output": "출력",
                 "fullOutput": "전체 출력 열기",
                 "truncated": "중간 부분은 컴퓨터에 보관되어 있습니다"
+            },
+            "neverRuns": {
+                "consent-missing": "실행되지 않음 · 관리가 꺼져 있습니다. {computer}에서 `ever-works-node start --manage` 명령을 실행하세요",
+                "node-removed": "실행되지 않음 · 컴퓨터가 제거되었습니다. 다른 컴퓨터로 옮기세요",
+                "node-unsupported": "실행되지 않음 · {computer}의 노드를 업데이트하세요"
             }
         },
         "commands": {
