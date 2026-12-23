@@ -7267,7 +7267,7 @@
             },
             "members": {
                 "title": "Teamleden",
-                "subtitle": "Beheer wie toegang heeft tot dit werk en hun machtigingen.",
+                "subtitle": "Beheer wie toegang heeft tot dit Work en hun machtigingen.",
                 "inviteMember": "Lid uitnodigen",
                 "noMembers": "Nog geen teamleden. Nodig iemand uit om samen te werken.",
                 "roles": {
@@ -7279,13 +7279,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Volledige controle inclusief verwijdering en lidbeheer.",
-                    "manager": "Kan het werk bewerken en leden beheren, maar niet verwijderen.",
-                    "editor": "Kan inhoud van het werk bewerken en generaties uitvoeren.",
-                    "viewer": "Alleen-lezen toegang om het werk te bekijken."
+                    "manager": "Kan het Work bewerken en leden beheren, maar niet verwijderen.",
+                    "editor": "Kan inhoud van het Work bewerken en generaties uitvoeren.",
+                    "viewer": "Alleen-lezen toegang om het Work te bekijken."
                 },
                 "invite": {
                     "title": "Teamlid uitnodigen",
-                    "description": "Voeg een nieuw lid toe om aan dit werk samen te werken.",
+                    "description": "Voeg een nieuw lid toe om aan dit Work samen te werken.",
                     "emailLabel": "E-mailadres",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "Rol",
@@ -7332,7 +7332,7 @@
                 },
                 "confirmRemove": {
                     "title": "Lid verwijderen",
-                    "description": "Weet u zeker dat u {username} uit dit werk wilt verwijderen? Ze verliezen alle toegang.",
+                    "description": "Weet u zeker dat u {username} uit dit Work wilt verwijderen? Ze verliezen alle toegang.",
                     "confirm": "Verwijderen",
                     "cancel": "Annuleren"
                 },
@@ -7448,7 +7448,7 @@
                     },
                     "empty": {
                         "title": "Voer eerst een handmatige generatie uit",
-                        "description": "Voltooi één succesvolle handmatige uitvoering om geautomatiseerde planning te ontgrendelen. Zodra uw werk gegevens heeft, kunnen we het vers houden voor u.",
+                        "description": "Voltooi één succesvolle handmatige uitvoering om geautomatiseerde planning te ontgrendelen. Zodra uw Work gegevens heeft, kunnen we het vers houden voor u.",
                         "refresh": "Status vernieuwen"
                     },
                     "requiresGeneration": "Voer ten minste één itemgeneratie uit voordat u planningen inschakelt."
@@ -7466,7 +7466,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Generatie nog niet gestart",
-                    "description": "Start met genereren van items voor uw werk om het met inhoud te vullen.",
+                    "description": "Start met genereren van items voor uw Work om het met inhoud te vullen.",
                     "action": "Work starten"
                 },
                 "generating": {
@@ -7480,7 +7480,7 @@
                 },
                 "generated": {
                     "title": "Generatie voltooid",
-                    "description": "Uw werk is succesvol gevuld met items.",
+                    "description": "Uw Work is succesvol gevuld met items.",
                     "withWarnings": "Voltooid met waarschuwingen:",
                     "viewItems": "Items bekijken",
                     "regenerate": "Opnieuw genereren"
@@ -7524,7 +7524,7 @@
             },
             "comparisons": {
                 "title": "Vergelijkingen",
-                "subtitle": "A vs B vergelijkings pagina's tussen items in dit werk",
+                "subtitle": "A vs B vergelijkingspagina's tussen items in dit Work",
                 "vs": "vs",
                 "winner": "Winnaar: {name}",
                 "tie": "Gelijkspel",
@@ -7752,7 +7752,7 @@
             },
             "activity": {
                 "title": "Activiteitenfeed",
-                "subtitle": "Alles wat er gebeurt in dit werk",
+                "subtitle": "Alles wat er gebeurt in dit Work",
                 "noActivity": "Nog geen activiteit",
                 "created": "Work aangemaakt",
                 "workCreated": "Work is succesvol aangemaakt",
@@ -7809,9 +7809,9 @@
             },
             "items": {
                 "title": "Work-items",
-                "subtitle": "Beheer en organiseer de items in je werk",
+                "subtitle": "Beheer en organiseer de items in je Work",
                 "noItemsTitle": "Nog geen items",
-                "noItemsDescription": "Je werk heeft nog geen items. Genereer items om je werk met inhoud te vullen.",
+                "noItemsDescription": "Je Work heeft nog geen items. Genereer items om je Work met inhoud te vullen.",
                 "generateItems": "Items genereren",
                 "searchPlaceholder": "Zoek items…",
                 "allCategories": "Alle categorieën",
@@ -7874,7 +7874,7 @@
                     "screenshotFailed": "Kon screenshot niet vastleggen",
                     "screenshotError": "Er is een fout opgetreden bij het vastleggen van de screenshot",
                     "featured": "Uitgelicht item",
-                    "featuredHelp": "Markeer dit item als uitgelicht in dit werk",
+                    "featuredHelp": "Markeer dit item als uitgelicht in dit Work",
                     "markdown": "Inhoud (Markdown, optioneel)",
                     "markdownPlaceholder": "# Kop\n\nUitgebreide beschrijving. Ondersteunt GitHub-Flavored Markdown.",
                     "markdownHelp": "Uitgebreide tekst voor de detailpagina van het item. Als dit leeg is, wordt een korte standaardtekst uit naam, beschrijving en bron-URL gebruikt. Ondersteunt GitHub-Flavored Markdown.",
@@ -7884,7 +7884,7 @@
                     "adding": "Toevoegen…",
                     "addItem": "Item toevoegen",
                     "success": "Item succesvol toegevoegd",
-                    "successDescription": "Het item is toegevoegd aan je werk",
+                    "successDescription": "Het item is toegevoegd aan je Work",
                     "failed": "Kon item niet toevoegen",
                     "error": "Er is een fout opgetreden bij het toevoegen van het item",
                     "errors": {
@@ -8200,7 +8200,7 @@
                     "navigationLabel": "Worker-tabbladen"
                 },
                 "regenerationWarning": "Waarschuwing hergeneratie",
-                "regenerationWarningDescription": "Dit werk is al gegenereerd. Het starten van een nieuwe generatie zal bestaande items vervangen.",
+                "regenerationWarningDescription": "Dit Work is al gegenereerd. Het starten van een nieuwe generatie zal bestaande items vervangen.",
                 "requiredInfo": "Vereiste informatie",
                 "updateConfiguration": "Configuratie bijwerken",
                 "promptRequired": "Prompt is vereist",
@@ -8220,7 +8220,7 @@
                 "websiteTemplateHelperText": "Kies de Work-template die wordt gebruikt wanneer de Work-repository voor het eerst wordt aangemaakt.",
                 "websiteTemplateLockedHelperText": "De template‑selectie is vergrendeld na de eerste website‑generatie.",
                 "recommended": "Aanbevolen",
-                "promptPlaceholder": "Beschrijf welke items voor dit werk moeten worden gegenereerd...",
+                "promptPlaceholder": "Beschrijf welke items voor dit Work moeten worden gegenereerd...",
                 "promptHelperText": "Wees specifiek over het type content dat je wilt genereren",
                 "repositoryDescription": "Repository-beschrijving",
                 "repositoryPlaceholder": "Korte beschrijving van de repository (optioneel)",
@@ -8231,7 +8231,7 @@
                 "showAdvancedOptions": "Geavanceerde opties tonen",
                 "hideAdvancedOptions": "Geavanceerde opties verbergen",
                 "offTopicTitle": "Deze prompt lijkt over een ander onderwerp te gaan",
-                "offTopicDescription": "Hij lijkt niet bij ‘{name}’ te passen. Je kunt dit werk toch bijwerken of met deze prompt een nieuw werk maken.",
+                "offTopicDescription": "Hij lijkt niet bij ‘{name}’ te passen. Je kunt dit Work toch bijwerken of met deze prompt een nieuw Work maken.",
                 "offTopicUpdateAnyway": "Toch bijwerken",
                 "offTopicCreateNew": "Nieuw Work maken",
                 "cancel": "Annuleren",
@@ -8280,7 +8280,7 @@
                 "aiFirstGenerationDescription": "Schakel AI-generatie van initiële items in vóór webzoekopdracht.",
                 "contentFiltering": "Contentfiltering",
                 "contentFilteringDescription": "Schakel contentkwaliteitsfiltering in",
-                "recreateConfirmTitle": "Werkgegevens opnieuw aanmaken?",
+                "recreateConfirmTitle": "Work-gegevens opnieuw aanmaken?",
                 "recreateConfirmDescription": "Opnieuw aanmaken verwijdert bestaande items en genereert ze vanaf nul. Deze actie kan niet ongedaan worden gemaakt.",
                 "confirmRecreate": "Ja, opnieuw aanmaken",
                 "recreateInlineTitle": "Opnieuw aanmaken verwijdert bestaande items",

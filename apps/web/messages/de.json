@@ -7431,7 +7431,7 @@
                 "trigger": "Agenten",
                 "heading": "Agenten für dieses Work",
                 "emptyTitle": "Noch keine Agenten",
-                "emptySubtitle": "Erstellen Sie einen Agenten, um diese Aufgabe zu automatisieren.",
+                "emptySubtitle": "Erstellen Sie einen Agenten, um dieses Work zu automatisieren.",
                 "pause": "Agent pausieren",
                 "activate": "Agent aktivieren",
                 "pausedToast": "Agent pausiert",
@@ -7440,20 +7440,20 @@
                 "newAgent": "Neuer Agent",
                 "moreAgents": "+{count} weitere",
                 "assignExisting": "Vorhandenen zuweisen",
-                "assignTitle": "Einen Agenten dieser Aufgabe zuweisen",
-                "assignSubtitle": "Weisen Sie dieser Aufgabe einen Agenten zu, den Sie bereits haben, statt einen neuen zu erstellen.",
+                "assignTitle": "Einen Agenten diesem Work zuweisen",
+                "assignSubtitle": "Weisen Sie diesem Work einen Agenten zu, den Sie bereits haben, statt einen neuen zu erstellen.",
                 "assignSearchPlaceholder": "Agenten suchen…",
                 "assignLoading": "Agenten werden geladen…",
                 "assignNoneAvailable": "Keine weiteren Agenten zum Zuweisen vorhanden.",
                 "assignNoMatches": "Keine Agenten passen zu dieser Suche.",
                 "assignLoadFailed": "Agenten konnten nicht geladen werden",
-                "assignedToast": "{name} dieser Aufgabe zugewiesen",
+                "assignedToast": "{name} diesem Work zugewiesen",
                 "assignFailed": "Agent konnte nicht zugewiesen werden",
                 "assignCancel": "Abbrechen",
                 "assignedLabel": "Zugewiesen",
-                "assignedHint": "Dieser Aufgabe zugewiesen — nicht hier erstellt",
+                "assignedHint": "Diesem Work zugewiesen — nicht hier erstellt",
                 "unassign": "Von diesem Work entfernen",
-                "unassignedToast": "{name} von dieser Aufgabe entfernt",
+                "unassignedToast": "{name} von diesem Work entfernt",
                 "unassignFailed": "Agent konnte nicht entfernt werden"
             },
             "failedToGenerateItems": "Fehler beim Generieren der Elemente. Bitte versuchen Sie es erneut.",
@@ -7495,7 +7495,7 @@
                     "generator": "Work generieren – einmalig oder nach Zeitplan",
                     "deploy": "Work bereitstellen",
                     "tasks": "Aufgaben für dieses Work",
-                    "pullRequests": "Offene Pull Requests in den Repositories dieser Arbeit, mit der Prüfung durch den Agenten",
+                    "pullRequests": "Offene Pull Requests in den Repositories dieses Works, mit der Prüfung durch den Agenten",
                     "builds": "Aus Ihrem Repository gebaute Container-Images"
                 },
                 "tasks": "Aufgaben",
@@ -7508,7 +7508,7 @@
             },
             "members": {
                 "title": "Teammitglieder",
-                "subtitle": "Verwalten Sie, wer Zugriff auf dieses Werk hat und deren Berechtigungen.",
+                "subtitle": "Verwalten Sie, wer Zugriff auf dieses Work hat und deren Berechtigungen.",
                 "inviteMember": "Mitglied einladen",
                 "noMembers": "Noch keine Teammitglieder. Laden Sie jemanden zur Zusammenarbeit ein.",
                 "roles": {
@@ -7520,13 +7520,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Vollständige Kontrolle inklusive Löschung und Mitgliederverwaltung.",
-                    "manager": "Kann Werk bearbeiten und Mitglieder verwalten, aber nicht löschen.",
-                    "editor": "Kann Werkinhalt bearbeiten und Generierungen ausführen.",
-                    "viewer": "Schreibgeschützter Zugriff zum Anzeigen des Werks."
+                    "manager": "Kann das Work bearbeiten und Mitglieder verwalten, aber nicht löschen.",
+                    "editor": "Kann Work-Inhalte bearbeiten und Generierungen ausführen.",
+                    "viewer": "Schreibgeschützter Zugriff zum Anzeigen des Works."
                 },
                 "invite": {
                     "title": "Teammitglied einladen",
-                    "description": "Fügen Sie ein neues Mitglied hinzu, um an diesem Werk zusammenzuarbeiten.",
+                    "description": "Fügen Sie ein neues Mitglied hinzu, um an diesem Work zusammenzuarbeiten.",
                     "emailLabel": "E-Mail-Adresse",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "Rolle",
@@ -7573,7 +7573,7 @@
                 },
                 "confirmRemove": {
                     "title": "Mitglied entfernen",
-                    "description": "Sind Sie sicher, dass Sie {username} aus diesem Werk entfernen möchten? Sie verlieren allen Zugriff.",
+                    "description": "Sind Sie sicher, dass Sie {username} aus diesem Work entfernen möchten? Sie verlieren allen Zugriff.",
                     "confirm": "Entfernen",
                     "cancel": "Abbrechen"
                 },
@@ -7689,7 +7689,7 @@
                     },
                     "empty": {
                         "title": "Zuerst eine manuelle Generierung ausführen",
-                        "description": "Schließen Sie einen erfolgreichen manuellen Lauf ab, um automatisches Scheduling freizuschalten. Sobald Ihr Werk Daten hat, halten wir es für Sie frisch.",
+                        "description": "Schließen Sie einen erfolgreichen manuellen Lauf ab, um automatisches Scheduling freizuschalten. Sobald Ihr Work Daten hat, halten wir es für Sie frisch.",
                         "refresh": "Status aktualisieren"
                     },
                     "requiresGeneration": "Mindestens eine Elementgenerierung ausführen, bevor Zeitpläne aktiviert werden."
@@ -7707,7 +7707,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Generierung nicht gestartet",
-                    "description": "Starten Sie die Generierung von Elementen für Ihr Werk, um es mit Inhalten zu füllen.",
+                    "description": "Starten Sie die Generierung von Elementen für Ihr Work, um es mit Inhalten zu füllen.",
                     "action": "Work starten"
                 },
                 "generating": {
@@ -7721,7 +7721,7 @@
                 },
                 "generated": {
                     "title": "Generierung abgeschlossen",
-                    "description": "Ihr Werk wurde erfolgreich mit Elementen befüllt.",
+                    "description": "Ihr Work wurde erfolgreich mit Elementen befüllt.",
                     "withWarnings": "Abgeschlossen mit Warnungen:",
                     "viewItems": "Elemente anzeigen",
                     "regenerate": "Neu generieren"
@@ -7765,7 +7765,7 @@
             },
             "comparisons": {
                 "title": "Vergleiche",
-                "subtitle": "A-gegen-B-Vergleichsseiten zwischen Werkelementen",
+                "subtitle": "A-gegen-B-Vergleichsseiten zwischen Elementen in diesem Work",
                 "vs": "gegen",
                 "winner": "Gewinner: {name}",
                 "tie": "Unentschieden",
@@ -7959,15 +7959,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "Datenspeicher",
-                        "body": "Die verbindliche Quelle für Ihr Werk. Hier liegen die Metadaten und Inhalte, die die Plattform für Sie pflegt – bei einem Verzeichnis sind das sämtliche Einträge, Kategorien und Tags, bei anderen Werktypen die strukturierten Inhalte hinter den Seiten. Agenten schreiben zuerst hierher, und alles Weitere wird daraus generiert. Der Datenspeicher ändert sich selten und kann gefahrlos von Hand bearbeitet werden."
+                        "body": "Die verbindliche Quelle für Ihr Work. Hier liegen die Metadaten und Inhalte, die die Plattform für Sie pflegt – bei einem Verzeichnis sind das sämtliche Einträge, Kategorien und Tags, bei anderen Work-Typen die strukturierten Inhalte hinter den Seiten. Agenten schreiben zuerst hierher, und alles Weitere wird daraus generiert. Der Datenspeicher ändert sich selten und kann gefahrlos von Hand bearbeitet werden."
                     },
                     "provider": {
                         "title": "{provider}-Repository",
-                        "body": "Eine gut lesbare Fassung Ihres Werks zum Durchstöbern, die die KI aus dem Datenspeicher erzeugt. Sie wird auf {provider} veröffentlicht, aber nirgendwo bereitgestellt – man liest sie direkt auf {provider}. Bei einer Awesome List ist das ein kuratiertes README, bei anderen Werktypen die entsprechende Markdown-Ansicht derselben Inhalte. Die Generierung können Sie in den Einstellungen deaktivieren."
+                        "body": "Eine gut lesbare Fassung Ihres Works zum Durchstöbern, die die KI aus dem Datenspeicher erzeugt. Sie wird auf {provider} veröffentlicht, aber nirgendwo bereitgestellt – man liest sie direkt auf {provider}. Bei einer Awesome List ist das ein kuratiertes README, bei anderen Work-Typen die entsprechende Markdown-Ansicht derselben Inhalte. Die Generierung können Sie in den Einstellungen deaktivieren."
                     },
                     "work": {
                         "title": "Work-Repository",
-                        "body": "Das Hauptergebnis Ihres Werks. Die Plattform nimmt den Datenspeicher, wendet die von Ihnen gewählte Werk-Vorlage an und erzeugt daraus dieses Repository – meist eine bereitstellbare Website oder Web-App, je nach Vorlage aber auch eine mobile App, eine Dokumentationsseite oder ein beliebiges anderes Projekt. Dies ist das Repository, das bereitgestellt wird."
+                        "body": "Das Hauptergebnis Ihres Works. Die Plattform nimmt den Datenspeicher, wendet die von Ihnen gewählte Work-Vorlage an und erzeugt daraus dieses Repository – meist eine bereitstellbare Website oder Web-App, je nach Vorlage aber auch eine mobile App, eine Dokumentationsseite oder ein beliebiges anderes Projekt. Dies ist das Repository, das bereitgestellt wird."
                     },
                     "ariaLabel": "Was ist dieses Repository?"
                 }
@@ -7993,7 +7993,7 @@
             },
             "activity": {
                 "title": "Aktivitäts-Feed",
-                "subtitle": "Alles, was in diesem Werk passiert",
+                "subtitle": "Alles, was in diesem Work passiert",
                 "noActivity": "Noch keine Aktivität",
                 "created": "Work erstellt",
                 "workCreated": "Work erfolgreich erstellt",
@@ -8050,9 +8050,9 @@
             },
             "items": {
                 "title": "Work-Einträge",
-                "subtitle": "Verwalten und organisieren Sie die Einträge in Ihrem Werk",
+                "subtitle": "Verwalten und organisieren Sie die Einträge in Ihrem Work",
                 "noItemsTitle": "Noch keine Einträge",
-                "noItemsDescription": "Ihr Werk enthält noch keine Einträge. Generieren Sie Einträge, um Ihr Werk mit Inhalten zu füllen.",
+                "noItemsDescription": "Ihr Work enthält noch keine Einträge. Generieren Sie Einträge, um Ihr Work mit Inhalten zu füllen.",
                 "generateItems": "Einträge generieren",
                 "searchPlaceholder": "Einträge suchen…",
                 "allCategories": "Alle Kategorien",
@@ -8115,7 +8115,7 @@
                     "screenshotFailed": "Screenshot konnte nicht aufgenommen werden",
                     "screenshotError": "Beim Aufnehmen des Screenshots ist ein Fehler aufgetreten",
                     "featured": "Empfohlener Eintrag",
-                    "featuredHelp": "Diesen Eintrag als empfohlen im Werk markieren",
+                    "featuredHelp": "Diesen Eintrag in diesem Work als empfohlen markieren",
                     "markdown": "Inhalt (Markdown, optional)",
                     "markdownPlaceholder": "# Überschrift\n\nAusführliche Beschreibung. Unterstützt GitHub-Flavored Markdown.",
                     "markdownHelp": "Ausführlicher Hauptinhalt für die Detailseite des Elements. Wenn leer, wird ein Stumpf aus Name, Beschreibung und Quell-URL verwendet. Unterstützt GitHub-Flavored Markdown.",
@@ -8125,7 +8125,7 @@
                     "adding": "Wird hinzugefügt…",
                     "addItem": "Eintrag hinzufügen",
                     "success": "Eintrag erfolgreich hinzugefügt",
-                    "successDescription": "Der Eintrag wurde zu Ihrem Werk hinzugefügt",
+                    "successDescription": "Der Eintrag wurde zu Ihrem Work hinzugefügt",
                     "failed": "Eintrag konnte nicht hinzugefügt werden",
                     "error": "Beim Hinzufügen des Eintrags ist ein Fehler aufgetreten",
                     "errors": {
@@ -8441,7 +8441,7 @@
                     "navigationLabel": "Worker-Registerkarten"
                 },
                 "regenerationWarning": "Regenerierungswarnung",
-                "regenerationWarningDescription": "Dieses Werk wurde bereits generiert. Das Starten einer neuen Generierung ersetzt bestehende Elemente.",
+                "regenerationWarningDescription": "Dieses Work wurde bereits generiert. Das Starten einer neuen Generierung ersetzt bestehende Elemente.",
                 "requiredInfo": "Erforderliche Informationen",
                 "updateConfiguration": "Konfiguration aktualisieren",
                 "promptRequired": "Prompt ist erforderlich",
@@ -8458,10 +8458,10 @@
                 "modelOverridePlaceholder": "z. B. openai/gpt-6.1-sol oder openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "Optional. Verwendet standardmäßig das importierte oder vorherige Modell, es sei denn, Sie überschreiben es hier.",
                 "modelOverrideUnavailable": "Wählen Sie zunächst einen konfigurierten KI-Anbieter aus, um ein Modell aus der verfügbaren Liste auszuwählen.",
-                "websiteTemplateHelperText": "Wählen Sie die Werk-Vorlage aus, die beim ersten Erstellen des Werk-Repositorys verwendet werden soll.",
+                "websiteTemplateHelperText": "Wählen Sie die Work-Vorlage aus, die beim ersten Erstellen des Work-Repositorys verwendet werden soll.",
                 "websiteTemplateLockedHelperText": "Die Vorlagenauswahl ist nach der ersten Website-Generierung gesperrt.",
                 "recommended": "Empfohlen",
-                "promptPlaceholder": "Beschreiben Sie, welche Elemente für dieses Werk generiert werden sollen…",
+                "promptPlaceholder": "Beschreiben Sie, welche Elemente für dieses Work generiert werden sollen…",
                 "promptHelperText": "Seien Sie spezifisch bezüglich des Typs von Inhalt, den Sie generieren möchten",
                 "repositoryDescription": "Repository-Beschreibung",
                 "repositoryPlaceholder": "Kurze Beschreibung des Repositories (optional)",
@@ -8472,7 +8472,7 @@
                 "showAdvancedOptions": "Erweiterte Optionen anzeigen",
                 "hideAdvancedOptions": "Erweiterte Optionen ausblenden",
                 "offTopicTitle": "Dieser Prompt scheint ein anderes Thema zu haben",
-                "offTopicDescription": "Er passt offenbar nicht zu „{name}“. Sie können dieses Werk trotzdem aktualisieren oder aus diesem Prompt ein neues Werk erstellen.",
+                "offTopicDescription": "Er passt offenbar nicht zu „{name}“. Sie können dieses Work trotzdem aktualisieren oder aus diesem Prompt ein neues Work erstellen.",
                 "offTopicUpdateAnyway": "Trotzdem aktualisieren",
                 "offTopicCreateNew": "Neues Work erstellen",
                 "cancel": "Abbrechen",
@@ -8521,7 +8521,7 @@
                 "aiFirstGenerationDescription": "Aktivieren Sie AI-Generierung anfänglicher Elemente vor der Web-Suche.",
                 "contentFiltering": "Inhaltsfilterung",
                 "contentFilteringDescription": "Inhaltsqualitätsfilterung aktivieren",
-                "recreateConfirmTitle": "Werkdaten neu erstellen?",
+                "recreateConfirmTitle": "Work-Daten neu erstellen?",
                 "recreateConfirmDescription": "Neu erstellen löscht bestehende Elemente und generiert sie von Grund auf neu. Diese Aktion kann nicht rückgängig gemacht werden.",
                 "confirmRecreate": "Ja, neu erstellen",
                 "recreateInlineTitle": "Neu erstellen entfernt bestehende Elemente",
@@ -8533,7 +8533,7 @@
                 "targetKeywordsDescription": "Schlüsselwörter, die die AI-Suche und Inhaltsgenerierung leiten. Spezifischere Schlüsselwörter liefern bessere Ergebnisse.",
                 "sourceUrlsFieldDescription": "Spezifische URLs zum Extrahieren von Inhalt. Wenn leer, sucht der Generator automatisch im Web.",
                 "generationMethodDescription": "Wählen Sie, ob bestehende Elemente aktualisiert oder alles von Grund auf neu erstellt werden soll.",
-                "websiteRepositoryCreationMethodDescription": "Wie das Werk-Repository erstellt wird. Vorlage ist für die meisten Fälle empfohlen.",
+                "websiteRepositoryCreationMethodDescription": "Wie das Work-Repository erstellt wird. Vorlage ist für die meisten Fälle empfohlen.",
                 "maxSearchQueriesDescription": "Anzahl der Suchanfragen, die die AI generiert, um relevanten Inhalt zu finden (1-50).",
                 "resultsPerQueryDescription": "Maximale Ergebnisse pro Suchanfrage abrufen (1-20).",
                 "maxPagesToProcessDescription": "Maximale Webseiten zur Inhaltsgewinnung verarbeiten (1-100).",

@@ -7431,7 +7431,7 @@
                 "trigger": "Agentes",
                 "heading": "Agentes de este Work",
                 "emptyTitle": "Aún no hay Agentes",
-                "emptySubtitle": "Crea un Agente para automatizar este Trabajo.",
+                "emptySubtitle": "Crea un Agente para automatizar este Work.",
                 "pause": "Pausar Agente",
                 "activate": "Activar Agente",
                 "pausedToast": "Agente pausado",
@@ -7440,20 +7440,20 @@
                 "newAgent": "Nuevo Agente",
                 "moreAgents": "+{count} más",
                 "assignExisting": "Asignar existente",
-                "assignTitle": "Asignar un Agente a este Trabajo",
-                "assignSubtitle": "Añade a este Trabajo un Agente que ya tienes en lugar de crear otro.",
+                "assignTitle": "Asignar un Agente a este Work",
+                "assignSubtitle": "Añade a este Work un Agente que ya tienes en lugar de crear otro.",
                 "assignSearchPlaceholder": "Buscar Agentes…",
                 "assignLoading": "Cargando Agentes…",
                 "assignNoneAvailable": "No quedan otros Agentes para asignar.",
                 "assignNoMatches": "Ningún Agente coincide con esa búsqueda.",
                 "assignLoadFailed": "No se pudieron cargar los Agentes",
-                "assignedToast": "{name} asignado a este Trabajo",
+                "assignedToast": "{name} asignado a este Work",
                 "assignFailed": "No se pudo asignar el Agente",
                 "assignCancel": "Cancelar",
                 "assignedLabel": "Asignado",
-                "assignedHint": "Asignado a este Trabajo — no se creó aquí",
+                "assignedHint": "Asignado a este Work — no se creó aquí",
                 "unassign": "Quitar de este Work",
-                "unassignedToast": "{name} quitado de este Trabajo",
+                "unassignedToast": "{name} quitado de este Work",
                 "unassignFailed": "No se pudo quitar el Agente"
             },
             "failedToGenerateItems": "No se pudieron generar los elementos. Inténtalo de nuevo.",
@@ -7508,7 +7508,7 @@
             },
             "members": {
                 "title": "Miembros del equipo",
-                "subtitle": "Administra quién tiene acceso a este trabajo y sus permisos.",
+                "subtitle": "Administra quién tiene acceso a este Work y sus permisos.",
                 "inviteMember": "Invitar miembro",
                 "noMembers": "Aún no hay miembros del equipo. Invita a alguien para colaborar.",
                 "roles": {
@@ -7520,13 +7520,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Control total, incluida la eliminación y la administración de miembros.",
-                    "manager": "Puede editar el trabajo y administrar miembros, pero no eliminar.",
-                    "editor": "Puede editar el contenido del trabajo y ejecutar generaciones.",
-                    "viewer": "Acceso de solo lectura para ver el trabajo."
+                    "manager": "Puede editar el Work y administrar miembros, pero no eliminar.",
+                    "editor": "Puede editar el contenido del Work y ejecutar generaciones.",
+                    "viewer": "Acceso de solo lectura para ver el Work."
                 },
                 "invite": {
                     "title": "Invitar miembro del equipo",
-                    "description": "Agrega un nuevo miembro para colaborar en este trabajo.",
+                    "description": "Agrega un nuevo miembro para colaborar en este Work.",
                     "emailLabel": "Dirección de correo electrónico",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "Rol",
@@ -7573,7 +7573,7 @@
                 },
                 "confirmRemove": {
                     "title": "Eliminar miembro",
-                    "description": "¿Estás seguro de que quieres eliminar a {username} de este trabajo? Perderá todo acceso.",
+                    "description": "¿Estás seguro de que quieres eliminar a {username} de este Work? Perderá todo acceso.",
                     "confirm": "Eliminar",
                     "cancel": "Cancelar"
                 },
@@ -7689,7 +7689,7 @@
                     },
                     "empty": {
                         "title": "Ejecuta una generación manual primero",
-                        "description": "Completa una ejecución manual exitosa para desbloquear la programación automatizada. Una vez que tu trabajo tenga datos, lo mantendremos fresco por ti.",
+                        "description": "Completa una ejecución manual exitosa para desbloquear la programación automatizada. Una vez que tu Work tenga datos, lo mantendremos fresco por ti.",
                         "refresh": "Actualizar estado"
                     },
                     "requiresGeneration": "Ejecuta al menos una generación de elementos antes de activar programaciones."
@@ -7707,7 +7707,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Generación no iniciada",
-                    "description": "Inicia la generación de elementos para tu trabajo para poblarlo con contenido.",
+                    "description": "Inicia la generación de elementos para tu Work para poblarlo con contenido.",
                     "action": "Iniciar Work"
                 },
                 "generating": {
@@ -7721,7 +7721,7 @@
                 },
                 "generated": {
                     "title": "Generación completada",
-                    "description": "Tu trabajo ha sido poblado exitosamente con elementos.",
+                    "description": "Tu Work ha sido poblado exitosamente con elementos.",
                     "withWarnings": "Completado con advertencias:",
                     "viewItems": "Ver elementos",
                     "regenerate": "Regenerar"
@@ -7765,7 +7765,7 @@
             },
             "comparisons": {
                 "title": "Comparaciones",
-                "subtitle": "Páginas de comparación A vs B entre elementos del trabajo",
+                "subtitle": "Páginas de comparación A vs B entre elementos de este Work",
                 "vs": "vs",
                 "winner": "Ganador: {name}",
                 "tie": "Empate",
@@ -7959,15 +7959,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "Repositorio de datos",
-                        "body": "La fuente de verdad de tu trabajo. Contiene los metadatos y el contenido que la plataforma mantiene por ti: en un directorio son todos los elementos, categorías y etiquetas; en otros tipos de trabajo es el contenido estructurado que hay detrás de las páginas. Los agentes escriben aquí primero y todo lo demás se genera a partir de ello. Cambia pocas veces y puedes editarlo a mano sin problema."
+                        "body": "La fuente de verdad de tu Work. Contiene los metadatos y el contenido que la plataforma mantiene por ti: en un directorio son todos los elementos, categorías y etiquetas; en otros tipos de Work es el contenido estructurado que hay detrás de las páginas. Los agentes escriben aquí primero y todo lo demás se genera a partir de ello. Cambia pocas veces y puedes editarlo a mano sin problema."
                     },
                     "provider": {
                         "title": "Repositorio de {provider}",
-                        "body": "Una versión legible y navegable de tu trabajo que la IA genera a partir del repositorio de datos. Se publica en {provider}, pero nunca se despliega en ninguna parte: la gente la lee directamente en {provider}. En una lista awesome eso significa un README curado; en otros tipos de trabajo es la vista equivalente en Markdown del mismo contenido. Puedes desactivar su generación en Configuración."
+                        "body": "Una versión legible y navegable de tu Work que la IA genera a partir del repositorio de datos. Se publica en {provider}, pero nunca se despliega en ninguna parte: la gente la lee directamente en {provider}. En una lista awesome eso significa un README curado; en otros tipos de Work es la vista equivalente en Markdown del mismo contenido. Puedes desactivar su generación en Configuración."
                     },
                     "work": {
                         "title": "Repositorio del Work",
-                        "body": "El resultado principal de tu trabajo. La plataforma toma el repositorio de datos, aplica la plantilla de trabajo que hayas elegido y genera este repositorio: normalmente un sitio web o una aplicación web desplegable, aunque según la plantilla puede ser una aplicación móvil, un sitio de documentación o cualquier otro proyecto. Este es el repositorio que se despliega."
+                        "body": "El resultado principal de tu Work. La plataforma toma el repositorio de datos, aplica la plantilla de Work que hayas elegido y genera este repositorio: normalmente un sitio web o una aplicación web desplegable, aunque según la plantilla puede ser una aplicación móvil, un sitio de documentación o cualquier otro proyecto. Este es el repositorio que se despliega."
                     },
                     "ariaLabel": "¿Qué es este repositorio?"
                 }
@@ -7993,7 +7993,7 @@
             },
             "activity": {
                 "title": "Feed de actividad",
-                "subtitle": "Todo lo que está pasando en este trabajo",
+                "subtitle": "Todo lo que está pasando en este Work",
                 "noActivity": "Aún no hay actividad",
                 "created": "Work creado",
                 "workCreated": "El Work se creó exitosamente",
@@ -8050,9 +8050,9 @@
             },
             "items": {
                 "title": "Elementos del Work",
-                "subtitle": "Administrar y organizar los elementos de tu trabajo",
+                "subtitle": "Administrar y organizar los elementos de tu Work",
                 "noItemsTitle": "Aún no hay elementos",
-                "noItemsDescription": "Tu trabajo aún no tiene elementos. Genera elementos para poblar tu trabajo con contenido.",
+                "noItemsDescription": "Tu Work aún no tiene elementos. Genera elementos para poblar tu Work con contenido.",
                 "generateItems": "Generar elementos",
                 "searchPlaceholder": "Buscar elementos...",
                 "allCategories": "Todas las categorías",
@@ -8115,7 +8115,7 @@
                     "screenshotFailed": "Error al capturar la captura de pantalla",
                     "screenshotError": "Ocurrió un error al capturar la captura de pantalla",
                     "featured": "Elemento destacado",
-                    "featuredHelp": "Marca este elemento como destacado en el trabajo",
+                    "featuredHelp": "Marca este elemento como destacado en este Work",
                     "markdown": "Contenido (Markdown, opcional)",
                     "markdownPlaceholder": "# Encabezado\n\nDescripción en formato largo. Soporta Markdown con sabor a GitHub.",
                     "markdownHelp": "Cuerpo en formato largo para la página de detalles del elemento. Cuando está vacío, se usa un stub construido a partir de nombre + descripción + URL de origen. Soporta Markdown con sabor a GitHub.",
@@ -8125,7 +8125,7 @@
                     "adding": "Agregando...",
                     "addItem": "Agregar elemento",
                     "success": "Elemento agregado exitosamente",
-                    "successDescription": "El elemento ha sido agregado a tu trabajo",
+                    "successDescription": "El elemento ha sido agregado a tu Work",
                     "failed": "Error al agregar el elemento",
                     "error": "Ocurrió un error al agregar el elemento",
                     "errors": {
@@ -8441,7 +8441,7 @@
                     "navigationLabel": "Pestañas de Worker"
                 },
                 "regenerationWarning": "Advertencia de regeneración",
-                "regenerationWarningDescription": "Este trabajo ya ha sido generado. Iniciar una nueva generación reemplazará los elementos existentes.",
+                "regenerationWarningDescription": "Este Work ya ha sido generado. Iniciar una nueva generación reemplazará los elementos existentes.",
                 "requiredInfo": "Información requerida",
                 "updateConfiguration": "Actualizar configuración",
                 "promptRequired": "El prompt es requerido",
@@ -8458,10 +8458,10 @@
                 "modelOverridePlaceholder": "p. ej. openai/gpt-6.1-sol o openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "Opcional. Utiliza el modelo importado o anterior por defecto a menos que lo sobrescribas aquí.",
                 "modelOverrideUnavailable": "Seleccione primero un proveedor de IA configurado para elegir un modelo de la lista disponible.",
-                "websiteTemplateHelperText": "Seleccione la plantilla de trabajo que se utilizará cuando se cree el repositorio del trabajo por primera vez.",
+                "websiteTemplateHelperText": "Seleccione la plantilla de Work que se utilizará cuando se cree el repositorio del Work por primera vez.",
                 "websiteTemplateLockedHelperText": "La selección de plantilla está bloqueada después de la primera generación del sitio web.",
                 "recommended": "Recomendado",
-                "promptPlaceholder": "Describe qué elementos deben generarse para este trabajo...",
+                "promptPlaceholder": "Describe qué elementos deben generarse para este Work...",
                 "promptHelperText": "Sé específico sobre el tipo de contenido que deseas generar",
                 "repositoryDescription": "Descripción del repositorio",
                 "repositoryPlaceholder": "Breve descripción del repositorio (opcional)",
@@ -8472,7 +8472,7 @@
                 "showAdvancedOptions": "Mostrar opciones avanzadas",
                 "hideAdvancedOptions": "Ocultar opciones avanzadas",
                 "offTopicTitle": "Este prompt parece tratar otro tema",
-                "offTopicDescription": "No parece corresponder a «{name}». Puedes actualizar este trabajo de todos modos o crear un nuevo trabajo a partir de este prompt.",
+                "offTopicDescription": "No parece corresponder a «{name}». Puedes actualizar este Work de todos modos o crear un nuevo Work a partir de este prompt.",
                 "offTopicUpdateAnyway": "Actualizar de todos modos",
                 "offTopicCreateNew": "Crear un nuevo Work",
                 "cancel": "Cancelar",
@@ -8521,7 +8521,7 @@
                 "aiFirstGenerationDescription": "Habilitar la generación con IA de elementos iniciales antes de la búsqueda web.",
                 "contentFiltering": "Filtrado de contenido",
                 "contentFilteringDescription": "Habilitar filtrado de calidad de contenido",
-                "recreateConfirmTitle": "¿Recrear datos del trabajo?",
+                "recreateConfirmTitle": "¿Recrear datos del Work?",
                 "recreateConfirmDescription": "Recrear eliminará los elementos existentes y los regenerará desde cero. Esta acción no se puede deshacer.",
                 "confirmRecreate": "Sí, recrear",
                 "recreateInlineTitle": "Recrear eliminará los elementos existentes",
@@ -8533,7 +8533,7 @@
                 "targetKeywordsDescription": "Palabras clave para guiar la búsqueda y generación de contenido de la IA. Palabras clave más específicas producen mejores resultados.",
                 "sourceUrlsFieldDescription": "URLs específicas de las que extraer contenido. Si está vacío, el generador buscará en la web automáticamente.",
                 "generationMethodDescription": "Elige si actualizar elementos existentes o recrear todo desde cero.",
-                "websiteRepositoryCreationMethodDescription": "Cómo se crea el repositorio del trabajo. La plantilla se recomienda para la mayoría de los casos.",
+                "websiteRepositoryCreationMethodDescription": "Cómo se crea el repositorio del Work. La plantilla se recomienda para la mayoría de los casos.",
                 "maxSearchQueriesDescription": "Número de consultas de búsqueda que la IA generará para encontrar contenido relevante (1-50).",
                 "resultsPerQueryDescription": "Máximo de resultados a recuperar por consulta de búsqueda (1-20).",
                 "maxPagesToProcessDescription": "Máximo de páginas web a procesar para extracción de contenido (1-100).",

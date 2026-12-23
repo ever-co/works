@@ -7190,7 +7190,7 @@
                 "trigger": "Tác nhân",
                 "heading": "Agents của Work này",
                 "emptyTitle": "Chưa có Agent nào",
-                "emptySubtitle": "Tạo một Agent để tự động hóa Công việc này.",
+                "emptySubtitle": "Tạo một Agent để tự động hóa Work này.",
                 "pause": "Tạm dừng Agent",
                 "activate": "Kích hoạt Agent",
                 "pausedToast": "Đã tạm dừng Agent",
@@ -7199,20 +7199,20 @@
                 "newAgent": "Agent mới",
                 "moreAgents": "+{count} khác",
                 "assignExisting": "Gán Agent có sẵn",
-                "assignTitle": "Gán một Agent cho Công việc này",
-                "assignSubtitle": "Đưa một Agent bạn đã có vào Công việc này thay vì tạo thêm một Agent mới.",
+                "assignTitle": "Gán một Agent cho Work này",
+                "assignSubtitle": "Đưa một Agent bạn đã có vào Work này thay vì tạo thêm một Agent mới.",
                 "assignSearchPlaceholder": "Tìm Agent…",
                 "assignLoading": "Đang tải Agent…",
                 "assignNoneAvailable": "Không còn Agent nào khác để gán.",
                 "assignNoMatches": "Không có Agent nào khớp với tìm kiếm đó.",
                 "assignLoadFailed": "Không thể tải Agent",
-                "assignedToast": "Đã gán {name} cho Công việc này",
+                "assignedToast": "Đã gán {name} cho Work này",
                 "assignFailed": "Không thể gán Agent",
                 "assignCancel": "Hủy",
                 "assignedLabel": "Đã gán",
-                "assignedHint": "Được gán cho Công việc này — không được tạo ở đây",
+                "assignedHint": "Được gán cho Work này — không được tạo ở đây",
                 "unassign": "Gỡ khỏi Work này",
-                "unassignedToast": "Đã gỡ {name} khỏi Công việc này",
+                "unassignedToast": "Đã gỡ {name} khỏi Work này",
                 "unassignFailed": "Không thể gỡ Agent"
             },
             "failedToGenerateItems": "Không thể tạo các mục. Vui lòng thử lại.",
@@ -7267,7 +7267,7 @@
             },
             "members": {
                 "title": "Thành viên đội ngũ",
-                "subtitle": "Quản lý những người có quyền truy cập vào công việc này và quyền hạn của họ.",
+                "subtitle": "Quản lý những người có quyền truy cập vào Work này và quyền hạn của họ.",
                 "inviteMember": "Mời thành viên",
                 "noMembers": "Chưa có thành viên đội ngũ. Mời ai đó để cộng tác.",
                 "roles": {
@@ -7279,13 +7279,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Kiểm soát đầy đủ bao gồm xóa và quản lý thành viên.",
-                    "manager": "Có thể chỉnh sửa công việc và quản lý thành viên, nhưng không thể xóa.",
-                    "editor": "Có thể chỉnh sửa nội dung công việc và chạy tạo.",
-                    "viewer": "Truy cập chỉ đọc để xem công việc."
+                    "manager": "Có thể chỉnh sửa Work và quản lý thành viên, nhưng không thể xóa Work.",
+                    "editor": "Có thể chỉnh sửa nội dung Work và chạy các lượt tạo nội dung.",
+                    "viewer": "Chỉ có quyền xem Work."
                 },
                 "invite": {
                     "title": "Mời thành viên đội ngũ",
-                    "description": "Thêm thành viên mới để cộng tác trên công việc này.",
+                    "description": "Thêm thành viên mới để cộng tác trên Work này.",
                     "emailLabel": "Địa chỉ email",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "Vai trò",
@@ -7332,7 +7332,7 @@
                 },
                 "confirmRemove": {
                     "title": "Xóa thành viên",
-                    "description": "Bạn có chắc chắn muốn xóa {username} khỏi công việc này không? Họ sẽ mất toàn bộ quyền truy cập.",
+                    "description": "Bạn có chắc chắn muốn xóa {username} khỏi Work này không? Họ sẽ mất toàn bộ quyền truy cập.",
                     "confirm": "Xóa",
                     "cancel": "Hủy"
                 },
@@ -7448,7 +7448,7 @@
                     },
                     "empty": {
                         "title": "Chạy tạo thủ công trước",
-                        "description": "Hoàn tất một lần chạy thủ công thành công để mở khóa lập lịch tự động. Khi công việc có dữ liệu, chúng tôi có thể giữ nó mới cho bạn.",
+                        "description": "Hoàn tất một lần chạy thủ công thành công để mở khóa tính năng lập lịch tự động. Khi Work của bạn đã có dữ liệu, chúng tôi có thể giúp nội dung luôn được cập nhật.",
                         "refresh": "Làm mới trạng thái"
                     },
                     "requiresGeneration": "Chạy ít nhất một lần tạo mục trước khi bật lịch trình."
@@ -7466,7 +7466,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Chưa bắt đầu tạo",
-                    "description": "Bắt đầu tạo mục cho công việc của bạn để điền nội dung.",
+                    "description": "Hãy bắt đầu tạo các mục để bổ sung nội dung cho Work của bạn.",
                     "action": "Bắt đầu Work"
                 },
                 "generating": {
@@ -7480,7 +7480,7 @@
                 },
                 "generated": {
                     "title": "Tạo hoàn tất",
-                    "description": "Công việc của bạn đã được điền mục thành công.",
+                    "description": "Đã thêm các mục vào Work của bạn thành công.",
                     "withWarnings": "Hoàn tất kèm cảnh báo:",
                     "viewItems": "Xem mục",
                     "regenerate": "Tạo lại"
@@ -7524,7 +7524,7 @@
             },
             "comparisons": {
                 "title": "So sánh",
-                "subtitle": "Trang so sánh A vs B giữa các mục công việc",
+                "subtitle": "Trang so sánh A vs B giữa các mục trong Work này",
                 "vs": "vs",
                 "winner": "Người thắng: {name}",
                 "tie": "Hòa",
@@ -7718,15 +7718,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "Kho dữ liệu",
-                        "body": "Nguồn dữ liệu chuẩn cho Công việc của bạn. Kho này chứa siêu dữ liệu và nội dung mà nền tảng duy trì cho bạn — với một Directory thì đó là toàn bộ mục, danh mục và thẻ; với các loại Công việc khác thì đó là nội dung có cấu trúc nằm phía sau các trang. Agent ghi vào đây trước tiên, và mọi thứ còn lại đều được tạo ra từ đó. Kho này hiếm khi thay đổi và bạn có thể chỉnh sửa thủ công một cách an toàn."
+                        "body": "Nguồn dữ liệu chuẩn cho Work của bạn. Kho này chứa siêu dữ liệu và nội dung mà nền tảng duy trì cho bạn — với một Directory thì đó là toàn bộ mục, danh mục và thẻ; với các loại Work khác thì đó là nội dung có cấu trúc nằm phía sau các trang. Agent ghi vào đây trước tiên, và mọi thứ còn lại đều được tạo ra từ đó. Kho này hiếm khi thay đổi và bạn có thể chỉnh sửa thủ công một cách an toàn."
                     },
                     "provider": {
                         "title": "Kho {provider}",
-                        "body": "Phiên bản dễ đọc, dễ duyệt của Công việc của bạn, được AI tạo ra từ Kho dữ liệu. Kho này được xuất bản lên {provider} nhưng không bao giờ được triển khai ở đâu cả — mọi người đọc trực tiếp trên {provider}. Với một danh sách Awesome, đó là một README được biên tập; với các loại Công việc khác, đó là bản Markdown tương đương của cùng nội dung. Bạn có thể tắt việc tạo kho này trong Cài đặt."
+                        "body": "Phiên bản dễ đọc, dễ duyệt của Work của bạn, được AI tạo ra từ Kho dữ liệu. Kho này được xuất bản lên {provider} nhưng không bao giờ được triển khai ở đâu cả — mọi người đọc trực tiếp trên {provider}. Với một danh sách Awesome, đó là một README được biên tập; với các loại Work khác, đó là bản Markdown tương đương của cùng nội dung. Bạn có thể tắt việc tạo kho này trong Cài đặt."
                     },
                     "work": {
                         "title": "Kho Work",
-                        "body": "Đầu ra chính của Công việc của bạn. Nền tảng lấy Kho dữ liệu, áp dụng mẫu Công việc bạn đã chọn và tạo ra kho lưu trữ này — thường là một trang web hoặc ứng dụng web có thể triển khai, nhưng tùy theo mẫu, nó cũng có thể là ứng dụng di động, trang tài liệu hoặc bất kỳ loại dự án nào khác. Đây chính là kho lưu trữ được đem đi triển khai."
+                        "body": "Đầu ra chính của Work của bạn. Nền tảng lấy Kho dữ liệu, áp dụng mẫu Work bạn đã chọn và tạo ra kho lưu trữ này — thường là một trang web hoặc ứng dụng web có thể triển khai, nhưng tùy theo mẫu, nó cũng có thể là ứng dụng di động, trang tài liệu hoặc bất kỳ loại dự án nào khác. Đây chính là kho lưu trữ được đem đi triển khai."
                     },
                     "ariaLabel": "Kho lưu trữ này là gì?"
                 }
@@ -7752,7 +7752,7 @@
             },
             "activity": {
                 "title": "Bảng tin hoạt động",
-                "subtitle": "Mọi thứ đang diễn ra trong công việc này",
+                "subtitle": "Mọi thứ đang diễn ra trong Work này",
                 "noActivity": "Chưa có hoạt động",
                 "created": "Đã tạo Work",
                 "workCreated": "Work đã được tạo thành công",
@@ -7809,9 +7809,9 @@
             },
             "items": {
                 "title": "Các mục trong Work",
-                "subtitle": "Quản lý và sắp xếp các mục trong danh mục của bạn",
+                "subtitle": "Quản lý và sắp xếp các mục trong Work của bạn",
                 "noItemsTitle": "Chưa Có Mục Nào",
-                "noItemsDescription": "Danh mục của bạn chưa có mục nào. Tạo mục để điền nội dung vào danh mục của bạn.",
+                "noItemsDescription": "Work của bạn chưa có mục nào. Hãy tạo các mục để bổ sung nội dung cho Work.",
                 "generateItems": "Tạo Mục",
                 "searchPlaceholder": "Tìm kiếm mục...",
                 "allCategories": "Tất Cả Danh Mục",
@@ -7874,7 +7874,7 @@
                     "screenshotFailed": "Không thể chụp ảnh màn hình",
                     "screenshotError": "Đã xảy ra lỗi khi chụp ảnh màn hình",
                     "featured": "Mục Nổi Bật",
-                    "featuredHelp": "Đánh dấu mục này là nổi bật trong danh mục",
+                    "featuredHelp": "Đánh dấu mục này là nổi bật trong Work này",
                     "markdown": "Nội dung (Markdown, tùy chọn)",
                     "markdownPlaceholder": "# Tiêu đề\n\nMô tả chi tiết. Hỗ trợ GitHub Flavored Markdown.",
                     "markdownHelp": "Nội dung dài cho trang chi tiết của mục. Khi để trống, hệ thống dùng một nội dung ngắn được tạo từ tên + mô tả + URL nguồn. Hỗ trợ GitHub Flavored Markdown.",
@@ -7884,7 +7884,7 @@
                     "adding": "Đang thêm...",
                     "addItem": "Thêm Mục",
                     "success": "Đã thêm mục thành công",
-                    "successDescription": "Mục đã được thêm vào danh mục của bạn",
+                    "successDescription": "Mục đã được thêm vào Work của bạn",
                     "failed": "Không thể thêm mục",
                     "error": "Đã xảy ra lỗi khi thêm mục",
                     "errors": {
@@ -8200,7 +8200,7 @@
                     "navigationLabel": "Tab Worker"
                 },
                 "regenerationWarning": "Cảnh báo Tái tạo",
-                "regenerationWarningDescription": "Công việc này đã được tạo. Bắt đầu tạo mới sẽ thay thế các mục hiện có.",
+                "regenerationWarningDescription": "Nội dung của Work này đã được tạo. Nếu bắt đầu một lượt tạo mới, các mục hiện có sẽ bị thay thế.",
                 "requiredInfo": "Thông tin Bắt buộc",
                 "updateConfiguration": "Cập nhật Cấu hình",
                 "promptRequired": "Prompt là bắt buộc",
@@ -8217,10 +8217,10 @@
                 "modelOverridePlaceholder": "ví dụ: openai/gpt-6.1-sol hoặc openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "Tùy chọn. Mặc định sử dụng mô hình đã nhập hoặc mô hình trước đó trừ khi bạn ghi đè ở đây.",
                 "modelOverrideUnavailable": "Hãy chọn một nhà cung cấp AI đã được cấu hình trước để chọn một model từ danh sách có sẵn.",
-                "websiteTemplateHelperText": "Chọn mẫu Công việc sẽ được dùng khi kho Công việc được tạo lần đầu.",
+                "websiteTemplateHelperText": "Chọn mẫu Work sẽ được dùng khi kho Work được tạo lần đầu.",
                 "websiteTemplateLockedHelperText": "Lựa chọn mẫu bị khóa sau khi tạo website lần đầu.",
                 "recommended": "Được khuyến nghị",
-                "promptPlaceholder": "Mô tả các mục nên được tạo cho công việc này...",
+                "promptPlaceholder": "Mô tả các mục cần tạo cho Work này...",
                 "promptHelperText": "Hãy cụ thể về loại nội dung bạn muốn tạo",
                 "repositoryDescription": "Mô tả Kho",
                 "repositoryPlaceholder": "Mô tả ngắn gọn về kho (tùy chọn)",
@@ -8231,7 +8231,7 @@
                 "showAdvancedOptions": "Hiển thị Tùy chọn Nâng cao",
                 "hideAdvancedOptions": "Ẩn Tùy chọn Nâng cao",
                 "offTopicTitle": "Prompt này có vẻ thuộc chủ đề khác",
-                "offTopicDescription": "Prompt này có vẻ không khớp với “{name}”. Bạn vẫn có thể cập nhật công việc này, hoặc tạo công việc mới từ prompt này.",
+                "offTopicDescription": "Prompt này có vẻ không khớp với “{name}”. Bạn vẫn có thể cập nhật Work này, hoặc tạo Work mới từ prompt này.",
                 "offTopicUpdateAnyway": "Vẫn cập nhật",
                 "offTopicCreateNew": "Tạo Work mới",
                 "cancel": "Hủy",
@@ -8280,7 +8280,7 @@
                 "aiFirstGenerationDescription": "Bật tạo AI cho các mục ban đầu trước tìm kiếm web.",
                 "contentFiltering": "Lọc Nội dung",
                 "contentFilteringDescription": "Bật lọc chất lượng nội dung",
-                "recreateConfirmTitle": "Tái tạo dữ liệu công việc?",
+                "recreateConfirmTitle": "Tái tạo dữ liệu Work?",
                 "recreateConfirmDescription": "Tái tạo sẽ xóa các mục hiện có và tạo lại từ đầu. Hành động này không thể hoàn tác.",
                 "confirmRecreate": "Có, tái tạo",
                 "recreateInlineTitle": "Tái tạo sẽ xóa các mục hiện có",
@@ -8292,7 +8292,7 @@
                 "targetKeywordsDescription": "Từ khóa hướng dẫn tìm kiếm AI và tạo nội dung. Từ khóa cụ thể hơn mang lại kết quả tốt hơn.",
                 "sourceUrlsFieldDescription": "URL cụ thể để trích xuất nội dung. Nếu trống, trình tạo sẽ tự động tìm kiếm web.",
                 "generationMethodDescription": "Chọn cập nhật các mục hiện có hoặc tái tạo mọi thứ từ đầu.",
-                "websiteRepositoryCreationMethodDescription": "Cách tạo kho Công việc. Mẫu được khuyến nghị cho hầu hết các trường hợp.",
+                "websiteRepositoryCreationMethodDescription": "Cách tạo kho Work. Nên chọn \"Mẫu\" trong hầu hết các trường hợp.",
                 "maxSearchQueriesDescription": "Số truy vấn tìm kiếm AI tạo để tìm nội dung liên quan (1-50).",
                 "resultsPerQueryDescription": "Số kết quả tối đa lấy trên mỗi truy vấn tìm kiếm (1-20).",
                 "maxPagesToProcessDescription": "Số trang web tối đa xử lý để trích xuất nội dung (1-100).",

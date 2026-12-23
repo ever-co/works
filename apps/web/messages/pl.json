@@ -7190,7 +7190,7 @@
                 "trigger": "Agenci",
                 "heading": "Agenci tego Work",
                 "emptyTitle": "Brak Agentów",
-                "emptySubtitle": "Utwórz Agenta, aby zautomatyzować tę Pracę.",
+                "emptySubtitle": "Utwórz Agenta, aby zautomatyzować ten Work.",
                 "pause": "Wstrzymaj Agenta",
                 "activate": "Aktywuj Agenta",
                 "pausedToast": "Agent wstrzymany",
@@ -7199,20 +7199,20 @@
                 "newAgent": "Nowy Agent",
                 "moreAgents": "+{count} więcej",
                 "assignExisting": "Przypisz istniejącego",
-                "assignTitle": "Przypisz Agenta do tej Pracy",
-                "assignSubtitle": "Przypisz do tej Pracy Agenta, którego już masz, zamiast tworzyć nowego.",
+                "assignTitle": "Przypisz Agenta do tego Work",
+                "assignSubtitle": "Przypisz do tego Work Agenta, którego już masz, zamiast tworzyć nowego.",
                 "assignSearchPlaceholder": "Szukaj Agentów…",
                 "assignLoading": "Ładowanie Agentów…",
                 "assignNoneAvailable": "Brak innych Agentów do przypisania.",
                 "assignNoMatches": "Żaden Agent nie pasuje do tego wyszukiwania.",
                 "assignLoadFailed": "Nie udało się załadować Agentów",
-                "assignedToast": "{name} przypisany do tej Pracy",
+                "assignedToast": "{name} przypisany do tego Work",
                 "assignFailed": "Nie udało się przypisać Agenta",
                 "assignCancel": "Anuluj",
                 "assignedLabel": "Przypisany",
-                "assignedHint": "Przypisany do tej Pracy — nie utworzony tutaj",
+                "assignedHint": "Przypisany do tego Work — nie utworzony tutaj",
                 "unassign": "Usuń z tego Work",
-                "unassignedToast": "{name} usunięty z tej Pracy",
+                "unassignedToast": "{name} usunięty z tego Work",
                 "unassignFailed": "Nie udało się usunąć Agenta"
             },
             "failedToGenerateItems": "Nie udało się wygenerować elementów. Spróbuj ponownie.",
@@ -7267,7 +7267,7 @@
             },
             "members": {
                 "title": "Członkowie zespołu",
-                "subtitle": "Zarządzaj dostępem do tej pracy i uprawnieniami.",
+                "subtitle": "Zarządzaj dostępem do tego Work i uprawnieniami.",
                 "inviteMember": "Zaproś członka",
                 "noMembers": "Brak członków zespołu. Zaproś kogoś do współpracy.",
                 "roles": {
@@ -7279,13 +7279,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Pełna kontrola, w tym usuwanie i zarządzanie członkami.",
-                    "manager": "Może edytować pracę i zarządzać członkami, ale nie może usuwać.",
-                    "editor": "Może edytować zawartość pracy i uruchamiać generacje.",
-                    "viewer": "Tylko do odczytu, dostęp do przeglądania pracy."
+                    "manager": "Może edytować Work i zarządzać członkami, ale nie może usuwać.",
+                    "editor": "Może edytować zawartość Work i uruchamiać generacje.",
+                    "viewer": "Tylko do odczytu, dostęp do przeglądania Work."
                 },
                 "invite": {
                     "title": "Zaproś członka zespołu",
-                    "description": "Dodaj nowego członka do współpracy nad tą pracą.",
+                    "description": "Dodaj nowego członka do współpracy nad tym Work.",
                     "emailLabel": "Adres e-mail",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "Rola",
@@ -7332,7 +7332,7 @@
                 },
                 "confirmRemove": {
                     "title": "Usuń członka",
-                    "description": "Czy na pewno chcesz usunąć {username} z tej pracy? Straci cały dostęp.",
+                    "description": "Czy na pewno chcesz usunąć {username} z tego Work? Straci cały dostęp.",
                     "confirm": "Usuń",
                     "cancel": "Anuluj"
                 },
@@ -7448,7 +7448,7 @@
                     },
                     "empty": {
                         "title": "Najpierw uruchom ręczną generację",
-                        "description": "Ukończ jedno udane ręczne uruchomienie, aby odblokować automatyczne planowanie. Gdy praca będzie miała dane, możemy ją utrzymywać w aktualności.",
+                        "description": "Ukończ jedno udane ręczne uruchomienie, aby odblokować automatyczne planowanie. Gdy Twój Work będzie miał dane, możemy go utrzymywać w aktualności.",
                         "refresh": "Odśwież status"
                     },
                     "requiresGeneration": "Uruchom co najmniej jedną generację elementów przed włączeniem harmonogramów."
@@ -7466,7 +7466,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Generowanie nie rozpoczęte",
-                    "description": "Rozpocznij generowanie elementów dla pracy, aby wypełnić ją zawartością.",
+                    "description": "Rozpocznij generowanie elementów dla swojego Work, aby wypełnić go zawartością.",
                     "action": "Rozpocznij Work"
                 },
                 "generating": {
@@ -7480,7 +7480,7 @@
                 },
                 "generated": {
                     "title": "Generowanie zakończone",
-                    "description": "Praca została pomyślnie wypełniona elementami.",
+                    "description": "Twój Work został pomyślnie wypełniony elementami.",
                     "withWarnings": "Zakończono z ostrzeżeniami:",
                     "viewItems": "Zobacz elementy",
                     "regenerate": "Wygeneruj ponownie"
@@ -7524,7 +7524,7 @@
             },
             "comparisons": {
                 "title": "Porównania",
-                "subtitle": "Strony porównań A vs B między elementami pracy",
+                "subtitle": "Strony porównań A vs B między elementami tego Work",
                 "vs": "vs",
                 "winner": "Zwycięzca: {name}",
                 "tie": "Remis",
@@ -7718,15 +7718,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "Repozytorium danych",
-                        "body": "Źródło prawdy dla Twojej Pracy. Przechowuje metadane i treści, którymi platforma zarządza w Twoim imieniu — w przypadku katalogu są to wszystkie elementy, kategorie i tagi, a w innych rodzajach Pracy uporządkowana treść stojąca za stronami. Agenci zapisują dane najpierw tutaj, a wszystko pozostałe jest z nich generowane. Zmienia się rzadko i można je bezpiecznie edytować ręcznie."
+                        "body": "Źródło prawdy dla Twojego Work. Przechowuje metadane i treści, którymi platforma zarządza w Twoim imieniu — w przypadku katalogu są to wszystkie elementy, kategorie i tagi, a w innych rodzajach Work uporządkowana treść stojąca za stronami. Agenci zapisują dane najpierw tutaj, a wszystko pozostałe jest z nich generowane. Zmienia się rzadko i można je bezpiecznie edytować ręcznie."
                     },
                     "provider": {
                         "title": "Repozytorium {provider}",
-                        "body": "Czytelna wersja Twojej Pracy do przeglądania, generowana przez AI na podstawie repozytorium danych. Jest publikowana w serwisie {provider}, ale nigdy nigdzie nie jest wdrażana — czyta się ją bezpośrednio w serwisie {provider}. W przypadku listy „awesome” jest to starannie przygotowany README, a w innych rodzajach Pracy odpowiadający mu widok tej samej treści w formacie Markdown. Generowanie tego repozytorium możesz wyłączyć w Ustawieniach."
+                        "body": "Czytelna wersja Twojego Work do przeglądania, generowana przez AI na podstawie repozytorium danych. Jest publikowana w serwisie {provider}, ale nigdy nigdzie nie jest wdrażana — czyta się ją bezpośrednio w serwisie {provider}. W przypadku listy „awesome” jest to starannie przygotowany README, a w innych rodzajach Work odpowiadający mu widok tej samej treści w formacie Markdown. Generowanie tego repozytorium możesz wyłączyć w Ustawieniach."
                     },
                     "work": {
                         "title": "Repozytorium Work",
-                        "body": "Główny efekt Twojej Pracy. Platforma bierze repozytorium danych, stosuje wybrany przez Ciebie szablon Pracy i tworzy to repozytorium — zwykle jest to gotowa do wdrożenia strona lub aplikacja internetowa, ale w zależności od szablonu może to być również aplikacja mobilna, witryna z dokumentacją albo dowolny inny projekt. To właśnie to repozytorium jest wdrażane."
+                        "body": "Główny efekt Twojego Work. Platforma bierze repozytorium danych, stosuje wybrany przez Ciebie szablon Work i tworzy to repozytorium — zwykle jest to gotowa do wdrożenia strona lub aplikacja internetowa, ale w zależności od szablonu może to być również aplikacja mobilna, witryna z dokumentacją albo dowolny inny projekt. To właśnie to repozytorium jest wdrażane."
                     },
                     "ariaLabel": "Czym jest to repozytorium?"
                 }
@@ -7752,7 +7752,7 @@
             },
             "activity": {
                 "title": "Kanał aktywności",
-                "subtitle": "Wszystko, co dzieje się w tej pracy",
+                "subtitle": "Wszystko, co dzieje się w tym Work",
                 "noActivity": "Brak aktywności",
                 "created": "Work utworzony",
                 "workCreated": "Work został pomyślnie utworzony",
@@ -7809,9 +7809,9 @@
             },
             "items": {
                 "title": "Elementy Work",
-                "subtitle": "Zarządzaj i organizuj elementy w swojej pracy",
+                "subtitle": "Zarządzaj i organizuj elementy w swoim Work",
                 "noItemsTitle": "Brak elementów",
-                "noItemsDescription": "Twoja praca nie ma jeszcze żadnych elementów. Wygeneruj elementy, aby wypełnić pracę treścią.",
+                "noItemsDescription": "Twój Work nie ma jeszcze żadnych elementów. Wygeneruj elementy, aby wypełnić go treścią.",
                 "generateItems": "Wygeneruj elementy",
                 "searchPlaceholder": "Wyszukaj elementy...",
                 "allCategories": "Wszystkie kategorie",
@@ -7874,7 +7874,7 @@
                     "screenshotFailed": "Nie udało się zrobić zrzutu ekranu",
                     "screenshotError": "Wystąpił błąd podczas robienia zrzutu ekranu",
                     "featured": "Polecany element",
-                    "featuredHelp": "Oznacz ten element jako polecany w pracy",
+                    "featuredHelp": "Oznacz ten element jako polecany w tym Work",
                     "markdown": "Treść (Markdown, opcjonalnie)",
                     "markdownPlaceholder": "# Nagłówek\n\nSzczegółowy opis. Obsługuje GitHub-Flavoured Markdown.",
                     "markdownHelp": "Szczegółowa treść na stronę szczegółów elementu. Gdy jest pusta, używany jest krótki tekst złożony z nazwy + opisu + adresu URL źródła. Obsługuje GitHub-Flavoured Markdown.",
@@ -7884,7 +7884,7 @@
                     "adding": "Dodawanie...",
                     "addItem": "Dodaj element",
                     "success": "Element dodany pomyślnie",
-                    "successDescription": "Element został dodany do pracy",
+                    "successDescription": "Element został dodany do Twojego Work",
                     "failed": "Nie udało się dodać elementu",
                     "error": "Wystąpił błąd podczas dodawania elementu",
                     "errors": {
@@ -8200,7 +8200,7 @@
                     "navigationLabel": "Zakładki Worker"
                 },
                 "regenerationWarning": "Ostrzeżenie przed ponowną generacją",
-                "regenerationWarningDescription": "Ta praca została już wygenerowana. Rozpoczęcie nowej generacji zastąpi istniejące elementy.",
+                "regenerationWarningDescription": "Ten Work został już wygenerowany. Rozpoczęcie nowej generacji zastąpi istniejące elementy.",
                 "requiredInfo": "Wymagane informacje",
                 "updateConfiguration": "Konfiguracja aktualizacji",
                 "promptRequired": "Wymagany jest prompt",
@@ -8217,10 +8217,10 @@
                 "modelOverridePlaceholder": "np. openai/gpt-6.1-sol lub openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "Opcjonalne. Domyślnie używa importowanego lub poprzedniego modelu, chyba że nadpiszesz go tutaj.",
                 "modelOverrideUnavailable": "Najpierw wybierz skonfigurowanego dostawcę AI, aby wybrać model z dostępnej listy.",
-                "websiteTemplateHelperText": "Wybierz szablon Pracy, który zostanie użyty przy pierwszym utworzeniu repozytorium Pracy.",
+                "websiteTemplateHelperText": "Wybierz szablon Work, który zostanie użyty przy pierwszym utworzeniu repozytorium Work.",
                 "websiteTemplateLockedHelperText": "Wybór szablonu jest zablokowany po pierwszym wygenerowaniu strony.",
                 "recommended": "Zalecane",
-                "promptPlaceholder": "Opisz, jakie elementy powinny być wygenerowane dla tej pracy...",
+                "promptPlaceholder": "Opisz, jakie elementy powinny być wygenerowane dla tego Work...",
                 "promptHelperText": "Bądź precyzyjny co do typu treści, którą chcesz wygenerować",
                 "repositoryDescription": "Opis repozytorium",
                 "repositoryPlaceholder": "Krótki opis repozytorium (opcjonalnie)",
@@ -8231,7 +8231,7 @@
                 "showAdvancedOptions": "Pokaż zaawansowane opcje",
                 "hideAdvancedOptions": "Ukryj zaawansowane opcje",
                 "offTopicTitle": "Ten prompt wygląda na inny temat",
-                "offTopicDescription": "Wydaje się, że nie pasuje do „{name}”. Możesz mimo to zaktualizować tę pracę albo utworzyć z tego promptu nową pracę.",
+                "offTopicDescription": "Wydaje się, że nie pasuje do „{name}”. Możesz mimo to zaktualizować ten Work albo utworzyć z tego promptu nowy Work.",
                 "offTopicUpdateAnyway": "Zaktualizuj mimo to",
                 "offTopicCreateNew": "Utwórz nowy Work",
                 "cancel": "Anuluj",
@@ -8280,7 +8280,7 @@
                 "aiFirstGenerationDescription": "Włącz generowanie początkowych elementów przez AI przed wyszukiwaniem w sieci.",
                 "contentFiltering": "Filtrowanie treści",
                 "contentFilteringDescription": "Włącz filtrowanie jakości treści",
-                "recreateConfirmTitle": "Odtworzyć dane pracy?",
+                "recreateConfirmTitle": "Odtworzyć dane Work?",
                 "recreateConfirmDescription": "Odtworzenie usunie istniejące elementy i zregeneruje je od zera. Tej czynności nie można cofnąć.",
                 "confirmRecreate": "Tak, odtwórz",
                 "recreateInlineTitle": "Odtworzenie usunie istniejące elementy",
@@ -8292,7 +8292,7 @@
                 "targetKeywordsDescription": "Słowa kluczowe do kierowania wyszukiwania AI i generowania treści. Bardziej specyficzne słowa kluczowe dają lepsze wyniki.",
                 "sourceUrlsFieldDescription": "Konkretne adresy URL do wyodrębnienia treści. Jeśli puste, generator automatycznie przeszuka sieć.",
                 "generationMethodDescription": "Wybierz, czy zaktualizować istniejące elementy, czy odtworzyć wszystko od zera.",
-                "websiteRepositoryCreationMethodDescription": "Sposób tworzenia repozytorium Pracy. W większości przypadków zalecany jest szablon.",
+                "websiteRepositoryCreationMethodDescription": "Sposób tworzenia repozytorium Work. W większości przypadków zalecany jest szablon.",
                 "maxSearchQueriesDescription": "Liczba zapytań wyszukiwania, które AI wygeneruje do znalezienia istotnej treści (1-50).",
                 "resultsPerQueryDescription": "Maksymalna liczba wyników do pobrania na zapytanie wyszukiwania (1-20).",
                 "maxPagesToProcessDescription": "Maksymalna liczba stron internetowych do przetworzenia w celu wyodrębnienia treści (1-100).",

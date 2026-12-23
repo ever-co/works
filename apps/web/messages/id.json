@@ -7190,7 +7190,7 @@
                 "trigger": "Agen",
                 "heading": "Agen untuk Work ini",
                 "emptyTitle": "Belum ada Agen",
-                "emptySubtitle": "Buat Agen untuk mengotomatiskan Karya ini.",
+                "emptySubtitle": "Buat Agen untuk mengotomatiskan Work ini.",
                 "pause": "Jeda Agen",
                 "activate": "Aktifkan Agen",
                 "pausedToast": "Agen dijeda",
@@ -7199,20 +7199,20 @@
                 "newAgent": "Agen Baru",
                 "moreAgents": "+{count} lainnya",
                 "assignExisting": "Tetapkan yang ada",
-                "assignTitle": "Tetapkan Agen ke Karya ini",
-                "assignSubtitle": "Tempatkan Agen yang sudah Anda miliki pada Karya ini alih-alih membuat yang baru.",
+                "assignTitle": "Tetapkan Agen ke Work ini",
+                "assignSubtitle": "Tempatkan Agen yang sudah Anda miliki pada Work ini alih-alih membuat yang baru.",
                 "assignSearchPlaceholder": "Cari Agen…",
                 "assignLoading": "Memuat Agen…",
                 "assignNoneAvailable": "Tidak ada Agen lain untuk ditetapkan.",
                 "assignNoMatches": "Tidak ada Agen yang cocok dengan pencarian itu.",
                 "assignLoadFailed": "Tidak dapat memuat Agen",
-                "assignedToast": "{name} ditetapkan ke Karya ini",
+                "assignedToast": "{name} ditetapkan ke Work ini",
                 "assignFailed": "Tidak dapat menetapkan Agen",
                 "assignCancel": "Batal",
                 "assignedLabel": "Ditetapkan",
-                "assignedHint": "Ditetapkan ke Karya ini — bukan dibuat di sini",
+                "assignedHint": "Ditetapkan ke Work ini — bukan dibuat di sini",
                 "unassign": "Hapus dari Work ini",
-                "unassignedToast": "{name} dihapus dari Karya ini",
+                "unassignedToast": "{name} dihapus dari Work ini",
                 "unassignFailed": "Tidak dapat menghapus Agen"
             },
             "failedToGenerateItems": "Gagal menghasilkan item. Silakan coba lagi.",
@@ -7267,7 +7267,7 @@
             },
             "members": {
                 "title": "Anggota Tim",
-                "subtitle": "Kelola siapa yang memiliki akses ke karya ini dan izin mereka.",
+                "subtitle": "Kelola siapa yang memiliki akses ke Work ini dan izin mereka.",
                 "inviteMember": "Undang Anggota",
                 "noMembers": "Belum ada anggota tim. Undang seseorang untuk berkolaborasi.",
                 "roles": {
@@ -7279,13 +7279,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Kontrol penuh termasuk penghapusan dan pengelolaan anggota.",
-                    "manager": "Dapat mengedit karya dan mengelola anggota, tetapi tidak dapat menghapus.",
-                    "editor": "Dapat mengedit konten karya dan menjalankan generasi.",
-                    "viewer": "Akses baca-saja untuk melihat karya."
+                    "manager": "Dapat mengedit Work dan mengelola anggota, tetapi tidak dapat menghapus.",
+                    "editor": "Dapat mengedit konten Work dan menjalankan generasi.",
+                    "viewer": "Akses baca-saja untuk melihat Work."
                 },
                 "invite": {
                     "title": "Undang Anggota Tim",
-                    "description": "Tambahkan anggota baru untuk berkolaborasi pada karya ini.",
+                    "description": "Tambahkan anggota baru untuk berkolaborasi pada Work ini.",
                     "emailLabel": "Alamat email",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "Peran",
@@ -7332,7 +7332,7 @@
                 },
                 "confirmRemove": {
                     "title": "Hapus Anggota",
-                    "description": "Apakah Anda yakin ingin menghapus {username} dari karya ini? Mereka akan kehilangan semua akses.",
+                    "description": "Apakah Anda yakin ingin menghapus {username} dari Work ini? Mereka akan kehilangan semua akses.",
                     "confirm": "Hapus",
                     "cancel": "Batal"
                 },
@@ -7448,7 +7448,7 @@
                     },
                     "empty": {
                         "title": "Jalankan generasi manual terlebih dahulu",
-                        "description": "Selesaikan satu pelaksanaan manual sukses untuk membuka penjadwalan otomatis. Setelah karya Anda memiliki data, kami dapat menjaganya tetap segar untuk Anda.",
+                        "description": "Selesaikan satu pelaksanaan manual sukses untuk membuka penjadwalan otomatis. Setelah Work Anda memiliki data, kami dapat menjaganya tetap segar untuk Anda.",
                         "refresh": "Segarkan status"
                     },
                     "requiresGeneration": "Jalankan setidaknya satu generasi item sebelum mengaktifkan jadwal."
@@ -7466,7 +7466,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Generasi Belum Dimulai",
-                    "description": "Mulai menghasilkan item untuk karya Anda agar diisi dengan konten.",
+                    "description": "Mulai menghasilkan item untuk Work Anda agar diisi dengan konten.",
                     "action": "Mulai Work"
                 },
                 "generating": {
@@ -7480,7 +7480,7 @@
                 },
                 "generated": {
                     "title": "Generasi Selesai",
-                    "description": "Karya Anda berhasil diisi dengan item.",
+                    "description": "Work Anda berhasil diisi dengan item.",
                     "withWarnings": "Selesai dengan peringatan:",
                     "viewItems": "Lihat Item",
                     "regenerate": "Hasilkan Ulang"
@@ -7524,7 +7524,7 @@
             },
             "comparisons": {
                 "title": "Perbandingan",
-                "subtitle": "Halaman perbandingan A vs B antara item karya",
+                "subtitle": "Halaman perbandingan A vs B antara item di Work ini",
                 "vs": "vs",
                 "winner": "Pemenang: {name}",
                 "tie": "Seri",
@@ -7718,15 +7718,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "Repositori Data",
-                        "body": "Sumber kebenaran untuk karya Anda. Repositori ini menyimpan metadata dan konten yang dikelola platform untuk Anda — untuk sebuah direktori, itu berarti setiap item, kategori, dan tag; untuk jenis karya lain, itu adalah konten terstruktur di balik halaman-halamannya. Agen menulis ke sini terlebih dahulu, dan semua hal lain dihasilkan darinya. Isinya jarang berubah dan aman untuk diedit secara manual."
+                        "body": "Sumber kebenaran untuk Work Anda. Repositori ini menyimpan metadata dan konten yang dikelola platform untuk Anda — untuk sebuah direktori, itu berarti setiap item, kategori, dan tag; untuk jenis Work lain, itu adalah konten terstruktur di balik halaman-halamannya. Agen menulis ke sini terlebih dahulu, dan semua hal lain dihasilkan darinya. Isinya jarang berubah dan aman untuk diedit secara manual."
                     },
                     "provider": {
                         "title": "Repositori {provider}",
-                        "body": "Versi karya Anda yang mudah dibaca dan dijelajahi, dihasilkan oleh AI dari Repositori Data. Versi ini dipublikasikan ke {provider} tetapi tidak pernah disebarkan ke mana pun — orang membacanya langsung di {provider}. Untuk sebuah daftar hebat, itu berarti README yang terkurasi; untuk jenis karya lain, itu adalah tampilan Markdown yang setara dari konten yang sama. Anda dapat menonaktifkan pembuatannya di Pengaturan."
+                        "body": "Versi Work Anda yang mudah dibaca dan dijelajahi, dihasilkan oleh AI dari Repositori Data. Versi ini dipublikasikan ke {provider} tetapi tidak pernah disebarkan ke mana pun — orang membacanya langsung di {provider}. Untuk sebuah daftar hebat, itu berarti README yang terkurasi; untuk jenis Work lain, itu adalah tampilan Markdown yang setara dari konten yang sama. Anda dapat menonaktifkan pembuatannya di Pengaturan."
                     },
                     "work": {
                         "title": "Repositori Work",
-                        "body": "Keluaran utama dari karya Anda. Platform mengambil Repositori Data, menerapkan template Karya yang Anda pilih, lalu menghasilkan repositori ini — biasanya berupa situs web atau aplikasi web yang siap disebarkan, tetapi tergantung templatenya bisa juga berupa aplikasi seluler, situs dokumentasi, atau proyek jenis lain. Inilah repositori yang disebarkan."
+                        "body": "Keluaran utama dari Work Anda. Platform mengambil Repositori Data, menerapkan template Work yang Anda pilih, lalu menghasilkan repositori ini — biasanya berupa situs web atau aplikasi web yang siap disebarkan, tetapi tergantung templatenya bisa juga berupa aplikasi seluler, situs dokumentasi, atau proyek jenis lain. Inilah repositori yang disebarkan."
                     },
                     "ariaLabel": "Apa itu repositori ini?"
                 }
@@ -7752,7 +7752,7 @@
             },
             "activity": {
                 "title": "Umpan Aktivitas",
-                "subtitle": "Semua yang terjadi pada karya ini",
+                "subtitle": "Semua yang terjadi pada Work ini",
                 "noActivity": "Belum ada aktivitas",
                 "created": "Work Dibuat",
                 "workCreated": "Work berhasil dibuat",
@@ -7809,9 +7809,9 @@
             },
             "items": {
                 "title": "Item Work",
-                "subtitle": "Kelola dan atur item di karya Anda",
+                "subtitle": "Kelola dan atur item di Work Anda",
                 "noItemsTitle": "Belum Ada Item",
-                "noItemsDescription": "Karya Anda belum memiliki item apa pun. Buat item untuk mengisi karya Anda dengan konten.",
+                "noItemsDescription": "Work Anda belum memiliki item apa pun. Buat item untuk mengisi Work Anda dengan konten.",
                 "generateItems": "Buat Item",
                 "searchPlaceholder": "Cari item...",
                 "allCategories": "Semua Kategori",
@@ -7874,7 +7874,7 @@
                     "screenshotFailed": "Gagal menangkap screenshot",
                     "screenshotError": "Terjadi kesalahan saat menangkap screenshot",
                     "featured": "Item Unggulan",
-                    "featuredHelp": "Tandai item ini sebagai unggulan di karya",
+                    "featuredHelp": "Tandai item ini sebagai unggulan di Work ini",
                     "markdown": "Konten (Markdown, opsional)",
                     "markdownPlaceholder": "# Judul\n\nDeskripsi panjang. Mendukung GitHub-Flavoured Markdown.",
                     "markdownHelp": "Isi panjang untuk halaman detail item. Jika kosong, digunakan teks singkat yang dibuat dari nama + deskripsi + URL sumber. Mendukung GitHub-Flavoured Markdown.",
@@ -7884,7 +7884,7 @@
                     "adding": "Menambah...",
                     "addItem": "Tambah Item",
                     "success": "Item berhasil ditambahkan",
-                    "successDescription": "Item telah ditambahkan ke karya Anda",
+                    "successDescription": "Item telah ditambahkan ke Work Anda",
                     "failed": "Gagal menambahkan item",
                     "error": "Terjadi kesalahan saat menambahkan item",
                     "errors": {
@@ -8200,7 +8200,7 @@
                     "navigationLabel": "Tab Worker"
                 },
                 "regenerationWarning": "Peringatan Regenerasi",
-                "regenerationWarningDescription": "Karya ini sudah dihasilkan. Memulai generasi baru akan mengganti item yang ada.",
+                "regenerationWarningDescription": "Work ini sudah dihasilkan. Memulai generasi baru akan mengganti item yang ada.",
                 "requiredInfo": "Informasi Wajib",
                 "updateConfiguration": "Perbarui Konfigurasi",
                 "promptRequired": "Prompt wajib diisi",
@@ -8217,10 +8217,10 @@
                 "modelOverridePlaceholder": "misalnya openai/gpt-6.1-sol atau openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "Opsional. Secara default menggunakan model yang diimpor atau model sebelumnya kecuali Anda menimpa di sini.",
                 "modelOverrideUnavailable": "Pilih penyedia AI yang sudah dikonfigurasi terlebih dahulu untuk memilih model dari daftar yang tersedia.",
-                "websiteTemplateHelperText": "Pilih template Karya yang akan digunakan saat repositori Karya pertama kali dibuat.",
+                "websiteTemplateHelperText": "Pilih template Work yang akan digunakan saat repositori Work pertama kali dibuat.",
                 "websiteTemplateLockedHelperText": "Pemilihan template dikunci setelah pembuatan situs web pertama.",
                 "recommended": "Direkomendasikan",
-                "promptPlaceholder": "Jelaskan item apa yang harus dihasilkan untuk karya ini...",
+                "promptPlaceholder": "Jelaskan item apa yang harus dihasilkan untuk Work ini...",
                 "promptHelperText": "Jadilah spesifik tentang jenis konten yang ingin Anda hasilkan",
                 "repositoryDescription": "Deskripsi Repositori",
                 "repositoryPlaceholder": "Deskripsi singkat repositori (opsional)",
@@ -8231,7 +8231,7 @@
                 "showAdvancedOptions": "Tampilkan Opsi Lanjutan",
                 "hideAdvancedOptions": "Sembunyikan Opsi Lanjutan",
                 "offTopicTitle": "Prompt ini tampaknya membahas topik lain",
-                "offTopicDescription": "Prompt ini tampaknya tidak sesuai dengan “{name}”. Anda tetap dapat memperbarui karya ini, atau membuat karya baru dari prompt ini.",
+                "offTopicDescription": "Prompt ini tampaknya tidak sesuai dengan “{name}”. Anda tetap dapat memperbarui Work ini, atau membuat Work baru dari prompt ini.",
                 "offTopicUpdateAnyway": "Tetap perbarui",
                 "offTopicCreateNew": "Buat Work baru",
                 "cancel": "Batal",
@@ -8280,7 +8280,7 @@
                 "aiFirstGenerationDescription": "Aktifkan generasi AI untuk item awal sebelum pencarian web.",
                 "contentFiltering": "Penyaringan Konten",
                 "contentFilteringDescription": "Aktifkan penyaringan kualitas konten",
-                "recreateConfirmTitle": "Buat ulang data karya?",
+                "recreateConfirmTitle": "Buat ulang data Work?",
                 "recreateConfirmDescription": "Buat ulang akan menghapus item yang ada dan menghasilkannya dari awal. Tindakan ini tidak dapat dibatalkan.",
                 "confirmRecreate": "Ya, buat ulang",
                 "recreateInlineTitle": "Buat ulang akan menghapus item yang ada",
@@ -8292,7 +8292,7 @@
                 "targetKeywordsDescription": "Kata kunci untuk memandu pencarian AI dan generasi konten. Kata kunci yang lebih spesifik menghasilkan hasil yang lebih baik.",
                 "sourceUrlsFieldDescription": "URL spesifik untuk mengekstrak konten darinya. Jika kosong, generator akan mencari web secara otomatis.",
                 "generationMethodDescription": "Pilih apakah akan memperbarui item yang ada atau membuat ulang semuanya dari awal.",
-                "websiteRepositoryCreationMethodDescription": "Cara repositori Karya dibuat. Template direkomendasikan untuk sebagian besar kasus.",
+                "websiteRepositoryCreationMethodDescription": "Cara repositori Work dibuat. Template direkomendasikan untuk sebagian besar kasus.",
                 "maxSearchQueriesDescription": "Jumlah kueri pencarian yang akan dihasilkan AI untuk menemukan konten relevan (1-50).",
                 "resultsPerQueryDescription": "Maksimum hasil yang diambil per kueri pencarian (1-20).",
                 "maxPagesToProcessDescription": "Maksimum halaman web yang diproses untuk ekstraksi konten (1-100).",

@@ -7190,7 +7190,7 @@
                 "trigger": "Ajanlar",
                 "heading": "Bu Work'ün Ajanları",
                 "emptyTitle": "Henüz hiç Ajan yok",
-                "emptySubtitle": "Bu İşi otomatikleştirmek için bir Ajan oluşturun.",
+                "emptySubtitle": "Bu Work'ü otomatikleştirmek için bir Ajan oluşturun.",
                 "pause": "Ajanı duraklat",
                 "activate": "Ajanı etkinleştir",
                 "pausedToast": "Ajan duraklatıldı",
@@ -7199,20 +7199,20 @@
                 "newAgent": "Yeni Ajan",
                 "moreAgents": "+{count} daha",
                 "assignExisting": "Mevcut olanı ata",
-                "assignTitle": "Bu İşe bir Ajan ata",
-                "assignSubtitle": "Yenisini oluşturmak yerine hâlihazırda sahip olduğunuz bir Ajanı bu İşe ekleyin.",
+                "assignTitle": "Bu Work'e bir Ajan ata",
+                "assignSubtitle": "Yenisini oluşturmak yerine hâlihazırda sahip olduğunuz bir Ajanı bu Work'e ekleyin.",
                 "assignSearchPlaceholder": "Ajan ara…",
                 "assignLoading": "Ajanlar yükleniyor…",
                 "assignNoneAvailable": "Atanacak başka Ajan kalmadı.",
                 "assignNoMatches": "Bu aramayla eşleşen Ajan yok.",
                 "assignLoadFailed": "Ajanlar yüklenemedi",
-                "assignedToast": "{name} bu İşe atandı",
+                "assignedToast": "{name} bu Work'e atandı",
                 "assignFailed": "Ajan atanamadı",
                 "assignCancel": "İptal",
                 "assignedLabel": "Atandı",
-                "assignedHint": "Bu İşe atandı — burada oluşturulmadı",
+                "assignedHint": "Bu Work'e atandı — burada oluşturulmadı",
                 "unassign": "Bu Work'ten kaldır",
-                "unassignedToast": "{name} bu İşten kaldırıldı",
+                "unassignedToast": "{name} bu Work'ten kaldırıldı",
                 "unassignFailed": "Ajan kaldırılamadı"
             },
             "failedToGenerateItems": "Öğeleri oluşturma başarısız oldu. Lütfen tekrar deneyin.",
@@ -7267,7 +7267,7 @@
             },
             "members": {
                 "title": "Takım Üyeleri",
-                "subtitle": "Bu işe kimlerin erişebileceğini ve izinlerini yönetin.",
+                "subtitle": "Bu Work'e kimlerin erişebileceğini ve izinlerini yönetin.",
                 "inviteMember": "Üye Davet Et",
                 "noMembers": "Henüz takım üyesi yok. İşbirliği için birini davet edin.",
                 "roles": {
@@ -7279,13 +7279,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Silme ve üye yönetimi dahil tam kontrol.",
-                    "manager": "İşi ve üyeleri düzenleyebilir, ancak silemez.",
-                    "editor": "Dizi içeriğini düzenleyebilir ve oluşturmaları çalıştırabilir.",
-                    "viewer": "İşi görüntülemek için salt okunur erişim."
+                    "manager": "Work'ü ve üyeleri düzenleyebilir, ancak silemez.",
+                    "editor": "Work içeriğini düzenleyebilir ve oluşturmaları çalıştırabilir.",
+                    "viewer": "Work'ü görüntülemek için salt okunur erişim."
                 },
                 "invite": {
                     "title": "Takım Üyesi Davet Et",
-                    "description": "Bu işte işbirliği yapmak için yeni bir üye ekleyin.",
+                    "description": "Bu Work'te işbirliği yapmak için yeni bir üye ekleyin.",
                     "emailLabel": "E-posta adresi",
                     "emailPlaceholder": "meslektaş@örnek.com",
                     "roleLabel": "Rol",
@@ -7332,7 +7332,7 @@
                 },
                 "confirmRemove": {
                     "title": "Üye Kaldır",
-                    "description": "{username}'i bu işten kaldırmak istediğinizden emin misiniz? Tüm erişimlerini kaybedecekler.",
+                    "description": "{username}'i bu Work'ten kaldırmak istediğinizden emin misiniz? Tüm erişimlerini kaybedecekler.",
                     "confirm": "Kaldır",
                     "cancel": "İptal"
                 },
@@ -7448,7 +7448,7 @@
                     },
                     "empty": {
                         "title": "Önce manuel bir oluşturma çalıştırın",
-                        "description": "Otomatik programlamayı açmak için başarılı bir manuel çalıştırma tamamlayın. İşiniz veri sahibi olduğunda sizin için taze tutabiliriz.",
+                        "description": "Otomatik programlamayı açmak için başarılı bir manuel çalıştırma tamamlayın. Work'ünüz veri sahibi olduğunda sizin için taze tutabiliriz.",
                         "refresh": "Durumu Yenile"
                     },
                     "requiresGeneration": "Programları etkinleştirmeden önce en az bir öğe oluşturma çalıştırın."
@@ -7466,7 +7466,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Oluşturma Başlatılmadı",
-                    "description": "İşinizi içerikle doldurmak için öğe oluşturmaya başlayın.",
+                    "description": "Work'ünüzü içerikle doldurmak için öğe oluşturmaya başlayın.",
                     "action": "Work'i Başlat"
                 },
                 "generating": {
@@ -7480,7 +7480,7 @@
                 },
                 "generated": {
                     "title": "Oluşturma Tamamlandı",
-                    "description": "İş başarıyla öğelerle dolduruldu.",
+                    "description": "Work'ünüz başarıyla öğelerle dolduruldu.",
                     "withWarnings": "Uyarılarla tamamlandı:",
                     "viewItems": "Öğeleri Görüntüle",
                     "regenerate": "Yeniden Oluştur"
@@ -7524,7 +7524,7 @@
             },
             "comparisons": {
                 "title": "Karşılaştırmalar",
-                "subtitle": "Dizi öğeleri arasındaki A - B karşılaştırma sayfaları",
+                "subtitle": "Bu Work'teki öğeler arasındaki A - B karşılaştırma sayfaları",
                 "vs": " - ",
                 "winner": "Kazanan: {name}",
                 "tie": "Berabere",
@@ -7704,15 +7704,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "Veri Deposu",
-                        "body": "İşiniz için tek doğru bilgi kaynağı. Platformun sizin adınıza yönettiği meta verileri ve içeriği barındırır — bir dizin için bu, tüm öğeler, kategoriler ve etiketlerdir; diğer iş türlerinde ise sayfaların arkasındaki yapılandırılmış içeriktir. Ajanlar önce buraya yazar ve diğer her şey buradan üretilir. Nadiren değişir ve elle düzenlenmesi güvenlidir."
+                        "body": "Work'ünüz için tek doğru bilgi kaynağı. Platformun sizin adınıza yönettiği meta verileri ve içeriği barındırır — bir dizin için bu, tüm öğeler, kategoriler ve etiketlerdir; diğer Work türlerinde ise sayfaların arkasındaki yapılandırılmış içeriktir. Ajanlar önce buraya yazar ve diğer her şey buradan üretilir. Nadiren değişir ve elle düzenlenmesi güvenlidir."
                     },
                     "provider": {
                         "title": "{provider} Deposu",
-                        "body": "İşinizin, Veri Deposu'ndan AI tarafından üretilen okunabilir ve göz atılabilir sürümü. {provider} üzerinde yayımlanır ancak hiçbir yere dağıtılmaz — insanlar doğrudan {provider} üzerinde okur. Bir Harika Liste için bu, özenle hazırlanmış bir README demektir; diğer iş türlerinde ise aynı içeriğin Markdown karşılığıdır. Üretilmesini Ayarlar'dan kapatabilirsiniz."
+                        "body": "Work'ünüzün, Veri Deposu'ndan AI tarafından üretilen okunabilir ve göz atılabilir sürümü. {provider} üzerinde yayımlanır ancak hiçbir yere dağıtılmaz — insanlar doğrudan {provider} üzerinde okur. Bir Harika Liste için bu, özenle hazırlanmış bir README demektir; diğer Work türlerinde ise aynı içeriğin Markdown karşılığıdır. Üretilmesini Ayarlar'dan kapatabilirsiniz."
                     },
                     "work": {
                         "title": "Work Deposu",
-                        "body": "İşinizin ana çıktısı. Platform, Veri Deposu'nu alır, seçtiğiniz iş şablonunu uygular ve bu depoyu üretir — genellikle dağıtılabilir bir web sitesi veya web uygulaması, ancak şablona bağlı olarak bir mobil uygulama, bir dokümantasyon sitesi ya da başka herhangi bir proje de olabilir. Dağıtılan depo budur."
+                        "body": "Work'ünüzün ana çıktısı. Platform, Veri Deposu'nu alır, seçtiğiniz Work şablonunu uygular ve bu depoyu üretir — genellikle dağıtılabilir bir web sitesi veya web uygulaması, ancak şablona bağlı olarak bir mobil uygulama, bir dokümantasyon sitesi ya da başka herhangi bir proje de olabilir. Dağıtılan depo budur."
                     },
                     "ariaLabel": "Bu depo nedir?"
                 },
@@ -7752,7 +7752,7 @@
             },
             "activity": {
                 "title": "Etkinlik Akışı",
-                "subtitle": "Bu işte olan her şey",
+                "subtitle": "Bu Work'te olan her şey",
                 "noActivity": "Henüz etkinlik yok",
                 "created": "Work Oluşturuldu",
                 "workCreated": "Work başarıyla oluşturuldu",
@@ -7809,9 +7809,9 @@
             },
             "items": {
                 "title": "Work Öğeleri",
-                "subtitle": "İşinizdeki öğeleri yönetin ve düzenleyin",
+                "subtitle": "Work'ünüzdeki öğeleri yönetin ve düzenleyin",
                 "noItemsTitle": "Henüz Öğeler Yok",
-                "noItemsDescription": "İşinizde henüz öğe yok. İşinizi içerikle doldurmak için öğe oluşturun.",
+                "noItemsDescription": "Work'ünüzde henüz öğe yok. Work'ünüzü içerikle doldurmak için öğe oluşturun.",
                 "generateItems": "Öğe Oluştur",
                 "searchPlaceholder": "Öğe ara...",
                 "allCategories": "Tüm Kategoriler",
@@ -7874,7 +7874,7 @@
                     "screenshotFailed": "Ekran görüntüsü alma başarısız",
                     "screenshotError": "Ekran görüntüsü alınırken hata oluştu",
                     "featured": "Öne Çıkan Öğe",
-                    "featuredHelp": "Bu öğeyi işte öne çıkan olarak işaretleyin",
+                    "featuredHelp": "Bu öğeyi bu Work'te öne çıkan olarak işaretleyin",
                     "markdown": "İçerik (Markdown, isteğe bağlı)",
                     "markdownPlaceholder": "# Başlık\n\nUzun açıklama. GitHub-Flavoured Markdown desteklenir.",
                     "markdownHelp": "Öğe ayrıntı sayfasının uzun metni. Boş bırakılırsa ad + açıklama + kaynak URL’den oluşturulan kısa bir metin kullanılır. GitHub-Flavoured Markdown desteklenir.",
@@ -7884,7 +7884,7 @@
                     "adding": "Ekleniyor...",
                     "addItem": "Öğe Ekle",
                     "success": "Öğe başarıyla eklendi",
-                    "successDescription": "Öğe işinize eklendi",
+                    "successDescription": "Öğe Work'ünüze eklendi",
                     "failed": "Öğe ekleme başarısız",
                     "error": "Öğe eklenirken hata oluştu",
                     "errors": {
@@ -8200,7 +8200,7 @@
                     "navigationLabel": "Worker sekmeleri"
                 },
                 "regenerationWarning": "Yeniden Oluşturma Uyarısı",
-                "regenerationWarningDescription": "Bu iş zaten oluşturulmuş. Yeni bir oluşturma başlatmak mevcut öğeleri değiştirecektir.",
+                "regenerationWarningDescription": "Bu Work zaten oluşturulmuş. Yeni bir oluşturma başlatmak mevcut öğeleri değiştirecektir.",
                 "requiredInfo": "Gerekli Bilgiler",
                 "updateConfiguration": "Yapılandırmayı Güncelle",
                 "promptRequired": "İstem gerekli",
@@ -8217,10 +8217,10 @@
                 "modelOverridePlaceholder": "ör. openai/gpt-6.1-sol veya openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "İsteğe bağlı. Burada geçersiz kılmadığınız sürece varsayılan olarak içe aktarılan veya önceki modeli kullanır.",
                 "modelOverrideUnavailable": "Kullanılabilir listeden bir model seçmek için önce yapılandırılmış bir AI sağlayıcısı seçin.",
-                "websiteTemplateHelperText": "İş deposu ilk oluşturulduğunda kullanılacak iş şablonunu seçin.",
+                "websiteTemplateHelperText": "Work deposu ilk oluşturulduğunda kullanılacak Work şablonunu seçin.",
                 "websiteTemplateLockedHelperText": "Şablon seçimi, ilk web sitesi üretildikten sonra kilitlenir.",
                 "recommended": "Önerilen",
-                "promptPlaceholder": "Bu iş için oluşturulacak öğeleri açıklayın...",
+                "promptPlaceholder": "Bu Work için oluşturulacak öğeleri açıklayın...",
                 "promptHelperText": "Oluşturmak istediğiniz içerik türünü detaylı belirtin",
                 "repositoryDescription": "Depo Tanımı",
                 "repositoryPlaceholder": "Deponun kısa tanımı (isteğe bağlı)",
@@ -8231,7 +8231,7 @@
                 "showAdvancedOptions": "Gelişmiş Seçenekleri Göster",
                 "hideAdvancedOptions": "Gelişmiş Seçenekleri Gizle",
                 "offTopicTitle": "Bu istem başka bir konuyla ilgili görünüyor",
-                "offTopicDescription": "“{name}” ile eşleşmiyor gibi görünüyor. Bu işi yine de güncelleyebilir veya bu istemden yeni bir iş oluşturabilirsiniz.",
+                "offTopicDescription": "“{name}” ile eşleşmiyor gibi görünüyor. Bu Work'ü yine de güncelleyebilir veya bu istemden yeni bir Work oluşturabilirsiniz.",
                 "offTopicUpdateAnyway": "Yine de güncelle",
                 "offTopicCreateNew": "Yeni Work oluştur",
                 "cancel": "İptal",
@@ -8280,7 +8280,7 @@
                 "aiFirstGenerationDescription": "Web aramasından önce başlangıç öğelerinin AI ile oluşturulmasını etkinleştir.",
                 "contentFiltering": "İçerik Filtreleme",
                 "contentFilteringDescription": "İçerik kalitesi filtrelemesini etkinleştir",
-                "recreateConfirmTitle": "İş verilerini yeniden oluştur?",
+                "recreateConfirmTitle": "Work verilerini yeniden oluştur?",
                 "recreateConfirmDescription": "Yeniden oluşturma mevcut öğeleri siler ve sıfırdan yeniden oluşturur. Bu işlem geri alınamaz.",
                 "confirmRecreate": "Evet, yeniden oluştur",
                 "recreateInlineTitle": "Yeniden oluşturma mevcut öğeleri kaldıracak",
@@ -8292,7 +8292,7 @@
                 "targetKeywordsDescription": "AI aramasını ve içerik oluşturmayı yönlendirmek için anahtar kelimeler. Daha spesifik anahtar kelimeler daha iyi sonuçlar verir.",
                 "sourceUrlsFieldDescription": "İçerik çıkarmak için belirli URL'ler. Boşsa, oluşturucu web'i otomatik arar.",
                 "generationMethodDescription": "Mevcut öğeleri güncellemek mi yoksa her şeyi sıfırdan yeniden oluşturmak mı seçin.",
-                "websiteRepositoryCreationMethodDescription": "İş deposunun nasıl oluşturulacağı. Çoğu durumda şablon önerilir.",
+                "websiteRepositoryCreationMethodDescription": "Work deposunun nasıl oluşturulacağı. Çoğu durumda şablon önerilir.",
                 "maxSearchQueriesDescription": "AI'nin alakalı içerik bulmak için oluşturacağı arama sorgusu sayısı (1-50).",
                 "resultsPerQueryDescription": "Arama sorgusu başına alınacak maksimum sonuç (1-20).",
                 "maxPagesToProcessDescription": "İçerik çıkarma için işlenecek maksimum web sayfası (1-100).",

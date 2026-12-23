@@ -7190,7 +7190,7 @@
                 "trigger": "エージェント",
                 "heading": "この Work のエージェント",
                 "emptyTitle": "まだエージェントがありません",
-                "emptySubtitle": "エージェントを作成してこの作業を自動化しましょう。",
+                "emptySubtitle": "エージェントを作成してこの Work を自動化しましょう。",
                 "pause": "エージェントを一時停止",
                 "activate": "エージェントを有効化",
                 "pausedToast": "エージェントを一時停止しました",
@@ -7199,20 +7199,20 @@
                 "newAgent": "新しいエージェント",
                 "moreAgents": "他 {count} 件",
                 "assignExisting": "既存を割り当て",
-                "assignTitle": "この作業にエージェントを割り当て",
-                "assignSubtitle": "新しく作成する代わりに、すでにあるエージェントをこの作業に割り当てます。",
+                "assignTitle": "この Work にエージェントを割り当て",
+                "assignSubtitle": "新しく作成する代わりに、すでにあるエージェントをこの Work に割り当てます。",
                 "assignSearchPlaceholder": "エージェントを検索…",
                 "assignLoading": "エージェントを読み込み中…",
                 "assignNoneAvailable": "割り当てできるエージェントは他にありません。",
                 "assignNoMatches": "検索に一致するエージェントはありません。",
                 "assignLoadFailed": "エージェントを読み込めませんでした",
-                "assignedToast": "{name} をこの作業に割り当てました",
+                "assignedToast": "{name} をこの Work に割り当てました",
                 "assignFailed": "エージェントを割り当てられませんでした",
                 "assignCancel": "キャンセル",
                 "assignedLabel": "割り当て済み",
-                "assignedHint": "この作業に割り当て済み — ここで作成されたものではありません",
+                "assignedHint": "この Work に割り当て済み — ここで作成されたものではありません",
                 "unassign": "この Work から外す",
-                "unassignedToast": "{name} をこの作業から外しました",
+                "unassignedToast": "{name} をこの Work から外しました",
                 "unassignFailed": "エージェントを外せませんでした"
             },
             "failedToGenerateItems": "アイテムの生成に失敗しました。もう一度お試しください。",
@@ -7254,7 +7254,7 @@
                     "generator": "Work を 1 回またはスケジュールで生成",
                     "deploy": "Work をデプロイ",
                     "tasks": "この Work のタスク",
-                    "pullRequests": "このワークのリポジトリで開いているプルリクエストと、エージェントのレビュー",
+                    "pullRequests": "この Work のリポジトリで開いているプルリクエストと、エージェントのレビュー",
                     "builds": "リポジトリからビルドされたコンテナイメージ"
                 },
                 "tasks": "タスク",
@@ -7267,7 +7267,7 @@
             },
             "members": {
                 "title": "チームメンバー",
-                "subtitle": "このワークのアクセス権限とメンバーの権限を管理します。",
+                "subtitle": "この Work のアクセス権限とメンバーの権限を管理します。",
                 "inviteMember": "メンバーを招待",
                 "noMembers": "まだチームメンバーがいません。コラボレーションのために誰かを招待しましょう。",
                 "roles": {
@@ -7279,13 +7279,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "削除やメンバー管理を含む完全な制御。",
-                    "manager": "ワークの編集とメンバー管理が可能ですが、削除はできません。",
-                    "editor": "ワークの内容を編集し、生成を実行できます。",
-                    "viewer": "ワークを閲覧する読み取り専用アクセス。"
+                    "manager": "Work の編集とメンバー管理が可能ですが、削除はできません。",
+                    "editor": "Work の内容を編集し、生成を実行できます。",
+                    "viewer": "Work を閲覧する読み取り専用アクセス。"
                 },
                 "invite": {
                     "title": "チームメンバーを招待",
-                    "description": "このワークでコラボレーションするための新しいメンバーを追加します。",
+                    "description": "この Work でコラボレーションするための新しいメンバーを追加します。",
                     "emailLabel": "メールアドレス",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "役割",
@@ -7332,7 +7332,7 @@
                 },
                 "confirmRemove": {
                     "title": "メンバーを削除",
-                    "description": "このワークから {username} を削除してもよろしいですか？すべてのアクセス権が失われます。",
+                    "description": "この Work から {username} を削除してもよろしいですか？すべてのアクセス権が失われます。",
                     "confirm": "削除",
                     "cancel": "キャンセル"
                 },
@@ -7448,7 +7448,7 @@
                     },
                     "empty": {
                         "title": "最初に手動生成を実行",
-                        "description": "自動スケジュールを解除するために1回成功した手動実行を完了してください。ワークにデータがあると新鮮に保てます。",
+                        "description": "自動スケジュールを解除するために1回成功した手動実行を完了してください。Work にデータがあると新鮮に保てます。",
                         "refresh": "状態を更新"
                     },
                     "requiresGeneration": "スケジュールを有効にする前に少なくとも1回のアイテム生成を実行してください。"
@@ -7466,7 +7466,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "生成未開始",
-                    "description": "ワークにコンテンツを格納するためにアイテムの生成を開始してください。",
+                    "description": "Work にコンテンツを格納するためにアイテムの生成を開始してください。",
                     "action": "Work を開始"
                 },
                 "generating": {
@@ -7480,7 +7480,7 @@
                 },
                 "generated": {
                     "title": "生成完了",
-                    "description": "ワークに正常にアイテムが格納されました。",
+                    "description": "Work に正常にアイテムが格納されました。",
                     "withWarnings": "警告付きで完了:",
                     "viewItems": "アイテムを表示",
                     "regenerate": "再生成"
@@ -7524,7 +7524,7 @@
             },
             "comparisons": {
                 "title": "比較",
-                "subtitle": "ワークアイテム間の A vs B 比較ページ",
+                "subtitle": "この Work のアイテム間の A vs B 比較ページ",
                 "vs": "対",
                 "winner": "勝者: {name}",
                 "tie": "引き分け",
@@ -7718,15 +7718,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "データリポジトリ",
-                        "body": "ワークの信頼できる唯一の情報源です。プラットフォームが管理するメタデータとコンテンツを保持します。ディレクトリの場合はすべてのアイテム、カテゴリ、タグが該当し、その他の種類のワークではページの背後にある構造化コンテンツが該当します。エージェントはまずここに書き込み、他のすべてはここから生成されます。変更されることはまれで、手作業で編集しても安全です。"
+                        "body": "Work の信頼できる唯一の情報源です。プラットフォームが管理するメタデータとコンテンツを保持します。ディレクトリの場合はすべてのアイテム、カテゴリ、タグが該当し、その他の種類の Work ではページの背後にある構造化コンテンツが該当します。エージェントはまずここに書き込み、他のすべてはここから生成されます。変更されることはまれで、手作業で編集しても安全です。"
                     },
                     "provider": {
                         "title": "{provider} リポジトリ",
-                        "body": "データリポジトリから AI が生成した、読みやすく閲覧しやすいバージョンのワークです。{provider} に公開されますが、どこにもデプロイされることはありません。閲覧者は {provider} 上で直接読みます。awesome リストの場合は厳選された README がこれにあたり、その他の種類のワークでは同じコンテンツを Markdown で表現したものになります。生成は設定でオフにできます。"
+                        "body": "データリポジトリから AI が生成した、読みやすく閲覧しやすいバージョンの Work です。{provider} に公開されますが、どこにもデプロイされることはありません。閲覧者は {provider} 上で直接読みます。awesome リストの場合は厳選された README がこれにあたり、その他の種類の Work では同じコンテンツを Markdown で表現したものになります。生成は設定でオフにできます。"
                     },
                     "work": {
                         "title": "Work リポジトリ",
-                        "body": "ワークの主要な成果物です。プラットフォームがデータリポジトリを取得し、選択したワークテンプレートを適用して、このリポジトリを生成します。通常はデプロイ可能なウェブサイトやウェブアプリですが、テンプレートによってはモバイルアプリ、ドキュメントサイト、その他のプロジェクトになることもあります。デプロイされるのはこのリポジトリです。"
+                        "body": "Work の主要な成果物です。プラットフォームがデータリポジトリを取得し、選択した Work テンプレートを適用して、このリポジトリを生成します。通常はデプロイ可能なウェブサイトやウェブアプリですが、テンプレートによってはモバイルアプリ、ドキュメントサイト、その他のプロジェクトになることもあります。デプロイされるのはこのリポジトリです。"
                     },
                     "ariaLabel": "このリポジトリとは？"
                 }
@@ -7752,7 +7752,7 @@
             },
             "activity": {
                 "title": "アクティビティフィード",
-                "subtitle": "このワークで起きていることのすべて",
+                "subtitle": "この Work で起きていることのすべて",
                 "noActivity": "まだアクティビティなし",
                 "created": "Work 作成",
                 "workCreated": "Work が正常に作成されました",
@@ -7809,9 +7809,9 @@
             },
             "items": {
                 "title": "Work 項目",
-                "subtitle": "ワークの項目を管理および整理",
+                "subtitle": "Work の項目を管理および整理",
                 "noItemsTitle": "まだ項目がありません",
-                "noItemsDescription": "ワークにまだ項目がありません。項目を生成してワークにコンテンツを追加してください。",
+                "noItemsDescription": "Work にまだ項目がありません。項目を生成して Work にコンテンツを追加してください。",
                 "generateItems": "項目を生成",
                 "searchPlaceholder": "項目を検索...",
                 "allCategories": "すべてのカテゴリ",
@@ -7874,7 +7874,7 @@
                     "screenshotFailed": "スクリーンショットのキャプチャに失敗しました",
                     "screenshotError": "スクリーンショットのキャプチャ中にエラーが発生しました",
                     "featured": "注目項目",
-                    "featuredHelp": "ワークでこの項目を注目としてマーク",
+                    "featuredHelp": "この Work でこの項目を注目としてマーク",
                     "markdown": "コンテンツ（Markdown、任意）",
                     "markdownPlaceholder": "# 見出し\n\n詳しい説明文。GitHub Flavored Markdown に対応しています。",
                     "markdownHelp": "項目の詳細ページに表示する本文です。空欄の場合は、名前 + 説明 + ソース URL から作られた簡易的な本文が使用されます。GitHub Flavored Markdown に対応しています。",
@@ -7884,7 +7884,7 @@
                     "adding": "追加中...",
                     "addItem": "項目を追加",
                     "success": "項目が正常に追加されました",
-                    "successDescription": "項目がワークに追加されました",
+                    "successDescription": "項目が Work に追加されました",
                     "failed": "項目の追加に失敗しました",
                     "error": "項目の追加中にエラーが発生しました",
                     "errors": {
@@ -8200,7 +8200,7 @@
                     "navigationLabel": "Worker タブ"
                 },
                 "regenerationWarning": "再生成の警告",
-                "regenerationWarningDescription": "このワークはすでに生成されています。新規生成を開始すると、既存のアイテムが置き換えられます。",
+                "regenerationWarningDescription": "この Work はすでに生成されています。新規生成を開始すると、既存のアイテムが置き換えられます。",
                 "requiredInfo": "必須情報",
                 "updateConfiguration": "構成の更新",
                 "promptRequired": "プロンプトが必要です",
@@ -8217,10 +8217,10 @@
                 "modelOverridePlaceholder": "例: openai/gpt-6.1-sol または openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "オプションです。デフォルトではインポートされたモデルまたは以前のモデルを使用しますが、ここで上書きできます。",
                 "modelOverrideUnavailable": "利用可能なリストからモデルを選択する前に、まず設定済みの AI プロバイダーを選択してください。",
-                "websiteTemplateHelperText": "ワークリポジトリが最初に作成されるときに使用されるワークテンプレートを選択してください。",
+                "websiteTemplateHelperText": "Work リポジトリが最初に作成されるときに使用される Work テンプレートを選択してください。",
                 "websiteTemplateLockedHelperText": "最初のウェブサイト生成後、テンプレートの選択はロックされます。",
                 "recommended": "おすすめ",
-                "promptPlaceholder": "このワークに生成するアイテムを記述してください...",
+                "promptPlaceholder": "この Work に生成するアイテムを記述してください...",
                 "promptHelperText": "生成したいコンテンツの種類について具体的に記述してください",
                 "repositoryDescription": "リポジトリの説明",
                 "repositoryPlaceholder": "リポジトリの簡単な説明（オプション）",
@@ -8231,7 +8231,7 @@
                 "showAdvancedOptions": "詳細オプションを表示",
                 "hideAdvancedOptions": "詳細オプションを非表示",
                 "offTopicTitle": "このプロンプトは別のテーマのようです",
-                "offTopicDescription": "「{name}」の内容と合っていないようです。このままこのワークを更新するか、このプロンプトから新しいワークを作成できます。",
+                "offTopicDescription": "「{name}」の内容と合っていないようです。このままこの Work を更新するか、このプロンプトから新しい Work を作成できます。",
                 "offTopicUpdateAnyway": "このまま更新",
                 "offTopicCreateNew": "新しい Work を作成",
                 "cancel": "キャンセル",
@@ -8280,7 +8280,7 @@
                 "aiFirstGenerationDescription": "ウェブ検索前に初期アイテムの AI 生成を有効にする。",
                 "contentFiltering": "コンテンツフィルタリング",
                 "contentFilteringDescription": "コンテンツ品質フィルタリングを有効にする",
-                "recreateConfirmTitle": "ワークデータを再作成しますか？",
+                "recreateConfirmTitle": "Work データを再作成しますか？",
                 "recreateConfirmDescription": "再作成すると既存のアイテムを削除し、ゼロから再生成します。この操作は元に戻せません。",
                 "confirmRecreate": "はい、再作成",
                 "recreateInlineTitle": "再作成すると既存のアイテムが削除されます",
@@ -8292,7 +8292,7 @@
                 "targetKeywordsDescription": "AI 検索とコンテンツ生成をガイドするキーワード。より具体的なキーワードでより良い結果が得られます。",
                 "sourceUrlsFieldDescription": "コンテンツを抽出する特定の URL。空の場合は、ジェネレーターが自動的にウェブを検索します。",
                 "generationMethodDescription": "既存のアイテムを更新するか、すべてをゼロから再作成するかを選択。",
-                "websiteRepositoryCreationMethodDescription": "ワーク リポジトリの作成方法。ほとんどの場合でテンプレートをおすすめします。",
+                "websiteRepositoryCreationMethodDescription": "Work リポジトリの作成方法。ほとんどの場合でテンプレートをおすすめします。",
                 "maxSearchQueriesDescription": "AI が関連コンテンツを見つけるために生成する検索クエリ数（1-50）。",
                 "resultsPerQueryDescription": "検索クエリあたりの最大取得結果数（1-20）。",
                 "maxPagesToProcessDescription": "コンテンツ抽出のために処理する最大ウェブページ数（1-100）。",

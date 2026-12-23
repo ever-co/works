@@ -7190,7 +7190,7 @@
                 "trigger": "代理",
                 "heading": "此 Work 的代理",
                 "emptyTitle": "还没有代理",
-                "emptySubtitle": "创建一个代理来自动化此工作。",
+                "emptySubtitle": "创建一个代理来自动化此 Work。",
                 "pause": "暂停代理",
                 "activate": "激活代理",
                 "pausedToast": "代理已暂停",
@@ -7199,20 +7199,20 @@
                 "newAgent": "新代理",
                 "moreAgents": "还有 {count} 个",
                 "assignExisting": "分配现有代理",
-                "assignTitle": "为此工作分配代理",
-                "assignSubtitle": "将你已有的代理分配到此工作，而不是再创建一个。",
+                "assignTitle": "为此 Work 分配代理",
+                "assignSubtitle": "将你已有的代理分配到此 Work，而不是再创建一个。",
                 "assignSearchPlaceholder": "搜索代理…",
                 "assignLoading": "正在加载代理…",
                 "assignNoneAvailable": "没有其他可分配的代理。",
                 "assignNoMatches": "没有与该搜索匹配的代理。",
                 "assignLoadFailed": "无法加载代理",
-                "assignedToast": "已将 {name} 分配到此工作",
+                "assignedToast": "已将 {name} 分配到此 Work",
                 "assignFailed": "无法分配代理",
                 "assignCancel": "取消",
                 "assignedLabel": "已分配",
-                "assignedHint": "已分配到此工作 — 并非在此创建",
+                "assignedHint": "已分配到此 Work — 并非在此创建",
                 "unassign": "从此 Work 中移除",
-                "unassignedToast": "已将 {name} 从此工作中移除",
+                "unassignedToast": "已将 {name} 从此 Work 中移除",
                 "unassignFailed": "无法移除代理"
             },
             "failedToGenerateItems": "生成项目失败。请重试。",
@@ -7267,7 +7267,7 @@
             },
             "members": {
                 "title": "团队成员",
-                "subtitle": "管理谁可以访问此作品及其权限。",
+                "subtitle": "管理谁可以访问此 Work 及其权限。",
                 "inviteMember": "邀请成员",
                 "noMembers": "尚未有团队成员。邀请某人协作。",
                 "roles": {
@@ -7279,13 +7279,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "完全控制，包括删除和管理成员。",
-                    "manager": "可以编辑作品和管理成员，但不能删除。",
-                    "editor": "可以编辑作品内容并运行生成。",
-                    "viewer": "只读访问以查看作品。"
+                    "manager": "可以编辑 Work 和管理成员，但不能删除。",
+                    "editor": "可以编辑 Work 内容并运行生成。",
+                    "viewer": "只读访问以查看 Work。"
                 },
                 "invite": {
                     "title": "邀请团队成员",
-                    "description": "添加新成员以协作此作品。",
+                    "description": "添加新成员以协作此 Work。",
                     "emailLabel": "电子邮件地址",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "角色",
@@ -7332,7 +7332,7 @@
                 },
                 "confirmRemove": {
                     "title": "移除成员",
-                    "description": "您确定要从此作品移除 {username} 吗？他们将失去所有访问权限。",
+                    "description": "您确定要从此 Work 移除 {username} 吗？他们将失去所有访问权限。",
                     "confirm": "移除",
                     "cancel": "取消"
                 },
@@ -7448,7 +7448,7 @@
                     },
                     "empty": {
                         "title": "首先运行手动生成",
-                        "description": "完成一次成功的手动运行以解锁自动化计划。一旦作品有数据，我们可以为您保持其新鲜。",
+                        "description": "完成一次成功的手动运行以解锁自动化计划。一旦 Work 有数据，我们可以为您保持其新鲜。",
                         "refresh": "刷新状态"
                     },
                     "requiresGeneration": "在启用计划前至少运行一次项目生成。"
@@ -7466,7 +7466,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "生成未开始",
-                    "description": "启动生成项目以用内容填充您的作品。",
+                    "description": "启动生成项目以用内容填充您的 Work。",
                     "action": "开始 Work"
                 },
                 "generating": {
@@ -7480,7 +7480,7 @@
                 },
                 "generated": {
                     "title": "生成完成",
-                    "description": "您的作品已成功填充项目。",
+                    "description": "您的 Work 已成功填充项目。",
                     "withWarnings": "完成但有警告：",
                     "viewItems": "查看项目",
                     "regenerate": "重新生成"
@@ -7524,7 +7524,7 @@
             },
             "comparisons": {
                 "title": "比较",
-                "subtitle": "作品项目之间的 A 与 B 比较页面",
+                "subtitle": "此 Work 中项目之间的 A 与 B 比较页面",
                 "vs": "与",
                 "winner": "获胜者：{name}",
                 "tie": "平局",
@@ -7718,15 +7718,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "数据仓库",
-                        "body": "您作品的唯一可信来源。它保存着平台为您维护的元数据和内容——对于目录型作品，就是全部项目、类别和标签；对于其他类型的作品，则是页面背后的结构化内容。代理会先写入这里，其余的一切都由它生成。它很少变动，可以放心手动编辑。"
+                        "body": "您 Work 的唯一可信来源。它保存着平台为您维护的元数据和内容——对于目录型 Work，就是全部项目、类别和标签；对于其他类型的 Work，则是页面背后的结构化内容。代理会先写入这里，其余的一切都由它生成。它很少变动，可以放心手动编辑。"
                     },
                     "provider": {
                         "title": "{provider} 仓库",
-                        "body": "由 AI 基于数据仓库生成的、便于阅读和浏览的作品版本。它会发布到 {provider}，但不会部署到任何地方——人们直接在 {provider} 上阅读。对于 Awesome 列表，它就是一份精选的 README；对于其他类型的作品，则是同一内容对应的 Markdown 视图。您可以在设置中关闭它的生成。"
+                        "body": "由 AI 基于数据仓库生成的、便于阅读和浏览的 Work 版本。它会发布到 {provider}，但不会部署到任何地方——人们直接在 {provider} 上阅读。对于 Awesome 列表，它就是一份精选的 README；对于其他类型的 Work，则是同一内容对应的 Markdown 视图。您可以在设置中关闭它的生成。"
                     },
                     "work": {
                         "title": "Work 仓库",
-                        "body": "您作品的主要产出。平台会取用数据仓库，应用您选择的作品模板，生成这个仓库——通常是一个可部署的网站或 Web 应用，但视模板而定，也可以是移动应用、文档站点或任何其他项目。真正被部署的就是这个仓库。"
+                        "body": "您 Work 的主要产出。平台会取用数据仓库，应用您选择的 Work 模板，生成这个仓库——通常是一个可部署的网站或 Web 应用，但视模板而定，也可以是移动应用、文档站点或任何其他项目。真正被部署的就是这个仓库。"
                     },
                     "ariaLabel": "这是什么仓库？"
                 }
@@ -7752,7 +7752,7 @@
             },
             "activity": {
                 "title": "活动动态",
-                "subtitle": "此作品中发生的一切",
+                "subtitle": "此 Work 中发生的一切",
                 "noActivity": "尚未有活动",
                 "created": "Work 已创建",
                 "workCreated": "Work 创建成功",
@@ -7809,14 +7809,14 @@
             },
             "items": {
                 "title": "Work 项目",
-                "subtitle": "管理和组织您作品中的项目",
+                "subtitle": "管理和组织您 Work 中的项目",
                 "noItemsTitle": "暂无项目",
-                "noItemsDescription": "您的作品中还没有任何项目。生成项目来填充您的作品内容。",
+                "noItemsDescription": "您的 Work 中还没有任何项目。生成项目来填充您的 Work 内容。",
                 "generateItems": "生成项目",
                 "searchPlaceholder": "搜索项目...",
                 "allCategories": "所有类别",
                 "showing": "显示 {total} 个项目中的 {current} 个",
-                "loadingFromRepo": "请稍候，我们正在从这项工作的数据仓库中加载您的项目…",
+                "loadingFromRepo": "请稍候，我们正在从这个 Work 的数据仓库中加载您的项目…",
                 "noMatch": "没有项目匹配您的搜索条件",
                 "source": "来源",
                 "viewOnWebsite": "在网站查看",
@@ -7874,7 +7874,7 @@
                     "screenshotFailed": "捕获截图失败",
                     "screenshotError": "捕获截图时发生错误",
                     "featured": "精选项目",
-                    "featuredHelp": "在作品中标记此项目为精选",
+                    "featuredHelp": "在此 Work 中标记此项目为精选",
                     "markdown": "内容（Markdown，可选）",
                     "markdownPlaceholder": "# 标题\n\n详细描述。支持 GitHub Flavored Markdown。",
                     "markdownHelp": "项目详情页的长篇正文。留空时，将使用由名称 + 描述 + 来源 URL 生成的简短占位内容。支持 GitHub Flavored Markdown。",
@@ -7884,7 +7884,7 @@
                     "adding": "添加中...",
                     "addItem": "添加项目",
                     "success": "项目添加成功",
-                    "successDescription": "项目已添加到您的作品",
+                    "successDescription": "项目已添加到您的 Work",
                     "failed": "添加项目失败",
                     "error": "添加项目时发生错误",
                     "errors": {
@@ -8200,7 +8200,7 @@
                     "navigationLabel": "Worker 选项卡"
                 },
                 "regenerationWarning": "重新生成警告",
-                "regenerationWarningDescription": "此作品已生成。启动新生成将替换现有项目。",
+                "regenerationWarningDescription": "此 Work 已生成。启动新生成将替换现有项目。",
                 "requiredInfo": "所需信息",
                 "updateConfiguration": "更新配置",
                 "promptRequired": "提示必填",
@@ -8217,10 +8217,10 @@
                 "modelOverridePlaceholder": "例如 openai/gpt-6.1-sol 或 openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "可选。默认使用导入或之前的模型，除非在此处覆盖。",
                 "modelOverrideUnavailable": "请先选择一个已配置的 AI 提供方，以便从可用列表中选择模型。",
-                "websiteTemplateHelperText": "选择首次创建作品仓库时将使用的作品模板。",
+                "websiteTemplateHelperText": "选择首次创建 Work 仓库时将使用的 Work 模板。",
                 "websiteTemplateLockedHelperText": "模板选择在首次网站生成后被锁定。",
                 "recommended": "推荐",
-                "promptPlaceholder": "描述为此作品应生成哪些项目...",
+                "promptPlaceholder": "描述为此 Work 应生成哪些项目...",
                 "promptHelperText": "具体说明您想要生成的内容类型",
                 "repositoryDescription": "仓库描述",
                 "repositoryPlaceholder": "仓库的简要描述（可选）",
@@ -8231,7 +8231,7 @@
                 "showAdvancedOptions": "显示高级选项",
                 "hideAdvancedOptions": "隐藏高级选项",
                 "offTopicTitle": "此提示似乎属于其他主题",
-                "offTopicDescription": "它似乎与“{name}”不符。您仍可更新此作品，或用此提示创建新作品。",
+                "offTopicDescription": "它似乎与“{name}”不符。您仍可更新此 Work，或用此提示创建新 Work。",
                 "offTopicUpdateAnyway": "仍然更新",
                 "offTopicCreateNew": "创建新 Work",
                 "cancel": "取消",
@@ -8280,7 +8280,7 @@
                 "aiFirstGenerationDescription": "在网络搜索前启用 AI 生成初始项目。",
                 "contentFiltering": "内容过滤",
                 "contentFilteringDescription": "启用内容质量过滤",
-                "recreateConfirmTitle": "重新创建作品数据？",
+                "recreateConfirmTitle": "重新创建 Work 数据？",
                 "recreateConfirmDescription": "重新创建将删除现有项目并从头重新生成。此操作不可撤销。",
                 "confirmRecreate": "是，重新创建",
                 "recreateInlineTitle": "重新创建将移除现有项目",
@@ -8292,7 +8292,7 @@
                 "targetKeywordsDescription": "指导 AI 搜索和内容生成的关键词。更具体的关键词产生更好的结果。",
                 "sourceUrlsFieldDescription": "提取内容的特定 URL。如果为空，生成器将自动搜索网络。",
                 "generationMethodDescription": "选择是更新现有项目还是从头重新创建一切。",
-                "websiteRepositoryCreationMethodDescription": "作品仓库的创建方式。对于大多数情况，推荐使用模板。",
+                "websiteRepositoryCreationMethodDescription": "Work 仓库的创建方式。对于大多数情况，推荐使用模板。",
                 "maxSearchQueriesDescription": "AI 生成的用于查找相关内容的搜索查询数（1-50）。",
                 "resultsPerQueryDescription": "每个搜索查询检索的最大结果数（1-20）。",
                 "maxPagesToProcessDescription": "用于内容提取的最大网页数（1-100）。",
