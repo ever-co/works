@@ -14844,52 +14844,6 @@
             "required": "El nombre del paquete y el rango de versiones son obligatorios.",
             "empty": "La lista aún está vacía. Añade un paquete arriba.",
             "confirmRemove": "¿Quitar «{name}» de la lista de complementos permitidos?"
-        },
-        "mergePolicy": {
-            "title": "Política de fusión",
-            "workSubtitle": "Define si los agentes pueden fusionar los pull requests que abren para este Work y en qué condiciones. Cada campo se hereda de la organización, salvo que este Work lo establezca.",
-            "summary": {
-                "loading": "Cargando la política vigente…",
-                "noMerge": "Aquí los agentes pueden abrir pull requests, pero no fusionarlos.",
-                "noMethod": "Aquí los agentes pueden fusionar, pero no hay ningún método de fusión permitido.",
-                "merge": "Los agentes pueden fusionar con {methods}.",
-                "mergeWhenGreen": "Los agentes pueden fusionar con {methods} cuando la puerta de calidad está en verde.",
-                "mergeWhenApproved": "Los agentes pueden fusionar con {methods} cuando una persona lo ha aprobado.",
-                "mergeWhenGreenAndApproved": "Los agentes pueden fusionar con {methods} cuando la puerta de calidad está en verde y una persona lo ha aprobado."
-            },
-            "origin": {
-                "here": "Establecido aquí",
-                "default": "Valor predeterminado de la plataforma",
-                "tenant": "Heredado del inquilino",
-                "organization": "Heredado de la organización",
-                "work": "Heredado del Work",
-                "agent": "Heredado del agente"
-            },
-            "fields": {
-                "allowAgentMerge": {
-                    "label": "Los agentes pueden fusionar pull requests",
-                    "hint": "Abrir un pull request es un permiso aparte del Agente. Esto controla su fusión."
-                },
-                "requireGreenGate": {
-                    "label": "Exigir que la puerta de calidad esté en verde",
-                    "hint": "Todas las comprobaciones de aceptación de la ejecución deben superarse antes de que un agente pueda fusionar."
-                },
-                "requireHumanApproval": {
-                    "label": "Exigir la aprobación de una persona",
-                    "hint": "Que un agente termine su propio trabajo no es una aprobación: deja esto activado para que una persona siga participando."
-                },
-                "allowedMergeMethods": {
-                    "label": "Métodos de fusión permitidos",
-                    "hint": "Si no se selecciona ninguno, se rechaza toda fusión de un agente."
-                },
-                "protectedBranches": {
-                    "label": "Ramas protegidas",
-                    "hint": "Una por línea. Los agentes nunca pueden fusionar HACIA estas ramas (sin distinguir mayúsculas de minúsculas)."
-                }
-            },
-            "saveFailed": "No se pudo guardar la política de fusión.",
-            "reset": "Volver a heredar",
-            "saveBranches": "Guardar ramas"
         }
     },
     "layout": {

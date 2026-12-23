@@ -14845,52 +14845,6 @@
             "required": "Cần có tên gói và khoảng phiên bản.",
             "empty": "Danh sách còn trống. Hãy thêm một gói ở trên.",
             "confirmRemove": "Xóa \"{name}\" khỏi danh sách plugin được phép?"
-        },
-        "mergePolicy": {
-            "title": "Chính sách hợp nhất",
-            "workSubtitle": "Quy định việc tác nhân có được hợp nhất các pull request do chính chúng mở cho Work này hay không, và với điều kiện nào. Mỗi trường được kế thừa từ tổ chức, trừ khi Work này tự đặt.",
-            "summary": {
-                "loading": "Đang tải chính sách đang áp dụng…",
-                "noMerge": "Tác nhân có thể mở pull request ở đây nhưng không được hợp nhất.",
-                "noMethod": "Tác nhân có thể hợp nhất ở đây, nhưng chưa có phương thức hợp nhất nào được phép.",
-                "merge": "Tác nhân có thể hợp nhất bằng {methods}.",
-                "mergeWhenGreen": "Tác nhân có thể hợp nhất bằng {methods} khi cổng chất lượng đã đạt.",
-                "mergeWhenApproved": "Tác nhân có thể hợp nhất bằng {methods} khi có người phê duyệt.",
-                "mergeWhenGreenAndApproved": "Tác nhân có thể hợp nhất bằng {methods} khi cổng chất lượng đã đạt và có người phê duyệt."
-            },
-            "origin": {
-                "here": "Đặt tại đây",
-                "default": "Mặc định của nền tảng",
-                "tenant": "Kế thừa từ tenant",
-                "organization": "Kế thừa từ tổ chức",
-                "work": "Kế thừa từ Work",
-                "agent": "Kế thừa từ tác nhân"
-            },
-            "fields": {
-                "allowAgentMerge": {
-                    "label": "Tác nhân được hợp nhất pull request",
-                    "hint": "Mở pull request là một quyền riêng của Tác nhân. Phần này quyết định việc hợp nhất."
-                },
-                "requireGreenGate": {
-                    "label": "Bắt buộc đạt cổng chất lượng",
-                    "hint": "Mọi kiểm tra nghiệm thu của lượt chạy phải đạt thì tác nhân mới được hợp nhất."
-                },
-                "requireHumanApproval": {
-                    "label": "Bắt buộc có người phê duyệt",
-                    "hint": "Việc tác nhân hoàn thành công việc của chính nó không phải là phê duyệt. Hãy để bật để luôn có người tham gia."
-                },
-                "allowedMergeMethods": {
-                    "label": "Phương thức hợp nhất được phép",
-                    "hint": "Nếu không chọn gì, mọi lần hợp nhất của tác nhân đều bị từ chối."
-                },
-                "protectedBranches": {
-                    "label": "Nhánh được bảo vệ",
-                    "hint": "Mỗi dòng một nhánh. Tác nhân không bao giờ được hợp nhất VÀO các nhánh này (không phân biệt chữ hoa chữ thường)."
-                }
-            },
-            "saveFailed": "Không lưu được chính sách hợp nhất.",
-            "reset": "Quay về kế thừa",
-            "saveBranches": "Lưu các nhánh"
         }
     },
     "layout": {

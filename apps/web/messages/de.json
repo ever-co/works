@@ -14844,52 +14844,6 @@
             "required": "Paketname und Versionsbereich sind erforderlich.",
             "empty": "Die Zulassungsliste ist noch leer. Fügen Sie oben ein Paket hinzu.",
             "confirmRemove": "„{name}“ von der Zulassungsliste entfernen?"
-        },
-        "mergePolicy": {
-            "title": "Merge-Richtlinie",
-            "workSubtitle": "Legt fest, ob und unter welchen Bedingungen Agenten die Pull Requests zusammenführen dürfen, die sie für dieses Work öffnen. Jedes Feld wird von der Organisation übernommen, sofern dieses Work es nicht selbst festlegt.",
-            "summary": {
-                "loading": "Geltende Richtlinie wird geladen…",
-                "noMerge": "Agenten dürfen hier Pull Requests öffnen, aber nicht zusammenführen.",
-                "noMethod": "Agenten dürfen hier zusammenführen, aber es ist keine Merge-Methode erlaubt.",
-                "merge": "Agenten dürfen mit {methods} zusammenführen.",
-                "mergeWhenGreen": "Agenten dürfen mit {methods} zusammenführen, wenn das Qualitäts-Gate grün ist.",
-                "mergeWhenApproved": "Agenten dürfen mit {methods} zusammenführen, wenn ein Mensch zugestimmt hat.",
-                "mergeWhenGreenAndApproved": "Agenten dürfen mit {methods} zusammenführen, wenn das Qualitäts-Gate grün ist und ein Mensch zugestimmt hat."
-            },
-            "origin": {
-                "here": "Hier festgelegt",
-                "default": "Plattformstandard",
-                "tenant": "Vom Mandanten übernommen",
-                "organization": "Von der Organisation übernommen",
-                "work": "Vom Work übernommen",
-                "agent": "Vom Agenten übernommen"
-            },
-            "fields": {
-                "allowAgentMerge": {
-                    "label": "Agenten dürfen Pull Requests zusammenführen",
-                    "hint": "Das Öffnen eines Pull Requests ist eine eigene Agentenberechtigung. Hier geht es um das Zusammenführen."
-                },
-                "requireGreenGate": {
-                    "label": "Grünes Qualitäts-Gate verlangen",
-                    "hint": "Alle Abnahmeprüfungen der Ausführung müssen bestanden sein, bevor ein Agent zusammenführen darf."
-                },
-                "requireHumanApproval": {
-                    "label": "Zustimmung eines Menschen verlangen",
-                    "hint": "Dass ein Agent seine Arbeit beendet, ist keine Zustimmung. Lassen Sie dies eingeschaltet, damit ein Mensch beteiligt bleibt."
-                },
-                "allowedMergeMethods": {
-                    "label": "Erlaubte Merge-Methoden",
-                    "hint": "Ohne Auswahl wird jedes Zusammenführen durch Agenten abgelehnt."
-                },
-                "protectedBranches": {
-                    "label": "Geschützte Branches",
-                    "hint": "Einer pro Zeile. In diese Branches dürfen Agenten nie zusammenführen (Groß- und Kleinschreibung egal)."
-                }
-            },
-            "saveFailed": "Die Merge-Richtlinie konnte nicht gespeichert werden.",
-            "reset": "Auf Übernahme zurücksetzen",
-            "saveBranches": "Branches speichern"
         }
     },
     "layout": {

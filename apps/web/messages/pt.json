@@ -14845,52 +14845,6 @@
             "required": "O nome do pacote e o intervalo de versões são obrigatórios.",
             "empty": "A lista ainda está vazia. Adicione um pacote acima.",
             "confirmRemove": "Remover \"{name}\" da lista de plug-ins permitidos?"
-        },
-        "mergePolicy": {
-            "title": "Política de merge",
-            "workSubtitle": "Define se os agentes podem fazer merge dos pull requests que abrem para este Work e em quais condições. Cada campo é herdado da organização, a menos que este Work o defina.",
-            "summary": {
-                "loading": "Carregando a política em vigor…",
-                "noMerge": "Aqui os agentes podem abrir pull requests, mas não fazer merge deles.",
-                "noMethod": "Aqui os agentes podem fazer merge, mas nenhum método de merge é permitido.",
-                "merge": "Os agentes podem fazer merge com {methods}.",
-                "mergeWhenGreen": "Os agentes podem fazer merge com {methods} quando o portão de qualidade está verde.",
-                "mergeWhenApproved": "Os agentes podem fazer merge com {methods} quando uma pessoa aprovou.",
-                "mergeWhenGreenAndApproved": "Os agentes podem fazer merge com {methods} quando o portão de qualidade está verde e uma pessoa aprovou."
-            },
-            "origin": {
-                "here": "Definido aqui",
-                "default": "Padrão da plataforma",
-                "tenant": "Herdado do tenant",
-                "organization": "Herdado da organização",
-                "work": "Herdado do Work",
-                "agent": "Herdado do agente"
-            },
-            "fields": {
-                "allowAgentMerge": {
-                    "label": "Os agentes podem fazer merge de pull requests",
-                    "hint": "Abrir um pull request é uma permissão separada do Agente. Esta opção controla o merge."
-                },
-                "requireGreenGate": {
-                    "label": "Exigir portão de qualidade verde",
-                    "hint": "Todas as verificações de aceitação da execução precisam passar antes que um agente possa fazer merge."
-                },
-                "requireHumanApproval": {
-                    "label": "Exigir a aprovação de uma pessoa",
-                    "hint": "Um agente terminar o próprio trabalho não é uma aprovação: deixe isto ativado para manter uma pessoa no processo."
-                },
-                "allowedMergeMethods": {
-                    "label": "Métodos de merge permitidos",
-                    "hint": "Sem nenhuma seleção, todo merge feito por agentes é recusado."
-                },
-                "protectedBranches": {
-                    "label": "Branches protegidos",
-                    "hint": "Um por linha. Os agentes nunca podem fazer merge PARA estes branches (sem diferenciar maiúsculas de minúsculas)."
-                }
-            },
-            "saveFailed": "Não foi possível salvar a política de merge.",
-            "reset": "Voltar a herdar",
-            "saveBranches": "Salvar branches"
         }
     },
     "layout": {
