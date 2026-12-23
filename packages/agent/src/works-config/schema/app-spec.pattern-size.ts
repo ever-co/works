@@ -52,7 +52,16 @@ function readToken(groups: OpenGroup[], token: string): void {
         group.last = repeatedSize(group.last, token);
         return;
     }
-    addPiece(group, token.startsWith('\\Q') ? token.replace(QUOTED_MARKS, '').length : 1);
+    if (token.startsWith('\\Q')) {
+        addQuotedText(group, token.replace(QUOTED_MARKS, ''));
+        return;
+    }
+    addPiece(group, 1);
+}
+
+/** Every character is a piece, so a repeat after the quote applies to the last one. An empty quote adds none. */
+function addQuotedText(group: OpenGroup, text: string): void {
+    for (let index = 0; index < text.length; index += 1) addPiece(group, 1);
 }
 
 function addPiece(group: OpenGroup, size: number): void {

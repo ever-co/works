@@ -15,6 +15,9 @@ describe('appSpecPatternSize', () => {
         ['[]a-z{9}]', 1],
         ['\\{9}', 3],
         ['\\Qa{9}\\E', 4],
+        ['a\\Qbc\\E{500}', 502],
+        ['a\\Q\\E{1000}', 1000],
+        ['(?:a?)\\Q\\E\\Q\\E{100}', 400],
         ['(?i)abc', 3],
     ])('counts %s as %i steps', (pattern, expected) => {
         expect(appSpecPatternSize(pattern)).toBe(expected);
