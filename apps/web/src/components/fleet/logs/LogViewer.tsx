@@ -9,7 +9,7 @@ import {
     useState,
     type KeyboardEvent,
 } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ArrowDown, ArrowUpToLine, Copy, Download, Pause, Play, RotateCw } from 'lucide-react';
 import type { FleetLogSource } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
@@ -65,6 +65,7 @@ export function LogViewer({
     at?: string | null;
 }) {
     const t = useTranslations('fleet.logs');
+    const locale = useLocale();
     const { state, pause, resume, reopen, startFollowing, loadEarlier } = useLogFollow({
         nodeId,
         sources,
@@ -271,19 +272,22 @@ export function LogViewer({
               ? { text: t('viewer.live'), className: 'text-success' }
               : null;
 
-    const footer = logFooterParts({
-        phase: state.phase,
-        following: state.following && pinned,
-        paused: state.paused,
-        pausedCount: state.pausedCount,
-        held: state.window.lines.length,
-        shown: shown.length,
-        filter,
-        bytes: state.bytes,
-        redactions: state.redactions,
-        dropped: state.dropped,
-        discarded: state.window.discarded,
-    });
+    const footer = logFooterParts(
+        {
+            phase: state.phase,
+            following: state.following && pinned,
+            paused: state.paused,
+            pausedCount: state.pausedCount,
+            held: state.window.lines.length,
+            shown: shown.length,
+            filter,
+            bytes: state.bytes,
+            redactions: state.redactions,
+            dropped: state.dropped,
+            discarded: state.window.discarded,
+        },
+        locale,
+    );
 
     const errorBody = state.error ? (
         <div

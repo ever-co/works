@@ -36,6 +36,7 @@ import {
 } from '../../tasks-domain/task-open-work';
 import { TASK_PR_READ_RETRY_CAP_MS } from '../../tasks-domain/task-pr-read-retry';
 import { visibleToPredicate } from '../../record-visibility/visible-to';
+import { withoutNulCharacters } from '../../utils/sanitize.util';
 
 export interface ListTasksFilter {
     /**
@@ -147,6 +148,18 @@ const TERMINAL_TASK_STATUSES: TaskStatus[] = [TaskStatus.DONE, TaskStatus.CANCEL
 
 /** Run statuses after which nothing is running for a Task (stall ordering). */
 const FINISHED_RUN_STATUSES = ['completed', 'failed', 'cancelled'];
+
+/** A Task's title and description as PostgreSQL stores them: without the NUL character. */
+function withStorableTexts(data: Partial<Task>): Partial<Task> {
+    const storable = { ...data };
+    if (typeof data.title === 'string') {
+        storable.title = withoutNulCharacters(data.title);
+    }
+    if (typeof data.description === 'string') {
+        storable.description = withoutNulCharacters(data.description);
+    }
+    return storable;
+}
 
 /**
  * Tasks feature — Phase 11.5.
@@ -634,13 +647,13 @@ export class TaskRepository {
     // write inside it, so the change and its outbox row commit together.
     async create(data: Partial<Task>, manager?: EntityManager): Promise<Task> {
         const repository = manager ? manager.getRepository(Task) : this.repository;
-        const entity = repository.create(data);
+        const entity = repository.create(withStorableTexts(data));
         return repository.save(entity);
     }
 
     async updateById(id: string, data: Partial<Task>, manager?: EntityManager): Promise<void> {
         const repository = manager ? manager.getRepository(Task) : this.repository;
-        await repository.update(id, data);
+        await repository.update(id, withStorableTexts(data));
     }
 
     /**

@@ -3579,7 +3579,12 @@
                 "title": "任务模板",
                 "description": "现成的任务模板（缺陷分类、每周回顾、发布清单），状态、标签和子任务均已设置好。"
             },
-            "taskTitle": "任务"
+            "taskTitle": "任务",
+            "refusal": {
+                "blockersOpen": "此任务仍有未解决的阻塞项。请先完成或移除它们，然后再次移动。",
+                "moveNotAllowed": "页面加载后此任务已发生变化。请重新加载页面，然后再次移动。",
+                "notPermitted": "只有此任务的所有者、受理人、审批人和审阅人可以移动它。请联系其中一人。"
+            }
         },
         "skillsPage": {
             "title": "技能",
@@ -5027,6 +5032,25 @@
                 "generation": {
                     "withChanges": "添加了 {added}。更改了 {changed}。总计：{total}",
                     "noChanges": "无条目变更。总计：{total}"
+                },
+                "account": {
+                    "signedIn": "已登录",
+                    "signedInWith": "已使用 {provider} 登录",
+                    "signedInFromTerminal": "已从终端使用 {provider} 登录",
+                    "accountCreated": "已创建账户",
+                    "accountCreatedWith": "已使用 {provider} 创建账户",
+                    "passwordChanged": "已更改密码",
+                    "signedOutEverywhere": "已从所有设备退出登录",
+                    "connected": "已关联 {provider}",
+                    "disconnected": "已取消关联 {provider}",
+                    "signedOutElsewhere": "已在其他位置退出 {provider}",
+                    "signedInWithEmail": "已使用电子邮件登录",
+                    "temporaryAccountCreated": "已创建临时账户",
+                    "accountSaved": "账户已保存",
+                    "accountSavedWith": "已使用 {provider} 保存账户",
+                    "signInRefused": "使用 {provider} 登录被拒绝",
+                    "appReadAppWorks": "{app} 读取了您的 App Works",
+                    "providerSettingsChanged": "已更改 {provider} 设置"
                 }
             },
             "pagination": {
@@ -6127,8 +6151,8 @@
                     "agentRuns": "智能体运行次数",
                     "periodNote": "显示时段：{period}",
                     "expired": "已过期积分",
-                    "pricingNote": "{perDollar} 积分 = $1 的平台计费用量。",
-                    "pricingNoteWithMargin": "{perDollar} 积分 = $1 的平台计费用量。平台费率在提供商标价的基础上包含 {margin}% 的服务费。"
+                    "pricingNote": "{perDollar} 积分 = {amount} 的平台计费用量。",
+                    "pricingNoteWithMargin": "{perDollar} 积分 = {amount} 的平台计费用量。平台费率在提供商标价的基础上包含 {margin}% 的服务费。"
                 },
                 "charts": {
                     "byDay": "每日用量",
@@ -6397,7 +6421,7 @@
                     "trippedOn": "上次触发",
                     "inputLabel": "整个 Fleet 的每日上限（USD）",
                     "inputPlaceholder": "例如 25.00，留空表示不设上限",
-                    "hint": "精确到分，每天最多 $100,000。留空会清除您的设置，并恢复为部署默认值。",
+                    "hint": "精确到分，每天最多 {max}。留空会清除您的设置，并恢复为部署默认值。",
                     "save": "保存",
                     "clear": "清除",
                     "saved": "Fleet 费用上限已保存",
@@ -6516,7 +6540,7 @@
             },
             "jobRuntime": {
                 "title": "作业运行时",
-                "subtitle": "使用您自己的凭据覆盖平台默认的作业运行时提供商。继承模式回退到平台默认设置；BYO 模式保留同一提供商并使用租户凭据；覆盖模式同时切换提供商和凭据。",
+                "subtitle": "使用您自己的凭据覆盖平台默认的作业运行时提供商。继承模式回退到平台默认设置；使用您自己的凭据时保留同一提供商；覆盖模式同时切换提供商和凭据。",
                 "mode": {
                     "inherit": "继承（平台默认）",
                     "byo": "使用您自己的凭据",
@@ -6566,15 +6590,15 @@
                     "banner": {
                         "inherit": "使用平台共享的 Trigger.dev 项目。无需租户凭据，作业通过运维人员默认的项目调度。",
                         "byo": "使用您自己的 Trigger.dev 账户和项目。请从 Trigger.dev 仪表板粘贴 PAT、项目密钥和项目引用。",
-                        "override": "用您自己的 Trigger.dev 项目覆盖平台默认设置。凭据结构与 BYO 相同；如果您明确要停用平台默认设置，而不是对其进行补充，请选择此项。"
+                        "override": "用您自己的 Trigger.dev 项目覆盖平台默认设置。所需凭据与使用您自己的凭据时相同；如果您明确要停用平台默认设置，而不是对其进行补充，请选择此项。"
                     },
                     "fields": {
                         "accessTokenLabel": "个人访问令牌（PAT）",
-                        "accessTokenHelper": "来自您 Trigger.dev 账户的管理 PAT（tr_pat_…）。BYO / 覆盖模式下必填；继承模式下不使用。",
+                        "accessTokenHelper": "来自您 Trigger.dev 账户的管理 PAT（tr_pat_…）。使用您自己的凭据或覆盖提供商时必填；继承模式下不使用。",
                         "secretKeyLabel": "项目密钥",
-                        "secretKeyHelper": "项目级服务器密钥（tr_dev_… 或 tr_prod_…），SDK 用它来验证 tasks.trigger 调用。BYO / 覆盖模式下必填。",
+                        "secretKeyHelper": "项目级服务器密钥（tr_dev_… 或 tr_prod_…），SDK 用它来验证 tasks.trigger 调用。使用您自己的凭据或覆盖提供商时必填。",
                         "projectRefLabel": "项目引用",
-                        "projectRefHelper": "Trigger.dev 项目引用（例如 proj_abc123）。BYO / 覆盖模式下必填。",
+                        "projectRefHelper": "Trigger.dev 项目引用（例如 proj_abc123）。使用您自己的凭据或覆盖提供商时必填。",
                         "apiUrlLabel": "API URL（仅限自托管）",
                         "apiUrlHelper": "为自托管实例覆盖 Trigger.dev API 端点。留空则使用 https://api.trigger.dev。"
                     }
@@ -6582,7 +6606,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "BullMQ 的 Redis 连接字符串。BYO / 覆盖模式下必填。",
+                        "redisUrlHelper": "BullMQ 的 Redis 连接字符串。使用您自己的凭据或覆盖提供商时必填。",
                         "queuePrefixLabel": "队列前缀",
                         "queuePrefixHelper": "用于隔离此租户队列的 Redis 键前缀。留空则使用根据租户生成的默认值。"
                     }
@@ -6590,7 +6614,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres 连接字符串",
-                        "connectionStringHelper": "pg-boss 的连接字符串。BYO / 覆盖模式下必填。",
+                        "connectionStringHelper": "pg-boss 的连接字符串。使用您自己的凭据或覆盖提供商时必填。",
                         "schemaLabel": "pg-boss 模式",
                         "schemaHelper": "用于隔离此租户队列的 Postgres 模式。留空则使用实例的默认模式。"
                     }
@@ -7110,7 +7134,7 @@
                     "copyAddress": "复制地址 {address}",
                     "addressCopied": "地址已复制",
                     "addressNotCopied": "无法复制。请选中地址进行复制。",
-                    "licenceHint": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 ${price, number}。",
+                    "licenceHint": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 {price}。",
                     "connect": "连接到 Ever Platform",
                     "enableModule": "此安装已关闭连接功能。其运维人员需为 API 设置 <code>EVER_CONNECT_ENABLED=true</code> 并重启 API。之后此页面会显示用于输入连接码的表单。",
                     "askAdmin": "此安装的平台管理员会在此页面将其连接到 Ever Platform。",
@@ -7875,6 +7899,7 @@
                         "emailPlaceholder": "留空以手动发送"
                     },
                     "errors": {
+                        "notPermitted": "你在此 Work 中的角色无法创建此邀请。请让该 Work 的所有者发送。",
                         "emailRequired": "电子邮件地址为必填项。",
                         "providerUsernameRequired": "所有者认领邀请需要填写提供商用户名。",
                         "failed": "邀请成员失败。请重试。"
@@ -8009,7 +8034,12 @@
                         "description": "完成一次成功的手动运行以解锁自动化计划。一旦 Work 有数据，我们可以为您保持其新鲜。",
                         "refresh": "刷新状态"
                     },
-                    "requiresGeneration": "在启用计划前至少运行一次项目生成。"
+                    "requiresGeneration": "在启用计划前至少运行一次项目生成。",
+                    "blocked": {
+                        "disabled": "计划更新目前已停用。",
+                        "setupRequired": "请先完成 Work 的初始设置，再启用计划更新。",
+                        "checkFailed": "目前无法检查是否可以设置计划。请稍后重试。"
+                    }
                 },
                 "actions": {
                     "invalid": "无效数据",
@@ -12753,7 +12783,7 @@
             },
             "fields": {
                 "title": "标题",
-                "titlePlaceholder": "例如：Stripe 月收入达到 $1,000",
+                "titlePlaceholder": "例如：Stripe 月收入达到 {amount}",
                 "description": "描述",
                 "descriptionPlaceholder": "此目标的补充说明（可选）",
                 "goalKind": "目标类型",
@@ -15519,9 +15549,9 @@
         },
         "licenceNotice": {
             "overLicence": "您有 {used, number} 名成员。您的许可证涵盖 {covered, number} 名。",
-            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 ${price, number}。",
+            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 {price}。",
             "noLicence": "您有 {used, number} 名成员。依据 AGPL 免费使用。",
-            "noLicenceDetail": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 ${price, number}。",
+            "noLicenceDetail": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 {price}。",
             "addMembers": "添加成员",
             "seeLicences": "查看许可证",
             "opensInNewTab": "（在新标签页中打开）",
@@ -15882,6 +15912,7 @@
             },
             "uploadingPercent": "正在上传：{progress}%",
             "uploadFailed": "上传失败",
+            "tooLarge": "文件超过 {size} 上限",
             "attachButton": "添加附件",
             "attachTitle": "添加图片、文件或文件夹",
             "attachTitleWithRepo": "添加图片、文件、文件夹或 GitHub 仓库",
@@ -16095,6 +16126,8 @@
                     "user_already_a_member": "此人已是该组织的成员。",
                     "invalid_email": "这看起来不是有效的电子邮件地址。",
                     "organization_has_no_tenant": "此组织尚未完成设置，因此还不能接受成员。",
+                    "seat_limit_reached": "您套餐中的所有席位都已占用。请在账单中添加席位，或移除一名成员、归档一个代理以空出席位，然后重新发送邀请。",
+                    "forbidden": "只有此组织的管理员可以邀请他人。请联系管理员发送邀请。",
                     "unknown": "无法发送邀请。请重试。",
                     "removeFailed": "无法移除该成员。请重试。",
                     "revokeFailed": "无法撤销该邀请。请重试。"

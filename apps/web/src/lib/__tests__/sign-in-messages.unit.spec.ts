@@ -46,3 +46,39 @@ describeAreaStrings({
 it('has no Chinese characters in the Hindi sign-in pages', () => {
     expect(JSON.stringify(readLocaleBundle('hi').auth)).not.toMatch(/\p{Script=Han}/u);
 });
+
+/** The second word some of these texts used, so the message named another email than its page. */
+const OTHER_NAME: Record<string, RegExp> = {
+    bg: /проверк/i,
+    de: /Bestätigung/,
+    ko: /인증|검증/,
+    ru: /верифи/i,
+    uk: /перевірк|перевірен|перевірити/i,
+};
+
+const VERIFICATION_EMAIL_TEXTS = [
+    'auth.error.actions.resendVerification',
+    'auth.error.verifyEmail',
+    'auth.resendVerification',
+    'dashboard.settings.profile.emailVerification',
+    'dashboard.toasts.emailVerification',
+    'metadata.pages.resendVerification',
+    'api.errors.resendVerificationFailed',
+    'actions.settings.emailVerification.sent',
+    'actions.settings.emailVerification.sendFailed',
+];
+
+function valueAt(locale: string, key: string): unknown {
+    return key
+        .split('.')
+        .reduce<unknown>(
+            (value, part) => (value as Record<string, unknown>)[part],
+            readLocaleBundle(locale),
+        );
+}
+
+it.each(Object.keys(OTHER_NAME))('uses one name for the verification email in %s', (locale) => {
+    const texts = VERIFICATION_EMAIL_TEXTS.map((key) => JSON.stringify(valueAt(locale, key)));
+
+    expect(texts.filter((text) => OTHER_NAME[locale].test(text))).toEqual([]);
+});

@@ -1,15 +1,16 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { FleetSessionPresence, FleetSessionRecordingState } from '@ever-works/contracts';
 import { roleSentence } from './sessions.shared';
+import { sizeText } from '@/lib/utils/size-text';
 
 /** `12 B` · `3.4 KB` · `1.2 MB`. */
-export function formatBytes(bytes: number): string {
-    if (bytes < 1024) return `${Math.round(bytes)} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+export function formatBytes(bytes: number, locale: string): string {
+    if (bytes < 1024) return sizeText(Math.round(bytes), 'B', locale);
+    if (bytes < 1024 * 1024) return sizeText(bytes / 1024, 'KB', locale, 1);
+    return sizeText(bytes / (1024 * 1024), 'MB', locale, 1);
 }
 
 /**
@@ -41,6 +42,7 @@ export function SessionFooter({
     recordingSlot?: ReactNode;
 }) {
     const t = useTranslations('fleet.sessions');
+    const locale = useLocale();
     const sentence = roleSentence(presence, { userId: viewerUserId ?? '', role });
     const others = (presence?.attached ?? []).filter(
         (entry) => entry.userId !== viewerUserId,
@@ -78,7 +80,7 @@ export function SessionFooter({
             )}
             {recordingSlot ?? (recordingState === 'recording' ? <span>●</span> : null)}
             <span className="ms-auto tabular-nums" data-testid="fleet-session-bandwidth">
-                {t('detail.bandwidth', { rate: formatBytes(bytesPerSecond) })}
+                {t('detail.bandwidth', { rate: formatBytes(bytesPerSecond, locale) })}
             </span>
         </footer>
     );

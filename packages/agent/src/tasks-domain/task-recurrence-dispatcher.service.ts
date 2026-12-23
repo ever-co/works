@@ -21,6 +21,7 @@ import {
     type OpenRecurrenceInstances,
 } from './recurrence-overlap';
 import { freeFailedInstanceSlots } from './recurrence-failed-slots';
+import { withTaskTitle } from './task-activity-details';
 import { AgentRunRepository } from '../database/repositories/agent-run.repository';
 
 /**
@@ -632,16 +633,19 @@ export class TaskRecurrenceDispatcherService {
                 action: ActivityActionType.TASK_RECURRENCE_FIRED,
                 status: ActivityStatus.COMPLETED,
                 summary: `Created ${instance.slug} from the recurring task ${template.slug}`,
-                details: {
-                    source: 'schedule',
-                    scheduleId: `recurring_task:${template.id}`,
-                    scheduledFor: scheduledFor.toISOString(),
-                    nextOccurrenceAt: nextSlot?.toISOString() ?? null,
-                    instanceId: instance.id,
-                    instanceSlug: instance.slug,
-                    resourceType: 'task',
-                    resourceId: template.id,
-                },
+                details: withTaskTitle(
+                    {
+                        source: 'schedule',
+                        scheduleId: `recurring_task:${template.id}`,
+                        scheduledFor: scheduledFor.toISOString(),
+                        nextOccurrenceAt: nextSlot?.toISOString() ?? null,
+                        instanceId: instance.id,
+                        instanceSlug: instance.slug,
+                        resourceType: 'task',
+                        resourceId: template.id,
+                    },
+                    template.title,
+                ),
             });
         } catch (err) {
             this.logger.warn(`Fire record failed for template ${template.id}: ${err}`);

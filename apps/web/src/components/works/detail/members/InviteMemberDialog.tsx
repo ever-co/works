@@ -119,6 +119,8 @@ export function InviteMemberDialog({
             if (outcome.ok) {
                 setClaimUrl(outcome.data.claimUrl ?? null);
                 toast.success(t('invite.success'));
+            } else if (outcome.code === 'forbidden') {
+                setError(t('invite.errors.notPermitted'));
             } else {
                 setError(outcome.error || t('invite.errors.failed'));
             }

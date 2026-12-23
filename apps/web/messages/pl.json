@@ -3579,7 +3579,12 @@
                 "title": "Szablony zadań",
                 "description": "Gotowe wzory Zadań (selekcja błędów, przegląd tygodnia, lista kontrolna wydania) z ustawionym już statusem, etykietami i podzadaniami."
             },
-            "taskTitle": "Zadanie"
+            "taskTitle": "Zadanie",
+            "refusal": {
+                "blockersOpen": "To zadanie ma jeszcze otwarte blokady. Zakończ je lub usuń, a potem przenieś zadanie ponownie.",
+                "moveNotAllowed": "To zadanie zmieniło się od załadowania strony. Odśwież stronę, a potem przenieś zadanie ponownie.",
+                "notPermitted": "Tylko właściciel, osoby przypisane, zatwierdzający i recenzenci tego zadania mogą je przenosić. Poproś jedną z tych osób."
+            }
         },
         "skillsPage": {
             "title": "Umiejętności",
@@ -5027,6 +5032,25 @@
                 "generation": {
                     "withChanges": "Dodano {added}. Zmieniono {changed}. Łącznie: {total}",
                     "noChanges": "Brak zmian w elementach. Łącznie: {total}"
+                },
+                "account": {
+                    "signedIn": "Zalogowano",
+                    "signedInWith": "Zalogowano przez {provider}",
+                    "signedInFromTerminal": "Zalogowano z terminala przez {provider}",
+                    "accountCreated": "Utworzono konto",
+                    "accountCreatedWith": "Utworzono konto przez {provider}",
+                    "passwordChanged": "Zmieniono hasło",
+                    "signedOutEverywhere": "Wylogowano ze wszystkich urządzeń",
+                    "connected": "Połączono {provider}",
+                    "disconnected": "Odłączono {provider}",
+                    "signedOutElsewhere": "Wylogowano z {provider} w innym miejscu",
+                    "signedInWithEmail": "Zalogowano przez e-mail",
+                    "temporaryAccountCreated": "Utworzono konto tymczasowe",
+                    "accountSaved": "Konto zapisane",
+                    "accountSavedWith": "Konto zapisane przez {provider}",
+                    "signInRefused": "Odmówiono logowania przez {provider}",
+                    "appReadAppWorks": "Aplikacja {app} odczytała twoje App Works",
+                    "providerSettingsChanged": "Zmieniono ustawienia {provider}"
                 }
             },
             "pagination": {
@@ -6127,8 +6151,8 @@
                     "agentRuns": "Uruchomienia agentów",
                     "periodNote": "Wyświetlany okres: {period}",
                     "expired": "Wygasłe kredyty",
-                    "pricingNote": "{perDollar} kredytów = $1 użycia rozliczanego przez platformę.",
-                    "pricingNoteWithMargin": "{perDollar} kredytów = $1 użycia rozliczanego przez platformę. Stawka platformy zawiera {margin}% marży usługowej ponad cenniki dostawców."
+                    "pricingNote": "{perDollar} kredytów = {amount} użycia rozliczanego przez platformę.",
+                    "pricingNoteWithMargin": "{perDollar} kredytów = {amount} użycia rozliczanego przez platformę. Stawka platformy zawiera {margin}% marży usługowej ponad cenniki dostawców."
                 },
                 "charts": {
                     "byDay": "Użycie według dnia",
@@ -6397,7 +6421,7 @@
                     "trippedOn": "Ostatnio przekroczony",
                     "inputLabel": "Dzienny pułap dla całego Fleet (USD)",
                     "inputPlaceholder": "np. 25.00, zostaw puste, aby nie ustawiać pułapu",
-                    "hint": "Pełne centy, maksymalnie 100 000 USD dziennie. Puste pole usuwa Twoją wartość i przywraca wartość domyślną wdrożenia.",
+                    "hint": "Pełne centy, maksymalnie {max} dziennie. Puste pole usuwa Twoją wartość i przywraca wartość domyślną wdrożenia.",
                     "save": "Zapisz",
                     "clear": "Wyczyść",
                     "saved": "Zapisano pułap kosztów Fleet",
@@ -6516,7 +6540,7 @@
             },
             "jobRuntime": {
                 "title": "Środowisko wykonawcze zadań",
-                "subtitle": "Nadpisz domyślnego dostawcę środowiska wykonawczego zadań platformy własnymi poświadczeniami. Dziedziczenie korzysta z ustawień domyślnych platformy; BYO zachowuje tego samego dostawcę z poświadczeniami dzierżawcy; Nadpisanie zmienia zarówno dostawcę, jak i poświadczenia.",
+                "subtitle": "Nadpisz domyślnego dostawcę środowiska wykonawczego zadań platformy własnymi poświadczeniami. Dziedziczenie korzysta z ustawień domyślnych platformy; z własnymi poświadczeniami dostawca pozostaje ten sam; Nadpisanie zmienia zarówno dostawcę, jak i poświadczenia.",
                 "mode": {
                     "inherit": "Dziedziczenie (domyślne ustawienia platformy)",
                     "byo": "Własne poświadczenia",
@@ -6566,15 +6590,15 @@
                     "banner": {
                         "inherit": "Używany jest współdzielony projekt Trigger.dev platformy. Poświadczenia dzierżawcy nie są wymagane: zadania są wysyłane przez domyślny projekt operatora.",
                         "byo": "Użyj własnego konta i projektu Trigger.dev. Wklej PAT, tajny klucz projektu i ref projektu z panelu Trigger.dev.",
-                        "override": "Nadpisz ustawienia domyślne platformy własnym projektem Trigger.dev. Poświadczenia mają taką samą strukturę jak w BYO. Wybierz tę opcję, gdy celowo rezygnujesz z ustawień domyślnych platformy, zamiast je uzupełniać."
+                        "override": "Nadpisz ustawienia domyślne platformy własnym projektem Trigger.dev. Potrzebne są te same poświadczenia co w trybie Własne poświadczenia. Wybierz tę opcję, gdy celowo rezygnujesz z ustawień domyślnych platformy, zamiast je uzupełniać."
                     },
                     "fields": {
                         "accessTokenLabel": "Osobisty token dostępu (PAT)",
-                        "accessTokenHelper": "PAT do zarządzania Trigger.dev (tr_pat_…) z Twojego konta Trigger.dev. Wymagany w trybach BYO / Nadpisanie; nieużywany w trybie Dziedziczenie.",
+                        "accessTokenHelper": "PAT do zarządzania Trigger.dev (tr_pat_…) z Twojego konta Trigger.dev. Wymagany, gdy używasz własnych poświadczeń lub nadpisujesz dostawcę; nieużywany w trybie Dziedziczenie.",
                         "secretKeyLabel": "Tajny klucz projektu",
-                        "secretKeyHelper": "Sekret serwera przypisany do projektu (tr_dev_… lub tr_prod_…), którego SDK używa do uwierzytelniania wywołań tasks.trigger. Wymagany w trybach BYO / Nadpisanie.",
+                        "secretKeyHelper": "Sekret serwera przypisany do projektu (tr_dev_… lub tr_prod_…), którego SDK używa do uwierzytelniania wywołań tasks.trigger. Wymagany, gdy używasz własnych poświadczeń lub nadpisujesz dostawcę.",
                         "projectRefLabel": "Ref projektu",
-                        "projectRefHelper": "Identyfikator projektu Trigger.dev (np. proj_abc123). Wymagany w trybach BYO / Nadpisanie.",
+                        "projectRefHelper": "Identyfikator projektu Trigger.dev (np. proj_abc123). Wymagany, gdy używasz własnych poświadczeń lub nadpisujesz dostawcę.",
                         "apiUrlLabel": "URL API (tylko własna instalacja)",
                         "apiUrlHelper": "Nadpisz punkt końcowy API Trigger.dev dla własnej instalacji. Zostaw puste, aby używać https://api.trigger.dev."
                     }
@@ -6582,7 +6606,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Ciąg połączenia z Redis dla BullMQ. Wymagany w trybach BYO / Nadpisanie.",
+                        "redisUrlHelper": "Ciąg połączenia z Redis dla BullMQ. Wymagany, gdy używasz własnych poświadczeń lub nadpisujesz dostawcę.",
                         "queuePrefixLabel": "Prefiks kolejek",
                         "queuePrefixHelper": "Prefiks kluczy Redis, który oddziela kolejki tego dzierżawcy. Zostaw puste, aby użyć wartości domyślnej wyprowadzonej z dzierżawcy."
                     }
@@ -6590,7 +6614,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Ciąg połączenia z Postgres",
-                        "connectionStringHelper": "Ciąg połączenia pg-boss. Wymagany w trybach BYO / Nadpisanie.",
+                        "connectionStringHelper": "Ciąg połączenia pg-boss. Wymagany, gdy używasz własnych poświadczeń lub nadpisujesz dostawcę.",
                         "schemaLabel": "Schemat pg-boss",
                         "schemaHelper": "Schemat Postgres, który oddziela kolejki tego dzierżawcy. Zostaw puste, aby użyć domyślnego schematu instancji."
                     }
@@ -7110,7 +7134,7 @@
                     "copyAddress": "Kopiuj adres {address}",
                     "addressCopied": "Skopiowano adres",
                     "addressNotCopied": "Nie udało się skopiować. Zaznacz adres, aby go skopiować.",
-                    "licenceHint": "Używasz go w firmie? Licencja obejmuje {included, number} członków, a każdy dodatkowy członek kosztuje {price, number} USD miesięcznie.",
+                    "licenceHint": "Używasz go w firmie? Licencja obejmuje {included, number} członków, a każdy dodatkowy członek kosztuje {price} miesięcznie.",
                     "connect": "Połącz z Ever Platform",
                     "enableModule": "Łączenie jest wyłączone w tej instalacji. Jej operator ustawia <code>EVER_CONNECT_ENABLED=true</code> dla API i uruchamia je ponownie. Wtedy na tej stronie pojawia się formularz kodu połączenia.",
                     "askAdmin": "Administrator platformy tej instalacji łączy ją z Ever Platform na tej stronie.",
@@ -7875,6 +7899,7 @@
                         "emailPlaceholder": "zostaw puste, aby przekazać ręcznie"
                     },
                     "errors": {
+                        "notPermitted": "Twoja rola w tym Work nie pozwala utworzyć tego zaproszenia. Poproś właściciela Work o jego wysłanie.",
                         "emailRequired": "Adres e-mail jest wymagany.",
                         "providerUsernameRequired": "Nazwa użytkownika u dostawcy jest wymagana dla zaproszeń do przejęcia własności.",
                         "failed": "Nie udało się zaprosić członka. Spróbuj ponownie."
@@ -8009,7 +8034,12 @@
                         "description": "Ukończ jedno udane ręczne uruchomienie, aby odblokować automatyczne planowanie. Gdy Twój Work będzie miał dane, możemy go utrzymywać w aktualności.",
                         "refresh": "Odśwież status"
                     },
-                    "requiresGeneration": "Uruchom co najmniej jedną generację elementów przed włączeniem harmonogramów."
+                    "requiresGeneration": "Uruchom co najmniej jedną generację elementów przed włączeniem harmonogramów.",
+                    "blocked": {
+                        "disabled": "Planowane aktualizacje są obecnie wyłączone.",
+                        "setupRequired": "Przed włączeniem planowanych aktualizacji dokończ początkową konfigurację Work.",
+                        "checkFailed": "Nie można teraz sprawdzić, czy harmonogram jest dostępny. Spróbuj ponownie za chwilę."
+                    }
                 },
                 "actions": {
                     "invalid": "Nieprawidłowe dane",
@@ -12753,7 +12783,7 @@
             },
             "fields": {
                 "title": "Tytuł",
-                "titlePlaceholder": "np. Miesięczny przychód w Stripe: 1000 USD",
+                "titlePlaceholder": "np. Miesięczny przychód w Stripe: {amount}",
                 "description": "Opis",
                 "descriptionPlaceholder": "Opcjonalny kontekst tego celu",
                 "goalKind": "Rodzaj celu",
@@ -15519,9 +15549,9 @@
         },
         "licenceNotice": {
             "overLicence": "Liczba członków: {used, number}. Liczba członków objętych licencją: {covered, number}.",
-            "overLicenceDetail": "Dodaj {gap, plural, one {# członka} few {# członków} many {# członków} other {# członka}}: {price, number} USD za członka miesięcznie.",
+            "overLicenceDetail": "Dodaj {gap, plural, one {# członka} few {# członków} many {# członków} other {# członka}}: {price} za członka miesięcznie.",
             "noLicence": "Liczba członków: {used, number}. Bezpłatnie na licencji AGPL.",
-            "noLicenceDetail": "Używasz go w firmie? Licencja obejmuje {included, number} członków, a każdy dodatkowy członek kosztuje {price, number} USD miesięcznie.",
+            "noLicenceDetail": "Używasz go w firmie? Licencja obejmuje {included, number} członków, a każdy dodatkowy członek kosztuje {price} miesięcznie.",
             "addMembers": "Dodaj członków",
             "seeLicences": "Zobacz licencje",
             "opensInNewTab": "(otwiera się w nowej karcie)",
@@ -15882,6 +15912,7 @@
             },
             "uploadingPercent": "Przesyłanie: {progress} procent",
             "uploadFailed": "Przesyłanie nie powiodło się",
+            "tooLarge": "Plik przekracza limit {size}",
             "attachButton": "Dodaj załącznik",
             "attachTitle": "Dodaj obrazy, pliki lub foldery",
             "attachTitleWithRepo": "Dodaj obrazy, pliki, foldery lub repozytorium GitHub",
@@ -16095,6 +16126,8 @@
                     "user_already_a_member": "Ta osoba już należy do tej organizacji.",
                     "invalid_email": "To nie wygląda na prawidłowy adres e-mail.",
                     "organization_has_no_tenant": "Ta organizacja nie jest jeszcze w pełni skonfigurowana, więc nie może przyjmować członków.",
+                    "seat_limit_reached": "Wszystkie miejsca w Twoim planie są zajęte. Dodaj miejsca w Rozliczeniach albo zwolnij jedno, usuwając członka lub archiwizując agenta, a potem wyślij zaproszenie ponownie.",
+                    "forbidden": "Tylko administrator tej organizacji może zapraszać osoby. Poproś administratora o wysłanie zaproszenia.",
                     "unknown": "Nie udało się wysłać zaproszenia. Spróbuj ponownie.",
                     "removeFailed": "Nie udało się usunąć tego członka. Spróbuj ponownie.",
                     "revokeFailed": "Nie udało się cofnąć tego zaproszenia. Spróbuj ponownie."

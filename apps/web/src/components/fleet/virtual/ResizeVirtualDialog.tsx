@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { FLEET_VIRTUAL_CPU_CHOICES, FLEET_VIRTUAL_MEMORY_GIB_CHOICES } from '@ever-works/contracts';
 import { resizeFleetVirtualAction } from '@/app/actions/fleet/virtual';
@@ -14,6 +14,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * Virtual computers, phase 3 (FL-16, spec §5.5, FR-38) — **Resize…** for a
@@ -41,6 +42,7 @@ export function ResizeVirtualDialog({
     onDone: () => void;
 }) {
     const t = useTranslations('fleet.virtual.resize');
+    const locale = useLocale();
     const [nextCpus, setNextCpus] = useState(cpus);
     const [nextMemory, setNextMemory] = useState(memoryGiB);
     const [pending, startTransition] = useTransition();
@@ -104,7 +106,7 @@ export function ResizeVirtualDialog({
                                     checked={nextMemory === choice}
                                     onChange={() => setNextMemory(choice)}
                                 />
-                                {choice} GB
+                                {sizeText(choice, 'GB', locale)}
                             </label>
                         ))}
                     </fieldset>

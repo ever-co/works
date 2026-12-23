@@ -3579,7 +3579,12 @@
                 "title": "Mẫu Task",
                 "description": "Các mẫu Task dựng sẵn (phân loại lỗi, đánh giá hằng tuần, danh sách kiểm tra phát hành) với trạng thái, nhãn và task con đã được thiết lập."
             },
-            "taskTitle": "Task"
+            "taskTitle": "Task",
+            "refusal": {
+                "blockersOpen": "Task này vẫn còn mục chặn đang mở. Hãy hoàn thành hoặc gỡ chúng, rồi di chuyển lại.",
+                "moveNotAllowed": "Task này đã thay đổi kể từ khi trang được tải. Hãy tải lại trang, rồi di chuyển lại.",
+                "notPermitted": "Chỉ chủ sở hữu, người được giao, người phê duyệt và người xem xét của Task này mới có thể di chuyển nó. Hãy nhờ một người trong số họ."
+            }
         },
         "skillsPage": {
             "title": "Skills",
@@ -5027,6 +5032,25 @@
                 "generation": {
                     "withChanges": "Đã thêm {added}. Đã thay đổi {changed}. Tổng cộng: {total}",
                     "noChanges": "Không có thay đổi mục nào. Tổng cộng: {total}"
+                },
+                "account": {
+                    "signedIn": "Đã đăng nhập",
+                    "signedInWith": "Đã đăng nhập bằng {provider}",
+                    "signedInFromTerminal": "Đã đăng nhập từ terminal bằng {provider}",
+                    "accountCreated": "Đã tạo tài khoản",
+                    "accountCreatedWith": "Đã tạo tài khoản bằng {provider}",
+                    "passwordChanged": "Đã đổi mật khẩu",
+                    "signedOutEverywhere": "Đã đăng xuất khỏi mọi thiết bị",
+                    "connected": "Đã kết nối {provider}",
+                    "disconnected": "Đã ngắt kết nối {provider}",
+                    "signedOutElsewhere": "Đã đăng xuất khỏi {provider} ở nơi khác",
+                    "signedInWithEmail": "Đã đăng nhập bằng email",
+                    "temporaryAccountCreated": "Đã tạo tài khoản tạm thời",
+                    "accountSaved": "Đã lưu tài khoản",
+                    "accountSavedWith": "Đã lưu tài khoản bằng {provider}",
+                    "signInRefused": "Đăng nhập bằng {provider} bị từ chối",
+                    "appReadAppWorks": "{app} đã đọc các App Works của bạn",
+                    "providerSettingsChanged": "Đã thay đổi cài đặt {provider}"
                 }
             },
             "pagination": {
@@ -6127,8 +6151,8 @@
                     "agentRuns": "Lượt chạy của tác nhân",
                     "periodNote": "Đang hiển thị kỳ {period}",
                     "expired": "Tín dụng đã hết hạn",
-                    "pricingNote": "{perDollar} tín dụng = $1 mức sử dụng do nền tảng tính phí.",
-                    "pricingNoteWithMargin": "{perDollar} tín dụng = $1 mức sử dụng do nền tảng tính phí. Giá của nền tảng đã bao gồm {margin}% phí dịch vụ trên giá niêm yết của nhà cung cấp."
+                    "pricingNote": "{perDollar} tín dụng = {amount} mức sử dụng do nền tảng tính phí.",
+                    "pricingNoteWithMargin": "{perDollar} tín dụng = {amount} mức sử dụng do nền tảng tính phí. Giá của nền tảng đã bao gồm {margin}% phí dịch vụ trên giá niêm yết của nhà cung cấp."
                 },
                 "charts": {
                     "byDay": "Mức sử dụng mỗi ngày",
@@ -6397,7 +6421,7 @@
                     "trippedOn": "Lần kích hoạt gần nhất",
                     "inputLabel": "Mức trần mỗi ngày cho toàn Fleet (USD)",
                     "inputPlaceholder": "vd. 25.00, để trống nếu không đặt mức trần",
-                    "hint": "Tính đến từng cent, tối đa $100,000 mỗi ngày. Để trống sẽ xóa giá trị của bạn và quay về mặc định của bản triển khai.",
+                    "hint": "Tính đến từng cent, tối đa {max} mỗi ngày. Để trống sẽ xóa giá trị của bạn và quay về mặc định của bản triển khai.",
                     "save": "Lưu",
                     "clear": "Xóa",
                     "saved": "Đã lưu mức trần chi phí của Fleet",
@@ -6516,7 +6540,7 @@
             },
             "jobRuntime": {
                 "title": "Môi trường chạy tác vụ nền",
-                "subtitle": "Ghi đè nhà cung cấp môi trường chạy tác vụ nền mặc định của nền tảng bằng thông tin xác thực của riêng bạn. Kế thừa quay về mặc định của nền tảng; BYO giữ nguyên nhà cung cấp nhưng dùng thông tin xác thực của tenant; Ghi đè thay đổi cả nhà cung cấp lẫn thông tin xác thực.",
+                "subtitle": "Ghi đè nhà cung cấp môi trường chạy tác vụ nền mặc định của nền tảng bằng thông tin xác thực của riêng bạn. Kế thừa quay về mặc định của nền tảng; dùng thông tin xác thực của riêng bạn thì giữ nguyên nhà cung cấp; Ghi đè thay đổi cả nhà cung cấp lẫn thông tin xác thực.",
                 "mode": {
                     "inherit": "Kế thừa (mặc định của nền tảng)",
                     "byo": "Dùng thông tin xác thực của riêng bạn",
@@ -6566,15 +6590,15 @@
                     "banner": {
                         "inherit": "Dùng dự án Trigger.dev dùng chung của nền tảng. Không cần thông tin xác thực của tenant, các tác vụ được điều phối qua dự án mặc định của người vận hành.",
                         "byo": "Dùng tài khoản và dự án Trigger.dev của riêng bạn. Dán PAT, khóa bí mật của dự án và mã tham chiếu dự án từ bảng điều khiển Trigger.dev của bạn.",
-                        "override": "Ghi đè mặc định của nền tảng bằng dự án Trigger.dev của riêng bạn. Thông tin xác thực có cùng cấu trúc như BYO; hãy chọn chế độ này khi bạn chủ động không dùng mặc định của nền tảng thay vì bổ sung cho nó."
+                        "override": "Ghi đè mặc định của nền tảng bằng dự án Trigger.dev của riêng bạn. Thông tin xác thực giống như khi dùng thông tin xác thực của riêng bạn; hãy chọn chế độ này khi bạn chủ động không dùng mặc định của nền tảng thay vì bổ sung cho nó."
                     },
                     "fields": {
                         "accessTokenLabel": "Token truy cập cá nhân (PAT)",
-                        "accessTokenHelper": "PAT quản lý của Trigger.dev (tr_pat_…) từ tài khoản Trigger.dev của bạn. Bắt buộc với BYO / Ghi đè; không dùng ở chế độ Kế thừa.",
+                        "accessTokenHelper": "PAT quản lý của Trigger.dev (tr_pat_…) từ tài khoản Trigger.dev của bạn. Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp; không dùng ở chế độ Kế thừa.",
                         "secretKeyLabel": "Khóa bí mật của dự án",
-                        "secretKeyHelper": "Khóa bí mật máy chủ theo phạm vi dự án (tr_dev_… hoặc tr_prod_…) mà SDK dùng để xác thực các lệnh gọi tasks.trigger. Bắt buộc với BYO / Ghi đè.",
+                        "secretKeyHelper": "Khóa bí mật máy chủ theo phạm vi dự án (tr_dev_… hoặc tr_prod_…) mà SDK dùng để xác thực các lệnh gọi tasks.trigger. Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp.",
                         "projectRefLabel": "Mã tham chiếu dự án",
-                        "projectRefHelper": "Mã tham chiếu dự án Trigger.dev (ví dụ proj_abc123). Bắt buộc với BYO / Ghi đè.",
+                        "projectRefHelper": "Mã tham chiếu dự án Trigger.dev (ví dụ proj_abc123). Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp.",
                         "apiUrlLabel": "URL API (chỉ khi tự lưu trữ)",
                         "apiUrlHelper": "Ghi đè điểm cuối API của Trigger.dev cho một bản cài đặt tự lưu trữ. Để trống để dùng https://api.trigger.dev."
                     }
@@ -6582,7 +6606,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Chuỗi kết nối Redis cho BullMQ. Bắt buộc với BYO / Ghi đè.",
+                        "redisUrlHelper": "Chuỗi kết nối Redis cho BullMQ. Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp.",
                         "queuePrefixLabel": "Tiền tố hàng đợi",
                         "queuePrefixHelper": "Tiền tố khóa Redis giúp tách riêng các hàng đợi của tenant này. Để trống để dùng giá trị mặc định suy ra từ tenant."
                     }
@@ -6590,7 +6614,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Chuỗi kết nối Postgres",
-                        "connectionStringHelper": "Chuỗi kết nối pg-boss. Bắt buộc với BYO / Ghi đè.",
+                        "connectionStringHelper": "Chuỗi kết nối pg-boss. Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp.",
                         "schemaLabel": "Schema của pg-boss",
                         "schemaHelper": "Schema Postgres giúp tách riêng các hàng đợi của tenant này. Để trống để dùng schema mặc định của instance."
                     }
@@ -7110,7 +7134,7 @@
                     "copyAddress": "Sao chép địa chỉ {address}",
                     "addressCopied": "Đã sao chép địa chỉ",
                     "addressNotCopied": "Không thể sao chép. Hãy chọn địa chỉ để sao chép.",
-                    "licenceHint": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và ${price, number} cho mỗi thành viên thêm mỗi tháng.",
+                    "licenceHint": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và {price} cho mỗi thành viên thêm mỗi tháng.",
                     "connect": "Kết nối với Ever Platform",
                     "enableModule": "Tính năng kết nối đang tắt trên bản cài đặt này. Người vận hành đặt <code>EVER_CONNECT_ENABLED=true</code> cho API rồi khởi động lại API. Sau đó, biểu mẫu nhập mã kết nối sẽ xuất hiện trên trang này.",
                     "askAdmin": "Quản trị viên nền tảng của bản cài đặt này sẽ kết nối nó với Ever Platform trên trang này.",
@@ -7875,6 +7899,7 @@
                         "emailPlaceholder": "để trống để tự gửi"
                     },
                     "errors": {
+                        "notPermitted": "Vai trò của bạn trong Work này không cho phép tạo lời mời này. Hãy nhờ một chủ sở hữu của Work gửi lời mời.",
                         "emailRequired": "Địa chỉ email là bắt buộc.",
                         "providerUsernameRequired": "Lời mời nhận quyền sở hữu cần tên người dùng tại nhà cung cấp.",
                         "failed": "Không thể mời thành viên. Vui lòng thử lại."
@@ -8009,7 +8034,12 @@
                         "description": "Hoàn tất một lần chạy thủ công thành công để mở khóa tính năng lập lịch tự động. Khi Work của bạn đã có dữ liệu, chúng tôi có thể giúp nội dung luôn được cập nhật.",
                         "refresh": "Làm mới trạng thái"
                     },
-                    "requiresGeneration": "Chạy ít nhất một lần tạo mục trước khi bật lịch trình."
+                    "requiresGeneration": "Chạy ít nhất một lần tạo mục trước khi bật lịch trình.",
+                    "blocked": {
+                        "disabled": "Cập nhật theo lịch hiện đang tắt.",
+                        "setupRequired": "Hãy hoàn tất thiết lập ban đầu của Work trước khi bật cập nhật theo lịch.",
+                        "checkFailed": "Hiện chưa kiểm tra được có thể đặt lịch hay không. Hãy thử lại sau giây lát."
+                    }
                 },
                 "actions": {
                     "invalid": "Dữ liệu không hợp lệ",
@@ -12753,7 +12783,7 @@
             },
             "fields": {
                 "title": "Tiêu đề",
-                "titlePlaceholder": "vd. Thu nhập Stripe hàng tháng đạt $1,000",
+                "titlePlaceholder": "vd. Thu nhập Stripe hàng tháng đạt {amount}",
                 "description": "Mô tả",
                 "descriptionPlaceholder": "Thông tin thêm về Mục tiêu này (không bắt buộc)",
                 "goalKind": "Loại Mục tiêu",
@@ -12912,7 +12942,7 @@
             "loop": {
                 "archived": "Đã lưu trữ",
                 "iteration": "Lượt lặp {n}",
-                "spent": "Đã chi {spent} trên {cap}",
+                "spent": "Đã chi {spent} / {cap}",
                 "uncapped": "Không giới hạn",
                 "nudgeLabel": "Định hướng phiên đang chạy",
                 "nudgePlaceholder": "Tập trung vào nội dung trang giá trước…",
@@ -15519,9 +15549,9 @@
         },
         "licenceNotice": {
             "overLicence": "Bạn có {used, number} thành viên. Giấy phép của bạn bao gồm {covered, number}.",
-            "overLicenceDetail": "Thêm {gap, plural, other {# thành viên}}: ${price, number} cho mỗi thành viên mỗi tháng.",
+            "overLicenceDetail": "Thêm {gap, plural, other {# thành viên}}: {price} cho mỗi thành viên mỗi tháng.",
             "noLicence": "Bạn có {used, number} thành viên. Miễn phí theo giấy phép AGPL.",
-            "noLicenceDetail": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và ${price, number} cho mỗi thành viên thêm mỗi tháng.",
+            "noLicenceDetail": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và {price} cho mỗi thành viên thêm mỗi tháng.",
             "addMembers": "Thêm thành viên",
             "seeLicences": "Xem giấy phép",
             "opensInNewTab": "(mở trong thẻ mới)",
@@ -15882,6 +15912,7 @@
             },
             "uploadingPercent": "Đang tải lên: {progress} phần trăm",
             "uploadFailed": "Tải lên thất bại",
+            "tooLarge": "Tệp lớn hơn giới hạn {size}",
             "attachButton": "Thêm tệp đính kèm",
             "attachTitle": "Thêm hình ảnh, tệp hoặc thư mục",
             "attachTitleWithRepo": "Thêm hình ảnh, tệp, thư mục hoặc một kho GitHub",
@@ -16095,6 +16126,8 @@
                     "user_already_a_member": "Người đó đã là thành viên của tổ chức này.",
                     "invalid_email": "Đó có vẻ không phải là địa chỉ email hợp lệ.",
                     "organization_has_no_tenant": "Tổ chức này chưa được thiết lập xong nên chưa thể nhận thành viên.",
+                    "seat_limit_reached": "Tất cả chỗ trong gói của bạn đều đang được dùng. Thêm chỗ trong Thanh toán, hoặc giải phóng một chỗ bằng cách xóa một thành viên hay lưu trữ một agent, rồi gửi lại lời mời.",
+                    "forbidden": "Chỉ quản trị viên của tổ chức này mới có thể mời người khác. Hãy nhờ một quản trị viên gửi lời mời.",
                     "unknown": "Không thể gửi lời mời. Vui lòng thử lại.",
                     "removeFailed": "Không thể gỡ thành viên đó. Vui lòng thử lại.",
                     "revokeFailed": "Không thể thu hồi lời mời đó. Vui lòng thử lại."

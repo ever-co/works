@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, useTransition, type KeyboardEvent } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { AppWindow } from 'lucide-react';
 import type {
@@ -107,6 +107,7 @@ export function AppWorkForm({
     handoff = null,
 }: AppWorkFormProps) {
     const t = useTranslations('dashboard.workCreation.app');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
     const tReason = useTranslations('dashboard.workCreation.app.reasons');
     const router = useRouter();
@@ -184,13 +185,13 @@ export function AppWorkForm({
         () =>
             appSourceReasonParams({
                 owner: (ownerNeeded ? owner : '') || preview?.repository.owner,
-                size: formatRepositorySizeKb(preview?.repository.sizeKb),
+                size: formatRepositorySizeKb(preview?.repository.sizeKb, locale),
                 name: preview?.repository.repo,
                 fullName: preview?.repository.fullName,
                 workName: preview?.existingAppWork?.name,
                 time: previewRetryTime,
             }),
-        [preview, owner, ownerNeeded, previewRetryTime],
+        [preview, owner, ownerNeeded, previewRetryTime, locale],
     );
 
     const refusalParams = (refusal: FormRefusal): AppSourceReasonParams =>

@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string, args?: Record<string, string>) => {
         if (!args) return key;
         // Echo the args so the body assertion can verify interpolation.
@@ -144,7 +145,12 @@ describe('formatBytes', () => {
         [30 * 1024 * 1024, '30 MB'],
         [1024 * 1024 * 1024, '1 GB'],
     ])('formats %s bytes as %s', (input, expected) => {
-        expect(formatBytes(input)).toBe(expected);
+        expect(formatBytes(input, 'en')).toBe(expected);
+    });
+
+    it('writes the size in the language of the page', () => {
+        expect(formatBytes(1536, 'de')).toBe('1,5 KB');
+        expect(formatBytes(1536, 'fr')).toBe('1,5 Ko');
     });
 
     it('exports the spec §14.5 default cap', () => {

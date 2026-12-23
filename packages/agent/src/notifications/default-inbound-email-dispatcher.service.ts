@@ -8,7 +8,7 @@ import {
     UserRepository,
 } from '@src/database';
 import { isTrustedSender } from './inbound-email-trust';
-import { optionalTextWithoutNul } from '@src/utils/sanitize.util';
+import { optionalTextWithNulMarked, optionalTextWithoutNul } from '@src/utils/sanitize.util';
 import type {
     EmailMessage,
     EmailMessageAttachmentRecord,
@@ -29,19 +29,31 @@ import {
 } from './agent-inbound-email-dispatcher';
 
 /**
- * The sender's subject and bodies without the NUL character, which PostgreSQL
- * refuses in a text column and a query: the thread lookup, the stored message
- * and the Task all read this copy.
+ * The sender's texts as PostgreSQL can store and query them: the subject and
+ * bodies without the NUL character, the sender address and threading ids with
+ * U+FFFD in its place. The checks, the thread lookup, the stored message and
+ * the Task all read this copy.
  */
 function withStorableTexts(
     payload: AgentInboundEmailDispatchPayload,
 ): AgentInboundEmailDispatchPayload {
     return {
         ...payload,
+        from: optionalTextWithNulMarked(payload.from),
         subject: optionalTextWithoutNul(payload.subject),
         bodyText: optionalTextWithoutNul(payload.bodyText),
         bodyHtml: optionalTextWithoutNul(payload.bodyHtml),
+        messageIdHeader: optionalTextWithNulMarked(payload.messageIdHeader),
+        inReplyTo: optionalTextWithNulMarked(payload.inReplyTo),
+        references: withMarkedThreadIds(payload.references),
     };
+}
+
+function withMarkedThreadIds(ids: readonly string[] | undefined): readonly string[] | undefined {
+    if (!Array.isArray(ids)) {
+        return ids;
+    }
+    return ids.map((id) => optionalTextWithNulMarked(id));
 }
 
 /** Address directions that receive inbound mail. */

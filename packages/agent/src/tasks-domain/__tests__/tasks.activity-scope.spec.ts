@@ -18,7 +18,7 @@ import { TaskRepository } from '../../database/repositories/task.repository';
 import { WorkRepository } from '../../database/repositories/work.repository';
 import { ActivityLog } from '../../entities/activity-log.entity';
 import { ActivityActionType } from '../../entities/activity-log.types';
-import { Task } from '../../entities/task.entity';
+import { Task, TaskStatus } from '../../entities/task.entity';
 import { TaskApprover } from '../../entities/task-approver.entity';
 import { TaskAssignee } from '../../entities/task-assignee.entity';
 import { TaskBlock } from '../../entities/task-block.entity';
@@ -232,5 +232,29 @@ describe('Task Activity rows take the Task workspace (C-2)', () => {
             .findOneByOrFail({ actionType: ActivityActionType.TASK_UPDATED });
         expect(updated).toMatchObject({ tenantId: TENANT_ID, organizationId: ORG_ID });
         expect(await feedOf(PERSONAL_SCOPE)).toEqual([]);
+    });
+
+    it("keeps the Task's name on each of its rows, its deletion included", async () => {
+        const work = await seedWork(ORG_SCOPE);
+        const task = await fileAndComment(work, ORG_SCOPE);
+
+        await tasks.transition(OWNER, task.id, TaskStatus.TODO);
+        await tasks.update(OWNER, task.id, { title: 'Resolve the conflict again' });
+        await tasks.remove(OWNER, task.id);
+
+        const rows = await dataSource.getRepository(ActivityLog).find();
+        const titles = Object.fromEntries(
+            rows.map((row) => [row.actionType, (row.details as Record<string, unknown>).title]),
+        );
+        expect(titles).toEqual({
+            [ActivityActionType.TASK_CREATED]: 'Resolve the upstream conflict',
+            [ActivityActionType.TASK_COMMENTED]: 'Resolve the upstream conflict',
+            [ActivityActionType.TASK_TRANSITIONED]: 'Resolve the upstream conflict',
+            [ActivityActionType.TASK_UPDATED]: {
+                before: 'Resolve the upstream conflict',
+                after: 'Resolve the conflict again',
+            },
+            [ActivityActionType.TASK_DELETED]: 'Resolve the conflict again',
+        });
     });
 });

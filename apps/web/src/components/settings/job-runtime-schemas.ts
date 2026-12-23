@@ -68,7 +68,7 @@ export const JOB_RUNTIME_CREDENTIAL_SCHEMAS: Record<
             name: 'accessToken',
             label: 'Personal Access Token (PAT)',
             description:
-                'Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.',
+                'Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required when you bring your own credentials or override the provider; unused in Inherit mode.',
             secret: true,
             required: false,
             requiredWhen: { mode: ['byo', 'override'] },
@@ -79,7 +79,7 @@ export const JOB_RUNTIME_CREDENTIAL_SCHEMAS: Record<
             name: 'secretKey',
             label: 'Project Secret Key',
             description:
-                'Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.',
+                'Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required when you bring your own credentials or override the provider.',
             secret: true,
             required: false,
             requiredWhen: { mode: ['byo', 'override'] },
@@ -90,7 +90,7 @@ export const JOB_RUNTIME_CREDENTIAL_SCHEMAS: Record<
             name: 'projectRef',
             label: 'Project Ref',
             description:
-                'Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.',
+                'Trigger.dev project reference (e.g. proj_abc123). Required when you bring your own credentials or override the provider.',
             secret: false,
             required: false,
             requiredWhen: { mode: ['byo', 'override'] },
@@ -112,7 +112,8 @@ export const JOB_RUNTIME_CREDENTIAL_SCHEMAS: Record<
         {
             name: 'redisUrl',
             label: 'Redis URL',
-            description: 'BullMQ Redis connection string. Required for byo/override modes.',
+            description:
+                'BullMQ Redis connection string. Required when you bring your own credentials or override the provider.',
             secret: true,
             required: true,
             envVar: 'BULLMQ_REDIS_URL',
@@ -133,7 +134,8 @@ export const JOB_RUNTIME_CREDENTIAL_SCHEMAS: Record<
         {
             name: 'connectionString',
             label: 'Postgres connection string',
-            description: 'pg-boss connection string. Required for byo/override modes.',
+            description:
+                'pg-boss connection string. Required when you bring your own credentials or override the provider.',
             secret: true,
             required: true,
             envVar: 'PGBOSS_CONNECTION_STRING',
@@ -274,7 +276,7 @@ export const JOB_RUNTIME_PROVIDER_MODE_BANNERS: Partial<
             "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
         byo: 'Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.',
         override:
-            "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it.",
+            "Override the platform default with your own Trigger.dev project. It takes the same credentials as bringing your own: choose this when you're explicitly opting out of the platform default rather than supplementing it.",
     },
 };
 

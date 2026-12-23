@@ -1,7 +1,7 @@
 'use client';
 
 import { useId } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Copy, ExternalLink, ScrollText } from 'lucide-react';
 import {
@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import { LicenceNoticeText } from '@/components/dashboard/LicenceNoticeText';
 import { connectionSectionHref } from '@/lib/ever-platform/licence-suggestions';
 import { everPageUrl, openEverPage } from '@/lib/ever-platform/open-ever-page';
+import { formatMoney, WITHOUT_EMPTY_CENTS } from '@/lib/utils/money';
 import { EverHostLink } from './EverHostLink';
 
 /** The outline of a button that is not the section's one filled button. */
@@ -50,6 +51,7 @@ const OUTLINE = 'border border-border dark:border-border-dark';
  */
 export function EverPlatformLicenceCard({ summary }: { summary: EverLicenceSummaryView }) {
     const t = useTranslations('dashboard.settings.everPlatform.licence');
+    const locale = useLocale();
     const headingId = useId();
     const notice = everLicenceNoticeOf(summary);
     const { used, covered } = summary.members;
@@ -185,7 +187,12 @@ export function EverPlatformLicenceCard({ summary }: { summary: EverLicenceSumma
                     >
                         {t('licenceHint', {
                             included: EVER_LICENCE_INCLUDED_MEMBERS,
-                            price: EVER_LICENCE_EXTRA_MEMBER_MONTHLY_USD,
+                            price: formatMoney(
+                                EVER_LICENCE_EXTRA_MEMBER_MONTHLY_USD,
+                                'USD',
+                                locale,
+                                WITHOUT_EMPTY_CENTS,
+                            ),
                         })}
                     </p>
                 ) : null}

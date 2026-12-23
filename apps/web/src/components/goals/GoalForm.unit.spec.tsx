@@ -5,6 +5,7 @@ import type { Editor } from '@tiptap/react';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
+    useLocale: () => 'en',
 }));
 
 const toastSuccess = vi.fn();
@@ -458,6 +459,12 @@ describe('GoalForm — the Goal’s Work (APW-08 T33)', () => {
         expect(screen.getByTestId('goal-work-select')).toHaveValue('');
         expect(screen.getByLabelText('work.label')).toBeInTheDocument();
         expect(screen.getByText('work.hint')).toBeInTheDocument();
+    });
+
+    it('writes the amount of the example for the reader', () => {
+        render(<GoalForm />);
+        const example = 'fields.titlePlaceholder:{"amount":"$1,000"}';
+        expect(screen.getByPlaceholderText(example)).toBeInTheDocument();
     });
 
     // Review of #3164 — the Goals API files a Goal only on a Work the caller owns.

@@ -9,6 +9,7 @@ import {
     type FleetSessionGitRef,
 } from '@ever-works/contracts';
 import { formatMoneyCents } from '@/lib/utils/money';
+import { sizeText } from '@/lib/utils/size-text';
 import { usageTokens } from '../usage/usage.shared';
 
 /**
@@ -83,10 +84,12 @@ export function folderOf(path: string): string {
 }
 
 /** Bytes as `1.4 MiB` / `12 KiB` / `300 B` (the Changes footer). */
-export function formatBytes(bytes: number): string {
-    if (!Number.isFinite(bytes) || bytes < 1024) return `${Math.max(0, Math.round(bytes || 0))} B`;
-    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KiB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MiB`;
+export function formatBytes(bytes: number, locale: string): string {
+    if (!Number.isFinite(bytes) || bytes < 1024) {
+        return sizeText(Math.max(0, Math.round(bytes || 0)), 'B', locale);
+    }
+    if (bytes < 1024 * 1024) return sizeText(Math.round(bytes / 1024), 'KiB', locale);
+    return sizeText(bytes / (1024 * 1024), 'MiB', locale, 1);
 }
 
 /** The tone of one diff line (text only — never markup): additions green, deletions red, hunks muted. */
