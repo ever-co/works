@@ -6905,7 +6905,7 @@
             "loadFailed": "Admin-Nutzung konnte nicht geladen werden. Möglicherweise haben Sie keine Administratorzugriffsberechtigungen für die Plattform."
         },
         "budgets": {
-            "overviewTitle": "Ausgaben in {period}",
+            "overviewTitle": "Ausgaben im {period}",
             "overviewProgressLabel": "{percent}% des {cap}-Limits",
             "overviewOverageSuffix": " (Überziehung erlaubt)",
             "overviewEmpty": "Kein monatliches Limit festgelegt. Fügen Sie eines in Budgets & Usage hinzu, um Benachrichtigungen zu aktivieren.",

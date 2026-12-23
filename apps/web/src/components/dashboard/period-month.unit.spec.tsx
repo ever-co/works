@@ -58,6 +58,7 @@ describe('the month of a budget period on a German page, also west of UTC', () =
         vi.stubEnv('TZ', 'America/New_York');
         renderInGerman(await BudgetSummarySection({ workId: 'work-1' }));
         expect(screen.getAllByText(/Dezember 2026/)).toHaveLength(2);
+        expect(screen.getByText('Ausgaben im Dezember 2026')).toBeInTheDocument();
     });
 
     it('is named in German on the budget settings of a Work', () => {
