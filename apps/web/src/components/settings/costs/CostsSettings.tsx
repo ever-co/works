@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AlertCircle } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
@@ -72,6 +72,7 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
  */
 export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSettingsProps) {
     const t = useTranslations('dashboard.settings.costs');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
 
     /**
@@ -204,7 +205,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3" data-testid="costs-tiles">
                     <StatTile
                         label={t('tiles.total')}
-                        value={formatCents(summary.totalCostCents)}
+                        value={formatCents(summary.totalCostCents, 'usd', locale)}
                         testId="costs-tile-total"
                     />
                     <StatTile
@@ -214,7 +215,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                     />
                     <StatTile
                         label={t('tiles.avgPerRun')}
-                        value={formatCents(summary.avgPerRunCents)}
+                        value={formatCents(summary.avgPerRunCents, 'usd', locale)}
                         testId="costs-tile-avg"
                     />
                 </div>
@@ -285,13 +286,13 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                 )}
                                             </td>
                                             <td className="py-2 pr-4 text-right tabular-nums">
-                                                {formatCents(row.costCents)}
+                                                {formatCents(row.costCents, 'usd', locale)}
                                             </td>
                                             <td className="py-2 pr-4 text-right tabular-nums text-text-muted dark:text-text-muted-dark">
                                                 {row.runs}
                                             </td>
                                             <td className="py-2 text-right tabular-nums text-text-muted dark:text-text-muted-dark">
-                                                {formatCents(row.avgPerRunCents)}
+                                                {formatCents(row.avgPerRunCents, 'usd', locale)}
                                             </td>
                                         </tr>
                                     ))}
@@ -361,7 +362,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                 title={t('topRuns.openReceipt')}
                                                 data-testid="costs-top-runs-receipt-link"
                                             >
-                                                {formatCents(row.costCents)}
+                                                {formatCents(row.costCents, 'usd', locale)}
                                             </Link>
                                         </td>
                                         <td className="py-2 pr-4">

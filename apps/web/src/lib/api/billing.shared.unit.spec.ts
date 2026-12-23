@@ -463,9 +463,10 @@ describe('estimatePaygCents — graduated arithmetic shared with the API', () =>
 
 describe('formatCentsPerCredit — display rate', () => {
     it('renders two decimals with the cent sign', () => {
-        expect(formatCentsPerCredit('1')).toBe('1.00¢');
-        expect(formatCentsPerCredit('0.91')).toBe('0.91¢');
-        expect(formatCentsPerCredit('0.8')).toBe('0.80¢');
+        expect(formatCentsPerCredit('1', 'en')).toBe('1.00¢');
+        expect(formatCentsPerCredit('1', 'de')).toBe('1,00¢');
+        expect(formatCentsPerCredit('0.91', 'en')).toBe('0.91¢');
+        expect(formatCentsPerCredit('0.8', 'en')).toBe('0.80¢');
     });
 });
 
