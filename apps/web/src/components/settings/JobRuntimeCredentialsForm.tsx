@@ -291,7 +291,7 @@ function CredentialField({
                     placeholder={field.placeholder}
                     autoComplete="off"
                     spellCheck={false}
-                    className={field.secret ? 'pr-10' : undefined}
+                    className={field.secret ? 'pe-10' : undefined}
                 />
                 {field.secret && (
                     <Button
@@ -299,7 +299,7 @@ function CredentialField({
                         variant="ghost"
                         size="sm"
                         onClick={onToggleReveal}
-                        className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 p-0"
+                        className="absolute end-1 top-1/2 -translate-y-1/2 h-7 w-7 p-0"
                         aria-label={revealLabel}
                     >
                         {revealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

@@ -86,7 +86,7 @@ describeAreaStrings({
         'taskHandoff.checkout.label': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'vi'],
         'taskHandoff.block.title': ['de', 'it', 'nl'],
         'taskHandoff.block.offline': ['nl'],
-        'taskHandoff.chip.title': ['it'],
+        'taskHandoff.chip.title': ['it', 'vi'],
         'sessionGit.instructions.default': ['id'],
         'sessionGit.prPill.states.open': ['nl'],
         'sessionGit.changes.status.conflicted': ['nl'],
@@ -167,7 +167,7 @@ describeAreaStrings({
             'vi',
         ],
         'checkouts.group.work': ['id', 'pt', 'vi'],
-        'checkouts.row.taskBadge': ['it'],
+        'checkouts.row.taskBadge': ['it', 'vi'],
         'checkouts.row.containerBadge': ['de', 'it', 'nl', 'tr', 'vi'],
         'checkouts.disabled.offline': ['nl'],
         'checkouts.gitLine.worktree': [

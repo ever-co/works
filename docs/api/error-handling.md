@@ -23,6 +23,25 @@ Most API errors follow the NestJS default JSON structure:
 
 An exception thrown with an object, such as `new BadRequestException({ status: 'error', message })`, returns that object as the body instead.
 
+### Refusals with a code
+
+Some refusals carry a stable `code` next to the usual fields:
+
+```json
+{
+	"statusCode": 409,
+	"message": "Task cannot transition to done — has 2 open blocker(s).",
+	"error": "Conflict",
+	"code": "TASK_BLOCKERS_OPEN"
+}
+```
+
+Decide by the `code`, never by the text of `message`: messages are in English and their wording can change. When an answer has no `code`, or one your client does not know, show the `message`. The codes of a page's routes are listed on that page, for example [the Task codes](./tasks.md#refusal-codes) and [`ACCOUNT_REQUIRED`](./guards-interceptors.md).
+
+A full seat allowance has its name in `error` instead of a `code`: adding a member or an Agent then answers `402` with `"error": "SeatLimitExceeded"` and the counts `used` and `allowance`.
+
+### Validation errors
+
 For validation errors, the response includes an array of messages:
 
 ```json

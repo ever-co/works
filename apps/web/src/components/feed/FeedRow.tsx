@@ -147,7 +147,7 @@ export function FeedRow({
                 dateTime={entry.createdAt}
                 title={new Date(entry.createdAt).toLocaleString(locale)}
                 suppressHydrationWarning
-                className="w-24 shrink-0 text-right text-xs tabular-nums text-text-muted dark:text-text-muted-dark"
+                className="w-24 shrink-0 text-end text-xs tabular-nums text-text-muted dark:text-text-muted-dark"
             >
                 {relative}
             </time>

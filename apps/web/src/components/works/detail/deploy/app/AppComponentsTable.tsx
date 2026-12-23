@@ -29,20 +29,20 @@ export function AppComponentsTable({ components, canReadLogs, onLogs }: AppCompo
 
     return (
         <div className="overflow-x-auto" data-testid="app-components-table">
-            <table className="w-full text-left text-sm">
+            <table className="w-full text-start text-sm">
                 <caption className="sr-only">{t('caption')}</caption>
                 <thead className="text-xs text-text-secondary">
                     <tr>
-                        <th scope="col" className="py-1 pr-3 font-medium">
+                        <th scope="col" className="py-1 pe-3 font-medium">
                             {t('name')}
                         </th>
-                        <th scope="col" className="py-1 pr-3 font-medium">
+                        <th scope="col" className="py-1 pe-3 font-medium">
                             {t('ready')}
                         </th>
-                        <th scope="col" className="py-1 pr-3 font-medium">
+                        <th scope="col" className="py-1 pe-3 font-medium">
                             {t('restarts')}
                         </th>
-                        <th scope="col" className="py-1 pr-3 font-medium">
+                        <th scope="col" className="py-1 pe-3 font-medium">
                             {t('lastStop')}
                         </th>
                         {canReadLogs && (
@@ -66,7 +66,7 @@ export function AppComponentsTable({ components, canReadLogs, onLogs }: AppCompo
                                 data-testid="app-component-row"
                                 data-name={component.name}
                             >
-                                <td className="py-1.5 pr-3">
+                                <td className="py-1.5 pe-3">
                                     <code className="text-xs font-semibold">{component.name}</code>{' '}
                                     <span className="text-xs text-text-muted">
                                         {t(`roles.${component.role}`)}
@@ -74,7 +74,7 @@ export function AppComponentsTable({ components, canReadLogs, onLogs }: AppCompo
                                 </td>
                                 <td
                                     className={cn(
-                                        'py-1.5 pr-3 tabular-nums',
+                                        'py-1.5 pe-3 tabular-nums',
                                         down
                                             ? 'font-medium text-red-600 dark:text-red-400'
                                             : short
@@ -87,8 +87,8 @@ export function AppComponentsTable({ components, canReadLogs, onLogs }: AppCompo
                                         desired: component.desired,
                                     })}
                                 </td>
-                                <td className="py-1.5 pr-3 tabular-nums">{component.restarts}</td>
-                                <td className="py-1.5 pr-3 text-xs text-text-secondary">
+                                <td className="py-1.5 pe-3 tabular-nums">{component.restarts}</td>
+                                <td className="py-1.5 pe-3 text-xs text-text-secondary">
                                     {component.lastTerminationReason ?? '—'}
                                     {oomRecent && (
                                         <span
@@ -100,7 +100,7 @@ export function AppComponentsTable({ components, canReadLogs, onLogs }: AppCompo
                                     )}
                                 </td>
                                 {canReadLogs && (
-                                    <td className="py-1.5 text-right">
+                                    <td className="py-1.5 text-end">
                                         <Button
                                             type="button"
                                             size="sm"
@@ -110,7 +110,7 @@ export function AppComponentsTable({ components, canReadLogs, onLogs }: AppCompo
                                             data-testid="app-component-logs"
                                         >
                                             <ScrollText
-                                                className="mr-1 h-3.5 w-3.5"
+                                                className="me-1 h-3.5 w-3.5"
                                                 aria-hidden="true"
                                             />
                                             {t('logs')}

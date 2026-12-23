@@ -4489,6 +4489,7 @@ export class KnowledgeBaseService {
                     path,
                     class: klass,
                     source: 'imported',
+                    title: docRow.title,
                 },
             );
             return docRow;
@@ -4776,7 +4777,13 @@ export class KnowledgeBaseService {
                 input.userId,
                 ActivityActionType.KB_DOCUMENT_CREATED,
                 `Created KB document ${path}`,
-                { documentId: docRow.id, path, class: klass, source: 'imported' },
+                {
+                    documentId: docRow.id,
+                    path,
+                    class: klass,
+                    source: 'imported',
+                    title: docRow.title,
+                },
             );
             return docRow;
         } catch (error) {
@@ -5338,6 +5345,7 @@ export class KnowledgeBaseService {
                     documentId: doc.id,
                     workId: doc.workId ?? null,
                     organizationId: doc.organizationId ?? null,
+                    title: doc.title,
                     ...details,
                 },
             });

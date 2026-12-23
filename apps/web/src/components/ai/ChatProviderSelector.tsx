@@ -135,7 +135,7 @@ export function ChatProviderSelector({
                                             <div className="w-4 h-4 rounded bg-surface-tertiary dark:bg-surface-tertiary-dark" />
                                         )}
                                     </div>
-                                    <span className="flex-1 text-left font-medium whitespace-nowrap">
+                                    <span className="flex-1 text-start font-medium whitespace-nowrap">
                                         {provider.name}
                                     </span>
                                     {isDisabled && (

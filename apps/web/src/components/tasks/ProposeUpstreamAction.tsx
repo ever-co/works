@@ -97,12 +97,12 @@ export function ProposeUpstreamAction({ view }: { view: ProposeUpstreamActionVie
                 aria-describedby="propose-upstream-reason"
                 data-testid="propose-upstream-button"
             >
-                <GitPullRequestArrow className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                <GitPullRequestArrow className="me-1.5 h-3.5 w-3.5" aria-hidden="true" />
                 {t('action')}
             </Button>
             <p
                 id="propose-upstream-reason"
-                className="max-w-xs text-right text-xs text-text-muted dark:text-text-muted-dark"
+                className="max-w-xs text-end text-xs text-text-muted dark:text-text-muted-dark"
                 data-testid="propose-upstream-reason"
             >
                 {reason}

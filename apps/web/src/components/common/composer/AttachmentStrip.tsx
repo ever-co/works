@@ -471,14 +471,16 @@ function FolderFileList({
                             {previewable ? (
                                 <button
                                     type="button"
+                                    dir="auto"
                                     onClick={() => onOpenFile(f.localId)}
-                                    className="min-w-0 flex-1 truncate text-start text-[11px] text-text underline-offset-2 hover:underline dark:text-text-dark"
+                                    className="min-w-0 flex-1 truncate text-[11px] text-text underline-offset-2 hover:underline dark:text-text-dark"
                                     title={t('attachment.preview', { name: relative })}
                                 >
                                     {relative}
                                 </button>
                             ) : (
                                 <span
+                                    dir="auto"
                                     className="min-w-0 flex-1 truncate text-[11px] text-text dark:text-text-dark"
                                     title={relative}
                                 >

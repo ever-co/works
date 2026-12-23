@@ -51,7 +51,7 @@ export function MoveTaskMenu(props: MoveTaskMenuProps) {
     };
 
     return (
-        <div className="relative inline-block text-left w-full">
+        <div className="relative inline-block text-start w-full">
             <button
                 type="button"
                 aria-haspopup="menu"

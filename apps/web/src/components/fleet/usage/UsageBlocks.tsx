@@ -148,7 +148,8 @@ export function UsageByModel({
                         >
                             <button
                                 type="button"
-                                className="min-w-0 truncate text-start font-mono text-xs hover:underline"
+                                dir="auto"
+                                className="min-w-0 truncate font-mono text-xs hover:underline"
                                 onClick={() => onModel(line.model)}
                             >
                                 {line.costCents === null
