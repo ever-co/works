@@ -37,7 +37,7 @@ const ROWS: { [P in ReportPath]: Partial<ReportRows[P]> } = {
     },
     '/api/skills': { title: 'Write', ownerType: 'tenant', cardState: 'missing_requirements' },
     '/api/skills/catalog': { title: 'Write', tags: ['writing', 'seo'] },
-    '/api/notifications': { type: 'info', category: 'task', isRead: false, createdAt },
+    '/api/notifications': { type: 'info', category: 'generation', isRead: false, createdAt },
     '/api/notification-channels': { pluginId: 'slack-channel', disabledAt: null },
     '/api/webhooks': { status: 'disabled' },
     '/api/webhooks/deliveries': { status: 'delivered', createdAt },
