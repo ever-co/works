@@ -63,6 +63,18 @@ function ComponentView({ artifact }: { artifact: ComponentArtifact }) {
 /** Of the space the legend leaves: long words need more legend lines, and the pie must not run into them. */
 const PIE_RADIUS = '75%';
 
+/** The dark box of the other charts: the library's own box stays white in dark mode, where the text on it is light. */
+const TOOLTIP_STYLE = {
+    contentStyle: {
+        background: 'rgba(15, 23, 42, 0.9)',
+        border: '1px solid rgba(148, 163, 184, 0.2)',
+        borderRadius: 6,
+        fontSize: 12,
+    },
+    labelStyle: { color: '#cbd5e1' },
+    itemStyle: { color: '#f1f5f9' },
+};
+
 function ChartView({ artifact }: { artifact: ChartArtifact }) {
     const { chartType, data, xKey, series } = artifact;
 
@@ -87,7 +99,7 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
                                 <Cell key={i} fill={colorAt(i)} />
                             ))}
                         </Pie>
-                        <Tooltip />
+                        <Tooltip {...TOOLTIP_STYLE} />
                         <Legend />
                     </PieChart>
                 </ResponsiveContainer>
@@ -103,7 +115,7 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
                         <CartesianGrid strokeDasharray="3 3" stroke="currentColor" opacity={0.1} />
                         <XAxis dataKey={xKey} fontSize={11} />
                         <YAxis fontSize={11} width="auto" />
-                        <Tooltip />
+                        <Tooltip {...TOOLTIP_STYLE} />
                         <Legend />
                         {series.map((s, i) => (
                             <Bar
@@ -119,7 +131,7 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
                         <CartesianGrid strokeDasharray="3 3" stroke="currentColor" opacity={0.1} />
                         <XAxis dataKey={xKey} fontSize={11} />
                         <YAxis fontSize={11} width="auto" />
-                        <Tooltip />
+                        <Tooltip {...TOOLTIP_STYLE} />
                         <Legend />
                         {series.map((s, i) => (
                             <Area
@@ -138,7 +150,7 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
                         <CartesianGrid strokeDasharray="3 3" stroke="currentColor" opacity={0.1} />
                         <XAxis dataKey={xKey} fontSize={11} />
                         <YAxis fontSize={11} width="auto" />
-                        <Tooltip />
+                        <Tooltip {...TOOLTIP_STYLE} />
                         <Legend />
                         {series.map((s, i) => (
                             <Line
