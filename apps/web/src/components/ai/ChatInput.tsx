@@ -25,11 +25,15 @@ import {
     type ComposerHighlightHandle,
 } from './conversations/ComposerHighlightLayer';
 import { formatKilobytes } from './conversations/MessageRetryBar';
+import type { UnsentMessage } from './use-waiting-messages';
 
 interface ChatInputProps {
     isStreaming: boolean;
     onSubmit: (text: string, attachments: ReadonlyArray<ChatAttachmentRef>) => void;
     onStop: () => void;
+    /** A message that could not go out: its text and files come back into the field. */
+    unsent?: UnsentMessage | null;
+    onUnsentTaken?: () => void;
     // ── Named Conversations with an Agent. Every prop below is optional and
     // off by default, so the assistant's composer renders exactly as before.
     /** Replaces the assistant's placeholder (e.g. "Message Nova…"). */
@@ -46,6 +50,8 @@ export function ChatInput({
     isStreaming,
     onSubmit,
     onStop,
+    unsent = null,
+    onUnsentTaken,
     placeholder,
     mentions = false,
     maxBodyBytes,
@@ -60,7 +66,7 @@ export function ChatInput({
     const activeProvider = providers.find((p) => p.id === selectedProvider);
     const textareaRef = useRef<HTMLTextAreaElement | null>(null);
     const inputRef = useRef('');
-    const { items, addFiles, remove, clear, readyRefs, uploading } = useChatAttachments();
+    const { items, addFiles, remove, clear, restore, readyRefs, uploading } = useChatAttachments();
     const [dragging, setDragging] = useState(false);
     // Mirrors `inputRef` into state ONLY so the send button can re-evaluate
     // its enabled state. The textarea stays uncontrolled — making it
@@ -127,6 +133,18 @@ export function ChatInput({
         el.style.height = 'auto';
         el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
     };
+
+    useEffect(() => {
+        if (!unsent) return;
+        const text = [unsent.text, inputRef.current].filter(Boolean).join('\n\n');
+        inputRef.current = text;
+        if (textareaRef.current) textareaRef.current.value = text;
+        autoResize();
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot: the message is handed over once.
+        setHasText(text.length > 0);
+        restore(unsent.attachments);
+        onUnsentTaken?.();
+    }, [unsent, onUnsentTaken, restore]);
 
     // An attachment with no text is a legitimate message ("here, look at
     // this"), so send unlocks on EITHER. What it must never do is fire
