@@ -104,7 +104,7 @@ describeAreaStrings({
         'manual.slugLabel': ['zh'],
         'repo.descriptionLabel': ['fr'],
     },
-    leafCount: 446,
+    leafCount: 447,
 });
 
 /**
