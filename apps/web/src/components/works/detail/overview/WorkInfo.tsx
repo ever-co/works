@@ -285,9 +285,11 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
                     .filter((item) => item.active !== false)
                     .map((item) => (
                         <div key={item.label} className="flex items-start gap-3 px-5 py-3">
-                            <div className="flex items-center gap-1.5 w-32 shrink-0 pt-0.5 text-text-muted dark:text-text-muted-dark">
+                            <div className="flex items-center gap-1.5 w-32 shrink-0 [&>svg]:shrink-0 pt-0.5 text-text-muted dark:text-text-muted-dark">
                                 {item.icon}
-                                <span className="text-xs">{item.label}</span>
+                                <span className="min-w-0 text-xs break-words hyphens-auto">
+                                    {item.label}
+                                </span>
                             </div>
                             <div className="flex-1 text-xs text-text dark:text-text-dark">
                                 {item.value instanceof Date ? (
