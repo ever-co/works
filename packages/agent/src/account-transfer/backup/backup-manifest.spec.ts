@@ -124,7 +124,7 @@ describe('buildManifest', () => {
         ]);
     });
 
-    it('states all nine exclusion categories rather than omitting them silently', () => {
+    it('states every exclusion category rather than omitting it silently', () => {
         expect(manifestWith().exclusions).toEqual(BACKUP_EXCLUSIONS);
     });
 
