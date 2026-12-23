@@ -25,7 +25,12 @@ import type {
     TaskSubtasksMeta,
 } from '@/lib/api/tasks';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
-import { postTaskChatAction, transitionTaskAction, updateTaskAction } from '@/app/actions/tasks';
+import {
+    postTaskChatAction,
+    transitionTaskBoardAction,
+    updateTaskAction,
+} from '@/app/actions/tasks';
+import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { TaskScheduleSection } from './TaskScheduleSection';
 import { TaskChatMessageText } from './TaskChatMessageText';
 import { TaskPlanningSection } from './TaskPlanningSection';
@@ -187,6 +192,7 @@ export function TaskDetailClient({
     initialRuns?: AgentRunSession[];
 }) {
     const t = useTranslations('dashboard.tasksPage.detail');
+    const tRefusal = useTranslations('dashboard.tasksPage.refusal');
     const dateTimeText = useDateTimeText();
     const tTasks = useTranslations('dashboard.tasksPage');
     const tStatus = useTranslations('dashboard.tasksPage.status');
@@ -257,8 +263,12 @@ export function TaskDetailClient({
         startTransition(() => {
             void (async () => {
                 try {
-                    const updated = await transitionTaskAction(task.id, to);
-                    setCurrentStatus(updated.status);
+                    const result = await transitionTaskBoardAction(task.id, to);
+                    if (!result.ok) {
+                        setTransitionError(taskRefusalText(result, tRefusal, 'Transition failed'));
+                        return;
+                    }
+                    setCurrentStatus(result.task.status);
                 } catch (err) {
                     setTransitionError(readableErrorMessage(err, 'Transition failed'));
                 }
