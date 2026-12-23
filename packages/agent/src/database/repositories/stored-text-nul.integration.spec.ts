@@ -10,11 +10,15 @@ import { Task } from '../../entities/task.entity';
 import { TaskChatMessage } from '../../entities/task-chat-message.entity';
 import { TenantEmailAddress } from '../../entities/tenant-email-address.entity';
 import { User } from '../../entities/user.entity';
+import { DefaultInboundEmailDispatcher } from '../../notifications/default-inbound-email-dispatcher.service';
 import { ActivityLogRepository } from './activity-log.repository';
+import type { AgentEmailAssignmentRepository } from './agent-email-assignment.repository';
 import { AgentRunLogRepository } from './agent-run-log.repository';
 import { ConversationRepository } from './conversation.repository';
+import type { EmailConversationRepository } from './email-conversation.repository';
 import { EmailMessageRepository } from './email-message.repository';
 import { TaskChatMessageRepository } from './task-side.repositories';
+import type { TenantEmailAddressRepository } from './tenant-email-address.repository';
 
 /**
  * A text a model or a computer wrote can carry a NUL character. PostgreSQL
@@ -226,6 +230,51 @@ describe.each(agentTestDatabaseEngines())(
 
             const stored = await rows.findOneByOrFail({ id: entry.id });
             expect([stored.status, stored.failureReason]).toEqual(['failed', 'provider said no']);
+        });
+
+        it('stores an inbound sender address and its ids with U+FFFD in its place', async () => {
+            const addresses = dataSource.getRepository(TenantEmailAddress);
+            const address = await addresses.save(
+                addresses.create({
+                    userId,
+                    address: 'desk@agents.example.com',
+                    direction: 'inbound',
+                    pluginId: 'postmark',
+                    providerSettings: {},
+                } as Partial<TenantEmailAddress>),
+            );
+            const rows = dataSource.getRepository(EmailMessage);
+            const dispatcher = new DefaultInboundEmailDispatcher(
+                { findById: async () => address } as unknown as TenantEmailAddressRepository,
+                {
+                    findByEmailAddress: async () => [
+                        { agentId: RUN_ID, dispatchMode: 'task-spawn' },
+                    ],
+                } as unknown as AgentEmailAssignmentRepository,
+                new EmailMessageRepository(rows),
+                {} as EmailConversationRepository,
+                { spawnTaskForInboundEmail: async () => null },
+            );
+
+            await dispatcher.dispatch({
+                pluginId: 'postmark',
+                recipient: { emailAddressId: address.id, userId },
+                providerMessageId: 'pm-nul-sender',
+                from: 'ow\u0000ner@example.com',
+                to: ['desk@agents.example.com'],
+                subject: 'Hello',
+                bodyText: 'Hi.',
+                receivedAt: new Date('2026-12-23T12:00:00Z'),
+                messageIdHeader: 'own\u0000@example.com',
+                inReplyTo: 'parent\u0000@example.com',
+            });
+
+            const stored = await rows.findOneByOrFail({ providerMessageId: 'pm-nul-sender' });
+            expect([stored.from, stored.messageIdHeader, stored.inReplyTo]).toEqual([
+                'ow\ufffdner@example.com',
+                'own\ufffd@example.com',
+                'parent\ufffd@example.com',
+            ]);
         });
     },
 );
