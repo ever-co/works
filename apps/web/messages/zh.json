@@ -18873,5 +18873,14 @@
             "notFound": "找不到此邀请。请从邮件中重新复制链接。",
             "other": "无法接受此邀请。如果您尚未登录，请使用下方的任一选项。"
         }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "确认电子邮件地址",
+        "title": "确认此电子邮件地址",
+        "intro": "添加此地址是为了让 AI 代理用它发送邮件。仅在您知情的情况下进行确认。",
+        "confirm": "确认此地址",
+        "confirming": "正在确认…",
+        "confirmed": "地址已确认。代理现在可以用它发送邮件。",
+        "invalid": "此链接无效或已过期（链接有效期为 24 小时）。请从 {settings} → {integrations} → {emails} 发送新链接。"
     }
 }

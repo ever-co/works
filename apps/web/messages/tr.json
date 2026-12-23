@@ -18873,5 +18873,14 @@
             "notFound": "Bu daveti bulamadık. Bağlantıyı e-postanızdan yeniden kopyalayın.",
             "other": "Bu daveti kabul edemedik. Henüz giriş yapmadıysanız aşağıdaki seçeneklerden birini kullanın."
         }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "E-posta adresini doğrula",
+        "title": "Bu e-posta adresini doğrulayın",
+        "intro": "Bu adres, yapay zekâ ajanlarının e-posta göndermesi için eklendi. Yalnızca bunu bekliyorsanız doğrulayın.",
+        "confirm": "Bu adresi doğrula",
+        "confirming": "Doğrulanıyor…",
+        "confirmed": "Adres doğrulandı. Ajanlar artık bu adresten e-posta gönderebilir.",
+        "invalid": "Bu bağlantı geçersiz veya süresi dolmuş (bağlantılar 24 saat çalışır). {settings} → {integrations} → {emails} bölümünden yenisini gönderin."
     }
 }

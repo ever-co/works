@@ -19020,5 +19020,14 @@
             "notFound": "We could not find this invitation. Copy the link from your email again.",
             "other": "We could not accept this invitation. If you are not signed in yet, use one of the options below."
         }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Confirm email address",
+        "title": "Confirm this email address",
+        "intro": "This address was added for AI agents to send email from. Confirm it only if you expected this.",
+        "confirm": "Confirm this address",
+        "confirming": "Confirming…",
+        "confirmed": "Address confirmed. Agents can now send email from it.",
+        "invalid": "This link is invalid or has expired (links work for 24 hours). Send a new one from {settings} → {integrations} → {emails}."
     }
 }

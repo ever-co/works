@@ -18872,5 +18872,14 @@
             "notFound": "No encontramos esta invitación. Vuelve a copiar el enlace de tu correo.",
             "other": "No pudimos aceptar esta invitación. Si aún no has iniciado sesión, usa una de las opciones de abajo."
         }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Confirmar dirección de correo electrónico",
+        "title": "Confirma esta dirección de correo electrónico",
+        "intro": "Esta dirección se añadió para que los agentes de IA envíen correos desde ella. Confírmala solo si lo esperabas.",
+        "confirm": "Confirmar esta dirección",
+        "confirming": "Confirmando…",
+        "confirmed": "Dirección confirmada. Los agentes ya pueden enviar correos desde ella.",
+        "invalid": "Este enlace no es válido o ha caducado (los enlaces funcionan durante 24 horas). Envía uno nuevo desde {settings} → {integrations} → {emails}."
     }
 }

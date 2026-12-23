@@ -18872,5 +18872,14 @@
             "notFound": "Diese Einladung wurde nicht gefunden. Kopieren Sie den Link noch einmal aus Ihrer E-Mail.",
             "other": "Die Einladung konnte nicht angenommen werden. Wenn Sie noch nicht angemeldet sind, nutzen Sie eine der Möglichkeiten unten."
         }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "E-Mail-Adresse bestätigen",
+        "title": "Diese E-Mail-Adresse bestätigen",
+        "intro": "Diese Adresse wurde hinzugefügt, damit KI-Agenten davon E-Mails senden können. Bestätigen Sie sie nur, wenn Sie das erwartet haben.",
+        "confirm": "Diese Adresse bestätigen",
+        "confirming": "Wird bestätigt…",
+        "confirmed": "Adresse bestätigt. Agenten können jetzt E-Mails von ihr senden.",
+        "invalid": "Dieser Link ist ungültig oder abgelaufen (Links gelten 24 Stunden). Senden Sie einen neuen unter {settings} → {integrations} → {emails}."
     }
 }

@@ -18873,5 +18873,14 @@
             "notFound": "Não encontramos este convite. Copie o link do seu e-mail novamente.",
             "other": "Não foi possível aceitar este convite. Se você ainda não entrou, use uma das opções abaixo."
         }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Confirmar endereço de e-mail",
+        "title": "Confirme este endereço de e-mail",
+        "intro": "Este endereço foi adicionado para que agentes de IA enviem e-mails a partir dele. Confirme somente se você esperava por isso.",
+        "confirm": "Confirmar este endereço",
+        "confirming": "Confirmando…",
+        "confirmed": "Endereço confirmado. Os agentes já podem enviar e-mails a partir dele.",
+        "invalid": "Este link é inválido ou expirou (os links funcionam por 24 horas). Envie um novo em {settings} → {integrations} → {emails}."
     }
 }

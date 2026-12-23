@@ -18873,5 +18873,14 @@
             "notFound": "Kami tidak menemukan undangan ini. Salin lagi tautannya dari email Anda.",
             "other": "Kami tidak dapat menerima undangan ini. Jika Anda belum masuk, gunakan salah satu pilihan di bawah."
         }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Konfirmasi alamat email",
+        "title": "Konfirmasi alamat email ini",
+        "intro": "Alamat ini ditambahkan agar agen AI mengirim email darinya. Konfirmasi hanya jika Anda memang mengharapkannya.",
+        "confirm": "Konfirmasi alamat ini",
+        "confirming": "Mengonfirmasi…",
+        "confirmed": "Alamat dikonfirmasi. Agen kini bisa mengirim email darinya.",
+        "invalid": "Tautan ini tidak valid atau sudah kedaluwarsa (tautan berlaku 24 jam). Kirim yang baru dari {settings} → {integrations} → {emails}."
     }
 }

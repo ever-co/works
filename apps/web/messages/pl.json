@@ -18873,5 +18873,14 @@
             "notFound": "Nie znaleźliśmy tego zaproszenia. Skopiuj link ponownie z wiadomości e-mail.",
             "other": "Nie udało się zaakceptować tego zaproszenia. Jeśli nie masz jeszcze aktywnej sesji, skorzystaj z jednej z opcji poniżej."
         }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Potwierdzenie adresu e-mail",
+        "title": "Potwierdź ten adres e-mail",
+        "intro": "Ten adres dodano, aby agenci AI mogli wysyłać z niego wiadomości. Potwierdź go tylko wtedy, gdy się tego spodziewasz.",
+        "confirm": "Potwierdź ten adres",
+        "confirming": "Potwierdzanie…",
+        "confirmed": "Adres potwierdzony. Agenci mogą teraz wysyłać z niego wiadomości.",
+        "invalid": "Ten link jest nieprawidłowy lub wygasł (linki działają przez 24 godziny). Wyślij nowy w: {settings} → {integrations} → {emails}."
     }
 }

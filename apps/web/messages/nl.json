@@ -18873,5 +18873,14 @@
             "notFound": "We konden deze uitnodiging niet vinden. Kopieer de link opnieuw uit uw e-mail.",
             "other": "We konden deze uitnodiging niet accepteren. Bent u nog niet ingelogd, gebruik dan een van de opties hieronder."
         }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "E-mailadres bevestigen",
+        "title": "Bevestig dit e-mailadres",
+        "intro": "Dit adres is toegevoegd zodat AI-agenten er e-mail vanaf kunnen sturen. Bevestig het alleen als u dit verwachtte.",
+        "confirm": "Dit adres bevestigen",
+        "confirming": "Bevestigen…",
+        "confirmed": "Adres bevestigd. Agenten kunnen er nu e-mail vanaf sturen.",
+        "invalid": "Deze link is ongeldig of verlopen (links werken 24 uur). Stuur een nieuwe via {settings} → {integrations} → {emails}."
     }
 }

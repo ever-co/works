@@ -18872,5 +18872,14 @@
             "notFound": "Cette invitation est introuvable. Copiez à nouveau le lien depuis votre e-mail.",
             "other": "Impossible d’accepter cette invitation. Si vous n’êtes pas encore connecté, utilisez l’une des options ci-dessous."
         }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Confirmer l’adresse e-mail",
+        "title": "Confirmer cette adresse e-mail",
+        "intro": "Cette adresse a été ajoutée pour que des agents IA envoient des e-mails depuis celle-ci. Ne la confirmez que si vous vous y attendiez.",
+        "confirm": "Confirmer cette adresse",
+        "confirming": "Confirmation…",
+        "confirmed": "Adresse confirmée. Les agents peuvent maintenant envoyer des e-mails depuis celle-ci.",
+        "invalid": "Ce lien n’est pas valide ou a expiré (les liens fonctionnent 24 heures). Envoyez-en un nouveau depuis {settings} → {integrations} → {emails}."
     }
 }

@@ -18873,5 +18873,14 @@
             "notFound": "Non abbiamo trovato questo invito. Copia di nuovo il link dalla tua email.",
             "other": "Non è stato possibile accettare questo invito. Se non hai ancora effettuato l’accesso, usa una delle opzioni qui sotto."
         }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Conferma indirizzo email",
+        "title": "Conferma questo indirizzo email",
+        "intro": "Questo indirizzo è stato aggiunto perché gli agenti AI inviino email da lì. Confermalo solo se te lo aspettavi.",
+        "confirm": "Conferma questo indirizzo",
+        "confirming": "Conferma in corso…",
+        "confirmed": "Indirizzo confermato. Ora gli agenti possono inviare email da questo indirizzo.",
+        "invalid": "Questo link non è valido o è scaduto (i link funzionano per 24 ore). Inviane uno nuovo da {settings} → {integrations} → {emails}."
     }
 }

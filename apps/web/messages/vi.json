@@ -18873,5 +18873,14 @@
             "notFound": "Chúng tôi không tìm thấy lời mời này. Hãy sao chép lại liên kết từ email của bạn.",
             "other": "Chúng tôi không thể chấp nhận lời mời này. Nếu bạn chưa đăng nhập, hãy dùng một trong các lựa chọn bên dưới."
         }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Xác nhận địa chỉ email",
+        "title": "Xác nhận địa chỉ email này",
+        "intro": "Địa chỉ này được thêm để các tác nhân AI gửi email từ đó. Chỉ xác nhận nếu bạn đã biết trước điều này.",
+        "confirm": "Xác nhận địa chỉ này",
+        "confirming": "Đang xác nhận…",
+        "confirmed": "Đã xác nhận địa chỉ. Giờ đây các tác nhân có thể gửi email từ địa chỉ này.",
+        "invalid": "Liên kết này không hợp lệ hoặc đã hết hạn (liên kết có hiệu lực trong 24 giờ). Hãy gửi liên kết mới từ {settings} → {integrations} → {emails}."
     }
 }
