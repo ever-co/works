@@ -121,7 +121,7 @@ export default function UsagePanel({ nodes }: FleetHubTabProps) {
             {!current ? (
                 <div className="space-y-3" aria-busy="true" data-testid="fleet-usage-loading">
                     <div className="h-5 w-2/3 rounded bg-border/60 dark:bg-border-dark/60 animate-pulse" />
-                    <div className="grid gap-3 md:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                         <div className="h-32 rounded-lg bg-border/40 dark:bg-border-dark/40 animate-pulse" />
                         <div className="h-32 rounded-lg bg-border/40 dark:bg-border-dark/40 animate-pulse" />
                     </div>
@@ -152,7 +152,7 @@ export default function UsagePanel({ nodes }: FleetHubTabProps) {
                 <>
                     <UsageTotals view={view} />
                     <UsageCatchingUp view={view} />
-                    <div className="grid gap-3 md:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                         <UsageByModel view={view} onModel={setModel} />
                         <UsageByComputer
                             view={view}

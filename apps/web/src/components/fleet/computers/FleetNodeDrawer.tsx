@@ -606,21 +606,23 @@ export function FleetNodeDrawer({
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                             {t('costCeiling.nodeHint')}
                         </p>
-                        <div className="flex items-center gap-2">
-                            <Input
-                                inputMode="decimal"
-                                value={ceilingDraft}
-                                onChange={(event) => setCeilingDraft(event.target.value)}
-                                onKeyDown={(event) => {
-                                    if (event.key === 'Enter') {
-                                        event.preventDefault();
-                                        saveCeiling();
-                                    }
-                                }}
-                                placeholder={t('costCeiling.inputPlaceholder')}
-                                aria-label={t('costCeiling.nodeTitle')}
-                                data-testid="fleet-node-cost-ceiling-input"
-                            />
+                        <div className="flex flex-wrap items-center gap-2">
+                            <div className="min-w-0 flex-[1_1_18rem]">
+                                <Input
+                                    inputMode="decimal"
+                                    value={ceilingDraft}
+                                    onChange={(event) => setCeilingDraft(event.target.value)}
+                                    onKeyDown={(event) => {
+                                        if (event.key === 'Enter') {
+                                            event.preventDefault();
+                                            saveCeiling();
+                                        }
+                                    }}
+                                    placeholder={t('costCeiling.inputPlaceholder')}
+                                    aria-label={t('costCeiling.nodeTitle')}
+                                    data-testid="fleet-node-cost-ceiling-input"
+                                />
+                            </div>
                             <Button
                                 onClick={saveCeiling}
                                 loading={isPending}

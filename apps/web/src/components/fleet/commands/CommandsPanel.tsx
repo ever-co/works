@@ -488,7 +488,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                             </Button>
                         )}
                     </header>
-                    <div className="grid gap-3 md:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                         {current.runs.map((run) => (
                             <CommandRunCard key={run.id} run={run} />
                         ))}

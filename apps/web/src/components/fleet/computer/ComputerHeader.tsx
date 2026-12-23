@@ -172,7 +172,10 @@ export function ComputerHeader({
                     ) : null}
                     <LinkLine node={node} />
                 </div>
-                <div className="flex items-center gap-2" data-testid="fleet-computer-actions">
+                <div
+                    className="flex flex-wrap items-center gap-2"
+                    data-testid="fleet-computer-actions"
+                >
                     {replacement(headerActions, 'new-session') ? (
                         renderAction(replacement(headerActions, 'new-session')!)
                     ) : (
