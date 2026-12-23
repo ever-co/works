@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "Mulai",
         "title": "Selamat datang di Ever Works",
-        "subtitle": "Buat dan terbitkan karya pertama Anda dalam hitungan menit.",
+        "subtitle": "Buat dan terbitkan Work pertama Anda dalam hitungan menit.",
         "skipButton": "Lewati untuk sekarang",
         "nextButton": "Berikutnya",
         "stepIndex": "Langkah {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Apa itu Ever Works?",
                 "description": "Ever Works adalah pembuat karya open-source. Buat karya konten terstruktur — alat, pekerjaan, tautan, produk — dan terbitkan sebagai situs web langsung.",
-                "detail": "Mari kita siapkan Anda. Hubungkan penyedia Anda di bawah ini, lalu buat karya pertama Anda.",
+                "detail": "Mari kita siapkan Anda. Hubungkan penyedia Anda di bawah ini, lalu buat Work pertama Anda.",
                 "feature1": {
                     "title": "Konten bertenaga AI",
                     "description": "Hasilkan dan perkaya item karya secara otomatis menggunakan penyedia AI Anda."
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Didukung Git",
-                    "description": "Setiap karya adalah repositori GitHub yang Anda miliki dan kendalikan."
+                    "description": "Setiap Work adalah repositori GitHub yang Anda miliki dan kendalikan."
                 }
             },
             "work": {
                 "title": "Buat Work pertama Anda",
-                "description": "Karya adalah pusat konten Anda. Tambahkan item, konfigurasikan tata letak, dan terbitkan dengan satu klik.",
-                "detail": "Anda sudah siap! Buat karya pertama Anda untuk mulai membangun dan menerbitkan konten.",
+                "description": "Work adalah pusat konten Anda. Tambahkan item, konfigurasikan tata letak, dan terbitkan dengan satu klik.",
+                "detail": "Anda sudah siap! Buat Work pertama Anda untuk mulai membangun dan menerbitkan konten.",
                 "action": "Buat Work"
             },
             "publish": {
                 "title": "Hidupkan",
-                "description": "Hubungkan Vercel atau GitHub untuk menerapkan karya Anda sebagai situs web publik — tidak perlu konfigurasi hosting.",
+                "description": "Hubungkan Vercel atau GitHub untuk menerapkan Work Anda sebagai situs web publik — tidak perlu konfigurasi hosting.",
                 "action": "Siapkan penerbitan"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "Pilih model",
-                    "description": "Pilih model Codex yang ingin Anda jalankan untuk pembuatan karya end-to-end."
+                    "description": "Pilih model Codex yang ingin Anda jalankan untuk pembuatan Work end-to-end."
                 },
                 "credentials": {
                     "title": "Tambahkan kredensial",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "Pengaturan SIM AI",
             "title": "Siapkan SIM AI dalam dua langkah",
-            "subtitle": "Tambahkan kunci API SIM AI Anda dan verifikasi koneksi untuk mulai mendelegasikan pembuatan karya ke alur kerja SIM.",
+            "subtitle": "Tambahkan kunci API SIM AI Anda dan verifikasi koneksi untuk mulai mendelegasikan pembuatan Work ke alur kerja SIM.",
             "stepIndex": "Langkah {index}",
             "continueButton": "Lanjutkan",
             "steps": {
@@ -1363,7 +1363,7 @@
         "title": "Dasbor",
         "connectGithub": {
             "title": "Hubungkan akun GitHub Anda",
-            "description": "GitHub diperlukan untuk membuat dan mengelola repositori karya. Hubungkan akun Anda untuk memulai.",
+            "description": "GitHub diperlukan untuk membuat dan mengelola repositori Work. Hubungkan akun Anda untuk memulai.",
             "connect": "Hubungkan GitHub",
             "dismiss": "Saya akan melakukannya nanti"
         },
@@ -3970,8 +3970,8 @@
                 "attach": "Lampirkan",
                 "detach": "Lepaskan",
                 "detachDialog": {
-                    "title": "Lepaskan Karya ini?",
-                    "body": "{title} akan dihapus dari Misi ini. Karya itu sendiri tidak pernah diubah — tindakan ini hanya menghapus referensinya.",
+                    "title": "Lepaskan Work ini?",
+                    "body": "{title} akan dihapus dari Misi ini. Work itu sendiri tidak pernah diubah — tindakan ini hanya menghapus referensinya.",
                     "confirm": "Lepaskan Work",
                     "cancel": "Batal",
                     "detaching": "Melepaskan…",
@@ -4033,7 +4033,7 @@
             },
             "deleteDialog": {
                 "title": "Hapus Misi ini?",
-                "body": "{title} akan dihapus secara permanen. Ide dan Karya turunan tetap dipertahankan, tetapi tautan baliknya ke Misi ini terputus. Tindakan ini tidak dapat dibatalkan.",
+                "body": "{title} akan dihapus secara permanen. Ide dan Works turunan tetap dipertahankan, tetapi tautan baliknya ke Misi ini terputus. Tindakan ini tidak dapat dibatalkan.",
                 "confirm": "Hapus Misi",
                 "cancel": "Batal",
                 "deleting": "Menghapus…",
@@ -4444,8 +4444,8 @@
                 },
                 "quickTips": {
                     "title": "Tips Cepat",
-                    "tip1": "Buat karya pertama Anda dengan mengklik tombol 'Buat Karya' di dasbor.",
-                    "tip2": "Gunakan generator AI untuk mengisi karya Anda secara otomatis dengan item relevan.",
+                    "tip1": "Buat Work pertama Anda dengan mengklik tombol 'Buat Work' di dasbor.",
+                    "tip2": "Gunakan generator AI untuk mengisi Work Anda secara otomatis dengan item relevan.",
                     "tip3": "Hubungkan akun GitHub Anda untuk menyinkronkan dan menerapkan karya Anda sebagai repositori.",
                     "tip4": "Tekan ? kapan saja untuk membuka kembali panel Bantuan & Sumber Daya ini."
                 },
@@ -5072,12 +5072,12 @@
             },
             "empty": {
                 "title": "Belum ada karya",
-                "description": "Buat karya bertenaga AI pertama Anda untuk mulai mengatur dan memamerkan konten Anda.",
+                "description": "Buat Work bertenaga AI pertama Anda untuk mulai mengatur dan memamerkan konten Anda.",
                 "action": "Buat Work Pertama Anda",
                 "notFound": {
                     "title": "Tidak ditemukan karya",
                     "withSearch": "Coba sesuaikan istilah pencarian Anda",
-                    "withoutSearch": "Buat karya bertenaga AI pertama Anda untuk memulai"
+                    "withoutSearch": "Buat Work bertenaga AI pertama Anda untuk memulai"
                 }
             },
             "viewMode": {
@@ -5147,14 +5147,14 @@
                 "columnShow": "Tampilkan",
                 "columnPin": "Sematkan",
                 "notLive": "Tidak aktif — tidak ada alamat",
-                "exposureOff": "Disembunyikan oleh Karya · Aktifkan di pengaturan Karya",
+                "exposureOff": "Disembunyikan oleh Work · Aktifkan di pengaturan Work",
                 "pinCounter": "{count} dari 6 sematan terpakai",
                 "pinLimit": "Enam sematan adalah batasnya. Lepas satu dulu.",
                 "moveUp": "Pindahkan ke atas",
                 "moveDown": "Pindahkan ke bawah",
                 "sectionPlatforms": "Aplikasi Ever",
                 "sectionWorksShort": "Aplikasi Anda",
-                "exposureOffAction": "Disembunyikan oleh Karya · Aktifkan di pengaturan Karya",
+                "exposureOffAction": "Disembunyikan oleh Work · Aktifkan di pengaturan Work",
                 "showToggleLabel": "Tampilkan {name}",
                 "pinToggleLabel": "Sematkan {name}",
                 "dragHandleLabel": "Susun ulang {name}",
@@ -5396,9 +5396,9 @@
                     "title": "Pipeline Default",
                     "description": "Pilih pipeline mana yang digunakan secara default saat menghasilkan item karya.",
                     "autoLabel": "Otomatis",
-                    "autoDescription": "Gunakan pipeline yang diselesaikan sistem untuk setiap karya",
+                    "autoDescription": "Gunakan pipeline yang diselesaikan sistem untuk setiap Work",
                     "enforceLabel": "Terapkan default ini",
-                    "enforceDescription": "Selalu pra-pilih pipeline ini, bahkan ketika karya memiliki pipeline sendiri yang dikonfigurasi. Anda masih dapat mengganti pipeline secara manual di formulir.",
+                    "enforceDescription": "Selalu pra-pilih pipeline ini, bahkan ketika sebuah Work memiliki pipeline sendiri yang dikonfigurasi. Anda masih dapat mengganti pipeline secara manual di formulir.",
                     "saveFailed": "Gagal menyimpan pipeline default"
                 },
                 "voiceDefault": {
@@ -5416,7 +5416,7 @@
                 "subtitle": "Perbarui informasi profil dan avatar Anda",
                 "budgetAlerts": {
                     "title": "Email peringatan anggaran",
-                    "description": "Terima email saat pengeluaran bulanan sebuah karya melewati 75%, 90%, 100%, atau melampaui batas. Notifikasi di dalam aplikasi selalu dikirim, apa pun pengaturan ini.",
+                    "description": "Terima email saat pengeluaran bulanan sebuah Work melewati 75%, 90%, 100%, atau melampaui batas. Notifikasi di dalam aplikasi selalu dikirim, apa pun pengaturan ini.",
                     "toggleLabel": "Kirimi saya email peringatan anggaran"
                 },
                 "fields": {
@@ -5509,7 +5509,7 @@
                     "cannotDisconnect": "Tambahkan dulu cara masuk lain — Ever ID adalah satu-satunya cara yang dimiliki akun ini.",
                     "setPassword": "Atur kata sandi",
                     "turnedOff": "Masuk dengan Ever ID dinonaktifkan di instalasi ini.",
-                    "appsTitle": "Aplikasi yang dapat melihat Karya Aplikasi Anda",
+                    "appsTitle": "Aplikasi yang dapat melihat App Works Anda",
                     "appLastUsed": "{app} — terakhir dipakai {ago}",
                     "manageInEverId": "Kelola di Ever ID",
                     "opensInNewTab": "(terbuka di tab baru)",
@@ -7317,7 +7317,7 @@
         },
         "adminUsage": {
             "title": "Penggunaan platform",
-            "description": "Pengeluaran lintas pengguna dan lintas karya untuk periode saat ini. Hanya untuk operator self-hosted.",
+            "description": "Pengeluaran lintas pengguna dan lintas Work untuk periode saat ini. Hanya untuk operator self-hosted.",
             "periodLabel": "{period}",
             "totalSpend": "Total pengeluaran: {amount}",
             "empty": "Tidak ada penggunaan yang tercatat pada periode ini.",
@@ -7508,7 +7508,7 @@
                 "trigger": "Agen",
                 "heading": "Agen untuk Work ini",
                 "emptyTitle": "Belum ada Agen",
-                "emptySubtitle": "Buat Agen untuk mengotomatiskan Karya ini.",
+                "emptySubtitle": "Buat Agen untuk mengotomatiskan Work ini.",
                 "pause": "Jeda Agen",
                 "activate": "Aktifkan Agen",
                 "pausedToast": "Agen dijeda",
@@ -7517,20 +7517,20 @@
                 "newAgent": "Agen Baru",
                 "moreAgents": "+{count} lainnya",
                 "assignExisting": "Tetapkan yang ada",
-                "assignTitle": "Tetapkan Agen ke Karya ini",
-                "assignSubtitle": "Tempatkan Agen yang sudah Anda miliki pada Karya ini alih-alih membuat yang baru.",
+                "assignTitle": "Tetapkan Agen ke Work ini",
+                "assignSubtitle": "Tempatkan Agen yang sudah Anda miliki pada Work ini alih-alih membuat yang baru.",
                 "assignSearchPlaceholder": "Cari Agen…",
                 "assignLoading": "Memuat Agen…",
                 "assignNoneAvailable": "Tidak ada Agen lain untuk ditetapkan.",
                 "assignNoMatches": "Tidak ada Agen yang cocok dengan pencarian itu.",
                 "assignLoadFailed": "Tidak dapat memuat Agen",
-                "assignedToast": "{name} ditetapkan ke Karya ini",
+                "assignedToast": "{name} ditetapkan ke Work ini",
                 "assignFailed": "Tidak dapat menetapkan Agen",
                 "assignCancel": "Batal",
                 "assignedLabel": "Ditetapkan",
-                "assignedHint": "Ditetapkan ke Karya ini — bukan dibuat di sini",
+                "assignedHint": "Ditetapkan ke Work ini — bukan dibuat di sini",
                 "unassign": "Hapus dari Work ini",
-                "unassignedToast": "{name} dihapus dari Karya ini",
+                "unassignedToast": "{name} dihapus dari Work ini",
                 "unassignFailed": "Tidak dapat menghapus Agen"
             },
             "failedToGenerateItems": "Gagal menghasilkan item. Silakan coba lagi.",
@@ -7585,7 +7585,7 @@
             },
             "members": {
                 "title": "Anggota Tim",
-                "subtitle": "Kelola siapa yang memiliki akses ke karya ini dan izin mereka.",
+                "subtitle": "Kelola siapa yang memiliki akses ke Work ini dan izin mereka.",
                 "inviteMember": "Undang Anggota",
                 "noMembers": "Belum ada anggota tim. Undang seseorang untuk berkolaborasi.",
                 "roles": {
@@ -7597,13 +7597,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Kontrol penuh termasuk penghapusan dan pengelolaan anggota.",
-                    "manager": "Dapat mengedit karya dan mengelola anggota, tetapi tidak dapat menghapus.",
-                    "editor": "Dapat mengedit konten karya dan menjalankan generasi.",
-                    "viewer": "Akses baca-saja untuk melihat karya."
+                    "manager": "Dapat mengedit Work dan mengelola anggota, tetapi tidak dapat menghapus.",
+                    "editor": "Dapat mengedit konten Work dan menjalankan generasi.",
+                    "viewer": "Akses baca-saja untuk melihat Work."
                 },
                 "invite": {
                     "title": "Undang Anggota Tim",
-                    "description": "Tambahkan anggota baru untuk berkolaborasi pada karya ini.",
+                    "description": "Tambahkan anggota baru untuk berkolaborasi pada Work ini.",
                     "emailLabel": "Alamat email",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "Peran",
@@ -7650,7 +7650,7 @@
                 },
                 "confirmRemove": {
                     "title": "Hapus Anggota",
-                    "description": "Apakah Anda yakin ingin menghapus {username} dari karya ini? Mereka akan kehilangan semua akses.",
+                    "description": "Apakah Anda yakin ingin menghapus {username} dari Work ini? Mereka akan kehilangan semua akses.",
                     "confirm": "Hapus",
                     "cancel": "Batal"
                 },
@@ -7766,7 +7766,7 @@
                     },
                     "empty": {
                         "title": "Jalankan generasi manual terlebih dahulu",
-                        "description": "Selesaikan satu pelaksanaan manual sukses untuk membuka penjadwalan otomatis. Setelah karya Anda memiliki data, kami dapat menjaganya tetap segar untuk Anda.",
+                        "description": "Selesaikan satu pelaksanaan manual sukses untuk membuka penjadwalan otomatis. Setelah Work Anda memiliki data, kami dapat menjaganya tetap segar untuk Anda.",
                         "refresh": "Segarkan status"
                     },
                     "requiresGeneration": "Jalankan setidaknya satu generasi item sebelum mengaktifkan jadwal."
@@ -7784,7 +7784,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Generasi Belum Dimulai",
-                    "description": "Mulai menghasilkan item untuk karya Anda agar diisi dengan konten.",
+                    "description": "Mulai menghasilkan item untuk Work Anda agar diisi dengan konten.",
                     "action": "Mulai Work"
                 },
                 "generating": {
@@ -7798,7 +7798,7 @@
                 },
                 "generated": {
                     "title": "Generasi Selesai",
-                    "description": "Karya Anda berhasil diisi dengan item.",
+                    "description": "Work Anda berhasil diisi dengan item.",
                     "withWarnings": "Selesai dengan peringatan:",
                     "viewItems": "Lihat Item",
                     "regenerate": "Hasilkan Ulang"
@@ -7842,7 +7842,7 @@
             },
             "comparisons": {
                 "title": "Perbandingan",
-                "subtitle": "Halaman perbandingan A vs B antara item karya",
+                "subtitle": "Halaman perbandingan A vs B antara item di Work ini",
                 "vs": "vs",
                 "winner": "Pemenang: {name}",
                 "tie": "Seri",
@@ -8036,15 +8036,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "Repositori Data",
-                        "body": "Sumber kebenaran untuk karya Anda. Repositori ini menyimpan metadata dan konten yang dikelola platform untuk Anda — untuk sebuah direktori, itu berarti setiap item, kategori, dan tag; untuk jenis karya lain, itu adalah konten terstruktur di balik halaman-halamannya. Agen menulis ke sini terlebih dahulu, dan semua hal lain dihasilkan darinya. Isinya jarang berubah dan aman untuk diedit secara manual."
+                        "body": "Sumber kebenaran untuk Work Anda. Repositori ini menyimpan metadata dan konten yang dikelola platform untuk Anda — untuk sebuah direktori, itu berarti setiap item, kategori, dan tag; untuk jenis Work lain, itu adalah konten terstruktur di balik halaman-halamannya. Agen menulis ke sini terlebih dahulu, dan semua hal lain dihasilkan darinya. Isinya jarang berubah dan aman untuk diedit secara manual."
                     },
                     "provider": {
                         "title": "Repositori {provider}",
-                        "body": "Versi karya Anda yang mudah dibaca dan dijelajahi, dihasilkan oleh AI dari Repositori Data. Versi ini dipublikasikan ke {provider} tetapi tidak pernah disebarkan ke mana pun — orang membacanya langsung di {provider}. Untuk sebuah daftar hebat, itu berarti README yang terkurasi; untuk jenis karya lain, itu adalah tampilan Markdown yang setara dari konten yang sama. Anda dapat menonaktifkan pembuatannya di Pengaturan."
+                        "body": "Versi Work Anda yang mudah dibaca dan dijelajahi, dihasilkan oleh AI dari Repositori Data. Versi ini dipublikasikan ke {provider} tetapi tidak pernah disebarkan ke mana pun — orang membacanya langsung di {provider}. Untuk sebuah daftar hebat, itu berarti README yang terkurasi; untuk jenis Work lain, itu adalah tampilan Markdown yang setara dari konten yang sama. Anda dapat menonaktifkan pembuatannya di Pengaturan."
                     },
                     "work": {
                         "title": "Repositori Work",
-                        "body": "Keluaran utama dari karya Anda. Platform mengambil Repositori Data, menerapkan template Karya yang Anda pilih, lalu menghasilkan repositori ini — biasanya berupa situs web atau aplikasi web yang siap disebarkan, tetapi tergantung templatenya bisa juga berupa aplikasi seluler, situs dokumentasi, atau proyek jenis lain. Inilah repositori yang disebarkan."
+                        "body": "Keluaran utama dari Work Anda. Platform mengambil Repositori Data, menerapkan template Work yang Anda pilih, lalu menghasilkan repositori ini — biasanya berupa situs web atau aplikasi web yang siap disebarkan, tetapi tergantung templatenya bisa juga berupa aplikasi seluler, situs dokumentasi, atau proyek jenis lain. Inilah repositori yang disebarkan."
                     },
                     "ariaLabel": "Apa itu repositori ini?"
                 }
@@ -8070,7 +8070,7 @@
             },
             "activity": {
                 "title": "Umpan Aktivitas",
-                "subtitle": "Semua yang terjadi pada karya ini",
+                "subtitle": "Semua yang terjadi pada Work ini",
                 "noActivity": "Belum ada aktivitas",
                 "created": "Work Dibuat",
                 "workCreated": "Work berhasil dibuat",
@@ -8127,9 +8127,9 @@
             },
             "items": {
                 "title": "Item Work",
-                "subtitle": "Kelola dan atur item di karya Anda",
+                "subtitle": "Kelola dan atur item di Work Anda",
                 "noItemsTitle": "Belum Ada Item",
-                "noItemsDescription": "Karya Anda belum memiliki item apa pun. Buat item untuk mengisi karya Anda dengan konten.",
+                "noItemsDescription": "Work Anda belum memiliki item apa pun. Buat item untuk mengisi Work Anda dengan konten.",
                 "generateItems": "Buat Item",
                 "searchPlaceholder": "Cari item...",
                 "allCategories": "Semua Kategori",
@@ -8192,7 +8192,7 @@
                     "screenshotFailed": "Gagal menangkap screenshot",
                     "screenshotError": "Terjadi kesalahan saat menangkap screenshot",
                     "featured": "Item Unggulan",
-                    "featuredHelp": "Tandai item ini sebagai unggulan di karya",
+                    "featuredHelp": "Tandai item ini sebagai unggulan di Work ini",
                     "markdown": "Konten (Markdown, opsional)",
                     "markdownPlaceholder": "# Judul\n\nDeskripsi panjang. Mendukung GitHub-Flavoured Markdown.",
                     "markdownHelp": "Isi panjang untuk halaman detail item. Jika kosong, digunakan teks singkat yang dibuat dari nama + deskripsi + URL sumber. Mendukung GitHub-Flavoured Markdown.",
@@ -8202,7 +8202,7 @@
                     "adding": "Menambah...",
                     "addItem": "Tambah Item",
                     "success": "Item berhasil ditambahkan",
-                    "successDescription": "Item telah ditambahkan ke karya Anda",
+                    "successDescription": "Item telah ditambahkan ke Work Anda",
                     "failed": "Gagal menambahkan item",
                     "error": "Terjadi kesalahan saat menambahkan item",
                     "errors": {
@@ -8518,7 +8518,7 @@
                     "navigationLabel": "Tab Worker"
                 },
                 "regenerationWarning": "Peringatan Regenerasi",
-                "regenerationWarningDescription": "Karya ini sudah dihasilkan. Memulai generasi baru akan mengganti item yang ada.",
+                "regenerationWarningDescription": "Work ini sudah dihasilkan. Memulai generasi baru akan mengganti item yang ada.",
                 "requiredInfo": "Informasi Wajib",
                 "updateConfiguration": "Perbarui Konfigurasi",
                 "promptRequired": "Prompt wajib diisi",
@@ -8535,10 +8535,10 @@
                 "modelOverridePlaceholder": "misalnya openai/gpt-6.1-sol atau openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "Opsional. Secara default menggunakan model yang diimpor atau model sebelumnya kecuali Anda menimpa di sini.",
                 "modelOverrideUnavailable": "Pilih penyedia AI yang sudah dikonfigurasi terlebih dahulu untuk memilih model dari daftar yang tersedia.",
-                "websiteTemplateHelperText": "Pilih template Karya yang akan digunakan saat repositori Karya pertama kali dibuat.",
+                "websiteTemplateHelperText": "Pilih template Work yang akan digunakan saat repositori Work pertama kali dibuat.",
                 "websiteTemplateLockedHelperText": "Pemilihan template dikunci setelah pembuatan situs web pertama.",
                 "recommended": "Direkomendasikan",
-                "promptPlaceholder": "Jelaskan item apa yang harus dihasilkan untuk karya ini...",
+                "promptPlaceholder": "Jelaskan item apa yang harus dihasilkan untuk Work ini...",
                 "promptHelperText": "Jadilah spesifik tentang jenis konten yang ingin Anda hasilkan",
                 "repositoryDescription": "Deskripsi Repositori",
                 "repositoryPlaceholder": "Deskripsi singkat repositori (opsional)",
@@ -8549,7 +8549,7 @@
                 "showAdvancedOptions": "Tampilkan Opsi Lanjutan",
                 "hideAdvancedOptions": "Sembunyikan Opsi Lanjutan",
                 "offTopicTitle": "Prompt ini tampaknya membahas topik lain",
-                "offTopicDescription": "Prompt ini tampaknya tidak sesuai dengan “{name}”. Anda tetap dapat memperbarui karya ini, atau membuat karya baru dari prompt ini.",
+                "offTopicDescription": "Prompt ini tampaknya tidak sesuai dengan “{name}”. Anda tetap dapat memperbarui Work ini, atau membuat Work baru dari prompt ini.",
                 "offTopicUpdateAnyway": "Tetap perbarui",
                 "offTopicCreateNew": "Buat Work baru",
                 "cancel": "Batal",
@@ -8598,7 +8598,7 @@
                 "aiFirstGenerationDescription": "Aktifkan generasi AI untuk item awal sebelum pencarian web.",
                 "contentFiltering": "Penyaringan Konten",
                 "contentFilteringDescription": "Aktifkan penyaringan kualitas konten",
-                "recreateConfirmTitle": "Buat ulang data karya?",
+                "recreateConfirmTitle": "Buat ulang data Work?",
                 "recreateConfirmDescription": "Buat ulang akan menghapus item yang ada dan menghasilkannya dari awal. Tindakan ini tidak dapat dibatalkan.",
                 "confirmRecreate": "Ya, buat ulang",
                 "recreateInlineTitle": "Buat ulang akan menghapus item yang ada",
@@ -8610,7 +8610,7 @@
                 "targetKeywordsDescription": "Kata kunci untuk memandu pencarian AI dan generasi konten. Kata kunci yang lebih spesifik menghasilkan hasil yang lebih baik.",
                 "sourceUrlsFieldDescription": "URL spesifik untuk mengekstrak konten darinya. Jika kosong, generator akan mencari web secara otomatis.",
                 "generationMethodDescription": "Pilih apakah akan memperbarui item yang ada atau membuat ulang semuanya dari awal.",
-                "websiteRepositoryCreationMethodDescription": "Cara repositori Karya dibuat. Template direkomendasikan untuk sebagian besar kasus.",
+                "websiteRepositoryCreationMethodDescription": "Cara repositori Work dibuat. Template direkomendasikan untuk sebagian besar kasus.",
                 "maxSearchQueriesDescription": "Jumlah kueri pencarian yang akan dihasilkan AI untuk menemukan konten relevan (1-50).",
                 "resultsPerQueryDescription": "Maksimum hasil yang diambil per kueri pencarian (1-20).",
                 "maxPagesToProcessDescription": "Maksimum halaman web yang diproses untuk ekstraksi konten (1-100).",
@@ -8805,7 +8805,7 @@
                     "openOnGitHub": "Buka di GitHub",
                     "enableBuildWorkflow": "Aktifkan alur kerja build"
                 },
-                "editAccessRequired": "Anda memerlukan akses edit ke Karya App ini untuk melakukannya.",
+                "editAccessRequired": "Anda memerlukan akses edit ke App Work ini untuk melakukannya.",
                 "resultPullRequestMerged": "{count, plural, =1 {Pull request sinkronisasi digabungkan (1 commit)} other {Pull request sinkronisasi digabungkan (# commit)}}",
                 "workflowHold": {
                     "title": "Repositori sumber mengubah {count, plural, =1 {1 file alur kerja} other {# file alur kerja}}. Tidak ada yang disinkronkan.",
@@ -9031,7 +9031,7 @@
                 },
                 "budgets": {
                     "title": "Anggaran & Penggunaan",
-                    "description": "Tetapkan batas pengeluaran bulanan untuk karya ini. Peringatan dikirim pada 75%, 90%, 100%; pada 100% panggilan plugin baru diblokir kecuali kelebihan pemakaian diizinkan.",
+                    "description": "Tetapkan batas pengeluaran bulanan untuk Work ini. Peringatan dikirim pada 75%, 90%, 100%; pada 100% panggilan plugin baru diblokir kecuali kelebihan pemakaian diizinkan.",
                     "periodLabel": "{period} · terpakai {spent}",
                     "globalCap": {
                         "heading": "Batas global",
@@ -9060,7 +9060,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "mis. openai",
                         "pluginSelectPlaceholder": "Pilih plugin…",
-                        "noEligiblePlugins": "Aktifkan plugin AI, pencarian, tangkapan layar, atau pengekstrak konten untuk karya ini agar dapat menetapkan batas per plugin.",
+                        "noEligiblePlugins": "Aktifkan plugin AI, pencarian, tangkapan layar, atau pengekstrak konten untuk Work ini agar dapat menetapkan batas per plugin.",
                         "allPluginsCapped": "Semua plugin yang memenuhi syarat sudah memiliki batas.",
                         "noMatchingPlugins": "Tidak ada plugin yang cocok dengan pencarian ini.",
                         "capLabel": "Batas bulanan ({currency})",
@@ -9123,8 +9123,8 @@
                 "generalSettings": "Pengaturan Umum",
                 "appLauncher": {
                     "title": "Tampilkan di Peluncur Aplikasi",
-                    "description": "Menampilkan alamat aktif Karya ini di Peluncur Aplikasi anggota. Ini tidak menerbitkan situs atau memberi siapa pun akses ke sana.",
-                    "disabledNotLive": "Tersedia setelah Karya ini memiliki alamat aktif.",
+                    "description": "Menampilkan alamat aktif Work ini di Peluncur Aplikasi anggota. Ini tidak menerbitkan situs atau memberi siapa pun akses ke sana.",
+                    "disabledNotLive": "Tersedia setelah Work ini memiliki alamat aktif.",
                     "viewerReadOnly": "Hanya editor yang dapat mengubah ini.",
                     "resetToDefault": "Kembalikan ke bawaan",
                     "switchLabel": "Tampilkan di Peluncur Aplikasi",
@@ -9144,25 +9144,51 @@
                 "customHeaderPlaceholder": "Tambahkan konten kustom ke header README",
                 "overwriteDefaultHeader": "Timpa header default",
                 "customFooter": "Footer Kustom",
-                "cantDeleteWhileGenerating": "Tidak dapat menghapus karya saat item sedang dibuat.",
+                "cantDeleteWhileGenerating": "Tidak dapat menghapus Work saat item sedang dibuat.",
                 "customFooterPlaceholder": "Tambahkan konten kustom ke footer README",
                 "overwriteDefaultFooter": "Timpa footer default",
                 "dangerZone": "Zona Bahaya",
                 "dangerTitle": "Zona Bahaya",
-                "deleteWarning": "Setelah Anda menghapus karya, tidak ada jalan kembali. Pastikan Anda yakin.",
-                "dangerDescription": "Setelah Anda menghapus karya, tidak ada jalan kembali. Pastikan Anda yakin.",
+                "deleteWarning": "Setelah Anda menghapus Work, tidak ada jalan kembali. Pastikan Anda yakin.",
+                "dangerDescription": "Setelah Anda menghapus Work, tidak ada jalan kembali. Pastikan Anda yakin.",
                 "deleteOptions": "Pilih apa yang akan dihapus:",
                 "deleteDataRepository": "Hapus repositori data",
                 "deleteDataRepositoryDescription": "Hapus repositori data JSON dari GitHub",
                 "deleteMarkdownRepository": "Hapus repositori markdown",
                 "deleteMarkdownRepositoryDescription": "Hapus repositori markdown yang berisi README",
                 "deleteWebsiteRepository": "Hapus repositori Work",
-                "deleteWebsiteRepositoryDescription": "Hapus repositori Karya yang dideploy",
+                "deleteWebsiteRepositoryDescription": "Hapus repositori Work yang dideploy",
+                "deleteAppWorkloadsNote": "Aplikasi dihentikan dan dihapus dari {target}. Data yang tersimpan tetap ada kecuali Anda memilih sebaliknya.",
+                "deleteAppStoredData": "Hapus juga data yang tersimpan",
+                "deleteAppStoredDataHelper": "Menghapus volume dan database aplikasi. Tindakan ini tidak dapat dibatalkan.",
+                "deleteAppStoredDataTypeToConfirm": "Ketik {slug} untuk mengonfirmasi",
+                "deleteAppWorkloadsNotRemoved": "App Work telah dihapus, tetapi aplikasinya tidak dapat dihapus dari {target}: {reason}",
+                "deleteAppFork": "Hapus juga fork saya {fullName} di GitHub",
+                "deleteAppPrivateCopy": "Hapus juga salinan pribadi saya {fullName} di GitHub",
+                "deleteAppForkHelper": "Penghapusan repositori tidak dapat dibatalkan. Repositori asli tidak pernah disentuh.",
+                "deleteAppForkTypeToConfirm": "Ketik {fullName} untuk mengonfirmasi",
+                "deleteAppLinkNote": "Repositori tertaut {fullName} tidak pernah dihapus.",
+                "deleteAppRepositoryNotOurs": "Work ini tidak membuat {fullName}, jadi repositori itu tidak dapat dihapus dari sini.",
+                "deleteAppTargetNone": "Tidak ada",
+                "deleteAppTargetYourCluster": "kluster Anda",
+                "deleteAppTargetEverWorksApps": "Ever Works Apps",
+                "deleteAppPreviewTitle": "Apa yang terjadi pada aplikasi yang sedang berjalan",
+                "deleteAppPreviewLoading": "Memeriksa apa yang sedang berjalan…",
+                "deleteAppPreviewUnavailable": "Apa yang sedang berjalan tidak dapat diperiksa saat ini. Jika penghapusan aplikasi tidak dapat dimulai, tidak ada yang dihapus. Jika penghapusan dimulai tetapi gagal, Work tetap dihapus dan aplikasi mungkin tetap berjalan.",
+                "deleteAppPreviewNothingDeployed": "Tidak ada yang diterapkan, jadi tidak ada yang perlu dihapus dari kluster.",
+                "deleteAppPreviewDeleting": "Penghapusan sudah berlangsung. Menghapus lagi akan memeriksanya kembali.",
+                "deleteAppPreviewDeployInProgress": "Sebuah Penerapan sedang berjalan. Batalkan dari tab \"Penerapan\", atau tunggu hingga selesai, sebelum menghapus.",
+                "deleteAppPreviewRemoves": "Dihapus dari {target}",
+                "deleteAppPreviewKeeps": "Tetap ada kecuali Anda juga menghapus data yang tersimpan",
+                "deleteAppPreviewDestroysWithData": "Ikut dihapus, beserta datanya",
+                "deleteAppPreviewComponent": "Beban kerja {name}",
+                "deleteAppPreviewManagedDns": "Catatan subdomain terkelolanya",
+                "deleteAppPreviewSize": "{size} GiB",
                 "deleteConfirm": "Apakah Anda benar-benar yakin?",
-                "deleteConfirmDetail": "Tindakan ini tidak dapat dibatalkan. Karya dan repositori yang dipilih akan dihapus secara permanen.",
-                "confirmWorkName": "Ketik nama karya untuk konfirmasi",
+                "deleteConfirmDetail": "Tindakan ini tidak dapat dibatalkan. Work dan repositori yang dipilih akan dihapus secara permanen.",
+                "confirmWorkName": "Ketik nama Work untuk konfirmasi",
                 "confirmWorkNameDescription": "Ketik \"{name}\" untuk mengonfirmasi penghapusan",
-                "deleteNameMismatch": "Nama karya tidak cocok",
+                "deleteNameMismatch": "Nama Work tidak cocok",
                 "deleteButton": "Hapus Work",
                 "deleteConfirmButton": "Ya, Hapus",
                 "deleteSuccess": "Work berhasil dihapus",
@@ -9175,7 +9201,7 @@
                 "updateFailed": "Gagal memperbarui pengaturan",
                 "deployProvider": {
                     "title": "Penyedia Deploy",
-                    "description": "Pilih tempat untuk deploy karya Anda",
+                    "description": "Pilih tempat untuk deploy Work Anda",
                     "configure": "Konfigurasi",
                     "ready": "Siap untuk deploy",
                     "notConfigured": "Belum dikonfigurasi",
@@ -9212,7 +9238,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "Penilaian Relevansi",
-                            "description": "Instruksi tambahan untuk memfilter halaman web berdasarkan relevansi dengan topik karya Anda.",
+                            "description": "Instruksi tambahan untuk memfilter halaman web berdasarkan relevansi dengan topik Work Anda.",
                             "placeholder": "mis., Hanya sertakan halaman yang fokus pada proyek open-source..."
                         },
                         "itemGeneration": {
@@ -9263,7 +9289,7 @@
                 "communityPrUpdateFailed": "Gagal memperbarui pengaturan PR komunitas",
                 "websiteConfig": {
                     "title": "Konfigurasi Situs Web",
-                    "subtitle": "Kustomisasi tampilan dan perilaku situs web karya Anda",
+                    "subtitle": "Kustomisasi tampilan dan perilaku situs web Work Anda",
                     "loadFailed": "Gagal memuat pengaturan situs web",
                     "saveSuccess": "Pengaturan situs web berhasil disimpan",
                     "saveFailed": "Gagal menyimpan pengaturan situs web",
@@ -9284,7 +9310,7 @@
                         "siteUrl": {
                             "label": "URL Situs",
                             "placeholder": "https://example.com",
-                            "helper": "URL situs web perusahaan atau karya Anda"
+                            "helper": "URL situs web perusahaan atau Work Anda"
                         },
                         "global": {
                             "title": "Fitur Global",
@@ -9366,7 +9392,7 @@
                 },
                 "committer": {
                     "title": "Committer Git",
-                    "description": "Timpa nama dan email kommitter untuk commit git di karya ini. Biarkan kosong untuk menggunakan pengaturan level pengguna atau default akun.",
+                    "description": "Timpa nama dan email kommitter untuk commit git di Work ini. Biarkan kosong untuk menggunakan pengaturan level pengguna atau default akun.",
                     "nameLabel": "Nama Committer",
                     "emailLabel": "Email Committer",
                     "save": "Simpan Committer",
@@ -9409,7 +9435,7 @@
                 },
                 "providerRepoTitle": "Repositori {provider}",
                 "providerRepoEnableLabel": "Hasilkan repositori {provider}",
-                "providerRepoEnableDescription": "Versi Karya ini yang dihasilkan AI dan dapat dibaca, dipublikasikan di {provider}. Tidak pernah disebarkan — orang membacanya langsung di {provider}.",
+                "providerRepoEnableDescription": "Versi Work ini yang dihasilkan AI dan dapat dibaca, dipublikasikan di {provider}. Tidak pernah disebarkan — orang membacanya langsung di {provider}.",
                 "providerRepoEnabled": "Pembuatan repositori {provider} diaktifkan",
                 "providerRepoDisabled": "Pembuatan repositori {provider} dinonaktifkan",
                 "providerRepoUpdateFailed": "Gagal memperbarui pengaturan repositori",
@@ -9687,13 +9713,13 @@
                 },
                 "noProviderAlert": {
                     "title": "Tidak Ada Penyedia Penyebaran",
-                    "description": "Pilih penyedia penyebaran untuk menyebarkan karya Anda.",
+                    "description": "Pilih penyedia penyebaran untuk menyebarkan Work Anda.",
                     "selectButton": "Pilih & Lanjutkan",
                     "noProviders": "Tidak ada penyedia penyebaran yang tersedia. Pasang plugin penyebaran terlebih dahulu"
                 },
                 "noTokenAlert": {
                     "title": "{provider} Token Diperlukan",
-                    "description": "Untuk menyebarkan karya Anda, Anda perlu mengonfigurasi token API {provider} Anda di Pengaturan Plugin.",
+                    "description": "Untuk menyebarkan Work Anda, Anda perlu mengonfigurasi token API {provider} Anda di Pengaturan Plugin.",
                     "unknownProvider": "Penyedia Penyebaran",
                     "configureButton": "Konfigurasi di Pengaturan Plugin",
                     "getTokenButton": "Dapatkan Token API",
@@ -9702,18 +9728,18 @@
                         "step1": "Klik 'Dapatkan Token API' untuk membuka dasbor penyedia Anda",
                         "step2": "Buat token baru dengan izin penyebaran",
                         "step3": "Konfigurasi token API {provider} Anda di Pengaturan Plugin > {provider}",
-                        "step4": "Kembali ke sini untuk menyebarkan karya Anda"
+                        "step4": "Kembali ke sini untuk menyebarkan Work Anda"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "Penyebaran Tidak Tersedia",
-                    "description": "Pemilik karya belum mengonfigurasi penyebaran. Harap hubungi pemilik karya untuk menyiapkan penyebaran.",
+                    "description": "Pemilik Work belum mengonfigurasi penyebaran. Harap hubungi pemilik Work untuk menyiapkan penyebaran.",
                     "hint": "Sebagai kolaborator, Anda dapat memicu penyebaran setelah pemilik mengonfigurasi penyedia penyebarannya"
                 },
                 "form": {
                     "deployment": {
                         "title": "Sebarkan Work",
-                        "description": "Sebarkan repositori Karya Anda.",
+                        "description": "Sebarkan repositori Work Anda.",
                         "deployButton": "Sebarkan ke {provider}",
                         "unknownProvider": "Penyedia",
                         "deployingButton": "Menyusun...",
@@ -9721,7 +9747,7 @@
                         "successMessage": "Situs web Anda telah berhasil disebarkan!",
                         "teamSelection": {
                             "title": "Pilih Tim",
-                            "description": "Pilih tim untuk menyebarkan karya ini.",
+                            "description": "Pilih tim untuk menyebarkan Work ini.",
                             "label": "Tim",
                             "placeholder": "Pilih tim",
                             "confirmButton": "Sebarkan ke tim",
@@ -9748,20 +9774,20 @@
                     },
                     "info": {
                         "deployInfo": "Penyebaran biasanya memakan waktu 1-3 menit. Anda akan menerima URL setelah selesai.",
-                        "updateInfo": "Pembaruan menyinkronkan konten karya Anda ke repositori Karya untuk penyebaran berikutnya."
+                        "updateInfo": "Pembaruan menyinkronkan konten Work Anda ke repositori Work untuk penyebaran berikutnya."
                     },
                     "websiteTemplate": {
                         "title": "Pembaruan Template Otomatis",
-                        "description": "Jaga karya Anda tetap sinkron secara otomatis dengan perubahan template terbaru.",
+                        "description": "Jaga Work Anda tetap sinkron secara otomatis dengan perubahan template terbaru.",
                         "selectorLabel": "Template Work",
                         "currentTemplateLabel": "Template saat ini",
                         "unknownTemplate": "Default yang diwarisi",
-                        "currentHelperText": "Template yang dipilih mengontrol cara repositori Karya diinisialisasi dan diperbarui.",
-                        "switchHelperText": "Menerapkan template baru akan mengatur ulang repositori Karya yang ada dari template yang dipilih jika sudah ada.",
-                        "switchAction": "Terapkan template ke repositori Karya",
+                        "currentHelperText": "Template yang dipilih mengontrol cara repositori Work diinisialisasi dan diperbarui.",
+                        "switchHelperText": "Menerapkan template baru akan mengatur ulang repositori Work yang ada dari template yang dipilih jika sudah ada.",
+                        "switchAction": "Terapkan template ke repositori Work",
                         "switchActionIdle": "Template sudah aktual",
-                        "switchConfirmTitle": "Beralih template Karya?",
-                        "switchConfirmDescription": "Jika repositori Karya sudah ada, isinya akan digantikan dengan template yang dipilih. Kode khusus apa pun di repositori tersebut akan hilang.",
+                        "switchConfirmTitle": "Beralih template Work?",
+                        "switchConfirmDescription": "Jika repositori Work sudah ada, isinya akan digantikan dengan template yang dipilih. Kode khusus apa pun di repositori tersebut akan hilang.",
                         "switchConfirmButton": "Beralih template",
                         "switchCancel": "Batal",
                         "autoUpdate": "Perbarui secara otomatis",
@@ -9769,7 +9795,7 @@
                         "useBeta": "Gunakan versi beta template",
                         "useBetaDescription": "Gunakan cabang stage alih-alih cabang utama stabil.",
                         "redeploy": "Sebarkan ulang setelah pembaruan template",
-                        "redeployDescription": "Jika aktif, setiap pembaruan template akan menyebarkan ulang situs ini. Penyebaran ulang melakukan panggilan ke GitHub yang dihitung ke batas per jam akun GitHub pemilik. Selama opsi ini nonaktif, situs mendapat template baru pada penyebaran berikutnya.",
+                        "redeployDescription": "Jika aktif, setiap pembaruan template akan menyebarkan ulang situs ini. Penyebaran ulang melakukan panggilan ke GitHub yang dihitung ke batas per jam akun GitHub pemilik Work. Selama opsi ini nonaktif, situs mendapat template baru pada penyebaran berikutnya.",
                         "lastUpdated": "Terakhir diperbarui",
                         "lastChecked": "Terakhir diperiksa",
                         "lastError": "Kesalahan terakhir",
@@ -10452,12 +10478,12 @@
                     "linkTitle": "Menyelesaikan penyiapan",
                     "linkBody": "Membuka pull request yang menambahkan .works/works.yml ke {fullName}.",
                     "blueprintTitle": "Menerapkan Blueprint {name}",
-                    "blueprintBody": "Ever Works sedang menyiapkan Karya App Anda dan akan menulis .works/works.yml beserta file Blueprint."
+                    "blueprintBody": "Ever Works sedang menyiapkan App Work Anda dan akan menulis .works/works.yml beserta file Blueprint."
                 },
                 "setupPrClosed": "Pull request penyiapan ditutup tanpa digabungkan.",
                 "timedOut": "Fork Anda memakan waktu lebih dari 15 menit.",
-                "failedAccess": "Ever Works kehilangan akses ke GitHub saat menyiapkan Karya App ini.",
-                "failedOther": "Gagal menyiapkan Karya App ini: {reason}",
+                "failedAccess": "Ever Works kehilangan akses ke GitHub saat menyiapkan App Work ini.",
+                "failedOther": "Gagal menyiapkan App Work ini: {reason}",
                 "waitingForSetupPr": "Gabungkan pull request penyiapan untuk menyelesaikan.",
                 "tryAgain": "Coba lagi",
                 "openOnGitHub": "Buka di GitHub",
@@ -10469,7 +10495,7 @@
                 "failedReasons": {
                     "works_yml_unparseable": ".works/works.yml di branch default bukan YAML yang valid. Perbaiki atau hapus file tersebut, lalu coba lagi.",
                     "works_yml_not_writable": "Ever Works tidak dapat memperbarui .works/works.yml tanpa menulis ulang seluruh file, jadi file dibiarkan apa adanya. Aktivitas Work ini menyebutkan perubahan yang perlu Anda buat secara manual: buat perubahan itu di file, lalu coba lagi.",
-                    "works_yml_other_kind": ".works/works.yml sudah mendeklarasikan jenis Karya yang berbeda. Atur kind: app atau hapus file tersebut, lalu coba lagi.",
+                    "works_yml_other_kind": ".works/works.yml sudah mendeklarasikan jenis Work yang berbeda. Atur kind: app atau hapus file tersebut, lalu coba lagi.",
                     "push_rejected": "GitHub terus menolak commit yang menambahkan .works/works.yml.",
                     "provider_unsupported": "Penyedia Git repositori ini tidak dapat disiapkan secara otomatis.",
                     "too_large_for_private_copy": "Repositori terlalu besar untuk salinan pribadi. Buat fork sebagai gantinya.",
@@ -10516,10 +10542,10 @@
                 },
                 "chat": {
                     "title": "Kembangkan dengan agennya",
-                    "body": "Minta agen Karya untuk mengubah aplikasi — menambahkan fitur, memperbaiki bug, meningkatkan dependensi. Agen bekerja di Repositori Karya dan membuka pull request.",
+                    "body": "Minta agen Work untuk mengubah aplikasi — menambahkan fitur, memperbaiki bug, meningkatkan dependensi. Agen bekerja di Repositori Work dan membuka pull request.",
                     "button": "Mengobrol tentang App ini"
                 },
-                "editAccessRequired": "Anda memerlukan akses edit ke Karya App ini untuk mencoba lagi."
+                "editAccessRequired": "Anda memerlukan akses edit ke App Work ini untuk mencoba lagi."
             },
             "appChange": {
                 "button": "Minta perubahan",
@@ -10549,7 +10575,7 @@
                 "title": "Build",
                 "subtitle": "Di-build di runner yang di-host GitHub di {repository} · image {imageRepository}",
                 "subtitleNoImage": "Di-build di runner yang di-host GitHub di {repository}",
-                "subtitleGeneric": "Image kontainer yang di-build dari repositori Karya App ini.",
+                "subtitleGeneric": "Image kontainer yang di-build dari repositori App Work ini.",
                 "startBuild": "Mulai build",
                 "starting": "Memulai…",
                 "refresh": "Segarkan",
@@ -10559,7 +10585,7 @@
                 "deployable": "Dapat diterapkan",
                 "notDeployableLine": "Tidak dapat diterapkan — {reason}",
                 "pagination": "Menampilkan {start}–{end} dari {total}",
-                "listLabel": "Build Karya App ini",
+                "listLabel": "Build App Work ini",
                 "openDetails": "Buka build #{number}",
                 "status": {
                     "queued": "Dalam antrean",
@@ -10729,7 +10755,7 @@
                     "loadFailed": "Build tidak dapat dimuat. Coba segarkan halaman.",
                     "rebuildRateLimited": "Anda telah memulai terlalu banyak build dalam jam ini. Coba lagi dalam {minutes, plural, =1 {1 menit} other {# menit}}.",
                     "commitNotReachable": "Commit tersebut tidak ada di branch yang dilacak.",
-                    "nothingToBuild": "Karya App ini menjalankan image yang dipublikasikan, jadi tidak ada yang perlu di-build.",
+                    "nothingToBuild": "App Work ini menjalankan image yang dipublikasikan, jadi tidak ada yang perlu di-build.",
                     "notCancellable": "Build ini sudah selesai, jadi tidak dapat dibatalkan.",
                     "providerUnavailable": "Tidak ada penyedia build yang tersedia saat ini. Coba lagi nanti.",
                     "startFailed": "Tidak dapat memulai build. Coba lagi.",
@@ -10864,7 +10890,7 @@
                     "saveFailed": "Tidak dapat menyimpan target: {reason}",
                     "changeNote": "Mengubah target tidak menghapus apa pun yang sudah berjalan.",
                     "routeUnavailable": "Mengubah target belum tersedia di instans ini.",
-                    "ownerOnly": "Hanya pemilik karya yang dapat mengubah tempat aplikasi berjalan atau menghubungkan kluster baru."
+                    "ownerOnly": "Hanya pemilik Work yang dapat mengubah tempat aplikasi berjalan atau menghubungkan kluster baru."
                 },
                 "connect": {
                     "title": "Hubungkan kluster Anda",
@@ -10906,7 +10932,7 @@
                     "saveBlocked": "Simpan tersedia setelah pemeriksaan lolos dengan semua izin yang diperlukan.",
                     "saved": "Kluster terhubung.",
                     "saveFailed": "Tidak dapat menyimpan koneksi kluster: {reason}",
-                    "ownerOnly": "Hanya pemilik karya yang dapat menghubungkan kluster atau mengubah konteksnya."
+                    "ownerOnly": "Hanya pemilik Work yang dapat menghubungkan kluster atau mengubah konteksnya."
                 },
                 "check": {
                     "ok": "Terhubung",
@@ -10928,7 +10954,7 @@
                     "inProgress": "Penerapan lain sedang berjalan ({id}). Tunggu hingga selesai, lalu terapkan lagi.",
                     "preconditionsHeader": "Perbaiki hal-hal ini sebelum penerapan:",
                     "workerNotIsolated": "Penerapan belum dapat dimulai: instans ini tidak memiliki worker kluster App yang terisolasi.",
-                    "notAppWork": "Karya ini bukan Karya App, jadi tidak dapat diterapkan dengan cara ini.",
+                    "notAppWork": "Work ini bukan App Work, jadi tidak dapat diterapkan dengan cara ini.",
                     "failed": "Tidak dapat meminta Penerapan: {reason}",
                     "targetNone": "Pilih terlebih dahulu tempat aplikasi akan berjalan — Tidak ada berarti tidak menerapkan apa pun.",
                     "deploymentId": "Penerapan {id}",
@@ -10957,7 +10983,7 @@
                     "quotaExceeded": "Anda telah mencapai batas jumlah aplikasi yang dapat dijalankan di Ever Works Apps.",
                     "managedIneligible": "Aplikasi ini tidak dapat berjalan di Ever Works Apps.",
                     "managedSandboxUnavailable": "Ever Works Apps tidak dapat menerima aplikasi baru saat ini.",
-                    "appWorkDeleting": "Karya App ini sedang dihapus.",
+                    "appWorkDeleting": "App Work ini sedang dihapus.",
                     "paused": "Aplikasi dijeda. Lanjutkan untuk menerapkan.",
                     "deployInProgress": "Penerapan lain sedang berjalan.",
                     "cronAuthEnvUnset": "Panggilan terjadwal memerlukan nilai autentikasi yang belum diatur.",
@@ -11008,7 +11034,7 @@
                     "cancel": "Batal",
                     "confirm": "Konfirmasi",
                     "refusals": {
-                        "ownerOnly": "Hanya pemilik Karya App yang dapat menyatakan lisensi.",
+                        "ownerOnly": "Hanya pemilik App Work yang dapat menyatakan lisensi.",
                         "licenseChanged": "Lisensi berubah saat Anda meninjaunya. Tinjau ketentuan baru dan konfirmasi lagi.",
                         "attestationNotRequired": "Lisensi ini tidak lagi memerlukan konfirmasi.",
                         "licenseUnavailable": "Konfirmasi lisensi belum tersedia di instans ini.",
@@ -11049,7 +11075,7 @@
                         "remove": "Penghapusan diminta.",
                         "cancelDeploy": "Pembatalan diminta."
                     },
-                    "deleteDataOwnerOnly": "Hanya pemilik karya yang dapat menghapus data tersimpan."
+                    "deleteDataOwnerOnly": "Hanya pemilik Work yang dapat menghapus data tersimpan."
                 },
                 "environment": {
                     "title": "Lingkungan",
@@ -11191,7 +11217,7 @@
                         "requested": "Menghapus data {kind}.",
                         "failed": "Data tidak dapat dihapus. {reason}"
                     },
-                    "deleteDataOwnerOnly": "Hanya pemilik karya yang dapat menghapus data ini.",
+                    "deleteDataOwnerOnly": "Hanya pemilik Work yang dapat menghapus data ini.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -11220,8 +11246,8 @@
                         }
                     }
                 },
-                "ownerRequired": "Hanya pemilik karya yang dapat melakukan ini.",
-                "ownerConfirmCluster": "Anggota lain menyimpan koneksi kluster ini, jadi pemilik karya harus melakukan deploy sekali untuk mengonfirmasinya.",
+                "ownerRequired": "Hanya pemilik Work yang dapat melakukan ini.",
+                "ownerConfirmCluster": "Anggota lain menyimpan koneksi kluster ini, jadi pemilik Work harus melakukan deploy sekali untuk mengonfirmasinya.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -11469,7 +11495,7 @@
                     "confirmationMismatch": "Nama yang Anda ketik tidak cocok.",
                     "deleteInProgress": "Data dependensi ini sedang dihapus.",
                     "notGenerated": "Nilai tersebut tidak dihasilkan secara otomatis, jadi tidak ada yang perlu dirotasi.",
-                    "notAppWork": "Karya ini bukan aplikasi.",
+                    "notAppWork": "Work ini bukan aplikasi.",
                     "targetNone": "Aplikasi ini belum diatur untuk diterapkan di mana pun. Pilih target penerapan untuk menyediakan dependensinya.",
                     "targetNotChecked": "Kluster Anda belum lolos pemeriksaan. Periksa koneksi, lalu coba lagi."
                 }
@@ -12744,7 +12770,7 @@
                 "confirmItems": [
                     "Akun dan profil Anda",
                     "Semua karya Anda",
-                    "Semua item dan data karya",
+                    "Semua item dan data Works",
                     "Kunci API dan integrasi",
                     "Semua situs web terkait"
                 ],
@@ -12773,7 +12799,7 @@
             "welcomeSubtitle": "Tanyakan tentang membuat Works, menghasilkan konten, atau menata data Anda.",
             "disclosure": "Anda sedang mengobrol dengan asisten SI Ever. Asisten ini bisa keliru. Kami menyimpan percakapan ini sampai Anda menghapusnya.",
             "disclosureTemporary": "Anda sedang mengobrol dengan asisten SI Ever. Asisten ini bisa keliru. Percakapan ini dihapus bersama akun sementara ini.",
-            "welcomeMessage": "Hai! Saya dapat membantu Anda membuat karya menggunakan bahasa alami. Tanyakan seperti \"Buat karya untuk alat AI\" atau jelaskan apa yang Anda butuhkan.",
+            "welcomeMessage": "Hai! Saya dapat membantu Anda membuat Works menggunakan bahasa alami. Tanyakan seperti \"Buat Work untuk alat AI\" atau jelaskan apa yang Anda butuhkan.",
             "capabilities": {
                 "workCreation": "Pembuatan Work",
                 "workCreationDesc": "Bangun karya dari deskripsi bahasa alami",
@@ -12888,11 +12914,11 @@
             "historyDaysAgo": "{days}h lalu",
             "suggestions": {
                 "s1": "Tampilkan karya saya",
-                "s2": "Buat karya alat AI",
+                "s2": "Buat Work untuk alat AI",
                 "s3": "Periksa koneksi git saya",
                 "s4": "Tampilkan statistik saya"
             },
-            "feelingLucky": "Sarankan karya untuk dibuat",
+            "feelingLucky": "Sarankan Work untuk dibuat",
             "errors": {
                 "unableToSend": "Tidak dapat mengirim pesan"
             },
@@ -12958,7 +12984,7 @@
                 "cancelled": "Dibatalkan",
                 "started": "{slug} dimulai di {work}.",
                 "startedUnnamed": "{slug} dimulai.",
-                "awaitingOwner": "Diajukan ke pemilik Karya App, yang memutuskan kapan dimulai.",
+                "awaitingOwner": "Diajukan ke pemilik App Work, yang memutuskan kapan dimulai.",
                 "refused": "Perubahan tidak dapat dimulai.",
                 "openTask": "Buka tugas",
                 "stepRun": "Eksekusi",
@@ -13068,7 +13094,7 @@
             "cannotDisableSystem": "Plugin sistem tidak dapat dinonaktifkan",
             "disableFailed": "Gagal menonaktifkan plugin",
             "autoEnableForWorks": "Juga aktifkan untuk semua karya",
-            "autoEnableForWorksDescription": "Plugin ini akan otomatis aktif di semua karya Anda. Anda masih bisa menonaktifkannya per karya.",
+            "autoEnableForWorksDescription": "Plugin ini akan otomatis aktif di semua Works Anda. Anda masih bisa menonaktifkannya per Work.",
             "confirmDisable": "Konfirmasi Nonaktifkan",
             "cancel": "Batal",
             "missingRequiredFields": "Field yang diperlukan hilang: {fields}",
@@ -13419,7 +13445,7 @@
         },
         "workPlugins": {
             "title": "Plugin Work",
-            "subtitle": "Konfigurasikan plugin untuk karya ini",
+            "subtitle": "Konfigurasikan plugin untuk Work ini",
             "active": "Aktif",
             "enable": "Aktifkan",
             "disable": "Nonaktifkan",
@@ -13438,7 +13464,7 @@
             "noPlugins": "Tidak ada plugin yang tersedia",
             "showAllPlugins": "Tampilkan semua plugin",
             "capabilityProviders": "Penyedia Kemampuan",
-            "capabilityProvidersDescription": "Pilih plugin mana yang menyediakan setiap kemampuan untuk karya ini",
+            "capabilityProvidersDescription": "Pilih plugin mana yang menyediakan setiap kemampuan untuk Work ini",
             "noProvidersAvailable": "Tidak ada penyedia yang tersedia",
             "categories": {
                 "git": "Git",
@@ -13457,11 +13483,11 @@
                 "unableToSend": "Tidak dapat mengirim pesan."
             },
             "settingsModalTitle": "Pengaturan Work",
-            "settingsModalDescription": "Timpa pengaturan untuk karya ini. Field yang tidak diset akan mewarisi dari pengaturan pengguna Anda.",
+            "settingsModalDescription": "Timpa pengaturan untuk Work ini. Field yang tidak diset akan mewarisi dari pengaturan pengguna Anda.",
             "inheritedFrom": "Diwarisi: {value}",
             "inheritedSecret": "Diwarisi: ••••••••",
             "resetToDefaults": "Atur ulang ke Default",
-            "resetConfirm": "Ini akan menghapus semua timpaan khusus karya. Pengaturan akan kembali ke nilai tingkat pengguna Anda.",
+            "resetConfirm": "Ini akan menghapus semua timpaan khusus Work. Pengaturan akan kembali ke nilai tingkat pengguna Anda.",
             "resetSuccess": "Pengaturan diatur ulang ke default",
             "cancel": "Batal",
             "clickToConfigure": "Klik untuk mengonfigurasi",
@@ -14082,7 +14108,7 @@
                 "source": "Sumber",
                 "work": "Work",
                 "workNone": "Seluruh organisasi (tanpa Work)",
-                "workHint": "Arahkan rapat ke satu Karya, atau biarkan berlaku untuk seluruh organisasi.",
+                "workHint": "Arahkan rapat ke satu Work, atau biarkan berlaku untuk seluruh organisasi.",
                 "sourceUrl": "Tautan rekaman (opsional)",
                 "externalId": "ID rapat dari penyedia (opsional)",
                 "externalIdHint": "Digunakan untuk mencegah duplikat jika rapat yang sama nanti disinkronkan oleh konektor.",
@@ -14151,7 +14177,7 @@
                 "noParticipants": "Tidak ada peserta yang dicatat."
             },
             "edit": {
-                "hint": "Perbaiki waktunya, ganti nama rapat, perbarui daftar peserta, tautkan ke rekaman, atau alihkan ke sebuah Karya."
+                "hint": "Perbaiki waktunya, ganti nama rapat, perbarui daftar peserta, tautkan ke rekaman, atau alihkan ke sebuah Work."
             },
             "fields": {
                 "title": "Judul",
@@ -15009,12 +15035,12 @@
             },
             "oauthRequired": "Koneksi OAuth diperlukan. Silakan hubungkan akun {provider} Anda terlebih dahulu.",
             "githubRequired": "Koneksi GitHub diperlukan. Silakan hubungkan akun GitHub Anda terlebih dahulu.",
-            "createSuccess": "Karya berhasil dibuat!",
+            "createSuccess": "Work berhasil dibuat!",
             "createFailed": "Gagal membuat Work",
-            "updateSuccess": "Karya berhasil diperbarui!",
+            "updateSuccess": "Work berhasil diperbarui!",
             "updateFailed": "Gagal memperbarui Work",
-            "invalidGeneratedData": "Gagal menghasilkan data karya yang valid",
-            "aiGenerationStarted": "Pembuatan karya dimulai! AI sedang menghasilkan konten...",
+            "invalidGeneratedData": "Gagal menghasilkan data Work yang valid",
+            "aiGenerationStarted": "Pembuatan Work dimulai! AI sedang menghasilkan konten...",
             "generationNotStarted": "Work telah dibuat, tetapi pembuatan isinya tidak dimulai: {reason}. Buka Work tersebut untuk mencoba lagi.",
             "invalidId": "ID Work tidak valid",
             "deleteSuccess": "Work berhasil dihapus",
@@ -15038,7 +15064,7 @@
                 "invalidUrl": "Masukkan URL repositori GitHub seperti https://github.com/owner/repo",
                 "inspectFailed": "Tidak dapat memeriksa repositori ini. Coba lagi."
             },
-            "kindUnavailable": "Jenis karya ini belum tersedia."
+            "kindUnavailable": "Jenis Work ini belum tersedia."
         },
         "generator": {
             "promptRequired": "Prompt wajib diisi",
@@ -15104,7 +15130,7 @@
         "deploy": {
             "deployFailed": "Gagal menerapkan",
             "updateRepositoryFailed": "Gagal memperbarui repositori",
-            "updateSettingsFailed": "Gagal memperbarui pengaturan template Karya"
+            "updateSettingsFailed": "Gagal memperbarui pengaturan template Work"
         }
     },
     "validation": {
@@ -19100,7 +19126,7 @@
             "save": "Simpan akun saya"
         },
         "strip": {
-            "message": "Anda menggunakan akun sementara. Daftar untuk menyimpan karya Anda.",
+            "message": "Anda menggunakan akun sementara. Daftar untuk menyimpan Works Anda.",
             "deletedInDays": "Dihapus dalam {days, plural, other {# hari}} {hours} jam",
             "deletedInHours": "Dihapus dalam {hours} jam",
             "deletedSoon": "Dihapus dalam waktu kurang dari satu jam",
@@ -19109,16 +19135,16 @@
         "save": {
             "metaTitle": "Simpan akun Anda",
             "title": "Simpan akun Anda",
-            "intro": "Tambahkan email dan kata sandi untuk mempertahankan akun ini. Tidak ada yang dipindahkan: karya Anda, repositorinya, dan pengaturan Anda tetap berada di tempatnya.",
-            "deadlineDays": "Tanpa itu, akun ini dan karyanya akan dihapus dalam {days, plural, other {# hari}} {hours} jam.",
-            "deadlineHours": "Tanpa itu, akun ini dan karyanya akan dihapus dalam {hours} jam.",
-            "deadlineSoon": "Tanpa itu, akun ini dan karyanya akan dihapus dalam waktu kurang dari satu jam.",
-            "deadlineUnknown": "Tanpa itu, akun ini dan karyanya akan dihapus setelah beberapa hari.",
+            "intro": "Tambahkan email dan kata sandi untuk mempertahankan akun ini. Tidak ada yang dipindahkan: Works Anda, repositorinya, dan pengaturan Anda tetap berada di tempatnya.",
+            "deadlineDays": "Tanpa itu, akun ini dan Works-nya akan dihapus dalam {days, plural, other {# hari}} {hours} jam.",
+            "deadlineHours": "Tanpa itu, akun ini dan Works-nya akan dihapus dalam {hours} jam.",
+            "deadlineSoon": "Tanpa itu, akun ini dan Works-nya akan dihapus dalam waktu kurang dari satu jam.",
+            "deadlineUnknown": "Tanpa itu, akun ini dan Works-nya akan dihapus setelah beberapa hari.",
             "worksHeading": "Tetap bersama akun Anda",
             "worksMore": "dan {count} lainnya",
             "submit": "Simpan akun saya",
             "submitting": "Menyimpan…",
-            "otherAccount": "Masuk ke akun lain tidak memindahkan karya ini ke akun tersebut.",
+            "otherAccount": "Masuk ke akun lain tidak memindahkan Works ini ke akun tersebut.",
             "usernameLabel": "Nama pengguna (opsional)",
             "usernamePlaceholder": "budi-santoso",
             "usernameHint": "Biarkan kosong untuk mendapatkan nama berdasarkan email Anda. Anda dapat mengubahnya nanti.",
@@ -19128,7 +19154,7 @@
             "orSaveWith": "Atau simpan dengan",
             "providerNeedsTerms": "Setujui dulu Syarat Layanan dan Kebijakan Privasi di atas",
             "errors": {
-                "emailTaken": "Email ini sudah memiliki akun. Gunakan email lain untuk menyimpan karya ini di akun ini.",
+                "emailTaken": "Email ini sudah memiliki akun. Gunakan email lain untuk menyimpan Works ini di akun ini.",
                 "notTemporary": "Akun ini sudah disimpan, atau tidak dapat disimpan di sini.",
                 "tooManyAttempts": "Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.",
                 "rejected": "Akun tidak dapat disimpan dengan data ini. Periksa data tersebut, lalu coba lagi.",
@@ -19151,28 +19177,28 @@
         },
         "savedSignIn": {
             "title": "Akun Anda sudah disimpan",
-            "body": "Konfirmasi email Anda jika diminta, lalu masuk dengan email dan kata sandi Anda. Karya Anda sudah menunggu.",
-            "bodyWithProvider": "Masuk dengan {provider}. Karya Anda sudah menunggu."
+            "body": "Konfirmasi email Anda jika diminta, lalu masuk dengan email dan kata sandi Anda. Works Anda sudah menunggu.",
+            "bodyWithProvider": "Masuk dengan {provider}. Works Anda sudah menunggu."
         },
         "saved": {
             "title": "Akun disimpan",
-            "description": "Karya Anda tetap bersama Anda. Mulai sekarang, masuk dengan email dan kata sandi Anda.",
-            "descriptionWithProvider": "Karya Anda tetap bersama Anda. Mulai sekarang, masuk dengan {provider}."
+            "description": "Works Anda tetap bersama Anda. Mulai sekarang, masuk dengan email dan kata sandi Anda.",
+            "descriptionWithProvider": "Works Anda tetap bersama Anda. Mulai sekarang, masuk dengan {provider}."
         },
         "reminder": {
             "ready": "Work Anda sudah siap",
-            "kept": "Karya ini ada di akun sementara",
+            "kept": "Work ini ada di akun sementara",
             "description": "Simpan akun Anda agar karya ini tidak hilang. Akun sementara dihapus setelah beberapa hari.",
             "action": "Simpan akun saya"
         },
         "login": {
             "title": "Anda masuk dengan akun sementara",
-            "body": "Jika Anda masuk ke akun lain, karya akun ini tertinggal dan ikut dihapus bersamanya. Simpan akun ini dulu agar karyanya tidak hilang.",
+            "body": "Jika Anda masuk ke akun lain, Works akun ini tertinggal dan ikut dihapus bersamanya. Simpan akun ini dulu agar Works-nya tidak hilang.",
             "action": "Simpan akun ini dulu"
         },
         "signOut": {
             "title": "Keluar dari akun sementara?",
-            "body": "Setelah keluar, Anda tidak bisa kembali ke akun sementara, dan karyanya ikut dihapus bersamanya. Simpan akun ini dulu agar karyanya tidak hilang.",
+            "body": "Setelah keluar, Anda tidak bisa kembali ke akun sementara, dan Works-nya ikut dihapus bersamanya. Simpan akun ini dulu agar Works-nya tidak hilang.",
             "save": "Simpan akun saya",
             "confirm": "Tetap keluar",
             "cancel": "Batal"

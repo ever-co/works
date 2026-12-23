@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "시작하기",
         "title": "Ever Works에 오신 것을 환영합니다",
-        "subtitle": "몇 분 만에 첫 번째 워크를 빌드하고 게시하세요.",
+        "subtitle": "몇 분 만에 첫 번째 Work를 빌드하고 게시하세요.",
         "skipButton": "지금은 건너뛰기",
         "nextButton": "다음",
         "stepIndex": "단계 {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Ever Works란 무엇인가요?",
                 "description": "Ever Works는 오픈 소스 워크 빌더입니다. 도구, 채용, 링크, 제품 등의 구조화된 콘텐츠 워크를 생성하고 라이브 웹사이트로 게시하세요.",
-                "detail": "설정을 시작해 보세요. 아래에서 제공자를 연결한 후 첫 번째 워크를 생성하세요.",
+                "detail": "설정을 시작해 보세요. 아래에서 제공자를 연결한 후 첫 번째 Work를 생성하세요.",
                 "feature1": {
                     "title": "AI 기반 콘텐츠",
                     "description": "AI 제공자를 사용하여 워크 항목을 자동으로 생성하고 풍부하게 만드세요."
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Git 기반",
-                    "description": "모든 워크는 사용자가 소유하고 제어하는 GitHub 저장소입니다."
+                    "description": "모든 Work는 사용자가 소유하고 제어하는 GitHub 저장소입니다."
                 }
             },
             "work": {
                 "title": "첫 번째 Work 생성",
-                "description": "워크는 콘텐츠 허브입니다. 항목을 추가하고 레이아웃을 구성한 후 한 번의 클릭으로 게시하세요.",
-                "detail": "모든 설정이 완료되었습니다! 콘텐츠를 빌드하고 게시하기 위해 첫 번째 워크를 생성하세요.",
+                "description": "Work는 콘텐츠 허브입니다. 항목을 추가하고 레이아웃을 구성한 후 한 번의 클릭으로 게시하세요.",
+                "detail": "모든 설정이 완료되었습니다! 콘텐츠를 빌드하고 게시하기 위해 첫 번째 Work를 생성하세요.",
                 "action": "Work 생성"
             },
             "publish": {
                 "title": "라이브로 전환",
-                "description": "Vercel 또는 GitHub를 연결하여 워크를 공개 웹사이트로 배포하세요 — 호스팅 구성이 필요 없습니다.",
+                "description": "Vercel 또는 GitHub를 연결하여 Work를 공개 웹사이트로 배포하세요 — 호스팅 구성이 필요 없습니다.",
                 "action": "게시 설정"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "모델 선택",
-                    "description": "엔드투엔드 워크 생성에 실행할 Codex 모델을 선택하세요."
+                    "description": "엔드투엔드 Work 생성에 실행할 Codex 모델을 선택하세요."
                 },
                 "credentials": {
                     "title": "자격 증명 추가",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "SIM AI 설정",
             "title": "2단계로 SIM AI 설정",
-            "subtitle": "SIM AI API 키를 추가하고 연결을 확인하여 워크 생성을 SIM 워크플로에 위임하세요.",
+            "subtitle": "SIM AI API 키를 추가하고 연결을 확인하여 Work 생성을 SIM 워크플로에 위임하세요.",
             "stepIndex": "단계 {index}",
             "continueButton": "계속",
             "steps": {
@@ -1363,7 +1363,7 @@
         "title": "대시보드",
         "connectGithub": {
             "title": "GitHub 계정 연결",
-            "description": "워크 저장소를 생성하고 관리하려면 GitHub가 필요합니다. 시작하려면 계정을 연결하세요.",
+            "description": "Work 저장소를 생성하고 관리하려면 GitHub가 필요합니다. 시작하려면 계정을 연결하세요.",
             "connect": "GitHub 연결",
             "dismiss": "나중에 할게요"
         },
@@ -3970,8 +3970,8 @@
                 "attach": "연결",
                 "detach": "분리",
                 "detachDialog": {
-                    "title": "이 워크를 분리할까요?",
-                    "body": "{title}이(가) 이 미션에서 제거됩니다. 워크 자체는 변경되지 않으며 — 연결만 해제됩니다.",
+                    "title": "이 Work를 분리할까요?",
+                    "body": "{title}이(가) 이 미션에서 제거됩니다. Work 자체는 변경되지 않으며 — 연결만 해제됩니다.",
                     "confirm": "Work 분리",
                     "cancel": "취소",
                     "detaching": "분리하는 중…",
@@ -4033,7 +4033,7 @@
             },
             "deleteDialog": {
                 "title": "이 미션을 삭제할까요?",
-                "body": "{title}이(가) 영구적으로 삭제됩니다. 하위 아이디어와 워크는 유지되지만 이 미션으로 연결된 링크는 끊어집니다. 이 작업은 되돌릴 수 없습니다.",
+                "body": "{title}이(가) 영구적으로 삭제됩니다. 하위 아이디어와 Works는 유지되지만 이 미션으로 연결된 링크는 끊어집니다. 이 작업은 되돌릴 수 없습니다.",
                 "confirm": "미션 삭제",
                 "cancel": "취소",
                 "deleting": "삭제하는 중…",
@@ -4444,8 +4444,8 @@
                 },
                 "quickTips": {
                     "title": "빠른 팁",
-                    "tip1": "대시보드의 '워크 생성' 버튼을 클릭하여 첫 번째 워크를 생성하세요.",
-                    "tip2": "AI 생성기를 사용하여 워크를 관련 항목으로 자동 채우세요.",
+                    "tip1": "대시보드의 'Work 생성' 버튼을 클릭하여 첫 번째 Work를 생성하세요.",
+                    "tip2": "AI 생성기를 사용하여 Work를 관련 항목으로 자동 채우세요.",
                     "tip3": "GitHub 계정을 연결하여 워크를 저장소로 동기화하고 배포하세요.",
                     "tip4": "언제든지 ? 키를 눌러 이 도움말 및 리소스 패널을 다시 열 수 있습니다."
                 },
@@ -5072,12 +5072,12 @@
             },
             "empty": {
                 "title": "아직 워크 없음",
-                "description": "콘텐츠를 정리하고 보여주기 시작하려면 첫 번째 AI 기반 워크를 생성하세요.",
+                "description": "콘텐츠를 정리하고 보여주기 시작하려면 첫 번째 AI 기반 Work를 생성하세요.",
                 "action": "첫 번째 Work 생성",
                 "notFound": {
                     "title": "워크 찾을 수 없음",
                     "withSearch": "검색어를 조정해 보세요",
-                    "withoutSearch": "시작하려면 첫 번째 AI 기반 워크를 생성하세요"
+                    "withoutSearch": "시작하려면 첫 번째 AI 기반 Work를 생성하세요"
                 }
             },
             "viewMode": {
@@ -5147,14 +5147,14 @@
                 "columnShow": "표시",
                 "columnPin": "고정",
                 "notLive": "라이브 아님 — 주소 없음",
-                "exposureOff": "워크에서 숨김 · 워크 설정에서 켜세요",
+                "exposureOff": "Work에서 숨김 · Work 설정에서 켜세요",
                 "pinCounter": "6개 중 {count}개 고정 사용",
                 "pinLimit": "고정은 6개까지입니다. 먼저 하나를 해제하세요.",
                 "moveUp": "위로 이동",
                 "moveDown": "아래로 이동",
                 "sectionPlatforms": "Ever 앱",
                 "sectionWorksShort": "내 앱",
-                "exposureOffAction": "워크에서 숨김 · 워크 설정에서 켜세요",
+                "exposureOffAction": "Work에서 숨김 · Work 설정에서 켜세요",
                 "showToggleLabel": "{name} 표시",
                 "pinToggleLabel": "{name} 고정",
                 "dragHandleLabel": "{name} 순서 변경",
@@ -5396,9 +5396,9 @@
                     "title": "기본 파이프라인",
                     "description": "워크 항목 생성 시 기본으로 사용되는 파이프라인을 선택하세요.",
                     "autoLabel": "자동",
-                    "autoDescription": "각 워크에 대해 시스템이 해결한 파이프라인 사용",
+                    "autoDescription": "각 Work에 대해 시스템이 해결한 파이프라인 사용",
                     "enforceLabel": "이 기본값 강제",
-                    "enforceDescription": "워크에 자체 파이프라인이 구성되어 있어도 항상 이 파이프라인을 미리 선택합니다. 폼에서 수동으로 파이프라인을 전환할 수 있습니다.",
+                    "enforceDescription": "Work에 자체 파이프라인이 구성되어 있어도 항상 이 파이프라인을 미리 선택합니다. 폼에서 수동으로 파이프라인을 전환할 수 있습니다.",
                     "saveFailed": "기본 파이프라인 저장에 실패했습니다"
                 },
                 "voiceDefault": {
@@ -5416,7 +5416,7 @@
                 "subtitle": "프로필 정보 및 아바타 업데이트",
                 "budgetAlerts": {
                     "title": "예산 알림 이메일",
-                    "description": "워크의 월간 지출이 75%, 90%, 100%를 넘거나 초과 사용에 들어가면 이메일을 받습니다. 앱 내 알림은 이 설정과 관계없이 항상 전송됩니다.",
+                    "description": "Work의 월간 지출이 75%, 90%, 100%를 넘거나 초과 사용에 들어가면 이메일을 받습니다. 앱 내 알림은 이 설정과 관계없이 항상 전송됩니다.",
                     "toggleLabel": "예산 알림을 이메일로 받기"
                 },
                 "fields": {
@@ -5509,7 +5509,7 @@
                     "cannotDisconnect": "먼저 다른 로그인 방법을 추가하세요. 이 계정의 로그인 방법은 Ever ID뿐입니다.",
                     "setPassword": "비밀번호 설정",
                     "turnedOff": "이 설치에서는 Ever ID 로그인이 꺼져 있습니다.",
-                    "appsTitle": "내 앱 워크를 볼 수 있는 앱",
+                    "appsTitle": "내 App Works를 볼 수 있는 앱",
                     "appLastUsed": "{app} — 마지막 사용: {ago}",
                     "manageInEverId": "Ever ID에서 관리",
                     "opensInNewTab": "(새 탭에서 열림)",
@@ -7317,7 +7317,7 @@
         },
         "adminUsage": {
             "title": "플랫폼 사용량",
-            "description": "현재 기간의 전체 사용자 및 전체 워크 지출입니다. 자체 호스팅 운영자 전용입니다.",
+            "description": "현재 기간의 전체 사용자 및 전체 Work 지출입니다. 자체 호스팅 운영자 전용입니다.",
             "periodLabel": "{period}",
             "totalSpend": "총지출: {amount}",
             "empty": "이 기간에 기록된 사용량이 없습니다.",
@@ -7508,7 +7508,7 @@
                 "trigger": "에이전트",
                 "heading": "이 Work의 에이전트",
                 "emptyTitle": "아직 에이전트가 없습니다",
-                "emptySubtitle": "에이전트를 만들어 이 작업을 자동화하세요.",
+                "emptySubtitle": "에이전트를 만들어 이 Work를 자동화하세요.",
                 "pause": "에이전트 일시중지",
                 "activate": "에이전트 활성화",
                 "pausedToast": "에이전트가 일시중지되었습니다",
@@ -7517,20 +7517,20 @@
                 "newAgent": "새 에이전트",
                 "moreAgents": "+{count}개 더",
                 "assignExisting": "기존 에이전트 할당",
-                "assignTitle": "이 작업에 에이전트 할당",
-                "assignSubtitle": "새로 만드는 대신 이미 있는 에이전트를 이 작업에 배치하세요.",
+                "assignTitle": "이 Work에 에이전트 할당",
+                "assignSubtitle": "새로 만드는 대신 이미 있는 에이전트를 이 Work에 배치하세요.",
                 "assignSearchPlaceholder": "에이전트 검색…",
                 "assignLoading": "에이전트 불러오는 중…",
                 "assignNoneAvailable": "할당할 다른 에이전트가 없습니다.",
                 "assignNoMatches": "검색과 일치하는 에이전트가 없습니다.",
                 "assignLoadFailed": "에이전트를 불러올 수 없습니다",
-                "assignedToast": "{name}을(를) 이 작업에 할당했습니다",
+                "assignedToast": "{name}을(를) 이 Work에 할당했습니다",
                 "assignFailed": "에이전트를 할당할 수 없습니다",
                 "assignCancel": "취소",
                 "assignedLabel": "할당됨",
-                "assignedHint": "이 작업에 할당됨 — 여기서 만든 것이 아님",
+                "assignedHint": "이 Work에 할당됨 — 여기서 만든 것이 아님",
                 "unassign": "이 Work에서 제거",
-                "unassignedToast": "{name}을(를) 이 작업에서 제거했습니다",
+                "unassignedToast": "{name}을(를) 이 Work에서 제거했습니다",
                 "unassignFailed": "에이전트를 제거할 수 없습니다"
             },
             "failedToGenerateItems": "항목 생성에 실패했습니다. 다시 시도해 주세요.",
@@ -7572,7 +7572,7 @@
                     "generator": "Work를 일회성 또는 예약된 일정으로 생성",
                     "deploy": "Work 배포",
                     "tasks": "이 Work의 작업",
-                    "pullRequests": "이 워크의 저장소에 열려 있는 풀 리퀘스트와 에이전트의 리뷰",
+                    "pullRequests": "이 Work의 저장소에 열려 있는 풀 리퀘스트와 에이전트의 리뷰",
                     "builds": "리포지토리에서 빌드된 컨테이너 이미지"
                 },
                 "tasks": "작업",
@@ -7585,7 +7585,7 @@
             },
             "members": {
                 "title": "팀 멤버",
-                "subtitle": "이 워크에 액세스할 수 있는 사용자와 권한을 관리하세요.",
+                "subtitle": "이 Work에 액세스할 수 있는 사용자와 권한을 관리하세요.",
                 "inviteMember": "멤버 초대",
                 "noMembers": "아직 팀 멤버가 없습니다. 협업할 사용자를 초대하세요.",
                 "roles": {
@@ -7597,13 +7597,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "삭제 및 멤버 관리 포함 완전한 제어.",
-                    "manager": "워크 편집 및 멤버 관리 가능, 삭제 불가.",
-                    "editor": "워크 콘텐츠 편집 및 생성 실행 가능.",
-                    "viewer": "워크 보기 전용 액세스."
+                    "manager": "Work 편집 및 멤버 관리 가능, 삭제 불가.",
+                    "editor": "Work 콘텐츠 편집 및 생성 실행 가능.",
+                    "viewer": "Work 보기 전용 액세스."
                 },
                 "invite": {
                     "title": "팀 멤버 초대",
-                    "description": "이 워크에서 협업할 새 멤버를 추가하세요.",
+                    "description": "이 Work에서 협업할 새 멤버를 추가하세요.",
                     "emailLabel": "이메일 주소",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "역할",
@@ -7650,7 +7650,7 @@
                 },
                 "confirmRemove": {
                     "title": "멤버 제거",
-                    "description": "이 워크에서 {username}을(를) 제거하시겠습니까? 모든 액세스가 상실됩니다.",
+                    "description": "이 Work에서 {username}을(를) 제거하시겠습니까? 모든 액세스가 상실됩니다.",
                     "confirm": "제거",
                     "cancel": "취소"
                 },
@@ -7766,7 +7766,7 @@
                     },
                     "empty": {
                         "title": "먼저 수동 생성 실행",
-                        "description": "자동 스케줄링을 해제하려면 하나의 성공적인 수동 실행을 완료하세요. 워크에 데이터가 있으면 최신 상태로 유지해 드리겠습니다.",
+                        "description": "자동 스케줄링을 해제하려면 하나의 성공적인 수동 실행을 완료하세요. Work에 데이터가 있으면 최신 상태로 유지해 드리겠습니다.",
                         "refresh": "상태 새로 고침"
                     },
                     "requiresGeneration": "스케줄 활성화 전에 최소 하나의 항목 생성을 실행하세요."
@@ -7784,7 +7784,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "생성 시작되지 않음",
-                    "description": "워크를 콘텐츠로 채우려면 항목 생성을 시작하세요.",
+                    "description": "Work를 콘텐츠로 채우려면 항목 생성을 시작하세요.",
                     "action": "Work 시작"
                 },
                 "generating": {
@@ -7798,7 +7798,7 @@
                 },
                 "generated": {
                     "title": "생성 완료",
-                    "description": "워크가 성공적으로 항목으로 채워졌습니다.",
+                    "description": "Work가 성공적으로 항목으로 채워졌습니다.",
                     "withWarnings": "경고와 함께 완료:",
                     "viewItems": "항목 보기",
                     "regenerate": "재생성"
@@ -7842,7 +7842,7 @@
             },
             "comparisons": {
                 "title": "비교",
-                "subtitle": "워크 항목 간 A vs B 비교 페이지",
+                "subtitle": "이 Work의 항목 간 A vs B 비교 페이지",
                 "vs": "vs",
                 "winner": "승자: {name}",
                 "tie": "무승부",
@@ -8036,15 +8036,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "데이터 리포지토리",
-                        "body": "워크의 원본 데이터가 보관되는 곳입니다. 플랫폼이 대신 관리하는 메타데이터와 콘텐츠가 여기에 저장되며, 디렉터리라면 모든 항목과 카테고리, 태그가 이에 해당하고 다른 유형의 워크에서는 페이지 뒤에 있는 구조화된 콘텐츠가 됩니다. 에이전트는 언제나 이곳에 먼저 기록하고, 나머지는 모두 여기에서 생성됩니다. 자주 바뀌지 않으며 직접 편집해도 안전합니다."
+                        "body": "Work의 원본 데이터가 보관되는 곳입니다. 플랫폼이 대신 관리하는 메타데이터와 콘텐츠가 여기에 저장되며, 디렉터리라면 모든 항목과 카테고리, 태그가 이에 해당하고 다른 유형의 Work에서는 페이지 뒤에 있는 구조화된 콘텐츠가 됩니다. 에이전트는 언제나 이곳에 먼저 기록하고, 나머지는 모두 여기에서 생성됩니다. 자주 바뀌지 않으며 직접 편집해도 안전합니다."
                     },
                     "provider": {
                         "title": "{provider} 리포지토리",
-                        "body": "데이터 리포지토리를 바탕으로 AI가 생성한, 읽고 둘러보기 좋은 형태의 워크입니다. {provider}에 게시되지만 어디에도 배포되지 않으며, 사람들은 {provider}에서 바로 읽게 됩니다. Awesome 리스트라면 잘 정리된 README가 되고, 다른 유형의 워크에서는 같은 콘텐츠를 Markdown으로 표현한 버전이 됩니다. 설정에서 생성 기능을 끌 수 있습니다."
+                        "body": "데이터 리포지토리를 바탕으로 AI가 생성한, 읽고 둘러보기 좋은 형태의 Work입니다. {provider}에 게시되지만 어디에도 배포되지 않으며, 사람들은 {provider}에서 바로 읽게 됩니다. Awesome 리스트라면 잘 정리된 README가 되고, 다른 유형의 Work에서는 같은 콘텐츠를 Markdown으로 표현한 버전이 됩니다. 설정에서 생성 기능을 끌 수 있습니다."
                     },
                     "work": {
                         "title": "Work 리포지토리",
-                        "body": "워크의 주요 결과물입니다. 플랫폼이 데이터 리포지토리에 선택한 워크 템플릿을 적용해 이 리포지토리를 만들어 냅니다. 대개는 배포 가능한 웹사이트나 웹 앱이지만, 템플릿에 따라 모바일 앱이나 문서 사이트 등 다른 종류의 프로젝트가 될 수도 있습니다. 실제로 배포되는 것은 바로 이 리포지토리입니다."
+                        "body": "Work의 주요 결과물입니다. 플랫폼이 데이터 리포지토리에 선택한 Work 템플릿을 적용해 이 리포지토리를 만들어 냅니다. 대개는 배포 가능한 웹사이트나 웹 앱이지만, 템플릿에 따라 모바일 앱이나 문서 사이트 등 다른 종류의 프로젝트가 될 수도 있습니다. 실제로 배포되는 것은 바로 이 리포지토리입니다."
                     },
                     "ariaLabel": "이 리포지토리는 무엇인가요?"
                 }
@@ -8070,7 +8070,7 @@
             },
             "activity": {
                 "title": "활동 피드",
-                "subtitle": "이 워크에서 일어나는 모든 일",
+                "subtitle": "이 Work에서 일어나는 모든 일",
                 "noActivity": "아직 활동 없음",
                 "created": "Work 생성",
                 "workCreated": "Work가 성공적으로 생성되었습니다",
@@ -8127,9 +8127,9 @@
             },
             "items": {
                 "title": "Work 항목",
-                "subtitle": "워크의 항목을 관리하고 정리하세요",
+                "subtitle": "Work의 항목을 관리하고 정리하세요",
                 "noItemsTitle": "아직 항목이 없습니다",
-                "noItemsDescription": "워크에 아직 항목이 없습니다. 내용을 채우기 위해 항목을 생성하세요.",
+                "noItemsDescription": "Work에 아직 항목이 없습니다. 내용을 채우기 위해 항목을 생성하세요.",
                 "generateItems": "항목 생성",
                 "searchPlaceholder": "항목 검색...",
                 "allCategories": "모든 카테고리",
@@ -8192,7 +8192,7 @@
                     "screenshotFailed": "스크린샷 캡처에 실패했습니다",
                     "screenshotError": "스크린샷 캡처 중 오류가 발생했습니다",
                     "featured": "추천 항목",
-                    "featuredHelp": "워크에서 이 항목을 추천 항목으로 표시",
+                    "featuredHelp": "이 Work에서 이 항목을 추천 항목으로 표시",
                     "markdown": "콘텐츠 (Markdown, 선택 사항)",
                     "markdownPlaceholder": "# 제목\n\n자세한 설명. GitHub Flavored Markdown을 지원합니다.",
                     "markdownHelp": "항목 상세 페이지에 표시되는 긴 본문입니다. 비워 두면 이름 + 설명 + 소스 URL로 만든 간단한 본문이 사용됩니다. GitHub Flavored Markdown을 지원합니다.",
@@ -8202,7 +8202,7 @@
                     "adding": "추가 중...",
                     "addItem": "항목 추가",
                     "success": "항목이 성공적으로 추가되었습니다",
-                    "successDescription": "항목이 워크에 추가되었습니다",
+                    "successDescription": "항목이 Work에 추가되었습니다",
                     "failed": "항목 추가에 실패했습니다",
                     "error": "항목 추가 중 오류가 발생했습니다",
                     "errors": {
@@ -8518,7 +8518,7 @@
                     "navigationLabel": "Worker 탭"
                 },
                 "regenerationWarning": "재생성 경고",
-                "regenerationWarningDescription": "이 워크는 이미 생성되었습니다. 새 생성을 시작하면 기존 항목이 대체됩니다.",
+                "regenerationWarningDescription": "이 Work는 이미 생성되었습니다. 새 생성을 시작하면 기존 항목이 대체됩니다.",
                 "requiredInfo": "필수 정보",
                 "updateConfiguration": "구성 업데이트",
                 "promptRequired": "프롬프트가 필요합니다",
@@ -8535,10 +8535,10 @@
                 "modelOverridePlaceholder": "예: openai/gpt-6.1-sol 또는 openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "선택 사항입니다. 여기에 재정의하지 않으면 기본적으로 가져온 모델 또는 이전 모델을 사용합니다.",
                 "modelOverrideUnavailable": "사용 가능한 목록에서 모델을 선택하려면 먼저 구성된 AI 제공자를 선택하세요.",
-                "websiteTemplateHelperText": "워크 저장소가 처음 생성될 때 사용될 워크 템플릿을 선택하세요.",
+                "websiteTemplateHelperText": "Work 저장소가 처음 생성될 때 사용될 Work 템플릿을 선택하세요.",
                 "websiteTemplateLockedHelperText": "첫 번째 웹사이트 생성 후 템플릿 선택이 잠깁니다.",
                 "recommended": "권장",
-                "promptPlaceholder": "이 워크에 생성할 항목을 설명하세요...",
+                "promptPlaceholder": "이 Work에 생성할 항목을 설명하세요...",
                 "promptHelperText": "생성하려는 콘텐츠 유형에 대해 구체적으로 설명하세요",
                 "repositoryDescription": "리포지토리 설명",
                 "repositoryPlaceholder": "리포지토리의 간단한 설명 (선택)",
@@ -8549,7 +8549,7 @@
                 "showAdvancedOptions": "고급 옵션 표시",
                 "hideAdvancedOptions": "고급 옵션 숨기기",
                 "offTopicTitle": "이 프롬프트는 다른 주제인 것 같습니다",
-                "offTopicDescription": "“{name}”와(과) 맞지 않는 것 같습니다. 그래도 이 워크를 업데이트하거나, 이 프롬프트로 새 워크를 만들 수 있습니다.",
+                "offTopicDescription": "“{name}”와(과) 맞지 않는 것 같습니다. 그래도 이 Work를 업데이트하거나, 이 프롬프트로 새 Work를 만들 수 있습니다.",
                 "offTopicUpdateAnyway": "그래도 업데이트",
                 "offTopicCreateNew": "새 Work 생성",
                 "cancel": "취소",
@@ -8598,7 +8598,7 @@
                 "aiFirstGenerationDescription": "웹 검색 전에 초기 항목의 AI 생성 활성화.",
                 "contentFiltering": "콘텐츠 필터링",
                 "contentFilteringDescription": "콘텐츠 품질 필터링 활성화",
-                "recreateConfirmTitle": "워크 데이터 재생성?",
+                "recreateConfirmTitle": "Work 데이터 재생성?",
                 "recreateConfirmDescription": "재생성은 기존 항목을 삭제하고 처음부터 다시 생성합니다. 이 작업은 되돌릴 수 없습니다.",
                 "confirmRecreate": "예, 재생성",
                 "recreateInlineTitle": "재생성은 기존 항목을 제거합니다",
@@ -8610,7 +8610,7 @@
                 "targetKeywordsDescription": "AI 검색과 콘텐츠 생성을 안내하는 키워드. 더 구체적인 키워드가 더 나은 결과를 제공합니다.",
                 "sourceUrlsFieldDescription": "콘텐츠를 추출할 특정 URL. 비어 있으면 생성기가 웹을 자동 검색합니다.",
                 "generationMethodDescription": "기존 항목을 업데이트할지 모든 것을 처음부터 재생성할지 선택하세요.",
-                "websiteRepositoryCreationMethodDescription": "워크 리포지토리가 생성되는 방법. 대부분의 경우 템플릿을 권장합니다.",
+                "websiteRepositoryCreationMethodDescription": "Work 리포지토리가 생성되는 방법. 대부분의 경우 템플릿을 권장합니다.",
                 "maxSearchQueriesDescription": "관련 콘텐츠를 찾기 위해 AI가 생성할 검색 쿼리 수 (1-50).",
                 "resultsPerQueryDescription": "검색 쿼리당 검색할 최대 결과 수 (1-20).",
                 "maxPagesToProcessDescription": "콘텐츠 추출을 위해 처리할 최대 웹페이지 수 (1-100).",
@@ -9031,7 +9031,7 @@
                 },
                 "budgets": {
                     "title": "예산 및 사용량",
-                    "description": "이 워크의 월간 지출 한도를 설정하세요. 알림은 75%, 90%, 100%에서 발송되며, 100%에서는 초과 사용이 허용되지 않는 한 새 플러그인 호출이 차단됩니다.",
+                    "description": "이 Work의 월간 지출 한도를 설정하세요. 알림은 75%, 90%, 100%에서 발송되며, 100%에서는 초과 사용이 허용되지 않는 한 새 플러그인 호출이 차단됩니다.",
                     "periodLabel": "{period} · 지출 {spent}",
                     "globalCap": {
                         "heading": "전체 한도",
@@ -9060,7 +9060,7 @@
                         "pluginIdLabel": "플러그인",
                         "pluginIdPlaceholder": "예: openai",
                         "pluginSelectPlaceholder": "플러그인 선택…",
-                        "noEligiblePlugins": "플러그인별 한도를 설정하려면 이 워크에서 AI, 검색, 스크린샷 또는 콘텐츠 추출 플러그인을 활성화하세요.",
+                        "noEligiblePlugins": "플러그인별 한도를 설정하려면 이 Work에서 AI, 검색, 스크린샷 또는 콘텐츠 추출 플러그인을 활성화하세요.",
                         "allPluginsCapped": "대상 플러그인 모두에 이미 한도가 있습니다.",
                         "noMatchingPlugins": "이 검색과 일치하는 플러그인이 없습니다.",
                         "capLabel": "월간 한도({currency})",
@@ -9123,8 +9123,8 @@
                 "generalSettings": "일반 설정",
                 "appLauncher": {
                     "title": "앱 런처에 표시",
-                    "description": "이 워크의 라이브 주소를 멤버의 앱 런처에 표시합니다. 사이트를 공개하거나 누구에게도 접근 권한을 주지 않습니다.",
-                    "disabledNotLive": "이 워크에 라이브 주소가 있으면 사용할 수 있습니다.",
+                    "description": "이 Work의 라이브 주소를 멤버의 앱 런처에 표시합니다. 사이트를 공개하거나 누구에게도 접근 권한을 주지 않습니다.",
+                    "disabledNotLive": "이 Work에 라이브 주소가 있으면 사용할 수 있습니다.",
                     "viewerReadOnly": "편집자만 변경할 수 있습니다.",
                     "resetToDefault": "기본값으로 초기화",
                     "switchLabel": "앱 런처에 표시",
@@ -9144,25 +9144,51 @@
                 "customHeaderPlaceholder": "README 헤더에 사용자 지정 콘텐츠 추가",
                 "overwriteDefaultHeader": "기본 헤더 덮어쓰기",
                 "customFooter": "사용자 지정 푸터",
-                "cantDeleteWhileGenerating": "항목이 생성되는 동안 워크를 삭제할 수 없습니다.",
+                "cantDeleteWhileGenerating": "항목이 생성되는 동안 Work를 삭제할 수 없습니다.",
                 "customFooterPlaceholder": "README 푸터에 사용자 지정 콘텐츠 추가",
                 "overwriteDefaultFooter": "기본 푸터 덮어쓰기",
                 "dangerZone": "위험 구역",
                 "dangerTitle": "위험 구역",
-                "deleteWarning": "워크를 삭제하면 되돌릴 수 없습니다. 확실한지 확인하세요.",
-                "dangerDescription": "워크를 삭제하면 되돌릴 수 없습니다. 확실한지 확인하세요.",
+                "deleteWarning": "Work를 삭제하면 되돌릴 수 없습니다. 확실한지 확인하세요.",
+                "dangerDescription": "Work를 삭제하면 되돌릴 수 없습니다. 확실한지 확인하세요.",
                 "deleteOptions": "삭제할 항목 선택:",
                 "deleteDataRepository": "데이터 저장소 삭제",
                 "deleteDataRepositoryDescription": "GitHub에서 JSON 데이터 저장소 제거",
                 "deleteMarkdownRepository": "마크다운 저장소 삭제",
                 "deleteMarkdownRepositoryDescription": "README가 포함된 마크다운 저장소 제거",
                 "deleteWebsiteRepository": "Work 저장소 삭제",
-                "deleteWebsiteRepositoryDescription": "배포된 워크 저장소 제거",
+                "deleteWebsiteRepositoryDescription": "배포된 Work 저장소 제거",
+                "deleteAppWorkloadsNote": "앱이 중지되고 {target}에서 제거됩니다. 다르게 선택하지 않는 한 저장된 데이터는 유지됩니다.",
+                "deleteAppStoredData": "저장된 데이터도 삭제",
+                "deleteAppStoredDataHelper": "앱의 볼륨과 데이터베이스를 삭제합니다. 이 작업은 취소할 수 없습니다.",
+                "deleteAppStoredDataTypeToConfirm": "확인하려면 {slug}을(를) 입력하세요",
+                "deleteAppWorkloadsNotRemoved": "App Work는 삭제되었지만 앱을 {target}에서 제거하지 못했습니다: {reason}",
+                "deleteAppFork": "GitHub의 내 포크 {fullName}도 삭제",
+                "deleteAppPrivateCopy": "GitHub의 내 비공개 복사본 {fullName}도 삭제",
+                "deleteAppForkHelper": "저장소 삭제는 취소할 수 없습니다. 원본 저장소는 절대 영향을 받지 않습니다.",
+                "deleteAppForkTypeToConfirm": "확인하려면 {fullName}을(를) 입력하세요",
+                "deleteAppLinkNote": "연결된 저장소 {fullName}은(는) 절대 삭제되지 않습니다.",
+                "deleteAppRepositoryNotOurs": "이 Work가 만든 저장소가 아니므로 {fullName}을(를) 여기서 삭제할 수 없습니다.",
+                "deleteAppTargetNone": "없음",
+                "deleteAppTargetYourCluster": "사용자의 클러스터",
+                "deleteAppTargetEverWorksApps": "Ever Works Apps",
+                "deleteAppPreviewTitle": "실행 중인 앱에 일어나는 일",
+                "deleteAppPreviewLoading": "무엇이 실행 중인지 확인하는 중…",
+                "deleteAppPreviewUnavailable": "지금은 무엇이 실행 중인지 확인할 수 없습니다. 앱 제거를 시작할 수 없으면 아무것도 삭제되지 않습니다. 제거가 시작되었지만 실패하면 Work는 그래도 삭제되며 앱이 계속 실행될 수 있습니다.",
+                "deleteAppPreviewNothingDeployed": "배포된 것이 없으므로 클러스터에서 제거할 것이 없습니다.",
+                "deleteAppPreviewDeleting": "삭제가 이미 진행 중입니다. 다시 삭제하면 그 삭제 작업을 다시 확인합니다.",
+                "deleteAppPreviewDeployInProgress": "배포가 실행 중입니다. 삭제하기 전에 \"배포\" 탭에서 취소하거나 완료될 때까지 기다리세요.",
+                "deleteAppPreviewRemoves": "{target}에서 제거됨",
+                "deleteAppPreviewKeeps": "저장된 데이터도 삭제하지 않는 한 유지됨",
+                "deleteAppPreviewDestroysWithData": "데이터와 함께 삭제됨",
+                "deleteAppPreviewComponent": "워크로드 {name}",
+                "deleteAppPreviewManagedDns": "관리형 하위 도메인 레코드",
+                "deleteAppPreviewSize": "{size} GiB",
                 "deleteConfirm": "정말 확실한가요?",
-                "deleteConfirmDetail": "이 작업은 취소할 수 없습니다. 워크와 선택된 저장소가 영구적으로 삭제됩니다.",
-                "confirmWorkName": "확인을 위해 워크 이름 입력",
+                "deleteConfirmDetail": "이 작업은 취소할 수 없습니다. Work와 선택된 저장소가 영구적으로 삭제됩니다.",
+                "confirmWorkName": "확인을 위해 Work 이름 입력",
                 "confirmWorkNameDescription": "삭제를 확인하려면 \"{name}\" 입력",
-                "deleteNameMismatch": "워크 이름이 일치하지 않습니다",
+                "deleteNameMismatch": "Work 이름이 일치하지 않습니다",
                 "deleteButton": "Work 삭제",
                 "deleteConfirmButton": "예, 삭제",
                 "deleteSuccess": "Work가 성공적으로 삭제되었습니다",
@@ -9175,7 +9201,7 @@
                 "updateFailed": "설정 업데이트 실패",
                 "deployProvider": {
                     "title": "배포 제공자",
-                    "description": "워크를 배포할 위치 선택",
+                    "description": "Work를 배포할 위치 선택",
                     "configure": "설정",
                     "ready": "배포 준비 완료",
                     "notConfigured": "설정되지 않음",
@@ -9212,7 +9238,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "관련성 평가",
-                            "description": "워크 주제와의 관련성에 따라 웹 페이지를 필터링하기 위한 추가 지침입니다.",
+                            "description": "Work 주제와의 관련성에 따라 웹 페이지를 필터링하기 위한 추가 지침입니다.",
                             "placeholder": "예: 오픈 소스 프로젝트에 중점을 둔 페이지만 포함..."
                         },
                         "itemGeneration": {
@@ -9263,7 +9289,7 @@
                 "communityPrUpdateFailed": "커뮤니티 PR 설정 업데이트 실패",
                 "websiteConfig": {
                     "title": "웹사이트 구성",
-                    "subtitle": "워크 웹사이트의 모양과 동작을 사용자 지정하세요",
+                    "subtitle": "Work 웹사이트의 모양과 동작을 사용자 지정하세요",
                     "loadFailed": "웹사이트 설정 로드 실패",
                     "saveSuccess": "웹사이트 설정이 성공적으로 저장되었습니다",
                     "saveFailed": "웹사이트 설정 저장 실패",
@@ -9284,7 +9310,7 @@
                         "siteUrl": {
                             "label": "사이트 URL",
                             "placeholder": "https://example.com",
-                            "helper": "회사 또는 워크 웹사이트의 URL"
+                            "helper": "회사 또는 Work 웹사이트의 URL"
                         },
                         "global": {
                             "title": "전역 기능",
@@ -9366,7 +9392,7 @@
                 },
                 "committer": {
                     "title": "Git 커미터",
-                    "description": "이 워크의 git 커밋에 대한 커미터 이름과 이메일을 재정의합니다. 사용자 수준 설정이나 계정 기본값을 사용하려면 비워 두세요.",
+                    "description": "이 Work의 git 커밋에 대한 커미터 이름과 이메일을 재정의합니다. 사용자 수준 설정이나 계정 기본값을 사용하려면 비워 두세요.",
                     "nameLabel": "커미터 이름",
                     "emailLabel": "커미터 이메일",
                     "save": "커미터 저장",
@@ -9409,7 +9435,7 @@
                 },
                 "providerRepoTitle": "{provider} 리포지토리",
                 "providerRepoEnableLabel": "{provider} 리포지토리 생성",
-                "providerRepoEnableDescription": "이 워크를 AI가 생성한 열람용 버전으로 {provider}에 게시됩니다. 배포되지 않으며 {provider}에서 바로 읽습니다.",
+                "providerRepoEnableDescription": "이 Work를 AI가 생성한 열람용 버전으로 {provider}에 게시됩니다. 배포되지 않으며 {provider}에서 바로 읽습니다.",
                 "providerRepoEnabled": "{provider} 리포지토리 생성을 켰습니다",
                 "providerRepoDisabled": "{provider} 리포지토리 생성을 껐습니다",
                 "providerRepoUpdateFailed": "리포지토리 설정을 업데이트하지 못했습니다",
@@ -9687,13 +9713,13 @@
                 },
                 "noProviderAlert": {
                     "title": "배포 제공자 없음",
-                    "description": "워크를 배포하려면 배포 제공자를 선택하세요.",
+                    "description": "Work를 배포하려면 배포 제공자를 선택하세요.",
                     "selectButton": "선택 & 계속",
                     "noProviders": "사용 가능한 배포 제공자가 없습니다. 먼저 배포 플러그인을 설치하세요."
                 },
                 "noTokenAlert": {
                     "title": "{provider} 토큰 필요",
-                    "description": "워크를 배포하려면 플러그인 설정에서 {provider} API 토큰을 구성해야 합니다.",
+                    "description": "Work를 배포하려면 플러그인 설정에서 {provider} API 토큰을 구성해야 합니다.",
                     "unknownProvider": "배포 제공자",
                     "configureButton": "플러그인 설정에서 구성",
                     "getTokenButton": "API 토큰 가져오기",
@@ -9702,18 +9728,18 @@
                         "step1": "'API 토큰 가져오기'를 클릭하여 제공자 대시보드를 열기",
                         "step2": "배포 권한이 있는 새 토큰 생성",
                         "step3": "플러그인 설정 > {provider}에서 {provider} API 토큰 구성",
-                        "step4": "여기로 돌아와 워크 배포"
+                        "step4": "여기로 돌아와 Work 배포"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "배포 사용 불가",
-                    "description": "워크 소유자가 배포를 구성하지 않았습니다. 워크 소유자에게 배포 설정을 요청하세요.",
+                    "description": "Work 소유자가 배포를 구성하지 않았습니다. Work 소유자에게 배포 설정을 요청하세요.",
                     "hint": "협력자로서, 소유자가 배포 제공자를 구성하면 배포를 시작할 수 있습니다."
                 },
                 "form": {
                     "deployment": {
                         "title": "Work 배포",
-                        "description": "워크 저장소를 배포하세요.",
+                        "description": "Work 저장소를 배포하세요.",
                         "deployButton": "{provider}로 배포",
                         "unknownProvider": "제공자",
                         "deployingButton": "배포 중...",
@@ -9721,7 +9747,7 @@
                         "successMessage": "웹사이트가 성공적으로 배포되었습니다!",
                         "teamSelection": {
                             "title": "팀 선택",
-                            "description": "이 워크를 배포할 팀을 선택하세요.",
+                            "description": "이 Work를 배포할 팀을 선택하세요.",
                             "label": "팀",
                             "placeholder": "팀 선택",
                             "confirmButton": "팀으로 배포",
@@ -9748,20 +9774,20 @@
                     },
                     "info": {
                         "deployInfo": "배포는 일반적으로 1-3분이 걸립니다. 완료되면 URL을 받게 됩니다.",
-                        "updateInfo": "업데이트는 다음 배포를 위해 워크 콘텐츠를 워크 저장소에 동기화합니다."
+                        "updateInfo": "업데이트는 다음 배포를 위해 Work 콘텐츠를 Work 저장소에 동기화합니다."
                     },
                     "websiteTemplate": {
                         "title": "자동 템플릿 업데이트",
-                        "description": "워크를 최신 템플릿 변경 사항과 자동으로 동기화하세요.",
+                        "description": "Work를 최신 템플릿 변경 사항과 자동으로 동기화하세요.",
                         "selectorLabel": "Work 템플릿",
                         "currentTemplateLabel": "현재 템플릿",
                         "unknownTemplate": "상속된 기본값",
-                        "currentHelperText": "선택된 템플릿은 워크 저장소가 어떻게 초기화되고 업데이트되는지를 제어합니다.",
-                        "switchHelperText": "새 템플릿을 적용하면 기존 워크 저장소가 이미 존재하는 경우 선택된 템플릿으로 재설정됩니다.",
-                        "switchAction": "워크 저장소에 템플릿 적용",
+                        "currentHelperText": "선택된 템플릿은 Work 저장소가 어떻게 초기화되고 업데이트되는지를 제어합니다.",
+                        "switchHelperText": "새 템플릿을 적용하면 기존 Work 저장소가 이미 존재하는 경우 선택된 템플릿으로 재설정됩니다.",
+                        "switchAction": "Work 저장소에 템플릿 적용",
                         "switchActionIdle": "템플릿이 최신 상태입니다",
-                        "switchConfirmTitle": "워크 템플릿을 전환하시겠습니까?",
-                        "switchConfirmDescription": "워크 저장소가 이미 존재하는 경우, 선택된 템플릿의 내용으로 대체됩니다. 해당 저장소의 사용자 정의 코드는 손실됩니다.",
+                        "switchConfirmTitle": "Work 템플릿을 전환하시겠습니까?",
+                        "switchConfirmDescription": "Work 저장소가 이미 존재하는 경우, 선택된 템플릿의 내용으로 대체됩니다. 해당 저장소의 사용자 정의 코드는 손실됩니다.",
                         "switchConfirmButton": "템플릿 전환",
                         "switchCancel": "취소",
                         "autoUpdate": "자동 업데이트",
@@ -9769,7 +9795,7 @@
                         "useBeta": "템플릿 베타 버전 사용",
                         "useBetaDescription": "안정적인 main 브랜치 대신 stage 브랜치를 사용",
                         "redeploy": "템플릿 업데이트 후 다시 배포",
-                        "redeployDescription": "켜면 템플릿이 업데이트될 때마다 이 사이트를 다시 배포합니다. 다시 배포하면 GitHub 호출이 발생하며, 소유자 GitHub 계정의 시간당 한도에 포함됩니다. 꺼져 있는 동안에는 다음 배포 때 새 템플릿이 사이트에 적용됩니다.",
+                        "redeployDescription": "켜면 템플릿이 업데이트될 때마다 이 사이트를 다시 배포합니다. 다시 배포하면 GitHub 호출이 발생하며, Work 소유자 GitHub 계정의 시간당 한도에 포함됩니다. 꺼져 있는 동안에는 다음 배포 때 새 템플릿이 사이트에 적용됩니다.",
                         "lastUpdated": "마지막 업데이트",
                         "lastChecked": "마지막 확인",
                         "lastError": "마지막 오류",
@@ -10864,7 +10890,7 @@
                     "saveFailed": "대상을 저장할 수 없습니다: {reason}",
                     "changeNote": "대상을 변경해도 이미 실행 중인 항목은 제거되지 않습니다.",
                     "routeUnavailable": "이 인스턴스에서는 아직 대상을 변경할 수 없습니다.",
-                    "ownerOnly": "앱이 실행되는 위치를 변경하거나 새 클러스터를 연결하는 것은 워크 소유자만 할 수 있습니다."
+                    "ownerOnly": "앱이 실행되는 위치를 변경하거나 새 클러스터를 연결하는 것은 Work 소유자만 할 수 있습니다."
                 },
                 "connect": {
                     "title": "클러스터 연결",
@@ -10906,7 +10932,7 @@
                     "saveBlocked": "필요한 모든 권한으로 검사를 통과하면 저장할 수 있습니다.",
                     "saved": "클러스터가 연결되었습니다.",
                     "saveFailed": "클러스터 연결을 저장할 수 없습니다: {reason}",
-                    "ownerOnly": "클러스터를 연결하거나 컨텍스트를 변경하는 것은 워크 소유자만 할 수 있습니다."
+                    "ownerOnly": "클러스터를 연결하거나 컨텍스트를 변경하는 것은 Work 소유자만 할 수 있습니다."
                 },
                 "check": {
                     "ok": "연결됨",
@@ -11049,7 +11075,7 @@
                         "remove": "제거를 요청했습니다.",
                         "cancelDeploy": "취소를 요청했습니다."
                     },
-                    "deleteDataOwnerOnly": "저장된 데이터는 워크 소유자만 삭제할 수 있습니다."
+                    "deleteDataOwnerOnly": "저장된 데이터는 Work 소유자만 삭제할 수 있습니다."
                 },
                 "environment": {
                     "title": "환경",
@@ -11191,7 +11217,7 @@
                         "requested": "{kind} 데이터를 삭제하는 중입니다.",
                         "failed": "데이터를 삭제할 수 없습니다. {reason}"
                     },
-                    "deleteDataOwnerOnly": "이 데이터는 워크 소유자만 삭제할 수 있습니다.",
+                    "deleteDataOwnerOnly": "이 데이터는 Work 소유자만 삭제할 수 있습니다.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -11220,8 +11246,8 @@
                         }
                     }
                 },
-                "ownerRequired": "워크 소유자만 이 작업을 할 수 있습니다.",
-                "ownerConfirmCluster": "다른 멤버가 이 클러스터 연결을 저장했으므로, 워크 소유자가 한 번 배포해 확인해야 합니다.",
+                "ownerRequired": "Work 소유자만 이 작업을 할 수 있습니다.",
+                "ownerConfirmCluster": "다른 멤버가 이 클러스터 연결을 저장했으므로, Work 소유자가 한 번 배포해 확인해야 합니다.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -12744,7 +12770,7 @@
                 "confirmItems": [
                     "계정 및 프로필",
                     "모든 워크",
-                    "모든 워크 항목 및 데이터",
+                    "모든 Work 항목 및 데이터",
                     "API 키 및 통합",
                     "모든 관련 웹사이트"
                 ],
@@ -12773,7 +12799,7 @@
             "welcomeSubtitle": "Works 만들기, 콘텐츠 생성, 데이터 정리에 대해 물어보세요.",
             "disclosure": "Ever의 SI 어시스턴트와 대화하고 있습니다. 실수할 수 있습니다. 이 대화는 삭제할 때까지 보관됩니다.",
             "disclosureTemporary": "Ever의 SI 어시스턴트와 대화하고 있습니다. 실수할 수 있습니다. 이 대화는 임시 계정과 함께 삭제됩니다.",
-            "welcomeMessage": "안녕하세요! 자연어를 사용하여 워크를 생성할 수 있도록 도와드리겠습니다. \"AI 도구 워크 생성\" 같은 것을 요청하거나 필요한 것을 설명하세요.",
+            "welcomeMessage": "안녕하세요! 자연어를 사용하여 Works를 생성할 수 있도록 도와드리겠습니다. \"AI 도구 Work 생성\" 같은 것을 요청하거나 필요한 것을 설명하세요.",
             "capabilities": {
                 "workCreation": "Work 생성",
                 "workCreationDesc": "자연어 설명으로 워크 구축",
@@ -12888,11 +12914,11 @@
             "historyDaysAgo": "{days}일 전",
             "suggestions": {
                 "s1": "내 워크 표시",
-                "s2": "AI 도구 워크 생성",
+                "s2": "AI 도구 Work 생성",
                 "s3": "내 git 연결 확인",
                 "s4": "내 통계 표시"
             },
-            "feelingLucky": "생성할 워크 제안",
+            "feelingLucky": "생성할 Work 제안",
             "errors": {
                 "unableToSend": "메시지 전송 불가"
             },
@@ -13068,7 +13094,7 @@
             "cannotDisableSystem": "시스템 플러그인은 비활성화할 수 없습니다",
             "disableFailed": "플러그인 비활성화 실패",
             "autoEnableForWorks": "모든 워크에 대해서도 활성화",
-            "autoEnableForWorksDescription": "이 플러그인은 모든 워크에서 자동으로 활성화됩니다. 워크별로 비활성화할 수 있습니다.",
+            "autoEnableForWorksDescription": "이 플러그인은 모든 Works에서 자동으로 활성화됩니다. Work별로 비활성화할 수 있습니다.",
             "confirmDisable": "비활성화 확인",
             "cancel": "취소",
             "missingRequiredFields": "누락된 필수 필드: {fields}",
@@ -13419,7 +13445,7 @@
         },
         "workPlugins": {
             "title": "Work 플러그인",
-            "subtitle": "이 워크에 대한 플러그인 구성",
+            "subtitle": "이 Work에 대한 플러그인 구성",
             "active": "활성",
             "enable": "활성화",
             "disable": "비활성화",
@@ -13438,7 +13464,7 @@
             "noPlugins": "사용 가능한 플러그인이 없습니다",
             "showAllPlugins": "모든 플러그인 표시",
             "capabilityProviders": "기능 제공자",
-            "capabilityProvidersDescription": "이 워크에 대한 각 기능을 어떤 플러그인이 제공할지 선택하세요",
+            "capabilityProvidersDescription": "이 Work에 대한 각 기능을 어떤 플러그인이 제공할지 선택하세요",
             "noProvidersAvailable": "사용 가능한 제공자가 없습니다",
             "categories": {
                 "git": "Git",
@@ -13457,11 +13483,11 @@
                 "unableToSend": "메시지 보내기 불가."
             },
             "settingsModalTitle": "Work 설정",
-            "settingsModalDescription": "이 워크에 대한 설정 재정의. 설정되지 않은 필드는 사용자 설정을 상속합니다.",
+            "settingsModalDescription": "이 Work에 대한 설정 재정의. 설정되지 않은 필드는 사용자 설정을 상속합니다.",
             "inheritedFrom": "상속됨: {value}",
             "inheritedSecret": "상속됨: ••••••••",
             "resetToDefaults": "기본값으로 재설정",
-            "resetConfirm": "이 작업은 모든 워크별 재정의를 지웁니다. 설정은 사용자 수준 값으로 되돌아갑니다.",
+            "resetConfirm": "이 작업은 모든 Work별 재정의를 지웁니다. 설정은 사용자 수준 값으로 되돌아갑니다.",
             "resetSuccess": "설정이 기본값으로 재설정되었습니다",
             "cancel": "취소",
             "clickToConfigure": "구성 클릭",
@@ -14082,7 +14108,7 @@
                 "source": "출처",
                 "work": "Work",
                 "workNone": "조직 전체(Work 없음)",
-                "workHint": "회의를 워크 하나에 연결하거나 조직 전체로 두세요.",
+                "workHint": "회의를 Work 하나에 연결하거나 조직 전체로 두세요.",
                 "sourceUrl": "녹화 링크(선택)",
                 "externalId": "제공자 회의 ID(선택)",
                 "externalIdHint": "나중에 커넥터가 같은 회의를 동기화할 때 중복을 방지하는 데 사용됩니다.",
@@ -14151,7 +14177,7 @@
                 "noParticipants": "기록된 참석자가 없습니다."
             },
             "edit": {
-                "hint": "시간을 수정하고, 회의 이름을 바꾸고, 참석자 목록을 정리하고, 녹화본을 연결하거나 워크로 다시 연결할 수 있습니다."
+                "hint": "시간을 수정하고, 회의 이름을 바꾸고, 참석자 목록을 정리하고, 녹화본을 연결하거나 Work로 다시 연결할 수 있습니다."
             },
             "fields": {
                 "title": "제목",
@@ -15009,12 +15035,12 @@
             },
             "oauthRequired": "OAuth 연결이 필요합니다. 먼저 {provider} 계정을 연결하세요.",
             "githubRequired": "GitHub 연결이 필요합니다. 먼저 GitHub 계정을 연결하세요.",
-            "createSuccess": "워크가 성공적으로 생성되었습니다!",
+            "createSuccess": "Work가 성공적으로 생성되었습니다!",
             "createFailed": "Work 생성 실패",
-            "updateSuccess": "워크가 성공적으로 업데이트되었습니다!",
+            "updateSuccess": "Work가 성공적으로 업데이트되었습니다!",
             "updateFailed": "Work 업데이트 실패",
-            "invalidGeneratedData": "유효한 워크 데이터 생성 실패",
-            "aiGenerationStarted": "워크 생성이 시작되었습니다! AI가 콘텐츠를 생성 중입니다...",
+            "invalidGeneratedData": "유효한 Work 데이터 생성 실패",
+            "aiGenerationStarted": "Work 생성이 시작되었습니다! AI가 콘텐츠를 생성 중입니다...",
             "generationNotStarted": "Work를 만들었지만 생성 작업이 시작되지 않았습니다: {reason}. Work를 열어 다시 시도하세요.",
             "invalidId": "잘못된 Work ID",
             "deleteSuccess": "Work가 성공적으로 삭제되었습니다",
@@ -15038,7 +15064,7 @@
                 "invalidUrl": "https://github.com/owner/repo 같은 GitHub 리포지토리 URL을 입력하세요",
                 "inspectFailed": "이 리포지토리를 확인할 수 없습니다. 다시 시도해 주세요."
             },
-            "kindUnavailable": "이 유형의 워크는 아직 사용할 수 없습니다."
+            "kindUnavailable": "이 유형의 Work는 아직 사용할 수 없습니다."
         },
         "generator": {
             "promptRequired": "프롬프트가 필요합니다",
@@ -15104,7 +15130,7 @@
         "deploy": {
             "deployFailed": "배포 실패",
             "updateRepositoryFailed": "리포지토리 업데이트 실패",
-            "updateSettingsFailed": "워크 템플릿 설정 업데이트 실패"
+            "updateSettingsFailed": "Work 템플릿 설정 업데이트 실패"
         }
     },
     "validation": {
@@ -19100,7 +19126,7 @@
             "save": "내 계정 저장"
         },
         "strip": {
-            "message": "임시 계정을 사용 중입니다. 워크를 유지하려면 가입하세요.",
+            "message": "임시 계정을 사용 중입니다. Works를 유지하려면 가입하세요.",
             "deletedInDays": "{days, plural, other {#일}} {hours}시간 후 삭제됩니다",
             "deletedInHours": "{hours}시간 후 삭제됩니다",
             "deletedSoon": "1시간 이내에 삭제됩니다",
@@ -19109,16 +19135,16 @@
         "save": {
             "metaTitle": "계정 저장",
             "title": "계정 저장",
-            "intro": "이메일과 비밀번호를 추가하면 이 계정을 유지할 수 있습니다. 옮겨지는 것은 없습니다. 워크와 그 저장소, 설정은 모두 지금 있는 그대로 유지됩니다.",
-            "deadlineDays": "저장하지 않으면 이 계정과 워크가 {days, plural, other {#일}} {hours}시간 후 삭제됩니다.",
-            "deadlineHours": "저장하지 않으면 이 계정과 워크가 {hours}시간 후 삭제됩니다.",
-            "deadlineSoon": "저장하지 않으면 이 계정과 워크가 1시간 이내에 삭제됩니다.",
-            "deadlineUnknown": "저장하지 않으면 이 계정과 워크가 며칠 후 삭제됩니다.",
+            "intro": "이메일과 비밀번호를 추가하면 이 계정을 유지할 수 있습니다. 옮겨지는 것은 없습니다. Works와 그 저장소, 설정은 모두 지금 있는 그대로 유지됩니다.",
+            "deadlineDays": "저장하지 않으면 이 계정과 Works가 {days, plural, other {#일}} {hours}시간 후 삭제됩니다.",
+            "deadlineHours": "저장하지 않으면 이 계정과 Works가 {hours}시간 후 삭제됩니다.",
+            "deadlineSoon": "저장하지 않으면 이 계정과 Works가 1시간 이내에 삭제됩니다.",
+            "deadlineUnknown": "저장하지 않으면 이 계정과 Works가 며칠 후 삭제됩니다.",
             "worksHeading": "계정과 함께 유지되는 워크",
             "worksMore": "외 {count}개",
             "submit": "내 계정 저장",
             "submitting": "저장 중…",
-            "otherAccount": "다른 계정으로 로그인해도 이 워크가 그 계정으로 옮겨지지 않습니다.",
+            "otherAccount": "다른 계정으로 로그인해도 이 Works가 그 계정으로 옮겨지지 않습니다.",
             "usernameLabel": "사용자 이름 (선택 사항)",
             "usernamePlaceholder": "gildong-hong",
             "usernameHint": "비워 두면 이메일을 바탕으로 이름이 만들어집니다. 나중에 변경할 수 있습니다.",
@@ -19128,7 +19154,7 @@
             "orSaveWith": "또는 다음으로 저장",
             "providerNeedsTerms": "먼저 위의 이용 약관 및 개인정보 처리방침에 동의하세요",
             "errors": {
-                "emailTaken": "이 이메일에는 이미 계정이 있습니다. 이 워크를 이 계정에 유지하려면 다른 이메일을 사용하세요.",
+                "emailTaken": "이 이메일에는 이미 계정이 있습니다. 이 Works를 이 계정에 유지하려면 다른 이메일을 사용하세요.",
                 "notTemporary": "이 계정은 이미 저장되었거나 여기에서 저장할 수 없습니다.",
                 "tooManyAttempts": "시도 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도하세요.",
                 "rejected": "입력한 정보로 계정을 저장하지 못했습니다. 정보를 확인한 후 다시 시도하세요.",
@@ -19151,28 +19177,28 @@
         },
         "savedSignIn": {
             "title": "계정이 저장되었습니다",
-            "body": "요청이 있으면 이메일을 확인한 후 이메일과 비밀번호로 로그인하세요. 워크가 그대로 기다리고 있습니다.",
-            "bodyWithProvider": "{provider} 계정으로 로그인하세요. 워크가 그대로 기다리고 있습니다."
+            "body": "요청이 있으면 이메일을 확인한 후 이메일과 비밀번호로 로그인하세요. Works가 그대로 기다리고 있습니다.",
+            "bodyWithProvider": "{provider} 계정으로 로그인하세요. Works가 그대로 기다리고 있습니다."
         },
         "saved": {
             "title": "계정 저장됨",
-            "description": "워크는 그대로 유지됩니다. 이제부터 이메일과 비밀번호로 로그인하세요.",
-            "descriptionWithProvider": "워크는 그대로 유지됩니다. 이제부터 {provider} 계정으로 로그인하세요."
+            "description": "Works는 그대로 유지됩니다. 이제부터 이메일과 비밀번호로 로그인하세요.",
+            "descriptionWithProvider": "Works는 그대로 유지됩니다. 이제부터 {provider} 계정으로 로그인하세요."
         },
         "reminder": {
             "ready": "Work가 준비되었습니다",
-            "kept": "이 워크는 임시 계정에 있습니다",
+            "kept": "이 Work는 임시 계정에 있습니다",
             "description": "워크를 유지하려면 계정을 저장하세요. 임시 계정은 며칠 후 삭제됩니다.",
             "action": "내 계정 저장"
         },
         "login": {
             "title": "임시 계정으로 로그인되어 있습니다",
-            "body": "다른 계정으로 로그인하면 이 계정의 워크는 남겨진 채 계정과 함께 삭제됩니다. 워크를 유지하려면 먼저 이 계정을 저장하세요.",
+            "body": "다른 계정으로 로그인하면 이 계정의 Works는 남겨진 채 계정과 함께 삭제됩니다. Works를 유지하려면 먼저 이 계정을 저장하세요.",
             "action": "먼저 이 계정 저장"
         },
         "signOut": {
             "title": "임시 계정에서 로그아웃할까요?",
-            "body": "로그아웃하면 임시 계정으로 돌아올 수 없으며, 그 워크도 계정과 함께 삭제됩니다. 워크를 유지하려면 먼저 계정을 저장하세요.",
+            "body": "로그아웃하면 임시 계정으로 돌아올 수 없으며, 그 Works도 계정과 함께 삭제됩니다. Works를 유지하려면 먼저 계정을 저장하세요.",
             "save": "내 계정 저장",
             "confirm": "그래도 로그아웃",
             "cancel": "취소"

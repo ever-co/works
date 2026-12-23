@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "Başlarken",
         "title": "Ever Works'e Hoş Geldiniz",
-        "subtitle": "İlk işinizi dakikalar içinde oluşturun ve yayınlayın.",
+        "subtitle": "İlk Work'ünüzü dakikalar içinde oluşturun ve yayınlayın.",
         "skipButton": "Şimdi atla",
         "nextButton": "İleri",
         "stepIndex": "Adım {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Ever Works nedir?",
                 "description": "Ever Works açık kaynaklı bir iş oluşturucudur. Yapılandırılmış içerik işleri — araçlar, işler, bağlantılar, ürünler — oluşturun ve bunları canlı web siteleri olarak yayınlayın.",
-                "detail": "Sizi ayarlayalım. Aşağıdaki sağlayıcılarınızı bağlayın, ardından ilk işinizi oluşturun.",
+                "detail": "Sizi ayarlayalım. Aşağıdaki sağlayıcılarınızı bağlayın, ardından ilk Work'ünüzü oluşturun.",
                 "feature1": {
                     "title": "AI destekli içerik",
                     "description": "AI sağlayıcınızı kullanarak iş öğelerini otomatik olarak üretin ve zenginleştirin"
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Git destekli",
-                    "description": "Her iş, sahip olduğunuz ve kontrol ettiğiniz bir GitHub deposudur"
+                    "description": "Her Work, sahip olduğunuz ve kontrol ettiğiniz bir GitHub deposudur"
                 }
             },
             "work": {
                 "title": "İlk Work'ünüzü oluşturun",
-                "description": "Bir iş, içerik merkezinizdir. Öğeler ekleyin, düzeni yapılandırın ve bir tıkla yayınlayın.",
-                "detail": "Tamam hazır! İçerik oluşturmaya ve yayınlamaya başlamak için ilk işinizi oluşturun.",
+                "description": "Bir Work, içerik merkezinizdir. Öğeler ekleyin, düzeni yapılandırın ve bir tıkla yayınlayın.",
+                "detail": "Tamam hazır! İçerik oluşturmaya ve yayınlamaya başlamak için ilk Work'ünüzü oluşturun.",
                 "action": "Work oluştur"
             },
             "publish": {
                 "title": "Canlıya al",
-                "description": "İşinizi genel bir web sitesi olarak dağıtmak için Vercel veya GitHub'ı bağlayın — barındırma yapılandırması gerekmez.",
+                "description": "Work'ünüzü genel bir web sitesi olarak dağıtmak için Vercel veya GitHub'ı bağlayın — barındırma yapılandırması gerekmez.",
                 "action": "Yayınlamayı ayarla"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "Bir model seçin",
-                    "description": "Uçtan uca iş üretimi için çalıştırmak istediğiniz Codex modelini seçin"
+                    "description": "Uçtan uca Work üretimi için çalıştırmak istediğiniz Codex modelini seçin"
                 },
                 "credentials": {
                     "title": "Kimlik bilgileri ekleyin",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "SIM AI kurulumu",
             "title": "SIM AI'yi iki adımda kurun",
-            "subtitle": "İş üretimini SIM iş akışlarına devretmeye başlamak için SIM AI API anahtarınızı ekleyin ve bağlantıyı doğrulayın.",
+            "subtitle": "Work üretimini SIM iş akışlarına devretmeye başlamak için SIM AI API anahtarınızı ekleyin ve bağlantıyı doğrulayın.",
             "stepIndex": "Adım {index}",
             "continueButton": "Devam Et",
             "steps": {
@@ -1363,7 +1363,7 @@
         "title": "Pano",
         "connectGithub": {
             "title": "GitHub hesabınızı bağlayın",
-            "description": "İş depolarını oluşturmak ve yönetmek için GitHub gereklidir. Başlamak için hesabınızı bağlayın.",
+            "description": "Work depolarını oluşturmak ve yönetmek için GitHub gereklidir. Başlamak için hesabınızı bağlayın.",
             "connect": "GitHub'ı Bağla",
             "dismiss": "Bunu sonra yapacağım"
         },
@@ -1472,12 +1472,12 @@
             "newPage": {
                 "link": "Manuel oluştur",
                 "or": "Veya",
-                "title": "Yeni Görev",
+                "title": "Yeni Misyon",
                 "subtitle": "Süregelen bir hedef tanımlayın. Ajan bundan Fikirler üretir — bir kez ya da zamanlanmış olarak.",
                 "nameLabel": "Başlık",
                 "namePlaceholder": "İsteğe bağlı — açıklamadan türetmek için boş bırakın",
                 "descriptionLabel": "Açıklama",
-                "descriptionPlaceholder": "Bu görevin üzerinde çalışmayı sürdüreceği konuyu yazın — ör. \"Yeni açık kaynak yapay zekâ ajan çerçevelerini izle ve dizinimizi güncel tut.\"",
+                "descriptionPlaceholder": "Bu Misyonun üzerinde çalışmayı sürdüreceği konuyu yazın — ör. \"Yeni açık kaynak yapay zekâ ajan çerçevelerini izle ve dizinimizi güncel tut.\"",
                 "descriptionHint": "En az 10 karakter.",
                 "typeLabel": "Tür",
                 "typeOneShot": "Tek seferlik — bir kez çalıştır",
@@ -1485,13 +1485,13 @@
                 "scheduleLabel": "Zamanlama",
                 "schedulePlaceholder": "0 9 * * *",
                 "scheduleHint": "Beş alanlı cron ifadesi. Örnek: 0 9 * * * her gün 09:00’da çalışır.",
-                "scheduleRequired": "Zamanlanmış bir görev için cron ifadesi gerekir.",
+                "scheduleRequired": "Zamanlanmış bir Misyon için cron ifadesi gerekir.",
                 "cancel": "İptal",
-                "create": "Görev oluştur",
+                "create": "Misyon oluştur",
                 "creating": "Oluşturuluyor…",
-                "created": "Görev oluşturuldu",
+                "created": "Misyon oluşturuldu",
                 "minLength": "Açıklama en az 10 karakter olmalıdır.",
-                "error": "Görev oluşturulamadı. Lütfen tekrar deneyin.",
+                "error": "Misyon oluşturulamadı. Lütfen tekrar deneyin.",
                 "chatUnavailable": "Ever SI şu anda kullanılamıyor — \"Elle oluştur\" seçeneğini kullanın."
             },
             "buildOnApp": {
@@ -1508,9 +1508,9 @@
                 "proposeNeedsAppWork": "Önce bir App Work seçin.",
                 "rulesProposed": "App Work’te uygulama kurallarını değiştirmek için bir iş açıldı.",
                 "rulesFailed": "İş açılamadı. Tekrar deneyin.",
-                "create": "Görev oluştur",
+                "create": "Misyon oluştur",
                 "templateUnreadable": "Şablon okunamadı; yalnızca girdiğiniz değerler kullanıldı.",
-                "templatePartial": "Görev oluşturuldu ancak şablonunun bir kısmı uygulanamadı."
+                "templatePartial": "Misyon oluşturuldu ancak şablonunun bir kısmı uygulanamadı."
             },
             "menu": {
                 "chat": "Sohbette konuş"
@@ -3970,8 +3970,8 @@
                 "attach": "Ekle",
                 "detach": "Ayır",
                 "detachDialog": {
-                    "title": "Bu İş ayrılsın mı?",
-                    "body": "{title} bu Görevden kaldırılacak. İşin kendisine asla dokunulmaz — bu işlem yalnızca bağlantıyı kaldırır.",
+                    "title": "Bu Work ayrılsın mı?",
+                    "body": "{title} bu Misyondan kaldırılacak. Work'ün kendisine asla dokunulmaz — bu işlem yalnızca bağlantıyı kaldırır.",
                     "confirm": "Work'ü Ayır",
                     "cancel": "İptal",
                     "detaching": "Ayrılıyor…",
@@ -4032,12 +4032,12 @@
                 "clone": "Klonla"
             },
             "deleteDialog": {
-                "title": "Bu Görev silinsin mi?",
-                "body": "{title} kalıcı olarak silinecek. Alt Fikirler ve İşler korunur, ancak bu Göreve olan geri bağlantıları kopar. Bu işlem geri alınamaz.",
-                "confirm": "Görevi Sil",
+                "title": "Bu Misyon silinsin mi?",
+                "body": "{title} kalıcı olarak silinecek. Alt Fikirler ve Works korunur, ancak bu Misyona olan geri bağlantıları kopar. Bu işlem geri alınamaz.",
+                "confirm": "Misyonu Sil",
                 "cancel": "İptal",
                 "deleting": "Siliniyor…",
-                "error": "Görev silinemedi"
+                "error": "Misyon silinemedi"
             },
             "editDialog": {
                 "title": "Misyonu düzenle",
@@ -4113,25 +4113,25 @@
                     "no-ideas": "Tik çalıştı ancak hiç Fikir üretmedi",
                     "failed": "Şimdi çalıştırma başarısız oldu",
                     "cron-no-match": "Tik çalıştı (cron atlandı)",
-                    "tasks-filed": "Görevin App Works veya Repository Works’üne işler kaydedildi.",
-                    "no-tasks": "Görevin App Works veya Repository Works’üne kaydedilecek yeni bir şey yok.",
-                    "spawned-and-tasks-filed": "Yeni Fikirler oluşturuldu ve Görevin App Works veya Repository Works’üne işler kaydedildi."
+                    "tasks-filed": "Misyonun App Works veya Repository Works’üne işler kaydedildi.",
+                    "no-tasks": "Misyonun App Works veya Repository Works’üne kaydedilecek yeni bir şey yok.",
+                    "spawned-and-tasks-filed": "Yeni Fikirler oluşturuldu ve Misyonun App Works veya Repository Works’üne işler kaydedildi."
                 }
             },
             "goals": {
                 "title": "Hedefler",
-                "empty": "Bu Göreve henüz Hedef eklenmedi. Başarının ne anlama geldiğini takip etmek için aşağıdan bir Hedef ekleyin.",
+                "empty": "Bu Misyona henüz Hedef eklenmedi. Başarının ne anlama geldiğini takip etmek için aşağıdan bir Hedef ekleyin.",
                 "attachTitle": "Hedef Ekle",
                 "goalLabel": "Hedef",
                 "goalPlaceholder": "Bir Hedef seçin",
                 "primaryLabel": "Birincil olarak ayarla",
                 "primaryBadge": "Birincil",
-                "primaryTooltip": "Bu Görevin birincil Hedefi - aynı anda yalnızca bir Hedef birincil olabilir.",
+                "primaryTooltip": "Bu Misyonun birincil Hedefi - aynı anda yalnızca bir Hedef birincil olabilir.",
                 "attach": "Ekle",
                 "detach": "Ayır",
                 "detachDialog": {
                     "title": "Bu Hedef ayrılsın mı?",
-                    "body": "{title} bu Görevden kaldırılacak. Hedefin kendisi silinmez — Hedefler sayfasında ve eklendiği diğer tüm Görevlerde kalmaya devam eder.",
+                    "body": "{title} bu Misyondan kaldırılacak. Hedefin kendisi silinmez — Hedefler sayfasında ve eklendiği diğer tüm Misyonlarda kalmaya devam eder.",
                     "confirm": "Hedefi Ayır",
                     "cancel": "İptal",
                     "detaching": "Ayrılıyor…",
@@ -4140,7 +4140,7 @@
                 "alreadyLinkedOption": "{title} (zaten ekli)",
                 "noGoalsToAttach": "Henüz Hedefiniz yok. Hedefler sayfasında bir Hedef oluşturun, ardından buraya ekleyin.",
                 "pickerTruncated": "En son 100 Hedefiniz gösteriliyor - tam liste için Hedefler sayfasını açın.",
-                "invariantNote": "Bir Hedef eklemek bu Görevin durumunu asla değiştirmez - bir Görevi tamamlamak açık bir eylem olarak kalır.",
+                "invariantNote": "Bir Hedef eklemek bu Misyonun durumunu asla değiştirmez - bir Misyonu tamamlamak açık bir eylem olarak kalır.",
                 "toasts": {
                     "attached": "Hedef eklendi",
                     "attachError": "Hedef eklenemedi",
@@ -4158,8 +4158,8 @@
                 "appliesTo": "“İyileştirir” veya “İşletir” olarak eklenen Works için geçerlidir.",
                 "noAppWork": "İş kaydetmek için bir App Work veya Repository Work’ü “İyileştirir” veya “İşletir” olarak ekleyin.",
                 "repoIsolationOff": "Ekli bir Repository Work’te “Görev yalıtımı” kapalı olduğundan oraya iş kaydedilmiyor. O Work’ün ayarlarından “Görev yalıtımı”nı açın.",
-                "repoAgentCannotOpenPullRequests": "Ekli bir Repository Work’te işleri çalıştıracak ajanın commit yapma ve pull request açma izni olmadığından oraya iş kaydedilmiyor. Bu Görevin iş çıktısı için iki izne de sahip bir ajan seçin veya bu izinleri o Work’ün ajanına verin.",
-                "repoAllowsAgentMerge": "Ekli bir Repository Work’ün birleştirme politikası ajanların kendi pull request’lerini birleştirmesine izin verdiğinden bu Görev oraya iş kaydetmiyor. Görevin oraya iş kaydedebilmesi için o Work’te ajanlarla birleştirmeyi kapatın.",
+                "repoAgentCannotOpenPullRequests": "Ekli bir Repository Work’te işleri çalıştıracak ajanın commit yapma ve pull request açma izni olmadığından oraya iş kaydedilmiyor. Bu Misyonun iş çıktısı için iki izne de sahip bir ajan seçin veya bu izinleri o Work’ün ajanına verin.",
+                "repoAllowsAgentMerge": "Ekli bir Repository Work’ün birleştirme politikası ajanların kendi pull request’lerini birleştirmesine izin verdiğinden bu Misyon oraya iş kaydetmiyor. Misyonun oraya iş kaydedebilmesi için o Work’te ajanlarla birleştirmeyi kapatın.",
                 "tasksOnWorks": "Ekli Works üzerindeki işler",
                 "nothingToFile": "İş kaydedilecek ekli bir App Work veya Repository Work yok.",
                 "tasksOnWorksEmpty": "Henüz kaydedilmiş iş yok.",
@@ -4321,7 +4321,7 @@
             },
             "detail": {
                 "live": "Canlı",
-                "fromMission": "Bir Görevden",
+                "fromMission": "Bir Misyondan",
                 "sections": {
                     "description": "Fikir",
                     "build": "Yapım durumu",
@@ -4444,8 +4444,8 @@
                 },
                 "quickTips": {
                     "title": "Hızlı İpuçları",
-                    "tip1": "Panodaki 'İş Oluştur' düğmesine tıklayarak ilk işinizi oluşturun.",
-                    "tip2": "İşinizi ilgili öğelerle otomatik olarak doldurmak için AI üretecisini kullanın.",
+                    "tip1": "Panodaki 'Work Oluştur' düğmesine tıklayarak ilk Work'ünüzü oluşturun.",
+                    "tip2": "Work'ünüzü ilgili öğelerle otomatik olarak doldurmak için AI üretecisini kullanın.",
                     "tip3": "İşlerinizi depolar olarak senkronize etmek ve dağıtmak için GitHub hesabınızı bağlayın.",
                     "tip4": "Bu Yardım ve Kaynaklar panelini yeniden açmak için istediğiniz zaman ? tuşuna basın."
                 },
@@ -5072,12 +5072,12 @@
             },
             "empty": {
                 "title": "Henüz iş yok",
-                "description": "İçeriğinizi düzenlemeye ve sergilemeye başlamak için ilk AI destekli işinizi oluşturun.",
+                "description": "İçeriğinizi düzenlemeye ve sergilemeye başlamak için ilk AI destekli Work'ünüzü oluşturun.",
                 "action": "İlk Work'ünüzü Oluşturun",
                 "notFound": {
                     "title": "İş bulunamadı",
                     "withSearch": "Arama terimlerinizi ayarlamayı deneyin",
-                    "withoutSearch": "Başlamak için ilk AI destekli işinizi oluşturun"
+                    "withoutSearch": "Başlamak için ilk AI destekli Work'ünüzü oluşturun"
                 }
             },
             "viewMode": {
@@ -5147,14 +5147,14 @@
                 "columnShow": "Göster",
                 "columnPin": "Sabitle",
                 "notLive": "Yayında değil — adres yok",
-                "exposureOff": "İş tarafından gizlendi · İş ayarlarından açın",
+                "exposureOff": "Work tarafından gizlendi · Work ayarlarından açın",
                 "pinCounter": "6 sabitlemeden {count} tanesi kullanıldı",
                 "pinLimit": "Sınır altı sabitlemedir. Önce birini çözün.",
                 "moveUp": "Yukarı taşı",
                 "moveDown": "Aşağı taşı",
                 "sectionPlatforms": "Ever uygulamaları",
                 "sectionWorksShort": "Uygulamalarınız",
-                "exposureOffAction": "İş tarafından gizlendi · İş ayarlarından açın",
+                "exposureOffAction": "Work tarafından gizlendi · Work ayarlarından açın",
                 "showToggleLabel": "{name} uygulamasını göster",
                 "pinToggleLabel": "{name} uygulamasını sabitle",
                 "dragHandleLabel": "{name} sırasını değiştir",
@@ -5396,9 +5396,9 @@
                     "title": "Varsayılan İş Akışı",
                     "description": "İş öğeleri oluşturulurken varsayılan olarak kullanılan iş akışını seçin.",
                     "autoLabel": "Otomatik",
-                    "autoDescription": "Her iş için sistem tarafından çözümlenen iş akışını kullan",
+                    "autoDescription": "Her Work için sistem tarafından çözümlenen iş akışını kullan",
                     "enforceLabel": "Bu varsayılanı zorunlu kıl",
-                    "enforceDescription": "Bir işin kendi iş akışı yapılandırılmış olsa bile her zaman bu iş akışını önceden seç. Formda manuel olarak iş akışlarını değiştirebilirsiniz.",
+                    "enforceDescription": "Bir Work'ün kendi iş akışı yapılandırılmış olsa bile her zaman bu iş akışını önceden seç. Formda manuel olarak iş akışlarını değiştirebilirsiniz.",
                     "saveFailed": "Varsayılan iş akışı kaydedilemedi"
                 },
                 "voiceDefault": {
@@ -5416,7 +5416,7 @@
                 "subtitle": "Profil bilgilerinizi ve avatarınızı güncelleyin",
                 "budgetAlerts": {
                     "title": "Bütçe uyarısı e-postaları",
-                    "description": "Bir işin aylık harcaması %75, %90, %100'ü geçtiğinde veya limiti aştığında e-posta alın. Uygulama içi bildirim bu ayardan bağımsız olarak her zaman gönderilir.",
+                    "description": "Bir Work'ün aylık harcaması %75, %90, %100'ü geçtiğinde veya limiti aştığında e-posta alın. Uygulama içi bildirim bu ayardan bağımsız olarak her zaman gönderilir.",
                     "toggleLabel": "Bütçe uyarılarını bana e-postayla gönder"
                 },
                 "fields": {
@@ -5509,7 +5509,7 @@
                     "cannotDisconnect": "Önce başka bir oturum açma yöntemi ekleyin — bu hesabın tek yöntemi Ever ID.",
                     "setPassword": "Şifre belirle",
                     "turnedOff": "Bu kurulumda Ever ID ile oturum açma kapalı.",
-                    "appsTitle": "Uygulama İşlerinizi görebilen uygulamalar",
+                    "appsTitle": "App Works'ünüzü görebilen uygulamalar",
                     "appLastUsed": "{app} — en son kullanım: {ago}",
                     "manageInEverId": "Ever ID'de yönet",
                     "opensInNewTab": "(yeni sekmede açılır)",
@@ -7317,7 +7317,7 @@
         },
         "adminUsage": {
             "title": "Platform kullanımı",
-            "description": "Geçerli dönem için tüm kullanıcıların ve tüm işlerin harcaması. Yalnızca kendi sunucusunda barındıran operatörler için.",
+            "description": "Geçerli dönem için tüm kullanıcıların ve tüm Works'ün harcaması. Yalnızca kendi sunucusunda barındıran operatörler için.",
             "periodLabel": "{period}",
             "totalSpend": "Toplam harcama: {amount}",
             "empty": "Bu dönemde kayıtlı kullanım yok.",
@@ -7508,7 +7508,7 @@
                 "trigger": "Ajanlar",
                 "heading": "Bu Work'ün Ajanları",
                 "emptyTitle": "Henüz hiç Ajan yok",
-                "emptySubtitle": "Bu İşi otomatikleştirmek için bir Ajan oluşturun.",
+                "emptySubtitle": "Bu Work'ü otomatikleştirmek için bir Ajan oluşturun.",
                 "pause": "Ajanı duraklat",
                 "activate": "Ajanı etkinleştir",
                 "pausedToast": "Ajan duraklatıldı",
@@ -7517,20 +7517,20 @@
                 "newAgent": "Yeni Ajan",
                 "moreAgents": "+{count} daha",
                 "assignExisting": "Mevcut olanı ata",
-                "assignTitle": "Bu İşe bir Ajan ata",
-                "assignSubtitle": "Yenisini oluşturmak yerine hâlihazırda sahip olduğunuz bir Ajanı bu İşe ekleyin.",
+                "assignTitle": "Bu Work'e bir Ajan ata",
+                "assignSubtitle": "Yenisini oluşturmak yerine hâlihazırda sahip olduğunuz bir Ajanı bu Work'e ekleyin.",
                 "assignSearchPlaceholder": "Ajan ara…",
                 "assignLoading": "Ajanlar yükleniyor…",
                 "assignNoneAvailable": "Atanacak başka Ajan kalmadı.",
                 "assignNoMatches": "Bu aramayla eşleşen Ajan yok.",
                 "assignLoadFailed": "Ajanlar yüklenemedi",
-                "assignedToast": "{name} bu İşe atandı",
+                "assignedToast": "{name} bu Work'e atandı",
                 "assignFailed": "Ajan atanamadı",
                 "assignCancel": "İptal",
                 "assignedLabel": "Atandı",
-                "assignedHint": "Bu İşe atandı — burada oluşturulmadı",
+                "assignedHint": "Bu Work'e atandı — burada oluşturulmadı",
                 "unassign": "Bu Work'ten kaldır",
-                "unassignedToast": "{name} bu İşten kaldırıldı",
+                "unassignedToast": "{name} bu Work'ten kaldırıldı",
                 "unassignFailed": "Ajan kaldırılamadı"
             },
             "failedToGenerateItems": "Öğeleri oluşturma başarısız oldu. Lütfen tekrar deneyin.",
@@ -7585,7 +7585,7 @@
             },
             "members": {
                 "title": "Takım Üyeleri",
-                "subtitle": "Bu işe kimlerin erişebileceğini ve izinlerini yönetin.",
+                "subtitle": "Bu Work'e kimlerin erişebileceğini ve izinlerini yönetin.",
                 "inviteMember": "Üye Davet Et",
                 "noMembers": "Henüz takım üyesi yok. İşbirliği için birini davet edin.",
                 "roles": {
@@ -7597,13 +7597,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Silme ve üye yönetimi dahil tam kontrol.",
-                    "manager": "İşi ve üyeleri düzenleyebilir, ancak silemez.",
-                    "editor": "Dizi içeriğini düzenleyebilir ve oluşturmaları çalıştırabilir.",
-                    "viewer": "İşi görüntülemek için salt okunur erişim."
+                    "manager": "Work'ü ve üyeleri düzenleyebilir, ancak silemez.",
+                    "editor": "Work içeriğini düzenleyebilir ve oluşturmaları çalıştırabilir.",
+                    "viewer": "Work'ü görüntülemek için salt okunur erişim."
                 },
                 "invite": {
                     "title": "Takım Üyesi Davet Et",
-                    "description": "Bu işte işbirliği yapmak için yeni bir üye ekleyin.",
+                    "description": "Bu Work'te işbirliği yapmak için yeni bir üye ekleyin.",
                     "emailLabel": "E-posta adresi",
                     "emailPlaceholder": "meslektaş@örnek.com",
                     "roleLabel": "Rol",
@@ -7650,7 +7650,7 @@
                 },
                 "confirmRemove": {
                     "title": "Üye Kaldır",
-                    "description": "{username}'i bu işten kaldırmak istediğinizden emin misiniz? Tüm erişimlerini kaybedecekler.",
+                    "description": "{username}'i bu Work'ten kaldırmak istediğinizden emin misiniz? Tüm erişimlerini kaybedecekler.",
                     "confirm": "Kaldır",
                     "cancel": "İptal"
                 },
@@ -7766,7 +7766,7 @@
                     },
                     "empty": {
                         "title": "Önce manuel bir oluşturma çalıştırın",
-                        "description": "Otomatik programlamayı açmak için başarılı bir manuel çalıştırma tamamlayın. İşiniz veri sahibi olduğunda sizin için taze tutabiliriz.",
+                        "description": "Otomatik programlamayı açmak için başarılı bir manuel çalıştırma tamamlayın. Work'ünüz veri sahibi olduğunda sizin için taze tutabiliriz.",
                         "refresh": "Durumu Yenile"
                     },
                     "requiresGeneration": "Programları etkinleştirmeden önce en az bir öğe oluşturma çalıştırın."
@@ -7784,7 +7784,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Oluşturma Başlatılmadı",
-                    "description": "İşinizi içerikle doldurmak için öğe oluşturmaya başlayın.",
+                    "description": "Work'ünüzü içerikle doldurmak için öğe oluşturmaya başlayın.",
                     "action": "Work'i Başlat"
                 },
                 "generating": {
@@ -7798,7 +7798,7 @@
                 },
                 "generated": {
                     "title": "Oluşturma Tamamlandı",
-                    "description": "İş başarıyla öğelerle dolduruldu.",
+                    "description": "Work'ünüz başarıyla öğelerle dolduruldu.",
                     "withWarnings": "Uyarılarla tamamlandı:",
                     "viewItems": "Öğeleri Görüntüle",
                     "regenerate": "Yeniden Oluştur"
@@ -7842,7 +7842,7 @@
             },
             "comparisons": {
                 "title": "Karşılaştırmalar",
-                "subtitle": "Dizi öğeleri arasındaki A - B karşılaştırma sayfaları",
+                "subtitle": "Bu Work'teki öğeler arasındaki A - B karşılaştırma sayfaları",
                 "vs": " - ",
                 "winner": "Kazanan: {name}",
                 "tie": "Berabere",
@@ -8022,15 +8022,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "Veri Deposu",
-                        "body": "İşiniz için tek doğru bilgi kaynağı. Platformun sizin adınıza yönettiği meta verileri ve içeriği barındırır — bir dizin için bu, tüm öğeler, kategoriler ve etiketlerdir; diğer iş türlerinde ise sayfaların arkasındaki yapılandırılmış içeriktir. Ajanlar önce buraya yazar ve diğer her şey buradan üretilir. Nadiren değişir ve elle düzenlenmesi güvenlidir."
+                        "body": "Work'ünüz için tek doğru bilgi kaynağı. Platformun sizin adınıza yönettiği meta verileri ve içeriği barındırır — bir dizin için bu, tüm öğeler, kategoriler ve etiketlerdir; diğer Work türlerinde ise sayfaların arkasındaki yapılandırılmış içeriktir. Ajanlar önce buraya yazar ve diğer her şey buradan üretilir. Nadiren değişir ve elle düzenlenmesi güvenlidir."
                     },
                     "provider": {
                         "title": "{provider} Deposu",
-                        "body": "İşinizin, Veri Deposu'ndan AI tarafından üretilen okunabilir ve göz atılabilir sürümü. {provider} üzerinde yayımlanır ancak hiçbir yere dağıtılmaz — insanlar doğrudan {provider} üzerinde okur. Bir Harika Liste için bu, özenle hazırlanmış bir README demektir; diğer iş türlerinde ise aynı içeriğin Markdown karşılığıdır. Üretilmesini Ayarlar'dan kapatabilirsiniz."
+                        "body": "Work'ünüzün, Veri Deposu'ndan AI tarafından üretilen okunabilir ve göz atılabilir sürümü. {provider} üzerinde yayımlanır ancak hiçbir yere dağıtılmaz — insanlar doğrudan {provider} üzerinde okur. Bir Harika Liste için bu, özenle hazırlanmış bir README demektir; diğer Work türlerinde ise aynı içeriğin Markdown karşılığıdır. Üretilmesini Ayarlar'dan kapatabilirsiniz."
                     },
                     "work": {
                         "title": "Work Deposu",
-                        "body": "İşinizin ana çıktısı. Platform, Veri Deposu'nu alır, seçtiğiniz iş şablonunu uygular ve bu depoyu üretir — genellikle dağıtılabilir bir web sitesi veya web uygulaması, ancak şablona bağlı olarak bir mobil uygulama, bir dokümantasyon sitesi ya da başka herhangi bir proje de olabilir. Dağıtılan depo budur."
+                        "body": "Work'ünüzün ana çıktısı. Platform, Veri Deposu'nu alır, seçtiğiniz Work şablonunu uygular ve bu depoyu üretir — genellikle dağıtılabilir bir web sitesi veya web uygulaması, ancak şablona bağlı olarak bir mobil uygulama, bir dokümantasyon sitesi ya da başka herhangi bir proje de olabilir. Dağıtılan depo budur."
                     },
                     "ariaLabel": "Bu depo nedir?"
                 },
@@ -8070,7 +8070,7 @@
             },
             "activity": {
                 "title": "Etkinlik Akışı",
-                "subtitle": "Bu işte olan her şey",
+                "subtitle": "Bu Work'te olan her şey",
                 "noActivity": "Henüz etkinlik yok",
                 "created": "Work Oluşturuldu",
                 "workCreated": "Work başarıyla oluşturuldu",
@@ -8127,9 +8127,9 @@
             },
             "items": {
                 "title": "Work Öğeleri",
-                "subtitle": "İşinizdeki öğeleri yönetin ve düzenleyin",
+                "subtitle": "Work'ünüzdeki öğeleri yönetin ve düzenleyin",
                 "noItemsTitle": "Henüz Öğeler Yok",
-                "noItemsDescription": "İşinizde henüz öğe yok. İşinizi içerikle doldurmak için öğe oluşturun.",
+                "noItemsDescription": "Work'ünüzde henüz öğe yok. Work'ünüzü içerikle doldurmak için öğe oluşturun.",
                 "generateItems": "Öğe Oluştur",
                 "searchPlaceholder": "Öğe ara...",
                 "allCategories": "Tüm Kategoriler",
@@ -8192,7 +8192,7 @@
                     "screenshotFailed": "Ekran görüntüsü alma başarısız",
                     "screenshotError": "Ekran görüntüsü alınırken hata oluştu",
                     "featured": "Öne Çıkan Öğe",
-                    "featuredHelp": "Bu öğeyi işte öne çıkan olarak işaretleyin",
+                    "featuredHelp": "Bu öğeyi bu Work'te öne çıkan olarak işaretleyin",
                     "markdown": "İçerik (Markdown, isteğe bağlı)",
                     "markdownPlaceholder": "# Başlık\n\nUzun açıklama. GitHub-Flavoured Markdown desteklenir.",
                     "markdownHelp": "Öğe ayrıntı sayfasının uzun metni. Boş bırakılırsa ad + açıklama + kaynak URL’den oluşturulan kısa bir metin kullanılır. GitHub-Flavoured Markdown desteklenir.",
@@ -8202,7 +8202,7 @@
                     "adding": "Ekleniyor...",
                     "addItem": "Öğe Ekle",
                     "success": "Öğe başarıyla eklendi",
-                    "successDescription": "Öğe işinize eklendi",
+                    "successDescription": "Öğe Work'ünüze eklendi",
                     "failed": "Öğe ekleme başarısız",
                     "error": "Öğe eklenirken hata oluştu",
                     "errors": {
@@ -8518,7 +8518,7 @@
                     "navigationLabel": "Worker sekmeleri"
                 },
                 "regenerationWarning": "Yeniden Oluşturma Uyarısı",
-                "regenerationWarningDescription": "Bu iş zaten oluşturulmuş. Yeni bir oluşturma başlatmak mevcut öğeleri değiştirecektir.",
+                "regenerationWarningDescription": "Bu Work zaten oluşturulmuş. Yeni bir oluşturma başlatmak mevcut öğeleri değiştirecektir.",
                 "requiredInfo": "Gerekli Bilgiler",
                 "updateConfiguration": "Yapılandırmayı Güncelle",
                 "promptRequired": "İstem gerekli",
@@ -8535,10 +8535,10 @@
                 "modelOverridePlaceholder": "ör. openai/gpt-6.1-sol veya openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "İsteğe bağlı. Burada geçersiz kılmadığınız sürece varsayılan olarak içe aktarılan veya önceki modeli kullanır.",
                 "modelOverrideUnavailable": "Kullanılabilir listeden bir model seçmek için önce yapılandırılmış bir AI sağlayıcısı seçin.",
-                "websiteTemplateHelperText": "İş deposu ilk oluşturulduğunda kullanılacak iş şablonunu seçin.",
+                "websiteTemplateHelperText": "Work deposu ilk oluşturulduğunda kullanılacak Work şablonunu seçin.",
                 "websiteTemplateLockedHelperText": "Şablon seçimi, ilk web sitesi üretildikten sonra kilitlenir.",
                 "recommended": "Önerilen",
-                "promptPlaceholder": "Bu iş için oluşturulacak öğeleri açıklayın...",
+                "promptPlaceholder": "Bu Work için oluşturulacak öğeleri açıklayın...",
                 "promptHelperText": "Oluşturmak istediğiniz içerik türünü detaylı belirtin",
                 "repositoryDescription": "Depo Tanımı",
                 "repositoryPlaceholder": "Deponun kısa tanımı (isteğe bağlı)",
@@ -8549,7 +8549,7 @@
                 "showAdvancedOptions": "Gelişmiş Seçenekleri Göster",
                 "hideAdvancedOptions": "Gelişmiş Seçenekleri Gizle",
                 "offTopicTitle": "Bu istem başka bir konuyla ilgili görünüyor",
-                "offTopicDescription": "“{name}” ile eşleşmiyor gibi görünüyor. Bu işi yine de güncelleyebilir veya bu istemden yeni bir iş oluşturabilirsiniz.",
+                "offTopicDescription": "“{name}” ile eşleşmiyor gibi görünüyor. Bu Work'ü yine de güncelleyebilir veya bu istemden yeni bir Work oluşturabilirsiniz.",
                 "offTopicUpdateAnyway": "Yine de güncelle",
                 "offTopicCreateNew": "Yeni Work oluştur",
                 "cancel": "İptal",
@@ -8598,7 +8598,7 @@
                 "aiFirstGenerationDescription": "Web aramasından önce başlangıç öğelerinin AI ile oluşturulmasını etkinleştir.",
                 "contentFiltering": "İçerik Filtreleme",
                 "contentFilteringDescription": "İçerik kalitesi filtrelemesini etkinleştir",
-                "recreateConfirmTitle": "İş verilerini yeniden oluştur?",
+                "recreateConfirmTitle": "Work verilerini yeniden oluştur?",
                 "recreateConfirmDescription": "Yeniden oluşturma mevcut öğeleri siler ve sıfırdan yeniden oluşturur. Bu işlem geri alınamaz.",
                 "confirmRecreate": "Evet, yeniden oluştur",
                 "recreateInlineTitle": "Yeniden oluşturma mevcut öğeleri kaldıracak",
@@ -8610,7 +8610,7 @@
                 "targetKeywordsDescription": "AI aramasını ve içerik oluşturmayı yönlendirmek için anahtar kelimeler. Daha spesifik anahtar kelimeler daha iyi sonuçlar verir.",
                 "sourceUrlsFieldDescription": "İçerik çıkarmak için belirli URL'ler. Boşsa, oluşturucu web'i otomatik arar.",
                 "generationMethodDescription": "Mevcut öğeleri güncellemek mi yoksa her şeyi sıfırdan yeniden oluşturmak mı seçin.",
-                "websiteRepositoryCreationMethodDescription": "İş deposunun nasıl oluşturulacağı. Çoğu durumda şablon önerilir.",
+                "websiteRepositoryCreationMethodDescription": "Work deposunun nasıl oluşturulacağı. Çoğu durumda şablon önerilir.",
                 "maxSearchQueriesDescription": "AI'nin alakalı içerik bulmak için oluşturacağı arama sorgusu sayısı (1-50).",
                 "resultsPerQueryDescription": "Arama sorgusu başına alınacak maksimum sonuç (1-20).",
                 "maxPagesToProcessDescription": "İçerik çıkarma için işlenecek maksimum web sayfası (1-100).",
@@ -9031,7 +9031,7 @@
                 },
                 "budgets": {
                     "title": "Bütçeler ve Kullanım",
-                    "description": "Bu iş için aylık harcama limitleri belirleyin. Uyarılar %75, %90 ve %100'de tetiklenir; %100'de, limit aşımına izin verilmedikçe yeni eklenti çağrıları engellenir.",
+                    "description": "Bu Work için aylık harcama limitleri belirleyin. Uyarılar %75, %90 ve %100'de tetiklenir; %100'de, limit aşımına izin verilmedikçe yeni eklenti çağrıları engellenir.",
                     "periodLabel": "{period} · harcanan {spent}",
                     "globalCap": {
                         "heading": "Genel limit",
@@ -9060,7 +9060,7 @@
                         "pluginIdLabel": "Eklenti",
                         "pluginIdPlaceholder": "örn. openai",
                         "pluginSelectPlaceholder": "Bir eklenti seçin…",
-                        "noEligiblePlugins": "Eklenti başına limit belirlemek için bu iş için bir yapay zekâ, arama, ekran görüntüsü veya içerik çıkarıcı eklentisini etkinleştirin.",
+                        "noEligiblePlugins": "Eklenti başına limit belirlemek için bu Work için bir yapay zekâ, arama, ekran görüntüsü veya içerik çıkarıcı eklentisini etkinleştirin.",
                         "allPluginsCapped": "Uygun tüm eklentilerin zaten bir limiti var.",
                         "noMatchingPlugins": "Bu aramayla eşleşen eklenti yok.",
                         "capLabel": "Aylık limit ({currency})",
@@ -9123,8 +9123,8 @@
                 "generalSettings": "Genel Ayarlar",
                 "appLauncher": {
                     "title": "Uygulama başlatıcıda göster",
-                    "description": "Bu İş’in yayındaki adresini üyelerin Uygulama başlatıcısında listeler. Siteyi yayımlamaz ve kimseye erişim vermez.",
-                    "disabledNotLive": "Bu İş’in yayında bir adresi olduğunda kullanılabilir.",
+                    "description": "Bu Work’ün yayındaki adresini üyelerin Uygulama başlatıcısında listeler. Siteyi yayımlamaz ve kimseye erişim vermez.",
+                    "disabledNotLive": "Bu Work’ün yayında bir adresi olduğunda kullanılabilir.",
                     "viewerReadOnly": "Bunu yalnızca editörler değiştirebilir.",
                     "resetToDefault": "Varsayılana sıfırla",
                     "switchLabel": "Uygulama başlatıcıda göster",
@@ -9144,25 +9144,51 @@
                 "customHeaderPlaceholder": "README üst kısmına özel içerik ekleyin",
                 "overwriteDefaultHeader": "Varsayılan üst kısmı üzerine yaz",
                 "customFooter": "Özel Alt Kısım",
-                "cantDeleteWhileGenerating": "Öğeler oluşturulurken işi silemezsiniz.",
+                "cantDeleteWhileGenerating": "Öğeler oluşturulurken Work'ü silemezsiniz.",
                 "customFooterPlaceholder": "README alt kısmına özel içerik ekleyin",
                 "overwriteDefaultFooter": "Varsayılan alt kısmı üzerine yaz",
                 "dangerZone": "Tehlike Alanı",
                 "dangerTitle": "Tehlike Alanı",
-                "deleteWarning": "Bir işi sildikten sonra geri dönüş yoktur. Lütfen emin olun.",
-                "dangerDescription": "Bir işi sildikten sonra geri dönüş yoktur. Lütfen emin olun.",
+                "deleteWarning": "Bir Work'ü sildikten sonra geri dönüş yoktur. Lütfen emin olun.",
+                "dangerDescription": "Bir Work'ü sildikten sonra geri dönüş yoktur. Lütfen emin olun.",
                 "deleteOptions": "Neyi sileceğinizi seçin:",
                 "deleteDataRepository": "Veri deposunu sil",
                 "deleteDataRepositoryDescription": "GitHub'dan JSON veri deposunu kaldırın",
                 "deleteMarkdownRepository": "Markdown deposunu sil",
                 "deleteMarkdownRepositoryDescription": "README içeren markdown deposunu kaldırın",
                 "deleteWebsiteRepository": "Work deposunu sil",
-                "deleteWebsiteRepositoryDescription": "Dağıtılmış iş deposunu kaldırın",
+                "deleteWebsiteRepositoryDescription": "Dağıtılmış Work deposunu kaldırın",
+                "deleteAppWorkloadsNote": "Uygulama durdurulur ve {target} üzerinden kaldırılır. Aksini seçmediğiniz sürece saklanan veriler korunur.",
+                "deleteAppStoredData": "Saklanan verileri de sil",
+                "deleteAppStoredDataHelper": "Uygulamanın birimlerini ve veritabanlarını siler. Bu işlem geri alınamaz.",
+                "deleteAppStoredDataTypeToConfirm": "Onaylamak için {slug} yazın",
+                "deleteAppWorkloadsNotRemoved": "App Work silindi ancak uygulaması {target} üzerinden kaldırılamadı: {reason}",
+                "deleteAppFork": "GitHub’daki {fullName} çatalımı da sil",
+                "deleteAppPrivateCopy": "GitHub’daki {fullName} özel kopyamı da sil",
+                "deleteAppForkHelper": "Bir deponun silinmesi geri alınamaz. Asıl depoya hiçbir zaman dokunulmaz.",
+                "deleteAppForkTypeToConfirm": "Onaylamak için {fullName} yazın",
+                "deleteAppLinkNote": "Bağlantılı {fullName} deposu hiçbir zaman silinmez.",
+                "deleteAppRepositoryNotOurs": "{fullName} bu Work tarafından oluşturulmadı, bu yüzden buradan silinemez.",
+                "deleteAppTargetNone": "Yok",
+                "deleteAppTargetYourCluster": "kümeniz",
+                "deleteAppTargetEverWorksApps": "Ever Works Apps",
+                "deleteAppPreviewTitle": "Çalışan uygulamaya ne olacak",
+                "deleteAppPreviewLoading": "Nelerin çalıştığı denetleniyor…",
+                "deleteAppPreviewUnavailable": "Nelerin çalıştığı şu anda denetlenemedi. Uygulamayı kaldırma işlemi başlatılamazsa hiçbir şey silinmez. İşlem başlar ama başarısız olursa Work yine de silinir ve uygulama çalışmaya devam edebilir.",
+                "deleteAppPreviewNothingDeployed": "Dağıtılmış bir şey yok, bu yüzden bir kümeden kaldırılacak bir şey de yok.",
+                "deleteAppPreviewDeleting": "Silme işlemi zaten sürüyor. Yeniden silmek onu bir kez daha denetler.",
+                "deleteAppPreviewDeployInProgress": "Bir Dağıtım çalışıyor. Silmeden önce onu “Dağıt” sekmesinden iptal edin veya bitmesini bekleyin.",
+                "deleteAppPreviewRemoves": "{target} üzerinden kaldırılır",
+                "deleteAppPreviewKeeps": "Saklanan verileri de silmediğiniz sürece korunur",
+                "deleteAppPreviewDestroysWithData": "Verileriyle birlikte bu da silinir",
+                "deleteAppPreviewComponent": "İş yükü {name}",
+                "deleteAppPreviewManagedDns": "Yönetilen alt alan adının kaydı",
+                "deleteAppPreviewSize": "{size} GiB",
                 "deleteConfirm": "Tamamen emin misiniz?",
-                "deleteConfirmDetail": "Bu işlem geri alınamaz. İş ve seçilen depolar kalıcı olarak silinecek.",
-                "confirmWorkName": "Onaylamak için iş adını yazın",
+                "deleteConfirmDetail": "Bu işlem geri alınamaz. Work ve seçilen depolar kalıcı olarak silinecek.",
+                "confirmWorkName": "Onaylamak için Work adını yazın",
                 "confirmWorkNameDescription": "Silme işlemini onaylamak için \"{name}\" yazın",
-                "deleteNameMismatch": "İş adı eşleşmiyor",
+                "deleteNameMismatch": "Work adı eşleşmiyor",
                 "deleteButton": "Work'ü Sil",
                 "deleteConfirmButton": "Evet, Sil",
                 "deleteSuccess": "Work başarıyla silindi",
@@ -9175,7 +9201,7 @@
                 "updateFailed": "Ayarlar güncellenemedi",
                 "deployProvider": {
                     "title": "Dağıtım Sağlayıcısı",
-                    "description": "İşinizi nereye dağıtacağınızı seçin",
+                    "description": "Work'ünüzü nereye dağıtacağınızı seçin",
                     "configure": "Yapılandır",
                     "ready": "Dağıtıma hazır",
                     "notConfigured": "Yapılandırılmamış",
@@ -9212,7 +9238,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "Alaka Değerlendirmesi",
-                            "description": "İş konunuza alaka düzeyine göre web sayfalarını filtrelemek için ek talimatlar.",
+                            "description": "Web sayfalarını Work'ünüzün konusuyla alaka düzeyine göre filtrelemek için ek talimatlar.",
                             "placeholder": "ör., Yalnızca açık kaynak projelerine odaklanan sayfaları dahil edin..."
                         },
                         "itemGeneration": {
@@ -9263,7 +9289,7 @@
                 "communityPrUpdateFailed": "Topluluk PR ayarları güncellenemedi",
                 "websiteConfig": {
                     "title": "Web Sitesi Yapılandırması",
-                    "subtitle": "İş web sitenizin görünümünü ve davranışını özelleştirin",
+                    "subtitle": "Work'ünüzün web sitesinin görünümünü ve davranışını özelleştirin",
                     "loadFailed": "Web sitesi ayarları yüklenemedi",
                     "saveSuccess": "Web sitesi ayarları başarıyla kaydedildi",
                     "saveFailed": "Web sitesi ayarları kaydedilemedi",
@@ -9284,7 +9310,7 @@
                         "siteUrl": {
                             "label": "Site URL'si",
                             "placeholder": "https://example.com",
-                            "helper": "Şirketiniz veya iş web sitenizin URL'si"
+                            "helper": "Şirketinizin veya Work'ünüzün web sitesinin URL'si"
                         },
                         "global": {
                             "title": "Küresel Özellikler",
@@ -9366,7 +9392,7 @@
                 },
                 "committer": {
                     "title": "Git Committer",
-                    "description": "Bu işteki git commit'leri için commit yapan adı ve e-postasını geçersiz kılın. Kullanıcı düzeyindeki ayarlarınızı veya hesap varsayılanlarınızı kullanmak için boş bırakın.",
+                    "description": "Bu Work'teki git commit'leri için commit yapan adı ve e-postasını geçersiz kılın. Kullanıcı düzeyindeki ayarlarınızı veya hesap varsayılanlarınızı kullanmak için boş bırakın.",
                     "nameLabel": "Commit Yapan Adı",
                     "emailLabel": "Commit Yapan E-posta",
                     "save": "Committer'ı Kaydet",
@@ -9409,7 +9435,7 @@
                 },
                 "providerRepoTitle": "{provider} Deposu",
                 "providerRepoEnableLabel": "{provider} deposunu oluştur",
-                "providerRepoEnableDescription": "Bu İşin yapay zekâ tarafından üretilen, {provider} üzerinde yayımlanan okunabilir sürümü. Hiçbir yere dağıtılmaz — doğrudan {provider} üzerinde okunur.",
+                "providerRepoEnableDescription": "Bu Work'ün yapay zekâ tarafından üretilen, {provider} üzerinde yayımlanan okunabilir sürümü. Hiçbir yere dağıtılmaz — doğrudan {provider} üzerinde okunur.",
                 "providerRepoEnabled": "{provider} deposu oluşturma açıldı",
                 "providerRepoDisabled": "{provider} deposu oluşturma kapatıldı",
                 "providerRepoUpdateFailed": "Depo ayarı güncellenemedi",
@@ -9687,13 +9713,13 @@
                 },
                 "noProviderAlert": {
                     "title": "Dağıtım Sağlayıcısı Yok",
-                    "description": "İşinizi dağıtmak için bir dağıtım sağlayıcısı seçin.",
+                    "description": "Work'ünüzü dağıtmak için bir dağıtım sağlayıcısı seçin.",
                     "selectButton": "Seç & Devam Et",
                     "noProviders": "Kullanılabilir dağıtım sağlayıcısı yok. Önce bir dağıtım eklentisi yükleyin"
                 },
                 "noTokenAlert": {
                     "title": "{provider} Token Gerekli",
-                    "description": "İşini dağıtmak için {provider} API token'ınızı Eklenti Ayarlarında yapılandırmanız gerekir.",
+                    "description": "Work'ünüzü dağıtmak için {provider} API token'ınızı Eklenti Ayarlarında yapılandırmanız gerekir.",
                     "unknownProvider": "Dağıtım sağlayıcısı",
                     "configureButton": "Eklenti Ayarlarında Yapılandır",
                     "getTokenButton": "API Token Al",
@@ -9702,18 +9728,18 @@
                         "step1": "'API Token Al'a tıklayarak sağlayıcı panonuzu açın",
                         "step2": "Dağıtım izinleriyle yeni bir token oluşturun",
                         "step3": "{provider} API token'ınızı Eklenti Ayarları > {provider} içinde yapılandırın",
-                        "step4": "İşini dağıtmak için buraya dönün"
+                        "step4": "Work'ünüzü dağıtmak için buraya dönün"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "Dağıtım Kullanılabilir Değil",
-                    "description": "İş sahibi dağıtımı yapılandırmamış. Dağıtımı ayarlamak için iş sahibiyle iletişime geçin.",
+                    "description": "Work sahibi dağıtımı yapılandırmamış. Dağıtımı ayarlamak için Work sahibiyle iletişime geçin.",
                     "hint": "İşbirlikçi olarak, sahip dağıtım sağlayıcısını yapılandırdığında dağıtımları tetikleyebilirsiniz"
                 },
                 "form": {
                     "deployment": {
                         "title": "Work'ü Dağıt",
-                        "description": "İş deponuzu dağıtın.",
+                        "description": "Work deponuzu dağıtın.",
                         "deployButton": "{provider}'a Dağıt",
                         "unknownProvider": "Sağlayıcı",
                         "deployingButton": "Dağıtılıyor...",
@@ -9721,7 +9747,7 @@
                         "successMessage": "Web siteniz başarıyla dağıtıldı!",
                         "teamSelection": {
                             "title": "Takım Seç",
-                            "description": "Bu işi dağıtmak için takımı seçin.",
+                            "description": "Bu Work'ü dağıtmak için takımı seçin.",
                             "label": "Takım",
                             "placeholder": "Bir takım seçin",
                             "confirmButton": "Takıma dağıt",
@@ -9748,20 +9774,20 @@
                     },
                     "info": {
                         "deployInfo": "Dağıtım genellikle 1-3 dakika sürer. Tamamlandığında bir URL alacaksınız.",
-                        "updateInfo": "Güncellemeler, işinizin içeriğini bir sonraki dağıtım için iş deposuna senkronize eder."
+                        "updateInfo": "Güncellemeler, Work'ünüzün içeriğini bir sonraki dağıtım için Work deposuna senkronize eder."
                     },
                     "websiteTemplate": {
                         "title": "Otomatik Şablon Güncellemeleri",
-                        "description": "İşinizi en son şablon değişiklikleriyle otomatik olarak senkronize tutun.",
+                        "description": "Work'ünüzü en son şablon değişiklikleriyle otomatik olarak senkronize tutun.",
                         "selectorLabel": "Work şablonu",
                         "currentTemplateLabel": "Geçerli şablon",
                         "unknownTemplate": "Devralınan varsayılan",
-                        "currentHelperText": "Seçilen şablon, iş deposunun nasıl başlatılacağını ve güncelleneceğini kontrol eder.",
-                        "switchHelperText": "Yeni bir şablon uygulamak, mevcut iş deposunu (zaten varsa) seçilen şablondan sıfırlar.",
-                        "switchAction": "Şablonu iş deposuna uygula",
+                        "currentHelperText": "Seçilen şablon, Work deposunun nasıl başlatılacağını ve güncelleneceğini kontrol eder.",
+                        "switchHelperText": "Yeni bir şablon uygulamak, mevcut Work deposunu (zaten varsa) seçilen şablondan sıfırlar.",
+                        "switchAction": "Şablonu Work deposuna uygula",
                         "switchActionIdle": "Şablon güncel",
-                        "switchConfirmTitle": "İş şablonu değiştirilsin mi?",
-                        "switchConfirmDescription": "İş deposu zaten varsa, içeriği seçilen şablondan değiştirilecektir. O depodaki tüm özel kodlar kaybolacaktır.",
+                        "switchConfirmTitle": "Work şablonu değiştirilsin mi?",
+                        "switchConfirmDescription": "Work deposu zaten varsa, içeriği seçilen şablondan değiştirilecektir. O depodaki tüm özel kodlar kaybolacaktır.",
                         "switchConfirmButton": "Şablonu Değiştir",
                         "switchCancel": "İptal",
                         "autoUpdate": "Otomatik güncelle",
@@ -9769,7 +9795,7 @@
                         "useBeta": "Şablonun beta sürümünü kullan",
                         "useBetaDescription": "Kararlı ana dal yerine stage dalını kullanın.",
                         "redeploy": "Şablon güncellemelerinden sonra yeniden dağıt",
-                        "redeployDescription": "Açık olduğunda her şablon güncellemesi bu siteyi yeniden dağıtır. Yeniden dağıtım GitHub çağrıları yapar ve bunlar, sahibin GitHub hesabının saatlik sınırından düşülür. Kapalıyken site yeni şablonu bir sonraki dağıtımında alır.",
+                        "redeployDescription": "Açık olduğunda her şablon güncellemesi bu siteyi yeniden dağıtır. Yeniden dağıtım GitHub çağrıları yapar ve bunlar, Work sahibinin GitHub hesabının saatlik sınırından düşülür. Kapalıyken site yeni şablonu bir sonraki dağıtımında alır.",
                         "lastUpdated": "Son güncelleme",
                         "lastChecked": "Son kontrol",
                         "lastError": "Son hata",
@@ -10864,7 +10890,7 @@
                     "saveFailed": "Hedef kaydedilemedi: {reason}",
                     "changeNote": "Hedefi değiştirmek, zaten çalışan hiçbir şeyi kaldırmaz.",
                     "routeUnavailable": "Hedef değiştirme bu örnekte henüz kullanılamıyor.",
-                    "ownerOnly": "Uygulamanın nerede çalışacağını değiştirmeyi veya yeni bir küme bağlamayı yalnızca iş sahibi yapabilir."
+                    "ownerOnly": "Uygulamanın nerede çalışacağını değiştirmeyi veya yeni bir küme bağlamayı yalnızca Work sahibi yapabilir."
                 },
                 "connect": {
                     "title": "Kümenizi bağlayın",
@@ -10906,7 +10932,7 @@
                     "saveBlocked": "Kontrol gerekli tüm izinlerle geçtiğinde kaydedebilirsiniz.",
                     "saved": "Küme bağlandı.",
                     "saveFailed": "Küme bağlantısı kaydedilemedi: {reason}",
-                    "ownerOnly": "Bir küme bağlamayı veya bağlamını değiştirmeyi yalnızca iş sahibi yapabilir."
+                    "ownerOnly": "Bir küme bağlamayı veya bağlamını değiştirmeyi yalnızca Work sahibi yapabilir."
                 },
                 "check": {
                     "ok": "Bağlı",
@@ -11049,7 +11075,7 @@
                         "remove": "Kaldırma istendi.",
                         "cancelDeploy": "İptal istendi."
                     },
-                    "deleteDataOwnerOnly": "Depolanan verileri yalnızca iş sahibi silebilir."
+                    "deleteDataOwnerOnly": "Depolanan verileri yalnızca Work sahibi silebilir."
                 },
                 "environment": {
                     "title": "Ortam",
@@ -11191,7 +11217,7 @@
                         "requested": "{kind} verileri siliniyor.",
                         "failed": "Veriler silinemedi. {reason}"
                     },
-                    "deleteDataOwnerOnly": "Bu verileri yalnızca iş sahibi silebilir.",
+                    "deleteDataOwnerOnly": "Bu verileri yalnızca Work sahibi silebilir.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -11220,8 +11246,8 @@
                         }
                     }
                 },
-                "ownerRequired": "Bunu yalnızca iş sahibi yapabilir.",
-                "ownerConfirmCluster": "Bu küme bağlantısını başka bir üye kaydetti; bu yüzden iş sahibinin onaylamak için bir kez dağıtım yapması gerekir.",
+                "ownerRequired": "Bunu yalnızca Work sahibi yapabilir.",
+                "ownerConfirmCluster": "Bu küme bağlantısını başka bir üye kaydetti; bu yüzden Work sahibinin onaylamak için bir kez dağıtım yapması gerekir.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -12744,7 +12770,7 @@
                 "confirmItems": [
                     "Hesabınız ve profiliniz",
                     "Tüm işleriniz",
-                    "Tüm iş ögeleri ve veriler",
+                    "Tüm Work ögeleri ve veriler",
                     "API anahtarları ve entegrasyonlar",
                     "Tüm ilişkili web siteleri"
                 ],
@@ -12773,7 +12799,7 @@
             "welcomeSubtitle": "Works oluşturma, içerik üretme veya verilerinizi düzenleme hakkında sorun.",
             "disclosure": "Ever'ın SI asistanıyla sohbet ediyorsunuz. Hata yapabilir. Bu sohbeti siz silene kadar saklarız.",
             "disclosureTemporary": "Ever'ın SI asistanıyla sohbet ediyorsunuz. Hata yapabilir. Bu sohbet, bu geçici hesapla birlikte silinir.",
-            "welcomeMessage": "Merhaba! Doğal dil kullanarak işler oluşturmanıza yardımcı olabilirim. \"AI araçları için bir iş oluştur\" gibi bir şey sorun veya ihtiyacınızı tarif edin.",
+            "welcomeMessage": "Merhaba! Doğal dil kullanarak Works oluşturmanıza yardımcı olabilirim. \"AI araçları için bir Work oluştur\" gibi bir şey sorun veya ihtiyacınızı tarif edin.",
             "capabilities": {
                 "workCreation": "Work Oluşturma",
                 "workCreationDesc": "Doğal dil açıklamalarından işler oluşturun",
@@ -12888,11 +12914,11 @@
             "historyDaysAgo": "{days}g önce",
             "suggestions": {
                 "s1": "İşlerimi göster",
-                "s2": "AI araçları işi oluştur",
+                "s2": "AI araçları için bir Work oluştur",
                 "s3": "Git bağlantımı kontrol et",
                 "s4": "İstatistiklerimi göster"
             },
-            "feelingLucky": "Oluşturulacak bir iş öner",
+            "feelingLucky": "Oluşturulacak bir Work öner",
             "errors": {
                 "unableToSend": "Mesaj gönderilemedi"
             },
@@ -13068,7 +13094,7 @@
             "cannotDisableSystem": "Sistem eklentileri devre dışı bırakılamaz",
             "disableFailed": "Eklenti devre dışı bırakılamadı",
             "autoEnableForWorks": "Tüm işler için de etkinleştir",
-            "autoEnableForWorksDescription": "Bu eklenti, tüm işlerinizde otomatik olarak etkin olacaktır. Hala iş başına devre dışı bırakabilirsiniz.",
+            "autoEnableForWorksDescription": "Bu eklenti, tüm Works'ünüzde otomatik olarak etkin olacaktır. Hala Work başına devre dışı bırakabilirsiniz.",
             "confirmDisable": "Devre Dışı Bırakmayı Onayla",
             "cancel": "İptal",
             "missingRequiredFields": "Eksik zorunlu alanlar: {fields}",
@@ -13419,7 +13445,7 @@
         },
         "workPlugins": {
             "title": "Work Eklentileri",
-            "subtitle": "Bu iş için eklentileri yapılandırın",
+            "subtitle": "Bu Work için eklentileri yapılandırın",
             "active": "Etkin",
             "enable": "Etkinleştir",
             "disable": "Devre dışı bırak",
@@ -13438,7 +13464,7 @@
             "noPlugins": "Kullanılabilir eklenti yok",
             "showAllPlugins": "Tüm eklentileri göster",
             "capabilityProviders": "Yetenek Sağlayıcıları",
-            "capabilityProvidersDescription": "Bu iş için her yeteneği hangi eklentinin sağladığını seçin",
+            "capabilityProvidersDescription": "Bu Work için her yeteneği hangi eklentinin sağladığını seçin",
             "noProvidersAvailable": "Kullanılabilir sağlayıcı yok",
             "categories": {
                 "git": "Git",
@@ -13457,11 +13483,11 @@
                 "unableToSend": "Mesaj gönderilemedi."
             },
             "settingsModalTitle": "Work Ayarları",
-            "settingsModalDescription": "Bu iş için ayarları geçersiz kılın. Ayarlanmamış alanlar kullanıcı ayarlarınızdan devralır.",
+            "settingsModalDescription": "Bu Work için ayarları geçersiz kılın. Ayarlanmamış alanlar kullanıcı ayarlarınızdan devralır.",
             "inheritedFrom": "Devralınan: {value}",
             "inheritedSecret": "Devralınan: ••••••••",
             "resetToDefaults": "Varsayılana Sıfırla",
-            "resetConfirm": "Bu, tüm iş özel geçersiz kılmaları temizleyecektir. Ayarlar kullanıcı düzeyindeki değerlere geri dönecektir.",
+            "resetConfirm": "Bu, Work'e özel tüm geçersiz kılmaları temizleyecektir. Ayarlar kullanıcı düzeyindeki değerlere geri dönecektir.",
             "resetSuccess": "Ayarlar varsayılana sıfırlandı",
             "cancel": "İptal",
             "clickToConfigure": "Yapılandırmak için tıklayın",
@@ -14082,7 +14108,7 @@
                 "source": "Kaynak",
                 "work": "Work",
                 "workNone": "Kuruluş genelinde (Work yok)",
-                "workHint": "Toplantıyı tek bir İşe yönlendirin veya kuruluş genelinde bırakın.",
+                "workHint": "Toplantıyı tek bir Work'e yönlendirin veya kuruluş genelinde bırakın.",
                 "sourceUrl": "Kayıt bağlantısı (isteğe bağlı)",
                 "externalId": "Sağlayıcıdaki toplantı kimliği (isteğe bağlı)",
                 "externalIdHint": "Aynı toplantı daha sonra bir bağlayıcıyla eşitlenirse yinelenmesini önlemek için kullanılır.",
@@ -14151,7 +14177,7 @@
                 "noParticipants": "Kayıtlı katılımcı yok."
             },
             "edit": {
-                "hint": "Saatleri düzeltin, toplantıyı yeniden adlandırın, katılımcı listesini düzenleyin, bir kayda bağlayın veya bir İşe yeniden yönlendirin."
+                "hint": "Saatleri düzeltin, toplantıyı yeniden adlandırın, katılımcı listesini düzenleyin, bir kayda bağlayın veya bir Work'e yeniden yönlendirin."
             },
             "fields": {
                 "title": "Başlık",
@@ -15009,12 +15035,12 @@
             },
             "oauthRequired": "OAuth bağlantısı gerekli. Lütfen önce {provider} hesabınızı bağlayın.",
             "githubRequired": "GitHub bağlantısı gerekli. Lütfen önce GitHub hesabınızı bağlayın.",
-            "createSuccess": "İş başarıyla oluşturuldu!",
+            "createSuccess": "Work başarıyla oluşturuldu!",
             "createFailed": "Work oluşturulamadı",
-            "updateSuccess": "İş başarıyla güncellendi!",
+            "updateSuccess": "Work başarıyla güncellendi!",
             "updateFailed": "Work güncellenemedi",
-            "invalidGeneratedData": "Geçerli iş verisi üretilemedi",
-            "aiGenerationStarted": "İş oluşturma başladı! AI içerik üretiyor...",
+            "invalidGeneratedData": "Geçerli Work verisi üretilemedi",
+            "aiGenerationStarted": "Work oluşturuldu! AI içerik üretiyor...",
             "generationNotStarted": "Work oluşturuldu, ancak üretimi başlamadı: {reason}. Tekrar denemek için açın.",
             "invalidId": "Geçersiz Work kimliği",
             "deleteSuccess": "Work başarıyla silindi",
@@ -15038,7 +15064,7 @@
                 "invalidUrl": "https://github.com/owner/repo gibi bir GitHub depo URL'si girin",
                 "inspectFailed": "Bu depo kontrol edilemedi. Tekrar deneyin."
             },
-            "kindUnavailable": "Bu iş türü henüz kullanılamıyor."
+            "kindUnavailable": "Bu Work türü henüz kullanılamıyor."
         },
         "generator": {
             "promptRequired": "Prompt gerekli",
@@ -15104,7 +15130,7 @@
         "deploy": {
             "deployFailed": "Dağıtım başarısız",
             "updateRepositoryFailed": "Depo güncellenemedi",
-            "updateSettingsFailed": "İş şablonu ayarları güncellenemedi"
+            "updateSettingsFailed": "Work şablonu ayarları güncellenemedi"
         }
     },
     "validation": {
@@ -19100,7 +19126,7 @@
             "save": "Hesabımı kaydet"
         },
         "strip": {
-            "message": "Geçici bir hesap kullanıyorsunuz. İşlerinizi korumak için kaydolun.",
+            "message": "Geçici bir hesap kullanıyorsunuz. Works'ünüzü korumak için kaydolun.",
             "deletedInDays": "{days, plural, one {# gün} other {# gün}} {hours} sa sonra silinecek",
             "deletedInHours": "{hours} sa sonra silinecek",
             "deletedSoon": "Bir saatten kısa süre içinde silinecek",
@@ -19109,16 +19135,16 @@
         "save": {
             "metaTitle": "Hesabınızı kaydedin",
             "title": "Hesabınızı kaydedin",
-            "intro": "Bu hesabı korumak için bir e-posta adresi ve şifre ekleyin. Hiçbir şey taşınmaz: işleriniz, depoları ve ayarlarınız tam olarak oldukları yerde kalır.",
-            "deadlineDays": "Aksi halde bu hesap ve işleri {days, plural, one {# gün} other {# gün}} {hours} sa sonra silinecek.",
-            "deadlineHours": "Aksi halde bu hesap ve işleri {hours} sa sonra silinecek.",
-            "deadlineSoon": "Aksi halde bu hesap ve işleri bir saatten kısa süre içinde silinecek.",
-            "deadlineUnknown": "Aksi halde bu hesap ve işleri birkaç gün sonra silinecek.",
+            "intro": "Bu hesabı korumak için bir e-posta adresi ve şifre ekleyin. Hiçbir şey taşınmaz: Works'ünüz, depoları ve ayarlarınız tam olarak oldukları yerde kalır.",
+            "deadlineDays": "Aksi halde bu hesap ve Works'ü {days, plural, one {# gün} other {# gün}} {hours} sa sonra silinecek.",
+            "deadlineHours": "Aksi halde bu hesap ve Works'ü {hours} sa sonra silinecek.",
+            "deadlineSoon": "Aksi halde bu hesap ve Works'ü bir saatten kısa süre içinde silinecek.",
+            "deadlineUnknown": "Aksi halde bu hesap ve Works'ü birkaç gün sonra silinecek.",
             "worksHeading": "Hesabınızla birlikte korunanlar",
             "worksMore": "ve {count} tane daha",
             "submit": "Hesabımı kaydet",
             "submitting": "Kaydediliyor…",
-            "otherAccount": "Başka bir hesaba giriş yapmak bu işleri o hesaba taşımaz.",
+            "otherAccount": "Başka bir hesaba giriş yapmak bu Works'ü o hesaba taşımaz.",
             "usernameLabel": "Kullanıcı adı (isteğe bağlı)",
             "usernamePlaceholder": "ayse-yilmaz",
             "usernameHint": "E-posta adresinize göre bir ad almak için boş bırakın. Daha sonra değiştirebilirsiniz.",
@@ -19128,7 +19154,7 @@
             "orSaveWith": "Veya şununla kaydedin",
             "providerNeedsTerms": "Önce yukarıdaki Hizmet Şartları ile Gizlilik Politikası metinlerini kabul edin",
             "errors": {
-                "emailTaken": "Bu e-posta adresinin zaten bir hesabı var. Bu işleri bu hesapta tutmak için başka bir e-posta adresi kullanın.",
+                "emailTaken": "Bu e-posta adresinin zaten bir hesabı var. Bu Works'ü bu hesapta tutmak için başka bir e-posta adresi kullanın.",
                 "notTemporary": "Bu hesap zaten kaydedilmiş ya da burada kaydedilemiyor.",
                 "tooManyAttempts": "Çok fazla deneme yapıldı. Bir süre bekleyip tekrar deneyin.",
                 "rejected": "Hesap bu bilgilerle kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
@@ -19151,28 +19177,28 @@
         },
         "savedSignIn": {
             "title": "Hesabınız kaydedildi",
-            "body": "İstenirse e-posta adresinizi doğrulayın, ardından e-posta adresiniz ve şifrenizle giriş yapın. İşleriniz sizi bekliyor.",
-            "bodyWithProvider": "{provider} ile giriş yapın. İşleriniz sizi bekliyor."
+            "body": "İstenirse e-posta adresinizi doğrulayın, ardından e-posta adresiniz ve şifrenizle giriş yapın. Works'ünüz sizi bekliyor.",
+            "bodyWithProvider": "{provider} ile giriş yapın. Works'ünüz sizi bekliyor."
         },
         "saved": {
             "title": "Hesap kaydedildi",
-            "description": "İşleriniz sizinle kalır. Bundan sonra e-posta adresiniz ve şifrenizle giriş yapın.",
-            "descriptionWithProvider": "İşleriniz sizinle kalır. Bundan sonra {provider} ile giriş yapın."
+            "description": "Works'ünüz sizinle kalır. Bundan sonra e-posta adresiniz ve şifrenizle giriş yapın.",
+            "descriptionWithProvider": "Works'ünüz sizinle kalır. Bundan sonra {provider} ile giriş yapın."
         },
         "reminder": {
             "ready": "Work'ünüz hazır",
-            "kept": "Bu iş geçici bir hesapta",
+            "kept": "Bu Work geçici bir hesapta",
             "description": "Bu işi korumak için hesabınızı kaydedin. Geçici hesaplar birkaç gün sonra silinir.",
             "action": "Hesabımı kaydet"
         },
         "login": {
             "title": "Geçici bir hesapla giriş yaptınız",
-            "body": "Başka bir hesaba giriş yaparsanız bu hesabın işleri geride kalır ve hesapla birlikte silinir. Onları korumak için önce bu hesabı kaydedin.",
+            "body": "Başka bir hesaba giriş yaparsanız bu hesabın Works'ü geride kalır ve hesapla birlikte silinir. Onları korumak için önce bu hesabı kaydedin.",
             "action": "Önce bu hesabı kaydet"
         },
         "signOut": {
             "title": "Geçici hesabın oturumu kapatılsın mı?",
-            "body": "Oturumu kapattıktan sonra geçici bir hesaba geri dönemezsiniz ve hesabın işleri onunla birlikte silinir. Onları korumak için önce hesabı kaydedin.",
+            "body": "Oturumu kapattıktan sonra geçici bir hesaba geri dönemezsiniz ve hesabın Works'ü onunla birlikte silinir. Onları korumak için önce hesabı kaydedin.",
             "save": "Hesabımı kaydet",
             "confirm": "Yine de oturumu kapat",
             "cancel": "İptal"
