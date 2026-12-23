@@ -6,6 +6,7 @@ import {
     inOldNumberOrder,
     restoredChatRows,
     restoredCommentBody,
+    restoredFinishTime,
     restoredStatus,
     restoredTime,
 } from './restored-task';
@@ -44,6 +45,27 @@ describe('restoredStatus', () => {
         ]) {
             expect(restoredStatus(status)).toBeUndefined();
         }
+    });
+});
+
+describe('restoredFinishTime', () => {
+    it("keeps the file's time of a done or cancelled Task", () => {
+        for (const status of [TaskStatus.DONE, TaskStatus.CANCELLED]) {
+            expect(restoredFinishTime(status, '2025-06-30T08:15:00.000Z', NOW)?.toISOString()).toBe(
+                '2025-06-30T08:15:00.000Z',
+            );
+        }
+    });
+
+    it('finishes a done Task at the import without a valid time, and leaves a cancelled one without', () => {
+        for (const completedAt of [null, undefined, 'soon', '2999-01-01T00:00:00.000Z']) {
+            expect(restoredFinishTime(TaskStatus.DONE, completedAt, NOW)).toBe(NOW);
+            expect(restoredFinishTime(TaskStatus.CANCELLED, completedAt, NOW)).toBeUndefined();
+        }
+    });
+
+    it('gives no finish time to a Task that does not keep its status', () => {
+        expect(restoredFinishTime(undefined, '2025-06-30T08:15:00.000Z', NOW)).toBeUndefined();
     });
 });
 

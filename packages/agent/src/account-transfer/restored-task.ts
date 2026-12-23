@@ -42,6 +42,29 @@ export function restoredTime(value: unknown, now: Date): Date {
     return keptFileTime(value, now) ?? now;
 }
 
+/**
+ * The finish time of a Task the import keeps done or cancelled: the file's, when it can be
+ * kept. Without one, a done Task finishes at the import, and a cancelled Task has none, as the
+ * app gives a finish time only to a done Task.
+ */
+export function restoredFinishTime(
+    keptStatus: TaskStatus | undefined,
+    completedAt: unknown,
+    now: Date,
+): Date | undefined {
+    if (!keptStatus) {
+        return undefined;
+    }
+    const fromFile = keptFileTime(completedAt, now);
+    if (fromFile) {
+        return fromFile;
+    }
+    if (keptStatus === TaskStatus.DONE) {
+        return now;
+    }
+    return undefined;
+}
+
 function oldNumber(slug: unknown): number | undefined {
     if (typeof slug !== 'string') {
         return undefined;

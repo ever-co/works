@@ -24,7 +24,12 @@ import {
     type ImportedTask,
     type RestoredParts,
 } from './imported-task-losses';
-import { inOldNumberOrder, restoredChatRows, restoredStatus, restoredTime } from './restored-task';
+import {
+    inOldNumberOrder,
+    restoredChatRows,
+    restoredFinishTime,
+    restoredStatus,
+} from './restored-task';
 import { ImportedChatWriter } from './imported-chat-writer';
 import type { TaskStatus } from '../entities/task.entity';
 
@@ -169,13 +174,6 @@ interface CreatedTask {
     finishedAt: Date | undefined;
     /** A step after its create wrote to it, so its last change moved. */
     changedAfterCreate: boolean;
-}
-
-function keptFinishTime(keptStatus: TaskStatus | undefined, finishedAt: Date): Date | undefined {
-    if (!keptStatus) {
-        return undefined;
-    }
-    return finishedAt;
 }
 
 /** The new id of a Task's parent, when the parent came in with the same import. */
@@ -400,7 +398,7 @@ export class AgentsSkillsTasksImportService {
                     this.repoConnections,
                 );
                 const keptStatus = this.keptStatus(task);
-                const finishedAt = restoredTime(task.completedAt, now);
+                const finishedAt = restoredFinishTime(keptStatus, task.completedAt, now);
                 const input: CreateTaskInput = {
                     title: task.title,
                     description: task.description ?? null,
@@ -424,7 +422,7 @@ export class AgentsSkillsTasksImportService {
                 const created = await this.createTask(
                     userId,
                     input,
-                    this.finishTimeOptions(keptStatus, finishedAt),
+                    this.finishTimeOptions(finishedAt),
                 );
                 summary.tasks.imported += 1;
                 const chatRows = restoredChatRows(created.id, userId, task.chat, now);
@@ -438,7 +436,7 @@ export class AgentsSkillsTasksImportService {
                     imported: { task, importedSlug: created?.slug, restored },
                     restored,
                     id: created.id,
-                    finishedAt: keptFinishTime(keptStatus, finishedAt),
+                    finishedAt,
                     changedAfterCreate: false,
                 });
             } catch (err) {
@@ -575,12 +573,9 @@ export class AgentsSkillsTasksImportService {
      * Writes a finished Task's finish time, also as its last change, in the transaction that
      * creates it, so its first event carries it.
      */
-    private finishTimeOptions(
-        keptStatus: TaskStatus | undefined,
-        finishedAt: Date,
-    ): CreateTaskOptions | undefined {
+    private finishTimeOptions(finishedAt: Date | undefined): CreateTaskOptions | undefined {
         const taskRows = this.taskRows;
-        if (!keptStatus || !taskRows) {
+        if (!finishedAt || !taskRows) {
             return undefined;
         }
         return {

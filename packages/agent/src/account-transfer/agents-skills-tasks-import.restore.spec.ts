@@ -131,8 +131,8 @@ describe('AgentsSkillsTasksImportService: restoring Tasks', () => {
         expect(summary.tasks.leftBehind).toEqual([]);
     });
 
-    it('gives a cancelled Task without a valid finish time the time of the import', async () => {
-        const { svc, taskRows } = makeSvc();
+    it('gives a done Task without a valid finish time the time of the import, and a cancelled one none', async () => {
+        const { svc, tasksService, taskRows } = makeSvc();
         const before = Date.now();
 
         await svc.importTail(
@@ -140,17 +140,26 @@ describe('AgentsSkillsTasksImportService: restoring Tasks', () => {
             tailOf([
                 makeTask({ slug: 'T-1', status: 'cancelled', completedAt: null }),
                 makeTask({ slug: 'T-2', status: 'done', completedAt: '2999-01-01T00:00:00.000Z' }),
+                makeTask({
+                    slug: 'T-3',
+                    status: 'cancelled',
+                    completedAt: '2026-10-01T09:00:00.000Z',
+                }),
             ]),
             { importTasks: true },
         );
 
-        for (const call of taskRows.restoreFinishTime.mock.calls as unknown as Array<
-            [string, Date]
-        >) {
-            expect(call[1].getTime()).toBeGreaterThanOrEqual(before);
-            expect(call[1].getTime()).toBeLessThanOrEqual(Date.now());
-        }
-        expect(taskRows.restoreFinishTime).toHaveBeenCalledTimes(2);
+        expect(tasksService.create.mock.calls[0][1].status).toBe('cancelled');
+        expect(tasksService.create.mock.calls[0][3]).toBeUndefined();
+        const written = new Map(
+            (taskRows.restoreFinishTime.mock.calls as unknown as Array<[string, Date]>).map(
+                ([id, time]) => [id, time],
+            ),
+        );
+        expect(written.has('t-new-1')).toBe(false);
+        expect(written.get('t-new-2')!.getTime()).toBeGreaterThanOrEqual(before);
+        expect(written.get('t-new-2')!.getTime()).toBeLessThanOrEqual(Date.now());
+        expect(written.get('t-new-3')!.toISOString()).toBe('2026-10-01T09:00:00.000Z');
     });
 
     it('starts an open Task in the backlog and says so', async () => {
