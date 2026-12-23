@@ -1,15 +1,20 @@
 import type { Task } from '../entities/task.entity';
 import type { CreateTaskInput, CreateTaskOptions } from '../tasks-domain/tasks.service';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
-import type { AccountExportV2Tail, ExportedTask } from './agents-skills-tasks-types';
+import type {
+    AccountExportV2Tail,
+    ExportedTask,
+    ExportedTaskChatMessage,
+} from './agents-skills-tasks-types';
 
 /** An import that gives back what a Task of the file carried. */
 describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
     interface Bound {
         taskRows?: boolean;
+        taskChat?: boolean;
     }
 
-    function makeSvc(bound: Bound = { taskRows: true }) {
+    function makeSvc(bound: Bound = { taskRows: true, taskChat: true }) {
         const agentExport = { importOne: jest.fn() };
         const skillsService = { create: jest.fn() };
         let created = 0;
@@ -33,6 +38,7 @@ describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
             ),
         };
         const taskRows = { restoreFinishTime: jest.fn(async () => undefined) };
+        const taskChat = { insertMany: jest.fn(async (rows: unknown[]) => rows.length) };
         const svc = new AgentsSkillsTasksImportService(
             agentExport as any,
             skillsService as any,
@@ -41,8 +47,9 @@ describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
             undefined,
             undefined,
             bound.taskRows ? (taskRows as any) : undefined,
+            bound.taskChat ? (taskChat as any) : undefined,
         );
-        return { svc, tasksService, taskRows };
+        return { svc, tasksService, taskRows, taskChat };
     }
 
     function makeTask(overrides: Partial<ExportedTask> = {}): ExportedTask {
@@ -70,6 +77,16 @@ describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
             requireAllApprovers: true,
             createdAt: '2026-07-01T00:00:00.000Z',
             ...overrides,
+        };
+    }
+
+    function chatMessage(body: string, authorName?: string): ExportedTaskChatMessage {
+        return {
+            authorType: 'user',
+            authorIdentifier: 'u-old',
+            authorName,
+            body,
+            createdAt: '2026-11-02T10:00:00.000Z',
         };
     }
 
@@ -145,6 +162,66 @@ describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
         expect(taskRows.restoreFinishTime).not.toHaveBeenCalled();
         expect(summary.tasks.leftBehind).toEqual([
             '1 Task starts in the backlog: an import does not carry its status',
+        ]);
+    });
+
+    it("writes a Task's chat as the importer, each message with its author's name", async () => {
+        const { svc, taskChat } = makeSvc();
+
+        const summary = await svc.importTail(
+            'u1',
+            tailOf([
+                makeTask({
+                    chat: [
+                        chatMessage('Booked the room.', 'lena.hart'),
+                        chatMessage('Thanks!', 'Omar Vance'),
+                    ],
+                }),
+            ]),
+            { importTasks: true },
+        );
+
+        expect(taskChat.insertMany).toHaveBeenCalledTimes(1);
+        const rows = taskChat.insertMany.mock.calls[0][0] as Array<{
+            body: string;
+            authorId: string;
+        }>;
+        expect(rows.map((row) => row.body)).toEqual([
+            'lena.hart: Booked the room.',
+            'Omar Vance: Thanks!',
+        ]);
+        expect(rows.every((row) => row.authorId === 'u1')).toBe(true);
+        expect(summary.tasks.leftBehind).toEqual([]);
+    });
+
+    it('lists the chat messages a Task did not get back', async () => {
+        const { svc } = makeSvc();
+
+        const summary = await svc.importTail(
+            'u1',
+            tailOf([makeTask({ chat: [chatMessage('Booked the room.'), chatMessage('   ')] })]),
+            { importTasks: true },
+        );
+
+        expect(summary.tasks.leftBehind).toEqual([
+            'Task T-1: imported without 1 of its 2 chat messages',
+        ]);
+    });
+
+    it('keeps the Task when its chat cannot be written, and lists the chat', async () => {
+        const { svc, taskChat } = makeSvc();
+        taskChat.insertMany.mockRejectedValue(new Error('database unavailable'));
+
+        const summary = await svc.importTail(
+            'u1',
+            tailOf([makeTask({ chat: [chatMessage('Booked the room.'), chatMessage('Thanks!')] })]),
+            { importTasks: true },
+        );
+
+        expect(summary.tasks.imported).toBe(1);
+        expect(summary.tasks.errors).toEqual([]);
+        expect(summary.tasks.leftBehind).toEqual([
+            'Task T-1: imported without its 2 chat messages',
         ]);
     });
 

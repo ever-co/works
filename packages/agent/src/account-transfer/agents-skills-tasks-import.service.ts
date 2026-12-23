@@ -10,6 +10,7 @@ import {
 import { UserUploadRepository } from '../database/repositories/user-upload.repository';
 import { RepoConnectionRepository } from '../database/repositories/repo-connection.repository';
 import { TaskRepository } from '../database/repositories/task.repository';
+import { TaskChatMessageRepository } from '../database/repositories/task-side.repositories';
 import type { TaskAcceptanceCheck, TaskExtraRepo } from '@ever-works/contracts';
 import {
     type AccountExportV2Tail,
@@ -18,7 +19,7 @@ import {
     type ExportedTask,
 } from './agents-skills-tasks-types';
 import { NOTHING_RESTORED, taskLossLines, type ImportedTask } from './imported-task-losses';
-import { inOldNumberOrder, restoredStatus, restoredTime } from './restored-task';
+import { inOldNumberOrder, restoredChatRows, restoredStatus, restoredTime } from './restored-task';
 import type { TaskStatus } from '../entities/task.entity';
 
 /** Per-Task isolation override values (drop-if-unrecognized on import). */
@@ -182,6 +183,9 @@ export class AgentsSkillsTasksImportService {
         // @Optional() like the two above; unbound → every Task starts in the backlog, as
         // it did before.
         @Optional() private readonly taskRows?: TaskRepository,
+        // Restoring a Task's chat, written straight to its table so that no mention, reply or
+        // notification follows. Unbound → the chat stays out and is listed, as before.
+        @Optional() private readonly taskChatMessages?: TaskChatMessageRepository,
     ) {}
 
     async importTail(
@@ -343,10 +347,15 @@ export class AgentsSkillsTasksImportService {
                     this.finishTimeOptions(keptStatus, restoredTime(task.completedAt, now)),
                 );
                 summary.tasks.imported += 1;
+                const chatMessages = await this.restoreChat(userId, created.id, task, now);
                 importedTasks.push({
                     task,
                     importedSlug: created?.slug,
-                    restored: { ...NOTHING_RESTORED, status: keptStatus !== undefined },
+                    restored: {
+                        ...NOTHING_RESTORED,
+                        status: keptStatus !== undefined,
+                        chatMessages,
+                    },
                 });
             } catch (err) {
                 const msg = err instanceof Error ? err.message : String(err);
@@ -354,6 +363,33 @@ export class AgentsSkillsTasksImportService {
             }
         }
         summary.tasks.leftBehind = taskLossLines(importedTasks);
+    }
+
+    /**
+     * Writes an imported Task's chat in groups and returns how many messages went in. A
+     * failure keeps the Task and leaves its chat listed as left behind.
+     */
+    private async restoreChat(
+        userId: string,
+        taskId: string,
+        task: ExportedTask,
+        now: Date,
+    ): Promise<number> {
+        const repository = this.taskChatMessages;
+        if (!repository) {
+            return 0;
+        }
+        const rows = restoredChatRows(taskId, userId, task.chat, now);
+        if (rows.length === 0) {
+            return 0;
+        }
+        try {
+            return await repository.insertMany(rows);
+        } catch (err) {
+            const msg = err instanceof Error ? err.message : String(err);
+            this.logger.warn(`The chat of imported Task ${taskId} was not written: ${msg}`);
+            return 0;
+        }
     }
 
     /** A done or cancelled status the Task keeps, when its finish time can be written too. */
