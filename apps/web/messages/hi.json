@@ -5032,7 +5032,14 @@
                     "signedOutEverywhere": "सभी डिवाइस से साइन आउट किया",
                     "connected": "{provider} कनेक्ट किया गया",
                     "disconnected": "{provider} डिस्कनेक्ट किया गया",
-                    "signedOutElsewhere": "किसी दूसरी जगह {provider} से साइन आउट किया"
+                    "signedOutElsewhere": "किसी दूसरी जगह {provider} से साइन आउट किया",
+                    "signedInWithEmail": "ईमेल से साइन इन किया",
+                    "temporaryAccountCreated": "अस्थायी खाता बनाया गया",
+                    "accountSaved": "खाता सहेजा गया",
+                    "accountSavedWith": "{provider} से खाता सहेजा गया",
+                    "signInRefused": "{provider} से साइन इन अस्वीकार किया गया",
+                    "appReadAppWorks": "{app} ने आपके App Works पढ़े",
+                    "providerSettingsChanged": "{provider} की सेटिंग बदली गईं"
                 }
             },
             "pagination": {

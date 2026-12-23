@@ -5032,7 +5032,14 @@
                     "signedOutEverywhere": "모든 기기에서 로그아웃함",
                     "connected": "{provider} 연결됨",
                     "disconnected": "{provider} 연결 해제됨",
-                    "signedOutElsewhere": "다른 곳에서 {provider} 로그아웃됨"
+                    "signedOutElsewhere": "다른 곳에서 {provider} 로그아웃됨",
+                    "signedInWithEmail": "이메일로 로그인함",
+                    "temporaryAccountCreated": "임시 계정 생성됨",
+                    "accountSaved": "계정 저장됨",
+                    "accountSavedWith": "{provider}(으)로 계정 저장됨",
+                    "signInRefused": "{provider} 로그인이 거부됨",
+                    "appReadAppWorks": "{app}이(가) 내 App Works를 읽음",
+                    "providerSettingsChanged": "{provider} 설정 변경됨"
                 }
             },
             "pagination": {

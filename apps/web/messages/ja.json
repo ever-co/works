@@ -5032,7 +5032,14 @@
                     "signedOutEverywhere": "すべてのデバイスからサインアウトしました",
                     "connected": "{provider} を接続しました",
                     "disconnected": "{provider} の接続を解除しました",
-                    "signedOutElsewhere": "別の場所で {provider} からサインアウトしました"
+                    "signedOutElsewhere": "別の場所で {provider} からサインアウトしました",
+                    "signedInWithEmail": "メールでサインインしました",
+                    "temporaryAccountCreated": "一時アカウントを作成しました",
+                    "accountSaved": "アカウントを保存しました",
+                    "accountSavedWith": "{provider} でアカウントを保存しました",
+                    "signInRefused": "{provider} でのサインインが拒否されました",
+                    "appReadAppWorks": "{app} があなたの App Works を読み取りました",
+                    "providerSettingsChanged": "{provider} の設定を変更しました"
                 }
             },
             "pagination": {

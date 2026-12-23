@@ -5032,7 +5032,14 @@
                     "signedOutEverywhere": "Sessão encerrada em todos os dispositivos",
                     "connected": "{provider} conectado",
                     "disconnected": "{provider} desconectado",
-                    "signedOutElsewhere": "Sessão do {provider} encerrada em outro lugar"
+                    "signedOutElsewhere": "Sessão do {provider} encerrada em outro lugar",
+                    "signedInWithEmail": "Sessão iniciada com e-mail",
+                    "temporaryAccountCreated": "Conta temporária criada",
+                    "accountSaved": "Conta salva",
+                    "accountSavedWith": "Conta salva com {provider}",
+                    "signInRefused": "Início de sessão com {provider} recusado",
+                    "appReadAppWorks": "{app} leu seus App Works",
+                    "providerSettingsChanged": "Configurações de {provider} alteradas"
                 }
             },
             "pagination": {

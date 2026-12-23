@@ -5273,7 +5273,14 @@
                     "signedOutEverywhere": "Déconnecté de tous les appareils",
                     "connected": "{provider} connecté",
                     "disconnected": "{provider} déconnecté",
-                    "signedOutElsewhere": "Déconnecté de {provider} ailleurs"
+                    "signedOutElsewhere": "Déconnecté de {provider} ailleurs",
+                    "signedInWithEmail": "Connecté par e-mail",
+                    "temporaryAccountCreated": "Compte temporaire créé",
+                    "accountSaved": "Compte enregistré",
+                    "accountSavedWith": "Compte enregistré avec {provider}",
+                    "signInRefused": "Connexion avec {provider} refusée",
+                    "appReadAppWorks": "{app} a lu vos App Works",
+                    "providerSettingsChanged": "Paramètres de {provider} modifiés"
                 }
             },
             "pagination": {

@@ -5032,7 +5032,14 @@
                     "signedOutEverywhere": "ออกจากระบบในทุกอุปกรณ์แล้ว",
                     "connected": "เชื่อมต่อ {provider} แล้ว",
                     "disconnected": "ยกเลิกการเชื่อมต่อ {provider} แล้ว",
-                    "signedOutElsewhere": "ออกจากระบบ {provider} จากที่อื่นแล้ว"
+                    "signedOutElsewhere": "ออกจากระบบ {provider} จากที่อื่นแล้ว",
+                    "signedInWithEmail": "เข้าสู่ระบบด้วยอีเมลแล้ว",
+                    "temporaryAccountCreated": "สร้างบัญชีชั่วคราวแล้ว",
+                    "accountSaved": "บันทึกบัญชีแล้ว",
+                    "accountSavedWith": "บันทึกบัญชีด้วย {provider} แล้ว",
+                    "signInRefused": "การเข้าสู่ระบบด้วย {provider} ถูกปฏิเสธ",
+                    "appReadAppWorks": "{app} อ่าน App Works ของคุณแล้ว",
+                    "providerSettingsChanged": "เปลี่ยนการตั้งค่า {provider} แล้ว"
                 }
             },
             "pagination": {

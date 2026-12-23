@@ -5273,7 +5273,14 @@
                     "signedOutEverywhere": "התנתקות מכל המכשירים",
                     "connected": "{provider} חובר",
                     "disconnected": "{provider} נותק",
-                    "signedOutElsewhere": "התנתקות מ-{provider} במקום אחר"
+                    "signedOutElsewhere": "התנתקות מ-{provider} במקום אחר",
+                    "signedInWithEmail": "התחברות עם אימייל",
+                    "temporaryAccountCreated": "נוצר חשבון זמני",
+                    "accountSaved": "החשבון נשמר",
+                    "accountSavedWith": "החשבון נשמר עם {provider}",
+                    "signInRefused": "ההתחברות עם {provider} נדחתה",
+                    "appReadAppWorks": "{app} קרא את ה-App Works שלך",
+                    "providerSettingsChanged": "ההגדרות של {provider} שונו"
                 }
             },
             "pagination": {

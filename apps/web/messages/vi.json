@@ -5032,7 +5032,14 @@
                     "signedOutEverywhere": "Đã đăng xuất khỏi mọi thiết bị",
                     "connected": "Đã kết nối {provider}",
                     "disconnected": "Đã ngắt kết nối {provider}",
-                    "signedOutElsewhere": "Đã đăng xuất khỏi {provider} ở nơi khác"
+                    "signedOutElsewhere": "Đã đăng xuất khỏi {provider} ở nơi khác",
+                    "signedInWithEmail": "Đã đăng nhập bằng email",
+                    "temporaryAccountCreated": "Đã tạo tài khoản tạm thời",
+                    "accountSaved": "Đã lưu tài khoản",
+                    "accountSavedWith": "Đã lưu tài khoản bằng {provider}",
+                    "signInRefused": "Đăng nhập bằng {provider} bị từ chối",
+                    "appReadAppWorks": "{app} đã đọc các App Works của bạn",
+                    "providerSettingsChanged": "Đã thay đổi cài đặt {provider}"
                 }
             },
             "pagination": {
