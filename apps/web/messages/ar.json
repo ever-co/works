@@ -13782,6 +13782,10 @@
                     "timeout": "انتهت المهلة",
                     "rolled_back": "تم التراجع عنه",
                     "superseded": "مُستبدَل",
+                    "disabled": "معطّل",
+                    "registered": "مسجّل",
+                    "missing_requirements": "متطلبات ناقصة",
+                    "system": "النظام",
                     "unknown": "غير معروف"
                 },
                 "domainTypes": {
@@ -13815,6 +13819,7 @@
                     "byDomainType": "حسب المجال",
                     "byDeployProvider": "حسب مزوّد النشر",
                     "byTemplate": "حسب قالب الموقع",
+                    "byTag": "حسب الوسم",
                     "byPlugin": "حسب الإضافة",
                     "byField": "حسب {field}",
                     "perDay": "حسب اليوم",

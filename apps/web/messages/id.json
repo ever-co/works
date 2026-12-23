@@ -13542,6 +13542,10 @@
                     "timeout": "Waktu habis",
                     "rolled_back": "Dikembalikan",
                     "superseded": "Digantikan",
+                    "disabled": "Dinonaktifkan",
+                    "registered": "Terdaftar",
+                    "missing_requirements": "Persyaratan belum terpenuhi",
+                    "system": "Sistem",
                     "unknown": "Tidak diketahui"
                 },
                 "domainTypes": {
@@ -13575,6 +13579,7 @@
                     "byDomainType": "menurut bidang",
                     "byDeployProvider": "menurut penyedia penerapan",
                     "byTemplate": "menurut template situs web",
+                    "byTag": "menurut tag",
                     "byPlugin": "menurut plugin",
                     "byField": "menurut {field}",
                     "perDay": "per hari",

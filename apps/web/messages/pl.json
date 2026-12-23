@@ -13542,6 +13542,10 @@
                     "timeout": "Przekroczono limit czasu",
                     "rolled_back": "Przywrócono poprzednią wersję",
                     "superseded": "Zastąpione",
+                    "disabled": "Wyłączone",
+                    "registered": "Zarejestrowane",
+                    "missing_requirements": "Brakujące wymagania",
+                    "system": "System",
                     "unknown": "Nieznane"
                 },
                 "domainTypes": {
@@ -13575,6 +13579,7 @@
                     "byDomainType": "według branży",
                     "byDeployProvider": "według dostawcy wdrożeń",
                     "byTemplate": "według szablonu witryny",
+                    "byTag": "według tagu",
                     "byPlugin": "według wtyczki",
                     "byField": "według pola {field}",
                     "perDay": "według dni",

@@ -13542,6 +13542,10 @@
                     "timeout": "タイムアウト",
                     "rolled_back": "ロールバック済み",
                     "superseded": "置き換え済み",
+                    "disabled": "無効",
+                    "registered": "登録済み",
+                    "missing_requirements": "要件が不足",
+                    "system": "システム",
                     "unknown": "不明"
                 },
                 "domainTypes": {
@@ -13575,6 +13579,7 @@
                     "byDomainType": "分野別",
                     "byDeployProvider": "デプロイプロバイダー別",
                     "byTemplate": "ウェブサイトのテンプレート別",
+                    "byTag": "タグ別",
                     "byPlugin": "プラグイン別",
                     "byField": "{field} 別",
                     "perDay": "日別",

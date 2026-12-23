@@ -13782,6 +13782,10 @@
                     "timeout": "Tiempo agotado",
                     "rolled_back": "Revertido",
                     "superseded": "Reemplazado",
+                    "disabled": "Desactivado",
+                    "registered": "Registrado",
+                    "missing_requirements": "Faltan requisitos",
+                    "system": "Sistema",
                     "unknown": "Desconocido"
                 },
                 "domainTypes": {
@@ -13815,6 +13819,7 @@
                     "byDomainType": "por sector",
                     "byDeployProvider": "por proveedor de despliegue",
                     "byTemplate": "por plantilla de sitio web",
+                    "byTag": "por etiqueta",
                     "byPlugin": "por complemento",
                     "byField": "por {field}",
                     "perDay": "por día",

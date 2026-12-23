@@ -13542,6 +13542,10 @@
                     "timeout": "Час вичерпано",
                     "rolled_back": "Відкочено",
                     "superseded": "Замінено",
+                    "disabled": "Вимкнено",
+                    "registered": "Зареєстровано",
+                    "missing_requirements": "Вимоги не виконано",
+                    "system": "Система",
                     "unknown": "Невідомо"
                 },
                 "domainTypes": {
@@ -13575,6 +13579,7 @@
                     "byDomainType": "за галуззю",
                     "byDeployProvider": "за постачальником розгортання",
                     "byTemplate": "за шаблоном сайту",
+                    "byTag": "за тегом",
                     "byPlugin": "за плагінами",
                     "byField": "за полем {field}",
                     "perDay": "за днями",
