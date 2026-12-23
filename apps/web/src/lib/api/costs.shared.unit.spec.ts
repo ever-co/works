@@ -102,8 +102,12 @@ describe('formatSharePercent', () => {
         expect(formatSharePercent(33.34, 'en')).toBe('33.3%');
     });
 
-    it('writes the decimal sign of the page', () => {
-        expect(formatSharePercent(33.34, 'de')).toBe('33,3%');
+    it.each([
+        ['de', '33,3\u00a0%'],
+        ['fr', '33,3\u00a0%'],
+        ['tr', '%33,3'],
+    ])('writes the decimal sign and the percent sign the way %s does', (locale, expected) => {
+        expect(formatSharePercent(33.34, locale)).toBe(expected);
     });
 
     it('never renders NaN%', () => {
