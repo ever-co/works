@@ -193,5 +193,39 @@ describe.each(agentTestDatabaseEngines())(
                 '<p>See the file.</p>',
             ]);
         });
+
+        it("stores a failed send's reason without it", async () => {
+            const addresses = dataSource.getRepository(TenantEmailAddress);
+            const address = await addresses.save(
+                addresses.create({
+                    userId,
+                    address: 'mail@agents.example.com',
+                    direction: 'both',
+                    pluginId: 'postmark',
+                    providerSettings: {},
+                } as Partial<TenantEmailAddress>),
+            );
+            const rows = dataSource.getRepository(EmailMessage);
+            const emails = new EmailMessageRepository(rows);
+            const entry = emails.create({
+                userId,
+                emailAddressId: address.id,
+                direction: 'outbound',
+                pluginId: 'postmark',
+                from: 'mail@agents.example.com',
+                toAddresses: ['ada@example.com'],
+                subject: 'Update',
+                bodyText: 'Hello.',
+                status: 'sending',
+            } as Partial<EmailMessage>);
+            await emails.save(entry);
+
+            await emails.transitionStatus(entry.id, ['sending'], 'failed', {
+                failureReason: 'provider said\u0000 no',
+            });
+
+            const stored = await rows.findOneByOrFail({ id: entry.id });
+            expect([stored.status, stored.failureReason]).toEqual(['failed', 'provider said no']);
+        });
     },
 );
