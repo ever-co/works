@@ -6,6 +6,7 @@ import type { RunReceipt } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { fixedText } from '@/lib/utils/number-text';
 import { formatCents, formatTokens } from './runs.shared';
 import { RunReceiptFleetCostLine } from './RunReceiptFleetCostLine';
 
@@ -253,7 +254,7 @@ export function RunReceiptView({
                                 {citation.relevanceScore != null && (
                                     <span className="text-text-muted tabular-nums">
                                         {t('knowledgeRelevance', {
-                                            score: citation.relevanceScore.toFixed(2),
+                                            score: fixedText(citation.relevanceScore, 2, locale),
                                         })}
                                     </span>
                                 )}
