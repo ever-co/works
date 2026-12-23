@@ -252,12 +252,12 @@ Set them in the **Guardrails** card on `/agents/:id`, or over the API with `PUT 
 
 ### The nets underneath
 
-| Net                    | What it does                                                                                                                                                                                                     |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Auto-pause**         | Each failed run increments the Agent's error count; at **Pause after failures** (default 3, range 1–20) the Agent moves to `error` and its heartbeat is cleared. A successful run resets the count to zero.      |
-| **Doom-loop detector** | Recognises a run cycling on the same normalised failure with no progress, stops it, and files a `loop-detected` escalation with the evidence attached. On by default; it only escalates — it never deletes work. |
-| **Budgets**            | A per-Agent or per-Work ceiling short-circuits the next AI call and can raise a `budget-stop` escalation.                                                                                                        |
-| **Merge policy**       | Decides whether an Agent may land its own pull request at all; a refusal becomes a `merge-refused` escalation.                                                                                                   |
+| Net                    | What it does                                                                                                                                                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Auto-pause**         | Each failed heartbeat run increments the Agent's error count; at **Pause after failures** (default 3, range 1–20) the Agent moves to `error` and its heartbeat is cleared. A successful heartbeat run resets the count to zero. |
+| **Doom-loop detector** | Recognises a run cycling on the same normalised failure with no progress, stops it, and files a `loop-detected` escalation with the evidence attached. On by default; it only escalates — it never deletes work.                |
+| **Budgets**            | A per-Agent or per-Work ceiling short-circuits the next AI call and can raise a `budget-stop` escalation.                                                                                                                       |
+| **Merge policy**       | Decides whether an Agent may land its own pull request at all; a refusal becomes a `merge-refused` escalation.                                                                                                                  |
 
 ### How to: put one Agent on the clock, safely
 
