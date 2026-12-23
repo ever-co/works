@@ -14,21 +14,24 @@ import {
 } from '@/components/ui/dialog';
 import { createApiKey, revokeApiKey } from '@/app/actions/api-keys';
 import { toast } from 'sonner';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Key, Copy, Trash2, AlertTriangle } from 'lucide-react';
 import type { ApiKeyListItem } from '@/lib/api/api-keys';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { keyLifetime } from './key-lifetime';
 
 interface ApiKeysSettingsProps {
     initialKeys: ApiKeyListItem[];
 }
 
-const EXPIRATION_OPTIONS = [
-    { value: '', label: 'Never' },
-    { value: '30', label: '30 days' },
-    { value: '90', label: '90 days' },
-    { value: '365', label: '1 year' },
+const NEVER = '';
+
+/** `days` is what the chosen end is counted from. */
+const LIFETIMES = [
+    { days: '30', length: 30, unit: 'day' },
+    { days: '90', length: 90, unit: 'day' },
+    { days: '365', length: 1, unit: 'year' },
 ] as const;
 
 export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
@@ -42,6 +45,7 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
     const [createdKey, setCreatedKey] = useState<string | null>(null);
     const [copied, setCopied] = useState(false);
     const t = useTranslations('dashboard.settings.apiKeys');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
 
     const handleCreate = () => {
@@ -265,9 +269,10 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                                     value={newKeyExpiration}
                                     onValueChange={setNewKeyExpiration}
                                 >
-                                    {EXPIRATION_OPTIONS.map((opt) => (
-                                        <option key={opt.value} value={opt.value}>
-                                            {opt.label}
+                                    <option value={NEVER}>{t('neverExpires')}</option>
+                                    {LIFETIMES.map(({ days, length, unit }) => (
+                                        <option key={days} value={days}>
+                                            {keyLifetime(length, unit, locale)}
                                         </option>
                                     ))}
                                 </Select>
