@@ -2,11 +2,12 @@ const ORIGINAL_ENV = { ...process.env };
 
 import * as fs from 'fs';
 import Handlebars from 'handlebars';
-import type { User } from '@ever-works/agent/entities';
+import type { User, Work } from '@ever-works/agent/entities';
 import { MailService } from './mail.service';
 import { AccountDeletionMailer } from '../account-deletion/account-deletion.mailer';
 import { resolveTemplatePath } from './templates';
 import {
+    MemberInvitedEvent,
     UserAccountDeletionEvent,
     UserConfirmedEvent,
     UserCreatedEvent,
@@ -154,6 +155,23 @@ describe('MailService: the account e-mails in the language of the person', () =>
         const html = render(mail);
         expect(html).toContain('<html lang="de">');
         expect(html).not.toContain('Workspace:');
+    });
+
+    it('writes a member invitation in the language of the invitee, role included', async () => {
+        const work = {
+            id: 'work-1',
+            name: 'Harbor Notes',
+            slug: 'harbor-notes',
+        } as unknown as Work;
+        const inviter = person('ja', 'Lio Park');
+        await service.sendMemberInvitation(
+            new MemberInvitedEvent(person('de'), inviter, work, 'editor', LINK),
+        );
+
+        const mail = sent();
+        expect(mail.subject).toBe('Sie wurden eingeladen, an Harbor Notes mitzuarbeiten');
+        expect(mail.context?.roleName).toBe('Bearbeiter');
+        expect(render(mail)).toContain("<html lang='de'>");
     });
 
     it('writes an Arabic e-mail from right to left', async () => {

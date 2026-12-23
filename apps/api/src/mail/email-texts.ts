@@ -14,9 +14,20 @@ export const TRANSLATED_EMAIL_TEMPLATES = [
     'new-device-login',
     'account-deletion',
     'account-deleted',
+    'member-invitation',
 ] as const;
 
 export type TranslatedEmailTemplate = (typeof TRANSLATED_EMAIL_TEMPLATES)[number];
+
+/**
+ * Sentences the code picks and hands to a template as a value, which the template
+ * escapes like any other value: the names of roles, the states of a budget alert.
+ */
+export const EMAIL_PHRASE_SECTIONS = ['roles'] as const;
+
+export type EmailPhraseSection = (typeof EMAIL_PHRASE_SECTIONS)[number];
+
+type EmailTextSection = TranslatedEmailTemplate | EmailPhraseSection;
 
 export const EMAIL_TEXTS_DIR = path.join(TEMPLATES_DIR, 'texts');
 
@@ -67,12 +78,12 @@ function readTexts(locale: EmailLocale): TextsFile {
     return texts;
 }
 
-function sentencesFor(template: TranslatedEmailTemplate, locale: EmailLocale): Sentences {
-    const translated = readTexts(locale)[template];
+function sentencesFor(section: EmailTextSection, locale: EmailLocale): Sentences {
+    const translated = readTexts(locale)[section];
     if (translated) {
         return translated;
     }
-    return readTexts(DEFAULT_EMAIL_LOCALE)[template];
+    return readTexts(DEFAULT_EMAIL_LOCALE)[section];
 }
 
 interface FillOptions {
@@ -180,6 +191,22 @@ export function emailText(
     options: EmailTextOptions = {},
 ): EmailText {
     return writeSentences(sentencesFor(template, locale), locale, values, options);
+}
+
+/** One sentence the code hands to a template as a value: plain text, which the template escapes. */
+export function emailPhrase(
+    section: EmailPhraseSection,
+    key: string,
+    locale: EmailLocale,
+    values: TextValues = {},
+): string {
+    const sentence = sentenceNamed(sentencesFor(section, locale), key);
+    return fill(sentence, values, PLAIN);
+}
+
+/** Whether a phrase section has a sentence for this key, such as a role the texts name. */
+export function hasEmailPhrase(section: EmailPhraseSection, key: string): boolean {
+    return Object.hasOwn(sentencesFor(section, DEFAULT_EMAIL_LOCALE), key);
 }
 
 /** The subject and the template values of a translated e-mail: its values, its sentences and its language. */

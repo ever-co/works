@@ -118,5 +118,25 @@
         "kept": "Wir bewahren nur auf, was das Gesetz oder unser Zahlungsanbieter verlangt: Rechnungen und Zahlungsbelege sowie einen Nachweis dieser Löschung, der weder Namen noch E-Mail-Adresse im Klartext enthält. Verschlüsselte Backups werden laufend überschrieben und sind spätestens nach Ablauf ihrer Aufbewahrungsfrist gelöscht. Git-Repositorys in Ihrem eigenen GitHub-Konto blieben unberührt.",
         "notYou": "Wenn Sie das nicht veranlasst haben, antworten Sie bitte umgehend auf diese E-Mail.",
         "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
+    },
+    "member-invitation": {
+        "subject": "Sie wurden eingeladen, an {workName} mitzuarbeiten",
+        "title": "Sie wurden zur Mitarbeit eingeladen",
+        "byline": "von {companyOwner}",
+        "heading": "Sie wurden eingeladen!",
+        "intro": "{inviterName} hat Sie eingeladen, an einem Work mitzuarbeiten.",
+        "workLabel": "Work",
+        "roleLabel": "Ihre Rolle",
+        "invitedByLabel": "Eingeladen von",
+        "button": "Work ansehen",
+        "ignore": "Wenn Sie diese Einladung nicht erwartet haben, können Sie diese E-Mail einfach ignorieren.",
+        "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
+    },
+    "roles": {
+        "owner": "Eigentümer",
+        "manager": "Verwalter",
+        "editor": "Bearbeiter",
+        "viewer": "Betrachter",
+        "owner-claim": "Eigentümer (Übernahme)"
     }
 }

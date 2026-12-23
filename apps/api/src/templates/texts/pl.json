@@ -118,5 +118,25 @@
         "kept": "Zachowujemy tylko to, czego wymaga prawo lub nasz operator płatności: faktury i dokumenty płatności oraz zapis tego usunięcia, który nie zawiera imienia ani adresu e-mail w postaci jawnej. Zaszyfrowane kopie zapasowe są cyklicznie nadpisywane i znikają najpóźniej po upływie okresu przechowywania. Repozytoria Git na Twoim własnym koncie GitHub pozostały nietknięte.",
         "notYou": "Jeśli ta prośba nie pochodziła od Ciebie, natychmiast odpowiedz na tę wiadomość.",
         "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
+    },
+    "member-invitation": {
+        "subject": "Masz zaproszenie do współpracy przy Work {workName}",
+        "title": "Masz zaproszenie do współpracy",
+        "byline": "od {companyOwner}",
+        "heading": "Masz zaproszenie!",
+        "intro": "{inviterName} zaprasza Cię do współpracy przy Work.",
+        "workLabel": "Work",
+        "roleLabel": "Twoja rola",
+        "invitedByLabel": "Zaproszenie od",
+        "button": "Zobacz Work",
+        "ignore": "Jeśli nie spodziewasz się tego zaproszenia, możesz zignorować tę wiadomość.",
+        "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
+    },
+    "roles": {
+        "owner": "Właściciel",
+        "manager": "Menedżer",
+        "editor": "Edytor",
+        "viewer": "Widz",
+        "owner-claim": "Właściciel (przejęcie)"
     }
 }

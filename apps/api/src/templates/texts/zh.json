@@ -118,5 +118,25 @@
         "kept": "我们只保留法律或支付服务商要求保留的内容：发票和付款记录，以及一条不含明文姓名或电子邮件地址的本次删除记录。加密备份会定期轮换，并在保留期结束前清除。您自己 GitHub 账户中的 Git 仓库未受任何影响。",
         "notYou": "如果这不是您本人发起的，请立即回复此邮件。",
         "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
+    },
+    "member-invitation": {
+        "subject": "您已受邀参与 {workName} 的协作",
+        "title": "您已受邀参与协作",
+        "byline": "由 {companyOwner} 提供",
+        "heading": "您收到了邀请！",
+        "intro": "{inviterName} 邀请您参与一个 Work 的协作。",
+        "workLabel": "Work",
+        "roleLabel": "您的角色",
+        "invitedByLabel": "邀请人",
+        "button": "查看 Work",
+        "ignore": "如果您没有预料到此邀请，可以放心忽略此邮件。",
+        "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
+    },
+    "roles": {
+        "owner": "所有者",
+        "manager": "管理员",
+        "editor": "编辑者",
+        "viewer": "查看者",
+        "owner-claim": "所有者（待认领）"
     }
 }

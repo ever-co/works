@@ -118,5 +118,25 @@
         "kept": "Chúng tôi chỉ giữ lại những gì pháp luật hoặc nhà cung cấp dịch vụ thanh toán của chúng tôi yêu cầu: hóa đơn và hồ sơ thanh toán, cùng một bản ghi về lần xóa này không chứa tên hay địa chỉ email ở dạng văn bản đọc được. Các bản sao lưu được mã hóa được thay thế theo chu kỳ và biến mất trong thời hạn lưu giữ của chúng. Các kho mã Git trong tài khoản GitHub của riêng bạn không bị động đến.",
         "notYou": "Nếu bạn không yêu cầu việc này, hãy trả lời email này ngay.",
         "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
+    },
+    "member-invitation": {
+        "subject": "Bạn được mời cộng tác trong {workName}",
+        "title": "Bạn được mời cộng tác",
+        "byline": "của {companyOwner}",
+        "heading": "Bạn đã nhận được lời mời!",
+        "intro": "{inviterName} đã mời bạn cộng tác trong một Work.",
+        "workLabel": "Work",
+        "roleLabel": "Vai trò của bạn",
+        "invitedByLabel": "Người mời",
+        "button": "Xem Work",
+        "ignore": "Nếu bạn không mong đợi lời mời này, bạn có thể yên tâm bỏ qua email này.",
+        "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
+    },
+    "roles": {
+        "owner": "Chủ sở hữu",
+        "manager": "Quản lý",
+        "editor": "Biên tập",
+        "viewer": "Người xem",
+        "owner-claim": "Chủ sở hữu (nhận quyền)"
     }
 }

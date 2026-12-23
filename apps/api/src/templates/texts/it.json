@@ -118,5 +118,25 @@
         "kept": "Conserviamo solo ciò che richiedono la legge o il nostro fornitore di pagamenti: fatture e registrazioni dei pagamenti, e una registrazione di questa eliminazione che non contiene nomi né indirizzi email in chiaro. I backup crittografati vengono sostituiti a rotazione e scompaiono entro la fine del loro periodo di conservazione. I repository Git nel tuo account GitHub personale non sono stati toccati.",
         "notYou": "Se non l'hai richiesto tu, rispondi subito a questa email.",
         "copyright": "© {currentYear} {companyOwner} Tutti i diritti riservati."
+    },
+    "member-invitation": {
+        "subject": "Hai ricevuto un invito a collaborare su {workName}",
+        "title": "Hai ricevuto un invito a collaborare",
+        "byline": "di {companyOwner}",
+        "heading": "Hai ricevuto un invito!",
+        "intro": "{inviterName} ti invita a collaborare su un Work.",
+        "workLabel": "Work",
+        "roleLabel": "Il tuo ruolo",
+        "invitedByLabel": "Invito di",
+        "button": "Visualizza il Work",
+        "ignore": "Se non ti aspettavi questo invito, puoi ignorare questa email.",
+        "copyright": "© {currentYear} {companyOwner} Tutti i diritti riservati."
+    },
+    "roles": {
+        "owner": "Proprietario",
+        "manager": "Gestore",
+        "editor": "Editore",
+        "viewer": "Visualizzatore",
+        "owner-claim": "Proprietario (da rivendicare)"
     }
 }

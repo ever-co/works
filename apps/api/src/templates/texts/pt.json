@@ -118,5 +118,25 @@
         "kept": "Guardamos apenas o que a lei ou nosso provedor de pagamentos exige: faturas e registros de pagamento, além de um registro desta exclusão que não contém nome nem endereço de e-mail em texto simples. Os backups criptografados são substituídos por outros mais recentes e deixam de existir dentro do período de retenção. Os repositórios Git na sua própria conta do GitHub não foram alterados.",
         "notYou": "Se não foi você que pediu isso, responda a este e-mail imediatamente.",
         "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
+    },
+    "member-invitation": {
+        "subject": "Você recebeu um convite para colaborar em {workName}",
+        "title": "Você recebeu um convite para colaborar",
+        "byline": "por {companyOwner}",
+        "heading": "Você recebeu um convite!",
+        "intro": "{inviterName} convidou você para colaborar em um Work.",
+        "workLabel": "Work",
+        "roleLabel": "Sua função",
+        "invitedByLabel": "Convite de",
+        "button": "Ver Work",
+        "ignore": "Se você não esperava este convite, pode ignorar este e-mail.",
+        "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
+    },
+    "roles": {
+        "owner": "Proprietário",
+        "manager": "Gerente",
+        "editor": "Editor",
+        "viewer": "Visualizador",
+        "owner-claim": "Proprietário (resgate)"
     }
 }

@@ -118,5 +118,25 @@
         "kept": "Nous ne conservons que ce que la loi ou notre prestataire de paiement exige : les factures et les justificatifs de paiement, ainsi qu’une trace de cette suppression qui ne contient ni nom ni adresse e-mail en clair. Les sauvegardes chiffrées sont renouvelées par rotation et disparaissent au plus tard à la fin de leur durée de conservation. Les dépôts Git de votre propre compte GitHub n’ont pas été touchés.",
         "notYou": "Si vous n’avez pas demandé cette suppression, répondez immédiatement à cet e-mail.",
         "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
+    },
+    "member-invitation": {
+        "subject": "Invitation à collaborer sur {workName}",
+        "title": "Invitation à collaborer",
+        "byline": "par {companyOwner}",
+        "heading": "Vous avez reçu une invitation !",
+        "intro": "{inviterName} vous invite à collaborer sur un Work.",
+        "workLabel": "Work",
+        "roleLabel": "Votre rôle",
+        "invitedByLabel": "Invitation de",
+        "button": "Voir le Work",
+        "ignore": "Si vous n’attendiez pas cette invitation, vous pouvez ignorer cet e-mail.",
+        "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
+    },
+    "roles": {
+        "owner": "Propriétaire",
+        "manager": "Gestionnaire",
+        "editor": "Éditeur",
+        "viewer": "Lecteur",
+        "owner-claim": "Propriétaire (à revendiquer)"
     }
 }

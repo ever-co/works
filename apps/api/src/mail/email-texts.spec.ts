@@ -2,8 +2,11 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { EMAIL_LOCALES } from './email-locale';
 import {
+    EMAIL_PHRASE_SECTIONS,
     EMAIL_TEXTS_DIR,
     TRANSLATED_EMAIL_TEMPLATES,
+    emailPhrase,
+    hasEmailPhrase,
     emailText,
     formatDuration,
     writeSentences,
@@ -43,7 +46,8 @@ describe('e-mail texts', () => {
     });
 
     it('has the sentences of exactly the translated e-mails in English', () => {
-        expect(Object.keys(english).sort()).toEqual([...TRANSLATED_EMAIL_TEMPLATES].sort());
+        const sections = [...TRANSLATED_EMAIL_TEMPLATES, ...EMAIL_PHRASE_SECTIONS];
+        expect(Object.keys(english).sort()).toEqual(sections.sort());
     });
 
     it.each(EMAIL_LOCALES.filter((locale) => locale !== 'en'))(
@@ -212,6 +216,20 @@ describe('e-mail texts', () => {
             expect(() =>
                 writeSentences(SENTENCES, 'en', VALUES, { subject: 'subjectMissing' }),
             ).toThrow('E-mail text has no sentence subjectMissing');
+        });
+    });
+
+    describe('emailPhrase', () => {
+        it('hands the code a phrase as plain text, for the template to escape', () => {
+            expect(emailPhrase('roles', 'editor', 'en')).toBe('Editor');
+            expect(emailPhrase('roles', 'editor', 'de')).toBe('Bearbeiter');
+            expect(emailPhrase('roles', 'owner-claim', 'en')).toBe('Owner-claim');
+        });
+
+        it('knows which phrases it has, and nothing from the object prototype', () => {
+            expect(hasEmailPhrase('roles', 'viewer')).toBe(true);
+            expect(hasEmailPhrase('roles', 'admin')).toBe(false);
+            expect(hasEmailPhrase('roles', 'constructor')).toBe(false);
         });
     });
 

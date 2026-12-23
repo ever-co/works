@@ -118,5 +118,25 @@
         "kept": "当社が保持するのは、法律または決済事業者が求める情報のみです。具体的には、請求書と支払い記録、そして氏名やメールアドレスを平文で含まない今回の削除の記録です。暗号化されたバックアップは順次置き換えられ、保持期間の終了までに消去されます。ご自身の GitHub アカウントにある Git リポジトリには手を加えていません。",
         "notYou": "この削除をご依頼でない場合は、すぐにこのメールに返信してください。",
         "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
+    },
+    "member-invitation": {
+        "subject": "{workName} での共同作業に招待されました",
+        "title": "共同作業に招待されました",
+        "byline": "提供：{companyOwner}",
+        "heading": "招待が届きました！",
+        "intro": "{inviterName} さんから Work での共同作業に招待されました。",
+        "workLabel": "Work",
+        "roleLabel": "あなたの役割",
+        "invitedByLabel": "招待者",
+        "button": "Work を表示",
+        "ignore": "この招待に心当たりがない場合は、このメールを無視してください。",
+        "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
+    },
+    "roles": {
+        "owner": "オーナー",
+        "manager": "管理者",
+        "editor": "編集者",
+        "viewer": "閲覧者",
+        "owner-claim": "オーナー（承認待ち）"
     }
 }

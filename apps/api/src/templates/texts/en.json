@@ -118,5 +118,25 @@
         "kept": "We keep only what the law or our payment provider requires: invoices and payment records,\n                and a record of this deletion that holds no name or email address in clear text. Encrypted\n                backups roll over and are gone within their retention period. Git repositories in your own\n                GitHub account were not touched.",
         "notYou": "If you did not ask for this, reply to this email right away.",
         "copyright": "© {currentYear} {companyOwner} All rights reserved."
+    },
+    "member-invitation": {
+        "subject": "You've been invited to collaborate on {workName}",
+        "title": "You've been invited to collaborate",
+        "byline": "by {companyOwner}",
+        "heading": "You've been invited!",
+        "intro": "{inviterName}\n                    has invited you to collaborate on a Work.",
+        "workLabel": "Work",
+        "roleLabel": "Your Role",
+        "invitedByLabel": "Invited by",
+        "button": "View Work",
+        "ignore": "If you didn't expect this invitation, you can safely ignore this email.",
+        "copyright": "©\n                    {currentYear}\n                    {companyOwner}\n                    All rights reserved."
+    },
+    "roles": {
+        "owner": "Owner",
+        "manager": "Manager",
+        "editor": "Editor",
+        "viewer": "Viewer",
+        "owner-claim": "Owner-claim"
     }
 }

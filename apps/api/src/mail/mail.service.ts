@@ -21,6 +21,8 @@ import {
     type EmailLocale,
 } from './email-locale';
 import {
+    emailPhrase,
+    hasEmailPhrase,
     lengthOfTime,
     writtenEmail,
     type EmailTextOptions,
@@ -424,27 +426,29 @@ export class MailService {
     @OnEvent(MemberInvitedEvent.EVENT_NAME)
     async sendMemberInvitation(data: MemberInvitedEvent): Promise<void> {
         try {
+            const locale = pickEmailLocale(data.invitee.locale);
+            const written = this.writtenIn('member-invitation', locale, {
+                inviteeName: data.invitee.username,
+                // An inviter without a name showed as nothing, and still does.
+                inviterName: data.inviter.username ?? '',
+                // The member-invitation template renders {{directoryName}}/
+                // {{directoryUrl}} (legacy naming for the invited Work). The
+                // context previously passed workName/workUrl, leaving those
+                // template vars undefined — and with Handlebars strict mode
+                // (mail.module.ts) that THROWS, so the invitation email
+                // silently failed to send. Provide both names.
+                workName: data.work.name,
+                workUrl: data.workUrl,
+                directoryName: data.work.name,
+                directoryUrl: data.workUrl,
+                roleName: this.roleName(data.role, locale),
+            });
             await this.mailerService.sendMail(
                 {
                     to: data.invitee.email,
-                    subject: `You've been invited to collaborate on ${data.work.name}`,
+                    subject: written.subject,
                     template: 'member-invitation',
-                    context: {
-                        ...this.getBrandingContext(),
-                        inviteeName: data.invitee.username,
-                        inviterName: data.inviter.username,
-                        // The member-invitation template renders {{directoryName}}/
-                        // {{directoryUrl}} (legacy naming for the invited Work). The
-                        // context previously passed workName/workUrl, leaving those
-                        // template vars undefined — and with Handlebars strict mode
-                        // (mail.module.ts) that THROWS, so the invitation email
-                        // silently failed to send. Provide both names.
-                        workName: data.work.name,
-                        workUrl: data.workUrl,
-                        directoryName: data.work.name,
-                        directoryUrl: data.workUrl,
-                        roleName: this.formatRoleName(data.role),
-                    },
+                    context: written.context,
                 },
                 PERSONAL_MAIL,
             );
@@ -736,6 +740,15 @@ export class MailService {
         }
         // Until stable, then stray openers: see `common/strip-html-tags.ts`.
         return stripTagsToText(value);
+    }
+
+    /** The role on the badge: in the e-mail's language when the texts name it, else as it came. */
+    private roleName(role: string, locale: EmailLocale): string {
+        const key = role.toLowerCase();
+        if (hasEmailPhrase('roles', key)) {
+            return emailPhrase('roles', key, locale);
+        }
+        return this.formatRoleName(role);
     }
 
     /**

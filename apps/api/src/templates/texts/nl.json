@@ -118,5 +118,25 @@
         "kept": "We bewaren alleen wat de wet of onze betalingsprovider vereist: facturen en betalingsgegevens, en een registratie van deze verwijdering waarin geen naam of e-mailadres onversleuteld staat. Versleutelde back-ups worden doorlopend overschreven en zijn uiterlijk na hun bewaartermijn verdwenen. Git-repository's in je eigen GitHub-account zijn niet aangeraakt.",
         "notYou": "Heb je hier niet om gevraagd? Beantwoord deze e-mail dan meteen.",
         "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
+    },
+    "member-invitation": {
+        "subject": "Je bent uitgenodigd om mee te werken aan {workName}",
+        "title": "Je bent uitgenodigd om mee te werken",
+        "byline": "door {companyOwner}",
+        "heading": "Je bent uitgenodigd!",
+        "intro": "{inviterName} heeft je uitgenodigd om mee te werken aan een Work.",
+        "workLabel": "Work",
+        "roleLabel": "Jouw rol",
+        "invitedByLabel": "Uitgenodigd door",
+        "button": "Work bekijken",
+        "ignore": "Had je deze uitnodiging niet verwacht? Dan kun je deze e-mail gewoon negeren.",
+        "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
+    },
+    "roles": {
+        "owner": "Eigenaar",
+        "manager": "Beheerder",
+        "editor": "Redacteur",
+        "viewer": "Bekijker",
+        "owner-claim": "Eigenaar (claim)"
     }
 }
