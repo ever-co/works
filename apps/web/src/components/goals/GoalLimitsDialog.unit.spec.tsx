@@ -1,8 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { Goal } from '@/lib/api/goals';
 
+const page = vi.hoisted(() => ({ locale: 'en' }));
+
 vi.mock('next-intl', () => ({
+    useLocale: () => page.locale,
     useTranslations: () => (key: string) => key,
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
@@ -74,6 +77,56 @@ const save = async () => {
     await waitFor(() => expect(updateLimits).toHaveBeenCalledTimes(1));
     return updateLimits.mock.calls[0]![1] as Record<string, unknown>;
 };
+
+describe('GoalLimitsDialog — the spend cap', () => {
+    beforeEach(() => {
+        updateLimits.mockReset();
+        updateLimits.mockResolvedValue(goal());
+        page.locale = 'en';
+    });
+
+    const spendCap = () => screen.getByLabelText('fields.spendCap');
+    const typeSpendCap = (value: string) => fireEvent.change(spendCap(), { target: { value } });
+
+    it.each([
+        ['en', '12.5', 1250],
+        ['en', '0', 0],
+        ['en', '', null],
+        ['de', '12,50', 1250],
+        ['de', '12.50', 1250],
+    ])('sends %s "%s" as %s cents', async (locale, typed, cents) => {
+        page.locale = locale;
+        open({ goal: goal({ spendCapCents: 700 }) });
+        typeSpendCap(typed);
+        const input = await save();
+        expect(input.spendCapCents).toBe(cents);
+    });
+
+    it('asks which amount 1.234 is on a German page before it saves anything', async () => {
+        page.locale = 'de';
+        open({ goal: goal() });
+        typeSpendCap('1.234');
+        fireEvent.click(screen.getByText('save'));
+        expect(updateLimits).not.toHaveBeenCalled();
+
+        fireEvent.click(within(screen.getByTestId('amount-choice')).getByText('1,23 $'));
+        await waitFor(() => expect(updateLimits).toHaveBeenCalledTimes(1));
+        expect(updateLimits.mock.calls[0]![1]).toMatchObject({ spendCapCents: 123 });
+    });
+
+    it('shows a stored cap with the decimal sign of the page', () => {
+        page.locale = 'de';
+        open({ goal: goal({ spendCapCents: 1250 }) });
+        expect(spendCap()).toHaveDisplayValue('12,5');
+    });
+
+    it('refuses a negative cap', () => {
+        open({ goal: goal() });
+        typeSpendCap('-5');
+        fireEvent.click(screen.getByText('save'));
+        expect(updateLimits).not.toHaveBeenCalled();
+    });
+});
 
 describe('GoalLimitsDialog — the routing pin', () => {
     beforeEach(() => {
