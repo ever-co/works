@@ -8,12 +8,13 @@ function deploymentStarted(secondsAgo: number) {
     return {
         ok: true,
         status: 200,
-        json: async () => ({
-            deploymentState: 'BUILDING',
-            deploymentStartedAt: new Date(Date.now() - secondsAgo * 1000).toISOString(),
-            website: null,
-            deployProvider: 'example-host',
-        }),
+        json: () =>
+            Promise.resolve({
+                deploymentState: 'BUILDING',
+                deploymentStartedAt: new Date(Date.now() - secondsAgo * 1000).toISOString(),
+                website: null,
+                deployProvider: 'example-host',
+            }),
     };
 }
 
