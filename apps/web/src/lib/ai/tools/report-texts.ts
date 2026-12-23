@@ -84,6 +84,7 @@ function wordsOfPages(messages: Messages): Record<string, Words> {
         'members.role': dashboard.workDetail.role,
         'plugins.category': dashboard.settings.pluginCategories,
         'works.domainType': dashboard.aiChat.reports.domainTypes,
+        'works.websiteTemplateId': { custom: dashboard.templates.filters.custom },
         'agents.scope': scope,
         'agents.status': {
             draft: agent.statusDraft,

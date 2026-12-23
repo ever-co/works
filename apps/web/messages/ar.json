@@ -13816,6 +13816,7 @@
                     "registered": "مسجّل",
                     "missing_requirements": "متطلبات ناقصة",
                     "system": "النظام",
+                    "no_template": "بدون قالب",
                     "unknown": "غير معروف"
                 },
                 "domainTypes": {

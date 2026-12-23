@@ -13576,6 +13576,7 @@
                     "registered": "Terdaftar",
                     "missing_requirements": "Persyaratan belum terpenuhi",
                     "system": "Sistem",
+                    "no_template": "Tanpa templat",
                     "unknown": "Tidak diketahui"
                 },
                 "domainTypes": {

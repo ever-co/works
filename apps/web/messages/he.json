@@ -13816,6 +13816,7 @@
                     "registered": "רשום",
                     "missing_requirements": "חסרות דרישות",
                     "system": "מערכת",
+                    "no_template": "ללא תבנית",
                     "unknown": "לא ידוע"
                 },
                 "domainTypes": {

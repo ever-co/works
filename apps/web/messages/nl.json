@@ -13576,6 +13576,7 @@
                     "registered": "Geregistreerd",
                     "missing_requirements": "Vereisten ontbreken",
                     "system": "Systeem",
+                    "no_template": "Zonder sjabloon",
                     "unknown": "Onbekend"
                 },
                 "domainTypes": {

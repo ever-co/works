@@ -13576,6 +13576,7 @@
                     "registered": "Зарегистрировано",
                     "missing_requirements": "Требования не выполнены",
                     "system": "Система",
+                    "no_template": "Без шаблона",
                     "unknown": "Неизвестно"
                 },
                 "domainTypes": {

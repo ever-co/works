@@ -13816,6 +13816,7 @@
                     "registered": "Регистрирано",
                     "missing_requirements": "Липсващи изисквания",
                     "system": "Система",
+                    "no_template": "Без шаблон",
                     "unknown": "Неизвестно"
                 },
                 "domainTypes": {

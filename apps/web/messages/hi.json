@@ -13576,6 +13576,7 @@
                     "registered": "पंजीकृत",
                     "missing_requirements": "आवश्यकताएँ पूरी नहीं हैं",
                     "system": "सिस्टम",
+                    "no_template": "बिना टेम्प्लेट",
                     "unknown": "अज्ञात"
                 },
                 "domainTypes": {

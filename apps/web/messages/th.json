@@ -13576,6 +13576,7 @@
                     "registered": "ลงทะเบียนแล้ว",
                     "missing_requirements": "ขาดข้อกำหนด",
                     "system": "ระบบ",
+                    "no_template": "ไม่มีเทมเพลต",
                     "unknown": "ไม่ทราบ"
                 },
                 "domainTypes": {

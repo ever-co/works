@@ -14350,6 +14350,7 @@
                     "registered": "Registered",
                     "missing_requirements": "Missing requirements",
                     "system": "System",
+                    "no_template": "No template",
                     "unknown": "Unknown"
                 },
                 "domainTypes": {

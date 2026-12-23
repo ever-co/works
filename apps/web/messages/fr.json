@@ -13816,6 +13816,7 @@
                     "registered": "Enregistré",
                     "missing_requirements": "Prérequis manquants",
                     "system": "Système",
+                    "no_template": "Sans modèle",
                     "unknown": "Inconnu"
                 },
                 "domainTypes": {

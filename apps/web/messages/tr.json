@@ -13576,6 +13576,7 @@
                     "registered": "Kayıtlı",
                     "missing_requirements": "Eksik gereksinimler",
                     "system": "Sistem",
+                    "no_template": "Şablonsuz",
                     "unknown": "Bilinmiyor"
                 },
                 "domainTypes": {

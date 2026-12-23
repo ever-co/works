@@ -13576,6 +13576,7 @@
                     "registered": "登録済み",
                     "missing_requirements": "要件が不足",
                     "system": "システム",
+                    "no_template": "テンプレートなし",
                     "unknown": "不明"
                 },
                 "domainTypes": {

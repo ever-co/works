@@ -13576,6 +13576,7 @@
                     "registered": "已注册",
                     "missing_requirements": "缺少要求",
                     "system": "系统",
+                    "no_template": "无模板",
                     "unknown": "未知"
                 },
                 "domainTypes": {

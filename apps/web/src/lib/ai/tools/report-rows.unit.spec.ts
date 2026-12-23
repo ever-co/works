@@ -115,6 +115,27 @@ describe('every report over a list', () => {
         });
     });
 
+    it('counts the templates of a person together and names a Work without one', async () => {
+        const works: Partial<ReportRows['/api/works']>[] = [
+            { kind: 'directory', websiteTemplateId: 'custom-8f14e45f-ceea-467f-a5c7-3f1a2b4c5d6e' },
+            { kind: 'blog', websiteTemplateId: 'custom-3f0c1d52-9a77-4c1e-8f43-2b6d5e7a9c10' },
+            { kind: 'website', websiteTemplateId: 'classic' },
+            { kind: 'website', websiteTemplateId: undefined },
+            { kind: 'app', websiteTemplateId: undefined },
+            { kind: 'repo', websiteTemplateId: undefined },
+        ];
+        callApi.mockResolvedValue({ success: true, data: works });
+        const { artifact } = await run('works_by_template');
+        expect(artifact).toMatchObject({
+            data: [
+                { label: 'Benutzerdefiniert', count: 2 },
+                { label: 'Classic', count: 1 },
+                { label: 'Standard', count: 1 },
+                { label: 'Ohne Vorlage', count: 2 },
+            ],
+        });
+    });
+
     it.each(REPORT_IDS.filter((id) => id.startsWith('ideas_')))(
         '%s asks for the Ideas of every status',
         async (id) => {

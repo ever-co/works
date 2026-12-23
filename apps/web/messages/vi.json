@@ -13576,6 +13576,7 @@
                     "registered": "Đã đăng ký",
                     "missing_requirements": "Thiếu yêu cầu",
                     "system": "Hệ thống",
+                    "no_template": "Không có mẫu",
                     "unknown": "Không xác định"
                 },
                 "domainTypes": {

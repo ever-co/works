@@ -1,4 +1,10 @@
-import type { ComparisonData, ItemData, KbDocumentDto, KbTagDto } from '@ever-works/contracts';
+import {
+    getWorkCapabilities,
+    type ComparisonData,
+    type ItemData,
+    type KbDocumentDto,
+    type KbTagDto,
+} from '@ever-works/contracts';
 import type { OrganizationResponse } from '@ever-works/contracts/api';
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
 import type { Agent } from '@/lib/api/agents';
@@ -104,10 +110,21 @@ export const REPORT_QUERIES: { readonly [P in ReportPath]?: EndpointInput['query
     '/api/me/work-proposals': { statuses: Object.keys(EVERY_IDEA) },
 };
 
+/** `custom-<uuid>` is a template of the person, and some kinds of Work are built without one. */
+function templateOfWork({ websiteTemplateId, kind }: Row): unknown {
+    if (String(websiteTemplateId).startsWith('custom-')) return 'custom';
+    if (websiteTemplateId) return websiteTemplateId;
+    const hasWebsite = getWorkCapabilities(String(kind)).repos.website && kind !== 'app';
+    return hasWebsite ? null : 'no_template';
+}
+
 export function reportRows(path: ReportPath, data: unknown): Row[] {
     const rows = toArray(data);
     if (path === '/api/tasks') {
         return rows.map((task) => ({ ...task, scope: scopeOfTask(task) }));
+    }
+    if (path === '/api/works') {
+        return rows.map((work) => ({ ...work, websiteTemplateId: templateOfWork(work) }));
     }
     if (path === '/api/notification-channels') {
         return rows.map((channel) => ({ ...channel, enabled: !channel.disabledAt }));
