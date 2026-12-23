@@ -553,11 +553,24 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
         [locale],
     );
 
-    /** The answer to a message that waited. The next one that waited goes out after it. */
-    const firstAnswerRef = useRef<Promise<void> | null>(null);
+    /** The last message in the row. The next one goes out after the answer to it. */
+    const lastTurnRef = useRef<Promise<void> | null>(null);
+    const sendInTurn = useCallback(
+        async (message: OutgoingMessage, turnBefore: Promise<void> | null) => {
+            try {
+                if (!conversationIdRef.current) await startConversation(message);
+                await turnBefore;
+            } catch {
+                if (giveBack(message)) toast.error(t('errors.unableToSend'));
+                return;
+            }
+            if (release(message)) await postMessage(message);
+        },
+        [t, giveBack, release, postMessage, startConversation],
+    );
 
     const sendMessage = useCallback(
-        async (text: string, attachments?: ReadonlyArray<ChatAttachmentRef>) => {
+        (text: string, attachments?: ReadonlyArray<ChatAttachmentRef>) => {
             const refs = attachments ?? [];
             // A message carrying only files is legitimate — "here, look at
             // this" — so an empty string is allowed when attachments exist.
@@ -568,22 +581,19 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
                 text: text.trim(),
                 attachments: refs,
             };
-            if (conversationIdRef.current) {
+            const someoneWaits = lastTurnRef.current !== null;
+            if (conversationIdRef.current && !someoneWaits) {
                 void postMessage(message);
                 return;
             }
 
             hold(message);
-            try {
-                await startConversation(message);
-            } catch {
-                if (giveBack(message)) toast.error(t('errors.unableToSend'));
-                return;
-            }
-            await firstAnswerRef.current;
-            if (release(message)) firstAnswerRef.current = postMessage(message);
+            const turn = sendInTurn(message, lastTurnRef.current).finally(() => {
+                if (lastTurnRef.current === turn) lastTurnRef.current = null;
+            });
+            lastTurnRef.current = turn;
         },
-        [t, hold, giveBack, release, postMessage, startConversation],
+        [hold, postMessage, sendInTurn],
     );
 
     const stop = useCallback(() => {
@@ -593,7 +603,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
 
     const resetChat = useCallback(() => {
         giveAllBack();
-        firstAnswerRef.current = null;
+        lastTurnRef.current = null;
         chatRef.current.setMessages([]);
         // Carry the pin forward into the seed so "New chat" continues on the
         // model the user was just working with, instead of snapping back to
@@ -607,6 +617,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
     const loadConversation = useCallback(
         async (id: string) => {
             giveAllBack();
+            lastTurnRef.current = null;
             try {
                 const conv = await getConversation(id);
                 updateConversationId(conv.id);
