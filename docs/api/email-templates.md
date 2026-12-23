@@ -237,7 +237,7 @@ To customize email templates:
 
 ### Adding a New Template
 
-1. Create a new `.hbs` file in the templates work
+1. Create a new `.hbs` file in `apps/api/src/templates/`
 2. Define a new event class in `apps/api/src/events/index.ts`
 3. Add an `@OnEvent` handler in `MailService`
 4. Emit the event from the relevant service using `EventEmitter2`
