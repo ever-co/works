@@ -1473,7 +1473,7 @@
                 "link": "手动创建",
                 "or": "或",
                 "title": "新建使命",
-                "subtitle": "描述一个持续目标。智能体会据此生成创意——可执行一次，也可按计划重复执行。",
+                "subtitle": "描述一个持续目标。智能体会据此生成想法——可执行一次，也可按计划重复执行。",
                 "nameLabel": "标题",
                 "namePlaceholder": "可选——留空则根据描述自动生成",
                 "descriptionLabel": "描述",
@@ -1508,9 +1508,9 @@
                 "proposeNeedsAppWork": "请先选择一个 App Work。",
                 "rulesProposed": "已在 App Work 上创建一个修改应用规则的任务。",
                 "rulesFailed": "无法创建任务，请重试。",
-                "create": "创建 Mission",
+                "create": "创建使命",
                 "templateUnreadable": "无法读取模板，因此只使用了你输入的值。",
-                "templatePartial": "Mission 已创建，但其模板的部分内容未能应用。"
+                "templatePartial": "使命已创建，但其模板的部分内容未能应用。"
             },
             "menu": {
                 "chat": "就此进行对话"
@@ -2903,8 +2903,8 @@
                 "workPlaceholder": "选择一个 Work…",
                 "workHint": "可选。文件仅能附加到限定于 Work 的任务。",
                 "workScopedTask": "限定于 Work 的任务",
-                "missionScopedTask": "限定于 Mission 的任务",
-                "ideaScopedTask": "限定于 Idea 的任务",
+                "missionScopedTask": "限定于使命的任务",
+                "ideaScopedTask": "限定于想法的任务",
                 "prefillPromptNotice": "此表单已根据 URL 链接预填充。请在创建任务前检查内容。",
                 "prefillTemplateNotice": "已根据模板 <name>{slug}</name> 预填充。请在创建任务前检查内容。",
                 "priorityP0": "P0 — 紧急",
@@ -3016,14 +3016,14 @@
                 "attachmentAttachAs": "附加为",
                 "attachmentRoleInitial": "输入",
                 "attachmentRoleResult": "结果",
-                "missionNone": "无 Mission",
-                "missionPlaceholder": "选择一个 Mission…",
-                "missionUpdateError": "更新 Mission 失败",
+                "missionNone": "无使命",
+                "missionPlaceholder": "选择一个使命…",
+                "missionUpdateError": "更新使命失败",
                 "ideaNone": "无想法",
                 "ideaPlaceholder": "选择一个想法…",
                 "ideaUpdateError": "更新想法失败",
                 "openWork": "打开此 Work",
-                "openMission": "打开此 Mission",
+                "openMission": "打开此使命",
                 "openIdea": "打开此想法",
                 "openAgent": "打开此智能体",
                 "extraRepos": "附加仓库",
@@ -3832,7 +3832,7 @@
             "startingPoints": {
                 "work": "Work 蓝图",
                 "website": "网站模板",
-                "mission": "Mission 模板",
+                "mission": "使命模板",
                 "browse": "浏览"
             },
             "detail": {
@@ -3873,7 +3873,7 @@
                 },
                 "artefactKinds": {
                     "kbDocument": "知识库文档",
-                    "mission": "Mission",
+                    "mission": "使命",
                     "task": "任务",
                     "emailDraft": "电子邮件草稿",
                     "runReceipt": "运行明细"
@@ -4033,7 +4033,7 @@
             },
             "deleteDialog": {
                 "title": "删除此使命？",
-                "body": "{title} 将被永久删除。子创意和 Works 会被保留，但它们指向此使命的反向链接将失效。此操作无法撤销。",
+                "body": "{title} 将被永久删除。子想法和 Works 会被保留，但它们指向此使命的反向链接将失效。此操作无法撤销。",
                 "confirm": "删除使命",
                 "cancel": "取消",
                 "deleting": "正在删除…",
@@ -4115,7 +4115,7 @@
                     "cron-no-match": "本轮已运行（cron 已跳过）",
                     "tasks-filed": "已在该使命的 App Works 或 Repository Works 上录入任务。",
                     "no-tasks": "该使命的 App Works 或 Repository Works 上没有可录入的新内容。",
-                    "spawned-and-tasks-filed": "已生成新的创意，并在该使命的 App Works 或 Repository Works 上录入任务。"
+                    "spawned-and-tasks-filed": "已生成新的想法，并在该使命的 App Works 或 Repository Works 上录入任务。"
                 }
             },
             "goals": {
@@ -4158,8 +4158,8 @@
                 "appliesTo": "适用于以“改进”或“运营”关系附加的 Works。",
                 "noAppWork": "以“改进”或“运营”关系附加一个 App Work 或 Repository Work，才能在其上录入任务。",
                 "repoIsolationOff": "某个附加的 Repository Work 已关闭“任务隔离”，因此不会在其上录入任务。请在该 Work 的设置中开启“任务隔离”。",
-                "repoAgentCannotOpenPullRequests": "将在某个附加的 Repository Work 上运行任务的智能体没有提交和创建拉取请求的权限，因此不会在其上录入任务。请为此 Mission 的任务输出选择同时具备这两项权限的智能体，或为该 Work 的智能体授予这些权限。",
-                "repoAllowsAgentMerge": "某个附加的 Repository Work 的合并策略允许智能体合并自己的拉取请求，因此此 Mission 不会在其上录入任务。请在该 Work 上关闭由智能体合并，以便此 Mission 在其上录入任务。",
+                "repoAgentCannotOpenPullRequests": "将在某个附加的 Repository Work 上运行任务的智能体没有提交和创建拉取请求的权限，因此不会在其上录入任务。请为此使命的任务输出选择同时具备这两项权限的智能体，或为该 Work 的智能体授予这些权限。",
+                "repoAllowsAgentMerge": "某个附加的 Repository Work 的合并策略允许智能体合并自己的拉取请求，因此此使命不会在其上录入任务。请在该 Work 上关闭由智能体合并，以便此使命在其上录入任务。",
                 "tasksOnWorks": "附加的 Works 上的任务",
                 "nothingToFile": "没有可录入任务的附加 App Work 或 Repository Work。",
                 "tasksOnWorksEmpty": "尚未录入任何任务。",
@@ -4236,8 +4236,8 @@
                 "ideaCreateError": "无法添加想法，请重试。",
                 "ideaQueued": "构建已排队",
                 "ideaQueueError": "无法将构建加入队列，请重试。",
-                "ideaGone": "该创意已不可用。",
-                "ideaDismissError": "无法忽略该创意。"
+                "ideaGone": "该想法已不可用。",
+                "ideaDismissError": "无法忽略该想法。"
             },
             "empty": {
                 "title": "没有符合这些筛选条件的想法。",
@@ -4255,18 +4255,18 @@
             "newPage": {
                 "link": "手动创建",
                 "or": "或",
-                "title": "新建 Idea",
-                "subtitle": "撰写你自己的 Idea。描述你想创建的 Work — 之后即可将其加入构建队列。",
+                "title": "新建想法",
+                "subtitle": "撰写你自己的想法。描述你想创建的 Work — 之后即可将其加入构建队列。",
                 "nameLabel": "标题",
                 "namePlaceholder": "可选 — 留空则根据描述自动生成",
                 "descriptionLabel": "描述",
-                "descriptionPlaceholder": "描述这个 Idea 将要变成的 Work — 例如“一个精选的开源 AI 智能体框架目录，按框架类型和许可证组织。”",
+                "descriptionPlaceholder": "描述这个想法将要变成的 Work — 例如“一个精选的开源 AI 智能体框架目录，按框架类型和许可证组织。”",
                 "descriptionHint": "至少 10 个字符。",
                 "cancel": "取消",
-                "create": "创建 Idea",
+                "create": "创建想法",
                 "creating": "正在创建…",
                 "minLength": "描述至少需要 10 个字符。",
-                "error": "无法创建 Idea，请重试。"
+                "error": "无法创建想法，请重试。"
             },
             "linkedWorks": {
                 "title": "关联的 Works",
@@ -4593,7 +4593,7 @@
             }
         },
         "activity": {
-            "title": "活动日志",
+            "title": "活动",
             "subtitle": "跟踪您的 Works 中的所有操作",
             "viewToggle": {
                 "log": "日志",
@@ -4712,15 +4712,15 @@
                     "memoryFolderDeleted": "Memory 文件夹已删除",
                     "memoryFolderSynced": "Memory 文件夹已同步",
                     "memoryFolderRenamed": "Memory 文件夹已重命名",
-                    "missionCreated": "Mission 已创建",
-                    "missionPaused": "Mission 已暂停",
-                    "missionResumed": "Mission 已恢复",
-                    "missionCompleted": "Mission 已完成",
-                    "missionFailed": "Mission 失败",
-                    "missionDeleted": "Mission 已删除",
-                    "missionTick": "Mission 轮次",
-                    "missionTickCapped": "Mission 轮次因上限暂缓",
-                    "missionNothingToFile": "Mission 无可录入内容",
+                    "missionCreated": "使命已创建",
+                    "missionPaused": "使命已暂停",
+                    "missionResumed": "使命已恢复",
+                    "missionCompleted": "使命已完成",
+                    "missionFailed": "使命失败",
+                    "missionDeleted": "使命已删除",
+                    "missionTick": "使命轮次",
+                    "missionTickCapped": "使命轮次因上限暂缓",
+                    "missionNothingToFile": "使命无可录入内容",
                     "goalLoopStarted": "目标已开始",
                     "goalLoopPaused": "目标已暂停",
                     "goalLoopResumed": "目标已恢复",
@@ -9460,7 +9460,7 @@
                 },
                 "defaultAgent": {
                     "title": "默认智能体",
-                    "subtitle": "没有人选择智能体时，由它运行此 Work 的新任务：运行、Mission 的任务、目标的首次迭代以及应用更改都会优先尝试它。",
+                    "subtitle": "没有人选择智能体时，由它运行此 Work 的新任务：运行、使命的任务、目标的首次迭代以及应用更改都会优先尝试它。",
                     "label": "默认智能体",
                     "description": "适用于服务多个 Work 的智能体。未设置默认智能体时，由该 Work 唯一的智能体运行其任务。之后归档的智能体会被跳过。",
                     "none": "无默认智能体（使用该 Work 唯一的智能体）",
@@ -11442,7 +11442,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "部署",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -12903,7 +12903,7 @@
                 "cancelSchedule": "正在取消计划",
                 "webSearch": "正在搜索网络",
                 "getUserInfo": "正在加载用户资料",
-                "suggestWorks": "正在研究新 Works 的创意",
+                "suggestWorks": "正在研究新 Works 的想法",
                 "navigate": "正在跳转",
                 "reloadPage": "正在刷新"
             },
@@ -14865,7 +14865,7 @@
                 "newIdea": "创建想法, 添加想法, 提出想法, 新想法",
                 "newWork": "创建work, 添加work, 构建work, 新建作品, 创建作品",
                 "newTask": "创建任务, 添加任务, 分配任务, 新建任务",
-                "newAgent": "创建智能体, 添加智能体, 雇用智能体, 新建智能体, 智能体",
+                "newAgent": "创建代理, 添加代理, 雇用代理, 新建代理, 智能体, 新代理",
                 "newTeam": "创建团队, 添加团队, 新团队",
                 "newSkill": "创建技能, 添加技能, 新建技能",
                 "newGoal": "创建目标, 添加目标, 设定目标, 新目标",
@@ -14987,7 +14987,7 @@
             "resetPassword": "重置密码",
             "authError": "认证错误",
             "dashboard": "仪表板",
-            "activity": "活动日志",
+            "activity": "活动",
             "works": "Works",
             "newWork": "新 Work",
             "work": "Work",
@@ -15418,7 +15418,7 @@
             "selectLabel": "组织",
             "visionLabel": "愿景",
             "visionPlaceholder": "例如：成为小型团队创办并发展 AI 运营型企业的首选平台。",
-            "visionHelp": "与在此组织中工作的每个 AI 智能体共享。想法生成、Mission 运行和智能体任务都会将其作为上下文接收。",
+            "visionHelp": "与在此组织中工作的每个 AI 智能体共享。想法生成、使命运行和智能体任务都会将其作为上下文接收。",
             "lastUpdated": "愿景上次更新于",
             "save": "保存",
             "saved": "已保存",
@@ -15479,7 +15479,7 @@
             "visionToggle": "添加公司愿景（可选）",
             "visionLabel": "愿景",
             "visionPlaceholder": "例如：成为小型团队创办并发展 AI 运营型企业的首选平台。",
-            "visionHelp": "可选。为在此组织中工作的所有智能体提供指引：想法生成、Mission 运行和智能体任务都会将其作为上下文接收。您可以稍后在设置中添加或编辑。",
+            "visionHelp": "可选。为在此组织中工作的所有智能体提供指引：想法生成、使命运行和智能体任务都会将其作为上下文接收。您可以稍后在设置中添加或编辑。",
             "title": "创建组织",
             "description": "为您的组织命名。我们会为其 URL 分配一个唯一的 slug。",
             "nameLabel": "名称",
@@ -15510,7 +15510,7 @@
             "title": "要移动您现有的项目吗？",
             "description": "您可以将现有内容移入此组织，也可以从空白开始。",
             "upgradeOption": "移动现有项目",
-            "upgradeHelp": "推荐。您的 Mission、想法和 Work 将移入此组织。",
+            "upgradeHelp": "推荐。您的使命、想法和 Work 将移入此组织。",
             "emptyOption": "从空白开始",
             "emptyHelp": "现有项目保留在您的个人账户中。此组织从零开始。",
             "confirm": "继续",
@@ -15522,7 +15522,7 @@
         },
         "registerCompany": {
             "title": "注册公司",
-            "description": "注册一个新的法律实体。我们会在您的账户中创建一个组织，以便您在其下运行 Mission、想法和 Work。",
+            "description": "注册一个新的法律实体。我们会在您的账户中创建一个组织，以便您在其下运行使命、想法和 Work。",
             "nameLabel": "公司名称",
             "namePlaceholder": "Acme Inc.",
             "countryCodeLabel": "国家/地区（ISO 3166-1）",
