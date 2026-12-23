@@ -16303,7 +16303,7 @@
             "empty": "아직 채널이 없습니다. 앱 밖에서도 알림을 받으려면 Discord 웹훅, Slack 수신 웹훅, Telegram 봇 또는 Novu 워크플로를 추가하세요.",
             "columns": {
                 "name": "이름",
-                "provider": "공급자",
+                "provider": "제공자",
                 "verified": "확인됨"
             },
             "actions": {
@@ -16328,7 +16328,7 @@
             },
             "dialog": {
                 "label": "알림 채널 추가",
-                "description": "공급자를 선택하고 전달에 필요한 정보를 입력하세요. 저장한 뒤 테스트를 보낼 수 있습니다.",
+                "description": "제공자를 선택하고 전달에 필요한 정보를 입력하세요. 저장한 뒤 테스트를 보낼 수 있습니다.",
                 "namePlaceholder": "내 {provider} 채널",
                 "cancel": "취소",
                 "create": "채널 만들기",
