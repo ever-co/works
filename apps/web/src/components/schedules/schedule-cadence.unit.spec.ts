@@ -76,6 +76,7 @@ describe('parseCadence', () => {
         'FREQ=HOURLY;BYMINUTE=60',
         'FREQ=HOURLY;BYMINUTE=0,30',
         'FREQ=HOURLY;BYDAY=MO;BYMINUTE=17',
+        'FREQ=HOURLY;BYHOUR=9;BYMINUTE=17',
         'FREQ=WEEKLY;BYDAY=1MO',
         'FREQ=MONTHLY;INTERVAL=2;BYMONTHDAY=1',
         'null',
