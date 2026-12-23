@@ -8161,7 +8161,12 @@
                         "description": "Completa una ejecución manual exitosa para desbloquear la programación automatizada. Una vez que tu Work tenga datos, lo mantendremos fresco por ti.",
                         "refresh": "Actualizar estado"
                     },
-                    "requiresGeneration": "Ejecuta al menos una generación de elementos antes de activar programaciones."
+                    "requiresGeneration": "Ejecuta al menos una generación de elementos antes de activar programaciones.",
+                    "blocked": {
+                        "disabled": "Las actualizaciones programadas están desactivadas en este momento.",
+                        "setupRequired": "Completa la configuración inicial del Work antes de activar las actualizaciones programadas.",
+                        "checkFailed": "No se ha podido comprobar si la programación está disponible. Inténtalo de nuevo en un momento."
+                    }
                 },
                 "actions": {
                     "invalid": "Datos inválidos",

@@ -7920,7 +7920,12 @@
                         "description": "Selesaikan satu pelaksanaan manual sukses untuk membuka penjadwalan otomatis. Setelah Work Anda memiliki data, kami dapat menjaganya tetap segar untuk Anda.",
                         "refresh": "Segarkan status"
                     },
-                    "requiresGeneration": "Jalankan setidaknya satu generasi item sebelum mengaktifkan jadwal."
+                    "requiresGeneration": "Jalankan setidaknya satu generasi item sebelum mengaktifkan jadwal.",
+                    "blocked": {
+                        "disabled": "Pembaruan terjadwal saat ini dinonaktifkan.",
+                        "setupRequired": "Selesaikan penyiapan awal Work sebelum mengaktifkan pembaruan terjadwal.",
+                        "checkFailed": "Kesiapan jadwal belum dapat diperiksa saat ini. Coba lagi sebentar lagi."
+                    }
                 },
                 "actions": {
                     "invalid": "Data tidak valid",

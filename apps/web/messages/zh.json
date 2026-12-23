@@ -7920,7 +7920,12 @@
                         "description": "完成一次成功的手动运行以解锁自动化计划。一旦 Work 有数据，我们可以为您保持其新鲜。",
                         "refresh": "刷新状态"
                     },
-                    "requiresGeneration": "在启用计划前至少运行一次项目生成。"
+                    "requiresGeneration": "在启用计划前至少运行一次项目生成。",
+                    "blocked": {
+                        "disabled": "计划更新目前已停用。",
+                        "setupRequired": "请先完成 Work 的初始设置，再启用计划更新。",
+                        "checkFailed": "目前无法检查是否可以设置计划。请稍后重试。"
+                    }
                 },
                 "actions": {
                     "invalid": "无效数据",

@@ -7920,7 +7920,12 @@
                         "description": "Ukończ jedno udane ręczne uruchomienie, aby odblokować automatyczne planowanie. Gdy Twój Work będzie miał dane, możemy go utrzymywać w aktualności.",
                         "refresh": "Odśwież status"
                     },
-                    "requiresGeneration": "Uruchom co najmniej jedną generację elementów przed włączeniem harmonogramów."
+                    "requiresGeneration": "Uruchom co najmniej jedną generację elementów przed włączeniem harmonogramów.",
+                    "blocked": {
+                        "disabled": "Planowane aktualizacje są obecnie wyłączone.",
+                        "setupRequired": "Przed włączeniem planowanych aktualizacji dokończ początkową konfigurację Work.",
+                        "checkFailed": "Nie można teraz sprawdzić, czy harmonogram jest dostępny. Spróbuj ponownie za chwilę."
+                    }
                 },
                 "actions": {
                     "invalid": "Nieprawidłowe dane",

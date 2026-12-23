@@ -7920,7 +7920,12 @@
                         "description": "Voltooi één succesvolle handmatige uitvoering om geautomatiseerde planning te ontgrendelen. Zodra uw Work gegevens heeft, kunnen we het vers houden voor u.",
                         "refresh": "Status vernieuwen"
                     },
-                    "requiresGeneration": "Voer ten minste één itemgeneratie uit voordat u planningen inschakelt."
+                    "requiresGeneration": "Voer ten minste één itemgeneratie uit voordat u planningen inschakelt.",
+                    "blocked": {
+                        "disabled": "Geplande updates zijn momenteel uitgeschakeld.",
+                        "setupRequired": "Rond de eerste configuratie van de Work af voordat je geplande updates inschakelt.",
+                        "checkFailed": "Er kon nu niet worden gecontroleerd of plannen mogelijk is. Probeer het zo meteen opnieuw."
+                    }
                 },
                 "actions": {
                     "invalid": "Ongeldige gegevens",
