@@ -6585,7 +6585,7 @@
             },
             "jobRuntime": {
                 "title": "Job-Laufzeitumgebung",
-                "subtitle": "Überschreiben Sie den Standardanbieter der Plattform für die Job-Laufzeitumgebung mit Ihren eigenen Anmeldedaten. Erben greift auf den Plattformstandard zurück; BYO behält denselben Anbieter mit Anmeldedaten des Mandanten bei; Überschreiben wechselt sowohl Anbieter als auch Anmeldedaten.",
+                "subtitle": "Überschreiben Sie den Standardanbieter der Plattform für die Job-Laufzeitumgebung mit Ihren eigenen Anmeldedaten. Erben greift auf den Plattformstandard zurück; mit eigenen Anmeldedaten bleibt der Anbieter derselbe; Überschreiben wechselt sowohl Anbieter als auch Anmeldedaten.",
                 "mode": {
                     "inherit": "Erben (Plattformstandard)",
                     "byo": "Eigene Anmeldedaten mitbringen",
@@ -6635,15 +6635,15 @@
                     "banner": {
                         "inherit": "Das gemeinsame Trigger.dev-Projekt der Plattform wird verwendet. Es sind keine Anmeldedaten des Mandanten erforderlich: Jobs werden über das Standardprojekt des Betreibers verteilt.",
                         "byo": "Eigenes Trigger.dev-Konto und -Projekt mitbringen. Fügen Sie den PAT, den geheimen Projektschlüssel und die Projektreferenz aus Ihrem Trigger.dev-Dashboard ein.",
-                        "override": "Überschreiben Sie den Plattformstandard mit Ihrem eigenen Trigger.dev-Projekt. Gleiche Anmeldedaten wie bei BYO: Wählen Sie diese Option, wenn Sie sich ausdrücklich gegen den Plattformstandard entscheiden, statt ihn zu ergänzen."
+                        "override": "Überschreiben Sie den Plattformstandard mit Ihrem eigenen Trigger.dev-Projekt. Dieselben Anmeldedaten wie im Modus „Eigene Anmeldedaten mitbringen“: Wählen Sie diese Option, wenn Sie sich ausdrücklich gegen den Plattformstandard entscheiden, statt ihn zu ergänzen."
                     },
                     "fields": {
                         "accessTokenLabel": "Persönliches Zugriffstoken (PAT)",
-                        "accessTokenHelper": "Verwaltungs-PAT von Trigger.dev (tr_pat_…) aus Ihrem Trigger.dev-Konto. Erforderlich für BYO / Überschreiben, im Modus Erben nicht verwendet.",
+                        "accessTokenHelper": "Verwaltungs-PAT von Trigger.dev (tr_pat_…) aus Ihrem Trigger.dev-Konto. Erforderlich, wenn Sie eigene Anmeldedaten mitbringen oder den Anbieter überschreiben; im Modus Erben nicht verwendet.",
                         "secretKeyLabel": "Geheimer Projektschlüssel",
-                        "secretKeyHelper": "Server-Geheimnis auf Projektebene (tr_dev_… oder tr_prod_…), mit dem das SDK tasks.trigger-Aufrufe authentifiziert. Erforderlich für BYO / Überschreiben.",
+                        "secretKeyHelper": "Server-Geheimnis auf Projektebene (tr_dev_… oder tr_prod_…), mit dem das SDK tasks.trigger-Aufrufe authentifiziert. Erforderlich, wenn Sie eigene Anmeldedaten mitbringen oder den Anbieter überschreiben.",
                         "projectRefLabel": "Projektreferenz",
-                        "projectRefHelper": "Referenz des Trigger.dev-Projekts (z. B. proj_abc123). Erforderlich für BYO / Überschreiben.",
+                        "projectRefHelper": "Referenz des Trigger.dev-Projekts (z. B. proj_abc123). Erforderlich, wenn Sie eigene Anmeldedaten mitbringen oder den Anbieter überschreiben.",
                         "apiUrlLabel": "API-URL (nur selbst gehostet)",
                         "apiUrlHelper": "Überschreibt den API-Endpunkt von Trigger.dev für eine selbst gehostete Instanz. Leer lassen, um https://api.trigger.dev zu verwenden."
                     }
@@ -6651,7 +6651,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Redis-Verbindungszeichenfolge für BullMQ. Erforderlich für BYO / Überschreiben.",
+                        "redisUrlHelper": "Redis-Verbindungszeichenfolge für BullMQ. Erforderlich, wenn Sie eigene Anmeldedaten mitbringen oder den Anbieter überschreiben.",
                         "queuePrefixLabel": "Präfix der Warteschlangen",
                         "queuePrefixHelper": "Präfix der Redis-Schlüssel, das die Warteschlangen dieses Mandanten trennt. Leer lassen, um einen aus dem Mandanten abgeleiteten Standard zu verwenden."
                     }
@@ -6659,7 +6659,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres-Verbindungszeichenfolge",
-                        "connectionStringHelper": "Verbindungszeichenfolge für pg-boss. Erforderlich für BYO / Überschreiben.",
+                        "connectionStringHelper": "Verbindungszeichenfolge für pg-boss. Erforderlich, wenn Sie eigene Anmeldedaten mitbringen oder den Anbieter überschreiben.",
                         "schemaLabel": "pg-boss-Schema",
                         "schemaHelper": "Postgres-Schema, das die Warteschlangen dieses Mandanten trennt. Leer lassen, um das Standardschema der Instanz zu verwenden."
                     }

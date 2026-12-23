@@ -6344,7 +6344,7 @@
             },
             "jobRuntime": {
                 "title": "Środowisko wykonawcze zadań",
-                "subtitle": "Nadpisz domyślnego dostawcę środowiska wykonawczego zadań platformy własnymi poświadczeniami. Dziedziczenie korzysta z ustawień domyślnych platformy; BYO zachowuje tego samego dostawcę z poświadczeniami dzierżawcy; Nadpisanie zmienia zarówno dostawcę, jak i poświadczenia.",
+                "subtitle": "Nadpisz domyślnego dostawcę środowiska wykonawczego zadań platformy własnymi poświadczeniami. Dziedziczenie korzysta z ustawień domyślnych platformy; z własnymi poświadczeniami dostawca pozostaje ten sam; Nadpisanie zmienia zarówno dostawcę, jak i poświadczenia.",
                 "mode": {
                     "inherit": "Dziedziczenie (domyślne ustawienia platformy)",
                     "byo": "Własne poświadczenia",
@@ -6394,15 +6394,15 @@
                     "banner": {
                         "inherit": "Używany jest współdzielony projekt Trigger.dev platformy. Poświadczenia dzierżawcy nie są wymagane: zadania są wysyłane przez domyślny projekt operatora.",
                         "byo": "Użyj własnego konta i projektu Trigger.dev. Wklej PAT, tajny klucz projektu i ref projektu z panelu Trigger.dev.",
-                        "override": "Nadpisz ustawienia domyślne platformy własnym projektem Trigger.dev. Poświadczenia mają taką samą strukturę jak w BYO. Wybierz tę opcję, gdy celowo rezygnujesz z ustawień domyślnych platformy, zamiast je uzupełniać."
+                        "override": "Nadpisz ustawienia domyślne platformy własnym projektem Trigger.dev. Potrzebne są te same poświadczenia co w trybie Własne poświadczenia. Wybierz tę opcję, gdy celowo rezygnujesz z ustawień domyślnych platformy, zamiast je uzupełniać."
                     },
                     "fields": {
                         "accessTokenLabel": "Osobisty token dostępu (PAT)",
-                        "accessTokenHelper": "PAT do zarządzania Trigger.dev (tr_pat_…) z Twojego konta Trigger.dev. Wymagany w trybach BYO / Nadpisanie; nieużywany w trybie Dziedziczenie.",
+                        "accessTokenHelper": "PAT do zarządzania Trigger.dev (tr_pat_…) z Twojego konta Trigger.dev. Wymagany, gdy używasz własnych poświadczeń lub nadpisujesz dostawcę; nieużywany w trybie Dziedziczenie.",
                         "secretKeyLabel": "Tajny klucz projektu",
-                        "secretKeyHelper": "Sekret serwera przypisany do projektu (tr_dev_… lub tr_prod_…), którego SDK używa do uwierzytelniania wywołań tasks.trigger. Wymagany w trybach BYO / Nadpisanie.",
+                        "secretKeyHelper": "Sekret serwera przypisany do projektu (tr_dev_… lub tr_prod_…), którego SDK używa do uwierzytelniania wywołań tasks.trigger. Wymagany, gdy używasz własnych poświadczeń lub nadpisujesz dostawcę.",
                         "projectRefLabel": "Ref projektu",
-                        "projectRefHelper": "Identyfikator projektu Trigger.dev (np. proj_abc123). Wymagany w trybach BYO / Nadpisanie.",
+                        "projectRefHelper": "Identyfikator projektu Trigger.dev (np. proj_abc123). Wymagany, gdy używasz własnych poświadczeń lub nadpisujesz dostawcę.",
                         "apiUrlLabel": "URL API (tylko własna instalacja)",
                         "apiUrlHelper": "Nadpisz punkt końcowy API Trigger.dev dla własnej instalacji. Zostaw puste, aby używać https://api.trigger.dev."
                     }
@@ -6410,7 +6410,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Ciąg połączenia z Redis dla BullMQ. Wymagany w trybach BYO / Nadpisanie.",
+                        "redisUrlHelper": "Ciąg połączenia z Redis dla BullMQ. Wymagany, gdy używasz własnych poświadczeń lub nadpisujesz dostawcę.",
                         "queuePrefixLabel": "Prefiks kolejek",
                         "queuePrefixHelper": "Prefiks kluczy Redis, który oddziela kolejki tego dzierżawcy. Zostaw puste, aby użyć wartości domyślnej wyprowadzonej z dzierżawcy."
                     }
@@ -6418,7 +6418,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Ciąg połączenia z Postgres",
-                        "connectionStringHelper": "Ciąg połączenia pg-boss. Wymagany w trybach BYO / Nadpisanie.",
+                        "connectionStringHelper": "Ciąg połączenia pg-boss. Wymagany, gdy używasz własnych poświadczeń lub nadpisujesz dostawcę.",
                         "schemaLabel": "Schemat pg-boss",
                         "schemaHelper": "Schemat Postgres, który oddziela kolejki tego dzierżawcy. Zostaw puste, aby użyć domyślnego schematu instancji."
                     }

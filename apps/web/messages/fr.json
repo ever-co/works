@@ -6585,7 +6585,7 @@
             },
             "jobRuntime": {
                 "title": "Environnement d’exécution des jobs",
-                "subtitle": "Utilisez vos propres identifiants à la place du fournisseur d’exécution des jobs par défaut de la plateforme. Avec Hériter, la valeur par défaut de la plateforme s’applique ; avec BYO, le même fournisseur est conservé avec les identifiants du client ; avec Remplacer, le fournisseur et les identifiants changent tous les deux.",
+                "subtitle": "Utilisez vos propres identifiants à la place du fournisseur d’exécution des jobs par défaut de la plateforme. Avec Hériter, la valeur par défaut de la plateforme s’applique ; en apportant vos propres identifiants, le même fournisseur est conservé ; avec Remplacer, le fournisseur et les identifiants changent tous les deux.",
                 "mode": {
                     "inherit": "Hériter (valeur par défaut de la plateforme)",
                     "byo": "Apporter vos propres identifiants",
@@ -6635,15 +6635,15 @@
                     "banner": {
                         "inherit": "Utilisation du projet Trigger.dev partagé de la plateforme. Aucun identifiant client n’est requis : les jobs passent par le projet par défaut de l’opérateur.",
                         "byo": "Apportez votre propre compte et projet Trigger.dev. Collez le PAT, la clé secrète du projet et la référence du projet depuis votre tableau de bord Trigger.dev.",
-                        "override": "Remplacez la valeur par défaut de la plateforme par votre propre projet Trigger.dev. Mêmes identifiants qu’avec BYO : choisissez cette option si vous renoncez explicitement à la valeur par défaut de la plateforme au lieu de la compléter."
+                        "override": "Remplacez la valeur par défaut de la plateforme par votre propre projet Trigger.dev. Mêmes identifiants que lorsque vous apportez les vôtres : choisissez cette option si vous renoncez explicitement à la valeur par défaut de la plateforme au lieu de la compléter."
                     },
                     "fields": {
                         "accessTokenLabel": "Jeton d’accès personnel (PAT)",
-                        "accessTokenHelper": "PAT de gestion Trigger.dev (tr_pat_…) issu de votre compte Trigger.dev. Requis pour BYO / Remplacer ; inutilisé en mode Hériter.",
+                        "accessTokenHelper": "PAT de gestion Trigger.dev (tr_pat_…) issu de votre compte Trigger.dev. Requis si vous apportez vos propres identifiants ou remplacez le fournisseur ; inutilisé en mode Hériter.",
                         "secretKeyLabel": "Clé secrète du projet",
-                        "secretKeyHelper": "Secret serveur propre au projet (tr_dev_… ou tr_prod_…) utilisé par le SDK pour authentifier les appels tasks.trigger. Requis pour BYO / Remplacer.",
+                        "secretKeyHelper": "Secret serveur propre au projet (tr_dev_… ou tr_prod_…) utilisé par le SDK pour authentifier les appels tasks.trigger. Requis si vous apportez vos propres identifiants ou remplacez le fournisseur.",
                         "projectRefLabel": "Référence du projet",
-                        "projectRefHelper": "Référence du projet Trigger.dev (par ex. proj_abc123). Requise pour BYO / Remplacer.",
+                        "projectRefHelper": "Référence du projet Trigger.dev (par ex. proj_abc123). Requise si vous apportez vos propres identifiants ou remplacez le fournisseur.",
                         "apiUrlLabel": "URL de l’API (auto-hébergé uniquement)",
                         "apiUrlHelper": "Remplace le point de terminaison de l’API Trigger.dev pour une instance auto-hébergée. Laissez vide pour utiliser https://api.trigger.dev."
                     }
@@ -6651,7 +6651,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Chaîne de connexion Redis pour BullMQ. Requise pour BYO / Remplacer.",
+                        "redisUrlHelper": "Chaîne de connexion Redis pour BullMQ. Requise si vous apportez vos propres identifiants ou remplacez le fournisseur.",
                         "queuePrefixLabel": "Préfixe des files",
                         "queuePrefixHelper": "Préfixe des clés Redis qui sépare les files de ce client. Laissez vide pour utiliser une valeur par défaut tirée du client."
                     }
@@ -6659,7 +6659,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Chaîne de connexion Postgres",
-                        "connectionStringHelper": "Chaîne de connexion pg-boss. Requise pour BYO / Remplacer.",
+                        "connectionStringHelper": "Chaîne de connexion pg-boss. Requise si vous apportez vos propres identifiants ou remplacez le fournisseur.",
                         "schemaLabel": "Schéma pg-boss",
                         "schemaHelper": "Schéma Postgres qui sépare les files de ce client. Laissez vide pour utiliser le schéma par défaut de l’instance."
                     }

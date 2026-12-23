@@ -6344,7 +6344,7 @@
             },
             "jobRuntime": {
                 "title": "İş Çalıştırma Ortamı",
-                "subtitle": "Platformun varsayılan iş çalıştırma ortamı sağlayıcısını kendi kimlik bilgilerinizle geçersiz kılın. Devral, platform varsayılanına geri döner; BYO aynı sağlayıcıyı kiracı kimlik bilgileriyle korur; Geçersiz kılma hem sağlayıcıyı hem de kimlik bilgilerini değiştirir.",
+                "subtitle": "Platformun varsayılan iş çalıştırma ortamı sağlayıcısını kendi kimlik bilgilerinizle geçersiz kılın. Devral, platform varsayılanına geri döner; kendi kimlik bilgilerinizle sağlayıcı aynı kalır; Geçersiz kılma hem sağlayıcıyı hem de kimlik bilgilerini değiştirir.",
                 "mode": {
                     "inherit": "Devral (platform varsayılanı)",
                     "byo": "Kendi kimlik bilgilerinizi getirin",
@@ -6394,15 +6394,15 @@
                     "banner": {
                         "inherit": "Platformun paylaşılan Trigger.dev projesi kullanılıyor. Kiracı kimlik bilgisi gerekmez: işler operatörün varsayılan projesi üzerinden gönderilir.",
                         "byo": "Kendi Trigger.dev hesabınızı ve projenizi getirin. Trigger.dev panonuzdaki PAT'i, proje gizli anahtarını ve proje referansını yapıştırın.",
-                        "override": "Platform varsayılanını kendi Trigger.dev projenizle geçersiz kılın. Kimlik bilgisi yapısı BYO ile aynıdır: platform varsayılanını tamamlamak yerine açıkça ondan vazgeçtiğinizde bunu seçin."
+                        "override": "Platform varsayılanını kendi Trigger.dev projenizle geçersiz kılın. Kendi kimlik bilgilerinizi getirdiğinizdekiyle aynı kimlik bilgileri gerekir: platform varsayılanını tamamlamak yerine açıkça ondan vazgeçtiğinizde bunu seçin."
                     },
                     "fields": {
                         "accessTokenLabel": "Kişisel Erişim Belirteci (PAT)",
-                        "accessTokenHelper": "Trigger.dev hesabınızdaki Trigger.dev yönetim PAT'i (tr_pat_…). BYO / Geçersiz kılma için gerekli; Devral modunda kullanılmaz.",
+                        "accessTokenHelper": "Trigger.dev hesabınızdaki Trigger.dev yönetim PAT'i (tr_pat_…). Kendi kimlik bilgilerinizi getirdiğinizde veya sağlayıcıyı geçersiz kıldığınızda gerekli; Devral modunda kullanılmaz.",
                         "secretKeyLabel": "Proje Gizli Anahtarı",
-                        "secretKeyHelper": "SDK'nın tasks.trigger çağrılarının kimliğini doğrulamak için kullandığı proje kapsamlı sunucu gizli anahtarı (tr_dev_… veya tr_prod_…). BYO / Geçersiz kılma için gerekli.",
+                        "secretKeyHelper": "SDK'nın tasks.trigger çağrılarının kimliğini doğrulamak için kullandığı proje kapsamlı sunucu gizli anahtarı (tr_dev_… veya tr_prod_…). Kendi kimlik bilgilerinizi getirdiğinizde veya sağlayıcıyı geçersiz kıldığınızda gerekli.",
                         "projectRefLabel": "Proje Referansı",
-                        "projectRefHelper": "Trigger.dev proje referansı (örn. proj_abc123). BYO / Geçersiz kılma için gerekli.",
+                        "projectRefHelper": "Trigger.dev proje referansı (örn. proj_abc123). Kendi kimlik bilgilerinizi getirdiğinizde veya sağlayıcıyı geçersiz kıldığınızda gerekli.",
                         "apiUrlLabel": "API URL'si (yalnızca kendi sunucunuzda)",
                         "apiUrlHelper": "Kendi sunucunuzda barındırılan bir örnek için Trigger.dev API uç noktasını geçersiz kılın. https://api.trigger.dev kullanmak için boş bırakın."
                     }
@@ -6410,7 +6410,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "BullMQ için Redis bağlantı dizesi. BYO / Geçersiz kılma için gerekli.",
+                        "redisUrlHelper": "BullMQ için Redis bağlantı dizesi. Kendi kimlik bilgilerinizi getirdiğinizde veya sağlayıcıyı geçersiz kıldığınızda gerekli.",
                         "queuePrefixLabel": "Kuyruk ön eki",
                         "queuePrefixHelper": "Bu kiracının kuyruklarını ayıran Redis anahtar ön eki. Kiracıdan türetilen varsayılanı kullanmak için boş bırakın."
                     }
@@ -6418,7 +6418,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres bağlantı dizesi",
-                        "connectionStringHelper": "pg-boss bağlantı dizesi. BYO / Geçersiz kılma için gerekli.",
+                        "connectionStringHelper": "pg-boss bağlantı dizesi. Kendi kimlik bilgilerinizi getirdiğinizde veya sağlayıcıyı geçersiz kıldığınızda gerekli.",
                         "schemaLabel": "pg-boss şeması",
                         "schemaHelper": "Bu kiracının kuyruklarını ayıran Postgres şeması. Sunucu örneğinin varsayılan şemasını kullanmak için boş bırakın."
                     }

@@ -6657,7 +6657,7 @@
             },
             "jobRuntime": {
                 "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; bringing your own credentials keeps the same provider; overriding switches both provider and credentials.",
                 "mode": {
                     "inherit": "Inherit (platform default)",
                     "byo": "Bring your own credentials",
@@ -6707,15 +6707,15 @@
                     "banner": {
                         "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
                         "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "override": "Override the platform default with your own Trigger.dev project. It takes the same credentials as bringing your own: choose this when you're explicitly opting out of the platform default rather than supplementing it."
                     },
                     "fields": {
                         "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
+                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required when you bring your own credentials or override the provider; unused in Inherit mode.",
                         "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
+                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required when you bring your own credentials or override the provider.",
                         "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
+                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required when you bring your own credentials or override the provider.",
                         "apiUrlLabel": "API URL (self-hosted only)",
                         "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
                     }
@@ -6723,7 +6723,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "BullMQ Redis connection string. Required for BYO / Override.",
+                        "redisUrlHelper": "BullMQ Redis connection string. Required when you bring your own credentials or override the provider.",
                         "queuePrefixLabel": "Queue prefix",
                         "queuePrefixHelper": "Redis key prefix that keeps this tenant's queues apart. Leave blank to use a default derived from the tenant."
                     }
@@ -6731,7 +6731,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres connection string",
-                        "connectionStringHelper": "pg-boss connection string. Required for BYO / Override.",
+                        "connectionStringHelper": "pg-boss connection string. Required when you bring your own credentials or override the provider.",
                         "schemaLabel": "pg-boss schema",
                         "schemaHelper": "Postgres schema that keeps this tenant's queues apart. Leave blank to use the instance default."
                     }

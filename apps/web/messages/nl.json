@@ -6344,7 +6344,7 @@
             },
             "jobRuntime": {
                 "title": "Job-runtime",
-                "subtitle": "Overschrijf de standaardprovider van het platform voor de job-runtime met je eigen referenties. Overerven valt terug op de platformstandaard; BYO behoudt dezelfde provider met referenties van de tenant; Overschrijven wijzigt zowel de provider als de referenties.",
+                "subtitle": "Overschrijf de standaardprovider van het platform voor de job-runtime met je eigen referenties. Overerven valt terug op de platformstandaard; met eigen referenties blijft de provider dezelfde; Overschrijven wijzigt zowel de provider als de referenties.",
                 "mode": {
                     "inherit": "Overerven (platformstandaard)",
                     "byo": "Eigen referenties gebruiken",
@@ -6394,15 +6394,15 @@
                     "banner": {
                         "inherit": "Het gedeelde Trigger.dev-project van het platform wordt gebruikt. Er zijn geen tenantreferenties nodig: jobs worden verzonden via het standaardproject van de operator.",
                         "byo": "Gebruik je eigen Trigger.dev-account en -project. Plak de PAT, de geheime projectsleutel en de projectref uit je Trigger.dev-dashboard.",
-                        "override": "Vervang de platformstandaard door je eigen Trigger.dev-project. De referenties hebben dezelfde structuur als bij BYO. Kies dit als je bewust afziet van de platformstandaard in plaats van die aan te vullen."
+                        "override": "Vervang de platformstandaard door je eigen Trigger.dev-project. De referenties zijn dezelfde als wanneer je eigen referenties gebruikt. Kies dit als je bewust afziet van de platformstandaard in plaats van die aan te vullen."
                     },
                     "fields": {
                         "accessTokenLabel": "Persoonlijk toegangstoken (PAT)",
-                        "accessTokenHelper": "Beheer-PAT van Trigger.dev (tr_pat_…) uit je Trigger.dev-account. Vereist voor BYO / Overschrijven; niet gebruikt in de modus Overerven.",
+                        "accessTokenHelper": "Beheer-PAT van Trigger.dev (tr_pat_…) uit je Trigger.dev-account. Vereist als je eigen referenties gebruikt of de provider overschrijft; niet gebruikt in de modus Overerven.",
                         "secretKeyLabel": "Geheime projectsleutel",
-                        "secretKeyHelper": "Servergeheim van het project (tr_dev_… of tr_prod_…) waarmee de SDK tasks.trigger-aanroepen authenticeert. Vereist voor BYO / Overschrijven.",
+                        "secretKeyHelper": "Servergeheim van het project (tr_dev_… of tr_prod_…) waarmee de SDK tasks.trigger-aanroepen authenticeert. Vereist als je eigen referenties gebruikt of de provider overschrijft.",
                         "projectRefLabel": "Projectref",
-                        "projectRefHelper": "Projectreferentie van Trigger.dev (bijv. proj_abc123). Vereist voor BYO / Overschrijven.",
+                        "projectRefHelper": "Projectreferentie van Trigger.dev (bijv. proj_abc123). Vereist als je eigen referenties gebruikt of de provider overschrijft.",
                         "apiUrlLabel": "API-URL (alleen zelf gehost)",
                         "apiUrlHelper": "Overschrijf het API-eindpunt van Trigger.dev voor een zelf gehoste instantie. Laat leeg om https://api.trigger.dev te gebruiken."
                     }
@@ -6410,7 +6410,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Redis-verbindingsreeks voor BullMQ. Vereist voor BYO / Overschrijven.",
+                        "redisUrlHelper": "Redis-verbindingsreeks voor BullMQ. Vereist als je eigen referenties gebruikt of de provider overschrijft.",
                         "queuePrefixLabel": "Voorvoegsel van de wachtrijen",
                         "queuePrefixHelper": "Voorvoegsel van de Redis-sleutels dat de wachtrijen van deze tenant gescheiden houdt. Laat leeg om een standaardwaarde te gebruiken die van de tenant is afgeleid."
                     }
@@ -6418,7 +6418,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres-verbindingsreeks",
-                        "connectionStringHelper": "Verbindingsreeks van pg-boss. Vereist voor BYO / Overschrijven.",
+                        "connectionStringHelper": "Verbindingsreeks van pg-boss. Vereist als je eigen referenties gebruikt of de provider overschrijft.",
                         "schemaLabel": "pg-boss-schema",
                         "schemaHelper": "Postgres-schema dat de wachtrijen van deze tenant gescheiden houdt. Laat leeg om het standaardschema van de instantie te gebruiken."
                     }
