@@ -17571,7 +17571,7 @@
             "loading": "Loading health…",
             "error": "Could not load health.",
             "tryAgain": "Try again",
-            "footprint": "History is kept for 7 days by the minute and 90 days by the hour — about 10 000 samples a week per computer.",
+            "footprint": "History is kept for 7 days by the minute and 90 days by the hour — about 10,000 samples a week per computer.",
             "historyOff": "History is switched off on this deployment.",
             "refreshNow": "Refresh now",
             "refreshUnavailable": "Refresh now arrives with the node link. The next automatic check is within a minute.",
@@ -18334,7 +18334,7 @@
                 "agentPick": "Agent",
                 "noAgents": "You have no Agents yet. Create one under Agents first.",
                 "agentShellNot": "an Agent drives a CLI, not a shell",
-                "firstMessageRequired": "Required for an Agent session: what the Agent should do (3–4 000 characters).",
+                "firstMessageRequired": "Required for an Agent session: what the Agent should do (3–4,000 characters).",
                 "queuedHint": "The session starts as soon as {node} has a free slot; until then it waits."
             },
             "detail": {
@@ -18867,7 +18867,7 @@
                 "footerBytes": "{bytes} read",
                 "footerRedactions": "{count, plural, one {# redaction} other {# redactions}}",
                 "footerDropped": "Skipped {count} lines — the log is faster than the link",
-                "footerDiscarded": "{count} older lines discarded (5 000 held at most)",
+                "footerDiscarded": "{count} older lines discarded (5,000 held at most)",
                 "mergedTitle": "{title} · {count} sources · {node}",
                 "mergedTitleNoName": "{count} logs merged · {node}",
                 "mergedHint": "Ctrl- or ⌘-click a source to add it to this view (up to 12)."

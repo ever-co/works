@@ -10099,7 +10099,7 @@
                     "decisionError": "La revue n’a pas pu être enregistrée. Vérifiez votre accès et la version actuelle.",
                     "rejectDraft": "Rejeter le brouillon",
                     "rejected": "Brouillon rejeté. Aucun élément n’a été ajouté.",
-                    "excerpt": "Collez de 30 à 6 000 caractères issus de la source publique. Work SI reçoit ce texte et l’adresse HTTPS ci-dessus. Retirez les informations privées et utilisez une adresse sans paramètres de requête.",
+                    "excerpt": "Collez de 30 à 6 000 caractères issus de la source publique. Work SI reçoit ce texte et l’adresse HTTPS ci-dessus. Retirez les informations privées et utilisez une adresse sans paramètres de requête.",
                     "draftAction": "Générer un brouillon",
                     "draftError": "Aucun brouillon n’a été créé. Vérifiez la source, cherchez un doublon et assurez-vous que ce Work a un modèle actif.",
                     "applyDraft": "Utiliser ce nom et cette description",
@@ -11130,7 +11130,7 @@
                     "appSpecMissing": "Cet App Work n'a pas encore de spéc. d'App. Fusionnez sa pull request de configuration, puis réessayez.",
                     "agentNotEligible": "Cet agent ne peut pas modifier un App Work.",
                     "notAppWork": "Ce Work n'est pas un App Work.",
-                    "invalid": "Décrivez la modification en 1 à 4 000 caractères.",
+                    "invalid": "Décrivez la modification en 1 à 4 000 caractères.",
                     "generic": "La modification n'a pas pu être demandée. Réessayez."
                 }
             },
@@ -11996,7 +11996,7 @@
                 "errors": {
                     "invalidName": "Les noms commencent par une lettre ou un trait de soulignement et n'utilisent que A–Z, 0–9 et _.",
                     "reservedName": "Les noms commençant par EVER_WORKS_ sont réservés à la plateforme.",
-                    "valueTooLarge": "Une valeur peut faire au maximum 65 536 octets.",
+                    "valueTooLarge": "Une valeur peut faire au maximum 65 536 octets.",
                     "controlCharacter": "Les valeurs ne peuvent pas contenir de caractère NUL.",
                     "lengthMismatch": "Doit comporter exactement {expected} caractères — celle-ci en comporte {actual}.",
                     "tooShort": "Doit comporter au moins {min} caractères.",
@@ -17389,7 +17389,7 @@
             "loading": "Chargement de l’état de santé…",
             "error": "Impossible de charger l’état de santé.",
             "tryAgain": "Réessayer",
-            "footprint": "L’historique est conservé par minute pendant 7 jours et par heure pendant 90 jours : environ 10 000 mesures par semaine et par ordinateur.",
+            "footprint": "L’historique est conservé par minute pendant 7 jours et par heure pendant 90 jours : environ 10 000 mesures par semaine et par ordinateur.",
             "historyOff": "L’historique est désactivé sur ce déploiement.",
             "refreshNow": "Actualiser maintenant",
             "refreshUnavailable": "« Actualiser maintenant » arrive avec la liaison du nœud. La prochaine vérification automatique a lieu dans moins d’une minute.",
@@ -18115,7 +18115,7 @@
                 "agentPick": "Agent",
                 "noAgents": "Vous n’avez pas encore d’Agent. Créez-en d’abord un dans Agents.",
                 "agentShellNot": "un Agent pilote une CLI, pas un shell",
-                "firstMessageRequired": "Obligatoire pour une session d’Agent : ce que l’Agent doit faire (3 à 4 000 caractères).",
+                "firstMessageRequired": "Obligatoire pour une session d’Agent : ce que l’Agent doit faire (3 à 4 000 caractères).",
                 "queuedHint": "La session démarre dès que {node} a un créneau libre ; d’ici là, elle attend."
             },
             "detail": {
@@ -18639,7 +18639,7 @@
                 "footerBytes": "{bytes} lus",
                 "footerRedactions": "{count, plural, one {# secret masqué} other {# secrets masqués}}",
                 "footerDropped": "{count} lignes ignorées : le journal est plus rapide que la connexion",
-                "footerDiscarded": "{count} lignes plus anciennes supprimées (5 000 au plus en mémoire)",
+                "footerDiscarded": "{count} lignes plus anciennes supprimées (5 000 au plus en mémoire)",
                 "mergedTitle": "{title} · {count} sources · {node}",
                 "mergedTitleNoName": "{count} journaux fusionnés · {node}",
                 "mergedHint": "Cliquez sur une source avec Ctrl ou ⌘ pour l’ajouter à cette vue (12 au maximum)."
@@ -19023,7 +19023,7 @@
                 "selectAll": "Tout sélectionner",
                 "parent": "Remonter d’un dossier",
                 "empty": "Ce dossier est vide.",
-                "truncated": "Affichage des {shown} premiers éléments sur {total}. Sélectionnez moins de 5 000 éléments à la fois.",
+                "truncated": "Affichage des {shown} premiers éléments sur {total}. Sélectionnez moins de 5 000 éléments à la fois.",
                 "open": "Ouvrir {name}",
                 "kinds": {
                     "file": "fichier",
@@ -19046,7 +19046,7 @@
                 "uploadFolder": "Téléverser un dossier",
                 "copy": "Copier vers un autre ordinateur…",
                 "delete": "Supprimer",
-                "tooMany": "Sélectionnez moins de 5 000 éléments",
+                "tooMany": "Sélectionnez moins de 5 000 éléments",
                 "checking": "Vérification…",
                 "dropHint": "Déposez des fichiers ici pour les téléverser dans {folder}"
             },
@@ -19119,7 +19119,7 @@
                 "tryAgain": "Réessayer"
             },
             "errors": {
-                "entries": "Sélectionnez moins de 5 000 éléments",
+                "entries": "Sélectionnez moins de 5 000 éléments",
                 "bytes": "Un transfert est limité à 2 Go : sélectionnez-en moins",
                 "name": "{name} porte un nom que cet ordinateur n’accepte pas",
                 "generic": "Quelque chose s’est mal passé : {hint}"
