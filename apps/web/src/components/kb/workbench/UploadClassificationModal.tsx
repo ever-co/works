@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 import { KB_DOCUMENT_CLASSES } from '@ever-works/contracts';
 import type { KbDocumentClass } from '@ever-works/contracts';
 import { X } from 'lucide-react';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * EW-641 slice C — classification modal shown after a drop or after the
@@ -42,11 +43,11 @@ export interface UploadClassificationModalInput {
     readonly autoClassify: boolean;
 }
 
-function formatBytes(bytes: number): string {
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-    if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-    return `${(bytes / (1024 * 1024 * 1024)).toFixed(2)} GB`;
+function formatBytes(bytes: number, locale: string): string {
+    if (bytes < 1024) return sizeText(bytes, 'B', locale);
+    if (bytes < 1024 * 1024) return sizeText(bytes / 1024, 'KB', locale, 1);
+    if (bytes < 1024 * 1024 * 1024) return sizeText(bytes / (1024 * 1024), 'MB', locale, 1);
+    return sizeText(bytes / (1024 * 1024 * 1024), 'GB', locale, 2);
 }
 
 export function UploadClassificationModal({
@@ -57,6 +58,7 @@ export function UploadClassificationModal({
 }: UploadClassificationModalProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench.upload');
     const tClass = useTranslations('dashboard.workDetail.kb.classes');
+    const locale = useLocale();
 
     const [targetClass, setTargetClass] = useState<KbDocumentClass>(defaultClass);
     const [tags, setTags] = useState<string[]>([]);
@@ -134,7 +136,7 @@ export function UploadClassificationModal({
                                     {file.type || 'application/octet-stream'}
                                 </span>
                                 <span className="ml-auto text-text-muted dark:text-text-muted-dark/70">
-                                    {formatBytes(file.size)}
+                                    {formatBytes(file.size, locale)}
                                 </span>
                             </li>
                         ))}
