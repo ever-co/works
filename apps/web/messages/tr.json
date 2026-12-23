@@ -1901,8 +1901,8 @@
                 "scopeWork": "Work",
                 "scopeIdea": "Fikir",
                 "statusDraft": "Taslak",
-                "statusActive": "Aktif",
-                "statusPaused": "Durduruldu",
+                "statusActive": "Etkin",
+                "statusPaused": "Duraklatıldı",
                 "statusRunning": "Çalışıyor",
                 "statusError": "Hata",
                 "statusArchived": "Arşivlendi",
@@ -5190,7 +5190,7 @@
                 "onboard": "Onboard Et",
                 "onboardSuccess": "Depo onboard edildi",
                 "onboardError": "Depo onboard edilemedi",
-                "active": "Aktif",
+                "active": "Etkin",
                 "suspended": "Askıya Alınmış",
                 "installationMeta": "Kurulum #{installationId} · {accountType} hesabı · {targetType} hedefi",
                 "repoCount": "Depolar",
@@ -5721,7 +5721,7 @@
                 "webhookLastDelivery": "son teslimat {date}",
                 "webhookNoDelivery": "henüz teslimat yok",
                 "webhookStatus": {
-                    "active": "Aktif",
+                    "active": "Etkin",
                     "paused": "Duraklatıldı",
                     "failed": "Başarısız oluyor",
                     "disabled": "Devre dışı"
@@ -5734,7 +5734,7 @@
                 "loadError": "Bazı faturalama verileri yüklenemedi. Tekrar denemek için sayfayı yenileyin.",
                 "currentPlan": {
                     "title": "Mevcut plan",
-                    "statusActive": "Aktif",
+                    "statusActive": "Etkin",
                     "statuses": {
                         "trialing": "Deneme",
                         "past_due": "Ödemesi gecikmiş",
@@ -7409,7 +7409,7 @@
         },
         "workCard": {
             "status": {
-                "active": "Aktif",
+                "active": "Etkin",
                 "notStarted": "Başlanmadı",
                 "generating": "Oluşturuluyor",
                 "generated": "Oluşturuldu",
@@ -13762,7 +13762,7 @@
                 "whenAtMinute": "{when}, {minute}. dakikada"
             },
             "statuses": {
-                "active": "Aktif",
+                "active": "Etkin",
                 "paused": "Duraklatıldı",
                 "disabled": "Devre dışı",
                 "error": "Hata",
