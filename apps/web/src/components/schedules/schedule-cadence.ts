@@ -37,8 +37,10 @@ function every(count: number, unit: CadenceUnit, at: string | null = null): Cade
 
 /** Every so many hours, at this minute of the hour. */
 function everyHours(count: number, minute: number): Cadence {
-    const hours = every(count, 'hours');
-    return minute === 0 ? hours : { ...hours, minute };
+    if (minute === 0) {
+        return every(count, 'hours');
+    }
+    return { kind: 'every', unit: 'hours', count, at: null, minute };
 }
 
 /** The number a field holds, or `null` when it is anything else or out of range. */
