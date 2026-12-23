@@ -2,6 +2,7 @@
 
 import { Command } from 'cmdk';
 import { ArrowRight, PanelLeft } from 'lucide-react';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import type { PaletteRow as PaletteRowModel } from './registry/sections';
 
@@ -43,9 +44,14 @@ export function PaletteRow({ row, onActivate }: PaletteRowProps) {
                 aria-hidden="true"
             />
             <span className="min-w-0 flex-1">
-                <span className="block truncate">{row.title}</span>
+                <span dir={directionOfText(row.title)} className="block truncate">
+                    {row.title}
+                </span>
                 {row.subtitle ? (
-                    <span className="block truncate text-xs text-text-muted dark:text-text-muted-dark">
+                    <span
+                        dir={directionOfText(row.subtitle)}
+                        className="block truncate text-xs text-text-muted dark:text-text-muted-dark"
+                    >
                         {row.subtitle}
                     </span>
                 ) : null}

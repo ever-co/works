@@ -5,6 +5,7 @@ import { ChevronDown, ChevronLeft, Diamond, Pencil, X } from 'lucide-react';
 import type { ConversationContextType } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import type { ChatConversationContext } from '../ChatProvider';
 
@@ -88,11 +89,16 @@ export function ConversationHeader({
                         data-testid="conversation-participant-trigger"
                         className="flex min-w-0 cursor-pointer items-center gap-1 rounded-md px-1.5 py-1 text-sm font-semibold text-text hover:bg-surface-secondary dark:text-white dark:hover:bg-white/5"
                     >
-                        <span className="truncate">{title}</span>
+                        <span dir={directionOfText(title)} className="truncate">
+                            {title}
+                        </span>
                         <ChevronDown className="h-3.5 w-3.5 shrink-0 text-text-muted" />
                     </button>
                 ) : (
-                    <span className="min-w-0 truncate px-1.5 text-sm font-semibold text-text dark:text-white">
+                    <span
+                        dir={directionOfText(title)}
+                        className="min-w-0 truncate px-1.5 text-sm font-semibold text-text dark:text-white"
+                    >
                         {title}
                     </span>
                 )}
@@ -124,6 +130,7 @@ export function ConversationHeader({
             </div>
             {conversationName && (
                 <p
+                    dir="auto"
                     data-testid="conversation-name"
                     className="mt-0.5 truncate px-1.5 text-xs text-text-secondary dark:text-text-secondary-dark"
                 >

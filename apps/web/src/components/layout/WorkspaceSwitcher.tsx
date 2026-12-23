@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Building2, Check, ChevronsUpDown, Loader2, Plus } from 'lucide-react';
 import { toast } from 'sonner';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import {
     DropdownMenu,
@@ -284,6 +285,7 @@ function TriggerText({
     return (
         <span className="flex flex-1 min-w-0 flex-col text-left">
             <span
+                dir={directionOfText(label)}
                 className="truncate text-sm font-semibold text-text dark:text-text-dark"
                 data-testid="workspace-switcher-label"
             >
@@ -293,6 +295,7 @@ function TriggerText({
                 flex column does not render them. */}{' '}
             {address !== null && (
                 <span
+                    dir="auto"
                     className="truncate text-xs text-text-muted dark:text-text-muted-dark"
                     data-testid="workspace-switcher-address"
                 >

@@ -6,6 +6,7 @@ import type { FleetComputerTabProps } from '../../registry';
 import { NeedsALookList } from '../../overview/NeedsALookList';
 import { FleetOverviewBlocks } from '../../overview/FleetOverviewBlocks';
 import { absoluteTime } from '../../fleet-hub.shared';
+import { directionOfText } from '@/lib/utils/bidi';
 
 /** Message keys of the node kinds (camelCase leaves, CONTRACTS §11.4). */
 const KIND_KEYS = { 'desktop-node': 'desktopNode', node: 'node', k8s: 'k8s' } as const;
@@ -66,6 +67,7 @@ export default async function OverviewTab({ node, flags }: FleetComputerTabProps
                                 {label}
                             </dt>
                             <dd
+                                dir={directionOfText(value)}
                                 className="text-text dark:text-text-dark truncate text-end"
                                 title={value}
                             >
