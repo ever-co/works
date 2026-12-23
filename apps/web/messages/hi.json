@@ -16113,7 +16113,21 @@
                     "warn": "चेतावनी",
                     "info": "नोट"
                 },
-                "since": "{time} से"
+                "since": "{time} से",
+                "actions": {
+                    "open": "खोलें",
+                    "answer": "उत्तर दें",
+                    "showCommand": "कमांड दिखाएँ",
+                    "changeLimits": "सीमाएँ बदलें",
+                    "clearLimit": "सीमा अभी हटाएँ",
+                    "clearLimits": "सीमाएँ अभी हटाएँ",
+                    "start": "शुरू करें",
+                    "cancelRun": "वर्कफ़्लो रन रद्द करें…",
+                    "powerOn": "पावर चालू करें…",
+                    "powerOff": "पावर बंद करें…",
+                    "destroy": "नष्ट करें…",
+                    "remove": "हटाएँ…"
+                }
             },
             "computers": {
                 "heading": "कंप्यूटर",

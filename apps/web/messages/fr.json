@@ -16112,7 +16112,21 @@
                     "warn": "Avertissement",
                     "info": "Remarque"
                 },
-                "since": "apparu {time}"
+                "since": "apparu {time}",
+                "actions": {
+                    "open": "Ouvrir",
+                    "answer": "Répondre",
+                    "showCommand": "Afficher la commande",
+                    "changeLimits": "Modifier les limites",
+                    "clearLimit": "Lever la limite maintenant",
+                    "clearLimits": "Lever les limites maintenant",
+                    "start": "Démarrer",
+                    "cancelRun": "Annuler l’exécution du workflow…",
+                    "powerOn": "Allumer…",
+                    "powerOff": "Éteindre…",
+                    "destroy": "Détruire…",
+                    "remove": "Retirer…"
+                }
             },
             "computers": {
                 "heading": "Ordinateurs",

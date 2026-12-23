@@ -16112,7 +16112,21 @@
                     "warn": "Advertencia",
                     "info": "Nota"
                 },
-                "since": "desde {time}"
+                "since": "desde {time}",
+                "actions": {
+                    "open": "Abrir",
+                    "answer": "Responder",
+                    "showCommand": "Mostrar comando",
+                    "changeLimits": "Cambiar los límites",
+                    "clearLimit": "Quitar el límite ahora",
+                    "clearLimits": "Quitar los límites ahora",
+                    "start": "Iniciar",
+                    "cancelRun": "Cancelar la ejecución del flujo de trabajo…",
+                    "powerOn": "Encender…",
+                    "powerOff": "Apagar…",
+                    "destroy": "Destruir…",
+                    "remove": "Quitar…"
+                }
             },
             "computers": {
                 "heading": "Computadoras",

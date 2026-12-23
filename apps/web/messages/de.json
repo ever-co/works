@@ -16112,7 +16112,21 @@
                     "warn": "Warnung",
                     "info": "Hinweis"
                 },
-                "since": "begann {time}"
+                "since": "begann {time}",
+                "actions": {
+                    "open": "Öffnen",
+                    "answer": "Antworten",
+                    "showCommand": "Befehl anzeigen",
+                    "changeLimits": "Limits ändern",
+                    "clearLimit": "Limit jetzt aufheben",
+                    "clearLimits": "Limits jetzt aufheben",
+                    "start": "Starten",
+                    "cancelRun": "Workflow-Ausführung abbrechen…",
+                    "powerOn": "Einschalten…",
+                    "powerOff": "Ausschalten…",
+                    "destroy": "Vernichten…",
+                    "remove": "Entfernen…"
+                }
             },
             "computers": {
                 "heading": "Computer",

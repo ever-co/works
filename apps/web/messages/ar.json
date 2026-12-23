@@ -16112,7 +16112,21 @@
                     "warn": "تحذير",
                     "info": "ملاحظة"
                 },
-                "since": "بدأ {time}"
+                "since": "بدأ {time}",
+                "actions": {
+                    "open": "فتح",
+                    "answer": "الرد",
+                    "showCommand": "عرض الأمر",
+                    "changeLimits": "تغيير الحدود",
+                    "clearLimit": "إزالة الحد الآن",
+                    "clearLimits": "إزالة الحدود الآن",
+                    "start": "بدء",
+                    "cancelRun": "إلغاء تشغيل سير العمل…",
+                    "powerOn": "تشغيل…",
+                    "powerOff": "إطفاء…",
+                    "destroy": "إتلاف…",
+                    "remove": "إزالة…"
+                }
             },
             "computers": {
                 "heading": "الحواسيب",

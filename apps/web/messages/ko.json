@@ -16113,7 +16113,21 @@
                     "warn": "경고",
                     "info": "참고"
                 },
-                "since": "{time}부터"
+                "since": "{time}부터",
+                "actions": {
+                    "open": "열기",
+                    "answer": "답변",
+                    "showCommand": "명령 보기",
+                    "changeLimits": "한도 변경",
+                    "clearLimit": "지금 한도 해제",
+                    "clearLimits": "지금 모든 한도 해제",
+                    "start": "시작",
+                    "cancelRun": "워크플로 실행 취소…",
+                    "powerOn": "전원 켜기…",
+                    "powerOff": "전원 끄기…",
+                    "destroy": "폐기…",
+                    "remove": "제거…"
+                }
             },
             "computers": {
                 "heading": "컴퓨터",

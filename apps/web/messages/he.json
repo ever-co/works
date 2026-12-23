@@ -16112,7 +16112,21 @@
                     "warn": "אזהרה",
                     "info": "הערה"
                 },
-                "since": "התחיל {time}"
+                "since": "התחיל {time}",
+                "actions": {
+                    "open": "פתח",
+                    "answer": "ענה",
+                    "showCommand": "הצג פקודה",
+                    "changeLimits": "שנה את המגבלות",
+                    "clearLimit": "נקה את המגבלה עכשיו",
+                    "clearLimits": "נקה את המגבלות עכשיו",
+                    "start": "הפעל",
+                    "cancelRun": "בטל את הרצת ה-workflow…",
+                    "powerOn": "הדלק…",
+                    "powerOff": "כבה…",
+                    "destroy": "השמד…",
+                    "remove": "הסר…"
+                }
             },
             "computers": {
                 "heading": "מחשבים",

@@ -16113,7 +16113,21 @@
                     "warn": "คำเตือน",
                     "info": "หมายเหตุ"
                 },
-                "since": "ตั้งแต่ {time}"
+                "since": "ตั้งแต่ {time}",
+                "actions": {
+                    "open": "เปิด",
+                    "answer": "ตอบ",
+                    "showCommand": "แสดงคำสั่ง",
+                    "changeLimits": "เปลี่ยนขีดจำกัด",
+                    "clearLimit": "ล้างขีดจำกัดตอนนี้",
+                    "clearLimits": "ล้างขีดจำกัดทั้งหมดตอนนี้",
+                    "start": "เริ่ม",
+                    "cancelRun": "ยกเลิกการรันเวิร์กโฟลว์…",
+                    "powerOn": "เปิดเครื่อง…",
+                    "powerOff": "ปิดเครื่อง…",
+                    "destroy": "ทำลาย…",
+                    "remove": "นำออก…"
+                }
             },
             "computers": {
                 "heading": "คอมพิวเตอร์",

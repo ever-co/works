@@ -16113,7 +16113,21 @@
                     "warn": "Uyarı",
                     "info": "Not"
                 },
-                "since": "{time} başladı"
+                "since": "{time} başladı",
+                "actions": {
+                    "open": "Aç",
+                    "answer": "Yanıtla",
+                    "showCommand": "Komutu göster",
+                    "changeLimits": "Sınırları değiştir",
+                    "clearLimit": "Sınırı şimdi temizle",
+                    "clearLimits": "Sınırları şimdi temizle",
+                    "start": "Başlat",
+                    "cancelRun": "İş akışı çalıştırmasını iptal et…",
+                    "powerOn": "Gücü aç…",
+                    "powerOff": "Gücü kapat…",
+                    "destroy": "Yok et…",
+                    "remove": "Kaldır…"
+                }
             },
             "computers": {
                 "heading": "Bilgisayarlar",

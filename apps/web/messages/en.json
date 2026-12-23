@@ -16318,7 +16318,21 @@
                     "warn": "Warning",
                     "info": "Note"
                 },
-                "since": "since {time}"
+                "since": "since {time}",
+                "actions": {
+                    "open": "Open",
+                    "answer": "Answer",
+                    "showCommand": "Show command",
+                    "changeLimits": "Change limits",
+                    "clearLimit": "Clear limit now",
+                    "clearLimits": "Clear limits now",
+                    "start": "Start",
+                    "cancelRun": "Cancel workflow run…",
+                    "powerOn": "Power on…",
+                    "powerOff": "Power off…",
+                    "destroy": "Destroy…",
+                    "remove": "Remove…"
+                }
             },
             "computers": {
                 "heading": "Computers",

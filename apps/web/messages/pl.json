@@ -16113,7 +16113,21 @@
                     "warn": "Ostrzeżenie",
                     "info": "Uwaga"
                 },
-                "since": "zaczęło się {time}"
+                "since": "zaczęło się {time}",
+                "actions": {
+                    "open": "Otwórz",
+                    "answer": "Odpowiedz",
+                    "showCommand": "Pokaż polecenie",
+                    "changeLimits": "Zmień limity",
+                    "clearLimit": "Wyczyść limit teraz",
+                    "clearLimits": "Wyczyść limity teraz",
+                    "start": "Uruchom",
+                    "cancelRun": "Anuluj uruchomienie przepływu pracy…",
+                    "powerOn": "Włącz…",
+                    "powerOff": "Wyłącz…",
+                    "destroy": "Zniszcz…",
+                    "remove": "Usuń…"
+                }
             },
             "computers": {
                 "heading": "Komputery",

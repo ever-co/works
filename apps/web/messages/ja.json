@@ -16113,7 +16113,21 @@
                     "warn": "警告",
                     "info": "参考"
                 },
-                "since": "{time}から"
+                "since": "{time}から",
+                "actions": {
+                    "open": "開く",
+                    "answer": "回答する",
+                    "showCommand": "コマンドを表示",
+                    "changeLimits": "上限を変更",
+                    "clearLimit": "上限を今すぐ解除",
+                    "clearLimits": "すべての上限を今すぐ解除",
+                    "start": "起動",
+                    "cancelRun": "ワークフロー実行をキャンセル…",
+                    "powerOn": "電源を入れる…",
+                    "powerOff": "電源を切る…",
+                    "destroy": "破棄…",
+                    "remove": "削除…"
+                }
             },
             "computers": {
                 "heading": "コンピューター",
