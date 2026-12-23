@@ -92,7 +92,7 @@ function StepNavigation({
                     type="button"
                     onClick={() => onSelect(index)}
                     className={cn(
-                        'rounded-xl border px-4 py-3 text-left transition-colors',
+                        'rounded-xl border px-4 py-3 text-start transition-colors',
                         index === step
                             ? 'border-primary bg-primary/8'
                             : 'border-border dark:border-border-dark hover:border-primary/40',
@@ -155,7 +155,7 @@ function AuthModeOption({
             type="button"
             onClick={onClick}
             className={cn(
-                'rounded-xl border p-4 text-left transition-colors',
+                'rounded-xl border p-4 text-start transition-colors',
                 selected
                     ? 'border-primary bg-primary/8'
                     : 'border-border dark:border-border-dark bg-surface dark:bg-surface-dark',

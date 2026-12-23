@@ -118,7 +118,7 @@ export function WorkStatusCard({ work }: WorkStatusCardProps) {
                                 style={{ background: 'var(--gp-bar-track)' }}
                             >
                                 <div
-                                    className="absolute inset-y-0 left-0 rounded-full overflow-hidden transition-[width] duration-700 ease-out"
+                                    className="absolute inset-y-0 start-0 rounded-full overflow-hidden transition-[width] duration-700 ease-out"
                                     style={{
                                         width: `${progressPercentage}%`,
                                         background: 'var(--gp-bar-fill)',

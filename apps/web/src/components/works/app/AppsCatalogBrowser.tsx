@@ -52,7 +52,7 @@ export interface AppsCatalogBrowserProps {
 }
 
 const card = cn(
-    'h-full w-full rounded-lg border p-4 text-left transition-colors',
+    'h-full w-full rounded-lg border p-4 text-start transition-colors',
     'border-card-border dark:border-border-secondary-dark',
 );
 const badge =
@@ -126,7 +126,7 @@ export function AppsCatalogBrowser({ onPick, disabled }: AppsCatalogBrowserProps
             <label className="relative block">
                 <span className="sr-only">{t('searchLabel')}</span>
                 <Search
-                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
+                    className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
                     aria-hidden="true"
                 />
                 <input
@@ -136,7 +136,7 @@ export function AppsCatalogBrowser({ onPick, disabled }: AppsCatalogBrowserProps
                     placeholder={t('searchPlaceholder')}
                     disabled={disabled}
                     data-testid="apps-catalog-search"
-                    className="w-full rounded-md border border-card-border dark:border-border-secondary-dark bg-transparent py-2 pl-9 pr-3 text-sm"
+                    className="w-full rounded-md border border-card-border dark:border-border-secondary-dark bg-transparent py-2 ps-9 pe-3 text-sm"
                 />
             </label>
 

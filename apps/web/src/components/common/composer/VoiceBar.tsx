@@ -111,7 +111,7 @@ export function VoiceBar({
             <span
                 className={cn(
                     'relative flex shrink-0 items-center justify-center',
-                    compact ? 'ml-0.5 size-3.5' : 'ml-1 size-4',
+                    compact ? 'ms-0.5 size-3.5' : 'ms-1 size-4',
                 )}
                 aria-hidden="true"
             >
@@ -150,7 +150,7 @@ export function VoiceBar({
                 {t('listening')}
             </span>
 
-            <span className={cn('ml-auto flex items-center', compact ? 'gap-1' : 'gap-2')}>
+            <span className={cn('ms-auto flex items-center', compact ? 'gap-1' : 'gap-2')}>
                 <ElapsedClock startedAt={startedAt} compact={compact} />
 
                 <button

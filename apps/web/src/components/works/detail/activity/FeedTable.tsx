@@ -70,7 +70,7 @@ function entryHref(entry: FeedEntry, workId: string): { href: string; external: 
 }
 
 const HEADER_CELL_CLASS =
-    'px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark';
+    'px-4 py-3 text-start text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark';
 
 export function FeedTable({ entries, workId }: FeedTableProps) {
     const t = useTranslations('dashboard.workDetail.activity');

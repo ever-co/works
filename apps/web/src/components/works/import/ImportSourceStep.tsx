@@ -41,7 +41,7 @@ export function ImportSourceStep({
                     type="button"
                     onClick={() => onSourceMethodChange('url')}
                     className={cn(
-                        'p-5 rounded-xl border text-left transition-all cursor-pointer',
+                        'p-5 rounded-xl border text-start transition-all cursor-pointer',
                         'bg-card dark:bg-card-primary-dark',
                         sourceMethod === 'url'
                             ? 'border-button-primary dark:border-button-primary-dark shadow-sm'
@@ -63,7 +63,7 @@ export function ImportSourceStep({
                     type="button"
                     onClick={() => onSourceMethodChange('repository')}
                     className={cn(
-                        'p-5 rounded-xl border text-left transition-all cursor-pointer',
+                        'p-5 rounded-xl border text-start transition-all cursor-pointer',
                         'bg-card dark:bg-card-primary-dark',
                         sourceMethod === 'repository'
                             ? 'border-button-primary dark:border-button-primary-dark shadow-sm'

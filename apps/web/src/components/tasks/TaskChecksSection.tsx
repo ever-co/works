@@ -127,7 +127,7 @@ function CheckRow({
                                 // narrow Task view, so the exit code and duration stay visible
                                 // (CodeRabbit on #3045). Every other label keeps its single word.
                                 result.status === 'error' && result.reason === 'missingTool'
-                                    ? 'min-w-0 break-words text-right normal-case tracking-normal'
+                                    ? 'min-w-0 break-words text-end normal-case tracking-normal'
                                     : 'shrink-0',
                                 RESULT_TONES[result.status] ?? 'text-text-muted',
                             )}

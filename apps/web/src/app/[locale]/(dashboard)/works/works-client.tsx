@@ -249,7 +249,7 @@ export default function WorksClient({
                             <div
                                 key={card.label}
                                 className={cn(
-                                    'rounded-lg border px-3 py-2 bg-card dark:bg-card-primary-dark text-left min-w-[120px]',
+                                    'rounded-lg border px-3 py-2 bg-card dark:bg-card-primary-dark text-start min-w-[120px]',
                                     'border-border dark:border-border-dark transition-colors',
                                     card.active &&
                                         'border-primary/40 shadow-[0_0_0_1px_rgba(59,130,246,0.08)]',
@@ -292,7 +292,7 @@ export default function WorksClient({
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className={cn(
-                            'w-full px-4 py-2 pl-10 rounded-lg',
+                            'w-full px-4 py-2 ps-10 rounded-lg',
                             'bg-surface dark:bg-surface-dark',
                             'border border-border dark:border-border-dark',
                             'text-text dark:text-text-dark',
@@ -301,7 +301,7 @@ export default function WorksClient({
                         )}
                     />
                     <svg
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted dark:text-text-muted-dark"
+                        className="absolute start-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted dark:text-text-muted-dark"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"

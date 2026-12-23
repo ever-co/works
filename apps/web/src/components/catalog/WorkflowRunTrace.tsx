@@ -55,7 +55,7 @@ export function WorkflowRunTrace({ run, graph }: { run: WorkflowRunDetail; graph
                         key={`${node.nodeId}-${index}`}
                         className="flex flex-wrap items-center gap-3 text-sm"
                     >
-                        <span className="w-5 text-right tabular-nums text-text-muted">
+                        <span className="w-5 text-end tabular-nums text-text-muted">
                             {index + 1}
                         </span>
                         <span className="font-mono">{node.nodeId}</span>

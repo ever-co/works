@@ -197,7 +197,7 @@ export function KbXlsxViewerCanvas({
                                         <th
                                             key={i}
                                             data-testid="kb-xlsx-th"
-                                            className="border-b border-border px-2 py-1 text-left font-medium dark:border-border-dark"
+                                            className="border-b border-border px-2 py-1 text-start font-medium dark:border-border-dark"
                                         >
                                             {cell}
                                         </th>

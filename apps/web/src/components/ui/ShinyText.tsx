@@ -42,7 +42,7 @@ export function ShinyText({ text, stagger = 0.06, duration = 1.8, className }: S
         );
     }
     return (
-        <span className={className} aria-label={text}>
+        <span dir="ltr" className={className} aria-label={text}>
             {text.split('').map((char, i) => (
                 <span
                     key={i}

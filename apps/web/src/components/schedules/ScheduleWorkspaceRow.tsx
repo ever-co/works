@@ -92,7 +92,7 @@ export function ScheduleWorkspaceRow({
                 <span className="mr-1 text-xs text-text-muted dark:text-text-muted-dark @3xl/main:hidden">
                     {t('columns.agent')}:
                 </span>
-                {schedule.agentName ?? t('agentNone')}
+                <bdi>{schedule.agentName ?? t('agentNone')}</bdi>
             </div>
 
             <div role="cell" className="text-sm text-text-secondary dark:text-text-secondary-dark">

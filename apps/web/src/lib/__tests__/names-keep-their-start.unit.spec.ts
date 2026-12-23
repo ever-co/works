@@ -6,7 +6,7 @@ const SOURCE = join(__dirname, '..', '..');
 
 /** An element cut at its end that shows a value from the data: `<span className="truncate">{doc.title}`. */
 const CUT_NAME =
-    /<(?!code\b)\w+\b[^>]*\b(?:truncate|line-clamp-\d)\b[^>]*>\s*\{(?:markdownExcerpt\()?(\w+(?:\??\.\w+)+)/g;
+    /<(?!code\b)\w+\b(?:=>|[^>])*\b(?:truncate|line-clamp-\d)\b(?:=>|[^>])*>\s*\{(?:markdownExcerpt\()?(\w+(?:\??\.\w+)+)/g;
 
 /** Values that are no names: amounts, versions, and texts the app translates. */
 const NO_NAMES = new Set([

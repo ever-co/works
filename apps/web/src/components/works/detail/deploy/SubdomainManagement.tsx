@@ -240,7 +240,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                             ) : (
                                                 <Save className="w-4 h-4" />
                                             )}
-                                            <span className="ml-1">{t('saveButton')}</span>
+                                            <span className="ms-1">{t('saveButton')}</span>
                                         </Button>
                                     </div>
                                     <p className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark">

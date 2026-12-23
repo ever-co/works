@@ -88,7 +88,7 @@ export function CreationBlockTrio({ onSelect, labelSet = 'legacy' }: CreationBlo
             <button
                 onClick={() => onSelect('ai')}
                 className={cn(
-                    'rounded-lg p-4 text-left transition-all shadow-sm',
+                    'rounded-lg p-4 text-start transition-all shadow-sm',
                     'bg-white dark:bg-card-primary-dark',
                     'border border-card-border dark:border-white/9',
                     'hover:border-primary-500/50 dark:hover:border-white/20',
@@ -127,7 +127,7 @@ export function CreationBlockTrio({ onSelect, labelSet = 'legacy' }: CreationBlo
             <button
                 onClick={() => onSelect('manual')}
                 className={cn(
-                    'rounded-lg p-4 text-left transition-all shadow-sm',
+                    'rounded-lg p-4 text-start transition-all shadow-sm',
                     'bg-white dark:bg-card-primary-dark',
                     'border border-card-border dark:border-white/9',
                     'hover:border-primary-500/50 dark:hover:border-white/20',
@@ -166,7 +166,7 @@ export function CreationBlockTrio({ onSelect, labelSet = 'legacy' }: CreationBlo
             <button
                 onClick={() => onSelect('import')}
                 className={cn(
-                    'rounded-lg p-4 text-left transition-all shadow-sm',
+                    'rounded-lg p-4 text-start transition-all shadow-sm',
                     'bg-white dark:bg-card-primary-dark',
                     'border border-card-border dark:border-white/9',
                     'hover:border-primary-500/50 dark:hover:border-white/20',
