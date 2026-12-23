@@ -112,12 +112,11 @@ export function AppLicenseAttestationDialog({
 
                     {license.attestationText ? (
                         <blockquote
-                            dir="auto"
                             className="border-s-4 border-amber-400 ps-3 text-sm italic text-text dark:text-text-dark"
                             data-testid="app-license-attest-text"
                             data-text-id={license.attestationText.textId}
                         >
-                            {license.attestationText.text}
+                            <p dir="auto">{license.attestationText.text}</p>
                         </blockquote>
                     ) : (
                         <p className="text-sm text-text-secondary">{t('noText')}</p>

@@ -91,11 +91,10 @@ export async function EmbeddedKbViewer({ workId, idOrPath, className }: Embedded
                             🔒 {t(`lock.${doc.lockMode ?? 'full'}`)}
                         </span>
                     ) : null}
-                    <span
-                        dir="auto"
-                        className="ms-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60 truncate max-w-[60%]"
-                    >
-                        {doc.path}
+                    <span className="ms-auto min-w-0 font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60 max-w-[60%]">
+                        <span dir="auto" className="block truncate">
+                            {doc.path}
+                        </span>
                     </span>
                 </div>
                 <h3

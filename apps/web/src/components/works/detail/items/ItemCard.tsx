@@ -107,12 +107,11 @@ const ItemCardList = memo(function ItemCardList({
                     <ItemHealthBadge item={item} />
                 </div>
                 {item.description && (
-                    <p
-                        dir="auto"
-                        className="text-xs text-text-secondary dark:text-text-secondary-dark truncate mt-0.5 me-10"
-                    >
-                        {item.description}
-                    </p>
+                    <div className="mt-0.5 me-10 text-xs text-text-secondary dark:text-text-secondary-dark">
+                        <p dir="auto" className="truncate">
+                            {item.description}
+                        </p>
+                    </div>
                 )}
             </div>
 

@@ -177,12 +177,11 @@ export function AppHistoryTable({ workId, refreshKey }: AppHistoryTableProps) {
                                                 </code>
                                             ) : null}
                                             {row.commitSha && (
-                                                <code
-                                                    className="ms-1.5 text-text-muted"
-                                                    title={row.commitSha}
-                                                >
-                                                    {shortSha(row.commitSha)}
-                                                </code>
+                                                <span className="ms-1.5 text-text-muted">
+                                                    <code title={row.commitSha}>
+                                                        {shortSha(row.commitSha)}
+                                                    </code>
+                                                </span>
                                             )}
                                         </td>
                                         <td className="py-1.5 pe-3 text-xs text-text-secondary">
