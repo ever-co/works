@@ -13633,6 +13633,7 @@
                 "content": "Контент",
                 "dataSource": "Джерело даних",
                 "ai": "ШІ",
+                "mcp": "MCP",
                 "pipeline": "Пайплайн"
             },
             "capabilities": {

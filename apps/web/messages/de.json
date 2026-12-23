@@ -13873,6 +13873,7 @@
                 "content": "Inhalt",
                 "dataSource": "Datenquelle",
                 "ai": "KI",
+                "mcp": "MCP",
                 "pipeline": "Pipeline"
             },
             "capabilities": {

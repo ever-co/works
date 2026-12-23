@@ -14407,6 +14407,7 @@
                 "content": "Content",
                 "dataSource": "Data Source",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "Pipeline"
             },
             "capabilities": {

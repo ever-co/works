@@ -13633,6 +13633,7 @@
                 "content": "Контент",
                 "dataSource": "Источник данных",
                 "ai": "ИИ",
+                "mcp": "MCP",
                 "pipeline": "Пайплайн"
             },
             "capabilities": {

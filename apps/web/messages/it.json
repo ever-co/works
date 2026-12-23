@@ -13632,7 +13632,8 @@
                 "search": "Ricerca",
                 "content": "Contenuti",
                 "dataSource": "Sorgente dati",
-                "ai": "IA",
+                "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "Pipeline"
             },
             "capabilities": {

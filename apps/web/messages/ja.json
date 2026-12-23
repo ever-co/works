@@ -13633,6 +13633,7 @@
                 "content": "コンテンツ",
                 "dataSource": "データソース",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "パイプライン"
             },
             "capabilities": {

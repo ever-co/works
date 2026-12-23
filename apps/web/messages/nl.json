@@ -13633,6 +13633,7 @@
                 "content": "Inhoud",
                 "dataSource": "Gegevensbron",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "Pipeline"
             },
             "capabilities": {

@@ -13632,7 +13632,8 @@
                 "search": "Arama",
                 "content": "İçerik",
                 "dataSource": "Veri Kaynağı",
-                "ai": "Yapay Zeka",
+                "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "İş Akışı"
             },
             "capabilities": {

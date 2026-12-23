@@ -13633,6 +13633,7 @@
                 "content": "内容",
                 "dataSource": "数据源",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "流水线"
             },
             "capabilities": {

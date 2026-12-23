@@ -13872,7 +13872,8 @@
                 "search": "חיפוש",
                 "content": "תוכן",
                 "dataSource": "מקור נתונים",
-                "ai": "בינה מלאכותית",
+                "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "זרימת עבודה"
             },
             "capabilities": {

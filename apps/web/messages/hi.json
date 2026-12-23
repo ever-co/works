@@ -13632,7 +13632,8 @@
                 "search": "खोज",
                 "content": "सामग्री",
                 "dataSource": "डेटा स्रोत",
-                "ai": "एआई",
+                "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "पाइपलाइन"
             },
             "capabilities": {

@@ -13633,6 +13633,7 @@
                 "content": "Konten",
                 "dataSource": "Sumber Data",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "Pipeline"
             },
             "capabilities": {
@@ -13657,9 +13658,9 @@
                 "datastore": "Penyimpanan Data",
                 "vector-store": "Penyimpanan Vektor",
                 "dns": "DNS",
-                "dns-ensure-record": "DNS: Buat atau Perbarui Data",
-                "dns-record-exists": "DNS: Periksa Data",
-                "dns-remove-record": "DNS: Hapus Data",
+                "dns-ensure-record": "DNS: Buat atau Perbarui Catatan",
+                "dns-record-exists": "DNS: Periksa Catatan",
+                "dns-remove-record": "DNS: Hapus Catatan",
                 "dns-root-domain": "DNS: Domain Utama",
                 "email-inbound": "Email Masuk",
                 "email-outbound": "Email Keluar",

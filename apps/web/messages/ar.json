@@ -13873,6 +13873,7 @@
                 "content": "المحتوى",
                 "dataSource": "مصدر البيانات",
                 "ai": "الذكاء الاصطناعي",
+                "mcp": "MCP",
                 "pipeline": "خط الأنابيب"
             },
             "capabilities": {

@@ -13873,6 +13873,7 @@
                 "content": "Съдържание",
                 "dataSource": "Източник на данни",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "Тръбопровод"
             },
             "capabilities": {

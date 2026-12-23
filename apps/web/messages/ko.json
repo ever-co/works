@@ -13633,6 +13633,7 @@
                 "content": "콘텐츠",
                 "dataSource": "데이터 소스",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "파이프라인"
             },
             "capabilities": {

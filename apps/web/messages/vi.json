@@ -13633,6 +13633,7 @@
                 "content": "Nội dung",
                 "dataSource": "Nguồn dữ liệu",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "Pipeline"
             },
             "capabilities": {

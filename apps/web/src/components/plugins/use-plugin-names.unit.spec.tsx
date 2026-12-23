@@ -50,7 +50,16 @@ describe('usePluginNames', () => {
 
     it.each(localeNames())('names each kind of paid use in %s', (locale) => {
         const names = namesIn(locale);
-        const usages = ['ai', 'search', 'screenshot', 'extractor', 'email', 'metrics', 'build'];
+        const usages = [
+            'ai',
+            'mcp',
+            'search',
+            'screenshot',
+            'extractor',
+            'email',
+            'metrics',
+            'build',
+        ];
         for (const usage of usages) {
             expect(names.usageName(usage)).not.toBe(usage);
             expect(names.usageName(usage)).not.toContain('dashboard.');
@@ -61,6 +70,6 @@ describe('usePluginNames', () => {
         const names = namesIn('de');
         expect(names.categoryName('quantum-relay')).toBe('Quantum Relay');
         expect(names.capabilityName('quantum-relay')).toBe('Quantum Relay');
-        expect(names.usageName('mcp')).toBe('mcp');
+        expect(names.usageName('quantum_relay')).toBe('quantum_relay');
     });
 });

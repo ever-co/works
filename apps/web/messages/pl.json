@@ -13633,6 +13633,7 @@
                 "content": "Zawartość",
                 "dataSource": "Źródło danych",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "Potok"
             },
             "capabilities": {

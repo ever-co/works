@@ -13633,6 +13633,7 @@
                 "content": "เนื้อหา",
                 "dataSource": "แหล่งข้อมูล",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "กระบวนการ"
             },
             "capabilities": {

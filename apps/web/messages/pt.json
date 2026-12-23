@@ -13633,6 +13633,7 @@
                 "content": "Conteúdo",
                 "dataSource": "Fonte de Dados",
                 "ai": "IA",
+                "mcp": "MCP",
                 "pipeline": "Pipeline"
             },
             "capabilities": {

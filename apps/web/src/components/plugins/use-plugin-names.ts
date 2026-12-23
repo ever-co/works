@@ -5,8 +5,9 @@ import { pluginCapabilityName } from './plugin-capability-name';
 /** The text for each kind of paid use that a spend row or a run receipt names. */
 const USAGE_KEYS: Record<string, string> = {
     ai: 'categories.ai',
-    search: 'categories.search',
-    screenshot: 'categories.screenshot',
+    mcp: 'categories.mcp',
+    search: 'capabilities.search',
+    screenshot: 'capabilities.screenshot',
     extractor: 'categories.content',
     email: 'capabilities.email-outbound',
     notification_channel: 'capabilities.notification-channel',
