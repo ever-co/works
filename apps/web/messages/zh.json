@@ -8840,6 +8840,8 @@
                 "deleteMarkdownRepositoryDescription": "删除包含 README 的 Markdown 仓库",
                 "deleteWebsiteRepository": "删除 Work 仓库",
                 "deleteWebsiteRepositoryDescription": "移除已部署的 Work 仓库",
+                "deleteAppWorkloadsNotRemoved": "App Work 已删除，但无法从 {target} 移除其应用：{reason}",
+                "deleteAppRepositoryNotOurs": "{fullName} 不是由此 Work 创建的，因此无法从这里删除。",
                 "deleteConfirm": "您确定吗？",
                 "deleteConfirmDetail": "此操作无法撤销。Work 和选定的仓库将被永久删除。",
                 "confirmWorkName": "输入 Work 名称以确认",

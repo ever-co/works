@@ -8840,6 +8840,8 @@
                 "deleteMarkdownRepositoryDescription": "README가 포함된 마크다운 저장소 제거",
                 "deleteWebsiteRepository": "Work 저장소 삭제",
                 "deleteWebsiteRepositoryDescription": "배포된 Work 저장소 제거",
+                "deleteAppWorkloadsNotRemoved": "App Work는 삭제되었지만 앱을 {target}에서 제거하지 못했습니다: {reason}",
+                "deleteAppRepositoryNotOurs": "이 Work가 만든 저장소가 아니므로 {fullName}을(를) 여기서 삭제할 수 없습니다.",
                 "deleteConfirm": "정말 확실한가요?",
                 "deleteConfirmDetail": "이 작업은 취소할 수 없습니다. Work와 선택된 저장소가 영구적으로 삭제됩니다.",
                 "confirmWorkName": "확인을 위해 Work 이름 입력",

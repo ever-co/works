@@ -8840,6 +8840,8 @@
                 "deleteMarkdownRepositoryDescription": "Verwijder de markdown-repository met de README",
                 "deleteWebsiteRepository": "Work-repository verwijderen",
                 "deleteWebsiteRepositoryDescription": "Verwijder de gedeployde Work-repository",
+                "deleteAppWorkloadsNotRemoved": "Het App Work is verwijderd, maar de app kon niet worden verwijderd uit {target}: {reason}",
+                "deleteAppRepositoryNotOurs": "Dit Work heeft {fullName} niet aangemaakt, dus de repository kan hier niet worden verwijderd.",
                 "deleteConfirm": "Weet je het absoluut zeker?",
                 "deleteConfirmDetail": "Deze actie kan niet ongedaan worden gemaakt. Het Work en geselecteerde repositories worden permanent verwijderd.",
                 "confirmWorkName": "Typ Work-naam om te bevestigen",

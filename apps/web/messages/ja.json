@@ -8840,6 +8840,8 @@
                 "deleteMarkdownRepositoryDescription": "README を含む Markdown リポジトリを削除",
                 "deleteWebsiteRepository": "Work リポジトリを削除",
                 "deleteWebsiteRepositoryDescription": "デプロイされた Work リポジトリを削除",
+                "deleteAppWorkloadsNotRemoved": "App Work は削除されましたが、アプリを {target} から削除できませんでした: {reason}",
+                "deleteAppRepositoryNotOurs": "{fullName} はこの Work が作成したものではないため、ここからは削除できません。",
                 "deleteConfirm": "本当に削除しますか？",
                 "deleteConfirmDetail": "この操作は元に戻せません。Work と選択したリポジトリが永久に削除されます。",
                 "confirmWorkName": "削除確認のため Work 名を入力",

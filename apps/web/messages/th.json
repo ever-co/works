@@ -8840,6 +8840,8 @@
                 "deleteMarkdownRepositoryDescription": "ลบคลัง Markdown ที่มี README",
                 "deleteWebsiteRepository": "ลบคลัง Work",
                 "deleteWebsiteRepositoryDescription": "ลบคลัง Work ที่ปรับใช้แล้ว",
+                "deleteAppWorkloadsNotRemoved": "ลบ App Work แล้ว แต่ไม่สามารถนำแอปออกจาก {target} ได้: {reason}",
+                "deleteAppRepositoryNotOurs": "Work นี้ไม่ได้สร้าง {fullName} จึงลบคลังนี้จากที่นี่ไม่ได้",
                 "deleteConfirm": "คุณแน่ใจหรือไม่?",
                 "deleteConfirmDetail": "การดำเนินการนี้ไม่สามารถย้อนกลับได้ Work และคลังที่เลือกจะถูกลบอย่างถาวร",
                 "confirmWorkName": "พิมพ์ชื่อ Work เพื่อยืนยัน",

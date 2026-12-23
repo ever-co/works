@@ -8840,6 +8840,8 @@
                 "deleteMarkdownRepositoryDescription": "Видалити репозиторій markdown, що містить README",
                 "deleteWebsiteRepository": "Видалити репозиторій Work",
                 "deleteWebsiteRepositoryDescription": "Видалити розгорнутий репозиторій Work",
+                "deleteAppWorkloadsNotRemoved": "App Work видалено, але його застосунок не вдалося прибрати з {target}: {reason}",
+                "deleteAppRepositoryNotOurs": "Цей Work не створював {fullName}, тому видалити репозиторій звідси не можна.",
                 "deleteConfirm": "Ви впевнені?",
                 "deleteConfirmDetail": "Цю дію не можна скасувати. Work та вибрані репозиторії будуть безповоротно видалені.",
                 "confirmWorkName": "Введіть назву Work для підтвердження",

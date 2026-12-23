@@ -8840,6 +8840,8 @@
                 "deleteMarkdownRepositoryDescription": "README içeren markdown deposunu kaldırın",
                 "deleteWebsiteRepository": "Work deposunu sil",
                 "deleteWebsiteRepositoryDescription": "Dağıtılmış Work deposunu kaldırın",
+                "deleteAppWorkloadsNotRemoved": "App Work silindi ancak uygulaması {target} üzerinden kaldırılamadı: {reason}",
+                "deleteAppRepositoryNotOurs": "{fullName} bu Work tarafından oluşturulmadı, bu yüzden buradan silinemez.",
                 "deleteConfirm": "Tamamen emin misiniz?",
                 "deleteConfirmDetail": "Bu işlem geri alınamaz. Work ve seçilen depolar kalıcı olarak silinecek.",
                 "confirmWorkName": "Onaylamak için Work adını yazın",

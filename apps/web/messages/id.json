@@ -8840,6 +8840,8 @@
                 "deleteMarkdownRepositoryDescription": "Hapus repositori markdown yang berisi README",
                 "deleteWebsiteRepository": "Hapus repositori Work",
                 "deleteWebsiteRepositoryDescription": "Hapus repositori Work yang dideploy",
+                "deleteAppWorkloadsNotRemoved": "App Work telah dihapus, tetapi aplikasinya tidak dapat dihapus dari {target}: {reason}",
+                "deleteAppRepositoryNotOurs": "Work ini tidak membuat {fullName}, jadi repositori itu tidak dapat dihapus dari sini.",
                 "deleteConfirm": "Apakah Anda benar-benar yakin?",
                 "deleteConfirmDetail": "Tindakan ini tidak dapat dibatalkan. Work dan repositori yang dipilih akan dihapus secara permanen.",
                 "confirmWorkName": "Ketik nama Work untuk konfirmasi",

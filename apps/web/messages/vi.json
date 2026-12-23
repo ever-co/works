@@ -8840,6 +8840,8 @@
                 "deleteMarkdownRepositoryDescription": "Xóa kho lưu trữ markdown chứa README",
                 "deleteWebsiteRepository": "Xóa kho lưu trữ Work",
                 "deleteWebsiteRepositoryDescription": "Xóa kho lưu trữ Work đã triển khai",
+                "deleteAppWorkloadsNotRemoved": "Đã xóa App Work, nhưng không thể gỡ ứng dụng của nó khỏi {target}: {reason}",
+                "deleteAppRepositoryNotOurs": "Work này không tạo ra {fullName}, nên không thể xóa kho lưu trữ đó từ đây.",
                 "deleteConfirm": "Bạn có chắc chắn không?",
                 "deleteConfirmDetail": "Hành động này không thể hoàn tác. Work và các kho lưu trữ được chọn sẽ bị xóa vĩnh viễn.",
                 "confirmWorkName": "Nhập tên Work để xác nhận",

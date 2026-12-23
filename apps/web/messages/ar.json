@@ -9081,6 +9081,8 @@
                 "deleteMarkdownRepositoryDescription": "إزالة مستودع Markdown الذي يحتوي على README",
                 "deleteWebsiteRepository": "حذف مستودع الـ Work",
                 "deleteWebsiteRepositoryDescription": "إزالة مستودع الـ Work المنشور",
+                "deleteAppWorkloadsNotRemoved": "تم حذف الـ App Work، لكن تعذّرت إزالة تطبيقه من {target}: {reason}",
+                "deleteAppRepositoryNotOurs": "لم يُنشئ هذا الـ Work المستودع {fullName}، لذا لا يمكن حذفه من هنا.",
                 "deleteConfirm": "هل أنت متأكد تمامًا؟",
                 "deleteConfirmDetail": "هذا الإجراء لا يمكن التراجع عنه. سيتم حذف الـ Work والمستودعات المحددة نهائيًا.",
                 "confirmWorkName": "اكتب اسم الـ Work للتأكيد",

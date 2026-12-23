@@ -9081,6 +9081,8 @@
                 "deleteMarkdownRepositoryDescription": "הסר את מאגר ה-Markdown המכיל את ה-README",
                 "deleteWebsiteRepository": "מחק את מאגר ה-Work",
                 "deleteWebsiteRepositoryDescription": "הסר את מאגר ה-Work שנפרס",
+                "deleteAppWorkloadsNotRemoved": "ה-App Work נמחק, אבל לא ניתן היה להסיר את האפליקציה שלו מתוך {target}: {reason}",
+                "deleteAppRepositoryNotOurs": "ה-Work הזה לא יצר את {fullName}, ולכן אי אפשר למחוק את המאגר מכאן.",
                 "deleteConfirm": "האם אתה בטוח לחלוטין?",
                 "deleteConfirmDetail": "פעולה זו אינה ניתנת לביטול. ה-Work והמאגרים הנבחרים יימחקו לצמיתות.",
                 "confirmWorkName": "הקלד את שם ה-Work לאישור",

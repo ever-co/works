@@ -8840,6 +8840,8 @@
                 "deleteMarkdownRepositoryDescription": "README युक्त मार्कडाउन रिपॉजिटरी हटाएं",
                 "deleteWebsiteRepository": "Work रिपॉजिटरी हटाएं",
                 "deleteWebsiteRepositoryDescription": "डिप्लॉय की गई Work रिपॉजिटरी हटाएं",
+                "deleteAppWorkloadsNotRemoved": "App Work हटा दिया गया, लेकिन उसका ऐप {target} से नहीं हटाया जा सका: {reason}",
+                "deleteAppRepositoryNotOurs": "{fullName} को इस Work ने नहीं बनाया, इसलिए उसे यहाँ से हटाया नहीं जा सकता।",
                 "deleteConfirm": "क्या आप बिल्कुल सुनिश्चित हैं?",
                 "deleteConfirmDetail": "यह क्रिया पूर्ववत नहीं की जा सकती। Work और चयनित रिपॉजिटरी स्थायी रूप से हटा दी जाएंगी।",
                 "confirmWorkName": "पुष्टि के लिए Work का नाम टाइप करें",

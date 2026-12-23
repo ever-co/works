@@ -9081,6 +9081,8 @@
                 "deleteMarkdownRepositoryDescription": "Премахни репозитория с markdown, съдържащ README",
                 "deleteWebsiteRepository": "Изтрий репозитория на Work",
                 "deleteWebsiteRepositoryDescription": "Премахни разположения репозиторий на Work",
+                "deleteAppWorkloadsNotRemoved": "App Work е изтрит, но приложението му не можа да бъде премахнато от {target}: {reason}",
+                "deleteAppRepositoryNotOurs": "Този Work не е създал {fullName}, затова репозиторият не може да бъде изтрит оттук.",
                 "deleteConfirm": "Наистина ли сте сигурни?",
                 "deleteConfirmDetail": "Това действие не може да бъде отменено. Този Work и избраните репозитории ще бъдат трайно изтрити.",
                 "confirmWorkName": "Въведете името на Work за потвърждение",

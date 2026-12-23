@@ -9081,6 +9081,8 @@
                 "deleteMarkdownRepositoryDescription": "Eliminar el repositorio de markdown que contiene el README",
                 "deleteWebsiteRepository": "Eliminar repositorio del Work",
                 "deleteWebsiteRepositoryDescription": "Eliminar el repositorio del Work desplegado",
+                "deleteAppWorkloadsNotRemoved": "El App Work se eliminó, pero su app no se pudo quitar de {target}: {reason}",
+                "deleteAppRepositoryNotOurs": "Este Work no creó {fullName}, así que el repositorio no se puede eliminar desde aquí.",
                 "deleteConfirm": "¿Estás absolutamente seguro?",
                 "deleteConfirmDetail": "Esta acción no se puede deshacer. El Work y los repositorios seleccionados se eliminarán permanentemente.",
                 "confirmWorkName": "Escribe el nombre del Work para confirmar",
