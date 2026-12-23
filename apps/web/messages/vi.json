@@ -8098,6 +8098,97 @@
                     "saving": "Đang lưu...",
                     "saveSuccess": "Đã lưu cài đặt kiểm tra nguồn",
                     "saveFailed": "Không thể lưu cài đặt kiểm tra nguồn"
+                },
+                "import": {
+                    "button": "Nhập",
+                    "title": "Nhập các mục",
+                    "description": "Tải lên tệp CSV hoặc Excel. Chưa có gì được ghi cho đến khi bạn xác nhận việc nhập.",
+                    "close": "Đóng",
+                    "dismiss": "Ẩn",
+                    "steps": {
+                        "upload": "Tải lên",
+                        "mapping": "Ánh xạ",
+                        "preview": "Xem trước",
+                        "confirm": "Xác nhận",
+                        "results": "Kết quả"
+                    },
+                    "cancel": "Hủy",
+                    "back": "Quay lại",
+                    "continue": "Tiếp tục",
+                    "confirmImport": "Xác nhận nhập",
+                    "done": "Xong",
+                    "errors": {
+                        "fileType": "Tệp phải là .csv, .xls hoặc .xlsx",
+                        "validate": "Không thể kiểm tra tệp",
+                        "execute": "Không thể thực hiện việc nhập",
+                        "sample": "Không tải được tệp mẫu",
+                        "sampleReason": "Không tải được tệp mẫu: {reason}",
+                        "request": "Yêu cầu không thành công ({status})"
+                    },
+                    "upload": {
+                        "checking": "Đang đọc và kiểm tra tệp…",
+                        "drop": "Kéo tệp CSV hoặc Excel vào đây",
+                        "or": "hoặc",
+                        "browse": "Chọn tệp",
+                        "limit": "Tối đa {count} hàng mỗi lần tải lên. Chỉ nhận CSV / XLSX / XLS.",
+                        "sampleHint": "Bạn cần tệp mẫu để bắt đầu?",
+                        "sampleCsv": "Tải mẫu CSV",
+                        "sampleExcel": "Tải mẫu Excel",
+                        "downloadingCsv": "Đang tải CSV…",
+                        "downloadingExcel": "Đang tải Excel…"
+                    },
+                    "mapping": {
+                        "intro": "Ghép mỗi cột trong tệp với một trường của mục. Bắt buộc: <code>name</code>, <code>description</code>, <code>source_url</code> và <code>category</code> (hoặc <code>categories</code>).",
+                        "fileColumn": "Cột trong tệp",
+                        "itemField": "Trường của mục",
+                        "skip": "(bỏ qua)",
+                        "alreadyMapped": "Đã được ghép"
+                    },
+                    "preview": {
+                        "total": "Tổng số hàng",
+                        "valid": "Hợp lệ",
+                        "invalid": "Không hợp lệ",
+                        "duplicates": "Trùng lặp",
+                        "note": "Chưa có gì được ghi. Bạn xác nhận việc nhập ở bước tiếp theo.",
+                        "row": "Hàng",
+                        "status": "Trạng thái",
+                        "problems": "Lỗi / cảnh báo",
+                        "rowValid": "Hợp lệ",
+                        "rowInvalid": "Không hợp lệ",
+                        "rowDuplicate": "Trùng lặp",
+                        "duplicateOf": "Trùng với mục đã có",
+                        "firstRows": "Đang hiển thị {shown} hàng đầu tiên trong tổng số {total}."
+                    },
+                    "confirm": {
+                        "intro": "Đã sẵn sàng để nhập. Chọn cách xử lý mục trùng lặp và trường còn thiếu, rồi nhấp vào <strong>{action}</strong>.",
+                        "duplicates": "Xử lý mục trùng lặp",
+                        "skip": "Bỏ qua mục trùng lặp (khuyên dùng)",
+                        "update": "Cập nhật các mục đã có",
+                        "skipHint": "Số hàng trùng lặp sẽ bỏ qua: {count}",
+                        "updateHint": "Số mục đã có sẽ bị ghi đè: {count}",
+                        "status": "Trạng thái mặc định cho mục mới",
+                        "pending": "Đang chờ",
+                        "published": "Đã xuất bản",
+                        "statusHint": "Áp dụng cho các hàng không có trạng thái riêng.",
+                        "summary": "Tóm tắt",
+                        "create": "Số mục sẽ tạo: <value>{count}</value>",
+                        "createOrUpdate": "Số mục sẽ tạo hoặc cập nhật: <value>{count}</value>",
+                        "invalidRows": "Số hàng không hợp lệ sẽ bỏ qua: <value>{count}</value>",
+                        "duplicateRows": "Số hàng trùng lặp sẽ bỏ qua: <value>{count}</value>",
+                        "commitNote": "Một commit duy nhất sẽ được thêm vào kho dữ liệu. Nếu tắt phê duyệt tự động, một Pull Request sẽ được mở thay thế."
+                    },
+                    "results": {
+                        "completed": "Đã nhập xong.",
+                        "created": "Đã tạo",
+                        "updated": "Đã cập nhật",
+                        "skipped": "Đã bỏ qua",
+                        "errors": "Lỗi",
+                        "prOpened": "Đã mở Pull Request #{number}",
+                        "prNote": "Các mục sẽ xuất hiện sau khi Pull Request được hợp nhất.",
+                        "directCommit": "Các mục đã được commit trực tiếp vào nhánh chính (phê duyệt tự động đang bật).",
+                        "rowErrors": "Lỗi theo từng hàng",
+                        "rowError": "<strong>Hàng {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {

@@ -8098,6 +8098,97 @@
                     "saving": "सहेज रहे हैं...",
                     "saveSuccess": "स्रोत सत्यापन सेटिंग्स सहेजी गईं",
                     "saveFailed": "स्रोत सत्यापन सेटिंग्स सहेजने में विफल"
+                },
+                "import": {
+                    "button": "आयात करें",
+                    "title": "आइटम आयात करें",
+                    "description": "CSV या Excel फ़ाइल अपलोड करें। जब तक आप आयात की पुष्टि नहीं करते, कुछ भी लिखा नहीं जाता।",
+                    "close": "बंद करें",
+                    "dismiss": "हटाएँ",
+                    "steps": {
+                        "upload": "अपलोड",
+                        "mapping": "मैपिंग",
+                        "preview": "पूर्वावलोकन",
+                        "confirm": "पुष्टि",
+                        "results": "परिणाम"
+                    },
+                    "cancel": "रद्द करें",
+                    "back": "पीछे",
+                    "continue": "जारी रखें",
+                    "confirmImport": "आयात की पुष्टि करें",
+                    "done": "हो गया",
+                    "errors": {
+                        "fileType": "फ़ाइल .csv, .xls या .xlsx होनी चाहिए",
+                        "validate": "फ़ाइल की जाँच नहीं हो सकी",
+                        "execute": "आयात पूरा नहीं हो सका",
+                        "sample": "नमूना डाउनलोड नहीं हो सका",
+                        "sampleReason": "नमूना डाउनलोड नहीं हो सका: {reason}",
+                        "request": "अनुरोध विफल रहा ({status})"
+                    },
+                    "upload": {
+                        "checking": "फ़ाइल पढ़ी और जाँची जा रही है…",
+                        "drop": "CSV या Excel फ़ाइल यहाँ खींचकर लाएँ",
+                        "or": "या",
+                        "browse": "फ़ाइल चुनें",
+                        "limit": "प्रति अपलोड अधिकतम {count} पंक्तियाँ। केवल CSV / XLSX / XLS।",
+                        "sampleHint": "शुरुआत के लिए नमूना चाहिए?",
+                        "sampleCsv": "नमूना CSV डाउनलोड करें",
+                        "sampleExcel": "नमूना Excel डाउनलोड करें",
+                        "downloadingCsv": "CSV डाउनलोड हो रहा है…",
+                        "downloadingExcel": "Excel डाउनलोड हो रहा है…"
+                    },
+                    "mapping": {
+                        "intro": "अपनी फ़ाइल के हर कॉलम को आइटम के किसी फ़ील्ड से जोड़ें। आवश्यक: <code>name</code>, <code>description</code>, <code>source_url</code> और <code>category</code> (या <code>categories</code>)।",
+                        "fileColumn": "फ़ाइल का कॉलम",
+                        "itemField": "आइटम का फ़ील्ड",
+                        "skip": "(छोड़ें)",
+                        "alreadyMapped": "पहले से जुड़ा है"
+                    },
+                    "preview": {
+                        "total": "कुल पंक्तियाँ",
+                        "valid": "मान्य",
+                        "invalid": "अमान्य",
+                        "duplicates": "डुप्लिकेट",
+                        "note": "अभी कुछ भी लिखा नहीं गया है। आयात की पुष्टि आप अगले चरण में करेंगे।",
+                        "row": "पंक्ति",
+                        "status": "स्थिति",
+                        "problems": "त्रुटियाँ / चेतावनियाँ",
+                        "rowValid": "मान्य",
+                        "rowInvalid": "अमान्य",
+                        "rowDuplicate": "डुप्लिकेट",
+                        "duplicateOf": "मौजूदा आइटम का डुप्लिकेट",
+                        "firstRows": "{total} में से पहली {shown} पंक्तियाँ दिखाई जा रही हैं।"
+                    },
+                    "confirm": {
+                        "intro": "आयात के लिए तैयार। चुनें कि डुप्लिकेट और छूटे हुए फ़ील्ड का क्या करना है, फिर <strong>{action}</strong> पर क्लिक करें।",
+                        "duplicates": "डुप्लिकेट का क्या करें",
+                        "skip": "डुप्लिकेट छोड़ें (अनुशंसित)",
+                        "update": "मौजूदा आइटम अपडेट करें",
+                        "skipHint": "छोड़ी जाने वाली डुप्लिकेट पंक्तियाँ: {count}",
+                        "updateHint": "बदले जाने वाले मौजूदा आइटम: {count}",
+                        "status": "नए आइटम की डिफ़ॉल्ट स्थिति",
+                        "pending": "लंबित",
+                        "published": "प्रकाशित",
+                        "statusHint": "उन पंक्तियों पर लागू जिनकी अपनी स्थिति नहीं है।",
+                        "summary": "सारांश",
+                        "create": "बनाए जाने वाले आइटम: <value>{count}</value>",
+                        "createOrUpdate": "बनाए या अपडेट किए जाने वाले आइटम: <value>{count}</value>",
+                        "invalidRows": "छोड़ी जाने वाली अमान्य पंक्तियाँ: <value>{count}</value>",
+                        "duplicateRows": "छोड़ी जाने वाली डुप्लिकेट पंक्तियाँ: <value>{count}</value>",
+                        "commitNote": "डेटा रिपॉजिटरी में एक ही कमिट जोड़ा जाएगा। यदि स्वतः स्वीकृति बंद है, तो इसके बजाय एक पुल रिक्वेस्ट खोला जाता है।"
+                    },
+                    "results": {
+                        "completed": "आयात पूरा हुआ।",
+                        "created": "बनाए गए",
+                        "updated": "अपडेट किए गए",
+                        "skipped": "छोड़े गए",
+                        "errors": "त्रुटियाँ",
+                        "prOpened": "पुल रिक्वेस्ट #{number} खोला गया",
+                        "prNote": "पुल रिक्वेस्ट मर्ज होने के बाद आइटम दिखाई देंगे।",
+                        "directCommit": "आइटम सीधे मुख्य ब्रांच में कमिट किए गए (स्वतः स्वीकृति चालू है)।",
+                        "rowErrors": "पंक्ति के अनुसार त्रुटियाँ",
+                        "rowError": "<strong>पंक्ति {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {

@@ -8098,6 +8098,97 @@
                     "saving": "保存中...",
                     "saveSuccess": "来源验证设置已保存",
                     "saveFailed": "保存来源验证设置失败"
+                },
+                "import": {
+                    "button": "导入",
+                    "title": "导入项目",
+                    "description": "上传 CSV 或 Excel 文件。在您确认导入之前，不会写入任何内容。",
+                    "close": "关闭",
+                    "dismiss": "隐藏",
+                    "steps": {
+                        "upload": "上传",
+                        "mapping": "映射",
+                        "preview": "预览",
+                        "confirm": "确认",
+                        "results": "结果"
+                    },
+                    "cancel": "取消",
+                    "back": "返回",
+                    "continue": "继续",
+                    "confirmImport": "确认导入",
+                    "done": "完成",
+                    "errors": {
+                        "fileType": "文件必须是 .csv、.xls 或 .xlsx 格式",
+                        "validate": "无法检查该文件",
+                        "execute": "无法执行导入",
+                        "sample": "示例下载失败",
+                        "sampleReason": "示例下载失败：{reason}",
+                        "request": "请求失败（{status}）"
+                    },
+                    "upload": {
+                        "checking": "正在读取并检查文件…",
+                        "drop": "将 CSV 或 Excel 文件拖到此处",
+                        "or": "或",
+                        "browse": "选择文件",
+                        "limit": "每次上传最多 {count} 行。仅支持 CSV / XLSX / XLS。",
+                        "sampleHint": "需要一个起点吗？",
+                        "sampleCsv": "下载 CSV 示例",
+                        "sampleExcel": "下载 Excel 示例",
+                        "downloadingCsv": "正在下载 CSV…",
+                        "downloadingExcel": "正在下载 Excel…"
+                    },
+                    "mapping": {
+                        "intro": "将文件中的每一列对应到项目字段。必填：<code>name</code>、<code>description</code>、<code>source_url</code> 和 <code>category</code>（或 <code>categories</code>）。",
+                        "fileColumn": "文件列",
+                        "itemField": "项目字段",
+                        "skip": "（跳过）",
+                        "alreadyMapped": "已被对应"
+                    },
+                    "preview": {
+                        "total": "总行数",
+                        "valid": "有效",
+                        "invalid": "无效",
+                        "duplicates": "重复",
+                        "note": "尚未写入任何内容。您将在下一步确认导入。",
+                        "row": "行",
+                        "status": "状态",
+                        "problems": "错误 / 警告",
+                        "rowValid": "有效",
+                        "rowInvalid": "无效",
+                        "rowDuplicate": "重复",
+                        "duplicateOf": "与现有项目重复",
+                        "firstRows": "显示前 {shown} 行，共 {total} 行。"
+                    },
+                    "confirm": {
+                        "intro": "可以导入了。请选择如何处理重复项和缺失字段，然后点击<strong>{action}</strong>。",
+                        "duplicates": "重复项处理",
+                        "skip": "跳过重复项（推荐）",
+                        "update": "更新现有项目",
+                        "skipHint": "将跳过的重复行：{count}",
+                        "updateHint": "将覆盖的现有项目：{count}",
+                        "status": "新项目的默认状态",
+                        "pending": "待定",
+                        "published": "已发布",
+                        "statusHint": "适用于未指定状态的行。",
+                        "summary": "摘要",
+                        "create": "将创建的项目：<value>{count}</value>",
+                        "createOrUpdate": "将创建或更新的项目：<value>{count}</value>",
+                        "invalidRows": "将跳过的无效行：<value>{count}</value>",
+                        "duplicateRows": "将跳过的重复行：<value>{count}</value>",
+                        "commitNote": "数据仓库中将新增一次提交。如果自动批准已关闭，则会改为创建拉取请求。"
+                    },
+                    "results": {
+                        "completed": "导入已完成。",
+                        "created": "已创建",
+                        "updated": "已更新",
+                        "skipped": "已跳过",
+                        "errors": "错误",
+                        "prOpened": "已创建拉取请求 #{number}",
+                        "prNote": "拉取请求合并后，项目就会显示。",
+                        "directCommit": "项目已直接提交到主分支（自动批准已开启）。",
+                        "rowErrors": "各行错误",
+                        "rowError": "<strong>第 {row} 行：</strong>{message}"
+                    }
                 }
             },
             "generator": {

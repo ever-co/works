@@ -8338,6 +8338,97 @@
                     "saving": "Wird gespeichert…",
                     "saveSuccess": "Quellenvalidierungseinstellungen gespeichert",
                     "saveFailed": "Quellenvalidierungseinstellungen konnten nicht gespeichert werden"
+                },
+                "import": {
+                    "button": "Importieren",
+                    "title": "Einträge importieren",
+                    "description": "Laden Sie eine CSV- oder Excel-Datei hoch. Bis Sie den Import bestätigen, wird nichts geschrieben.",
+                    "close": "Schließen",
+                    "dismiss": "Ausblenden",
+                    "steps": {
+                        "upload": "Hochladen",
+                        "mapping": "Zuordnung",
+                        "preview": "Vorschau",
+                        "confirm": "Bestätigen",
+                        "results": "Ergebnisse"
+                    },
+                    "cancel": "Abbrechen",
+                    "back": "Zurück",
+                    "continue": "Weiter",
+                    "confirmImport": "Import bestätigen",
+                    "done": "Fertig",
+                    "errors": {
+                        "fileType": "Die Datei muss .csv, .xls oder .xlsx sein",
+                        "validate": "Die Datei konnte nicht geprüft werden",
+                        "execute": "Der Import konnte nicht ausgeführt werden",
+                        "sample": "Die Beispieldatei konnte nicht heruntergeladen werden",
+                        "sampleReason": "Die Beispieldatei konnte nicht heruntergeladen werden: {reason}",
+                        "request": "Anfrage fehlgeschlagen ({status})"
+                    },
+                    "upload": {
+                        "checking": "Datei wird gelesen und geprüft…",
+                        "drop": "Ziehen Sie eine CSV- oder Excel-Datei hierher",
+                        "or": "oder",
+                        "browse": "Datei auswählen",
+                        "limit": "Höchstens {count} Zeilen pro Upload. Nur CSV / XLSX / XLS.",
+                        "sampleHint": "Brauchen Sie eine Vorlage?",
+                        "sampleCsv": "CSV-Beispiel herunterladen",
+                        "sampleExcel": "Excel-Beispiel herunterladen",
+                        "downloadingCsv": "CSV wird heruntergeladen…",
+                        "downloadingExcel": "Excel wird heruntergeladen…"
+                    },
+                    "mapping": {
+                        "intro": "Ordnen Sie jeder Spalte Ihrer Datei ein Feld des Eintrags zu. Erforderlich: <code>name</code>, <code>description</code>, <code>source_url</code> und <code>category</code> (oder <code>categories</code>).",
+                        "fileColumn": "Spalte der Datei",
+                        "itemField": "Feld des Eintrags",
+                        "skip": "(überspringen)",
+                        "alreadyMapped": "Bereits zugeordnet"
+                    },
+                    "preview": {
+                        "total": "Zeilen gesamt",
+                        "valid": "Gültig",
+                        "invalid": "Ungültig",
+                        "duplicates": "Duplikate",
+                        "note": "Noch wird nichts geschrieben. Im nächsten Schritt bestätigen Sie den Import.",
+                        "row": "Zeile",
+                        "status": "Status",
+                        "problems": "Fehler / Warnungen",
+                        "rowValid": "Gültig",
+                        "rowInvalid": "Ungültig",
+                        "rowDuplicate": "Duplikat",
+                        "duplicateOf": "Duplikat eines vorhandenen Eintrags",
+                        "firstRows": "Die ersten {shown} von {total} Zeilen werden angezeigt."
+                    },
+                    "confirm": {
+                        "intro": "Bereit zum Import. Legen Sie fest, was mit Duplikaten und fehlenden Feldern geschieht, und klicken Sie dann auf <strong>{action}</strong>.",
+                        "duplicates": "Umgang mit Duplikaten",
+                        "skip": "Duplikate überspringen (empfohlen)",
+                        "update": "Vorhandene Einträge aktualisieren",
+                        "skipHint": "Zu überspringende doppelte Zeilen: {count}",
+                        "updateHint": "Zu überschreibende Einträge: {count}",
+                        "status": "Standardstatus für neue Einträge",
+                        "pending": "Ausstehend",
+                        "published": "Veröffentlicht",
+                        "statusHint": "Gilt für Zeilen ohne eigenen Status.",
+                        "summary": "Zusammenfassung",
+                        "create": "Neue Einträge: <value>{count}</value>",
+                        "createOrUpdate": "Neue oder aktualisierte Einträge: <value>{count}</value>",
+                        "invalidRows": "Zu überspringende ungültige Zeilen: <value>{count}</value>",
+                        "duplicateRows": "Zu überspringende doppelte Zeilen: <value>{count}</value>",
+                        "commitNote": "Dem Daten-Repository wird ein einziger Commit hinzugefügt. Ist die automatische Freigabe aus, wird stattdessen ein Pull Request geöffnet."
+                    },
+                    "results": {
+                        "completed": "Import abgeschlossen.",
+                        "created": "Erstellt",
+                        "updated": "Aktualisiert",
+                        "skipped": "Übersprungen",
+                        "errors": "Fehler",
+                        "prOpened": "Pull Request #{number} geöffnet",
+                        "prNote": "Die Einträge erscheinen, sobald der Pull Request gemergt ist.",
+                        "directCommit": "Die Einträge wurden direkt in den Hauptbranch committet (automatische Freigabe ist an).",
+                        "rowErrors": "Fehler pro Zeile",
+                        "rowError": "<strong>Zeile {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {
