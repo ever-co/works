@@ -132,7 +132,7 @@ export function ComputerControls({
             ) : null}
 
             <Button size="sm" variant="ghost" onClick={onRefresh} disabled={!canRefresh}>
-                <RefreshCw className="mr-1 h-3.5 w-3.5" aria-hidden />
+                <RefreshCw className="me-1 h-3.5 w-3.5" aria-hidden />
                 {t('refresh')}
             </Button>
 
@@ -159,7 +159,7 @@ export function ComputerControls({
                         <button
                             type="button"
                             role="menuitem"
-                            className="block w-full rounded px-2 py-1.5 text-left hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                            className="block w-full rounded px-2 py-1.5 text-start hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                             onClick={() => {
                                 setMenuOpen(false);
                                 onOpenProfile();
@@ -170,7 +170,7 @@ export function ComputerControls({
                         <button
                             type="button"
                             role="menuitem"
-                            className="block w-full rounded px-2 py-1.5 text-left hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                            className="block w-full rounded px-2 py-1.5 text-start hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                             onClick={onCopyLink}
                         >
                             {linkCopied ? t('linkCopied') : t('copyLink')}
@@ -178,7 +178,7 @@ export function ComputerControls({
                         <button
                             type="button"
                             role="menuitem"
-                            className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                            className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-start hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                             onClick={() => {
                                 setMenuOpen(false);
                                 onOpenShortcuts();
@@ -196,7 +196,7 @@ export function ComputerControls({
                         <button
                             type="button"
                             role="menuitem"
-                            className="block w-full rounded px-2 py-1.5 text-left text-danger hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                            className="block w-full rounded px-2 py-1.5 text-start text-danger hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                             onClick={() => {
                                 setMenuOpen(false);
                                 onEndSession();
@@ -223,7 +223,7 @@ function ControlButtons({ control }: { control: ComputerControlsControl }) {
                     onClick={control.onGiveBack}
                     disabled={control.busy}
                 >
-                    <Hand className="mr-1 h-3.5 w-3.5" aria-hidden />
+                    <Hand className="me-1 h-3.5 w-3.5" aria-hidden />
                     {t('giveBack')}
                 </Button>
                 {control.onExtend ? (
@@ -259,7 +259,7 @@ function ControlButtons({ control }: { control: ComputerControlsControl }) {
                 disabled={disabled}
                 aria-describedby={why ? 'computer-take-over-why' : undefined}
             >
-                <Hand className="mr-1 h-3.5 w-3.5" aria-hidden />
+                <Hand className="me-1 h-3.5 w-3.5" aria-hidden />
                 {t('takeOver')}
             </Button>
             {why ? (

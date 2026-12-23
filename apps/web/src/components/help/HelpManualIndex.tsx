@@ -42,7 +42,7 @@ export function HelpManualIndex() {
 
             <div className="relative max-w-md print:hidden">
                 <Search
-                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
+                    className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
                     aria-hidden="true"
                 />
                 <input
@@ -52,7 +52,7 @@ export function HelpManualIndex() {
                     placeholder={t('searchPlaceholder')}
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    className="w-full rounded-lg border border-border bg-white py-2 pl-9 pr-3 text-sm text-text placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 dark:border-border-dark dark:bg-surface-dark dark:text-text-dark"
+                    className="w-full rounded-lg border border-border bg-white py-2 ps-9 pe-3 text-sm text-text placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 dark:border-border-dark dark:bg-surface-dark dark:text-text-dark"
                 />
             </div>
 

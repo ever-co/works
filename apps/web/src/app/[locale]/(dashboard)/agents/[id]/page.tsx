@@ -173,7 +173,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                                     variant="secondary"
                                     href={ROUTES.DASHBOARD_AGENT_COMPUTER(agent.id)}
                                 >
-                                    <Monitor className="mr-1.5 h-3.5 w-3.5" aria-hidden />
+                                    <Monitor className="me-1.5 h-3.5 w-3.5" aria-hidden />
                                     {tComputer('heroAction')}
                                 </Button>
                             </div>

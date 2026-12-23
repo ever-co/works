@@ -85,12 +85,12 @@ export default async function AdminUsagePage() {
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="text-left text-xs uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
+                                    <tr className="text-start text-xs uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
                                         <th className="pb-2">{t('columnUser')}</th>
                                         <th className="pb-2">{t('columnEmail')}</th>
                                         <th className="pb-2">{t('columnWork')}</th>
-                                        <th className="pb-2 text-right">{t('columnUnits')}</th>
-                                        <th className="pb-2 text-right">{t('columnCost')}</th>
+                                        <th className="pb-2 text-end">{t('columnUnits')}</th>
+                                        <th className="pb-2 text-end">{t('columnCost')}</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-card-border dark:divide-border-dark">
@@ -105,10 +105,10 @@ export default async function AdminUsagePage() {
                                             <td className="py-2 text-text dark:text-text-dark">
                                                 {row.workName}
                                             </td>
-                                            <td className="py-2 text-right text-text dark:text-text-dark">
+                                            <td className="py-2 text-end text-text dark:text-text-dark">
                                                 {row.units.toLocaleString(locale)}
                                             </td>
-                                            <td className="py-2 text-right text-text dark:text-text-dark">
+                                            <td className="py-2 text-end text-text dark:text-text-dark">
                                                 {formatMoneyCents(row.costCents, 'usd', locale)}
                                             </td>
                                         </tr>

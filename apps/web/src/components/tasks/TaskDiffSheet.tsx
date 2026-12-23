@@ -63,7 +63,7 @@ function DiffFileRow({ file }: { file: TaskDiffFile }) {
                 disabled={!file.patch}
                 data-testid="task-diff-file-toggle"
                 className={cn(
-                    'w-full flex items-center gap-2 px-2.5 py-1.5 text-left',
+                    'w-full flex items-center gap-2 px-2.5 py-1.5 text-start',
                     'bg-surface-secondary/60 dark:bg-surface-secondary-dark/40',
                     file.patch ? 'hover:bg-surface-secondary' : 'cursor-default',
                 )}

@@ -566,7 +566,7 @@ function MappingStep({ headers, mapping, onMappingChange }: MappingStepProps) {
             </p>
             <table className="w-full text-sm">
                 <thead>
-                    <tr className="text-left border-b border-border dark:border-border-dark">
+                    <tr className="text-start border-b border-border dark:border-border-dark">
                         <th className="py-2 font-medium text-text-muted dark:text-text-muted-dark">
                             {t('mapping.fileColumn')}
                         </th>
@@ -644,7 +644,7 @@ function PreviewStep({ validation }: { validation: ImportValidationResponse }) {
             <p className="text-xs text-text-muted dark:text-text-muted-dark">{t('preview.note')}</p>
             <table className="w-full text-sm">
                 <thead>
-                    <tr className="text-left border-b border-border dark:border-border-dark">
+                    <tr className="text-start border-b border-border dark:border-border-dark">
                         <th className="py-2 w-12">{t('preview.row')}</th>
                         <th className="py-2 w-24">{t('preview.status')}</th>
                         <th className="py-2">{t('preview.problems')}</th>

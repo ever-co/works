@@ -216,11 +216,11 @@ export function WebhooksSettings({ initialSubscriptions, organizations, loadFail
             ) : (
                 <table className="w-full text-sm">
                     <thead>
-                        <tr className="border-b text-left">
+                        <tr className="border-b text-start">
                             <th className="py-2">{t('colEndpoint')}</th>
                             <th className="py-2">{t('colEvents')}</th>
                             <th className="py-2">{t('colStatus')}</th>
-                            <th className="py-2 text-right">{t('colActions')}</th>
+                            <th className="py-2 text-end">{t('colActions')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -338,7 +338,7 @@ function WebhookRow({
                             : t('neverDelivered')}
                     </div>
                 </td>
-                <td className="py-2 text-right">
+                <td className="py-2 text-end">
                     <div className="flex flex-wrap items-center justify-end gap-3">
                         {info && (
                             <span
@@ -464,7 +464,7 @@ function DeliveriesPanel({
     return (
         <table className="w-full text-xs">
             <thead>
-                <tr className="text-left">
+                <tr className="text-start">
                     <th className="py-1">{t('dEvent')}</th>
                     <th className="py-1">{t('dStatus')}</th>
                     <th className="py-1">{t('dAttempts')}</th>
@@ -486,7 +486,7 @@ function DeliveriesPanel({
                                 {d.lastError ? ` · ${d.lastError}` : ''}
                             </td>
                             <td className="py-1">{dateTimeText(d.createdAt)}</td>
-                            <td className="py-1 text-right">
+                            <td className="py-1 text-end">
                                 {state?.state === 'sent' ? (
                                     t('resent')
                                 ) : (

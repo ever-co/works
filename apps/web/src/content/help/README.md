@@ -53,6 +53,9 @@ Anything else — raw HTML, JSX, images — is shown in a reduced form and repor
 the catalog spec fails until the page is changed, so the manual never silently shows less than the
 documentation site.
 
+A page holds at most 60,000 characters, or the web build stops. From 95 percent of that on, the
+generator prints a warning, so a section can move to its own page in time.
+
 Links inside a page:
 
 - a link to another page of `docs/` that is an article opens that article in place;

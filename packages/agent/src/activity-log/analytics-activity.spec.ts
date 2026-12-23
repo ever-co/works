@@ -73,6 +73,39 @@ describe('analyticsActivityOf', () => {
         expect(analyticsActivityOf(renamed)).toBe(renamed);
     });
 
+    it('leaves out the title the app keeps on a knowledge document row', () => {
+        const archived = row(ActivityActionType.KB_DOCUMENT_ARCHIVED, {
+            documentId: 'doc-1',
+            workId: 'work-1',
+            organizationId: null,
+            title: 'Refund policy',
+            folderId: null,
+        });
+        const filed = row(ActivityActionType.KB_DOCUMENT_FILED, {
+            documentId: 'doc-2',
+            title: 'Voice guide',
+            path: 'guides/voice',
+        });
+
+        expect(analyticsActivityOf(archived).details).toEqual({
+            documentId: 'doc-1',
+            workId: 'work-1',
+            organizationId: null,
+            folderId: null,
+        });
+        expect(analyticsActivityOf(filed).details).not.toHaveProperty('title');
+        expect(archived.details?.title).toBe('Refund policy');
+    });
+
+    it('sends a knowledge row without a title as it is', () => {
+        const uploaded = row(ActivityActionType.KB_UPLOAD_CREATED, {
+            uploadId: 'up-1',
+            originalFilename: 'notes.pdf',
+        });
+
+        expect(analyticsActivityOf(uploaded)).toBe(uploaded);
+    });
+
     it('sends the rows of other records as they are', () => {
         const mission = row(ActivityActionType.MISSION_CREATED, {
             title: 'Grow the newsletter',

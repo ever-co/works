@@ -619,7 +619,7 @@ export function FleetSettings({
                                 data-testid="fleet-cluster-table"
                             >
                                 <thead>
-                                    <tr className="border-b border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-left">
+                                    <tr className="border-b border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-start">
                                         <th className="px-4 py-2.5 font-medium text-text-muted dark:text-text-muted-dark">
                                             {t('table.name')}
                                         </th>

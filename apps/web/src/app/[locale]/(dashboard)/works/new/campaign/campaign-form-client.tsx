@@ -193,7 +193,7 @@ export default function CampaignFormClient() {
 
                 <div className="flex items-center justify-end gap-2 border-t border-card-border dark:border-border-secondary-dark px-5 py-3.5">
                     <Button type="submit" disabled={!canSubmit} data-testid="campaign-submit">
-                        {pending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
+                        {pending && <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />}
                         {pending ? t('submitting') : t('submit')}
                     </Button>
                 </div>

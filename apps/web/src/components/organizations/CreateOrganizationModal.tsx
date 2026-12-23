@@ -25,6 +25,7 @@ import {
     navigateToWorkspaceDashboard,
     persistActiveOrganization,
 } from '@/lib/workspace-navigation';
+import { directionOfText } from '@/lib/utils/bidi';
 import { showWorkspaceSwitch } from '@/lib/workspace-switch-notice';
 
 /**
@@ -543,14 +544,17 @@ function TemplateCard({
             disabled={disabled}
             data-testid={testId}
             aria-pressed={selected}
-            className={`rounded-lg border p-3 text-left transition-colors ${
+            className={`rounded-lg border p-3 text-start transition-colors ${
                 selected
                     ? 'border-primary bg-primary/5'
                     : 'border-border hover:border-primary/40 dark:border-border-dark'
             }`}
         >
             <div className="text-sm font-medium text-text dark:text-text-dark">{title}</div>
-            <div className="mt-0.5 line-clamp-2 text-xs text-text-muted dark:text-text-muted-dark">
+            <div
+                dir={directionOfText(description)}
+                className="mt-0.5 line-clamp-2 text-xs text-text-muted dark:text-text-muted-dark"
+            >
                 {description}
             </div>
             {meta && (

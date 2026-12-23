@@ -141,7 +141,7 @@ export function CatalogShell({ data }: { data: CatalogIndexData }) {
                 </label>
                 <div className="relative max-w-md">
                     <Search
-                        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
+                        className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
                         aria-hidden="true"
                     />
                     <input
@@ -158,7 +158,7 @@ export function CatalogShell({ data }: { data: CatalogIndexData }) {
                         }}
                         placeholder={t('searchPlaceholder')}
                         aria-describedby="catalog-search-hint"
-                        className="w-full rounded-md border border-border dark:border-border-dark bg-surface dark:bg-surface-dark py-2 pl-9 pr-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                        className="w-full rounded-md border border-border dark:border-border-dark bg-surface dark:bg-surface-dark py-2 ps-9 pe-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                 </div>
                 <p
