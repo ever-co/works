@@ -36,11 +36,14 @@ function searchableNames(plugin: UserPlugin, names: PluginNames): string[] {
     ];
 }
 
+/** Lower-casing a Turkish "İ" leaves a separate dot behind, which nobody types. */
+function toSearchText(text: string): string {
+    return text.toLowerCase().replaceAll('i\u0307', 'i');
+}
+
 function matchesSearch(plugin: UserPlugin, query: string, names: PluginNames): boolean {
-    const haystack = [plugin.name, plugin.description ?? '', ...searchableNames(plugin, names)]
-        .join(' ')
-        .toLowerCase();
-    return haystack.includes(query);
+    const texts = [plugin.name, plugin.description ?? '', ...searchableNames(plugin, names)];
+    return toSearchText(texts.join(' ')).includes(query);
 }
 
 export function PluginsList({ plugins, categories = [], initialQuery = '' }: PluginsListProps) {
@@ -62,7 +65,7 @@ export function PluginsList({ plugins, categories = [], initialQuery = '' }: Plu
         .map(([id]) => pluginMap.get(id))
         .filter((p): p is UserPlugin => p != null);
 
-    const normalizedQuery = searchQuery.trim().toLowerCase();
+    const normalizedQuery = toSearchText(searchQuery.trim());
 
     const filteredPlugins = stablePlugins.filter((plugin) => {
         if (selectedCategory && plugin.category !== selectedCategory) return false;

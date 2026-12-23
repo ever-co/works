@@ -38,11 +38,12 @@ function plugin(pluginId: string, category: string, capabilities: string[]): Use
 const PLUGINS = [
     plugin('models', 'ai-provider', ['ai-provider']),
     plugin('chat', 'connector', ['connector', 'connector-slack', 'event-source']),
+    plugin('steps', 'pipeline', ['pipeline']),
 ];
 
-function renderList(initialQuery = '') {
+function renderList(initialQuery = '', locale = 'de') {
     render(
-        <NextIntlClientProvider locale="de" messages={localeMessages('de')}>
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)}>
             <PluginsList
                 plugins={PLUGINS}
                 categories={['ai-provider', 'connector']}
@@ -52,7 +53,7 @@ function renderList(initialQuery = '') {
     );
 }
 
-describe('PluginsList in German', () => {
+describe('PluginsList', () => {
     it('names the categories and capabilities in German', () => {
         renderList();
 
@@ -68,6 +69,13 @@ describe('PluginsList in German', () => {
         fireEvent.change(screen.getByRole('textbox'), { target: { value: 'konnektor slack' } });
 
         expect(screen.getByText('Sample chat')).toBeInTheDocument();
+        expect(screen.queryByText('Sample models')).toBeNull();
+    });
+
+    it('finds a Turkish name that begins with a dotted capital I', () => {
+        renderList('iş akışı', 'tr');
+
+        expect(screen.getByText('Sample steps')).toBeInTheDocument();
         expect(screen.queryByText('Sample models')).toBeNull();
     });
 
