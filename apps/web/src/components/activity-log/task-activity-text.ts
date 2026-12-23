@@ -83,6 +83,18 @@ function isFieldChange(value: unknown): boolean {
     return 'before' in value || 'after' in value;
 }
 
+/**
+ * The API compares a list field such as labels by reference, so an update of a labelled Task
+ * stores its labels as changed with the same list before and after.
+ */
+function changesValue(value: unknown): boolean {
+    if (!isFieldChange(value)) {
+        return false;
+    }
+    const change = value as Record<string, unknown>;
+    return JSON.stringify(change.before) !== JSON.stringify(change.after);
+}
+
 function updatePhrase(details: Record<string, unknown>): TaskActivityPhrase {
     if ('scheduledAt' in details) {
         const scheduledAt = details.scheduledAt;
@@ -91,7 +103,7 @@ function updatePhrase(details: Record<string, unknown>): TaskActivityPhrase {
         }
         return { key: 'unscheduled' };
     }
-    const changed = Object.keys(details).filter((name) => isFieldChange(details[name]));
+    const changed = Object.keys(details).filter((name) => changesValue(details[name]));
     const unknownChange = changed.some((name) => !isKnownField(name));
     if (changed.length === 0 || unknownChange) {
         return { key: 'edited' };

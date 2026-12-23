@@ -64,6 +64,18 @@ describe('Task activity rows', () => {
         expect(taskActivityPhrase(row)).toEqual({ key: 'changed', fields: ['title', 'priority'] });
     });
 
+    it('leaves out a field the API stored with the same value before and after', () => {
+        const row = taskRow('task_updated', {
+            description: { before: 'Old steps', after: 'New steps' },
+            labels: { before: ['web'], after: ['web'] },
+        });
+        expect(taskActivityPhrase(row)).toEqual({ key: 'changed', fields: ['description'] });
+        const labelsOnly = taskRow('task_updated', {
+            labels: { before: ['web', 'auth'], after: ['web', 'auth'] },
+        });
+        expect(taskActivityPhrase(labelsOnly)).toEqual({ key: 'edited' });
+    });
+
     it('says only that the Task was edited when no field or an unknown field changed', () => {
         expect(taskActivityPhrase(taskRow('task_updated'))).toEqual({ key: 'edited' });
         const row = taskRow('task_updated', {
