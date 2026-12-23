@@ -108,7 +108,7 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'sidebar.navigation.inbox': ['it', 'nl'],
     'sidebar.navigation.meetings': ['de'],
     'sidebar.navigation.missions': ['fr'],
-    'sidebar.navigation.plugins': ['de', 'fr'],
+    'sidebar.navigation.plugins': ['de', 'fr', 'pt'],
     'sidebar.navigation.runs': ['nl'],
     'sidebar.navigation.teams': ['de', 'nl'],
 };

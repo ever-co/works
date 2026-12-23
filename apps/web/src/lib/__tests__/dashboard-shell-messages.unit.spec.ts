@@ -50,7 +50,7 @@ describeAreaStrings({
         'navigation.ideas': ['es'],
         'navigation.agents': ['fr'],
         'navigation.meetings': ['de'],
-        'navigation.plugins': ['de', 'fr'],
+        'navigation.plugins': ['de', 'fr', 'pt'],
         'navigation.teams': ['de', 'nl'],
         'profileMenu.support': ['de', 'fr'],
     },

@@ -5,7 +5,7 @@ describeAreaStrings({
     name: 'Plugin settings',
     root: 'dashboard.plugins',
     sameAsEnglishIn: {
-        title: ['de'],
+        title: ['de', 'pt'],
         system: ['de', 'pl'],
         docs: ['fr'],
         documentation: ['fr'],
