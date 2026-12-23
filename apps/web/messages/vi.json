@@ -14071,6 +14071,55 @@
             "project": "Dự án",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Chính sách hợp nhất",
+            "workSubtitle": "Quy định việc tác nhân có được hợp nhất các pull request do chính chúng mở cho Work này hay không, và với điều kiện nào. Mỗi trường kế thừa giá trị của tổ chức, trừ khi Work này tự đặt giá trị.",
+            "origin": {
+                "here": "Đã đặt tại đây",
+                "default": "Mặc định của nền tảng",
+                "tenant": "Kế thừa từ tenant",
+                "organization": "Kế thừa từ tổ chức",
+                "work": "Kế thừa từ Work",
+                "agent": "Kế thừa từ tác nhân"
+            },
+            "reset": "Đặt lại về giá trị kế thừa",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Tác nhân được hợp nhất pull request",
+                    "hint": "Mở pull request là một quyền riêng của tác nhân. Cài đặt này quy định việc hợp nhất."
+                },
+                "requireGreenGate": {
+                    "label": "Yêu cầu vượt qua cổng chất lượng",
+                    "hint": "Tất cả kiểm tra chấp nhận của lượt chạy phải đạt trước khi tác nhân được hợp nhất."
+                },
+                "requireHumanApproval": {
+                    "label": "Yêu cầu có người phê duyệt",
+                    "hint": "Việc tác nhân hoàn thành phần việc của chính nó không phải là phê duyệt. Hãy để bật cài đặt này để luôn có người tham gia."
+                },
+                "allowedMergeMethods": {
+                    "label": "Phương thức hợp nhất được phép",
+                    "hint": "Nếu không chọn phương thức nào, mọi lần hợp nhất của tác nhân đều bị từ chối."
+                },
+                "protectedBranches": {
+                    "label": "Nhánh được bảo vệ",
+                    "hint": "Mỗi dòng một nhánh. Tác nhân không bao giờ được hợp nhất vào các nhánh này (không phân biệt chữ hoa, chữ thường)."
+                }
+            },
+            "summary": {
+                "loading": "Đang tải chính sách đang áp dụng…",
+                "notAllowed": "Tác nhân được mở pull request ở đây, nhưng không được hợp nhất chúng.",
+                "noMethod": "Không có phương thức hợp nhất nào được phép, nên tác nhân không thể hợp nhất ở đây.",
+                "always": "Tác nhân được hợp nhất bằng {methods}.",
+                "afterGate": "Tác nhân được hợp nhất bằng {methods} khi cổng chất lượng đã đạt.",
+                "afterApproval": "Tác nhân được hợp nhất bằng {methods} khi đã có người phê duyệt.",
+                "afterGateAndApproval": "Tác nhân được hợp nhất bằng {methods} khi cổng chất lượng đã đạt và đã có người phê duyệt."
+            },
+            "saveBranches": "Lưu nhánh",
+            "errors": {
+                "loadFailed": "Không thể tải chính sách hợp nhất đang áp dụng.",
+                "saveFailed": "Không thể lưu chính sách hợp nhất."
+            }
+        },
         "meetingsPage": {
             "title": "Cuộc họp",
             "subtitle": "Mọi cuộc họp nền tảng đã ghi nhận, mới nhất trước. Khi bạn đính kèm bản ghi, nội dung sẽ được tóm tắt, ghi nhớ và đăng lên bảng tin hoạt động của bạn.",

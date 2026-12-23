@@ -14101,6 +14101,55 @@
             "project": "Projet",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Politique de fusion",
+            "workSubtitle": "Détermine si les agents peuvent fusionner les pull requests qu'ils ouvrent pour ce Work, et à quelles conditions. Chaque champ hérite de l'organisation, sauf si ce Work le définit.",
+            "origin": {
+                "here": "Défini ici",
+                "default": "Par défaut de la plateforme",
+                "tenant": "Hérité du locataire",
+                "organization": "Hérité de l'organisation",
+                "work": "Hérité du Work",
+                "agent": "Hérité de l'agent"
+            },
+            "reset": "Rétablir la valeur héritée",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Les agents peuvent fusionner des pull requests",
+                    "hint": "Ouvrir une pull request est une autorisation distincte de l'agent. Ce réglage concerne sa fusion."
+                },
+                "requireGreenGate": {
+                    "label": "Exiger une barrière qualité franchie",
+                    "hint": "Tous les contrôles d'acceptation de l'exécution doivent réussir avant qu'un agent puisse fusionner."
+                },
+                "requireHumanApproval": {
+                    "label": "Exiger l'approbation d'une personne",
+                    "hint": "Qu'un agent termine son propre travail ne vaut pas approbation. Laissez ce réglage activé pour qu'une personne reste impliquée."
+                },
+                "allowedMergeMethods": {
+                    "label": "Méthodes de fusion autorisées",
+                    "hint": "Si aucune n'est sélectionnée, toute fusion par un agent est refusée."
+                },
+                "protectedBranches": {
+                    "label": "Branches protégées",
+                    "hint": "Une par ligne. Les agents ne peuvent jamais fusionner dans ces branches (sans distinction entre majuscules et minuscules)."
+                }
+            },
+            "summary": {
+                "loading": "Chargement de la politique en vigueur…",
+                "notAllowed": "Les agents peuvent ouvrir des pull requests ici, mais pas les fusionner.",
+                "noMethod": "Aucune méthode de fusion n'est autorisée, les agents ne peuvent donc pas fusionner ici.",
+                "always": "Les agents peuvent fusionner avec {methods}.",
+                "afterGate": "Les agents peuvent fusionner avec {methods} lorsque la barrière qualité est franchie.",
+                "afterApproval": "Les agents peuvent fusionner avec {methods} lorsqu'une personne a donné son approbation.",
+                "afterGateAndApproval": "Les agents peuvent fusionner avec {methods} lorsque la barrière qualité est franchie et qu'une personne a donné son approbation."
+            },
+            "saveBranches": "Enregistrer les branches",
+            "errors": {
+                "loadFailed": "Impossible de charger la politique de fusion en vigueur.",
+                "saveFailed": "Impossible d'enregistrer la politique de fusion."
+            }
+        },
         "meetingsPage": {
             "title": "Réunions",
             "subtitle": "Toutes les réunions enregistrées par la plateforme, de la plus récente à la plus ancienne. Joignez une transcription : elle est résumée, mémorisée et publiée dans votre fil d’activité.",

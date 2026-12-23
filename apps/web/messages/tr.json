@@ -14071,6 +14071,55 @@
             "project": "Proje",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Birleştirme politikası",
+            "workSubtitle": "Ajanların bu Work için açtıkları pull request'leri birleştirip birleştiremeyeceğini ve bunun koşullarını belirler. Bu Work kendi değerini belirlemediği sürece her alan kuruluştan devralınır.",
+            "origin": {
+                "here": "Burada ayarlandı",
+                "default": "Platform varsayılanı",
+                "tenant": "Kiracıdan devralındı",
+                "organization": "Kuruluştan devralındı",
+                "work": "Work'ten devralındı",
+                "agent": "Ajandan devralındı"
+            },
+            "reset": "Devralınan değere sıfırla",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Ajanlar pull request'leri birleştirebilir",
+                    "hint": "Pull request açmak ajanın ayrı bir iznidir. Bu ayar, birleştirmeyi denetler."
+                },
+                "requireGreenGate": {
+                    "label": "Kalite kapısının geçilmesini zorunlu kıl",
+                    "hint": "Bir ajanın birleştirebilmesi için çalıştırmanın tüm kabul kontrolleri geçmelidir."
+                },
+                "requireHumanApproval": {
+                    "label": "Bir kişinin onayını zorunlu kıl",
+                    "hint": "Bir ajanın kendi işini bitirmesi onay sayılmaz. Bir kişinin sürece dahil kalması için bunu açık bırakın."
+                },
+                "allowedMergeMethods": {
+                    "label": "İzin verilen birleştirme yöntemleri",
+                    "hint": "Hiçbiri seçilmezse ajanların her birleştirmesi reddedilir."
+                },
+                "protectedBranches": {
+                    "label": "Korumalı dallar",
+                    "hint": "Her satıra bir tane. Ajanlar bu dallara hiçbir zaman birleştirme yapamaz (büyük/küçük harf ayrımı yapılmaz)."
+                }
+            },
+            "summary": {
+                "loading": "Geçerli politika yükleniyor…",
+                "notAllowed": "Ajanlar burada pull request açabilir ancak birleştiremez.",
+                "noMethod": "İzin verilen bir birleştirme yöntemi yok, bu nedenle ajanlar burada birleştirme yapamaz.",
+                "always": "Ajanlar {methods} yöntemiyle birleştirebilir.",
+                "afterGate": "Kalite kapısı geçildiğinde ajanlar {methods} yöntemiyle birleştirebilir.",
+                "afterApproval": "Bir kişi onayladığında ajanlar {methods} yöntemiyle birleştirebilir.",
+                "afterGateAndApproval": "Kalite kapısı geçildiğinde ve bir kişi onayladığında ajanlar {methods} yöntemiyle birleştirebilir."
+            },
+            "saveBranches": "Dalları kaydet",
+            "errors": {
+                "loadFailed": "Geçerli birleştirme politikası yüklenemedi.",
+                "saveFailed": "Birleştirme politikası kaydedilemedi."
+            }
+        },
         "meetingsPage": {
             "title": "Toplantılar",
             "subtitle": "Platformun kaydettiği tüm toplantılar, en yeniden eskiye. Bir döküm ekleyin: özetlenir, hatırlanır ve etkinlik akışınızda paylaşılır.",

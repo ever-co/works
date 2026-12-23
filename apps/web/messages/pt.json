@@ -14071,6 +14071,55 @@
             "project": "Projeto",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Política de merge",
+            "workSubtitle": "Define se os agentes podem fazer merge dos pull requests que abrem para este Work e em quais condições. Cada campo herda o valor da organização, a menos que este Work o defina.",
+            "origin": {
+                "here": "Definido aqui",
+                "default": "Padrão da plataforma",
+                "tenant": "Herdado da conta",
+                "organization": "Herdado da organização",
+                "work": "Herdado do Work",
+                "agent": "Herdado do agente"
+            },
+            "reset": "Redefinir para o valor herdado",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Os agentes podem fazer merge de pull requests",
+                    "hint": "Abrir um pull request é uma permissão separada do agente. Esta configuração controla o merge."
+                },
+                "requireGreenGate": {
+                    "label": "Exigir aprovação no portão de qualidade",
+                    "hint": "Todas as verificações de aceitação da execução precisam passar antes que um agente possa fazer merge."
+                },
+                "requireHumanApproval": {
+                    "label": "Exigir a aprovação de uma pessoa",
+                    "hint": "Um agente concluir o próprio trabalho não é uma aprovação. Deixe isto ativado para manter uma pessoa envolvida."
+                },
+                "allowedMergeMethods": {
+                    "label": "Métodos de merge permitidos",
+                    "hint": "Se nenhum for selecionado, todo merge feito por agentes é recusado."
+                },
+                "protectedBranches": {
+                    "label": "Branches protegidas",
+                    "hint": "Uma por linha. Os agentes nunca podem fazer merge nestas branches (sem diferenciar maiúsculas de minúsculas)."
+                }
+            },
+            "summary": {
+                "loading": "Carregando a política em vigor…",
+                "notAllowed": "Os agentes podem abrir pull requests aqui, mas não podem fazer merge deles.",
+                "noMethod": "Nenhum método de merge é permitido, então os agentes não podem fazer merge aqui.",
+                "always": "Os agentes podem fazer merge com {methods}.",
+                "afterGate": "Os agentes podem fazer merge com {methods} quando o portão de qualidade for aprovado.",
+                "afterApproval": "Os agentes podem fazer merge com {methods} quando uma pessoa tiver aprovado.",
+                "afterGateAndApproval": "Os agentes podem fazer merge com {methods} quando o portão de qualidade for aprovado e uma pessoa tiver aprovado."
+            },
+            "saveBranches": "Salvar branches",
+            "errors": {
+                "loadFailed": "Não foi possível carregar a política de merge em vigor.",
+                "saveFailed": "Não foi possível salvar a política de merge."
+            }
+        },
         "meetingsPage": {
             "title": "Reuniões",
             "subtitle": "Todas as reuniões que a plataforma registrou, da mais recente para a mais antiga. Anexe uma transcrição e ela será resumida, memorizada e publicada no seu feed de atividades.",

@@ -14071,6 +14071,55 @@
             "project": "Progetto",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Criteri di unione",
+            "workSubtitle": "Stabilisce se gli agenti possono unire le pull request che aprono per questo Work e a quali condizioni. Ogni campo eredita il valore dell'organizzazione, a meno che questo Work non lo imposti.",
+            "origin": {
+                "here": "Impostato qui",
+                "default": "Predefinito della piattaforma",
+                "tenant": "Ereditato dal tenant",
+                "organization": "Ereditato dall'organizzazione",
+                "work": "Ereditato dal Work",
+                "agent": "Ereditato dall'agente"
+            },
+            "reset": "Ripristina al valore ereditato",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Gli agenti possono unire le pull request",
+                    "hint": "Aprire una pull request è un'autorizzazione separata dell'agente. Questa impostazione ne regola l'unione."
+                },
+                "requireGreenGate": {
+                    "label": "Richiedi il superamento del gate di qualità",
+                    "hint": "Tutti i controlli di accettazione dell'esecuzione devono essere superati prima che un agente possa unire."
+                },
+                "requireHumanApproval": {
+                    "label": "Richiedi l'approvazione di una persona",
+                    "hint": "Il fatto che un agente concluda il proprio lavoro non è un'approvazione. Lascia attiva questa opzione perché una persona resti coinvolta."
+                },
+                "allowedMergeMethods": {
+                    "label": "Metodi di unione consentiti",
+                    "hint": "Se non ne selezioni nessuno, ogni unione da parte degli agenti viene rifiutata."
+                },
+                "protectedBranches": {
+                    "label": "Branch protetti",
+                    "hint": "Uno per riga. Gli agenti non possono mai unire in questi branch (senza distinzione tra maiuscole e minuscole)."
+                }
+            },
+            "summary": {
+                "loading": "Caricamento dei criteri in vigore…",
+                "notAllowed": "Qui gli agenti possono aprire pull request, ma non unirle.",
+                "noMethod": "Nessun metodo di unione è consentito, quindi qui gli agenti non possono unire.",
+                "always": "Gli agenti possono unire con {methods}.",
+                "afterGate": "Gli agenti possono unire con {methods} quando il gate di qualità è superato.",
+                "afterApproval": "Gli agenti possono unire con {methods} quando una persona ha dato l'approvazione.",
+                "afterGateAndApproval": "Gli agenti possono unire con {methods} quando il gate di qualità è superato e una persona ha dato l'approvazione."
+            },
+            "saveBranches": "Salva i branch",
+            "errors": {
+                "loadFailed": "Impossibile caricare i criteri di unione in vigore.",
+                "saveFailed": "Impossibile salvare i criteri di unione."
+            }
+        },
         "meetingsPage": {
             "title": "Riunioni",
             "subtitle": "Tutte le riunioni acquisite dalla piattaforma, dalla più recente. Allega una trascrizione: verrà riepilogata, memorizzata e pubblicata nel tuo feed delle attività.",

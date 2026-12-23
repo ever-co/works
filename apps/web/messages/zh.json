@@ -14071,6 +14071,55 @@
             "project": "项目",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "合并策略",
+            "workSubtitle": "决定代理能否合并自己为此 Work 创建的拉取请求，以及需要满足哪些条件。除非此 Work 单独设置，否则每个字段都继承自组织。",
+            "origin": {
+                "here": "已在此处设置",
+                "default": "平台默认",
+                "tenant": "继承自租户",
+                "organization": "继承自组织",
+                "work": "继承自 Work",
+                "agent": "继承自代理"
+            },
+            "reset": "重置为继承值",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "代理可以合并拉取请求",
+                    "hint": "创建拉取请求是代理的另一项权限。此设置控制能否合并。"
+                },
+                "requireGreenGate": {
+                    "label": "要求通过质量门禁",
+                    "hint": "运行的所有验收检查都通过后，代理才能合并。"
+                },
+                "requireHumanApproval": {
+                    "label": "要求人工批准",
+                    "hint": "代理完成自己的工作并不等于获得批准。请保持开启，让人始终参与其中。"
+                },
+                "allowedMergeMethods": {
+                    "label": "允许的合并方式",
+                    "hint": "如果一个都不选，代理的所有合并都会被拒绝。"
+                },
+                "protectedBranches": {
+                    "label": "受保护的分支",
+                    "hint": "每行一个。代理永远不能合并到这些分支（不区分大小写）。"
+                }
+            },
+            "summary": {
+                "loading": "正在加载生效的策略…",
+                "notAllowed": "代理可以在此创建拉取请求，但不能合并。",
+                "noMethod": "没有允许的合并方式，因此代理无法在此合并。",
+                "always": "代理可以使用 {methods} 合并。",
+                "afterGate": "质量门禁通过后，代理可以使用 {methods} 合并。",
+                "afterApproval": "获得人工批准后，代理可以使用 {methods} 合并。",
+                "afterGateAndApproval": "质量门禁通过并获得人工批准后，代理可以使用 {methods} 合并。"
+            },
+            "saveBranches": "保存分支",
+            "errors": {
+                "loadFailed": "无法加载生效的合并策略。",
+                "saveFailed": "无法保存合并策略。"
+            }
+        },
         "meetingsPage": {
             "title": "会议",
             "subtitle": "平台记录的所有会议，最新的在前。附加转录内容后，系统会生成摘要、写入记忆并发布到你的动态信息流。",
