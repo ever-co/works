@@ -11865,7 +11865,7 @@
                     "eslintRules": "Een awesome-lijst met TypeScript-ESLint-regels gelijk houden met de nieuwste releases"
                 },
                 "idea": {
-                    "aiCodingAgents": "Een selectie van de beste AI-codeeragents die dit jaar zijn verschenen",
+                    "aiCodingAgents": "Een selectie van de beste AI-codeeragenten die dit jaar zijn verschenen",
                     "reactState": "Awesome-lijst: de beste state-managementbibliotheken voor React, met benchmarks",
                     "mcpDirectory": "Directory van MCP-servers: mogelijkheden, taal, installatieopdracht, bronrepository",
                     "sdkKnowledgeBase": "Kennisbank voor onze open-source-SDK met zoeken en versies",
@@ -13537,7 +13537,7 @@
                     "received": "Ontvangen",
                     "scheduled": "Gepland",
                     "initializing": "Wordt voorbereid",
-                    "deploying": "Wordt uitgerold",
+                    "deploying": "Wordt gedeployd",
                     "verifying": "Wordt geverifieerd",
                     "timeout": "Time-out",
                     "rolled_back": "Teruggedraaid",
