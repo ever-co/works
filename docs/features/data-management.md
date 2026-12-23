@@ -7,7 +7,7 @@ sidebar_position: 11
 
 # Data Management
 
-Data Management lets you export your entire account configuration, import it into another instance, and optionally keep a live backup synced to a private GitHub repository. This covers works (including items, comparisons, site config, schedules, and advanced prompts), user plugins, and profile data.
+Data Management lets you export your entire account configuration, import it into another instance, and optionally keep a live backup synced to a private GitHub repository. This covers works (including items, comparisons, site config, schedules, and advanced prompts), user plugins, and profile data, and your Agents, Skills and Tasks when you choose them.
 
 :::tip When to use this
 Use data management to migrate between Ever Works instances, create backups of your configuration, or share work setups across environments (staging, production).
@@ -35,7 +35,7 @@ The data management system has three parts:
 
 | Feature         | Description                                                                  |
 | --------------- | ---------------------------------------------------------------------------- |
-| **Export**      | Download a JSON file containing your full account data                       |
+| **Export**      | Download a JSON file containing your account data                            |
 | **Import**      | Upload a previously exported JSON file to restore or migrate data            |
 | **GitHub Sync** | Push/pull configuration to a private GitHub repository for continuous backup |
 
@@ -47,21 +47,29 @@ All three are accessible from **Settings > Data** in the web dashboard.
 
 The export produces a versioned JSON file (v1, or v2 when Agents, Skills or Tasks are included) containing:
 
-| Data                              | Details                                                            |
-| --------------------------------- | ------------------------------------------------------------------ |
-| **Profile**                       | Username, email, avatar                                            |
-| **Works**                         | Name, slug, description, git/deploy provider, settings             |
-| **Work Items**                    | Full item data from the data repository (YAML), including markdown |
-| **Categories, Tags, Collections** | Taxonomy data from the data repository                             |
-| **Comparisons**                   | Comparison data with dimensions, scores, and markdown content      |
-| **Site Config**                   | Per-work website configuration                                     |
-| **Markdown Templates**            | Header and footer markdown templates                               |
-| **Schedules**                     | Update cadence, status, billing mode, failure thresholds           |
-| **Advanced Prompts**              | Custom AI prompt overrides for each pipeline step                  |
-| **Members**                       | Work member user IDs and roles                                     |
-| **Custom Domains**                | Domain name, environment, verification status                      |
-| **User Plugins**                  | Plugin ID, enabled state, settings                                 |
-| **Work Plugins**                  | Per-work plugin configuration, capability, priority                |
+| Data                              | Details                                                                                             |
+| --------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **Profile**                       | Username, email, avatar, onboarding answers, digest and notification preferences                    |
+| **Works**                         | Name, slug, description, git/deploy provider, settings                                              |
+| **Work Items**                    | Full item data from the data repository (YAML), including markdown                                  |
+| **Categories, Tags, Collections** | Taxonomy data from the data repository                                                              |
+| **Comparisons**                   | Comparison data with dimensions, scores, and markdown content                                       |
+| **Site Config**                   | Per-work website configuration                                                                      |
+| **Markdown Templates**            | Header and footer markdown templates                                                                |
+| **Schedules**                     | Update cadence, status, billing mode, failure thresholds                                            |
+| **Advanced Prompts**              | Custom AI prompt overrides for each pipeline step                                                   |
+| **Members**                       | Work member user IDs and roles                                                                      |
+| **Custom Domains**                | Domain name, environment, verification status                                                       |
+| **User Plugins**                  | Plugin ID, enabled state, settings                                                                  |
+| **Work Plugins**                  | Per-work plugin configuration, capability, priority                                                 |
+| **Agents**                        | Instructions, model and schedule. Only when you tick **Agents**                                     |
+| **Skills**                        | Instructions, bindings and the names of the files. Only when you tick **Skills and their bindings** |
+| **Tasks**                         | Text, status, people, links and repeat schedule. Only when you tick **Tasks**                       |
+| **Task chat**                     | The chat of each Task. Only when you tick **Task chat threads**, which needs **Tasks**              |
+
+The last four are the boxes under **Also export**, and they start unticked. The file holds at most 1,000 Agents, 1,000 Skills and 1,000 Tasks, the most recently changed ones, and the newest 500 messages of each Task's chat. For a longer chat, the Task's `chatMessagesLeftOut` says how many older messages are not in the file.
+
+Knowledge Base documents are not part of the export. A [Workspace Backup](./workspace-backup.md) carries them.
 
 ### Secret Handling
 
@@ -144,17 +152,18 @@ Import is a two-step process: **preview** then **apply**.
 
 Upload a JSON file to analyze its contents before making any changes. The preview accepts version 1 files and version 2 files, the ones that also carry Agents, Skills or Tasks. Any other version is refused with _Unsupported export version_. The preview returns:
 
-| Field              | Description                                                     |
-| ------------------ | --------------------------------------------------------------- |
-| `valid`            | Whether the file is a valid export                              |
-| `version`          | Export format version                                           |
-| `includesSecrets`  | Whether the file contains secret settings                       |
-| `hasMaskedSecrets` | Whether secret values are masked (need replacing before import) |
-| `workCount`        | Number of works in the file                                     |
-| `totalItemCount`   | Total items across all works                                    |
-| `userPluginCount`  | Number of user plugins                                          |
-| `conflicts`        | Works whose slugs match existing works                          |
-| `missingPlugins`   | Plugin IDs not installed on this instance                       |
+| Field                                   | Description                                                                                 |
+| --------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `valid`                                 | Whether the file is a valid export                                                          |
+| `version`                               | Export format version                                                                       |
+| `includesSecrets`                       | Whether the file contains secret settings                                                   |
+| `hasMaskedSecrets`                      | Whether secret values are masked (need replacing before import)                             |
+| `workCount`                             | Number of works in the file                                                                 |
+| `totalItemCount`                        | Total items across all works                                                                |
+| `userPluginCount`                       | Number of user plugins                                                                      |
+| `agentCount`, `skillCount`, `taskCount` | Number of Agents, Skills and Tasks in the file. Only for a version 2 file that carries some |
+| `conflicts`                             | Works whose slugs match existing works                                                      |
+| `missingPlugins`                        | Plugin IDs not installed on this instance                                                   |
 
 ### Masked Secrets Detection
 
@@ -183,7 +192,19 @@ Once conflicts are resolved, the import creates/updates:
 3. **Repository data** — clones the data repo, writes items, categories, tags, collections, comparisons, site config, and markdown templates, then commits and pushes
 4. **User plugins** — upserts plugin configurations
 
-Importing an export, or pulling a GitHub Sync repository, also restores the Agents, Skills and Tasks it contains, after your Works. An Agent or Skill whose slug your account already uses is skipped and left as it is. Imported Agents start as drafts with every permission off. An Agent whose schedule has no upcoming time is imported without that schedule, and the import warnings name it. Tasks are always added as new Tasks, so importing the same file twice creates them twice. If the Agents, Skills and Tasks cannot be restored, your Works are still imported and the problem is listed in the import warnings.
+### Agents, Skills and Tasks
+
+Importing an export, or pulling a GitHub Sync repository, also restores the Agents, Skills and Tasks it contains, after your Works:
+
+| Restored   | How it comes back                                                                                                                                                                                                                                                                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Agents** | As drafts with every permission off. An Agent whose slug your account already uses is skipped and left as it is. An Agent that belonged to a Mission, an Idea or a Work is not restored. An Agent whose schedule has no upcoming time, or is longer than 64 characters, comes back without that schedule.                                                    |
+| **Skills** | Without their bindings. A Skill whose slug your account already uses is skipped and left as it is. A Skill that belonged to a Mission, an Idea, a Work or an Agent is skipped too. An export carries the names of a Skill's files but not their content: a file comes back only in the account that uploaded it, and has to be uploaded again anywhere else. |
+| **Tasks**  | As new Tasks in the backlog, so importing the same file twice creates them twice. Their status, chat, assignees, reviewers, approvers and repeat schedule, and their links to a Work, a Mission, an Idea or a parent Task, are not restored.                                                                                                                 |
+
+The import warnings name what was left out, except the bindings of a Skill and the rows skipped because of their slug. For Tasks, they list up to 20 Tasks with what each one lost, then count the rest. Tasks that lost nothing but their status share one line.
+
+The result counts the Agents, Skills and Tasks that were imported and skipped. If they cannot be restored at all, your Works are still imported and the problem is listed in the import warnings.
 
 ### API Endpoints
 
@@ -205,7 +226,7 @@ POST /api/account/import/apply
 }
 ```
 
-**Response**: `ImportResult` with counts of created/updated/skipped works, imported plugins, and any warnings or errors.
+**Response**: `ImportResult` with counts of created/updated/skipped works, imported plugins, imported and skipped Agents, Skills and Tasks, and any warnings or errors. The warnings and errors are in English in every language of the app.
 
 ## GitHub Sync
 
@@ -263,7 +284,7 @@ GitHub Sync follows the same security model as export:
 
 Exports all account data, writes the structured files to the repository, commits, and pushes.
 
-Under **Additional sections (v2 payload)**, four boxes add **Agents**, **Skills** (with their bindings), **Tasks** and **Task chat threads** to the push. They start unchecked, and Task chat threads needs Tasks. A call to `POST /api/account/sync/push` can send `includeSecrets`, `includeAgents`, `includeSkills`, `includeTasks` and `includeTaskChat`; a call that leaves them out includes Agents and Skills and leaves Tasks out.
+Under **Also sync**, four boxes add **Agents**, **Skills and their bindings**, **Tasks** and **Task chat threads** to the push. They start unticked, and Task chat threads needs Tasks. The limits are those of an export. A call to `POST /api/account/sync/push` can send `includeSecrets`, `includeAgents`, `includeSkills`, `includeTasks` and `includeTaskChat`; a call that leaves them out includes Agents and Skills and leaves Tasks out.
 
 ### Pull
 
@@ -296,7 +317,7 @@ DELETE /api/account/sync
 
 The Data Management section in Settings provides three panels:
 
-1. **Export Data** — download button with optional "include secrets (masked)" checkbox
+1. **Export Data** — download button with an optional checkbox for masked secrets and the four boxes under **Also export**
 2. **Import Data** — file upload with drag-and-drop, preview summary, conflict resolution, and apply flow
 3. **GitHub Sync** — repository setup, push/pull buttons, secrets toggle, status display with last sync timestamps
 
