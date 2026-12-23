@@ -7848,12 +7848,12 @@
             "status": {
                 "active": "Aktiv",
                 "notStarted": "Nicht gestartet",
-                "generating": "Generiere",
+                "generating": "Wird generiert",
                 "generated": "Generiert",
                 "error": "Fehler",
                 "cancelled": "Abgebrochen",
                 "idle": "Leerlauf",
-                "opening": "Öffne"
+                "opening": "Wird geöffnet"
             },
             "role": {
                 "owner": "Besitzer",
