@@ -1083,8 +1083,10 @@ describe('WorkLifecycleService', () => {
             );
             expect(websiteGenerator.initialize).not.toHaveBeenCalled();
             expect(workRepository.update).not.toHaveBeenCalled();
+            expect(work.getRepoOwner).toHaveBeenCalledWith('website');
             expect(work.websiteTemplateId).toBe('classic');
             expect(work.websiteTemplateLastCommit).toBe('abc123');
+            expect(work.websiteTemplateLastError).toBe('old error');
         });
 
         it('still re-creates the website when the provider cannot say whether it exists', async () => {
