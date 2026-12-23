@@ -126,6 +126,19 @@ describe('TerminalTranscriptService', () => {
             expect(chunks.appendMany.mock.calls[0][0][0].text).toBe('tar: archive ended');
         });
 
+        it('still redacts a secret that a NUL character splits', async () => {
+            const { service, chunks } = makeService();
+            const half = 'a'.repeat(20);
+
+            await service.persistFrames(RUN, [
+                { kind: 'stdout', seq: 0, data: b64(`token ghp_${half}\u0000${half}\n`) },
+            ] as never);
+
+            const stored = chunks.appendMany.mock.calls[0][0][0].text as string;
+            expect(stored).not.toContain(`ghp_${half}${half}`);
+            expect(stored).toContain('[redacted secret]');
+        });
+
         it("stores a session's output without the NUL character", async () => {
             const { service, chunks } = makeService();
 

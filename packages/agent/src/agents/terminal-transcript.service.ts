@@ -82,15 +82,17 @@ type RetentionSlot = { days: number; expiresAt: number };
  * cannot meaningfully change mid-session.
  */
 /**
- * A chunk's text as it is stored. Terminal output can carry a NUL character,
- * which PostgreSQL refuses in a text column: one would lose the whole batch.
+ * A chunk's text as it is stored: redacted and cut to the cap. Terminal output
+ * can carry a NUL character, which PostgreSQL refuses in a text column (one
+ * would lose the whole batch). It is dropped before the redaction, so a secret
+ * it splits is still found.
  */
-function storableChunkText(text: string, maxChars: number): string {
-    const storable = withoutNulCharacters(text);
-    if (storable.length > maxChars) {
-        return storable.slice(0, maxChars);
+function storableChunkText(output: string, maxChars: number): string {
+    const { text } = redactTerminalText(withoutNulCharacters(output));
+    if (text.length > maxChars) {
+        return text.slice(0, maxChars);
     }
-    return storable;
+    return text;
 }
 
 @Injectable()
@@ -161,12 +163,11 @@ export class TerminalTranscriptService {
                 if (decoded === null) {
                     continue;
                 }
-                const { text } = redactTerminalText(decoded.text);
                 writes.push({
                     runId,
                     seq: frame.seq,
                     direction: 'out',
-                    text: storableChunkText(text, maxChars),
+                    text: storableChunkText(decoded.text, maxChars),
                     byteLength: decoded.byteLength,
                 });
             }
@@ -416,12 +417,11 @@ export class TerminalTranscriptService {
                     frame.data.byteOffset,
                     frame.data.byteLength,
                 ).toString('utf-8');
-                const { text } = redactTerminalText(decoded);
                 writes.push({
                     fleetSessionId,
                     seq: frame.seq,
                     direction: 'out' as const,
-                    text: storableChunkText(text, maxChars),
+                    text: storableChunkText(decoded, maxChars),
                     byteLength: frame.data.byteLength,
                 });
             }
