@@ -45,6 +45,7 @@ vi.mock('next-intl/server', async () => {
     };
 });
 
+import { rawText } from '@/lib/__tests__/locale-messages';
 import { ApiResponseError } from '@/lib/api/server-api';
 import { generateItems, updateItems } from './generator';
 
@@ -57,6 +58,14 @@ function providerRefusal(): Error {
         message: NOT_AVAILABLE,
         providerErrors: { search: SEARCH_NOT_SET_UP },
     });
+}
+
+// French typography may put a non-breaking space before the colon, so the line comes from the catalog.
+function providerLine(locale: string, message: string): string {
+    const pattern = rawText(locale, 'onboarding.setup.console.providers.line');
+    const provider = rawText(locale, 'onboarding.setup.console.providers.search');
+    const withProvider = pattern.replace('{provider}', provider);
+    return withProvider.replace('{message}', message);
 }
 
 const start = { name: 'AI coding agents', prompt: 'A directory of AI coding agents' };
@@ -87,7 +96,7 @@ describe('a generation that does not start', () => {
 
         expect(result).toEqual({
             success: false,
-            error: [NOT_AVAILABLE, `Recherche : ${SEARCH_NOT_SET_UP}`].join('\n'),
+            error: [NOT_AVAILABLE, providerLine('fr', SEARCH_NOT_SET_UP)].join('\n'),
         });
     });
 
