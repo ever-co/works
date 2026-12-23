@@ -36,6 +36,7 @@ export class TrialEndingMailHandler {
                 planName: event.planName,
                 trialEnd: new Date(event.trialEnd),
                 lead: event.lead,
+                locale: user.locale,
             });
         } catch (error) {
             this.logger.warn(

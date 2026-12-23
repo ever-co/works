@@ -2,6 +2,7 @@ import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { TaskStatus } from '../../entities/task.entity';
 import { TaskChatService } from '../task-chat.service';
 import { TasksService } from '../tasks.service';
+import { httpRefusalOf } from './http-refusal';
 
 /**
  * Record visibility (EW-P1-3, `docs/specs/features/record-visibility/spec.md` §3–§4) —
@@ -186,6 +187,22 @@ describe('Task visibility rules (EW-P1-3)', () => {
                 service.transition('reader-1', 'task-1', TaskStatus.IN_PROGRESS, {}, scope),
             ).rejects.toBeInstanceOf(ForbiddenException);
             expect(transitions.transition).not.toHaveBeenCalled();
+        });
+
+        it("answers another reader's move with the same body as before plus its code", async () => {
+            const { service } = build({ participant: false });
+
+            const refusal = await httpRefusalOf(
+                service.transition('reader-1', 'task-1', TaskStatus.IN_PROGRESS, {}, scope),
+            );
+
+            expect(refusal.getResponse()).toEqual({
+                statusCode: 403,
+                error: 'Forbidden',
+                message:
+                    'Only the owner and the assignees, approvers and reviewers of a Task can move it.',
+                code: 'TASK_NOT_PERMITTED',
+            });
         });
 
         it('a non-reader gets 404 (existence never leaks)', async () => {

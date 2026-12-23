@@ -204,15 +204,20 @@ describe('TaskRunsHistory paging', () => {
 
 describe('formatTokens', () => {
     it('formats thousands and millions to 3 significant figures', () => {
-        expect(formatTokens(48_200)).toBe('48.2k');
-        expect(formatTokens(3_100_000)).toBe('3.1M');
-        expect(formatTokens(940)).toBe('940');
+        expect(formatTokens(48_200, 'en')).toBe('48.2k');
+        expect(formatTokens(3_100_000, 'en')).toBe('3.1M');
+        expect(formatTokens(940, 'en')).toBe('940');
+    });
+
+    it('shortens them the way the language of the page does', () => {
+        expect(formatTokens(48_200, 'de')).toBe('48.200');
+        expect(formatTokens(3_100_000, 'de')).toBe('3,1\u00a0Mio.');
     });
 
     it('returns null rather than "0" for absent telemetry', () => {
-        expect(formatTokens(null)).toBeNull();
-        expect(formatTokens(undefined)).toBeNull();
-        expect(formatTokens(0)).toBeNull();
+        expect(formatTokens(null, 'en')).toBeNull();
+        expect(formatTokens(undefined, 'en')).toBeNull();
+        expect(formatTokens(0, 'en')).toBeNull();
     });
 });
 

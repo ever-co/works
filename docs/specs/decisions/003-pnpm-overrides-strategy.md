@@ -286,10 +286,13 @@ with our own `tar` 8. Two overrides move the copies nobody calls any more: `paco
   package do not touch it.
 - **The Trigger.dev worker image installs `pacote` and `tar` itself**, outside this lockfile
   (`packages/tasks/trigger.config.ts`). There `pacote` still brings its own `tar` 7, which nothing calls.
-- **`tar` 7 is left in one build tool only:** `electron-builder` 26 (27 is on `tar` 8, still an alpha).
-  `pnpm audit --prod` does not report it, Dependabot does. The override `tar@<7.5.24` stays for it.
+- **`electron-builder` 26 runs on `tar` 8 through `app-builder-lib>tar`.** It packs `.tar.gz` targets and unpacks its own
+  downloaded tools with it, and both calls give the same result with `tar` 8. `@electron/rebuild>node-gyp` moves the copy
+  below `@electron/rebuild`, which never runs because both desktop apps set `npmRebuild: false`. Check both overrides
+  when `electron-builder` 27 is released: it asks for `tar` 8 itself.
 
-**Re-check trigger:** drop both overrides when `pacote` releases a version on `tar` 8.
+**Re-check trigger:** drop `pacote>tar` and `node-gyp@>=13.0.0 <13.2.0` when `pacote` releases a version on
+`tar` 8.
 
 **On `GHSA-2756-j7rr-9464` (`unzipper`, added 2026-12-08).** Published 2026-12-07, high. `unzipper`'s `Extract`
 accepts an entry when its resolved path starts with the target directory as a string, so an entry

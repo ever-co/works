@@ -1,10 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ScrollText } from 'lucide-react';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { compactCount } from '@/lib/utils/number-text';
 import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -38,8 +39,9 @@ const STATUS_TONES: Record<AgentRunSessionStatus, string> = {
 };
 
 /** "48.2k" / "3.1M" — 3 significant figures, same rule as the board chip. */
-export function formatTokens(total: number | null | undefined): string | null {
+export function formatTokens(total: number | null | undefined, locale: string): string | null {
     if (total == null || !Number.isFinite(total) || total <= 0) return null;
+    if (locale !== 'en') return compactCount(total, locale);
     if (total >= 1_000_000) return `${(total / 1_000_000).toFixed(1)}M`;
     if (total >= 1_000) return `${(total / 1_000).toFixed(1)}k`;
     return String(total);
@@ -85,7 +87,8 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
     const tGate = useTranslations('dashboard.tasksPage.gateChip');
     const dateTimeText = useDateTimeText();
     const unitText = useDurationUnitText();
-    const tokens = formatTokens(run.totalTokens);
+    const locale = useLocale();
+    const tokens = formatTokens(run.totalTokens, locale);
     const duration = formatDuration(run.durationMs, unitText);
     const started = run.startedAt ?? run.createdAt;
 
@@ -125,6 +128,7 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                     </span>
                 )}
                 <Link
+                    dir="auto"
                     href={ROUTES.DASHBOARD_AGENT(run.agentId)}
                     className="text-[11px] font-mono text-text-muted hover:text-primary truncate"
                 >
@@ -160,7 +164,10 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                     {/* Agent-authored text — rendered strictly as a text node. */}
                     {run.errorMessage && (
-                        <p className="text-[11px] text-danger line-clamp-2 min-w-0 flex-1">
+                        <p
+                            dir="auto"
+                            className="text-[11px] text-danger line-clamp-2 min-w-0 flex-1"
+                        >
                             {run.errorMessage}
                         </p>
                     )}
@@ -175,7 +182,10 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                 </div>
             )}
             {run.status !== 'failed' && run.summary && (
-                <p className="text-[11px] text-text-secondary dark:text-text-secondary-dark line-clamp-2">
+                <p
+                    dir="auto"
+                    className="text-[11px] text-text-secondary dark:text-text-secondary-dark line-clamp-2"
+                >
                     {run.summary}
                 </p>
             )}

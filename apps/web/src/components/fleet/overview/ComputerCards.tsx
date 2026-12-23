@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { useMounted } from '@/lib/hooks/use-mounted';
+import { percentText } from '@/lib/utils/number-text';
 import {
     FLEET_TONE_DOT_CLASS,
     absoluteTime,
@@ -161,7 +162,7 @@ function ComputerCard({
             >
                 {value === null || value === undefined
                     ? t('overview.computers.noValue')
-                    : `${value}%`}
+                    : percentText(value, locale)}
             </span>
         </span>
     );
@@ -195,7 +196,9 @@ function ComputerCard({
                             aria-hidden="true"
                         />
                     )}
-                    <span className="truncate">{node.name}</span>
+                    <span dir="auto" className="truncate">
+                        {node.name}
+                    </span>
                 </span>
                 <span className="flex items-center gap-1.5 text-xs font-medium text-text dark:text-text-dark">
                     <span

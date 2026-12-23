@@ -174,7 +174,7 @@ function PaymentMethodManageLink({ label }: { label: string }) {
             className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
         >
             {label}
-            <ArrowRight className="w-3 h-3" />
+            <ArrowRight className="w-3 h-3 rtl:rotate-180" />
         </Link>
     );
 }
@@ -1703,7 +1703,10 @@ export function BillingSettings({
                                                 {t(`ledger.kinds.${entry.kind}`)}
                                             </span>
                                         </td>
-                                        <td className="py-2 pr-4 text-text dark:text-text-dark max-w-64 truncate">
+                                        <td
+                                            dir="auto"
+                                            className="py-2 pr-4 text-text dark:text-text-dark max-w-64 truncate"
+                                        >
                                             {entry.description ?? '—'}
                                         </td>
                                         <td

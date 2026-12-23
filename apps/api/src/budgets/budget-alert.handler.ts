@@ -6,6 +6,8 @@ import { BudgetThresholdCrossedEvent } from '@ever-works/agent/budgets';
 import { UserRepository } from '@ever-works/agent/database';
 import { config } from '@src/config/constants';
 import { MailService } from '@src/mail/mail.service';
+import { intlLocaleOf, pickEmailLocale, type EmailLocale } from '@src/mail/email-locale';
+import { emailPhrase } from '@src/mail/email-texts';
 
 /**
  * EW-602 — Subscribes to BudgetThresholdCrossedEvent and fans out:
@@ -89,14 +91,12 @@ export class BudgetAlertHandler {
                 return;
             }
 
-            const periodLabel = event.periodStart.toLocaleString('en-US', {
+            const locale = pickEmailLocale(user.locale);
+            const periodLabel = event.periodStart.toLocaleString(intlLocaleOf(locale), {
                 month: 'long',
                 year: 'numeric',
             });
-            const scopeLabel =
-                event.budget.scope === 'plugin' && event.budget.pluginId
-                    ? `plugin '${event.budget.pluginId}'`
-                    : 'Work-wide';
+            const scopeLabel = this.scopeLabel(event.budget, locale);
             // EW-602 review fix (Greptile P1): budgets settings page lives at
             // /works/:workId/settings/budgets-usage (per-Work), not the
             // per-User /settings namespace. A bare /settings/budgets-usage
@@ -114,6 +114,7 @@ export class BudgetAlertHandler {
                 currency: event.currency,
                 periodLabel,
                 settingsUrl,
+                locale: user.locale,
             });
         } catch (error) {
             this.logger.warn(
@@ -122,5 +123,15 @@ export class BudgetAlertHandler {
                 }`,
             );
         }
+    }
+
+    /** "Work-wide", or the one plugin the budget covers, in the e-mail's language. */
+    private scopeLabel(budget: BudgetThresholdCrossedEvent['budget'], locale: EmailLocale): string {
+        if (budget.scope === 'plugin' && budget.pluginId) {
+            return emailPhrase('budget-alert-states', 'scopePlugin', locale, {
+                pluginId: budget.pluginId,
+            });
+        }
+        return emailPhrase('budget-alert-states', 'scopeWork', locale);
     }
 }

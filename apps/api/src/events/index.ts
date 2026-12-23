@@ -35,6 +35,8 @@ export class WorkInvitationIssuedEvent {
         public expiresAt: Date,
         /** owner-claim only: provider login that must match at accept. */
         public expectedProviderUsername: string | null,
+        /** The language stored for the account at the recipient's address; none means English. */
+        public recipientLocale: string | null = null,
     ) {}
 }
 

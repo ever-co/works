@@ -18,6 +18,7 @@ import {
 import { resolveApiCspHost, resolveApiCspSocketSources } from './lib/csp-api-sources';
 import { match } from 'path-to-regexp';
 import { getAuthFromRequest } from './lib/auth';
+import { forwardedActionPathname, noteActionWorkspace } from './lib/forwarded-action';
 import { blueprintHandoffSignInHref } from './lib/works/blueprint-handoff.shared';
 import {
     BROWSER_WORKSPACE_SCOPE_HEADER,
@@ -343,7 +344,8 @@ async function redirectSignedOutToPublicPage(
 }
 
 export default async function proxy(req: NextRequest) {
-    const pathname = req.nextUrl.pathname;
+    const forwardedPathname = forwardedActionPathname(req.nextUrl.pathname, req.headers);
+    const pathname = forwardedPathname ?? req.nextUrl.pathname;
 
     // 1) Legacy `/en/works` → `/works` redirect for old bookmarks.
     //    - `307` (not the cache-eligible `308`): the redirect's correctness
@@ -395,6 +397,7 @@ export default async function proxy(req: NextRequest) {
     }
     const scopedHeaders = new Headers(req.headers);
     scopedHeaders.set(BROWSER_WORKSPACE_SCOPE_HEADER, serializeWorkspaceScope(selectedScope));
+    noteActionWorkspace(scopedHeaders, selectedScope);
     const scopedRequest = new NextRequest(req, { headers: scopedHeaders });
     // Each workspace's dashboard is the home page: `/org/<slug>/dashboard` and
     // the personal `/dashboard` (the workspace switcher's and the invitation
@@ -410,7 +413,7 @@ export default async function proxy(req: NextRequest) {
         internalPath === '/dashboard/'
     ) {
         scopedRequest.nextUrl.pathname = '/';
-    } else if (selectedScope.kind === 'organization') {
+    } else if (selectedScope.kind === 'organization' || forwardedPathname !== null) {
         scopedRequest.nextUrl.pathname = internalPath;
     }
 

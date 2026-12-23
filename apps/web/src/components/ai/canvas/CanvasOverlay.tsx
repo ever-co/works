@@ -1,6 +1,7 @@
 'use client';
 
 import { X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { useCanvas } from './CanvasProvider';
 import { CanvasArtifactView } from './CanvasArtifactView';
@@ -12,6 +13,7 @@ import { CanvasArtifactView } from './CanvasArtifactView';
  * regardless of how narrow the chat column is.
  */
 export function CanvasOverlay() {
+    const t = useTranslations('dashboard.aiChat.canvas');
     const { artifacts, activeId, isOpen, focus, close } = useCanvas();
 
     if (!isOpen || artifacts.length === 0) return null;
@@ -32,15 +34,18 @@ export function CanvasOverlay() {
                     'dark:border-border-dark dark:bg-surface-dark',
                 )}
                 role="complementary"
-                aria-label="Canvas"
+                aria-label={t('region')}
             >
                 <header className="flex items-center justify-between border-b border-border px-4 py-3 dark:border-border-dark">
-                    <h2 className="truncate text-sm font-semibold text-text dark:text-text-dark">
+                    <h2
+                        dir="auto"
+                        className="truncate text-sm font-semibold text-text dark:text-text-dark"
+                    >
                         {active.title}
                     </h2>
                     <button
                         onClick={close}
-                        aria-label="Close canvas"
+                        aria-label={t('close')}
                         className="rounded-md p-1 hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark"
                     >
                         <X className="h-4 w-4 text-text-muted dark:text-text-muted-dark" />
@@ -68,7 +73,10 @@ export function CanvasOverlay() {
 
                 <div className="flex-1 overflow-auto p-4">
                     {active.description ? (
-                        <p className="mb-3 text-xs text-text-muted dark:text-text-muted-dark">
+                        <p
+                            dir="auto"
+                            className="mb-3 text-xs text-text-muted dark:text-text-muted-dark"
+                        >
                             {active.description}
                         </p>
                     ) : null}

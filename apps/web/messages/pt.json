@@ -1542,7 +1542,13 @@
                 "reset": "Redefinir",
                 "status": "Status"
             },
-            "loadFailed": "Não foi possível carregar as Missões."
+            "loadFailed": "Não foi possível carregar as Missões.",
+            "statuses": {
+                "active": "Ativa",
+                "paused": "Pausada",
+                "completed": "Concluída",
+                "failed": "Malsucedida"
+            }
         },
         "memoryPage": {
             "files": {
@@ -3573,7 +3579,12 @@
                 "title": "Modelos de tarefa",
                 "description": "Modelos de Tarefas já prontos (triagem de bugs, revisão semanal, checklist de lançamento), com status, etiquetas e subtarefas já configurados."
             },
-            "taskTitle": "Tarefa"
+            "taskTitle": "Tarefa",
+            "refusal": {
+                "blockersOpen": "Esta tarefa ainda tem bloqueios abertos. Conclua-os ou remova-os e mova a tarefa novamente.",
+                "moveNotAllowed": "Esta tarefa mudou desde que a página foi carregada. Recarregue a página e mova a tarefa novamente.",
+                "notPermitted": "Somente o proprietário, os responsáveis, os aprovadores e os revisores desta tarefa podem movê-la. Peça a um deles."
+            }
         },
         "skillsPage": {
             "title": "Habilidades",
@@ -4984,7 +4995,7 @@
                 "statuses": {
                     "allStatuses": "Todos os Status",
                     "pending": "Pendente",
-                    "inProgress": "Em Andamento",
+                    "inProgress": "Em andamento",
                     "completed": "Concluído",
                     "failed": "Falhou",
                     "cancelled": "Cancelado"
@@ -5021,6 +5032,25 @@
                 "generation": {
                     "withChanges": "Adicionados {added}. Alterados {changed}. Total: {total}",
                     "noChanges": "Sem alterações nos itens. Total: {total}"
+                },
+                "account": {
+                    "signedIn": "Sessão iniciada",
+                    "signedInWith": "Sessão iniciada com {provider}",
+                    "signedInFromTerminal": "Sessão iniciada em um terminal com {provider}",
+                    "accountCreated": "Conta criada",
+                    "accountCreatedWith": "Conta criada com {provider}",
+                    "passwordChanged": "Senha alterada",
+                    "signedOutEverywhere": "Sessão encerrada em todos os dispositivos",
+                    "connected": "{provider} conectado",
+                    "disconnected": "{provider} desconectado",
+                    "signedOutElsewhere": "Sessão do {provider} encerrada em outro lugar",
+                    "signedInWithEmail": "Sessão iniciada com e-mail",
+                    "temporaryAccountCreated": "Conta temporária criada",
+                    "accountSaved": "Conta salva",
+                    "accountSavedWith": "Conta salva com {provider}",
+                    "signInRefused": "Início de sessão com {provider} recusado",
+                    "appReadAppWorks": "{app} leu seus App Works",
+                    "providerSettingsChanged": "Configurações de {provider} alteradas"
                 }
             },
             "pagination": {
@@ -5424,6 +5454,20 @@
                     "goalError": "Falha ao colocar a solicitação de build na fila",
                     "goalCanceled": "Solicitação de build do Agente Work cancelada",
                     "cancelError": "Falha ao cancelar a solicitação de build"
+                },
+                "statuses": {
+                    "pending": "Pendente",
+                    "queued": "Na fila",
+                    "planning": "Planejando",
+                    "researching": "Pesquisando",
+                    "generating": "Gerando",
+                    "writing": "Escrevendo",
+                    "running": "Em execução",
+                    "waiting-for-approval": "Aguardando aprovação",
+                    "completed": "Concluída",
+                    "canceled": "Cancelada",
+                    "rejected": "Rejeitada",
+                    "failed": "Malsucedida"
                 }
             },
             "data": {
@@ -5438,7 +5482,8 @@
                     "skills": "Habilidades e suas vinculações",
                     "tasks": "Tarefas",
                     "taskChat": "Conversas das tarefas",
-                    "taskChatNote": "As conversas podem aumentar bastante o tamanho. Ative-as só quando precisar delas."
+                    "taskChatNote": "As conversas podem aumentar bastante o tamanho. Ative-as só quando precisar delas.",
+                    "knowledgeBaseNote": "Os documentos da base de conhecimento não fazem parte da exportação."
                 },
                 "exportButton": "Exportar Dados",
                 "exporting": "Exportando...",
@@ -5460,6 +5505,9 @@
                     "works": "Works",
                     "items": "Itens",
                     "userPlugins": "Plugins do Usuário",
+                    "agents": "Agentes",
+                    "skills": "Habilidades",
+                    "tasks": "Tarefas",
                     "version": "Versão do Formato",
                     "missingPlugins": "Esses plugins não estão instalados e serão ignorados",
                     "conflicts": "Conflitos de Slug",
@@ -6107,8 +6155,8 @@
                     "agentRuns": "Execuções de agentes",
                     "periodNote": "Período exibido: {period}",
                     "expired": "Créditos expirados",
-                    "pricingNote": "{perDollar} créditos = US$ 1 de uso cobrado pela plataforma.",
-                    "pricingNoteWithMargin": "{perDollar} créditos = US$ 1 de uso cobrado pela plataforma. A tarifa da plataforma inclui uma margem de serviço de {margin}% sobre os preços de tabela dos provedores."
+                    "pricingNote": "{perDollar} créditos = {amount} de uso cobrado pela plataforma.",
+                    "pricingNoteWithMargin": "{perDollar} créditos = {amount} de uso cobrado pela plataforma. A tarifa da plataforma inclui uma margem de serviço de {margin}% sobre os preços de tabela dos provedores."
                 },
                 "charts": {
                     "byDay": "Uso por dia",
@@ -6377,12 +6425,13 @@
                     "trippedOn": "Último acionamento",
                     "inputLabel": "Teto diário para todo o Fleet (USD)",
                     "inputPlaceholder": "ex.: 25.00 (deixe vazio para não ter teto)",
-                    "hint": "Centavos inteiros, no máximo US$ 100.000 por dia. Vazio apaga o seu valor e volta ao padrão da implantação.",
+                    "hint": "Centavos inteiros, no máximo {max} por dia. Vazio apaga o seu valor e volta ao padrão da implantação.",
                     "save": "Salvar",
                     "clear": "Limpar",
                     "saved": "Teto de custo do Fleet salvo",
                     "cleared": "Teto de custo do Fleet removido",
                     "invalid": "Informe um valor positivo em dólares de até 100000 ou deixe o campo vazio",
+                    "whichAmount": "Qual valor você quer dizer?",
                     "nodeTitle": "Teto de custo diário deste nó",
                     "nodeHint": "Gasto com modelos que este nó pode informar por dia UTC, em USD. Ao ultrapassá-lo, este nó é drenado pelo resto do dia; depois da meia-noite UTC ele volta ao serviço sozinho, a menos que você mesmo o tenha desativado. Vazio herda o padrão da implantação. Um teto em um nó cujo CLI não informa preço (Codex) é aplicado por precaução: a primeira conclusão já drena o nó.",
                     "nodeInherit": "Herda o padrão da implantação",
@@ -6495,7 +6544,7 @@
             },
             "jobRuntime": {
                 "title": "Ambiente de execução de jobs",
-                "subtitle": "Use suas próprias credenciais no lugar do provedor de execução de jobs padrão da plataforma. Herdar volta ao padrão da plataforma; BYO mantém o mesmo provedor com credenciais do tenant; Substituir troca tanto o provedor quanto as credenciais.",
+                "subtitle": "Use suas próprias credenciais no lugar do provedor de execução de jobs padrão da plataforma. Herdar volta ao padrão da plataforma; trazendo suas próprias credenciais, o provedor continua o mesmo; Substituir troca tanto o provedor quanto as credenciais.",
                 "mode": {
                     "inherit": "Herdar (padrão da plataforma)",
                     "byo": "Traga suas próprias credenciais",
@@ -6545,15 +6594,15 @@
                     "banner": {
                         "inherit": "Usando o projeto compartilhado do Trigger.dev da plataforma. Nenhuma credencial do tenant é necessária: os jobs são despachados pelo projeto padrão do operador.",
                         "byo": "Traga sua própria conta e projeto do Trigger.dev. Cole o PAT, a chave secreta do projeto e a referência do projeto do seu painel do Trigger.dev.",
-                        "override": "Substitua o padrão da plataforma pelo seu próprio projeto do Trigger.dev. Mesmas credenciais do BYO: escolha esta opção quando quiser abrir mão explicitamente do padrão da plataforma em vez de complementá-lo."
+                        "override": "Substitua o padrão da plataforma pelo seu próprio projeto do Trigger.dev. Mesmas credenciais de quando você traz as suas: escolha esta opção quando quiser abrir mão explicitamente do padrão da plataforma em vez de complementá-lo."
                     },
                     "fields": {
                         "accessTokenLabel": "Token de acesso pessoal (PAT)",
-                        "accessTokenHelper": "PAT de gerenciamento do Trigger.dev (tr_pat_…) da sua conta do Trigger.dev. Obrigatório para BYO / Substituir; não usado no modo Herdar.",
+                        "accessTokenHelper": "PAT de gerenciamento do Trigger.dev (tr_pat_…) da sua conta do Trigger.dev. Obrigatório quando você traz suas próprias credenciais ou substitui o provedor; não usado no modo Herdar.",
                         "secretKeyLabel": "Chave secreta do projeto",
-                        "secretKeyHelper": "Segredo de servidor do projeto (tr_dev_… ou tr_prod_…) usado pelo SDK para autenticar as chamadas tasks.trigger. Obrigatório para BYO / Substituir.",
+                        "secretKeyHelper": "Segredo de servidor do projeto (tr_dev_… ou tr_prod_…) usado pelo SDK para autenticar as chamadas tasks.trigger. Obrigatório quando você traz suas próprias credenciais ou substitui o provedor.",
                         "projectRefLabel": "Referência do projeto",
-                        "projectRefHelper": "Referência do projeto do Trigger.dev (ex.: proj_abc123). Obrigatória para BYO / Substituir.",
+                        "projectRefHelper": "Referência do projeto do Trigger.dev (ex.: proj_abc123). Obrigatória quando você traz suas próprias credenciais ou substitui o provedor.",
                         "apiUrlLabel": "URL da API (somente auto-hospedado)",
                         "apiUrlHelper": "Substitui o endpoint da API do Trigger.dev para uma instância auto-hospedada. Deixe em branco para usar https://api.trigger.dev."
                     }
@@ -6561,7 +6610,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "String de conexão do Redis para o BullMQ. Obrigatória para BYO / Substituir.",
+                        "redisUrlHelper": "String de conexão do Redis para o BullMQ. Obrigatória quando você traz suas próprias credenciais ou substitui o provedor.",
                         "queuePrefixLabel": "Prefixo das filas",
                         "queuePrefixHelper": "Prefixo das chaves do Redis que separa as filas deste tenant. Deixe em branco para usar um padrão derivado do tenant."
                     }
@@ -6569,7 +6618,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "String de conexão do Postgres",
-                        "connectionStringHelper": "String de conexão do pg-boss. Obrigatória para BYO / Substituir.",
+                        "connectionStringHelper": "String de conexão do pg-boss. Obrigatória quando você traz suas próprias credenciais ou substitui o provedor.",
                         "schemaLabel": "Schema do pg-boss",
                         "schemaHelper": "Schema do Postgres que separa as filas deste tenant. Deixe em branco para usar o schema padrão da instância."
                     }
@@ -7089,7 +7138,7 @@
                     "copyAddress": "Copiar o endereço {address}",
                     "addressCopied": "Endereço copiado",
                     "addressNotCopied": "Não foi possível copiar. Selecione o endereço para copiá-lo.",
-                    "licenceHint": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa US$ {price, number} por mês.",
+                    "licenceHint": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa {price} por mês.",
                     "connect": "Conectar ao Ever Platform",
                     "enableModule": "A conexão está desativada nesta instalação. O operador dela define <code>EVER_CONNECT_ENABLED=true</code> para a API e a reinicia. O formulário para um código de conexão aparece então nesta página.",
                     "askAdmin": "Um administrador da plataforma desta instalação a conecta ao Ever Platform, nesta página.",
@@ -7854,6 +7903,7 @@
                         "emailPlaceholder": "deixe vazio para entrega manual"
                     },
                     "errors": {
+                        "notPermitted": "Sua função neste Work não permite criar este convite. Peça a um proprietário do Work para enviá-lo.",
                         "emailRequired": "Endereço de e-mail é obrigatório.",
                         "providerUsernameRequired": "O nome de usuário no provedor é obrigatório para convites de resgate de propriedade.",
                         "failed": "Falha ao convidar membro. Tente novamente."
@@ -7988,7 +8038,12 @@
                         "description": "Complete uma execução manual com sucesso para desbloquear agendamento automatizado. Uma vez que seu Work tenha dados, podemos mantê-lo atualizado.",
                         "refresh": "Atualizar status"
                     },
-                    "requiresGeneration": "Execute pelo menos uma geração de item antes de ativar agendamentos."
+                    "requiresGeneration": "Execute pelo menos uma geração de item antes de ativar agendamentos.",
+                    "blocked": {
+                        "disabled": "As atualizações agendadas estão desativadas no momento.",
+                        "setupRequired": "Conclua a configuração inicial do Work antes de ativar as atualizações agendadas.",
+                        "checkFailed": "Não foi possível verificar agora se o agendamento está disponível. Tente novamente em instantes."
+                    }
                 },
                 "actions": {
                     "invalid": "Dados inválidos",
@@ -11833,7 +11888,100 @@
                     "cta": "Importar agora"
                 }
             },
-            "submitTitle": "Criar"
+            "submitTitle": "Criar",
+            "exampleHint": "ex.: “{example}”",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Selecionar os melhores assistentes de programação com IA e atualizar a lista toda semana",
+                    "climateTech": "Manter um diretório de empresas de tecnologia climática que aceitam trabalho remoto",
+                    "mcpServers": "Acompanhar os novos servidores MCP lançados a cada semana e marcar os que se destacam",
+                    "observability": "Publicar todo mês uma comparação atualizada de ferramentas de observabilidade open source voltada a investidores",
+                    "eslintRules": "Manter uma awesome list de regras do ESLint para TypeScript em dia com as versões mais recentes"
+                },
+                "idea": {
+                    "aiCodingAgents": "Uma lista selecionada dos melhores agentes de programação com IA lançados este ano",
+                    "reactState": "Awesome list: as melhores bibliotecas de gerenciamento de estado para React, com benchmarks",
+                    "mcpDirectory": "Diretório de servidores MCP: recursos, linguagem, comando de instalação, repositório de origem",
+                    "sdkKnowledgeBase": "Base de conhecimento para o nosso SDK open source, com busca e versionamento",
+                    "indieGameBlog": "Blog sobre desenvolvimento de jogos indie com categorias para postmortems e ferramentas"
+                },
+                "agent": {
+                    "safetyPapers": "Assistente de pesquisa que busca artigos sobre segurança de IA e os resume toda semana",
+                    "directoryEditor": "Editor que reescreve as descrições do nosso diretório em um tom uniforme",
+                    "releaseNotes": "Redator de notas de versão que acompanha um repositório e propõe rascunhos",
+                    "pullRequestTriage": "Agente que etiqueta os novos pull requests da comunidade e sugere revisores"
+                },
+                "task": {
+                    "missionBacklog": "Revisar o backlog da Missão e marcar os itens desatualizados",
+                    "weeklyRefresh": "Executar a atualização semanal de dados do diretório de ferramentas de IA",
+                    "launchChecklist": "Elaborar a lista de verificação para lançar o novo modelo de site",
+                    "pricingSync": "Ajustar os textos do site às últimas mudanças de preço"
+                },
+                "website": {
+                    "designStudio": "Site moderno para um pequeno estúdio de design, com estudos de caso e formulário de contato",
+                    "saasMarketing": "Site de marketing para um SaaS B2B, com preços, integrações e documentação",
+                    "photographer": "Portfólio de uma fotógrafa independente, com galerias por gênero e depoimentos",
+                    "dentist": "Site de cinco páginas para o meu consultório odontológico, com serviços, equipe e agendamento online",
+                    "nonProfit": "Site de uma ONG com doações, programas, números de impacto e inscrição de voluntários"
+                },
+                "landing-page": {
+                    "waitlist": "Página com lista de espera para um copiloto de IA de suporte ao cliente, com demo e perguntas frequentes",
+                    "earbuds": "Página de lançamento de fones com cancelamento de ruído: dados, vídeo e pré-venda",
+                    "pricingBenchmark": "Página para baixar um relatório gratuito sobre preços de SaaS",
+                    "webinar": "Página de inscrição em um webinar, com palestrantes, agenda e contagem regressiva",
+                    "comparison": "Página de comparação: nós e '<concorrente>', com tabela de recursos e guia de migração"
+                },
+                "blog": {
+                    "indieGames": "Blog pessoal sobre desenvolvimento de jogos independentes, com balanços e tags de ferramentas",
+                    "engineering": "Blog de engenharia com RSS, realce de código, páginas de autor e prévias de links",
+                    "aiResearch": "Blog de pesquisa em IA: um artigo por dia em 200 palavras, com fontes",
+                    "founderJournal": "Diário de uma fundadora: progresso semanal com tags de receita, contratação e produto",
+                    "recipes": "Blog de receitas com dados estruturados, cálculo de porções e filtros por categoria"
+                },
+                "directory": {
+                    "codingAssistants": "Diretório de assistentes de programação com IA, com avaliações, preços e editores compatíveis",
+                    "agentSkills": "Diretório de habilidades de agentes para Claude Code: categorias, instalação, demos",
+                    "remoteCompanies": "Diretório de empresas remotas, com fusos horários, benefícios e tecnologias",
+                    "climateTech": "Diretório de startups de tecnologia climática por setor, com fase de investimento e tamanho da equipe",
+                    "mcpServers": "Diretório de servidores MCP: recursos, linguagem, comando de instalação, repositório"
+                },
+                "awesome-repo": {
+                    "reactState": "Lista awesome de bibliotecas de gerenciamento de estado para React, com benchmarks e prós e contras",
+                    "eslintRules": "Lista awesome de regras ESLint para TypeScript, com exemplos e quando desativá-las",
+                    "selfHostable": "Lista awesome de alternativas de código aberto a SaaS para hospedar por conta própria, por categoria e com Docker",
+                    "agentFrameworks": "Lista awesome de frameworks de agentes (LangChain, AutoGen, CrewAI…) com prós e contras",
+                    "designResources": "Lista awesome de recursos de design gratuitos para fundadores independentes: ícones, ilustrações, fontes"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Central de ajuda para um app de gestão de projetos: primeiros passos, cobrança, integrações, solução de problemas",
+                    "sdk": "Base de conhecimento para o nosso SDK de código aberto: instalação, configuração, referência de API, perguntas frequentes",
+                    "smartThermostat": "Artigos de suporte para um termostato inteligente: instalação, Wi-Fi, horários, códigos de erro",
+                    "remoteTeam": "Manual para uma equipe remota: integração, ferramentas, despesas, plantão"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — o monorepo da plataforma",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — o modelo de diretório",
+                    "service": "https://github.com/my-org/my-service — um repositório de serviço em que os agentes devem trabalhar",
+                    "anyRepository": "https://github.com/my-org/.github — qualquer repositório do GitHub ao qual você tenha acesso"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — um app de código aberto do qual você quer a sua própria cópia",
+                    "scheduling": "https://github.com/calcom/cal.com — agendamento que quero executar no meu próprio cluster",
+                    "analytics": "https://github.com/umami-software/umami — análises que quero hospedar e evoluir"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — uma organização para a nossa consultoria",
+                    "productLines": "Globex Holdings — a entidade controladora das nossas linhas de produtos",
+                    "research": "Soylent Labs — entidade de pesquisa para experimentos de IA",
+                    "billing": "Initech LLC — entidade de cobrança para os nossos clientes de SaaS"
+                },
+                "store": {
+                    "ceramics": "Catálogo de canecas, tigelas e pratos de cerâmica feitos à mão, com preços e cuidados",
+                    "coffee": "Cafés especiais por origem e torra, com notas de degustação e preços",
+                    "refurbishedLaptops": "Notebooks recondicionados com dados, estado e preços",
+                    "bakery": "Pães, doces e bolos de uma padaria de bairro, com preços e alergênicos"
+                }
+            }
         },
         "workCreation": {
             "title": "Criar Novo Work",
@@ -12639,7 +12787,7 @@
             },
             "fields": {
                 "title": "Título",
-                "titlePlaceholder": "ex.: Receita mensal de US$ 1.000 no Stripe",
+                "titlePlaceholder": "ex.: Receita mensal de {amount} no Stripe",
                 "description": "Descrição",
                 "descriptionPlaceholder": "Contexto opcional para este objetivo",
                 "goalKind": "Tipo de objetivo",
@@ -13300,6 +13448,187 @@
                 "copied": "Copiado",
                 "copyNow": "Copie agora: é mostrado só aqui, uma vez. Não é salvo nesta conversa, e o Ever SI não consegue vê-lo.",
                 "shownOnce": "Um segredo foi mostrado uma vez quando isso foi executado. Ele não fica na conversa; crie um novo em Configurações se não o tiver mais."
+            },
+            "canvas": {
+                "yes": "Sim",
+                "no": "Não",
+                "region": "Canvas",
+                "close": "Fechar o canvas",
+                "image": "Imagem {number}",
+                "unreadable": "Não é possível mostrar este cartão",
+                "empty": {
+                    "chart": "Não há dados para o gráfico",
+                    "rows": "Sem linhas",
+                    "columns": "Sem colunas",
+                    "values": "Sem valores",
+                    "events": "Sem eventos",
+                    "sides": "São necessários dois lados para comparar",
+                    "content": "Sem conteúdo",
+                    "images": "Sem imagens",
+                    "stages": "Sem fases",
+                    "metrics": "Sem métricas",
+                    "data": "Sem dados",
+                    "points": "Pontos insuficientes",
+                    "items": "Sem itens",
+                    "steps": "Sem etapas",
+                    "badges": "Sem selos",
+                    "days": "Sem dias"
+                },
+                "question": {
+                    "unreadable": "Não é possível mostrar esta pergunta",
+                    "freeText": "Resposta em texto livre",
+                    "yesNo": "{prompt} (sim/não)",
+                    "pickAny": "{prompt} (escolha quantas quiser: {options})",
+                    "inOwnWords": "{prompt} (texto livre)",
+                    "approve": "{prompt} (para aprovar: {action})"
+                },
+                "answer": {
+                    "unreadable": "Não é possível mostrar esta resposta",
+                    "confirmed": "Confirmado",
+                    "declined": "Recusado",
+                    "nothingSelected": "Nada selecionado",
+                    "empty": "(vazio)",
+                    "approved": "Aprovado",
+                    "rejected": "Rejeitado",
+                    "to": "Resposta a {question}"
+                }
+            },
+            "reports": {
+                "what": {
+                    "tasks": "Tarefas",
+                    "agents": "Agentes",
+                    "missions": "Missões",
+                    "ideas": "Ideias",
+                    "works": "Works",
+                    "skills": "Habilidades",
+                    "notifications": "Notificações",
+                    "webhooks": "Webhooks",
+                    "plugins": "Plug-ins",
+                    "organizations": "Organizações",
+                    "templates": "Modelos",
+                    "comparisons": "Comparações",
+                    "members": "Membros",
+                    "items": "Itens",
+                    "activity": "Atividade",
+                    "channels": "Canais de notificação",
+                    "deliveries": "Entregas de webhooks",
+                    "conversations": "Conversas",
+                    "emailAddresses": "Endereços de e-mail",
+                    "emailMessages": "Mensagens de e-mail",
+                    "apiKeys": "Chaves de API",
+                    "kbDocuments": "Documentos da base de conhecimento",
+                    "kbTags": "Tags da base de conhecimento",
+                    "domains": "Domínios personalizados",
+                    "catalogSkills": "Habilidades do catálogo",
+                    "spend": "Gastos",
+                    "deployments": "Implantações"
+                },
+                "labels": {
+                    "totalSpend": "Gasto total",
+                    "period": "Período",
+                    "items": "Itens",
+                    "categories": "Categorias",
+                    "tags": "Etiquetas",
+                    "comparisons": "Comparações",
+                    "count": "Quantidade",
+                    "events": "Eventos",
+                    "newItems": "Novos itens",
+                    "spend": "Gastos ($)",
+                    "pluginsBilled": "Plug-ins cobrados",
+                    "budgetUsed": "Orçamento usado",
+                    "currentSpend": "Gasto atual",
+                    "cap": "Limite mensal",
+                    "percentUsed": "Porcentagem usada",
+                    "currency": "Moeda",
+                    "periodStart": "Início do período",
+                    "periodEnd": "Fim do período"
+                },
+                "values": {
+                    "true": "Sim",
+                    "false": "Não",
+                    "pending": "Pendente",
+                    "in_progress": "Em andamento",
+                    "completed": "Concluído",
+                    "failed": "Falhou",
+                    "cancelled": "Cancelado",
+                    "queued": "Na fila",
+                    "building": "Em construção",
+                    "accepted": "Aceitas",
+                    "dismissed": "Descartadas",
+                    "active": "Ativo",
+                    "paused": "Pausado",
+                    "draft": "Rascunho",
+                    "archived": "Arquivado",
+                    "running": "Em execução",
+                    "error": "Erro",
+                    "ready": "Pronto",
+                    "success": "Sucesso",
+                    "warning": "Aviso",
+                    "info": "Informação",
+                    "delivered": "Entregue",
+                    "retrying": "Tentando novamente",
+                    "sent": "Enviado",
+                    "received": "Recebido",
+                    "scheduled": "Agendado",
+                    "initializing": "Inicializando",
+                    "deploying": "Implantando",
+                    "verifying": "Verificando",
+                    "timeout": "Tempo esgotado",
+                    "rolled_back": "Revertida",
+                    "superseded": "Substituída",
+                    "disabled": "Desativado",
+                    "registered": "Registrado",
+                    "missing_requirements": "Faltam requisitos",
+                    "system": "Sistema",
+                    "no_template": "Sem modelo",
+                    "unknown": "Desconhecido"
+                },
+                "domainTypes": {
+                    "software": "Software",
+                    "ecommerce": "Comércio eletrônico",
+                    "services": "Serviços",
+                    "general": "Geral"
+                },
+                "title": "{what} {how}",
+                "usageOverview": "Visão geral do uso",
+                "accountSpend": "Gastos da conta",
+                "grouped": "{count, plural, one {# item} other {# itens}} {how}",
+                "items": "{count, plural, one {# item} other {# itens}}",
+                "runs": "{count, plural, one {# execução de geração} other {# execuções de geração}}",
+                "untitled": "Sem título",
+                "priority": "Prioridade: {priority}",
+                "how": {
+                    "byStatus": "por status",
+                    "byPriority": "por prioridade",
+                    "byType": "por tipo",
+                    "byCategory": "por categoria",
+                    "byScope": "por escopo",
+                    "byAiProvider": "por provedor de IA",
+                    "byModel": "por modelo",
+                    "byDirection": "por direção",
+                    "byRole": "por função",
+                    "byClass": "por classe",
+                    "byVerification": "por verificação",
+                    "byEnabled": "por estado de ativação",
+                    "byRead": "por estado de leitura",
+                    "byDomainType": "por setor",
+                    "byDeployProvider": "por provedor de implantação",
+                    "byTemplate": "por modelo de site",
+                    "byTag": "por etiqueta",
+                    "byPlugin": "por plug-in",
+                    "byField": "por {field}",
+                    "perDay": "por dia",
+                    "createdPerDay": "por dia de criação",
+                    "generatedPerDay": "por dia de geração",
+                    "overTime": "ao longo do tempo",
+                    "total": "no total",
+                    "board": "em um quadro"
+                },
+                "errors": {
+                    "failed": "A solicitação falhou",
+                    "noData": "Ainda não há dados para este relatório.",
+                    "needsWork": "Para qual Work deve ser este relatório?"
+                }
             }
         },
         "plugins": {
@@ -13344,7 +13673,68 @@
                 "content": "Conteúdo",
                 "dataSource": "Fonte de Dados",
                 "ai": "IA",
+                "mcp": "MCP",
                 "pipeline": "Pipeline"
+            },
+            "capabilities": {
+                "ai-provider": "Provedor de IA",
+                "search": "Pesquisa",
+                "search-research": "Pesquisa aprofundada",
+                "screenshot": "Captura de tela",
+                "content-extractor": "Extrator de conteúdo",
+                "data-source": "Fonte de dados",
+                "pipeline": "Pipeline",
+                "code-edit": "Edição de código",
+                "deployment": "Implantação",
+                "git-provider": "Git",
+                "storage": "Armazenamento",
+                "put-object": "Enviar objeto",
+                "get-object": "Obter objeto",
+                "presigned-put": "Envio com URL assinada",
+                "put-object-stream": "Enviar objeto por streaming",
+                "get-object-stream": "Obter objeto por streaming",
+                "lfs": "LFS",
+                "database": "Banco de dados",
+                "datastore": "Repositório de dados",
+                "vector-store": "Armazenamento vetorial",
+                "dns": "DNS",
+                "dns-ensure-record": "DNS: criar ou atualizar registro",
+                "dns-record-exists": "DNS: verificar registro",
+                "dns-remove-record": "DNS: remover registro",
+                "dns-root-domain": "DNS: domínio raiz",
+                "email-inbound": "E-mail recebido",
+                "email-outbound": "E-mail enviado",
+                "event-source": "Fonte de eventos",
+                "connector": "Conector",
+                "notification-channel": "Canal de notificação",
+                "job-runtime-bind-tenant": "Jobs: vincular conta",
+                "job-runtime-cancel": "Jobs: cancelar",
+                "job-runtime-enqueue": "Jobs: colocar na fila",
+                "job-runtime-schedule": "Jobs: agendar",
+                "job-runtime-status": "Jobs: status",
+                "job-runtime-worker-host": "Jobs: host de execução",
+                "secret-store-resolve": "Leitura de segredos",
+                "skills-provider": "Provedor de habilidades",
+                "prompt-provider": "Provedor de prompts",
+                "task-tracker": "Gerenciador de tarefas",
+                "agent-memory": "Memória de agentes",
+                "metrics-provider": "Provedor de métricas",
+                "stats-sink": "Receptor de estatísticas",
+                "terminal-stream": "Transmissão do terminal",
+                "workspace": "Espaço de trabalho",
+                "browser-automation": "Automação do navegador",
+                "playbook-provider": "Provedor de roteiros",
+                "connection-scopes": "Permissões da conexão",
+                "app-dependency": "Dependência do app",
+                "apps-tier": "Camada de hospedagem de apps",
+                "build": "Build",
+                "identity-provider": "Provedor de identidade",
+                "machine-provider": "Provedor de máquinas",
+                "actions-runners": "Runners do Actions",
+                "domain-event-subscriber": "Assinante de eventos de domínio",
+                "upstream-contribution": "Contribuição ao repositório original",
+                "connectorFor": "Conector {service}",
+                "notificationChannelFor": "Canal de notificação {service}"
             },
             "alwaysEnabled": "Sempre ativado",
             "disableWarning": "Desativar este plug-in também o desativará em todos os seus Works",
@@ -15225,9 +15615,9 @@
         },
         "licenceNotice": {
             "overLicence": "Número de membros: {used, number}. Sua licença cobre {covered, number}.",
-            "overLicenceDetail": "Adicione {gap, plural, one {# membro} other {# membros}}: US$ {price, number} por membro por mês.",
+            "overLicenceDetail": "Adicione {gap, plural, one {# membro} other {# membros}}: {price} por membro por mês.",
             "noLicence": "Número de membros: {used, number}. Gratuito sob a AGPL.",
-            "noLicenceDetail": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa US$ {price, number} por mês.",
+            "noLicenceDetail": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa {price} por mês.",
             "addMembers": "Adicionar membros",
             "seeLicences": "Ver licenças",
             "opensInNewTab": "(abre em uma nova aba)",
@@ -15588,6 +15978,7 @@
             },
             "uploadingPercent": "Enviando: {progress} por cento",
             "uploadFailed": "Falha no envio",
+            "tooLarge": "O arquivo é maior que o limite de {size}",
             "attachButton": "Adicionar anexo",
             "attachTitle": "Adicionar imagens, arquivos ou pastas",
             "attachTitleWithRepo": "Adicionar imagens, arquivos, pastas ou um repositório do GitHub",
@@ -15801,6 +16192,8 @@
                     "user_already_a_member": "Essa pessoa já é membro desta organização.",
                     "invalid_email": "Isso não parece ser um endereço de e-mail válido.",
                     "organization_has_no_tenant": "Esta organização ainda não está totalmente configurada, por isso não pode receber membros.",
+                    "seat_limit_reached": "Todos os assentos do seu plano estão em uso. Adicione assentos em Cobrança ou libere um removendo um membro ou arquivando um agente e envie o convite novamente.",
+                    "forbidden": "Somente um administrador desta organização pode convidar pessoas. Peça a um administrador para enviar o convite.",
                     "unknown": "Não foi possível enviar o convite. Tente novamente.",
                     "removeFailed": "Não foi possível remover esse membro. Tente novamente.",
                     "revokeFailed": "Não foi possível revogar esse convite. Tente novamente."
@@ -15975,24 +16368,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "Canais de notificação",
+            "subtitle": "Conecte o Discord, o Slack, o Telegram, o WhatsApp ou o Novu para receber notificações em vários canais.",
+            "addChannel": "Adicionar canal",
+            "empty": "Nenhum canal ainda. Adicione um webhook do Discord, um webhook de entrada do Slack, um bot do Telegram ou um fluxo de trabalho do Novu para receber notificações também fora do aplicativo.",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "Nome",
+                "provider": "Provedor",
+                "verified": "Verificado"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "Testar",
+                "testing": "Testando…",
+                "edit": "Editar",
+                "disable": "Desativar",
+                "remove": "Remover",
+                "removing": "Removendo…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "Teste entregue ✓",
+                "failed": "O teste falhou",
+                "sent": "Enviado",
+                "sentDelivered": "Enviado (entregue)",
+                "sentQueued": "Enviado (na fila)"
+            },
+            "errors": {
+                "fieldRequired": "Preencha o campo “{field}”.",
+                "createFailed": "Não foi possível criar o canal.",
+                "removeFailed": "Não foi possível remover o canal"
+            },
+            "dialog": {
+                "label": "Adicionar canal de notificação",
+                "description": "Escolha um provedor e informe os dados de entrega dele. Depois de salvar, você pode enviar um teste.",
+                "namePlaceholder": "Meu canal do {provider}",
+                "cancel": "Cancelar",
+                "create": "Criar canal",
+                "creating": "Criando…"
+            },
+            "fields": {
+                "webhookUrl": "URL do webhook",
+                "incomingWebhookUrl": "URL do webhook de entrada",
+                "botToken": "Token do bot",
+                "chatId": "ID do chat",
+                "chatIdPlaceholder": "@canal ou ID numérico",
+                "accessToken": "Token de acesso",
+                "phoneNumberId": "ID do número de telefone",
+                "recipient": "Destinatário",
+                "apiKey": "Chave de API",
+                "workflowId": "ID do fluxo de trabalho",
+                "subscriberId": "ID do assinante"
             }
         },
         "preferences": {
@@ -19035,7 +19459,7 @@
                 "hours": "horas",
                 "hoursLabel": "Horas de ociosidade para “{mode}”",
                 "range": "Digite um número inteiro de horas de {min} a {max}.",
-                "meaning": "Ocioso significa: nenhuma sessão trabalhando, nenhum job em execução, CPU abaixo de 5 % durante todo esse tempo.",
+                "meaning": "Ocioso significa: nenhuma sessão trabalhando, nenhum job em execução, CPU abaixo de 5% durante todo esse tempo.",
                 "neverDestroys": "O Ever Works nunca destrói um computador na nuvem por conta própria.",
                 "save": "Salvar",
                 "cancel": "Cancelar",

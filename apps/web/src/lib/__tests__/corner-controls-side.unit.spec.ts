@@ -28,6 +28,7 @@ const FILES = [
     'settings/notifications/QuietHoursRow.tsx',
     '../app/[locale]/(dashboard)/settings/settings-layout-client.tsx',
     '../lib/utils/notification-styles.ts',
+    'tasks/TasksList.tsx',
     'works/WorkErrorPopup.tsx',
     'works/detail/WorkAgentsDropdown.tsx',
     'works/detail/kb/KbTreeDocRow.tsx',

@@ -153,7 +153,10 @@ function DecisionRow({ row }: { row: HomeDecisionRow }) {
                     {row.agentName}
                 </span>
             ) : null}
-            <span className="min-w-0 flex-1 truncate text-sm text-text dark:text-text-dark">
+            <span
+                dir="auto"
+                className="min-w-0 flex-1 truncate text-sm text-text dark:text-text-dark"
+            >
                 {row.title}
             </span>
             {row.blocking ? (

@@ -9,6 +9,8 @@ import {
     type FleetSessionGitRef,
 } from '@ever-works/contracts';
 import { formatMoneyCents } from '@/lib/utils/money';
+import { sizeText } from '@/lib/utils/size-text';
+import { usageTokens } from '../usage/usage.shared';
 
 /**
  * Session git & actions (FL-06) — the pure rules the session git surfaces
@@ -82,10 +84,12 @@ export function folderOf(path: string): string {
 }
 
 /** Bytes as `1.4 MiB` / `12 KiB` / `300 B` (the Changes footer). */
-export function formatBytes(bytes: number): string {
-    if (!Number.isFinite(bytes) || bytes < 1024) return `${Math.max(0, Math.round(bytes || 0))} B`;
-    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KiB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MiB`;
+export function formatBytes(bytes: number, locale: string): string {
+    if (!Number.isFinite(bytes) || bytes < 1024) {
+        return sizeText(Math.max(0, Math.round(bytes || 0)), 'B', locale);
+    }
+    if (bytes < 1024 * 1024) return sizeText(Math.round(bytes / 1024), 'KiB', locale);
+    return sizeText(bytes / (1024 * 1024), 'MiB', locale, 1);
 }
 
 /** The tone of one diff line (text only — never markup): additions green, deletions red, hunks muted. */
@@ -175,6 +179,13 @@ export function menuActions(
     return actions.filter((action) => action.available);
 }
 
+/** `14.9k` in English, with one decimal so two small actions can be told apart. */
+function ledgerTokens(tokens: number, locale: string): string {
+    if (locale !== 'en') return usageTokens(tokens, locale);
+    if (tokens < 1000) return String(tokens);
+    return `${(tokens / 1000).toFixed(1)}k`;
+}
+
 /** How a ledger row's cost reads (spec FR-21): unknown until the usage scan, "session total only" for owner sessions. */
 export function ledgerCostText(
     entry: Pick<FleetSessionActionLedgerEntry, 'tokens' | 'costCents' | 'costScope'>,
@@ -185,9 +196,11 @@ export function ledgerCostText(
     | { kind: 'known'; tokens: string; cost: string } {
     if (entry.costScope === 'session-total') return { kind: 'sessionTotal' };
     if (entry.tokens === null || entry.costCents === null) return { kind: 'unknown' };
-    const tokens =
-        entry.tokens >= 1000 ? `${(entry.tokens / 1000).toFixed(1)}k` : String(entry.tokens);
-    return { kind: 'known', tokens, cost: formatMoneyCents(entry.costCents, 'usd', locale) };
+    return {
+        kind: 'known',
+        tokens: ledgerTokens(entry.tokens, locale),
+        cost: formatMoneyCents(entry.costCents, 'usd', locale),
+    };
 }
 
 /** A hidden reason → its `fleet.sessionGit.actions.reasons.*` key (`not-in-checkout` → `notInCheckout`). */

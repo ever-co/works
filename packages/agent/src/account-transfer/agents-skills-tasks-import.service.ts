@@ -11,6 +11,7 @@ import {
     type AgentsSkillsTasksImportOptions,
     type ExportedSkillFile,
 } from './agents-skills-tasks-types';
+import { taskLossLines, type ImportedTask } from './imported-task-losses';
 
 /** Per-Task isolation override values (drop-if-unrecognized on import). */
 const TASK_ISOLATION_MODES: readonly string[] = ['on', 'off'];
@@ -112,10 +113,21 @@ function scopedSkillWarning(slug: string, ownerType: string): string {
     return `${slug}: not imported, it belonged to ${owner} and only account Skills are imported`;
 }
 
+/** An export names a Skill's files without their content: only the account that uploaded a file gets it back. */
+function skillFileNotInExportWarning(skillSlug: string, filename: string): string {
+    return `${skillSlug}: file "${filename}" not restored, an export carries the file's name but not its content. Upload the file to the Skill again.`;
+}
+
 export interface AgentsSkillsTasksImportSummary {
     agents: { imported: number; skipped: number; errors: string[] };
     skills: { imported: number; skipped: number; errors: string[] };
-    tasks: { imported: number; skipped: number; errors: string[] };
+    tasks: {
+        imported: number;
+        skipped: number;
+        errors: string[];
+        /** What the Tasks it did import left behind, as the result shows it, after the errors. */
+        leftBehind?: string[];
+    };
 }
 
 /**
@@ -262,6 +274,7 @@ export class AgentsSkillsTasksImportService {
             // (resolved post-import once the rest of the payload exists).
             // The importer creates each Task at tenant scope (no
             // missionId/ideaId/workId).
+            const importedTasks: ImportedTask[] = [];
             for (const task of tail.tasks) {
                 try {
                     // User-authored Task settings round-trip with the same
@@ -281,7 +294,7 @@ export class AgentsSkillsTasksImportService {
                         userId,
                         this.repoConnections,
                     );
-                    await this.tasksService.create(userId, {
+                    const created = await this.tasksService.create(userId, {
                         title: task.title,
                         description: task.description ?? null,
                         priority: task.priority as any,
@@ -299,11 +312,13 @@ export class AgentsSkillsTasksImportService {
                         ...(extraRepos !== undefined ? { extraRepos } : {}),
                     });
                     summary.tasks.imported += 1;
+                    importedTasks.push({ task, importedSlug: created?.slug });
                 } catch (err) {
                     const msg = err instanceof Error ? err.message : String(err);
                     summary.tasks.errors.push(`${task.slug}: ${msg}`);
                 }
             }
+            summary.tasks.leftBehind = taskLossLines(importedTasks);
         }
 
         return summary;
@@ -333,7 +348,7 @@ export class AgentsSkillsTasksImportService {
                 const owned = await this.userUploads.findOwnedByUser(file.uploadId, userId);
                 if (!owned) {
                     summary.skills.errors.push(
-                        `${skillSlug}: file "${file.filename}" not restored — upload ${file.uploadId.slice(0, 12)}… is not present in this account.`,
+                        skillFileNotInExportWarning(skillSlug, file.filename),
                     );
                     continue;
                 }

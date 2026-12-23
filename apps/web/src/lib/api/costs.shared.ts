@@ -8,6 +8,8 @@
  * client bundle — same split as `credits.shared.ts`.
  */
 
+import { percentText } from '@/lib/utils/number-text';
+
 // ── Window vocabulary ───────────────────────────────────────────────
 
 /**
@@ -231,13 +233,11 @@ export function shareBarWidth(sharePercent: number): string {
     return `${Math.min(100, sharePercent)}%`;
 }
 
-/** `12.5` → `12.5%`; whole numbers drop the decimal. */
-export function formatSharePercent(sharePercent: number): string {
-    if (!Number.isFinite(sharePercent)) {
-        return '0%';
-    }
-    const rounded = Math.round(sharePercent * 10) / 10;
-    return `${Number.isInteger(rounded) ? rounded : rounded.toFixed(1)}%`;
+/** `12.5` → `12.5%`, `%12,5` in Turkish; whole numbers drop the decimal. */
+export function formatSharePercent(sharePercent: number, locale: string): string {
+    const share = Number.isFinite(sharePercent) ? sharePercent : 0;
+    const rounded = Math.round(share * 10) / 10;
+    return percentText(rounded, locale);
 }
 
 /** `2026-08-14` → `08-14` for a dense chart axis. */

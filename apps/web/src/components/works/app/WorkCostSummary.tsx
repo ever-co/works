@@ -136,6 +136,7 @@ export function WorkCostSummary({ workId }: { workId: string }) {
                                         data-testid="work-cost-task"
                                     >
                                         <Link
+                                            dir="auto"
                                             href={ROUTES.DASHBOARD_TASK(line.taskId)}
                                             className="truncate underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 text-text dark:text-text-dark"
                                             aria-label={t('openTaskCost', { title })}

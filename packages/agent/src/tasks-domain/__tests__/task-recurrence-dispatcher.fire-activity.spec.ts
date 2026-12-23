@@ -87,6 +87,7 @@ describe('TaskRecurrenceDispatcherService fire activity row', () => {
             instanceSlug: 'T-42',
             resourceType: 'task',
             resourceId: 'tmpl-1',
+            title: 'Quality loop',
         });
     });
 

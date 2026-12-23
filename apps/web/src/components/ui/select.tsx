@@ -1,6 +1,7 @@
 ﻿import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronDownIcon, CheckIcon } from 'lucide-react';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 
 /* ------------------------------------------------------------------ */
@@ -295,6 +296,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                             />
                         )}
                         <span
+                            dir={directionOfText(displayLabel)}
                             className={cn(
                                 'truncate leading-normal',
                                 selected

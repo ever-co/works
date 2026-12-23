@@ -100,7 +100,7 @@ function ToolCallRow({ entry }: { entry: AgentRunTimelineEntry }) {
                 )}
             >
                 <ChevronDown
-                    className="w-3 h-3 shrink-0 transition-transform -rotate-90 group-open:rotate-0"
+                    className="w-3 h-3 shrink-0 transition-transform -rotate-90 group-open:rotate-0 rtl:rotate-90 rtl:group-open:rotate-0"
                     aria-hidden
                 />
                 <Wrench className="w-3 h-3 shrink-0" aria-hidden />
@@ -113,7 +113,9 @@ function ToolCallRow({ entry }: { entry: AgentRunTimelineEntry }) {
                         {t('toolError')}
                     </span>
                 )}
-                <span className="truncate flex-1 min-w-0 opacity-70">{summaryPreview}</span>
+                <span dir="auto" className="truncate flex-1 min-w-0 opacity-70">
+                    {summaryPreview}
+                </span>
                 {entry.durationMs != null && (
                     <span className="shrink-0 tabular-nums text-text-muted">
                         {durationText.toolCall(entry.durationMs)}
@@ -438,6 +440,7 @@ export function SessionDetailClient({
             {/* Live current-activity line — plain text by contract. */}
             {(run.currentActivity || run.summary || run.errorMessage) && (
                 <p
+                    dir="auto"
                     className={cn(
                         'text-xs',
                         run.errorMessage
@@ -472,7 +475,7 @@ export function SessionDetailClient({
                         className="inline-flex items-center gap-1 rounded border border-border/60 dark:border-border-dark/60 px-2 py-0.5 font-mono"
                         title={t('tokens', { count: run.totalTokens })}
                     >
-                        {formatCompactTokens(run.totalTokens)}
+                        {formatCompactTokens(run.totalTokens, locale)}
                     </span>
                 )}
                 {run.costCents != null && (
@@ -490,7 +493,7 @@ export function SessionDetailClient({
                 >
                     <summary className="flex items-center gap-2 px-3 py-2 cursor-pointer select-none text-xs font-medium text-text dark:text-text-dark">
                         <ChevronDown
-                            className="w-3 h-3 transition-transform -rotate-90 group-open:rotate-0"
+                            className="w-3 h-3 transition-transform -rotate-90 group-open:rotate-0 rtl:rotate-90 rtl:group-open:rotate-0"
                             aria-hidden
                         />
                         {td('filesTouched')}
@@ -500,7 +503,7 @@ export function SessionDetailClient({
                         {filesTouched.length > 0 ? (
                             <ul className="space-y-0.5 font-mono text-[11px] text-text-secondary dark:text-text-secondary-dark">
                                 {filesTouched.map((path) => (
-                                    <li key={path} className="truncate" title={path}>
+                                    <li dir="auto" key={path} className="truncate" title={path}>
                                         {path}
                                     </li>
                                 ))}

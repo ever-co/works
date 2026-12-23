@@ -126,7 +126,10 @@ export function HelpManualIndex() {
                                         >
                                             {article.title}
                                         </Link>
-                                        <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                                        <p
+                                            dir="auto"
+                                            className="text-xs text-text-secondary dark:text-text-secondary-dark"
+                                        >
                                             {article.summary}
                                         </p>
                                     </li>

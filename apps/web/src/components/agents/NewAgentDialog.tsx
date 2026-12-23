@@ -332,7 +332,10 @@ export function NewAgentDialog({
                                 <div className="text-sm font-medium text-text dark:text-text-dark">
                                     {tpl.title}
                                 </div>
-                                <div className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2">
+                                <div
+                                    dir="auto"
+                                    className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2"
+                                >
                                     {tpl.description}
                                 </div>
                             </button>
@@ -349,7 +352,7 @@ export function NewAgentDialog({
                             className="gap-1.5"
                         >
                             {t('startFromScratch')}
-                            <ChevronRight className="w-3.5 h-3.5" />
+                            <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                         </Button>
                     </div>
                 </section>
@@ -427,7 +430,7 @@ export function NewAgentDialog({
                                 onClick={() => setStep('template')}
                                 className="gap-1.5"
                             >
-                                <ChevronLeft className="w-3.5 h-3.5" />
+                                <ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" />
                                 {t('back')}
                             </Button>
                         ) : (
@@ -453,7 +456,7 @@ export function NewAgentDialog({
                                 className="gap-1.5"
                             >
                                 {t('next')}
-                                <ChevronRight className="w-3.5 h-3.5" />
+                                <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                             </Button>
                         </div>
                     </div>
@@ -582,7 +585,7 @@ export function NewAgentDialog({
                                 onClick={() => setStep('scope')}
                                 className="gap-1.5"
                             >
-                                <ChevronLeft className="w-3.5 h-3.5" />
+                                <ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" />
                                 {t('back')}
                             </Button>
                         )}

@@ -1,10 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Activity, HelpCircle, Inbox, Milestone, Search } from 'lucide-react';
 import type { KbMemoryHealth } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import { browserApiFetch } from '@/lib/api/browser-api';
 
 /**
@@ -50,6 +51,7 @@ export function KbMemoryHealthPanel({
     className,
 }: KbMemoryHealthPanelProps) {
     const t = useTranslations('dashboard.workDetail.kb.health');
+    const locale = useLocale();
     const [health, setHealth] = useState<KbMemoryHealth | null>(initialHealth ?? null);
     const [loading, setLoading] = useState(!initialHealth);
     const [error, setError] = useState<string | null>(null);
@@ -157,7 +159,7 @@ export function KbMemoryHealthPanel({
                     testId="kb-memory-health-recall"
                     icon={<Search className="h-3.5 w-3.5" aria-hidden="true" />}
                     label={t('recall.label')}
-                    value={formatRate(health.recallHitRate)}
+                    value={formatRate(health.recallHitRate, locale)}
                     unmeasured={health.recallHitRate === null}
                     unmeasuredLabel={t('notMeasurable')}
                     explainer={t('recall.explainer')}
@@ -174,7 +176,7 @@ export function KbMemoryHealthPanel({
                     testId="kb-memory-health-stale"
                     icon={<Milestone className="h-3.5 w-3.5" aria-hidden="true" />}
                     label={t('stale.label')}
-                    value={formatRate(health.staleDecisionRate)}
+                    value={formatRate(health.staleDecisionRate, locale)}
                     unmeasured={health.staleDecisionRate === null}
                     unmeasuredLabel={t('notMeasurable')}
                     explainer={t('stale.explainer', { days: health.staleAfterDays })}
@@ -229,7 +231,9 @@ export function KbMemoryHealthPanel({
                                     key={topic.query}
                                     className="flex items-baseline gap-2 text-xs text-text-secondary dark:text-text-secondary-dark/80"
                                 >
-                                    <span className="truncate">{topic.query}</span>
+                                    <span dir="auto" className="truncate">
+                                        {topic.query}
+                                    </span>
                                     <span className="ml-auto shrink-0 text-text-muted dark:text-text-muted-dark/60">
                                         {t('gaps.occurrences', { count: topic.occurrences })}
                                     </span>
@@ -257,7 +261,9 @@ export function KbMemoryHealthPanel({
                                     key={doc.documentId}
                                     className="flex items-baseline gap-2 text-xs text-text-secondary dark:text-text-secondary-dark/80"
                                 >
-                                    <span className="truncate">{doc.title}</span>
+                                    <span dir="auto" className="truncate">
+                                        {doc.title}
+                                    </span>
                                     <span className="ml-auto shrink-0 text-text-muted dark:text-text-muted-dark/60">
                                         {t('uncited.retrievals', { count: doc.retrievals })}
                                     </span>
@@ -325,7 +331,7 @@ function Metric({
 }
 
 /** `null` never becomes `0%` — the caller renders the unmeasured state. */
-function formatRate(rate: number | null): string {
+function formatRate(rate: number | null, locale: string): string {
     if (rate === null) return '';
-    return `${Math.round(rate * 100)}%`;
+    return percentText(Math.round(rate * 100), locale);
 }

@@ -1,10 +1,19 @@
 // The upload client is mocked — this spec covers what the chat composer's
 // attachment strip renders and opens, not the XHR in `lib/api/uploads`.
 
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import {
+    act,
+    cleanup,
+    fireEvent,
+    render,
+    renderHook,
+    screen,
+    waitFor,
+} from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
 }));
@@ -179,6 +188,41 @@ describe('ChatAttachmentChips', () => {
         fireEvent.click(screen.getByTestId('chat-attachment-remove'));
 
         await waitFor(() => expect(screen.queryByTestId('chat-attachment-chip')).toBeNull());
+        expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:mock-preview');
+    });
+});
+
+describe('the files of a message that could not go out', () => {
+    async function sentImage() {
+        const { result } = renderHook(() => useChatAttachments());
+        act(() => result.current.addFiles([imageFile()]));
+        await waitFor(() => expect(result.current.readyRefs()).toHaveLength(1));
+        const picked = result.current.items[0];
+        const refs = result.current.readyRefs();
+        act(() => result.current.clear());
+        expect(result.current.items).toEqual([]);
+        return { result, picked, refs };
+    }
+
+    it('come back with their preview', async () => {
+        const { result, picked, refs } = await sentImage();
+        act(() => result.current.restore(refs));
+        expect(result.current.items).toEqual([picked]);
+        expect(URL.revokeObjectURL).not.toHaveBeenCalled();
+    });
+
+    it('come back by name when the field was closed in the meantime', async () => {
+        const { refs } = await sentImage();
+        const { result } = renderHook(() => useChatAttachments());
+        act(() => result.current.restore(refs));
+        expect(result.current.items).toMatchObject([
+            { displayName: refs[0].name, uploading: false, ref: refs[0] },
+        ]);
+    });
+
+    it('release the preview of an earlier message with the next one', async () => {
+        const { result } = await sentImage();
+        act(() => result.current.clear());
         expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:mock-preview');
     });
 });

@@ -22,6 +22,7 @@ import {
 } from '@ever-works/contracts';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import type { KbLibraryFolderNodeDto, KbLibraryTreeDto } from '@/lib/api/knowledge-library-types';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import { folderErrorKey } from './library-client';
 import { RowMenuItem } from './LibraryDocumentRow';
@@ -158,7 +159,7 @@ export function LibraryFolderRail({
                             onClick={() => toggle(node.id)}
                             className="inline-flex h-6 w-5 shrink-0 items-center justify-center text-text-muted dark:text-text-muted-dark"
                         >
-                            <Chevron className="h-3 w-3" aria-hidden="true" />
+                            <Chevron className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                         </button>
                     ) : (
                         <span className="w-5 shrink-0" aria-hidden="true" />
@@ -445,7 +446,9 @@ function RailButton({
             )}
         >
             <span className="shrink-0 text-text-muted dark:text-text-muted-dark">{icon}</span>
-            <span className="truncate">{label}</span>
+            <span dir={directionOfText(label)} className="truncate">
+                {label}
+            </span>
             <span className="ml-auto shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
                 {count}
             </span>

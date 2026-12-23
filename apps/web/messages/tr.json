@@ -1501,14 +1501,14 @@
                 "appWork": "App Work",
                 "appWorkPlaceholder": "Bir App Work seçin",
                 "noAppWorks": "Henüz bir App Work’ünüz yok. Önce Works’ten bir tane ekleyin.",
-                "summary": "Her pazartesi 08:00 UTC · haftada en fazla {count} iş · çalıştırma başına {amount}",
+                "summary": "Her pazartesi 08:00 UTC · haftada en fazla {count} görev · çalıştırma başına {amount}",
                 "backlogNote": "Yeni Görevler Bekleyenler’de onayınızı bekler.",
                 "suggestedGoals": "Önerilen hedefler (taslak olarak oluşturulur):",
                 "rules": "Önerilen uygulama kuralları: şema değişikliklerini bir kişi birleştirir, en fazla {lines} satırlık PR’lar",
                 "proposeRules": "Bu kuralları öner",
                 "proposeNeedsAppWork": "Önce bir App Work seçin.",
-                "rulesProposed": "App Work’te uygulama kurallarını değiştirmek için bir iş açıldı.",
-                "rulesFailed": "İş açılamadı. Tekrar deneyin.",
+                "rulesProposed": "App Work’te uygulama kurallarını değiştirmek için bir görev açıldı.",
+                "rulesFailed": "Görev açılamadı. Tekrar deneyin.",
                 "create": "Misyon oluştur",
                 "templateUnreadable": "Şablon okunamadı; yalnızca girdiğiniz değerler kullanıldı.",
                 "templatePartial": "Misyon oluşturuldu ancak şablonunun bir kısmı uygulanamadı."
@@ -1542,7 +1542,13 @@
                 "reset": "Sıfırla",
                 "status": "Durum"
             },
-            "loadFailed": "Misyonlar yüklenemedi."
+            "loadFailed": "Misyonlar yüklenemedi.",
+            "statuses": {
+                "active": "Etkin",
+                "paused": "Duraklatıldı",
+                "completed": "Tamamlandı",
+                "failed": "Başarısız"
+            }
         },
         "memoryPage": {
             "files": {
@@ -1904,8 +1910,8 @@
                 "scopeWork": "Work",
                 "scopeIdea": "Fikir",
                 "statusDraft": "Taslak",
-                "statusActive": "Aktif",
-                "statusPaused": "Durduruldu",
+                "statusActive": "Etkin",
+                "statusPaused": "Duraklatıldı",
                 "statusRunning": "Çalışıyor",
                 "statusError": "Hata",
                 "statusArchived": "Arşivlendi",
@@ -1927,7 +1933,7 @@
             },
             "tabs": {
                 "dashboard": "Panel",
-                "activity": "Aktivite",
+                "activity": "Etkinlik",
                 "instructions": "Talimatlar",
                 "skills": "Yetenekler",
                 "budgets": "Bütçeler",
@@ -2039,7 +2045,7 @@
             "newDialog": {
                 "title": "Yeni Ajan",
                 "step1Title": "Kapsam seçin",
-                "step2Title": "Ajnızı adlandırın",
+                "step2Title": "Ajanınızı adlandırın",
                 "nameLabel": "Ad",
                 "namePlaceholder": "örneğin CEO, İnceleyici, İçerik Hazırlayıcı",
                 "scopeTenantDesc": "Çalışma alanınızın tamamı üzerinde çalışır",
@@ -2068,14 +2074,14 @@
             "settings": {
                 "identity": {
                     "runNow": "Şimdi çalıştır",
-                    "runStarted": "Çalıştırma başladı. Aktivite sekmesinden takip edin.",
+                    "runStarted": "Çalıştırma başladı. Etkinlik sekmesinden takip edin.",
                     "runAlreadyStarting": "Bu ajanın bir çalıştırması zaten başlıyor.",
                     "runBusy": "Şu anda çok fazla çalıştırma sürüyor. Biraz sonra tekrar deneyin.",
                     "runFailed": "Çalıştırma başlatılamadı. Tekrar deneyin.",
                     "runRefused": "Çalıştırma başlatılamadı. Ajanın etkin olduğunu kontrol edin ve sayfanın üstündeki bildirimleri okuyun.",
                     "runReasonPaused": "Şimdi çalıştırmak için ajanı sürdürün.",
                     "runReasonDraft": "Şimdi çalıştırmak için ajanı etkinleştirin.",
-                    "runReasonRunning": "Bir çalıştırma sürüyor. Aktivite sekmesinden takip edin.",
+                    "runReasonRunning": "Bir çalıştırma sürüyor. Etkinlik sekmesinden takip edin.",
                     "runReasonArchived": "Şimdi çalıştırmak için ajanı arşivden geri yükleyin.",
                     "pause": "Duraklat",
                     "resume": "Sürdür",
@@ -2526,7 +2532,7 @@
                 "canCallExternalTools": "Harici araçları çağırma"
             },
             "activity": {
-                "title": "Aktivite",
+                "title": "Etkinlik",
                 "total": "{count, plural, one {Toplam # çalıştırma} other {Toplam # çalıştırma}}",
                 "loading": "Yükleniyor…",
                 "expand": "Genişlet",
@@ -2535,7 +2541,7 @@
                 "summary": "Özet",
                 "duration": "Süre",
                 "status": "Durum",
-                "empty": "Henüz aktivite yok. Zamanlayıcı ilk kalp atışını tetiklediğinde ajan, çalıştırmaları ve durum değişikliklerini buraya kaydedecek.",
+                "empty": "Henüz etkinlik yok. Zamanlayıcı ilk kalp atışını tetiklediğinde ajan, çalıştırmaları ve durum değişikliklerini buraya kaydedecek.",
                 "noSummary": "(özet yok)",
                 "cancel": "İptal et",
                 "loadingDetails": "Çalıştırma ayrıntıları yükleniyor…",
@@ -2922,8 +2928,8 @@
                 "workPlaceholder": "Bir Work seçin…",
                 "workHint": "İsteğe bağlı. Dosyalar yalnızca Work kapsamındaki görevlere eklenebilir.",
                 "workScopedTask": "Work kapsamına alınmış görev",
-                "missionScopedTask": "Mission kapsamına alınmış görev",
-                "ideaScopedTask": "Idea kapsamına alınmış görev",
+                "missionScopedTask": "Misyon kapsamına alınmış görev",
+                "ideaScopedTask": "Fikir kapsamına alınmış görev",
                 "prefillPromptNotice": "Bu form bir URL bağlantısından önceden dolduruldu. Görevi oluşturmadan önce içeriği gözden geçirin.",
                 "prefillTemplateNotice": "<name>{slug}</name> şablonundan önceden dolduruldu. Görevi oluşturmadan önce içeriği gözden geçirin.",
                 "priorityP0": "P0 — acil",
@@ -3035,14 +3041,14 @@
                 "attachmentAttachAs": "Şu olarak ekle",
                 "attachmentRoleInitial": "Girdi",
                 "attachmentRoleResult": "Sonuç",
-                "missionNone": "Mission yok",
-                "missionPlaceholder": "Bir Mission seçin…",
-                "missionUpdateError": "Mission güncellenemedi",
+                "missionNone": "Misyon yok",
+                "missionPlaceholder": "Bir Misyon seçin…",
+                "missionUpdateError": "Misyon güncellenemedi",
                 "ideaNone": "Fikir yok",
                 "ideaPlaceholder": "Bir Fikir seçin…",
                 "ideaUpdateError": "Fikir güncellenemedi",
                 "openWork": "Bu Work’ü aç",
-                "openMission": "Bu Mission’ı aç",
+                "openMission": "Bu Misyonu aç",
                 "openIdea": "Bu Fikri aç",
                 "openAgent": "Bu Ajanı aç",
                 "extraRepos": "Ayrıca şurada",
@@ -3290,8 +3296,8 @@
                 "approvalCount": "{total} onaylayandan {approved} kişi onay verdi"
             },
             "activity": {
-                "section": "Aktivite",
-                "empty": "Bu Görev için henüz aktivite kaydedilmedi.",
+                "section": "Etkinlik",
+                "empty": "Bu Görev için henüz etkinlik kaydedilmedi.",
                 "viewRuns": "Çalıştırmaları görüntüle",
                 "truncated": "{total} girdiden {shown} tanesi gösteriliyor",
                 "rows": {
@@ -3573,7 +3579,12 @@
                 "title": "Görev şablonları",
                 "description": "Durumu, etiketleri ve alt görevleri önceden ayarlanmış hazır Görev kalıpları (hata ayıklama sıralaması, haftalık değerlendirme, sürüm kontrol listesi)."
             },
-            "taskTitle": "Görev"
+            "taskTitle": "Görev",
+            "refusal": {
+                "blockersOpen": "Bu Görevin hâlâ açık engelleyicileri var. Onları tamamlayın veya kaldırın, sonra Görevi yeniden taşıyın.",
+                "moveNotAllowed": "Bu Görev, sayfa yüklendiğinden beri değişti. Sayfayı yeniden yükleyin, sonra Görevi tekrar taşıyın.",
+                "notPermitted": "Bu Görevi yalnızca sahibi, atananlar, onaylayanlar ve gözden geçirenler taşıyabilir. Onlardan birinden isteyin."
+            }
         },
         "skillsPage": {
             "title": "Yetenekler",
@@ -3872,7 +3883,7 @@
         "templatesPage": {
             "title": "Şablonlar",
             "subtitle": "Ajanlar, Yetenekler ve Görevler için önceden oluşturulan başlangıç noktaları.",
-            "empty": "Henüz hiç şabloon mevcut değil.",
+            "empty": "Henüz hiç şablon mevcut değil.",
             "all": "Tümü ({count, number})",
             "useTemplate": "Şablonu kullan",
             "browse": "Şablonları gözat",
@@ -4139,7 +4150,7 @@
                 "ideas": "Fikirler",
                 "relatedWorks": "İlgili Works",
                 "inheritedWorks": "İlgili Works (devralınan)",
-                "activity": "Aktivite",
+                "activity": "Etkinlik",
                 "spend": "Zaman içindeki harcama"
             },
             "fields": {
@@ -4189,7 +4200,7 @@
                 "empty": "Kaynak Misyonun devralınacak Works’ü yok."
             },
             "activity": {
-                "empty": "Misyon tikleri çalışmaya başladığında aktivite zaman çizelgesi burada görünecek."
+                "empty": "Misyon tikleri çalışmaya başladığında etkinlik zaman çizelgesi burada görünecek."
             },
             "spend": {
                 "empty": "Bütçeler ayarlandığında harcama grafiği burada görünecek."
@@ -4241,9 +4252,9 @@
                     "no-ideas": "Tik çalıştı ancak hiç Fikir üretmedi",
                     "failed": "Şimdi çalıştırma başarısız oldu",
                     "cron-no-match": "Tik çalıştı (cron atlandı)",
-                    "tasks-filed": "Misyonun App Works veya Repository Works’üne işler kaydedildi.",
+                    "tasks-filed": "Misyonun App Works veya Repository Works’üne görevler kaydedildi.",
                     "no-tasks": "Misyonun App Works veya Repository Works’üne kaydedilecek yeni bir şey yok.",
-                    "spawned-and-tasks-filed": "Yeni Fikirler oluşturuldu ve Misyonun App Works veya Repository Works’üne işler kaydedildi."
+                    "spawned-and-tasks-filed": "Yeni Fikirler oluşturuldu ve Misyonun App Works veya Repository Works’üne görevler kaydedildi."
                 },
                 "runNowStatus": "Şimdi çalıştır: {status}"
             },
@@ -4280,23 +4291,23 @@
             "output": {
                 "title": "Çıktı",
                 "ideas": "Fikirler",
-                "tasks": "Ekli App Works veya Repository Works üzerindeki işler",
+                "tasks": "Ekli App Works veya Repository Works üzerindeki görevler",
                 "both": "İkisi de",
-                "tasksPerTick": "Döngü başına iş",
-                "openCap": "Work başına açık iş sınırı",
+                "tasksPerTick": "Döngü başına görev",
+                "openCap": "Work başına açık görev sınırı",
                 "appliesTo": "“İyileştirir” veya “İşletir” olarak eklenen Works için geçerlidir.",
-                "noAppWork": "İş kaydetmek için bir App Work veya Repository Work’ü “İyileştirir” veya “İşletir” olarak ekleyin.",
-                "repoIsolationOff": "Ekli bir Repository Work’te “Görev yalıtımı” kapalı olduğundan oraya iş kaydedilmiyor. O Work’ün ayarlarından “Görev yalıtımı”nı açın.",
-                "repoAgentCannotOpenPullRequests": "Ekli bir Repository Work’te işleri çalıştıracak ajanın commit yapma ve pull request açma izni olmadığından oraya iş kaydedilmiyor. Bu Misyonun iş çıktısı için iki izne de sahip bir ajan seçin veya bu izinleri o Work’ün ajanına verin.",
-                "repoAllowsAgentMerge": "Ekli bir Repository Work’ün birleştirme politikası ajanların kendi pull request’lerini birleştirmesine izin verdiğinden bu Misyon oraya iş kaydetmiyor. Misyonun oraya iş kaydedebilmesi için o Work’te ajanlarla birleştirmeyi kapatın.",
-                "tasksOnWorks": "Ekli Works üzerindeki işler",
-                "nothingToFile": "İş kaydedilecek ekli bir App Work veya Repository Work yok.",
-                "tasksOnWorksEmpty": "Henüz kaydedilmiş iş yok.",
+                "noAppWork": "Görev kaydetmek için bir App Work veya Repository Work’ü “İyileştirir” veya “İşletir” olarak ekleyin.",
+                "repoIsolationOff": "Ekli bir Repository Work’te “Görev yalıtımı” kapalı olduğundan oraya görev kaydedilmiyor. O Work’ün ayarlarından “Görev yalıtımı”nı açın.",
+                "repoAgentCannotOpenPullRequests": "Ekli bir Repository Work’te görevleri çalıştıracak ajanın commit yapma ve pull request açma izni olmadığından oraya görev kaydedilmiyor. Bu Misyonun görev çıktısı için iki izne de sahip bir ajan seçin veya bu izinleri o Work’ün ajanına verin.",
+                "repoAllowsAgentMerge": "Ekli bir Repository Work’ün birleştirme politikası ajanların kendi pull request’lerini birleştirmesine izin verdiğinden bu Misyon oraya görev kaydetmiyor. Misyonun oraya görev kaydedebilmesi için o Work’te ajanlarla birleştirmeyi kapatın.",
+                "tasksOnWorks": "Ekli Works üzerindeki görevler",
+                "nothingToFile": "Görev kaydedilecek ekli bir App Work veya Repository Work yok.",
+                "tasksOnWorksEmpty": "Henüz kaydedilmiş görev yok.",
                 "save": "Kaydet",
                 "saved": "Çıktı kaydedildi",
                 "saveError": "Çıktı kaydedilemedi",
                 "loading": "Yükleniyor…",
-                "unavailable": "İşler yüklenemedi.",
+                "unavailable": "Görevler yüklenemedi.",
                 "previous": "Önceki",
                 "next": "Sonraki"
             },
@@ -4391,18 +4402,18 @@
             "newPage": {
                 "link": "Manuel oluştur",
                 "or": "Veya",
-                "title": "Yeni Idea",
-                "subtitle": "Kendi Idea'nı yaz. Oluşturmak istediğin Work'ü tanımla — daha sonra derleme için sıraya alabilirsin.",
+                "title": "Yeni Fikir",
+                "subtitle": "Kendi fikrinizi yazın. Oluşturmak istediğiniz Work'ü açıklayın. Ardından onu oluşturma kuyruğuna ekleyebilirsiniz.",
                 "nameLabel": "Başlık",
                 "namePlaceholder": "İsteğe bağlı — açıklamadan türetmek için boş bırakın",
                 "descriptionLabel": "Açıklama",
-                "descriptionPlaceholder": "Bu Idea'nın dönüşmesi gereken Work'ü tanımlayın — örneğin “Framework türüne ve lisansa göre düzenlenmiş, açık kaynaklı YZ ajan framework'lerinin özenle seçilmiş bir dizini.”",
+                "descriptionPlaceholder": "Bu fikrin dönüşmesi gereken Work'ü açıklayın, örneğin “Framework türüne ve lisansa göre düzenlenmiş, açık kaynaklı YZ ajan framework'lerinin özenle seçilmiş bir dizini.”",
                 "descriptionHint": "En az 10 karakter.",
                 "cancel": "İptal",
-                "create": "Idea oluştur",
+                "create": "Fikir oluştur",
                 "creating": "Oluşturuluyor…",
                 "minLength": "Açıklama en az 10 karakter olmalıdır.",
-                "error": "Idea oluşturulamadı. Lütfen tekrar deneyin."
+                "error": "Fikir oluşturulamadı. Lütfen tekrar deneyin."
             },
             "linkedWorks": {
                 "title": "Bağlı Works",
@@ -4730,7 +4741,7 @@
             }
         },
         "activity": {
-            "title": "Etkinlik Günlüğü",
+            "title": "Etkinlik",
             "subtitle": "Works'ünüzdeki tüm işlemleri izleyin",
             "viewToggle": {
                 "log": "Günlük",
@@ -4984,10 +4995,10 @@
                 "statuses": {
                     "allStatuses": "Tüm Durumlar",
                     "pending": "Beklemede",
-                    "inProgress": "Devam Ediyor",
+                    "inProgress": "Devam ediyor",
                     "completed": "Tamamlandı",
                     "failed": "Başarısız",
-                    "cancelled": "İptal"
+                    "cancelled": "İptal edildi"
                 }
             },
             "actions": {
@@ -5021,6 +5032,25 @@
                 "generation": {
                     "withChanges": "{added} eklendi. {changed} değiştirildi. Toplam: {total}",
                     "noChanges": "Öğe değişikliği yok. Toplam: {total}"
+                },
+                "account": {
+                    "signedIn": "Oturum açıldı",
+                    "signedInWith": "{provider} ile oturum açıldı",
+                    "signedInFromTerminal": "Bir terminalden {provider} ile oturum açıldı",
+                    "accountCreated": "Hesap oluşturuldu",
+                    "accountCreatedWith": "{provider} ile hesap oluşturuldu",
+                    "passwordChanged": "Şifre değiştirildi",
+                    "signedOutEverywhere": "Tüm cihazlarda oturum kapatıldı",
+                    "connected": "{provider} bağlandı",
+                    "disconnected": "{provider} bağlantısı kesildi",
+                    "signedOutElsewhere": "Başka bir yerde {provider} oturumu kapatıldı",
+                    "signedInWithEmail": "E-posta ile oturum açıldı",
+                    "temporaryAccountCreated": "Geçici hesap oluşturuldu",
+                    "accountSaved": "Hesap kaydedildi",
+                    "accountSavedWith": "Hesap {provider} ile kaydedildi",
+                    "signInRefused": "{provider} ile oturum açma reddedildi",
+                    "appReadAppWorks": "{app}, App Works'ünüzü okudu",
+                    "providerSettingsChanged": "{provider} ayarları değiştirildi"
                 }
             },
             "pagination": {
@@ -5033,7 +5063,7 @@
                 "board": "Pano"
             },
             "kanban": {
-                "empty": "Burada aktivite yok",
+                "empty": "Burada etkinlik yok",
                 "noWork": "Work yok",
                 "loadMore": "{count} daha yükle",
                 "columns": {
@@ -5274,7 +5304,7 @@
                 "environments": "Ortamlar",
                 "connections": "Bağlantılar",
                 "repositories": "Depolar",
-                "agentPlugins": "Aracı eklentileri",
+                "agentPlugins": "Ajan eklentileri",
                 "everPlatform": "Ever Platform"
             },
             "appLauncher": {
@@ -5318,7 +5348,7 @@
                 "onboard": "Onboard Et",
                 "onboardSuccess": "Depo onboard edildi",
                 "onboardError": "Depo onboard edilemedi",
-                "active": "Aktif",
+                "active": "Etkin",
                 "suspended": "Askıya Alınmış",
                 "installationMeta": "Kurulum #{installationId} · {accountType} hesabı · {targetType} hedefi",
                 "repoCount": "Depolar",
@@ -5424,6 +5454,20 @@
                     "goalError": "Oluşturma isteği sıraya alınamadı",
                     "goalCanceled": "Work ajanı oluşturma isteği iptal edildi",
                     "cancelError": "Oluşturma isteği iptal edilemedi"
+                },
+                "statuses": {
+                    "pending": "Beklemede",
+                    "queued": "Sırada",
+                    "planning": "Planlanıyor",
+                    "researching": "Araştırılıyor",
+                    "generating": "Oluşturuluyor",
+                    "writing": "Yazılıyor",
+                    "running": "Çalışıyor",
+                    "waiting-for-approval": "Onay bekliyor",
+                    "completed": "Tamamlandı",
+                    "canceled": "İptal edildi",
+                    "rejected": "Reddedildi",
+                    "failed": "Başarısız"
                 }
             },
             "data": {
@@ -5438,7 +5482,8 @@
                     "skills": "Yetenekler ve bağlantıları",
                     "tasks": "Görevler",
                     "taskChat": "Görev sohbet dizileri",
-                    "taskChatNote": "Sohbet dizileri boyutu çok büyütebilir. Yalnızca gerektiğinde açın."
+                    "taskChatNote": "Sohbet dizileri boyutu çok büyütebilir. Yalnızca gerektiğinde açın.",
+                    "knowledgeBaseNote": "Bilgi Tabanı belgeleri dışa aktarmaya dahil değildir."
                 },
                 "exportButton": "Veriyi Dışa Aktar",
                 "exporting": "Dışa aktarılıyor...",
@@ -5460,6 +5505,9 @@
                     "works": "Works",
                     "items": "Öğeler",
                     "userPlugins": "Kullanıcı Eklentileri",
+                    "agents": "Ajanlar",
+                    "skills": "Yetenekler",
+                    "tasks": "Görevler",
                     "version": "Biçim Sürümü",
                     "missingPlugins": "Bu eklentiler yüklü değil ve atlanacak",
                     "conflicts": "Slug Çakışmaları",
@@ -5843,7 +5891,7 @@
             },
             "everGauzy": {
                 "title": "Ever Gauzy",
-                "subtitle": "Görevler, takımlar, hedefler ve daha fazlası iki yönde de senkronize kalsın diye bu çalışma alanını Ever Gauzy'ye bağlayın.",
+                "subtitle": "Görevler, ekipler, hedefler ve daha fazlası iki yönde de senkronize kalsın diye bu çalışma alanını Ever Gauzy'ye bağlayın.",
                 "howTitle": "Nasıl bağlanır",
                 "steps": {
                     "one": "Ever Gauzy ön ayarıyla bir entegrasyon anahtarı oluşturun ve senkronize edilecek kuruluşlara sabitleyin.",
@@ -5872,7 +5920,7 @@
                 "webhookLastDelivery": "son teslimat {date}",
                 "webhookNoDelivery": "henüz teslimat yok",
                 "webhookStatus": {
-                    "active": "Aktif",
+                    "active": "Etkin",
                     "paused": "Duraklatıldı",
                     "failed": "Başarısız oluyor",
                     "disabled": "Devre dışı"
@@ -5885,7 +5933,7 @@
                 "loadError": "Bazı faturalama verileri yüklenemedi. Tekrar denemek için sayfayı yenileyin.",
                 "currentPlan": {
                     "title": "Mevcut plan",
-                    "statusActive": "Aktif",
+                    "statusActive": "Etkin",
                     "statuses": {
                         "trialing": "Deneme",
                         "past_due": "Ödemesi gecikmiş",
@@ -6107,8 +6155,8 @@
                     "agentRuns": "Ajan çalıştırmaları",
                     "periodNote": "Gösterilen dönem: {period}",
                     "expired": "Süresi dolan krediler",
-                    "pricingNote": "{perDollar} kredi = platform üzerinden faturalandırılan $1 tutarında kullanım.",
-                    "pricingNoteWithMargin": "{perDollar} kredi = platform üzerinden faturalandırılan $1 tutarında kullanım. Platform ücreti, sağlayıcıların liste fiyatlarının üzerine %{margin} hizmet marjı içerir."
+                    "pricingNote": "{perDollar} kredi = platform üzerinden faturalandırılan {amount} tutarında kullanım.",
+                    "pricingNoteWithMargin": "{perDollar} kredi = platform üzerinden faturalandırılan {amount} tutarında kullanım. Platform ücreti, sağlayıcıların liste fiyatlarının üzerine %{margin} hizmet marjı içerir."
                 },
                 "charts": {
                     "byDay": "Günlük kullanım",
@@ -6377,12 +6425,13 @@
                     "trippedOn": "Son tetiklenme",
                     "inputLabel": "Filo genelinde günlük tavan (USD)",
                     "inputPlaceholder": "örn. 25.00; tavan istemiyorsanız boş bırakın",
-                    "hint": "Tam sent, günde en fazla 100.000 $. Boş bırakmak değerinizi temizler ve dağıtım varsayılanına döner.",
+                    "hint": "Tam sent, günde en fazla {max}. Boş bırakmak değerinizi temizler ve dağıtım varsayılanına döner.",
                     "save": "Kaydet",
                     "clear": "Temizle",
                     "saved": "Filo maliyet tavanı kaydedildi",
                     "cleared": "Filo maliyet tavanı temizlendi",
                     "invalid": "100000’e kadar pozitif bir dolar tutarı girin veya alanı boş bırakın",
+                    "whichAmount": "Hangi tutarı kastediyorsunuz?",
                     "nodeTitle": "Bu düğüm için günlük maliyet tavanı",
                     "nodeHint": "Bu düğümün UTC günü başına bildirebileceği model harcaması, USD cinsinden. Aşıldığında düğüm günün geri kalanında boşaltılır; UTC gece yarısından sonra, kendiniz devre dışı bırakmadıysanız kendiliğinden yeniden hizmete girer. Boş bırakılırsa dağıtım varsayılanı devralınır. CLI’ı fiyat bildirmeyen (Codex) bir düğümdeki tavan güvenli tarafta kalır: ilk tamamlanma düğümü boşaltır.",
                     "nodeInherit": "Dağıtım varsayılanını devralır",
@@ -6495,7 +6544,7 @@
             },
             "jobRuntime": {
                 "title": "İş Çalıştırma Ortamı",
-                "subtitle": "Platformun varsayılan iş çalıştırma ortamı sağlayıcısını kendi kimlik bilgilerinizle geçersiz kılın. Devral, platform varsayılanına geri döner; BYO aynı sağlayıcıyı kiracı kimlik bilgileriyle korur; Geçersiz kılma hem sağlayıcıyı hem de kimlik bilgilerini değiştirir.",
+                "subtitle": "Platformun varsayılan iş çalıştırma ortamı sağlayıcısını kendi kimlik bilgilerinizle geçersiz kılın. Devral, platform varsayılanına geri döner; kendi kimlik bilgilerinizle sağlayıcı aynı kalır; Geçersiz kılma hem sağlayıcıyı hem de kimlik bilgilerini değiştirir.",
                 "mode": {
                     "inherit": "Devral (platform varsayılanı)",
                     "byo": "Kendi kimlik bilgilerinizi getirin",
@@ -6545,15 +6594,15 @@
                     "banner": {
                         "inherit": "Platformun paylaşılan Trigger.dev projesi kullanılıyor. Kiracı kimlik bilgisi gerekmez: işler operatörün varsayılan projesi üzerinden gönderilir.",
                         "byo": "Kendi Trigger.dev hesabınızı ve projenizi getirin. Trigger.dev panonuzdaki PAT'i, proje gizli anahtarını ve proje referansını yapıştırın.",
-                        "override": "Platform varsayılanını kendi Trigger.dev projenizle geçersiz kılın. Kimlik bilgisi yapısı BYO ile aynıdır: platform varsayılanını tamamlamak yerine açıkça ondan vazgeçtiğinizde bunu seçin."
+                        "override": "Platform varsayılanını kendi Trigger.dev projenizle geçersiz kılın. Kendi kimlik bilgilerinizi getirdiğinizdekiyle aynı kimlik bilgileri gerekir: platform varsayılanını tamamlamak yerine açıkça ondan vazgeçtiğinizde bunu seçin."
                     },
                     "fields": {
                         "accessTokenLabel": "Kişisel Erişim Belirteci (PAT)",
-                        "accessTokenHelper": "Trigger.dev hesabınızdaki Trigger.dev yönetim PAT'i (tr_pat_…). BYO / Geçersiz kılma için gerekli; Devral modunda kullanılmaz.",
+                        "accessTokenHelper": "Trigger.dev hesabınızdaki Trigger.dev yönetim PAT'i (tr_pat_…). Kendi kimlik bilgilerinizi getirdiğinizde veya sağlayıcıyı geçersiz kıldığınızda gerekli; Devral modunda kullanılmaz.",
                         "secretKeyLabel": "Proje Gizli Anahtarı",
-                        "secretKeyHelper": "SDK'nın tasks.trigger çağrılarının kimliğini doğrulamak için kullandığı proje kapsamlı sunucu gizli anahtarı (tr_dev_… veya tr_prod_…). BYO / Geçersiz kılma için gerekli.",
+                        "secretKeyHelper": "SDK'nın tasks.trigger çağrılarının kimliğini doğrulamak için kullandığı proje kapsamlı sunucu gizli anahtarı (tr_dev_… veya tr_prod_…). Kendi kimlik bilgilerinizi getirdiğinizde veya sağlayıcıyı geçersiz kıldığınızda gerekli.",
                         "projectRefLabel": "Proje Referansı",
-                        "projectRefHelper": "Trigger.dev proje referansı (örn. proj_abc123). BYO / Geçersiz kılma için gerekli.",
+                        "projectRefHelper": "Trigger.dev proje referansı (örn. proj_abc123). Kendi kimlik bilgilerinizi getirdiğinizde veya sağlayıcıyı geçersiz kıldığınızda gerekli.",
                         "apiUrlLabel": "API URL'si (yalnızca kendi sunucunuzda)",
                         "apiUrlHelper": "Kendi sunucunuzda barındırılan bir örnek için Trigger.dev API uç noktasını geçersiz kılın. https://api.trigger.dev kullanmak için boş bırakın."
                     }
@@ -6561,7 +6610,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "BullMQ için Redis bağlantı dizesi. BYO / Geçersiz kılma için gerekli.",
+                        "redisUrlHelper": "BullMQ için Redis bağlantı dizesi. Kendi kimlik bilgilerinizi getirdiğinizde veya sağlayıcıyı geçersiz kıldığınızda gerekli.",
                         "queuePrefixLabel": "Kuyruk ön eki",
                         "queuePrefixHelper": "Bu kiracının kuyruklarını ayıran Redis anahtar ön eki. Kiracıdan türetilen varsayılanı kullanmak için boş bırakın."
                     }
@@ -6569,7 +6618,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres bağlantı dizesi",
-                        "connectionStringHelper": "pg-boss bağlantı dizesi. BYO / Geçersiz kılma için gerekli.",
+                        "connectionStringHelper": "pg-boss bağlantı dizesi. Kendi kimlik bilgilerinizi getirdiğinizde veya sağlayıcıyı geçersiz kıldığınızda gerekli.",
                         "schemaLabel": "pg-boss şeması",
                         "schemaHelper": "Bu kiracının kuyruklarını ayıran Postgres şeması. Sunucu örneğinin varsayılan şemasını kullanmak için boş bırakın."
                     }
@@ -6921,16 +6970,16 @@
                 }
             },
             "agentPlugins": {
-                "title": "Aracı eklentileri",
-                "description": "Açık Agent Plugins biçimindeki paketler bu çalışma alanına beceriler ve MCP sunucuları ekler. Standardı destekleyen her istemcide çalışırlar.",
-                "disabled": "Bu dağıtımda aracı eklentisi desteği kapalı. Bir operatör şunu ayarlayarak etkinleştirebilir:",
+                "title": "Ajan eklentileri",
+                "description": "Açık Agent Plugins biçimindeki paketler bu çalışma alanına yetenekler ve MCP sunucuları ekler. Standardı destekleyen her istemcide çalışırlar.",
+                "disabled": "Bu dağıtımda ajan eklentisi desteği kapalı. Bir operatör şunu ayarlayarak etkinleştirebilir:",
                 "loadFailed": "Kurulu paketler yüklenemedi. Bu bir bağlantı sorunudur, hiçbir şeyin kurulu olmadığının işareti değildir.",
                 "scanning": "{roots} taranıyor",
-                "searchPlaceholder": "Paket ve beceri ara",
+                "searchPlaceholder": "Paket ve yetenek ara",
                 "empty": "Henüz kurulu paket yok.",
                 "noMatches": "Aramanızla eşleşen paket yok.",
                 "specVersion": "spec {version}",
-                "skills": "{count, plural, =0 {Beceriler} one {# beceri} other {# beceri}}",
+                "skills": "{count, plural, =0 {Yetenekler} one {# yetenek} other {# yetenek}}",
                 "mcpServers": "{count, plural, =0 {MCP sunucuları} one {# MCP sunucusu} other {# MCP sunucusu}}",
                 "none": "Yok",
                 "rejected": "reddedildi",
@@ -6946,7 +6995,7 @@
                 "scopes": {
                     "package": "Paket",
                     "manifest": "Bildirim",
-                    "skills": "Beceriler",
+                    "skills": "Yetenekler",
                     "mcp": "MCP sunucuları"
                 }
             },
@@ -7089,7 +7138,7 @@
                     "copyAddress": "{address} adresini kopyala",
                     "addressCopied": "Adres kopyalandı",
                     "addressNotCopied": "Kopyalanamadı. Kopyalamak için adresi seçin.",
-                    "licenceHint": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık ${price, number} ödenir.",
+                    "licenceHint": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık {price} ödenir.",
                     "connect": "Ever Platform’a bağlan",
                     "enableModule": "Bu kurulumda bağlanma kapalı. Kurulumun operatörü API için <code>EVER_CONNECT_ENABLED=true</code> değerini ayarlar ve API’yi yeniden başlatır. Ardından bu sayfada bağlantı kodu formu görünür.",
                     "askAdmin": "Bu kurulumun bir platform yöneticisi, kurulumu bu sayfadan Ever Platform’a bağlar.",
@@ -7472,7 +7521,7 @@
             "activeWebsites": "Aktif Web Siteleri",
             "monthSpend": "Bu Ayki Harcama",
             "fromLastMonth": "geçen aydan",
-            "teams": "Takımlar",
+            "teams": "Ekipler",
             "agents": "Ajanlar",
             "agentsActive": "{count} etkin",
             "tasksInFlight": "Süren Görevler",
@@ -7560,7 +7609,7 @@
         },
         "workCard": {
             "status": {
-                "active": "Aktif",
+                "active": "Etkin",
                 "notStarted": "Başlanmadı",
                 "generating": "Oluşturuluyor",
                 "generated": "Oluşturuldu",
@@ -7854,6 +7903,7 @@
                         "emailPlaceholder": "elle iletmek için boş bırakın"
                     },
                     "errors": {
+                        "notPermitted": "Bu Work'teki rolünüz bu daveti oluşturmanıza izin vermiyor. Göndermesi için Work'ün bir sahibinden isteyin.",
                         "emailRequired": "E-posta adresi gereklidir.",
                         "providerUsernameRequired": "Sahiplik talebi davetleri için sağlayıcı kullanıcı adı gereklidir.",
                         "failed": "Üye davet etme başarısız. Lütfen tekrar deneyin."
@@ -7988,7 +8038,12 @@
                         "description": "Otomatik programlamayı açmak için başarılı bir manuel çalıştırma tamamlayın. Work'ünüz veri sahibi olduğunda sizin için taze tutabiliriz.",
                         "refresh": "Durumu Yenile"
                     },
-                    "requiresGeneration": "Programları etkinleştirmeden önce en az bir öğe oluşturma çalıştırın."
+                    "requiresGeneration": "Programları etkinleştirmeden önce en az bir öğe oluşturma çalıştırın.",
+                    "blocked": {
+                        "disabled": "Planlanmış güncellemeler şu anda devre dışı.",
+                        "setupRequired": "Planlanmış güncellemeleri açmadan önce Work’ün ilk kurulumunu tamamlayın.",
+                        "checkFailed": "Zamanlamanın kullanılabilir olup olmadığı şu anda denetlenemedi. Biraz sonra yeniden deneyin."
+                    }
                 },
                 "actions": {
                     "invalid": "Geçersiz veri",
@@ -9108,7 +9163,7 @@
                         "domains": "Etki alanları",
                         "smoke": "Duman testleri",
                         "checks": "Kontroller",
-                        "agents": "Aracılar",
+                        "agents": "Ajanlar",
                         "upstream": "Üst akış"
                     },
                     "issues": {
@@ -9691,7 +9746,7 @@
                 },
                 "defaultAgent": {
                     "title": "Varsayılan Ajan",
-                    "subtitle": "Kimse seçim yapmadığında bu Work’ün yeni görevlerini çalıştıran ajan: Çalıştır, bir Mission’ın görevleri, bir Hedefin ilk yinelemesi ve uygulama değişiklikleri önce onu dener.",
+                    "subtitle": "Kimse seçim yapmadığında bu Work’ün yeni görevlerini çalıştıran ajan: Çalıştır, bir Misyonun görevleri, bir Hedefin ilk yinelemesi ve uygulama değişiklikleri önce onu dener.",
                     "label": "Varsayılan Ajan",
                     "description": "Birden fazla Work’e hizmet eden bir ajan için kullanın. Varsayılan yoksa görevleri Work’ün tek ajanı çalıştırır. Daha sonra arşivlediğiniz bir ajan atlanır.",
                     "none": "Varsayılan yok (Work’ün tek ajanını kullan)",
@@ -10169,8 +10224,8 @@
                         "empty": "Görüntülemek veya düzenlemek için soldan bir belge seçin. Yüklemek için herhangi bir yere dosya sürükleyin."
                     },
                     "ai": {
-                        "title": "Çalışma alanı aracısı",
-                        "empty": "Çalışma alanı aracısıyla yapılan konuşma burada görünecek. Yanıtları bilgi tabanına dayandırmak için @kb:path kullanın."
+                        "title": "Çalışma alanı ajanı",
+                        "empty": "Çalışma alanı ajanıyla yapılan konuşma burada görünecek. Yanıtları bilgi tabanına dayandırmak için @kb:path kullanın."
                     }
                 },
                 "classes": {
@@ -11673,7 +11728,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "Dağıt",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -11833,7 +11888,100 @@
                     "cta": "Şimdi içe aktar"
                 }
             },
-            "submitTitle": "Oluştur"
+            "submitTitle": "Oluştur",
+            "exampleHint": "örn. “{example}”",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "En iyi yapay zekâ kodlama asistanlarını seç ve listeyi her hafta güncelle",
+                    "climateTech": "Uzaktan çalışmaya uygun iklim teknolojisi şirketlerinden oluşan bir dizin tut",
+                    "mcpServers": "Her hafta çıkan yeni MCP sunucularını takip et ve öne çıkanları işaretle",
+                    "observability": "Her ay yatırımcılara yönelik, açık kaynak gözlemlenebilirlik araçlarının güncel bir karşılaştırmasını yayınla",
+                    "eslintRules": "TypeScript ESLint kurallarından oluşan bir awesome listesini en son sürümlerle güncel tut"
+                },
+                "idea": {
+                    "aiCodingAgents": "Bu yıl çıkan en iyi yapay zekâ kodlama ajanlarının seçilmiş listesi",
+                    "reactState": "Awesome listesi: kıyaslamalarıyla birlikte en iyi React durum yönetimi kütüphaneleri",
+                    "mcpDirectory": "MCP sunucuları dizini: yetenekler, dil, kurulum komutu, kaynak deposu",
+                    "sdkKnowledgeBase": "Açık kaynak SDK’mız için arama ve sürümleme içeren bir bilgi bankası",
+                    "indieGameBlog": "Bağımsız oyun geliştirme üzerine, postmortem ve araç kategorileri olan bir blog"
+                },
+                "agent": {
+                    "safetyPapers": "Yapay zekâ güvenliği makalelerini bulup her hafta özetleyen araştırma asistanı",
+                    "directoryEditor": "Dizinimizdeki açıklamaları tek bir üslupla yeniden yazan editör",
+                    "releaseNotes": "Bir depoyu izleyip taslak öneren sürüm notu yazarı",
+                    "pullRequestTriage": "Topluluktan gelen yeni pull request’leri etiketleyip inceleyen öneren ajan"
+                },
+                "task": {
+                    "missionBacklog": "Misyonun iş listesini gözden geçir ve eskimiş öğeleri işaretle",
+                    "weeklyRefresh": "Yapay zekâ araçları dizininin haftalık veri yenilemesini çalıştır",
+                    "launchChecklist": "Yeni web sitesi şablonu için yayın kontrol listesini hazırla",
+                    "pricingSync": "Site metinlerini son fiyat değişikliklerine uyarla"
+                },
+                "website": {
+                    "designStudio": "Küçük bir tasarım stüdyosu için örnek işler ve iletişim formu içeren modern web sitesi",
+                    "saasMarketing": "Fiyatlar, entegrasyonlar ve belgeler içeren bir B2B SaaS tanıtım sitesi",
+                    "photographer": "Serbest çalışan bir fotoğrafçı için türe göre galeriler ve yorumlar içeren portfolyo",
+                    "dentist": "Diş kliniğim için hizmetler, ekip ve çevrimiçi randevu içeren beş sayfalık site",
+                    "nonProfit": "Bağış, programlar, etki verileri ve gönüllü kaydı içeren bir dernek sitesi"
+                },
+                "landing-page": {
+                    "waitlist": "Yapay zekâ destekli müşteri hizmetleri asistanı için demo ve SSS içeren bekleme listesi sayfası",
+                    "earbuds": "Gürültü engelleyen kulaklık için özellikler, video ve ön sipariş içeren tanıtım sayfası",
+                    "pricingBenchmark": "Ücretsiz SaaS fiyat raporu için indirme sayfası",
+                    "webinar": "Konuşmacılar, program ve geri sayım içeren webinar kayıt sayfası",
+                    "comparison": "Karşılaştırma sayfası: biz ve '<rakip>', özellik tablosu ve geçiş rehberiyle"
+                },
+                "blog": {
+                    "indieGames": "Bağımsız oyun geliştirme üzerine, değerlendirmeler ve araç etiketleri içeren kişisel blog",
+                    "engineering": "RSS, kod renklendirme, yazar sayfaları ve bağlantı önizlemeleri olan mühendislik blogu",
+                    "aiResearch": "Yapay zekâ araştırmaları blogu: her gün 200 kelimede bir makale, kaynaklarıyla",
+                    "founderJournal": "Kurucu günlüğü: gelir, işe alım ve ürün etiketleriyle haftalık ilerleme",
+                    "recipes": "Yapılandırılmış veri, porsiyon hesaplama ve kategori filtreleri olan tarif blogu"
+                },
+                "directory": {
+                    "codingAssistants": "Yorumlar, fiyatlar ve uyumlu düzenleyicilerle yapay zekâ kodlama asistanları dizini",
+                    "agentSkills": "Claude Code için ajan yetenekleri dizini: kategoriler, kurulum, demolar",
+                    "remoteCompanies": "Saat dilimleri, yan haklar ve teknolojilerle uzaktan çalışan şirketler dizini",
+                    "climateTech": "Yatırım aşaması ve ekip büyüklüğüyle, alana göre iklim girişimleri dizini",
+                    "mcpServers": "MCP sunucuları dizini: yetenekler, dil, kurulum komutu, kaynak depo"
+                },
+                "awesome-repo": {
+                    "reactState": "Ölçümler ve artı eksileriyle React durum yönetimi kitaplıkları awesome listesi",
+                    "eslintRules": "Örnekler ve ne zaman kapatılacağı bilgisiyle TypeScript ESLint kuralları awesome listesi",
+                    "selfHostable": "Kendi sunucunuzda çalışan açık kaynak SaaS alternatifleri awesome listesi: kategorili ve Docker’a hazır",
+                    "agentFrameworks": "Artıları ve eksileriyle ajan çatıları awesome listesi (LangChain, AutoGen, CrewAI…)",
+                    "designResources": "Bağımsız kurucular için ücretsiz tasarım kaynakları awesome listesi: simgeler, çizimler, yazı tipleri"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Proje yönetimi uygulaması için yardım merkezi: başlangıç, faturalama, entegrasyonlar, sorun giderme",
+                    "sdk": "Açık kaynak SDK’mız için bilgi bankası: kurulum, yapılandırma, API başvurusu, SSS",
+                    "smartThermostat": "Akıllı termostat için destek yazıları: kurulum, Wi-Fi, programlar, hata kodları",
+                    "remoteTeam": "Uzaktan çalışan ekip için el kitabı: işe alışma, araçlar, masraflar, nöbet"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — platformun monorepo’su",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — dizin şablonu",
+                    "service": "https://github.com/my-org/my-service — ajanların çalışması gereken bir hizmet deposu",
+                    "anyRepository": "https://github.com/my-org/.github — erişebildiğiniz herhangi bir GitHub deposu"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — kendi kopyanızı istediğiniz bir açık kaynak uygulama",
+                    "scheduling": "https://github.com/calcom/cal.com — kendi kümemde çalıştırmak istediğim randevu planlama",
+                    "analytics": "https://github.com/umami-software/umami — barındırıp geliştirmek istediğim analiz aracı"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — danışmanlık şirketimiz için bir kuruluş",
+                    "productLines": "Globex Holdings — ürün gruplarımızın çatı kuruluşu",
+                    "research": "Soylent Labs — yapay zekâ deneyleri için araştırma kuruluşu",
+                    "billing": "Initech LLC — SaaS müşterilerimiz için faturalama kuruluşu"
+                },
+                "store": {
+                    "ceramics": "El yapımı seramik kupa, kâse ve tabak kataloğu, fiyatlar ve bakım notlarıyla",
+                    "coffee": "Kökene ve kavurmaya göre nitelikli kahveler, tadım notları ve fiyatlarla",
+                    "refurbishedLaptops": "Yenilenmiş dizüstü bilgisayarlar: özellikler, durum ve fiyatlar",
+                    "bakery": "Mahalle fırınından ekmek, hamur işi ve pastalar, fiyatlar ve alerjenlerle"
+                }
+            }
         },
         "workCreation": {
             "title": "Yeni Work",
@@ -12639,7 +12787,7 @@
             },
             "fields": {
                 "title": "Başlık",
-                "titlePlaceholder": "örn. Aylık $1,000 Stripe geliri",
+                "titlePlaceholder": "örn. Aylık {amount} Stripe geliri",
                 "description": "Açıklama",
                 "descriptionPlaceholder": "Bu Hedef için isteğe bağlı bağlam",
                 "goalKind": "Hedef türü",
@@ -13300,6 +13448,187 @@
                 "copied": "Kopyalandı",
                 "copyNow": "Şimdi kopyalayın: yalnızca burada, bir kez gösterilir. Bu sohbette saklanmaz ve Ever SI onu göremez.",
                 "shownOnce": "Bu çalıştığında bir gizli değer bir kez gösterildi. Sohbette saklanmaz; artık sizde yoksa Ayarlar’da yenisini oluşturun."
+            },
+            "canvas": {
+                "yes": "Evet",
+                "no": "Hayır",
+                "region": "Tuval",
+                "close": "Tuvali kapat",
+                "image": "Görsel {number}",
+                "unreadable": "Bu kart gösterilemiyor",
+                "empty": {
+                    "chart": "Grafik için veri yok",
+                    "rows": "Satır yok",
+                    "columns": "Sütun yok",
+                    "values": "Değer yok",
+                    "events": "Olay yok",
+                    "sides": "Karşılaştırma için iki taraf gerekli",
+                    "content": "İçerik yok",
+                    "images": "Görsel yok",
+                    "stages": "Aşama yok",
+                    "metrics": "Metrik yok",
+                    "data": "Veri yok",
+                    "points": "Yeterli nokta yok",
+                    "items": "Öğe yok",
+                    "steps": "Adım yok",
+                    "badges": "Rozet yok",
+                    "days": "Gün yok"
+                },
+                "question": {
+                    "unreadable": "Bu soru gösterilemiyor",
+                    "freeText": "Serbest metin yanıtı",
+                    "yesNo": "{prompt} (evet/hayır)",
+                    "pickAny": "{prompt} (birden fazla seçilebilir: {options})",
+                    "inOwnWords": "{prompt} (serbest metin)",
+                    "approve": "{prompt} (izin istenen: {action})"
+                },
+                "answer": {
+                    "unreadable": "Bu yanıt gösterilemiyor",
+                    "confirmed": "Onaylandı",
+                    "declined": "Geri çevrildi",
+                    "nothingSelected": "Hiçbir şey seçilmedi",
+                    "empty": "(boş)",
+                    "approved": "İzin verildi",
+                    "rejected": "Reddedildi",
+                    "to": "Yanıtlanan soru: {question}"
+                }
+            },
+            "reports": {
+                "what": {
+                    "tasks": "Görevler",
+                    "agents": "Ajanlar",
+                    "missions": "Misyonlar",
+                    "ideas": "Fikirler",
+                    "works": "Works",
+                    "skills": "Yetenekler",
+                    "notifications": "Bildirimler",
+                    "webhooks": "Webhook'lar",
+                    "plugins": "Eklentiler",
+                    "organizations": "Kuruluşlar",
+                    "templates": "Şablonlar",
+                    "comparisons": "Karşılaştırmalar",
+                    "members": "Üyeler",
+                    "items": "Öğeler",
+                    "activity": "Etkinlik",
+                    "channels": "Bildirim kanalları",
+                    "deliveries": "Webhook teslimatları",
+                    "conversations": "Konuşmalar",
+                    "emailAddresses": "E-posta adresleri",
+                    "emailMessages": "E-posta iletileri",
+                    "apiKeys": "API anahtarları",
+                    "kbDocuments": "Bilgi tabanı belgeleri",
+                    "kbTags": "Bilgi tabanı etiketleri",
+                    "domains": "Özel alan adları",
+                    "catalogSkills": "Katalogdaki yetenekler",
+                    "spend": "Harcama",
+                    "deployments": "Dağıtımlar"
+                },
+                "labels": {
+                    "totalSpend": "Toplam harcama",
+                    "period": "Dönem",
+                    "items": "Öğeler",
+                    "categories": "Kategoriler",
+                    "tags": "Etiketler",
+                    "comparisons": "Karşılaştırmalar",
+                    "count": "Sayı",
+                    "events": "Olaylar",
+                    "newItems": "Yeni öğeler",
+                    "spend": "Harcama ($)",
+                    "pluginsBilled": "Ücretlendirilen eklentiler",
+                    "budgetUsed": "Kullanılan bütçe",
+                    "currentSpend": "Güncel harcama",
+                    "cap": "Aylık sınır",
+                    "percentUsed": "Kullanılan yüzde",
+                    "currency": "Para birimi",
+                    "periodStart": "Dönem başlangıcı",
+                    "periodEnd": "Dönem sonu"
+                },
+                "values": {
+                    "true": "Evet",
+                    "false": "Hayır",
+                    "pending": "Bekliyor",
+                    "in_progress": "Devam Ediyor",
+                    "completed": "Tamamlandı",
+                    "failed": "Başarısız",
+                    "cancelled": "İptal edildi",
+                    "queued": "Sırada",
+                    "building": "Yapılıyor",
+                    "accepted": "Kabul edildi",
+                    "dismissed": "Reddedildi",
+                    "active": "Etkin",
+                    "paused": "Duraklatıldı",
+                    "draft": "Taslak",
+                    "archived": "Arşivlendi",
+                    "running": "Çalışıyor",
+                    "error": "Hata",
+                    "ready": "Hazır",
+                    "success": "Başarılı",
+                    "warning": "Uyarı",
+                    "info": "Bilgi",
+                    "delivered": "Teslim edildi",
+                    "retrying": "Yeniden deneniyor",
+                    "sent": "Gönderildi",
+                    "received": "Alındı",
+                    "scheduled": "Planlandı",
+                    "initializing": "Hazırlanıyor",
+                    "deploying": "Dağıtılıyor",
+                    "verifying": "Doğrulanıyor",
+                    "timeout": "Zaman aşımı",
+                    "rolled_back": "Geri alındı",
+                    "superseded": "Değiştirildi",
+                    "disabled": "Devre dışı",
+                    "registered": "Kayıtlı",
+                    "missing_requirements": "Eksik gereksinimler",
+                    "system": "Sistem",
+                    "no_template": "Şablonsuz",
+                    "unknown": "Bilinmiyor"
+                },
+                "domainTypes": {
+                    "software": "Yazılım",
+                    "ecommerce": "E-ticaret",
+                    "services": "Hizmetler",
+                    "general": "Genel"
+                },
+                "title": "{what} ({how})",
+                "usageOverview": "Kullanıma genel bakış",
+                "accountSpend": "Hesap harcaması",
+                "grouped": "{count, plural, one {# öğe} other {# öğe}} ({how})",
+                "items": "{count, plural, one {# öğe} other {# öğe}}",
+                "runs": "{count, plural, one {# oluşturma çalıştırması} other {# oluşturma çalıştırması}}",
+                "untitled": "Başlıksız",
+                "priority": "Öncelik: {priority}",
+                "how": {
+                    "byStatus": "duruma göre",
+                    "byPriority": "önceliğe göre",
+                    "byType": "türe göre",
+                    "byCategory": "kategoriye göre",
+                    "byScope": "kapsama göre",
+                    "byAiProvider": "yapay zekâ sağlayıcısına göre",
+                    "byModel": "modele göre",
+                    "byDirection": "yöne göre",
+                    "byRole": "role göre",
+                    "byClass": "sınıfa göre",
+                    "byVerification": "doğrulamaya göre",
+                    "byEnabled": "etkinlik durumuna göre",
+                    "byRead": "okunma durumuna göre",
+                    "byDomainType": "alan türüne göre",
+                    "byDeployProvider": "dağıtım sağlayıcısına göre",
+                    "byTemplate": "web sitesi şablonuna göre",
+                    "byTag": "etikete göre",
+                    "byPlugin": "eklentiye göre",
+                    "byField": "alan: {field}",
+                    "perDay": "güne göre",
+                    "createdPerDay": "oluşturma gününe göre",
+                    "generatedPerDay": "üretim gününe göre",
+                    "overTime": "zaman içinde",
+                    "total": "toplam",
+                    "board": "pano"
+                },
+                "errors": {
+                    "failed": "İstek başarısız oldu",
+                    "noData": "Bu rapor için henüz veri yok.",
+                    "needsWork": "Bu rapor hangi Work için olsun?"
+                }
             }
         },
         "plugins": {
@@ -13343,8 +13672,69 @@
                 "search": "Arama",
                 "content": "İçerik",
                 "dataSource": "Veri Kaynağı",
-                "ai": "Yapay Zeka",
+                "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "İş Akışı"
+            },
+            "capabilities": {
+                "ai-provider": "AI Sağlayıcısı",
+                "search": "Arama",
+                "search-research": "Derin Arama",
+                "screenshot": "Ekran Görüntüsü",
+                "content-extractor": "İçerik Çıkarıcı",
+                "data-source": "Veri Kaynağı",
+                "pipeline": "İş Akışı",
+                "code-edit": "Kod Düzenleme",
+                "deployment": "Dağıtım",
+                "git-provider": "Git",
+                "storage": "Depolama",
+                "put-object": "Nesne Yükleme",
+                "get-object": "Nesne Alma",
+                "presigned-put": "İmzalı URL ile Yükleme",
+                "put-object-stream": "Nesneyi Akışla Yükleme",
+                "get-object-stream": "Nesneyi Akışla Alma",
+                "lfs": "LFS",
+                "database": "Veritabanı",
+                "datastore": "Veri Deposu",
+                "vector-store": "Vektör Deposu",
+                "dns": "DNS",
+                "dns-ensure-record": "DNS: Kayıt Oluşturma veya Güncelleme",
+                "dns-record-exists": "DNS: Kayıt Kontrolü",
+                "dns-remove-record": "DNS: Kayıt Silme",
+                "dns-root-domain": "DNS: Kök Alan Adı",
+                "email-inbound": "Gelen E-posta",
+                "email-outbound": "Giden E-posta",
+                "event-source": "Olay Kaynağı",
+                "connector": "Bağlayıcı",
+                "notification-channel": "Bildirim Kanalı",
+                "job-runtime-bind-tenant": "Arka Plan İşleri: Kiracı Bağlama",
+                "job-runtime-cancel": "Arka Plan İşleri: İptal",
+                "job-runtime-enqueue": "Arka Plan İşleri: Kuyruğa Ekleme",
+                "job-runtime-schedule": "Arka Plan İşleri: Zamanlama",
+                "job-runtime-status": "Arka Plan İşleri: Durum",
+                "job-runtime-worker-host": "Arka Plan İşleri: Çalıştırma Sunucusu",
+                "secret-store-resolve": "Gizli Bilgi Okuma",
+                "skills-provider": "Yetenek Sağlayıcısı",
+                "prompt-provider": "İstem Sağlayıcısı",
+                "task-tracker": "Görev Takibi",
+                "agent-memory": "Ajan Belleği",
+                "metrics-provider": "Metrik Sağlayıcısı",
+                "stats-sink": "İstatistik Alıcısı",
+                "terminal-stream": "Terminal Akışı",
+                "workspace": "Çalışma Alanı",
+                "browser-automation": "Tarayıcı Otomasyonu",
+                "playbook-provider": "Senaryo Sağlayıcısı",
+                "connection-scopes": "Bağlantı İzinleri",
+                "app-dependency": "Uygulama Bağımlılığı",
+                "apps-tier": "Uygulama Barındırma Katmanı",
+                "build": "Derleme",
+                "identity-provider": "Kimlik Sağlayıcısı",
+                "machine-provider": "Makine Sağlayıcısı",
+                "actions-runners": "Actions Çalıştırıcıları",
+                "domain-event-subscriber": "Alan Olayları Abonesi",
+                "upstream-contribution": "Kaynak Depoya Katkı",
+                "connectorFor": "{service} Bağlayıcısı",
+                "notificationChannelFor": "{service} Bildirim Kanalı"
             },
             "alwaysEnabled": "Her zaman etkin",
             "disableWarning": "Bu eklentiyi devre dışı bırakmak, tüm Works'ünüzde de devre dışı bırakacaktır",
@@ -13957,7 +14347,7 @@
                 "whenAtMinute": "{when}, {minute}. dakikada"
             },
             "statuses": {
-                "active": "Aktif",
+                "active": "Etkin",
                 "paused": "Duraklatıldı",
                 "disabled": "Devre dışı",
                 "error": "Hata",
@@ -15225,9 +15615,9 @@
         },
         "licenceNotice": {
             "overLicence": "{used, number} üyeniz var. Lisansınız {covered, number} üyeyi kapsıyor.",
-            "overLicenceDetail": "{gap, plural, one {# üye} other {# üye}} ekleyin: üye başına aylık ${price, number}.",
+            "overLicenceDetail": "{gap, plural, one {# üye} other {# üye}} ekleyin: üye başına aylık {price}.",
             "noLicence": "{used, number} üyeniz var. AGPL kapsamında ücretsiz.",
-            "noLicenceDetail": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık ${price, number} ödenir.",
+            "noLicenceDetail": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık {price} ödenir.",
             "addMembers": "Üye ekle",
             "seeLicences": "Lisansları görüntüle",
             "opensInNewTab": "(yeni sekmede açılır)",
@@ -15317,8 +15707,8 @@
             "forgotPassword": "Şifremi Unuttum",
             "resetPassword": "Şifreyi Sıfırla",
             "authError": "Kimlik Doğrulama Hatası",
-            "dashboard": "Panel",
-            "activity": "Etkinlik Günlüğü",
+            "dashboard": "Pano",
+            "activity": "Etkinlik",
             "works": "Works",
             "newWork": "Yeni Work",
             "work": "Work",
@@ -15588,6 +15978,7 @@
             },
             "uploadingPercent": "Yükleniyor: yüzde {progress}",
             "uploadFailed": "Yükleme başarısız oldu",
+            "tooLarge": "Dosya {size} sınırından büyük",
             "attachButton": "Ek ekle",
             "attachTitle": "Görsel, dosya veya klasör ekle",
             "attachTitleWithRepo": "Görsel, dosya, klasör veya bir GitHub deposu ekle",
@@ -15762,7 +16153,7 @@
             "selectLabel": "Kuruluş",
             "visionLabel": "Vizyon",
             "visionPlaceholder": "örn. Küçük ekiplerin yapay zekâ ile yürütülen işletmeler kurup büyüttüğü, akla ilk gelen platform olmak.",
-            "visionHelp": "Bu kuruluşta çalışan her yapay zekâ ajanıyla paylaşılır: Fikir üretimi, Mission çalıştırmaları ve ajan görevlerinin tümü bunu bağlam olarak alır.",
+            "visionHelp": "Bu kuruluşta çalışan her yapay zekâ ajanıyla paylaşılır: Fikir üretimi, Misyon çalıştırmaları ve ajan görevlerinin tümü bunu bağlam olarak alır.",
             "lastUpdated": "Vizyonun son güncellemesi",
             "save": "Kaydet",
             "saved": "Kaydedildi",
@@ -15801,6 +16192,8 @@
                     "user_already_a_member": "Bu kişi zaten bu kuruluşun üyesi.",
                     "invalid_email": "Bu, geçerli bir e-posta adresine benzemiyor.",
                     "organization_has_no_tenant": "Bu kuruluşun kurulumu henüz tamamlanmadı, bu nedenle üye kabul edemez.",
+                    "seat_limit_reached": "Planınızdaki tüm koltuklar kullanımda. Faturalama bölümünden koltuk ekleyin ya da bir üyeyi kaldırarak veya bir ajanı arşivleyerek bir koltuk boşaltın, sonra daveti yeniden gönderin.",
+                    "forbidden": "Bu kuruluşa yalnızca bir yönetici kişi davet edebilir. Daveti göndermesi için bir yöneticiden rica edin.",
                     "unknown": "Davet gönderilemedi. Lütfen tekrar deneyin.",
                     "removeFailed": "Bu üye kaldırılamadı. Lütfen tekrar deneyin.",
                     "revokeFailed": "Bu davet iptal edilemedi. Lütfen tekrar deneyin."
@@ -15823,7 +16216,7 @@
             "visionToggle": "Şirket vizyonu ekle (isteğe bağlı)",
             "visionLabel": "Vizyon",
             "visionPlaceholder": "örn. Küçük ekiplerin yapay zekâ ile yürütülen işletmeler kurup büyüttüğü, akla ilk gelen platform olmak.",
-            "visionHelp": "İsteğe bağlı. Bu kuruluşta çalışan tüm ajanlara yön verir: Fikir üretimi, Mission çalıştırmaları ve ajan görevleri bunu bağlam olarak alır. Daha sonra Ayarlar'dan ekleyebilir veya düzenleyebilirsiniz.",
+            "visionHelp": "İsteğe bağlı. Bu kuruluşta çalışan tüm ajanlara yön verir: Fikir üretimi, Misyon çalıştırmaları ve ajan görevleri bunu bağlam olarak alır. Daha sonra Ayarlar'dan ekleyebilir veya düzenleyebilirsiniz.",
             "title": "Kuruluş oluştur",
             "description": "Kuruluşunuza bir ad verin. URL'si için benzersiz bir slug ayıracağız.",
             "nameLabel": "Ad",
@@ -15854,7 +16247,7 @@
             "title": "Mevcut öğeleriniz taşınsın mı?",
             "description": "Mevcut çalışmalarınızı bu kuruluşa aktarabilir veya boş bir kuruluşla başlayabilirsiniz.",
             "upgradeOption": "Mevcut öğeleri taşı",
-            "upgradeHelp": "Önerilir. Mission, Fikir ve Work öğeleriniz bu kuruluşa taşınır.",
+            "upgradeHelp": "Önerilir. Misyon, Fikir ve Work öğeleriniz bu kuruluşa taşınır.",
             "emptyOption": "Boş başla",
             "emptyHelp": "Mevcut öğeleriniz kişisel hesabınızda kalsın. Bu kuruluş sıfırdan başlar.",
             "confirm": "Devam Et",
@@ -15866,7 +16259,7 @@
         },
         "registerCompany": {
             "title": "Şirket tescil et",
-            "description": "Yeni bir tüzel kişiliği tescil edin. Mission, Fikir ve Work öğelerinizi altında yürütebilmeniz için hesabınızda bir kuruluş oluşturacağız.",
+            "description": "Yeni bir tüzel kişiliği tescil edin. Misyon, Fikir ve Work öğelerinizi altında yürütebilmeniz için hesabınızda bir kuruluş oluşturacağız.",
             "nameLabel": "Şirket adı",
             "namePlaceholder": "Acme Inc.",
             "countryCodeLabel": "Ülke (ISO 3166-1)",
@@ -15975,24 +16368,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "Bildirim Kanalları",
+            "subtitle": "Bildirimleri birden fazla kanaldan almak için Discord, Slack, Telegram, WhatsApp veya Novu bağlayın.",
+            "addChannel": "Kanal ekle",
+            "empty": "Henüz kanal yok. Bildirimleri uygulamanın dışında da almak için bir Discord webhook’u, gelen Slack webhook’u, Telegram botu veya Novu iş akışı ekleyin.",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "Ad",
+                "provider": "Sağlayıcı",
+                "verified": "Doğrulandı"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "Test et",
+                "testing": "Test ediliyor…",
+                "edit": "Düzenle",
+                "disable": "Devre dışı bırak",
+                "remove": "Kaldır",
+                "removing": "Kaldırılıyor…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "Test teslim edildi ✓",
+                "failed": "Test başarısız",
+                "sent": "Gönderildi",
+                "sentDelivered": "Gönderildi (teslim edildi)",
+                "sentQueued": "Gönderildi (sırada)"
+            },
+            "errors": {
+                "fieldRequired": "“{field}” alanını doldurun.",
+                "createFailed": "Kanal oluşturulamadı.",
+                "removeFailed": "Kanal kaldırılamadı"
+            },
+            "dialog": {
+                "label": "Bildirim kanalı ekle",
+                "description": "Bir sağlayıcı seçin ve teslimat bilgilerini girin. Kaydettikten sonra bir test gönderebilirsiniz.",
+                "namePlaceholder": "{provider} kanalım",
+                "cancel": "İptal",
+                "create": "Kanal oluştur",
+                "creating": "Oluşturuluyor…"
+            },
+            "fields": {
+                "webhookUrl": "Webhook URL’si",
+                "incomingWebhookUrl": "Gelen webhook URL’si",
+                "botToken": "Bot jetonu",
+                "chatId": "Sohbet kimliği",
+                "chatIdPlaceholder": "@kanal veya sayısal kimlik",
+                "accessToken": "Erişim jetonu",
+                "phoneNumberId": "Telefon numarası kimliği",
+                "recipient": "Alıcı",
+                "apiKey": "API anahtarı",
+                "workflowId": "İş akışı kimliği",
+                "subscriberId": "Abone kimliği"
             }
         },
         "preferences": {
@@ -18651,7 +19075,7 @@
                 "download": "⬇ {label} → tarayıcınız",
                 "upload": "⬆ {label} → {node}",
                 "copy": "⇄ {label} · {from} → {to}",
-                "running": "{percent}% · {speed}/s",
+                "running": "%{percent} · {speed}/s",
                 "runningNoTotal": "{moved} · {speed}/s",
                 "cancel": "İptal",
                 "done": "Bitti: {seconds} sn içinde {size}",

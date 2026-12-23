@@ -146,12 +146,14 @@ export class PluginsController {
         summary: 'Install a distributable plugin (EW-693)',
         description:
             'Allow-list + integrity-verified install (FR-10, FR-11), then registered on this ' +
-            'replica. Refuses with: 409 (non-allowlisted), 424 (integrity mismatch), 422 (the ' +
+            'replica. Refuses with: 400 (the plugin ID or the version is not valid), 409 ' +
+            '(non-allowlisted), 424 (integrity mismatch), 422 (the ' +
             'package is not the plugin requested), 502/504 (registry unreachable). ' +
             'Idempotent — repeating after a successful install is a no-op.',
     })
     @ApiParam({ name: 'pluginId', description: 'Plugin ID' })
     @ApiResponse({ status: 200, type: PluginInstallResultDto })
+    @ApiResponse({ status: 400, description: 'The plugin ID or the version is not valid' })
     @ApiResponse({ status: 409, description: 'Plugin not permitted by the allowlist' })
     @ApiResponse({ status: 422, description: 'The installed package could not be registered' })
     @ApiResponse({ status: 424, description: 'Integrity mismatch' })

@@ -282,7 +282,10 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
                                             </div>
                                         </td>
                                         <td className="px-4 py-3 hidden @sm/main:table-cell">
-                                            <span className="text-sm text-text-secondary dark:text-text-secondary-dark line-clamp-1">
+                                            <span
+                                                dir="auto"
+                                                className="text-sm text-text-secondary dark:text-text-secondary-dark line-clamp-1"
+                                            >
                                                 {category.description || '—'}
                                             </span>
                                         </td>

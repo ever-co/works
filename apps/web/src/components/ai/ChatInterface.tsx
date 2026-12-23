@@ -45,6 +45,8 @@ function AssistantChatInterface({
         status,
         error,
         sendMessage,
+        unsent,
+        takeUnsent,
         resetChat,
         stop,
         providers,
@@ -99,7 +101,13 @@ function AssistantChatInterface({
                     </div>
                 )}
 
-                <ChatInput isStreaming={isStreaming} onSubmit={sendMessage} onStop={stop} />
+                <ChatInput
+                    isStreaming={isStreaming}
+                    onSubmit={sendMessage}
+                    onStop={stop}
+                    unsent={unsent}
+                    onUnsentTaken={takeUnsent}
+                />
             </div>
 
             {/* Side canvas: opened by the agent's render_* tools (charts/tables/details). */}

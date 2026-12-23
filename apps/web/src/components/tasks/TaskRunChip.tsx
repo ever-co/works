@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { formatMoneyCents } from '@/lib/utils/money';
+import { compactCount } from '@/lib/utils/number-text';
 import type { Task, TaskRunStatus } from '@/lib/api/tasks';
 
 /**
@@ -36,8 +37,9 @@ const FALLBACK_DOT = 'bg-slate-400';
 const FALLBACK_TONE = 'bg-slate-100 dark:bg-slate-800/40 text-slate-600 dark:text-slate-300';
 
 /** 999 → "999", 12_400 → "12.4k", 3_100_000 → "3.1M". */
-export function formatCompactTokens(count: number): string {
+export function formatCompactTokens(count: number, locale: string): string {
     if (!Number.isFinite(count) || count < 0) return '0';
+    if (locale !== 'en') return compactCount(count, locale);
     if (count < 1000) return String(Math.round(count));
     const compact = (value: number, suffix: string) => {
         const rounded = (Math.round(value * 10) / 10).toFixed(1).replace(/\.0$/, '');
@@ -69,13 +71,17 @@ export function TaskRunChip({ task }: { task: Task }) {
         >
             <span className={cn('w-1.5 h-1.5 rounded-full shrink-0', dot)} aria-hidden="true" />
             <span className="font-medium uppercase tracking-wide shrink-0">{statusLabel}</span>
-            {run.currentActivity ? <span className="truncate">{run.currentActivity}</span> : null}
+            {run.currentActivity ? (
+                <span dir="auto" className="truncate">
+                    {run.currentActivity}
+                </span>
+            ) : null}
             {run.totalTokens != null && (
                 <span
                     className="font-mono shrink-0"
                     title={t('tokens', { count: run.totalTokens })}
                 >
-                    {formatCompactTokens(run.totalTokens)}
+                    {formatCompactTokens(run.totalTokens, locale)}
                 </span>
             )}
             {/* Cost telemetry (Wave 4 M7) - the board chip showed how much

@@ -8,7 +8,7 @@ import { ActivityTypeBadge } from './ActivityTypeBadge';
  * APW-11 T32 (XC-24) — the `app_launcher` Activity row, in a locale that is not
  * English.
  *
- * `ActivityTypeBadge` translates a row whenever `TYPE_TO_I18N` names its
+ * `ActivityTypeBadge` translates a row whenever `ACTIVITY_TYPE_KEYS` names its
  * `actionType`, and otherwise shows `actionType.replace(/_/g, ' ')` — the raw
  * wire value. So a missing entry is not a crash and not a blank: it is the
  * words "app launcher" appearing in a German, Japanese or Arabic UI, which is
@@ -72,7 +72,7 @@ describe('ActivityTypeBadge — the app_launcher row (APW-11 T32, XC-24)', () =>
         render(<ActivityTypeBadge actionType="app_launcher" />);
 
         expect(screen.getByText(GERMAN_LABEL)).toBeTruthy();
-        // The raw wire value, which is what the row shows when `TYPE_TO_I18N`
+        // The raw wire value, which is what the row shows when `ACTIVITY_TYPE_KEYS`
         // has no entry for it.
         expect(screen.queryByText('app launcher')).toBeNull();
     });

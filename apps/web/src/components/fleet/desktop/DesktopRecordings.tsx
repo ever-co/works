@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Pause, Play, Trash2 } from 'lucide-react';
 import type { FleetDesktopRecordingView } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
@@ -24,6 +24,7 @@ const PLAY_TICK_MS = 100;
 
 export function DesktopRecordings({ nodeId, nodeName }: { nodeId: string; nodeName: string }) {
     const t = useTranslations('fleet.desktop.recordings');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
     const [items, setItems] = useState<FleetDesktopRecordingView[] | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -67,7 +68,9 @@ export function DesktopRecordings({ nodeId, nodeName }: { nodeId: string; nodeNa
                         <span className="text-muted-foreground">
                             {formatRecordingTime(item.durationMs)}
                         </span>
-                        <span className="text-muted-foreground">{formatFileBytes(item.bytes)}</span>
+                        <span className="text-muted-foreground">
+                            {formatFileBytes(item.bytes, locale)}
+                        </span>
                         {item.expiresAt ? (
                             <span className="text-xs text-muted-foreground">
                                 {t('expires', {
@@ -115,6 +118,7 @@ export function DesktopRecordingPlayer({
     onDeleted: () => void;
 }) {
     const t = useTranslations('fleet.desktop.recordings');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
     const [recording, setRecording] = useState<FleetDesktopRecordingView | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -307,7 +311,7 @@ export function DesktopRecordingPlayer({
                     display: recording.displayId ?? t('primary'),
                     quality: recording.quality,
                     storage: recording.storage,
-                    size: formatFileBytes(recording.bytes),
+                    size: formatFileBytes(recording.bytes, locale),
                     date: recording.expiresAt
                         ? dateTimeText(recording.expiresAt, SHORT_DATE)
                         : t('never'),

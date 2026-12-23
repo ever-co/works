@@ -479,7 +479,7 @@ export function TaskTriggersClient({
             </div>
 
             {triggers.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-border py-10 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
+                <p className="rounded-lg border border-dashed border-border px-4 py-10 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
                     {t('empty')}
                 </p>
             ) : (
@@ -531,7 +531,10 @@ export function TaskTriggersClient({
                                             ) : null}
                                         </div>
                                         {row.description ? (
-                                            <p className="mt-0.5 max-w-72 truncate text-xs text-text-muted dark:text-text-muted-dark">
+                                            <p
+                                                dir="auto"
+                                                className="mt-0.5 max-w-72 truncate text-xs text-text-muted dark:text-text-muted-dark"
+                                            >
                                                 {row.description}
                                             </p>
                                         ) : null}
@@ -549,7 +552,10 @@ export function TaskTriggersClient({
                                                 : t('mode.task')}
                                         </span>
                                     </td>
-                                    <td className="max-w-56 truncate px-4 py-3 text-xs text-text-secondary dark:text-text-secondary-dark">
+                                    <td
+                                        dir="auto"
+                                        className="max-w-56 truncate px-4 py-3 text-xs text-text-secondary dark:text-text-secondary-dark"
+                                    >
                                         {row.taskTemplateSlug ??
                                             row.taskTitleTemplate ??
                                             t('target.default')}
@@ -874,6 +880,7 @@ export function TaskTriggersClient({
                                 {t('form.variables')}
                             </label>
                             <Textarea
+                                dir="ltr"
                                 value={form.variables}
                                 onChange={(e) => patch({ variables: e.target.value })}
                                 rows={3}

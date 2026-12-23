@@ -284,7 +284,9 @@ function KbInheritedSection({
                                 'hover:text-text dark:hover:text-text-dark',
                             )}
                         >
-                            <span className="truncate">{doc.title || doc.path}</span>
+                            <span dir="auto" className="truncate">
+                                {doc.title || doc.path}
+                            </span>
                             <span
                                 aria-label={lockedLabel}
                                 title={lockedLabel}

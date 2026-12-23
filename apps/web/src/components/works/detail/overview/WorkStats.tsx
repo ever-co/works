@@ -55,7 +55,7 @@ function StatCard({ title, value, icon, iconColor, className, metricId, hint }: 
                     'px-3 py-2 sm:px-5 sm:py-2',
                 )}
             >
-                <p className="text-xs sm:text-sm text-text-muted dark:text-text-muted-dark">
+                <p className="pe-5 text-xs sm:text-sm text-text-muted dark:text-text-muted-dark break-words hyphens-auto">
                     {title}
                 </p>
                 <p

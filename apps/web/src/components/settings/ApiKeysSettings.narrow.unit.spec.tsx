@@ -2,7 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import type { ApiKeyListItem } from '@/lib/api/api-keys';
 
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
+    useTranslations: () => (key: string) => key,
+}));
 vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => ({}) }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/app/actions/api-keys', () => ({ createApiKey: vi.fn(), revokeApiKey: vi.fn() }));
@@ -29,5 +32,14 @@ describe('ApiKeysSettings: a table wider than the page', () => {
         const box = screen.getByRole('table').parentElement;
         expect(box).toHaveClass('overflow-x-auto');
         expect(box).not.toHaveClass('overflow-hidden');
+    });
+});
+
+describe('ApiKeysSettings: the head on a phone', () => {
+    it('moves the button under the text instead of off the page', () => {
+        render(<ApiKeysSettings initialKeys={[KEY]} />);
+        const text = screen.getByRole('heading', { level: 2, name: 'title' }).parentElement;
+        expect(text).toHaveClass('min-w-0', 'flex-1', 'basis-60');
+        expect(text?.parentElement).toHaveClass('flex-wrap');
     });
 });

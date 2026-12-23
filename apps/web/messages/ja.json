@@ -1542,7 +1542,13 @@
                 "created": "ミッションを作成しました",
                 "error": "ミッションを作成できませんでした。もう一度お試しください。"
             },
-            "loadFailed": "ミッションを読み込めませんでした。"
+            "loadFailed": "ミッションを読み込めませんでした。",
+            "statuses": {
+                "active": "アクティブ",
+                "paused": "一時停止中",
+                "completed": "完了",
+                "failed": "失敗"
+            }
         },
         "memoryPage": {
             "files": {
@@ -3573,7 +3579,12 @@
                 "title": "タスクテンプレート",
                 "description": "ステータス、ラベル、サブタスクが設定済みの、すぐに使えるタスクのひな形です（バグの仕分け、週次レビュー、リリースのチェックリスト）。"
             },
-            "taskTitle": "タスク"
+            "taskTitle": "タスク",
+            "refusal": {
+                "blockersOpen": "このタスクにはまだ未解決のブロッカーがあります。完了するか削除してから、もう一度移動してください。",
+                "moveNotAllowed": "ページを読み込んだ後にこのタスクが変更されました。ページを再読み込みしてから、もう一度移動してください。",
+                "notPermitted": "このタスクを移動できるのは、オーナー、担当者、承認者、レビュアーだけです。いずれかの人に依頼してください。"
+            }
         },
         "skillsPage": {
             "title": "スキル",
@@ -5021,6 +5032,25 @@
                 "generation": {
                     "withChanges": "追加 {added}。変更 {changed}。合計: {total}",
                     "noChanges": "アイテムの変更なし。合計: {total}"
+                },
+                "account": {
+                    "signedIn": "サインインしました",
+                    "signedInWith": "{provider} でサインインしました",
+                    "signedInFromTerminal": "ターミナルから {provider} でサインインしました",
+                    "accountCreated": "アカウントを作成しました",
+                    "accountCreatedWith": "{provider} でアカウントを作成しました",
+                    "passwordChanged": "パスワードを変更しました",
+                    "signedOutEverywhere": "すべてのデバイスからサインアウトしました",
+                    "connected": "{provider} を接続しました",
+                    "disconnected": "{provider} の接続を解除しました",
+                    "signedOutElsewhere": "別の場所で {provider} からサインアウトしました",
+                    "signedInWithEmail": "メールでサインインしました",
+                    "temporaryAccountCreated": "一時アカウントを作成しました",
+                    "accountSaved": "アカウントを保存しました",
+                    "accountSavedWith": "{provider} でアカウントを保存しました",
+                    "signInRefused": "{provider} でのサインインが拒否されました",
+                    "appReadAppWorks": "{app} があなたの App Works を読み取りました",
+                    "providerSettingsChanged": "{provider} の設定を変更しました"
                 }
             },
             "pagination": {
@@ -5424,6 +5454,20 @@
                     "goalError": "ビルドリクエストをキューに追加できませんでした",
                     "goalCanceled": "Work エージェントのビルドリクエストをキャンセルしました",
                     "cancelError": "ビルドリクエストをキャンセルできませんでした"
+                },
+                "statuses": {
+                    "pending": "保留中",
+                    "queued": "待機中",
+                    "planning": "計画中",
+                    "researching": "調査中",
+                    "generating": "生成中",
+                    "writing": "執筆中",
+                    "running": "実行中",
+                    "waiting-for-approval": "承認待ち",
+                    "completed": "完了",
+                    "canceled": "キャンセル済み",
+                    "rejected": "拒否",
+                    "failed": "失敗"
                 }
             },
             "data": {
@@ -5438,7 +5482,8 @@
                     "skills": "スキルとそのバインド",
                     "tasks": "タスク",
                     "taskChat": "タスクのチャットスレッド",
-                    "taskChatNote": "チャットスレッドを含めるとサイズが大きく増えることがあります。必要なときだけオンにしてください。"
+                    "taskChatNote": "チャットスレッドを含めるとサイズが大きく増えることがあります。必要なときだけオンにしてください。",
+                    "knowledgeBaseNote": "ナレッジベースのドキュメントはエクスポートに含まれません。"
                 },
                 "exportButton": "データをエクスポート",
                 "exporting": "エクスポート中...",
@@ -5460,6 +5505,9 @@
                     "works": "Works",
                     "items": "項目",
                     "userPlugins": "ユーザー プラグイン",
+                    "agents": "エージェント",
+                    "skills": "スキル",
+                    "tasks": "タスク",
                     "version": "フォーマット バージョン",
                     "missingPlugins": "これらのプラグインはインストールされておらず、スキップされます",
                     "conflicts": "スラグ競合",
@@ -6107,8 +6155,8 @@
                     "agentRuns": "エージェントの実行数",
                     "periodNote": "表示期間: {period}",
                     "expired": "期限切れのクレジット",
-                    "pricingNote": "{perDollar} クレジット = プラットフォーム請求の使用量 $1 分。",
-                    "pricingNoteWithMargin": "{perDollar} クレジット = プラットフォーム請求の使用量 $1 分。プラットフォームの料金には、プロバイダーの定価に対する {margin}% のサービスマージンが含まれます。"
+                    "pricingNote": "{perDollar} クレジット = プラットフォーム請求の使用量 {amount} 分。",
+                    "pricingNoteWithMargin": "{perDollar} クレジット = プラットフォーム請求の使用量 {amount} 分。プラットフォームの料金には、プロバイダーの定価に対する {margin}% のサービスマージンが含まれます。"
                 },
                 "charts": {
                     "byDay": "日別の使用量",
@@ -6377,12 +6425,13 @@
                     "trippedOn": "最後に発動した日",
                     "inputLabel": "Fleet 全体の 1 日あたりの上限（USD）",
                     "inputPlaceholder": "例: 25.00（上限なしの場合は空欄）",
-                    "hint": "セント単位まで入力でき、1 日あたり最大 $100,000 です。空欄にすると設定値が消去され、デプロイのデフォルトに戻ります。",
+                    "hint": "セント単位まで入力でき、1 日あたり最大 {max} です。空欄にすると設定値が消去され、デプロイのデフォルトに戻ります。",
                     "save": "保存",
                     "clear": "クリア",
                     "saved": "Fleet のコスト上限を保存しました",
                     "cleared": "Fleet のコスト上限をクリアしました",
                     "invalid": "100000 以下の正のドル金額を入力するか、空欄のままにしてください",
+                    "whichAmount": "どちらの金額ですか？",
                     "nodeTitle": "このノードの 1 日のコスト上限",
                     "nodeHint": "このノードが UTC の 1 日ごとに報告できるモデル支出（USD）です。超えると、その日の残りの時間このノードはドレインされます。UTC の午前 0 時を過ぎると、ご自身で無効にした場合を除き自動的に稼働に戻ります。空欄の場合はデプロイのデフォルトを引き継ぎます。CLI が価格を報告しないノード（Codex）に上限を設定すると安全側に倒れ、最初の完了時点でドレインされます。",
                     "nodeInherit": "デプロイのデフォルトを継承",
@@ -6495,7 +6544,7 @@
             },
             "jobRuntime": {
                 "title": "ジョブ実行環境",
-                "subtitle": "プラットフォームのデフォルトのジョブ実行環境プロバイダーを、独自の認証情報で上書きします。継承モードではプラットフォームのデフォルトを使い、BYO モードでは同じプロバイダーのままテナントの認証情報を使い、上書きモードではプロバイダーと認証情報の両方を切り替えます。",
+                "subtitle": "プラットフォームのデフォルトのジョブ実行環境プロバイダーを、独自の認証情報で上書きします。継承モードではプラットフォームのデフォルトを使い、自分の認証情報を使う場合はプロバイダーは変わらず、上書きモードではプロバイダーと認証情報の両方を切り替えます。",
                 "mode": {
                     "inherit": "継承 (プラットフォームのデフォルト)",
                     "byo": "自分の認証情報を使う",
@@ -6545,15 +6594,15 @@
                     "banner": {
                         "inherit": "プラットフォームで共有の Trigger.dev プロジェクトを使用します。テナントの認証情報は不要です。ジョブは運用者のデフォルトのプロジェクトを通じてディスパッチされます。",
                         "byo": "自分の Trigger.dev アカウントとプロジェクトを使用します。Trigger.dev ダッシュボードから PAT、プロジェクトのシークレットキー、プロジェクト参照を貼り付けてください。",
-                        "override": "プラットフォームのデフォルトを自分の Trigger.dev プロジェクトで上書きします。認証情報の形式は BYO と同じです。プラットフォームのデフォルトを補うのではなく、明示的に使わないことにする場合に選択してください。"
+                        "override": "プラットフォームのデフォルトを自分の Trigger.dev プロジェクトで上書きします。必要な認証情報は、自分の認証情報を使う場合と同じです。プラットフォームのデフォルトを補うのではなく、明示的に使わないことにする場合に選択してください。"
                     },
                     "fields": {
                         "accessTokenLabel": "個人アクセストークン (PAT)",
-                        "accessTokenHelper": "Trigger.dev アカウントで発行した管理用 PAT (tr_pat_…)。BYO / 上書きでは必須で、継承モードでは使用しません。",
+                        "accessTokenHelper": "Trigger.dev アカウントで発行した管理用 PAT (tr_pat_…)。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須で、継承モードでは使用しません。",
                         "secretKeyLabel": "プロジェクトのシークレットキー",
-                        "secretKeyHelper": "SDK が tasks.trigger 呼び出しの認証に使う、プロジェクト単位のサーバーシークレット (tr_dev_… または tr_prod_…)。BYO / 上書きでは必須です。",
+                        "secretKeyHelper": "SDK が tasks.trigger 呼び出しの認証に使う、プロジェクト単位のサーバーシークレット (tr_dev_… または tr_prod_…)。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須です。",
                         "projectRefLabel": "プロジェクト参照",
-                        "projectRefHelper": "Trigger.dev のプロジェクト参照 (例: proj_abc123)。BYO / 上書きでは必須です。",
+                        "projectRefHelper": "Trigger.dev のプロジェクト参照 (例: proj_abc123)。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須です。",
                         "apiUrlLabel": "API URL (セルフホストのみ)",
                         "apiUrlHelper": "セルフホストインスタンス用に Trigger.dev の API エンドポイントを上書きします。https://api.trigger.dev を使う場合は空欄のままにしてください。"
                     }
@@ -6561,7 +6610,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "BullMQ の Redis 接続文字列です。BYO / 上書きでは必須です。",
+                        "redisUrlHelper": "BullMQ の Redis 接続文字列です。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須です。",
                         "queuePrefixLabel": "キューのプレフィックス",
                         "queuePrefixHelper": "このテナントのキューを分ける Redis キーのプレフィックスです。空欄にすると、テナントから導いた既定値を使います。"
                     }
@@ -6569,7 +6618,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres 接続文字列",
-                        "connectionStringHelper": "pg-boss の接続文字列です。BYO / 上書きでは必須です。",
+                        "connectionStringHelper": "pg-boss の接続文字列です。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須です。",
                         "schemaLabel": "pg-boss スキーマ",
                         "schemaHelper": "このテナントのキューを分ける Postgres スキーマです。空欄にすると、インスタンスの既定のスキーマを使います。"
                     }
@@ -7089,7 +7138,7 @@
                     "copyAddress": "アドレス {address} をコピー",
                     "addressCopied": "アドレスをコピーしました",
                     "addressNotCopied": "コピーできませんでした。アドレスを選択してコピーしてください。",
-                    "licenceHint": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 ${price, number} です。",
+                    "licenceHint": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 {price} です。",
                     "connect": "Ever Platform に接続",
                     "enableModule": "このインストールでは接続がオフになっています。運用者が API に <code>EVER_CONNECT_ENABLED=true</code> を設定して API を再起動します。その後、接続コードの入力フォームがこのページに表示されます。",
                     "askAdmin": "このインストールのプラットフォーム管理者が、このページから Ever Platform に接続します。",
@@ -7854,6 +7903,7 @@
                         "emailPlaceholder": "空欄にすると手動で届けます"
                     },
                     "errors": {
+                        "notPermitted": "この Work でのあなたの役割では、この招待を作成できません。Work のオーナーに送信を依頼してください。",
                         "emailRequired": "メールアドレスが必要です。",
                         "providerUsernameRequired": "オーナー請求の招待にはプロバイダーのユーザー名が必要です。",
                         "failed": "メンバーの招待に失敗しました。もう一度お試しください。"
@@ -7988,7 +8038,12 @@
                         "description": "自動スケジュールを解除するために1回成功した手動実行を完了してください。Work にデータがあると新鮮に保てます。",
                         "refresh": "状態を更新"
                     },
-                    "requiresGeneration": "スケジュールを有効にする前に少なくとも1回のアイテム生成を実行してください。"
+                    "requiresGeneration": "スケジュールを有効にする前に少なくとも1回のアイテム生成を実行してください。",
+                    "blocked": {
+                        "disabled": "スケジュールされた更新は現在無効です。",
+                        "setupRequired": "スケジュールされた更新を有効にする前に、Work の初期設定を完了してください。",
+                        "checkFailed": "スケジュールを設定できるかどうかを確認できませんでした。しばらくしてからもう一度お試しください。"
+                    }
                 },
                 "actions": {
                     "invalid": "無効なデータ",
@@ -11833,7 +11888,100 @@
                     "cta": "今すぐインポート"
                 }
             },
-            "submitTitle": "作成"
+            "submitTitle": "作成",
+            "exampleHint": "例: 「{example}」",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "最高のAIコーディングアシスタントを厳選し、毎週リストを更新する",
+                    "climateTech": "リモートワークができる気候テック企業のディレクトリを管理する",
+                    "mcpServers": "毎週リリースされる新しいMCPサーバーを追跡し、注目のものにタグを付ける",
+                    "observability": "投資家向けに、オープンソースのオブザーバビリティツールの最新比較を毎月公開する",
+                    "eslintRules": "TypeScript向けESLintルールのawesomeリストを最新リリースに合わせて更新し続ける"
+                },
+                "idea": {
+                    "aiCodingAgents": "今年リリースされた最高のAIコーディングエージェントを厳選したリスト",
+                    "reactState": "Awesomeリスト：ベンチマーク付きのReact状態管理ライブラリのおすすめ",
+                    "mcpDirectory": "MCPサーバーのディレクトリ：機能、言語、インストールコマンド、ソースリポジトリ",
+                    "sdkKnowledgeBase": "検索とバージョン管理を備えた、オープンソースSDKのナレッジベース",
+                    "indieGameBlog": "ポストモーテムとツールのカテゴリを設けたインディーゲーム開発のブログ"
+                },
+                "agent": {
+                    "safetyPapers": "AI の安全性に関する論文を集め、毎週要約するリサーチアシスタント",
+                    "directoryEditor": "ディレクトリの説明文を統一した文体に書き直す編集者",
+                    "releaseNotes": "リポジトリを監視してリリースノートの下書きを提案するライター",
+                    "pullRequestTriage": "コミュニティの新しいプルリクエストにラベルを付け、レビュアーを提案するエージェント"
+                },
+                "task": {
+                    "missionBacklog": "ミッションのバックログを確認し、古い項目に印を付ける",
+                    "weeklyRefresh": "AI ツールディレクトリの週次データ更新を実行する",
+                    "launchChecklist": "新しいウェブサイトテンプレートの公開チェックリストを作成する",
+                    "pricingSync": "サイトの文章を最新の価格変更に合わせる"
+                },
+                "website": {
+                    "designStudio": "制作事例と問い合わせフォームのある、小さなデザインスタジオのモダンなウェブサイト",
+                    "saasMarketing": "料金、連携、ドキュメントを備えた B2B SaaS のマーケティングサイト",
+                    "photographer": "ジャンル別ギャラリーとお客様の声があるフリーランス写真家のポートフォリオ",
+                    "dentist": "診療内容、スタッフ、オンライン予約を載せた歯科医院の 5 ページのサイト",
+                    "nonProfit": "寄付、活動、成果の数字、ボランティア登録がある非営利団体のサイト"
+                },
+                "landing-page": {
+                    "waitlist": "デモと FAQ のある、カスタマーサポート向け AI アシスタントの事前登録ページ",
+                    "earbuds": "ノイズキャンセリングイヤホンの発売ページ: 仕様、動画、予約注文",
+                    "pricingBenchmark": "SaaS 料金の無料レポートを配布するページ",
+                    "webinar": "登壇者、プログラム、カウントダウンのあるウェビナー申し込みページ",
+                    "comparison": "比較ページ: 当社と'<競合他社>'、機能表と移行ガイド付き"
+                },
+                "blog": {
+                    "indieGames": "振り返りとツールのタグがある、インディーゲーム開発の個人ブログ",
+                    "engineering": "RSS、コードハイライト、著者ページ、リンクプレビューを備えた技術ブログ",
+                    "aiResearch": "AI 研究ブログ: 毎日 1 本の論文を出典付きで 200 語に要約",
+                    "founderJournal": "創業日記: 売上、採用、プロダクトのタグを付けた毎週の進捗",
+                    "recipes": "構造化データ、分量計算、カテゴリ絞り込みのあるレシピブログ"
+                },
+                "directory": {
+                    "codingAssistants": "レビュー、料金、対応エディターを載せた AI コーディングアシスタントのディレクトリ",
+                    "agentSkills": "Claude Code 向けエージェントスキルのディレクトリ: カテゴリ、導入方法、デモ",
+                    "remoteCompanies": "タイムゾーン、福利厚生、技術を載せたリモート企業のディレクトリ",
+                    "climateTech": "資金調達の段階とチーム規模を載せた、分野別の気候テック企業ディレクトリ",
+                    "mcpServers": "MCP サーバーのディレクトリ: 機能、言語、インストールコマンド、ソースリポジトリ"
+                },
+                "awesome-repo": {
+                    "reactState": "ベンチマークと長所短所を載せた React 状態管理ライブラリの awesome リスト",
+                    "eslintRules": "例と無効にする目安を載せた TypeScript ESLint ルールの awesome リスト",
+                    "selfHostable": "自分でホストできるオープンソース SaaS 代替の awesome リスト。カテゴリ別、Docker 対応",
+                    "agentFrameworks": "長所と短所を載せたエージェントフレームワークの awesome リスト (LangChain、AutoGen、CrewAI…)",
+                    "designResources": "インディー創業者向けの無料デザイン素材の awesome リスト: アイコン、イラスト、フォント"
+                },
+                "knowledge-base": {
+                    "helpCentre": "プロジェクト管理アプリのヘルプセンター: はじめに、請求、連携、トラブル対応",
+                    "sdk": "自社オープンソース SDK のナレッジベース: インストール、設定、API リファレンス、FAQ",
+                    "smartThermostat": "スマートサーモスタットのサポート記事: 設定、Wi-Fi、スケジュール、エラーコード",
+                    "remoteTeam": "リモートチームのハンドブック: 入社手続き、ツール、経費、当番"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — プラットフォームのモノレポ",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — ディレクトリのテンプレート",
+                    "service": "https://github.com/my-org/my-service — エージェントに作業させたいサービスのリポジトリ",
+                    "anyRepository": "https://github.com/my-org/.github — アクセスできる任意の GitHub リポジトリ"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — 自分専用のコピーが欲しいオープンソースアプリ",
+                    "scheduling": "https://github.com/calcom/cal.com — 自分のクラスターで動かしたい予約管理",
+                    "analytics": "https://github.com/umami-software/umami — 自分でホストして育てたいアナリティクス"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — 私たちのコンサルティング会社の組織",
+                    "productLines": "Globex Holdings — 製品ラインをまとめる親会社",
+                    "research": "Soylent Labs — AI 実験のための研究組織",
+                    "billing": "Initech LLC — SaaS 顧客への請求を行う組織"
+                },
+                "store": {
+                    "ceramics": "手作りの陶器のマグ、ボウル、皿のカタログ。価格とお手入れ方法付き",
+                    "coffee": "産地と焙煎別のスペシャルティコーヒー。味の説明と価格付き",
+                    "refurbishedLaptops": "仕様、状態、価格を載せた整備済みノートパソコン",
+                    "bakery": "近所のベーカリーのパン、焼き菓子、ケーキ。価格とアレルゲン付き"
+                }
+            }
         },
         "workCreation": {
             "title": "新しい Work",
@@ -12639,7 +12787,7 @@
             },
             "fields": {
                 "title": "タイトル",
-                "titlePlaceholder": "例: Stripe の月間収入 $1,000",
+                "titlePlaceholder": "例: Stripe の月間収入 {amount}",
                 "description": "説明",
                 "descriptionPlaceholder": "このゴールの補足情報（任意）",
                 "goalKind": "ゴールの種類",
@@ -13300,6 +13448,187 @@
                 "copied": "コピーしました",
                 "copyNow": "今すぐコピーしてください。ここに一度だけ表示されます。この会話には保存されず、Ever SI も見ることはできません。",
                 "shownOnce": "実行時にシークレットが一度だけ表示されました。会話には保存されません。手元にない場合は設定で新しく作成してください。"
+            },
+            "canvas": {
+                "yes": "はい",
+                "no": "いいえ",
+                "region": "キャンバス",
+                "close": "キャンバスを閉じる",
+                "image": "画像 {number}",
+                "unreadable": "このカードは表示できません",
+                "empty": {
+                    "chart": "グラフにするデータがありません",
+                    "rows": "行がありません",
+                    "columns": "列がありません",
+                    "values": "値がありません",
+                    "events": "イベントがありません",
+                    "sides": "比較するには 2 つの対象が必要です",
+                    "content": "内容がありません",
+                    "images": "画像がありません",
+                    "stages": "段階がありません",
+                    "metrics": "指標がありません",
+                    "data": "データがありません",
+                    "points": "データ点が足りません",
+                    "items": "項目がありません",
+                    "steps": "手順がありません",
+                    "badges": "バッジがありません",
+                    "days": "日付がありません"
+                },
+                "question": {
+                    "unreadable": "この質問は表示できません",
+                    "freeText": "自由記述の回答",
+                    "yesNo": "{prompt}（はい/いいえ）",
+                    "pickAny": "{prompt}（複数選択可: {options}）",
+                    "inOwnWords": "{prompt}（自由記述）",
+                    "approve": "{prompt}（承認対象: {action}）"
+                },
+                "answer": {
+                    "unreadable": "この回答は表示できません",
+                    "confirmed": "確認済み",
+                    "declined": "拒否",
+                    "nothingSelected": "選択なし",
+                    "empty": "（空）",
+                    "approved": "承認済み",
+                    "rejected": "却下",
+                    "to": "{question} への回答"
+                }
+            },
+            "reports": {
+                "what": {
+                    "tasks": "タスク",
+                    "agents": "エージェント",
+                    "missions": "ミッション",
+                    "ideas": "アイデア",
+                    "works": "Works",
+                    "skills": "スキル",
+                    "notifications": "通知",
+                    "webhooks": "Webhook",
+                    "plugins": "プラグイン",
+                    "organizations": "組織",
+                    "templates": "テンプレート",
+                    "comparisons": "比較",
+                    "members": "メンバー",
+                    "items": "アイテム",
+                    "activity": "アクティビティ",
+                    "channels": "通知チャンネル",
+                    "deliveries": "Webhook の配信",
+                    "conversations": "会話",
+                    "emailAddresses": "メールアドレス",
+                    "emailMessages": "メールメッセージ",
+                    "apiKeys": "API キー",
+                    "kbDocuments": "ナレッジベースのドキュメント",
+                    "kbTags": "ナレッジベースのタグ",
+                    "domains": "カスタムドメイン",
+                    "catalogSkills": "カタログのスキル",
+                    "spend": "支出",
+                    "deployments": "デプロイ"
+                },
+                "labels": {
+                    "totalSpend": "合計支出",
+                    "period": "期間",
+                    "items": "アイテム",
+                    "categories": "カテゴリ",
+                    "tags": "タグ",
+                    "comparisons": "比較",
+                    "count": "件数",
+                    "events": "イベント",
+                    "newItems": "新しいアイテム",
+                    "spend": "支出 ($)",
+                    "pluginsBilled": "課金されたプラグイン",
+                    "budgetUsed": "使用済みの予算",
+                    "currentSpend": "現在の支出",
+                    "cap": "月の上限",
+                    "percentUsed": "使用率",
+                    "currency": "通貨",
+                    "periodStart": "期間の開始",
+                    "periodEnd": "期間の終了"
+                },
+                "values": {
+                    "true": "はい",
+                    "false": "いいえ",
+                    "pending": "保留中",
+                    "in_progress": "進行中",
+                    "completed": "完了",
+                    "failed": "失敗",
+                    "cancelled": "キャンセル",
+                    "queued": "待機中",
+                    "building": "ビルド中",
+                    "accepted": "承認済み",
+                    "dismissed": "却下",
+                    "active": "有効",
+                    "paused": "一時停止中",
+                    "draft": "下書き",
+                    "archived": "アーカイブ済み",
+                    "running": "実行中",
+                    "error": "エラー",
+                    "ready": "準備完了",
+                    "success": "成功",
+                    "warning": "警告",
+                    "info": "情報",
+                    "delivered": "配信済み",
+                    "retrying": "再試行中",
+                    "sent": "送信済み",
+                    "received": "受信済み",
+                    "scheduled": "予定",
+                    "initializing": "初期化中",
+                    "deploying": "デプロイ中",
+                    "verifying": "検証中",
+                    "timeout": "タイムアウト",
+                    "rolled_back": "ロールバック済み",
+                    "superseded": "置き換え済み",
+                    "disabled": "無効",
+                    "registered": "登録済み",
+                    "missing_requirements": "要件が不足",
+                    "system": "システム",
+                    "no_template": "テンプレートなし",
+                    "unknown": "不明"
+                },
+                "domainTypes": {
+                    "software": "ソフトウェア",
+                    "ecommerce": "EC",
+                    "services": "サービス",
+                    "general": "一般"
+                },
+                "title": "{what}（{how}）",
+                "usageOverview": "利用状況の概要",
+                "accountSpend": "アカウントの支出",
+                "grouped": "{count, plural, other {# 件}}（{how}）",
+                "items": "{count, plural, other {# 件}}",
+                "runs": "{count, plural, other {生成 # 回}}",
+                "untitled": "無題",
+                "priority": "優先度: {priority}",
+                "how": {
+                    "byStatus": "ステータス別",
+                    "byPriority": "優先度別",
+                    "byType": "種類別",
+                    "byCategory": "カテゴリ別",
+                    "byScope": "範囲別",
+                    "byAiProvider": "AI プロバイダー別",
+                    "byModel": "モデル別",
+                    "byDirection": "送受信の方向別",
+                    "byRole": "役割別",
+                    "byClass": "クラス別",
+                    "byVerification": "検証状態別",
+                    "byEnabled": "有効状態別",
+                    "byRead": "既読状態別",
+                    "byDomainType": "分野別",
+                    "byDeployProvider": "デプロイプロバイダー別",
+                    "byTemplate": "ウェブサイトのテンプレート別",
+                    "byTag": "タグ別",
+                    "byPlugin": "プラグイン別",
+                    "byField": "{field} 別",
+                    "perDay": "日別",
+                    "createdPerDay": "作成日別",
+                    "generatedPerDay": "生成日別",
+                    "overTime": "推移",
+                    "total": "合計",
+                    "board": "ボード"
+                },
+                "errors": {
+                    "failed": "リクエストに失敗しました",
+                    "noData": "このレポートのデータはまだありません。",
+                    "needsWork": "どの Work のレポートにしますか？"
+                }
             }
         },
         "plugins": {
@@ -13344,7 +13673,68 @@
                 "content": "コンテンツ",
                 "dataSource": "データソース",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "パイプライン"
+            },
+            "capabilities": {
+                "ai-provider": "AI プロバイダー",
+                "search": "検索",
+                "search-research": "詳細リサーチ",
+                "screenshot": "スクリーンショット",
+                "content-extractor": "コンテンツ エクストラクター",
+                "data-source": "データ ソース",
+                "pipeline": "パイプライン",
+                "code-edit": "コード編集",
+                "deployment": "デプロイ",
+                "git-provider": "Git",
+                "storage": "ストレージ",
+                "put-object": "オブジェクトのアップロード",
+                "get-object": "オブジェクトの取得",
+                "presigned-put": "署名付き URL でのアップロード",
+                "put-object-stream": "オブジェクトのストリーム アップロード",
+                "get-object-stream": "オブジェクトのストリーム取得",
+                "lfs": "LFS",
+                "database": "データベース",
+                "datastore": "データストア",
+                "vector-store": "ベクトル ストア",
+                "dns": "DNS",
+                "dns-ensure-record": "DNS: レコードの作成と更新",
+                "dns-record-exists": "DNS: レコードの確認",
+                "dns-remove-record": "DNS: レコードの削除",
+                "dns-root-domain": "DNS: ルート ドメイン",
+                "email-inbound": "メール受信",
+                "email-outbound": "メール送信",
+                "event-source": "イベント ソース",
+                "connector": "コネクタ",
+                "notification-channel": "通知チャンネル",
+                "job-runtime-bind-tenant": "ジョブ: テナントの割り当て",
+                "job-runtime-cancel": "ジョブ: キャンセル",
+                "job-runtime-enqueue": "ジョブ: キューに追加",
+                "job-runtime-schedule": "ジョブ: スケジュール",
+                "job-runtime-status": "ジョブ: ステータス",
+                "job-runtime-worker-host": "ジョブ: ワーカー ホスト",
+                "secret-store-resolve": "シークレットの読み取り",
+                "skills-provider": "スキル プロバイダー",
+                "prompt-provider": "プロンプト プロバイダー",
+                "task-tracker": "タスク管理",
+                "agent-memory": "エージェント メモリ",
+                "metrics-provider": "メトリクス プロバイダー",
+                "stats-sink": "統計の送信先",
+                "terminal-stream": "ターミナル ストリーム",
+                "workspace": "ワークスペース",
+                "browser-automation": "ブラウザー自動化",
+                "playbook-provider": "プレイブック プロバイダー",
+                "connection-scopes": "接続の権限",
+                "app-dependency": "アプリの依存関係",
+                "apps-tier": "アプリのホスティング層",
+                "build": "ビルド",
+                "identity-provider": "ID プロバイダー",
+                "machine-provider": "マシン プロバイダー",
+                "actions-runners": "Actions ランナー",
+                "domain-event-subscriber": "ドメイン イベントの購読",
+                "upstream-contribution": "上流リポジトリへの貢献",
+                "connectorFor": "{service} コネクタ",
+                "notificationChannelFor": "{service} 通知チャンネル"
             },
             "alwaysEnabled": "常に有効",
             "disableWarning": "このプラグインを無効にすると、すべての Works で無効になります",
@@ -15225,9 +15615,9 @@
         },
         "licenceNotice": {
             "overLicence": "メンバーは {used, number} 人です。ライセンスの対象は {covered, number} 人までです。",
-            "overLicenceDetail": "{gap, plural, other {メンバーを # 人}}追加してください。メンバー 1 人あたり月額 ${price, number} です。",
+            "overLicenceDetail": "{gap, plural, other {メンバーを # 人}}追加してください。メンバー 1 人あたり月額 {price} です。",
             "noLicence": "メンバーは {used, number} 人です。AGPL のもとで無料です。",
-            "noLicenceDetail": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 ${price, number} です。",
+            "noLicenceDetail": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 {price} です。",
             "addMembers": "メンバーを追加",
             "seeLicences": "ライセンスを確認",
             "opensInNewTab": "（新しいタブで開きます）",
@@ -15588,6 +15978,7 @@
             },
             "uploadingPercent": "アップロード中: {progress} パーセント",
             "uploadFailed": "アップロードに失敗しました",
+            "tooLarge": "ファイルが {size} の上限を超えています",
             "attachButton": "添付ファイルを追加",
             "attachTitle": "画像、ファイル、フォルダーを追加",
             "attachTitleWithRepo": "画像、ファイル、フォルダー、GitHubリポジトリを追加",
@@ -15801,6 +16192,8 @@
                     "user_already_a_member": "その人はすでにこの組織のメンバーです。",
                     "invalid_email": "有効なメールアドレスではないようです。",
                     "organization_has_no_tenant": "この組織はまだ設定が完了していないため、メンバーを受け入れられません。",
+                    "seat_limit_reached": "プランのシートはすべて使用中です。請求でシートを追加するか、メンバーを削除するかエージェントをアーカイブしてシートを空けてから、もう一度招待を送信してください。",
+                    "forbidden": "この組織にユーザーを招待できるのは管理者だけです。管理者に招待の送信を依頼してください。",
                     "unknown": "招待を送信できませんでした。もう一度お試しください。",
                     "removeFailed": "そのメンバーを削除できませんでした。もう一度お試しください。",
                     "revokeFailed": "その招待を取り消せませんでした。もう一度お試しください。"
@@ -15975,24 +16368,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "通知チャンネル",
+            "subtitle": "Discord、Slack、Telegram、WhatsApp、Novu を接続すると、複数のチャンネルで通知を受け取れます。",
+            "addChannel": "チャンネルを追加",
+            "empty": "チャンネルはまだありません。Discord の Webhook、Slack の Incoming Webhook、Telegram ボット、Novu のワークフローを追加すると、アプリの外でも通知を受け取れます。",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "名前",
+                "provider": "プロバイダー",
+                "verified": "検証済み"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "テスト",
+                "testing": "テスト中…",
+                "edit": "編集",
+                "disable": "無効にする",
+                "remove": "削除",
+                "removing": "削除中…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "テストを配信しました ✓",
+                "failed": "テストに失敗しました",
+                "sent": "送信しました",
+                "sentDelivered": "送信しました（配信済み）",
+                "sentQueued": "送信しました（待機中）"
+            },
+            "errors": {
+                "fieldRequired": "「{field}」を入力してください。",
+                "createFailed": "チャンネルを作成できませんでした。",
+                "removeFailed": "チャンネルを削除できませんでした"
+            },
+            "dialog": {
+                "label": "通知チャンネルを追加",
+                "description": "プロバイダーを選び、配信に必要な情報を入力してください。保存後にテストを送信できます。",
+                "namePlaceholder": "自分の {provider} チャンネル",
+                "cancel": "キャンセル",
+                "create": "チャンネルを作成",
+                "creating": "作成中…"
+            },
+            "fields": {
+                "webhookUrl": "Webhook URL",
+                "incomingWebhookUrl": "Incoming Webhook の URL",
+                "botToken": "ボットトークン",
+                "chatId": "チャット ID",
+                "chatIdPlaceholder": "@channel または数字の ID",
+                "accessToken": "アクセストークン",
+                "phoneNumberId": "電話番号 ID",
+                "recipient": "宛先",
+                "apiKey": "API キー",
+                "workflowId": "ワークフロー ID",
+                "subscriberId": "購読者 ID"
             }
         },
         "preferences": {

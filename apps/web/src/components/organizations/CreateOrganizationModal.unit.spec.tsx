@@ -17,6 +17,9 @@ vi.mock('next-intl', () => ({
     },
 }));
 
+const { toastInfoMock } = vi.hoisted(() => ({ toastInfoMock: vi.fn() }));
+vi.mock('sonner', () => ({ toast: { info: toastInfoMock } }));
+
 const routerPushMock = vi.fn();
 vi.mock('@/i18n/navigation', () => ({
     // `Button` imports `Link` from this module; export a passthrough.
@@ -170,6 +173,11 @@ describe('CreateOrganizationModal — EW-661 Phase 9', () => {
                 slug: newOrg.slug,
             });
         });
+
+        expect(toastInfoMock).toHaveBeenCalledWith(
+            `organizations.switcher.switching name=${newOrg.displayName}`,
+            expect.any(Object),
+        );
 
         // POST request body carried the trimmed name.
         const postCall = fetchMock.mock.calls.find(

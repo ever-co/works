@@ -7,6 +7,9 @@ import {
     type FleetLinkError,
     type FleetRootShell,
 } from '@ever-works/contracts';
+import { percentText } from '@/lib/utils/number-text';
+import { sizeText, type SizeUnit } from '@/lib/utils/size-text';
+import { fleetDuration } from '../fleet-duration.shared';
 
 /**
  * Machine actions (FL-09) — the pure half of the confirm and root dialogs
@@ -127,9 +130,9 @@ export function rootRequiredFrom(
 // ─── Formatting ─────────────────────────────────────────────────────────────
 
 /** `41 MB`, `1.2 GB`, `512 KB` — or an em dash when unknown. */
-export function formatBytes(bytes: number | null | undefined): string {
+export function formatBytes(bytes: number | null | undefined, locale: string): string {
     if (bytes === null || bytes === undefined || !Number.isFinite(bytes) || bytes < 0) return '—';
-    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    const units: SizeUnit[] = ['B', 'KB', 'MB', 'GB', 'TB'];
     let value = bytes;
     let unit = 0;
     while (value >= 1024 && unit < units.length - 1) {
@@ -137,17 +140,17 @@ export function formatBytes(bytes: number | null | undefined): string {
         unit += 1;
     }
     const digits = value >= 100 || unit === 0 ? 0 : value >= 10 ? 0 : 1;
-    return `${value.toFixed(digits)} ${units[unit]}`;
+    return sizeText(value, units[unit], locale, digits);
 }
 
-/** `97.0%`, `0.3%` — or an em dash when unknown. */
-export function formatPercent(value: number | null | undefined): string {
+/** `97.0%`, `0,3 %` in German — or an em dash when unknown. */
+export function formatPercent(value: number | null | undefined, locale: string): string {
     if (value === null || value === undefined || !Number.isFinite(value)) return '—';
-    return `${value.toFixed(1)}%`;
+    return percentText(value, locale, 1);
 }
 
 /** `12:04` under an hour, `2 h`, `3 d` — how long something has run. */
-export function formatRuntime(seconds: number | null | undefined): string {
+export function formatRuntime(seconds: number | null | undefined, locale: string): string {
     if (seconds === null || seconds === undefined || !Number.isFinite(seconds) || seconds < 0)
         return '—';
     if (seconds < 3600) {
@@ -155,17 +158,18 @@ export function formatRuntime(seconds: number | null | undefined): string {
         const rest = Math.floor(seconds % 60);
         return `${minutes}:${String(rest).padStart(2, '0')}`;
     }
-    if (seconds < 86_400) return `${Math.floor(seconds / 3600)} h`;
-    return `${Math.floor(seconds / 86_400)} d`;
+    if (seconds < 86_400) return fleetDuration(Math.floor(seconds / 3600), 'hour', locale);
+    return fleetDuration(Math.floor(seconds / 86_400), 'day', locale);
 }
 
 /** How long since an ISO time, as {@link formatRuntime}; null when unknown. */
 export function formatSince(
     iso: string | null | undefined,
+    locale: string,
     now: number = Date.now(),
 ): string | null {
     if (!iso) return null;
     const at = Date.parse(iso);
     if (!Number.isFinite(at)) return null;
-    return formatRuntime(Math.max(0, Math.round((now - at) / 1000)));
+    return formatRuntime(Math.max(0, Math.round((now - at) / 1000)), locale);
 }

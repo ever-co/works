@@ -169,7 +169,9 @@ function DocSection({ title, rows, activeIndex, onSelect, setActiveIndex }: DocS
                                         : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
                                 )}
                             >
-                                <span className="grow truncate">{item.title || item.path}</span>
+                                <span dir="auto" className="grow truncate">
+                                    {item.title || item.path}
+                                </span>
                                 <span
                                     className={cn(
                                         'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide',
@@ -237,7 +239,9 @@ function AgentSection({ title, rows, activeIndex, onSelect, setActiveIndex }: Ag
                                         : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
                                 )}
                             >
-                                <span className="grow truncate">{item.name}</span>
+                                <span dir="auto" className="grow truncate">
+                                    {item.name}
+                                </span>
                                 <span className="shrink-0 font-mono text-[10px] text-text-muted dark:text-text-muted-dark/60">
                                     @{item.id}
                                 </span>

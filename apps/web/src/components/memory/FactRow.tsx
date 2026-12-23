@@ -1,10 +1,11 @@
 'use client';
 
 import { forwardRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Check, Copy, Pin, PinOff, RotateCcw, Trash2, Pencil, X } from 'lucide-react';
 import { SHORT_DATE, useDateTimeText, useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { fixedText } from '@/lib/utils/number-text';
 import type { MemoryFactDto } from '@/lib/api/memory-facts-types';
 import { FactComposer, type FactComposerResult } from './FactComposer';
 
@@ -51,6 +52,7 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
     ref,
 ) {
     const t = useTranslations('dashboard.memoryPage.facts');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
     const relativeTimeText = useRelativeTimeText();
     const [editing, setEditing] = useState(false);
@@ -142,6 +144,7 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
             />
             <div className="min-w-0 flex-1">
                 <p
+                    dir="auto"
                     data-testid={`fact-body-${fact.id}`}
                     className={cn(
                         'text-sm text-text dark:text-text-dark whitespace-pre-wrap break-words',
@@ -168,7 +171,7 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
                             />
                         </span>
                         <span className="text-[11px] tabular-nums text-text-muted dark:text-text-muted-dark">
-                            {t('relevance', { score: fact.score.toFixed(2) })}
+                            {t('relevance', { score: fixedText(fact.score, 2, locale) })}
                         </span>
                     </div>
                 )}

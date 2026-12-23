@@ -660,7 +660,7 @@ function ConsolidatePanel({
                     </span>
                     <ul className="mt-1 flex flex-col gap-0.5">
                         {promotedEntries.map((entry) => (
-                            <li key={entry.id} className="truncate">
+                            <li dir="auto" key={entry.id} className="truncate">
                                 {entry.title}
                             </li>
                         ))}
@@ -820,7 +820,10 @@ function MemoryRow({
             </span>
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-medium text-text dark:text-text-dark truncate">
+                    <span
+                        dir="auto"
+                        className="text-sm font-medium text-text dark:text-text-dark truncate"
+                    >
                         {doc.title}
                     </span>
                     <span className="inline-flex items-center rounded border border-card-border dark:border-white/9 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
@@ -847,7 +850,10 @@ function MemoryRow({
                     )}
                 </div>
                 {doc.description && (
-                    <p className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2">
+                    <p
+                        dir="auto"
+                        className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2"
+                    >
                         {doc.description}
                     </p>
                 )}
@@ -858,7 +864,7 @@ function MemoryRow({
                             className="inline-flex items-center gap-1 hover:text-text dark:hover:text-text-dark transition-colors"
                         >
                             <FolderClosed className="w-3 h-3" strokeWidth={1.5} />
-                            <span className="truncate max-w-[14rem]">
+                            <span dir="auto" className="truncate max-w-[14rem]">
                                 {doc.workName ?? doc.workId}
                             </span>
                         </Link>

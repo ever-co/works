@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     FLEET_SESSION_BOARD_COLUMNS,
     type FleetSessionBoardColumn,
@@ -73,6 +73,7 @@ export function SessionsBoardClient({
     onStateChange?: (query: string) => void;
 }) {
     const t = useTranslations('fleet.sessions');
+    const locale = useLocale();
     const nowMs = useNow(15_000);
     const now = useMemo(() => new Date(nowMs), [nowMs]);
     const [view, setView] = useState<SessionsViewState>(initialView);
@@ -403,7 +404,7 @@ export function SessionsBoardClient({
                                     {group.sessions.map((session) => {
                                         const words = sessionStateWords(session);
                                         const reason = endedReasonKey(session);
-                                        const elapsed = sessionElapsedSlot(session, now);
+                                        const elapsed = sessionElapsedSlot(session, now, locale);
                                         return (
                                             <li
                                                 key={session.id}
@@ -411,6 +412,7 @@ export function SessionsBoardClient({
                                             >
                                                 <SessionStateGlyph glyph={sessionGlyph(session)} />
                                                 <Link
+                                                    dir="auto"
                                                     href={ROUTES.DASHBOARD_FLEET_SESSION(
                                                         session.id,
                                                     )}

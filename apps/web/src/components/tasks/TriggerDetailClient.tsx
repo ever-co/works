@@ -223,7 +223,7 @@ export function TriggerDetailClient({
                         {curlOpen ? (
                             <ChevronDown className="h-3.5 w-3.5" />
                         ) : (
-                            <ChevronRight className="h-3.5 w-3.5" />
+                            <ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" />
                         )}
                         {t('curlTitle')}
                     </button>
@@ -338,7 +338,10 @@ export function TriggerDetailClient({
                                     </Link>
                                 ) : null}
                                 {fire.reason ? (
-                                    <span className="text-text-muted dark:text-text-muted-dark">
+                                    <span
+                                        dir="auto"
+                                        className="text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {fire.reason}
                                     </span>
                                 ) : null}

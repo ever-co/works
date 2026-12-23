@@ -137,7 +137,10 @@ export const ComputerNodePicker = forwardRef<ComputerNodePickerHandle, Props>(
                                                 aria-hidden
                                             />
                                             <span className="min-w-0 flex-1">
-                                                <span className="block truncate font-medium text-text dark:text-text-dark">
+                                                <span
+                                                    dir="auto"
+                                                    className="block truncate font-medium text-text dark:text-text-dark"
+                                                >
                                                     {node.name}
                                                 </span>
                                                 <span className="block truncate text-text-muted dark:text-text-muted-dark">

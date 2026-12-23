@@ -18,6 +18,7 @@ import { ActivityStatusBadge } from './ActivityStatusBadge';
 import { ActivityTypeBadge } from './ActivityTypeBadge';
 import { ActivitySummaryText } from './ActivitySummaryText';
 import { ActivityDetailModal } from './ActivityDetailModal';
+import { formatActivitySummary } from './activity-summary';
 
 const MAX_VISIBLE = 15;
 
@@ -116,6 +117,8 @@ interface ActivityCardProps {
 
 function ActivityCard({ entry, col, onSelect }: ActivityCardProps) {
     const t = useTranslations('dashboard.activity.kanban');
+    const tSummary = useTranslations('dashboard.activity.summary');
+    const summary = formatActivitySummary(entry, tSummary);
     const isInProgress = entry.status === 'in_progress';
     const Icon = col.icon;
 
@@ -151,7 +154,10 @@ function ActivityCard({ entry, col, onSelect }: ActivityCardProps) {
 
             {/* Work name */}
             {entry.work?.name ? (
-                <p className="text-xs font-semibold text-text dark:text-text-dark leading-snug line-clamp-1">
+                <p
+                    dir="auto"
+                    className="text-xs font-semibold text-text dark:text-text-dark leading-snug line-clamp-1"
+                >
                     {entry.work.name}
                 </p>
             ) : (
@@ -163,7 +169,7 @@ function ActivityCard({ entry, col, onSelect }: ActivityCardProps) {
             {/* Summary */}
             {entry.summary && (
                 <p className="text-[11px] leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-2">
-                    <ActivitySummaryText activity={entry} fallback={entry.summary} />
+                    <ActivitySummaryText activity={entry} fallback={summary} />
                 </p>
             )}
 

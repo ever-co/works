@@ -159,7 +159,7 @@ export function MeetingForm({ works = [] }: { works?: MeetingWorkOption[] }) {
                     href={ROUTES.DASHBOARD_MEMORY_MEETINGS}
                     className="inline-flex items-center gap-1 text-xs text-text-muted transition-colors hover:text-text dark:text-text-muted-dark dark:hover:text-text-dark"
                 >
-                    <ChevronLeft className="h-3.5 w-3.5" />
+                    <ChevronLeft className="h-3.5 w-3.5 rtl:rotate-180" />
                     {t('backToMeetings')}
                 </Link>
                 <div className="mt-3 flex items-start gap-3">

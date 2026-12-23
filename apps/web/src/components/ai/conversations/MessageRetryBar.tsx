@@ -1,16 +1,17 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AlertTriangle, Paperclip, RotateCw } from 'lucide-react';
 import { MAX_CONVERSATION_BODY_BYTES } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { sizeText } from '@/lib/utils/size-text';
 import type { OutboxFailureCode } from '@/lib/hooks/use-conversation-outbox';
 
 /** Size in the unit the person reads — KB, rounded up so 16.2 KB never reads as "16 of 16". */
-export function formatKilobytes(bytes: number): string {
-    return `${Math.ceil(bytes / 1024)} KB`;
+export function formatKilobytes(bytes: number, locale: string): string {
+    return sizeText(Math.ceil(bytes / 1024), 'KB', locale);
 }
 
 /** The i18n key (under `dashboard.aiChat.sendFailure`) that explains a failure (FR-42, FR-46). */
@@ -88,6 +89,7 @@ export function MessageRetryBar({
     onAttachInstead,
 }: MessageRetryBarProps) {
     const t = useTranslations('dashboard.aiChat.sendFailure');
+    const locale = useLocale();
 
     if (sending) {
         return (
@@ -105,7 +107,10 @@ export function MessageRetryBar({
     const key = failureMessageKey(failureCode);
     const line =
         key === 'tooLong'
-            ? t('tooLong', { size: formatKilobytes(size ?? max), max: formatKilobytes(max) })
+            ? t('tooLong', {
+                  size: formatKilobytes(size ?? max, locale),
+                  max: formatKilobytes(max, locale),
+              })
             : key === 'budgetRefused'
               ? t('budgetRefused', { agent: agentName })
               : t(key);

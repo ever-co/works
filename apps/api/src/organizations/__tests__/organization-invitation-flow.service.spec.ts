@@ -53,7 +53,7 @@ const ORG = {
     displayName: 'Acme Inc',
 };
 
-function build(opts: { mailFails?: boolean } = {}) {
+function build(opts: { mailFails?: boolean; existingUser?: Record<string, unknown> } = {}) {
     const invitations = {
         issue: jest.fn().mockResolvedValue({
             invitation: {
@@ -68,7 +68,7 @@ function build(opts: { mailFails?: boolean } = {}) {
     const members = { findByOrgAndUser: jest.fn().mockResolvedValue(null), create: jest.fn() };
     const organizations = { findById: jest.fn().mockResolvedValue(ORG) };
     const users = {
-        findByEmail: jest.fn().mockResolvedValue(null),
+        findByEmail: jest.fn().mockResolvedValue(opts.existingUser ?? null),
         findById: jest.fn().mockResolvedValue({ id: 'u-1', username: 'ada' }),
     };
     const tenants = { findById: jest.fn().mockResolvedValue({ ownerUserId: 'u-1' }) };
@@ -110,6 +110,22 @@ describe('OrganizationInvitationFlowService.invite', () => {
             expect(mail.sendOrganizationInvitation).toHaveBeenCalledTimes(1);
             expect(invitations.revoke).not.toHaveBeenCalled();
         });
+    });
+
+    it('writes the invitation in the language of the account at the address, English without one', async () => {
+        const { service, mail } = build({
+            existingUser: { id: 'u-9', tenantId: 'ten-other', locale: 'es' },
+        });
+        await service.invite('org-1', 'u-1', 'newcomer@example.com');
+        expect(mail.sendOrganizationInvitation).toHaveBeenCalledWith(
+            expect.objectContaining({ locale: 'es', inviterName: 'ada' }),
+        );
+
+        const nobody = build();
+        await nobody.service.invite('org-1', 'u-1', 'newcomer@example.com');
+        expect(nobody.mail.sendOrganizationInvitation).toHaveBeenCalledWith(
+            expect.objectContaining({ locale: null }),
+        );
     });
 
     it('🛑 REVOKES the invitation when its email cannot be sent', async () => {

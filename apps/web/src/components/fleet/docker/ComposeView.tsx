@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import type {
     FleetComposeAction,
@@ -309,6 +309,7 @@ function ComposeProject({
 export function ComposePicture({ description }: { description: FleetComposeDescription }) {
     const t = useTranslations('fleet.docker.compose');
     const tDocker = useTranslations('fleet.docker');
+    const locale = useLocale();
     const internalPort = (port: number) => tDocker('internalPort', { port });
     const layout = useMemo(() => layoutCompose(description.services), [description.services]);
     const byName = new Map(description.services.map((service) => [service.name, service]));
@@ -392,7 +393,7 @@ export function ComposePicture({ description }: { description: FleetComposeDescr
                             </text>
                             <text x={10} y={55} fontSize={11} fill="currentColor" opacity={0.75}>
                                 {running
-                                    ? `cpu ${formatPercent(service.cpuPercent)} · ${formatBytes(service.memBytes)}`
+                                    ? `cpu ${formatPercent(service.cpuPercent, locale)} · ${formatBytes(service.memBytes, locale)}`
                                     : t(
                                           `state.${service.state === 'absent' ? 'absent' : 'stopped'}`,
                                       )}

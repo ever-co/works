@@ -1542,7 +1542,13 @@
                 "reset": "Đặt lại",
                 "status": "Trạng thái"
             },
-            "loadFailed": "Không tải được các Sứ mệnh."
+            "loadFailed": "Không tải được các Sứ mệnh.",
+            "statuses": {
+                "active": "Đang hoạt động",
+                "paused": "Đã tạm dừng",
+                "completed": "Hoàn thành",
+                "failed": "Thất bại"
+            }
         },
         "memoryPage": {
             "files": {
@@ -3573,7 +3579,12 @@
                 "title": "Mẫu Task",
                 "description": "Các mẫu Task dựng sẵn (phân loại lỗi, đánh giá hằng tuần, danh sách kiểm tra phát hành) với trạng thái, nhãn và task con đã được thiết lập."
             },
-            "taskTitle": "Task"
+            "taskTitle": "Task",
+            "refusal": {
+                "blockersOpen": "Task này vẫn còn mục chặn đang mở. Hãy hoàn thành hoặc gỡ chúng, rồi di chuyển lại.",
+                "moveNotAllowed": "Task này đã thay đổi kể từ khi trang được tải. Hãy tải lại trang, rồi di chuyển lại.",
+                "notPermitted": "Chỉ chủ sở hữu, người được giao, người phê duyệt và người xem xét của Task này mới có thể di chuyển nó. Hãy nhờ một người trong số họ."
+            }
         },
         "skillsPage": {
             "title": "Skills",
@@ -5021,6 +5032,25 @@
                 "generation": {
                     "withChanges": "Đã thêm {added}. Đã thay đổi {changed}. Tổng cộng: {total}",
                     "noChanges": "Không có thay đổi mục nào. Tổng cộng: {total}"
+                },
+                "account": {
+                    "signedIn": "Đã đăng nhập",
+                    "signedInWith": "Đã đăng nhập bằng {provider}",
+                    "signedInFromTerminal": "Đã đăng nhập từ terminal bằng {provider}",
+                    "accountCreated": "Đã tạo tài khoản",
+                    "accountCreatedWith": "Đã tạo tài khoản bằng {provider}",
+                    "passwordChanged": "Đã đổi mật khẩu",
+                    "signedOutEverywhere": "Đã đăng xuất khỏi mọi thiết bị",
+                    "connected": "Đã kết nối {provider}",
+                    "disconnected": "Đã ngắt kết nối {provider}",
+                    "signedOutElsewhere": "Đã đăng xuất khỏi {provider} ở nơi khác",
+                    "signedInWithEmail": "Đã đăng nhập bằng email",
+                    "temporaryAccountCreated": "Đã tạo tài khoản tạm thời",
+                    "accountSaved": "Đã lưu tài khoản",
+                    "accountSavedWith": "Đã lưu tài khoản bằng {provider}",
+                    "signInRefused": "Đăng nhập bằng {provider} bị từ chối",
+                    "appReadAppWorks": "{app} đã đọc các App Works của bạn",
+                    "providerSettingsChanged": "Đã thay đổi cài đặt {provider}"
                 }
             },
             "pagination": {
@@ -5424,6 +5454,20 @@
                     "goalError": "Không thể đưa yêu cầu dựng vào hàng đợi",
                     "goalCanceled": "Đã hủy yêu cầu dựng của Work Agent",
                     "cancelError": "Không thể hủy yêu cầu dựng"
+                },
+                "statuses": {
+                    "pending": "Đang chờ",
+                    "queued": "Trong hàng đợi",
+                    "planning": "Đang lập kế hoạch",
+                    "researching": "Đang nghiên cứu",
+                    "generating": "Đang tạo",
+                    "writing": "Đang viết",
+                    "running": "Đang chạy",
+                    "waiting-for-approval": "Đang chờ phê duyệt",
+                    "completed": "Hoàn thành",
+                    "canceled": "Đã hủy",
+                    "rejected": "Bị từ chối",
+                    "failed": "Thất bại"
                 }
             },
             "data": {
@@ -5438,7 +5482,8 @@
                     "skills": "Skills và các ràng buộc",
                     "tasks": "Tasks",
                     "taskChat": "Chuỗi trò chuyện của Tasks",
-                    "taskChatNote": "Chuỗi trò chuyện có thể làm dung lượng tăng lên nhiều. Chỉ bật khi bạn thật sự cần."
+                    "taskChatNote": "Chuỗi trò chuyện có thể làm dung lượng tăng lên nhiều. Chỉ bật khi bạn thật sự cần.",
+                    "knowledgeBaseNote": "Tài liệu trong Cơ sở tri thức không có trong bản xuất."
                 },
                 "exportButton": "Xuất dữ liệu",
                 "exporting": "Đang xuất...",
@@ -5460,6 +5505,9 @@
                     "works": "Works",
                     "items": "Mục",
                     "userPlugins": "Plugin người dùng",
+                    "agents": "Agents",
+                    "skills": "Skills",
+                    "tasks": "Tasks",
                     "version": "Phiên bản định dạng",
                     "missingPlugins": "Các plugin này chưa được cài đặt và sẽ bị bỏ qua",
                     "conflicts": "Xung đột Slug",
@@ -6107,8 +6155,8 @@
                     "agentRuns": "Lượt chạy của tác nhân",
                     "periodNote": "Đang hiển thị kỳ {period}",
                     "expired": "Tín dụng đã hết hạn",
-                    "pricingNote": "{perDollar} tín dụng = $1 mức sử dụng do nền tảng tính phí.",
-                    "pricingNoteWithMargin": "{perDollar} tín dụng = $1 mức sử dụng do nền tảng tính phí. Giá của nền tảng đã bao gồm {margin}% phí dịch vụ trên giá niêm yết của nhà cung cấp."
+                    "pricingNote": "{perDollar} tín dụng = {amount} mức sử dụng do nền tảng tính phí.",
+                    "pricingNoteWithMargin": "{perDollar} tín dụng = {amount} mức sử dụng do nền tảng tính phí. Giá của nền tảng đã bao gồm {margin}% phí dịch vụ trên giá niêm yết của nhà cung cấp."
                 },
                 "charts": {
                     "byDay": "Mức sử dụng mỗi ngày",
@@ -6377,12 +6425,13 @@
                     "trippedOn": "Lần kích hoạt gần nhất",
                     "inputLabel": "Mức trần mỗi ngày cho toàn Fleet (USD)",
                     "inputPlaceholder": "vd. 25.00, để trống nếu không đặt mức trần",
-                    "hint": "Tính đến từng cent, tối đa $100,000 mỗi ngày. Để trống sẽ xóa giá trị của bạn và quay về mặc định của bản triển khai.",
+                    "hint": "Tính đến từng cent, tối đa {max} mỗi ngày. Để trống sẽ xóa giá trị của bạn và quay về mặc định của bản triển khai.",
                     "save": "Lưu",
                     "clear": "Xóa",
                     "saved": "Đã lưu mức trần chi phí của Fleet",
                     "cleared": "Đã xóa mức trần chi phí của Fleet",
                     "invalid": "Nhập số tiền đô la dương tối đa 100000, hoặc để trống trường này",
+                    "whichAmount": "Ý bạn là số tiền nào?",
                     "nodeTitle": "Mức trần chi phí hằng ngày cho node này",
                     "nodeHint": "Chi tiêu mô hình mà node này được phép báo cáo trong mỗi ngày UTC, tính bằng USD. Khi vượt mức này, node sẽ bị rút việc trong thời gian còn lại của ngày; sau nửa đêm UTC, node tự hoạt động trở lại trừ khi bạn tự tắt nó. Để trống sẽ dùng mặc định của bản triển khai. Mức trần trên node có CLI không báo giá (Codex) sẽ đóng an toàn: lần hoàn thành đầu tiên sẽ rút việc khỏi node.",
                     "nodeInherit": "Dùng mặc định của bản triển khai",
@@ -6495,7 +6544,7 @@
             },
             "jobRuntime": {
                 "title": "Môi trường chạy tác vụ nền",
-                "subtitle": "Ghi đè nhà cung cấp môi trường chạy tác vụ nền mặc định của nền tảng bằng thông tin xác thực của riêng bạn. Kế thừa quay về mặc định của nền tảng; BYO giữ nguyên nhà cung cấp nhưng dùng thông tin xác thực của tenant; Ghi đè thay đổi cả nhà cung cấp lẫn thông tin xác thực.",
+                "subtitle": "Ghi đè nhà cung cấp môi trường chạy tác vụ nền mặc định của nền tảng bằng thông tin xác thực của riêng bạn. Kế thừa quay về mặc định của nền tảng; dùng thông tin xác thực của riêng bạn thì giữ nguyên nhà cung cấp; Ghi đè thay đổi cả nhà cung cấp lẫn thông tin xác thực.",
                 "mode": {
                     "inherit": "Kế thừa (mặc định của nền tảng)",
                     "byo": "Dùng thông tin xác thực của riêng bạn",
@@ -6545,15 +6594,15 @@
                     "banner": {
                         "inherit": "Dùng dự án Trigger.dev dùng chung của nền tảng. Không cần thông tin xác thực của tenant, các tác vụ được điều phối qua dự án mặc định của người vận hành.",
                         "byo": "Dùng tài khoản và dự án Trigger.dev của riêng bạn. Dán PAT, khóa bí mật của dự án và mã tham chiếu dự án từ bảng điều khiển Trigger.dev của bạn.",
-                        "override": "Ghi đè mặc định của nền tảng bằng dự án Trigger.dev của riêng bạn. Thông tin xác thực có cùng cấu trúc như BYO; hãy chọn chế độ này khi bạn chủ động không dùng mặc định của nền tảng thay vì bổ sung cho nó."
+                        "override": "Ghi đè mặc định của nền tảng bằng dự án Trigger.dev của riêng bạn. Thông tin xác thực giống như khi dùng thông tin xác thực của riêng bạn; hãy chọn chế độ này khi bạn chủ động không dùng mặc định của nền tảng thay vì bổ sung cho nó."
                     },
                     "fields": {
                         "accessTokenLabel": "Token truy cập cá nhân (PAT)",
-                        "accessTokenHelper": "PAT quản lý của Trigger.dev (tr_pat_…) từ tài khoản Trigger.dev của bạn. Bắt buộc với BYO / Ghi đè; không dùng ở chế độ Kế thừa.",
+                        "accessTokenHelper": "PAT quản lý của Trigger.dev (tr_pat_…) từ tài khoản Trigger.dev của bạn. Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp; không dùng ở chế độ Kế thừa.",
                         "secretKeyLabel": "Khóa bí mật của dự án",
-                        "secretKeyHelper": "Khóa bí mật máy chủ theo phạm vi dự án (tr_dev_… hoặc tr_prod_…) mà SDK dùng để xác thực các lệnh gọi tasks.trigger. Bắt buộc với BYO / Ghi đè.",
+                        "secretKeyHelper": "Khóa bí mật máy chủ theo phạm vi dự án (tr_dev_… hoặc tr_prod_…) mà SDK dùng để xác thực các lệnh gọi tasks.trigger. Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp.",
                         "projectRefLabel": "Mã tham chiếu dự án",
-                        "projectRefHelper": "Mã tham chiếu dự án Trigger.dev (ví dụ proj_abc123). Bắt buộc với BYO / Ghi đè.",
+                        "projectRefHelper": "Mã tham chiếu dự án Trigger.dev (ví dụ proj_abc123). Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp.",
                         "apiUrlLabel": "URL API (chỉ khi tự lưu trữ)",
                         "apiUrlHelper": "Ghi đè điểm cuối API của Trigger.dev cho một bản cài đặt tự lưu trữ. Để trống để dùng https://api.trigger.dev."
                     }
@@ -6561,7 +6610,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Chuỗi kết nối Redis cho BullMQ. Bắt buộc với BYO / Ghi đè.",
+                        "redisUrlHelper": "Chuỗi kết nối Redis cho BullMQ. Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp.",
                         "queuePrefixLabel": "Tiền tố hàng đợi",
                         "queuePrefixHelper": "Tiền tố khóa Redis giúp tách riêng các hàng đợi của tenant này. Để trống để dùng giá trị mặc định suy ra từ tenant."
                     }
@@ -6569,7 +6618,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Chuỗi kết nối Postgres",
-                        "connectionStringHelper": "Chuỗi kết nối pg-boss. Bắt buộc với BYO / Ghi đè.",
+                        "connectionStringHelper": "Chuỗi kết nối pg-boss. Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp.",
                         "schemaLabel": "Schema của pg-boss",
                         "schemaHelper": "Schema Postgres giúp tách riêng các hàng đợi của tenant này. Để trống để dùng schema mặc định của instance."
                     }
@@ -7089,7 +7138,7 @@
                     "copyAddress": "Sao chép địa chỉ {address}",
                     "addressCopied": "Đã sao chép địa chỉ",
                     "addressNotCopied": "Không thể sao chép. Hãy chọn địa chỉ để sao chép.",
-                    "licenceHint": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và ${price, number} cho mỗi thành viên thêm mỗi tháng.",
+                    "licenceHint": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và {price} cho mỗi thành viên thêm mỗi tháng.",
                     "connect": "Kết nối với Ever Platform",
                     "enableModule": "Tính năng kết nối đang tắt trên bản cài đặt này. Người vận hành đặt <code>EVER_CONNECT_ENABLED=true</code> cho API rồi khởi động lại API. Sau đó, biểu mẫu nhập mã kết nối sẽ xuất hiện trên trang này.",
                     "askAdmin": "Quản trị viên nền tảng của bản cài đặt này sẽ kết nối nó với Ever Platform trên trang này.",
@@ -7854,6 +7903,7 @@
                         "emailPlaceholder": "để trống để tự gửi"
                     },
                     "errors": {
+                        "notPermitted": "Vai trò của bạn trong Work này không cho phép tạo lời mời này. Hãy nhờ một chủ sở hữu của Work gửi lời mời.",
                         "emailRequired": "Địa chỉ email là bắt buộc.",
                         "providerUsernameRequired": "Lời mời nhận quyền sở hữu cần tên người dùng tại nhà cung cấp.",
                         "failed": "Không thể mời thành viên. Vui lòng thử lại."
@@ -7988,7 +8038,12 @@
                         "description": "Hoàn tất một lần chạy thủ công thành công để mở khóa tính năng lập lịch tự động. Khi Work của bạn đã có dữ liệu, chúng tôi có thể giúp nội dung luôn được cập nhật.",
                         "refresh": "Làm mới trạng thái"
                     },
-                    "requiresGeneration": "Chạy ít nhất một lần tạo mục trước khi bật lịch trình."
+                    "requiresGeneration": "Chạy ít nhất một lần tạo mục trước khi bật lịch trình.",
+                    "blocked": {
+                        "disabled": "Cập nhật theo lịch hiện đang tắt.",
+                        "setupRequired": "Hãy hoàn tất thiết lập ban đầu của Work trước khi bật cập nhật theo lịch.",
+                        "checkFailed": "Hiện chưa kiểm tra được có thể đặt lịch hay không. Hãy thử lại sau giây lát."
+                    }
                 },
                 "actions": {
                     "invalid": "Dữ liệu không hợp lệ",
@@ -11833,7 +11888,100 @@
                     "cta": "Nhập ngay"
                 }
             },
-            "submitTitle": "Tạo"
+            "submitTitle": "Tạo",
+            "exampleHint": "vd. “{example}”",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Tuyển chọn những trợ lý lập trình AI tốt nhất và cập nhật danh sách hằng tuần",
+                    "climateTech": "Duy trì danh bạ các công ty công nghệ khí hậu cho phép làm việc từ xa",
+                    "mcpServers": "Theo dõi các máy chủ MCP mới ra mắt mỗi tuần và gắn thẻ những cái nổi bật",
+                    "observability": "Mỗi tháng đăng một bản so sánh mới về các công cụ quan sát hệ thống mã nguồn mở dành cho nhà đầu tư",
+                    "eslintRules": "Giữ một danh sách awesome về các quy tắc ESLint cho TypeScript luôn khớp với các bản phát hành mới nhất"
+                },
+                "idea": {
+                    "aiCodingAgents": "Danh sách tuyển chọn những agent lập trình AI tốt nhất ra mắt năm nay",
+                    "reactState": "Danh sách awesome: các thư viện quản lý state tốt nhất cho React kèm benchmark",
+                    "mcpDirectory": "Danh bạ máy chủ MCP: tính năng, ngôn ngữ, lệnh cài đặt, kho mã nguồn",
+                    "sdkKnowledgeBase": "Cơ sở tri thức cho SDK mã nguồn mở của chúng tôi, có tìm kiếm và quản lý phiên bản",
+                    "indieGameBlog": "Blog về phát triển game indie với các chuyên mục về postmortem và công cụ"
+                },
+                "agent": {
+                    "safetyPapers": "Trợ lý nghiên cứu tìm các bài báo về an toàn AI và tóm tắt hằng tuần",
+                    "directoryEditor": "Biên tập viên viết lại các mô tả trong danh bạ của chúng tôi theo một giọng văn thống nhất",
+                    "releaseNotes": "Người soạn ghi chú phát hành theo dõi một kho mã và đề xuất bản nháp",
+                    "pullRequestTriage": "Agent gắn nhãn cho các pull request mới từ cộng đồng và đề xuất người đánh giá"
+                },
+                "task": {
+                    "missionBacklog": "Rà soát danh sách việc của Sứ mệnh và đánh dấu các mục đã cũ",
+                    "weeklyRefresh": "Chạy lần làm mới dữ liệu hằng tuần cho danh bạ công cụ AI",
+                    "launchChecklist": "Soạn danh sách kiểm tra ra mắt cho mẫu trang web mới",
+                    "pricingSync": "Chỉnh nội dung trang web theo thay đổi giá mới nhất"
+                },
+                "website": {
+                    "designStudio": "Trang web hiện đại cho một studio thiết kế nhỏ, có dự án tiêu biểu và biểu mẫu liên hệ",
+                    "saasMarketing": "Trang giới thiệu cho SaaS B2B, có bảng giá, tích hợp và tài liệu",
+                    "photographer": "Portfolio cho một nhiếp ảnh gia tự do, có bộ sưu tập theo thể loại và lời nhận xét",
+                    "dentist": "Trang web năm trang cho phòng khám nha khoa của tôi: dịch vụ, đội ngũ và đặt lịch trực tuyến",
+                    "nonProfit": "Trang web tổ chức phi lợi nhuận có quyên góp, chương trình, số liệu tác động và đăng ký tình nguyện"
+                },
+                "landing-page": {
+                    "waitlist": "Trang danh sách chờ cho trợ lý AI hỗ trợ khách hàng, có demo và câu hỏi thường gặp",
+                    "earbuds": "Trang ra mắt tai nghe chống ồn: thông số, video và đặt trước",
+                    "pricingBenchmark": "Trang tải báo cáo miễn phí về giá SaaS",
+                    "webinar": "Trang đăng ký webinar có diễn giả, chương trình và đồng hồ đếm ngược",
+                    "comparison": "Trang so sánh: chúng tôi và '<đối thủ>', có bảng tính năng và hướng dẫn chuyển đổi"
+                },
+                "blog": {
+                    "indieGames": "Blog cá nhân về phát triển game độc lập, có bài đúc kết và thẻ công cụ",
+                    "engineering": "Blog kỹ thuật có RSS, tô màu mã, trang tác giả và xem trước liên kết",
+                    "aiResearch": "Blog nghiên cứu AI: mỗi ngày một bài báo trong 200 từ, có nguồn",
+                    "founderJournal": "Nhật ký nhà sáng lập: tiến độ hằng tuần với thẻ doanh thu, tuyển dụng, sản phẩm",
+                    "recipes": "Blog công thức nấu ăn có dữ liệu có cấu trúc, tính khẩu phần và bộ lọc danh mục"
+                },
+                "directory": {
+                    "codingAssistants": "Danh bạ trợ lý lập trình AI có đánh giá, mức giá và trình soạn thảo hỗ trợ",
+                    "agentSkills": "Danh bạ skill của agent cho Claude Code: danh mục, cách cài đặt, demo",
+                    "remoteCompanies": "Danh bạ công ty làm việc từ xa, có múi giờ, phúc lợi và công nghệ",
+                    "climateTech": "Danh bạ startup khí hậu theo lĩnh vực, có giai đoạn gọi vốn và quy mô đội ngũ",
+                    "mcpServers": "Danh bạ máy chủ MCP: khả năng, ngôn ngữ, lệnh cài đặt, kho mã nguồn"
+                },
+                "awesome-repo": {
+                    "reactState": "Danh sách awesome về thư viện quản lý trạng thái React, có benchmark và ưu nhược điểm",
+                    "eslintRules": "Danh sách awesome về quy tắc ESLint cho TypeScript, có ví dụ và khi nào nên tắt",
+                    "selfHostable": "Danh sách awesome về phần mềm mã nguồn mở thay thế SaaS để tự vận hành, có phân loại và Docker",
+                    "agentFrameworks": "Danh sách awesome về framework cho agent (LangChain, AutoGen, CrewAI…), có ưu và nhược điểm",
+                    "designResources": "Danh sách awesome về tài nguyên thiết kế miễn phí cho nhà sáng lập độc lập: biểu tượng, minh họa, phông chữ"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Trung tâm trợ giúp cho ứng dụng quản lý dự án: bắt đầu, thanh toán, tích hợp, xử lý sự cố",
+                    "sdk": "Cơ sở kiến thức cho SDK mã nguồn mở của chúng tôi: cài đặt, cấu hình, tham chiếu API, câu hỏi thường gặp",
+                    "smartThermostat": "Bài viết hỗ trợ cho bộ điều nhiệt thông minh: cài đặt, Wi-Fi, lịch, mã lỗi",
+                    "remoteTeam": "Sổ tay cho đội ngũ làm việc từ xa: hội nhập, công cụ, chi phí, trực"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — monorepo của nền tảng",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — mẫu danh bạ",
+                    "service": "https://github.com/my-org/my-service — một kho mã dịch vụ mà các agent sẽ làm việc",
+                    "anyRepository": "https://github.com/my-org/.github — bất kỳ kho mã GitHub nào bạn có quyền truy cập"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — một ứng dụng mã nguồn mở mà bạn muốn có bản riêng",
+                    "scheduling": "https://github.com/calcom/cal.com — lịch hẹn mà tôi muốn chạy trên cụm máy của mình",
+                    "analytics": "https://github.com/umami-software/umami — công cụ phân tích mà tôi muốn tự vận hành và phát triển"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — một tổ chức cho công ty tư vấn của chúng tôi",
+                    "productLines": "Globex Holdings — pháp nhân mẹ cho các dòng sản phẩm của chúng tôi",
+                    "research": "Soylent Labs — pháp nhân nghiên cứu cho các thử nghiệm AI",
+                    "billing": "Initech LLC — pháp nhân xuất hóa đơn cho khách hàng SaaS của chúng tôi"
+                },
+                "store": {
+                    "ceramics": "Danh mục cốc, bát và đĩa gốm thủ công, có giá và cách bảo quản",
+                    "coffee": "Cà phê đặc sản theo vùng trồng và mức rang, có ghi chú hương vị và giá",
+                    "refurbishedLaptops": "Laptop tân trang có thông số, tình trạng và giá",
+                    "bakery": "Bánh mì, bánh ngọt và bánh kem từ tiệm bánh trong khu phố, có giá và chất gây dị ứng"
+                }
+            }
         },
         "workCreation": {
             "title": "Work mới",
@@ -12639,7 +12787,7 @@
             },
             "fields": {
                 "title": "Tiêu đề",
-                "titlePlaceholder": "vd. Thu nhập Stripe hàng tháng đạt $1,000",
+                "titlePlaceholder": "vd. Thu nhập Stripe hàng tháng đạt {amount}",
                 "description": "Mô tả",
                 "descriptionPlaceholder": "Thông tin thêm về Mục tiêu này (không bắt buộc)",
                 "goalKind": "Loại Mục tiêu",
@@ -12798,7 +12946,7 @@
             "loop": {
                 "archived": "Đã lưu trữ",
                 "iteration": "Lượt lặp {n}",
-                "spent": "Đã chi {spent} trên {cap}",
+                "spent": "Đã chi {spent} / {cap}",
                 "uncapped": "Không giới hạn",
                 "nudgeLabel": "Định hướng phiên đang chạy",
                 "nudgePlaceholder": "Tập trung vào nội dung trang giá trước…",
@@ -13300,6 +13448,187 @@
                 "copied": "Đã sao chép",
                 "copyNow": "Hãy sao chép ngay: chỉ hiển thị ở đây, một lần. Không được lưu trong cuộc trò chuyện này và Ever SI không thể thấy.",
                 "shownOnce": "Một bí mật đã được hiển thị một lần khi chạy. Nó không được giữ trong cuộc trò chuyện; hãy tạo cái mới trong Cài đặt nếu bạn không còn nó."
+            },
+            "canvas": {
+                "yes": "Có",
+                "no": "Không",
+                "region": "Canvas",
+                "close": "Đóng canvas",
+                "image": "Hình ảnh {number}",
+                "unreadable": "Không thể hiển thị thẻ này",
+                "empty": {
+                    "chart": "Không có dữ liệu cho biểu đồ",
+                    "rows": "Không có hàng nào",
+                    "columns": "Không có cột nào",
+                    "values": "Không có giá trị nào",
+                    "events": "Không có sự kiện nào",
+                    "sides": "Cần hai bên để so sánh",
+                    "content": "Không có nội dung",
+                    "images": "Không có hình ảnh nào",
+                    "stages": "Không có giai đoạn nào",
+                    "metrics": "Không có chỉ số nào",
+                    "data": "Không có dữ liệu",
+                    "points": "Không đủ điểm dữ liệu",
+                    "items": "Không có mục nào",
+                    "steps": "Không có bước nào",
+                    "badges": "Không có huy hiệu nào",
+                    "days": "Không có ngày nào"
+                },
+                "question": {
+                    "unreadable": "Không thể hiển thị câu hỏi này",
+                    "freeText": "Câu trả lời tự do",
+                    "yesNo": "{prompt} (có/không)",
+                    "pickAny": "{prompt} (có thể chọn nhiều: {options})",
+                    "inOwnWords": "{prompt} (văn bản tự do)",
+                    "approve": "{prompt} (cần phê duyệt: {action})"
+                },
+                "answer": {
+                    "unreadable": "Không thể hiển thị câu trả lời này",
+                    "confirmed": "Đã xác nhận",
+                    "declined": "Đã từ chối",
+                    "nothingSelected": "Chưa chọn gì",
+                    "empty": "(trống)",
+                    "approved": "Đã phê duyệt",
+                    "rejected": "Không được phê duyệt",
+                    "to": "Trả lời cho {question}"
+                }
+            },
+            "reports": {
+                "what": {
+                    "tasks": "Task",
+                    "agents": "Agent",
+                    "missions": "Sứ mệnh",
+                    "ideas": "Ý tưởng",
+                    "works": "Works",
+                    "skills": "Skill",
+                    "notifications": "Thông báo",
+                    "webhooks": "Webhook",
+                    "plugins": "Plugin",
+                    "organizations": "Tổ chức",
+                    "templates": "Mẫu",
+                    "comparisons": "So sánh",
+                    "members": "Thành viên",
+                    "items": "Mục",
+                    "activity": "Hoạt động",
+                    "channels": "Kênh thông báo",
+                    "deliveries": "Lượt gửi webhook",
+                    "conversations": "Cuộc trò chuyện",
+                    "emailAddresses": "Địa chỉ email",
+                    "emailMessages": "Thư email",
+                    "apiKeys": "Khóa API",
+                    "kbDocuments": "Tài liệu cơ sở tri thức",
+                    "kbTags": "Thẻ cơ sở tri thức",
+                    "domains": "Tên miền tùy chỉnh",
+                    "catalogSkills": "Skill có sẵn",
+                    "spend": "Chi tiêu",
+                    "deployments": "Lượt triển khai"
+                },
+                "labels": {
+                    "totalSpend": "Tổng chi tiêu",
+                    "period": "Kỳ",
+                    "items": "Mục",
+                    "categories": "Danh mục",
+                    "tags": "Thẻ",
+                    "comparisons": "So sánh",
+                    "count": "Số lượng",
+                    "events": "Sự kiện",
+                    "newItems": "Mục mới",
+                    "spend": "Chi tiêu ($)",
+                    "pluginsBilled": "Plugin bị tính phí",
+                    "budgetUsed": "Ngân sách đã dùng",
+                    "currentSpend": "Chi tiêu hiện tại",
+                    "cap": "Hạn mức tháng",
+                    "percentUsed": "Phần trăm đã dùng",
+                    "currency": "Tiền tệ",
+                    "periodStart": "Bắt đầu kỳ",
+                    "periodEnd": "Kết thúc kỳ"
+                },
+                "values": {
+                    "true": "Có",
+                    "false": "Không",
+                    "pending": "Đang chờ",
+                    "in_progress": "Đang tiến hành",
+                    "completed": "Hoàn thành",
+                    "failed": "Thất bại",
+                    "cancelled": "Đã hủy",
+                    "queued": "Trong hàng đợi",
+                    "building": "Đang dựng",
+                    "accepted": "Đã chấp nhận",
+                    "dismissed": "Đã loại bỏ",
+                    "active": "Đang hoạt động",
+                    "paused": "Tạm dừng",
+                    "draft": "Bản nháp",
+                    "archived": "Đã lưu trữ",
+                    "running": "Đang chạy",
+                    "error": "Lỗi",
+                    "ready": "Sẵn sàng",
+                    "success": "Thành công",
+                    "warning": "Cảnh báo",
+                    "info": "Thông tin",
+                    "delivered": "Đã giao",
+                    "retrying": "Đang thử lại",
+                    "sent": "Đã gửi",
+                    "received": "Đã nhận",
+                    "scheduled": "Đã lên lịch",
+                    "initializing": "Đang chuẩn bị",
+                    "deploying": "Đang triển khai",
+                    "verifying": "Đang xác minh",
+                    "timeout": "Hết thời gian chờ",
+                    "rolled_back": "Đã rollback",
+                    "superseded": "Đã bị thay thế",
+                    "disabled": "Đã tắt",
+                    "registered": "Đã đăng ký",
+                    "missing_requirements": "Thiếu yêu cầu",
+                    "system": "Hệ thống",
+                    "no_template": "Không có mẫu",
+                    "unknown": "Không xác định"
+                },
+                "domainTypes": {
+                    "software": "Phần mềm",
+                    "ecommerce": "Thương mại điện tử",
+                    "services": "Dịch vụ",
+                    "general": "Chung"
+                },
+                "title": "{what} {how}",
+                "usageOverview": "Tổng quan sử dụng",
+                "accountSpend": "Chi tiêu của tài khoản",
+                "grouped": "{count, plural, other {# mục}} {how}",
+                "items": "{count, plural, other {# mục}}",
+                "runs": "{count, plural, other {# lần tạo}}",
+                "untitled": "Không có tiêu đề",
+                "priority": "Mức ưu tiên: {priority}",
+                "how": {
+                    "byStatus": "theo trạng thái",
+                    "byPriority": "theo mức ưu tiên",
+                    "byType": "theo loại",
+                    "byCategory": "theo danh mục",
+                    "byScope": "theo phạm vi",
+                    "byAiProvider": "theo nhà cung cấp AI",
+                    "byModel": "theo mô hình",
+                    "byDirection": "theo chiều",
+                    "byRole": "theo vai trò",
+                    "byClass": "theo lớp",
+                    "byVerification": "theo xác minh",
+                    "byEnabled": "theo trạng thái bật",
+                    "byRead": "theo trạng thái đọc",
+                    "byDomainType": "theo loại lĩnh vực",
+                    "byDeployProvider": "theo nhà cung cấp triển khai",
+                    "byTemplate": "theo mẫu trang web",
+                    "byTag": "theo thẻ",
+                    "byPlugin": "theo plugin",
+                    "byField": "theo {field}",
+                    "perDay": "theo ngày",
+                    "createdPerDay": "theo ngày tạo",
+                    "generatedPerDay": "theo ngày sinh nội dung",
+                    "overTime": "theo thời gian",
+                    "total": "tổng cộng",
+                    "board": "trên bảng"
+                },
+                "errors": {
+                    "failed": "Yêu cầu không thành công",
+                    "noData": "Chưa có dữ liệu cho báo cáo này.",
+                    "needsWork": "Báo cáo này dành cho Work nào?"
+                }
             }
         },
         "plugins": {
@@ -13344,7 +13673,68 @@
                 "content": "Nội dung",
                 "dataSource": "Nguồn dữ liệu",
                 "ai": "AI",
+                "mcp": "MCP",
                 "pipeline": "Pipeline"
+            },
+            "capabilities": {
+                "ai-provider": "Nhà cung cấp AI",
+                "search": "Tìm kiếm",
+                "search-research": "Tìm kiếm chuyên sâu",
+                "screenshot": "Chụp màn hình",
+                "content-extractor": "Trích xuất nội dung",
+                "data-source": "Nguồn dữ liệu",
+                "pipeline": "Pipeline",
+                "code-edit": "Chỉnh sửa mã",
+                "deployment": "Triển khai",
+                "git-provider": "Git",
+                "storage": "Lưu trữ",
+                "put-object": "Tải đối tượng lên",
+                "get-object": "Lấy đối tượng",
+                "presigned-put": "Tải lên bằng URL đã ký",
+                "put-object-stream": "Tải đối tượng lên theo luồng",
+                "get-object-stream": "Lấy đối tượng theo luồng",
+                "lfs": "LFS",
+                "database": "Cơ sở dữ liệu",
+                "datastore": "Kho dữ liệu",
+                "vector-store": "Kho vector",
+                "dns": "DNS",
+                "dns-ensure-record": "DNS: tạo hoặc cập nhật bản ghi",
+                "dns-record-exists": "DNS: kiểm tra bản ghi",
+                "dns-remove-record": "DNS: xóa bản ghi",
+                "dns-root-domain": "DNS: tên miền gốc",
+                "email-inbound": "Email đến",
+                "email-outbound": "Email đi",
+                "event-source": "Nguồn sự kiện",
+                "connector": "Trình kết nối",
+                "notification-channel": "Kênh thông báo",
+                "job-runtime-bind-tenant": "Tác vụ nền: gắn tenant",
+                "job-runtime-cancel": "Tác vụ nền: hủy",
+                "job-runtime-enqueue": "Tác vụ nền: đưa vào hàng đợi",
+                "job-runtime-schedule": "Tác vụ nền: lên lịch",
+                "job-runtime-status": "Tác vụ nền: trạng thái",
+                "job-runtime-worker-host": "Tác vụ nền: máy chủ worker",
+                "secret-store-resolve": "Đọc bí mật",
+                "skills-provider": "Nhà cung cấp Skill",
+                "prompt-provider": "Nhà cung cấp prompt",
+                "task-tracker": "Trình theo dõi Task",
+                "agent-memory": "Bộ nhớ của Agent",
+                "metrics-provider": "Nhà cung cấp chỉ số",
+                "stats-sink": "Nơi nhận số liệu thống kê",
+                "terminal-stream": "Luồng terminal",
+                "workspace": "Không gian làm việc",
+                "browser-automation": "Tự động hóa trình duyệt",
+                "playbook-provider": "Nhà cung cấp kịch bản",
+                "connection-scopes": "Quyền của kết nối",
+                "app-dependency": "Phụ thuộc ứng dụng",
+                "apps-tier": "Tầng lưu trữ ứng dụng",
+                "build": "Bản dựng",
+                "identity-provider": "Nhà cung cấp danh tính",
+                "machine-provider": "Nhà cung cấp máy",
+                "actions-runners": "Runner của Actions",
+                "domain-event-subscriber": "Bên nhận sự kiện miền",
+                "upstream-contribution": "Đóng góp vào kho nguồn",
+                "connectorFor": "Trình kết nối {service}",
+                "notificationChannelFor": "Kênh thông báo {service}"
             },
             "alwaysEnabled": "Luôn bật",
             "disableWarning": "Tắt plugin này cũng sẽ tắt nó trong tất cả Works của bạn",
@@ -15225,9 +15615,9 @@
         },
         "licenceNotice": {
             "overLicence": "Bạn có {used, number} thành viên. Giấy phép của bạn bao gồm {covered, number}.",
-            "overLicenceDetail": "Thêm {gap, plural, other {# thành viên}}: ${price, number} cho mỗi thành viên mỗi tháng.",
+            "overLicenceDetail": "Thêm {gap, plural, other {# thành viên}}: {price} cho mỗi thành viên mỗi tháng.",
             "noLicence": "Bạn có {used, number} thành viên. Miễn phí theo giấy phép AGPL.",
-            "noLicenceDetail": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và ${price, number} cho mỗi thành viên thêm mỗi tháng.",
+            "noLicenceDetail": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và {price} cho mỗi thành viên thêm mỗi tháng.",
             "addMembers": "Thêm thành viên",
             "seeLicences": "Xem giấy phép",
             "opensInNewTab": "(mở trong thẻ mới)",
@@ -15588,6 +15978,7 @@
             },
             "uploadingPercent": "Đang tải lên: {progress} phần trăm",
             "uploadFailed": "Tải lên thất bại",
+            "tooLarge": "Tệp lớn hơn giới hạn {size}",
             "attachButton": "Thêm tệp đính kèm",
             "attachTitle": "Thêm hình ảnh, tệp hoặc thư mục",
             "attachTitleWithRepo": "Thêm hình ảnh, tệp, thư mục hoặc một kho GitHub",
@@ -15801,6 +16192,8 @@
                     "user_already_a_member": "Người đó đã là thành viên của tổ chức này.",
                     "invalid_email": "Đó có vẻ không phải là địa chỉ email hợp lệ.",
                     "organization_has_no_tenant": "Tổ chức này chưa được thiết lập xong nên chưa thể nhận thành viên.",
+                    "seat_limit_reached": "Tất cả chỗ trong gói của bạn đều đang được dùng. Thêm chỗ trong Thanh toán, hoặc giải phóng một chỗ bằng cách xóa một thành viên hay lưu trữ một agent, rồi gửi lại lời mời.",
+                    "forbidden": "Chỉ quản trị viên của tổ chức này mới có thể mời người khác. Hãy nhờ một quản trị viên gửi lời mời.",
                     "unknown": "Không thể gửi lời mời. Vui lòng thử lại.",
                     "removeFailed": "Không thể gỡ thành viên đó. Vui lòng thử lại.",
                     "revokeFailed": "Không thể thu hồi lời mời đó. Vui lòng thử lại."
@@ -15975,24 +16368,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "Kênh thông báo",
+            "subtitle": "Kết nối Discord, Slack, Telegram, WhatsApp hoặc Novu để nhận thông báo qua nhiều kênh.",
+            "addChannel": "Thêm kênh",
+            "empty": "Chưa có kênh nào. Hãy thêm webhook Discord, webhook đến của Slack, bot Telegram hoặc quy trình Novu để nhận thông báo cả bên ngoài ứng dụng.",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "Tên",
+                "provider": "Nhà cung cấp",
+                "verified": "Đã xác minh"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "Gửi thử",
+                "testing": "Đang gửi thử…",
+                "edit": "Sửa",
+                "disable": "Tắt",
+                "remove": "Gỡ",
+                "removing": "Đang gỡ…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "Đã gửi thử thành công ✓",
+                "failed": "Gửi thử thất bại",
+                "sent": "Đã gửi",
+                "sentDelivered": "Đã gửi (đã đến nơi)",
+                "sentQueued": "Đã gửi (trong hàng đợi)"
+            },
+            "errors": {
+                "fieldRequired": "Hãy điền “{field}”.",
+                "createFailed": "Không thể tạo kênh.",
+                "removeFailed": "Không thể gỡ kênh"
+            },
+            "dialog": {
+                "label": "Thêm kênh thông báo",
+                "description": "Chọn nhà cung cấp và nhập thông tin gửi của họ. Sau khi lưu, bạn có thể gửi thử.",
+                "namePlaceholder": "Kênh {provider} của tôi",
+                "cancel": "Hủy",
+                "create": "Tạo kênh",
+                "creating": "Đang tạo…"
+            },
+            "fields": {
+                "webhookUrl": "URL webhook",
+                "incomingWebhookUrl": "URL webhook đến",
+                "botToken": "Token bot",
+                "chatId": "ID cuộc trò chuyện",
+                "chatIdPlaceholder": "@kênh hoặc ID dạng số",
+                "accessToken": "Token truy cập",
+                "phoneNumberId": "ID số điện thoại",
+                "recipient": "Người nhận",
+                "apiKey": "Khóa API",
+                "workflowId": "ID quy trình",
+                "subscriberId": "ID người đăng ký"
             }
         },
         "preferences": {

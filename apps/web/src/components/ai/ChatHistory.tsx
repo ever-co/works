@@ -64,7 +64,7 @@ export function ChatHistory({ onClose }: ChatHistoryProps) {
                         'transition-colors cursor-pointer',
                     )}
                 >
-                    <ArrowLeft className="w-4 h-4" />
+                    <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
                 </button>
                 <span className="text-sm font-medium text-text dark:text-white">
                     {t('history')}
@@ -113,6 +113,7 @@ export function ChatHistory({ onClose }: ChatHistoryProps) {
                                 >
                                     <div className="flex-1 min-w-0">
                                         <p
+                                            dir="auto"
                                             className={cn(
                                                 'text-xs font-medium truncate',
                                                 isActive

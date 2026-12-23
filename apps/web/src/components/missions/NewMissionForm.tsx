@@ -254,6 +254,7 @@ export function NewMissionForm({
                         <input
                             id="new-mission-schedule"
                             type="text"
+                            dir="ltr"
                             value={schedule}
                             onChange={(e) => setSchedule(e.target.value)}
                             placeholder={t('schedulePlaceholder')}

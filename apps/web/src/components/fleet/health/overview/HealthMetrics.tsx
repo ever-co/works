@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { SHORTCUT_PRIORITY } from '@/lib/keyboard/shortcut-registry';
 import { useShortcut } from '@/lib/hooks/use-shortcut';
 import { cn } from '@/lib/utils/cn';
+import { fixedText } from '@/lib/utils/number-text';
 import { relativeTimeParts } from '@/components/dashboard/runner-status.shared';
 import { ComputerStateLine } from '../ComputerStateLine';
 import type { ClearModelThrottle } from '../FixAction';
@@ -240,7 +241,7 @@ export function HealthMetrics({
     const gpus = health?.gpu;
     const firstGpu = Array.isArray(gpus) && gpus.length > 0 ? gpus[0] : null;
     const uptime = uptimeCopy(health?.uptimeSec);
-    const floor = formatBinaryBytes(node.minFreeDiskBytes ?? null);
+    const floor = formatBinaryBytes(node.minFreeDiskBytes ?? null, locale);
 
     const nextCheck = secondsToNextCheck(node.lastHeartbeatAt, now);
     const refreshReason = (() => {
@@ -305,11 +306,12 @@ export function HealthMetrics({
                         value={percent(health.memPercent)}
                         missing={health.memPercent === undefined ? missing : undefined}
                         detail={
-                            formatMiB(health.memUsedMiB) && formatMiB(health.memTotalMiB) ? (
+                            formatMiB(health.memUsedMiB, locale) &&
+                            formatMiB(health.memTotalMiB, locale) ? (
                                 <p>
                                     {t('memoryUsed', {
-                                        used: formatMiB(health.memUsedMiB) ?? '',
-                                        total: formatMiB(health.memTotalMiB) ?? '',
+                                        used: formatMiB(health.memUsedMiB, locale) ?? '',
+                                        total: formatMiB(health.memTotalMiB, locale) ?? '',
                                     })}
                                 </p>
                             ) : null
@@ -321,10 +323,10 @@ export function HealthMetrics({
                         missing={health.diskPercent === undefined ? missing : undefined}
                         detail={
                             <>
-                                {formatMiB(health.diskFreeMiB) ? (
+                                {formatMiB(health.diskFreeMiB, locale) ? (
                                     <p>
                                         {t('diskFree', {
-                                            free: formatMiB(health.diskFreeMiB) ?? '',
+                                            free: formatMiB(health.diskFreeMiB, locale) ?? '',
                                         })}
                                     </p>
                                 ) : null}
@@ -352,12 +354,13 @@ export function HealthMetrics({
                                             })}
                                         </p>
                                     ) : null}
-                                    {formatMiB(firstGpu.memUsedMiB) &&
-                                    formatMiB(firstGpu.memTotalMiB) ? (
+                                    {formatMiB(firstGpu.memUsedMiB, locale) &&
+                                    formatMiB(firstGpu.memTotalMiB, locale) ? (
                                         <p>
                                             {t('gpuMemory', {
-                                                used: formatMiB(firstGpu.memUsedMiB) ?? '',
-                                                total: formatMiB(firstGpu.memTotalMiB) ?? '',
+                                                used: formatMiB(firstGpu.memUsedMiB, locale) ?? '',
+                                                total:
+                                                    formatMiB(firstGpu.memTotalMiB, locale) ?? '',
                                             })}
                                         </p>
                                     ) : null}
@@ -371,7 +374,9 @@ export function HealthMetrics({
                     <MetricCard
                         label={t('load')}
                         value={
-                            typeof health.loadAvg1 === 'number' ? health.loadAvg1.toFixed(2) : dash
+                            typeof health.loadAvg1 === 'number'
+                                ? fixedText(health.loadAvg1, 2, locale)
+                                : dash
                         }
                         missing={health.loadAvg1 === undefined ? missing : undefined}
                         detail={

@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ArrowLeft, Bot, Folder, Keyboard, TerminalSquare } from 'lucide-react';
 import { isFleetSessionLive, type FleetSessionView } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
@@ -62,9 +62,10 @@ export function SessionHeader({
     actionsSlot?: ReactNode;
 }) {
     const t = useTranslations('fleet.sessions');
+    const locale = useLocale();
     const glyph = sessionStateGlyph(session.state);
     const live = isFleetSessionLive(session.state);
-    const elapsed = sessionElapsed(session, now);
+    const elapsed = sessionElapsed(session, now, locale);
     const who = session.startedBy.startsWith('agent:')
         ? t('detail.startedByAgent')
         : session.userId === viewerUserId

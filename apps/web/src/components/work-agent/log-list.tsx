@@ -20,7 +20,10 @@ export function LogList({ logs, emptyText }: { logs: WorkAgentRunLog[]; emptyTex
                     <div className="text-[11px] uppercase text-text-muted dark:text-text-muted-dark">
                         {log.step}
                     </div>
-                    <div className="text-xs text-text-secondary dark:text-text-secondary-dark">
+                    <div
+                        dir="auto"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark"
+                    >
                         {log.message}
                     </div>
                 </div>

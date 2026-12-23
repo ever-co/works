@@ -43,7 +43,11 @@ export function ChatMessageContent({
                 if (part.type === 'text' && part.text?.trim()) {
                     if (isUser) {
                         return (
-                            <p key={i} className="text-xs leading-relaxed whitespace-pre-wrap">
+                            <p
+                                dir="auto"
+                                key={i}
+                                className="text-xs leading-relaxed whitespace-pre-wrap"
+                            >
                                 {part.text}
                             </p>
                         );

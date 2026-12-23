@@ -186,7 +186,9 @@ function CompanyAnswer({ reply }: { reply: Reply }) {
             role="status"
             className="space-y-2 break-words border-s-2 border-card-border ps-4 text-sm"
         >
-            <p className="whitespace-pre-wrap">{reply.answer || t('noEvidence')}</p>
+            <p dir="auto" className="whitespace-pre-wrap">
+                {reply.answer || t('noEvidence')}
+            </p>
             {reply.evidence.length > 0 && (
                 <ul aria-label={t('sources')} className="space-y-1 text-xs">
                     {reply.evidence.map((row, index) => (

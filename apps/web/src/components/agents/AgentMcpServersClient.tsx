@@ -70,7 +70,10 @@ export function AgentMcpServersClient({ agentId, initial }: Props) {
                         <article key={row.connection.id} className="p-4 flex items-center gap-3">
                             <Plug className="w-4 h-4 text-primary shrink-0" />
                             <div className="min-w-0 flex-1">
-                                <div className="text-sm text-text dark:text-text-dark truncate">
+                                <div
+                                    dir="auto"
+                                    className="text-sm text-text dark:text-text-dark truncate"
+                                >
                                     {row.connection.name}{' '}
                                     <span className="text-text-muted dark:text-text-muted-dark text-xs font-mono">
                                         {row.connection.transport}
@@ -91,7 +94,10 @@ export function AgentMcpServersClient({ agentId, initial }: Props) {
                                         </span>
                                     )}
                                 </div>
-                                <div className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate">
+                                <div
+                                    dir="auto"
+                                    className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate"
+                                >
                                     {row.connection.url}
                                 </div>
                             </div>

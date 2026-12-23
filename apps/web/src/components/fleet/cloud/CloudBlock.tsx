@@ -31,7 +31,7 @@ function stateLine(
     state: CloudDisplayState,
     cloud: FleetNodeCloudView,
 ): string {
-    const since = formatSince(cloud.powerStateAt) ?? '';
+    const since = formatSince(cloud.powerStateAt, locale) ?? '';
     switch (state) {
         case 'running':
             return t('block.running', { duration: since });
@@ -48,13 +48,13 @@ function stateLine(
         case 'gone':
             return t('block.gone', {
                 provider: cloud.providerName,
-                duration: formatSince(cloud.goneAt) ?? since,
+                duration: formatSince(cloud.goneAt, locale) ?? since,
             });
         case 'failed':
             return t('block.failed', { error: cloud.error ?? t('create.failed') });
         case 'unenrolled':
             return t('block.unenrolled', {
-                duration: formatSince(cloud.machineCreatedAt) ?? '',
+                duration: formatSince(cloud.machineCreatedAt, locale) ?? '',
                 rate: hourly(cloud.hourlyRateCents, cloud.currency, locale),
             });
         case 'creating':
@@ -128,7 +128,7 @@ export default function CloudBlock({ nodes }: FleetOverviewBlockProps) {
                     provider: cloud.providerName,
                     region: cloud.regionLabel,
                     vcpus: cloud.vcpus,
-                    memory: formatMemory(cloud.memoryMiB),
+                    memory: formatMemory(cloud.memoryMiB, locale),
                     disk: cloud.diskGiB,
                 })}
                 {' · '}
@@ -187,7 +187,7 @@ export default function CloudBlock({ nodes }: FleetOverviewBlockProps) {
                 <p className="mt-1 text-xs text-warning" data-testid="fleet-cloud-block-unclaimed">
                     {t('block.unclaimed', {
                         provider: cloud.providerName,
-                        duration: formatSince(cloud.unclaimedAt) ?? '',
+                        duration: formatSince(cloud.unclaimedAt, locale) ?? '',
                     })}
                 </p>
             ) : null}
@@ -197,7 +197,9 @@ export default function CloudBlock({ nodes }: FleetOverviewBlockProps) {
                     data-testid="fleet-cloud-block-idle-for"
                 >
                     <span>
-                        {t('block.idleFor', { duration: formatSince(cloud.idleSince) ?? '' })}
+                        {t('block.idleFor', {
+                            duration: formatSince(cloud.idleSince, locale) ?? '',
+                        })}
                     </span>
                     {canEdit ? (
                         <Button
@@ -215,7 +217,7 @@ export default function CloudBlock({ nodes }: FleetOverviewBlockProps) {
             {live && idle === 'poweredOffByPolicy' ? (
                 <p className="mt-1 text-xs" data-testid="fleet-cloud-block-powered-off-by-policy">
                     {t('block.poweredOffByPolicy', {
-                        duration: formatSince(cloud.poweredOffByPolicyAt) ?? '',
+                        duration: formatSince(cloud.poweredOffByPolicyAt, locale) ?? '',
                         hours: cloud.idlePolicy.afterHours,
                     })}
                 </p>

@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { Work } from '@/lib/api';
 import { useWorkDetail, useWorkPermissions } from './WorkDetailContext';
+import { revealInStrip } from './shared/reveal-in-strip';
 import {
     getWorkCapabilities,
     isAppWorkKind,
@@ -29,40 +30,11 @@ interface WorkTabsProps {
     appRelation?: AppRepositoryMode | null;
 }
 
-interface HorizontalBounds {
-    left: number;
-    right: number;
-}
-
-/**
- * How far the strip has to scroll sideways for `tab` to sit fully inside it:
- * negative toward the left edge, positive toward the right, 0 when it fits.
- */
-function tabRevealOffset(strip: HorizontalBounds, tab: HorizontalBounds): number {
-    if (tab.left < strip.left) {
-        return tab.left - strip.left;
-    }
-    if (tab.right > strip.right) {
-        return tab.right - strip.right;
-    }
-    return 0;
-}
-
 function revealActiveTab(strip: HTMLElement) {
     const activeTab = strip.querySelector('[aria-current="page"]');
-    if (!activeTab) {
-        return;
+    if (activeTab) {
+        revealInStrip(strip, activeTab);
     }
-    const offset = tabRevealOffset(
-        strip.getBoundingClientRect(),
-        activeTab.getBoundingClientRect(),
-    );
-    if (offset === 0) {
-        return;
-    }
-    // Physical pixels: the same sign moves the view the same way in a
-    // right-to-left page, where `scrollLeft` counts down from 0.
-    strip.scrollLeft += offset;
 }
 
 function currentPageMarker(isActive: boolean): 'page' | undefined {

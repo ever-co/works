@@ -258,7 +258,10 @@ function HistoryBody({
                     >
                         <div className="flex items-start justify-between gap-2">
                             <div className="flex min-w-0 flex-col gap-0.5">
-                                <span className="truncate text-sm font-medium">
+                                <span
+                                    dir="auto"
+                                    className="truncate text-sm font-medium rtl:text-right"
+                                >
                                     {commit.message}
                                 </span>
                                 <span className="text-[11px] text-text-muted">

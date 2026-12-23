@@ -235,7 +235,10 @@ function CatalogSection({
                                             </span>
                                         )}
                                     </span>
-                                    <span className="text-xs text-text-muted dark:text-text-muted-dark line-clamp-2">
+                                    <span
+                                        dir="auto"
+                                        className="text-xs text-text-muted dark:text-text-muted-dark line-clamp-2"
+                                    >
                                         {tpl.description}
                                     </span>
                                 </button>

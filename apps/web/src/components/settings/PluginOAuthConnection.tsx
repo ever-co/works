@@ -149,13 +149,17 @@ export function PluginOAuthConnection({
                         </div>
                         {isConnected && username && (
                             <div className="flex items-center gap-2 text-xs text-text-secondary dark:text-text-secondary-dark">
-                                <span className="truncate">@{username}</span>
+                                <span dir="auto" className="truncate">
+                                    @{username}
+                                </span>
                                 {email && (
                                     <>
                                         <span className="text-text-muted dark:text-text-muted-dark">
                                             •
                                         </span>
-                                        <span className="truncate">{email}</span>
+                                        <span dir="auto" className="truncate">
+                                            {email}
+                                        </span>
                                     </>
                                 )}
                             </div>

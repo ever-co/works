@@ -25,6 +25,7 @@ import {
     navigateToWorkspaceDashboard,
     persistActiveOrganization,
 } from '@/lib/workspace-navigation';
+import { showWorkspaceSwitch } from '@/lib/workspace-switch-notice';
 
 /**
  * Mirror of `User.deriveSlugIfMissing` (and the server-side
@@ -106,6 +107,7 @@ type SlugStatus =
  */
 export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizationModalProps) {
     const t = useTranslations('organizations.create');
+    const tSwitcher = useTranslations('organizations.switcher');
     const { organizations, mutate } = useOrganizations();
 
     const [name, setName] = useState('');
@@ -322,6 +324,9 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                         if (/^[a-z0-9-]+$/.test(org.slug)) {
                             await persistActiveOrganization(org.slug);
                             onOpenChange(false);
+                            showWorkspaceSwitch(
+                                tSwitcher('switching', { name: org.displayName ?? org.slug }),
+                            );
                             navigateToWorkspaceDashboard({
                                 kind: 'organization',
                                 slug: org.slug,
@@ -363,12 +368,15 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
             setShowUpgradeDialog(false);
             setCreatedOrg(null);
             onOpenChange(false);
+            showWorkspaceSwitch(
+                tSwitcher('switching', { name: target.displayName ?? target.slug }),
+            );
             navigateToWorkspaceDashboard({ kind: 'organization', slug: target.slug });
             // Pull the freshly-upgraded org list (tenantId is now set on
             // the user, so subsequent fetches reflect that).
             if (didUpgrade) void mutate();
         },
-        [createdOrg, mutate, onOpenChange, t],
+        [createdOrg, mutate, onOpenChange, t, tSwitcher],
     );
 
     // Hide the modal panel while the upgrade dialog is visible so the

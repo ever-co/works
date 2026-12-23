@@ -85,7 +85,7 @@ export function FilesConflictDialog({
                                 </span>{' '}
                                 <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                     {t('line', {
-                                        size: formatFileBytes(conflict.size),
+                                        size: formatFileBytes(conflict.size, locale),
                                         when: when(conflict.modifiedAt),
                                         node: nodeName,
                                     })}

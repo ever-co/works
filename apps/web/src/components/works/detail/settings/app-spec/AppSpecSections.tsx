@@ -355,7 +355,10 @@ export function AppSpecSections({ spec }: AppSpecSectionsProps) {
                             {isOpen ? (
                                 <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0" />
                             ) : (
-                                <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                                <ChevronRight
+                                    aria-hidden="true"
+                                    className="h-4 w-4 shrink-0 rtl:rotate-180"
+                                />
                             )}
                             <span>{t(APP_SPEC_SECTION_LABEL_KEYS[key])}</span>
                             {count !== null && (

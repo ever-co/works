@@ -56,6 +56,7 @@ export function CostsByModelList({
                     >
                         <div className="flex items-baseline justify-between gap-3">
                             <span
+                                dir="auto"
                                 className="truncate text-sm text-text dark:text-text-dark"
                                 title={row.modelId ?? noModelLabel}
                             >
@@ -64,7 +65,7 @@ export function CostsByModelList({
                             <span className="shrink-0 text-sm font-medium text-text dark:text-text-dark tabular-nums">
                                 {formatCents(row.costCents, 'usd', locale)}
                                 <span className="ml-2 text-xs font-normal text-text-muted dark:text-text-muted-dark">
-                                    {formatSharePercent(row.sharePercent)}
+                                    {formatSharePercent(row.sharePercent, locale)}
                                 </span>
                             </span>
                         </div>

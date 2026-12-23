@@ -108,13 +108,17 @@ export function LibraryArchivedPanel({
                                 <div className="min-w-0 flex-1">
                                     {href ? (
                                         <Link
+                                            dir="auto"
                                             href={href}
                                             className="truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
                                         >
                                             {doc.title}
                                         </Link>
                                     ) : (
-                                        <span className="truncate text-sm font-medium text-text dark:text-text-dark">
+                                        <span
+                                            dir="auto"
+                                            className="truncate text-sm font-medium text-text dark:text-text-dark"
+                                        >
                                             {doc.title}
                                         </span>
                                     )}

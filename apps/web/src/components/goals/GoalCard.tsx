@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
-import { StatusPill } from '@/components/work-agent';
+import { GoalStatusPill } from './GoalStatusPill';
 import type { Goal } from '@/lib/api/goals';
 import { COMPARATOR_GLYPH, GoalKindBadge, OutcomeBadge, formatMetricValue } from './goal-ui';
 import { DodProgressBar, DodRollup } from './goal-loop-ui';
@@ -46,16 +46,22 @@ export function GoalCard({ goal }: { goal: Goal }) {
                     <Gauge strokeWidth={1.4} className="w-4 h-4 text-info" />
                 </div>
                 <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2">
+                    <h3
+                        dir="auto"
+                        className="text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
+                    >
                         {goal.title}
                     </h3>
                     {goal.description ? (
-                        <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2">
+                        <p
+                            dir="auto"
+                            className="mt-1 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2"
+                        >
                             {markdownExcerpt(goal.description)}
                         </p>
                     ) : null}
                 </div>
-                <ChevronRight className="w-4 h-4 text-text-muted dark:text-text-muted-dark shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ChevronRight className="w-4 h-4 text-text-muted dark:text-text-muted-dark shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity rtl:rotate-180" />
             </div>
 
             {isDelivery ? (
@@ -86,7 +92,7 @@ export function GoalCard({ goal }: { goal: Goal }) {
             )}
 
             <div className="mb-3 flex flex-wrap items-center gap-2">
-                <StatusPill status={goal.status} />
+                <GoalStatusPill status={goal.status} />
                 <GoalKindBadge kind={goal.goalKind} />
                 {goal.outcome ? <OutcomeBadge outcome={goal.outcome} /> : null}
             </div>

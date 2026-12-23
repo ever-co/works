@@ -124,7 +124,10 @@ export default async function TeamsPage() {
                 subtitle={t('subtitle')}
                 actions={
                     <>
-                        <span className="rounded-full border border-border/60 dark:border-border-dark/60 px-2.5 py-1 text-xs text-text-secondary dark:text-text-secondary-dark max-w-40 truncate">
+                        <span
+                            dir="auto"
+                            className="rounded-full border border-border/60 dark:border-border-dark/60 px-2.5 py-1 text-xs text-text-secondary dark:text-text-secondary-dark max-w-40 truncate"
+                        >
                             {org.displayName}
                         </span>
                         <Link
@@ -193,11 +196,17 @@ export default async function TeamsPage() {
                                         />
                                     </div>
                                     <div className="min-w-0 flex-1">
-                                        <h3 className="text-sm font-semibold text-text dark:text-text-dark truncate">
+                                        <h3
+                                            dir="auto"
+                                            className="text-sm font-semibold text-text dark:text-text-dark truncate"
+                                        >
                                             {team.name}
                                         </h3>
                                         {team.description ? (
-                                            <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1 line-clamp-2">
+                                            <p
+                                                dir="auto"
+                                                className="text-xs text-text-muted dark:text-text-muted-dark mt-1 line-clamp-2"
+                                            >
                                                 {markdownExcerpt(team.description)}
                                             </p>
                                         ) : null}

@@ -147,7 +147,10 @@ export function ParticipantSwitcher() {
                                 {t('panel.assistantHint')}
                             </span>
                         </span>
-                        <ChevronRight className="h-3.5 w-3.5 text-text-muted" aria-hidden="true" />
+                        <ChevronRight
+                            className="h-3.5 w-3.5 text-text-muted rtl:rotate-180"
+                            aria-hidden="true"
+                        />
                     </button>
                 )}
 
@@ -220,7 +223,7 @@ export function ParticipantSwitcher() {
                                         addressable ? 'bg-success' : 'border border-text-muted',
                                     )}
                                 />
-                                <span className="min-w-0 flex-1 truncate text-sm">
+                                <span dir="auto" className="min-w-0 flex-1 truncate text-sm">
                                     {agent.name}
                                 </span>
                                 {agent.unread > 0 && (

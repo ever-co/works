@@ -42,6 +42,17 @@ function renderIn(locale: string) {
 }
 
 describe('export and sync sections in the page language', () => {
+    it('says in German that Knowledge Base documents are not part of the export', () => {
+        renderIn('de');
+
+        const exportSections = screen.getByRole('group', { name: 'Zusätzlich exportieren' });
+        expect(
+            within(exportSections).getByText(
+                'Dokumente der Wissensdatenbank sind nicht Teil des Exports.',
+            ),
+        ).toBeInTheDocument();
+    });
+
     it('labels the export sections in German', () => {
         renderIn('de');
 

@@ -17,7 +17,9 @@ import {
     Tooltip,
     Legend,
 } from 'recharts';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import type { CanvasNotice, CanvasTranslator } from './canvas-texts';
 import { renderCanvasComponent } from './components';
 import type {
     CanvasArtifact,
@@ -58,11 +60,26 @@ function ComponentView({ artifact }: { artifact: ComponentArtifact }) {
     return <>{renderCanvasComponent(artifact.component, artifact.props ?? {})}</>;
 }
 
+/** Of the space the legend leaves: long words need more legend lines, and the pie must not run into them. */
+const PIE_RADIUS = '75%';
+
+/** The dark box of the other charts: the library's own box stays white in dark mode, where the text on it is light. */
+const TOOLTIP_STYLE = {
+    contentStyle: {
+        background: 'rgba(15, 23, 42, 0.9)',
+        border: '1px solid rgba(148, 163, 184, 0.2)',
+        borderRadius: 6,
+        fontSize: 12,
+    },
+    labelStyle: { color: '#cbd5e1' },
+    itemStyle: { color: '#f1f5f9' },
+};
+
 function ChartView({ artifact }: { artifact: ChartArtifact }) {
     const { chartType, data, xKey, series } = artifact;
 
     if (!data?.length) {
-        return <EmptyState label="No data to chart" />;
+        return <EmptyState text="empty.chart" />;
     }
 
     if (chartType === 'pie') {
@@ -71,12 +88,18 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
             <div className="h-80 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
-                        <Pie data={data} dataKey={valueKey} nameKey={xKey} outerRadius={110} label>
+                        <Pie
+                            data={data}
+                            dataKey={valueKey}
+                            nameKey={xKey}
+                            outerRadius={PIE_RADIUS}
+                            label
+                        >
                             {data.map((_, i) => (
                                 <Cell key={i} fill={colorAt(i)} />
                             ))}
                         </Pie>
-                        <Tooltip />
+                        <Tooltip {...TOOLTIP_STYLE} />
                         <Legend />
                     </PieChart>
                 </ResponsiveContainer>
@@ -92,7 +115,7 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
                         <CartesianGrid strokeDasharray="3 3" stroke="currentColor" opacity={0.1} />
                         <XAxis dataKey={xKey} fontSize={11} />
                         <YAxis fontSize={11} width="auto" />
-                        <Tooltip />
+                        <Tooltip {...TOOLTIP_STYLE} />
                         <Legend />
                         {series.map((s, i) => (
                             <Bar
@@ -108,7 +131,7 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
                         <CartesianGrid strokeDasharray="3 3" stroke="currentColor" opacity={0.1} />
                         <XAxis dataKey={xKey} fontSize={11} />
                         <YAxis fontSize={11} width="auto" />
-                        <Tooltip />
+                        <Tooltip {...TOOLTIP_STYLE} />
                         <Legend />
                         {series.map((s, i) => (
                             <Area
@@ -127,7 +150,7 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
                         <CartesianGrid strokeDasharray="3 3" stroke="currentColor" opacity={0.1} />
                         <XAxis dataKey={xKey} fontSize={11} />
                         <YAxis fontSize={11} width="auto" />
-                        <Tooltip />
+                        <Tooltip {...TOOLTIP_STYLE} />
                         <Legend />
                         {series.map((s, i) => (
                             <Line
@@ -147,16 +170,17 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
 }
 
 function TableView({ artifact }: { artifact: TableArtifact }) {
-    if (!artifact.rows?.length) return <EmptyState label="No rows" />;
+    const t = useTranslations('dashboard.aiChat.canvas');
+    if (!artifact.rows?.length) return <EmptyState text="empty.rows" />;
     return (
         <div className="overflow-auto rounded-lg border border-border dark:border-white/10">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-start text-xs">
                 <thead className="bg-surface-secondary/60 dark:bg-white/[0.04]">
                     <tr>
                         {artifact.columns.map((c) => (
                             <th
                                 key={c.key}
-                                className="px-3 py-2 font-medium text-text dark:text-text-dark"
+                                className="px-3 py-2 text-start font-medium text-text dark:text-text-dark"
                             >
                                 {c.label}
                             </th>
@@ -171,7 +195,7 @@ function TableView({ artifact }: { artifact: TableArtifact }) {
                                     key={c.key}
                                     className="px-3 py-2 text-text-muted dark:text-text-muted-dark"
                                 >
-                                    {formatCell(row[c.key])}
+                                    {formatCell(row[c.key], t)}
                                 </td>
                             ))}
                         </tr>
@@ -206,6 +230,7 @@ function StatView({ artifact }: { artifact: StatArtifact }) {
 }
 
 function DetailView({ artifact }: { artifact: DetailArtifact }) {
+    const t = useTranslations('dashboard.aiChat.canvas');
     return (
         <div className="space-y-3">
             {artifact.badges?.length ? (
@@ -234,7 +259,7 @@ function DetailView({ artifact }: { artifact: DetailArtifact }) {
                             {f.label}
                         </dt>
                         <dd className="flex-1 break-words text-xs text-text dark:text-text-dark">
-                            {formatCell(f.value)}
+                            {formatCell(f.value, t)}
                         </dd>
                     </div>
                 ))}
@@ -244,7 +269,7 @@ function DetailView({ artifact }: { artifact: DetailArtifact }) {
 }
 
 function KanbanView({ artifact }: { artifact: KanbanArtifact }) {
-    if (!artifact.columns?.length) return <EmptyState label="No columns" />;
+    if (!artifact.columns?.length) return <EmptyState text="empty.columns" />;
     return (
         <div className="flex gap-3 overflow-x-auto pb-2">
             {artifact.columns.map((col) => (
@@ -266,9 +291,14 @@ function KanbanView({ artifact }: { artifact: KanbanArtifact }) {
                                 key={i}
                                 className="rounded-md border border-border bg-surface px-2.5 py-1.5 text-[11px] text-text dark:border-border-dark dark:bg-surface-dark dark:text-text-dark"
                             >
-                                <p className="truncate font-medium">{card.title}</p>
+                                <p dir="auto" className="truncate font-medium">
+                                    {card.title}
+                                </p>
                                 {card.subtitle ? (
-                                    <p className="truncate text-[10px] text-text-muted dark:text-text-muted-dark">
+                                    <p
+                                        dir="auto"
+                                        className="truncate text-[10px] text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {card.subtitle}
                                     </p>
                                 ) : null}
@@ -281,17 +311,19 @@ function KanbanView({ artifact }: { artifact: KanbanArtifact }) {
     );
 }
 
-function EmptyState({ label }: { label: string }) {
+function EmptyState({ text }: { text: CanvasNotice }) {
+    const t = useTranslations('dashboard.aiChat.canvas');
     return (
         <div className="flex h-40 items-center justify-center text-xs text-text-muted dark:text-text-muted-dark">
-            {label}
+            {t(text)}
         </div>
     );
 }
 
-function formatCell(value: unknown): string {
+function formatCell(value: unknown, t: CanvasTranslator): string {
     if (value === null || value === undefined) return '—';
-    if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+    if (value === true) return t('yes');
+    if (value === false) return t('no');
     if (typeof value === 'object') return JSON.stringify(value);
     return String(value);
 }

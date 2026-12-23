@@ -73,6 +73,7 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSettingsProps) {
     const t = useTranslations('dashboard.settings.costs');
     const locale = useLocale();
+    const countFormat = new Intl.NumberFormat(locale);
     const dateTimeText = useDateTimeText();
 
     /**
@@ -210,7 +211,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                     />
                     <StatTile
                         label={t('tiles.runs')}
-                        value={String(summary.runsCount)}
+                        value={countFormat.format(summary.runsCount)}
                         testId="costs-tile-runs"
                     />
                     <StatTile
@@ -289,7 +290,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                 {formatCents(row.costCents, 'usd', locale)}
                                             </td>
                                             <td className="py-2 pr-4 text-right tabular-nums text-text-muted dark:text-text-muted-dark">
-                                                {row.runs}
+                                                {countFormat.format(row.runs)}
                                             </td>
                                             <td className="py-2 text-right tabular-nums text-text-muted dark:text-text-muted-dark">
                                                 {formatCents(row.avgPerRunCents, 'usd', locale)}
@@ -315,7 +316,9 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                         totalCostCents={byModel?.totalCostCents ?? 0}
                         emptyLabel={t('empty')}
                         noModelLabel={t('series.noModel')}
-                        formatUnits={(units) => t('byModel.units', { units })}
+                        formatUnits={(units) =>
+                            t('byModel.units', { units: countFormat.format(units) })
+                        }
                         formatTotal={(total) => t('byModel.total', { total })}
                     />
                 </Panel>
@@ -374,7 +377,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                 {row.agentName ?? t('series.unknownAgent')}
                                             </Link>
                                         </td>
-                                        <td className="py-2 pr-4 max-w-[16rem] truncate">
+                                        <td dir="auto" className="py-2 pr-4 max-w-[16rem] truncate">
                                             {row.taskId ? (
                                                 <Link
                                                     href={ROUTES.DASHBOARD_TASK(row.taskId)}

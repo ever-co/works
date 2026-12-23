@@ -2,14 +2,20 @@ const ORIGINAL_ENV = { ...process.env };
 
 import * as fs from 'fs';
 import Handlebars from 'handlebars';
-import type { User } from '@ever-works/agent/entities';
+import type { User, Work } from '@ever-works/agent/entities';
 import { MailService } from './mail.service';
+import { AccountDeletionMailer } from '../account-deletion/account-deletion.mailer';
 import { resolveTemplatePath } from './templates';
 import {
+    MemberInvitedEvent,
+    UserAccountDeletionEvent,
     UserConfirmedEvent,
     UserCreatedEvent,
     UserForgotPasswordEvent,
     UserMagicLinkRequestedEvent,
+    UserNewDeviceLoginEvent,
+    UserPasswordChangedEvent,
+    WorkInvitationIssuedEvent,
 } from '../events';
 import type { MailerService } from './providers/mailer.service';
 import type { SendMailOptions } from './types';
@@ -67,6 +73,278 @@ describe('MailService: the account e-mails in the language of the person', () =>
         await service.sendWelcomeEmail(new UserConfirmedEvent(person('ja'), LINK));
 
         expect(render(sent())).toContain('<html lang="ja">');
+    });
+
+    it('writes the password change in the stored language, with the date written that way', async () => {
+        const changedAt = new Date('2026-12-23T09:30:00.000Z');
+        await service.sendPasswordChanged(new UserPasswordChangedEvent(person('de'), changedAt));
+
+        const mail = sent();
+        expect(mail.subject).toBe('Ihr Ever Works-Passwort wurde geändert');
+        expect(mail.context?.changedAt).toContain('Dezember 2026');
+        const html = render(mail);
+        expect(html).toContain('<html lang="de">');
+        expect(html).toContain('Geändert am:');
+    });
+
+    it('keeps an IP address whole after a right-to-left label', async () => {
+        const changedAt = new Date('2026-12-23T09:30:00.000Z');
+        await service.sendPasswordChanged(
+            new UserPasswordChangedEvent(person('ar'), changedAt, '2001:db8::7'),
+        );
+        expect(render(sent())).toContain('<bdi>2001:db8::7</bdi>');
+
+        sendMail.mockClear();
+        const event = new UserNewDeviceLoginEvent(
+            person('he'),
+            changedAt,
+            'Mac',
+            'Firefox',
+            'Lisbon',
+            '2001:db8::7',
+            'abc123',
+            LINK,
+            LINK,
+        );
+        await service.sendNewDeviceAlert(event);
+        expect(render(sent())).toContain('<bdi>2001:db8::7</bdi>');
+    });
+
+    it('writes the password change in English for an account with no language', async () => {
+        await service.sendPasswordChanged(new UserPasswordChangedEvent(person(null), new Date()));
+
+        expect(sent().subject).toBe('Your Ever Works password has been changed');
+    });
+
+    it('writes the new-device warning in the stored language, right to left in Hebrew', async () => {
+        const loginAt = new Date('2026-12-23T09:30:00.000Z');
+        const event = new UserNewDeviceLoginEvent(
+            person('he'),
+            loginAt,
+            'Mac',
+            'Firefox',
+            'Lisbon',
+            '203.0.113.7',
+            'abc123',
+            LINK,
+            LINK,
+        );
+        await service.sendNewDeviceAlert(event);
+
+        const mail = sent();
+        expect(mail.subject).toBe('כניסה חדשה לחשבון שלכם ב-Ever Works');
+        const html = render(mail);
+        expect(html).toContain('<html lang="he" dir="rtl">');
+        expect(html).toContain('<bdi>Mara Lind</bdi>');
+    });
+
+    it('writes the deletion link in the stored language, its length too', async () => {
+        const mailer = new AccountDeletionMailer({ sendMail } as unknown as MailerService);
+        await mailer.sendDeletionLink({
+            to: 'mara.lind@example.com',
+            firstName: 'Mara Lind',
+            deleteUrl: LINK,
+            keepAccountUrl: LINK,
+            expiresInMinutes: 30,
+            locale: 'de',
+        });
+
+        const mail = sent();
+        expect(mail.subject).toBe('Bestätigen Sie die Löschung Ihres Ever Works-Kontos');
+        expect(render(mail)).toContain('Diese Löschanfrage läuft in 30 Minuten ab.');
+    });
+
+    it('writes the deletion request of the account e-mail handler in the stored language', async () => {
+        await service.sendAccountDeletionConfirmation(
+            new UserAccountDeletionEvent(person('de'), 'abc123', LINK, LINK),
+        );
+
+        const mail = sent();
+        expect(mail.subject).toBe('Kontolöschung bestätigen');
+        expect(mail.context?.expiresIn).toBe('24 Stunden');
+    });
+
+    it('writes the deleted-account receipt in the language the account had, its date too', async () => {
+        const mailer = new AccountDeletionMailer({ sendMail } as unknown as MailerService);
+        await mailer.sendDeletedConfirmation({
+            to: 'mara.lind@example.com',
+            deletedAt: new Date('2026-12-23T09:30:00.000Z'),
+            summary: { workspaceDeleted: true, worksDeleted: 2 },
+            locale: 'de',
+        });
+
+        const mail = sent();
+        expect(mail.subject).toBe('Ihr Ever Works-Konto wurde gelöscht');
+        expect(mail.context?.deletedAt).toBe('23. Dezember 2026 um 09:30 UTC');
+        const html = render(mail);
+        expect(html).toContain('<html lang="de">');
+        expect(html).not.toContain('Workspace:');
+    });
+
+    it('writes a member invitation in the language of the invitee, role included', async () => {
+        const work = {
+            id: 'work-1',
+            name: 'Harbor Notes',
+            slug: 'harbor-notes',
+        } as unknown as Work;
+        const inviter = person('ja', 'Lio Park');
+        await service.sendMemberInvitation(
+            new MemberInvitedEvent(person('de'), inviter, work, 'editor', LINK),
+        );
+
+        const mail = sent();
+        expect(mail.subject).toBe('Sie wurden eingeladen, an Harbor Notes mitzuarbeiten');
+        expect(mail.context?.roleName).toBe('Bearbeiter');
+        expect(render(mail)).toContain("<html lang='de'>");
+    });
+
+    it('writes an ownership offer in the language of the account at the invited address', async () => {
+        const work = {
+            id: 'work-1',
+            name: 'Harbor Notes',
+            slug: 'harbor-notes',
+        } as unknown as Work;
+        const event = new WorkInvitationIssuedEvent(
+            person('ja', 'Lio Park'),
+            work,
+            'owner-claim',
+            LINK,
+            'mara.lind@example.com',
+            new Date('2026-12-30T09:30:00.000Z'),
+            'mara-lind',
+            'fr',
+        );
+        await service.sendWorkInvitation(event);
+
+        const mail = sent();
+        expect(mail.subject).toBe('Revendiquez la propriété de Harbor Notes');
+        const html = render(mail);
+        expect(html).toContain("<html lang='fr'>");
+        expect(html).toContain('décembre 2026');
+    });
+
+    it('writes an organization invitation in the language of the invitee, bold where it puts the name', async () => {
+        await service.sendOrganizationInvitation({
+            recipientEmail: 'mara.lind@example.com',
+            organizationName: 'Harbor & Co',
+            inviterName: null,
+            acceptUrl: LINK,
+            expiresAt: new Date('2026-12-30T09:30:00.000Z'),
+            locale: 'ar',
+        });
+
+        const mail = sent();
+        const html = render(mail);
+        expect(html).toContain("<html lang='ar' dir='rtl'>");
+        expect(html).toContain('<bdi><strong>Harbor &amp; Co</strong></bdi>');
+        expect(html).toContain('<bdi>أحد زملائك في الفريق</bdi>');
+        expect(html).not.toContain('A teammate');
+    });
+
+    it('writes a budget alert in the language of the account, amounts included', async () => {
+        await service.sendBudgetAlertEmail('mara.lind@example.com', 'Mara Lind', {
+            workName: 'Harbor Notes',
+            scopeLabel: 'Gesamtes Work',
+            capability: 'ai-provider',
+            threshold: '100',
+            currentSpendCents: 10100,
+            capCents: 10000,
+            currency: 'usd',
+            periodLabel: 'Dezember 2026',
+            settingsUrl: LINK,
+            locale: 'de',
+        });
+
+        const mail = sent();
+        expect(mail.subject).toBe('[Ever Works] Budgetlimit für Harbor Notes erreicht');
+        expect(mail.context?.thresholdTitle).toBe('Budgetlimit erreicht');
+        expect(mail.context?.percentLabel).toBe('101\u00a0%');
+        expect(render(mail)).toContain('101,00');
+    });
+
+    it('writes the e-mail around a notification in the language of the account', async () => {
+        await service.sendNotificationEmail('mara.lind@example.com', 'Mara Lind', {
+            title: 'Build <b>finished</b>',
+            message: 'The site build finished.',
+            eventTitle: 'Builds & deploys',
+            actionUrl: '/works/w-1',
+            settingsPath: '/settings/notifications',
+            locale: 'de',
+        });
+
+        const mail = sent();
+        expect(mail.subject).toBe('[Ever Works] Build finished');
+        expect(mail.context?.actionLabel).toBe('Öffnen');
+        const html = render(mail);
+        expect(html).toContain('<strong>Builds &amp; deploys</strong>');
+        expect(html).toContain('Benachrichtigung');
+    });
+
+    it('keeps the punctuation of an English notification in place in a right-to-left e-mail', async () => {
+        await service.sendNotificationEmail('mara.lind@example.com', 'Mara Lind', {
+            title: 'Build finished for Harbor & Notes!',
+            message: 'The site build finished in 2 minutes.',
+            eventTitle: 'Builds',
+            actionUrl: '/works/w-1',
+            settingsPath: '/settings/notifications',
+            locale: 'ar',
+        });
+
+        const html = render(sent());
+        expect(html).toContain('<bdi>Build finished for Harbor &amp; Notes!</bdi>');
+        expect(html).toContain('<bdi>The site build finished in 2 minutes.</bdi>');
+    });
+
+    it('keeps the letters of a currency symbol together in a right-to-left budget alert', async () => {
+        const budget = {
+            workName: 'Harbor Notes',
+            scopeLabel: 'Work',
+            capability: 'ai-provider',
+            threshold: '90' as const,
+            currentSpendCents: 9050,
+            capCents: 10000,
+            currency: 'usd',
+            periodLabel: '2026',
+            settingsUrl: LINK,
+        };
+        await service.sendBudgetAlertEmail('mara.lind@example.com', 'Mara Lind', {
+            ...budget,
+            locale: 'ar',
+        });
+        expect(sent().context?.spentLabel).toBe('\u200f90.50\u00a0US$\u200e');
+        expect(sent().context?.capLabel).toBe('\u200f100.00\u00a0US$\u200e');
+        expect(render(sent())).toMatch(/<strong>Work:<\/strong>\s*<bdi>Harbor Notes<\/bdi><br/);
+        expect(sent().context?.thresholdSubtitle).toBe(
+            'تم استخدام 90\u200e%\u200e من حد هذه الفترة.',
+        );
+
+        sendMail.mockClear();
+        await service.sendBudgetAlertEmail('mara.lind@example.com', 'Mara Lind', {
+            ...budget,
+            locale: 'de',
+        });
+        expect(sent().context?.spentLabel).toBe('90,50\u00a0$');
+    });
+
+    it('keeps the provider login whole in a right-to-left ownership offer', async () => {
+        const work = {
+            id: 'work-1',
+            name: 'Harbor Notes',
+            slug: 'harbor-notes',
+        } as unknown as Work;
+        const event = new WorkInvitationIssuedEvent(
+            person('en', 'Lio Park'),
+            work,
+            'owner-claim',
+            LINK,
+            'mara.lind@example.com',
+            new Date('2026-12-30T09:30:00.000Z'),
+            'mara-lind',
+            'ar',
+        );
+        await service.sendWorkInvitation(event);
+
+        expect(render(sent())).toContain('<bdi>@mara-lind</bdi>');
     });
 
     it('writes an Arabic e-mail from right to left', async () => {
