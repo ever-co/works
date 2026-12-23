@@ -10,7 +10,7 @@ const IN_THEIR_OWN_PLACE = [
     {
         key: 'dashboard.workDetail.deploy.subdomain.helperSuffix',
         file: 'works/detail/deploy/SubdomainManagement.tsx',
-        place: /<div dir="ltr"[^>]*>\s*<Input\s[\s\S]*?\{hostSuffix\}/,
+        place: /<div\s+dir="ltr"[^>]*>\s*<Input\s[\s\S]*?\{hostSuffix\}/,
     },
     {
         key: 'dashboard.workDetail.settings.websiteConfig.sections.customMenu.pathPlaceholder',
