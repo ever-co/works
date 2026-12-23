@@ -8,11 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Power, PowerOff, Settings, Shield } from 'lucide-react';
 import { enableWorkPlugin, disableWorkPlugin } from '@/app/actions/plugins';
 import { PluginIcon } from '@/components/plugins/PluginIcon';
-import {
-    getCategoryLabel,
-    getCapabilityLabel,
-    HIDDEN_CAPABILITIES,
-} from '@/lib/utils/plugin-category-icons';
+import { HIDDEN_CAPABILITIES } from '@/lib/utils/plugin-category-icons';
+import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { WorkPluginSettingsModal } from './WorkPluginSettingsModal';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -24,6 +21,7 @@ interface WorkPluginCardProps {
 
 export function WorkPluginCard({ workId, plugin }: WorkPluginCardProps) {
     const t = useTranslations('dashboard.workPlugins');
+    const { categoryName, capabilityName } = usePluginNames();
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
     const [showModal, setShowModal] = useState(false);
@@ -147,7 +145,7 @@ export function WorkPluginCard({ workId, plugin }: WorkPluginCardProps) {
                 {/* Tags */}
                 <div className="flex flex-wrap gap-1 mb-auto">
                     <span className="text-[11px] px-1.5 py-0.5 rounded-md bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark">
-                        {getCategoryLabel(plugin.category)}
+                        {categoryName(plugin.category)}
                     </span>
                     {visibleCaps.slice(0, 2).map((cap) => (
                         <span
@@ -159,7 +157,7 @@ export function WorkPluginCard({ workId, plugin }: WorkPluginCardProps) {
                                     : 'bg-surface-tertiary dark:bg-surface-tertiary-dark text-text-muted dark:text-text-muted-dark',
                             )}
                         >
-                            {getCapabilityLabel(cap)}
+                            {capabilityName(cap)}
                             {plugin.activeCapabilities?.includes(cap) && ' \u2713'}
                         </span>
                     ))}

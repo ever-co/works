@@ -6,6 +6,7 @@ import { getCategoryLabel } from '@/lib/utils/plugin-category-icons';
 import { PluginSearchBar } from './PluginSearchBar';
 import { PluginCategoryFilter } from './PluginCategoryFilter';
 import { PluginGrid } from './PluginGrid';
+import { usePluginNames, type PluginNames } from './use-plugin-names';
 
 interface PluginsListProps {
     plugins: UserPlugin[];
@@ -24,19 +25,26 @@ function sortPlugins(a: UserPlugin, b: UserPlugin): number {
     return a.name.localeCompare(b.name);
 }
 
-function matchesSearch(plugin: UserPlugin, query: string): boolean {
-    const haystack = [
-        plugin.name,
-        plugin.description ?? '',
+/** People search by the name on the screen, and by the English one they may know from elsewhere. */
+function searchableNames(plugin: UserPlugin, names: PluginNames): string[] {
+    return [
+        names.categoryName(plugin.category),
+        ...plugin.capabilities.map(names.categoryName),
+        ...plugin.capabilities.map(names.capabilityName),
         getCategoryLabel(plugin.category),
         ...plugin.capabilities.map(getCategoryLabel),
-    ]
+    ];
+}
+
+function matchesSearch(plugin: UserPlugin, query: string, names: PluginNames): boolean {
+    const haystack = [plugin.name, plugin.description ?? '', ...searchableNames(plugin, names)]
         .join(' ')
         .toLowerCase();
     return haystack.includes(query);
 }
 
 export function PluginsList({ plugins, categories = [], initialQuery = '' }: PluginsListProps) {
+    const names = usePluginNames();
     const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
     const [showEnabledOnly, setShowEnabledOnly] = useState(false);
     const [searchQuery, setSearchQuery] = useState(initialQuery);
@@ -59,7 +67,7 @@ export function PluginsList({ plugins, categories = [], initialQuery = '' }: Plu
     const filteredPlugins = stablePlugins.filter((plugin) => {
         if (selectedCategory && plugin.category !== selectedCategory) return false;
         if (showEnabledOnly && !plugin.enabled) return false;
-        if (normalizedQuery && !matchesSearch(plugin, normalizedQuery)) return false;
+        if (normalizedQuery && !matchesSearch(plugin, normalizedQuery, names)) return false;
         return true;
     });
 
