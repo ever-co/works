@@ -12783,7 +12783,7 @@
             },
             "fields": {
                 "title": "Tiêu đề",
-                "titlePlaceholder": "vd. Thu nhập Stripe hàng tháng đạt {amount}",
+                "titlePlaceholder": "vd. Stripe: {amount}/tháng",
                 "description": "Mô tả",
                 "descriptionPlaceholder": "Thông tin thêm về Mục tiêu này (không bắt buộc)",
                 "goalKind": "Loại Mục tiêu",

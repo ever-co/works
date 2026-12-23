@@ -12783,7 +12783,7 @@
             },
             "fields": {
                 "title": "タイトル",
-                "titlePlaceholder": "例: Stripe の月間収入 {amount}",
+                "titlePlaceholder": "例: Stripe で月 {amount}",
                 "description": "説明",
                 "descriptionPlaceholder": "このゴールの補足情報（任意）",
                 "goalKind": "ゴールの種類",

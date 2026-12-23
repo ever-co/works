@@ -51,6 +51,21 @@ describe('SubdomainManagement', () => {
         expect(screen.queryByText('.ever.works')).toBeNull();
     });
 
+    it.each([
+        ['a live', true],
+        ['a waiting', false],
+    ])('%s address of digits keeps its order on a page from right to left', async (_, recordOk) => {
+        await renderCard({
+            subdomain: '2026',
+            fqdn: '2026.ever.works',
+            url: 'https://2026.ever.works',
+            recordOk,
+            editable: true,
+        });
+
+        expect(screen.getByText('2026.ever.works')).toHaveAttribute('dir', 'ltr');
+    });
+
     it('a Work on the platform zone keeps the platform suffix', async () => {
         await renderCard({
             subdomain: 'my-site',

@@ -128,7 +128,7 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
                 }
             }}
             className={cn(
-                'group flex items-start gap-3 rounded-lg border p-3 transition-colors outline-none',
+                'group relative flex flex-wrap items-start gap-x-3 gap-y-2 rounded-lg border p-3 ps-7 transition-colors outline-none',
                 'bg-card dark:bg-card-primary-dark border-card-border dark:border-white/9',
                 'hover:border-border-secondary dark:hover:border-white/20',
                 'focus-visible:ring-2 focus-visible:ring-primary/50',
@@ -138,11 +138,11 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
             <span
                 aria-hidden
                 className={cn(
-                    'mt-1 w-1 self-stretch rounded-full shrink-0',
+                    'absolute start-3 top-4 bottom-3 w-1 rounded-full',
                     fact.pinned ? 'bg-primary' : 'bg-surface-secondary dark:bg-white/10',
                 )}
             />
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 basis-60">
                 <p
                     data-testid={`fact-body-${fact.id}`}
                     className={cn(
@@ -217,7 +217,7 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
                 </div>
             </div>
 
-            <div className="flex items-center gap-0.5 shrink-0 flex-wrap justify-end">
+            <div className="ms-auto flex flex-wrap items-center justify-end gap-0.5">
                 {isLive && (
                     <>
                         <button

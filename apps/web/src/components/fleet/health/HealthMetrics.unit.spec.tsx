@@ -98,7 +98,7 @@ describe('HealthMetrics (spec S2, §5.2)', () => {
             /^Checked .* \(48 s ago\)$/,
         );
         expect(screen.getByTestId('fleet-health-footprint').textContent).toContain(
-            'about 10 000 samples a week',
+            'about 10,000 samples a week',
         );
     });
 

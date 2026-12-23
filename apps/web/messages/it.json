@@ -12783,7 +12783,7 @@
             },
             "fields": {
                 "title": "Titolo",
-                "titlePlaceholder": "es. ricavi mensili Stripe di {amount}",
+                "titlePlaceholder": "es. Stripe: {amount} al mese",
                 "description": "Descrizione",
                 "descriptionPlaceholder": "Contesto facoltativo per questo obiettivo",
                 "goalKind": "Tipo di obiettivo",
