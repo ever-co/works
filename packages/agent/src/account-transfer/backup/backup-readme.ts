@@ -38,7 +38,7 @@ export function buildReadme(input: BuildBackupReadmeInput): string {
 
     return `# Your Ever Works workspace backup
 
-This is a complete copy of the workspace **${manifest.workspace.displayName}**, taken on
+This is a backup copy of the workspace **${manifest.workspace.displayName}**, taken on
 ${manifest.producedAt} by ${manifest.account.displayName} (${manifest.account.email}).
 Archive format ${manifest.formatVersion}, written by build ${manifest.producedBy.build}.
 

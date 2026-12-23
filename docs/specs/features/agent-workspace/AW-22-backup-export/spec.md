@@ -540,7 +540,7 @@ that ship today, plus one banner on the Danger zone page.
 ```
 ┌───────────────────────────────────────────────────────────────────────┐
 │  ▣  Workspace backup                                                  │
-│     A complete copy of everything in this workspace.                  │
+│     A dated backup copy of this workspace.                            │
 │                                                                       │
 │     ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  (skeleton)      │
 │     ░░░░░░░░░░░░░░░░░░░                                               │
@@ -555,7 +555,7 @@ worse than a moment of nothing (FR-43, S-25).
 ```
 ┌───────────────────────────────────────────────────────────────────────┐
 │  ▣  Workspace backup                                                  │
-│     A complete copy of everything in this workspace.                  │
+│     A dated backup copy of this workspace.                            │
 │                                                                       │
 │     You have not taken a backup yet.                                  │
 │                                                                       │
@@ -752,7 +752,7 @@ is permanent."
 | Where                       | Copy                                                                                                                                                                    |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Card heading                | Workspace backup                                                                                                                                                        |
-| Card subtitle               | A complete copy of everything in this workspace.                                                                                                                        |
+| Card subtitle               | A dated backup copy of this workspace.                                                                                                                                  |
 | Primary button              | Create backup                                                                                                                                                           |
 | Button, running             | Preparing…                                                                                                                                                              |
 | Options toggle              | Options                                                                                                                                                                 |

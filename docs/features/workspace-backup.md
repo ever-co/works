@@ -1,15 +1,15 @@
 ---
 id: workspace-backup
-title: Workspace Backup (Complete Archive)
+title: Workspace Backup (Dated Archive)
 sidebar_label: Workspace Backup
 sidebar_position: 12
 ---
 
 # Workspace Backup
 
-A workspace backup is a single dated `.zip` holding everything Ever Works stores on one
-workspace's behalf, written next to a manifest that says exactly what is inside, what was
-trimmed and why, and which parts a restore could put back.
+A workspace backup is a single dated `.zip` holding one workspace's data, written next to a
+manifest that says exactly what is inside, what was trimmed and why, what is never included, and
+which parts a restore could put back.
 
 It sits **beside** [Data Management](./data-management.md), which is unchanged and still the
 right tool for a different job:
@@ -17,7 +17,7 @@ right tool for a different job:
 | Surface                                         | The question it answers                                                       |
 | ----------------------------------------------- | ----------------------------------------------------------------------------- |
 | Export / Import / GitHub Sync (Data Management) | "Give me a small, hand-editable, diffable file for moving a couple of Works." |
-| Workspace backup (this page)                    | "Give me everything, with evidence of what everything means."                 |
+| Workspace backup (this page)                    | "Give me one dated archive that states what it holds and what it leaves out." |
 
 Both remain available. Neither replaces the other.
 

@@ -235,6 +235,11 @@ describe('buildReadme', () => {
         expect(countReadmeWords(readmeWithOmittedFile())).toBeLessThan(400);
     });
 
+    it('does not call an archive complete while its own list says what is missing', () => {
+        expect(readme()).toContain('a backup copy of the workspace');
+        expect(readme()).not.toMatch(/complete copy/i);
+    });
+
     it('says when it was taken and whose workspace it is', () => {
         const text = readme();
         expect(text).toContain('Acme');
