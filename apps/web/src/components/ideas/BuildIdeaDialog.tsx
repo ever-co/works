@@ -168,7 +168,11 @@ export function BuildIdeaDialog({ idea, open, onOpenChange, onQueued }: BuildIde
                     <>
                         <div role="alert" className="py-6 text-center text-xs text-danger">
                             <p>{t('loadFailed')}</p>
-                            {state.reason && <p className="mt-1">{state.reason}</p>}
+                            {state.reason && (
+                                <p dir="auto" className="mt-1">
+                                    {state.reason}
+                                </p>
+                            )}
                         </div>
                         <DialogFooter className="mt-2 flex-wrap gap-2">
                             <Button
@@ -612,7 +616,11 @@ function PluginRow({
                     </label>
                     <PluginStatus plugin={plugin} />
                 </div>
-                {plugin.reason && <p className={cn(mutedText, 'mt-0.5')}>{plugin.reason}</p>}
+                {plugin.reason && (
+                    <p dir="auto" className={cn(mutedText, 'mt-0.5')}>
+                        {plugin.reason}
+                    </p>
+                )}
             </div>
         </div>
     );

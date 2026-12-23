@@ -151,7 +151,10 @@ export function InboxReplyComposer({
                                     )}
                                 </span>
                                 {option.description && (
-                                    <span className="block mt-0.5 text-xs text-text-secondary dark:text-text-secondary-dark">
+                                    <span
+                                        dir="auto"
+                                        className="block mt-0.5 text-xs text-text-secondary dark:text-text-secondary-dark"
+                                    >
                                         {option.description}
                                     </span>
                                 )}

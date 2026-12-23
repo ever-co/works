@@ -105,7 +105,10 @@ export async function EmbeddedKbViewer({ workId, idOrPath, className }: Embedded
                     {doc.title || doc.path}
                 </h3>
                 {doc.description ? (
-                    <p className="text-xs text-text-secondary dark:text-text-secondary-dark/80">
+                    <p
+                        dir="auto"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                    >
                         {doc.description}
                     </p>
                 ) : null}

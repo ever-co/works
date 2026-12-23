@@ -206,7 +206,10 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                     </div>
 
                                     {plugin.description && (
-                                        <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed">
+                                        <p
+                                            dir="auto"
+                                            className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed"
+                                        >
                                             {plugin.description}
                                         </p>
                                     )}

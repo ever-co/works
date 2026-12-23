@@ -73,7 +73,10 @@ export function CanvasOverlay() {
 
                 <div className="flex-1 overflow-auto p-4">
                     {active.description ? (
-                        <p className="mb-3 text-xs text-text-muted dark:text-text-muted-dark">
+                        <p
+                            dir="auto"
+                            className="mb-3 text-xs text-text-muted dark:text-text-muted-dark"
+                        >
                             {active.description}
                         </p>
                     ) : null}

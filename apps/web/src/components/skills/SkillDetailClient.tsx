@@ -107,7 +107,10 @@ export function SkillDetailClient({
                             </span>
                         </div>
                         {skill.description && (
-                            <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed">
+                            <p
+                                dir="auto"
+                                className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed"
+                            >
                                 {skill.description}
                             </p>
                         )}

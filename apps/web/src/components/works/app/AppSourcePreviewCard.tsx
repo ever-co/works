@@ -66,7 +66,7 @@ export function AppSourcePreviewCard({ preview }: { preview: AppSourceInspectRes
                 )}
             </div>
             {repository.description && (
-                <p className="text-sm text-text-secondary dark:text-text-secondary-dark">
+                <p dir="auto" className="text-sm text-text-secondary dark:text-text-secondary-dark">
                     {repository.description}
                 </p>
             )}

@@ -440,6 +440,7 @@ export function SessionDetailClient({
             {/* Live current-activity line — plain text by contract. */}
             {(run.currentActivity || run.summary || run.errorMessage) && (
                 <p
+                    dir="auto"
                     className={cn(
                         'text-xs',
                         run.errorMessage

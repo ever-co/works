@@ -144,7 +144,10 @@ function TemplateCard({
                     )}
                 </div>
             </div>
-            <p className="text-xs text-text-muted dark:text-text-muted-dark mt-2 leading-relaxed flex-1">
+            <p
+                dir="auto"
+                className="text-xs text-text-muted dark:text-text-muted-dark mt-2 leading-relaxed flex-1"
+            >
                 {entry.description}
             </p>
             {entry.tags && entry.tags.length > 0 && (

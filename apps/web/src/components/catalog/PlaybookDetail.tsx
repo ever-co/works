@@ -113,6 +113,7 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                         </span>
                     </div>
                     <p
+                        dir="auto"
                         lang="en"
                         className="text-sm text-text-secondary dark:text-text-secondary-dark"
                     >
@@ -120,6 +121,7 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                     </p>
                     {entry.summary && (
                         <p
+                            dir="auto"
                             lang="en"
                             className="max-w-3xl text-sm text-text-secondary dark:text-text-secondary-dark"
                         >
@@ -208,7 +210,9 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
 
             <div>
                 <Block label={t('detail.whenItRuns')}>
-                    <p lang="en">{entry.trigger.description}</p>
+                    <p dir="auto" lang="en">
+                        {entry.trigger.description}
+                    </p>
                 </Block>
                 <Block label={t('detail.whatItCosts')}>
                     <p title={t('cost.tooltip')}>

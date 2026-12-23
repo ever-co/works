@@ -768,7 +768,10 @@ export function AgentActivityClient({
                                                                             <h5 className="text-xs font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark">
                                                                                 {t('summary')}
                                                                             </h5>
-                                                                            <p className="text-xs text-text dark:text-text-dark whitespace-pre-wrap">
+                                                                            <p
+                                                                                dir="auto"
+                                                                                className="text-xs text-text dark:text-text-dark whitespace-pre-wrap"
+                                                                            >
                                                                                 {detail.summary}
                                                                             </p>
                                                                         </section>
@@ -778,7 +781,10 @@ export function AgentActivityClient({
                                                                             <h5 className="text-xs font-semibold uppercase tracking-wide text-red-600 dark:text-red-400">
                                                                                 {t('error')}
                                                                             </h5>
-                                                                            <p className="text-xs text-red-600 dark:text-red-400 whitespace-pre-wrap break-all">
+                                                                            <p
+                                                                                dir="auto"
+                                                                                className="text-xs text-red-600 dark:text-red-400 whitespace-pre-wrap break-all"
+                                                                            >
                                                                                 {
                                                                                     detail.errorMessage
                                                                                 }
@@ -826,7 +832,10 @@ export function AgentActivityClient({
                                                                                                 }
                                                                                             </span>
                                                                                             <div className="min-w-0 flex-1">
-                                                                                                <p className="text-text dark:text-text-dark whitespace-pre-wrap break-words">
+                                                                                                <p
+                                                                                                    dir="auto"
+                                                                                                    className="text-text dark:text-text-dark whitespace-pre-wrap break-words"
+                                                                                                >
                                                                                                     {
                                                                                                         log.message
                                                                                                     }

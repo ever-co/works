@@ -868,7 +868,10 @@ function WebSearchResult({ output }: { output: unknown }) {
                         {t('unavailable')}
                     </span>
                 </div>
-                <p className="text-[11px] text-text-muted dark:text-text-muted-dark mb-2">
+                <p
+                    dir="auto"
+                    className="text-[11px] text-text-muted dark:text-text-muted-dark mb-2"
+                >
                     {data.message}
                 </p>
                 {safeSetupUrl && (

@@ -184,7 +184,10 @@ export function DynamicPluginFields({
                                 maxLength={field.validation?.max}
                             />
                             {field.description && (
-                                <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
+                                <p
+                                    dir="auto"
+                                    className="mt-1 text-xs text-text-muted dark:text-text-muted-dark"
+                                >
                                     {field.description}
                                 </p>
                             )}
@@ -231,7 +234,10 @@ export function DynamicPluginFields({
                                 ))}
                             </Select>
                             {field.description && (
-                                <p className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark">
+                                <p
+                                    dir="auto"
+                                    className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark"
+                                >
                                     {field.description}
                                 </p>
                             )}
@@ -312,7 +318,10 @@ export function DynamicPluginFields({
                                         {group.title}
                                     </h3>
                                     {group.description && (
-                                        <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 font-normal">
+                                        <p
+                                            dir="auto"
+                                            className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 font-normal"
+                                        >
                                             {group.description}
                                         </p>
                                     )}
@@ -336,7 +345,10 @@ export function DynamicPluginFields({
                                     {group.title}
                                 </h3>
                                 {group.description && (
-                                    <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5">
+                                    <p
+                                        dir="auto"
+                                        className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5"
+                                    >
                                         {group.description}
                                     </p>
                                 )}
@@ -411,7 +423,7 @@ function JsonField({ field, value, onChange }: JsonFieldProps) {
             />
             {error && <p className="mt-1 text-xs text-danger">{error}</p>}
             {!error && field.description && (
-                <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
+                <p dir="auto" className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                     {field.description}
                 </p>
             )}
@@ -507,7 +519,7 @@ function TagsField({ field, value, onChange }: TagsFieldProps) {
                 </div>
             </div>
             {field.description && (
-                <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
+                <p dir="auto" className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                     {field.description}
                 </p>
             )}

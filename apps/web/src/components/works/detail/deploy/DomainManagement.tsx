@@ -304,7 +304,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                                 <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark">
                                                                     {v.type}
                                                                 </span>
-                                                                <span>{v.reason}</span>
+                                                                <span dir="auto">{v.reason}</span>
                                                             </div>
                                                             <div className="grid grid-cols-[auto_1fr_auto] gap-2 items-center font-mono text-xs bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded p-2">
                                                                 <span className="text-text-muted dark:text-text-muted-dark">

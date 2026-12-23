@@ -108,7 +108,10 @@ export function DeployProviderSelector({
                                         {provider.name}
                                     </p>
                                     {provider.description && (
-                                        <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                                        <p
+                                            dir="auto"
+                                            className="text-xs text-text-muted dark:text-text-muted-dark"
+                                        >
                                             {provider.description}
                                         </p>
                                     )}

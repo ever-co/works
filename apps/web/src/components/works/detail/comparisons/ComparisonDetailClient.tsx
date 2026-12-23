@@ -243,7 +243,10 @@ export function ComparisonDetailClient({
                 <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-text-secondary dark:text-text-secondary-dark opacity-50">
                     {t('detail.summary')}
                 </p>
-                <p className="text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark">
+                <p
+                    dir="auto"
+                    className="text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark"
+                >
                     {comparison.summary}
                 </p>
             </div>

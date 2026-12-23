@@ -592,6 +592,13 @@ select:-webkit-autofill:focus {
         text-align: -webkit-match-parent;
         text-align: match-parent;
     }
+    /* In a Markdown text every paragraph chooses its reading order. The sides of the page stay,
+       so the marker of a list does not leave its place. */
+    .prose :is(p, li, h1, h2, h3, h4, h5, h6) {
+        unicode-bidi: plaintext;
+        text-align: -webkit-match-parent;
+        text-align: match-parent;
+    }
 }
 
 /* ─── GenerationProgress ──────────────────────────────────────────────────── */

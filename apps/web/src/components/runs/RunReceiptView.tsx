@@ -81,7 +81,10 @@ export function RunReceiptView({
         <div className="space-y-5" data-testid="run-receipt">
             <Section title={t('summary')} testId="run-receipt-summary">
                 {row.summary ? (
-                    <p className="text-sm text-text dark:text-text-dark whitespace-pre-wrap break-words">
+                    <p
+                        dir="auto"
+                        className="text-sm text-text dark:text-text-dark whitespace-pre-wrap break-words"
+                    >
                         {row.summary}
                     </p>
                 ) : (
@@ -96,7 +99,10 @@ export function RunReceiptView({
                             <AlertTriangle className="w-3.5 h-3.5" aria-hidden />
                             {t('exactError')}
                         </p>
-                        <p className="text-xs font-mono text-red-800 dark:text-red-200 whitespace-pre-wrap break-words">
+                        <p
+                            dir="auto"
+                            className="text-xs font-mono text-red-800 dark:text-red-200 whitespace-pre-wrap break-words"
+                        >
                             {row.errorMessage ?? '—'}
                         </p>
                     </div>

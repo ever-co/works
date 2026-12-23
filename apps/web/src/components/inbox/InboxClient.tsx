@@ -450,7 +450,10 @@ export function InboxClient({
                                 </div>
                             )}
 
-                            <p className="whitespace-pre-wrap text-sm text-text dark:text-text-dark">
+                            <p
+                                dir="auto"
+                                className="whitespace-pre-wrap text-sm text-text dark:text-text-dark"
+                            >
                                 {active.body}
                             </p>
 

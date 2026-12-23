@@ -662,7 +662,7 @@ function HitlQuestionView({ props }: { props: Record<string, unknown> }) {
     return (
         <div className="space-y-3">
             <div>
-                <p className="text-xs font-medium text-text dark:text-text-dark">
+                <p dir="auto" className="text-xs font-medium text-text dark:text-text-dark">
                     {question.prompt}
                 </p>
                 {question.context ? (
@@ -715,7 +715,10 @@ function HitlOptionList({
                             {option.label}
                         </span>
                         {option.description ? (
-                            <span className="block text-[10px] text-text-muted dark:text-text-muted-dark">
+                            <span
+                                dir="auto"
+                                className="block text-[10px] text-text-muted dark:text-text-muted-dark"
+                            >
                                 {option.description}
                             </span>
                         ) : null}
@@ -824,7 +827,7 @@ function HitlAnswerView({ props }: { props: Record<string, unknown> }) {
                 </p>
             </div>
             {answer.kind === 'approval' && answer.note ? (
-                <p className="text-[11px] text-text-muted dark:text-text-muted-dark">
+                <p dir="auto" className="text-[11px] text-text-muted dark:text-text-muted-dark">
                     {answer.note}
                 </p>
             ) : null}
