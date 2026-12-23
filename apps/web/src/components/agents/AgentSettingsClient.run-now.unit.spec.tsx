@@ -118,11 +118,12 @@ describe('AgentSettingsClient — Run now', () => {
         },
     );
 
-    it('disables Run now while the Agent is running', () => {
+    it('disables Run now while the Agent is running, next to Pause', () => {
         render(<AgentSettingsClient agent={agent('running')} />);
 
         expect(screen.getByTestId('agent-run-now')).toBeDisabled();
         expect(screen.getByTestId('agent-run-now-reason')).toHaveTextContent('runReasonRunning');
+        expect(actionsRow().getByText('pause')).toBeInTheDocument();
     });
 
     it('disables Run now for an archived Agent, next to Restore', () => {

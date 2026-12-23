@@ -21,6 +21,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { canPauseAgent, canResumeAgent } from '@/components/agents/agent-status-actions';
 import { AssignWorkAgentDialog } from './AssignWorkAgentDialog';
 
 /**
@@ -43,7 +44,7 @@ import { AssignWorkAgentDialog } from './AssignWorkAgentDialog';
  * the Agent's status tone, tone-mapped status badge with the translated
  * `agentsPage.card.status*` labels) and expose a hover pause/resume
  * quick action mirroring the AgentSettingsClient semantics: pause is
- * offered for `active`, resume for `draft`/`paused`/`error`. All other
+ * offered for `active`/`running`, resume for `draft`/`paused`/`error`. All other
  * copy lives under `dashboard.workDetail.agentsDropdown`.
  */
 
@@ -145,11 +146,11 @@ export function WorkAgentsDropdown({
     };
 
     const toggleStatus = (agent: Agent) => {
-        const action = agent.status === 'active' ? 'pause' : 'resume';
+        const shouldPause = canPauseAgent(agent.status);
         setPending({ id: agent.id, kind: 'status' });
         startTransition(async () => {
             try {
-                if (action === 'pause') {
+                if (shouldPause) {
                     await pauseAgentAction(agent.id);
                     toast.success(tDropdown('pausedToast'));
                 } else {
@@ -217,11 +218,8 @@ export function WorkAgentsDropdown({
                             </div>
                         ) : (
                             agents.map((agent) => {
-                                const canPause = agent.status === 'active';
-                                const canResume =
-                                    agent.status === 'draft' ||
-                                    agent.status === 'paused' ||
-                                    agent.status === 'error';
+                                const canPause = canPauseAgent(agent.status);
+                                const canResume = canResumeAgent(agent.status);
                                 const isPending = pending?.id === agent.id;
                                 const isStatusPending = isPending && pending?.kind === 'status';
                                 const isUnassignPending = isPending && pending?.kind === 'unassign';
