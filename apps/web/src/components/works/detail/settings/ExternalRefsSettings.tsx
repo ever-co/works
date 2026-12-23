@@ -223,7 +223,7 @@ export function ExternalRefsSettings() {
                         disabled={pending || !dirty}
                         data-testid="external-refs-save"
                     >
-                        {pending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
+                        {pending && <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />}
                         {t('save')}
                     </Button>
                 </div>

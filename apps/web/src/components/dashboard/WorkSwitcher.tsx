@@ -330,7 +330,7 @@ export function WorkSwitcher() {
 
                     <ComboboxOptions
                         className={cn(
-                            'absolute left-0 top-full z-50 mt-2 w-full overflow-hidden rounded-xl border shadow-xl',
+                            'absolute start-0 top-full z-50 mt-2 w-full overflow-hidden rounded-xl border shadow-xl',
                             'border-border dark:border-border-dark',
                             'bg-white dark:bg-surface-dark',
                             'max-h-80 p-1',

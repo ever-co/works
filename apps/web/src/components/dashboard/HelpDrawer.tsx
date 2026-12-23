@@ -113,7 +113,7 @@ function OnboardingEntry({
                 }}
                 className={cn(
                     CARD,
-                    'w-full p-4 text-left transition-colors',
+                    'w-full p-4 text-start transition-colors',
                     'bg-surface dark:bg-surface-secondary-dark',
                     'hover:border-primary/50',
                 )}
@@ -449,7 +449,7 @@ export function HelpDrawer({
                                                                     <div className={CARD}>
                                                                         <DisclosureButton
                                                                             className={cn(
-                                                                                'flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left',
+                                                                                'flex w-full items-center justify-between gap-3 px-4 py-2.5 text-start',
                                                                                 'transition-colors',
                                                                                 'hover:bg-surface dark:hover:bg-surface-secondary-dark',
                                                                             )}

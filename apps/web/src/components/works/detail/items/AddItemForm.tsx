@@ -290,7 +290,7 @@ export const AddItemForm = memo(function AddItemForm({
                             ) : (
                                 <Link2 className="w-4 h-4" />
                             )}
-                            <span className="ml-2">{t('extract')}</span>
+                            <span className="ms-2">{t('extract')}</span>
                         </Button>
                     </div>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark">
@@ -601,7 +601,7 @@ const ImagesField = memo(function ImagesField({
                         ) : (
                             <Camera className="w-4 h-4" />
                         )}
-                        <span className="ml-2">{t('captureScreenshot')}</span>
+                        <span className="ms-2">{t('captureScreenshot')}</span>
                     </Button>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark">
                         {t('captureScreenshotHelp')}

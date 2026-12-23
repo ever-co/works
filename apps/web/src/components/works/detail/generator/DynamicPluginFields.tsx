@@ -165,7 +165,7 @@ export function DynamicPluginFields({
                             <label className="block text-sm font-medium text-text dark:text-text-dark mb-1">
                                 {field.label}
                                 {field.validation?.required && (
-                                    <span className="text-danger ml-1">*</span>
+                                    <span className="text-danger ms-1">*</span>
                                 )}
                             </label>
                             <textarea
@@ -212,7 +212,7 @@ export function DynamicPluginFields({
                                 <label className="block text-sm font-medium text-text dark:text-text-dark mb-2">
                                     {field.label}
                                     {field.validation?.required && (
-                                        <span className="text-danger ml-1">*</span>
+                                        <span className="text-danger ms-1">*</span>
                                     )}
                                 </label>
                             )}
@@ -406,7 +406,7 @@ function JsonField({ field, value, onChange }: JsonFieldProps) {
         <div>
             <label className="block text-sm font-medium text-text dark:text-text-dark mb-1">
                 {field.label}
-                {field.validation?.required && <span className="text-danger ml-1">*</span>}
+                {field.validation?.required && <span className="text-danger ms-1">*</span>}
             </label>
             <textarea
                 value={rawText}
@@ -466,7 +466,7 @@ function TagsField({ field, value, onChange }: TagsFieldProps) {
         <div>
             <label className="block text-sm font-medium text-text dark:text-text-dark mb-1">
                 {field.label}
-                {field.validation?.required && <span className="text-danger ml-1">*</span>}
+                {field.validation?.required && <span className="text-danger ms-1">*</span>}
             </label>
             <div
                 className={cn(

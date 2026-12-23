@@ -88,10 +88,10 @@ export function InfoPopover({
                     aria-label={title}
                     className={cn(
                         'absolute z-50 top-full mt-2 w-72 max-w-[min(18rem,calc(100vw-2rem))]',
-                        'rounded-lg border p-3 shadow-lg text-left',
+                        'rounded-lg border p-3 shadow-lg text-start',
                         'bg-card dark:bg-gray-900',
                         'border-card-border dark:border-border-secondary-dark',
-                        align === 'end' ? 'right-0' : 'left-0',
+                        align === 'end' ? 'end-0' : 'start-0',
                     )}
                     data-testid="info-popover-panel"
                 >

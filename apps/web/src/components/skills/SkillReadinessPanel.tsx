@@ -206,13 +206,13 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                     </p>
                 ) : (
                     <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs">
+                        <table className="w-full text-start text-xs">
                             <thead className="text-text-muted dark:text-text-muted-dark">
                                 <tr>
-                                    <th scope="col" className="py-1 pr-3 font-medium">
+                                    <th scope="col" className="py-1 pe-3 font-medium">
                                         {t('columnKind')}
                                     </th>
-                                    <th scope="col" className="py-1 pr-3 font-medium">
+                                    <th scope="col" className="py-1 pe-3 font-medium">
                                         {t('columnName')}
                                     </th>
                                     <th scope="col" className="py-1 font-medium">
@@ -230,10 +230,10 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                                             data-status={requirement.status}
                                             className="border-t border-border/40 dark:border-border-dark/40"
                                         >
-                                            <td className="py-1.5 pr-3 text-text-secondary dark:text-text-secondary-dark">
+                                            <td className="py-1.5 pe-3 text-text-secondary dark:text-text-secondary-dark">
                                                 {t(SKILL_REQUIREMENT_KIND_KEYS[requirement.kind])}
                                             </td>
-                                            <td className="py-1.5 pr-3 font-mono text-text dark:text-text-dark">
+                                            <td className="py-1.5 pe-3 font-mono text-text dark:text-text-dark">
                                                 {requirement.id}
                                             </td>
                                             <td className="py-1.5 text-text-secondary dark:text-text-secondary-dark">
