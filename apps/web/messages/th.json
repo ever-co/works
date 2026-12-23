@@ -5091,7 +5091,7 @@
             },
             "plugins": {
                 "configure": "ตั้งค่า",
-                "configureCategory": "กำหนดค่า{category}",
+                "configureCategory": "กำหนดค่า {category}",
                 "noPluginsInCategory": "ไม่มีพลักอินในหมวดนี้",
                 "requiredSettingsMissing": "การตั้งค่าที่จำเป็นยังไม่ได้ตั้งค่า",
                 "backToCategory": "กลับไปที่ {category}",

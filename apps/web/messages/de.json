@@ -5322,7 +5322,7 @@
                 "dns": "DNS-Anbieter",
                 "secret-store-resolver": "Geheimnisspeicher",
                 "job-runtime": "Job-Laufzeitumgebungen",
-                "memory": "Speicher-Frameworks",
+                "memory": "Memory-Frameworks",
                 "rag": "RAG-Pipelines",
                 "metrics": "Metriken",
                 "app-dependency": "App-Abhängigkeiten",

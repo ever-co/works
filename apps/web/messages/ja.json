@@ -5075,7 +5075,7 @@
                 "storage": "ストレージ",
                 "database": "データベース",
                 "email-provider": "メール プロバイダー",
-                "notification-channel": "通知チャネル",
+                "notification-channel": "通知チャンネル",
                 "connector": "コネクタ",
                 "vector-store": "ベクトル ストア",
                 "dns": "DNS プロバイダー",
