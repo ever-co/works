@@ -13,6 +13,7 @@ import {
     groupCountChart,
     boardArtifact,
     countStat,
+    isInstant,
 } from './reports-aggregate';
 import {
     createReportTexts,
@@ -97,6 +98,20 @@ const FIGURE_LABELS: Record<string, ReportLabel> = {
 function figureLabel(texts: ReportTexts, key: string): string {
     if (Object.hasOwn(FIGURE_LABELS, key)) return texts.label(FIGURE_LABELS[key]);
     return labelize(key.replace(/cents/i, ''));
+}
+
+/** What a tile of the spend card shows, or null for a field that is no figure, such as `userId`. */
+function spendFigure(texts: ReportTexts, key: string, value: unknown): string | number | null {
+    if (typeof value === 'number') {
+        if (/cents/i.test(key)) return `$${money(value).toFixed(2)}`;
+        if (key === 'percentUsed') return Math.round(value);
+        return value;
+    }
+    const isShortText = typeof value === 'string' && value.length < 40;
+    if (!isShortText || key.endsWith('Id')) return null;
+    if (!isInstant(value)) return value;
+    if (key === 'periodEnd') return texts.lastDayBefore(value);
+    return texts.day(value);
 }
 
 async function fetchArray(
@@ -272,15 +287,8 @@ const REPORTS: ReportDef[] = [
             const obj = (res.data ?? {}) as Record<string, unknown>;
             const stats: Array<{ label: string; value: string | number; hint?: string }> = [];
             for (const [key, value] of Object.entries(obj)) {
-                if (typeof value === 'number') {
-                    const isCents = /cents/i.test(key);
-                    stats.push({
-                        label: figureLabel(texts, key),
-                        value: isCents ? `$${money(value).toFixed(2)}` : value,
-                    });
-                } else if (typeof value === 'string' && value.length < 40) {
-                    stats.push({ label: figureLabel(texts, key), value });
-                }
+                const figure = spendFigure(texts, key, value);
+                if (figure !== null) stats.push({ label: figureLabel(texts, key), value: figure });
             }
             if (!stats.length) return { error: texts.problem('noData') };
             return {

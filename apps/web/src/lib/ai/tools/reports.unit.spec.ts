@@ -79,6 +79,29 @@ describe('the report tools', () => {
         });
     });
 
+    it('show every figure of an account, with days for a person and without its id', async () => {
+        answerWith({
+            userId: '3f0c1d52-9a77-4c1e-8f43-2b6d5e7a9c10',
+            periodStart: '2026-12-01T00:00:00.000Z',
+            periodEnd: '2027-01-01T00:00:00.000Z',
+            currentSpendCents: 125050,
+            capCents: 500000,
+            currency: 'usd',
+            percentUsed: 25.01,
+            allowOverage: false,
+            blocked: false,
+        });
+        const { artifact } = await run(buildReportTools('de'), 'account_spend_overview');
+        expect(artifact).toHaveProperty('stats', [
+            { label: 'Beginn des Zeitraums', value: '01.12.2026' },
+            { label: 'Ende des Zeitraums', value: '31.12.2026' },
+            { label: 'Aktuelle Ausgaben', value: '$1250.50' },
+            { label: 'Monatslimit', value: '$5000.00' },
+            { label: 'Währung', value: 'usd' },
+            { label: 'Verbraucht in Prozent', value: 25 },
+        ]);
+    });
+
     it('write the month of a budget in the language of the page', async () => {
         answerWith({ totalSpendCents: 0, periodStart: '2026-12-01T00:00:00.000Z' });
         const { artifact } = await run(buildReportTools('de'), 'work_usage_overview', 'work-1');

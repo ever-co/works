@@ -37,6 +37,14 @@ export function toArray(data: unknown): Record<string, unknown>[] {
     return [];
 }
 
+const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+
+/** A point in time the way the API sends it: `2026-12-01T00:00:00.000Z`. */
+export function isInstant(value: unknown): value is string {
+    if (typeof value !== 'string' || !INSTANT.test(value)) return false;
+    return !Number.isNaN(Date.parse(value));
+}
+
 export function labelize(value: unknown): string {
     if (value === undefined || value === null || value === '') return 'Unknown';
     return String(value)
