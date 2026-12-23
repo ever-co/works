@@ -348,6 +348,22 @@ describe('OrganizationInvitationFlowService.inviteForIntegration', () => {
         expect(mail.sendOrganizationInvitation).not.toHaveBeenCalled();
     });
 
+    it.each([true, false])(
+        'invite(): refuses the Tenant owner as already a member (email verified: %s), writing and sending nothing',
+        async (emailVerified) => {
+            const { service, members, mail, invitations } = build({
+                existingUser: { id: 'u-owner', tenantId: 'ten-1', emailVerified },
+                owner: 'u-owner',
+            });
+            await expect(
+                service.invite('org-1', 'u-actor', 'owner@example.com'),
+            ).rejects.toMatchObject({ message: 'user_already_a_member' });
+            expect(members.create).not.toHaveBeenCalled();
+            expect(invitations.issue).not.toHaveBeenCalled();
+            expect(mail.sendOrganizationInvitation).not.toHaveBeenCalled();
+        },
+    );
+
     it('invite(): does NOT adopt an unverified person of the Tenant, mails a token instead', async () => {
         const { service, members, mail, invitations } = build({
             existingUser: { id: 'u-squat', tenantId: 'ten-1', emailVerified: false },
