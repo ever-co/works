@@ -424,7 +424,7 @@
                 "detail": "มาเริ่มตั้งค่ากันเลย เชื่อมต่อผู้ให้บริการของคุณด้านล่าง จากนั้นสร้าง Work แรกของคุณ",
                 "feature1": {
                     "title": "เนื้อหาที่ขับเคลื่อนด้วย AI",
-                    "description": "สร้างและเสริมข้อมูลรายการงานโดยอัตโนมัติโดยใช้ผู้ให้บริการ AI ของคุณ"
+                    "description": "สร้างและเสริมข้อมูลรายการโดยอัตโนมัติโดยใช้ผู้ให้บริการ AI ของคุณ"
                 },
                 "feature2": {
                     "title": "เผยแพร่ทันที",
@@ -4638,7 +4638,7 @@
                     "workDeleted": "ลบ Work แล้ว",
                     "pluginEnabled": "เปิดใช้งานปลั๊กอิน",
                     "pluginDisabled": "ปิดใช้งานปลั๊กอิน",
-                    "pluginConfigured": "ตั้งค่าหน่วยเสริม",
+                    "pluginConfigured": "ตั้งค่าปลั๊กอิน",
                     "memberInvited": "เชิญสมาชิก",
                     "memberRoleChanged": "เปลี่ยนบทบาท",
                     "memberRemoved": "ลบสมาชิก",
@@ -5331,9 +5331,9 @@
                     "summary": "สรุปการนำเข้า",
                     "works": "Works",
                     "items": "รายการ",
-                    "userPlugins": "พลักอินผู้ใช้",
+                    "userPlugins": "ปลั๊กอินผู้ใช้",
                     "version": "เวอร์ชันรูปแบบ",
-                    "missingPlugins": "พลักอินเหล่านี้ไม่ได้ติดตั้งและจะถูกข้าม",
+                    "missingPlugins": "ปลั๊กอินเหล่านี้ไม่ได้ติดตั้งและจะถูกข้าม",
                     "conflicts": "ข้อขัดแย้ง Slug",
                     "existingWork": "ที่มีอยู่",
                     "incoming": "ที่กำลังมา",
@@ -5355,7 +5355,7 @@
                     "worksCreated": "Works ที่สร้าง",
                     "worksUpdated": "Works ที่อัปเดต",
                     "worksSkipped": "Works ที่ข้าม",
-                    "pluginsImported": "พลักอินที่นำเข้า",
+                    "pluginsImported": "ปลั๊กอินที่นำเข้า",
                     "agentsImported": "เอเจนต์ที่นำเข้า",
                     "agentsSkipped": "เอเจนต์ที่ข้าม",
                     "skillsImported": "ทักษะที่นำเข้า",
@@ -5404,12 +5404,12 @@
             },
             "plugins": {
                 "configure": "ตั้งค่า",
-                "noPluginsInCategory": "ไม่มีพลักอินในหมวดนี้",
+                "noPluginsInCategory": "ไม่มีปลั๊กอินในหมวดนี้",
                 "requiredSettingsMissing": "การตั้งค่าที่จำเป็นยังไม่ได้ตั้งค่า",
                 "backToCategory": "กลับไปที่ {category}",
                 "pipelineDefault": {
                     "title": "Pipeline เริ่มต้น",
-                    "description": "เลือก pipeline ที่ใช้เป็นค่าเริ่มต้นเมื่อสร้างรายการงาน",
+                    "description": "เลือก pipeline ที่ใช้เป็นค่าเริ่มต้นเมื่อสร้างรายการ",
                     "autoLabel": "อัตโนมัติ",
                     "autoDescription": "ใช้ pipeline ที่ระบบเลือกให้สำหรับแต่ละ Work",
                     "enforceLabel": "บังคับใช้ค่าเริ่มต้นนี้",
@@ -6802,7 +6802,7 @@
             "admin": {
                 "everId": {
                     "title": "Ever ID",
-                    "subtitle": "ให้ผู้ใช้เข้าสู่ระบบ Ever Works ด้วย Ever ID ค่าด้านล่างมาจากสภาพแวดล้อมหรือการตั้งค่าหน่วยเสริม",
+                    "subtitle": "ให้ผู้ใช้เข้าสู่ระบบ Ever Works ด้วย Ever ID ค่าด้านล่างมาจากสภาพแวดล้อมหรือการตั้งค่าปลั๊กอิน",
                     "status": {
                         "title": "สถานะ",
                         "state": "การเข้าสู่ระบบด้วย Ever ID",
@@ -6837,7 +6837,7 @@
                     "secretSet": "•••••• (ตั้งค่าแล้ว)",
                     "sources": {
                         "title": "ที่มาของแต่ละค่า",
-                        "admin": "การตั้งค่าหน่วยเสริม",
+                        "admin": "การตั้งค่าปลั๊กอิน",
                         "env": "สภาพแวดล้อม",
                         "platform": "Ever Platform",
                         "default": "ค่าเริ่มต้น",
@@ -12374,7 +12374,7 @@
                 "title": "การแจ้งเตือนในแอป",
                 "newItems": {
                     "label": "รายการใหม่",
-                    "description": "แสดงการแจ้งเตือนสำหรับรายการงานใหม่"
+                    "description": "แสดงการแจ้งเตือนสำหรับรายการใหม่"
                 },
                 "comments": {
                     "label": "ความคิดเห็น",
