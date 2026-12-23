@@ -99,7 +99,7 @@ Each incoming request is checked against all three windows simultaneously. A req
 | Medium | 10s    | 300   | Sustained traffic smoothing               |
 | Long   | 60s    | 1000  | Overall per-minute cap                    |
 
-By default, the Throttler uses the client IP address as the tracking key.
+`UserAwareThrottlerGuard` counts a signed-in caller by user and everyone else by IP address. An integration key has limits of its own.
 
 ## Per-Route Customization
 
@@ -128,30 +128,21 @@ export class AuthController {
 
 ## User-Based Rate Limiting
 
-To rate-limit by authenticated user instead of IP, extend the `ThrottlerGuard`:
+The global guard, `UserAwareThrottlerGuard` (`apps/api/src/config/user-aware-throttler.guard.ts`), already counts by user. It extends `ThrottlerGuard` and decides whom a request counts for. In short:
 
 ```typescript
-import { ThrottlerGuard } from '@nestjs/throttler';
-import { Injectable, ExecutionContext } from '@nestjs/common';
-
 @Injectable()
-export class UserThrottlerGuard extends ThrottlerGuard {
-	protected async getTracker(req: Record<string, any>): Promise<string> {
-		// Use user ID if authenticated, fall back to IP
-		return req.user?.sub || req.ip;
+export class UserAwareThrottlerGuard extends ThrottlerGuard {
+	protected getTracker(req: ThrottledRequest): Promise<string> {
+		// The user when there is one, otherwise the IP address
+		const userId = firstString(req.user?.userId, req.user?.id, req.user?.sub);
+		if (userId) return Promise.resolve(`user:${userId}`);
+		return Promise.resolve(`ip:${req.ip}`);
 	}
 }
 ```
 
-Register as an APP_GUARD replacement or apply per-controller:
-
-```typescript
-@UseGuards(UserThrottlerGuard)
-@Controller('works')
-export class WorksController {
-	// All routes in this controller use user-based throttling
-}
-```
+It runs after `AuthSessionGuard`, so the user is known by then. No controller has to add a guard for this.
 
 ## Sensitive Endpoint Protection
 
