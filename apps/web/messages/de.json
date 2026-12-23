@@ -9686,6 +9686,30 @@
                     "currentValue": "Festgelegt: {masked}",
                     "notSet": "Nicht festgelegt",
                     "hint": "Wird bei der nächsten Bereitstellung angewendet. Verschlüsselt gespeichert; Werte werden nie wieder vollständig angezeigt."
+                },
+                "runtimeEnv": {
+                    "title": "Datenbank und Umgebung",
+                    "loading": "Wird geladen…",
+                    "loadFailed": "Die Laufzeitumgebung konnte nicht geladen werden",
+                    "switchedToShared": "Auf Ever Works DB umgestellt. Stellen Sie die Website neu bereit, damit die Änderung live wirksam wird.",
+                    "saved": "DATABASE_URL gespeichert. Stellen Sie die Website neu bereit, damit die Änderung live wirksam wird.",
+                    "saveFailed": "Die Datenbankeinstellungen konnten nicht gespeichert werden",
+                    "testSucceeded": "Verbindung erfolgreich.",
+                    "testFailed": "Verbindung fehlgeschlagen.",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "Für Sie verwaltet",
+                    "customTitle": "Eigene DB",
+                    "customSubtitle": "Selbst mitgebracht",
+                    "sharedActive": "Sie verwenden Ever Works DB",
+                    "sharedNote": "Für dieses Work wird automatisch eine verwaltete Datenbank eingerichtet, Verbindungsdaten sind nicht nötig. Wechseln Sie oben zu „{custom}“, um Ihre eigene zu verwenden.",
+                    "useShared": "Ever Works DB verwenden",
+                    "valueUnavailable": "Der aktuelle Wert ist nicht verfügbar. Versuchen Sie es erneut, um ihn anzuzeigen oder zu ändern.",
+                    "notConfigured": "Nicht konfiguriert. Funktionen, die eine Datenbank brauchen (Anmeldungen, Einreichungen, Favoriten), sind auf dieser Website erst verfügbar, wenn sie festgelegt ist.",
+                    "testButton": "Testen",
+                    "saveButton": "Speichern",
+                    "hint": "Wird beim nächsten Deployment angewendet. Verschlüsselt gespeichert, maskiert angezeigt.",
+                    "managedTitle": "Von Ever Works verwaltet",
+                    "managedNote": "Automatisch von der Plattform erzeugt und nicht bearbeitbar."
                 }
             },
             "kb": {

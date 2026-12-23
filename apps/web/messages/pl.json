@@ -9446,6 +9446,30 @@
                     "currentValue": "Ustawiono: {masked}",
                     "notSet": "Nie ustawiono",
                     "hint": "Zmiany są stosowane przy następnym wdrożeniu. Wartości są przechowywane w postaci zaszyfrowanej i nigdy więcej nie są pokazywane w całości."
+                },
+                "runtimeEnv": {
+                    "title": "Baza danych i środowisko",
+                    "loading": "Ładowanie…",
+                    "loadFailed": "Nie udało się wczytać środowiska uruchomieniowego",
+                    "switchedToShared": "Przełączono na Ever Works DB. Wdróż ponownie, aby zastosować zmianę w działającej witrynie.",
+                    "saved": "Zapisano DATABASE_URL. Wdróż ponownie, aby zastosować zmianę w działającej witrynie.",
+                    "saveFailed": "Nie udało się zapisać ustawień bazy danych",
+                    "testSucceeded": "Połączenie udane.",
+                    "testFailed": "Połączenie nie powiodło się.",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "Zarządzana za ciebie",
+                    "customTitle": "Własna baza",
+                    "customSubtitle": "Użyj swojej",
+                    "sharedActive": "Używasz Ever Works DB",
+                    "sharedNote": "Dla tego Work automatycznie tworzona jest zarządzana baza danych, więc dane połączenia nie są potrzebne. Przełącz powyżej na „{custom}”, aby użyć swojej.",
+                    "useShared": "Użyj Ever Works DB",
+                    "valueUnavailable": "Bieżąca wartość jest niedostępna. Spróbuj ponownie, aby ją zobaczyć lub zmienić.",
+                    "notConfigured": "Nie skonfigurowano. Funkcje wymagające bazy danych (logowanie, zgłoszenia, ulubione) są niedostępne w tej witrynie, dopóki jej nie ustawisz.",
+                    "testButton": "Testuj",
+                    "saveButton": "Zapisz",
+                    "hint": "Zostanie zastosowane przy następnym wdrożeniu. Przechowywane w postaci zaszyfrowanej, pokazywane z ukrytą treścią.",
+                    "managedTitle": "Zarządzane przez Ever Works",
+                    "managedNote": "Generowane automatycznie przez platformę, bez możliwości edycji."
                 }
             },
             "kb": {

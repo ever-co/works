@@ -9446,6 +9446,30 @@
                     "currentValue": "已设置：{masked}",
                     "notSet": "未设置",
                     "hint": "将在下次部署时应用。以加密方式存储；绝不会再次完整显示值。"
+                },
+                "runtimeEnv": {
+                    "title": "数据库与环境",
+                    "loading": "加载中…",
+                    "loadFailed": "无法加载运行时环境",
+                    "switchedToShared": "已切换到 Ever Works DB。请重新部署以应用到线上网站。",
+                    "saved": "DATABASE_URL 已保存。请重新部署以应用到线上网站。",
+                    "saveFailed": "无法保存数据库设置",
+                    "testSucceeded": "连接成功。",
+                    "testFailed": "连接失败。",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "由我们代管",
+                    "customTitle": "自定义数据库",
+                    "customSubtitle": "使用您自己的",
+                    "sharedActive": "您正在使用 Ever Works DB",
+                    "sharedNote": "系统会为此 Work 自动创建托管数据库，无需连接信息。如需使用您自己的数据库，请在上方切换到“{custom}”。",
+                    "useShared": "使用 Ever Works DB",
+                    "valueUnavailable": "当前值不可用。请重试以查看或更改。",
+                    "notConfigured": "未配置。在设置之前，此网站上需要数据库的功能（登录、提交、收藏）不可用。",
+                    "testButton": "测试",
+                    "saveButton": "保存",
+                    "hint": "将在下次部署时应用。加密存储，以掩码显示。",
+                    "managedTitle": "由 Ever Works 管理",
+                    "managedNote": "由平台自动生成，不可编辑。"
                 }
             },
             "kb": {

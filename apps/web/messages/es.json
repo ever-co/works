@@ -9686,6 +9686,30 @@
                     "currentValue": "Configurada: {masked}",
                     "notSet": "Sin configurar",
                     "hint": "Se aplican en el próximo despliegue. Se guardan cifradas; los valores no se vuelven a mostrar completos."
+                },
+                "runtimeEnv": {
+                    "title": "Base de datos y entorno",
+                    "loading": "Cargando…",
+                    "loadFailed": "No se pudo cargar el entorno de ejecución",
+                    "switchedToShared": "Se ha cambiado a Ever Works DB. Vuelve a desplegar para aplicarlo al sitio en vivo.",
+                    "saved": "DATABASE_URL guardada. Vuelve a desplegar para aplicarla al sitio en vivo.",
+                    "saveFailed": "No se pudo guardar la configuración de la base de datos",
+                    "testSucceeded": "Conexión correcta.",
+                    "testFailed": "La conexión falló.",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "Gestionada por nosotros",
+                    "customTitle": "BD propia",
+                    "customSubtitle": "Trae la tuya",
+                    "sharedActive": "Estás usando Ever Works DB",
+                    "sharedNote": "Para este Work se crea automáticamente una base de datos gestionada, así que no hacen falta datos de conexión. Cambia a «{custom}» arriba para usar la tuya.",
+                    "useShared": "Usar Ever Works DB",
+                    "valueUnavailable": "El valor actual no está disponible. Vuelve a intentarlo para verlo o cambiarlo.",
+                    "notConfigured": "Sin configurar. Las funciones que necesitan una base de datos (inicios de sesión, envíos, favoritos) no están disponibles en este sitio hasta que se defina.",
+                    "testButton": "Probar",
+                    "saveButton": "Guardar",
+                    "hint": "Se aplica en el próximo despliegue. Se guarda cifrada y se muestra enmascarada.",
+                    "managedTitle": "Gestionado por Ever Works",
+                    "managedNote": "Generado automáticamente por la plataforma y no editable."
                 }
             },
             "kb": {

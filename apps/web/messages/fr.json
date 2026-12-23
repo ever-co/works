@@ -9686,6 +9686,30 @@
                     "currentValue": "Définie : {masked}",
                     "notSet": "Non définie",
                     "hint": "Appliquées au prochain déploiement. Stockées chiffrées ; les valeurs ne sont plus jamais affichées en entier."
+                },
+                "runtimeEnv": {
+                    "title": "Base de données et environnement",
+                    "loading": "Chargement…",
+                    "loadFailed": "Impossible de charger l’environnement d’exécution",
+                    "switchedToShared": "Passage à Ever Works DB effectué. Redéployez pour l’appliquer au site en ligne.",
+                    "saved": "DATABASE_URL enregistrée. Redéployez pour l’appliquer au site en ligne.",
+                    "saveFailed": "Impossible d’enregistrer les paramètres de la base de données",
+                    "testSucceeded": "Connexion réussie.",
+                    "testFailed": "Échec de la connexion.",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "Gérée pour vous",
+                    "customTitle": "Base personnalisée",
+                    "customSubtitle": "Apportez la vôtre",
+                    "sharedActive": "Vous utilisez Ever Works DB",
+                    "sharedNote": "Une base de données gérée est créée automatiquement pour ce Work, aucune information de connexion n’est nécessaire. Passez à « {custom} » ci-dessus pour utiliser la vôtre.",
+                    "useShared": "Utiliser Ever Works DB",
+                    "valueUnavailable": "Valeur actuelle indisponible. Réessayez pour la voir ou la modifier.",
+                    "notConfigured": "Non configurée. Les fonctions qui ont besoin d’une base de données (connexions, soumissions, favoris) sont indisponibles sur ce site tant qu’elle n’est pas définie.",
+                    "testButton": "Tester",
+                    "saveButton": "Enregistrer",
+                    "hint": "Appliquée au prochain déploiement. Stockée chiffrée, affichée masquée.",
+                    "managedTitle": "Géré par Ever Works",
+                    "managedNote": "Généré automatiquement par la plateforme et non modifiable."
                 }
             },
             "kb": {
