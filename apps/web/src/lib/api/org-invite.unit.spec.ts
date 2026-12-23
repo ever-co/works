@@ -11,6 +11,11 @@ describe('classifyOrgInviteError', () => {
         expect(classifyOrgInviteError(new Error('invalid_token'))).toBe('invitation_not_found');
     });
 
+    it('keeps a named invitation code ahead of the length check', () => {
+        const message = 'invitation_expired, invalid_token';
+        expect(classifyOrgInviteError(new Error(message))).toBe('invitation_expired');
+    });
+
     it('still answers unknown for an error that names no invitation code', () => {
         expect(classifyOrgInviteError(new Error('Bad Request'))).toBe('unknown');
     });
