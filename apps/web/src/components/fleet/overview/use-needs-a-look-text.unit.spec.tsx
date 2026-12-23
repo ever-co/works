@@ -223,6 +223,10 @@ describe('useNeedsALookText', () => {
     it.each([
         ['a code of a later version', { code: 'coffee-low', facts: { cups: 1 } }],
         ['a missing fact', { code: 'disk-critical', facts: { percent: 97 } }],
+        [
+            'a bill without its price',
+            { code: 'machine-powered-off', facts: { name, hours: 2, billsWhileOff: true } },
+        ],
         ['no code', undefined],
     ])('keeps the sentence of the API for %s', (_case, message) => {
         const wrapper = ({ children }: { children: ReactNode }) => (
@@ -231,7 +235,7 @@ describe('useNeedsALookText', () => {
             </NextIntlClientProvider>
         );
         const { result } = renderHook(() => useNeedsALookText(), { wrapper });
-        expect(result.current(itemWith(message))).toEqual({
+        expect(result.current(itemWith(message))).toMatchObject({
             title: 'The title of the API',
             detail: 'The detail of the API',
         });

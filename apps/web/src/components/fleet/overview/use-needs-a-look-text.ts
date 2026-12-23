@@ -223,12 +223,13 @@ export function useNeedsALookText(): (item: NeedsALookItem) => NamedNeedsALookTe
             detail: t('machineRefusedNext', { provider }),
         }),
         'machine-failed': (_facts, { detail }) => ({ title: t('machineNotCreated'), detail }),
-        'machine-powered-off': ({ provider, hours, billsWhileOff, hourlyCents, currency }) => {
+        'machine-powered-off': (facts, { title, detail }) => {
+            const { provider, hours, billsWhileOff, hourlyCents, currency } = facts;
             const idle = { duration: fleetDuration(hours, 'hour', locale) };
-            const hasCost = provider !== undefined && hourlyCents !== undefined;
-            if (!billsWhileOff || !hasCost) {
+            if (!billsWhileOff) {
                 return { title: t('machinePoweredOff', idle), detail: t('machinePoweredOffNext') };
             }
+            if (provider === undefined || hourlyCents === undefined) return { title, detail };
             const rate = hourly(hourlyCents, currency, locale);
             return {
                 title: t('machinePoweredOffBills', idle),
