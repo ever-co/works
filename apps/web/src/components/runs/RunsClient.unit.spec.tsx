@@ -7,11 +7,16 @@ import { RunsClient } from './RunsClient';
 import { formatWindowLabel } from './RunsCalendarBar';
 import { buildRunsSearch, requestedRunWindow, RUNS_GRANULARITY_STORAGE_KEY } from './runs.shared';
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
-        vars ? `${key}:${JSON.stringify(vars)}` : key,
-    useLocale: () => 'en-US',
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const { createFormatter } = await importOriginal<typeof import('next-intl')>();
+    const format = createFormatter({ locale: 'en-US' });
+    return {
+        useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
+            vars ? `${key}:${JSON.stringify(vars)}` : key,
+        useLocale: () => 'en-US',
+        useFormatter: () => format,
+    };
+});
 
 const replace = vi.fn();
 vi.mock('@/i18n/navigation', () => ({

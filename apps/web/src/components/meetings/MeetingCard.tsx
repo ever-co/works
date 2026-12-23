@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import type { Meeting } from '@/lib/api/meetings';
 import { SourceBadge, TranscriptBadge, durationMinutes, formatDuration } from './meeting-ui';
 
@@ -22,6 +23,7 @@ import { SourceBadge, TranscriptBadge, durationMinutes, formatDuration } from '.
 export function MeetingCard({ meeting }: { meeting: Meeting }) {
     const t = useTranslations('dashboard.meetingsPage.card');
     const dateTimeText = useDateTimeText();
+    const unitText = useDurationUnitText();
     const minutes = durationMinutes(meeting.startedAt, meeting.endedAt);
     const participantCount = meeting.participants?.length ?? 0;
     const summaryLine = meeting.summary?.trim().split(/\r?\n/)[0] ?? '';
@@ -80,7 +82,7 @@ export function MeetingCard({ meeting }: { meeting: Meeting }) {
                     <span className="font-medium text-text-secondary dark:text-text-secondary-dark">
                         {t('durationPrefix')}
                     </span>{' '}
-                    {minutes !== null ? formatDuration(minutes) : t('durationUnknown')}
+                    {minutes !== null ? formatDuration(minutes, unitText) : t('durationUnknown')}
                 </div>
             </div>
         </Link>
