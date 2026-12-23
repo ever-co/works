@@ -192,7 +192,7 @@ export function MentionPicker({
         <div
             data-testid="conversation-mention-picker"
             className={cn(
-                'absolute bottom-full left-0 right-0 z-50 mb-2 overflow-hidden',
+                'absolute bottom-full start-0 end-0 z-50 mb-2 overflow-hidden',
                 'rounded-xl border border-border dark:border-border-dark',
                 'bg-surface dark:bg-surface-dark shadow-lg',
                 className,
