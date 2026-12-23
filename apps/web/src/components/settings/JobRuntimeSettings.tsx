@@ -62,6 +62,17 @@ const PROVIDER_LABELS: Record<TenantJobRuntimeProviderId, string> = {
     node: 'Fleet nodes',
 };
 
+/**
+ * Provider names are product names and stay as they are, except the Fleet nodes, which the page
+ * names in its own language.
+ */
+function providerLabel(providerId: TenantJobRuntimeProviderId, nodeProviderName: string): string {
+    if (providerId === 'node') {
+        return nodeProviderName;
+    }
+    return PROVIDER_LABELS[providerId] ?? providerId;
+}
+
 const MODE_OPTIONS: { value: TenantJobRuntimeMode; labelKey: string }[] = [
     { value: 'inherit', labelKey: 'mode.inherit' },
     { value: 'byo', labelKey: 'mode.byo' },
@@ -100,15 +111,23 @@ export function JobRuntimeSettings({
     // allow-list. Order follows the operator declaration (the server
     // preserves it). Memoised against the prop so toggling unrelated
     // form state doesn't re-build the array.
+    const nodeProviderName = t('node.providerName');
     const providerOptions = useMemo(
-        () => availableProviders.map((value) => ({ value, label: PROVIDER_LABELS[value] })),
-        [availableProviders],
+        () =>
+            availableProviders.map((value) => ({
+                value,
+                label: providerLabel(value, nodeProviderName),
+            })),
+        [availableProviders, nodeProviderName],
     );
 
     // EW-742 — brand-mark badges for the picker, keyed by provider id and fed
     // to the Select via `iconMap`; each <option> opts in with `data-icon`.
-    // Static (provider set is fixed), so build once.
-    const providerIcons = useMemo(() => providerIconMap(18), []);
+    // The provider set is fixed; only the Fleet nodes name follows the page's language.
+    const providerIcons = useMemo(
+        () => providerIconMap(18, { node: nodeProviderName }),
+        [nodeProviderName],
+    );
 
     // Form-local state mirrors the editable shape of the upsert payload.
     // We initialise providerId with a sane default when the row is the
@@ -271,7 +290,7 @@ export function JobRuntimeSettings({
                     <AlertTriangle className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
                     <p className="text-sm text-text dark:text-text-dark">
                         {t('messages.providerNoLongerAllowed', {
-                            provider: PROVIDER_LABELS[config.providerId] ?? config.providerId,
+                            provider: providerLabel(config.providerId, nodeProviderName),
                         })}
                     </p>
                 </div>

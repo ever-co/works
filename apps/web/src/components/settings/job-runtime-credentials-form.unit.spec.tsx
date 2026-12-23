@@ -225,4 +225,19 @@ describe('Job runtime page', () => {
 
         expect(screen.getByText(jobRuntimeTexts(german).trigger.banner.inherit)).toBeTruthy();
     });
+
+    it('names the Fleet nodes in German in the picker and its icon', () => {
+        const config = savedConfig('node', 'inherit');
+        const page = (
+            <JobRuntimeSettings
+                initialConfig={config}
+                availableProviders={['node']}
+                loadError={null}
+            />
+        );
+        const { container } = render(withLocale(page, 'de', localeMessages('de')));
+
+        expect(container.textContent).toContain('Fleet-Nodes');
+        expect(container.textContent).not.toContain('Fleet nodes');
+    });
 });
