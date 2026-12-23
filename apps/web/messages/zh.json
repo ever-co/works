@@ -6151,8 +6151,8 @@
                     "agentRuns": "智能体运行次数",
                     "periodNote": "显示时段：{period}",
                     "expired": "已过期积分",
-                    "pricingNote": "{perDollar} 积分 = $1 的平台计费用量。",
-                    "pricingNoteWithMargin": "{perDollar} 积分 = $1 的平台计费用量。平台费率在提供商标价的基础上包含 {margin}% 的服务费。"
+                    "pricingNote": "{perDollar} 积分 = {amount} 的平台计费用量。",
+                    "pricingNoteWithMargin": "{perDollar} 积分 = {amount} 的平台计费用量。平台费率在提供商标价的基础上包含 {margin}% 的服务费。"
                 },
                 "charts": {
                     "byDay": "每日用量",
@@ -6421,7 +6421,7 @@
                     "trippedOn": "上次触发",
                     "inputLabel": "整个 Fleet 的每日上限（USD）",
                     "inputPlaceholder": "例如 25.00，留空表示不设上限",
-                    "hint": "精确到分，每天最多 $100,000。留空会清除您的设置，并恢复为部署默认值。",
+                    "hint": "精确到分，每天最多 {max}。留空会清除您的设置，并恢复为部署默认值。",
                     "save": "保存",
                     "clear": "清除",
                     "saved": "Fleet 费用上限已保存",
@@ -7134,7 +7134,7 @@
                     "copyAddress": "复制地址 {address}",
                     "addressCopied": "地址已复制",
                     "addressNotCopied": "无法复制。请选中地址进行复制。",
-                    "licenceHint": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 ${price, number}。",
+                    "licenceHint": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 {price}。",
                     "connect": "连接到 Ever Platform",
                     "enableModule": "此安装已关闭连接功能。其运维人员需为 API 设置 <code>EVER_CONNECT_ENABLED=true</code> 并重启 API。之后此页面会显示用于输入连接码的表单。",
                     "askAdmin": "此安装的平台管理员会在此页面将其连接到 Ever Platform。",
@@ -12777,7 +12777,7 @@
             },
             "fields": {
                 "title": "标题",
-                "titlePlaceholder": "例如：Stripe 月收入达到 $1,000",
+                "titlePlaceholder": "例如：Stripe 月收入达到 {amount}",
                 "description": "描述",
                 "descriptionPlaceholder": "此目标的补充说明（可选）",
                 "goalKind": "目标类型",
@@ -15538,9 +15538,9 @@
         },
         "licenceNotice": {
             "overLicence": "您有 {used, number} 名成员。您的许可证涵盖 {covered, number} 名。",
-            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 ${price, number}。",
+            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 {price}。",
             "noLicence": "您有 {used, number} 名成员。依据 AGPL 免费使用。",
-            "noLicenceDetail": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 ${price, number}。",
+            "noLicenceDetail": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 {price}。",
             "addMembers": "添加成员",
             "seeLicences": "查看许可证",
             "opensInNewTab": "（在新标签页中打开）",

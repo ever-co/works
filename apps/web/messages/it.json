@@ -6151,8 +6151,8 @@
                     "agentRuns": "Esecuzioni di agenti",
                     "periodNote": "Periodo visualizzato: {period}",
                     "expired": "Crediti scaduti",
-                    "pricingNote": "{perDollar} crediti = 1 USD di utilizzo fatturato dalla piattaforma.",
-                    "pricingNoteWithMargin": "{perDollar} crediti = 1 USD di utilizzo fatturato dalla piattaforma. La tariffa della piattaforma include un margine di servizio del {margin}% sui prezzi di listino dei provider."
+                    "pricingNote": "{perDollar} crediti = {amount} di utilizzo fatturato dalla piattaforma.",
+                    "pricingNoteWithMargin": "{perDollar} crediti = {amount} di utilizzo fatturato dalla piattaforma. La tariffa della piattaforma include un margine di servizio del {margin}% sui prezzi di listino dei provider."
                 },
                 "charts": {
                     "byDay": "Utilizzo al giorno",
@@ -6421,7 +6421,7 @@
                     "trippedOn": "Ultimo superamento",
                     "inputLabel": "Tetto giornaliero per tutta la Fleet (USD)",
                     "inputPlaceholder": "es. 25.00, lascia vuoto per nessun tetto",
-                    "hint": "Centesimi interi, al massimo 100.000 $ al giorno. Se lasci il campo vuoto, il tuo valore viene cancellato e si torna al predefinito della distribuzione.",
+                    "hint": "Centesimi interi, al massimo {max} al giorno. Se lasci il campo vuoto, il tuo valore viene cancellato e si torna al predefinito della distribuzione.",
                     "save": "Salva",
                     "clear": "Cancella",
                     "saved": "Tetto di costo della Fleet salvato",
@@ -7134,7 +7134,7 @@
                     "copyAddress": "Copia l'indirizzo {address}",
                     "addressCopied": "Indirizzo copiato",
                     "addressNotCopied": "Impossibile copiare. Seleziona l'indirizzo per copiarlo.",
-                    "licenceHint": "Lo usi per la tua azienda? Una licenza copre {included, number} membri, più {price, number} $ al mese per ogni membro aggiuntivo.",
+                    "licenceHint": "Lo usi per la tua azienda? Una licenza copre {included, number} membri, più {price} al mese per ogni membro aggiuntivo.",
                     "connect": "Connetti a Ever Platform",
                     "enableModule": "La connessione è disattivata su questa installazione. Il suo operatore imposta <code>EVER_CONNECT_ENABLED=true</code> per l'API e la riavvia. Il modulo per un codice di connessione compare quindi in questa pagina.",
                     "askAdmin": "Un amministratore della piattaforma di questa installazione la connette a Ever Platform, in questa pagina.",
@@ -12777,7 +12777,7 @@
             },
             "fields": {
                 "title": "Titolo",
-                "titlePlaceholder": "es. ricavi mensili Stripe di 1.000 $",
+                "titlePlaceholder": "es. ricavi mensili Stripe di {amount}",
                 "description": "Descrizione",
                 "descriptionPlaceholder": "Contesto facoltativo per questo obiettivo",
                 "goalKind": "Tipo di obiettivo",
@@ -15538,9 +15538,9 @@
         },
         "licenceNotice": {
             "overLicence": "Hai {used, number} membri. La tua licenza ne copre {covered, number}.",
-            "overLicenceDetail": "Aggiungi {gap, plural, one {# membro} other {# membri}}: {price, number} $ al mese per membro.",
+            "overLicenceDetail": "Aggiungi {gap, plural, one {# membro} other {# membri}}: {price} al mese per membro.",
             "noLicence": "Hai {used, number} membri. Gratis con licenza AGPL.",
-            "noLicenceDetail": "Lo usi per la tua azienda? Una licenza copre {included, number} membri, più {price, number} $ al mese per ogni membro aggiuntivo.",
+            "noLicenceDetail": "Lo usi per la tua azienda? Una licenza copre {included, number} membri, più {price} al mese per ogni membro aggiuntivo.",
             "addMembers": "Aggiungi membri",
             "seeLicences": "Vedi le licenze",
             "opensInNewTab": "(si apre in una nuova scheda)",

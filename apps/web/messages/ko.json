@@ -6151,8 +6151,8 @@
                     "agentRuns": "에이전트 실행",
                     "periodNote": "표시 기간: {period}",
                     "expired": "만료된 크레딧",
-                    "pricingNote": "{perDollar}크레딧 = 플랫폼 청구 사용량 $1.",
-                    "pricingNoteWithMargin": "{perDollar}크레딧 = 플랫폼 청구 사용량 $1. 플랫폼 요금에는 제공자 정가 대비 {margin}%의 서비스 마진이 포함됩니다."
+                    "pricingNote": "{perDollar}크레딧 = 플랫폼 청구 사용량 {amount}.",
+                    "pricingNoteWithMargin": "{perDollar}크레딧 = 플랫폼 청구 사용량 {amount}. 플랫폼 요금에는 제공자 정가 대비 {margin}%의 서비스 마진이 포함됩니다."
                 },
                 "charts": {
                     "byDay": "일별 사용량",
@@ -6421,7 +6421,7 @@
                     "trippedOn": "마지막 발동",
                     "inputLabel": "Fleet 전체 일일 상한(USD)",
                     "inputPlaceholder": "예: 25.00(상한을 두지 않으려면 비워 두세요)",
-                    "hint": "센트 단위까지 입력할 수 있으며, 하루 최대 $100,000입니다. 비워 두면 설정한 값이 지워지고 배포 기본값이 적용됩니다.",
+                    "hint": "센트 단위까지 입력할 수 있으며, 하루 최대 {max}입니다. 비워 두면 설정한 값이 지워지고 배포 기본값이 적용됩니다.",
                     "save": "저장",
                     "clear": "지우기",
                     "saved": "Fleet 비용 상한이 저장되었습니다",
@@ -7134,7 +7134,7 @@
                     "copyAddress": "주소 {address} 복사",
                     "addressCopied": "주소가 복사되었습니다",
                     "addressNotCopied": "복사하지 못했습니다. 주소를 선택해 복사하세요.",
-                    "licenceHint": "업무용으로 운영하시나요? 라이선스에는 멤버 {included, number}명이 포함되며, 추가 멤버 1명당 월 ${price, number}입니다.",
+                    "licenceHint": "업무용으로 운영하시나요? 라이선스에는 멤버 {included, number}명이 포함되며, 추가 멤버 1명당 월 {price}입니다.",
                     "connect": "Ever Platform에 연결",
                     "enableModule": "이 설치에서는 연결이 꺼져 있습니다. 운영자가 API에 <code>EVER_CONNECT_ENABLED=true</code>를 설정하고 API를 다시 시작합니다. 그러면 이 페이지에 연결 코드 입력 양식이 표시됩니다.",
                     "askAdmin": "이 설치의 플랫폼 관리자가 이 페이지에서 Ever Platform에 연결합니다.",
@@ -12777,7 +12777,7 @@
             },
             "fields": {
                 "title": "제목",
-                "titlePlaceholder": "예: 월간 Stripe 수입 $1,000",
+                "titlePlaceholder": "예: 월간 Stripe 수입 {amount}",
                 "description": "설명",
                 "descriptionPlaceholder": "이 목표에 대한 추가 설명(선택 사항)",
                 "goalKind": "목표 종류",
@@ -15538,9 +15538,9 @@
         },
         "licenceNotice": {
             "overLicence": "멤버가 {used, number}명입니다. 라이선스는 {covered, number}명까지 적용됩니다.",
-            "overLicenceDetail": "{gap, plural, other {멤버 #명}} 추가: 멤버 1명당 월 ${price, number}입니다.",
+            "overLicenceDetail": "{gap, plural, other {멤버 #명}} 추가: 멤버 1명당 월 {price}입니다.",
             "noLicence": "멤버가 {used, number}명입니다. AGPL에 따라 무료입니다.",
-            "noLicenceDetail": "업무용으로 운영하시나요? 라이선스에는 멤버 {included, number}명이 포함되며, 추가 멤버 1명당 월 ${price, number}입니다.",
+            "noLicenceDetail": "업무용으로 운영하시나요? 라이선스에는 멤버 {included, number}명이 포함되며, 추가 멤버 1명당 월 {price}입니다.",
             "addMembers": "멤버 추가",
             "seeLicences": "라이선스 보기",
             "opensInNewTab": "(새 탭에서 열림)",

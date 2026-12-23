@@ -6392,8 +6392,8 @@
                     "agentRuns": "Ejecuciones de agentes",
                     "periodNote": "Periodo mostrado: {period}",
                     "expired": "Créditos caducados",
-                    "pricingNote": "{perDollar} créditos = 1 USD de uso facturado por la plataforma.",
-                    "pricingNoteWithMargin": "{perDollar} créditos = 1 USD de uso facturado por la plataforma. La tarifa de la plataforma incluye un margen de servicio del {margin}% sobre los precios de lista de los proveedores."
+                    "pricingNote": "{perDollar} créditos = {amount} de uso facturado por la plataforma.",
+                    "pricingNoteWithMargin": "{perDollar} créditos = {amount} de uso facturado por la plataforma. La tarifa de la plataforma incluye un margen de servicio del {margin}% sobre los precios de lista de los proveedores."
                 },
                 "charts": {
                     "byDay": "Uso por día",
@@ -6662,7 +6662,7 @@
                     "trippedOn": "Última activación",
                     "inputLabel": "Límite diario para toda la Fleet (USD)",
                     "inputPlaceholder": "p. ej. 25.00; déjalo vacío para no tener límite",
-                    "hint": "Centavos enteros, como máximo 100.000 USD al día. Si lo dejas vacío, se borra tu valor y se usa el valor predeterminado del despliegue.",
+                    "hint": "Centavos enteros, como máximo {max} al día. Si lo dejas vacío, se borra tu valor y se usa el valor predeterminado del despliegue.",
                     "save": "Guardar",
                     "clear": "Borrar",
                     "saved": "Límite de costo de la Fleet guardado",
@@ -7375,7 +7375,7 @@
                     "copyAddress": "Copiar la dirección {address}",
                     "addressCopied": "Dirección copiada",
                     "addressNotCopied": "No se pudo copiar. Selecciona la dirección para copiarla.",
-                    "licenceHint": "¿Lo usas para tu empresa? Una licencia cubre {included, number} miembros, y {price, number} $ al mes por cada miembro adicional.",
+                    "licenceHint": "¿Lo usas para tu empresa? Una licencia cubre {included, number} miembros, y {price} al mes por cada miembro adicional.",
                     "connect": "Conectar con Ever Platform",
                     "enableModule": "La conexión está desactivada en esta instalación. Su operador establece <code>EVER_CONNECT_ENABLED=true</code> para la API y la reinicia. Después aparece en esta página el formulario para un código de conexión.",
                     "askAdmin": "Un administrador de la plataforma de esta instalación la conecta con Ever Platform, en esta página.",
@@ -13017,7 +13017,7 @@
             },
             "fields": {
                 "title": "Título",
-                "titlePlaceholder": "p. ej. Ingresos mensuales de Stripe de 1000 $",
+                "titlePlaceholder": "p. ej. Ingresos mensuales de Stripe de {amount}",
                 "description": "Descripción",
                 "descriptionPlaceholder": "Contexto opcional para este objetivo",
                 "goalKind": "Tipo de objetivo",
@@ -15537,9 +15537,9 @@
         },
         "licenceNotice": {
             "overLicence": "Tienes {used, number} miembros. Tu licencia cubre {covered, number}.",
-            "overLicenceDetail": "Añade {gap, plural, one {# miembro} other {# miembros}}: {price, number} $ al mes por miembro.",
+            "overLicenceDetail": "Añade {gap, plural, one {# miembro} other {# miembros}}: {price} al mes por miembro.",
             "noLicence": "Tienes {used, number} miembros. Gratis bajo la AGPL.",
-            "noLicenceDetail": "¿Lo usas para tu empresa? Una licencia cubre {included, number} miembros, y {price, number} $ al mes por cada miembro adicional.",
+            "noLicenceDetail": "¿Lo usas para tu empresa? Una licencia cubre {included, number} miembros, y {price} al mes por cada miembro adicional.",
             "addMembers": "Añadir miembros",
             "seeLicences": "Ver licencias",
             "opensInNewTab": "(se abre en una pestaña nueva)",

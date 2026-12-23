@@ -6151,8 +6151,8 @@
                     "agentRuns": "Lượt chạy của tác nhân",
                     "periodNote": "Đang hiển thị kỳ {period}",
                     "expired": "Tín dụng đã hết hạn",
-                    "pricingNote": "{perDollar} tín dụng = $1 mức sử dụng do nền tảng tính phí.",
-                    "pricingNoteWithMargin": "{perDollar} tín dụng = $1 mức sử dụng do nền tảng tính phí. Giá của nền tảng đã bao gồm {margin}% phí dịch vụ trên giá niêm yết của nhà cung cấp."
+                    "pricingNote": "{perDollar} tín dụng = {amount} mức sử dụng do nền tảng tính phí.",
+                    "pricingNoteWithMargin": "{perDollar} tín dụng = {amount} mức sử dụng do nền tảng tính phí. Giá của nền tảng đã bao gồm {margin}% phí dịch vụ trên giá niêm yết của nhà cung cấp."
                 },
                 "charts": {
                     "byDay": "Mức sử dụng mỗi ngày",
@@ -6421,7 +6421,7 @@
                     "trippedOn": "Lần kích hoạt gần nhất",
                     "inputLabel": "Mức trần mỗi ngày cho toàn Fleet (USD)",
                     "inputPlaceholder": "vd. 25.00, để trống nếu không đặt mức trần",
-                    "hint": "Tính đến từng cent, tối đa $100,000 mỗi ngày. Để trống sẽ xóa giá trị của bạn và quay về mặc định của bản triển khai.",
+                    "hint": "Tính đến từng cent, tối đa {max} mỗi ngày. Để trống sẽ xóa giá trị của bạn và quay về mặc định của bản triển khai.",
                     "save": "Lưu",
                     "clear": "Xóa",
                     "saved": "Đã lưu mức trần chi phí của Fleet",
@@ -7134,7 +7134,7 @@
                     "copyAddress": "Sao chép địa chỉ {address}",
                     "addressCopied": "Đã sao chép địa chỉ",
                     "addressNotCopied": "Không thể sao chép. Hãy chọn địa chỉ để sao chép.",
-                    "licenceHint": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và ${price, number} cho mỗi thành viên thêm mỗi tháng.",
+                    "licenceHint": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và {price} cho mỗi thành viên thêm mỗi tháng.",
                     "connect": "Kết nối với Ever Platform",
                     "enableModule": "Tính năng kết nối đang tắt trên bản cài đặt này. Người vận hành đặt <code>EVER_CONNECT_ENABLED=true</code> cho API rồi khởi động lại API. Sau đó, biểu mẫu nhập mã kết nối sẽ xuất hiện trên trang này.",
                     "askAdmin": "Quản trị viên nền tảng của bản cài đặt này sẽ kết nối nó với Ever Platform trên trang này.",
@@ -12777,7 +12777,7 @@
             },
             "fields": {
                 "title": "Tiêu đề",
-                "titlePlaceholder": "vd. Thu nhập Stripe hàng tháng đạt $1,000",
+                "titlePlaceholder": "vd. Thu nhập Stripe hàng tháng đạt {amount}",
                 "description": "Mô tả",
                 "descriptionPlaceholder": "Thông tin thêm về Mục tiêu này (không bắt buộc)",
                 "goalKind": "Loại Mục tiêu",
@@ -15538,9 +15538,9 @@
         },
         "licenceNotice": {
             "overLicence": "Bạn có {used, number} thành viên. Giấy phép của bạn bao gồm {covered, number}.",
-            "overLicenceDetail": "Thêm {gap, plural, other {# thành viên}}: ${price, number} cho mỗi thành viên mỗi tháng.",
+            "overLicenceDetail": "Thêm {gap, plural, other {# thành viên}}: {price} cho mỗi thành viên mỗi tháng.",
             "noLicence": "Bạn có {used, number} thành viên. Miễn phí theo giấy phép AGPL.",
-            "noLicenceDetail": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và ${price, number} cho mỗi thành viên thêm mỗi tháng.",
+            "noLicenceDetail": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và {price} cho mỗi thành viên thêm mỗi tháng.",
             "addMembers": "Thêm thành viên",
             "seeLicences": "Xem giấy phép",
             "opensInNewTab": "(mở trong thẻ mới)",

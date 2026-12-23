@@ -6151,8 +6151,8 @@
                     "agentRuns": "Execuções de agentes",
                     "periodNote": "Período exibido: {period}",
                     "expired": "Créditos expirados",
-                    "pricingNote": "{perDollar} créditos = US$ 1 de uso cobrado pela plataforma.",
-                    "pricingNoteWithMargin": "{perDollar} créditos = US$ 1 de uso cobrado pela plataforma. A tarifa da plataforma inclui uma margem de serviço de {margin}% sobre os preços de tabela dos provedores."
+                    "pricingNote": "{perDollar} créditos = {amount} de uso cobrado pela plataforma.",
+                    "pricingNoteWithMargin": "{perDollar} créditos = {amount} de uso cobrado pela plataforma. A tarifa da plataforma inclui uma margem de serviço de {margin}% sobre os preços de tabela dos provedores."
                 },
                 "charts": {
                     "byDay": "Uso por dia",
@@ -6421,7 +6421,7 @@
                     "trippedOn": "Último acionamento",
                     "inputLabel": "Teto diário para todo o Fleet (USD)",
                     "inputPlaceholder": "ex.: 25.00 (deixe vazio para não ter teto)",
-                    "hint": "Centavos inteiros, no máximo US$ 100.000 por dia. Vazio apaga o seu valor e volta ao padrão da implantação.",
+                    "hint": "Centavos inteiros, no máximo {max} por dia. Vazio apaga o seu valor e volta ao padrão da implantação.",
                     "save": "Salvar",
                     "clear": "Limpar",
                     "saved": "Teto de custo do Fleet salvo",
@@ -7134,7 +7134,7 @@
                     "copyAddress": "Copiar o endereço {address}",
                     "addressCopied": "Endereço copiado",
                     "addressNotCopied": "Não foi possível copiar. Selecione o endereço para copiá-lo.",
-                    "licenceHint": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa US$ {price, number} por mês.",
+                    "licenceHint": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa {price} por mês.",
                     "connect": "Conectar ao Ever Platform",
                     "enableModule": "A conexão está desativada nesta instalação. O operador dela define <code>EVER_CONNECT_ENABLED=true</code> para a API e a reinicia. O formulário para um código de conexão aparece então nesta página.",
                     "askAdmin": "Um administrador da plataforma desta instalação a conecta ao Ever Platform, nesta página.",
@@ -12777,7 +12777,7 @@
             },
             "fields": {
                 "title": "Título",
-                "titlePlaceholder": "ex.: Receita mensal de US$ 1.000 no Stripe",
+                "titlePlaceholder": "ex.: Receita mensal de {amount} no Stripe",
                 "description": "Descrição",
                 "descriptionPlaceholder": "Contexto opcional para este objetivo",
                 "goalKind": "Tipo de objetivo",
@@ -15538,9 +15538,9 @@
         },
         "licenceNotice": {
             "overLicence": "Número de membros: {used, number}. Sua licença cobre {covered, number}.",
-            "overLicenceDetail": "Adicione {gap, plural, one {# membro} other {# membros}}: US$ {price, number} por membro por mês.",
+            "overLicenceDetail": "Adicione {gap, plural, one {# membro} other {# membros}}: {price} por membro por mês.",
             "noLicence": "Número de membros: {used, number}. Gratuito sob a AGPL.",
-            "noLicenceDetail": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa US$ {price, number} por mês.",
+            "noLicenceDetail": "Vai usá-lo na sua empresa? Uma licença cobre {included, number} membros, e cada membro adicional custa {price} por mês.",
             "addMembers": "Adicionar membros",
             "seeLicences": "Ver licenças",
             "opensInNewTab": "(abre em uma nova aba)",

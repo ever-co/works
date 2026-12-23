@@ -6392,8 +6392,8 @@
                     "agentRuns": "Agent-Ausführungen",
                     "periodNote": "Angezeigter Zeitraum: {period}",
                     "expired": "Abgelaufene Credits",
-                    "pricingNote": "{perDollar} Credits = 1 USD an Nutzung, die über die Plattform abgerechnet wird.",
-                    "pricingNoteWithMargin": "{perDollar} Credits = 1 USD an Nutzung, die über die Plattform abgerechnet wird. Der Plattformtarif enthält eine Servicemarge von {margin} % auf die Listenpreise der Anbieter."
+                    "pricingNote": "{perDollar} Credits = {amount} an Nutzung, die über die Plattform abgerechnet wird.",
+                    "pricingNoteWithMargin": "{perDollar} Credits = {amount} an Nutzung, die über die Plattform abgerechnet wird. Der Plattformtarif enthält eine Servicemarge von {margin} % auf die Listenpreise der Anbieter."
                 },
                 "charts": {
                     "byDay": "Nutzung pro Tag",
@@ -6662,7 +6662,7 @@
                     "trippedOn": "Zuletzt ausgelöst",
                     "inputLabel": "Fleet-weite Obergrenze pro Tag (USD)",
                     "inputPlaceholder": "z. B. 25.00, leer lassen für keine Obergrenze",
-                    "hint": "Ganze Cent, höchstens 100.000 $ pro Tag. Ein leeres Feld löscht Ihren Wert und greift auf den Standard der Bereitstellung zurück.",
+                    "hint": "Ganze Cent, höchstens {max} pro Tag. Ein leeres Feld löscht Ihren Wert und greift auf den Standard der Bereitstellung zurück.",
                     "save": "Speichern",
                     "clear": "Löschen",
                     "saved": "Fleet-Kostenobergrenze gespeichert",
@@ -7375,7 +7375,7 @@
                     "copyAddress": "Adresse {address} kopieren",
                     "addressCopied": "Adresse kopiert",
                     "addressNotCopied": "Kopieren nicht möglich. Markieren Sie die Adresse, um sie zu kopieren.",
-                    "licenceHint": "Sie nutzen es für Ihr Unternehmen? Eine Lizenz umfasst {included, number} Mitglieder, dazu {price, number} $ pro zusätzlichem Mitglied und Monat.",
+                    "licenceHint": "Sie nutzen es für Ihr Unternehmen? Eine Lizenz umfasst {included, number} Mitglieder, dazu {price} pro zusätzlichem Mitglied und Monat.",
                     "connect": "Mit Ever Platform verbinden",
                     "enableModule": "Das Verbinden ist auf dieser Installation deaktiviert. Der Betreiber setzt <code>EVER_CONNECT_ENABLED=true</code> für die API und startet sie neu. Danach erscheint auf dieser Seite das Formular für einen Verbindungscode.",
                     "askAdmin": "Ein Plattformadministrator dieser Installation verbindet sie auf dieser Seite mit Ever Platform.",
@@ -13017,7 +13017,7 @@
             },
             "fields": {
                 "title": "Titel",
-                "titlePlaceholder": "z. B. monatliche Stripe-Einnahmen von 1.000 $",
+                "titlePlaceholder": "z. B. monatliche Stripe-Einnahmen von {amount}",
                 "description": "Beschreibung",
                 "descriptionPlaceholder": "Optionaler Kontext zu diesem Ziel",
                 "goalKind": "Art des Ziels",
@@ -15537,9 +15537,9 @@
         },
         "licenceNotice": {
             "overLicence": "Sie haben {used, number} Mitglieder. Ihre Lizenz umfasst {covered, number}.",
-            "overLicenceDetail": "{gap, plural, one {# Mitglied} other {# Mitglieder}} hinzufügen: {price, number} $ pro Mitglied und Monat.",
+            "overLicenceDetail": "{gap, plural, one {# Mitglied} other {# Mitglieder}} hinzufügen: {price} pro Mitglied und Monat.",
             "noLicence": "Sie haben {used, number} Mitglieder. Kostenlos unter der AGPL.",
-            "noLicenceDetail": "Sie nutzen es für Ihr Unternehmen? Eine Lizenz umfasst {included, number} Mitglieder, dazu {price, number} $ pro zusätzlichem Mitglied und Monat.",
+            "noLicenceDetail": "Sie nutzen es für Ihr Unternehmen? Eine Lizenz umfasst {included, number} Mitglieder, dazu {price} pro zusätzlichem Mitglied und Monat.",
             "addMembers": "Mitglieder hinzufügen",
             "seeLicences": "Lizenzen ansehen",
             "opensInNewTab": "(öffnet in einem neuen Tab)",

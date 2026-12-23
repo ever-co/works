@@ -6151,8 +6151,8 @@
                     "agentRuns": "Eksekusi agen",
                     "periodNote": "Menampilkan periode {period}",
                     "expired": "Kredit kedaluwarsa",
-                    "pricingNote": "{perDollar} kredit = $1 penggunaan yang ditagih platform.",
-                    "pricingNoteWithMargin": "{perDollar} kredit = $1 penggunaan yang ditagih platform. Tarif platform sudah termasuk margin layanan {margin}% di atas harga daftar penyedia."
+                    "pricingNote": "{perDollar} kredit = {amount} penggunaan yang ditagih platform.",
+                    "pricingNoteWithMargin": "{perDollar} kredit = {amount} penggunaan yang ditagih platform. Tarif platform sudah termasuk margin layanan {margin}% di atas harga daftar penyedia."
                 },
                 "charts": {
                     "byDay": "Penggunaan per hari",
@@ -6421,7 +6421,7 @@
                     "trippedOn": "Terakhir terpicu",
                     "inputLabel": "Batas atas per hari untuk seluruh fleet (USD)",
                     "inputPlaceholder": "mis. 25.00, kosongkan jika tanpa batas atas",
-                    "hint": "Sen bulat, maksimal $100.000 per hari. Jika dikosongkan, nilai Anda dihapus dan default penerapan yang berlaku.",
+                    "hint": "Sen bulat, maksimal {max} per hari. Jika dikosongkan, nilai Anda dihapus dan default penerapan yang berlaku.",
                     "save": "Simpan",
                     "clear": "Hapus",
                     "saved": "Batas atas biaya fleet disimpan",
@@ -7134,7 +7134,7 @@
                     "copyAddress": "Salin alamat {address}",
                     "addressCopied": "Alamat disalin",
                     "addressNotCopied": "Tidak dapat menyalin. Pilih alamatnya untuk menyalinnya.",
-                    "licenceHint": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan ${price, number} per anggota tambahan per bulan.",
+                    "licenceHint": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan {price} per anggota tambahan per bulan.",
                     "connect": "Hubungkan ke Ever Platform",
                     "enableModule": "Koneksi dinonaktifkan di instalasi ini. Operatornya menetapkan <code>EVER_CONNECT_ENABLED=true</code> untuk API lalu memulai ulang API. Setelah itu, formulir untuk kode koneksi muncul di halaman ini.",
                     "askAdmin": "Admin platform instalasi ini yang menghubungkannya ke Ever Platform, di halaman ini.",
@@ -12777,7 +12777,7 @@
             },
             "fields": {
                 "title": "Judul",
-                "titlePlaceholder": "mis. Pendapatan Stripe bulanan sebesar $1,000",
+                "titlePlaceholder": "mis. Pendapatan Stripe bulanan sebesar {amount}",
                 "description": "Deskripsi",
                 "descriptionPlaceholder": "Konteks opsional untuk Sasaran ini",
                 "goalKind": "Jenis Sasaran",
@@ -15538,9 +15538,9 @@
         },
         "licenceNotice": {
             "overLicence": "Anda memiliki {used, number} anggota. Lisensi Anda mencakup {covered, number}.",
-            "overLicenceDetail": "Tambah {gap, plural, other {# anggota}}: ${price, number} per anggota per bulan.",
+            "overLicenceDetail": "Tambah {gap, plural, other {# anggota}}: {price} per anggota per bulan.",
             "noLicence": "Anda memiliki {used, number} anggota. Gratis di bawah AGPL.",
-            "noLicenceDetail": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan ${price, number} per anggota tambahan per bulan.",
+            "noLicenceDetail": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan {price} per anggota tambahan per bulan.",
             "addMembers": "Tambah anggota",
             "seeLicences": "Lihat lisensi",
             "opensInNewTab": "(terbuka di tab baru)",

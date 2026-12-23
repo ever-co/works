@@ -6151,8 +6151,8 @@
                     "agentRuns": "Ajan çalıştırmaları",
                     "periodNote": "Gösterilen dönem: {period}",
                     "expired": "Süresi dolan krediler",
-                    "pricingNote": "{perDollar} kredi = platform üzerinden faturalandırılan $1 tutarında kullanım.",
-                    "pricingNoteWithMargin": "{perDollar} kredi = platform üzerinden faturalandırılan $1 tutarında kullanım. Platform ücreti, sağlayıcıların liste fiyatlarının üzerine %{margin} hizmet marjı içerir."
+                    "pricingNote": "{perDollar} kredi = platform üzerinden faturalandırılan {amount} tutarında kullanım.",
+                    "pricingNoteWithMargin": "{perDollar} kredi = platform üzerinden faturalandırılan {amount} tutarında kullanım. Platform ücreti, sağlayıcıların liste fiyatlarının üzerine %{margin} hizmet marjı içerir."
                 },
                 "charts": {
                     "byDay": "Günlük kullanım",
@@ -6421,7 +6421,7 @@
                     "trippedOn": "Son tetiklenme",
                     "inputLabel": "Filo genelinde günlük tavan (USD)",
                     "inputPlaceholder": "örn. 25.00; tavan istemiyorsanız boş bırakın",
-                    "hint": "Tam sent, günde en fazla 100.000 $. Boş bırakmak değerinizi temizler ve dağıtım varsayılanına döner.",
+                    "hint": "Tam sent, günde en fazla {max}. Boş bırakmak değerinizi temizler ve dağıtım varsayılanına döner.",
                     "save": "Kaydet",
                     "clear": "Temizle",
                     "saved": "Filo maliyet tavanı kaydedildi",
@@ -7134,7 +7134,7 @@
                     "copyAddress": "{address} adresini kopyala",
                     "addressCopied": "Adres kopyalandı",
                     "addressNotCopied": "Kopyalanamadı. Kopyalamak için adresi seçin.",
-                    "licenceHint": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık ${price, number} ödenir.",
+                    "licenceHint": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık {price} ödenir.",
                     "connect": "Ever Platform’a bağlan",
                     "enableModule": "Bu kurulumda bağlanma kapalı. Kurulumun operatörü API için <code>EVER_CONNECT_ENABLED=true</code> değerini ayarlar ve API’yi yeniden başlatır. Ardından bu sayfada bağlantı kodu formu görünür.",
                     "askAdmin": "Bu kurulumun bir platform yöneticisi, kurulumu bu sayfadan Ever Platform’a bağlar.",
@@ -12777,7 +12777,7 @@
             },
             "fields": {
                 "title": "Başlık",
-                "titlePlaceholder": "örn. Aylık $1,000 Stripe geliri",
+                "titlePlaceholder": "örn. Aylık {amount} Stripe geliri",
                 "description": "Açıklama",
                 "descriptionPlaceholder": "Bu Hedef için isteğe bağlı bağlam",
                 "goalKind": "Hedef türü",
@@ -15538,9 +15538,9 @@
         },
         "licenceNotice": {
             "overLicence": "{used, number} üyeniz var. Lisansınız {covered, number} üyeyi kapsıyor.",
-            "overLicenceDetail": "{gap, plural, one {# üye} other {# üye}} ekleyin: üye başına aylık ${price, number}.",
+            "overLicenceDetail": "{gap, plural, one {# üye} other {# üye}} ekleyin: üye başına aylık {price}.",
             "noLicence": "{used, number} üyeniz var. AGPL kapsamında ücretsiz.",
-            "noLicenceDetail": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık ${price, number} ödenir.",
+            "noLicenceDetail": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık {price} ödenir.",
             "addMembers": "Üye ekle",
             "seeLicences": "Lisansları görüntüle",
             "opensInNewTab": "(yeni sekmede açılır)",

@@ -6392,8 +6392,8 @@
                     "agentRuns": "Exécutions d’agents",
                     "periodNote": "Période affichée : {period}",
                     "expired": "Crédits expirés",
-                    "pricingNote": "{perDollar} crédits = 1 USD d’utilisation facturée par la plateforme.",
-                    "pricingNoteWithMargin": "{perDollar} crédits = 1 USD d’utilisation facturée par la plateforme. Le tarif de la plateforme inclut une marge de service de {margin} % sur les prix catalogue des fournisseurs."
+                    "pricingNote": "{perDollar} crédits = {amount} d’utilisation facturée par la plateforme.",
+                    "pricingNoteWithMargin": "{perDollar} crédits = {amount} d’utilisation facturée par la plateforme. Le tarif de la plateforme inclut une marge de service de {margin} % sur les prix catalogue des fournisseurs."
                 },
                 "charts": {
                     "byDay": "Utilisation par jour",
@@ -6662,7 +6662,7 @@
                     "trippedOn": "Dernier déclenchement",
                     "inputLabel": "Plafond quotidien pour toute la Fleet (USD)",
                     "inputPlaceholder": "ex. 25.00, laisser vide pour aucun plafond",
-                    "hint": "Centimes entiers, 100 000 $ par jour au maximum. Un champ vide efface votre valeur et rétablit la valeur par défaut du déploiement.",
+                    "hint": "Centimes entiers, {max} par jour au maximum. Un champ vide efface votre valeur et rétablit la valeur par défaut du déploiement.",
                     "save": "Enregistrer",
                     "clear": "Effacer",
                     "saved": "Plafond de coûts de la Fleet enregistré",
@@ -7375,7 +7375,7 @@
                     "copyAddress": "Copier l'adresse {address}",
                     "addressCopied": "Adresse copiée",
                     "addressNotCopied": "Copie impossible. Sélectionnez l'adresse pour la copier.",
-                    "licenceHint": "Vous l'utilisez pour votre entreprise ? Une licence couvre {included, number} membres, plus {price, number} $ par membre supplémentaire et par mois.",
+                    "licenceHint": "Vous l'utilisez pour votre entreprise ? Une licence couvre {included, number} membres, plus {price} par membre supplémentaire et par mois.",
                     "connect": "Connecter à Ever Platform",
                     "enableModule": "La connexion est désactivée sur cette installation. Son opérateur définit <code>EVER_CONNECT_ENABLED=true</code> pour l'API et la redémarre. Le formulaire de saisie d'un code de connexion apparaît alors sur cette page.",
                     "askAdmin": "Un administrateur de la plateforme de cette installation la connecte à Ever Platform, sur cette page.",
@@ -13017,7 +13017,7 @@
             },
             "fields": {
                 "title": "Titre",
-                "titlePlaceholder": "ex. Revenu Stripe mensuel de 1 000 $",
+                "titlePlaceholder": "ex. Revenu Stripe mensuel de {amount}",
                 "description": "Description",
                 "descriptionPlaceholder": "Contexte facultatif pour cet objectif",
                 "goalKind": "Type d’objectif",
@@ -15537,9 +15537,9 @@
         },
         "licenceNotice": {
             "overLicence": "Vous avez {used, number} membres. Votre licence en couvre {covered, number}.",
-            "overLicenceDetail": "Ajouter {gap, plural, one {# membre} other {# membres}} : {price, number} $ par membre et par mois.",
+            "overLicenceDetail": "Ajouter {gap, plural, one {# membre} other {# membres}} : {price} par membre et par mois.",
             "noLicence": "Vous avez {used, number} membres. Gratuit sous AGPL.",
-            "noLicenceDetail": "Vous l’utilisez pour votre entreprise ? Une licence couvre {included, number} membres, plus {price, number} $ par membre supplémentaire et par mois.",
+            "noLicenceDetail": "Vous l’utilisez pour votre entreprise ? Une licence couvre {included, number} membres, plus {price} par membre supplémentaire et par mois.",
             "addMembers": "Ajouter des membres",
             "seeLicences": "Voir les licences",
             "opensInNewTab": "(s’ouvre dans un nouvel onglet)",

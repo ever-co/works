@@ -6151,8 +6151,8 @@
                     "agentRuns": "Agent-runs",
                     "periodNote": "Getoonde periode: {period}",
                     "expired": "Verlopen credits",
-                    "pricingNote": "{perDollar} credits = $1 aan gebruik dat via het platform wordt gefactureerd.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 aan gebruik dat via het platform wordt gefactureerd. Het platformtarief bevat een servicemarge van {margin}% bovenop de catalogusprijzen van de providers."
+                    "pricingNote": "{perDollar} credits = {amount} aan gebruik dat via het platform wordt gefactureerd.",
+                    "pricingNoteWithMargin": "{perDollar} credits = {amount} aan gebruik dat via het platform wordt gefactureerd. Het platformtarief bevat een servicemarge van {margin}% bovenop de catalogusprijzen van de providers."
                 },
                 "charts": {
                     "byDay": "Gebruik per dag",
@@ -6421,7 +6421,7 @@
                     "trippedOn": "Laatst overschreden",
                     "inputLabel": "Plafond per dag voor de hele Fleet (USD)",
                     "inputPlaceholder": "bijv. 25.00, laat leeg voor geen plafond",
-                    "hint": "Hele centen, maximaal $ 100.000 per dag. Leeg wist je waarde en valt terug op de standaard van de installatie.",
+                    "hint": "Hele centen, maximaal {max} per dag. Leeg wist je waarde en valt terug op de standaard van de installatie.",
                     "save": "Opslaan",
                     "clear": "Wissen",
                     "saved": "Kostenplafond van de Fleet opgeslagen",
@@ -7134,7 +7134,7 @@
                     "copyAddress": "Het adres {address} kopiëren",
                     "addressCopied": "Adres gekopieerd",
                     "addressNotCopied": "Kopiëren is niet gelukt. Selecteer het adres om het te kopiëren.",
-                    "licenceHint": "Gebruik je het voor je bedrijf? Een licentie dekt {included, number} leden, en elk extra lid kost ${price, number} per maand.",
+                    "licenceHint": "Gebruik je het voor je bedrijf? Een licentie dekt {included, number} leden, en elk extra lid kost {price} per maand.",
                     "connect": "Verbinden met Ever Platform",
                     "enableModule": "Verbinden is uitgeschakeld op deze installatie. De operator ervan stelt <code>EVER_CONNECT_ENABLED=true</code> in voor de API en herstart die. Daarna verschijnt het formulier voor een verbindingscode op deze pagina.",
                     "askAdmin": "Een platformbeheerder van deze installatie verbindt haar op deze pagina met Ever Platform.",
@@ -12777,7 +12777,7 @@
             },
             "fields": {
                 "title": "Titel",
-                "titlePlaceholder": "bijv. maandelijkse Stripe-inkomsten van $ 1.000",
+                "titlePlaceholder": "bijv. maandelijkse Stripe-inkomsten van {amount}",
                 "description": "Beschrijving",
                 "descriptionPlaceholder": "Optionele context voor dit doel",
                 "goalKind": "Soort doel",
@@ -15538,9 +15538,9 @@
         },
         "licenceNotice": {
             "overLicence": "Je hebt {used, number} leden. Je licentie dekt er {covered, number}.",
-            "overLicenceDetail": "Voeg {gap, plural, one {# lid} other {# leden}} toe: ${price, number} per lid per maand.",
+            "overLicenceDetail": "Voeg {gap, plural, one {# lid} other {# leden}} toe: {price} per lid per maand.",
             "noLicence": "Je hebt {used, number} leden. Gratis onder de AGPL.",
-            "noLicenceDetail": "Gebruik je het voor je bedrijf? Een licentie dekt {included, number} leden, en elk extra lid kost ${price, number} per maand.",
+            "noLicenceDetail": "Gebruik je het voor je bedrijf? Een licentie dekt {included, number} leden, en elk extra lid kost {price} per maand.",
             "addMembers": "Leden toevoegen",
             "seeLicences": "Licenties bekijken",
             "opensInNewTab": "(opent in een nieuw tabblad)",

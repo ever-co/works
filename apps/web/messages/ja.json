@@ -6151,8 +6151,8 @@
                     "agentRuns": "エージェントの実行数",
                     "periodNote": "表示期間: {period}",
                     "expired": "期限切れのクレジット",
-                    "pricingNote": "{perDollar} クレジット = プラットフォーム請求の使用量 $1 分。",
-                    "pricingNoteWithMargin": "{perDollar} クレジット = プラットフォーム請求の使用量 $1 分。プラットフォームの料金には、プロバイダーの定価に対する {margin}% のサービスマージンが含まれます。"
+                    "pricingNote": "{perDollar} クレジット = プラットフォーム請求の使用量 {amount} 分。",
+                    "pricingNoteWithMargin": "{perDollar} クレジット = プラットフォーム請求の使用量 {amount} 分。プラットフォームの料金には、プロバイダーの定価に対する {margin}% のサービスマージンが含まれます。"
                 },
                 "charts": {
                     "byDay": "日別の使用量",
@@ -6421,7 +6421,7 @@
                     "trippedOn": "最後に発動した日",
                     "inputLabel": "Fleet 全体の 1 日あたりの上限（USD）",
                     "inputPlaceholder": "例: 25.00（上限なしの場合は空欄）",
-                    "hint": "セント単位まで入力でき、1 日あたり最大 $100,000 です。空欄にすると設定値が消去され、デプロイのデフォルトに戻ります。",
+                    "hint": "セント単位まで入力でき、1 日あたり最大 {max} です。空欄にすると設定値が消去され、デプロイのデフォルトに戻ります。",
                     "save": "保存",
                     "clear": "クリア",
                     "saved": "Fleet のコスト上限を保存しました",
@@ -7134,7 +7134,7 @@
                     "copyAddress": "アドレス {address} をコピー",
                     "addressCopied": "アドレスをコピーしました",
                     "addressNotCopied": "コピーできませんでした。アドレスを選択してコピーしてください。",
-                    "licenceHint": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 ${price, number} です。",
+                    "licenceHint": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 {price} です。",
                     "connect": "Ever Platform に接続",
                     "enableModule": "このインストールでは接続がオフになっています。運用者が API に <code>EVER_CONNECT_ENABLED=true</code> を設定して API を再起動します。その後、接続コードの入力フォームがこのページに表示されます。",
                     "askAdmin": "このインストールのプラットフォーム管理者が、このページから Ever Platform に接続します。",
@@ -12777,7 +12777,7 @@
             },
             "fields": {
                 "title": "タイトル",
-                "titlePlaceholder": "例: Stripe の月間収入 $1,000",
+                "titlePlaceholder": "例: Stripe の月間収入 {amount}",
                 "description": "説明",
                 "descriptionPlaceholder": "このゴールの補足情報（任意）",
                 "goalKind": "ゴールの種類",
@@ -15538,9 +15538,9 @@
         },
         "licenceNotice": {
             "overLicence": "メンバーは {used, number} 人です。ライセンスの対象は {covered, number} 人までです。",
-            "overLicenceDetail": "{gap, plural, other {メンバーを # 人}}追加してください。メンバー 1 人あたり月額 ${price, number} です。",
+            "overLicenceDetail": "{gap, plural, other {メンバーを # 人}}追加してください。メンバー 1 人あたり月額 {price} です。",
             "noLicence": "メンバーは {used, number} 人です。AGPL のもとで無料です。",
-            "noLicenceDetail": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 ${price, number} です。",
+            "noLicenceDetail": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 {price} です。",
             "addMembers": "メンバーを追加",
             "seeLicences": "ライセンスを確認",
             "opensInNewTab": "（新しいタブで開きます）",

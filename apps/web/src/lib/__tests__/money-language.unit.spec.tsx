@@ -14,6 +14,10 @@ const { axis } = vi.hoisted(() => ({
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children }: { children?: ReactNode }) => <a>{children}</a>,
 }));
+vi.mock('@/app/actions/settings/fleet', () => ({
+    getFleetCostCeilingAction: () => new Promise(() => {}),
+    setFleetCostCeilingAction: vi.fn(),
+}));
 vi.mock('recharts', () => ({
     Bar: () => null,
     BarChart: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
@@ -28,12 +32,15 @@ vi.mock('recharts', () => ({
 
 import { BudgetSummaryCard } from '@/components/budgets/BudgetSummaryCard';
 import { BudgetOverviewCard } from '@/components/dashboard/BudgetOverviewCard';
+import { LicenceNoticeText } from '@/components/dashboard/LicenceNoticeText';
 import { SpendTrendCard } from '@/components/dashboard/SpendTrendCard';
 import { StatsOverview } from '@/components/dashboard/StatsOverview';
 import { TopPluginsCard } from '@/components/dashboard/TopPluginsCard';
 import { CostsByModelList } from '@/components/settings/costs/CostsByModelList';
+import { FleetCostCeiling } from '@/components/settings/FleetCostCeiling';
 
 const SOURCE_DIR = resolve(process.cwd(), 'src');
+const MESSAGES_DIR = resolve(process.cwd(), 'messages');
 
 /** Money written by hand is American on every page. `lib/utils/money.ts` writes it. */
 const MONEY_BY_HAND: readonly RegExp[] = [
@@ -42,6 +49,9 @@ const MONEY_BY_HAND: readonly RegExp[] = [
     />\s*\$\{\(/g,
     /\b(?:formatFleetCloudMoney|formatFleetUsageCents)\b/g,
 ];
+
+/** An amount inside a text: "$5", "5 $", "US$ {price}", "100 000 USD". */
+const MONEY_IN_A_TEXT = /\$\s?[\d{]|[\d}]\s?(?:\$|USD\b)/;
 
 const ALLOWED: Readonly<Record<string, string>> = {
     'lib/utils/money.ts': 'the one place that writes money',
@@ -79,6 +89,12 @@ describe('money in the language of the page', () => {
             .flatMap(moneyByHand);
         expect(findings).toEqual([]);
     }, 120_000);
+
+    it.each(localeNames())('is never written by hand in a text in %s', (locale) => {
+        const bundle = readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8');
+        const findings = bundle.split('\n').filter((line) => MONEY_IN_A_TEXT.test(line));
+        expect(findings).toEqual([]);
+    });
 
     it.each(localeNames())('has the plain dollar sign in %s', (locale) => {
         const amount = formatMoneyCents(123_450, 'usd', locale);
@@ -133,6 +149,31 @@ describe('money in the language of the page', () => {
         expect(container).toHaveTextContent('25,75 €');
         expect(container).toHaveTextContent('12,50 $');
         expect(container).toHaveTextContent('42 $');
+    });
+
+    it.each([
+        ['en', '$5 per member per month'],
+        ['de', '5 $ pro Mitglied und Monat'],
+        ['uk', '5 $ за учасника на місяць'],
+    ])('in the notice about the licence in %s', (locale, text) => {
+        const { container } = renderIn(
+            locale,
+            <LicenceNoticeText
+                notice={{
+                    kind: 'over_licence',
+                    used: 27,
+                    covered: 25,
+                    gap: 2,
+                    pricePerMemberUsd: 5,
+                }}
+            />,
+        );
+        expect(container).toHaveTextContent(text);
+    });
+
+    it('in the hint of the cost ceiling', () => {
+        const { container } = renderIn('de', <FleetCostCeiling />);
+        expect(container).toHaveTextContent('höchstens 100.000 $ pro Tag');
     });
 
     it('on the axis of a chart, in whole amounts', () => {

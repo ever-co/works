@@ -6392,8 +6392,8 @@
                     "agentRuns": "عمليات تشغيل الوكلاء",
                     "periodNote": "عرض الفترة {period}",
                     "expired": "الأرصدة المنتهية الصلاحية",
-                    "pricingNote": "{perDollar} رصيد = $1 من الاستخدام المفوتر عبر المنصة.",
-                    "pricingNoteWithMargin": "{perDollar} رصيد = $1 من الاستخدام المفوتر عبر المنصة. يتضمن سعر المنصة هامش خدمة بنسبة {margin}% فوق أسعار القائمة لدى المزوّدين."
+                    "pricingNote": "{perDollar} رصيد = {amount} من الاستخدام المفوتر عبر المنصة.",
+                    "pricingNoteWithMargin": "{perDollar} رصيد = {amount} من الاستخدام المفوتر عبر المنصة. يتضمن سعر المنصة هامش خدمة بنسبة {margin}% فوق أسعار القائمة لدى المزوّدين."
                 },
                 "charts": {
                     "byDay": "الاستخدام اليومي",
@@ -6662,7 +6662,7 @@
                     "trippedOn": "آخر بلوغ للسقف",
                     "inputLabel": "سقف يومي لكامل الـ Fleet (USD)",
                     "inputPlaceholder": "مثال: 25.00، أو اتركه فارغًا لعدم وضع سقف",
-                    "hint": "سنتات كاملة، بحد أقصى $100,000 في اليوم. ترك الحقل فارغًا يمسح قيمتك ويعيدك إلى الافتراضي للنشر.",
+                    "hint": "سنتات كاملة، بحد أقصى {max} في اليوم. ترك الحقل فارغًا يمسح قيمتك ويعيدك إلى الافتراضي للنشر.",
                     "save": "حفظ",
                     "clear": "مسح",
                     "saved": "تم حفظ سقف تكلفة الـ Fleet",
@@ -7375,7 +7375,7 @@
                     "copyAddress": "نسخ العنوان {address}",
                     "addressCopied": "تم نسخ العنوان",
                     "addressNotCopied": "تعذّر النسخ. حدّد العنوان لنسخه.",
-                    "licenceHint": "هل تستخدمه لعملك التجاري؟ يغطي الترخيص {included, number} عضوًا، ثم ${price, number} لكل عضو إضافي شهريًا.",
+                    "licenceHint": "هل تستخدمه لعملك التجاري؟ يغطي الترخيص {included, number} عضوًا، ثم {price} لكل عضو إضافي شهريًا.",
                     "connect": "الاتصال بـ Ever Platform",
                     "enableModule": "الاتصال مُعطّل في هذا التثبيت. يضبط مشغّله <code>EVER_CONNECT_ENABLED=true</code> لواجهة API ثم يعيد تشغيلها. بعد ذلك يظهر في هذه الصفحة نموذج إدخال رمز الاتصال.",
                     "askAdmin": "يتولّى أحد مشرفي المنصة في هذا التثبيت توصيله بـ Ever Platform من هذه الصفحة.",
@@ -13017,7 +13017,7 @@
             },
             "fields": {
                 "title": "العنوان",
-                "titlePlaceholder": "مثال: دخل شهري من Stripe بقيمة $1,000",
+                "titlePlaceholder": "مثال: دخل شهري من Stripe بقيمة {amount}",
                 "description": "الوصف",
                 "descriptionPlaceholder": "سياق اختياري لهذا الهدف",
                 "goalKind": "نوع الهدف",
@@ -15537,9 +15537,9 @@
         },
         "licenceNotice": {
             "overLicence": "عدد الأعضاء لديك: {used, number}. عدد الأعضاء الذي يغطيه ترخيصك: {covered, number}.",
-            "overLicenceDetail": "أضف {gap, plural, zero {# عضو} one {عضوًا واحدًا} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}: ${price, number} لكل عضو شهريًا.",
+            "overLicenceDetail": "أضف {gap, plural, zero {# عضو} one {عضوًا واحدًا} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}: {price} لكل عضو شهريًا.",
             "noLicence": "عدد الأعضاء لديك: {used, number}. الاستخدام مجاني بموجب رخصة AGPL.",
-            "noLicenceDetail": "هل تستخدمه لعملك التجاري؟ يغطي الترخيص {included, number} عضوًا، ثم ${price, number} لكل عضو إضافي شهريًا.",
+            "noLicenceDetail": "هل تستخدمه لعملك التجاري؟ يغطي الترخيص {included, number} عضوًا، ثم {price} لكل عضو إضافي شهريًا.",
             "addMembers": "إضافة أعضاء",
             "seeLicences": "عرض التراخيص",
             "opensInNewTab": "(يُفتح في علامة تبويب جديدة)",

@@ -6537,7 +6537,7 @@
                     "trippedOn": "Last tripped",
                     "inputLabel": "Fleet-wide ceiling per day (USD)",
                     "inputPlaceholder": "e.g. 25.00 — leave empty for no ceiling",
-                    "hint": "Whole cents, at most $100,000 per day. Empty clears your value and falls back to the deployment default.",
+                    "hint": "Whole cents, at most {max} per day. Empty clears your value and falls back to the deployment default.",
                     "save": "Save",
                     "clear": "Clear",
                     "saved": "Fleet cost ceiling saved",
@@ -7290,8 +7290,8 @@
                     "worksActive": "Works active",
                     "agentRuns": "Agent runs",
                     "periodNote": "Showing period {period}",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "pricingNote": "{perDollar} credits = {amount} of platform-billed usage.",
+                    "pricingNoteWithMargin": "{perDollar} credits = {amount} of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
                 },
                 "charts": {
                     "byDay": "Usage per day",
@@ -7706,7 +7706,7 @@
                     "copyAddress": "Copy the address {address}",
                     "addressCopied": "Address copied",
                     "addressNotCopied": "Could not copy. Select the address to copy it.",
-                    "licenceHint": "Running it for your business? A licence covers {included, number} members, and ${price, number} per additional member per month.",
+                    "licenceHint": "Running it for your business? A licence covers {included, number} members, and {price} per additional member per month.",
                     "connect": "Connect to Ever Platform",
                     "enableModule": "Connecting is switched off on this installation. Its operator sets <code>EVER_CONNECT_ENABLED=true</code> for the API and restarts it. The form for a connect code then appears on this page.",
                     "askAdmin": "A platform administrator of this installation connects it to Ever Platform, on this page.",
@@ -13370,7 +13370,7 @@
             },
             "fields": {
                 "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
+                "titlePlaceholder": "e.g. Monthly Stripe income of {amount}",
                 "description": "Description",
                 "descriptionPlaceholder": "Optional context for this Goal",
                 "goalKind": "Goal kind",
@@ -15073,9 +15073,9 @@
         },
         "licenceNotice": {
             "overLicence": "You have {used, number} members. Your licence covers {covered, number}.",
-            "overLicenceDetail": "Add {gap, plural, one {# member} other {# members}}: ${price, number} per member per month.",
+            "overLicenceDetail": "Add {gap, plural, one {# member} other {# members}}: {price} per member per month.",
             "noLicence": "You have {used, number} members. Free under AGPL.",
-            "noLicenceDetail": "Running it for your business? A licence covers {included, number} members, and ${price, number} per additional member per month.",
+            "noLicenceDetail": "Running it for your business? A licence covers {included, number} members, and {price} per additional member per month.",
             "addMembers": "Add members",
             "seeLicences": "See licences",
             "opensInNewTab": "(opens in a new tab)",

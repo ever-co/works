@@ -6392,8 +6392,8 @@
                     "agentRuns": "הרצות סוכנים",
                     "periodNote": "מוצגת התקופה {period}",
                     "expired": "קרדיטים שפג תוקפם",
-                    "pricingNote": "{perDollar} קרדיטים = $1 של שימוש שמחויב דרך הפלטפורמה.",
-                    "pricingNoteWithMargin": "{perDollar} קרדיטים = $1 של שימוש שמחויב דרך הפלטפורמה. התעריף של הפלטפורמה כולל מרווח שירות של {margin}% מעל מחירי המחירון של הספקים."
+                    "pricingNote": "{perDollar} קרדיטים = {amount} של שימוש שמחויב דרך הפלטפורמה.",
+                    "pricingNoteWithMargin": "{perDollar} קרדיטים = {amount} של שימוש שמחויב דרך הפלטפורמה. התעריף של הפלטפורמה כולל מרווח שירות של {margin}% מעל מחירי המחירון של הספקים."
                 },
                 "charts": {
                     "byDay": "שימוש ליום",
@@ -6662,7 +6662,7 @@
                     "trippedOn": "הופעלה לאחרונה",
                     "inputLabel": "תקרה יומית לכל ה-Fleet (USD)",
                     "inputPlaceholder": "לדוגמה 25.00, או השאירו ריק ללא תקרה",
-                    "hint": "סנטים שלמים, לכל היותר $100,000 ליום. שדה ריק מנקה את הערך שלכם וחוזר לברירת המחדל של הפריסה.",
+                    "hint": "סנטים שלמים, לכל היותר {max} ליום. שדה ריק מנקה את הערך שלכם וחוזר לברירת המחדל של הפריסה.",
                     "save": "שמירה",
                     "clear": "ניקוי",
                     "saved": "תקרת העלות של ה-Fleet נשמרה",
@@ -7375,7 +7375,7 @@
                     "copyAddress": "העתק את הכתובת {address}",
                     "addressCopied": "הכתובת הועתקה",
                     "addressNotCopied": "לא ניתן היה להעתיק. בחר את הכתובת כדי להעתיק אותה.",
-                    "licenceHint": "מפעיל את זה עבור העסק שלך? רישיון מכסה {included, number} חברים, ועוד ${price, number} לכל חבר נוסף לחודש.",
+                    "licenceHint": "מפעיל את זה עבור העסק שלך? רישיון מכסה {included, number} חברים, ועוד {price} לכל חבר נוסף לחודש.",
                     "connect": "התחבר ל-Ever Platform",
                     "enableModule": "החיבור כבוי בהתקנה הזו. המפעיל שלה מגדיר <code>EVER_CONNECT_ENABLED=true</code> עבור ה-API ומפעיל אותו מחדש. לאחר מכן הטופס להזנת קוד חיבור מופיע בדף הזה.",
                     "askAdmin": "מנהל פלטפורמה של ההתקנה הזו מחבר אותה ל-Ever Platform, בדף הזה.",
@@ -13017,7 +13017,7 @@
             },
             "fields": {
                 "title": "כותרת",
-                "titlePlaceholder": "לדוגמה: הכנסה חודשית של $1,000 מ-Stripe",
+                "titlePlaceholder": "לדוגמה: הכנסה חודשית של {amount} מ-Stripe",
                 "description": "תיאור",
                 "descriptionPlaceholder": "הקשר ליעד הזה (לא חובה)",
                 "goalKind": "סוג היעד",
@@ -15537,9 +15537,9 @@
         },
         "licenceNotice": {
             "overLicence": "מספר החברים שלך: {used, number}. הרישיון שלך מכסה: {covered, number}.",
-            "overLicenceDetail": "הוסיפו {gap, plural, one {חבר אחד} two {שני חברים} other {# חברים}}: ${price, number} לכל חבר לחודש.",
+            "overLicenceDetail": "הוסיפו {gap, plural, one {חבר אחד} two {שני חברים} other {# חברים}}: {price} לכל חבר לחודש.",
             "noLicence": "מספר החברים שלך: {used, number}. השימוש חינמי תחת רישיון AGPL.",
-            "noLicenceDetail": "מפעיל את זה עבור העסק שלך? רישיון מכסה {included, number} חברים, ועוד ${price, number} לכל חבר נוסף לחודש.",
+            "noLicenceDetail": "מפעיל את זה עבור העסק שלך? רישיון מכסה {included, number} חברים, ועוד {price} לכל חבר נוסף לחודש.",
             "addMembers": "הוסף חברים",
             "seeLicences": "הצג רישיונות",
             "opensInNewTab": "(נפתח בכרטיסייה חדשה)",
