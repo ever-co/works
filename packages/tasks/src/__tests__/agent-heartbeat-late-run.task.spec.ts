@@ -218,6 +218,32 @@ describe('agentHeartbeatTask: a run whose Agent was claimed again', () => {
         expect(runs.markFailed).toHaveBeenCalledWith(RUN_ID, 'worker lost');
     });
 
+    it('marks its run failed before it releases the Agent, so a resume in between finds the run over', async () => {
+        runs.hasLaterClaimInFlight.mockResolvedValueOnce(false);
+        const run = { status: 'running' };
+        runs.markFailed.mockImplementationOnce(async () => {
+            run.status = 'failed';
+        });
+        let runStatusAtRelease = '';
+        agents.incrementErrorCount.mockImplementationOnce(async () => {
+            runStatusAtRelease = run.status;
+            return { paused: false };
+        });
+
+        await registeredConfig.onFailure({ payload, error: new Error('worker lost') });
+
+        expect(runStatusAtRelease).toBe('failed');
+    });
+
+    it('still releases the Agent and counts the failure when its run cannot be marked failed', async () => {
+        runs.hasLaterClaimInFlight.mockResolvedValueOnce(false);
+        runs.markFailed.mockRejectedValueOnce(new Error('write refused'));
+
+        await registeredConfig.onFailure({ payload, error: new Error('worker lost') });
+
+        expect(agents.incrementErrorCount).toHaveBeenCalledWith(AGENT_ID, NEXT_SLOT);
+    });
+
     describe('a run that starts after a later claim', () => {
         it.each([
             ['still queued or running', true],
