@@ -528,6 +528,19 @@ describe('KbDocumentContextMenu', () => {
         });
     });
 
+    it('breaks a long name without spaces inside the delete confirmation', async () => {
+        render(
+            <KbDocumentContextMenu workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        fireEvent.click(screen.getByTestId('kb-workbench-context-delete'));
+
+        const instruction = await screen.findByText('deleteConfirmInstruction');
+        expect(instruction).toHaveClass('wrap-anywhere');
+    });
+
     it('duplicate posts to the duplicate endpoint and routes to the new doc', async () => {
         const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
             new Response(JSON.stringify({ id: 'doc-2', path: 'brand/voice-copy.md' }), {

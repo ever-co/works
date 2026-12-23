@@ -1118,7 +1118,7 @@ function DeleteConfirmDialog({
                     <h2 className="text-base font-semibold text-text dark:text-text-dark">
                         {labels.title}
                     </h2>
-                    <p className="text-sm text-text-muted dark:text-text-muted-dark/70">
+                    <p className="text-sm wrap-anywhere text-text-muted dark:text-text-muted-dark/70">
                         {labels.instruction}
                     </p>
                 </header>
