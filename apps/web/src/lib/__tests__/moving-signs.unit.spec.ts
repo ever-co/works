@@ -76,15 +76,23 @@ describe('Signs that move in right-to-left text', () => {
         expect(movingSigns('{gap, plural, other {# عضو}}: ${price, number}')).toEqual(['$']);
         expect(movingSigns('طلب السحب \u200e#{number}')).toEqual([]);
         expect(movingSigns('طلب PR #{number}')).toEqual([]);
+        expect(movingSigns('خطة Pro، $20')).toEqual([]);
         expect(movingSigns('בקשת משיכה #{number}')).toEqual([]);
     });
 
     it('finds a name behind its tag, a sign at the end of a word and a schedule', () => {
         expect(movingSigns('אל <account>@{username}</account> כדי')).toEqual(['@{username}']);
         expect(movingSigns('ומבנה תיקיית data/')).toEqual(['data/']);
+        expect(movingSigns('\u200edata/ כאן')).toEqual(['data/']);
         expect(movingSigns('מזהה \u200e(ac_*) של')).toEqual(['ac_*']);
         expect(movingSigns('לדוגמה: 0 9 * * * רץ')).toEqual(['0 9 * * *']);
         expect(movingSigns('לדוגמה: \u200e0 9 * * *\u200e רץ')).toEqual([]);
+    });
+
+    it('leaves a slash between two words, a footnote and plain numbers alone', () => {
+        expect(movingSigns('API/ממשק')).toEqual([]);
+        expect(movingSigns('ראו 10* למטה')).toEqual([]);
+        expect(movingSigns('שלבים 1 2 3 4 5 לפי הסדר')).toEqual([]);
     });
 
     it('leaves a command, a marked word and a plain slash alone', () => {

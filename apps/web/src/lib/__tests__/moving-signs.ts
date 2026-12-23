@@ -19,16 +19,20 @@ const HYPHEN_FIRST = /(?<=^|[\s("'`«])-(?:\d+|[A-Za-z])(?![\w-])/gu;
 /** `@{username}` behind the tag that sets it off. */
 const NAME_BEHIND_A_TAG = /(?<=<\w+>)@\{\w+\}/gu;
 
-/** `#{number}` and `$100`: a number keeps such a sign in Hebrew text, in Arabic text it does not. */
+/**
+ * `#{number}` and `$100`: a number keeps such a sign in Hebrew text, in Arabic text it does not. The
+ * Arabic comma is no letter for the browser, the semicolon and the question mark count as letters.
+ */
 const NUMBER_WITH_A_LABEL = /[#$](?=\d|\{\w+(?:, number)?\})/gu;
-const ENDS_IN_ARABIC = /[\u0600-\u06ff][^\p{L}\u200e\u200f]*$/u;
+const ENDS_IN_ARABIC = /(?=[\p{L}\u061b\u061f])[\u0600-\u06ff][^\p{L}\u200e\u200f]*$/u;
 
-/** `data/`, `repo*` and `ac_*`, unless a left-to-right word goes on behind the sign. */
+/** `data/`, `repo*` and `ac_*` at the end of a word. Between two words a slash keeps its place. */
 const SIGN_LAST =
-    /(?<![\w/*{}.@~\u200e-])\w[\w.-]*[/*](?=[^\p{L}\p{N}{\u200e]*(?:[\u0590-\u06ff\u200f]|$))/gu;
+    /(?<![\w/*{}.@~-])[A-Za-z_][\w.-]*[/*](?![\u0590-\u06ff])(?=[^\p{L}\p{N}{\u200e]*(?:[\u0590-\u06ff\u200f]|$))/gu;
 
 /** `0 9 * * *`: the browser shows the five fields of a schedule in the opposite order. */
-const SCHEDULE = /(?<![\u200e\u2066])(?<!\S)[\d*][\d*/,-]*(?: [\d*/,-]+){4}(?!\S)/gu;
+const SCHEDULE =
+    /(?<![\u200e\u2066])(?<!\S)(?=[\d*/, -]*\*)[\d*][\d*/,-]*(?: [\d*/,-]+){4}(?!\S)/gu;
 
 const LAST_READABLE = /[\p{L}\p{N}}\u200e\u200f](?=[^\p{L}\p{N}}\u200e\u200f]*$)/u;
 const RIGHT_TO_LEFT = /[\u0590-\u06ff\u200f]/;
