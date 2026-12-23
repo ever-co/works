@@ -99,6 +99,7 @@ export function KbSearchPalette({
     defaultOpen = false,
 }: KbSearchPaletteProps) {
     const t = useTranslations('dashboard.workDetail.kb.workbench');
+    const tUi = useTranslations('common.ui');
     const valueLabel = useKbValueLabel();
     const router = useRouter();
 
@@ -307,7 +308,7 @@ export function KbSearchPalette({
                             <button
                                 type="button"
                                 data-testid="kb-workbench-search-palette-close"
-                                aria-label="Close"
+                                aria-label={tUi('close')}
                                 onClick={() => setOpen(false)}
                                 className="rounded p-1 text-text-muted hover:text-text"
                             >

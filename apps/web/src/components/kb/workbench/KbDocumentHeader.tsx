@@ -73,7 +73,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
                 setTitle(next);
                 setSavedTitle(next);
             } else {
-                setError(result.error ?? 'Failed to save title');
+                setError(result.error ?? t('workbench.contextMenu.updateFailed'));
                 setTitle(savedTitle);
             }
         });

@@ -98,7 +98,8 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
     const [tab, setTab] = useState<Tab>('kb');
     const [documents, setDocuments] = useState<KbDocumentDto[]>([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const tUi = useTranslations('common.ui');
+    const [loadFailed, setLoadFailed] = useState(false);
     // Memory facets — filter state. Every one of these is applied
     // SERVER-side (they become query params below), not by filtering the
     // already-fetched array: the tree is paginated upstream, so a
@@ -135,7 +136,7 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
     useEffect(() => {
         let cancelled = false;
         setLoading(true);
-        setError(null);
+        setLoadFailed(false);
         // eslint-disable-next-line no-restricted-syntax -- EW-790 ok
         fetch(`/api/works/${encodeURIComponent(workId)}/kb/documents${filterQuery}`, {
             cache: 'no-store',
@@ -148,9 +149,9 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
                 if (cancelled) return;
                 setDocuments(data.items ?? []);
             })
-            .catch((err: unknown) => {
+            .catch(() => {
                 if (cancelled) return;
-                setError(err instanceof Error ? err.message : 'Failed to load');
+                setLoadFailed(true);
             })
             .finally(() => {
                 if (cancelled) return;
@@ -161,6 +162,7 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
         };
     }, [workId, refreshKey, filterQuery]);
 
+    const loadError = loadFailed ? tUi('listLoadFailed') : null;
     const filtersActive =
         classFilter.length > 0 || sourceFilter.length > 0 || debouncedSearch.length > 0;
 
@@ -301,13 +303,14 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
                     <KbTab
                         workId={workId}
                         loading={loading}
-                        error={error}
+                        error={loadError}
                         grouped={grouped}
                         emptyLabel={filtersActive ? t('facets.noMatches') : t('panes.tree.empty')}
                         currentDocPath={currentDocPath ?? null}
                         activeClass={activeClass}
                         onDocumentRenamed={onDocumentRenamed}
                         labels={{
+                            list: t('title'),
                             empty: t('panes.tree.empty'),
                             classLabel: (cls: KbDocumentClass) => t(`classes.${cls}`),
                             statusLabel: (status: KbDocumentStatus) => t(`status.${status}`),
@@ -340,6 +343,7 @@ interface KbTabProps {
     /** A document of the tree was renamed (moved to `next.path`). */
     onDocumentRenamed: (previousPath: string, next: KbDocumentDto) => void;
     labels: {
+        list: string;
         empty: string;
         classLabel: (cls: KbDocumentClass) => string;
         statusLabel: (status: KbDocumentStatus) => string;
@@ -390,7 +394,7 @@ function KbTab({
     }
 
     return (
-        <nav aria-label="Knowledge Base" className="flex flex-col gap-1">
+        <nav aria-label={labels.list} className="flex flex-col gap-1">
             {KB_DOCUMENT_CLASSES.map((cls) => {
                 const docs = grouped.get(cls);
                 if (!docs || docs.length === 0) return null;

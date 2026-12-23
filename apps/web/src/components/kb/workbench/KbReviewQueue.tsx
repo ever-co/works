@@ -64,9 +64,11 @@ export function KbReviewQueue({
     initialError = null,
 }: KbReviewQueueProps) {
     const t = useTranslations('dashboard.workDetail.kb');
+    const tUi = useTranslations('common.ui');
     const router = useRouter();
     const [documents, setDocuments] = useState<KbDocumentDto[]>(initialDocuments ?? []);
     const [loading, setLoading] = useState(initialDocuments === undefined);
+    /** Empty when the failure came without a text of its own. */
     const [error, setError] = useState<string | null>(initialError);
 
     const applyResult = useCallback(
@@ -75,7 +77,7 @@ export function KbReviewQueue({
                 setDocuments(result.data.items ?? []);
                 setError(null);
             } else {
-                setError(result.error ?? 'Failed to load');
+                setError(result.error ?? '');
             }
             setLoading(false);
         },
@@ -132,14 +134,14 @@ export function KbReviewQueue({
         );
     }
 
-    if (error) {
+    if (error !== null) {
         return (
             <div
                 data-testid="kb-review-queue-error"
                 role="alert"
                 className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center"
             >
-                <p className="text-sm text-danger">{error}</p>
+                <p className="text-sm text-danger">{error || tUi('listLoadFailed')}</p>
                 <button
                     type="button"
                     data-testid="kb-review-queue-retry"
@@ -200,6 +202,7 @@ interface KbReviewRowProps {
 
 function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
     const t = useTranslations('dashboard.workDetail.kb');
+    const tUi = useTranslations('common.ui');
     const dateTimeText = useDateTimeText();
     const [expanded, setExpanded] = useState(false);
     const [preview, setPreview] = useState<string | null>(null);
@@ -239,12 +242,12 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                         onResolved();
                         return;
                     }
-                    setRowError(result.error ?? 'Action failed');
+                    setRowError(result.error ?? t('workbench.contextMenu.updateFailed'));
                     setBusy(null);
                 })();
             });
         },
-        [onResolved],
+        [onResolved, t],
     );
 
     const openPicker = useCallback(() => {
@@ -257,10 +260,10 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                 setCandidates(result.data);
             } else {
                 setCandidates([]);
-                setRowError(result.error ?? 'Failed to load decisions');
+                setRowError(result.error ?? tUi('listLoadFailed'));
             }
         })();
-    }, [candidates, workId, doc.id]);
+    }, [candidates, workId, doc.id, tUi]);
 
     return (
         <li data-testid={`kb-review-row-${doc.id}`} data-kb-class={doc.class} className="px-4 py-3">
