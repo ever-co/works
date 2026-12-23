@@ -15,7 +15,8 @@ their account in version control.
 The exported payload covers the full user surface: profile, every work
 they own (with items, categories, tags, collections, comparisons,
 schedules, advanced prompts, custom domains, and per-work plugin
-configuration) and their account-level plugin settings.
+configuration) and their account-level plugin settings. It also carries
+their agents, skills and tasks when the caller asks for them.
 
 ## Architecture
 
@@ -34,10 +35,12 @@ packages/agent/src/account-transfer/
 
 `AccountExportPayload` is a versioned JSON document. An export is version
 `2` when it carries agents, skills or tasks, and version `1` otherwise.
-`POST /api/account/import/preview` accepts only version `1`;
-`POST /api/account/import/apply` accepts versions `1` and `2` and ignores
-the agents, skills and tasks. All importers MUST check `payload.version`
-and refuse anything they don't recognise.
+`POST /api/account/import/preview` and `POST /api/account/import/apply`
+accept both, and apply restores the agents, skills and tasks of a version
+`2` payload. Any other version answers `200` with the error
+`Unsupported export version`: the preview says `valid: false`, apply says
+`success: false`. All importers MUST check `payload.version` and refuse
+anything they don't recognise.
 
 ## REST endpoints
 
@@ -51,8 +54,11 @@ Snapshot the current user's data into an `AccountExportPayload`.
 
 **Query:** `?includeSecrets=true|false` (default: `false`).
 `includeAgents`, `includeSkills` and `includeTasks` (each `true|false`,
-default `false`) add the account's agents, skills and tasks to the payload;
-`includeTaskChat=true` adds the tasks' chat threads when `includeTasks=true`.
+default `false`) add the account's agents, skills and tasks to the payload,
+the 1,000 most recently changed of each; `includeTaskChat=true` adds the
+newest 500 chat messages of each task when `includeTasks=true`. A task with
+more messages carries `chatMessagesLeftOut`, the number of older ones that
+are not in the payload.
 
 When `includeSecrets=false` (default), `secretSettings` is left out of every
 plugin record. When `includeSecrets=true`, every value in `secretSettings`
@@ -91,17 +97,23 @@ Validate a payload and surface conflicts BEFORE applying anything.
 {
 	"valid": true,
 	"errors": [],
-	"version": 1,
+	"version": 2,
 	"includesSecrets": false,
 	"hasMaskedSecrets": true,
 	"profile": {/* ExportedProfile */},
 	"workCount": 3,
 	"totalItemCount": 142,
 	"userPluginCount": 7,
+	"agentCount": 2,
+	"skillCount": 4,
+	"taskCount": 31,
 	"conflicts": [{ "slug": "my-work", "existingName": "My Work (current)", "incomingName": "My Work (incoming)" }],
 	"missingPlugins": ["serpapi"]
 }
 ```
+
+`agentCount`, `skillCount` and `taskCount` are present only for a version `2`
+payload that carries agents, skills or tasks.
 
 The `conflicts` array lists works whose `slug` is already owned by the
 user. The `missingPlugins` array lists plugin ids referenced by the payload
@@ -150,10 +162,26 @@ are imported normally.
 	"worksUpdated": 1,
 	"worksSkipped": 1,
 	"userPluginsImported": 7,
+	"agentsImported": 1,
+	"agentsSkipped": 1,
+	"skillsImported": 3,
+	"skillsSkipped": 1,
+	"tasksImported": 31,
+	"tasksSkipped": 0,
 	"errors": [],
-	"warnings": ["Plugin \"serpapi\" is not installed on this instance, skipping"]
+	"warnings": [
+		"Plugin \"serpapi\" is not installed on this instance, skipping",
+		"Skill release-notes: not imported, it belonged to an Agent and only account Skills are imported",
+		"Task T-12: imported as T-40 without its status \"done\", its 2 assignees and its Work"
+	]
 }
 ```
+
+The six counts of agents, skills and tasks are present only for a version `2`
+payload that carries some. What was left out of a restored agent, skill or task
+is listed in `warnings`; see
+[Agents, Skills and Tasks](../features/data-management.md#agents-skills-and-tasks)
+for what comes back and what does not.
 
 ### `GET /api/account/sync/status`
 
