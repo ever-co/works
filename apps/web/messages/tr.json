@@ -1670,7 +1670,8 @@
                 "open": "Açık",
                 "subtitle": "Ajanlarınızın çalışmalarından hatırladıkları — yüklenen belgelerden ayrı.",
                 "title": "Ajan belleği",
-                "unavailable": "Etkin bir ajan belleği sağlayıcısı yok."
+                "unavailable": "Etkin bir ajan belleği sağlayıcısı yok.",
+                "unavailableHint": "Kullanmak için {plugins} sayfasında bir ajan belleği eklentisini etkinleştirin."
             },
             "review": {
                 "accept": "Kabul et",
@@ -3292,7 +3293,38 @@
                 "section": "Aktivite",
                 "empty": "Bu Görev için henüz aktivite kaydedilmedi.",
                 "viewRuns": "Çalıştırmaları görüntüle",
-                "truncated": "{total} girdiden {shown} tanesi gösteriliyor"
+                "truncated": "{total} girdiden {shown} tanesi gösteriliyor",
+                "rows": {
+                    "created": "Oluşturuldu",
+                    "deleted": "Silindi",
+                    "edited": "Düzenlendi",
+                    "changed": "Değiştirildi: {fields}",
+                    "fields": {
+                        "title": "başlık",
+                        "description": "açıklama",
+                        "priority": "öncelik",
+                        "labels": "etiketler",
+                        "parentTaskId": "üst görev",
+                        "requireAllApprovers": "onay kuralı",
+                        "estimateMinutes": "tahmin",
+                        "dueAt": "bitiş tarihi",
+                        "startAt": "başlangıç tarihi"
+                    },
+                    "scheduled": "Çalıştırma {time} için planlandı",
+                    "unscheduled": "Planlanan çalıştırma kaldırıldı",
+                    "moved": "Taşındı: {from} → {to}",
+                    "runStarted": "Bir ajanla çalıştırma başlatıldı",
+                    "runWaiting": "Bir ajanla çalıştırma başlamayı bekliyor",
+                    "runNotStarted": "Bir ajanla çalıştırma başlatılmadı",
+                    "assigneeAdded": "Sorumlu eklendi",
+                    "assigneeRemoved": "Sorumlu kaldırıldı",
+                    "blockerAdded": "Başka bir görev tarafından engellendi",
+                    "blockerRemoved": "Artık başka bir görev tarafından engellenmiyor",
+                    "instanceCreated": "Tekrar şimdi başlatıldı",
+                    "commented": "Yorum eklendi",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Bir görev"
+                }
             },
             "templates": {
                 "workflowsSection": "İş akışlarım",
@@ -3453,7 +3485,20 @@
                 "pickAgent": "Bu Görevi hangi Ajanın çalıştıracağını seçin.",
                 "alreadyInFlight": "Bu Ajanın zaten süren bir çalıştırması var.",
                 "runFailed": "Çalıştırma başarısız oldu.",
-                "refusedFallback": "Çalıştırma başlamadı."
+                "refusedFallback": "Çalıştırma başlamadı.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "Çalıştırma başlamadı: bu kurulumda arka plan işleri için bir çalıştırma ortamı yapılandırılmamış. Bir tane kurun, ardından Görevi yeniden çalıştırın.",
+                    "agentNotFound": "Çalıştırma başlamadı: bu Ajan bulunamadı. Başka bir Ajan seçin.",
+                    "appChangesPaused": "Uygulama değişiklikleri operatör tarafından duraklatıldı. Görevleriniz ve geçmişiniz korunuyor; değişiklikler devam ettiğinde yeniden deneyin.",
+                    "noCommitPermission": "Bu Ajan commit yapamıyor ve bir uygulamadaki değişiklikler her zaman bir daldan geçer.",
+                    "noIsolatedRuntime": "Bu uygulamanın kodu yalnızca makinelerinizden birinde veya yalıtılmış bir ortamda çalışabilir ve hiçbiri kurulu değil.",
+                    "noEligibleMachine": "Makinelerinizden hiçbiri bu uygulama değişikliğini şu anda alamıyor: hiçbirinde gerekenler yok. Bir makine kurun veya bu Görevi yalıtılmış bir ortamda çalıştırın.",
+                    "missionAgentCannotOpenPullRequests": "Bu Görev bir Misyona ait ve Work’ü bir depo. Yalnızca commit yapabilen ve pull request açabilen bir Ajanla çalışır.",
+                    "missionTaskIsolationOff": "Bu Görev bir Misyona ait ve Work’ü bir depo. Yalnızca bu Work’ün görev yalıtımı açıkken çalışır.",
+                    "missionAgentsMayMerge": "Bu Work’ün birleştirme politikası Ajanların kendi pull request’lerini birleştirmesine izin veriyor, Misyon ise buna izin vermiyor. Görevleri başlatılmaz.",
+                    "missionWorkUnreadable": "Bu Görevin Work’ü okunamadı, bu yüzden hiçbir şey başlatılmadı. Yeniden deneyin.",
+                    "containmentDowngrade": "Bu makine, uygulama değişikliklerini yalıtılmış bir ana dizin olmadan çalıştırıyor. Buna bir kez izin verin veya bu Görevi yalıtılmış bir ortamda çalıştırın."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Çalıştırma başladı.",
@@ -5483,10 +5528,31 @@
                 "content-extractor": "İçerik Çıkarıcıları",
                 "data-source": "Veri Kaynakları",
                 "git-provider": "Git Sağlayıcıları",
-                "pipeline": "İş Akışı"
+                "pipeline": "İş Akışı",
+                "form": "Formlar",
+                "integration": "Entegrasyonlar",
+                "utility": "Yardımcı Araçlar",
+                "theme": "Temalar",
+                "storage": "Depolama",
+                "database": "Veritabanları",
+                "email-provider": "E-posta Sağlayıcıları",
+                "notification-channel": "Bildirim Kanalları",
+                "connector": "Bağlayıcılar",
+                "vector-store": "Vektör Depoları",
+                "dns": "DNS Sağlayıcıları",
+                "secret-store-resolver": "Gizli Bilgi Depoları",
+                "job-runtime": "İş Çalıştırma Ortamları",
+                "memory": "Bellek Çerçeveleri",
+                "rag": "RAG İş Akışları",
+                "metrics": "Metrikler",
+                "app-dependency": "Uygulama Bağımlılıkları",
+                "build": "Derlemeler",
+                "identity": "Kimlik Sağlayıcıları",
+                "machine-provider": "Makine Sağlayıcıları"
             },
             "plugins": {
                 "configure": "Yapılandır",
+                "configureCategory": "{category} ayarları",
                 "noPluginsInCategory": "Bu kategoride eklenti yok",
                 "requiredSettingsMissing": "Gerekli ayarlar yapılandırılmamış",
                 "backToCategory": "{category} 'e Geri",
@@ -5738,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "Değiştir",
+                        "actionFor": "{name} anahtarını değiştir",
                         "title": "Entegrasyon anahtarını değiştir",
                         "description": "Yeni bir gizli anahtar, \"{name}\" için mevcut olanın yerini alır. Mevcut gizli anahtar ek süre boyunca çalışmaya devam eder, böylece diğer sistemi kesinti olmadan güncelleyebilirsiniz.",
                         "graceLabel": "Ek süre",
@@ -5757,7 +5824,8 @@
                         "title": "Entegrasyon anahtarını iptal et",
                         "description": "\"{name}\" iptal edilsin mi? Onu kullanan tüm sistemlerin bağlantısı hemen kesilir. Bu işlem geri alınamaz.",
                         "cancel": "İptal",
-                        "confirm": "İptal et"
+                        "confirm": "İptal et",
+                        "confirmFor": "{name} anahtarını iptal et"
                     },
                     "messages": {
                         "nameRequired": "Lütfen anahtar için bir ad girin",
@@ -8271,6 +8339,18 @@
                         "network": "Dağıtılmış sitenin URL’sini ve ağ erişilebilirliğini kontrol edin.",
                         "parse_error": "Beklenen etkinlik verisini döndürmesi için dizin sitesini yeniden dağıtın."
                     }
+                },
+                "sync": {
+                    "success": "Senkronizasyon tamamlandı",
+                    "skipped": "Senkronizasyon atlandı",
+                    "failed": "Senkronizasyon başarısız",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Düzenli denetim",
+                        "manual": "Manuel"
+                    },
+                    "files": "{count, plural, one {# dosya} other {# dosya}}",
+                    "reason": "Neden: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# öğe eklendi} other {# öğe eklendi}} {updated, plural, =0 {} one {# öğe güncellendi} other {# öğe güncellendi}}"
@@ -12361,6 +12441,7 @@
                 "connected": "Bağlandı",
                 "connecting": "Bağlanıyor...",
                 "connect": "Bağla",
+                "connectProvider": "{provider} hesabını bağla",
                 "connectError": "Bağlanmada hata oluştu",
                 "managed": {
                     "title": "Ever Works Git",

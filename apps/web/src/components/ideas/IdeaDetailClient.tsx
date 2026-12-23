@@ -806,7 +806,7 @@ export function IdeaDetailClient({
                         )}
 
                         {idea.reasoning && (
-                            <p className="mt-5 border-l-2 border-border/60 dark:border-border-dark/60 pl-3 text-xs italic text-text-secondary dark:text-text-secondary-dark">
+                            <p className="mt-5 border-s-2 border-border/60 dark:border-border-dark/60 ps-3 text-xs italic text-text-secondary dark:text-text-secondary-dark">
                                 &quot;{idea.reasoning}&quot;
                             </p>
                         )}
@@ -911,7 +911,7 @@ export function IdeaDetailClient({
                                                 href={ROUTES.DASHBOARD_AGENT(agent.id)}
                                                 className={cn(
                                                     'group flex items-center gap-3 rounded-lg border border-border/60 dark:border-border-dark/60 bg-surface/30 dark:bg-surface-dark/30 px-3 py-2.5 hover:border-border dark:hover:border-border-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark transition-colors',
-                                                    isAssigned && 'pr-11',
+                                                    isAssigned && 'pe-11',
                                                 )}
                                             >
                                                 <span className="min-w-0 flex-1 truncate text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors">
@@ -932,7 +932,7 @@ export function IdeaDetailClient({
                                                     disabled={unassigningId !== null}
                                                     onClick={() => unassignAgent(agent)}
                                                     className={cn(
-                                                        'absolute right-2 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md border border-transparent text-text-muted dark:text-text-muted-dark transition-all',
+                                                        'absolute end-2 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md border border-transparent text-text-muted dark:text-text-muted-dark transition-all',
                                                         'opacity-0 group-hover/agent:opacity-100 focus-visible:opacity-100',
                                                         'hover:border-border dark:hover:border-border-dark hover:text-danger hover:bg-surface-hover dark:hover:bg-surface-hover-dark',
                                                         'disabled:cursor-not-allowed',
@@ -1090,7 +1090,7 @@ export function IdeaDetailClient({
                                     <dt className="shrink-0 text-text-muted dark:text-text-muted-dark">
                                         {t('plugins.label')}
                                     </dt>
-                                    <dd className="min-w-0 text-right font-medium text-text dark:text-text-dark">
+                                    <dd className="min-w-0 text-end font-medium text-text dark:text-text-dark">
                                         {idea.recommendedPlugins.map((p) => p.pluginId).join(', ')}
                                     </dd>
                                 </div>
@@ -1100,7 +1100,7 @@ export function IdeaDetailClient({
                                     <dt className="shrink-0 text-text-muted dark:text-text-muted-dark">
                                         {tDetail('meta.fields')}
                                     </dt>
-                                    <dd className="min-w-0 text-right font-medium text-text dark:text-text-dark">
+                                    <dd className="min-w-0 text-end font-medium text-text dark:text-text-dark">
                                         {idea.suggestedFields.map((f) => f.name).join(', ')}
                                     </dd>
                                 </div>

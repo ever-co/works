@@ -1701,7 +1701,8 @@
                 "open": "Ouverte",
                 "subtitle": "Ce dont vos agents se souviennent de leurs exécutions — distinct des documents téléversés.",
                 "title": "Mémoire des agents",
-                "unavailable": "Aucun fournisseur de mémoire d’agent activé."
+                "unavailable": "Aucun fournisseur de mémoire d’agent activé.",
+                "unavailableHint": "Pour en utiliser un, activez un plugin de mémoire d’agent sur la page {plugins}."
             },
             "review": {
                 "accept": "Accepter",
@@ -3323,7 +3324,38 @@
                 "section": "Activité",
                 "empty": "Aucune activité enregistrée pour cette Tâche pour l’instant.",
                 "viewRuns": "Voir les exécutions",
-                "truncated": "Affichage de {shown} entrées sur {total}"
+                "truncated": "Affichage de {shown} entrées sur {total}",
+                "rows": {
+                    "created": "Créée",
+                    "deleted": "Supprimée",
+                    "edited": "Modifiée",
+                    "changed": "Modifié : {fields}",
+                    "fields": {
+                        "title": "titre",
+                        "description": "description",
+                        "priority": "priorité",
+                        "labels": "étiquettes",
+                        "parentTaskId": "tâche parente",
+                        "requireAllApprovers": "règle d’approbation",
+                        "estimateMinutes": "estimation",
+                        "dueAt": "échéance",
+                        "startAt": "date de début"
+                    },
+                    "scheduled": "Exécution planifiée pour {time}",
+                    "unscheduled": "Exécution planifiée retirée",
+                    "moved": "Déplacée de {from} à {to}",
+                    "runStarted": "Exécution lancée avec un agent",
+                    "runWaiting": "Exécution avec un agent en attente de démarrage",
+                    "runNotStarted": "Exécution avec un agent non lancée",
+                    "assigneeAdded": "Responsable ajouté",
+                    "assigneeRemoved": "Responsable retiré",
+                    "blockerAdded": "Bloquée par une autre tâche",
+                    "blockerRemoved": "N’est plus bloquée par une autre tâche",
+                    "instanceCreated": "Occurrence lancée maintenant",
+                    "commented": "Commentaire ajouté",
+                    "line": "<task>{name}</task> : {what}",
+                    "unnamedTask": "Une tâche"
+                }
             },
             "templates": {
                 "workflowsSection": "Mes workflows",
@@ -3484,7 +3516,20 @@
                 "pickAgent": "Choisissez l’Agent qui doit exécuter cette Tâche.",
                 "alreadyInFlight": "Une exécution est déjà en cours pour cet Agent.",
                 "runFailed": "L’exécution a échoué.",
-                "refusedFallback": "L’exécution n’a pas démarré."
+                "refusedFallback": "L’exécution n’a pas démarré.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "L’exécution n’a pas démarré : aucun environnement d’exécution des jobs en arrière-plan n’est configuré sur cette installation. Configurez-en un, puis relancez la Tâche.",
+                    "agentNotFound": "L’exécution n’a pas démarré : cet Agent est introuvable. Choisissez-en un autre.",
+                    "appChangesPaused": "Les modifications des apps sont suspendues par l’opérateur. Vos Tâches et l’historique sont conservés ; réessayez quand les modifications auront repris.",
+                    "noCommitPermission": "Cet Agent ne peut pas faire de commit, et les modifications d’une app passent toujours par une branche.",
+                    "noIsolatedRuntime": "Le code de cette app ne peut s’exécuter que sur l’une de vos machines ou dans un bac à sable isolé, et rien de tel n’est configuré.",
+                    "noEligibleMachine": "Aucune de vos machines ne peut prendre cette modification d’app pour le moment : aucune n’a ce qu’il faut. Configurez-en une, ou exécutez cette Tâche dans un bac à sable isolé.",
+                    "missionAgentCannotOpenPullRequests": "Cette Tâche appartient à une Mission et son Work est un dépôt. Elle ne s’exécute qu’avec un Agent autorisé à faire des commits et à ouvrir des pull requests.",
+                    "missionTaskIsolationOff": "Cette Tâche appartient à une Mission et son Work est un dépôt. Elle ne s’exécute que si l’isolation des Tâches de ce Work est activée.",
+                    "missionAgentsMayMerge": "La politique de fusion de ce Work permet aux Agents de fusionner leurs propres pull requests, et la Mission ne l’autorise pas. Ses Tâches ne sont pas démarrées.",
+                    "missionWorkUnreadable": "Le Work de cette Tâche n’a pas pu être lu, rien n’a donc démarré. Réessayez.",
+                    "containmentDowngrade": "Cette machine exécute les modifications d’app sans répertoire personnel isolé. Autorisez-le une fois, ou exécutez cette tâche dans un bac à sable isolé."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Exécution démarrée.",
@@ -5724,10 +5769,31 @@
                 "content-extractor": "Extracteurs de contenu",
                 "data-source": "Sources de données",
                 "git-provider": "Fournisseurs Git",
-                "pipeline": "Pipeline"
+                "pipeline": "Pipeline",
+                "form": "Formulaires",
+                "integration": "Intégrations",
+                "utility": "Utilitaires",
+                "theme": "Thèmes",
+                "storage": "Stockage",
+                "database": "Bases de données",
+                "email-provider": "Fournisseurs d’e-mail",
+                "notification-channel": "Canaux de notification",
+                "connector": "Connecteurs",
+                "vector-store": "Bases vectorielles",
+                "dns": "Fournisseurs DNS",
+                "secret-store-resolver": "Coffres de secrets",
+                "job-runtime": "Environnements d’exécution des jobs",
+                "memory": "Frameworks de mémoire",
+                "rag": "Pipelines RAG",
+                "metrics": "Métriques",
+                "app-dependency": "Dépendances d’app",
+                "build": "Builds",
+                "identity": "Fournisseurs d’identité",
+                "machine-provider": "Fournisseurs de machines"
             },
             "plugins": {
                 "configure": "Configurer",
+                "configureCategory": "Configurer {category}",
                 "noPluginsInCategory": "Aucun plugin dans cette catégorie",
                 "requiredSettingsMissing": "Paramètres requis non configurés",
                 "backToCategory": "Retour à {category}",
@@ -5979,6 +6045,7 @@
                     },
                     "rotate": {
                         "action": "Renouveler",
+                        "actionFor": "Renouveler {name}",
                         "title": "Renouveler la clé d’intégration",
                         "description": "Un nouveau secret remplace le secret actuel de « {name} ». Le secret actuel continue de fonctionner pendant le délai de grâce : vous pouvez ainsi mettre à jour l’autre système sans interruption de service.",
                         "graceLabel": "Délai de grâce",
@@ -5998,7 +6065,8 @@
                         "title": "Révoquer la clé d’intégration",
                         "description": "Révoquer « {name} » ? Tous les systèmes qui l’utilisent sont immédiatement déconnectés. Cette action est irréversible.",
                         "cancel": "Annuler",
-                        "confirm": "Révoquer"
+                        "confirm": "Révoquer",
+                        "confirmFor": "Révoquer {name}"
                     },
                     "messages": {
                         "nameRequired": "Veuillez entrer un nom pour la clé",
@@ -8512,6 +8580,18 @@
                         "network": "Vérifiez l'URL du site déployé et l'atteignabilité réseau.",
                         "parse_error": "Redéployez le site du répertoire pour qu'il renvoie la charge utile d'activité attendue."
                     }
+                },
+                "sync": {
+                    "success": "Synchronisation terminée",
+                    "skipped": "Synchronisation ignorée",
+                    "failed": "Échec de la synchronisation",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Vérification périodique",
+                        "manual": "Manuelle"
+                    },
+                    "files": "{count, plural, one {# fichier} other {# fichiers}}",
+                    "reason": "Motif : <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# ajouté} other {# ajoutés}} {updated, plural, =0 {} one {# mis à jour} other {# mis à jour}}"
@@ -12601,6 +12681,7 @@
                 "connected": "Connecté",
                 "connecting": "Connexion en cours...",
                 "connect": "Connecter",
+                "connectProvider": "Connecter {provider}",
                 "connectError": "Échec de la connexion",
                 "managed": {
                     "title": "Ever Works Git",

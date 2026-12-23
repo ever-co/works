@@ -1,0 +1,176 @@
+import * as fs from 'fs';
+import * as path from 'path';
+import { EMAIL_LOCALES } from './email-locale';
+import {
+    EMAIL_TEXTS_DIR,
+    TRANSLATED_EMAIL_TEMPLATES,
+    emailText,
+    formatDuration,
+} from './email-texts';
+import { TEMPLATES_DIR } from './templates';
+
+type TextsFile = Record<string, Record<string, string>>;
+
+function readTexts(locale: string): TextsFile {
+    return JSON.parse(fs.readFileSync(path.join(EMAIL_TEXTS_DIR, `${locale}.json`), 'utf8'));
+}
+
+function placeholders(sentence: string): string[] {
+    const found = sentence.match(/\{\w+\}/g) ?? [];
+    return [...found].sort();
+}
+
+const english = readTexts('en');
+
+const VALUES = {
+    appName: 'Ever Works',
+    companyOwner: 'Ever Co.',
+    currentYear: 2026,
+    expiresIn: '1 hour',
+};
+const MARKUP_NAME = `<b>x</b> "Ma'ra" & co`;
+const ESCAPED_NAME = '&lt;b&gt;x&lt;/b&gt; &quot;Ma&#x27;ra&quot; &amp; co';
+
+describe('e-mail texts', () => {
+    it('has one file per language of the web app, and no other', () => {
+        const files = fs
+            .readdirSync(EMAIL_TEXTS_DIR)
+            .filter((file) => file.endsWith('.json'))
+            .map((file) => path.basename(file, '.json'))
+            .sort();
+        expect(files).toEqual([...EMAIL_LOCALES].sort());
+    });
+
+    it('has the sentences of exactly the translated e-mails in English', () => {
+        expect(Object.keys(english).sort()).toEqual([...TRANSLATED_EMAIL_TEMPLATES].sort());
+    });
+
+    it.each(EMAIL_LOCALES.filter((locale) => locale !== 'en'))(
+        '%s has every English sentence, with the same values in it and nothing else',
+        (locale) => {
+            const texts = readTexts(locale);
+            expect(Object.keys(texts)).toEqual(Object.keys(english));
+            for (const template of Object.keys(english)) {
+                expect(Object.keys(texts[template])).toEqual(Object.keys(english[template]));
+                for (const [key, sentence] of Object.entries(english[template])) {
+                    const translated = texts[template][key];
+                    expect({ key: `${template}.${key}`, values: placeholders(translated) }).toEqual(
+                        {
+                            key: `${template}.${key}`,
+                            values: placeholders(sentence),
+                        },
+                    );
+                }
+            }
+        },
+    );
+
+    it.each(EMAIL_LOCALES)(
+        '%s keeps Work in Latin letters, no markup and no long dashes',
+        (locale) => {
+            const texts = readTexts(locale);
+            for (const template of Object.keys(english)) {
+                for (const [key, sentence] of Object.entries(texts[template])) {
+                    const where = `${locale} ${template}.${key}`;
+                    expect({ where, markup: /[<>]/.test(sentence) }).toEqual({
+                        where,
+                        markup: false,
+                    });
+                    expect({ where, dash: /[\u2013\u2014]/.test(sentence) }).toEqual({
+                        where,
+                        dash: false,
+                    });
+                    const englishNamesWork = english[template][key].includes('Work');
+                    if (englishNamesWork) {
+                        expect({ where, work: sentence.includes('Work') }).toEqual({
+                            where,
+                            work: true,
+                        });
+                    }
+                }
+            }
+        },
+    );
+
+    it.each(TRANSLATED_EMAIL_TEMPLATES)(
+        '%s template uses only sentences that exist, and every one of them',
+        (template) => {
+            const source = fs.readFileSync(path.join(TEMPLATES_DIR, `${template}.hbs`), 'utf8');
+            const used = [...source.matchAll(/\{\{\{text\.(\w+)\}\}\}/g)].map((match) => match[1]);
+            const sentences = Object.keys(english[template]).filter(
+                (key) => !key.endsWith('NoName') && key !== 'subject',
+            );
+            expect([...new Set(used)].sort()).toEqual([...sentences, 'title'].sort());
+        },
+    );
+
+    describe('emailText', () => {
+        it('escapes a value exactly like the template did, in English and in another language', () => {
+            for (const locale of ['en', 'de'] as const) {
+                const { text } = emailText('welcome', locale, {
+                    ...VALUES,
+                    firstName: MARKUP_NAME,
+                });
+                expect(text.heading).toContain(ESCAPED_NAME);
+                expect(text.heading).not.toContain('<b>');
+            }
+        });
+
+        it('leaves the subject line as text, and escapes it for the page title', () => {
+            const { subject, text } = emailText('welcome', 'fr', {
+                ...VALUES,
+                appName: 'Ever & "Works"',
+            });
+            expect(subject).toContain('Ever & "Works"');
+            expect(text.title).toContain('Ever &amp; &quot;Works&quot;');
+        });
+
+        it('uses the sentence without a name when there is none', () => {
+            const named = emailText('signup-confirmation', 'en', {
+                ...VALUES,
+                firstName: 'Mara Lind',
+            });
+            const unnamed = emailText('signup-confirmation', 'en', { ...VALUES, firstName: null });
+            expect(named.text.heading).toBe('Welcome to Ever Works, Mara Lind');
+            expect(unnamed.text.heading).toBe('Welcome to Ever Works');
+            expect(unnamed.text).not.toHaveProperty('headingNoName');
+        });
+
+        it('writes Arabic and Hebrew from right to left, keeping each value apart from the sentence', () => {
+            for (const locale of ['ar', 'he'] as const) {
+                const { text, lang, rtl } = emailText('welcome', locale, {
+                    ...VALUES,
+                    firstName: MARKUP_NAME,
+                });
+                expect(lang).toBe(locale);
+                expect(rtl).toBe(true);
+                expect(text.byline).toContain('<bdi>Ever Co.</bdi>');
+                expect(text.heading).toContain(`<bdi>${ESCAPED_NAME}</bdi>`);
+                expect(text.title).not.toContain('<bdi>');
+            }
+            expect(emailText('welcome', 'de', VALUES).rtl).toBe(false);
+            expect(emailText('welcome', 'de', VALUES).text.byline).not.toContain('<bdi>');
+        });
+
+        it('refuses to send a sentence with a value missing rather than leave a hole in it', () => {
+            expect(() =>
+                emailText('forgot-password', 'de', { ...VALUES, expiresIn: undefined }),
+            ).toThrow('E-mail text needs a value for {expiresIn}');
+        });
+    });
+
+    describe('formatDuration', () => {
+        it.each([
+            ['de', 60, '1 Stunde'],
+            ['de', 15, '15 Minuten'],
+            ['ar', 15, '15 دقيقة'],
+            ['fr', 60, '1\u00a0heure'],
+            ['ja', 15, '15 分'],
+            ['he', 60, 'שעה אחת'],
+            ['he', 15, '15 דקות'],
+            ['he', 120, 'שעתיים'],
+        ] as const)('%s writes %i minutes as %j', (locale, minutes, expected) => {
+            expect(formatDuration(locale, minutes)).toBe(expected);
+        });
+    });
+});

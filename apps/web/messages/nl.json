@@ -1670,7 +1670,8 @@
                 "open": "Open",
                 "subtitle": "Wat je agents onthouden van hun runs — los van geüploade documenten.",
                 "title": "Agentgeheugen",
-                "unavailable": "Geen agentgeheugen-provider ingeschakeld."
+                "unavailable": "Geen agentgeheugen-provider ingeschakeld.",
+                "unavailableHint": "Schakel op de pagina {plugins} een plugin voor agentgeheugen in om er een te gebruiken."
             },
             "review": {
                 "accept": "Accepteren",
@@ -3292,7 +3293,38 @@
                 "section": "Activiteit",
                 "empty": "Nog geen activiteit vastgelegd voor deze Taak.",
                 "viewRuns": "Runs bekijken",
-                "truncated": "{shown} van {total} vermeldingen weergegeven"
+                "truncated": "{shown} van {total} vermeldingen weergegeven",
+                "rows": {
+                    "created": "Gemaakt",
+                    "deleted": "Verwijderd",
+                    "edited": "Bewerkt",
+                    "changed": "Gewijzigd: {fields}",
+                    "fields": {
+                        "title": "titel",
+                        "description": "beschrijving",
+                        "priority": "prioriteit",
+                        "labels": "labels",
+                        "parentTaskId": "bovenliggende taak",
+                        "requireAllApprovers": "goedkeuringsregel",
+                        "estimateMinutes": "schatting",
+                        "dueAt": "einddatum",
+                        "startAt": "startdatum"
+                    },
+                    "scheduled": "Run gepland voor {time}",
+                    "unscheduled": "Geplande run verwijderd",
+                    "moved": "Verplaatst van {from} naar {to}",
+                    "runStarted": "Run gestart met een agent",
+                    "runWaiting": "Run met een agent wacht op start",
+                    "runNotStarted": "Run met een agent niet gestart",
+                    "assigneeAdded": "Verantwoordelijke toegevoegd",
+                    "assigneeRemoved": "Verantwoordelijke verwijderd",
+                    "blockerAdded": "Geblokkeerd door een andere taak",
+                    "blockerRemoved": "Niet meer geblokkeerd door een andere taak",
+                    "instanceCreated": "Herhaling nu gestart",
+                    "commented": "Reactie toegevoegd",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Een taak"
+                }
             },
             "templates": {
                 "workflowsSection": "Mijn workflows",
@@ -3453,7 +3485,20 @@
                 "pickAgent": "Kies welke Agent deze Taak moet uitvoeren.",
                 "alreadyInFlight": "Er loopt al een uitvoering voor deze Agent.",
                 "runFailed": "Uitvoering mislukt.",
-                "refusedFallback": "De uitvoering is niet gestart."
+                "refusedFallback": "De uitvoering is niet gestart.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "De uitvoering is niet gestart: op deze installatie is geen job-runtime voor achtergrondjobs geconfigureerd. Stel er een in en voer de Taak daarna opnieuw uit.",
+                    "agentNotFound": "De uitvoering is niet gestart: deze Agent is niet gevonden. Kies een andere.",
+                    "appChangesPaused": "Wijzigingen aan apps zijn door de beheerder gepauzeerd. Je Taken en geschiedenis blijven bewaard; probeer het opnieuw zodra wijzigingen weer mogelijk zijn.",
+                    "noCommitPermission": "Deze Agent mag niet committen, en wijzigingen aan een app lopen altijd via een branch.",
+                    "noIsolatedRuntime": "De code van deze app kan alleen op een van je machines of in een geïsoleerde sandbox draaien, en er is niets ingesteld.",
+                    "noEligibleMachine": "Geen van je machines kan deze app-wijziging nu uitvoeren: geen enkele heeft wat ervoor nodig is. Stel er een in, of voer deze Taak uit in een geïsoleerde sandbox.",
+                    "missionAgentCannotOpenPullRequests": "Deze Taak hoort bij een Missie en het Work ervan is een repository. Hij draait alleen met een Agent die mag committen en pull requests mag openen.",
+                    "missionTaskIsolationOff": "Deze Taak hoort bij een Missie en het Work ervan is een repository. Hij draait alleen zolang de Taakisolatie van het Work aanstaat.",
+                    "missionAgentsMayMerge": "Volgens het Mergebeleid van dit Work mogen Agents hun eigen pull requests mergen, en de Missie staat dat niet toe. De Taken ervan worden niet gestart.",
+                    "missionWorkUnreadable": "Het Work van deze Taak kon niet worden gelezen, dus er is niets gestart. Probeer het opnieuw.",
+                    "containmentDowngrade": "Deze machine voert app-wijzigingen uit zonder geïsoleerde homemap. Sta het één keer toe, of voer deze taak uit in een geïsoleerde sandbox."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Uitvoering gestart.",
@@ -5483,10 +5528,31 @@
                 "content-extractor": "Content-extractors",
                 "data-source": "Gegevensbronnen",
                 "git-provider": "Git-providers",
-                "pipeline": "Pipeline"
+                "pipeline": "Pipeline",
+                "form": "Formulieren",
+                "integration": "Integraties",
+                "utility": "Hulpprogramma's",
+                "theme": "Thema's",
+                "storage": "Opslag",
+                "database": "Databases",
+                "email-provider": "E-mailproviders",
+                "notification-channel": "Meldingskanalen",
+                "connector": "Connectors",
+                "vector-store": "Vectoropslag",
+                "dns": "DNS-providers",
+                "secret-store-resolver": "Geheimenopslag",
+                "job-runtime": "Job-runtimes",
+                "memory": "Geheugenframeworks",
+                "rag": "RAG-pipelines",
+                "metrics": "Statistieken",
+                "app-dependency": "App-afhankelijkheden",
+                "build": "Builds",
+                "identity": "Identiteitsproviders",
+                "machine-provider": "Machineproviders"
             },
             "plugins": {
                 "configure": "Configureren",
+                "configureCategory": "{category} configureren",
                 "noPluginsInCategory": "Geen plugins in deze categorie",
                 "requiredSettingsMissing": "Vereiste instellingen niet geconfigureerd",
                 "backToCategory": "Terug naar {category}",
@@ -5738,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "Roteren",
+                        "actionFor": "{name} roteren",
                         "title": "Integratiesleutel roteren",
                         "description": "Een nieuw geheim vervangt het huidige voor \"{name}\". Het huidige geheim blijft werken tijdens de overgangsperiode, zodat je het andere systeem zonder onderbreking kunt bijwerken.",
                         "graceLabel": "Overgangsperiode",
@@ -5757,7 +5824,8 @@
                         "title": "Integratiesleutel intrekken",
                         "description": "\"{name}\" intrekken? Elk systeem dat deze sleutel gebruikt, wordt direct ontkoppeld. Dit kan niet ongedaan worden gemaakt.",
                         "cancel": "Annuleren",
-                        "confirm": "Intrekken"
+                        "confirm": "Intrekken",
+                        "confirmFor": "{name} intrekken"
                     },
                     "messages": {
                         "nameRequired": "Voer een naam in voor de sleutel",
@@ -8271,6 +8339,18 @@
                         "network": "Controleer de URL van de uitgerolde site en of die via het netwerk bereikbaar is.",
                         "parse_error": "Rol de site van de directory opnieuw uit, zodat die de verwachte activiteitsgegevens teruggeeft."
                     }
+                },
+                "sync": {
+                    "success": "Synchronisatie voltooid",
+                    "skipped": "Synchronisatie overgeslagen",
+                    "failed": "Synchronisatie mislukt",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Periodieke controle",
+                        "manual": "Handmatig"
+                    },
+                    "files": "{count, plural, one {# bestand} other {# bestanden}}",
+                    "reason": "Reden: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# toegevoegd} other {# toegevoegd}} {updated, plural, =0 {} one {# bijgewerkt} other {# bijgewerkt}}"
@@ -12361,6 +12441,7 @@
                 "connected": "Verbonden",
                 "connecting": "Verbinden...",
                 "connect": "Verbinden",
+                "connectProvider": "{provider} verbinden",
                 "connectError": "Verbinding mislukt",
                 "managed": {
                     "title": "Ever Works Git",

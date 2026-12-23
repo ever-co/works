@@ -173,6 +173,47 @@ describe('DefaultInboundEmailDispatcher', () => {
         );
     });
 
+    describe('texts that carry the NUL character', () => {
+        const withNul = {
+            ...basePayload,
+            subject: 'Need help\u0000 with X',
+            bodyText: 'please\u0000 assist',
+            bodyHtml: '<p>please\u0000 assist</p>',
+        };
+
+        it('task-spawn mode stores the message and spawns the Task without it', async () => {
+            const svc = await build(true);
+            addresses.findById.mockResolvedValue(inboundAddress);
+            assignments.findByEmailAddress.mockResolvedValue([
+                { agentId: 'agent-1', dispatchMode: 'task-spawn' },
+            ]);
+            await svc.dispatch(withNul);
+            expect(messages.save.mock.calls[0][0]).toMatchObject({
+                subject: 'Need help with X',
+                bodyText: 'please assist',
+                bodyHtml: '<p>please assist</p>',
+            });
+            expect(taskSpawner.spawnTaskForInboundEmail).toHaveBeenCalledWith(
+                expect.objectContaining({ subject: 'Need help with X', bodyText: 'please assist' }),
+            );
+        });
+
+        it('conversation mode looks the thread up by the subject without it', async () => {
+            const svc = await build(false);
+            addresses.findById.mockResolvedValue(inboundAddress);
+            assignments.findByEmailAddress.mockResolvedValue([
+                { agentId: 'agent-1', dispatchMode: 'conversation' },
+            ]);
+            conversations.findByThreadKey.mockResolvedValue(null);
+            await svc.dispatch(withNul);
+            expect(conversations.findByThreadKey).toHaveBeenCalledWith(
+                'agent-1',
+                deriveThreadKey('Need help with X'),
+            );
+            expect(messages.save.mock.calls[0][0]).toMatchObject({ subject: 'Need help with X' });
+        });
+    });
+
     describe('the trusted-sender rule (reviews of #2769)', () => {
         afterEach(() => {
             delete process.env.INBOUND_EMAIL_TRUSTED_SENDERS;

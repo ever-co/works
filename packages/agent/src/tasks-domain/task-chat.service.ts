@@ -25,6 +25,7 @@ import type { Task, TaskExternalAuthor } from '../entities/task.entity';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { assertNoSecrets } from '../utils/secret-scan';
+import { optionalTextWithoutNul } from '../utils/sanitize.util';
 import { AGENT_CHAT_REPLY_DISPATCHER, type AgentChatReplyDispatcher } from './task-dispatcher';
 import { RUN_STEERING_PORT, type RunSteeringPort } from './run-steering-port';
 import {
@@ -182,20 +183,21 @@ export class TaskChatService {
             input.taskId,
             ownershipScope,
         );
-        this.assertBody(input.body);
+        const body = optionalTextWithoutNul(input.body);
+        this.assertBody(body);
         const authorId = input.authorType === 'system' ? (input.authorId ?? null) : input.authorId;
         if (!authorId && input.authorType !== 'system') {
             throw new BadRequestException('A chat message needs an author.');
         }
         const messageKey = this.normalizeMessageKey(input.messageKey);
 
-        const mentions = this.parseMentions(input.body, lookups);
+        const mentions = this.parseMentions(body, lookups);
 
         const data: Partial<TaskChatMessage> = {
             taskId: task.id,
             authorType: input.authorType,
             authorId,
-            body: input.body,
+            body,
             // APW-08 T54 — a keyed platform post; params only travel with a key.
             messageKey,
             messageParams:
@@ -290,7 +292,7 @@ export class TaskChatService {
         // owner's name (inbound email, triage, event lines), which must never answer.
         const answeredBy =
             owned && input.authorType === 'user' && input.answersParkedQuestion === true
-                ? await this.tryAnswerParkedQuestion(userId, task.id, input.body, mentions, lookups)
+                ? await this.tryAnswerParkedQuestion(userId, task.id, body, mentions, lookups)
                 : null;
         if (this.chatDispatcher && owned) {
             const agentMentions = mentions.records.filter(
@@ -305,7 +307,7 @@ export class TaskChatService {
                             task.id,
                             mention.id,
                             userId,
-                            input.body,
+                            body,
                             ownershipScopeOf(task),
                         )
                     ) {
@@ -488,25 +490,21 @@ export class TaskChatService {
         lookups: MentionLookups,
     ): Promise<TaskChatMessage> {
         const messageId = msg.id;
-        this.assertBody(newBody);
+        const body = optionalTextWithoutNul(newBody);
+        this.assertBody(body);
 
         // Review-fix I3: re-parse mentions on edit AND persist the
         // updated `mentions` JSON column + refresh `task_kb_mentions`.
         // The previous version called parseMentions and discarded the
         // result, defeating the "keeps materialized references honest"
         // intent.
-        const reparsed = this.parseMentions(newBody, lookups);
+        const reparsed = this.parseMentions(body, lookups);
 
         const nextMentions = reparsed.records.length > 0 ? reparsed.records : null;
         const publisher = this.domainEvents;
         if (publisher) {
             await publisher.transaction(async (manager) => {
-                await this.messages.updateBodyAndMentions(
-                    messageId,
-                    newBody,
-                    nextMentions,
-                    manager,
-                );
+                await this.messages.updateBodyAndMentions(messageId, body, nextMentions, manager);
                 const updated = await manager
                     .getRepository(TaskChatMessage)
                     .findOne({ where: { id: messageId } });
@@ -525,7 +523,7 @@ export class TaskChatService {
                 }
             });
         } else {
-            await this.messages.updateBodyAndMentions(messageId, newBody, nextMentions);
+            await this.messages.updateBodyAndMentions(messageId, body, nextMentions);
         }
 
         // Re-materialize KB mentions. We do NOT delete prior rows —

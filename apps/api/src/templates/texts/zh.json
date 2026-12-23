@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "确认您的 {appName} 账户",
+        "byline": "由 {companyOwner} 提供",
+        "heading": "{firstName}，欢迎来到 {appName}",
+        "headingNoName": "欢迎来到 {appName}",
+        "intro": "请确认您的电子邮件地址以开始使用。",
+        "button": "确认电子邮件地址",
+        "linkHelp": "遇到问题？请复制此链接并粘贴到浏览器中：",
+        "ignore": "如果您没有创建账户，可以放心忽略此邮件。",
+        "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
+    },
+    "forgot-password": {
+        "subject": "重置您的 {appName} 密码",
+        "byline": "由 {companyOwner} 提供",
+        "heading": "重置您的密码",
+        "intro": "{firstName}，您好！我们收到了重置您 {appName} 账户密码的请求。请点击下方按钮设置新密码。",
+        "introNoName": "我们收到了重置您 {appName} 账户密码的请求。请点击下方按钮设置新密码。",
+        "button": "重置密码",
+        "expiry": "出于安全考虑，此链接将在 {expiresIn}后失效。",
+        "ignore": "不是您本人操作？可以放心忽略此邮件。",
+        "unchanged": "除非您点击上方按钮，否则您的密码不会更改。",
+        "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
+    },
+    "magic-link": {
+        "subject": "登录 {appName}",
+        "byline": "由 {companyOwner} 提供",
+        "heading": "登录 {appName}",
+        "intro": "{firstName}，您好！请点击下方按钮登录您的 {appName} 账户，无需密码。",
+        "introNoName": "请点击下方按钮登录您的 {appName} 账户，无需密码。",
+        "button": "登录 {appName}",
+        "expiry": "此链接将在 {expiresIn}后失效，且只能使用一次。",
+        "ignore": "不是您本人操作？可以放心忽略此邮件。",
+        "mistake": "可能有人误输入了您的电子邮件地址。",
+        "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
+    },
+    "welcome": {
+        "subject": "欢迎来到 {appName}！",
+        "byline": "由 {companyOwner} 提供",
+        "heading": "{firstName}，一切就绪！",
+        "headingNoName": "一切就绪！",
+        "intro": "您的账户已准备就绪。几分钟内即可开始用 AI 创建。",
+        "stepsTitle": "只需 3 个简单步骤即可开始：",
+        "step1Title": "1. 创建您的第一个 Work",
+        "step1Text": "描述您想创建的内容：网站、应用、目录等",
+        "step2Title": "2. 用 AI 生成",
+        "step2Text": "使用 AI 生成器自动创建和整理内容",
+        "step3Title": "3. 部署您的 Work",
+        "step3Text": "将其上线，让 AI 保持内容时刻更新",
+        "button": "创建您的第一个 Work",
+        "help": "需要帮助？回复此邮件或访问我们的帮助中心。",
+        "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
+    }
+}

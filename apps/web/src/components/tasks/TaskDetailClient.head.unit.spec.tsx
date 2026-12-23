@@ -7,7 +7,7 @@ import { render, screen } from '@testing-library/react';
  */
 
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
+    useTranslations: (area: string) => (key: string) => `${area}.${key}`,
     useLocale: () => 'en',
 }));
 vi.mock('@/i18n/navigation', () => ({
@@ -51,27 +51,30 @@ vi.mock('./WorkSelect', () => ({ WorkSelect: () => null }));
 
 import { TaskDetailClient } from './TaskDetailClient';
 
+const task = {
+    id: 't1',
+    slug: 'T-1',
+    title: 'Compare three soil mixes',
+    status: 'todo',
+    priority: 'p3',
+    description: '',
+    labels: [],
+    workId: null,
+    createdAt: '2026-11-11T09:00:00.000Z',
+    updatedAt: '2026-11-11T09:00:00.000Z',
+} as never;
+
+describe('TaskDetailClient — the way back', () => {
+    it('names the list of Tasks as that page names itself', () => {
+        render(<TaskDetailClient task={task} initialChat={[]} />);
+        const back = screen.getByRole('link', { name: 'dashboard.tasksPage.title' });
+        expect(back).toHaveAttribute('href', '/tasks');
+    });
+});
+
 describe('TaskDetailClient — the head on a narrow page', () => {
     it('moves the buttons below the title when both do not fit on one line', () => {
-        render(
-            <TaskDetailClient
-                task={
-                    {
-                        id: 't1',
-                        slug: 'T-1',
-                        title: 'Compare three soil mixes',
-                        status: 'todo',
-                        priority: 'p3',
-                        description: '',
-                        labels: [],
-                        workId: null,
-                        createdAt: '2026-11-11T09:00:00.000Z',
-                        updatedAt: '2026-11-11T09:00:00.000Z',
-                    } as never
-                }
-                initialChat={[]}
-            />,
-        );
+        render(<TaskDetailClient task={task} initialChat={[]} />);
         const title = screen.getByRole('heading', { level: 1 });
         const buttons = screen.getByRole('button', { name: 'Run' }).parentElement;
         expect(title.parentElement).toHaveClass('flex-wrap');

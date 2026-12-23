@@ -1670,7 +1670,8 @@
                 "open": "Terbuka",
                 "subtitle": "Apa yang diingat agen Anda dari proses mereka — terpisah dari dokumen yang diunggah.",
                 "title": "Memori agen",
-                "unavailable": "Tidak ada penyedia memori agen yang aktif."
+                "unavailable": "Tidak ada penyedia memori agen yang aktif.",
+                "unavailableHint": "Untuk memakainya, aktifkan plugin memori agen di halaman {plugins}."
             },
             "review": {
                 "accept": "Terima",
@@ -3292,7 +3293,38 @@
                 "section": "Aktivitas",
                 "empty": "Belum ada aktivitas yang tercatat untuk Tugas ini.",
                 "viewRuns": "Lihat eksekusi",
-                "truncated": "Menampilkan {shown} dari {total} entri"
+                "truncated": "Menampilkan {shown} dari {total} entri",
+                "rows": {
+                    "created": "Dibuat",
+                    "deleted": "Dihapus",
+                    "edited": "Diedit",
+                    "changed": "Diubah: {fields}",
+                    "fields": {
+                        "title": "judul",
+                        "description": "deskripsi",
+                        "priority": "prioritas",
+                        "labels": "label",
+                        "parentTaskId": "tugas induk",
+                        "requireAllApprovers": "aturan persetujuan",
+                        "estimateMinutes": "perkiraan",
+                        "dueAt": "tenggat",
+                        "startAt": "tanggal mulai"
+                    },
+                    "scheduled": "Eksekusi dijadwalkan pada {time}",
+                    "unscheduled": "Eksekusi terjadwal dihapus",
+                    "moved": "Dipindahkan dari {from} ke {to}",
+                    "runStarted": "Eksekusi dimulai dengan agen",
+                    "runWaiting": "Eksekusi dengan agen menunggu dimulai",
+                    "runNotStarted": "Eksekusi dengan agen tidak dimulai",
+                    "assigneeAdded": "Penerima tugas ditambahkan",
+                    "assigneeRemoved": "Penerima tugas dihapus",
+                    "blockerAdded": "Diblokir oleh tugas lain",
+                    "blockerRemoved": "Tidak lagi diblokir oleh tugas lain",
+                    "instanceCreated": "Pengulangan dimulai sekarang",
+                    "commented": "Komentar ditambahkan",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Sebuah tugas"
+                }
             },
             "templates": {
                 "workflowsSection": "Alur kerja saya",
@@ -3453,7 +3485,20 @@
                 "pickAgent": "Pilih Agen mana yang akan menjalankan Tugas ini.",
                 "alreadyInFlight": "Agen ini masih memiliki eksekusi yang sedang berjalan.",
                 "runFailed": "Eksekusi gagal.",
-                "refusedFallback": "Eksekusi tidak dimulai."
+                "refusedFallback": "Eksekusi tidak dimulai.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "Eksekusi tidak dimulai: runtime job latar belakang belum dikonfigurasi pada instalasi ini. Siapkan runtime, lalu jalankan Tugas ini lagi.",
+                    "agentNotFound": "Eksekusi tidak dimulai: Agen ini tidak ditemukan. Pilih Agen lain.",
+                    "appChangesPaused": "Perubahan pada aplikasi dijeda oleh operator. Tugas dan riwayat Anda tetap tersimpan; coba lagi setelah perubahan dilanjutkan.",
+                    "noCommitPermission": "Agen ini tidak dapat melakukan commit, dan perubahan pada aplikasi selalu melalui branch.",
+                    "noIsolatedRuntime": "Kode aplikasi ini hanya dapat berjalan di salah satu mesin Anda atau di sandbox terisolasi, dan belum ada yang disiapkan.",
+                    "noEligibleMachine": "Saat ini tidak ada mesin Anda yang dapat mengambil perubahan aplikasi ini: tidak ada yang memiliki hal yang diperlukan. Siapkan mesin, atau jalankan Tugas ini di sandbox terisolasi.",
+                    "missionAgentCannotOpenPullRequests": "Tugas ini milik sebuah Misi dan Work-nya adalah repositori. Tugas ini hanya berjalan dengan Agen yang boleh melakukan commit dan membuka pull request.",
+                    "missionTaskIsolationOff": "Tugas ini milik sebuah Misi dan Work-nya adalah repositori. Tugas ini hanya berjalan selama isolasi tugas pada Work tersebut aktif.",
+                    "missionAgentsMayMerge": "Kebijakan merge Work ini mengizinkan Agen melakukan merge atas pull request mereka sendiri, sedangkan Misi tidak mengizinkannya. Tugas-tugasnya tidak dimulai.",
+                    "missionWorkUnreadable": "Work dari Tugas ini tidak dapat dibaca, jadi tidak ada yang dimulai. Coba lagi.",
+                    "containmentDowngrade": "Mesin ini menjalankan perubahan aplikasi tanpa direktori home terisolasi. Izinkan sekali, atau jalankan Tugas ini di sandbox terisolasi."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Eksekusi dimulai.",
@@ -5483,10 +5528,31 @@
                 "content-extractor": "Ekstraktor Konten",
                 "data-source": "Sumber Data",
                 "git-provider": "Penyedia Git",
-                "pipeline": "Pipeline"
+                "pipeline": "Pipeline",
+                "form": "Formulir",
+                "integration": "Integrasi",
+                "utility": "Utilitas",
+                "theme": "Tema",
+                "storage": "Penyimpanan",
+                "database": "Basis Data",
+                "email-provider": "Penyedia Email",
+                "notification-channel": "Saluran Notifikasi",
+                "connector": "Konektor",
+                "vector-store": "Penyimpanan Vektor",
+                "dns": "Penyedia DNS",
+                "secret-store-resolver": "Penyimpanan Rahasia",
+                "job-runtime": "Runtime Job",
+                "memory": "Framework Memori",
+                "rag": "Pipeline RAG",
+                "metrics": "Metrik",
+                "app-dependency": "Dependensi Aplikasi",
+                "build": "Build",
+                "identity": "Penyedia Identitas",
+                "machine-provider": "Penyedia Mesin"
             },
             "plugins": {
                 "configure": "Konfigurasi",
+                "configureCategory": "Konfigurasi {category}",
                 "noPluginsInCategory": "Tidak ada plugin di kategori ini",
                 "requiredSettingsMissing": "Pengaturan wajib belum dikonfigurasi",
                 "backToCategory": "Kembali ke {category}",
@@ -5738,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "Putar",
+                        "actionFor": "Putar {name}",
                         "title": "Putar kunci integrasi",
                         "description": "Rahasia baru menggantikan rahasia saat ini untuk \"{name}\". Rahasia saat ini tetap berfungsi selama masa tenggang, sehingga Anda dapat memperbarui sistem lain tanpa waktu henti.",
                         "graceLabel": "Masa tenggang",
@@ -5757,7 +5824,8 @@
                         "title": "Cabut kunci integrasi",
                         "description": "Cabut \"{name}\"? Setiap sistem yang menggunakannya langsung terputus. Aksi ini tidak dapat dibatalkan.",
                         "cancel": "Batal",
-                        "confirm": "Cabut"
+                        "confirm": "Cabut",
+                        "confirmFor": "Cabut {name}"
                     },
                     "messages": {
                         "nameRequired": "Masukkan nama untuk kunci",
@@ -8271,6 +8339,18 @@
                         "network": "Periksa URL situs yang di-deploy dan keterjangkauan jaringannya.",
                         "parse_error": "Deploy ulang situs direktori agar mengembalikan data aktivitas yang diharapkan."
                     }
+                },
+                "sync": {
+                    "success": "Sinkronisasi selesai",
+                    "skipped": "Sinkronisasi dilewati",
+                    "failed": "Sinkronisasi gagal",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Pemeriksaan berkala",
+                        "manual": "Manual"
+                    },
+                    "files": "{count, plural, other {# berkas}}",
+                    "reason": "Alasan: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} other {# ditambahkan}} {updated, plural, =0 {} other {# diperbarui}}"
@@ -12361,6 +12441,7 @@
                 "connected": "Terhubung",
                 "connecting": "Menghubungkan...",
                 "connect": "Hubungkan",
+                "connectProvider": "Hubungkan {provider}",
                 "connectError": "Gagal menghubungkan",
                 "managed": {
                     "title": "Ever Works Git",

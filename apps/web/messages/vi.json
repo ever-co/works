@@ -1670,7 +1670,8 @@
                 "open": "Đang mở",
                 "subtitle": "Những gì tác nhân ghi nhớ từ các lần chạy — tách biệt với tài liệu đã tải lên.",
                 "title": "Bộ nhớ tác nhân",
-                "unavailable": "Chưa bật nhà cung cấp bộ nhớ tác nhân."
+                "unavailable": "Chưa bật nhà cung cấp bộ nhớ tác nhân.",
+                "unavailableHint": "Để sử dụng, hãy bật một plugin bộ nhớ tác nhân trên trang {plugins}."
             },
             "review": {
                 "accept": "Chấp nhận",
@@ -3292,7 +3293,38 @@
                 "section": "Hoạt động",
                 "empty": "Chưa có hoạt động nào được ghi lại cho Task này.",
                 "viewRuns": "Xem lượt chạy",
-                "truncated": "Đang hiển thị {shown} trên {total} mục"
+                "truncated": "Đang hiển thị {shown} trên {total} mục",
+                "rows": {
+                    "created": "Đã tạo",
+                    "deleted": "Đã xóa",
+                    "edited": "Đã chỉnh sửa",
+                    "changed": "Đã thay đổi: {fields}",
+                    "fields": {
+                        "title": "tiêu đề",
+                        "description": "mô tả",
+                        "priority": "mức ưu tiên",
+                        "labels": "nhãn",
+                        "parentTaskId": "Task cha",
+                        "requireAllApprovers": "quy tắc phê duyệt",
+                        "estimateMinutes": "ước tính",
+                        "dueAt": "hạn chót",
+                        "startAt": "ngày bắt đầu"
+                    },
+                    "scheduled": "Đã lên lịch chạy lúc {time}",
+                    "unscheduled": "Đã gỡ lượt chạy đã lên lịch",
+                    "moved": "Đã chuyển từ {from} sang {to}",
+                    "runStarted": "Đã bắt đầu chạy với một Agent",
+                    "runWaiting": "Đang chờ bắt đầu chạy với một Agent",
+                    "runNotStarted": "Không bắt đầu chạy với một Agent",
+                    "assigneeAdded": "Đã thêm người phụ trách",
+                    "assigneeRemoved": "Đã gỡ người phụ trách",
+                    "blockerAdded": "Bị chặn bởi một Task khác",
+                    "blockerRemoved": "Không còn bị chặn bởi Task khác",
+                    "instanceCreated": "Đã bắt đầu lần lặp ngay bây giờ",
+                    "commented": "Đã thêm bình luận",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Một Task"
+                }
             },
             "templates": {
                 "workflowsSection": "Quy trình của tôi",
@@ -3453,7 +3485,20 @@
                 "pickAgent": "Hãy chọn Agent sẽ chạy Task này.",
                 "alreadyInFlight": "Agent này đang có một lượt chạy diễn ra.",
                 "runFailed": "Lượt chạy thất bại.",
-                "refusedFallback": "Lượt chạy chưa bắt đầu."
+                "refusedFallback": "Lượt chạy chưa bắt đầu.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "Lượt chạy chưa bắt đầu: bản cài đặt này chưa được cấu hình môi trường chạy tác vụ nền. Hãy thiết lập một môi trường, rồi chạy lại Task.",
+                    "agentNotFound": "Lượt chạy chưa bắt đầu: không tìm thấy Agent này. Hãy chọn Agent khác.",
+                    "appChangesPaused": "Người vận hành đã tạm dừng các thay đổi đối với ứng dụng. Các Task và lịch sử của bạn vẫn được giữ; hãy thử lại khi các thay đổi được tiếp tục.",
+                    "noCommitPermission": "Agent này không thể commit, và các thay đổi của ứng dụng luôn đi qua một nhánh.",
+                    "noIsolatedRuntime": "Mã của ứng dụng này chỉ có thể chạy trên một máy của bạn hoặc trong sandbox cô lập, và chưa có gì được thiết lập.",
+                    "noEligibleMachine": "Hiện không máy nào của bạn nhận được thay đổi ứng dụng này: không máy nào có đủ thứ cần thiết. Hãy thiết lập một máy, hoặc chạy Task này trong sandbox cô lập.",
+                    "missionAgentCannotOpenPullRequests": "Task này thuộc một Sứ mệnh và Work của nó là một kho mã. Nó chỉ chạy với Agent được phép commit và mở pull request.",
+                    "missionTaskIsolationOff": "Task này thuộc một Sứ mệnh và Work của nó là một kho mã. Nó chỉ chạy khi tính năng cô lập tác vụ của Work đang bật.",
+                    "missionAgentsMayMerge": "Chính sách hợp nhất của Work này cho phép Agent tự hợp nhất pull request của mình, còn Sứ mệnh không cho phép điều đó. Các Task của Sứ mệnh không được bắt đầu.",
+                    "missionWorkUnreadable": "Không đọc được Work của Task này nên chưa có gì được bắt đầu. Hãy thử lại.",
+                    "containmentDowngrade": "Máy này chạy các thay đổi của ứng dụng mà không có thư mục home cô lập. Hãy cho phép một lần, hoặc chạy Task này trong sandbox cô lập."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Đã bắt đầu lượt chạy.",
@@ -5483,10 +5528,31 @@
                 "content-extractor": "Trích xuất nội dung",
                 "data-source": "Nguồn dữ liệu",
                 "git-provider": "Nhà cung cấp Git",
-                "pipeline": "Đường ống"
+                "pipeline": "Đường ống",
+                "form": "Biểu mẫu",
+                "integration": "Tích hợp",
+                "utility": "Tiện ích",
+                "theme": "Giao diện",
+                "storage": "Lưu trữ",
+                "database": "Cơ sở dữ liệu",
+                "email-provider": "Nhà cung cấp email",
+                "notification-channel": "Kênh thông báo",
+                "connector": "Trình kết nối",
+                "vector-store": "Kho vector",
+                "dns": "Nhà cung cấp DNS",
+                "secret-store-resolver": "Kho bí mật",
+                "job-runtime": "Môi trường chạy tác vụ nền",
+                "memory": "Khung bộ nhớ",
+                "rag": "Đường ống RAG",
+                "metrics": "Chỉ số",
+                "app-dependency": "Phụ thuộc ứng dụng",
+                "build": "Bản dựng",
+                "identity": "Nhà cung cấp danh tính",
+                "machine-provider": "Nhà cung cấp máy"
             },
             "plugins": {
                 "configure": "Cấu hình",
+                "configureCategory": "Cấu hình {category}",
                 "noPluginsInCategory": "Không có plugin trong danh mục này",
                 "requiredSettingsMissing": "Cài đặt bắt buộc chưa được cấu hình",
                 "backToCategory": "Quay lại {category}",
@@ -5738,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "Xoay",
+                        "actionFor": "Xoay {name}",
                         "title": "Xoay khóa tích hợp",
                         "description": "Một khóa bí mật mới sẽ thay thế khóa bí mật hiện tại của \"{name}\". Khóa bí mật hiện tại vẫn hoạt động trong thời gian ân hạn, nên bạn có thể cập nhật hệ thống kia mà không bị gián đoạn.",
                         "graceLabel": "Thời gian ân hạn",
@@ -5757,7 +5824,8 @@
                         "title": "Thu hồi khóa tích hợp",
                         "description": "Thu hồi \"{name}\"? Mọi hệ thống đang dùng khóa này sẽ bị ngắt kết nối ngay lập tức. Hành động này không thể hoàn tác.",
                         "cancel": "Hủy",
-                        "confirm": "Thu hồi"
+                        "confirm": "Thu hồi",
+                        "confirmFor": "Thu hồi {name}"
                     },
                     "messages": {
                         "nameRequired": "Vui lòng nhập tên cho khóa",
@@ -8271,6 +8339,18 @@
                         "network": "Kiểm tra URL của trang đã triển khai và khả năng truy cập qua mạng.",
                         "parse_error": "Triển khai lại trang danh bạ để trang trả về dữ liệu hoạt động như mong đợi."
                     }
+                },
+                "sync": {
+                    "success": "Đồng bộ hoàn tất",
+                    "skipped": "Đã bỏ qua đồng bộ",
+                    "failed": "Đồng bộ thất bại",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Kiểm tra định kỳ",
+                        "manual": "Thủ công"
+                    },
+                    "files": "{count, plural, other {# tệp}}",
+                    "reason": "Lý do: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} other {đã thêm #}} {updated, plural, =0 {} other {đã cập nhật #}}"
@@ -12361,6 +12441,7 @@
                 "connected": "Đã kết nối",
                 "connecting": "Đang kết nối...",
                 "connect": "Kết nối",
+                "connectProvider": "Kết nối {provider}",
                 "connectError": "Kết nối thất bại",
                 "managed": {
                     "title": "Ever Works Git",

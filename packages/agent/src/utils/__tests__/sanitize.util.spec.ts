@@ -8,6 +8,7 @@ import {
     sanitizeDescriptionTransform,
     sanitizeStringArray,
     withoutNulCharacters,
+    optionalTextWithoutNul,
     type SanitizeTextOptions,
 } from '../sanitize.util';
 
@@ -322,5 +323,15 @@ describe('withoutNulCharacters', () => {
     it('keeps line breaks, tabs and every other character', () => {
         const text = 'Step 2 failed:\n\tnpm ERR! code E404 \u00e9 \ud83d\ude80';
         expect(withoutNulCharacters(text)).toBe(text);
+    });
+});
+
+describe('optionalTextWithoutNul', () => {
+    it('removes every NUL character from a text', () => {
+        expect(optionalTextWithoutNul('Done.\u0000')).toBe('Done.');
+    });
+
+    it.each([null, undefined])('leaves %s as it is', (absent) => {
+        expect(optionalTextWithoutNul(absent)).toBe(absent);
     });
 });

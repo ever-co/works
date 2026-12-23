@@ -1918,7 +1918,8 @@
                 "open": "Open",
                 "subtitle": "What your agents remember from their runs — separate from uploaded documents.",
                 "title": "Agent Memory",
-                "unavailable": "No agent-memory provider is enabled."
+                "unavailable": "No agent-memory provider is enabled.",
+                "unavailableHint": "To use one, enable an agent-memory plugin on the {plugins} page."
             },
             "review": {
                 "accept": "Accept",
@@ -3538,7 +3539,38 @@
                 "section": "Activity",
                 "empty": "No activity recorded for this Task yet.",
                 "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "truncated": "Showing {shown} of {total} entries",
+                "rows": {
+                    "created": "Created",
+                    "deleted": "Deleted",
+                    "edited": "Edited",
+                    "changed": "Changed: {fields}",
+                    "fields": {
+                        "title": "title",
+                        "description": "description",
+                        "priority": "priority",
+                        "labels": "labels",
+                        "parentTaskId": "parent Task",
+                        "requireAllApprovers": "approval rule",
+                        "estimateMinutes": "estimate",
+                        "dueAt": "due date",
+                        "startAt": "start date"
+                    },
+                    "scheduled": "Run scheduled for {time}",
+                    "unscheduled": "Scheduled run removed",
+                    "moved": "Moved from {from} to {to}",
+                    "runStarted": "Run started with an Agent",
+                    "runWaiting": "Run with an Agent waiting to start",
+                    "runNotStarted": "Run with an Agent did not start",
+                    "assigneeAdded": "Assignee added",
+                    "assigneeRemoved": "Assignee removed",
+                    "blockerAdded": "Blocked by another Task",
+                    "blockerRemoved": "No longer blocked by another Task",
+                    "instanceCreated": "Occurrence started now",
+                    "commented": "Comment added",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "A Task"
+                }
             },
             "templates": {
                 "workflowsSection": "My workflows",
@@ -3699,7 +3731,20 @@
                 "pickAgent": "Pick which Agent should run this Task.",
                 "alreadyInFlight": "A run is already in flight for this Agent.",
                 "runFailed": "Run failed.",
-                "refusedFallback": "The run did not start."
+                "refusedFallback": "The run did not start.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "The run did not start: no background job runtime is configured on this installation. Set one up, then run the Task again.",
+                    "agentNotFound": "The run did not start: this Agent could not be found. Choose another one.",
+                    "appChangesPaused": "Changes to apps are paused by the operator. Your Tasks and history are kept; try again once changes are resumed.",
+                    "noCommitPermission": "This Agent can't commit, and changes to an app always go through a branch.",
+                    "noIsolatedRuntime": "This app's code can only run on one of your machines or in an isolated sandbox, and none is set up.",
+                    "noEligibleMachine": "None of your machines can take this app change right now: none has what it needs. Set one up, or run this Task in an isolated sandbox.",
+                    "missionAgentCannotOpenPullRequests": "This Task belongs to a Mission and its Work is a repository. It runs only with an Agent that may commit and open pull requests.",
+                    "missionTaskIsolationOff": "This Task belongs to a Mission and its Work is a repository. It runs only while the Work's Task isolation is on.",
+                    "missionAgentsMayMerge": "The merge policy of this Work lets Agents merge their own pull requests, and the Mission does not allow that. Its Tasks are not started.",
+                    "missionWorkUnreadable": "The Work of this Task could not be read, so nothing was started. Try again.",
+                    "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Run started.",
@@ -6055,10 +6100,31 @@
                 "content-extractor": "Content Processors",
                 "data-source": "Data Sources",
                 "git-provider": "Git Providers",
-                "pipeline": "Pipeline"
+                "pipeline": "Pipeline",
+                "form": "Forms",
+                "integration": "Integrations",
+                "utility": "Utilities",
+                "theme": "Themes",
+                "storage": "Storage",
+                "database": "Databases",
+                "email-provider": "Email Providers",
+                "notification-channel": "Notification Channels",
+                "connector": "Connectors",
+                "vector-store": "Vector Stores",
+                "dns": "DNS Providers",
+                "secret-store-resolver": "Secret Stores",
+                "job-runtime": "Job Runtimes",
+                "memory": "Memory Frameworks",
+                "rag": "RAG Pipelines",
+                "metrics": "Metrics",
+                "app-dependency": "App Dependencies",
+                "build": "Builds",
+                "identity": "Identity Providers",
+                "machine-provider": "Machine Providers"
             },
             "plugins": {
                 "configure": "Configure",
+                "configureCategory": "Configure {category}",
                 "noPluginsInCategory": "No plugins in this category",
                 "requiredSettingsMissing": "Required settings not configured",
                 "backToCategory": "Back to {category}",
@@ -6310,6 +6376,7 @@
                     },
                     "rotate": {
                         "action": "Rotate",
+                        "actionFor": "Rotate {name}",
                         "title": "Rotate integration key",
                         "description": "A new secret replaces the current one for \"{name}\". The current secret keeps working for the grace period, so you can update the other system without downtime.",
                         "graceLabel": "Grace period",
@@ -6329,7 +6396,8 @@
                         "title": "Revoke integration key",
                         "description": "Revoke \"{name}\"? Every system using it is disconnected immediately. This cannot be undone.",
                         "cancel": "Cancel",
-                        "confirm": "Revoke"
+                        "confirm": "Revoke",
+                        "confirmFor": "Revoke {name}"
                     },
                     "messages": {
                         "nameRequired": "Please enter a name for the key",
@@ -8769,6 +8837,18 @@
                         "network": "Check the deployed site URL and network reachability.",
                         "parse_error": "Redeploy the directory site so it returns the expected activity payload."
                     }
+                },
+                "sync": {
+                    "success": "Sync complete",
+                    "skipped": "Sync skipped",
+                    "failed": "Sync failed",
+                    "source": {
+                        "webhook": "webhook",
+                        "poll": "poll",
+                        "manual": "manual"
+                    },
+                    "files": "{count, plural, one {# file} other {# files}}",
+                    "reason": "Reason: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# added} other {# added}} {updated, plural, =0 {} one {# updated} other {# updated}}"
@@ -12954,6 +13034,7 @@
                 "connected": "Connected",
                 "connecting": "Connecting...",
                 "connect": "Connect",
+                "connectProvider": "Connect {provider}",
                 "connectError": "Failed to connect",
                 "managed": {
                     "title": "Ever Works Git",

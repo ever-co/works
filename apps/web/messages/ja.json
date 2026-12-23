@@ -1670,7 +1670,8 @@
                 "open": "進行中",
                 "subtitle": "エージェントが実行から記憶した内容 — アップロード文書とは別です。",
                 "title": "エージェントメモリ",
-                "unavailable": "エージェントメモリのプロバイダーが有効になっていません。"
+                "unavailable": "エージェントメモリのプロバイダーが有効になっていません。",
+                "unavailableHint": "使用するには、{plugins} ページでエージェントメモリのプラグインを有効にしてください。"
             },
             "review": {
                 "accept": "承認",
@@ -3292,7 +3293,38 @@
                 "section": "アクティビティ",
                 "empty": "このタスクにはまだアクティビティが記録されていません。",
                 "viewRuns": "実行履歴を見る",
-                "truncated": "{total} 件中 {shown} 件を表示"
+                "truncated": "{total} 件中 {shown} 件を表示",
+                "rows": {
+                    "created": "作成",
+                    "deleted": "削除",
+                    "edited": "編集",
+                    "changed": "変更: {fields}",
+                    "fields": {
+                        "title": "タイトル",
+                        "description": "説明",
+                        "priority": "優先度",
+                        "labels": "ラベル",
+                        "parentTaskId": "親タスク",
+                        "requireAllApprovers": "承認ルール",
+                        "estimateMinutes": "見積もり",
+                        "dueAt": "期限",
+                        "startAt": "開始日"
+                    },
+                    "scheduled": "{time} に実行を予定",
+                    "unscheduled": "予定の実行を取り消し",
+                    "moved": "{from} から {to} に移動",
+                    "runStarted": "エージェントで実行を開始",
+                    "runWaiting": "エージェントでの実行は開始待ち",
+                    "runNotStarted": "エージェントでの実行は開始されませんでした",
+                    "assigneeAdded": "担当者を追加",
+                    "assigneeRemoved": "担当者を削除",
+                    "blockerAdded": "別のタスクでブロック中",
+                    "blockerRemoved": "別のタスクによるブロックを解除",
+                    "instanceCreated": "繰り返しを今すぐ開始",
+                    "commented": "コメントを追加",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "タスク"
+                }
             },
             "templates": {
                 "workflowsSection": "マイワークフロー",
@@ -3453,7 +3485,20 @@
                 "pickAgent": "このタスクを実行するエージェントを選んでください。",
                 "alreadyInFlight": "このエージェントはすでに実行中です。",
                 "runFailed": "実行に失敗しました。",
-                "refusedFallback": "実行は開始されませんでした。"
+                "refusedFallback": "実行は開始されませんでした。",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "実行は開始されませんでした。この環境にはバックグラウンドのジョブ実行環境が設定されていません。設定してから、タスクをもう一度実行してください。",
+                    "agentNotFound": "実行は開始されませんでした。このエージェントが見つかりません。別のエージェントを選んでください。",
+                    "appChangesPaused": "アプリの変更は運用者によって一時停止されています。タスクと履歴は保持されます。変更が再開されたら、もう一度お試しください。",
+                    "noCommitPermission": "このエージェントはコミットできません。アプリの変更は必ずブランチを通して行われます。",
+                    "noIsolatedRuntime": "このアプリのコードは、お使いのマシンのいずれか、または隔離されたサンドボックスでのみ実行できますが、どちらも設定されていません。",
+                    "noEligibleMachine": "現在、このアプリの変更を引き受けられるマシンがありません。必要なものがそろったマシンがないためです。マシンを設定するか、このタスクを隔離されたサンドボックスで実行してください。",
+                    "missionAgentCannotOpenPullRequests": "このタスクはミッションに属し、その Work はリポジトリです。コミットとプルリクエストの作成ができるエージェントでのみ実行されます。",
+                    "missionTaskIsolationOff": "このタスクはミッションに属し、その Work はリポジトリです。Work のタスクの分離がオンの間だけ実行されます。",
+                    "missionAgentsMayMerge": "この Work のマージポリシーでは、エージェントが自分のプルリクエストをマージできますが、ミッションはそれを許可していません。そのため、ミッションのタスクは開始されません。",
+                    "missionWorkUnreadable": "このタスクの Work を読み取れなかったため、何も開始されませんでした。もう一度お試しください。",
+                    "containmentDowngrade": "このマシンは、分離されたホームディレクトリなしでアプリの変更を実行します。一度許可するか、このタスクを隔離されたサンドボックスで実行してください。"
+                }
             },
             "deliveryPosts": {
                 "runStarted": "実行を開始しました。",
@@ -5483,10 +5528,31 @@
                 "content-extractor": "コンテンツ エクストラクター",
                 "data-source": "データ ソース",
                 "git-provider": "Git プロバイダー",
-                "pipeline": "パイプライン"
+                "pipeline": "パイプライン",
+                "form": "フォーム",
+                "integration": "連携",
+                "utility": "ユーティリティ",
+                "theme": "テーマ",
+                "storage": "ストレージ",
+                "database": "データベース",
+                "email-provider": "メール プロバイダー",
+                "notification-channel": "通知チャンネル",
+                "connector": "コネクタ",
+                "vector-store": "ベクトル ストア",
+                "dns": "DNS プロバイダー",
+                "secret-store-resolver": "シークレット ストア",
+                "job-runtime": "ジョブ実行環境",
+                "memory": "メモリ フレームワーク",
+                "rag": "RAG パイプライン",
+                "metrics": "メトリクス",
+                "app-dependency": "アプリの依存関係",
+                "build": "ビルド",
+                "identity": "ID プロバイダー",
+                "machine-provider": "マシン プロバイダー"
             },
             "plugins": {
                 "configure": "設定",
+                "configureCategory": "{category}を設定",
                 "noPluginsInCategory": "このカテゴリにプラグインはありません",
                 "requiredSettingsMissing": "必須設定が構成されていません",
                 "backToCategory": "{category} に戻る",
@@ -5738,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "ローテーション",
+                        "actionFor": "{name} をローテーション",
                         "title": "統合キーをローテーション",
                         "description": "\"{name}\" の現在のシークレットを新しいシークレットに置き換えます。現在のシークレットは猶予期間中も引き続き使用できるため、ダウンタイムなしで他のシステムを更新できます。",
                         "graceLabel": "猶予期間",
@@ -5757,7 +5824,8 @@
                         "title": "統合キーを取り消す",
                         "description": "\"{name}\" を取り消しますか？このキーを使用しているすべてのシステムの接続が直ちに解除されます。この操作は元に戻せません。",
                         "cancel": "キャンセル",
-                        "confirm": "取り消す"
+                        "confirm": "取り消す",
+                        "confirmFor": "{name} を取り消す"
                     },
                     "messages": {
                         "nameRequired": "キーの名前を入力してください",
@@ -8271,6 +8339,18 @@
                         "network": "デプロイ済みサイトの URL とネットワークの到達性を確認してください。",
                         "parse_error": "想定どおりのアクティビティのペイロードを返すように、ディレクトリサイトを再デプロイしてください。"
                     }
+                },
+                "sync": {
+                    "success": "同期完了",
+                    "skipped": "同期スキップ",
+                    "failed": "同期失敗",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "定期チェック",
+                        "manual": "手動"
+                    },
+                    "files": "{count, plural, other {# 件のファイル}}",
+                    "reason": "理由: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} other {# 件追加}} {updated, plural, =0 {} other {# 件更新}}"
@@ -12361,6 +12441,7 @@
                 "connected": "接続済み",
                 "connecting": "接続中...",
                 "connect": "接続",
+                "connectProvider": "{provider} に接続",
                 "connectError": "接続に失敗しました",
                 "managed": {
                     "title": "Ever Works Git",

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Cloud } from 'lucide-react';
 import { toast } from 'sonner';
 import type { FleetNodeCloudView } from '@ever-works/contracts';
@@ -25,7 +25,12 @@ import {
 type Translate = ReturnType<typeof useTranslations<'fleet.cloud'>>;
 
 /** The state half of the block's first line ("running 3 d 7 h", "powered off 2 h · still billed …"). */
-function stateLine(t: Translate, state: CloudDisplayState, cloud: FleetNodeCloudView): string {
+function stateLine(
+    t: Translate,
+    locale: string,
+    state: CloudDisplayState,
+    cloud: FleetNodeCloudView,
+): string {
     const since = formatSince(cloud.powerStateAt) ?? '';
     switch (state) {
         case 'running':
@@ -50,7 +55,7 @@ function stateLine(t: Translate, state: CloudDisplayState, cloud: FleetNodeCloud
         case 'unenrolled':
             return t('block.unenrolled', {
                 duration: formatSince(cloud.machineCreatedAt) ?? '',
-                rate: hourly(cloud.hourlyRateCents, cloud.currency),
+                rate: hourly(cloud.hourlyRateCents, cloud.currency, locale),
             });
         case 'creating':
         default:
@@ -79,6 +84,7 @@ function stateLine(t: Translate, state: CloudDisplayState, cloud: FleetNodeCloud
  */
 export default function CloudBlock({ nodes }: FleetOverviewBlockProps) {
     const t = useTranslations('fleet.cloud');
+    const locale = useLocale();
     const router = useRouter();
     const [editing, setEditing] = useState(false);
     const [keeping, startKeeping] = useTransition();
@@ -126,7 +132,9 @@ export default function CloudBlock({ nodes }: FleetOverviewBlockProps) {
                     disk: cloud.diskGiB,
                 })}
                 {' · '}
-                <span data-testid="fleet-cloud-block-state">{stateLine(t, state, cloud)}</span>
+                <span data-testid="fleet-cloud-block-state">
+                    {stateLine(t, locale, state, cloud)}
+                </span>
             </p>
             {state === 'creating' ? (
                 <ol className="mt-2 flex flex-wrap gap-3 text-xs" aria-label={t('progress.label')}>
@@ -157,10 +165,10 @@ export default function CloudBlock({ nodes }: FleetOverviewBlockProps) {
             {live ? (
                 <p className="mt-1 tabular-nums" data-testid="fleet-cloud-block-cost">
                     {t('block.costs', {
-                        hour: hourly(cloud.hourlyRateCents, currency),
-                        month: money(cloud.cost.monthToDateCents, currency),
-                        since: money(cloud.cost.sinceCreatedCents, currency),
-                        projected: money(cloud.cost.projectedMonthCents, currency),
+                        hour: hourly(cloud.hourlyRateCents, currency, locale),
+                        month: money(cloud.cost.monthToDateCents, currency, locale),
+                        since: money(cloud.cost.sinceCreatedCents, currency, locale),
+                        projected: money(cloud.cost.projectedMonthCents, currency, locale),
                     })}
                 </p>
             ) : null}
@@ -168,7 +176,7 @@ export default function CloudBlock({ nodes }: FleetOverviewBlockProps) {
                 <p className="mt-1 text-xs">
                     {t('block.providerMtd', {
                         provider: cloud.providerName,
-                        amount: money(cloud.cost.providerMonthToDateCents, currency),
+                        amount: money(cloud.cost.providerMonthToDateCents, currency, locale),
                     })}
                 </p>
             ) : null}

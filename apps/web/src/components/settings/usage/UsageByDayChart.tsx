@@ -1,7 +1,9 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { formatCents, type UsageSummaryGroupRow } from '@/lib/api/credits.shared';
+import type { UsageSummaryGroupRow } from '@/lib/api/credits.shared';
+import { formatMoneyCents, WHOLE_AMOUNT } from '@/lib/utils/money';
 
 interface UsageByDayChartProps {
     rows: UsageSummaryGroupRow[];
@@ -14,6 +16,7 @@ interface UsageByDayChartProps {
  * ResponsiveContainer + cents→$ tick formatter + dark tooltip).
  */
 export function UsageByDayChart({ rows, emptyLabel }: UsageByDayChartProps) {
+    const locale = useLocale();
     const chartData = rows.map((row) => ({
         day: row.label.slice(5), // YYYY-MM-DD → MM-DD
         costCents: row.costCents,
@@ -46,10 +49,12 @@ export function UsageByDayChart({ rows, emptyLabel }: UsageByDayChartProps) {
                         width="auto"
                         axisLine={false}
                         tickLine={false}
-                        tickFormatter={(v: number) => `$${(v / 100).toFixed(0)}`}
+                        tickFormatter={(cents: number) =>
+                            formatMoneyCents(cents, 'usd', locale, WHOLE_AMOUNT)
+                        }
                     />
                     <Tooltip
-                        formatter={(value) => formatCents(Number(value))}
+                        formatter={(value) => formatMoneyCents(Number(value), 'usd', locale)}
                         contentStyle={{
                             background: 'rgba(15, 23, 42, 0.9)',
                             border: '1px solid rgba(148, 163, 184, 0.2)',

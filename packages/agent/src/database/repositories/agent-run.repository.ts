@@ -24,7 +24,7 @@ import { timeSortKeyColumnSql, timeSortKeyParameterSql } from '../time-sort-key'
 import type { SubAgentScope } from '@ever-works/contracts';
 // Pure leaf (type-only imports of its own) — no runtime graph, no cycle.
 import { isAgentReviewRunScope } from '../../tasks-domain/task-agent-review';
-import { withoutNulCharacters } from '../../utils/sanitize.util';
+import { optionalTextWithoutNul, withoutNulCharacters } from '../../utils/sanitize.util';
 
 /**
  * Statuses a run may be transitioned OUT OF by a normal terminal write.
@@ -1034,7 +1034,10 @@ export class AgentRunRepository {
      * here; the two are the same write.
      */
     async tryMarkCompleted(runId: string, summary: string | null): Promise<boolean> {
-        const ok = await this.casTerminal(runId, NON_TERMINAL, { status: 'completed', summary });
+        const ok = await this.casTerminal(runId, NON_TERMINAL, {
+            status: 'completed',
+            summary: optionalTextWithoutNul(summary),
+        });
         if (!ok) await this.warnTerminalNoOp(runId, 'markCompleted');
         // Wave 9 M2 — settle metered cost → credits debit on the winning
         // terminal write only; a CAS loser's re-settle would be a

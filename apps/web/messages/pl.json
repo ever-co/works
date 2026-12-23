@@ -1670,7 +1670,8 @@
                 "open": "Otwarta",
                 "subtitle": "Co agenci pamiętają ze swoich uruchomień — odrębnie od przesłanych dokumentów.",
                 "title": "Pamięć agentów",
-                "unavailable": "Nie włączono dostawcy pamięci agentów."
+                "unavailable": "Nie włączono dostawcy pamięci agentów.",
+                "unavailableHint": "Aby go użyć, włącz wtyczkę pamięci agentów na stronie {plugins}."
             },
             "review": {
                 "accept": "Akceptuj",
@@ -3292,7 +3293,38 @@
                 "section": "Aktywność",
                 "empty": "Nie zarejestrowano jeszcze aktywności dla tego Zadania.",
                 "viewRuns": "Zobacz uruchomienia",
-                "truncated": "Wyświetlono wpisy: {shown} z {total}"
+                "truncated": "Wyświetlono wpisy: {shown} z {total}",
+                "rows": {
+                    "created": "Utworzono",
+                    "deleted": "Usunięto",
+                    "edited": "Edytowano",
+                    "changed": "Zmieniono: {fields}",
+                    "fields": {
+                        "title": "tytuł",
+                        "description": "opis",
+                        "priority": "priorytet",
+                        "labels": "etykiety",
+                        "parentTaskId": "zadanie nadrzędne",
+                        "requireAllApprovers": "reguła zatwierdzania",
+                        "estimateMinutes": "szacunek",
+                        "dueAt": "termin",
+                        "startAt": "data rozpoczęcia"
+                    },
+                    "scheduled": "Uruchomienie zaplanowane na {time}",
+                    "unscheduled": "Usunięto zaplanowane uruchomienie",
+                    "moved": "Przeniesiono z {from} do {to}",
+                    "runStarted": "Uruchomienie rozpoczęte z agentem",
+                    "runWaiting": "Uruchomienie z agentem czeka na start",
+                    "runNotStarted": "Uruchomienie z agentem nie rozpoczęło się",
+                    "assigneeAdded": "Dodano wykonawcę",
+                    "assigneeRemoved": "Usunięto wykonawcę",
+                    "blockerAdded": "Zablokowane przez inne zadanie",
+                    "blockerRemoved": "Już nie jest zablokowane przez inne zadanie",
+                    "instanceCreated": "Powtórzenie rozpoczęte teraz",
+                    "commented": "Dodano komentarz",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Zadanie"
+                }
             },
             "templates": {
                 "workflowsSection": "Moje przepływy pracy",
@@ -3453,7 +3485,20 @@
                 "pickAgent": "Wybierz, który agent ma wykonać to zadanie.",
                 "alreadyInFlight": "Dla tego agenta trwa już inne uruchomienie.",
                 "runFailed": "Uruchomienie nie powiodło się.",
-                "refusedFallback": "Uruchomienie się nie rozpoczęło."
+                "refusedFallback": "Uruchomienie się nie rozpoczęło.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "Uruchomienie się nie rozpoczęło: w tej instalacji nie skonfigurowano środowiska wykonawczego zadań w tle. Skonfiguruj je, a potem uruchom zadanie ponownie.",
+                    "agentNotFound": "Uruchomienie się nie rozpoczęło: nie znaleziono tego agenta. Wybierz innego.",
+                    "appChangesPaused": "Operator wstrzymał zmiany w aplikacjach. Twoje zadania i historia są zachowane; spróbuj ponownie, gdy zmiany zostaną wznowione.",
+                    "noCommitPermission": "Ten agent nie może tworzyć commitów, a zmiany w aplikacji zawsze przechodzą przez gałąź.",
+                    "noIsolatedRuntime": "Kod tej aplikacji może działać tylko na jednej z Twoich maszyn albo w izolowanej piaskownicy, a żadna nie jest skonfigurowana.",
+                    "noEligibleMachine": "Żadna z Twoich maszyn nie może teraz przyjąć tej zmiany w aplikacji: żadna nie ma tego, co jest potrzebne. Skonfiguruj maszynę albo uruchom to zadanie w izolowanej piaskownicy.",
+                    "missionAgentCannotOpenPullRequests": "To zadanie należy do misji, a jego Work jest repozytorium. Działa tylko z agentem, który może tworzyć commity i otwierać pull requesty.",
+                    "missionTaskIsolationOff": "To zadanie należy do misji, a jego Work jest repozytorium. Działa tylko wtedy, gdy izolacja zadań tego Work jest włączona.",
+                    "missionAgentsMayMerge": "Zasady scalania tego Work pozwalają agentom scalać własne pull requesty, a misja na to nie zezwala. Jej zadania nie są uruchamiane.",
+                    "missionWorkUnreadable": "Nie udało się odczytać Work tego zadania, więc nic nie zostało uruchomione. Spróbuj ponownie.",
+                    "containmentDowngrade": "Ta maszyna wykonuje zmiany w aplikacji bez izolowanego katalogu domowego. Zezwól na to jeden raz albo uruchom to zadanie w izolowanej piaskownicy."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Rozpoczęto uruchomienie.",
@@ -5483,10 +5528,31 @@
                 "content-extractor": "Ekstraktory treści",
                 "data-source": "Źródła danych",
                 "git-provider": "Dostawcy Git",
-                "pipeline": "Potok"
+                "pipeline": "Potok",
+                "form": "Formularze",
+                "integration": "Integracje",
+                "utility": "Narzędzia",
+                "theme": "Motywy",
+                "storage": "Magazyn",
+                "database": "Bazy danych",
+                "email-provider": "Dostawcy poczty e-mail",
+                "notification-channel": "Kanały powiadomień",
+                "connector": "Konektory",
+                "vector-store": "Magazyny wektorów",
+                "dns": "Dostawcy DNS",
+                "secret-store-resolver": "Magazyny sekretów",
+                "job-runtime": "Środowiska wykonawcze zadań",
+                "memory": "Frameworki pamięci",
+                "rag": "Potoki RAG",
+                "metrics": "Metryki",
+                "app-dependency": "Zależności aplikacji",
+                "build": "Kompilacje",
+                "identity": "Dostawcy tożsamości",
+                "machine-provider": "Dostawcy maszyn"
             },
             "plugins": {
                 "configure": "Konfiguruj",
+                "configureCategory": "Konfiguracja: {category}",
                 "noPluginsInCategory": "Brak wtyczek w tej kategorii",
                 "requiredSettingsMissing": "Wymagane ustawienia nie są skonfigurowane",
                 "backToCategory": "Powrót do {category}",
@@ -5738,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "Zmień",
+                        "actionFor": "Zmień {name}",
                         "title": "Zmień klucz integracji",
                         "description": "Nowy sekret zastąpi obecny dla \"{name}\". Obecny sekret działa nadal przez okres przejściowy, więc możesz zaktualizować drugi system bez przerwy w działaniu.",
                         "graceLabel": "Okres przejściowy",
@@ -5757,7 +5824,8 @@
                         "title": "Unieważnij klucz integracji",
                         "description": "Unieważnić \"{name}\"? Każdy system, który go używa, zostanie natychmiast odłączony. Tej czynności nie można cofnąć.",
                         "cancel": "Anuluj",
-                        "confirm": "Unieważnij"
+                        "confirm": "Unieważnij",
+                        "confirmFor": "Unieważnij {name}"
                     },
                     "messages": {
                         "nameRequired": "Wprowadź nazwę klucza",
@@ -8271,6 +8339,18 @@
                         "network": "Sprawdź adres URL wdrożonej strony i jej dostępność w sieci.",
                         "parse_error": "Wdróż ponownie stronę katalogu, aby zwracała oczekiwane dane aktywności."
                     }
+                },
+                "sync": {
+                    "success": "Synchronizacja zakończona",
+                    "skipped": "Synchronizacja pominięta",
+                    "failed": "Błąd synchronizacji",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Okresowe sprawdzenie",
+                        "manual": "Ręcznie"
+                    },
+                    "files": "{count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}",
+                    "reason": "Powód: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# dodany} few {# dodane} many {# dodanych} other {# dodanego}} {updated, plural, =0 {} one {# zaktualizowany} few {# zaktualizowane} many {# zaktualizowanych} other {# zaktualizowanego}}"
@@ -12361,6 +12441,7 @@
                 "connected": "Podłączony",
                 "connecting": "Łączenie...",
                 "connect": "Podłącz",
+                "connectProvider": "Podłącz {provider}",
                 "connectError": "Nie udało się podłączyć",
                 "managed": {
                     "title": "Ever Works Git",

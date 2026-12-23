@@ -2,7 +2,8 @@
 
 import { cn } from '@/lib/utils/cn';
 import { Wallet } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { formatMoneyCents } from '@/lib/utils/money';
 import type { GlobalBudgetSummary } from '@/lib/api/types-only';
 
 interface BudgetOverviewCardProps {
@@ -10,14 +11,6 @@ interface BudgetOverviewCardProps {
     currency: string;
     periodLabel: string;
     globalBudget: GlobalBudgetSummary | null;
-}
-
-function formatCents(cents: number, currency: string): string {
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: currency.toUpperCase(),
-        maximumFractionDigits: 2,
-    }).format(cents / 100);
 }
 
 function progressColor(percent: number): string {
@@ -34,6 +27,7 @@ export function BudgetOverviewCard({
     globalBudget,
 }: BudgetOverviewCardProps) {
     const t = useTranslations('dashboard.budgets');
+    const locale = useLocale();
     const cap = globalBudget?.monthlyCapCents ?? 0;
     const percent = globalBudget && cap > 0 ? Math.min(150, globalBudget.percentUsed) : 0;
     const visibleWidth = Math.min(100, percent);
@@ -67,7 +61,7 @@ export function BudgetOverviewCard({
                 </div>
 
                 <p className="mt-3 text-3xl text-text dark:text-text-dark truncate">
-                    {formatCents(totalSpendCents, currency)}
+                    {formatMoneyCents(totalSpendCents, currency, locale)}
                 </p>
 
                 {globalBudget ? (
@@ -84,7 +78,7 @@ export function BudgetOverviewCard({
                         <p className="mt-2 text-xs text-text-muted dark:text-text-muted-dark">
                             {t('overviewProgressLabel', {
                                 percent,
-                                cap: formatCents(cap, currency),
+                                cap: formatMoneyCents(cap, currency, locale),
                             })}
                             {globalBudget.allowOverage ? t('overviewOverageSuffix') : ''}
                         </p>

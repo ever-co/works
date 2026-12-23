@@ -1701,7 +1701,8 @@
                 "open": "Abierta",
                 "subtitle": "Lo que tus agentes recuerdan de sus ejecuciones, aparte de los documentos subidos.",
                 "title": "Memoria de agentes",
-                "unavailable": "No hay proveedor de memoria de agentes habilitado."
+                "unavailable": "No hay proveedor de memoria de agentes habilitado.",
+                "unavailableHint": "Para usar uno, habilita un plugin de memoria de agentes en la página {plugins}."
             },
             "review": {
                 "accept": "Aceptar",
@@ -3323,7 +3324,38 @@
                 "section": "Actividad",
                 "empty": "Aún no hay actividad registrada para esta Tarea.",
                 "viewRuns": "Ver ejecuciones",
-                "truncated": "Mostrando {shown} de {total} entradas"
+                "truncated": "Mostrando {shown} de {total} entradas",
+                "rows": {
+                    "created": "Creada",
+                    "deleted": "Eliminada",
+                    "edited": "Editada",
+                    "changed": "Cambiado: {fields}",
+                    "fields": {
+                        "title": "título",
+                        "description": "descripción",
+                        "priority": "prioridad",
+                        "labels": "etiquetas",
+                        "parentTaskId": "tarea principal",
+                        "requireAllApprovers": "regla de aprobación",
+                        "estimateMinutes": "estimación",
+                        "dueAt": "fecha de vencimiento",
+                        "startAt": "fecha de inicio"
+                    },
+                    "scheduled": "Ejecución programada para {time}",
+                    "unscheduled": "Ejecución programada eliminada",
+                    "moved": "Movida de {from} a {to}",
+                    "runStarted": "Ejecución iniciada con un agente",
+                    "runWaiting": "Ejecución con un agente en espera de iniciar",
+                    "runNotStarted": "La ejecución con un agente no se inició",
+                    "assigneeAdded": "Responsable agregado",
+                    "assigneeRemoved": "Responsable quitado",
+                    "blockerAdded": "Bloqueada por otra tarea",
+                    "blockerRemoved": "Ya no está bloqueada por otra tarea",
+                    "instanceCreated": "Repetición iniciada ahora",
+                    "commented": "Comentario agregado",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Una tarea"
+                }
             },
             "templates": {
                 "workflowsSection": "Mis flujos de trabajo",
@@ -3484,7 +3516,20 @@
                 "pickAgent": "Elige qué Agente debe ejecutar esta Tarea.",
                 "alreadyInFlight": "Ya hay una ejecución en curso para este Agente.",
                 "runFailed": "La ejecución falló.",
-                "refusedFallback": "La ejecución no se inició."
+                "refusedFallback": "La ejecución no se inició.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "La ejecución no se inició: no hay ningún entorno de ejecución de jobs en segundo plano configurado en esta instalación. Configura uno y vuelve a ejecutar la Tarea.",
+                    "agentNotFound": "La ejecución no se inició: no se encontró este Agente. Elige otro.",
+                    "appChangesPaused": "El operador ha pausado los cambios en las apps. Tus Tareas y el historial se conservan; inténtalo de nuevo cuando se reanuden los cambios.",
+                    "noCommitPermission": "Este Agente no puede hacer commits, y los cambios en una app siempre pasan por una rama.",
+                    "noIsolatedRuntime": "El código de esta app solo puede ejecutarse en una de tus máquinas o en un entorno de pruebas aislado, y no hay ninguno configurado.",
+                    "noEligibleMachine": "Ninguna de tus máquinas puede asumir este cambio de la app ahora mismo: ninguna tiene lo necesario. Configura una o ejecuta esta Tarea en un entorno de pruebas aislado.",
+                    "missionAgentCannotOpenPullRequests": "Esta Tarea pertenece a una Misión y su Work es un repositorio. Solo se ejecuta con un Agente que pueda hacer commits y abrir pull requests.",
+                    "missionTaskIsolationOff": "Esta Tarea pertenece a una Misión y su Work es un repositorio. Solo se ejecuta mientras el aislamiento de Tareas del Work esté activado.",
+                    "missionAgentsMayMerge": "La política de fusión de este Work permite que los Agentes fusionen sus propios pull requests, y la Misión no lo permite. Sus Tareas no se inician.",
+                    "missionWorkUnreadable": "No se pudo leer el Work de esta Tarea, así que no se inició nada. Inténtalo de nuevo.",
+                    "containmentDowngrade": "Esta máquina ejecuta los cambios de la app sin un directorio personal aislado. Permítelo una vez o ejecuta esta tarea en un entorno de pruebas aislado."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Ejecución iniciada.",
@@ -5724,10 +5769,31 @@
                 "content-extractor": "Extractores de contenido",
                 "data-source": "Fuentes de datos",
                 "git-provider": "Proveedores de Git",
-                "pipeline": "Pipelines"
+                "pipeline": "Pipelines",
+                "form": "Formularios",
+                "integration": "Integraciones",
+                "utility": "Utilidades",
+                "theme": "Temas",
+                "storage": "Almacenamiento",
+                "database": "Bases de datos",
+                "email-provider": "Proveedores de correo",
+                "notification-channel": "Canales de notificación",
+                "connector": "Conectores",
+                "vector-store": "Almacenes vectoriales",
+                "dns": "Proveedores de DNS",
+                "secret-store-resolver": "Almacenes de secretos",
+                "job-runtime": "Entornos de ejecución de jobs",
+                "memory": "Frameworks de memoria",
+                "rag": "Pipelines RAG",
+                "metrics": "Métricas",
+                "app-dependency": "Dependencias de la app",
+                "build": "Compilaciones",
+                "identity": "Proveedores de identidad",
+                "machine-provider": "Proveedores de máquinas"
             },
             "plugins": {
                 "configure": "Configurar",
+                "configureCategory": "Configurar {category}",
                 "noPluginsInCategory": "No hay plugins en esta categoría",
                 "requiredSettingsMissing": "Configuraciones requeridas no configuradas",
                 "backToCategory": "Volver a {category}",
@@ -5979,6 +6045,7 @@
                     },
                     "rotate": {
                         "action": "Rotar",
+                        "actionFor": "Rotar {name}",
                         "title": "Rotar clave de integración",
                         "description": "Un nuevo secreto reemplaza al actual de \"{name}\". El secreto actual sigue funcionando durante el período de gracia, así que puedes actualizar el otro sistema sin interrupciones.",
                         "graceLabel": "Período de gracia",
@@ -5998,7 +6065,8 @@
                         "title": "Revocar clave de integración",
                         "description": "¿Revocar \"{name}\"? Todos los sistemas que la usan se desconectan de inmediato. Esta acción no se puede deshacer.",
                         "cancel": "Cancelar",
-                        "confirm": "Revocar"
+                        "confirm": "Revocar",
+                        "confirmFor": "Revocar {name}"
                     },
                     "messages": {
                         "nameRequired": "Por favor, introduce un nombre para la clave",
@@ -8512,6 +8580,18 @@
                         "network": "Verifica la URL del sitio implementado y la accesibilidad de la red.",
                         "parse_error": "Vuelve a implementar el sitio del directorio para que devuelva la carga útil de actividades esperada."
                     }
+                },
+                "sync": {
+                    "success": "Sincronización completada",
+                    "skipped": "Sincronización omitida",
+                    "failed": "Error en la sincronización",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Comprobación periódica",
+                        "manual": "Manual"
+                    },
+                    "files": "{count, plural, one {# archivo} other {# archivos}}",
+                    "reason": "Motivo: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# añadido} other {# añadidos}} {updated, plural, =0 {} one {# actualizado} other {# actualizados}}"
@@ -12601,6 +12681,7 @@
                 "connected": "Conectado",
                 "connecting": "Conectando...",
                 "connect": "Conectar",
+                "connectProvider": "Conectar {provider}",
                 "connectError": "Error al conectar",
                 "managed": {
                     "title": "Ever Works Git",
