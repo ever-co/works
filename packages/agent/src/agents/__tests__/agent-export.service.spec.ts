@@ -747,7 +747,10 @@ describe('AgentExportService', () => {
             });
 
             it('is false for an envelope the import refuses, without a lookup', async () => {
-                const envelope = { ...baseEnvelope(), version: 2 } as unknown as AgentExportEnvelope;
+                const envelope = {
+                    ...baseEnvelope(),
+                    version: 2,
+                } as unknown as AgentExportEnvelope;
                 await expect(svc.isImportSlugTaken('u1', envelope)).resolves.toBe(false);
                 expect(agents.findByUserIdAndSlug).not.toHaveBeenCalled();
             });

@@ -164,7 +164,10 @@ export class SkillsService {
      * has a Skill with the slug it takes, which an account import counts as skipped. The preview
      * of an account import counts these.
      */
-    async isAccountSlugTaken(userId: string, input: { slug?: string; title: string }): Promise<boolean> {
+    async isAccountSlugTaken(
+        userId: string,
+        input: { slug?: string; title: string },
+    ): Promise<boolean> {
         const slug = skillSlugOf(input);
         if (!slug) {
             return false;
