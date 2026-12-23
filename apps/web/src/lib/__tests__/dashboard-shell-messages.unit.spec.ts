@@ -34,7 +34,7 @@ describeAreaStrings({
         ],
         'help.system.title': ['de', 'pl'],
     },
-    leafCount: 64,
+    leafCount: 66,
 });
 
 describeAreaStrings({

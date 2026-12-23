@@ -4108,7 +4108,9 @@
                 "empty": "没有新通知",
                 "fetchFailed": "加载通知失败",
                 "dismissFailed": "关闭通知失败",
-                "settingsLink": "通知设置 →"
+                "settingsLink": "通知设置 →",
+                "unreadCount": "（{count} 条未读）",
+                "markAllRead": "全部标为已读"
             },
             "help": {
                 "title": "帮助与资源",

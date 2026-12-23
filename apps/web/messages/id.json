@@ -4108,7 +4108,9 @@
                 "empty": "Tidak ada pemberitahuan baru",
                 "fetchFailed": "Gagal memuat pemberitahuan",
                 "dismissFailed": "Gagal menutup pemberitahuan",
-                "settingsLink": "Pengaturan notifikasi →"
+                "settingsLink": "Pengaturan notifikasi →",
+                "unreadCount": "({count} belum dibaca)",
+                "markAllRead": "Tandai semua sudah dibaca"
             },
             "help": {
                 "title": "Bantuan & Sumber Daya",

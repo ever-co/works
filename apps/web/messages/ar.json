@@ -4139,7 +4139,9 @@
                 "empty": "لا توجد إشعارات جديدة",
                 "fetchFailed": "فشل في تحميل الإشعارات",
                 "dismissFailed": "فشل في إلغاء الإشعار",
-                "settingsLink": "إعدادات الإشعارات ←"
+                "settingsLink": "إعدادات الإشعارات ←",
+                "unreadCount": "({count} غير مقروءة)",
+                "markAllRead": "تعليم الكل كمقروء"
             },
             "help": {
                 "title": "المساعدة والموارد",

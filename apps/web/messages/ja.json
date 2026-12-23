@@ -4108,7 +4108,9 @@
                 "empty": "新しい通知はありません",
                 "fetchFailed": "通知の読み込みに失敗しました",
                 "dismissFailed": "通知の非表示に失敗しました",
-                "settingsLink": "通知設定 →"
+                "settingsLink": "通知設定 →",
+                "unreadCount": "（未読 {count} 件）",
+                "markAllRead": "すべて既読にする"
             },
             "help": {
                 "title": "ヘルプとリソース",

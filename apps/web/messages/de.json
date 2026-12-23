@@ -4139,7 +4139,9 @@
                 "empty": "Keine neuen Benachrichtigungen",
                 "fetchFailed": "Laden der Benachrichtigungen fehlgeschlagen",
                 "dismissFailed": "Ausblenden der Benachrichtigung fehlgeschlagen",
-                "settingsLink": "Benachrichtigungseinstellungen →"
+                "settingsLink": "Benachrichtigungseinstellungen →",
+                "unreadCount": "({count} ungelesen)",
+                "markAllRead": "Alle als gelesen markieren"
             },
             "help": {
                 "title": "Hilfe & Ressourcen",

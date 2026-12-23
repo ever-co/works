@@ -4108,7 +4108,9 @@
                 "empty": "Nessuna nuova notifica",
                 "fetchFailed": "Impossibile caricare le notifiche",
                 "dismissFailed": "Impossibile eliminare la notifica",
-                "settingsLink": "Impostazioni delle notifiche →"
+                "settingsLink": "Impostazioni delle notifiche →",
+                "unreadCount": "({count} da leggere)",
+                "markAllRead": "Segna tutto come letto"
             },
             "help": {
                 "title": "Aiuto e Risorse",

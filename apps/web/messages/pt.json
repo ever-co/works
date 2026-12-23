@@ -4108,7 +4108,9 @@
                 "empty": "Nenhuma nova notificação",
                 "fetchFailed": "Falha ao carregar notificações",
                 "dismissFailed": "Falha ao dispensar notificação",
-                "settingsLink": "Configurações de notificação →"
+                "settingsLink": "Configurações de notificação →",
+                "unreadCount": "(não lidas: {count})",
+                "markAllRead": "Marcar todas como lidas"
             },
             "help": {
                 "title": "Ajuda e Recursos",

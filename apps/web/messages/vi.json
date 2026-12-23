@@ -4108,7 +4108,9 @@
                 "empty": "Không có thông báo mới",
                 "fetchFailed": "Không tải được thông báo",
                 "dismissFailed": "Không thể xóa thông báo",
-                "settingsLink": "Cài đặt thông báo →"
+                "settingsLink": "Cài đặt thông báo →",
+                "unreadCount": "({count} chưa đọc)",
+                "markAllRead": "Đánh dấu tất cả là đã đọc"
             },
             "help": {
                 "title": "Trợ giúp & Tài nguyên",

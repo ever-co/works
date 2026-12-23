@@ -4139,7 +4139,9 @@
                 "empty": "No hay nuevas notificaciones",
                 "fetchFailed": "Error al cargar notificaciones",
                 "dismissFailed": "Error al descartar notificación",
-                "settingsLink": "Configuración de notificaciones →"
+                "settingsLink": "Configuración de notificaciones →",
+                "unreadCount": "({count} sin leer)",
+                "markAllRead": "Marcar todo como leído"
             },
             "help": {
                 "title": "Ayuda y Recursos",

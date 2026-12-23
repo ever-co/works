@@ -4108,7 +4108,9 @@
                 "empty": "कोई नई सूचना नहीं",
                 "fetchFailed": "सूचनाएं लोड करने में विफल",
                 "dismissFailed": "सूचना हटाने में विफल",
-                "settingsLink": "सूचना सेटिंग्स →"
+                "settingsLink": "सूचना सेटिंग्स →",
+                "unreadCount": "({count} अपठित)",
+                "markAllRead": "सभी को पढ़ा हुआ चिह्नित करें"
             },
             "help": {
                 "title": "सहायता और संसाधन",

@@ -4108,7 +4108,9 @@
                 "empty": "새 알림 없음",
                 "fetchFailed": "알림 로드 실패",
                 "dismissFailed": "알림 삭제 실패",
-                "settingsLink": "알림 설정 →"
+                "settingsLink": "알림 설정 →",
+                "unreadCount": "(읽지 않음 {count}개)",
+                "markAllRead": "모두 읽음으로 표시"
             },
             "help": {
                 "title": "도움말 & 자료",

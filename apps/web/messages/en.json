@@ -4354,7 +4354,9 @@
                 "empty": "No new notifications",
                 "fetchFailed": "Failed to load notifications",
                 "dismissFailed": "Failed to dismiss notification",
-                "settingsLink": "Notification settings →"
+                "settingsLink": "Notification settings →",
+                "unreadCount": "({count} unread)",
+                "markAllRead": "Mark all as read"
             },
             "help": {
                 "title": "Help & Resources",

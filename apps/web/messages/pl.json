@@ -4108,7 +4108,9 @@
                 "empty": "Brak nowych powiadomień",
                 "fetchFailed": "Nie udało się załadować powiadomień",
                 "dismissFailed": "Nie udało się zamknąć powiadomienia",
-                "settingsLink": "Ustawienia powiadomień →"
+                "settingsLink": "Ustawienia powiadomień →",
+                "unreadCount": "(nieprzeczytane: {count})",
+                "markAllRead": "Oznacz wszystkie jako przeczytane"
             },
             "help": {
                 "title": "Pomoc i zasoby",

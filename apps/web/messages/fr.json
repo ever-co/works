@@ -4139,7 +4139,9 @@
                 "empty": "Aucune nouvelle notification",
                 "fetchFailed": "Échec du chargement des notifications",
                 "dismissFailed": "Échec de la fermeture de la notification",
-                "settingsLink": "Paramètres de notification →"
+                "settingsLink": "Paramètres de notification →",
+                "unreadCount": "(non lues : {count})",
+                "markAllRead": "Tout marquer comme lu"
             },
             "help": {
                 "title": "Aide & Ressources",

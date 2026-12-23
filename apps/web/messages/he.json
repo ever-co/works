@@ -4139,7 +4139,9 @@
                 "empty": "אין התראות חדשות",
                 "fetchFailed": "נכשל בטעינת ההתראות",
                 "dismissFailed": "נכשל בהסרת ההתראה",
-                "settingsLink": "הגדרות התראות ←"
+                "settingsLink": "הגדרות התראות ←",
+                "unreadCount": "(לא נקראו: {count})",
+                "markAllRead": "סמן הכול כנקרא"
             },
             "help": {
                 "title": "עזרה ומשאבים",

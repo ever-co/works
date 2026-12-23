@@ -4108,7 +4108,9 @@
                 "empty": "Yeni bildirim yok",
                 "fetchFailed": "Bildirimler yüklenemedi",
                 "dismissFailed": "Bildirim kapatılmadı",
-                "settingsLink": "Bildirim ayarları →"
+                "settingsLink": "Bildirim ayarları →",
+                "unreadCount": "({count} okunmamış)",
+                "markAllRead": "Tümünü okundu olarak işaretle"
             },
             "help": {
                 "title": "Yardım & Kaynaklar",

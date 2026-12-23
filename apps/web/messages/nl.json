@@ -4108,7 +4108,9 @@
                 "empty": "Geen nieuwe meldingen",
                 "fetchFailed": "Kon meldingen niet laden",
                 "dismissFailed": "Kon melding niet sluiten",
-                "settingsLink": "Meldingsinstellingen →"
+                "settingsLink": "Meldingsinstellingen →",
+                "unreadCount": "({count} ongelezen)",
+                "markAllRead": "Alles markeren als gelezen"
             },
             "help": {
                 "title": "Help & bronnen",
