@@ -1924,7 +1924,7 @@
             },
             "tabs": {
                 "dashboard": "Panel",
-                "activity": "Aktivite",
+                "activity": "Etkinlik",
                 "instructions": "Talimatlar",
                 "skills": "Yetenekler",
                 "budgets": "Bütçeler",
@@ -2065,14 +2065,14 @@
             "settings": {
                 "identity": {
                     "runNow": "Şimdi çalıştır",
-                    "runStarted": "Çalıştırma başladı. Aktivite sekmesinden takip edin.",
+                    "runStarted": "Çalıştırma başladı. Etkinlik sekmesinden takip edin.",
                     "runAlreadyStarting": "Bu ajanın bir çalıştırması zaten başlıyor.",
                     "runBusy": "Şu anda çok fazla çalıştırma sürüyor. Biraz sonra tekrar deneyin.",
                     "runFailed": "Çalıştırma başlatılamadı. Tekrar deneyin.",
                     "runRefused": "Çalıştırma başlatılamadı. Ajanın etkin olduğunu kontrol edin ve sayfanın üstündeki bildirimleri okuyun.",
                     "runReasonPaused": "Şimdi çalıştırmak için ajanı sürdürün.",
                     "runReasonDraft": "Şimdi çalıştırmak için ajanı etkinleştirin.",
-                    "runReasonRunning": "Bir çalıştırma sürüyor. Aktivite sekmesinden takip edin.",
+                    "runReasonRunning": "Bir çalıştırma sürüyor. Etkinlik sekmesinden takip edin.",
                     "runReasonArchived": "Şimdi çalıştırmak için ajanı arşivden geri yükleyin.",
                     "pause": "Duraklat",
                     "resume": "Sürdür",
@@ -2523,7 +2523,7 @@
                 "canCallExternalTools": "Harici araçları çağırma"
             },
             "activity": {
-                "title": "Aktivite",
+                "title": "Etkinlik",
                 "total": "{count, plural, one {Toplam # çalıştırma} other {Toplam # çalıştırma}}",
                 "loading": "Yükleniyor…",
                 "expand": "Genişlet",
@@ -2532,7 +2532,7 @@
                 "summary": "Özet",
                 "duration": "Süre",
                 "status": "Durum",
-                "empty": "Henüz aktivite yok. Zamanlayıcı ilk kalp atışını tetiklediğinde ajan, çalıştırmaları ve durum değişikliklerini buraya kaydedecek.",
+                "empty": "Henüz etkinlik yok. Zamanlayıcı ilk kalp atışını tetiklediğinde ajan, çalıştırmaları ve durum değişikliklerini buraya kaydedecek.",
                 "noSummary": "(özet yok)",
                 "cancel": "İptal et",
                 "loadingDetails": "Çalıştırma ayrıntıları yükleniyor…",
@@ -2903,8 +2903,8 @@
                 "workPlaceholder": "Bir Work seçin…",
                 "workHint": "İsteğe bağlı. Dosyalar yalnızca Work kapsamındaki görevlere eklenebilir.",
                 "workScopedTask": "Work kapsamına alınmış görev",
-                "missionScopedTask": "Mission kapsamına alınmış görev",
-                "ideaScopedTask": "Idea kapsamına alınmış görev",
+                "missionScopedTask": "Misyon kapsamına alınmış görev",
+                "ideaScopedTask": "Fikir kapsamına alınmış görev",
                 "prefillPromptNotice": "Bu form bir URL bağlantısından önceden dolduruldu. Görevi oluşturmadan önce içeriği gözden geçirin.",
                 "prefillTemplateNotice": "<name>{slug}</name> şablonundan önceden dolduruldu. Görevi oluşturmadan önce içeriği gözden geçirin.",
                 "priorityP0": "P0 — acil",
@@ -3016,14 +3016,14 @@
                 "attachmentAttachAs": "Şu olarak ekle",
                 "attachmentRoleInitial": "Girdi",
                 "attachmentRoleResult": "Sonuç",
-                "missionNone": "Mission yok",
-                "missionPlaceholder": "Bir Mission seçin…",
-                "missionUpdateError": "Mission güncellenemedi",
+                "missionNone": "Misyon yok",
+                "missionPlaceholder": "Bir Misyon seçin…",
+                "missionUpdateError": "Misyon güncellenemedi",
                 "ideaNone": "Fikir yok",
                 "ideaPlaceholder": "Bir Fikir seçin…",
                 "ideaUpdateError": "Fikir güncellenemedi",
                 "openWork": "Bu Work’ü aç",
-                "openMission": "Bu Mission’ı aç",
+                "openMission": "Bu Misyonu aç",
                 "openIdea": "Bu Fikri aç",
                 "openAgent": "Bu Ajanı aç",
                 "extraRepos": "Ayrıca şurada",
@@ -3271,8 +3271,8 @@
                 "approvalCount": "{total} onaylayandan {approved} kişi onay verdi"
             },
             "activity": {
-                "section": "Aktivite",
-                "empty": "Bu Görev için henüz aktivite kaydedilmedi.",
+                "section": "Etkinlik",
+                "empty": "Bu Görev için henüz etkinlik kaydedilmedi.",
                 "viewRuns": "Çalıştırmaları görüntüle",
                 "truncated": "{total} girdiden {shown} tanesi gösteriliyor"
             },
@@ -4012,7 +4012,7 @@
                 "ideas": "Fikirler",
                 "relatedWorks": "İlgili Works",
                 "inheritedWorks": "İlgili Works (devralınan)",
-                "activity": "Aktivite",
+                "activity": "Etkinlik",
                 "spend": "Zaman içindeki harcama"
             },
             "fields": {
@@ -4062,7 +4062,7 @@
                 "empty": "Kaynak Misyonun devralınacak Works’ü yok."
             },
             "activity": {
-                "empty": "Misyon tikleri çalışmaya başladığında aktivite zaman çizelgesi burada görünecek."
+                "empty": "Misyon tikleri çalışmaya başladığında etkinlik zaman çizelgesi burada görünecek."
             },
             "spend": {
                 "empty": "Bütçeler ayarlandığında harcama grafiği burada görünecek."
@@ -4255,18 +4255,18 @@
             "newPage": {
                 "link": "Manuel oluştur",
                 "or": "Veya",
-                "title": "Yeni Idea",
-                "subtitle": "Kendi Idea'nı yaz. Oluşturmak istediğin Work'ü tanımla — daha sonra derleme için sıraya alabilirsin.",
+                "title": "Yeni Fikir",
+                "subtitle": "Kendi fikrinizi yazın. Oluşturmak istediğiniz Work'ü açıklayın. Ardından onu oluşturma kuyruğuna ekleyebilirsiniz.",
                 "nameLabel": "Başlık",
                 "namePlaceholder": "İsteğe bağlı — açıklamadan türetmek için boş bırakın",
                 "descriptionLabel": "Açıklama",
-                "descriptionPlaceholder": "Bu Idea'nın dönüşmesi gereken Work'ü tanımlayın — örneğin “Framework türüne ve lisansa göre düzenlenmiş, açık kaynaklı YZ ajan framework'lerinin özenle seçilmiş bir dizini.”",
+                "descriptionPlaceholder": "Bu fikrin dönüşmesi gereken Work'ü açıklayın, örneğin “Framework türüne ve lisansa göre düzenlenmiş, açık kaynaklı YZ ajan framework'lerinin özenle seçilmiş bir dizini.”",
                 "descriptionHint": "En az 10 karakter.",
                 "cancel": "İptal",
-                "create": "Idea oluştur",
+                "create": "Fikir oluştur",
                 "creating": "Oluşturuluyor…",
                 "minLength": "Açıklama en az 10 karakter olmalıdır.",
-                "error": "Idea oluşturulamadı. Lütfen tekrar deneyin."
+                "error": "Fikir oluşturulamadı. Lütfen tekrar deneyin."
             },
             "linkedWorks": {
                 "title": "Bağlı Works",
@@ -4593,7 +4593,7 @@
             }
         },
         "activity": {
-            "title": "Etkinlik Günlüğü",
+            "title": "Etkinlik",
             "subtitle": "Works'ünüzdeki tüm işlemleri izleyin",
             "viewToggle": {
                 "log": "Günlük",
@@ -4896,7 +4896,7 @@
                 "board": "Pano"
             },
             "kanban": {
-                "empty": "Burada aktivite yok",
+                "empty": "Burada etkinlik yok",
                 "noWork": "Work yok",
                 "loadMore": "{count} daha yükle",
                 "columns": {
@@ -5137,7 +5137,7 @@
                 "environments": "Ortamlar",
                 "connections": "Bağlantılar",
                 "repositories": "Depolar",
-                "agentPlugins": "Aracı eklentileri",
+                "agentPlugins": "Ajan eklentileri",
                 "everPlatform": "Ever Platform"
             },
             "appLauncher": {
@@ -6702,9 +6702,9 @@
                 }
             },
             "agentPlugins": {
-                "title": "Aracı eklentileri",
+                "title": "Ajan eklentileri",
                 "description": "Açık Agent Plugins biçimindeki paketler bu çalışma alanına beceriler ve MCP sunucuları ekler. Standardı destekleyen her istemcide çalışırlar.",
-                "disabled": "Bu dağıtımda aracı eklentisi desteği kapalı. Bir operatör şunu ayarlayarak etkinleştirebilir:",
+                "disabled": "Bu dağıtımda ajan eklentisi desteği kapalı. Bir operatör şunu ayarlayarak etkinleştirebilir:",
                 "loadFailed": "Kurulu paketler yüklenemedi. Bu bir bağlantı sorunudur, hiçbir şeyin kurulu olmadığının işareti değildir.",
                 "scanning": "{roots} taranıyor",
                 "searchPlaceholder": "Paket ve beceri ara",
@@ -8877,7 +8877,7 @@
                         "domains": "Etki alanları",
                         "smoke": "Duman testleri",
                         "checks": "Kontroller",
-                        "agents": "Aracılar",
+                        "agents": "Ajanlar",
                         "upstream": "Üst akış"
                     },
                     "issues": {
@@ -9460,7 +9460,7 @@
                 },
                 "defaultAgent": {
                     "title": "Varsayılan Ajan",
-                    "subtitle": "Kimse seçim yapmadığında bu Work’ün yeni görevlerini çalıştıran ajan: Çalıştır, bir Mission’ın görevleri, bir Hedefin ilk yinelemesi ve uygulama değişiklikleri önce onu dener.",
+                    "subtitle": "Kimse seçim yapmadığında bu Work’ün yeni görevlerini çalıştıran ajan: Çalıştır, bir Misyonun görevleri, bir Hedefin ilk yinelemesi ve uygulama değişiklikleri önce onu dener.",
                     "label": "Varsayılan Ajan",
                     "description": "Birden fazla Work’e hizmet eden bir ajan için kullanın. Varsayılan yoksa görevleri Work’ün tek ajanı çalıştırır. Daha sonra arşivlediğiniz bir ajan atlanır.",
                     "none": "Varsayılan yok (Work’ün tek ajanını kullan)",
@@ -9938,8 +9938,8 @@
                         "empty": "Görüntülemek veya düzenlemek için soldan bir belge seçin. Yüklemek için herhangi bir yere dosya sürükleyin."
                     },
                     "ai": {
-                        "title": "Çalışma alanı aracısı",
-                        "empty": "Çalışma alanı aracısıyla yapılan konuşma burada görünecek. Yanıtları bilgi tabanına dayandırmak için @kb:path kullanın."
+                        "title": "Çalışma alanı ajanı",
+                        "empty": "Çalışma alanı ajanıyla yapılan konuşma burada görünecek. Yanıtları bilgi tabanına dayandırmak için @kb:path kullanın."
                     }
                 },
                 "classes": {
@@ -11442,7 +11442,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "Dağıt",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -14986,8 +14986,8 @@
             "forgotPassword": "Şifremi Unuttum",
             "resetPassword": "Şifreyi Sıfırla",
             "authError": "Kimlik Doğrulama Hatası",
-            "dashboard": "Panel",
-            "activity": "Etkinlik Günlüğü",
+            "dashboard": "Pano",
+            "activity": "Etkinlik",
             "works": "Works",
             "newWork": "Yeni Work",
             "work": "Work",
@@ -15418,7 +15418,7 @@
             "selectLabel": "Kuruluş",
             "visionLabel": "Vizyon",
             "visionPlaceholder": "örn. Küçük ekiplerin yapay zekâ ile yürütülen işletmeler kurup büyüttüğü, akla ilk gelen platform olmak.",
-            "visionHelp": "Bu kuruluşta çalışan her yapay zekâ ajanıyla paylaşılır: Fikir üretimi, Mission çalıştırmaları ve ajan görevlerinin tümü bunu bağlam olarak alır.",
+            "visionHelp": "Bu kuruluşta çalışan her yapay zekâ ajanıyla paylaşılır: Fikir üretimi, Misyon çalıştırmaları ve ajan görevlerinin tümü bunu bağlam olarak alır.",
             "lastUpdated": "Vizyonun son güncellemesi",
             "save": "Kaydet",
             "saved": "Kaydedildi",
@@ -15479,7 +15479,7 @@
             "visionToggle": "Şirket vizyonu ekle (isteğe bağlı)",
             "visionLabel": "Vizyon",
             "visionPlaceholder": "örn. Küçük ekiplerin yapay zekâ ile yürütülen işletmeler kurup büyüttüğü, akla ilk gelen platform olmak.",
-            "visionHelp": "İsteğe bağlı. Bu kuruluşta çalışan tüm ajanlara yön verir: Fikir üretimi, Mission çalıştırmaları ve ajan görevleri bunu bağlam olarak alır. Daha sonra Ayarlar'dan ekleyebilir veya düzenleyebilirsiniz.",
+            "visionHelp": "İsteğe bağlı. Bu kuruluşta çalışan tüm ajanlara yön verir: Fikir üretimi, Misyon çalıştırmaları ve ajan görevleri bunu bağlam olarak alır. Daha sonra Ayarlar'dan ekleyebilir veya düzenleyebilirsiniz.",
             "title": "Kuruluş oluştur",
             "description": "Kuruluşunuza bir ad verin. URL'si için benzersiz bir slug ayıracağız.",
             "nameLabel": "Ad",
@@ -15510,7 +15510,7 @@
             "title": "Mevcut öğeleriniz taşınsın mı?",
             "description": "Mevcut çalışmalarınızı bu kuruluşa aktarabilir veya boş bir kuruluşla başlayabilirsiniz.",
             "upgradeOption": "Mevcut öğeleri taşı",
-            "upgradeHelp": "Önerilir. Mission, Fikir ve Work öğeleriniz bu kuruluşa taşınır.",
+            "upgradeHelp": "Önerilir. Misyon, Fikir ve Work öğeleriniz bu kuruluşa taşınır.",
             "emptyOption": "Boş başla",
             "emptyHelp": "Mevcut öğeleriniz kişisel hesabınızda kalsın. Bu kuruluş sıfırdan başlar.",
             "confirm": "Devam Et",
@@ -15522,7 +15522,7 @@
         },
         "registerCompany": {
             "title": "Şirket tescil et",
-            "description": "Yeni bir tüzel kişiliği tescil edin. Mission, Fikir ve Work öğelerinizi altında yürütebilmeniz için hesabınızda bir kuruluş oluşturacağız.",
+            "description": "Yeni bir tüzel kişiliği tescil edin. Misyon, Fikir ve Work öğelerinizi altında yürütebilmeniz için hesabınızda bir kuruluş oluşturacağız.",
             "nameLabel": "Şirket adı",
             "namePlaceholder": "Acme Inc.",
             "countryCodeLabel": "Ülke (ISO 3166-1)",
