@@ -144,7 +144,7 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                     <p>{t('empty')}</p>
                 </div>
             ) : (
-                <div className="border border-border dark:border-border-dark rounded-lg overflow-hidden">
+                <div className="border border-border dark:border-border-dark rounded-lg overflow-x-auto">
                     <table className="w-full">
                         <thead>
                             <tr className="bg-surface-secondary dark:bg-surface-secondary-dark border-b border-border dark:border-border-dark">
