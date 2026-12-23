@@ -141,3 +141,13 @@ describe("WorkAICreator — an Idea's slug suggestion", () => {
         expect(screen.queryByText(TOO_LONG)).toBeNull();
     });
 });
+
+describe('WorkAICreator: the buttons on a phone', () => {
+    it('moves the second button to its own row when both do not fit', () => {
+        render(<WorkAICreator websiteTemplates={[]} initialPrompt="A directory of garden tools" />);
+        const generate = screen.getByRole('button', { name: 'generateButton' });
+        expect(generate).toHaveClass('flex-1');
+        expect(generate).not.toHaveClass('w-full');
+        expect(generate.parentElement).toHaveClass('flex-wrap');
+    });
+});

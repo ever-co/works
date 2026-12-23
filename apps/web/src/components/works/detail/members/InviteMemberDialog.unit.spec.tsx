@@ -100,7 +100,7 @@ describe('InviteMemberDialog', () => {
             screen.getByRole('option', { name: 'Propriétaire (réclamation)' }),
         ).toBeInTheDocument();
         expect(
-            screen.getByText("Transférer la propriété du travail à l'acceptation."),
+            screen.getByText("Transférer la propriété du Work à l'acceptation."),
         ).toBeInTheDocument();
 
         fireEvent.click(screen.getByRole('button', { name: 'Créer le lien' }));

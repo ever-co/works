@@ -81,6 +81,17 @@ describe('the §23 code catalogue, split the way the validator needs it', () => 
 // ---------------------------------------------------------------------------
 
 describe('describeIssue', () => {
+    it('says what to change in a pattern: its syntax, or its repeat counts when it is too large', () => {
+        const syntax = describeIssue('pattern_unsupported', { entry: 'APP_LABEL' });
+        const tooLarge = describeIssue('pattern_unsupported', {
+            entry: 'APP_LABEL',
+            maxSize: 10_000,
+        });
+        expect(syntax.hint).toContain('look-around');
+        expect(tooLarge.hint).toContain('smaller repeat counts');
+        expect(tooLarge.message).toBe(syntax.message);
+    });
+
     it('returns a non-empty message for every code, with and without params', () => {
         for (const code of APP_SPEC_ISSUE_CODES) {
             const bare = describeIssue(code);
