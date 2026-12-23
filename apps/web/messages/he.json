@@ -12846,7 +12846,7 @@
             "saveSettings": "שמור הגדרות",
             "saveAndVerify": "שמור ואמת",
             "verifiesOnSaveHint": "שמירת תוסף זה בודקת את החיבור ומדווחת על פרטי הקלאסטר/חשבון.",
-            "verifyClusterHeader": "מחובר לקלאסטר '{name}' ({version}).",
+            "verifyClusterHeader": "מחובר לקלאסטר „{name}” ({version}).",
             "verifySuccessHeader": "החיבור אומת.",
             "verifyNoIngressClasses": "לא נמצא IngressClass בקלאסטר זה. התקן ingress-nginx או Traefik, ואז שמור מחדש כדי לרענן.",
             "settingsTitle": "הגדרות תוסף",

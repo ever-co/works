@@ -12846,7 +12846,7 @@
             "saveSettings": "Enregistrer les paramètres",
             "saveAndVerify": "Enregistrer & vérifier",
             "verifiesOnSaveHint": "L'enregistrement de ce plugin teste la connexion et renvoie les informations du cluster/compte.",
-            "verifyClusterHeader": "Connecté au cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Connecté au cluster « {name} » ({version}).",
             "verifySuccessHeader": "Connexion vérifiée.",
             "verifyNoIngressClasses": "Aucune IngressClass trouvée sur ce cluster. Installez ingress-nginx ou Traefik, puis enregistrez à nouveau pour actualiser.",
             "settingsTitle": "Paramètres du greffon",

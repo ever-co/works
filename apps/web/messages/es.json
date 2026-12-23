@@ -12846,7 +12846,7 @@
             "saveSettings": "Guardar configuración",
             "saveAndVerify": "Guardar y verificar",
             "verifiesOnSaveHint": "Guardar este plugin prueba la conexión y devuelve información del clúster/cuenta.",
-            "verifyClusterHeader": "Conectado al clúster '{name}' ({version}).",
+            "verifyClusterHeader": "Conectado al clúster «{name}» ({version}).",
             "verifySuccessHeader": "Conexión verificada.",
             "verifyNoIngressClasses": "No se encontró IngressClass en este clúster. Instala ingress-nginx o Traefik, luego vuelve a guardar para actualizar.",
             "settingsTitle": "Configuración del complemento",

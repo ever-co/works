@@ -12607,7 +12607,7 @@
             "saveSettings": "Simpan Pengaturan",
             "saveAndVerify": "Simpan & verifikasi",
             "verifiesOnSaveHint": "Menyimpan plugin ini akan menguji koneksi dan menampilkan info kluster/akun.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Terhubung ke kluster “{name}” ({version}).",
             "verifySuccessHeader": "Koneksi terverifikasi.",
             "verifyNoIngressClasses": "Tidak ada IngressClass di kluster ini. Pasang ingress-nginx atau Traefik, lalu simpan lagi untuk menyegarkan.",
             "settingsTitle": "Pengaturan Plugin",

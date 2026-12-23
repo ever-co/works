@@ -12846,7 +12846,7 @@
             "saveSettings": "حفظ الإعدادات",
             "saveAndVerify": "حفظ وتحقق",
             "verifiesOnSaveHint": "حفظ هذه الإضافة يختبر الاتصال ويعود بمعلومات الكتلة/الحساب.",
-            "verifyClusterHeader": "متصل بالكتلة '{name}' ({version}).",
+            "verifyClusterHeader": "متصل بالكتلة «{name}» ({version}).",
             "verifySuccessHeader": "تم التحقق من الاتصال.",
             "verifyNoIngressClasses": "لم يتم العثور على IngressClass في هذه الكتلة. قم بتثبيت ingress-nginx أو Traefik ثم أعد الحفظ لتحديثها.",
             "settingsTitle": "إعدادات الملحقة",

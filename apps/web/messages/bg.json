@@ -12846,7 +12846,7 @@
             "saveSettings": "Запази настройки",
             "saveAndVerify": "Запазване и проверка",
             "verifiesOnSaveHint": "Запазването на тази добавка тества връзката и докладва информация за клъстера/акаунта.",
-            "verifyClusterHeader": "Свързан с клъстер '{name}' ({version}).",
+            "verifyClusterHeader": "Свързан с клъстер „{name}“ ({version}).",
             "verifySuccessHeader": "Връзката е проверена.",
             "verifyNoIngressClasses": "Няма намерен IngressClass в този клъстер. Инсталирайте ingress-nginx или Traefik, след което запазете отново за опресняване.",
             "settingsTitle": "Настройки на плъгина",

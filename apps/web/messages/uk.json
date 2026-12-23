@@ -12607,7 +12607,7 @@
             "saveSettings": "Зберегти налаштування",
             "saveAndVerify": "Зберегти й перевірити",
             "verifiesOnSaveHint": "Під час збереження цього плагіна перевіряється підключення та показуються відомості про кластер або обліковий запис.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Підключено до кластера «{name}» ({version}).",
             "verifySuccessHeader": "Підключення перевірено.",
             "verifyNoIngressClasses": "У цьому кластері не знайдено IngressClass. Установіть ingress-nginx або Traefik, а потім збережіть ще раз, щоб оновити.",
             "settingsTitle": "Налаштування плагіна",

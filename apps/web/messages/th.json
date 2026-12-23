@@ -12607,7 +12607,7 @@
             "saveSettings": "บันทึกการตั้งค่า",
             "saveAndVerify": "บันทึกและตรวจสอบ",
             "verifiesOnSaveHint": "เมื่อบันทึกปลั๊กอินนี้ ระบบจะทดสอบการเชื่อมต่อและแสดงข้อมูลคลัสเตอร์/บัญชี",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "เชื่อมต่อกับคลัสเตอร์ “{name}” ({version}) แล้ว",
             "verifySuccessHeader": "ตรวจสอบการเชื่อมต่อแล้ว",
             "verifyNoIngressClasses": "ไม่พบ IngressClass บนคลัสเตอร์นี้ ติดตั้ง ingress-nginx หรือ Traefik แล้วบันทึกอีกครั้งเพื่อรีเฟรช",
             "settingsTitle": "การตั้งค่าส่วนเสริม",

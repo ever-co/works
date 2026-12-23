@@ -12607,7 +12607,7 @@
             "saveSettings": "Ayarları Kaydet",
             "saveAndVerify": "Kaydet ve doğrula",
             "verifiesOnSaveHint": "Bu eklentiyi kaydetmek bağlantıyı sınar ve küme/hesap bilgilerini gösterir.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "“{name}” kümesine bağlanıldı ({version}).",
             "verifySuccessHeader": "Bağlantı doğrulandı.",
             "verifyNoIngressClasses": "Bu kümede IngressClass bulunamadı. ingress-nginx veya Traefik yükleyin, ardından yenilemek için tekrar kaydedin.",
             "settingsTitle": "Eklenti Ayarları",

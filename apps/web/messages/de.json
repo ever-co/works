@@ -12846,7 +12846,7 @@
             "saveSettings": "Einstellungen speichern",
             "saveAndVerify": "Speichern & überprüfen",
             "verifiesOnSaveHint": "Durch das Speichern dieses Plugins wird die Verbindung getestet und Cluster-/Kontoinformationen zurückgemeldet.",
-            "verifyClusterHeader": "Verbunden mit Cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Verbunden mit Cluster „{name}“ ({version}).",
             "verifySuccessHeader": "Verbindung überprüft.",
             "verifyNoIngressClasses": "Keine IngressClass auf diesem Cluster gefunden. Installieren Sie ingress-nginx oder Traefik, speichern Sie dann erneut, um zu aktualisieren.",
             "settingsTitle": "Plugin-Einstellungen",
