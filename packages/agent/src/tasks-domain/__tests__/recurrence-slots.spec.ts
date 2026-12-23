@@ -169,6 +169,21 @@ describe('createSlotFinder', () => {
         expect(slots).toEqual(['2026-12-23T10:07:00.000Z', '2026-12-23T10:14:00.000Z']);
     });
 
+    it('moves only the slots close to the search to the zone of the rule', () => {
+        const start = '2026-12-31T12:00:00Z';
+        const text =
+            'DTSTART;TZID=America/New_York:20260101T000000\n' +
+            'RRULE:FREQ=YEARLY;BYDAY=MO,TU,WE,TH,FR,SA,SU;BYHOUR=0,6,12,18';
+        const rule = ruleFrom(text, start);
+        const expected = walk((cursor) => rule.after(cursor), start, 2);
+        const moves = jest.spyOn(RRule.prototype, 'all');
+
+        const slots = walk(createSlotFinder(rule), start, 2);
+
+        expect(slots).toEqual(expected);
+        expect(moves.mock.calls.length).toBeLessThan(20);
+    });
+
     describe('ends the search', () => {
         const rulesWithoutDate = [
             ['a day the calendar does not have', 'FREQ=MINUTELY;BYMONTH=2;BYMONTHDAY=30'],

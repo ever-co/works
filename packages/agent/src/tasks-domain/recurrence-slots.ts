@@ -96,7 +96,7 @@ export function createSlotFinder(rule: RRule) {
     };
 }
 
-/** The slots of a rule, without the periods that are over at `searchFrom`. */
+/** The slots of a rule, without the ones that are over at `searchFrom`. */
 function* ruleSlots(options: RuleOptions, searchFrom: Date): Generator<Date> {
     const until = lastSecond(options.until);
     const shiftOf = createZoneShift(options.tzid);
@@ -108,7 +108,9 @@ function* ruleSlots(options: RuleOptions, searchFrom: Date): Generator<Date> {
         if (slot > until) {
             return;
         }
-        yield new Date((slot + shiftOf(slot)) * 1000);
+        if (slot >= searchStart) {
+            yield new Date((slot + shiftOf(slot)) * 1000);
+        }
     }
 }
 
