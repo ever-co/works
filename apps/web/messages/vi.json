@@ -1192,9 +1192,9 @@
                 "proposeNeedsAppWork": "Hãy chọn một App Work trước.",
                 "rulesProposed": "Đã mở một tác vụ trên App Work để thay đổi quy tắc ứng dụng.",
                 "rulesFailed": "Không thể mở tác vụ. Hãy thử lại.",
-                "create": "Tạo nhiệm vụ",
+                "create": "Tạo Sứ mệnh",
                 "templateUnreadable": "Không thể đọc mẫu, nên chỉ những giá trị bạn đã nhập được sử dụng.",
-                "templatePartial": "Đã tạo nhiệm vụ, nhưng không thể áp dụng một phần của mẫu."
+                "templatePartial": "Đã tạo Sứ mệnh, nhưng không thể áp dụng một phần của mẫu."
             },
             "menu": {
                 "chat": "Trò chuyện về mục này"
@@ -2661,7 +2661,7 @@
                 "created": "Đã tạo",
                 "updated": "Đã cập nhật",
                 "scopeWork": "Work",
-                "scopeMission": "Nhiệm vụ",
+                "scopeMission": "Sứ mệnh",
                 "scopeIdea": "Ý tưởng",
                 "delete": {
                     "action": "Xóa",
@@ -2700,14 +2700,14 @@
                 "attachmentAttachAs": "Đính kèm dưới dạng",
                 "attachmentRoleInitial": "Đầu vào",
                 "attachmentRoleResult": "Kết quả",
-                "missionNone": "Không có Nhiệm vụ",
-                "missionPlaceholder": "Chọn một Nhiệm vụ…",
-                "missionUpdateError": "Không thể cập nhật Nhiệm vụ",
+                "missionNone": "Không có Sứ mệnh",
+                "missionPlaceholder": "Chọn một Sứ mệnh…",
+                "missionUpdateError": "Không thể cập nhật Sứ mệnh",
                 "ideaNone": "Không có Ý tưởng",
                 "ideaPlaceholder": "Chọn một Ý tưởng…",
                 "ideaUpdateError": "Không thể cập nhật Ý tưởng",
                 "openWork": "Mở Work này",
-                "openMission": "Mở Nhiệm vụ này",
+                "openMission": "Mở Sứ mệnh này",
                 "openIdea": "Mở Ý tưởng này",
                 "openAgent": "Mở Agent này",
                 "extraRepos": "Kho lưu trữ bổ sung",
@@ -3655,7 +3655,7 @@
                 "detach": "Gỡ",
                 "detachDialog": {
                     "title": "Gỡ Work này?",
-                    "body": "{title} sẽ được gỡ khỏi Nhiệm vụ này. Bản thân Work không bao giờ bị thay đổi — thao tác này chỉ xóa liên kết.",
+                    "body": "{title} sẽ được gỡ khỏi Sứ mệnh này. Bản thân Work không bao giờ bị thay đổi — thao tác này chỉ xóa liên kết.",
                     "confirm": "Gỡ Work",
                     "cancel": "Hủy",
                     "detaching": "Đang gỡ…",
@@ -3716,12 +3716,12 @@
                 "clone": "Nhân bản"
             },
             "deleteDialog": {
-                "title": "Xóa Nhiệm vụ này?",
-                "body": "{title} sẽ bị xóa vĩnh viễn. Các Ý tưởng và Works con vẫn được giữ lại, nhưng liên kết ngược của chúng tới Nhiệm vụ này sẽ bị mất. Không thể hoàn tác thao tác này.",
-                "confirm": "Xóa Nhiệm vụ",
+                "title": "Xóa Sứ mệnh này?",
+                "body": "{title} sẽ bị xóa vĩnh viễn. Các Ý tưởng và Works con vẫn được giữ lại, nhưng liên kết ngược của chúng tới Sứ mệnh này sẽ bị mất. Không thể hoàn tác thao tác này.",
+                "confirm": "Xóa Sứ mệnh",
                 "cancel": "Hủy",
                 "deleting": "Đang xóa…",
-                "error": "Không thể xóa Nhiệm vụ"
+                "error": "Không thể xóa Sứ mệnh"
             },
             "editDialog": {
                 "title": "Chỉnh sửa Sứ mệnh",
@@ -3797,25 +3797,25 @@
                     "no-ideas": "Tick đã chạy nhưng không tạo Ý tưởng nào",
                     "failed": "Chạy ngay thất bại",
                     "cron-no-match": "Tick đã chạy (bỏ qua cron)",
-                    "tasks-filed": "Đã ghi các tác vụ vào App Works hoặc Repository Works của Nhiệm vụ.",
-                    "no-tasks": "Không có gì mới để ghi vào App Works hoặc Repository Works của Nhiệm vụ.",
-                    "spawned-and-tasks-filed": "Đã tạo Ý tưởng mới và ghi các tác vụ vào App Works hoặc Repository Works của Nhiệm vụ."
+                    "tasks-filed": "Đã ghi các tác vụ vào App Works hoặc Repository Works của Sứ mệnh.",
+                    "no-tasks": "Không có gì mới để ghi vào App Works hoặc Repository Works của Sứ mệnh.",
+                    "spawned-and-tasks-filed": "Đã tạo Ý tưởng mới và ghi các tác vụ vào App Works hoặc Repository Works của Sứ mệnh."
                 }
             },
             "goals": {
                 "title": "Mục tiêu",
-                "empty": "Chưa có Mục tiêu nào được đính kèm vào Nhiệm vụ này. Hãy đính kèm một Mục tiêu bên dưới để xác định thế nào là thành công.",
+                "empty": "Chưa có Mục tiêu nào được đính kèm vào Sứ mệnh này. Hãy đính kèm một Mục tiêu bên dưới để xác định thế nào là thành công.",
                 "attachTitle": "Đính kèm Mục tiêu",
                 "goalLabel": "Mục tiêu",
                 "goalPlaceholder": "Chọn một Mục tiêu",
                 "primaryLabel": "Đặt làm chính",
                 "primaryBadge": "Chính",
-                "primaryTooltip": "Mục tiêu chính của Nhiệm vụ này - mỗi lần chỉ có một Mục tiêu được đặt làm chính.",
+                "primaryTooltip": "Mục tiêu chính của Sứ mệnh này - mỗi lần chỉ có một Mục tiêu được đặt làm chính.",
                 "attach": "Đính kèm",
                 "detach": "Gỡ",
                 "detachDialog": {
                     "title": "Gỡ Mục tiêu này?",
-                    "body": "{title} sẽ được gỡ khỏi Nhiệm vụ này. Bản thân Mục tiêu không bị xóa — nó vẫn nằm trên trang Mục tiêu và trong mọi Nhiệm vụ khác mà nó được đính kèm.",
+                    "body": "{title} sẽ được gỡ khỏi Sứ mệnh này. Bản thân Mục tiêu không bị xóa — nó vẫn nằm trên trang Mục tiêu và trong mọi Sứ mệnh khác mà nó được đính kèm.",
                     "confirm": "Gỡ Mục tiêu",
                     "cancel": "Hủy",
                     "detaching": "Đang gỡ…",
@@ -3824,7 +3824,7 @@
                 "alreadyLinkedOption": "{title} (đã đính kèm)",
                 "noGoalsToAttach": "Bạn chưa có Mục tiêu nào. Hãy tạo một Mục tiêu trên trang Mục tiêu, rồi đính kèm tại đây.",
                 "pickerTruncated": "Đang hiển thị 100 Mục tiêu gần đây nhất của bạn - mở trang Mục tiêu để xem danh sách đầy đủ.",
-                "invariantNote": "Việc đính kèm Mục tiêu không bao giờ thay đổi trạng thái của Nhiệm vụ này - hoàn thành một Nhiệm vụ vẫn là một thao tác rõ ràng.",
+                "invariantNote": "Việc đính kèm Mục tiêu không bao giờ thay đổi trạng thái của Sứ mệnh này - hoàn thành một Sứ mệnh vẫn là một thao tác rõ ràng.",
                 "toasts": {
                     "attached": "Đã đính kèm Mục tiêu",
                     "attachError": "Không thể đính kèm Mục tiêu",
@@ -3842,8 +3842,8 @@
                 "appliesTo": "Áp dụng cho các Works được đính kèm dưới dạng “Cải thiện” hoặc “Vận hành”.",
                 "noAppWork": "Đính kèm một App Work hoặc Repository Work dưới dạng “Cải thiện” hoặc “Vận hành” để ghi tác vụ vào đó.",
                 "repoIsolationOff": "“Cô lập tác vụ” đang tắt trên một Repository Work đính kèm, nên không có tác vụ nào được ghi vào đó. Hãy bật “Cô lập tác vụ” trong phần cài đặt của Work đó.",
-                "repoAgentCannotOpenPullRequests": "Agent sẽ chạy các tác vụ trên một Repository Work đính kèm không có quyền commit và mở pull request, nên không có tác vụ nào được ghi vào đó. Hãy chọn một agent có cả hai quyền cho đầu ra tác vụ của Nhiệm vụ này, hoặc cấp các quyền đó cho agent của Work.",
-                "repoAllowsAgentMerge": "Chính sách merge của một Repository Work đính kèm cho phép agent tự merge pull request của mình, nên Nhiệm vụ này không ghi tác vụ nào vào đó. Hãy tắt merge bởi agent cho Work đó để Nhiệm vụ có thể ghi tác vụ vào đó.",
+                "repoAgentCannotOpenPullRequests": "Agent sẽ chạy các tác vụ trên một Repository Work đính kèm không có quyền commit và mở pull request, nên không có tác vụ nào được ghi vào đó. Hãy chọn một agent có cả hai quyền cho đầu ra tác vụ của Sứ mệnh này, hoặc cấp các quyền đó cho agent của Work.",
+                "repoAllowsAgentMerge": "Chính sách merge của một Repository Work đính kèm cho phép agent tự merge pull request của mình, nên Sứ mệnh này không ghi tác vụ nào vào đó. Hãy tắt merge bởi agent cho Work đó để Sứ mệnh có thể ghi tác vụ vào đó.",
                 "tasksOnWorks": "Tác vụ trên các Works đính kèm",
                 "nothingToFile": "Không có App Work hoặc Repository Work đính kèm để ghi tác vụ.",
                 "tasksOnWorksEmpty": "Chưa có tác vụ nào được ghi.",
@@ -4005,7 +4005,7 @@
             },
             "detail": {
                 "live": "Trực tiếp",
-                "fromMission": "Từ một Nhiệm vụ",
+                "fromMission": "Từ một Sứ mệnh",
                 "sections": {
                     "description": "Ý tưởng",
                     "build": "Trạng thái dựng",
@@ -9116,7 +9116,7 @@
                 },
                 "defaultAgent": {
                     "title": "Tác nhân mặc định",
-                    "subtitle": "Tác nhân chạy các tác vụ mới của Work này khi không ai chọn tác nhân: Chạy, các tác vụ của một nhiệm vụ, lần lặp đầu tiên của một mục tiêu và các thay đổi ứng dụng đều thử tác nhân này trước.",
+                    "subtitle": "Tác nhân chạy các tác vụ mới của Work này khi không ai chọn tác nhân: Chạy, các tác vụ của một Sứ mệnh, lần lặp đầu tiên của một mục tiêu và các thay đổi ứng dụng đều thử tác nhân này trước.",
                     "label": "Tác nhân mặc định",
                     "description": "Dùng cho một tác nhân phục vụ nhiều Work. Khi không có mặc định, tác nhân duy nhất của Work sẽ chạy các tác vụ của Work đó. Tác nhân bạn lưu trữ sau này sẽ bị bỏ qua.",
                     "none": "Không có mặc định (dùng tác nhân duy nhất của Work)",
@@ -12621,7 +12621,7 @@
                 "tryAgain": "Thử lại",
                 "contextChip": "{type}: {name}",
                 "contextTypes": {
-                    "mission": "Nhiệm vụ",
+                    "mission": "Sứ mệnh",
                     "task": "Task",
                     "work": "Work",
                     "idea": "Ý tưởng",
@@ -15047,7 +15047,7 @@
             "selectLabel": "Tổ chức",
             "visionLabel": "Tầm nhìn",
             "visionPlaceholder": "Ví dụ: Trở thành nền tảng được lựa chọn hàng đầu để các nhóm nhỏ khởi đầu và phát triển doanh nghiệp do AI vận hành.",
-            "visionHelp": "Được chia sẻ với mọi tác nhân AI làm việc trong Tổ chức này: việc tạo Ý tưởng, các lượt chạy Nhiệm vụ và tác vụ của tác nhân đều nhận nội dung này làm ngữ cảnh.",
+            "visionHelp": "Được chia sẻ với mọi tác nhân AI làm việc trong Tổ chức này: việc tạo Ý tưởng, các lượt chạy Sứ mệnh và tác vụ của tác nhân đều nhận nội dung này làm ngữ cảnh.",
             "lastUpdated": "Tầm nhìn được cập nhật lần cuối",
             "save": "Lưu",
             "saved": "Đã lưu",
@@ -15108,7 +15108,7 @@
             "visionToggle": "Thêm tầm nhìn công ty (không bắt buộc)",
             "visionLabel": "Tầm nhìn",
             "visionPlaceholder": "Ví dụ: Trở thành nền tảng được lựa chọn hàng đầu để các nhóm nhỏ khởi đầu và phát triển doanh nghiệp do AI vận hành.",
-            "visionHelp": "Không bắt buộc. Định hướng cho mọi tác nhân làm việc trong Tổ chức này: việc tạo Ý tưởng, các lượt chạy Nhiệm vụ và tác vụ của tác nhân đều nhận nội dung này làm ngữ cảnh. Bạn có thể thêm hoặc chỉnh sửa sau trong Cài đặt.",
+            "visionHelp": "Không bắt buộc. Định hướng cho mọi tác nhân làm việc trong Tổ chức này: việc tạo Ý tưởng, các lượt chạy Sứ mệnh và tác vụ của tác nhân đều nhận nội dung này làm ngữ cảnh. Bạn có thể thêm hoặc chỉnh sửa sau trong Cài đặt.",
             "title": "Tạo Tổ chức",
             "description": "Đặt tên cho Tổ chức của bạn. Chúng tôi sẽ cấp một slug duy nhất cho URL của tổ chức.",
             "nameLabel": "Tên",
@@ -15139,7 +15139,7 @@
             "title": "Chuyển các mục hiện có của bạn?",
             "description": "Bạn có thể đưa những gì đã làm vào Tổ chức này hoặc bắt đầu với một Tổ chức trống.",
             "upgradeOption": "Chuyển các mục hiện có",
-            "upgradeHelp": "Khuyên dùng. Các Nhiệm vụ, Ý tưởng và Work của bạn sẽ chuyển vào Tổ chức này.",
+            "upgradeHelp": "Khuyên dùng. Các Sứ mệnh, Ý tưởng và Work của bạn sẽ chuyển vào Tổ chức này.",
             "emptyOption": "Bắt đầu trống",
             "emptyHelp": "Giữ các mục hiện có trong tài khoản cá nhân của bạn. Tổ chức này bắt đầu từ đầu.",
             "confirm": "Tiếp tục",
@@ -15151,7 +15151,7 @@
         },
         "registerCompany": {
             "title": "Đăng ký công ty",
-            "description": "Đăng ký một pháp nhân mới. Chúng tôi sẽ tạo một Tổ chức trong tài khoản của bạn để bạn vận hành các Nhiệm vụ, Ý tưởng và Work trong đó.",
+            "description": "Đăng ký một pháp nhân mới. Chúng tôi sẽ tạo một Tổ chức trong tài khoản của bạn để bạn vận hành các Sứ mệnh, Ý tưởng và Work trong đó.",
             "nameLabel": "Tên công ty",
             "namePlaceholder": "Acme Inc.",
             "countryCodeLabel": "Quốc gia (ISO 3166-1)",

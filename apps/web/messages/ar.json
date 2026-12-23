@@ -1144,7 +1144,7 @@
             },
             "scope": {
                 "tenant": "مساحة العمل",
-                "mission": "المهمة",
+                "mission": "المبادرة",
                 "work": "Work",
                 "idea": "الفكرة"
             },
@@ -1249,9 +1249,9 @@
                 "proposeNeedsAppWork": "اختر App Work أولًا.",
                 "rulesProposed": "فُتحت مهمة على الـ App Work لتغيير قواعد التطبيق.",
                 "rulesFailed": "تعذر فتح المهمة. حاول مرة أخرى.",
-                "create": "إنشاء مهمة",
+                "create": "إنشاء مبادرة",
                 "templateUnreadable": "تعذرت قراءة القالب، لذا استُخدمت القيم التي أدخلتها فقط.",
-                "templatePartial": "أُنشئت المهمة، لكن تعذر تطبيق جزء من قالبها."
+                "templatePartial": "أُنشئت المبادرة، لكن تعذر تطبيق جزء من قالبها."
             },
             "menu": {
                 "chat": "الدردشة حول ذلك"
@@ -2692,7 +2692,7 @@
                 "created": "تم الإنشاء",
                 "updated": "آخر تحديث",
                 "scopeWork": "Work",
-                "scopeMission": "المهمة",
+                "scopeMission": "المبادرة",
                 "scopeIdea": "الفكرة",
                 "delete": {
                     "action": "حذف",
@@ -2731,14 +2731,14 @@
                 "attachmentAttachAs": "إرفاق كـ",
                 "attachmentRoleInitial": "مُدخَل",
                 "attachmentRoleResult": "نتيجة",
-                "missionNone": "بدون مهمة",
-                "missionPlaceholder": "اختر مهمة…",
-                "missionUpdateError": "تعذّر تحديث المهمة",
+                "missionNone": "بدون مبادرة",
+                "missionPlaceholder": "اختر مبادرة…",
+                "missionUpdateError": "تعذّر تحديث المبادرة",
                 "ideaNone": "بدون فكرة",
                 "ideaPlaceholder": "اختر فكرة…",
                 "ideaUpdateError": "تعذّر تحديث الفكرة",
                 "openWork": "فتح هذا الـ Work",
-                "openMission": "فتح هذه المهمة",
+                "openMission": "فتح هذه المبادرة",
                 "openIdea": "فتح هذه الفكرة",
                 "openAgent": "فتح هذا الوكيل",
                 "extraRepos": "أيضًا في",
@@ -3321,11 +3321,11 @@
                 "scopeStepTitle": "أين يجب أن تعيش هذه المهارة؟",
                 "scopeTenantLabel": "مساحة العمل",
                 "scopeTenantDesc": "متاحة عبر مساحة العمل بأكملها.",
-                "scopeMissionDesc": "مقيدة بمهمة واحدة.",
+                "scopeMissionDesc": "مقيدة بمبادرة واحدة.",
                 "scopeWorkDesc": "مقيدة بـ Work واحد.",
                 "scopeIdeaDesc": "مقيدة بفكرة واحدة.",
                 "scopeAgentDesc": "مملوكة لوكيل واحد.",
-                "noMissions": "لا توجد مهمات بعد — أنشئ واحدة أولاً أو اختر نطاقاً آخر.",
+                "noMissions": "لا توجد مبادرات بعد — أنشئ واحدة أولاً أو اختر نطاقاً آخر.",
                 "noWorks": "لا توجد Works بعد. أنشئ Work أولًا أو اختر نطاقًا آخر.",
                 "noIdeas": "لا توجد أفكار بعد — أنشئ واحدة أولاً أو اختر نطاقاً آخر.",
                 "noAgents": "لا يوجد وكلاء بعد — أنشئ واحداً أولاً أو اختر نطاقاً آخر.",
@@ -3547,7 +3547,7 @@
             "startingPoints": {
                 "work": "مخططات الـ Works",
                 "website": "قوالب المواقع",
-                "mission": "قوالب المهام الرئيسية",
+                "mission": "قوالب المبادرات",
                 "browse": "تصفح"
             },
             "detail": {
@@ -3588,7 +3588,7 @@
                 },
                 "artefactKinds": {
                     "kbDocument": "مستند في قاعدة المعرفة",
-                    "mission": "مهمة رئيسية",
+                    "mission": "مبادرة",
                     "task": "مهمة",
                     "emailDraft": "مسودة بريد إلكتروني",
                     "runReceipt": "إيصال التشغيل"
@@ -4036,7 +4036,7 @@
             },
             "detail": {
                 "live": "مباشر",
-                "fromMission": "من مهمة",
+                "fromMission": "من مبادرة",
                 "sections": {
                     "description": "الفكرة",
                     "build": "حالة البناء",
@@ -12861,7 +12861,7 @@
                 "tryAgain": "إعادة المحاولة",
                 "contextChip": "{type}: {name}",
                 "contextTypes": {
-                    "mission": "مهمة رئيسية",
+                    "mission": "مبادرة",
                     "task": "مهمة",
                     "work": "Work",
                     "idea": "فكرة",

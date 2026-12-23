@@ -1156,12 +1156,12 @@
             "newPage": {
                 "link": "Manuel oluştur",
                 "or": "Veya",
-                "title": "Yeni Görev",
+                "title": "Yeni Misyon",
                 "subtitle": "Süregelen bir hedef tanımlayın. Ajan bundan Fikirler üretir — bir kez ya da zamanlanmış olarak.",
                 "nameLabel": "Başlık",
                 "namePlaceholder": "İsteğe bağlı — açıklamadan türetmek için boş bırakın",
                 "descriptionLabel": "Açıklama",
-                "descriptionPlaceholder": "Bu görevin üzerinde çalışmayı sürdüreceği konuyu yazın — ör. \"Yeni açık kaynak yapay zekâ ajan çerçevelerini izle ve dizinimizi güncel tut.\"",
+                "descriptionPlaceholder": "Bu Misyonun üzerinde çalışmayı sürdüreceği konuyu yazın — ör. \"Yeni açık kaynak yapay zekâ ajan çerçevelerini izle ve dizinimizi güncel tut.\"",
                 "descriptionHint": "En az 10 karakter.",
                 "typeLabel": "Tür",
                 "typeOneShot": "Tek seferlik — bir kez çalıştır",
@@ -1169,13 +1169,13 @@
                 "scheduleLabel": "Zamanlama",
                 "schedulePlaceholder": "0 9 * * *",
                 "scheduleHint": "Beş alanlı cron ifadesi. Örnek: 0 9 * * * her gün 09:00’da çalışır.",
-                "scheduleRequired": "Zamanlanmış bir görev için cron ifadesi gerekir.",
+                "scheduleRequired": "Zamanlanmış bir Misyon için cron ifadesi gerekir.",
                 "cancel": "İptal",
-                "create": "Görev oluştur",
+                "create": "Misyon oluştur",
                 "creating": "Oluşturuluyor…",
-                "created": "Görev oluşturuldu",
+                "created": "Misyon oluşturuldu",
                 "minLength": "Açıklama en az 10 karakter olmalıdır.",
-                "error": "Görev oluşturulamadı. Lütfen tekrar deneyin.",
+                "error": "Misyon oluşturulamadı. Lütfen tekrar deneyin.",
                 "chatUnavailable": "Ever SI şu anda kullanılamıyor — \"Elle oluştur\" seçeneğini kullanın."
             },
             "buildOnApp": {
@@ -1192,9 +1192,9 @@
                 "proposeNeedsAppWork": "Önce bir App Work seçin.",
                 "rulesProposed": "App Work’te uygulama kurallarını değiştirmek için bir iş açıldı.",
                 "rulesFailed": "İş açılamadı. Tekrar deneyin.",
-                "create": "Görev oluştur",
+                "create": "Misyon oluştur",
                 "templateUnreadable": "Şablon okunamadı; yalnızca girdiğiniz değerler kullanıldı.",
-                "templatePartial": "Görev oluşturuldu ancak şablonunun bir kısmı uygulanamadı."
+                "templatePartial": "Misyon oluşturuldu ancak şablonunun bir kısmı uygulanamadı."
             },
             "menu": {
                 "chat": "Sohbette konuş"
@@ -3655,7 +3655,7 @@
                 "detach": "Ayır",
                 "detachDialog": {
                     "title": "Bu Work ayrılsın mı?",
-                    "body": "{title} bu Görevden kaldırılacak. Work'ün kendisine asla dokunulmaz — bu işlem yalnızca bağlantıyı kaldırır.",
+                    "body": "{title} bu Misyondan kaldırılacak. Work'ün kendisine asla dokunulmaz — bu işlem yalnızca bağlantıyı kaldırır.",
                     "confirm": "Work'ü Ayır",
                     "cancel": "İptal",
                     "detaching": "Ayrılıyor…",
@@ -3716,12 +3716,12 @@
                 "clone": "Klonla"
             },
             "deleteDialog": {
-                "title": "Bu Görev silinsin mi?",
-                "body": "{title} kalıcı olarak silinecek. Alt Fikirler ve Works korunur, ancak bu Göreve olan geri bağlantıları kopar. Bu işlem geri alınamaz.",
-                "confirm": "Görevi Sil",
+                "title": "Bu Misyon silinsin mi?",
+                "body": "{title} kalıcı olarak silinecek. Alt Fikirler ve Works korunur, ancak bu Misyona olan geri bağlantıları kopar. Bu işlem geri alınamaz.",
+                "confirm": "Misyonu Sil",
                 "cancel": "İptal",
                 "deleting": "Siliniyor…",
-                "error": "Görev silinemedi"
+                "error": "Misyon silinemedi"
             },
             "editDialog": {
                 "title": "Misyonu düzenle",
@@ -3797,25 +3797,25 @@
                     "no-ideas": "Tik çalıştı ancak hiç Fikir üretmedi",
                     "failed": "Şimdi çalıştırma başarısız oldu",
                     "cron-no-match": "Tik çalıştı (cron atlandı)",
-                    "tasks-filed": "Görevin App Works veya Repository Works’üne işler kaydedildi.",
-                    "no-tasks": "Görevin App Works veya Repository Works’üne kaydedilecek yeni bir şey yok.",
-                    "spawned-and-tasks-filed": "Yeni Fikirler oluşturuldu ve Görevin App Works veya Repository Works’üne işler kaydedildi."
+                    "tasks-filed": "Misyonun App Works veya Repository Works’üne işler kaydedildi.",
+                    "no-tasks": "Misyonun App Works veya Repository Works’üne kaydedilecek yeni bir şey yok.",
+                    "spawned-and-tasks-filed": "Yeni Fikirler oluşturuldu ve Misyonun App Works veya Repository Works’üne işler kaydedildi."
                 }
             },
             "goals": {
                 "title": "Hedefler",
-                "empty": "Bu Göreve henüz Hedef eklenmedi. Başarının ne anlama geldiğini takip etmek için aşağıdan bir Hedef ekleyin.",
+                "empty": "Bu Misyona henüz Hedef eklenmedi. Başarının ne anlama geldiğini takip etmek için aşağıdan bir Hedef ekleyin.",
                 "attachTitle": "Hedef Ekle",
                 "goalLabel": "Hedef",
                 "goalPlaceholder": "Bir Hedef seçin",
                 "primaryLabel": "Birincil olarak ayarla",
                 "primaryBadge": "Birincil",
-                "primaryTooltip": "Bu Görevin birincil Hedefi - aynı anda yalnızca bir Hedef birincil olabilir.",
+                "primaryTooltip": "Bu Misyonun birincil Hedefi - aynı anda yalnızca bir Hedef birincil olabilir.",
                 "attach": "Ekle",
                 "detach": "Ayır",
                 "detachDialog": {
                     "title": "Bu Hedef ayrılsın mı?",
-                    "body": "{title} bu Görevden kaldırılacak. Hedefin kendisi silinmez — Hedefler sayfasında ve eklendiği diğer tüm Görevlerde kalmaya devam eder.",
+                    "body": "{title} bu Misyondan kaldırılacak. Hedefin kendisi silinmez — Hedefler sayfasında ve eklendiği diğer tüm Misyonlarda kalmaya devam eder.",
                     "confirm": "Hedefi Ayır",
                     "cancel": "İptal",
                     "detaching": "Ayrılıyor…",
@@ -3824,7 +3824,7 @@
                 "alreadyLinkedOption": "{title} (zaten ekli)",
                 "noGoalsToAttach": "Henüz Hedefiniz yok. Hedefler sayfasında bir Hedef oluşturun, ardından buraya ekleyin.",
                 "pickerTruncated": "En son 100 Hedefiniz gösteriliyor - tam liste için Hedefler sayfasını açın.",
-                "invariantNote": "Bir Hedef eklemek bu Görevin durumunu asla değiştirmez - bir Görevi tamamlamak açık bir eylem olarak kalır.",
+                "invariantNote": "Bir Hedef eklemek bu Misyonun durumunu asla değiştirmez - bir Misyonu tamamlamak açık bir eylem olarak kalır.",
                 "toasts": {
                     "attached": "Hedef eklendi",
                     "attachError": "Hedef eklenemedi",
@@ -3842,8 +3842,8 @@
                 "appliesTo": "“İyileştirir” veya “İşletir” olarak eklenen Works için geçerlidir.",
                 "noAppWork": "İş kaydetmek için bir App Work veya Repository Work’ü “İyileştirir” veya “İşletir” olarak ekleyin.",
                 "repoIsolationOff": "Ekli bir Repository Work’te “Görev yalıtımı” kapalı olduğundan oraya iş kaydedilmiyor. O Work’ün ayarlarından “Görev yalıtımı”nı açın.",
-                "repoAgentCannotOpenPullRequests": "Ekli bir Repository Work’te işleri çalıştıracak ajanın commit yapma ve pull request açma izni olmadığından oraya iş kaydedilmiyor. Bu Görevin iş çıktısı için iki izne de sahip bir ajan seçin veya bu izinleri o Work’ün ajanına verin.",
-                "repoAllowsAgentMerge": "Ekli bir Repository Work’ün birleştirme politikası ajanların kendi pull request’lerini birleştirmesine izin verdiğinden bu Görev oraya iş kaydetmiyor. Görevin oraya iş kaydedebilmesi için o Work’te ajanlarla birleştirmeyi kapatın.",
+                "repoAgentCannotOpenPullRequests": "Ekli bir Repository Work’te işleri çalıştıracak ajanın commit yapma ve pull request açma izni olmadığından oraya iş kaydedilmiyor. Bu Misyonun iş çıktısı için iki izne de sahip bir ajan seçin veya bu izinleri o Work’ün ajanına verin.",
+                "repoAllowsAgentMerge": "Ekli bir Repository Work’ün birleştirme politikası ajanların kendi pull request’lerini birleştirmesine izin verdiğinden bu Misyon oraya iş kaydetmiyor. Misyonun oraya iş kaydedebilmesi için o Work’te ajanlarla birleştirmeyi kapatın.",
                 "tasksOnWorks": "Ekli Works üzerindeki işler",
                 "nothingToFile": "İş kaydedilecek ekli bir App Work veya Repository Work yok.",
                 "tasksOnWorksEmpty": "Henüz kaydedilmiş iş yok.",
@@ -4005,7 +4005,7 @@
             },
             "detail": {
                 "live": "Canlı",
-                "fromMission": "Bir Görevden",
+                "fromMission": "Bir Misyondan",
                 "sections": {
                     "description": "Fikir",
                     "build": "Yapım durumu",

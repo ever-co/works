@@ -1144,7 +1144,7 @@
             },
             "scope": {
                 "tenant": "סביבת עבודה",
-                "mission": "משימה",
+                "mission": "יוזמה",
                 "work": "Work",
                 "idea": "רעיון"
             },
@@ -1249,9 +1249,9 @@
                 "proposeNeedsAppWork": "בחרו App Work קודם.",
                 "rulesProposed": "נפתחה משימה ב-App Work לשינוי כללי האפליקציה.",
                 "rulesFailed": "לא ניתן היה לפתוח את המשימה. נסו שוב.",
-                "create": "צור משימה",
+                "create": "צור יוזמה",
                 "templateUnreadable": "לא ניתן היה לקרוא את התבנית, ולכן נעשה שימוש רק בערכים שהזנתם.",
-                "templatePartial": "המשימה נוצרה, אך לא ניתן היה להחיל חלק מהתבנית שלה."
+                "templatePartial": "היוזמה נוצרה, אך לא ניתן היה להחיל חלק מהתבנית שלה."
             },
             "menu": {
                 "chat": "שוחח על זה"
@@ -2692,7 +2692,7 @@
                 "created": "נוצר",
                 "updated": "עודכן",
                 "scopeWork": "Work",
-                "scopeMission": "משימה",
+                "scopeMission": "יוזמה",
                 "scopeIdea": "רעיון",
                 "delete": {
                     "action": "מחיקה",
@@ -2731,14 +2731,14 @@
                 "attachmentAttachAs": "צרף בתור",
                 "attachmentRoleInitial": "קלט",
                 "attachmentRoleResult": "תוצאה",
-                "missionNone": "ללא משימה",
-                "missionPlaceholder": "בחר משימה…",
-                "missionUpdateError": "עדכון המשימה נכשל",
+                "missionNone": "ללא יוזמה",
+                "missionPlaceholder": "בחר יוזמה…",
+                "missionUpdateError": "עדכון היוזמה נכשל",
                 "ideaNone": "ללא רעיון",
                 "ideaPlaceholder": "בחר רעיון…",
                 "ideaUpdateError": "עדכון הרעיון נכשל",
                 "openWork": "פתח את ה-Work הזה",
-                "openMission": "פתח את המשימה הזו",
+                "openMission": "פתח את היוזמה הזו",
                 "openIdea": "פתח את הרעיון הזה",
                 "openAgent": "פתח את הסוכן הזה",
                 "extraRepos": "גם במאגרים",
@@ -3321,11 +3321,11 @@
                 "scopeStepTitle": "איפה הכישור הזה צריך לחיות?",
                 "scopeTenantLabel": "סביבת עבודה",
                 "scopeTenantDesc": "זמין בכל סביבת העבודה שלך.",
-                "scopeMissionDesc": "מוגבל למשימה אחת.",
+                "scopeMissionDesc": "מוגבל ליוזמה אחת.",
                 "scopeWorkDesc": "מוגבל ל-Work אחד.",
                 "scopeIdeaDesc": "מוגבל לרעיון אחד.",
                 "scopeAgentDesc": "בבעלות סוכן אחד.",
-                "noMissions": "אין עדיין משימות — צרו אחת קודם או בחרו היקף אחר.",
+                "noMissions": "אין עדיין יוזמות — צרו אחת קודם או בחרו היקף אחר.",
                 "noWorks": "אין עדיין Works. צרו Work אחד קודם או בחרו היקף אחר.",
                 "noIdeas": "אין עדיין רעיונות — צרו אחד קודם או בחרו היקף אחר.",
                 "noAgents": "אין עדיין סוכנים — צרו אחד קודם או בחרו היקף אחר.",
@@ -3686,7 +3686,7 @@
                 "detach": "נתק",
                 "detachDialog": {
                     "title": "לנתק את ה-Work הזה?",
-                    "body": "{title} יוסר מהמשימה הזו. ה-Work עצמו לא מושפע כלל — הפעולה מסירה רק את הקישור.",
+                    "body": "{title} יוסר מהיוזמה הזו. ה-Work עצמו לא מושפע כלל — הפעולה מסירה רק את הקישור.",
                     "confirm": "נתק Work",
                     "cancel": "ביטול",
                     "detaching": "מנתק…",
@@ -3747,12 +3747,12 @@
                 "clone": "שכפל"
             },
             "deleteDialog": {
-                "title": "למחוק את המשימה הזו?",
-                "body": "{title} תימחק לצמיתות. רעיונות ו-Works מקושרים נשמרים, אך הקישור שלהם חזרה למשימה הזו יאבד. לא ניתן לבטל פעולה זו.",
-                "confirm": "מחק משימה",
+                "title": "למחוק את היוזמה הזו?",
+                "body": "{title} תימחק לצמיתות. רעיונות ו-Works מקושרים נשמרים, אך הקישור שלהם חזרה ליוזמה הזו יאבד. לא ניתן לבטל פעולה זו.",
+                "confirm": "מחק יוזמה",
                 "cancel": "ביטול",
                 "deleting": "מוחק…",
-                "error": "מחיקת המשימה נכשלה"
+                "error": "מחיקת היוזמה נכשלה"
             },
             "editDialog": {
                 "title": "עריכת יוזמה",
@@ -3828,25 +3828,25 @@
                     "no-ideas": "הפעימה רצה אך לא יצרה רעיונות",
                     "failed": "ההרצה המיידית נכשלה",
                     "cron-no-match": "הפעימה רצה (cron דולג)",
-                    "tasks-filed": "משימות תויקו ב-App Works או ב-Repository Works של המשימה.",
-                    "no-tasks": "אין שום דבר חדש לתייק ב-App Works או ב-Repository Works של המשימה.",
-                    "spawned-and-tasks-filed": "נוצרו רעיונות חדשים ומשימות תויקו ב-App Works או ב-Repository Works של המשימה."
+                    "tasks-filed": "משימות תויקו ב-App Works או ב-Repository Works של היוזמה.",
+                    "no-tasks": "אין שום דבר חדש לתייק ב-App Works או ב-Repository Works של היוזמה.",
+                    "spawned-and-tasks-filed": "נוצרו רעיונות חדשים ומשימות תויקו ב-App Works או ב-Repository Works של היוזמה."
                 }
             },
             "goals": {
                 "title": "יעדים",
-                "empty": "עדיין לא מחוברים יעדים למשימה הזו. חבר יעד למטה כדי להגדיר מהי הצלחה.",
+                "empty": "עדיין לא מחוברים יעדים ליוזמה הזו. חבר יעד למטה כדי להגדיר מהי הצלחה.",
                 "attachTitle": "חיבור יעד",
                 "goalLabel": "יעד",
                 "goalPlaceholder": "בחר יעד",
                 "primaryLabel": "הגדר כיעד ראשי",
                 "primaryBadge": "ראשי",
-                "primaryTooltip": "היעד הראשי של המשימה הזו - רק יעד אחד יכול להיות ראשי בכל רגע.",
+                "primaryTooltip": "היעד הראשי של היוזמה הזו - רק יעד אחד יכול להיות ראשי בכל רגע.",
                 "attach": "חבר",
                 "detach": "נתק",
                 "detachDialog": {
                     "title": "לנתק את היעד הזה?",
-                    "body": "{title} יוסר מהמשימה הזו. היעד עצמו לא נמחק — הוא נשאר בעמוד היעדים ובכל משימה אחרת שאליה הוא מחובר.",
+                    "body": "{title} יוסר מהיוזמה הזו. היעד עצמו לא נמחק — הוא נשאר בעמוד היעדים ובכל יוזמה אחרת שאליה הוא מחובר.",
                     "confirm": "נתק יעד",
                     "cancel": "ביטול",
                     "detaching": "מנתק…",
@@ -3855,7 +3855,7 @@
                 "alreadyLinkedOption": "{title} (כבר מחובר)",
                 "noGoalsToAttach": "אין לך עדיין יעדים. צור יעד בעמוד היעדים ולאחר מכן חבר אותו כאן.",
                 "pickerTruncated": "מוצגים 100 היעדים האחרונים שלך - פתח את עמוד היעדים לרשימה המלאה.",
-                "invariantNote": "חיבור יעד לעולם אינו משנה את הסטטוס של המשימה הזו - סיום משימה נשאר פעולה מפורשת.",
+                "invariantNote": "חיבור יעד לעולם אינו משנה את הסטטוס של היוזמה הזו - סיום יוזמה נשאר פעולה מפורשת.",
                 "toasts": {
                     "attached": "היעד חובר",
                     "attachError": "לא ניתן היה לחבר את היעד",
@@ -3873,8 +3873,8 @@
                 "appliesTo": "חל על Works המצורפים כ„משפר” או „מפעיל”.",
                 "noAppWork": "צרפו App Work או Repository Work כ„משפר” או „מפעיל” כדי לתייק בו משימות.",
                 "repoIsolationOff": "ההגדרה „בידוד משימות” כבויה ב-Repository Work מצורף, ולכן לא מתויקות בו משימות. הפעילו את „בידוד משימות” בהגדרות של אותו Work.",
-                "repoAgentCannotOpenPullRequests": "הסוכן שיריץ משימות ב-Repository Work מצורף אינו מורשה לבצע commit ולפתוח pull requests, ולכן לא מתויקות בו משימות. בחרו לפלט המשימות של המשימה הזו סוכן עם שתי ההרשאות, או העניקו אותן לסוכן של ה-Work.",
-                "repoAllowsAgentMerge": "מדיניות המיזוג של Repository Work מצורף מאפשרת לסוכנים למזג את ה-pull requests שלהם, ולכן המשימה הזו לא מתייקת בו משימות. כבו מיזוג על ידי סוכנים ב-Work הזה כדי שהמשימה תוכל לתייק בו משימות.",
+                "repoAgentCannotOpenPullRequests": "הסוכן שיריץ משימות ב-Repository Work מצורף אינו מורשה לבצע commit ולפתוח pull requests, ולכן לא מתויקות בו משימות. בחרו לפלט המשימות של היוזמה הזו סוכן עם שתי ההרשאות, או העניקו אותן לסוכן של ה-Work.",
+                "repoAllowsAgentMerge": "מדיניות המיזוג של Repository Work מצורף מאפשרת לסוכנים למזג את ה-pull requests שלהם, ולכן היוזמה הזו לא מתייקת בו משימות. כבו מיזוג על ידי סוכנים ב-Work הזה כדי שהיוזמה תוכל לתייק בו משימות.",
                 "tasksOnWorks": "משימות ב-Works המצורפים",
                 "nothingToFile": "אין App Work או Repository Work מצורף לתיוק משימות.",
                 "tasksOnWorksEmpty": "עדיין לא תויקו משימות.",
@@ -4036,7 +4036,7 @@
             },
             "detail": {
                 "live": "חי",
-                "fromMission": "ממשימה",
+                "fromMission": "מיוזמה",
                 "sections": {
                     "description": "רעיון",
                     "build": "סטטוס בנייה",
@@ -12861,7 +12861,7 @@
                 "tryAgain": "נסה שוב",
                 "contextChip": "{type}: {name}",
                 "contextTypes": {
-                    "mission": "שליחות",
+                    "mission": "יוזמה",
                     "task": "משימה",
                     "work": "Work",
                     "idea": "רעיון",
