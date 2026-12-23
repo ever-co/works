@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { WorkMemberRole } from '@/lib/api/enums';
-import { scheduledComparisonsSwitch } from './comparison';
+import { formatComparisonDate, scheduledComparisonsSwitch } from './comparison';
 
 describe('scheduledComparisonsSwitch', () => {
     const directory = { kind: 'directory', userRole: WorkMemberRole.EDITOR };
@@ -31,4 +31,17 @@ describe('scheduledComparisonsSwitch', () => {
             expect(scheduledComparisonsSwitch({ ...directory, kind })).toBeNull();
         },
     );
+});
+
+describe('formatComparisonDate', () => {
+    it('writes the day in the language of the page', () => {
+        expect(formatComparisonDate('2026-12-03T23:30:00.000Z', 'de')).toBe('3. Dez. 2026');
+        expect(formatComparisonDate('2026-12-03', 'ja')).toBe('2026年12月3日');
+        expect(formatComparisonDate('2026-12-03', 'en')).toBe('Dec 3, 2026');
+    });
+
+    it('leaves a value that is no day as it is', () => {
+        expect(formatComparisonDate('soon', 'de')).toBe('soon');
+        expect(formatComparisonDate('2026-13-45', 'de')).toBe('2026-13-45');
+    });
 });
