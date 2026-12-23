@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vitest';
+import { RTL_LOCALES } from '@/lib/constants';
+import { readLocaleBundle } from './locale-messages';
+import { movingSigns, sentences, unmarkedValues } from './moving-signs';
+
+/** Texts whose marks are still missing. The list only gets shorter. */
+const KNOWN_WITHOUT_MARKS = ['dashboard.workDetail.appDeploy.preconditions.specInvalid'];
+
+describe('Signs that move in right-to-left text', () => {
+    it('finds a flag, a path and a file name behind right-to-left text', () => {
+        expect(movingSigns('הפעילו עם --manage תחילה')).toEqual(['--manage']);
+        expect(movingSigns('ממופה ל-/workspace')).toEqual(['/workspace']);
+        expect(movingSigns('~/code/app')).toEqual(['~/code/app']);
+        expect(movingSigns('افتح .env أولاً')).toEqual(['.env']);
+    });
+
+    it('finds the sign of a number', () => {
+        expect(movingSigns('+{count} נוספים')).toEqual(['+']);
+        expect(movingSigns('{count, plural, one {+# نتيجة} other {+# نتائج}}')).toEqual(['+', '+']);
+        expect(movingSigns('\u200e+{added} −{removed} · {files} קבצים')).toEqual([]);
+    });
+
+    it('leaves a command, a marked word and a plain slash alone', () => {
+        expect(movingSigns('git -C ~/code/api status --short')).toEqual([]);
+        expect(movingSigns('הפעילו עם \u200e--manage\u200e תחילה')).toEqual([]);
+        expect(movingSigns('Linux/macOS')).toEqual([]);
+        expect(movingSigns('מתחיל ב-/ או באות')).toEqual([]);
+        expect(movingSigns('עד $100 בחודש')).toEqual([]);
+        expect(movingSigns('+ הוספה')).toEqual([]);
+    });
+
+    it('finds an inserted path without its marks', () => {
+        expect(unmarkedValues('נתיב {path}.', ['path'])).toEqual(['{path}.']);
+        expect(unmarkedValues('ב-\u200e/workspace/{path}\u200e', ['path'])).toEqual([]);
+        expect(unmarkedValues('פתיחת {url}', ['path'])).toEqual([]);
+    });
+});
+
+describe.each([...RTL_LOCALES])('The texts of every page in %s', (locale) => {
+    const texts = sentences(readLocaleBundle(locale)).filter(
+        ({ key }) => !KNOWN_WITHOUT_MARKS.includes(key),
+    );
+
+    it('keep the sign of a path, a flag and a number in front', () => {
+        const moving = texts
+            .map(({ key, text }) => ({ key, signs: movingSigns(text) }))
+            .filter(({ signs }) => signs.length > 0);
+
+        expect(texts.length).toBeGreaterThan(10_000);
+        expect(moving).toEqual([]);
+    });
+
+    it('put an inserted path between two marks', () => {
+        const unmarked = texts
+            .map(({ key, text }) => ({
+                key,
+                values: unmarkedValues(text, ['path', 'root', 'flags?']),
+            }))
+            .filter(({ values }) => values.length > 0);
+
+        expect(unmarked).toEqual([]);
+    });
+});
