@@ -166,7 +166,7 @@ Current entries. The first two rows (struck through) are `image-size`, reached v
 `apps/docs > @docusaurus/core > @docusaurus/mdx-loader`, and are kept for the record only — they
 are no longer ignored; the next two are `extract-zip`, reached via `packages/plugins/opencode`;
 then `http-cache-semantics` and `braces`; then the 21 `tar` 7 advisories of 2026-12-01/07 (struck through, no longer
-ignored); the last row is `unzipper`, reached only via `apps/web > exceljs` (see below):
+ignored); the last row is `unzipper`, reached only via `exceljs`, from `apps/web` and `packages/agent` (see below):
 
 | GHSA                      | Issue                                                                     | Why it's ignored                                                                                                             |
 | ------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -277,8 +277,8 @@ with our own `tar` 8. Two overrides move the copies nobody calls any more: `paco
 
 **On `GHSA-2756-j7rr-9464` (`unzipper`, added 2026-12-08).** Published 2026-12-07, high. `unzipper`'s `Extract`
 accepts an entry when its resolved path starts with the target directory as a string, so an entry
-`../dest-evil/x` extracted to `/tmp/dest` lands in `/tmp/dest-evil`. Every `unzipper` up to 0.12.3 is affected, and
-0.12.4 fixes it. It reaches the production graph only through `exceljs` 4.4.0 `> unzipper` 0.10.14, from
+`../dest-evil/x` extracted to `/tmp/dest` lands in `/tmp/dest-evil`. Every `unzipper` up to 0.12.4 is affected, and
+0.12.5 fixes it. It reaches the production graph only through `exceljs` 4.4.0 `> unzipper` 0.10.14, from
 `apps/web` and `packages/agent`.
 
 1. **No fix that `exceljs` can take.** `exceljs` 4.4.0 is the newest release and depends on `unzipper` `^0.10.11`;
@@ -295,7 +295,7 @@ accepts an entry when its resolved path starts with the target directory as a st
    the archive. No Ever Works code imports `unzipper` or uses the `exceljs` streaming reader: the web knowledge-base
    viewer and the agent load workbooks from a buffer (`workbook.xlsx.load`), which reads the zip with JSZip.
 
-**Re-check trigger:** drop this entry when `exceljs` releases a version on `unzipper` 0.12.4 or later (then bump it),
+**Re-check trigger:** drop this entry when `exceljs` releases a version on `unzipper` 0.12.5 or later (then bump it),
 or if anything starts calling `unzipper`'s `Extract`, directly or through a dependency. Review at the next dependency
 sweep and no later than **2027-02-28**.
 
