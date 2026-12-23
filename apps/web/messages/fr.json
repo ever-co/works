@@ -5128,7 +5128,7 @@
                     },
                     "queue": {
                         "title": "Mettre une demande de build en file d'attente",
-                        "description": "Donnez à l'agent une instruction générale. Il commence en attente et s'exécute dans vos barrières de sécurité."
+                        "description": "Donnez à l'agent une instruction générale. Il prépare un plan prêt à être approuvé, dans vos barrières de sécurité."
                     },
                     "liveRun": {
                         "title": "Exécution en direct",

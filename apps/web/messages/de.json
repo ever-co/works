@@ -5128,7 +5128,7 @@
                     },
                     "queue": {
                         "title": "Build-Anfrage in die Warteschlange einreihen",
-                        "description": "Geben Sie dem Agenten eine allgemeine Anweisung. Sie startet als ausstehend und läuft innerhalb Ihrer Schutzmechanismen."
+                        "description": "Geben Sie dem Agenten eine allgemeine Anweisung. Er erstellt innerhalb Ihrer Guardrails einen Plan, der zur Freigabe bereit ist."
                     },
                     "liveRun": {
                         "title": "Live-Ausführung",

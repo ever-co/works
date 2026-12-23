@@ -5128,7 +5128,7 @@
                     },
                     "queue": {
                         "title": "Encolar solicitud de build",
-                        "description": "Dale al agente una instrucción general. Comienza como pendiente y se ejecuta dentro de tus limitaciones."
+                        "description": "Dale al agente una instrucción general. Crea un plan listo para aprobar dentro de tus limitaciones."
                     },
                     "liveRun": {
                         "title": "Ejecución en vivo",
