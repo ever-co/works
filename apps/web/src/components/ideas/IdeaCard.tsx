@@ -208,11 +208,8 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
             )}
 
             {proposal.reasoning && (
-                <p
-                    dir="auto"
-                    className="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-s-2 border-border/60 dark:border-white/10 ps-2.5"
-                >
-                    &quot;{proposal.reasoning}&quot;
+                <p className="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-s-2 border-border/60 dark:border-white/10 ps-2.5">
+                    <bdi>&quot;{proposal.reasoning}&quot;</bdi>
                 </p>
             )}
 
