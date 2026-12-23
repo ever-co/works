@@ -6049,7 +6049,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "क्रेडेंशियल JSON (केवल संदर्भ के लिए)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "हर प्रदाता के लिए स्कीमा-आधारित फ़ॉर्म बाद की एक उप-स्टोरी में आएँगे। फ़िलहाल, providers.md से JSON संरचना को मुक्त संदर्भ के रूप में पेस्ट करें।"
+                    "jsonHelper": "हर प्रदाता के लिए स्कीमा-आधारित फ़ॉर्म बाद की एक उप-स्टोरी में आएँगे। फ़िलहाल, providers.md से JSON संरचना को मुक्त संदर्भ के रूप में पेस्ट करें।",
+                    "noTenantCredentialsTitle": "टेनेंट से कोई क्रेडेंशियल नहीं",
+                    "noTenantCredentialsDescription": "इस प्रदाता को सिर्फ़ संचालक सेट करता है: यह किसी टेनेंट से क्रेडेंशियल नहीं लेता।",
+                    "noSchema": "प्रदाता <code>{provider}</code> के लिए कोई क्रेडेंशियल फ़ील्ड ज्ञात नहीं हैं। शायद इसे सिर्फ़ संचालक सेट कर सकता है।",
+                    "required": "आवश्यक",
+                    "revealSecret": "सीक्रेट दिखाएँ",
+                    "hideSecret": "सीक्रेट छिपाएँ"
                 },
                 "trigger": {
                     "banner": {
@@ -6066,6 +6072,53 @@
                         "projectRefHelper": "Trigger.dev परियोजना संदर्भ (उदा. proj_abc123)। BYO / ओवरराइड के लिए आवश्यक।",
                         "apiUrlLabel": "API URL (केवल सेल्फ-होस्टेड)",
                         "apiUrlHelper": "सेल्फ-होस्टेड इंस्टेंस के लिए Trigger.dev API एंडपॉइंट ओवरराइड करें। https://api.trigger.dev इस्तेमाल करने के लिए खाली छोड़ें।"
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "BullMQ के लिए Redis कनेक्शन स्ट्रिंग। BYO / ओवरराइड के लिए आवश्यक।",
+                        "queuePrefixLabel": "कतारों का प्रीफ़िक्स",
+                        "queuePrefixHelper": "Redis कुंजियों का प्रीफ़िक्स, जो इस टेनेंट की कतारों को अलग रखता है। टेनेंट से बना डिफ़ॉल्ट इस्तेमाल करने के लिए खाली छोड़ें।"
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres कनेक्शन स्ट्रिंग",
+                        "connectionStringHelper": "pg-boss कनेक्शन स्ट्रिंग। BYO / ओवरराइड के लिए आवश्यक।",
+                        "schemaLabel": "pg-boss स्कीमा",
+                        "schemaHelper": "Postgres स्कीमा, जो इस टेनेंट की कतारों को अलग रखता है। इंस्टेंस का डिफ़ॉल्ट स्कीमा इस्तेमाल करने के लिए खाली छोड़ें।"
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "इस टेनेंट का Temporal namespace: हर टेनेंट का अपना होता है।",
+                        "addressLabel": "Temporal पता",
+                        "addressHelper": "टेनेंट के Temporal क्लस्टर का gRPC एंडपॉइंट।",
+                        "tlsCertLabel": "TLS क्लाइंट प्रमाणपत्र (PEM)",
+                        "tlsCertHelper": "टेनेंट के क्लस्टर से जुड़ने के लिए mTLS क्लाइंट प्रमाणपत्र। पूरा PEM ब्लॉक चिपकाएँ।",
+                        "tlsKeyLabel": "TLS क्लाइंट कुंजी (PEM)",
+                        "tlsKeyHelper": "ऊपर दिए प्रमाणपत्र के साथ जाने वाली mTLS क्लाइंट कुंजी।"
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "टेनेंट के Inngest प्रोजेक्ट में इवेंट प्रकाशित करती है। सिर्फ़ होस्ट किए गए Inngest के लिए।",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Inngest से आने वाले webhook अनुरोधों की जाँच करती है। सिर्फ़ होस्ट किए गए Inngest के लिए।"
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet नोड",
+                    "fields": {
+                        "apiUrlLabel": "प्लेटफ़ॉर्म API URL",
+                        "apiUrlHelper": "वह पता जिससे नोड काम माँगते हैं, जैसे https://api.ever.works। नोड सिर्फ़ बाहर की ओर जुड़ते हैं: मशीन पर कोई पोर्ट नहीं खुलता।",
+                        "leaseTtlSecondsLabel": "आरक्षण की अवधि (सेकंड)",
+                        "leaseTtlSecondsHelper": "कोई नोड अपना आरक्षण नवीनीकृत करने से पहले कितनी देर तक जॉब रखता है। अगर कोई नोड जॉब के बीच में रुक जाए, तो इस समय के बाद जॉब फिर से दिया जाता है।",
+                        "requiredCapabilitiesLabel": "ज़रूरी क्षमता टैग",
+                        "requiredCapabilitiesHelper": "अल्पविराम से अलग टैग, जो इस काम को लेने के लिए नोड के पास होने चाहिए, जैसे workspace,git। किसी भी पंजीकृत नोड को अनुमति देने के लिए खाली छोड़ें।"
                     }
                 },
                 "actions": {

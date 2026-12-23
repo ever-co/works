@@ -6049,7 +6049,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "認証情報 JSON (参照用のみ)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "プロバイダーごとのスキーマに基づくフォームは、今後のサブストーリーで追加されます。当面は、providers.md にある JSON の形を自由形式の参考として貼り付けてください。"
+                    "jsonHelper": "プロバイダーごとのスキーマに基づくフォームは、今後のサブストーリーで追加されます。当面は、providers.md にある JSON の形を自由形式の参考として貼り付けてください。",
+                    "noTenantCredentialsTitle": "テナントの認証情報はありません",
+                    "noTenantCredentialsDescription": "このプロバイダーを設定するのは運用者だけです。テナントからの認証情報は受け付けません。",
+                    "noSchema": "プロバイダー <code>{provider}</code> の認証情報フィールドは不明です。運用者しか設定できない可能性があります。",
+                    "required": "必須",
+                    "revealSecret": "シークレットを表示",
+                    "hideSecret": "シークレットを隠す"
                 },
                 "trigger": {
                     "banner": {
@@ -6066,6 +6072,53 @@
                         "projectRefHelper": "Trigger.dev のプロジェクト参照 (例: proj_abc123)。BYO / 上書きでは必須です。",
                         "apiUrlLabel": "API URL (セルフホストのみ)",
                         "apiUrlHelper": "セルフホストインスタンス用に Trigger.dev の API エンドポイントを上書きします。https://api.trigger.dev を使う場合は空欄のままにしてください。"
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "BullMQ の Redis 接続文字列です。BYO / 上書きでは必須です。",
+                        "queuePrefixLabel": "キューのプレフィックス",
+                        "queuePrefixHelper": "このテナントのキューを分ける Redis キーのプレフィックスです。空欄にすると、テナントから導いた既定値を使います。"
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres 接続文字列",
+                        "connectionStringHelper": "pg-boss の接続文字列です。BYO / 上書きでは必須です。",
+                        "schemaLabel": "pg-boss スキーマ",
+                        "schemaHelper": "このテナントのキューを分ける Postgres スキーマです。空欄にすると、インスタンスの既定のスキーマを使います。"
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "このテナントの Temporal namespace です。テナントごとに 1 つあります。",
+                        "addressLabel": "Temporal のアドレス",
+                        "addressHelper": "テナントの Temporal クラスターの gRPC エンドポイントです。",
+                        "tlsCertLabel": "TLS クライアント証明書 (PEM)",
+                        "tlsCertHelper": "テナントのクラスターに接続するための mTLS クライアント証明書です。PEM ブロック全体を貼り付けてください。",
+                        "tlsKeyLabel": "TLS クライアントキー (PEM)",
+                        "tlsKeyHelper": "上の証明書と対になる mTLS クライアントキーです。"
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "テナントの Inngest プロジェクトにイベントを発行します。ホスト型の Inngest のみ。",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Inngest から届く webhook リクエストを検証します。ホスト型の Inngest のみ。"
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet ノード",
+                    "fields": {
+                        "apiUrlLabel": "プラットフォームの API URL",
+                        "apiUrlHelper": "ノードが作業を取りに行くアドレスです (例: https://api.ever.works)。ノードは外向きにだけ接続し、マシンのポートは開きません。",
+                        "leaseTtlSecondsLabel": "確保の期間 (秒)",
+                        "leaseTtlSecondsHelper": "ノードがジョブを確保しておける時間です。この時間内に確保を更新する必要があります。ジョブの途中でノードが止まると、この時間の後にジョブがもう一度割り当てられます。",
+                        "requiredCapabilitiesLabel": "必要な機能タグ",
+                        "requiredCapabilitiesHelper": "この作業を引き受けるためにノードが持つべきタグをカンマ区切りで入力します (例: workspace,git)。空欄にすると、登録済みのどのノードでも引き受けられます。"
                     }
                 },
                 "actions": {

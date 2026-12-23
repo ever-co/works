@@ -6049,7 +6049,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON thông tin xác thực (chỉ để tham khảo)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Biểu mẫu theo schema cho từng nhà cung cấp sẽ có trong một hạng mục con tiếp theo. Hiện tại, hãy dán cấu trúc JSON từ providers.md làm tài liệu tham khảo dạng tự do."
+                    "jsonHelper": "Biểu mẫu theo schema cho từng nhà cung cấp sẽ có trong một hạng mục con tiếp theo. Hiện tại, hãy dán cấu trúc JSON từ providers.md làm tài liệu tham khảo dạng tự do.",
+                    "noTenantCredentialsTitle": "Không có thông tin xác thực từ tenant",
+                    "noTenantCredentialsDescription": "Chỉ người vận hành cấu hình nhà cung cấp này: nhà cung cấp không nhận thông tin xác thực từ tenant.",
+                    "noSchema": "Không có trường thông tin xác thực nào được biết cho nhà cung cấp <code>{provider}</code>. Có thể chỉ người vận hành mới cấu hình được.",
+                    "required": "bắt buộc",
+                    "revealSecret": "Hiện khóa bí mật",
+                    "hideSecret": "Ẩn khóa bí mật"
                 },
                 "trigger": {
                     "banner": {
@@ -6066,6 +6072,53 @@
                         "projectRefHelper": "Mã tham chiếu dự án Trigger.dev (ví dụ proj_abc123). Bắt buộc với BYO / Ghi đè.",
                         "apiUrlLabel": "URL API (chỉ khi tự lưu trữ)",
                         "apiUrlHelper": "Ghi đè điểm cuối API của Trigger.dev cho một bản cài đặt tự lưu trữ. Để trống để dùng https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Chuỗi kết nối Redis cho BullMQ. Bắt buộc với BYO / Ghi đè.",
+                        "queuePrefixLabel": "Tiền tố hàng đợi",
+                        "queuePrefixHelper": "Tiền tố khóa Redis giúp tách riêng các hàng đợi của tenant này. Để trống để dùng giá trị mặc định suy ra từ tenant."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Chuỗi kết nối Postgres",
+                        "connectionStringHelper": "Chuỗi kết nối pg-boss. Bắt buộc với BYO / Ghi đè.",
+                        "schemaLabel": "Schema của pg-boss",
+                        "schemaHelper": "Schema Postgres giúp tách riêng các hàng đợi của tenant này. Để trống để dùng schema mặc định của instance."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace Temporal của tenant này: mỗi tenant có một namespace riêng.",
+                        "addressLabel": "Địa chỉ Temporal",
+                        "addressHelper": "Endpoint gRPC của cụm Temporal của tenant.",
+                        "tlsCertLabel": "Chứng chỉ máy khách TLS (PEM)",
+                        "tlsCertHelper": "Chứng chỉ máy khách mTLS để kết nối tới cụm của tenant. Dán toàn bộ khối PEM.",
+                        "tlsKeyLabel": "Khóa máy khách TLS (PEM)",
+                        "tlsKeyHelper": "Khóa máy khách mTLS đi cùng chứng chỉ ở trên."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Phát hành sự kiện vào dự án Inngest của tenant. Chỉ dành cho Inngest được lưu trữ.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Xác minh các yêu cầu webhook mà Inngest gửi. Chỉ dành cho Inngest được lưu trữ."
+                    }
+                },
+                "node": {
+                    "providerName": "Node Fleet",
+                    "fields": {
+                        "apiUrlLabel": "URL API của nền tảng",
+                        "apiUrlHelper": "Địa chỉ mà các node hỏi việc, ví dụ https://api.ever.works. Các node chỉ kết nối ra ngoài: không mở cổng nào trên máy.",
+                        "leaseTtlSecondsLabel": "Thời gian giữ việc (giây)",
+                        "leaseTtlSecondsHelper": "Thời gian một node giữ một tác vụ trước khi phải gia hạn. Nếu một node dừng giữa chừng, tác vụ được giao lại sau khoảng thời gian này.",
+                        "requiredCapabilitiesLabel": "Thẻ năng lực bắt buộc",
+                        "requiredCapabilitiesHelper": "Các thẻ cách nhau bằng dấu phẩy mà một node phải có để nhận việc này, ví dụ workspace,git. Để trống để cho phép mọi node đã đăng ký."
                     }
                 },
                 "actions": {

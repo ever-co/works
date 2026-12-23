@@ -6290,7 +6290,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "بيانات الاعتماد بصيغة JSON (للمرجع فقط)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "ستصل نماذج مبنية على المخطط لكل مزوّد في مرحلة فرعية لاحقة. حاليًا، الصق بنية JSON من providers.md كمرجع حر."
+                    "jsonHelper": "ستصل نماذج مبنية على المخطط لكل مزوّد في مرحلة فرعية لاحقة. حاليًا، الصق بنية JSON من providers.md كمرجع حر.",
+                    "noTenantCredentialsTitle": "لا توجد بيانات اعتماد من المستأجر",
+                    "noTenantCredentialsDescription": "يضبط مسؤول التشغيل وحده هذا المزوّد: لا يقبل بيانات اعتماد من مستأجر.",
+                    "noSchema": "لا توجد حقول بيانات اعتماد معروفة للمزوّد <code>{provider}</code>. قد لا يتمكن من ضبطه إلا مسؤول التشغيل.",
+                    "required": "مطلوب",
+                    "revealSecret": "إظهار السرّ",
+                    "hideSecret": "إخفاء السرّ"
                 },
                 "trigger": {
                     "banner": {
@@ -6307,6 +6313,53 @@
                         "projectRefHelper": "مرجع مشروع Trigger.dev (مثل proj_abc123). مطلوب في BYO / التجاوز.",
                         "apiUrlLabel": "رابط API (للاستضافة الذاتية فقط)",
                         "apiUrlHelper": "تجاوز نقطة نهاية API الخاصة بـ Trigger.dev لنسخة مستضافة ذاتيًا. اتركه فارغًا لاستخدام https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "سلسلة اتصال Redis الخاصة بـ BullMQ. مطلوبة في BYO / التجاوز.",
+                        "queuePrefixLabel": "بادئة قوائم الانتظار",
+                        "queuePrefixHelper": "بادئة مفاتيح Redis التي تفصل قوائم انتظار هذا المستأجر عن غيرها. اتركها فارغة لاستخدام قيمة افتراضية مشتقة من المستأجر."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "سلسلة اتصال Postgres",
+                        "connectionStringHelper": "سلسلة اتصال pg-boss. مطلوبة في BYO / التجاوز.",
+                        "schemaLabel": "مخطط pg-boss",
+                        "schemaHelper": "مخطط Postgres الذي يفصل قوائم انتظار هذا المستأجر عن غيرها. اتركه فارغًا لاستخدام المخطط الافتراضي للخادم."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "مساحة أسماء Temporal الخاصة بهذا المستأجر: لكل مستأجر مساحته.",
+                        "addressLabel": "عنوان Temporal",
+                        "addressHelper": "نقطة نهاية gRPC لعنقود Temporal الخاص بالمستأجر.",
+                        "tlsCertLabel": "شهادة عميل TLS (PEM)",
+                        "tlsCertHelper": "شهادة عميل mTLS المستخدمة للاتصال بعنقود المستأجر. الصق كتلة PEM كاملة.",
+                        "tlsKeyLabel": "مفتاح عميل TLS (PEM)",
+                        "tlsKeyHelper": "مفتاح عميل mTLS المرافق للشهادة أعلاه."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "ينشر الأحداث في مشروع Inngest الخاص بالمستأجر. لخدمة Inngest المستضافة فقط.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "يتحقق من طلبات webhook التي يرسلها Inngest. لخدمة Inngest المستضافة فقط."
+                    }
+                },
+                "node": {
+                    "providerName": "عُقد Fleet",
+                    "fields": {
+                        "apiUrlLabel": "رابط API للمنصة",
+                        "apiUrlHelper": "العنوان الذي تطلب منه العُقد العمل، مثل https://api.ever.works. تتصل العُقد إلى الخارج فقط: لا يُفتح أي منفذ على الجهاز.",
+                        "leaseTtlSecondsLabel": "مدة الحجز (بالثواني)",
+                        "leaseTtlSecondsHelper": "المدة التي تحتفظ فيها العقدة بالوظيفة قبل أن تجدد حجزها. إذا توقفت عقدة في منتصف وظيفة، تُعرض الوظيفة من جديد بعد هذه المدة.",
+                        "requiredCapabilitiesLabel": "وسوم القدرات المطلوبة",
+                        "requiredCapabilitiesHelper": "وسوم مفصولة بفواصل يجب أن تملكها العقدة لتتولى هذا العمل، مثل workspace,git. اتركها فارغة للسماح لأي عقدة مسجلة."
                     }
                 },
                 "actions": {

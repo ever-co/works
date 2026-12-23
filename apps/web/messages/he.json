@@ -6290,7 +6290,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON של פרטי הגישה (לעיון בלבד)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "טפסים מבוססי סכמה לכל ספק יגיעו בשלב המשך. בינתיים, הדבק את מבנה ה-JSON מתוך providers.md כהפניה חופשית."
+                    "jsonHelper": "טפסים מבוססי סכמה לכל ספק יגיעו בשלב המשך. בינתיים, הדבק את מבנה ה-JSON מתוך providers.md כהפניה חופשית.",
+                    "noTenantCredentialsTitle": "אין פרטי גישה מהדייר",
+                    "noTenantCredentialsDescription": "רק המפעיל מגדיר את הספק הזה: הוא לא מקבל פרטי גישה מדייר.",
+                    "noSchema": "לא ידועים שדות של פרטי גישה עבור הספק <code>{provider}</code>. ייתכן שרק המפעיל יכול להגדיר אותו.",
+                    "required": "שדה חובה",
+                    "revealSecret": "הצגת הסוד",
+                    "hideSecret": "הסתרת הסוד"
                 },
                 "trigger": {
                     "banner": {
@@ -6307,6 +6313,53 @@
                         "projectRefHelper": "הפניית הפרויקט ב-Trigger.dev (לדוגמה proj_abc123). נדרש ב-BYO / עקיפה.",
                         "apiUrlLabel": "כתובת API (באירוח עצמי בלבד)",
                         "apiUrlHelper": "עקוף את נקודת הקצה של ה-API של Trigger.dev עבור מופע באירוח עצמי. השאר ריק כדי להשתמש ב-https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "מחרוזת החיבור ל-Redis של BullMQ. נדרשת ב-BYO / עקיפה.",
+                        "queuePrefixLabel": "קידומת התורים",
+                        "queuePrefixHelper": "קידומת המפתחות ב-Redis שמפרידה את התורים של הדייר הזה. השאירו ריק כדי להשתמש בערך ברירת מחדל שנגזר מהדייר."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "מחרוזת החיבור ל-Postgres",
+                        "connectionStringHelper": "מחרוזת החיבור של pg-boss. נדרשת ב-BYO / עקיפה.",
+                        "schemaLabel": "סכמת pg-boss",
+                        "schemaHelper": "סכמת Postgres שמפרידה את התורים של הדייר הזה. השאירו ריק כדי להשתמש בסכמת ברירת המחדל של המופע."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "ה-namespace של הדייר הזה ב-Temporal: לכל דייר יש משלו.",
+                        "addressLabel": "כתובת Temporal",
+                        "addressHelper": "נקודת הקצה של gRPC באשכול Temporal של הדייר.",
+                        "tlsCertLabel": "אישור לקוח TLS (PEM)",
+                        "tlsCertHelper": "אישור לקוח mTLS לחיבור לאשכול של הדייר. הדביקו את כל בלוק ה-PEM.",
+                        "tlsKeyLabel": "מפתח לקוח TLS (PEM)",
+                        "tlsKeyHelper": "מפתח לקוח mTLS שמתאים לאישור שלמעלה."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "מפרסם אירועים בפרויקט Inngest של הדייר. רק ל-Inngest המתארח.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "מאמת את בקשות ה-webhook ש-Inngest שולח. רק ל-Inngest המתארח."
+                    }
+                },
+                "node": {
+                    "providerName": "צמתי Fleet",
+                    "fields": {
+                        "apiUrlLabel": "כתובת ה-API של הפלטפורמה",
+                        "apiUrlHelper": "הכתובת שממנה הצמתים מבקשים עבודה, לדוגמה https://api.ever.works. הצמתים רק מתחברים החוצה: לא נפתחת אף יציאה במכונה.",
+                        "leaseTtlSecondsLabel": "משך השמירה (שניות)",
+                        "leaseTtlSecondsHelper": "כמה זמן צומת מחזיק עבודה לפני שעליו לחדש את השמירה. כשצומת נעצר באמצע עבודה, העבודה מוצעת שוב אחרי הזמן הזה.",
+                        "requiredCapabilitiesLabel": "תגי יכולות נדרשים",
+                        "requiredCapabilitiesHelper": "תגים מופרדים בפסיקים שצומת צריך כדי לקחת את העבודה הזו, לדוגמה workspace,git. השאירו ריק כדי לאפשר כל צומת רשום."
                     }
                 },
                 "actions": {

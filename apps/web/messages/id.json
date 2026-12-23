@@ -6049,7 +6049,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON kredensial (hanya referensi)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Formulir berbasis skema per penyedia akan hadir di sub-story lanjutan. Untuk saat ini, tempelkan struktur JSON dari providers.md sebagai referensi bebas."
+                    "jsonHelper": "Formulir berbasis skema per penyedia akan hadir di sub-story lanjutan. Untuk saat ini, tempelkan struktur JSON dari providers.md sebagai referensi bebas.",
+                    "noTenantCredentialsTitle": "Tidak ada kredensial dari tenant",
+                    "noTenantCredentialsDescription": "Hanya operator yang mengatur penyedia ini: penyedia ini tidak menerima kredensial dari tenant.",
+                    "noSchema": "Tidak ada kolom kredensial yang dikenal untuk penyedia <code>{provider}</code>. Mungkin hanya operator yang dapat mengaturnya.",
+                    "required": "wajib",
+                    "revealSecret": "Tampilkan rahasia",
+                    "hideSecret": "Sembunyikan rahasia"
                 },
                 "trigger": {
                     "banner": {
@@ -6066,6 +6072,53 @@
                         "projectRefHelper": "Referensi proyek Trigger.dev (mis. proj_abc123). Wajib untuk BYO / Timpa.",
                         "apiUrlLabel": "URL API (khusus self-hosted)",
                         "apiUrlHelper": "Timpa endpoint API Trigger.dev untuk instans self-hosted. Kosongkan untuk menggunakan https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "String koneksi Redis untuk BullMQ. Wajib untuk BYO / Timpa.",
+                        "queuePrefixLabel": "Prefiks antrean",
+                        "queuePrefixHelper": "Prefiks kunci Redis yang memisahkan antrean tenant ini. Biarkan kosong untuk memakai nilai bawaan yang diturunkan dari tenant."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "String koneksi Postgres",
+                        "connectionStringHelper": "String koneksi pg-boss. Wajib untuk BYO / Timpa.",
+                        "schemaLabel": "Skema pg-boss",
+                        "schemaHelper": "Skema Postgres yang memisahkan antrean tenant ini. Biarkan kosong untuk memakai skema bawaan instans."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace Temporal milik tenant ini: setiap tenant punya sendiri.",
+                        "addressLabel": "Alamat Temporal",
+                        "addressHelper": "Endpoint gRPC klaster Temporal milik tenant.",
+                        "tlsCertLabel": "Sertifikat klien TLS (PEM)",
+                        "tlsCertHelper": "Sertifikat klien mTLS untuk terhubung ke klaster tenant. Tempel seluruh blok PEM.",
+                        "tlsKeyLabel": "Kunci klien TLS (PEM)",
+                        "tlsKeyHelper": "Kunci klien mTLS yang berpasangan dengan sertifikat di atas."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Menerbitkan event ke proyek Inngest milik tenant. Khusus Inngest yang di-hosting.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Memverifikasi permintaan webhook yang dikirim Inngest. Khusus Inngest yang di-hosting."
+                    }
+                },
+                "node": {
+                    "providerName": "Node Fleet",
+                    "fields": {
+                        "apiUrlLabel": "URL API platform",
+                        "apiUrlHelper": "Alamat tempat node meminta pekerjaan, misalnya https://api.ever.works. Node hanya terhubung ke luar: tidak ada port yang dibuka di mesin.",
+                        "leaseTtlSecondsLabel": "Durasi klaim (detik)",
+                        "leaseTtlSecondsHelper": "Berapa lama node memegang sebuah job sebelum harus memperbarui klaimnya. Jika node berhenti di tengah job, job ditawarkan lagi setelah waktu ini.",
+                        "requiredCapabilitiesLabel": "Tag kemampuan yang wajib",
+                        "requiredCapabilitiesHelper": "Tag yang dipisahkan koma yang harus dimiliki node untuk mengambil pekerjaan ini, misalnya workspace,git. Biarkan kosong untuk mengizinkan node terdaftar mana pun."
                     }
                 },
                 "actions": {

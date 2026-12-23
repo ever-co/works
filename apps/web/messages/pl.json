@@ -6049,7 +6049,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON poświadczeń (tylko informacyjnie)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Formularze dla poszczególnych dostawców oparte na schemacie pojawią się w kolejnym etapie. Na razie wklej strukturę JSON z providers.md jako dowolny wzorzec."
+                    "jsonHelper": "Formularze dla poszczególnych dostawców oparte na schemacie pojawią się w kolejnym etapie. Na razie wklej strukturę JSON z providers.md jako dowolny wzorzec.",
+                    "noTenantCredentialsTitle": "Brak poświadczeń od dzierżawcy",
+                    "noTenantCredentialsDescription": "Tego dostawcę konfiguruje tylko operator: nie przyjmuje on poświadczeń od dzierżawcy.",
+                    "noSchema": "Dla dostawcy <code>{provider}</code> nie są znane pola poświadczeń. Być może tylko operator może go skonfigurować.",
+                    "required": "wymagane",
+                    "revealSecret": "Pokaż sekret",
+                    "hideSecret": "Ukryj sekret"
                 },
                 "trigger": {
                     "banner": {
@@ -6066,6 +6072,53 @@
                         "projectRefHelper": "Identyfikator projektu Trigger.dev (np. proj_abc123). Wymagany w trybach BYO / Nadpisanie.",
                         "apiUrlLabel": "URL API (tylko własna instalacja)",
                         "apiUrlHelper": "Nadpisz punkt końcowy API Trigger.dev dla własnej instalacji. Zostaw puste, aby używać https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Ciąg połączenia z Redis dla BullMQ. Wymagany w trybach BYO / Nadpisanie.",
+                        "queuePrefixLabel": "Prefiks kolejek",
+                        "queuePrefixHelper": "Prefiks kluczy Redis, który oddziela kolejki tego dzierżawcy. Zostaw puste, aby użyć wartości domyślnej wyprowadzonej z dzierżawcy."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Ciąg połączenia z Postgres",
+                        "connectionStringHelper": "Ciąg połączenia pg-boss. Wymagany w trybach BYO / Nadpisanie.",
+                        "schemaLabel": "Schemat pg-boss",
+                        "schemaHelper": "Schemat Postgres, który oddziela kolejki tego dzierżawcy. Zostaw puste, aby użyć domyślnego schematu instancji."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace Temporal tego dzierżawcy: każdy dzierżawca ma własny.",
+                        "addressLabel": "Adres Temporal",
+                        "addressHelper": "Punkt końcowy gRPC klastra Temporal dzierżawcy.",
+                        "tlsCertLabel": "Certyfikat klienta TLS (PEM)",
+                        "tlsCertHelper": "Certyfikat klienta mTLS do łączenia się z klastrem dzierżawcy. Wklej cały blok PEM.",
+                        "tlsKeyLabel": "Klucz klienta TLS (PEM)",
+                        "tlsKeyHelper": "Klucz klienta mTLS pasujący do certyfikatu powyżej."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Publikuje zdarzenia w projekcie Inngest dzierżawcy. Tylko dla hostowanego Inngest.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Weryfikuje żądania webhook wysyłane przez Inngest. Tylko dla hostowanego Inngest."
+                    }
+                },
+                "node": {
+                    "providerName": "Węzły Fleet",
+                    "fields": {
+                        "apiUrlLabel": "URL API platformy",
+                        "apiUrlHelper": "Adres, pod który węzły zgłaszają się po pracę, na przykład https://api.ever.works. Węzły łączą się tylko na zewnątrz: na maszynie nie jest otwierany żaden port.",
+                        "leaseTtlSecondsLabel": "Czas rezerwacji (sekundy)",
+                        "leaseTtlSecondsHelper": "Jak długo węzeł trzyma zadanie, zanim musi odnowić rezerwację. Gdy węzeł zatrzyma się w trakcie zadania, zadanie zostanie zaoferowane ponownie po tym czasie.",
+                        "requiredCapabilitiesLabel": "Wymagane tagi możliwości",
+                        "requiredCapabilitiesHelper": "Tagi rozdzielone przecinkami, które węzeł musi mieć, aby przejąć tę pracę, na przykład workspace,git. Zostaw puste, aby dopuścić każdy zarejestrowany węzeł."
                     }
                 },
                 "actions": {

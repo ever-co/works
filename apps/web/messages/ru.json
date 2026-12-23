@@ -6049,7 +6049,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON учетных данных (только для справки)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Формы по схеме для каждого провайдера появятся в одной из следующих подзадач. Пока вставьте структуру JSON из providers.md в свободной форме для справки."
+                    "jsonHelper": "Формы по схеме для каждого провайдера появятся в одной из следующих подзадач. Пока вставьте структуру JSON из providers.md в свободной форме для справки.",
+                    "noTenantCredentialsTitle": "Нет учетных данных от арендатора",
+                    "noTenantCredentialsDescription": "Этого провайдера настраивает только оператор: он не принимает учетные данные от арендатора.",
+                    "noSchema": "Для провайдера <code>{provider}</code> не известны поля учетных данных. Возможно, настроить его может только оператор.",
+                    "required": "обязательно",
+                    "revealSecret": "Показать секрет",
+                    "hideSecret": "Скрыть секрет"
                 },
                 "trigger": {
                     "banner": {
@@ -6066,6 +6072,53 @@
                         "projectRefHelper": "Идентификатор проекта Trigger.dev (например, proj_abc123). Обязателен для BYO / Переопределения.",
                         "apiUrlLabel": "URL API (только для собственной установки)",
                         "apiUrlHelper": "Переопределите конечную точку API Trigger.dev для собственной установки. Оставьте пустым, чтобы использовать https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Строка подключения к Redis для BullMQ. Обязательна для BYO / Переопределения.",
+                        "queuePrefixLabel": "Префикс очередей",
+                        "queuePrefixHelper": "Префикс ключей Redis, который отделяет очереди этого арендатора. Оставьте пустым, чтобы использовать значение по умолчанию, выведенное из арендатора."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Строка подключения к Postgres",
+                        "connectionStringHelper": "Строка подключения pg-boss. Обязательна для BYO / Переопределения.",
+                        "schemaLabel": "Схема pg-boss",
+                        "schemaHelper": "Схема Postgres, которая отделяет очереди этого арендатора. Оставьте пустым, чтобы использовать схему экземпляра по умолчанию."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace этого арендатора в Temporal: у каждого арендатора свой.",
+                        "addressLabel": "Адрес Temporal",
+                        "addressHelper": "Конечная точка gRPC кластера Temporal арендатора.",
+                        "tlsCertLabel": "Клиентский сертификат TLS (PEM)",
+                        "tlsCertHelper": "Клиентский сертификат mTLS для подключения к кластеру арендатора. Вставьте весь блок PEM.",
+                        "tlsKeyLabel": "Клиентский ключ TLS (PEM)",
+                        "tlsKeyHelper": "Клиентский ключ mTLS, парный сертификату выше."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Публикует события в проект Inngest арендатора. Только для облачного Inngest.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Проверяет запросы webhook, которые отправляет Inngest. Только для облачного Inngest."
+                    }
+                },
+                "node": {
+                    "providerName": "Узлы Fleet",
+                    "fields": {
+                        "apiUrlLabel": "URL API платформы",
+                        "apiUrlHelper": "Адрес, по которому узлы запрашивают работу, например https://api.ever.works. Узлы подключаются только наружу: на машине не открывается ни один порт.",
+                        "leaseTtlSecondsLabel": "Срок резервирования (секунды)",
+                        "leaseTtlSecondsHelper": "Сколько времени узел держит задание, прежде чем должен продлить резервирование. Если узел остановится посреди задания, задание снова предложат через это время.",
+                        "requiredCapabilitiesLabel": "Обязательные теги возможностей",
+                        "requiredCapabilitiesHelper": "Теги через запятую, которые должны быть у узла, чтобы он взял эту работу, например workspace,git. Оставьте пустым, чтобы допустить любой зарегистрированный узел."
                     }
                 },
                 "actions": {

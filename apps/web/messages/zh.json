@@ -6049,7 +6049,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "凭据 JSON（仅供参考）",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "按提供商区分、基于 schema 的表单将在后续子故事中推出。目前请粘贴 providers.md 中的 JSON 结构，作为自由格式的参考。"
+                    "jsonHelper": "按提供商区分、基于 schema 的表单将在后续子故事中推出。目前请粘贴 providers.md 中的 JSON 结构，作为自由格式的参考。",
+                    "noTenantCredentialsTitle": "没有租户提供的凭据",
+                    "noTenantCredentialsDescription": "此提供方只由运维人员配置，不接受租户的凭据。",
+                    "noSchema": "提供方 <code>{provider}</code> 没有已知的凭据字段。可能只有运维人员能配置它。",
+                    "required": "必填",
+                    "revealSecret": "显示密钥",
+                    "hideSecret": "隐藏密钥"
                 },
                 "trigger": {
                     "banner": {
@@ -6066,6 +6072,53 @@
                         "projectRefHelper": "Trigger.dev 项目引用（例如 proj_abc123）。BYO / 覆盖模式下必填。",
                         "apiUrlLabel": "API URL（仅限自托管）",
                         "apiUrlHelper": "为自托管实例覆盖 Trigger.dev API 端点。留空则使用 https://api.trigger.dev。"
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "BullMQ 的 Redis 连接字符串。BYO / 覆盖模式下必填。",
+                        "queuePrefixLabel": "队列前缀",
+                        "queuePrefixHelper": "用于隔离此租户队列的 Redis 键前缀。留空则使用根据租户生成的默认值。"
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres 连接字符串",
+                        "connectionStringHelper": "pg-boss 的连接字符串。BYO / 覆盖模式下必填。",
+                        "schemaLabel": "pg-boss 模式",
+                        "schemaHelper": "用于隔离此租户队列的 Postgres 模式。留空则使用实例的默认模式。"
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "此租户在 Temporal 中的 namespace，每个租户各有一个。",
+                        "addressLabel": "Temporal 地址",
+                        "addressHelper": "租户 Temporal 集群的 gRPC 端点。",
+                        "tlsCertLabel": "TLS 客户端证书（PEM）",
+                        "tlsCertHelper": "连接租户集群所用的 mTLS 客户端证书。请粘贴完整的 PEM 块。",
+                        "tlsKeyLabel": "TLS 客户端私钥（PEM）",
+                        "tlsKeyHelper": "与上方证书配对的 mTLS 客户端私钥。"
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "向租户的 Inngest 项目发布事件。仅适用于托管版 Inngest。",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "验证 Inngest 发来的 webhook 请求。仅适用于托管版 Inngest。"
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet 节点",
+                    "fields": {
+                        "apiUrlLabel": "平台 API URL",
+                        "apiUrlHelper": "节点获取工作的地址，例如 https://api.ever.works。节点只向外连接，不会在机器上打开任何端口。",
+                        "leaseTtlSecondsLabel": "租约时长（秒）",
+                        "leaseTtlSecondsHelper": "节点持有一个作业、必须续约之前的时长。节点在作业中途停止时，作业会在这段时间后重新分配。",
+                        "requiredCapabilitiesLabel": "必需的能力标签",
+                        "requiredCapabilitiesHelper": "节点承接此工作必须具备的标签，用逗号分隔，例如 workspace,git。留空则允许任何已登记的节点。"
                     }
                 },
                 "actions": {

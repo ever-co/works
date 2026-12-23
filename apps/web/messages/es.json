@@ -6290,7 +6290,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON de credenciales (solo informativo)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Los formularios por proveedor basados en esquemas llegarán en una subhistoria posterior. Por ahora, pega la estructura JSON de providers.md como guía en formato libre."
+                    "jsonHelper": "Los formularios por proveedor basados en esquemas llegarán en una subhistoria posterior. Por ahora, pega la estructura JSON de providers.md como guía en formato libre.",
+                    "noTenantCredentialsTitle": "Sin credenciales del inquilino",
+                    "noTenantCredentialsDescription": "Solo el operador configura este proveedor: no acepta credenciales de un inquilino.",
+                    "noSchema": "No se conocen campos de credenciales para el proveedor <code>{provider}</code>. Puede que solo el operador pueda configurarlo.",
+                    "required": "obligatorio",
+                    "revealSecret": "Mostrar el secreto",
+                    "hideSecret": "Ocultar el secreto"
                 },
                 "trigger": {
                     "banner": {
@@ -6307,6 +6313,53 @@
                         "projectRefHelper": "Referencia del proyecto de Trigger.dev (p. ej., proj_abc123). Obligatoria para BYO / Sustituir.",
                         "apiUrlLabel": "URL de la API (solo autoalojado)",
                         "apiUrlHelper": "Sustituye el endpoint de la API de Trigger.dev para una instancia autoalojada. Déjalo vacío para usar https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Cadena de conexión de Redis para BullMQ. Obligatoria para BYO / Sustituir.",
+                        "queuePrefixLabel": "Prefijo de las colas",
+                        "queuePrefixHelper": "Prefijo de las claves de Redis que separa las colas de este inquilino. Déjalo vacío para usar un valor predeterminado derivado del inquilino."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Cadena de conexión de Postgres",
+                        "connectionStringHelper": "Cadena de conexión de pg-boss. Obligatoria para BYO / Sustituir.",
+                        "schemaLabel": "Esquema de pg-boss",
+                        "schemaHelper": "Esquema de Postgres que separa las colas de este inquilino. Déjalo vacío para usar el esquema predeterminado de la instancia."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace de Temporal de este inquilino: cada inquilino tiene el suyo.",
+                        "addressLabel": "Dirección de Temporal",
+                        "addressHelper": "Endpoint gRPC del clúster de Temporal del inquilino.",
+                        "tlsCertLabel": "Certificado de cliente TLS (PEM)",
+                        "tlsCertHelper": "Certificado de cliente mTLS para conectarse al clúster del inquilino. Pega el bloque PEM completo.",
+                        "tlsKeyLabel": "Clave de cliente TLS (PEM)",
+                        "tlsKeyHelper": "Clave de cliente mTLS que acompaña al certificado de arriba."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Publica eventos en el proyecto de Inngest del inquilino. Solo para Inngest alojado.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Verifica las solicitudes de webhook que envía Inngest. Solo para Inngest alojado."
+                    }
+                },
+                "node": {
+                    "providerName": "Nodos de Fleet",
+                    "fields": {
+                        "apiUrlLabel": "URL de la API de la plataforma",
+                        "apiUrlHelper": "Dirección a la que los nodos piden trabajo, por ejemplo https://api.ever.works. Los nodos solo se conectan hacia fuera: no se abre ningún puerto en la máquina.",
+                        "leaseTtlSecondsLabel": "Duración de la reserva (segundos)",
+                        "leaseTtlSecondsHelper": "Cuánto tiempo conserva un nodo un job antes de tener que renovar su reserva. Si un nodo se detiene a mitad de un job, el job se vuelve a ofrecer pasado este tiempo.",
+                        "requiredCapabilitiesLabel": "Etiquetas de capacidad obligatorias",
+                        "requiredCapabilitiesHelper": "Etiquetas separadas por comas que un nodo debe tener para tomar este trabajo, por ejemplo workspace,git. Déjalo vacío para permitir cualquier nodo inscrito."
                     }
                 },
                 "actions": {
