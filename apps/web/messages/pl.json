@@ -16602,7 +16602,21 @@
                     "warn": "Ostrzeżenie",
                     "info": "Uwaga"
                 },
-                "since": "zaczęło się {time}"
+                "since": "zaczęło się {time}",
+                "actions": {
+                    "open": "Otwórz",
+                    "answer": "Odpowiedz",
+                    "showCommand": "Pokaż polecenie",
+                    "changeLimits": "Zmień limity",
+                    "clearLimit": "Wyczyść limit teraz",
+                    "clearLimits": "Wyczyść limity teraz",
+                    "start": "Uruchom",
+                    "cancelRun": "Anuluj uruchomienie przepływu pracy…",
+                    "powerOn": "Włącz…",
+                    "powerOff": "Wyłącz…",
+                    "destroy": "Zniszcz…",
+                    "remove": "Usuń…"
+                }
             },
             "computers": {
                 "heading": "Komputery",
@@ -17243,6 +17257,11 @@
                 "output": "dane wyjściowe",
                 "fullOutput": "Otwórz pełne dane wyjściowe",
                 "truncated": "środek jest przechowywany na komputerze"
+            },
+            "neverRuns": {
+                "consent-missing": "NIE URUCHOMI SIĘ · zarządzanie jest wyłączone: uruchom `ever-works-node start --manage` na komputerze {computer}",
+                "node-removed": "NIE URUCHOMI SIĘ · komputer został usunięty: przenieś harmonogram na inny komputer",
+                "node-unsupported": "NIE URUCHOMI SIĘ · zaktualizuj węzeł na komputerze {computer}"
             }
         },
         "commands": {

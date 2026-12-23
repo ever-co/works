@@ -16601,7 +16601,21 @@
                     "warn": "Warnung",
                     "info": "Hinweis"
                 },
-                "since": "begann {time}"
+                "since": "begann {time}",
+                "actions": {
+                    "open": "Öffnen",
+                    "answer": "Antworten",
+                    "showCommand": "Befehl anzeigen",
+                    "changeLimits": "Limits ändern",
+                    "clearLimit": "Limit jetzt aufheben",
+                    "clearLimits": "Limits jetzt aufheben",
+                    "start": "Starten",
+                    "cancelRun": "Workflow-Ausführung abbrechen…",
+                    "powerOn": "Einschalten…",
+                    "powerOff": "Ausschalten…",
+                    "destroy": "Vernichten…",
+                    "remove": "Entfernen…"
+                }
             },
             "computers": {
                 "heading": "Computer",
@@ -17242,6 +17256,11 @@
                 "output": "Ausgabe",
                 "fullOutput": "Vollständige Ausgabe öffnen",
                 "truncated": "der mittlere Teil liegt auf dem Computer"
+            },
+            "neverRuns": {
+                "consent-missing": "WIRD NIE AUSGEFÜHRT · Geräteverwaltung nicht aktiviert: Führen Sie `ever-works-node start --manage` auf {computer} aus",
+                "node-removed": "WIRD NIE AUSGEFÜHRT · Computer entfernt: Verschieben Sie den Zeitplan auf einen anderen Computer",
+                "node-unsupported": "WIRD NIE AUSGEFÜHRT · Node auf {computer} aktualisieren"
             }
         },
         "commands": {

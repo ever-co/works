@@ -16602,7 +16602,21 @@
                     "warn": "Avviso",
                     "info": "Nota"
                 },
-                "since": "iniziato {time}"
+                "since": "iniziato {time}",
+                "actions": {
+                    "open": "Apri",
+                    "answer": "Rispondi",
+                    "showCommand": "Mostra comando",
+                    "changeLimits": "Modifica i limiti",
+                    "clearLimit": "Rimuovi il limite ora",
+                    "clearLimits": "Rimuovi i limiti ora",
+                    "start": "Avvia",
+                    "cancelRun": "Annulla l’esecuzione del workflow…",
+                    "powerOn": "Accendi…",
+                    "powerOff": "Spegni…",
+                    "destroy": "Distruggi…",
+                    "remove": "Rimuovi…"
+                }
             },
             "computers": {
                 "heading": "Computer",
@@ -17243,6 +17257,11 @@
                 "output": "output",
                 "fullOutput": "Apri l’output completo",
                 "truncated": "la parte centrale è conservata sul computer"
+            },
+            "neverRuns": {
+                "consent-missing": "NON VIENE MAI ESEGUITA · la gestione della macchina non è attivata: esegui `ever-works-node start --manage` su {computer}",
+                "node-removed": "NON VIENE MAI ESEGUITA · computer rimosso: sposta la programmazione su un altro computer",
+                "node-unsupported": "NON VIENE MAI ESEGUITA · aggiorna il nodo su {computer}"
             }
         },
         "commands": {

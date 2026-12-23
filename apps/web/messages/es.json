@@ -16601,7 +16601,21 @@
                     "warn": "Advertencia",
                     "info": "Nota"
                 },
-                "since": "desde {time}"
+                "since": "desde {time}",
+                "actions": {
+                    "open": "Abrir",
+                    "answer": "Responder",
+                    "showCommand": "Mostrar comando",
+                    "changeLimits": "Cambiar los límites",
+                    "clearLimit": "Quitar el límite ahora",
+                    "clearLimits": "Quitar los límites ahora",
+                    "start": "Iniciar",
+                    "cancelRun": "Cancelar la ejecución del flujo de trabajo…",
+                    "powerOn": "Encender…",
+                    "powerOff": "Apagar…",
+                    "destroy": "Destruir…",
+                    "remove": "Quitar…"
+                }
             },
             "computers": {
                 "heading": "Computadoras",
@@ -17242,6 +17256,11 @@
                 "output": "salida",
                 "fullOutput": "Abrir la salida completa",
                 "truncated": "la parte central se guarda en la computadora"
+            },
+            "neverRuns": {
+                "consent-missing": "NUNCA SE EJECUTA · la gestión de la máquina está desactivada: ejecuta `ever-works-node start --manage` en {computer}",
+                "node-removed": "NUNCA SE EJECUTA · se quitó la computadora: mueve la programación a otra computadora",
+                "node-unsupported": "NUNCA SE EJECUTA · actualiza el nodo en {computer}"
             }
         },
         "commands": {

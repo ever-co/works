@@ -16602,7 +16602,21 @@
                     "warn": "Waarschuwing",
                     "info": "Opmerking"
                 },
-                "since": "begonnen {time}"
+                "since": "begonnen {time}",
+                "actions": {
+                    "open": "Openen",
+                    "answer": "Beantwoorden",
+                    "showCommand": "Opdracht tonen",
+                    "changeLimits": "Limieten wijzigen",
+                    "clearLimit": "Limiet nu wissen",
+                    "clearLimits": "Limieten nu wissen",
+                    "start": "Starten",
+                    "cancelRun": "Workflowuitvoering annuleren…",
+                    "powerOn": "Inschakelen…",
+                    "powerOff": "Uitschakelen…",
+                    "destroy": "Vernietigen…",
+                    "remove": "Verwijderen…"
+                }
             },
             "computers": {
                 "heading": "Computers",
@@ -17243,6 +17257,11 @@
                 "output": "uitvoer",
                 "fullOutput": "Volledige uitvoer openen",
                 "truncated": "het middelste deel staat op de computer"
+            },
+            "neverRuns": {
+                "consent-missing": "WORDT NOOIT UITGEVOERD · machinebeheer is niet ingeschakeld: voer `ever-works-node start --manage` uit op {computer}",
+                "node-removed": "WORDT NOOIT UITGEVOERD · computer verwijderd: verplaats het schema naar een andere computer",
+                "node-unsupported": "WORDT NOOIT UITGEVOERD · werk de node op {computer} bij"
             }
         },
         "commands": {

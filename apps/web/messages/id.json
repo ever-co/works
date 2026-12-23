@@ -16602,7 +16602,21 @@
                     "warn": "Peringatan",
                     "info": "Catatan"
                 },
-                "since": "sejak {time}"
+                "since": "sejak {time}",
+                "actions": {
+                    "open": "Buka",
+                    "answer": "Jawab",
+                    "showCommand": "Tampilkan perintah",
+                    "changeLimits": "Ubah batas",
+                    "clearLimit": "Hapus batas sekarang",
+                    "clearLimits": "Hapus semua batas sekarang",
+                    "start": "Mulai",
+                    "cancelRun": "Batalkan eksekusi alur kerja…",
+                    "powerOn": "Nyalakan…",
+                    "powerOff": "Matikan…",
+                    "destroy": "Hancurkan…",
+                    "remove": "Hapus…"
+                }
             },
             "computers": {
                 "heading": "Komputer",
@@ -17243,6 +17257,11 @@
                 "output": "keluaran",
                 "fullOutput": "Buka keluaran lengkap",
                 "truncated": "bagian tengah disimpan di komputer"
+            },
+            "neverRuns": {
+                "consent-missing": "TIDAK AKAN PERNAH BERJALAN · pengelolaan belum diaktifkan: jalankan `ever-works-node start --manage` di {computer}",
+                "node-removed": "TIDAK AKAN PERNAH BERJALAN · komputer telah dihapus: pindahkan jadwal ke komputer lain",
+                "node-unsupported": "TIDAK AKAN PERNAH BERJALAN · perbarui node di {computer}"
             }
         },
         "commands": {

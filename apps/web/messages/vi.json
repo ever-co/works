@@ -16602,7 +16602,21 @@
                     "warn": "Cảnh báo",
                     "info": "Lưu ý"
                 },
-                "since": "từ {time}"
+                "since": "từ {time}",
+                "actions": {
+                    "open": "Mở",
+                    "answer": "Trả lời",
+                    "showCommand": "Hiện lệnh",
+                    "changeLimits": "Thay đổi giới hạn",
+                    "clearLimit": "Gỡ giới hạn ngay",
+                    "clearLimits": "Gỡ tất cả giới hạn ngay",
+                    "start": "Khởi động",
+                    "cancelRun": "Hủy lượt chạy quy trình…",
+                    "powerOn": "Bật nguồn…",
+                    "powerOff": "Tắt nguồn…",
+                    "destroy": "Xóa vĩnh viễn…",
+                    "remove": "Gỡ…"
+                }
             },
             "computers": {
                 "heading": "Máy tính",
@@ -17243,6 +17257,11 @@
                 "output": "kết quả",
                 "fullOutput": "Mở toàn bộ kết quả",
                 "truncated": "phần giữa được giữ trên máy tính"
+            },
+            "neverRuns": {
+                "consent-missing": "KHÔNG BAO GIỜ CHẠY · quản lý chưa được bật: hãy chạy `ever-works-node start --manage` trên {computer}",
+                "node-removed": "KHÔNG BAO GIỜ CHẠY · máy tính đã bị gỡ: hãy chuyển lịch chạy sang máy tính khác",
+                "node-unsupported": "KHÔNG BAO GIỜ CHẠY · hãy cập nhật node trên {computer}"
             }
         },
         "commands": {

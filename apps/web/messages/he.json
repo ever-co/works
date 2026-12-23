@@ -4743,7 +4743,7 @@
                 "noAuthoredForm": "לתזמון הזה אין הגדרה משלו שאפשר להעתיק או להעביר",
                 "notAvailableYet": "עדיין לא זמין לתזמון הזה",
                 "nodeOffline": "המחשב מנותק",
-                "consentMissing": "המחשב הופעל ללא --manage"
+                "consentMissing": "המחשב הופעל ללא ‎--manage‎"
             },
             "nextReasons": {
                 "paused": "מושהה: הקצב נשמר",
@@ -4784,7 +4784,7 @@
                     "unparseable": "לא ניתן לקרוא את הקצב שלו",
                     "noAgent": "לא הוקצה סוכן שיריץ אותו",
                     "ownerArchived": "הסוכן שמריץ אותו נמצא בארכיון או כבר לא קיים",
-                    "consentMissing": "המחשב שלו הופעל ללא --manage",
+                    "consentMissing": "המחשב שלו הופעל ללא ‎--manage‎",
                     "nodeRemoved": "המחשב שלו הוסר: העבר את התזמון למחשב אחר",
                     "nodeUnsupported": "הצומת במחשב שלו ישן מדי: עדכן אותו"
                 },
@@ -6565,9 +6565,9 @@
                 },
                 "limits": {
                     "title": "מגבלות משאבים",
-                    "hint": "הצומת אוכף את הנמוך מבין דגלי ההפעלה שלו (--concurrency, --max-cpu, --max-memory) לבין התקרה הזו, החל מפעימת הלב הבאה שלו. תקרה יכולה רק להוריד את מה שהמכונה עושה, והתקנה מחדש במכונה הזו לא יכולה לבטל אותה. השאירו שדה ריק כדי שלא תהיה לו תקרה.",
+                    "hint": "הצומת אוכף את הנמוך מבין דגלי ההפעלה שלו (‎--concurrency‎, --max-cpu, --max-memory) לבין התקרה הזו, החל מפעימת הלב הבאה שלו. תקרה יכולה רק להוריד את מה שהמכונה עושה, והתקנה מחדש במכונה הזו לא יכולה לבטל אותה. השאירו שדה ריק כדי שלא תהיה לו תקרה.",
                     "enforcing": "נאכף: {jobs} Jobs במקביל · CPU {cpu} · זיכרון {memory}",
-                    "notReported": "הצומת הזה לא מדווח על מגבלות (Daemon ישן יותר, או כזה שלא הופעל עם --work).",
+                    "notReported": "הצומת הזה לא מדווח על מגבלות (Daemon ישן יותר, או כזה שלא הופעל עם ‎--work‎).",
                     "noCeilingValue": "ללא תקרה",
                     "ceilingSummary": "תקרת הפלטפורמה: {jobs} Jobs · CPU {cpu} · זיכרון {memory}",
                     "noCeiling": "אין תקרת פלטפורמה: הצומת פועל לפי המגבלות שלו.",
@@ -6910,7 +6910,7 @@
                     "url": "כתובת המאגר",
                     "name": "שם",
                     "mountPath": "נתיב עיגון",
-                    "mountPathHint": "מעוגן ב-/workspace/{path}",
+                    "mountPathHint": "מעוגן ב-‎/workspace/{path}‎",
                     "defaultBranch": "ענף ברירת מחדל",
                     "credentialKey": "מפתח פרטי גישה",
                     "credentialInstallation": "בחר התקנה",
@@ -6936,7 +6936,7 @@
                     "masked": "קובצי env שמורים: {count}. התוכן מוסתר עד שתחשוף אותו.",
                     "reveal": "חשוף",
                     "revealError": "טעינת קובצי env נכשלה",
-                    "add": "הוסף קובץ .env",
+                    "add": "הוסף קובץ ‎.env‎",
                     "remove": "הסר קובץ",
                     "saveAll": "שמור הכול",
                     "saved": "קובצי env נשמרו",
@@ -16067,11 +16067,11 @@
             "errors": {
                 "failed": "לא ניתן היה להגדיר את זהות git.",
                 "readFailed": "לא ניתן היה לקרוא את הגדרות git.",
-                "needsManage": "הפעילו את הצומת עם --manage ב-{node} כדי לקרוא את הגדרות git שלו."
+                "needsManage": "הפעילו את הצומת עם ‎--manage‎ ב-{node} כדי לקרוא את הגדרות git שלו."
             },
             "line": {
                 "loading": "קורא את git ב-{node}…",
-                "needsManage": "Git ב-{node}: הבדיקה דורשת --manage",
+                "needsManage": "Git ב-{node}: הבדיקה דורשת ‎--manage‎",
                 "unknown": "Git ב-{node}: לא ניתן היה לבדוק",
                 "summary": "Git ב-{node}   שם {name} · אימייל {email} · Ever Works יכולה לדחוף עבור סוכנים {push}"
             }
@@ -16118,7 +16118,7 @@
             },
             "reasons": {
                 "offline": "מנותק",
-                "needsWork": "דורש --work ב-{node}",
+                "needsWork": "דורש ‎--work‎ ב-{node}",
                 "missingCli": "{agent} צריך את {cli}",
                 "noSlot": "אין מקום פנוי לסוכן",
                 "notPinned": "לא המחשב ש-{agent} נעוץ אליו",
@@ -16397,7 +16397,7 @@
                 "internal": "משהו השתבש"
             },
             "states": {
-                "consentMissing": "ניהול עותקי עבודה דורש --manage ב-{name}. הריצו את הפקודה הזו ב-{name}:",
+                "consentMissing": "ניהול עותקי עבודה דורש ‎--manage‎ ב-{name}. הריצו את הפקודה הזו ב-{name}:",
                 "offline": "{name} מנותק: {count, plural, one {עותק העבודה היחיד שלו מוצג} two {שני עותקי העבודה שלו מוצגים} other {# עותקי העבודה שלו מוצגים}} לפי המצב הידוע האחרון ({age}).",
                 "lastKnown": "מוצג לפי המצב הידוע האחרון: {hint}",
                 "empty": "אין עדיין עותקי עבודה. הוסיפו תיקיית קוד במחשב וסרקו אותו.",
@@ -16442,11 +16442,11 @@
                 "credentialStripped": "כתובת המאגר המרוחק כללה פרטי גישה, והם הוסרו",
                 "reaperNote": "{note}"
             },
-            "confirmArchive": "להעביר את {name} לסל? התיקייה עצמה לא תשתנה.",
+            "confirmArchive": "להעביר את ‎{name}‎ לסל? התיקייה עצמה לא תשתנה.",
             "disabled": {
-                "scan": "לסריקה, המחשב צריך להיות מחובר עם --manage",
+                "scan": "לסריקה, המחשב צריך להיות מחובר עם ‎--manage‎",
                 "offline": "{name} מנותק",
-                "consentMissing": "דורש --manage ב-{name}",
+                "consentMissing": "דורש ‎--manage‎ ב-{name}",
                 "notAllowed": "רק הבעלים של {name} יכולים לנהל את עותקי העבודה שלו",
                 "killSwitch": "כל המחשבים נעצרו",
                 "missing": "התיקייה כבר לא קיימת",
@@ -16485,7 +16485,7 @@
                 "title": "עותק עבודה חדש",
                 "where": "מחשב",
                 "offline": "מנותק",
-                "needsManage": "דורש --manage",
+                "needsManage": "דורש ‎--manage‎",
                 "how": "אופן היצירה",
                 "clone": "שכפול חדש",
                 "worktree": "worktree של עותק עבודה שקיים כאן",
@@ -16498,7 +16498,7 @@
                 "branchNote": "לשם שכבר קיים במאגר המרוחק או בעותק עבודה אחר תתווסף הסיומת -2, -3, …",
                 "branchPlaceholderClone": "ענף ברירת המחדל של המאגר",
                 "branchNoteClone": "השאירו ריק כדי להישאר בענף ברירת המחדל של המאגר.",
-                "container": "הרצת הפעלות בקונטיינר (התיקייה ממופה ל-/workspace)",
+                "container": "הרצת הפעלות בקונטיינר (התיקייה ממופה ל-‎/workspace‎)",
                 "containerWindows": "לא זמין במחשבי Windows",
                 "containerNoDocker": "דורש Docker ב-{name}",
                 "sharedFolders": "תיקיות משותפות (מקושרות, לא מועתקות)",
@@ -16601,7 +16601,21 @@
                     "warn": "אזהרה",
                     "info": "הערה"
                 },
-                "since": "התחיל {time}"
+                "since": "התחיל {time}",
+                "actions": {
+                    "open": "פתח",
+                    "answer": "ענה",
+                    "showCommand": "הצג פקודה",
+                    "changeLimits": "שנה את המגבלות",
+                    "clearLimit": "נקה את המגבלה עכשיו",
+                    "clearLimits": "נקה את המגבלות עכשיו",
+                    "start": "הפעל",
+                    "cancelRun": "בטל את הרצת ה-workflow…",
+                    "powerOn": "הדלק…",
+                    "powerOff": "כבה…",
+                    "destroy": "השמד…",
+                    "remove": "הסר…"
+                }
             },
             "computers": {
                 "heading": "מחשבים",
@@ -17242,6 +17256,11 @@
                 "output": "פלט",
                 "fullOutput": "פתח את הפלט המלא",
                 "truncated": "החלק האמצעי נשמר במחשב"
+            },
+            "neverRuns": {
+                "consent-missing": "לעולם לא ירוץ · הניהול כבוי: הריצו `ever-works-node start --manage` ב-{computer}",
+                "node-removed": "לעולם לא ירוץ · המחשב הוסר: העבירו את התזמון למחשב אחר",
+                "node-unsupported": "לעולם לא ירוץ · עדכנו את הצומת ב-{computer}"
             }
         },
         "commands": {
@@ -17266,7 +17285,7 @@
                 "reasons": {
                     "offline": "מנותק · נראה לאחרונה לפני {time}",
                     "offlineNever": "מנותק",
-                    "manageOff": "הניהול כבוי: הפעילו את הצומת עם --manage",
+                    "manageOff": "הניהול כבוי: הפעילו את הצומת עם ‎--manage‎",
                     "notAllowed": "הבעלים של {name} לא הרשו לכם להריץ בו פקודות",
                     "paused": "מושהה",
                     "disabled": "מושבת",
@@ -17374,7 +17393,7 @@
                 "consentWork": "סוכנים צריכים שקבלת עבודה תופעל במחשב הזה: ever-works-node start --work",
                 "daemonDown": "ה-Daemon של ההפעלות לא רץ ב-{node}: {reason}",
                 "daemonDownNoReason": "ה-Daemon של ההפעלות לא רץ ב-{node}.",
-                "daemonDownBody": "הוא עולה מעצמו כל עוד הצומת רץ עם --manage או --work. אם הוא ממשיך להיכשל, הריצו ever-works-node doctor ב-{node} כדי לראות למה.",
+                "daemonDownBody": "הוא עולה מעצמו כל עוד הצומת רץ עם ‎--manage‎ או ‎--work‎. אם הוא ממשיך להיכשל, הריצו ever-works-node doctor ב-{node} כדי לראות למה.",
                 "offline": "{node} מנותק, נראה לאחרונה {relative}. ההפעלות שהיו בו מופיעות למטה עם המסך האחרון של כל אחת.",
                 "offlineNever": "{node} מנותק. ההפעלות שהיו בו מופיעות למטה עם המסך האחרון של כל אחת.",
                 "retry": "נסה שוב",
@@ -17412,7 +17431,7 @@
                 "what": "מה",
                 "where": "איפה",
                 "folderLabel": "תיקייה ב-{node}",
-                "folderPlaceholder": "~/code/app",
+                "folderPlaceholder": "‎~/code/app‎",
                 "recent": "אחרונות",
                 "inFolder": "בתיקייה הזו",
                 "worktreeLater": "worktrees חדשים יגיעו יחד עם עותקי העבודה",
@@ -17429,7 +17448,7 @@
                 "costOwner": "ההפעלה הזו משתמשת בהתחברות שלכם ל-{provider} ב-{node}. Ever Works לא מחייבת עליה אסימונים.",
                 "costShell": "shell ב-{node}, עם ההתחברות שלכם. אין עליו שום חיוב.",
                 "costAgent": "{agent} רץ מבודד ב-{node}: עם הגדרות משלו, אף פעם לא שלכם. ההרצה מופיעה תחת פעילות ← הרצות עם העלות שלה.",
-                "noConsent": "הפעלות הבעלים דורשות --manage ב-{node}.",
+                "noConsent": "הפעלות הבעלים דורשות ‎--manage‎ ב-{node}.",
                 "failed": "לא ניתן היה להתחיל את ההפעלה.",
                 "agentPick": "סוכן",
                 "noAgents": "עדיין אין לכם סוכנים. צרו קודם סוכן בדף הסוכנים.",
@@ -17925,7 +17944,7 @@
                 "gone": "כבר לא קיים",
                 "failed": "נכשל",
                 "openFile": "פתח קובץ…",
-                "openFilePlaceholder": "פתח קובץ… למשל /var/log/nginx/error.log",
+                "openFilePlaceholder": "פתח קובץ… למשל ‎/var/log/nginx/error.log‎",
                 "openFileNotAbsolute": "הקלידו נתיב מלא שמתחיל ב-/ או באות כונן."
             },
             "viewer": {
@@ -17977,7 +17996,7 @@
                 "listError": "לא ניתן היה להציג את רשימת היומנים ב-{node}.",
                 "tryAgain": "נסה שוב",
                 "empty": "אין עדיין מה לקרוא ב-{node}",
-                "emptyBody": "אין קובצי יומן בתיקיות המשותפות של המחשב הזה, אין קונטיינרים, ולמשתמש של הצומת אין הרשאה לקרוא את יומן המערכת. שתפו תיקייה עם --files-root או התקינו Docker, וחזרו לכאן.",
+                "emptyBody": "אין קובצי יומן בתיקיות המשותפות של המחשב הזה, אין קונטיינרים, ולמשתמש של הצומת אין הרשאה לקרוא את יומן המערכת. שתפו תיקייה עם ‎--files-root‎ או התקינו Docker, וחזרו לכאן.",
                 "offline": "{node} מנותק, נראה לאחרונה {relative}.",
                 "offlineNever": "{node} מנותק.",
                 "unreachable": "אין כרגע חיבור אל {node}.",
@@ -18173,7 +18192,7 @@
             "menu": {
                 "addItem": "מחשב וירטואלי חדש…",
                 "newOnHost": "מחשב וירטואלי חדש…",
-                "noHost": "עדיין אין ב-Fleet שלכם מחשב שיכול לארח מחשבים וירטואליים: נדרש מחשב Linux או macOS עם Docker, שהצומת בו הופעל עם --manage"
+                "noHost": "עדיין אין ב-Fleet שלכם מחשב שיכול לארח מחשבים וירטואליים: נדרש מחשב Linux או macOS עם Docker, שהצומת בו הופעל עם ‎--manage‎"
             },
             "create": {
                 "title": "מחשב וירטואלי חדש",
@@ -18202,9 +18221,9 @@
             },
             "reasons": {
                 "offline": "{name} מנותק",
-                "consentMissing": "האפשרות ניהול כבויה: הפעילו את הצומת עם --manage ב-{name}",
+                "consentMissing": "האפשרות ניהול כבויה: הפעילו את הצומת עם ‎--manage‎ ב-{name}",
                 "noDocker": "Docker לא נמצא ב-{name}",
-                "noKvm": "מכונות Windows וירטואליות דורשות /dev/kvm במארח Linux x86-64",
+                "noKvm": "מכונות Windows וירטואליות דורשות ‎/dev/kvm‎ במארח Linux x86-64",
                 "windowsHost": "{name} לא יכול לארח מחשבים וירטואליים",
                 "isVirtual": "{name} לא יכול לארח: הוא עצמו מחשב וירטואלי",
                 "limit": "{name} כבר מארח {limit} מחשבים וירטואליים",

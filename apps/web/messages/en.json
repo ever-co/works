@@ -16781,7 +16781,21 @@
                     "warn": "Warning",
                     "info": "Note"
                 },
-                "since": "since {time}"
+                "since": "since {time}",
+                "actions": {
+                    "open": "Open",
+                    "answer": "Answer",
+                    "showCommand": "Show command",
+                    "changeLimits": "Change limits",
+                    "clearLimit": "Clear limit now",
+                    "clearLimits": "Clear limits now",
+                    "start": "Start",
+                    "cancelRun": "Cancel workflow run…",
+                    "powerOn": "Power on…",
+                    "powerOff": "Power off…",
+                    "destroy": "Destroy…",
+                    "remove": "Remove…"
+                }
             },
             "computers": {
                 "heading": "Computers",
@@ -17452,6 +17466,11 @@
                 "output": "output",
                 "fullOutput": "Open full output",
                 "truncated": "the middle is kept on the computer"
+            },
+            "neverRuns": {
+                "consent-missing": "NEVER RUNS · needs --manage — run `ever-works-node start --manage` on {computer}",
+                "node-removed": "NEVER RUNS · computer removed — move it to another computer",
+                "node-unsupported": "NEVER RUNS · update the node on {computer}"
             }
         },
         "commands": {

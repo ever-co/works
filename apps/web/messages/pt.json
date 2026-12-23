@@ -16602,7 +16602,21 @@
                     "warn": "Aviso",
                     "info": "Observação"
                 },
-                "since": "começou {time}"
+                "since": "começou {time}",
+                "actions": {
+                    "open": "Abrir",
+                    "answer": "Responder",
+                    "showCommand": "Mostrar comando",
+                    "changeLimits": "Alterar limites",
+                    "clearLimit": "Limpar o limite agora",
+                    "clearLimits": "Limpar os limites agora",
+                    "start": "Iniciar",
+                    "cancelRun": "Cancelar execução do fluxo de trabalho…",
+                    "powerOn": "Ligar…",
+                    "powerOff": "Desligar…",
+                    "destroy": "Destruir…",
+                    "remove": "Remover…"
+                }
             },
             "computers": {
                 "heading": "Computadores",
@@ -17243,6 +17257,11 @@
                 "output": "saída",
                 "fullOutput": "Abrir saída completa",
                 "truncated": "o meio fica guardado no computador"
+            },
+            "neverRuns": {
+                "consent-missing": "NUNCA EXECUTA · o gerenciamento está desativado: execute `ever-works-node start --manage` no computador {computer}",
+                "node-removed": "NUNCA EXECUTA · o computador foi removido: mova o agendamento para outro computador",
+                "node-unsupported": "NUNCA EXECUTA · atualize o nó no computador {computer}"
             }
         },
         "commands": {

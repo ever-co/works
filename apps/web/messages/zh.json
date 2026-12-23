@@ -16602,7 +16602,21 @@
                     "warn": "警告",
                     "info": "提示"
                 },
-                "since": "{time}开始"
+                "since": "{time}开始",
+                "actions": {
+                    "open": "打开",
+                    "answer": "回答",
+                    "showCommand": "显示命令",
+                    "changeLimits": "更改限额",
+                    "clearLimit": "立即解除限额",
+                    "clearLimits": "立即解除所有限额",
+                    "start": "启动",
+                    "cancelRun": "取消工作流运行…",
+                    "powerOn": "开机…",
+                    "powerOff": "关机…",
+                    "destroy": "销毁…",
+                    "remove": "移除…"
+                }
             },
             "computers": {
                 "heading": "计算机",
@@ -17243,6 +17257,11 @@
                 "output": "输出",
                 "fullOutput": "打开完整输出",
                 "truncated": "中间部分保留在计算机上"
+            },
+            "neverRuns": {
+                "consent-missing": "永不运行 · 管理未启用：请在 {computer} 上运行 `ever-works-node start --manage`",
+                "node-removed": "永不运行 · 计算机已移除：请将计划移到另一台计算机",
+                "node-unsupported": "永不运行 · 请更新 {computer} 上的节点"
             }
         },
         "commands": {

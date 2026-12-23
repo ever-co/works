@@ -16602,7 +16602,21 @@
                     "warn": "คำเตือน",
                     "info": "หมายเหตุ"
                 },
-                "since": "ตั้งแต่ {time}"
+                "since": "ตั้งแต่ {time}",
+                "actions": {
+                    "open": "เปิด",
+                    "answer": "ตอบ",
+                    "showCommand": "แสดงคำสั่ง",
+                    "changeLimits": "เปลี่ยนขีดจำกัด",
+                    "clearLimit": "ล้างขีดจำกัดตอนนี้",
+                    "clearLimits": "ล้างขีดจำกัดทั้งหมดตอนนี้",
+                    "start": "เริ่ม",
+                    "cancelRun": "ยกเลิกการรันเวิร์กโฟลว์…",
+                    "powerOn": "เปิดเครื่อง…",
+                    "powerOff": "ปิดเครื่อง…",
+                    "destroy": "ทำลาย…",
+                    "remove": "นำออก…"
+                }
             },
             "computers": {
                 "heading": "คอมพิวเตอร์",
@@ -17243,6 +17257,11 @@
                 "output": "เอาต์พุต",
                 "fullOutput": "เปิดเอาต์พุตทั้งหมด",
                 "truncated": "ส่วนกลางเก็บไว้บนคอมพิวเตอร์"
+            },
+            "neverRuns": {
+                "consent-missing": "จะไม่รันเลย · ยังไม่ได้เปิดการจัดการ: รัน `ever-works-node start --manage` บน {computer}",
+                "node-removed": "จะไม่รันเลย · คอมพิวเตอร์ถูกนำออกแล้ว: ย้ายกำหนดเวลาไปยังคอมพิวเตอร์เครื่องอื่น",
+                "node-unsupported": "จะไม่รันเลย · อัปเดตโหนดบน {computer}"
             }
         },
         "commands": {

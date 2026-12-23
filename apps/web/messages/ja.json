@@ -16602,7 +16602,21 @@
                     "warn": "警告",
                     "info": "参考"
                 },
-                "since": "{time}から"
+                "since": "{time}から",
+                "actions": {
+                    "open": "開く",
+                    "answer": "回答する",
+                    "showCommand": "コマンドを表示",
+                    "changeLimits": "上限を変更",
+                    "clearLimit": "上限を今すぐ解除",
+                    "clearLimits": "すべての上限を今すぐ解除",
+                    "start": "起動",
+                    "cancelRun": "ワークフロー実行をキャンセル…",
+                    "powerOn": "電源を入れる…",
+                    "powerOff": "電源を切る…",
+                    "destroy": "破棄…",
+                    "remove": "削除…"
+                }
             },
             "computers": {
                 "heading": "コンピューター",
@@ -17243,6 +17257,11 @@
                 "output": "出力",
                 "fullOutput": "出力全体を開く",
                 "truncated": "中間部分はコンピューターに保存されています"
+            },
+            "neverRuns": {
+                "consent-missing": "実行されません · 管理が有効になっていません。{computer} で `ever-works-node start --manage` を実行してください",
+                "node-removed": "実行されません · コンピューターが削除されました。別のコンピューターに移してください",
+                "node-unsupported": "実行されません · {computer} のノードを更新してください"
             }
         },
         "commands": {
