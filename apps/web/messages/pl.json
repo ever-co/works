@@ -5482,7 +5482,8 @@
                     "skills": "Umiejętności i ich powiązania",
                     "tasks": "Zadania",
                     "taskChat": "Wątki czatu zadań",
-                    "taskChatNote": "Wątki czatu mogą znacznie zwiększyć rozmiar. Włączaj je tylko wtedy, gdy ich potrzebujesz."
+                    "taskChatNote": "Wątki czatu mogą znacznie zwiększyć rozmiar. Włączaj je tylko wtedy, gdy ich potrzebujesz.",
+                    "knowledgeBaseNote": "Dokumenty z bazy wiedzy nie są częścią eksportu."
                 },
                 "exportButton": "Eksportuj dane",
                 "exporting": "Eksportowanie...",
@@ -5504,6 +5505,9 @@
                     "works": "Works",
                     "items": "Elementy",
                     "userPlugins": "Wtyczki użytkownika",
+                    "agents": "Agenci",
+                    "skills": "Umiejętności",
+                    "tasks": "Zadania",
                     "version": "Wersja formatu",
                     "missingPlugins": "Te wtyczki nie są zainstalowane i zostaną pominięte",
                     "conflicts": "Konflikty identyfikatorów",

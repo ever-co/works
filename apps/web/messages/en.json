@@ -6054,7 +6054,8 @@
                     "skills": "Skills and their bindings",
                     "tasks": "Tasks",
                     "taskChat": "Task chat threads",
-                    "taskChatNote": "Chat threads can make this much larger. Turn them on only when you need them."
+                    "taskChatNote": "Chat threads can make this much larger. Turn them on only when you need them.",
+                    "knowledgeBaseNote": "Knowledge Base documents are not part of the export."
                 },
                 "exportButton": "Export Data",
                 "exporting": "Exporting...",
@@ -6076,6 +6077,9 @@
                     "works": "Works",
                     "items": "Items",
                     "userPlugins": "User Plugins",
+                    "agents": "Agents",
+                    "skills": "Skills",
+                    "tasks": "Tasks",
                     "version": "Format Version",
                     "missingPlugins": "These plugins are not installed and will be skipped",
                     "conflicts": "Slug Conflicts",

@@ -5482,7 +5482,8 @@
                     "skills": "Vaardigheden en hun bindings",
                     "tasks": "Taken",
                     "taskChat": "Chatgesprekken van taken",
-                    "taskChatNote": "Chatgesprekken kunnen het geheel flink groter maken. Zet ze alleen aan als je ze nodig hebt."
+                    "taskChatNote": "Chatgesprekken kunnen het geheel flink groter maken. Zet ze alleen aan als je ze nodig hebt.",
+                    "knowledgeBaseNote": "Documenten uit de kennisbank maken geen deel uit van de export."
                 },
                 "exportButton": "Gegevens exporteren",
                 "exporting": "Bezig met exporteren...",
@@ -5504,6 +5505,9 @@
                     "works": "Works",
                     "items": "Items",
                     "userPlugins": "Gebruikersplug-ins",
+                    "agents": "Agenten",
+                    "skills": "Vaardigheden",
+                    "tasks": "Taken",
                     "version": "Formaatversie",
                     "missingPlugins": "Deze plug-ins zijn niet geïnstalleerd en worden overgeslagen",
                     "conflicts": "Slug-conflicten",

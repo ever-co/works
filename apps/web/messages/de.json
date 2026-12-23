@@ -5723,7 +5723,8 @@
                     "skills": "Fähigkeiten und ihre Bindungen",
                     "tasks": "Aufgaben",
                     "taskChat": "Chatverläufe der Aufgaben",
-                    "taskChatNote": "Chatverläufe können den Umfang stark vergrößern. Aktivieren Sie sie nur, wenn Sie sie brauchen."
+                    "taskChatNote": "Chatverläufe können den Umfang stark vergrößern. Aktivieren Sie sie nur, wenn Sie sie brauchen.",
+                    "knowledgeBaseNote": "Dokumente der Wissensdatenbank sind nicht Teil des Exports."
                 },
                 "exportButton": "Daten exportieren",
                 "exporting": "Exportiere…",
@@ -5745,6 +5746,9 @@
                     "works": "Works",
                     "items": "Einträge",
                     "userPlugins": "Benutzer-Plugins",
+                    "agents": "Agenten",
+                    "skills": "Fähigkeiten",
+                    "tasks": "Aufgaben",
                     "version": "Formatversion",
                     "missingPlugins": "Diese Plugins sind nicht installiert und werden übersprungen",
                     "conflicts": "Slug-Konflikte",

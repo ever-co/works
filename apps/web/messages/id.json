@@ -5482,7 +5482,8 @@
                     "skills": "Keterampilan dan penyambungannya",
                     "tasks": "Tugas",
                     "taskChat": "Utas obrolan tugas",
-                    "taskChatNote": "Utas obrolan bisa membuat ukurannya jauh lebih besar. Aktifkan hanya saat Anda membutuhkannya."
+                    "taskChatNote": "Utas obrolan bisa membuat ukurannya jauh lebih besar. Aktifkan hanya saat Anda membutuhkannya.",
+                    "knowledgeBaseNote": "Dokumen Basis Pengetahuan tidak termasuk dalam ekspor."
                 },
                 "exportButton": "Ekspor Data",
                 "exporting": "Mengekspor...",
@@ -5504,6 +5505,9 @@
                     "works": "Works",
                     "items": "Item",
                     "userPlugins": "Plugin Pengguna",
+                    "agents": "Agen",
+                    "skills": "Keterampilan",
+                    "tasks": "Tugas",
                     "version": "Versi Format",
                     "missingPlugins": "Plugin ini tidak terinstal dan akan dilewati",
                     "conflicts": "Konflik Slug",

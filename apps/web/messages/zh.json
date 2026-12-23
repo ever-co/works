@@ -5482,7 +5482,8 @@
                     "skills": "技能及其绑定",
                     "tasks": "任务",
                     "taskChat": "任务聊天记录",
-                    "taskChatNote": "聊天记录可能会让体积大幅增加。仅在需要时开启。"
+                    "taskChatNote": "聊天记录可能会让体积大幅增加。仅在需要时开启。",
+                    "knowledgeBaseNote": "知识库文档不包含在导出内容中。"
                 },
                 "exportButton": "导出数据",
                 "exporting": "正在导出...",
@@ -5504,6 +5505,9 @@
                     "works": "Works",
                     "items": "项目",
                     "userPlugins": "用户插件",
+                    "agents": "智能体",
+                    "skills": "技能",
+                    "tasks": "任务",
                     "version": "格式版本",
                     "missingPlugins": "这些插件未安装，将被跳过",
                     "conflicts": "Slug 冲突",

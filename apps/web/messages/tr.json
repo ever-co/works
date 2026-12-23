@@ -5482,7 +5482,8 @@
                     "skills": "Yetenekler ve bağlantıları",
                     "tasks": "Görevler",
                     "taskChat": "Görev sohbet dizileri",
-                    "taskChatNote": "Sohbet dizileri boyutu çok büyütebilir. Yalnızca gerektiğinde açın."
+                    "taskChatNote": "Sohbet dizileri boyutu çok büyütebilir. Yalnızca gerektiğinde açın.",
+                    "knowledgeBaseNote": "Bilgi Tabanı belgeleri dışa aktarmaya dahil değildir."
                 },
                 "exportButton": "Veriyi Dışa Aktar",
                 "exporting": "Dışa aktarılıyor...",
@@ -5504,6 +5505,9 @@
                     "works": "Works",
                     "items": "Öğeler",
                     "userPlugins": "Kullanıcı Eklentileri",
+                    "agents": "Ajanlar",
+                    "skills": "Yetenekler",
+                    "tasks": "Görevler",
                     "version": "Biçim Sürümü",
                     "missingPlugins": "Bu eklentiler yüklü değil ve atlanacak",
                     "conflicts": "Slug Çakışmaları",
