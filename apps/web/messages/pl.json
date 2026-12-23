@@ -7875,6 +7875,7 @@
                         "emailPlaceholder": "zostaw puste, aby przekazać ręcznie"
                     },
                     "errors": {
+                        "notPermitted": "Twoja rola w tym Work nie pozwala utworzyć tego zaproszenia. Poproś właściciela Work o jego wysłanie.",
                         "emailRequired": "Adres e-mail jest wymagany.",
                         "providerUsernameRequired": "Nazwa użytkownika u dostawcy jest wymagana dla zaproszeń do przejęcia własności.",
                         "failed": "Nie udało się zaprosić członka. Spróbuj ponownie."

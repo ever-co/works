@@ -7875,6 +7875,7 @@
                         "emailPlaceholder": "留空以手动发送"
                     },
                     "errors": {
+                        "notPermitted": "你在此 Work 中的角色无法创建此邀请。请让该 Work 的所有者发送。",
                         "emailRequired": "电子邮件地址为必填项。",
                         "providerUsernameRequired": "所有者认领邀请需要填写提供商用户名。",
                         "failed": "邀请成员失败。请重试。"

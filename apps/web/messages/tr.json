@@ -7875,6 +7875,7 @@
                         "emailPlaceholder": "elle iletmek için boş bırakın"
                     },
                     "errors": {
+                        "notPermitted": "Bu Work'teki rolünüz bu daveti oluşturmanıza izin vermiyor. Göndermesi için Work'ün bir sahibinden isteyin.",
                         "emailRequired": "E-posta adresi gereklidir.",
                         "providerUsernameRequired": "Sahiplik talebi davetleri için sağlayıcı kullanıcı adı gereklidir.",
                         "failed": "Üye davet etme başarısız. Lütfen tekrar deneyin."

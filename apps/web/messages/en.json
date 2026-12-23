@@ -8373,6 +8373,7 @@
                         "emailPlaceholder": "leave blank to deliver manually"
                     },
                     "errors": {
+                        "notPermitted": "Your role on this Work does not let you create this invite. Ask an owner of the Work to send it.",
                         "emailRequired": "Email address is required.",
                         "providerUsernameRequired": "Provider username is required for owner-claim invitations.",
                         "failed": "Failed to invite member. Please try again."

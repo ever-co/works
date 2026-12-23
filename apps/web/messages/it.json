@@ -7875,6 +7875,7 @@
                         "emailPlaceholder": "lascia vuoto per consegna manuale"
                     },
                     "errors": {
+                        "notPermitted": "Il tuo ruolo in questo Work non ti consente di creare questo invito. Chiedi a un proprietario del Work di inviarlo.",
                         "emailRequired": "L'indirizzo email è obbligatorio.",
                         "providerUsernameRequired": "Il nome utente presso il fornitore è obbligatorio per gli inviti di rivendicazione della proprietà.",
                         "failed": "Impossibile invitare il membro. Riprova."

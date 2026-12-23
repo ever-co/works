@@ -7875,6 +7875,7 @@
                         "emailPlaceholder": "để trống để tự gửi"
                     },
                     "errors": {
+                        "notPermitted": "Vai trò của bạn trong Work này không cho phép tạo lời mời này. Hãy nhờ một chủ sở hữu của Work gửi lời mời.",
                         "emailRequired": "Địa chỉ email là bắt buộc.",
                         "providerUsernameRequired": "Lời mời nhận quyền sở hữu cần tên người dùng tại nhà cung cấp.",
                         "failed": "Không thể mời thành viên. Vui lòng thử lại."

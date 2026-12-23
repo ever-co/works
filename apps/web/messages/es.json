@@ -8116,6 +8116,7 @@
                         "emailPlaceholder": "déjelo vacío para entrega manual"
                     },
                     "errors": {
+                        "notPermitted": "Tu rol en este Work no te permite crear esta invitación. Pide a un propietario del Work que la envíe.",
                         "emailRequired": "La dirección de correo electrónico es obligatoria.",
                         "providerUsernameRequired": "El nombre de usuario del proveedor es obligatorio para las invitaciones de reclamación de propiedad.",
                         "failed": "No se pudo invitar al miembro. Inténtalo de nuevo."

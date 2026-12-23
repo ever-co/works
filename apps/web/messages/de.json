@@ -8116,6 +8116,7 @@
                         "emailPlaceholder": "leer lassen für manuelle Übergabe"
                     },
                     "errors": {
+                        "notPermitted": "Ihre Rolle in diesem Work erlaubt diese Einladung nicht. Bitten Sie einen Eigentümer des Works, sie zu senden.",
                         "emailRequired": "E-Mail-Adresse ist erforderlich.",
                         "providerUsernameRequired": "Für Einladungen zur Eigentümerübernahme ist der Benutzername beim Anbieter erforderlich.",
                         "failed": "Fehler beim Einladen des Mitglieds. Bitte versuchen Sie es erneut."

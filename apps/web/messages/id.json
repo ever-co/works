@@ -7875,6 +7875,7 @@
                         "emailPlaceholder": "kosongkan untuk kirim manual"
                     },
                     "errors": {
+                        "notPermitted": "Peran Anda di Work ini tidak mengizinkan Anda membuat undangan ini. Minta pemilik Work untuk mengirimkannya.",
                         "emailRequired": "Alamat email wajib diisi.",
                         "providerUsernameRequired": "Nama pengguna penyedia wajib diisi untuk undangan klaim kepemilikan.",
                         "failed": "Gagal mengundang anggota. Silakan coba lagi."

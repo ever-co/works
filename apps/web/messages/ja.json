@@ -7875,6 +7875,7 @@
                         "emailPlaceholder": "空欄にすると手動で届けます"
                     },
                     "errors": {
+                        "notPermitted": "この Work でのあなたの役割では、この招待を作成できません。Work のオーナーに送信を依頼してください。",
                         "emailRequired": "メールアドレスが必要です。",
                         "providerUsernameRequired": "オーナー請求の招待にはプロバイダーのユーザー名が必要です。",
                         "failed": "メンバーの招待に失敗しました。もう一度お試しください。"

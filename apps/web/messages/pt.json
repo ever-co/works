@@ -7875,6 +7875,7 @@
                         "emailPlaceholder": "deixe vazio para entrega manual"
                     },
                     "errors": {
+                        "notPermitted": "Sua função neste Work não permite criar este convite. Peça a um proprietário do Work para enviá-lo.",
                         "emailRequired": "Endereço de e-mail é obrigatório.",
                         "providerUsernameRequired": "O nome de usuário no provedor é obrigatório para convites de resgate de propriedade.",
                         "failed": "Falha ao convidar membro. Tente novamente."

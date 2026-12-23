@@ -8116,6 +8116,7 @@
                         "emailPlaceholder": "laisser vide pour remise manuelle"
                     },
                     "errors": {
+                        "notPermitted": "Votre rôle dans ce Work ne vous permet pas de créer cette invitation. Demandez à un propriétaire du Work de l'envoyer.",
                         "emailRequired": "L'adresse e-mail est requise.",
                         "providerUsernameRequired": "Le nom d'utilisateur chez le fournisseur est requis pour les invitations de réclamation de propriété.",
                         "failed": "Échec de l'invitation du membre. Veuillez réessayer."
