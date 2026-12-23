@@ -110,16 +110,18 @@ describe('the report tools', () => {
         });
     });
 
-    it('count by day when the field is a time', async () => {
+    it('count by day, oldest first, when the field is a time', async () => {
         answerWith([
-            { createdAt: '2026-12-01T08:00:00.000Z' },
-            { createdAt: '2026-12-01T17:30:00.000Z' },
-            { createdAt: '2026-12-02T09:00:00.000Z' },
+            { createdAt: '2026-12-10T09:00:00.000Z' },
+            { createdAt: '2026-12-02T17:30:00.000Z' },
+            { createdAt: null },
+            { createdAt: '2026-12-02T08:00:00.000Z' },
         ]);
         expect((await build(buildReportTools('de'), 'tasks', 'createdAt')).artifact).toMatchObject({
             data: [
-                { label: '01.12.2026', count: 2 },
-                { label: '02.12.2026', count: 1 },
+                { label: '02.12.2026', count: 2 },
+                { label: '10.12.2026', count: 1 },
+                { label: 'Unbekannt', count: 1 },
             ],
         });
     });
@@ -129,7 +131,8 @@ describe('the report tools', () => {
         answerWith([{ workId: '3f0c1d52-9a77-4c1e-8f43-2b6d5e7a9c10' }, { workId: null }]);
         const refused = await build(tools, 'tasks', 'workId');
         expect(refused.artifact).toBeUndefined();
-        expect(refused.error).toContain('Group by another field');
+        expect(refused.error).toBe('Anfrage fehlgeschlagen');
+        expect(refused.hint).toContain('Group by another field');
 
         answerWith([{ aiProviderId: 'openrouter' }]);
         const { artifact } = await build(tools, 'agents', 'aiProviderId');

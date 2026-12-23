@@ -52,6 +52,20 @@ export function isInstant(value: unknown): value is string {
     return !Number.isNaN(Date.parse(value));
 }
 
+function timeOf(value: unknown): number {
+    return isInstant(value) ? Date.parse(value) : Number.MAX_SAFE_INTEGER;
+}
+
+/** Oldest first when the field holds times, so that the days of a chart follow each other. */
+export function inOrderOfTime(
+    rows: Record<string, unknown>[],
+    field: string,
+): Record<string, unknown>[] {
+    const holdsTimes = rows.some((row) => isInstant(row[field]));
+    if (!holdsTimes) return rows;
+    return [...rows].sort((a, b) => timeOf(a[field]) - timeOf(b[field]));
+}
+
 export function labelize(value: unknown): string {
     if (value === undefined || value === null || value === '') return 'Unknown';
     return String(value)

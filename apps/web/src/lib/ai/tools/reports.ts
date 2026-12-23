@@ -13,6 +13,7 @@ import {
     groupCountChart,
     boardArtifact,
     countStat,
+    inOrderOfTime,
     isInstant,
     isRecordId,
 } from './reports-aggregate';
@@ -1209,13 +1210,14 @@ const createBuildReport = (loadTexts: LoadTexts) =>
             if (holdsIds) {
                 return {
                     success: false,
-                    error: `"${groupBy}" holds ids, which say nothing to a person. Group by another field, such as status.`,
+                    error: texts.problem('failed'),
+                    hint: `"${groupBy}" holds ids, which say nothing to a person. Group by another field, such as status.`,
                 };
             }
             const artifact = groupCountChart(
                 texts,
                 SUBJECTS[src.path],
-                rows,
+                inOrderOfTime(rows, groupBy),
                 groupBy,
                 chartType ?? 'bar',
             );
