@@ -386,11 +386,15 @@ export function estimatePaygCents(credits: number, tiers: readonly PaygTier[]): 
     return Math.round(total);
 }
 
-/** `1.00¢`, `0.91¢` — a tier rate for display. */
-export function formatCentsPerCredit(centsPerCredit: string): string {
+/** `1.00¢`, in German `1,00¢` — a tier rate for display. */
+export function formatCentsPerCredit(centsPerCredit: string, locale: string): string {
     const value = Number(centsPerCredit);
     if (!Number.isFinite(value)) return `${centsPerCredit}¢`;
-    return `${value.toFixed(2)}¢`;
+    const rate = value.toLocaleString(locale, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    });
+    return `${rate}¢`;
 }
 
 /**

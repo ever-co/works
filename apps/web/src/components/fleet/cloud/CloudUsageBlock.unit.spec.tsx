@@ -14,6 +14,7 @@ import { isolateLeftToRight } from '@/lib/utils/bidi';
 const actions = vi.hoisted(() => ({ fleetCloudUsageAction: vi.fn() }));
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${Object.values(values).join(',')}` : key,
 }));

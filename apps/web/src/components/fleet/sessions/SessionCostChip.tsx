@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { FleetSessionUsage } from '@ever-works/contracts';
 import { sessionCostChipModel } from '../usage/usage.shared';
 
@@ -19,7 +19,8 @@ export function SessionCostChip({
     tokens?: FleetSessionUsage | null;
 }) {
     const t = useTranslations('fleet.usage');
-    const model = sessionCostChipModel({ costCents, tokens });
+    const locale = useLocale();
+    const model = sessionCostChipModel({ costCents, tokens }, locale);
     if (!model) return null;
     const label =
         model.kind === 'cost'

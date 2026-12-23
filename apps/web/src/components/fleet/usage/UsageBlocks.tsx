@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { RefreshCw } from 'lucide-react';
 import {
     FLEET_USAGE_PERIODS,
@@ -66,7 +66,8 @@ export function UsagePeriodControl({
 
 export function UsageTotals({ view }: { view: FleetUsageView }) {
     const t = useTranslations('fleet.usage.tab');
-    const cost = usageMoney(view.totals.costCents);
+    const locale = useLocale();
+    const cost = usageMoney(view.totals.costCents, locale);
     const price = usagePriceListLine(view);
     return (
         <section className="space-y-1" data-testid="fleet-usage-totals">
@@ -126,6 +127,7 @@ export function UsageByModel({
     onModel: (model: string) => void;
 }) {
     const t = useTranslations('fleet.usage.tab');
+    const locale = useLocale();
     return (
         <section
             className={card}
@@ -155,7 +157,7 @@ export function UsageByModel({
                             </button>
                             <span className="shrink-0 text-xs">
                                 {t('requests', { count: line.requests })} ·{' '}
-                                {usageMoney(line.costCents) ?? t('tokensOnly')}
+                                {usageMoney(line.costCents, locale) ?? t('tokensOnly')}
                             </span>
                         </li>
                     ))}
@@ -209,6 +211,7 @@ export function UsageByComputer({
     now: number;
 }) {
     const t = useTranslations('fleet.usage.tab');
+    const locale = useLocale();
     const roles = new Map(nodes.map((node) => [node.id, node.viewerRole ?? 'owner']));
     return (
         <section
@@ -246,7 +249,7 @@ export function UsageByComputer({
                             </button>
                             <span className="text-xs tabular-nums">
                                 {line.scan.state === 'on'
-                                    ? (usageMoney(line.costCents) ?? t('tokensOnly'))
+                                    ? (usageMoney(line.costCents, locale) ?? t('tokensOnly'))
                                     : '—'}
                             </span>
                             <span className={cn(muted, 'w-full')}>
@@ -267,6 +270,7 @@ export function UsageByComputer({
 
 export function UsageBusiestCheckouts({ view }: { view: FleetUsageView }) {
     const t = useTranslations('fleet.usage.tab');
+    const locale = useLocale();
     if (view.busiestCheckouts.length === 0) return null;
     return (
         <p className="text-sm" data-testid="fleet-usage-checkouts">
@@ -287,7 +291,7 @@ export function UsageBusiestCheckouts({ view }: { view: FleetUsageView }) {
                     )}{' '}
                     <span className={muted}>
                         {t('onComputer', { computer: line.nodeName })}{' '}
-                        {usageMoney(line.costCents) ?? t('tokensOnly')}
+                        {usageMoney(line.costCents, locale) ?? t('tokensOnly')}
                     </span>
                 </span>
             ))}

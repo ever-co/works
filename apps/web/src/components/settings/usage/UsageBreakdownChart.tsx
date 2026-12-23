@@ -1,7 +1,9 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { formatCents, type UsageSummaryGroupRow } from '@/lib/api/credits.shared';
+import type { UsageSummaryGroupRow } from '@/lib/api/credits.shared';
+import { formatMoneyCents, WHOLE_AMOUNT } from '@/lib/utils/money';
 
 interface UsageBreakdownChartProps {
     rows: UsageSummaryGroupRow[];
@@ -27,6 +29,7 @@ export function UsageBreakdownChart({
     testId,
     maxRows = 8,
 }: UsageBreakdownChartProps) {
+    const locale = useLocale();
     const chartData = rows.slice(0, maxRows).map((row) => ({
         label: row.key === null ? unattributedLabel : row.label,
         costCents: row.costCents,
@@ -59,7 +62,9 @@ export function UsageBreakdownChart({
                         tick={{ fontSize: 10 }}
                         axisLine={false}
                         tickLine={false}
-                        tickFormatter={(v: number) => `$${(v / 100).toFixed(0)}`}
+                        tickFormatter={(cents: number) =>
+                            formatMoneyCents(cents, 'usd', locale, WHOLE_AMOUNT)
+                        }
                     />
                     <YAxis
                         type="category"
@@ -70,7 +75,7 @@ export function UsageBreakdownChart({
                         tickLine={false}
                     />
                     <Tooltip
-                        formatter={(value) => formatCents(Number(value))}
+                        formatter={(value) => formatMoneyCents(Number(value), 'usd', locale)}
                         contentStyle={{
                             background: 'rgba(15, 23, 42, 0.9)',
                             border: '1px solid rgba(148, 163, 184, 0.2)',

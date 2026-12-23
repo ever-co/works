@@ -1,7 +1,8 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import { formatMoneyCents } from '@/lib/utils/money';
 import type { Task, TaskRunStatus } from '@/lib/api/tasks';
 
 /**
@@ -48,6 +49,7 @@ export function formatCompactTokens(count: number): string {
 
 export function TaskRunChip({ task }: { task: Task }) {
     const t = useTranslations('dashboard.tasksPage.runChip');
+    const locale = useLocale();
     const run = task.run;
     if (!run) return null;
 
@@ -83,7 +85,7 @@ export function TaskRunChip({ task }: { task: Task }) {
                 amount needs no translated label here. */}
             {run.costCents != null && (
                 <span className="font-mono shrink-0" data-testid="task-run-chip-cost">
-                    ${(run.costCents / 100).toFixed(2)}
+                    {formatMoneyCents(run.costCents, 'usd', locale)}
                 </span>
             )}
         </span>

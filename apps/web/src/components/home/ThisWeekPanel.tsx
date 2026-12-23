@@ -1,11 +1,12 @@
 'use client';
 
 import { Wallet } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { HomeBlock, HomeSpend } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { formatMoneyCents } from '@/lib/utils/money';
 import { HomeBlockShell } from './HomeBlockShell';
 import { formatCount, HOME_SPEND_WINDOW_DAYS, homeCapTone } from './home.shared';
 import { TextArrow } from '@/components/ui/text-arrow';
@@ -39,17 +40,13 @@ interface ThisWeekPanelProps {
  */
 export function ThisWeekPanel({ block, organizationName, onRetry }: ThisWeekPanelProps) {
     const t = useTranslations('dashboard.home');
-    const format = useFormatter();
+    const locale = useLocale();
     const data = block?.status === 'ok' ? block.data : null;
 
     if (data && !data.everSpent) return null;
 
     const state = !block ? 'loading' : block.status === 'failed' || !data ? 'failed' : 'ready';
-    const money = (cents: number) =>
-        format.number(cents / 100, {
-            style: 'currency',
-            currency: (data?.currency || 'usd').toUpperCase(),
-        });
+    const money = (cents: number) => formatMoneyCents(cents, data?.currency || 'usd', locale);
     const scope =
         data?.scope.kind === 'organization'
             ? (organizationName ?? t('thisWeek.organizationScope'))
