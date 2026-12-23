@@ -56,6 +56,9 @@ const SHARED_WORDS: readonly SharedWord[] = [
         key: 'dashboard.settings.profile.fields.emailHelperText',
         words: { fr: 'e-mail', ru: 'электронную почту' },
     },
+    // The menu calls the page Inbox.
+    { key: 'dashboard.tasksPage.detail.runControls.answerInInbox', words: { th: 'กล่องจดหมายเข้า' } },
+    { key: 'dashboard.tasksPage.detail.runControls.fleetLiveHint', words: { th: 'กล่องจดหมายเข้า' } },
 ];
 
 const CASES = SHARED_WORDS.flatMap(({ key, words }) =>
