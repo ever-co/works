@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Pause, Play, Trash2 } from 'lucide-react';
 import type { FleetDesktopRecordingView } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { formatFileBytes } from '../files/files.shared';
 import { DesktopPainter } from './desktop-painter';
 import { DesktopRecordingPlayback, formatRecordingTime } from './desktop-recording-playback';
@@ -23,6 +24,7 @@ const PLAY_TICK_MS = 100;
 
 export function DesktopRecordings({ nodeId, nodeName }: { nodeId: string; nodeName: string }) {
     const t = useTranslations('fleet.desktop.recordings');
+    const dateTimeText = useDateTimeText();
     const [items, setItems] = useState<FleetDesktopRecordingView[] | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [openId, setOpenId] = useState<string | null>(null);
@@ -61,7 +63,7 @@ export function DesktopRecordings({ nodeId, nodeName }: { nodeId: string; nodeNa
                         key={item.viewId}
                         className="flex flex-wrap items-center gap-2 rounded-md border border-border px-2 py-1"
                     >
-                        <span>{new Date(item.startedAt).toLocaleString()}</span>
+                        <span>{dateTimeText(item.startedAt)}</span>
                         <span className="text-muted-foreground">
                             {formatRecordingTime(item.durationMs)}
                         </span>
@@ -69,7 +71,7 @@ export function DesktopRecordings({ nodeId, nodeName }: { nodeId: string; nodeNa
                         {item.expiresAt ? (
                             <span className="text-xs text-muted-foreground">
                                 {t('expires', {
-                                    date: new Date(item.expiresAt).toLocaleDateString(),
+                                    date: dateTimeText(item.expiresAt, SHORT_DATE),
                                 })}
                             </span>
                         ) : null}
@@ -113,6 +115,7 @@ export function DesktopRecordingPlayer({
     onDeleted: () => void;
 }) {
     const t = useTranslations('fleet.desktop.recordings');
+    const dateTimeText = useDateTimeText();
     const [recording, setRecording] = useState<FleetDesktopRecordingView | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [position, setPosition] = useState(0);
@@ -306,7 +309,7 @@ export function DesktopRecordingPlayer({
                     storage: recording.storage,
                     size: formatFileBytes(recording.bytes),
                     date: recording.expiresAt
-                        ? new Date(recording.expiresAt).toLocaleDateString()
+                        ? dateTimeText(recording.expiresAt, SHORT_DATE)
                         : t('never'),
                 })}
             </p>
