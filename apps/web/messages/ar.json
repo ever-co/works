@@ -6799,7 +6799,7 @@
                     "pipPackages": "حزم Python (pip)",
                     "pipPackagesHelper": "مواصفة متطلّب pip واحدة في كل سطر، مثل pandas>=2.0,<3.0 (قد تحتوي المواصفة نفسها على فاصلة).",
                     "npmPackages": "حزم Node (npm)",
-                    "npmPackagesHelper": "مواصفة حزمة npm واحدة في كل سطر، مثل ‎@scope/pkg‎@^1.2.0.",
+                    "npmPackagesHelper": "مواصفة حزمة npm واحدة في كل سطر، مثل ‎@scope/pkg@^1.2.0‎.",
                     "networking": "الشبكة",
                     "allowedHosts": "المضيفون المسموح بهم",
                     "allowedHostsHelper": "مضيف واحد في كل سطر (أو مفصولة بفواصل). يُسمح بحرف بدل واحد *. في البداية، مثل ‎*.example.com‎.",
@@ -8524,7 +8524,7 @@
                 "editDisplay": "تعديل العرض",
                 "editDisplayDescription": "تبديل حالة المميز وتعيين ترتيب العرض.",
                 "editContent": "تعديل المحتوى",
-                "editContentDescription": "تعديل الجسم المفصل لـ Markdown لهذا العنصر. يُكتب إلى '<slug>'‎.md‎ في مستودع البيانات.",
+                "editContentDescription": "تعديل الجسم المفصل لـ Markdown لهذا العنصر. يُكتب إلى ‎'<slug>'.md‎ في مستودع البيانات.",
                 "editContentSuccess": "تم تحديث محتوى العنصر.",
                 "editContentFailed": "فشل تحديث محتوى العنصر.",
                 "editContentError": "حدث خطأ أثناء تحديث محتوى العنصر.",
@@ -9009,7 +9009,7 @@
                     "tooLarge": "هذا التغيير أكبر من أن يُقترح على المصدر الأصلي (الأسطر المتغيّرة: {lines}، الحد: {limit}). قسّمه أولًا إلى مهام أصغر.",
                     "rateLimited": "يمكنك فتح {count, plural, zero {# طلب سحب} one {طلب سحب واحد} two {طلبَي سحب} few {# طلبات سحب} many {# طلب سحب} other {# طلب سحب}} يوميًا على {upstream}. الطلب التالي متاح في {time}.",
                     "doesNotPort": "يعتمد هذا التغيير على تخصيصات في نسختك المتفرعة لا توجد في {upstream}.",
-                    "checksRed": "فشل أحد الفحوصات التي يوثّقها {upstream}: ‎{command}‎.",
+                    "checksRed": "فشل أحد الفحوصات التي يوثّقها {upstream}‏: ‎{command}‎.",
                     "tooManyExtraFiles": "يمسّ التغيير المُحضَّر ملفات أكثر مما يمسّه التغيير الأصلي.",
                     "connectionScope": "يحتاج اتصالك مع GitHub إلى إذن لفتح طلبات السحب. أعد ربط GitHub.",
                     "notForkPusher": "لا يمكن الاقتراح على المصدر الأصلي إلا لمن يستطيع حسابه على GitHub الدفع (push) إلى {fork}.",
@@ -10248,7 +10248,7 @@
                     },
                     "ai": {
                         "title": "وكيل مساحة العمل",
-                        "empty": "ستظهر هنا المحادثة مع وكيل مساحة العمل. استخدم ‎@kb‎:path لتستند الردود إلى مستند."
+                        "empty": "ستظهر هنا المحادثة مع وكيل مساحة العمل. استخدم ‎@kb:path‎ لتستند الردود إلى مستند."
                     }
                 },
                 "classes": {
@@ -16469,7 +16469,7 @@
             "gitLine": {
                 "detached": "HEAD منفصل",
                 "worktree": "worktree",
-                "changes": "‎+{added} −{removed} · {files, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+                "changes": "‎+{added} −{removed}‏ · {files, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
                 "ahead": "‎↑{count}",
                 "aheadTitle": "{count, plural, zero {# إيداع} one {إيداع واحد} two {إيداعان} few {# إيداعات} many {# إيداعًا} other {# إيداع}} بانتظار الدفع إلى المستودع البعيد",
                 "behind": "‎↓{count}",
@@ -16851,7 +16851,7 @@
             },
             "bytes": "{bytes} عبر هذا الاتصال",
             "missing": "غير مفعّل: ‎{flags}‎",
-            "missingTooltip": "للتفعيل، يُرجى تشغيل هذا الأمر على {name}: ‎{command}‎",
+            "missingTooltip": "للتفعيل، يُرجى تشغيل هذا الأمر على {name}‏: ‎{command}‎",
             "since": "متصل منذ {time}"
         },
         "consents": {
@@ -17879,7 +17879,7 @@
                 "tryAgain": "إعادة المحاولة"
             },
             "preview": {
-                "title": "معاينة · {name} · ‎:{port} · ملف تعريف المعاينة",
+                "title": "معاينة · {name}‏ · ‎:{port} · ملف تعريف المعاينة",
                 "live": "مباشر",
                 "refresh": "تحديث الصورة",
                 "close": "إغلاق المعاينة",
@@ -18389,7 +18389,7 @@
                 "dropHint": "أفلت الملفات هنا لرفعها إلى ‎{folder}‎"
             },
             "conflicts": {
-                "title": "عناصر موجودة بالفعل في ‎{folder}‎: {count} من {total}",
+                "title": "عناصر موجودة بالفعل في ‎{folder}‎‏: {count} من {total}",
                 "line": "{size} · عُدّل {when} على {node}",
                 "replace": "استبدال",
                 "skip": "تخطٍّ",
@@ -18600,7 +18600,7 @@
                     "title": "{name} غير متصل حاليًا",
                     "body": "يعاود الاتصال تلقائيًا؛ يُرجى إعادة المحاولة بعد لحظات."
                 },
-                "settingsOn": "على {name}: ‎{path}‎ ← السماح لـ ever-works-screen.",
+                "settingsOn": "على {name}‏: ‎{path}‎ ← السماح لـ ever-works-screen.",
                 "browserStill": "لا يزال بإمكانك مشاهدة متصفح الوكيل على هذا الحاسوب.",
                 "copy": "نسخ",
                 "copied": "تم النسخ",

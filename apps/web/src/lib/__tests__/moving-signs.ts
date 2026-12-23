@@ -45,6 +45,27 @@ export function unmarkedValues(text: string, names: readonly string[]): string[]
         .map((match) => match[0]);
 }
 
+/**
+ * Two left-to-right words with only a comma, a colon or a full stop between them become one block, and
+ * so do such a word and the number behind it: `+5 −2 · 3 files` shows "files" on the far side of `+5`,
+ * `.csv, .xls` begins with its last word. The mark U+200F in between keeps them apart.
+ */
+const BETWEEN = String.raw`[^\w{}\u200e\u200f\u0590-\u060b\u060d-\u06ff+−↑↓]`;
+const JOINS_THE_NEXT = new RegExp(
+    String.raw`(?:(?<=[\w}*/.])\u200e|[+−↑↓]\{\w+\})${BETWEEN}+(?:\w|\{\w)+`,
+    'gu',
+);
+const JOINS_THE_PREVIOUS = new RegExp(
+    String.raw`(?:\w|\{\w+\}|\u200e)${BETWEEN}*[\s("'«]\u200e(?:\w|\{\w)*`,
+    'gu',
+);
+
+/** The places of `text` where a left-to-right word is not kept apart from the one next to it. */
+export function joinedWords(text: string): string[] {
+    const found = [...text.matchAll(JOINS_THE_NEXT), ...text.matchAll(JOINS_THE_PREVIOUS)];
+    return found.map((match) => match[0]);
+}
+
 export interface Sentence {
     key: string;
     text: string;

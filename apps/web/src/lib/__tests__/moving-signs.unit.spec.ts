@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { RTL_LOCALES } from '@/lib/constants';
 import { readLocaleBundle } from './locale-messages';
-import { movingSigns, sentences, unmarkedValues } from './moving-signs';
+import { joinedWords, movingSigns, sentences, unmarkedValues } from './moving-signs';
 
 /** Whole values, shown in a place that says its own direction: a mark could be copied with them. */
 const IN_THEIR_OWN_PLACE = [
@@ -48,6 +48,24 @@ describe('Signs that move in right-to-left text', () => {
         expect(movingSigns('+ הוספה')).toEqual([]);
     });
 
+    it('finds a number that joins the left-to-right word in front of it', () => {
+        const files = '{files, plural, one {קובץ אחד} other {# קבצים}}';
+
+        expect(joinedWords(`\u200e+{added} −{removed} · ${files}`)).toHaveLength(1);
+        expect(joinedWords(`\u200e+{added} −{removed}\u200f · ${files}`)).toEqual([]);
+        expect(joinedWords('ב-\u200e{folder}\u200e: {count} מתוך {total}')).toHaveLength(1);
+        expect(joinedWords('ב-\u200e{folder}\u200e יש {count} קבצים')).toEqual([]);
+        expect(joinedWords('השרת ב-\u200e:{port} נעצר')).toEqual([]);
+    });
+
+    it('finds two left-to-right words that join each other', () => {
+        expect(joinedWords('ב-{name}: \u200e{command}\u200e')).toHaveLength(1);
+        expect(joinedWords('ב-{name}\u200f: \u200e{command}\u200e')).toEqual([]);
+        expect(joinedWords('\u200e.csv, \u200e.xls או \u200e.xlsx')).toHaveLength(1);
+        expect(joinedWords('\u200e.csv\u200f, \u200e.xls או \u200e.xlsx')).toEqual([]);
+        expect(joinedWords('מתוך \u200e.works/overlay/\u200e. דבר')).toEqual([]);
+    });
+
     it('finds an inserted path without its marks', () => {
         expect(unmarkedValues('נתיב {path}.', ['path'])).toEqual(['{path}.']);
         expect(unmarkedValues('ב-\u200e/workspace/{path}\u200e', ['path'])).toEqual([]);
@@ -74,6 +92,14 @@ describe.each([...RTL_LOCALES])('The texts of every page in %s', (locale) => {
 
         expect(texts.length).toBeGreaterThan(10_000);
         expect(moving).toEqual([]);
+    });
+
+    it('keep two left-to-right words apart', () => {
+        const joined = texts
+            .map(({ key, text }) => ({ key, words: joinedWords(text) }))
+            .filter(({ words }) => words.length > 0);
+
+        expect(joined).toEqual([]);
     });
 
     it('put an inserted path, command or flag between two marks', () => {
