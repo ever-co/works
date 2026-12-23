@@ -11372,7 +11372,7 @@
         },
         "workCreation": {
             "title": "Създаване на нова работа",
-            "subtitle": "Изберете как искате да създадете работата си",
+            "subtitle": "Опишете какво искате да създадете, преминете към ръчна настройка или импортирайте съществуващо хранилище.",
             "backToOptions": "Назад към опциите",
             "promptLabel": "Какъв вид работа искаш да изградиш?",
             "or": "или",
@@ -11381,30 +11381,30 @@
                 "landing-page": "Landing страница",
                 "blog": "Блог",
                 "directory": "Директория",
-                "awesome-repo": "Awesome Repo",
+                "awesome-repo": "Awesome хранилище",
                 "knowledge-base": "База знания",
                 "repo": "Хранилище",
                 "app": "Приложение",
                 "store": "Магазин"
             },
             "kindDescriptions": {
-                "website": "Многостраничен сайт за бизнес, услуга или марка — генерирано съдържание + код.",
-                "landing-page": "Фокусирана едностранна страница — списъци с чакащи, лансиране на продукти, регистрации за уебинари, улавяне на лидове.",
+                "website": "Многостраничен сайт за бизнес, услуга или марка с генерирано съдържание и код.",
+                "landing-page": "Една страница с една цел: списъци с чакащи, представяне на продукти, записване за уебинари, събиране на контакти.",
                 "blog": "Блог с категории, RSS, подчертаване на код и съдържание, готово за SEO.",
-                "directory": "Подбран сайт директория с търсене, филтри и структурирани данни за елементите.",
-                "awesome-repo": "Хранилище от тип awesome-list — markdown индекс, категоризирани връзки и обновяеми метаданни.",
+                "directory": "Сайт директория с подбрани елементи, търсене, филтри и структурирани данни за елементите.",
+                "awesome-repo": "Хранилище от тип awesome-list: Markdown индекс, връзки по категории и метаданни, които могат да се обновяват.",
                 "knowledge-base": "Център за помощ с ръководства и справочни статии, групирани в раздели.",
                 "repo": "Съществуващо кодово хранилище като Работа — задачи, цели и изпълнения на флота се прикачват към него. Нищо не се генерира или разгръща.",
                 "app": "Стартирайте и развивайте всяко GitHub хранилище — свържете го или направете форк, след което изберете къде да работи.",
                 "store": "Каталог с продукти с цени, категории и етикети, всеки с връзка към собствената си страница. Все още без онлайн плащане."
             },
             "promptHints": {
-                "minLength": "Добави описание (поне 10 символа), за да започнеш.",
-                "submitTitle": "Създай с ИИ"
+                "minLength": "Добавете описание (поне 10 символа), за да започнете.",
+                "submitTitle": "Създай с AI"
             },
             "buttons": {
-                "manual": "Създай работа ръчно",
-                "import": "Импортирай съществуваща работа"
+                "manual": "Създай Work ръчно",
+                "import": "Импортирай съществуващ Work"
             },
             "sidebar": {
                 "selectedProvider": "Git доставчик",
@@ -11427,7 +11427,7 @@
                 "personalHelp": "Хранилището ще бъде създадено под вашата лична GitHub сметка",
                 "organizationHelp": "Хранилището ще бъде създадено под организацията {org}",
                 "connectRequired": "Свържете Git доставчик в страничната лента, за да изберете къде ще бъде създадено хранилището ви.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "Хранилището ще бъде създадено в управляваната организация на Ever Works в GitHub."
             },
             "ai": {
                 "title": "Създай с AI",
@@ -11436,10 +11436,10 @@
                 "formTitle": "Създай работа с AI",
                 "formSubtitle": "Опишете идеята си за работа и нека AI се погрижи за настройката и генерирането на начално съдържание",
                 "workNameLabel": "Име на работа",
-                "workNamePlaceholder": "нпр. Awesome AI Tools",
+                "workNamePlaceholder": "напр. Awesome AI Tools",
                 "workNameHelp": "AI ще предложи име, ако оставите това празно",
                 "promptLabel": "Опишете работата си",
-                "slugLabel": "Работен Slug",
+                "slugLabel": "Идентификатор на Work",
                 "slugPlaceholder": "awesome-ai-tools",
                 "slugHelp": "Идентификатор, подходящ за URL. Автоматично генериран от името — редактирай, за да промениш.",
                 "slugChecking": "Проверка на наличността…",
@@ -11498,7 +11498,7 @@
                 "noteText": "Генерирането с AI обикновено отнема 2-5 минути в зависимост от сложността на заявката ви. Ще бъдете уведомени, когато работата ви е готова.",
                 "errors": {
                     "promptRequired": "Моля, опишете каква работа искате да създадете",
-                    "unconfiguredProviders": "{providers} не са конфигурирани. Посетете Настройки → Плъгини, за да ги настроите преди генериране.",
+                    "unconfiguredProviders": "{providers} не са конфигурирани. Отидете в Настройки → Добавки, за да ги настроите преди генериране.",
                     "nameRequired": "Името на работата е задължително",
                     "slugRequired": "Slug на работата е задължителен",
                     "slugTaken": "Този slug вече съществува в работите ви. Изберете друг.",
@@ -11508,7 +11508,7 @@
                     "createFailed": "Грешка при създаване на работа"
                 },
                 "success": {
-                    "started": "Създаването на работа започна!",
+                    "started": "Work е създаден, генерира се съдържание…",
                     "generating": "AI генерира съдържание. Това може да отнеме няколко минути...",
                     "created": "Работата е създадена успешно!"
                 },
@@ -11552,11 +11552,11 @@
                 },
                 "basicInfo": "Основна информация",
                 "nameLabel": "Име на работа *",
-                "namePlaceholder": "нпр. Awesome AI Tools",
+                "namePlaceholder": "напр. Awesome AI Tools",
                 "slugLabel": "Slug на работа *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Моля, свържете първо вашата GitHub сметка.",
-                "slugHelp": "Идентификатор, приятен за URL (само малки букви, цифри и тирета)",
+                "slugHelp": "Идентификатор, подходящ за URL (само малки букви, цифри и тирета)",
                 "descriptionLabel": "Описание *",
                 "descriptionPlaceholder": "Куриран списък с най-добрите AI инструменти и ресурси за разработчици",
                 "advancedSettings": "Разширени настройки",
@@ -11644,12 +11644,12 @@
                     "providers": "Доставчици: {providers}"
                 },
                 "nameLabel": "Име на работа",
-                "namePlaceholder": "нпр. My Awesome Work",
+                "namePlaceholder": "напр. Моят страхотен Work",
                 "advancedSettings": "Разширени настройки",
                 "advancedSubtitle": "Конфигурирайте организация и настройки на хранилището",
                 "attribution": {
                     "title": "Посочване на източника:",
-                    "text": "Тази работа ще позовава {url} като свой източник"
+                    "text": "Този Work ще посочва {url} като свой източник"
                 },
                 "research": {
                     "title": "Режим Импорт & Проучване",
@@ -11672,13 +11672,13 @@
                     "importingButton": "Стартиране на процеса за проучване...",
                     "mainRepository": {
                         "title": "GitHub репозиторий",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Изберете дали Ever Works да създаде генерирано README хранилище, или да запази изходното README хранилище като основен източник.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "Клониране / пресъздаване",
                             "description": "Създаване на нов генериран README репозиторий за тази работа. Репозиторият за данни и репозиторият на работата все пак се създават."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "Използване на изходния README",
                             "description": "Без създаване на генериран README репозиторий. Връзките към GitHub репозитория ще сочат към изходния README репозиторий."
                         }
                     }
@@ -11703,8 +11703,8 @@
                     "showing": "Показва се {shown} от {total} хранилища",
                     "today": "Днес",
                     "yesterday": "Вчера",
-                    "daysAgo": "{days} дни преди",
-                    "weeksAgo": "{weeks} седмици преди",
+                    "daysAgo": "преди {days} дни",
+                    "weeksAgo": "преди {weeks} седмици",
                     "repositoriesLoaded": "заредени хранилища",
                     "moreAvailable": "още налични",
                     "ownerLabel": "Собственик на хранилището",
@@ -11751,7 +11751,7 @@
                     "linkRepos": "Свържи хранилища"
                 },
                 "detectionFailed": "Не можахме автоматично да открием формата. Моля, изберете как да импортирате това хранилище.",
-                "detectionFailedMissingConfig": "Не беше намерена поддържана конфигурация. Добавете .works/works.yml в репозиторито или изберете ръчен формат за импортиране по-долу.",
+                "detectionFailedMissingConfig": "Не беше намерена поддържана конфигурация. Добавете .works/works.yml в хранилището или изберете ръчен формат за импортиране по-долу.",
                 "errors": {
                     "urlRequired": "Моля, въведете GitHub URL на хранилище",
                     "unsupportedFormat": "Този формат на хранилище не се поддържа. Моля, използвайте формат Хранилище с данни или Awesome списък.",
@@ -11763,7 +11763,7 @@
                     "providerRequired": "Моля, първо изберете git доставчик",
                     "importFailed": "Грешка при импортиране на работа",
                     "linkFailed": "Грешка при свързване на работа",
-                    "providerNotConfigured": "{provider} не е конфигуриран. Посетете Настройки → Плъгини, за да го настроите преди импортиране."
+                    "providerNotConfigured": "{provider} не е конфигуриран. Отидете в Настройки → Добавки, за да го настроите преди импортиране."
                 },
                 "success": {
                     "started": "Импортът започна! Пренасочваме към работата ви...",
@@ -11776,32 +11776,32 @@
                 }
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Започни кампания",
+                "title": "Започни кампания",
+                "subtitle": "Опишете кампанията и ние ще подготвим всичко за излизане на пазара: Work за кампанията, цел с желания резултат, готови агенти за излизане на пазара и задачи за първите етапи на конвейера.",
+                "nameLabel": "Име на кампанията",
+                "namePlaceholder": "Представяне за разработчици през 3-то тримесечие",
+                "objectiveLabel": "Желан резултат",
+                "objectivePlaceholder": "Уговаряне на 25 квалифицирани демонстрации с екипи по платформено инженерство",
+                "targetLabel": "Целева стойност (по избор)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "демонстрации",
+                "channelsLabel": "Канали (по избор)",
+                "channelsPlaceholder": "имейл, linkedin, бюлетин",
+                "channelsHelper": "Разделени със запетая. Записват се като етикети в задачите от конвейера, създадени в началото.",
+                "submit": "Започни кампанията",
+                "submitting": "Кампанията ви се подготвя…",
+                "success": "Кампанията „{name}“ е готова",
+                "failed": "Кампанията не можа да бъде започната",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Какво ще бъде подготвено",
+                    "work": "Work от вид „кампания“",
+                    "goal": "Цел, в която е записан желаният резултат",
+                    "agents": "Готовите агенти за излизане на пазара",
+                    "tasks": "Задачи за първите етапи на конвейера",
+                    "pipeline": "Конвейерът за излизане на пазара като предпочитан конвейер на този Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Конвейерът за излизане на пазара не можа да бъде закрепен към този Work; вместо това изпълненията ще откриват конвейер автоматично."
             },
             "app": {
                 "composerPlaceholder": "напр. „https://github.com/owner/repo — приложение с отворен код, от което искате собствено копие“",
@@ -11872,6 +11872,10 @@
                 "promptHint": "Blueprint {name} изисква тези стойности. Можете да ги промените по-късно в Настройки.",
                 "promptRequired": "Задължително",
                 "promptsIncomplete": "Първо попълнете стойностите, нужни на приложението.",
+                "handoff": {
+                    "blueprintNotFound": "Приложението, което избрахте в Ever Platform, не е в тукашния каталог с приложения. Изберете приложение по-долу или поставете хранилище.",
+                    "forInstall": "Инсталирахте това приложение в Ever Platform. Приложението, което създадете тук, е именно за тази инсталация."
+                },
                 "autoProvision": "Агент да установи как да се стартира",
                 "autoProvisionHelp": "Започва, когато хранилището е готово. Изразходва AI токени и минути на build runner в рамките на лимитите за осигуряване. Можете да го отмените или да махнете отметката и да го стартирате по-късно от Преглед с Осигуряване.",
                 "deployTargetTitle": "Къде да работи?",

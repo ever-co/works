@@ -11132,8 +11132,8 @@
             "submitTitle": "Crea"
         },
         "workCreation": {
-            "title": "Crea Nuovo Lavoro",
-            "subtitle": "Scegli come desideri creare il tuo lavoro",
+            "title": "Nuovo Work",
+            "subtitle": "Descrivi che cosa vuoi costruire, oppure passa alla configurazione manuale o importa un repository esistente.",
             "backToOptions": "Torna alle opzioni",
             "sidebar": {
                 "selectedProvider": "Fornitore Git",
@@ -11141,7 +11141,7 @@
             },
             "deployProvider": {
                 "title": "Fornitore di Deploy",
-                "description": "Seleziona dove distribuire il tuo lavoro",
+                "description": "Seleziona dove distribuire il tuo Work",
                 "noProviders": "Nessun fornitore di deploy disponibile",
                 "notConfigured": "Non configurato",
                 "configured": "Pronto per il deploy",
@@ -11156,30 +11156,30 @@
                 "personalHelp": "Il repository verrà creato sotto il tuo account GitHub personale",
                 "organizationHelp": "Il repository verrà creato sotto l'organizzazione {org}",
                 "connectRequired": "Collega un fornitore Git nella barra laterale per scegliere dove creare il tuo repository.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "Il repository verrà creato nell’organizzazione GitHub gestita da Ever Works."
             },
             "ai": {
                 "title": "Crea con AI",
-                "subtitle": "Descrivi la tua idea di lavori in linguaggio naturale e lascia che l'AI gestisca la configurazione",
+                "subtitle": "Descrivi il tuo Work in linguaggio naturale e lascia che l’AI gestisca la configurazione",
                 "getStarted": "Inizia",
-                "formTitle": "Crea Lavoro con AI",
-                "formSubtitle": "Descrivi la tua idea di lavori e lascia che l'AI gestisca la configurazione e la generazione del contenuto iniziale",
-                "workNameLabel": "Nome Lavori",
+                "formTitle": "Nuovo Work: con l’AI",
+                "formSubtitle": "Descrivi il tuo Work e lascia che l’AI gestisca la configurazione e la generazione dei contenuti iniziali",
+                "workNameLabel": "Nome del Work",
                 "workNamePlaceholder": "es., Awesome AI Tools",
                 "workNameHelp": "L'AI suggerirà un nome se lasci questo campo vuoto",
-                "promptLabel": "Descrivi il Tuo Lavoro",
+                "promptLabel": "Descrivi il tuo Work",
                 "slugChecking": "Verifica disponibilità…",
                 "slugAvailable": "{slug} è disponibile",
-                "slugTakenName": "{slug} esiste già nei tuoi lavori",
+                "slugTakenName": "{slug} esiste già nei tuoi Works",
                 "slugUseSuggestion": "Usa {suggestion}",
                 "slugCheckError": "Impossibile verificare la disponibilità: puoi comunque continuare",
                 "githubRequired": "Collega prima il tuo account GitHub.",
-                "promptPlaceholder": "Descrivi che tipo di lavoro vuoi creare, quali elementi deve contenere e eventuali requisiti specifici...",
+                "promptPlaceholder": "Descrivi che tipo di Work vuoi creare, quali elementi deve contenere ed eventuali requisiti specifici...",
                 "inspirationText": "Hai bisogno di ispirazione? Prova uno di questi:",
                 "examplePrompts": {
                     "0": {
                         "name": "Strumenti AI per Sviluppatori",
-                        "prompt": "Crea un lavoro dei migliori strumenti AI per sviluppatori"
+                        "prompt": "Crea un Work che cataloga i migliori strumenti AI per sviluppatori"
                     },
                     "1": {
                         "name": "Hub Componenti React",
@@ -11187,7 +11187,7 @@
                     },
                     "2": {
                         "name": "Strumenti per Team Remoti",
-                        "prompt": "Genera un lavoro di app di produttività per team remoti"
+                        "prompt": "Crea un Work che cataloga app di produttività per team remoti"
                     },
                     "3": {
                         "name": "Moda Sostenibile",
@@ -11203,7 +11203,7 @@
                     },
                     "6": {
                         "name": "Strumenti per Indie Maker",
-                        "prompt": "Crea un lavoro che cataloga strumenti e servizi per indie maker e fondatori solitari"
+                        "prompt": "Crea un Work che cataloga strumenti e servizi per indie maker e fondatori solitari"
                     },
                     "7": {
                         "name": "Ispirazione di Design",
@@ -11218,25 +11218,25 @@
                     "3": "Configura il repository GitHub con documentazione adeguata"
                 },
                 "generateButton": "Genera con AI",
-                "generatingButton": "Generazione Lavori...",
+                "generatingButton": "Generazione del Work…",
                 "cancelButton": "Annulla",
                 "noteTitle": "Nota:",
-                "noteText": "La generazione AI richiede tipicamente 2-5 minuti a seconda della complessità della tua richiesta. Verrai notificato quando il tuo lavoro sarà pronto.",
+                "noteText": "La generazione AI richiede tipicamente 2-5 minuti a seconda della complessità della tua richiesta. Verrai notificato quando il tuo Work sarà pronto.",
                 "errors": {
-                    "promptRequired": "Descrivi che tipo di lavori vuoi creare",
+                    "promptRequired": "Descrivi che tipo di Work vuoi creare",
                     "unconfiguredProviders": "{providers} non configurato. Vai su Impostazioni → Plugin per configurarlo prima di generare.",
-                    "nameRequired": "Il nome del lavoro è obbligatorio",
-                    "slugRequired": "Lo slug del lavoro è obbligatorio",
-                    "slugTaken": "Questo slug esiste già nei tuoi lavori. Scegline un altro.",
+                    "nameRequired": "Il nome del Work è obbligatorio",
+                    "slugRequired": "Lo slug del Work è obbligatorio",
+                    "slugTaken": "Questo slug esiste già nei tuoi Works. Scegline un altro.",
                     "slugTooLong": "Lo slug può avere al massimo {max} caratteri. Accorcialo.",
-                    "descriptionRequired": "La descrizione del lavoro è obbligatoria",
+                    "descriptionRequired": "La descrizione del Work è obbligatoria",
                     "githubRequired": "Collega prima il tuo account GitHub.",
-                    "createFailed": "Impossibile creare il lavoro"
+                    "createFailed": "Impossibile creare il Work"
                 },
                 "success": {
-                    "started": "Creazione lavori avviata!",
+                    "started": "Work creato, generazione dei contenuti…",
                     "generating": "L'AI sta generando il contenuto. Potrebbero volerci alcuni minuti...",
-                    "created": "Lavoro creato con successo!"
+                    "created": "Work creato con successo!"
                 },
                 "advancedSettings": "Impostazioni Avanzate",
                 "advancedSubtitle": "Configura impostazioni organizzazione e repository",
@@ -11244,10 +11244,10 @@
                 "organizationHelp": "Crea repository sotto un'organizzazione invece del tuo account personale",
                 "organizationNameLabel": "Nome Organizzazione",
                 "organizationNamePlaceholder": "Inserisci il nome dell'organizzazione",
-                "websiteTemplateHelperText": "Scegli il modello Lavori che verrà utilizzato quando il repository Lavori viene creato per la prima volta.",
-                "slugLabel": "Work Slug",
+                "websiteTemplateHelperText": "Scegli il modello di Work che verrà usato quando il repository del Work viene creato per la prima volta.",
+                "slugLabel": "Slug del Work",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "Identificatore adatto agli URL. Generato automaticamente dal nome: modificalo per usarne un altro."
             },
             "repo": {
                 "formTitle": "Nuovo Work — Repository",
@@ -11267,22 +11267,22 @@
                 "success": "Repository registrato come Work",
                 "createFailed": "Registrazione del repository non riuscita",
                 "noteTitle": "Nota:",
-                "noteText": "Per un Work di tipo Repository non vengono creati template del sito, repository del provider né deployment. Collega GitHub come provider Git così che gli agenti possano clonarlo."
+                "noteText": "Per un Work di tipo Repository non vengono creati modelli del sito, repository del provider né deployment. Collega il provider Git che ospita il repository così che gli agenti possano clonarlo."
             },
             "manual": {
                 "title": "Crea Manualmente",
-                "subtitle": "Configura il tuo lavoro con pieno controllo su ogni impostazione e opzione",
+                "subtitle": "Configura il tuo Work con pieno controllo su ogni impostazione e opzione",
                 "configureNow": "Configura ora",
-                "formTitle": "Crea Lavoro Manualmente",
-                "formSubtitle": "Configura il tuo lavoro con pieno controllo su ogni impostazione",
+                "formTitle": "Nuovo Work: configurazione manuale",
+                "formSubtitle": "Configura il tuo Work con pieno controllo su ogni impostazione",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "Precompilato da un suggerimento dell’AI.",
+                    "subtitle": "Modifica quello che vuoi prima di creare."
                 },
                 "basicInfo": "Informazioni Base",
-                "nameLabel": "Nome Lavori *",
+                "nameLabel": "Nome del Work *",
                 "namePlaceholder": "es., Awesome AI Tools",
-                "slugLabel": "Slug Lavori *",
+                "slugLabel": "Slug del Work *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Collega prima il tuo account GitHub.",
                 "slugHelp": "Identificatore adatto all'URL (solo lettere minuscole, numeri e trattini)",
@@ -11291,42 +11291,42 @@
                 "advancedSettings": "Impostazioni Avanzate",
                 "advancedSubtitle": "Organizzazione, intestazioni personalizzate e altro",
                 "organizationLabel": "Crea sotto organizzazione",
-                "organizationHelp": "Crea questo lavoro sotto un'organizzazione GitHub invece del tuo account personale",
+                "organizationHelp": "Crea questo Work sotto un'organizzazione GitHub invece del tuo account personale",
                 "organizationNameLabel": "Nome Organizzazione",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "Scegli il modello Lavori che verrà utilizzato quando il repository Lavori viene creato per la prima volta.",
+                "websiteTemplateHelperText": "Scegli il modello di Work che verrà usato quando il repository del Work viene creato per la prima volta.",
                 "headerLabel": "Intestazione README Personalizzata",
                 "headerPlaceholder": "Aggiungi contenuto personalizzato in cima al file README",
                 "headerOverwrite": "Sostituisci completamente l'intestazione predefinita",
-                "footerLabel": "Piè README Personalizzato",
+                "footerLabel": "Piè di pagina README personalizzato",
                 "footerPlaceholder": "Aggiungi contenuto personalizzato in fondo al file README",
-                "footerOverwrite": "Sostituisci completamente il piè predefinito",
-                "createButton": "Crea Lavoro",
-                "creatingButton": "Creazione Lavori...",
+                "footerOverwrite": "Sostituisci completamente il piè di pagina predefinito",
+                "createButton": "Nuovo Work",
+                "creatingButton": "Creazione del Work…",
                 "cancelButton": "Annulla",
-                "nameRequired": "Il nome del lavoro è obbligatorio",
-                "slugRequired": "Lo slug del lavoro è obbligatorio",
-                "descriptionRequired": "La descrizione del lavoro è obbligatoria",
-                "createFailed": "Impossibile creare il lavoro",
+                "nameRequired": "Il nome del Work è obbligatorio",
+                "slugRequired": "Lo slug del Work è obbligatorio",
+                "descriptionRequired": "La descrizione del Work è obbligatoria",
+                "createFailed": "Impossibile creare il Work",
                 "success": {
-                    "created": "Lavoro creato con successo!"
+                    "created": "Work creato con successo!"
                 }
             },
             "import": {
                 "title": "Importa Esistente",
-                "subtitle": "Importa un lavoro da un repository GitHub esistente",
+                "subtitle": "Importa un Work da un repository GitHub esistente",
                 "importNow": "Importa ora",
                 "aiProviderSettings": "Fornitore AI",
                 "aiProviderSettingsDescription": "Scegli quale fornitore AI usare per l'analisi del README",
-                "formTitle": "Importa Lavoro da GitHub",
-                "formSubtitle": "Importa elementi da un repository GitHub esistente per creare il tuo lavoro",
+                "formTitle": "Importa Work da GitHub",
+                "formSubtitle": "Importa elementi da un repository GitHub esistente per creare il tuo Work",
                 "sync": {
                     "title": "Mantieni sincronizzato",
                     "description": "Estrai automaticamente gli aggiornamenti dal repository sorgente."
                 },
                 "worksConfigRestore": {
                     "title": "Ripristina impostazioni .works/works.yml",
-                    "description": "Applica provider IA, modello, pianificazione e repository correlati da questo repository."
+                    "description": "Applica le impostazioni di provider AI, modello, pianificazione e repository correlati da questo repository."
                 },
                 "sourceMethod": {
                     "url": {
@@ -11372,13 +11372,13 @@
                     "schedule": "Pianificazione: {cadence}",
                     "providers": "Fornitori: {providers}"
                 },
-                "nameLabel": "Nome Lavori",
-                "namePlaceholder": "es., Il Mio Lavoro Awesome",
+                "nameLabel": "Nome del Work",
+                "namePlaceholder": "es., Il mio Work Awesome",
                 "advancedSettings": "Impostazioni Avanzate",
                 "advancedSubtitle": "Configura impostazioni organizzazione e repository",
                 "attribution": {
                     "title": "Attribuzione Sorgente:",
-                    "text": "Questo lavoro farà riferimento a {url} come sorgente"
+                    "text": "Questo Work farà riferimento a {url} come sorgente"
                 },
                 "research": {
                     "title": "Modalità Importa e Ricerca",
@@ -11401,25 +11401,25 @@
                     "importingButton": "Avvio pipeline di ricerca...",
                     "mainRepository": {
                         "title": "Repository GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Scegli se Ever Works deve creare un repository README generato o mantenere il repository README di origine come riferimento principale.",
                         "clone": {
-                            "title": "Clone / recreate",
-                            "description": "Crea un nuovo repository README generato per questo lavoro. I repository dati e Lavori vengono comunque creati."
+                            "title": "Clona / ricrea",
+                            "description": "Crea un nuovo repository README generato per questo Work. I repository dei dati e del Work vengono comunque creati."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "Riutilizza il README di origine",
                             "description": "Non creare un repository README generato. I link al repository GitHub punteranno al repository README di origine."
                         }
                     }
                 },
                 "analyzeButton": "Analizza Repository",
-                "importButton": "Importa Lavoro",
+                "importButton": "Importa Work",
                 "importingButton": "Importazione...",
                 "backButton": "Indietro",
                 "cancelButton": "Annulla",
                 "importing": {
-                    "title": "Importazione Lavori",
-                    "subtitle": "Configurazione del tuo lavoro dal repository sorgente..."
+                    "title": "Importazione del Work",
+                    "subtitle": "Configurazione del tuo Work dal repository sorgente..."
                 },
                 "repositorySelector": {
                     "title": "Seleziona Repository",
@@ -11469,7 +11469,7 @@
                     "descriptionReady": "Tutti i repository trovati. Pronto per il collegamento.",
                     "dataRepo": "Repository Dati",
                     "markdownRepo": "Repository Markdown",
-                    "websiteRepo": "Repository Lavori",
+                    "websiteRepo": "Repository del Work",
                     "found": "Trovato",
                     "notFound": "Non trovato",
                     "cancel": "Annulla",
@@ -11486,17 +11486,17 @@
                     "unsupportedFormat": "Questo formato di repository non è supportato. Usa un formato Repository Dati o Lista Awesome.",
                     "analyzeFailed": "Impossibile analizzare il repository",
                     "analyzeForLinkingFailed": "Impossibile analizzare per il collegamento",
-                    "nameRequired": "Il nome del lavoro è obbligatorio",
+                    "nameRequired": "Il nome del Work è obbligatorio",
                     "noAnalysis": "Analizza prima un repository",
                     "githubRequired": "Collega prima il tuo account GitHub",
                     "providerRequired": "Seleziona prima un provider git",
-                    "importFailed": "Impossibile importare il lavoro",
-                    "linkFailed": "Impossibile collegare il lavoro",
+                    "importFailed": "Impossibile importare il Work",
+                    "linkFailed": "Impossibile collegare il Work",
                     "providerNotConfigured": "{provider} non è configurato. Vai su Impostazioni → Plugin per configurarlo prima di importare."
                 },
                 "success": {
-                    "started": "Importazione avviata! Reindirizzamento al tuo lavoro...",
-                    "linked": "Lavoro collegato con successo"
+                    "started": "Importazione avviata! Reindirizzamento al tuo Work...",
+                    "linked": "Work collegato con successo"
                 },
                 "slugConflict": {
                     "title": "Conflitto nome repository",
@@ -11504,65 +11504,65 @@
                     "useSuggestion": "Usa \"{slug}\" invece"
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "Che tipo di Work vuoi costruire?",
+            "or": "oppure",
             "kinds": {
-                "website": "Website",
-                "landing-page": "Landing Page",
+                "website": "Sito web",
+                "landing-page": "Landing page",
                 "blog": "Blog",
                 "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "awesome-repo": "Repo Awesome",
+                "knowledge-base": "Base di conoscenza",
                 "repo": "Repository",
                 "app": "App",
-                "store": "Store"
+                "store": "Negozio"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "website": "Un sito con più pagine per un’attività, un servizio o un marchio: contenuti generati + codice.",
+                "landing-page": "Una pagina unica e mirata: liste d’attesa, lanci di prodotti, iscrizioni a webinar, raccolta di contatti.",
+                "blog": "Un blog con categorie, RSS, evidenziazione del codice e contenuti pronti per la SEO.",
+                "directory": "Una directory curata, con ricerca, filtri e dati strutturati per ogni elemento.",
+                "awesome-repo": "Un repo di tipo awesome list: indice markdown, link per categoria e metadati aggiornabili.",
+                "knowledge-base": "Un centro assistenza con guide pratiche e articoli di riferimento, raggruppati in sezioni.",
                 "repo": "Un repository di codice esistente come Work: task, obiettivi ed esecuzioni della flotta vi si agganciano. Nulla viene generato o distribuito.",
                 "app": "Esegui ed evolvi qualsiasi repository GitHub: collegalo o creane un fork, poi scegli dove eseguirlo.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Un catalogo di prodotti con prezzi, categorie e tag; ogni prodotto rimanda alla propria pagina. Ancora senza pagamento online."
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "Aggiungi una descrizione (almeno 10 caratteri) per iniziare.",
+                "submitTitle": "Crea con AI"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "Crea Work manualmente",
+                "import": "Importa un Work esistente"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Avvia una campagna",
+                "title": "Avvia una campagna",
+                "subtitle": "Descrivi la campagna e prepariamo tutto il necessario per il go-to-market: un Work per la campagna, un obiettivo che ne riprende lo scopo, gli agenti go-to-market già pronti e i Task per le prime fasi della pipeline.",
+                "nameLabel": "Nome della campagna",
+                "namePlaceholder": "Lancio per sviluppatori T3",
+                "objectiveLabel": "Scopo",
+                "objectivePlaceholder": "Fissare 25 demo qualificate con team di platform engineering",
+                "targetLabel": "Traguardo (facoltativo)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
+                "targetUnitPlaceholder": "demo",
+                "channelsLabel": "Canali (facoltativo)",
                 "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "channelsHelper": "Separati da virgole. Registrati come etichette sui Task della pipeline creati all’inizio.",
+                "submit": "Avvia campagna",
+                "submitting": "Preparazione della campagna…",
+                "success": "La campagna «{name}» è pronta",
+                "failed": "Impossibile avviare la campagna",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Che cosa viene preparato",
+                    "work": "Un Work di tipo campagna",
+                    "goal": "Un obiettivo che riprende lo scopo della campagna",
+                    "agents": "Gli agenti go-to-market già pronti",
+                    "tasks": "Task per le prime fasi della pipeline",
+                    "pipeline": "La pipeline go-to-market come pipeline preferita di questo Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Impossibile fissare la pipeline go-to-market su questo Work; le esecuzioni rileveranno automaticamente una pipeline."
             },
             "app": {
                 "composerPlaceholder": "es. \"https://github.com/owner/repo — un'app open source di cui vuoi una tua copia\"",
@@ -11633,6 +11633,10 @@
                 "promptHint": "Il Blueprint {name} richiede questi valori. Puoi modificarli in seguito nelle Impostazioni.",
                 "promptRequired": "Obbligatorio",
                 "promptsIncomplete": "Prima compila i valori richiesti dall'app.",
+                "handoff": {
+                    "blueprintNotFound": "L’app che hai scelto su Ever Platform non si trova qui nel catalogo delle App. Scegli un’app qui sotto oppure incolla un repository.",
+                    "forInstall": "Hai installato questa app su Ever Platform. L’App che crei qui è quella a cui è destinata l’installazione."
+                },
                 "autoProvision": "Lascia che un agente capisca come eseguirla",
                 "autoProvisionHelp": "Si avvia quando il repository è pronto. Consuma token AI e minuti dei runner di build, entro i limiti di provisioning. Puoi annullarlo, oppure deselezionare questa opzione e avviarlo più tardi dalla Panoramica con Provision.",
                 "deployTargetTitle": "Dove deve essere eseguita?",

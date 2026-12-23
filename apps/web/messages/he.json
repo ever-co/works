@@ -11372,7 +11372,7 @@
         },
         "workCreation": {
             "title": "צור עבודה חדשה",
-            "subtitle": "בחר כיצד ברצונך ליצור את העבודה שלך",
+            "subtitle": "תאר מה ברצונך לבנות, עבור להגדרה ידנית או ייבא מאגר קיים.",
             "backToOptions": "חזור לאפשרויות",
             "promptLabel": "איזה סוג עבודה אתה רוצה לבנות?",
             "or": "או",
@@ -11381,18 +11381,18 @@
                 "landing-page": "דף נחיתה",
                 "blog": "בלוג",
                 "directory": "מדריך",
-                "awesome-repo": "מאגר מצוין",
+                "awesome-repo": "מאגר Awesome",
                 "knowledge-base": "מאגר ידע",
                 "repo": "מאגר",
-                "app": "App",
+                "app": "אפליקציה",
                 "store": "חנות"
             },
             "kindDescriptions": {
-                "website": "אתר רב-עמוד לעסק, שירות או מותג — תוכן וקוד שנוצרו.",
-                "landing-page": "דף נחיתה ממוקד — רשימות המתנה, השקות מוצרים, הרשמות להרצאות, איסוף לידים.",
-                "blog": "בלוג עם קטגוריות, RSS, הדגשת קוד, ותוכן מוכן ל-SEO.",
-                "directory": "אתר מדריך מוקטלג עם חיפוש, מסננים, ונתוני פריטים מסודרים.",
-                "awesome-repo": "מאגר רשימה מצוינת — אינדקס markdown, קישורים מקוטלגים, ומטא-נתונים ניתנים לרענון.",
+                "website": "אתר מרובה עמודים לעסק, לשירות או למותג, עם תוכן וקוד שנוצרים אוטומטית.",
+                "landing-page": "עמוד יחיד וממוקד: רשימות המתנה, השקות מוצרים, הרשמות לוובינרים ואיסוף לידים.",
+                "blog": "בלוג עם קטגוריות, RSS, הדגשת קוד ותוכן מוכן ל-SEO.",
+                "directory": "אתר מדריך אצור עם חיפוש, מסננים ונתוני פריטים מובנים.",
+                "awesome-repo": "מאגר של רשימת Awesome: אינדקס Markdown, קישורים מסווגים ומטא-נתונים שאפשר לרענן.",
                 "knowledge-base": "מרכז עזרה עם מדריכים ומאמרי עיון, מאורגנים במדורים.",
                 "repo": "מאגר קוד קיים כ-Work — משימות, יעדים והרצות צי מצטרפים אליו. שום דבר לא נוצר או נפרס.",
                 "app": "הרץ ופתח כל מאגר GitHub — קשר אותו או צור לו Fork, ואז בחר היכן הוא ירוץ.",
@@ -11427,7 +11427,7 @@
                 "personalHelp": "המאגר ייווצר תחת חשבון GitHub אישי שלך",
                 "organizationHelp": "המאגר ייווצר תחת הארגון {org}",
                 "connectRequired": "חבר ספק Git בסרגל הצד כדי לבחור היכן ייווצר המאגר שלך.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "המאגר ייווצר בארגון ה-GitHub המנוהל של Ever Works."
             },
             "ai": {
                 "title": "צור עם AI",
@@ -11440,7 +11440,7 @@
                 "workNameHelp": "AI יציע שם אם תשאיר זאת ריק",
                 "promptLabel": "תאר את העבודה שלך",
                 "slugLabel": "קיצור עבודה",
-                "slugPlaceholder": "כלי-ai-מצוינים",
+                "slugPlaceholder": "awesome-ai-tools",
                 "slugHelp": "מזהה ידידותי ל-URL. מיוצר אוטומטית מהשם — ערוך כדי לדרוס.",
                 "slugChecking": "בודק זמינות…",
                 "slugAvailable": "{slug} זמין",
@@ -11508,7 +11508,7 @@
                     "createFailed": "נכשל ביצירת עבודה"
                 },
                 "success": {
-                    "started": "התחילה יצירת עבודה!",
+                    "started": "ה-Work נוצר. מייצר תוכן…",
                     "generating": "AI יוצר תוכן. זה עשוי לקחת כמה דקות...",
                     "created": "עבודה נוצרה בהצלחה!"
                 },
@@ -11548,7 +11548,7 @@
                 "formSubtitle": "הגדר את העבודה שלך עם שליטה מלאה בכל הגדרה",
                 "proposalBanner": {
                     "title": "מולא מראש מהצעת AI.",
-                    "subtitle": "תיקן כלום לפני יצירה."
+                    "subtitle": "אפשר לשנות כל דבר לפני היצירה."
                 },
                 "basicInfo": "מידע בסיסי",
                 "nameLabel": "שם עבודה *",
@@ -11588,7 +11588,7 @@
                 "subtitle": "ייבא עבודה ממאגר GitHub קיים",
                 "importNow": "ייבא עכשיו",
                 "aiProviderSettings": "ספק AI",
-                "aiProviderSettingsDescription": "בחר איזה ספק AI להשתמש לפרסינג ה-README",
+                "aiProviderSettingsDescription": "בחר באיזה ספק AI להשתמש לניתוח ה-README",
                 "formTitle": "ייבא עבודה מ-GitHub",
                 "formSubtitle": "ייבא פריטים ממאגר GitHub קיים כדי ליצור את העבודה שלך",
                 "sync": {
@@ -11656,7 +11656,7 @@
                     "description": "פריטים ממאגר המקור ישמשו כזרעי מחקר. צינור ה-AI יגלה פריטים חדשים, ישכתב תיאורים וירחיב את הטקסונומיה.",
                     "seedDetected": "~{count} פריטי זרע זוהו",
                     "expansionFactor": "מטרת הרחבה",
-                    "expansionDescription": "כמה פעמים גדולה יותר צריכה האוסף הסופי להיות בהשוואה למקור?",
+                    "expansionDescription": "פי כמה האוסף הסופי צריך להיות גדול יותר מהמקור?",
                     "recommendedMultiplier": "{value} (מומלץ)",
                     "preview": "~{seedCount} פריטי זרע → מטרה ~{targetCount} פריטים סופיים (~{newItems} פריטים חדשים לגילוי)",
                     "enrichmentOptions": "אפשרויות העשרה",
@@ -11667,18 +11667,18 @@
                     "parsePrIssues": "נתח PRs ו-issues",
                     "parsePrIssuesHint": "חלץ פריטים נוספים מבקשות משיכה ו-issues",
                     "legalNote": "הערה:",
-                    "legalDescription": "מצב מחקר משתמש במאגר המקור רק כנתוני קלט. האוסף הסופי יתבסס בעיקר על פריטים חדשים גילויים עם תיאורים מקוריים שנוצרו על ידי AI. תוכן המקור אינו מועתק מילה במילה.",
+                    "legalDescription": "מצב מחקר משתמש במאגר המקור רק כנתוני קלט. האוסף הסופי יתבסס בעיקר על פריטים חדשים שהתגלו, עם תיאורים מקוריים שנוצרו על ידי AI. תוכן המקור אינו מועתק מילה במילה.",
                     "importButton": "התחל ייבוא ומחקר",
                     "importingButton": "מתחיל צינור מחקר...",
                     "mainRepository": {
                         "title": "מאגר GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "בחר אם Ever Works ייצור מאגר README שנוצר אוטומטית, או ישאיר את מאגר ה-README המקורי כמקור העיקרי.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "שכפול או יצירה מחדש",
                             "description": "צור מאגר README חדש שנוצר אוטומטית עבור עבודה זו. מאגר הנתונים ומאגר העבודה ייווצרו בכל מקרה."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "שימוש ב-README המקורי",
                             "description": "אל תיצור מאגר README שנוצר אוטומטית. קישורי מאגר ה-GitHub יפנו אל מאגר ה-README המקורי."
                         }
                     }
@@ -11703,14 +11703,14 @@
                     "showing": "מציג {shown} מתוך {total} מאגרים",
                     "today": "היום",
                     "yesterday": "אתמול",
-                    "daysAgo": "{days} ימים לפני",
-                    "weeksAgo": "{weeks} שבועות לפני",
+                    "daysAgo": "לפני {days} ימים",
+                    "weeksAgo": "לפני {weeks} שבועות",
                     "repositoriesLoaded": "מאגרים נטענו",
                     "moreAvailable": "עוד זמינים",
                     "ownerLabel": "בעל מאגר",
                     "personalAccount": "חשבון אישי",
                     "organizations": "ארגונים",
-                    "showingPersonalRepos": "מציג מאגרים אישיים שלך",
+                    "showingPersonalRepos": "מציג את המאגרים האישיים שלך",
                     "showingOrgRepos": "מציג מאגרים עבור {org}",
                     "errors": {
                         "fetchFailed": "נכשל בטעינת מאגרים"
@@ -11722,10 +11722,10 @@
                     "repositoryWithItems": "מאגר: {owner}/{repo} ({itemCount} פריטים)",
                     "importCopy": {
                         "title": "ייבוא והעתקה",
-                        "description": "צור מאגרים חדשים עם העתקת הנתונים. הטוב ביותר לפורק או התחלה חדשה."
+                        "description": "צור מאגרים חדשים עם עותק של הנתונים. מתאים במיוחד ליצירת Fork או להתחלה מחדש."
                     },
                     "linkExisting": {
-                        "title": "קשר קיים",
+                        "title": "קישור מאגר קיים",
                         "description": "השתמש במאגר קיים ישירות. ללא העתקה, שינויים מסתנכרנים אוטומטית."
                     },
                     "research": {
@@ -11736,7 +11736,7 @@
                 },
                 "linkConfirm": {
                     "title": "קשר מאגר",
-                    "descriptionMissing": "חלק מהמאגרים לא נמצאו. ניתן להמשיך ללא או ליצור אותם עכשיו.",
+                    "descriptionMissing": "חלק מהמאגרים לא נמצאו. ניתן להמשיך בלעדיהם או ליצור אותם עכשיו.",
                     "descriptionReady": "כל המאגרים נמצאו. מוכן לקישור.",
                     "dataRepo": "מאגר נתונים",
                     "markdownRepo": "מאגר Markdown",
@@ -11776,32 +11776,32 @@
                 }
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "התחל קמפיין",
+                "title": "התחלת קמפיין",
+                "subtitle": "תאר את הקמפיין, ואנחנו נקים את כל המערך של היציאה לשוק: Work של קמפיין, יעד שמבטא את המטרה, סוכני היציאה לשוק המוכנים ומשימות לשלבים הראשונים של הצינור.",
+                "nameLabel": "שם הקמפיין",
+                "namePlaceholder": "השקה למפתחים ברבעון השלישי",
+                "objectiveLabel": "מטרה",
+                "objectivePlaceholder": "לקבוע 25 הדגמות איכותיות עם צוותי הנדסת פלטפורמה",
+                "targetLabel": "ערך יעד (לא חובה)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "הדגמות",
+                "channelsLabel": "ערוצים (לא חובה)",
+                "channelsPlaceholder": "אימייל, linkedin, ניוזלטר",
+                "channelsHelper": "מופרדים בפסיקים. נרשמים כתוויות במשימות הצינור שנוצרות בהתחלה.",
+                "submit": "התחל קמפיין",
+                "submitting": "מקים את הקמפיין שלך…",
+                "success": "הקמפיין „{name}” מוכן",
+                "failed": "לא ניתן היה להתחיל את הקמפיין",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "מה יוקם",
+                    "work": "Work מסוג קמפיין",
+                    "goal": "יעד שמבטא את המטרה",
+                    "agents": "סוכני היציאה לשוק המוכנים",
+                    "tasks": "משימות לשלבים הראשונים של הצינור",
+                    "pipeline": "צינור היציאה לשוק כהעדפת הצינור של ה-Work הזה"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "לא ניתן היה לנעוץ את צינור היציאה לשוק ל-Work הזה. ההרצות יזהו צינור אוטומטית במקומו."
             },
             "app": {
                 "composerPlaceholder": "לדוגמה \"https://github.com/owner/repo — אפליקציית קוד פתוח שאתה רוצה עותק משלך שלה\"",
@@ -11872,6 +11872,10 @@
                 "promptHint": "ה-Blueprint {name} מבקש את הערכים האלה. תוכל לשנות אותם מאוחר יותר בהגדרות.",
                 "promptRequired": "חובה",
                 "promptsIncomplete": "מלא קודם את הערכים שהאפליקציה צריכה.",
+                "handoff": {
+                    "blueprintNotFound": "האפליקציה שבחרת ב-Ever Platform לא נמצאת בקטלוג האפליקציות כאן. בחר אפליקציה למטה, או הדבק מאגר.",
+                    "forInstall": "התקנת את האפליקציה הזו ב-Ever Platform. האפליקציה שתיצור כאן היא זו שההתקנה נועדה לה."
+                },
                 "autoProvision": "תן לסוכן לברר כיצד להריץ אותה",
                 "autoProvisionHelp": "מתחיל כשהמאגר מוכן. הוא צורך טוקנים של AI ודקות של build runner, בגבולות מכסות ההקצאה. תוכל לבטל אותו, או לבטל את הסימון ולהפעיל אותו מאוחר יותר מהסקירה הכללית באמצעות הקצאה.",
                 "deployTargetTitle": "היכן זה צריך לרוץ?",

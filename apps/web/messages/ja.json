@@ -11132,8 +11132,8 @@
             "submitTitle": "作成"
         },
         "workCreation": {
-            "title": "新しいワークを作成",
-            "subtitle": "ワークを作成する方法を選択してください",
+            "title": "新しい Work",
+            "subtitle": "作りたいものを説明するか、手動設定に進むか、既存のリポジトリをインポートしてください。",
             "backToOptions": "オプションに戻る",
             "sidebar": {
                 "selectedProvider": "Git プロバイダー",
@@ -11141,7 +11141,7 @@
             },
             "deployProvider": {
                 "title": "デプロイ プロバイダー",
-                "description": "ワークをデプロイする場所を選択",
+                "description": "Work をデプロイする場所を選択",
                 "noProviders": "利用可能なデプロイ プロバイダーがありません",
                 "notConfigured": "未設定",
                 "configured": "デプロイ準備完了",
@@ -11156,30 +11156,30 @@
                 "personalHelp": "リポジトリはあなたの個人 GitHub アカウントの下に作成されます",
                 "organizationHelp": "リポジトリは {org} 組織の下に作成されます",
                 "connectRequired": "サイドバーで Git プロバイダーを接続して、リポジトリを作成する場所を選択してください。",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "リポジトリは、Ever Works が管理する GitHub 組織に作成されます。"
             },
             "ai": {
                 "title": "AI で作成",
-                "subtitle": "ワークのアイデアを自然言語で記述し、AI にセットアップを任せましょう",
+                "subtitle": "Work を自然言語で記述し、セットアップを AI に任せましょう",
                 "getStarted": "開始",
-                "formTitle": "AI でワークを作成",
-                "formSubtitle": "ワークのアイデアを記述し、AI にセットアップと初期コンテンツ生成を任せましょう",
-                "workNameLabel": "ワーク名",
+                "formTitle": "新しい Work：AI で作成",
+                "formSubtitle": "Work を記述し、セットアップと初期コンテンツ生成を AI に任せましょう",
+                "workNameLabel": "Work 名",
                 "workNamePlaceholder": "例: Awesome AI Tools",
                 "workNameHelp": "空のままにすると AI が名前を提案します",
-                "promptLabel": "ワークを記述",
+                "promptLabel": "Work を記述",
                 "slugChecking": "利用可否を確認中…",
                 "slugAvailable": "{slug} は利用可能です",
-                "slugTakenName": "{slug} はすでにワークに存在します",
+                "slugTakenName": "{slug} はすでにあなたの Works に存在します",
                 "slugUseSuggestion": "{suggestion} を使用",
                 "slugCheckError": "利用可否を確認できませんでした — そのまま続行できます",
                 "githubRequired": "まず GitHub アカウントを接続してください。",
-                "promptPlaceholder": "作成したいワークの種類、含めるべきアイテム、特定の要件などを記述...",
+                "promptPlaceholder": "作成したい Work の種類、含めるべきアイテム、特定の要件などを記述...",
                 "inspirationText": "インスピレーションが必要ですか？ これらのいずれかを試してみてください：",
                 "examplePrompts": {
                     "0": {
                         "name": "AI 開発者ツール",
-                        "prompt": "開発者向け最高の AI ツールのワークを作成"
+                        "prompt": "開発者向けの最高の AI ツールをまとめた Work を作成"
                     },
                     "1": {
                         "name": "React コンポーネント ハブ",
@@ -11187,7 +11187,7 @@
                     },
                     "2": {
                         "name": "リモートチームツール",
-                        "prompt": "リモートチーム向け生産性アプリのワークを生成"
+                        "prompt": "リモートチーム向けの生産性アプリをまとめた Work を作成"
                     },
                     "3": {
                         "name": "サステナブルファッション",
@@ -11203,7 +11203,7 @@
                     },
                     "6": {
                         "name": "インディーメーカー向けツール",
-                        "prompt": "インディーメーカーや個人創業者向けのツールとサービスをまとめたワークを作成"
+                        "prompt": "インディーメーカーや個人創業者向けのツールとサービスをまとめた Work を作成"
                     },
                     "7": {
                         "name": "デザインインスピレーション",
@@ -11218,25 +11218,25 @@
                     "3": "適切なドキュメント付き GitHub リポジトリを設定"
                 },
                 "generateButton": "AI で生成",
-                "generatingButton": "ワークを生成中...",
+                "generatingButton": "Work を生成中...",
                 "cancelButton": "キャンセル",
                 "noteTitle": "注意：",
-                "noteText": "AI 生成はリクエストの複雑さにより通常 2-5 分かかります。ワークが準備でき次第通知されます。",
+                "noteText": "AI 生成はリクエストの複雑さにより通常 2-5 分かかります。Work の準備ができ次第通知されます。",
                 "errors": {
-                    "promptRequired": "作成したいワークの種類を記述してください",
+                    "promptRequired": "作成したい Work の種類を記述してください",
                     "unconfiguredProviders": "{providers} が未設定です。生成前に設定 → プラグインを訪れて設定してください。",
-                    "nameRequired": "ワーク名が必要です",
-                    "slugRequired": "ワーク スラグが必要です",
-                    "slugTaken": "このスラッグはすでにワークに存在します。別のものを選んでください。",
+                    "nameRequired": "Work 名が必要です",
+                    "slugRequired": "Work スラッグが必要です",
+                    "slugTaken": "このスラッグはすでにあなたの Works に存在します。別のものを選んでください。",
                     "slugTooLong": "スラッグは最大 {max} 文字です。短くしてください。",
-                    "descriptionRequired": "ワーク説明が必要です",
+                    "descriptionRequired": "Work の説明が必要です",
                     "githubRequired": "まず GitHub アカウントを接続してください。",
-                    "createFailed": "ワーク作成に失敗しました"
+                    "createFailed": "Work の作成に失敗しました"
                 },
                 "success": {
-                    "started": "ワーク作成を開始しました！",
+                    "started": "Work を作成しました。コンテンツを生成中…",
                     "generating": "AI がコンテンツを生成中です。数分かかる場合があります...",
-                    "created": "ワークが正常に作成されました！"
+                    "created": "Work が正常に作成されました！"
                 },
                 "advancedSettings": "詳細設定",
                 "advancedSubtitle": "組織とリポジトリ設定を構成",
@@ -11244,10 +11244,10 @@
                 "organizationHelp": "個人アカウントではなく組織の下にリポジトリを作成",
                 "organizationNameLabel": "組織名",
                 "organizationNamePlaceholder": "組織名を入力",
-                "websiteTemplateHelperText": "ワークリポジトリが最初に作成されるときに使用されるワークテンプレートを選択してください。",
-                "slugLabel": "Work Slug",
+                "websiteTemplateHelperText": "Work リポジトリが最初に作成されるときに使用される Work テンプレートを選択してください。",
+                "slugLabel": "Work スラッグ",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "URL に使える識別子。名前から自動生成されます。編集して上書きできます。"
             },
             "repo": {
                 "formTitle": "新しい Work — リポジトリ",
@@ -11271,18 +11271,18 @@
             },
             "manual": {
                 "title": "手動で作成",
-                "subtitle": "すべての設定とオプションを完全に制御してワークを設定",
+                "subtitle": "すべての設定とオプションを完全に制御して Work を設定",
                 "configureNow": "今すぐ設定",
-                "formTitle": "手動でワークを作成",
-                "formSubtitle": "すべての設定を完全に制御してワークを設定",
+                "formTitle": "新しい Work：手動設定",
+                "formSubtitle": "すべての設定を完全に制御して Work を設定",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "AI の提案をもとに入力済みです。",
+                    "subtitle": "作成する前に、どこでも自由に調整できます。"
                 },
                 "basicInfo": "基本情報",
-                "nameLabel": "ワーク名 *",
+                "nameLabel": "Work 名 *",
                 "namePlaceholder": "例: Awesome AI Tools",
-                "slugLabel": "ワーク スラグ *",
+                "slugLabel": "Work スラッグ *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "まず GitHub アカウントを接続してください。",
                 "slugHelp": "URL フレンドリーな識別子（小文字、数字、ハイフンのみ）",
@@ -11291,35 +11291,35 @@
                 "advancedSettings": "詳細設定",
                 "advancedSubtitle": "組織、カスタムヘッダーなど",
                 "organizationLabel": "組織の下に作成",
-                "organizationHelp": "このワークを個人アカウントではなく GitHub 組織の下に作成",
+                "organizationHelp": "この Work を個人アカウントではなく GitHub 組織の下に作成",
                 "organizationNameLabel": "組織名",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "ワークリポジトリが最初に作成されるときに使用されるワークテンプレートを選択してください。",
+                "websiteTemplateHelperText": "Work リポジトリが最初に作成されるときに使用される Work テンプレートを選択してください。",
                 "headerLabel": "カスタム README ヘッダー",
                 "headerPlaceholder": "README ファイルの上部にカスタムコンテンツを追加",
                 "headerOverwrite": "デフォルトヘッダーを完全に置き換え",
                 "footerLabel": "カスタム README フッター",
                 "footerPlaceholder": "README ファイルの下部にカスタムコンテンツを追加",
                 "footerOverwrite": "デフォルトフッターを完全に置き換え",
-                "createButton": "ワークを作成",
-                "creatingButton": "ワークを作成中...",
+                "createButton": "新しい Work",
+                "creatingButton": "Work を作成中...",
                 "cancelButton": "キャンセル",
-                "nameRequired": "ワーク名が必要です",
-                "slugRequired": "ワーク スラグが必要です",
-                "descriptionRequired": "ワーク説明が必要です",
-                "createFailed": "ワーク作成に失敗しました",
+                "nameRequired": "Work 名が必要です",
+                "slugRequired": "Work スラッグが必要です",
+                "descriptionRequired": "Work の説明が必要です",
+                "createFailed": "Work の作成に失敗しました",
                 "success": {
-                    "created": "ワークが正常に作成されました！"
+                    "created": "Work が正常に作成されました！"
                 }
             },
             "import": {
                 "title": "既存をインポート",
-                "subtitle": "既存の GitHub リポジトリからワークをインポート",
+                "subtitle": "既存の GitHub リポジトリから Work をインポート",
                 "importNow": "今すぐインポート",
                 "aiProviderSettings": "AI プロバイダー",
                 "aiProviderSettingsDescription": "README 解析に使用する AI プロバイダーを選択",
-                "formTitle": "GitHub からワークをインポート",
-                "formSubtitle": "既存の GitHub リポジトリからアイテムをインポートしてワークを作成",
+                "formTitle": "GitHub から Work をインポート",
+                "formSubtitle": "既存の GitHub リポジトリからアイテムをインポートして Work を作成",
                 "sync": {
                     "title": "同期を維持",
                     "description": "ソースリポジトリから自動的に更新を取得。"
@@ -11372,13 +11372,13 @@
                     "schedule": "スケジュール: {cadence}",
                     "providers": "プロバイダー: {providers}"
                 },
-                "nameLabel": "ワーク名",
-                "namePlaceholder": "例: マイ Awesome ワーク",
+                "nameLabel": "Work 名",
+                "namePlaceholder": "例: マイ Awesome Work",
                 "advancedSettings": "詳細設定",
                 "advancedSubtitle": "組織とリポジトリ設定を構成",
                 "attribution": {
                     "title": "ソース帰属：",
-                    "text": "このワークは {url} をソースとして参照します"
+                    "text": "この Work は {url} をソースとして参照します"
                 },
                 "research": {
                     "title": "インポート＆リサーチ モード",
@@ -11401,25 +11401,25 @@
                     "importingButton": "リサーチパイプラインを開始中...",
                     "mainRepository": {
                         "title": "GitHub リポジトリ",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Ever Works が生成した README リポジトリを作成するか、元の README リポジトリを主な参照先として使い続けるかを選択してください。",
                         "clone": {
-                            "title": "Clone / recreate",
-                            "description": "このワーク用に、生成された新しい README リポジトリを作成します。データリポジトリとワークリポジトリは引き続き作成されます。"
+                            "title": "クローン / 再作成",
+                            "description": "この Work 用に、生成された新しい README リポジトリを作成します。データリポジトリと Work リポジトリは引き続き作成されます。"
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "元の README を再利用",
                             "description": "生成された README リポジトリを作成しません。GitHub リポジトリのリンクは、ソースの README リポジトリを指します。"
                         }
                     }
                 },
                 "analyzeButton": "リポジトリを解析",
-                "importButton": "ワークをインポート",
+                "importButton": "Work をインポート",
                 "importingButton": "インポート中...",
                 "backButton": "戻る",
                 "cancelButton": "キャンセル",
                 "importing": {
-                    "title": "ワークをインポート中",
-                    "subtitle": "ソースリポジトリからワークを設定中..."
+                    "title": "Work をインポート中",
+                    "subtitle": "ソースリポジトリから Work を設定中..."
                 },
                 "repositorySelector": {
                     "title": "リポジトリを選択",
@@ -11469,7 +11469,7 @@
                     "descriptionReady": "すべてのリポジトリが見つかりました。リンク準備完了。",
                     "dataRepo": "データ リポジトリ",
                     "markdownRepo": "Markdown リポジトリ",
-                    "websiteRepo": "ワーク リポジトリ",
+                    "websiteRepo": "Work リポジトリ",
                     "found": "見つかりました",
                     "notFound": "見つかりませんでした",
                     "cancel": "キャンセル",
@@ -11486,17 +11486,17 @@
                     "unsupportedFormat": "このリポジトリ形式はサポートされていません。データ リポジトリまたは Awesome リスト形式を使用してください。",
                     "analyzeFailed": "リポジトリの解析に失敗しました",
                     "analyzeForLinkingFailed": "リンク用解析に失敗しました",
-                    "nameRequired": "ワーク名が必要です",
+                    "nameRequired": "Work 名が必要です",
                     "noAnalysis": "まずリポジトリを解析してください",
                     "githubRequired": "まず GitHub アカウントを接続してください",
                     "providerRequired": "まず Git プロバイダーを選択してください",
-                    "importFailed": "ワークインポートに失敗しました",
-                    "linkFailed": "ワークリンクに失敗しました",
+                    "importFailed": "Work のインポートに失敗しました",
+                    "linkFailed": "Work のリンクに失敗しました",
                     "providerNotConfigured": "{provider} が未設定です。インポート前に設定 → プラグインを訪れて設定してください。"
                 },
                 "success": {
-                    "started": "インポートを開始しました！ワークにリダイレクト中...",
-                    "linked": "ワークを正常にリンクしました"
+                    "started": "インポートを開始しました！Work にリダイレクト中...",
+                    "linked": "Work を正常にリンクしました"
                 },
                 "slugConflict": {
                     "title": "リポジトリ名競合",
@@ -11504,65 +11504,65 @@
                     "useSuggestion": "代わりに「{slug}」を使用"
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "どのような Work を作りたいですか？",
+            "or": "または",
             "kinds": {
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "ウェブサイト",
+                "landing-page": "ランディングページ",
+                "blog": "ブログ",
+                "directory": "ディレクトリ",
+                "awesome-repo": "Awesome リポジトリ",
+                "knowledge-base": "ナレッジベース",
                 "repo": "リポジトリ",
-                "app": "App",
-                "store": "Store"
+                "app": "アプリ",
+                "store": "ストア"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "website": "企業、サービス、ブランド向けの複数ページのサイトです。コンテンツとコードが生成されます。",
+                "landing-page": "目的を絞った 1 ページのサイトです。ウェイトリスト、製品のローンチ、ウェビナーの申し込み、リード獲得に適しています。",
+                "blog": "カテゴリ、RSS、コードハイライト、SEO に対応したコンテンツを備えたブログです。",
+                "directory": "検索、フィルター、構造化された項目データを備えた、厳選されたディレクトリサイトです。",
+                "awesome-repo": "awesome リストのリポジトリです。Markdown の索引、カテゴリ別のリンク、更新可能なメタデータを備えています。",
+                "knowledge-base": "使い方ガイドとリファレンス記事をセクションごとにまとめたヘルプセンターです。",
                 "repo": "既存のコードリポジトリを Work として登録 — タスク、ゴール、フリート実行がそこに紐づきます。生成もデプロイも行われません。",
                 "app": "任意の GitHub リポジトリを実行し、進化させます。リンクまたはフォークして、実行場所を選びます。",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "商品カタログです。商品には価格、カテゴリ、タグがあり、それぞれ専用ページにリンクします。購入手続きにはまだ対応していません。"
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "開始するには説明を追加してください (10 文字以上)。",
+                "submitTitle": "AI で作成"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "Work を手動で作成",
+                "import": "既存の Work をインポート"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "キャンペーンを開始",
+                "title": "キャンペーンを開始",
+                "subtitle": "キャンペーンの内容を説明すると、市場投入 (GTM) に必要な一式を用意します。キャンペーンの Work、目的に対するゴール、構築済みの GTM エージェント、パイプラインの最初のステージのタスクが含まれます。",
+                "nameLabel": "キャンペーン名",
+                "namePlaceholder": "第 3 四半期の開発者向けローンチ",
+                "objectiveLabel": "目的",
+                "objectivePlaceholder": "プラットフォームエンジニアリングチームとの有望なデモを 25 件予約する",
+                "targetLabel": "目標値 (任意)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "デモ",
+                "channelsLabel": "チャネル (任意)",
+                "channelsPlaceholder": "メール, linkedin, ニュースレター",
+                "channelsHelper": "カンマ区切りで入力します。最初に作成されるパイプラインのタスクにラベルとして記録されます。",
+                "submit": "キャンペーンを開始",
+                "submitting": "キャンペーンを準備中…",
+                "success": "キャンペーン「{name}」の準備ができました",
+                "failed": "キャンペーンを開始できませんでした",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "用意されるもの",
+                    "work": "キャンペーン型の Work",
+                    "goal": "目的を反映したゴール",
+                    "agents": "構築済みの GTM エージェント",
+                    "tasks": "パイプラインの最初のステージのタスク",
+                    "pipeline": "この Work のパイプライン設定としての GTM パイプライン"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "GTM パイプラインをこの Work に固定できませんでした。代わりに、実行時にパイプラインが自動検出されます。"
             },
             "app": {
                 "composerPlaceholder": "例: 「https://github.com/owner/repo — 自分用のコピーがほしいオープンソースのアプリ」",
@@ -11633,6 +11633,10 @@
                 "promptHint": "{name} Blueprint がこれらの値を求めています。後から設定で変更できます。",
                 "promptRequired": "必須",
                 "promptsIncomplete": "まずアプリに必要な値を入力してください。",
+                "handoff": {
+                    "blueprintNotFound": "Ever Platform で選択したアプリは、ここの App カタログにありません。下からアプリを選ぶか、リポジトリを貼り付けてください。",
+                    "forInstall": "Ever Platform でこのアプリをインストールしました。ここで作成するアプリが、そのインストールの対象になります。"
+                },
                 "autoProvision": "エージェントに実行方法を判断させる",
                 "autoProvisionHelp": "リポジトリの準備ができると開始します。プロビジョニングの上限内で AI トークンとビルドランナーの分数を消費します。キャンセルすることも、このチェックを外して後で概要の「Provision」から開始することもできます。",
                 "deployTargetTitle": "どこで実行しますか？",

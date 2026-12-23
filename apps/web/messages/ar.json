@@ -11372,27 +11372,27 @@
         },
         "workCreation": {
             "title": "إنشاء عمل جديد",
-            "subtitle": "اختر كيفية إنشاء عملك",
+            "subtitle": "صف ما تريد بناءه، أو انتقل إلى الإعداد اليدوي أو استورد مستودعًا موجودًا.",
             "backToOptions": "العودة إلى الخيارات",
-            "promptLabel": "ما نوع العمل الذي تريد بناؤه؟",
+            "promptLabel": "ما نوع الـ Work الذي تريد بناءه؟",
             "or": "أو",
             "kinds": {
                 "website": "موقع ويب",
                 "landing-page": "صفحة هبوط",
                 "blog": "مدونة",
                 "directory": "دليل",
-                "awesome-repo": "مستودع رائع",
+                "awesome-repo": "مستودع Awesome",
                 "knowledge-base": "قاعدة المعرفة",
                 "repo": "مستودع",
                 "app": "تطبيق",
                 "store": "متجر"
             },
             "kindDescriptions": {
-                "website": "موقع متعدد الصفحات للأعمال أو الخدمات أو العلامات التجارية — محتوى مولد + كود.",
-                "landing-page": "صفحة مركزة — قوائم الانتظار، إطلاق المنتجات، تسجيلات الندوات، التقاط العملاء.",
-                "blog": "مدونة مع فئات، RSS، تمييز الكود، ومحتوى جاهز لمحركات البحث.",
-                "directory": "موقع دليل مختار مع بحث، فلتر، وبيانات عنصر منظم.",
-                "awesome-repo": "مستودق قائمة رائع — فهرس ماركداون، روابط مصنفة، وبيانات قابلة للتحديث.",
+                "website": "موقع متعدد الصفحات لنشاط تجاري أو خدمة أو علامة تجارية، بمحتوى وكود مولَّدين.",
+                "landing-page": "صفحة واحدة مركّزة: قوائم الانتظار، وإطلاق المنتجات، والتسجيل في الندوات عبر الإنترنت، وجمع بيانات العملاء المحتملين.",
+                "blog": "مدونة بفئات وخلاصة RSS وتمييز للكود ومحتوى جاهز لمحركات البحث.",
+                "directory": "موقع دليل منسّق بعناية، مع بحث وفلاتر وبيانات منظمة للعناصر.",
+                "awesome-repo": "مستودع لقائمة Awesome: فهرس Markdown وروابط مصنّفة وبيانات وصفية قابلة للتحديث.",
                 "knowledge-base": "مركز مساعدة يضم أدلة إرشادية ومقالات مرجعية مجمّعة في أقسام.",
                 "repo": "مستودع كود موجود كعمل — ترتبط به المهام والأهداف وعمليات الأسطول. لا يتم توليد أو نشر أي شيء.",
                 "app": "شغّل أي مستودع GitHub وطوّره — اربطه أو أنشئ نسخة متفرعة منه، ثم اختر مكان تشغيله.",
@@ -11426,8 +11426,8 @@
                 "organizations": "المنظمات",
                 "personalHelp": "سيتم إنشاء المستودع تحت حساب GitHub الشخصي الخاص بك",
                 "organizationHelp": "سيتم إنشاء المستودع تحت المنظمة {org}",
-                "connectRequired": "ربط مزود Git في الشريط الجانبي لاختيار مكان إنشاء مستودعك.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "connectRequired": "اربط مزود Git في الشريط الجانبي لاختيار مكان إنشاء مستودعك.",
+                "managedByEverWorks": "سيُنشأ المستودع في منظمة GitHub التي يديرها Ever Works."
             },
             "ai": {
                 "title": "إنشاء باستخدام الذكاء الاصطناعي",
@@ -11440,7 +11440,7 @@
                 "workNameHelp": "سيقترح الذكاء الاصطناعي اسمًا إذا تركت هذا فارغًا",
                 "promptLabel": "صف عملك",
                 "slugLabel": "رابط العمل",
-                "slugPlaceholder": "أدوات-ذكاء-اصطناعي-رائعة",
+                "slugPlaceholder": "awesome-ai-tools",
                 "slugHelp": "معرّف صديق لـ URL. يتم إنشاؤه تلقائيًا من الاسم — عدّل لتجاوزه.",
                 "slugChecking": "جارٍ التحقق من التوفر…",
                 "slugAvailable": "{slug} متاح",
@@ -11508,7 +11508,7 @@
                     "createFailed": "فشل في إنشاء العمل"
                 },
                 "success": {
-                    "started": "بدء إنشاء العمل!",
+                    "started": "تم إنشاء الـ Work، جارٍ توليد المحتوى…",
                     "generating": "الذكاء الاصطناعي يولد المحتوى. قد يستغرق هذا بضع دقائق...",
                     "created": "تم إنشاء العمل بنجاح!"
                 },
@@ -11648,37 +11648,37 @@
                 "advancedSettings": "إعدادات متقدمة",
                 "advancedSubtitle": "تهيئة إعدادات المنظمة والمستودع",
                 "attribution": {
-                    "title": "الإسناد المصدر:",
+                    "title": "إسناد المصدر:",
                     "text": "سيشير هذا العمل إلى {url} كمصدر له"
                 },
                 "research": {
                     "title": "وضع الاستيراد والبحث",
-                    "description": "ستُستخدم العناصر من المستودع المصدر كبذور بحث. سيكتشف خط أنابيب الذكاء الاصطناعي عناصر جديدة، ويعيد كتابة الوصفات، ويوسع التصنيف.",
+                    "description": "ستُستخدم العناصر من المستودع المصدر كبذور بحث. سيكتشف خط أنابيب الذكاء الاصطناعي عناصر جديدة، ويعيد كتابة الأوصاف، ويوسع التصنيف.",
                     "seedDetected": "~{count} عنصر بذرة مكتشف",
                     "expansionFactor": "هدف التوسع",
-                    "expansionDescription": "كم مرة يجب أن يكون المجموعة النهائية أكبر من المصدر؟",
+                    "expansionDescription": "كم مرة يجب أن تكون المجموعة النهائية أكبر من المصدر؟",
                     "recommendedMultiplier": "{value} (موصى به)",
                     "preview": "~{seedCount} عنصر بذرة → هدف ~{targetCount} عنصر نهائي (~{newItems} عناصر جديدة للاكتشاف)",
                     "enrichmentOptions": "خيارات الإثراء",
-                    "enrichDescriptions": "إعادة كتابة الوصفات",
-                    "enrichDescriptionsHint": "سيعيد الذكاء الاصطناعي كتابة وتوسيع جميع الوصفات المستوردة",
+                    "enrichDescriptions": "إعادة كتابة الأوصاف",
+                    "enrichDescriptionsHint": "سيعيد الذكاء الاصطناعي كتابة جميع الأوصاف المستوردة وتوسيعها",
                     "expandTaxonomy": "توسيع الفئات والوسوم",
                     "expandTaxonomyHint": "توليد فئات ووسوم جديدة خارج تصنيف المصدر",
                     "parsePrIssues": "تحليل طلبات السحب والإشكاليات",
                     "parsePrIssuesHint": "استخراج عناصر إضافية من طلبات السحب والإشكاليات",
                     "legalNote": "ملاحظة:",
-                    "legalDescription": "وضع البحث يستخدم المستودع المصدر كبيانات إدخال فقط. ستتكون المجموعة النهائية بشكل أساسي من عناصر مكتشفة حديثًا مع وصفات أصلية مولدة بالذكاء الاصطناعي. لا يتم نسخ محتوى المصدر حرفيًا.",
+                    "legalDescription": "وضع البحث يستخدم المستودع المصدر كبيانات إدخال فقط. ستتكون المجموعة النهائية بشكل أساسي من عناصر مكتشفة حديثًا مع أوصاف أصلية مولدة بالذكاء الاصطناعي. لا يتم نسخ محتوى المصدر حرفيًا.",
                     "importButton": "بدء الاستيراد والبحث",
                     "importingButton": "بدء خط أنابيب البحث...",
                     "mainRepository": {
                         "title": "مستودع GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "اختر ما إذا كان على Ever Works إنشاء مستودع README مولَّد، أو الإبقاء على مستودع README المصدر مرجعًا رئيسيًا.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "استنساخ أو إعادة إنشاء",
                             "description": "إنشاء مستودع README مولَّد جديد لهذا العمل. مع ذلك سيتم إنشاء مستودعي البيانات والعمل."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "إعادة استخدام README المصدر",
                             "description": "لا تُنشئ مستودع README مولَّدًا. ستشير روابط مستودع GitHub إلى مستودع README المصدر."
                         }
                     }
@@ -11722,7 +11722,7 @@
                     "repositoryWithItems": "المستودع: {owner}/{repo} ({itemCount} عناصر)",
                     "importCopy": {
                         "title": "استيراد ونسخ",
-                        "description": "إنشاء مستودعات جديدة مع نسخة من البيانات. الأفضل للـ forking أو البدء من جديد."
+                        "description": "إنشاء مستودعات جديدة مع نسخة من البيانات. الأفضل لإنشاء نسخة متفرعة أو البدء من جديد."
                     },
                     "linkExisting": {
                         "title": "ربط موجود",
@@ -11776,32 +11776,32 @@
                 }
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "بدء حملة",
+                "title": "بدء حملة",
+                "subtitle": "صِف الحملة، ونجهّز لك إعداد دخول السوق بالكامل: Work للحملة، وهدف يعبّر عن الغاية، ووكلاء دخول السوق الجاهزين، ومهام للمراحل الأولى من خط الأنابيب.",
+                "nameLabel": "اسم الحملة",
+                "namePlaceholder": "إطلاق الربع الثالث للمطوّرين",
+                "objectiveLabel": "الغاية",
+                "objectivePlaceholder": "حجز 25 عرضًا توضيحيًا مؤهلًا مع فرق هندسة المنصات",
+                "targetLabel": "القيمة المستهدفة (اختياري)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "عروض توضيحية",
+                "channelsLabel": "القنوات (اختياري)",
+                "channelsPlaceholder": "بريد إلكتروني, linkedin, نشرة بريدية",
+                "channelsHelper": "افصل بينها بالفاصلة (,). تُسجَّل كعلامات على مهام خط الأنابيب المُنشأة في البداية.",
+                "submit": "بدء الحملة",
+                "submitting": "جارٍ تجهيز حملتك…",
+                "success": "الحملة «{name}» جاهزة",
+                "failed": "تعذّر بدء الحملة",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "ما الذي سيُجهَّز",
+                    "work": "Work من نوع حملة",
+                    "goal": "هدف يعبّر عن الغاية",
+                    "agents": "وكلاء دخول السوق الجاهزون",
+                    "tasks": "مهام للمراحل الأولى من خط الأنابيب",
+                    "pipeline": "خط أنابيب دخول السوق كتفضيل خط الأنابيب لهذا الـ Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "تعذّر تثبيت خط أنابيب دخول السوق على هذا الـ Work، لذا ستحدد عمليات التشغيل خط أنابيب تلقائيًا بدلًا منه."
             },
             "app": {
                 "composerPlaceholder": "مثال: «https://github.com/owner/repo — تطبيق مفتوح المصدر تريد نسختك الخاصة منه»",
@@ -11872,6 +11872,10 @@
                 "promptHint": "يطلب الـBlueprint ‏{name} هذه القيم. يمكنك تغييرها لاحقًا في الإعدادات.",
                 "promptRequired": "مطلوب",
                 "promptsIncomplete": "املأ القيم التي يحتاجها التطبيق أولًا.",
+                "handoff": {
+                    "blueprintNotFound": "التطبيق الذي اخترته على Ever Platform غير موجود في كتالوج التطبيقات هنا. اختر تطبيقًا أدناه، أو الصق رابط مستودع.",
+                    "forInstall": "ثبّتَّ هذا التطبيق على Ever Platform. التطبيق الذي تنشئه هنا هو المقصود بذلك التثبيت."
+                },
                 "autoProvision": "دع وكيلًا يكتشف طريقة تشغيله",
                 "autoProvisionHelp": "يبدأ عندما يصبح المستودع جاهزًا. يستهلك رموز الذكاء الاصطناعي ودقائق مشغّلات البناء ضمن حدود التجهيز. يمكنك إلغاؤه، أو إلغاء تحديد هذا الخيار وبدئه لاحقًا من «نظرة عامة» عبر «تجهيز».",
                 "deployTargetTitle": "أين يجب أن يعمل؟",

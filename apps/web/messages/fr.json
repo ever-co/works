@@ -11372,7 +11372,7 @@
         },
         "workCreation": {
             "title": "Créer un nouveau travail",
-            "subtitle": "Choisissez comment vous souhaitez créer votre travail",
+            "subtitle": "Décrivez ce que vous voulez construire, ou passez directement à la configuration manuelle ou à l’import d’un dépôt existant.",
             "backToOptions": "Retour aux options",
             "promptLabel": "Quel type de Travail souhaitez-vous construire ?",
             "or": "ou",
@@ -11384,15 +11384,15 @@
                 "awesome-repo": "Dépôt Awesome",
                 "knowledge-base": "Base de connaissances",
                 "repo": "Dépôt",
-                "app": "App",
+                "app": "Appli",
                 "store": "Boutique"
             },
             "kindDescriptions": {
-                "website": "Un site multi-pages pour une entreprise, un service ou une marque — contenu généré + code.",
-                "landing-page": "Une page unique et concentrée — listes d'attente, lancements de produits, inscriptions à des webinaires, capture de prospects.",
+                "website": "Un site multi-pages pour une entreprise, un service ou une marque : contenu généré + code.",
+                "landing-page": "Une page unique et ciblée : listes d'attente, lancements de produits, inscriptions à des webinaires, capture de prospects.",
                 "blog": "Un blog avec des catégories, RSS, mise en évidence de code, et contenu prêt pour le SEO.",
                 "directory": "Un site d'annuaire avec recherche, filtres et données d'articles structurées.",
-                "awesome-repo": "Un dépôt de type awesome-list — index markdown, liens catégorisés et métadonnées actualisables.",
+                "awesome-repo": "Un dépôt de type awesome-list : index markdown, liens catégorisés et métadonnées actualisables.",
                 "knowledge-base": "Un centre d'aide avec des guides pratiques et des articles de référence regroupés en sections.",
                 "repo": "Un dépôt de code existant comme Work — les tâches, les objectifs et les exécutions de la flotte s’y rattachent. Rien n’est généré ni déployé.",
                 "app": "Exécutez et faites évoluer n'importe quel dépôt GitHub — liez-le ou forkez-le, puis choisissez où il s'exécute.",
@@ -11427,14 +11427,14 @@
                 "personalHelp": "Le dépôt sera créé sous votre compte GitHub personnel",
                 "organizationHelp": "Le dépôt sera créé sous l'organisation {org}",
                 "connectRequired": "Connectez un fournisseur Git dans la barre latérale pour choisir où votre dépôt sera créé.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "Le dépôt sera créé dans l’organisation GitHub gérée par Ever Works."
             },
             "ai": {
                 "title": "Créer avec l'IA",
-                "subtitle": "Décrivez votre idée de travail en langage naturel et laissez l'IA s'occuper de la configuration",
+                "subtitle": "Décrivez votre Work en langage naturel et laissez l’IA s’occuper de la configuration",
                 "getStarted": "Commencer",
                 "formTitle": "Créer un travail avec l'IA",
-                "formSubtitle": "Décrivez votre idée de travail et laissez l'IA s'occuper de la configuration et de la génération du contenu initial",
+                "formSubtitle": "Décrivez votre Work et laissez l’IA s’occuper de la configuration et de la génération du contenu initial",
                 "workNameLabel": "Nom du travail",
                 "workNamePlaceholder": "p. ex., Awesome AI Tools",
                 "workNameHelp": "L'IA suggérera un nom si vous laissez cela vide",
@@ -11449,7 +11449,7 @@
                 "slugCheckError": "Impossible de vérifier la disponibilité — vous pouvez tout de même continuer",
                 "githubRequired": "Veuillez connecter votre compte GitHub en premier.",
                 "promptPlaceholder": "Décrivez le type de travail que vous souhaitez créer, les éléments qu'il doit contenir et toute exigence spécifique...",
-                "inspirationText": "Besoin d'inspiration ? Essayez l'un de ces :",
+                "inspirationText": "Besoin d’inspiration ? Essayez l’un de ces exemples :",
                 "examplePrompts": {
                     "0": {
                         "name": "Outils IA pour développeurs",
@@ -11508,7 +11508,7 @@
                     "createFailed": "Échec de la création du travail"
                 },
                 "success": {
-                    "started": "Création du travail commencée !",
+                    "started": "Work créé, génération du contenu…",
                     "generating": "L'IA génère le contenu. Cela peut prendre quelques minutes...",
                     "created": "Travail créé avec succès !"
                 },
@@ -11672,13 +11672,13 @@
                     "importingButton": "Démarrage du pipeline de recherche...",
                     "mainRepository": {
                         "title": "Dépôt GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Choisissez si Ever Works doit créer un dépôt README généré ou garder le dépôt README source comme référence principale.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "Cloner / recréer",
                             "description": "Créer un nouveau dépôt README généré pour ce travail. Les dépôts de données et du travail sont tout de même créés."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "Réutiliser le README source",
                             "description": "Ne pas créer de dépôt README généré. Les liens du dépôt GitHub pointeront vers le dépôt README source."
                         }
                     }
@@ -11776,32 +11776,32 @@
                 }
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Lancer une campagne",
+                "title": "Lancer une campagne",
+                "subtitle": "Décrivez la campagne et nous préparons tout le dispositif de mise sur le marché : un Work de campagne, un objectif qui en reprend le but, les agents de mise sur le marché prêts à l’emploi et des tâches pour les premières étapes du pipeline.",
+                "nameLabel": "Nom de la campagne",
+                "namePlaceholder": "Lancement développeurs T3",
+                "objectiveLabel": "But",
+                "objectivePlaceholder": "Obtenir 25 démos qualifiées avec des équipes d’ingénierie de plateforme",
+                "targetLabel": "Cible (facultatif)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "démos",
+                "channelsLabel": "Canaux (facultatif)",
+                "channelsPlaceholder": "e-mail, linkedin, newsletter",
+                "channelsHelper": "Séparés par des virgules. Ajoutés comme étiquettes aux tâches du pipeline créées au départ.",
+                "submit": "Lancer la campagne",
+                "submitting": "Préparation de votre campagne…",
+                "success": "La campagne « {name} » est prête",
+                "failed": "Impossible de lancer la campagne",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Ce qui sera mis en place",
+                    "work": "Un Work de type campagne",
+                    "goal": "Un objectif qui reprend le but de la campagne",
+                    "agents": "Les agents de mise sur le marché prêts à l’emploi",
+                    "tasks": "Des tâches pour les premières étapes du pipeline",
+                    "pipeline": "Le pipeline de mise sur le marché comme pipeline préféré de ce Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Impossible d’associer le pipeline de mise sur le marché à ce Work ; les exécutions détecteront automatiquement un pipeline à la place."
             },
             "app": {
                 "composerPlaceholder": "ex. « https://github.com/owner/repo — une app open source dont vous voulez votre propre copie »",
@@ -11872,6 +11872,10 @@
                 "promptHint": "Le Blueprint {name} demande ces valeurs. Vous pourrez les modifier plus tard dans les Paramètres.",
                 "promptRequired": "Obligatoire",
                 "promptsIncomplete": "Renseignez d'abord les valeurs nécessaires à l'app.",
+                "handoff": {
+                    "blueprintNotFound": "L’app que vous avez choisie sur Ever Platform ne figure pas dans le catalogue d’Apps ici. Choisissez une app ci-dessous, ou collez un dépôt.",
+                    "forInstall": "Vous avez installé cette app sur Ever Platform. L’App que vous créez ici est celle à laquelle cette installation est destinée."
+                },
                 "autoProvision": "Laisser un agent déterminer comment l'exécuter",
                 "autoProvisionHelp": "Démarre lorsque le dépôt est prêt. Consomme des tokens d'IA et des minutes de runner de build, dans la limite des plafonds de provisionnement. Vous pouvez l'annuler, ou décocher cette option et le lancer plus tard depuis l'Aperçu avec Provisionner.",
                 "deployTargetTitle": "Où doit-elle s'exécuter ?",

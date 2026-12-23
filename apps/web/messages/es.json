@@ -11372,7 +11372,7 @@
         },
         "workCreation": {
             "title": "Crear Nuevo Trabajo",
-            "subtitle": "Elige cómo quieres crear tu trabajo",
+            "subtitle": "Describe lo que quieres construir, o pasa directamente a la configuración manual o a importar un repositorio existente.",
             "backToOptions": "Volver a opciones",
             "promptLabel": "¿Qué tipo de Trabajo quieres construir?",
             "or": "o",
@@ -11388,11 +11388,11 @@
                 "store": "Tienda"
             },
             "kindDescriptions": {
-                "website": "Un sitio web de varias páginas para un negocio, servicio o marca — contenido generado + código.",
-                "landing-page": "Una página enfocada — listas de espera, lanzamientos de productos, inscripciones a seminarios web, captura de clientes potenciales.",
+                "website": "Un sitio web de varias páginas para un negocio, servicio o marca: contenido generado + código.",
+                "landing-page": "Una página enfocada: listas de espera, lanzamientos de productos, inscripciones a seminarios web, captura de clientes potenciales.",
                 "blog": "Un blog con categorías, RSS, resaltado de código y contenido optimizado para SEO.",
                 "directory": "Un sitio de directorio curado con búsqueda, filtros y datos estructurados de elementos.",
-                "awesome-repo": "Un repo de lista awesome — índice markdown, enlaces categorizados y metadatos actualizables.",
+                "awesome-repo": "Un repo de lista awesome: índice markdown, enlaces categorizados y metadatos actualizables.",
                 "knowledge-base": "Un centro de ayuda con guías prácticas y artículos de referencia agrupados en secciones.",
                 "repo": "Un repositorio de código existente como Work: las tareas, los objetivos y las ejecuciones de la flota se vinculan a él. No se genera ni despliega nada.",
                 "app": "Ejecuta y evoluciona cualquier repositorio de GitHub: vincúlalo o haz un fork y luego elige dónde se ejecuta.",
@@ -11427,14 +11427,14 @@
                 "personalHelp": "El repositorio se creará bajo tu cuenta personal de GitHub",
                 "organizationHelp": "El repositorio se creará bajo la organización {org}",
                 "connectRequired": "Conecta un proveedor de Git en la barra lateral para elegir dónde se creará tu repositorio.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "El repositorio se creará en la organización de GitHub gestionada por Ever Works."
             },
             "ai": {
                 "title": "Crear con IA",
-                "subtitle": "Describe tu idea de trabajo en lenguaje natural y deja que la IA se encargue de la configuración",
+                "subtitle": "Describe tu Work en lenguaje natural y deja que la IA se encargue de la configuración",
                 "getStarted": "Comenzar",
                 "formTitle": "Crear Trabajo con IA",
-                "formSubtitle": "Describe tu idea de trabajo y deja que la IA se encargue de la configuración y generación de contenido inicial",
+                "formSubtitle": "Describe tu Work y deja que la IA se encargue de la configuración y de la generación del contenido inicial",
                 "workNameLabel": "Nombre del Trabajo",
                 "workNamePlaceholder": "p. ej., Herramientas de IA Geniales",
                 "workNameHelp": "La IA sugerirá un nombre si lo dejas vacío",
@@ -11508,7 +11508,7 @@
                     "createFailed": "Error al crear el trabajo"
                 },
                 "success": {
-                    "started": "¡Creación del trabajo iniciada!",
+                    "started": "Work creado, generando contenido…",
                     "generating": "La IA está generando contenido. Esto puede tomar unos minutos...",
                     "created": "¡Trabajo creado exitosamente!"
                 },
@@ -11548,7 +11548,7 @@
                 "formSubtitle": "Configura tu trabajo con control total sobre cada configuración",
                 "proposalBanner": {
                     "title": "Prellenado desde una sugerencia de IA.",
-                    "subtitle": "Ajusta algo antes de crear."
+                    "subtitle": "Ajusta lo que quieras antes de crear."
                 },
                 "basicInfo": "Información Básica",
                 "nameLabel": "Nombre del Trabajo *",
@@ -11556,7 +11556,7 @@
                 "slugLabel": "Slug del Trabajo *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Por favor, conecta tu cuenta de GitHub primero.",
-                "slugHelp": "Identificador compatible con URL (solo letras minúsculas, números e guiones)",
+                "slugHelp": "Identificador compatible con URL (solo letras minúsculas, números y guiones)",
                 "descriptionLabel": "Descripción *",
                 "descriptionPlaceholder": "Una lista curada de las mejores herramientas y recursos de IA para desarrolladores",
                 "advancedSettings": "Configuraciones Avanzadas",
@@ -11672,13 +11672,13 @@
                     "importingButton": "Iniciando pipeline de investigación...",
                     "mainRepository": {
                         "title": "Repositorio de GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Elige si Ever Works debe crear un repositorio README generado o conservar el repositorio README de origen como referencia principal.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "Clonar / recrear",
                             "description": "Crear un nuevo repositorio con el README generado para este trabajo. Los repositorios de datos y del trabajo se crean igualmente."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "Reutilizar el README de origen",
                             "description": "No crear un repositorio con el README generado. Los enlaces al repositorio de GitHub apuntarán al repositorio README de origen."
                         }
                     }
@@ -11776,32 +11776,32 @@
                 }
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Iniciar una campaña",
+                "title": "Iniciar una campaña",
+                "subtitle": "Describe la campaña y preparamos todo lo necesario para la salida al mercado: un Work de campaña, un objetivo que recoge su propósito, los agentes de salida al mercado listos para usar y tareas para las primeras etapas del pipeline.",
+                "nameLabel": "Nombre de la campaña",
+                "namePlaceholder": "Lanzamiento para desarrolladores T3",
+                "objectiveLabel": "Propósito",
+                "objectivePlaceholder": "Conseguir 25 demos cualificadas con equipos de ingeniería de plataformas",
+                "targetLabel": "Meta (opcional)",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "channelsLabel": "Canales (opcional)",
+                "channelsPlaceholder": "email, linkedin, boletín",
+                "channelsHelper": "Separados por comas. Se registran como etiquetas en las tareas del pipeline creadas al inicio.",
+                "submit": "Iniciar campaña",
+                "submitting": "Preparando tu campaña…",
+                "success": "La campaña «{name}» está lista",
+                "failed": "No se pudo iniciar la campaña",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Qué se prepara",
+                    "work": "Un Work de tipo campaña",
+                    "goal": "Un objetivo que recoge el propósito de la campaña",
+                    "agents": "Los agentes de salida al mercado listos para usar",
+                    "tasks": "Tareas para las primeras etapas del pipeline",
+                    "pipeline": "El pipeline de salida al mercado como pipeline preferido de este Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "No se pudo fijar el pipeline de salida al mercado en este Work; las ejecuciones detectarán un pipeline automáticamente."
             },
             "app": {
                 "composerPlaceholder": "p. ej. «https://github.com/owner/repo — una app de código abierto de la que quieres tu propia copia»",
@@ -11872,6 +11872,10 @@
                 "promptHint": "El Blueprint {name} los solicita. Puedes cambiarlos más tarde en Configuración.",
                 "promptRequired": "Obligatorio",
                 "promptsIncomplete": "Primero rellena los valores que necesita la app.",
+                "handoff": {
+                    "blueprintNotFound": "La app que elegiste en Ever Platform no está en el catálogo de Apps de aquí. Elige una app abajo o pega un repositorio.",
+                    "forInstall": "Instalaste esta app en Ever Platform. La App que crees aquí es la que corresponde a esa instalación."
+                },
                 "autoProvision": "Dejar que un agente averigüe cómo ejecutarla",
                 "autoProvisionHelp": "Empieza cuando el repositorio esté listo. Consume tokens de IA y minutos de runner de compilación, dentro de los límites de aprovisionamiento. Puedes cancelarlo, o desmarcar esta opción e iniciarlo más tarde desde el Resumen con Aprovisionar.",
                 "deployTargetTitle": "¿Dónde debe ejecutarse?",

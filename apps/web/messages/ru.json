@@ -11133,7 +11133,7 @@
         },
         "workCreation": {
             "title": "Создать новую работу",
-            "subtitle": "Выберите, как вы хотите создать свою работу",
+            "subtitle": "Опишите, что вы хотите создать, или перейдите к ручной настройке либо импортируйте существующий репозиторий.",
             "backToOptions": "Назад к вариантам",
             "sidebar": {
                 "selectedProvider": "Провайдер Git",
@@ -11156,7 +11156,7 @@
                 "personalHelp": "Репозиторий будет создан в вашем личном аккаунте GitHub",
                 "organizationHelp": "Репозиторий будет создан в организации {org}",
                 "connectRequired": "Подключите провайдер Git в боковой панели, чтобы выбрать, где будет создан ваш репозиторий.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "Репозиторий будет создан в управляемой организации Ever Works на GitHub."
             },
             "ai": {
                 "title": "Создать с помощью ИИ",
@@ -11165,7 +11165,7 @@
                 "formTitle": "Создать работу с помощью ИИ",
                 "formSubtitle": "Опишите идею работы и позвольте ИИ настроить и сгенерировать начальный контент",
                 "workNameLabel": "Название работы",
-                "workNamePlaceholder": "e.g., Awesome AI Tools",
+                "workNamePlaceholder": "например, Лучшие ИИ-инструменты",
                 "workNameHelp": "ИИ предложит название, если оставить пустым",
                 "promptLabel": "Опишите вашу работу",
                 "slugChecking": "Проверка доступности…",
@@ -11175,11 +11175,11 @@
                 "slugCheckError": "Не удалось проверить доступность — вы всё равно можете продолжить",
                 "githubRequired": "Сначала подключите аккаунт GitHub.",
                 "promptPlaceholder": "Опишите, какую работу вы хотите создать, какие элементы она должна содержать и любые конкретные требования...",
-                "inspirationText": "Нужен вдохновение? Попробуйте одно из этих:",
+                "inspirationText": "Нужно вдохновение? Попробуйте один из вариантов:",
                 "examplePrompts": {
                     "0": {
                         "name": "Инструменты ИИ для разработчиков",
-                        "prompt": "Создайте работу лучших инструментов ИИ для разработчиков"
+                        "prompt": "Создайте Work с каталогом лучших ИИ-инструментов для разработчиков"
                     },
                     "1": {
                         "name": "Хаб компонентов React",
@@ -11187,7 +11187,7 @@
                     },
                     "2": {
                         "name": "Инструменты для удаленных команд",
-                        "prompt": "Сгенерируйте работу приложений для продуктивности удаленных команд"
+                        "prompt": "Создайте Work с каталогом приложений для продуктивности удалённых команд"
                     },
                     "3": {
                         "name": "Устойчивая мода",
@@ -11195,7 +11195,7 @@
                     },
                     "4": {
                         "name": "Самостоятельно размещаемые приложения",
-                        "prompt": "Создайте каталог self-hosted приложений с открытым исходным кодом — альтернатив популярным SaaS-инструментам"
+                        "prompt": "Создайте каталог self-hosted альтернатив популярным SaaS-инструментам с открытым исходным кодом"
                     },
                     "5": {
                         "name": "ИИ-агенты для кодинга",
@@ -11234,7 +11234,7 @@
                     "createFailed": "Не удалось создать работу"
                 },
                 "success": {
-                    "started": "Создание работы начато!",
+                    "started": "Work создан, генерируется контент…",
                     "generating": "ИИ генерирует контент. Это может занять несколько минут...",
                     "created": "Работа успешно создана!"
                 },
@@ -11245,9 +11245,9 @@
                 "organizationNameLabel": "Название организации",
                 "organizationNamePlaceholder": "Введите название организации",
                 "websiteTemplateHelperText": "Выберите шаблон работы, который будет использоваться при первом создании репозитория работы.",
-                "slugLabel": "Work Slug",
+                "slugLabel": "Slug Work",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "Идентификатор, подходящий для URL. Создаётся автоматически из названия; отредактируйте, чтобы изменить."
             },
             "repo": {
                 "formTitle": "Новый Work — Репозиторий",
@@ -11276,12 +11276,12 @@
                 "formTitle": "Создать работу вручную",
                 "formSubtitle": "Настройте работу с полным контролем над всеми параметрами",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "Заполнено по предложению ИИ.",
+                    "subtitle": "Перед созданием можно всё изменить."
                 },
                 "basicInfo": "Основная информация",
                 "nameLabel": "Название работы *",
-                "namePlaceholder": "e.g., Awesome AI Tools",
+                "namePlaceholder": "например, Лучшие ИИ-инструменты",
                 "slugLabel": "Слаг работы *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Сначала подключите аккаунт GitHub.",
@@ -11326,7 +11326,7 @@
                 },
                 "worksConfigRestore": {
                     "title": "Восстановить настройки .works/works.yml",
-                    "description": "Применить поставщика ИИ, модель, расписание и связанные репозитории из этого репозитория."
+                    "description": "Применить провайдера ИИ, модель, расписание и связанные настройки репозитория из этого репозитория."
                 },
                 "sourceMethod": {
                     "url": {
@@ -11373,7 +11373,7 @@
                     "providers": "Провайдеры: {providers}"
                 },
                 "nameLabel": "Название работы",
-                "namePlaceholder": "e.g., My Awesome Work",
+                "namePlaceholder": "например, Мой лучший Work",
                 "advancedSettings": "Расширенные настройки",
                 "advancedSubtitle": "Настройте организацию и параметры репозитория",
                 "attribution": {
@@ -11383,7 +11383,7 @@
                 "research": {
                     "title": "Режим импорта и исследования",
                     "description": "Элементы из исходного репозитория будут использованы как исходные данные для исследования. Пайплайн ИИ обнаружит новые элементы, перепишет описания и расширит таксономию.",
-                    "seedDetected": "~{count} обнаружено исходных элементов",
+                    "seedDetected": "Обнаружено исходных элементов: ~{count}",
                     "expansionFactor": "Цель расширения",
                     "expansionDescription": "Во сколько раз больше должна быть итоговая коллекция по сравнению с исходной?",
                     "recommendedMultiplier": "{value} (рекомендуется)",
@@ -11394,20 +11394,20 @@
                     "expandTaxonomy": "Расширить категории и теги",
                     "expandTaxonomyHint": "Сгенерировать новые категории и теги сверх таксономии источника",
                     "parsePrIssues": "Разобрать PR и issues",
-                    "parsePrIssuesHint": "Извлечь дополнительные элементы из pull-запросов и issues",
+                    "parsePrIssuesHint": "Извлечь дополнительные элементы из пул-реквестов и issues",
                     "legalNote": "Примечание:",
                     "legalDescription": "Режим исследования использует исходный репозиторий только как входные данные. Итоговая коллекция будет состоять преимущественно из вновь обнаруженных элементов с оригинальными описаниями, сгенерированными ИИ. Контент источника не копируется дословно.",
                     "importButton": "Начать импорт и исследование",
                     "importingButton": "Запуск пайплайна исследования...",
                     "mainRepository": {
                         "title": "Репозиторий GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Выберите, должен ли Ever Works создать сгенерированный репозиторий README или оставить исходный репозиторий README главным источником.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "Клонировать / создать заново",
                             "description": "Создать для этой работы новый генерируемый репозиторий README. Репозитории данных и работы всё равно будут созданы."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "Использовать исходный README",
                             "description": "Не создавать генерируемый репозиторий README. Ссылки на репозиторий GitHub будут вести на исходный репозиторий README."
                         }
                     }
@@ -11501,68 +11501,68 @@
                 "slugConflict": {
                     "title": "Конфликт имени репозитория",
                     "description": "Репозитории с таким именем уже существуют в вашем аккаунте. Можно использовать другое имя или принять предложение.",
-                    "useSuggestion": "Использовать \"{slug}\" вместо"
+                    "useSuggestion": "Использовать «{slug}» вместо этого"
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "Какой вид Work вы хотите создать?",
+            "or": "или",
             "kinds": {
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "Сайт",
+                "landing-page": "Лендинг",
+                "blog": "Блог",
+                "directory": "Каталог",
+                "awesome-repo": "Awesome-репозиторий",
+                "knowledge-base": "База знаний",
                 "repo": "Репозиторий",
                 "app": "Приложение",
-                "store": "Store"
+                "store": "Магазин"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "website": "Многостраничный сайт компании, услуги или бренда со сгенерированным контентом и кодом.",
+                "landing-page": "Одна страница с одной целью: списки ожидания, запуски продуктов, запись на вебинары, сбор контактов.",
+                "blog": "Блог с категориями, RSS, подсветкой кода и контентом, готовым для SEO.",
+                "directory": "Сайт-каталог с отобранными элементами, поиском, фильтрами и структурированными данными.",
+                "awesome-repo": "Репозиторий в формате awesome-list: индекс в Markdown, ссылки по категориям и обновляемые метаданные.",
+                "knowledge-base": "Центр помощи с практическими руководствами и справочными статьями, сгруппированными по разделам.",
                 "repo": "Существующий репозиторий кода как Work — к нему привязываются задачи, цели и запуски флота. Ничего не генерируется и не разворачивается.",
                 "app": "Запускайте и развивайте любой репозиторий GitHub — привяжите его или сделайте форк, а затем выберите, где он будет работать.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Каталог товаров с ценами, категориями и тегами, где у каждого товара есть ссылка на его страницу. Оформления заказа пока нет."
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "Добавьте описание (не менее 10 символов), чтобы начать.",
+                "submitTitle": "Создать с помощью ИИ"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "Создать Work вручную",
+                "import": "Импортировать существующий Work"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Начать кампанию",
+                "title": "Начать кампанию",
+                "subtitle": "Опишите кампанию, и мы подготовим всё для вывода на рынок: Work кампании, цель с желаемым результатом, готовых агентов для вывода на рынок и задачи для первых этапов пайплайна.",
+                "nameLabel": "Название кампании",
+                "namePlaceholder": "Запуск для разработчиков в 3-м квартале",
+                "objectiveLabel": "Желаемый результат",
+                "objectivePlaceholder": "Назначить 25 квалифицированных демонстраций с командами платформенной разработки",
+                "targetLabel": "Целевое значение (необязательно)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "демонстрации",
+                "channelsLabel": "Каналы (необязательно)",
+                "channelsPlaceholder": "email, linkedin, рассылка",
+                "channelsHelper": "Через запятую. Записываются как метки в задачах пайплайна, созданных в начале.",
+                "submit": "Начать кампанию",
+                "submitting": "Подготовка вашей кампании…",
+                "success": "Кампания «{name}» готова",
+                "failed": "Не удалось начать кампанию",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Что будет подготовлено",
+                    "work": "Work вида «кампания»",
+                    "goal": "Цель, в которой записан желаемый результат",
+                    "agents": "Готовые агенты для вывода на рынок",
+                    "tasks": "Задачи для первых этапов пайплайна",
+                    "pipeline": "Пайплайн вывода на рынок как предпочтительный пайплайн этого Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Не удалось закрепить пайплайн вывода на рынок за этим Work; вместо этого запуски будут определять пайплайн автоматически."
             },
             "app": {
                 "composerPlaceholder": "например, «https://github.com/owner/repo — open-source приложение, собственную копию которого вы хотите получить»",
@@ -11633,6 +11633,10 @@
                 "promptHint": "Blueprint {name} запрашивает эти значения. Их можно изменить позже в настройках.",
                 "promptRequired": "Обязательно",
                 "promptsIncomplete": "Сначала заполните значения, необходимые приложению.",
+                "handoff": {
+                    "blueprintNotFound": "Приложения, выбранного на Ever Platform, нет в здешнем каталоге приложений. Выберите приложение ниже или вставьте репозиторий.",
+                    "forInstall": "Вы установили это приложение на Ever Platform. Приложение, которое вы создадите здесь, будет относиться именно к этой установке."
+                },
                 "autoProvision": "Пусть агент разберётся, как это запустить",
                 "autoProvisionHelp": "Запускается, когда репозиторий готов. Расходует токены ИИ и минуты раннеров сборки в пределах лимитов подготовки ресурсов. Это можно отменить или снять отметку и запустить позже из обзора кнопкой Provision.",
                 "deployTargetTitle": "Где оно должно работать?",

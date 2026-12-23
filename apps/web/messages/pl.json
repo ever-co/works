@@ -11133,7 +11133,7 @@
         },
         "workCreation": {
             "title": "Utwórz nową pracę",
-            "subtitle": "Wybierz sposób utworzenia pracy",
+            "subtitle": "Opisz, co chcesz zbudować, albo przejdź do ręcznej konfiguracji lub zaimportuj istniejące repozytorium.",
             "backToOptions": "Powrót do opcji",
             "sidebar": {
                 "selectedProvider": "Dostawca Git",
@@ -11143,7 +11143,7 @@
                 "title": "Dostawca wdrożenia",
                 "description": "Wybierz miejsce wdrożenia swojej Pracy",
                 "noProviders": "Brak dostępnych dostawców wdrożenia",
-                "notConfigured": "Nie skonfigurowany",
+                "notConfigured": "Nieskonfigurowany",
                 "configured": "Gotowy do wdrożenia",
                 "configureLink": "Konfiguruj"
             },
@@ -11156,7 +11156,7 @@
                 "personalHelp": "Repozytorium zostanie utworzone na Twoim osobistym koncie GitHub",
                 "organizationHelp": "Repozytorium zostanie utworzone w organizacji {org}",
                 "connectRequired": "Połącz dostawcę Git w panelu bocznym, aby wybrać miejsce utworzenia repozytorium.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "Repozytorium zostanie utworzone w zarządzanej organizacji Ever Works na GitHub."
             },
             "ai": {
                 "title": "Utwórz z AI",
@@ -11179,15 +11179,15 @@
                 "examplePrompts": {
                     "0": {
                         "name": "Narzędzia AI dla programistów",
-                        "prompt": "Utwórz pracę najlepszych narzędzi AI dla programistów"
+                        "prompt": "Zbuduj Work z katalogiem najlepszych narzędzi AI dla programistów"
                     },
                     "1": {
                         "name": "Centrum komponentów React",
-                        "prompt": "Utwórz skuratorowaną listę open-source komponentów React"
+                        "prompt": "Zbuduj wyselekcjonowaną listę komponentów React typu open source"
                     },
                     "2": {
                         "name": "Narzędzia dla zdalnych zespołów",
-                        "prompt": "Wygeneruj pracę aplikacji zwiększających produktywność dla zdalnych zespołów"
+                        "prompt": "Zbuduj Work z katalogiem aplikacji zwiększających produktywność zdalnych zespołów"
                     },
                     "3": {
                         "name": "Zrównoważona moda",
@@ -11207,7 +11207,7 @@
                     },
                     "7": {
                         "name": "Inspiracje projektowe",
-                        "prompt": "Utwórz kolekcję stron z inspiracjami projektowymi dla landing pages i portfolio"
+                        "prompt": "Utwórz kolekcję stron z inspiracjami projektowymi dla stron docelowych i portfolio"
                     }
                 },
                 "featuresTitle": "Co AI zrobi dla Ciebie:",
@@ -11234,7 +11234,7 @@
                     "createFailed": "Nie udało się utworzyć pracy"
                 },
                 "success": {
-                    "started": "Rozpoczęto tworzenie pracy!",
+                    "started": "Work utworzony, trwa generowanie zawartości…",
                     "generating": "AI generuje zawartość. Może to zająć kilka minut...",
                     "created": "Praca utworzona pomyślnie!"
                 },
@@ -11245,9 +11245,9 @@
                 "organizationNameLabel": "Nazwa organizacji",
                 "organizationNamePlaceholder": "Wprowadź nazwę organizacji",
                 "websiteTemplateHelperText": "Wybierz szablon Pracy, który zostanie użyty przy pierwszym utworzeniu repozytorium Pracy.",
-                "slugLabel": "Work Slug",
+                "slugLabel": "Slug Work",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "Identyfikator odpowiedni do adresu URL. Generowany automatycznie z nazwy; edytuj go, aby zmienić."
             },
             "repo": {
                 "formTitle": "Nowy Work — Repozytorium",
@@ -11267,7 +11267,7 @@
                 "success": "Repozytorium zarejestrowano jako Work",
                 "createFailed": "Nie udało się zarejestrować repozytorium",
                 "noteTitle": "Uwaga:",
-                "noteText": "Dla Worka typu Repozytorium nie jest tworzony szablon strony, repozytorium dostawcy ani wdrożenie. Połącz GitHub jako dostawcę Git, aby agenci mogli je sklonować."
+                "noteText": "Dla Work typu Repozytorium nie jest tworzony szablon strony, repozytorium dostawcy ani wdrożenie. Połącz dostawcę Git, na którym znajduje się repozytorium, aby agenci mogli je sklonować."
             },
             "manual": {
                 "title": "Utwórz ręcznie",
@@ -11276,8 +11276,8 @@
                 "formTitle": "Utwórz pracę ręcznie",
                 "formSubtitle": "Skonfiguruj pracę z pełną kontrolą nad ustawieniami",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "Wstępnie wypełniono na podstawie propozycji AI.",
+                    "subtitle": "Przed utworzeniem możesz wszystko dostosować."
                 },
                 "basicInfo": "Podstawowe informacje",
                 "nameLabel": "Nazwa pracy *",
@@ -11287,7 +11287,7 @@
                 "githubRequired": "Najpierw połącz konto GitHub.",
                 "slugHelp": "Identyfikator przyjazny dla URL (tylko małe litery, cyfry i myślniki)",
                 "descriptionLabel": "Opis *",
-                "descriptionPlaceholder": "Skuratorowana lista najlepszych narzędzi i zasobów AI dla programistów",
+                "descriptionPlaceholder": "Wyselekcjonowana lista najlepszych narzędzi i zasobów AI dla programistów",
                 "advancedSettings": "Zaawansowane ustawienia",
                 "advancedSubtitle": "Organizacja, niestandardowe nagłówki i więcej",
                 "organizationLabel": "Utwórz w organizacji",
@@ -11326,7 +11326,7 @@
                 },
                 "worksConfigRestore": {
                     "title": "Przywróć ustawienia .works/works.yml",
-                    "description": "Zastosuj dostawcę AI, model, harmonogram i powiązane repozytoria z tego repozytorium."
+                    "description": "Zastosuj dostawcę AI, model, harmonogram i powiązane ustawienia repozytorium z tego repozytorium."
                 },
                 "sourceMethod": {
                     "url": {
@@ -11349,7 +11349,7 @@
                     },
                     "awesomeReadme": {
                         "title": "Lista Awesome",
-                        "description": "Repozytoria skuratorowanych list z README w markdown"
+                        "description": "Repozytoria wyselekcjonowanych list z README w Markdown"
                     }
                 },
                 "analyzing": {
@@ -11390,24 +11390,24 @@
                     "preview": "~{seedCount} elementów bazowych → cel ~{targetCount} elementów końcowych (~{newItems} nowych elementów do odkrycia)",
                     "enrichmentOptions": "Opcje wzbogacania",
                     "enrichDescriptions": "Przepisz opisy",
-                    "enrichDescriptionsHint": "AI przepiszze i rozszerzy wszystkie importowane opisy",
+                    "enrichDescriptionsHint": "AI przepisze i rozszerzy wszystkie importowane opisy",
                     "expandTaxonomy": "Rozszerz kategorie i tagi",
                     "expandTaxonomyHint": "Wygeneruj nowe kategorie i tagi poza taksonomią źródłową",
                     "parsePrIssues": "Analizuj PR i issues",
-                    "parsePrIssuesHint": "Wyodrębnij dodatkowe elementy z żądań pull i issues",
+                    "parsePrIssuesHint": "Wyodrębnij dodatkowe elementy z pull requestów i issues",
                     "legalNote": "Uwaga:",
                     "legalDescription": "Tryb badań używa repozytorium źródłowego tylko jako danych wejściowych. Ostateczna kolekcja będzie składać się głównie z nowo odkrytych elementów z oryginalnymi opisami generowanymi przez AI. Zawartość źródłowa nie jest kopiowana dosłownie.",
                     "importButton": "Rozpocznij import i badania",
                     "importingButton": "Rozpoczynanie potoku badań...",
                     "mainRepository": {
                         "title": "Repozytorium GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Wybierz, czy Ever Works ma utworzyć wygenerowane repozytorium README, czy zachować źródłowe repozytorium README jako główny punkt odniesienia.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "Sklonuj / odtwórz",
                             "description": "Utwórz dla tej Pracy nowe repozytorium z wygenerowanym plikiem README. Repozytorium danych i repozytorium Pracy nadal zostaną utworzone."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "Użyj źródłowego README",
                             "description": "Nie twórz repozytorium z wygenerowanym plikiem README. Odnośniki do repozytorium GitHub będą wskazywać źródłowe repozytorium z plikiem README."
                         }
                     }
@@ -11484,8 +11484,8 @@
                 "errors": {
                     "urlRequired": "Wprowadź URL repozytorium GitHub",
                     "unsupportedFormat": "Ten format repozytorium nie jest obsługiwany. Użyj formatu Repozytorium danych lub Lista Awesome.",
-                    "analyzeFailed": "Nie udało się analizować repozytorium",
-                    "analyzeForLinkingFailed": "Nie udało się analizować do łączenia",
+                    "analyzeFailed": "Nie udało się przeanalizować repozytorium",
+                    "analyzeForLinkingFailed": "Nie udało się przeanalizować repozytorium przed połączeniem",
                     "nameRequired": "Nazwa pracy jest wymagana",
                     "noAnalysis": "Najpierw przeanalizuj repozytorium",
                     "githubRequired": "Najpierw połącz konto GitHub",
@@ -11501,68 +11501,68 @@
                 "slugConflict": {
                     "title": "Konflikt nazwy repozytorium",
                     "description": "Repozytoria o tej nazwie już istnieją na Twoim koncie. Możesz użyć innej nazwy lub zaakceptować sugestię.",
-                    "useSuggestion": "Użyj \"{slug}\" zamiast"
+                    "useSuggestion": "Użyj zamiast tego „{slug}”"
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "Jaki rodzaj Work chcesz zbudować?",
+            "or": "lub",
             "kinds": {
-                "website": "Website",
-                "landing-page": "Landing Page",
+                "website": "Strona internetowa",
+                "landing-page": "Strona docelowa",
                 "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "directory": "Katalog",
+                "awesome-repo": "Repozytorium Awesome",
+                "knowledge-base": "Baza wiedzy",
                 "repo": "Repozytorium",
                 "app": "Aplikacja",
-                "store": "Store"
+                "store": "Sklep"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "website": "Wielostronicowa witryna firmy, usługi lub marki z wygenerowaną treścią i kodem.",
+                "landing-page": "Jedna strona z jednym celem: listy oczekujących, premiery produktów, zapisy na webinary, pozyskiwanie kontaktów.",
+                "blog": "Blog z kategoriami, RSS, podświetlaniem kodu i treścią gotową pod SEO.",
+                "directory": "Witryna z wyselekcjonowanym katalogiem, wyszukiwaniem, filtrami i uporządkowanymi danymi o elementach.",
+                "awesome-repo": "Repozytorium typu awesome-list: indeks w Markdown, linki podzielone na kategorie i metadane, które można odświeżać.",
+                "knowledge-base": "Centrum pomocy z poradnikami i artykułami referencyjnymi, pogrupowanymi w sekcje.",
                 "repo": "Istniejące repozytorium kodu jako Work — zadania, cele i uruchomienia floty są do niego przypisane. Nic nie jest generowane ani wdrażane.",
                 "app": "Uruchamiaj i rozwijaj dowolne repozytorium GitHub — powiąż je lub zrób fork, a potem wybierz, gdzie ma działać.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Katalog produktów z cenami, kategoriami i tagami, w którym każdy produkt prowadzi do własnej strony. Jeszcze bez składania zamówień."
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "Dodaj opis (co najmniej 10 znaków), aby zacząć.",
+                "submitTitle": "Utwórz z AI"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "Utwórz Work ręcznie",
+                "import": "Importuj istniejący Work"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Rozpocznij kampanię",
+                "title": "Rozpocznij kampanię",
+                "subtitle": "Opisz kampanię, a my przygotujemy całe zaplecze wejścia na rynek: Work kampanii, cel opisujący oczekiwany rezultat, gotowych agentów wejścia na rynek i zadania na pierwsze etapy potoku.",
+                "nameLabel": "Nazwa kampanii",
+                "namePlaceholder": "Premiera dla deweloperów w III kwartale",
+                "objectiveLabel": "Oczekiwany rezultat",
+                "objectivePlaceholder": "Umówić 25 wartościowych prezentacji z zespołami inżynierii platform",
+                "targetLabel": "Wartość docelowa (opcjonalnie)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "prezentacje",
+                "channelsLabel": "Kanały (opcjonalnie)",
+                "channelsPlaceholder": "e-mail, linkedin, biuletyn",
+                "channelsHelper": "Rozdzielone przecinkami. Zapisywane jako etykiety zadań potoku utworzonych na początku.",
+                "submit": "Rozpocznij kampanię",
+                "submitting": "Przygotowywanie kampanii…",
+                "success": "Kampania „{name}” jest gotowa",
+                "failed": "Nie udało się rozpocząć kampanii",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Co zostanie przygotowane",
+                    "work": "Work rodzaju „kampania”",
+                    "goal": "Cel opisujący oczekiwany rezultat",
+                    "agents": "Gotowi agenci wejścia na rynek",
+                    "tasks": "Zadania na pierwsze etapy potoku",
+                    "pipeline": "Potok wejścia na rynek jako preferowany potok tego Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Nie udało się przypiąć potoku wejścia na rynek do tego Work; zamiast tego uruchomienia automatycznie wykryją potok."
             },
             "app": {
                 "composerPlaceholder": "np. „https://github.com/owner/repo — aplikacja open source, której własną kopię chcesz mieć”",
@@ -11633,6 +11633,10 @@
                 "promptHint": "Blueprint {name} prosi o te wartości. Możesz je później zmienić w Ustawieniach.",
                 "promptRequired": "Wymagane",
                 "promptsIncomplete": "Najpierw uzupełnij wartości potrzebne aplikacji.",
+                "handoff": {
+                    "blueprintNotFound": "Aplikacji wybranej na Ever Platform nie ma w tutejszym katalogu aplikacji. Wybierz aplikację poniżej lub wklej repozytorium.",
+                    "forInstall": "Ta aplikacja została zainstalowana na Ever Platform. Aplikacja, którą tu utworzysz, będzie odpowiadać tej instalacji."
+                },
                 "autoProvision": "Pozwól agentowi ustalić, jak to uruchomić",
                 "autoProvisionHelp": "Startuje, gdy repozytorium jest gotowe. Zużywa tokeny AI i minuty runnera kompilacji w ramach limitów provisioningu. Możesz to anulować albo odznaczyć tę opcję i uruchomić później w Przeglądzie przyciskiem Provision.",
                 "deployTargetTitle": "Gdzie ma działać?",
