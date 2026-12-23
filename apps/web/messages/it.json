@@ -5804,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "Ruota",
+                        "actionFor": "Ruota {name}",
                         "title": "Ruota chiave di integrazione",
                         "description": "Un nuovo segreto sostituisce quello attuale per \"{name}\". Il segreto attuale continua a funzionare durante il periodo di tolleranza, così puoi aggiornare l'altro sistema senza interruzioni.",
                         "graceLabel": "Periodo di tolleranza",
@@ -5823,7 +5824,8 @@
                         "title": "Revoca chiave di integrazione",
                         "description": "Revocare \"{name}\"? Tutti i sistemi che la usano vengono scollegati immediatamente. Questa azione non è reversibile.",
                         "cancel": "Annulla",
-                        "confirm": "Revoca"
+                        "confirm": "Revoca",
+                        "confirmFor": "Revoca {name}"
                     },
                     "messages": {
                         "nameRequired": "Inserisci un nome per la chiave",
@@ -12439,6 +12441,7 @@
                 "connected": "Connesso",
                 "connecting": "Connessione in corso...",
                 "connect": "Collega",
+                "connectProvider": "Collega {provider}",
                 "connectError": "Connessione fallita",
                 "managed": {
                     "title": "Ever Works Git",

@@ -6045,6 +6045,7 @@
                     },
                     "rotate": {
                         "action": "تدوير",
+                        "actionFor": "تدوير {name}",
                         "title": "تدوير مفتاح التكامل",
                         "description": "يحل سرّ جديد محل السرّ الحالي للمفتاح \"{name}\". يظل السرّ الحالي يعمل طوال فترة السماح، حتى تتمكن من تحديث النظام الآخر دون انقطاع.",
                         "graceLabel": "فترة السماح",
@@ -6064,7 +6065,8 @@
                         "title": "إبطال مفتاح التكامل",
                         "description": "هل تريد إبطال \"{name}\"؟ سيُفصل فورًا كل نظام يستخدمه. لا يمكن التراجع عن هذا الإجراء.",
                         "cancel": "إلغاء",
-                        "confirm": "إبطال"
+                        "confirm": "إبطال",
+                        "confirmFor": "إبطال {name}"
                     },
                     "messages": {
                         "nameRequired": "يرجى إدخال اسم للمفتاح",
@@ -12679,6 +12681,7 @@
                 "connected": "متصل",
                 "connecting": "جاري الاتصال...",
                 "connect": "ربط",
+                "connectProvider": "ربط {provider}",
                 "connectError": "فشل في الربط",
                 "managed": {
                     "title": "Ever Works Git",

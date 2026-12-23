@@ -5804,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "Putar",
+                        "actionFor": "Putar {name}",
                         "title": "Putar kunci integrasi",
                         "description": "Rahasia baru menggantikan rahasia saat ini untuk \"{name}\". Rahasia saat ini tetap berfungsi selama masa tenggang, sehingga Anda dapat memperbarui sistem lain tanpa waktu henti.",
                         "graceLabel": "Masa tenggang",
@@ -5823,7 +5824,8 @@
                         "title": "Cabut kunci integrasi",
                         "description": "Cabut \"{name}\"? Setiap sistem yang menggunakannya langsung terputus. Aksi ini tidak dapat dibatalkan.",
                         "cancel": "Batal",
-                        "confirm": "Cabut"
+                        "confirm": "Cabut",
+                        "confirmFor": "Cabut {name}"
                     },
                     "messages": {
                         "nameRequired": "Masukkan nama untuk kunci",
@@ -12439,6 +12441,7 @@
                 "connected": "Terhubung",
                 "connecting": "Menghubungkan...",
                 "connect": "Hubungkan",
+                "connectProvider": "Hubungkan {provider}",
                 "connectError": "Gagal menghubungkan",
                 "managed": {
                     "title": "Ever Works Git",

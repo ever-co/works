@@ -5804,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "Xoay",
+                        "actionFor": "Xoay {name}",
                         "title": "Xoay khóa tích hợp",
                         "description": "Một khóa bí mật mới sẽ thay thế khóa bí mật hiện tại của \"{name}\". Khóa bí mật hiện tại vẫn hoạt động trong thời gian ân hạn, nên bạn có thể cập nhật hệ thống kia mà không bị gián đoạn.",
                         "graceLabel": "Thời gian ân hạn",
@@ -5823,7 +5824,8 @@
                         "title": "Thu hồi khóa tích hợp",
                         "description": "Thu hồi \"{name}\"? Mọi hệ thống đang dùng khóa này sẽ bị ngắt kết nối ngay lập tức. Hành động này không thể hoàn tác.",
                         "cancel": "Hủy",
-                        "confirm": "Thu hồi"
+                        "confirm": "Thu hồi",
+                        "confirmFor": "Thu hồi {name}"
                     },
                     "messages": {
                         "nameRequired": "Vui lòng nhập tên cho khóa",
@@ -12439,6 +12441,7 @@
                 "connected": "Đã kết nối",
                 "connecting": "Đang kết nối...",
                 "connect": "Kết nối",
+                "connectProvider": "Kết nối {provider}",
                 "connectError": "Kết nối thất bại",
                 "managed": {
                     "title": "Ever Works Git",

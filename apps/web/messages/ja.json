@@ -5804,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "ローテーション",
+                        "actionFor": "{name} をローテーション",
                         "title": "統合キーをローテーション",
                         "description": "\"{name}\" の現在のシークレットを新しいシークレットに置き換えます。現在のシークレットは猶予期間中も引き続き使用できるため、ダウンタイムなしで他のシステムを更新できます。",
                         "graceLabel": "猶予期間",
@@ -5823,7 +5824,8 @@
                         "title": "統合キーを取り消す",
                         "description": "\"{name}\" を取り消しますか？このキーを使用しているすべてのシステムの接続が直ちに解除されます。この操作は元に戻せません。",
                         "cancel": "キャンセル",
-                        "confirm": "取り消す"
+                        "confirm": "取り消す",
+                        "confirmFor": "{name} を取り消す"
                     },
                     "messages": {
                         "nameRequired": "キーの名前を入力してください",
@@ -12439,6 +12441,7 @@
                 "connected": "接続済み",
                 "connecting": "接続中...",
                 "connect": "接続",
+                "connectProvider": "{provider} に接続",
                 "connectError": "接続に失敗しました",
                 "managed": {
                     "title": "Ever Works Git",

@@ -6045,6 +6045,7 @@
                     },
                     "rotate": {
                         "action": "Rotieren",
+                        "actionFor": "{name} rotieren",
                         "title": "Integrationsschlüssel rotieren",
                         "description": "Ein neues Geheimnis ersetzt das aktuelle von „{name}“. Das aktuelle Geheimnis funktioniert während der Übergangsfrist weiter, sodass Sie das andere System ohne Ausfallzeit aktualisieren können.",
                         "graceLabel": "Übergangsfrist",
@@ -6064,7 +6065,8 @@
                         "title": "Integrationsschlüssel widerrufen",
                         "description": "Möchten Sie „{name}“ widerrufen? Alle Systeme, die diesen Schlüssel verwenden, werden sofort getrennt. Dies kann nicht rückgängig gemacht werden.",
                         "cancel": "Abbrechen",
-                        "confirm": "Widerrufen"
+                        "confirm": "Widerrufen",
+                        "confirmFor": "{name} widerrufen"
                     },
                     "messages": {
                         "nameRequired": "Bitte geben Sie einen Namen für den Schlüssel ein",
@@ -12679,6 +12681,7 @@
                 "connected": "Verbunden",
                 "connecting": "Verbinde...",
                 "connect": "Verbinden",
+                "connectProvider": "{provider} verbinden",
                 "connectError": "Verbindung fehlgeschlagen",
                 "managed": {
                     "title": "Ever Works Git",

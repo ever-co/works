@@ -64,6 +64,8 @@ const KEY: IntegrationKeySummary = {
     previousKeyGraceUntil: null,
 };
 
+const ROTATE_LABEL = `rotate.actionFor:${JSON.stringify({ name: KEY.name })}`;
+
 describe('IntegrationKeysSection', () => {
     beforeEach(() => {
         createIntegrationKey.mockReset();
@@ -173,7 +175,7 @@ describe('IntegrationKeysSection', () => {
             error: null,
         });
         render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
-        fireEvent.click(screen.getByLabelText(`rotate.action ${KEY.name}`));
+        fireEvent.click(screen.getByLabelText(ROTATE_LABEL));
         fireEvent.click(screen.getByText('rotate.confirm'));
         await waitFor(() => expect(rotateApiKey).toHaveBeenCalledWith('k-1', 24));
         await waitFor(() =>
@@ -198,7 +200,7 @@ describe('IntegrationKeysSection', () => {
             error: null,
         });
         render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
-        fireEvent.click(screen.getByLabelText(`rotate.action ${KEY.name}`));
+        fireEvent.click(screen.getByLabelText(ROTATE_LABEL));
         fireEvent.click(screen.getByText('rotate.confirm'));
         await waitFor(() => expect(screen.getByTestId('integration-key-secret')).toBeTruthy());
         fireEvent.keyDown(document.activeElement ?? document.body, { key: 'Escape' });
@@ -236,7 +238,7 @@ describe('IntegrationKeysSection', () => {
             error: null,
         });
         render(<IntegrationKeysSection initialKeys={[KEY]} organizations={ORGS} />);
-        fireEvent.click(screen.getByLabelText(`rotate.action ${KEY.name}`));
+        fireEvent.click(screen.getByLabelText(ROTATE_LABEL));
         // The custom Select: open it on its current value, pick "None".
         fireEvent.click(screen.getByText('rotate.grace.24'));
         fireEvent.click(screen.getByText('rotate.grace.0'));

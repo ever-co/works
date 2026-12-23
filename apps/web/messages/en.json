@@ -6376,6 +6376,7 @@
                     },
                     "rotate": {
                         "action": "Rotate",
+                        "actionFor": "Rotate {name}",
                         "title": "Rotate integration key",
                         "description": "A new secret replaces the current one for \"{name}\". The current secret keeps working for the grace period, so you can update the other system without downtime.",
                         "graceLabel": "Grace period",
@@ -6395,7 +6396,8 @@
                         "title": "Revoke integration key",
                         "description": "Revoke \"{name}\"? Every system using it is disconnected immediately. This cannot be undone.",
                         "cancel": "Cancel",
-                        "confirm": "Revoke"
+                        "confirm": "Revoke",
+                        "confirmFor": "Revoke {name}"
                     },
                     "messages": {
                         "nameRequired": "Please enter a name for the key",
@@ -13032,6 +13034,7 @@
                 "connected": "Connected",
                 "connecting": "Connecting...",
                 "connect": "Connect",
+                "connectProvider": "Connect {provider}",
                 "connectError": "Failed to connect",
                 "managed": {
                     "title": "Ever Works Git",

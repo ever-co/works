@@ -222,7 +222,7 @@ export function GitProviderSelector({
                                     ) : (
                                         <>
                                             <LinkIcon className="w-3 h-3" />
-                                            {t('connect')} {provider.name}
+                                            {t('connectProvider', { provider: provider.name })}
                                         </>
                                     )}
                                 </button>

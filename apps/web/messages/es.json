@@ -6045,6 +6045,7 @@
                     },
                     "rotate": {
                         "action": "Rotar",
+                        "actionFor": "Rotar {name}",
                         "title": "Rotar clave de integración",
                         "description": "Un nuevo secreto reemplaza al actual de \"{name}\". El secreto actual sigue funcionando durante el período de gracia, así que puedes actualizar el otro sistema sin interrupciones.",
                         "graceLabel": "Período de gracia",
@@ -6064,7 +6065,8 @@
                         "title": "Revocar clave de integración",
                         "description": "¿Revocar \"{name}\"? Todos los sistemas que la usan se desconectan de inmediato. Esta acción no se puede deshacer.",
                         "cancel": "Cancelar",
-                        "confirm": "Revocar"
+                        "confirm": "Revocar",
+                        "confirmFor": "Revocar {name}"
                     },
                     "messages": {
                         "nameRequired": "Por favor, introduce un nombre para la clave",
@@ -12679,6 +12681,7 @@
                 "connected": "Conectado",
                 "connecting": "Conectando...",
                 "connect": "Conectar",
+                "connectProvider": "Conectar {provider}",
                 "connectError": "Error al conectar",
                 "managed": {
                     "title": "Ever Works Git",
