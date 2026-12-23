@@ -93,10 +93,19 @@ function findIgnoringLine(file: string, rules: IgnoreRule[]): string | undefined
 	return deciding.line;
 }
 
-/** The folders a Dockerfile copies from the repository, with or without a flag. `--from` copies from another stage. */
+/** The paths a Dockerfile copies from the repository, written as folders. `--from` copies from another stage. */
 function listCopiedFolders(dockerfile: string): string[] {
-	const copies = dockerfile.matchAll(/^COPY (?:--(?!from=)\S+ )*(\S+\/) /gm);
-	return [...copies].map(([, folder]) => folder);
+	const folders: string[] = [];
+	for (const [, written] of dockerfile.matchAll(/^COPY (.+)$/gm)) {
+		const words = written.trim().split(/\s+/);
+		const isFromAnotherStage = words.some((word) => word.startsWith('--from='));
+		if (isFromAnotherStage) {
+			continue;
+		}
+		const sources = words.filter((word) => !word.startsWith('--')).slice(0, -1);
+		folders.push(...sources.map((source) => posix.join(source, '/')));
+	}
+	return folders;
 }
 
 /** What the Dockerfiles take from the repository: each pruned app with its workspace packages, and copied folders. */
@@ -134,7 +143,8 @@ function listImageFolders(trackedFiles: string[]): string[] {
 			folders.add(folder);
 		}
 	}
-	return [...folders].sort();
+	const existing = [...folders].filter((folder) => trackedFiles.some((file) => file.startsWith(folder)));
+	return existing.sort();
 }
 
 function isTestFile(file: string): boolean {
@@ -225,17 +235,27 @@ describe('.dockerignore and the source files of the images', () => {
 });
 
 describe('the reading of a Dockerfile', () => {
-	it('finds a copied folder with and without a flag, and nothing of another stage', () => {
+	it('finds every copied path, with and without a flag or a slash at its end', () => {
 		const dockerfile = [
 			'COPY docs/ ./docs/',
-			'COPY --link apps/docs/ ./apps/docs/',
-			'COPY --link --chown=node:node packages/plugins/ ./packages/plugins/',
-			'COPY --from=builder /app/out/ ./',
-			'COPY --link --from=builder /app/dist/ ./',
-			'COPY package.json ./'
+			'COPY packages/agent ./packages/agent',
+			'COPY --link --chown=node:node apps/docs/ ./apps/docs/',
+			'COPY apps/web/ packages/plugins/ ./both/'
 		].join('\n');
 
-		expect(listCopiedFolders(dockerfile)).toEqual(['docs/', 'apps/docs/', 'packages/plugins/']);
+		expect(listCopiedFolders(dockerfile)).toEqual([
+			'docs/',
+			'packages/agent/',
+			'apps/docs/',
+			'apps/web/',
+			'packages/plugins/'
+		]);
+	});
+
+	it('takes nothing that comes from another stage', () => {
+		const dockerfile = 'COPY --from=builder /app/out/ ./\nCOPY --link --from=builder /app/dist/ ./';
+
+		expect(listCopiedFolders(dockerfile)).toEqual([]);
 	});
 });
 
