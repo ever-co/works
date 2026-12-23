@@ -23,9 +23,19 @@ export function usageMoney(cents: number | null | undefined, locale: string): st
     return formatMoneyCents(cents, 'usd', locale);
 }
 
-/** `61 k` — one token class, compact. */
-export function usageTokens(value: number): string {
-    return formatFleetUsageTokens(value);
+/** `61 k` — one token class, compact; in German `61.000`, in Japanese `6万`. */
+export function usageTokens(value: number, locale: string): string {
+    if (locale === 'en') return formatFleetUsageTokens(value);
+    const belowOneMillion = value < 1_000_000;
+    return new Intl.NumberFormat(locale, {
+        notation: 'compact',
+        maximumFractionDigits: belowOneMillion ? 0 : 1,
+    }).format(value);
+}
+
+/** `12,120` — a count of requests or sessions, grouped the way the page's language does it. */
+export function usageCount(value: number, locale: string): string {
+    return new Intl.NumberFormat(locale).format(value);
 }
 
 /** Cache read plus cache write — the receipt's one "cache" figure (spec §5.4). */
@@ -63,7 +73,7 @@ export function sessionCostChipModel(
         kind: 'tokensOnly',
         // The model is named when there is exactly one (spec §5.3: "tokens only with the model named").
         model: models.length === 1 ? models[0] : null,
-        tokens: usageTokens(total),
+        tokens: usageTokens(total, locale),
     };
 }
 

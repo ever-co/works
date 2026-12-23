@@ -5,7 +5,14 @@ import { FLEET_USAGE_PAYER_NOTE, type FleetSessionUsage } from '@ever-works/cont
 import en from '../../../../messages/en.json';
 import { SessionCostChip } from '../sessions/SessionCostChip';
 import { RunReceiptFleetCostLine } from '../../runs/RunReceiptFleetCostLine';
-import { computerUsageLineState, sessionCostChipModel, usageAge, usageMoney } from './usage.shared';
+import {
+    computerUsageLineState,
+    sessionCostChipModel,
+    usageAge,
+    usageCount,
+    usageMoney,
+    usageTokens,
+} from './usage.shared';
 
 // The real English messages, so the payer sentence is asserted VERBATIM (FR-9, ACC-FL20-07).
 vi.mock('next-intl', () => ({
@@ -111,6 +118,16 @@ describe('usage.shared', () => {
         expect(usageMoney(0.4, 'de')).toBe('<0,01\u00a0$');
         expect(usageMoney(4_120, 'de')).toBe('41,20\u00a0$');
         expect(sessionCostChipModel({ costCents: null, tokens: null }, 'en')).toBeNull();
+    });
+
+    it.each([
+        ['en', '61 k', '18.4 M', '12,120'],
+        ['de', '61.000', '18,4\u00a0Mio.', '12.120'],
+        ['ja', '6万', '1840万', '12,120'],
+    ])('writes the counts the way %s does it', (locale, thousands, millions, requests) => {
+        expect(usageTokens(61_000, locale)).toBe(thousands);
+        expect(usageTokens(18_400_000, locale)).toBe(millions);
+        expect(usageCount(12_120, locale)).toBe(requests);
     });
 
     it('reads the scan age and the three Overview states', () => {
