@@ -8034,7 +8034,12 @@
                         "description": "Completa una esecuzione manuale riuscita per sbloccare la programmazione automatica. Una volta che il Work ha dati, possiamo mantenerlo aggiornato per te.",
                         "refresh": "Aggiorna stato"
                     },
-                    "requiresGeneration": "Esegui almeno una generazione di elementi prima di abilitare le programmazioni."
+                    "requiresGeneration": "Esegui almeno una generazione di elementi prima di abilitare le programmazioni.",
+                    "blocked": {
+                        "disabled": "Gli aggiornamenti programmati sono al momento disattivati.",
+                        "setupRequired": "Completa la configurazione iniziale del Work prima di attivare gli aggiornamenti programmati.",
+                        "checkFailed": "Al momento non è possibile verificare se la programmazione è disponibile. Riprova tra poco."
+                    }
                 },
                 "actions": {
                     "invalid": "Dati non validi",

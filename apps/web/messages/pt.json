@@ -8034,7 +8034,12 @@
                         "description": "Complete uma execução manual com sucesso para desbloquear agendamento automatizado. Uma vez que seu Work tenha dados, podemos mantê-lo atualizado.",
                         "refresh": "Atualizar status"
                     },
-                    "requiresGeneration": "Execute pelo menos uma geração de item antes de ativar agendamentos."
+                    "requiresGeneration": "Execute pelo menos uma geração de item antes de ativar agendamentos.",
+                    "blocked": {
+                        "disabled": "As atualizações agendadas estão desativadas no momento.",
+                        "setupRequired": "Conclua a configuração inicial do Work antes de ativar as atualizações agendadas.",
+                        "checkFailed": "Não foi possível verificar agora se o agendamento está disponível. Tente novamente em instantes."
+                    }
                 },
                 "actions": {
                     "invalid": "Dados inválidos",

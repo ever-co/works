@@ -8275,7 +8275,12 @@
                         "description": "Terminez une exécution manuelle réussie pour débloquer la programmation automatisée. Une fois que votre Work a des données, nous pouvons le maintenir à jour pour vous.",
                         "refresh": "Actualiser le statut"
                     },
-                    "requiresGeneration": "Exécutez au moins une génération d'élément avant d'activer les programmations."
+                    "requiresGeneration": "Exécutez au moins une génération d'élément avant d'activer les programmations.",
+                    "blocked": {
+                        "disabled": "Les mises à jour programmées sont actuellement désactivées.",
+                        "setupRequired": "Terminez la configuration initiale du Work avant d’activer les mises à jour programmées.",
+                        "checkFailed": "Impossible de vérifier pour le moment si la programmation est disponible. Réessayez dans un instant."
+                    }
                 },
                 "actions": {
                     "invalid": "Données invalides",

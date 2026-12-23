@@ -8034,7 +8034,12 @@
                         "description": "Hoàn tất một lần chạy thủ công thành công để mở khóa tính năng lập lịch tự động. Khi Work của bạn đã có dữ liệu, chúng tôi có thể giúp nội dung luôn được cập nhật.",
                         "refresh": "Làm mới trạng thái"
                     },
-                    "requiresGeneration": "Chạy ít nhất một lần tạo mục trước khi bật lịch trình."
+                    "requiresGeneration": "Chạy ít nhất một lần tạo mục trước khi bật lịch trình.",
+                    "blocked": {
+                        "disabled": "Cập nhật theo lịch hiện đang tắt.",
+                        "setupRequired": "Hãy hoàn tất thiết lập ban đầu của Work trước khi bật cập nhật theo lịch.",
+                        "checkFailed": "Hiện chưa kiểm tra được có thể đặt lịch hay không. Hãy thử lại sau giây lát."
+                    }
                 },
                 "actions": {
                     "invalid": "Dữ liệu không hợp lệ",

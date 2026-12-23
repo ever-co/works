@@ -8275,7 +8275,12 @@
                         "description": "Schließen Sie einen erfolgreichen manuellen Lauf ab, um automatisches Scheduling freizuschalten. Sobald Ihr Work Daten hat, halten wir es für Sie frisch.",
                         "refresh": "Status aktualisieren"
                     },
-                    "requiresGeneration": "Mindestens eine Elementgenerierung ausführen, bevor Zeitpläne aktiviert werden."
+                    "requiresGeneration": "Mindestens eine Elementgenerierung ausführen, bevor Zeitpläne aktiviert werden.",
+                    "blocked": {
+                        "disabled": "Geplante Updates sind derzeit deaktiviert.",
+                        "setupRequired": "Schließen Sie zuerst die Ersteinrichtung des Works ab, bevor Sie geplante Updates aktivieren.",
+                        "checkFailed": "Ob ein Zeitplan möglich ist, konnte gerade nicht geprüft werden. Versuchen Sie es gleich noch einmal."
+                    }
                 },
                 "actions": {
                     "invalid": "Ungültige Daten",
