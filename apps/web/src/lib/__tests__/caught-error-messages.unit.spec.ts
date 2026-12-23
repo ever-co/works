@@ -80,7 +80,6 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/tasks/TaskBranchSection.tsx': 3,
     'components/tasks/TaskChecksSection.tsx': 1,
     'components/tasks/TaskDeleteButton.tsx': 1,
-    'components/tasks/TaskDetailClient.tsx': 8,
     'components/tasks/TaskExtraReposPicker.tsx': 2,
     'components/tasks/TaskRecurringOverlapControl.tsx': 1,
     'components/tasks/TaskRecurringSection.tsx': 2,
