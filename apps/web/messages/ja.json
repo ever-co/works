@@ -1086,35 +1086,35 @@
                 "titleWithName": "アイデア"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Idea にスコープされた新しいエージェントを作成",
-                "refresh": "Suggest more"
+                "accept": "ビルド",
+                "viewWork": "Work を見る",
+                "dismiss": "却下",
+                "dismissAria": "このアイデアを却下",
+                "createAgent": "このアイデアに限定した新しいエージェントを作成",
+                "refresh": "さらに提案"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "アイデアを生成中",
+                "subtitle": "あなたに合わせた提案は、準備ができ次第ここに表示されます。"
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "現在アイデアはありません。",
+                "subtitle": "新しい提案は、準備ができるとここに表示されます。"
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "1 日の上限に達しました。明日もう一度お試しください。",
+                "generic": "アイデアを更新できませんでした。もう一度お試しください。"
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "おすすめのプラグイン"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "一時的なネットワーク障害",
+                "transient-rate-limit": "レート制限中",
+                "transient-upstream-5xx": "外部サービスのエラー",
+                "transient-plugin": "プラグインのタイムアウト",
+                "permanent-invalid-input": "無効な入力",
+                "permanent-unknown": "ビルド失敗"
             }
         },
         "missionsPreview": {

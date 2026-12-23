@@ -1086,16 +1086,16 @@
                 "titleWithName": "Ideen"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
+                "accept": "Bauen",
+                "viewWork": "Work anzeigen",
                 "dismiss": "Verwerfen",
                 "dismissAria": "Diese Idee verwerfen",
-                "createAgent": "Neuen auf eine Idea begrenzten Agenten erstellen",
-                "refresh": "Suggest more"
+                "createAgent": "Neuen, auf eine Idee begrenzten Agenten erstellen",
+                "refresh": "Weitere vorschlagen"
             },
             "researching": {
-                "title": "Entwurf von Ideen aus Ihrem Profil...",
-                "subtitle": "Das dauert in der Regel unter einer Minute."
+                "title": "Ideen werden generiert",
+                "subtitle": "Personalisierte Vorschläge erscheinen hier, sobald sie fertig sind."
             },
             "empty": {
                 "title": "Aktuell keine Ideen.",
@@ -1109,12 +1109,12 @@
                 "label": "Empfohlene Plugins"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Kurze Netzwerkstörung",
+                "transient-rate-limit": "Ratenlimit erreicht",
+                "transient-upstream-5xx": "Fehler bei einem externen Dienst",
+                "transient-plugin": "Zeitüberschreitung beim Plugin",
+                "permanent-invalid-input": "Ungültige Eingabe",
+                "permanent-unknown": "Build fehlgeschlagen"
             }
         },
         "missionsPreview": {

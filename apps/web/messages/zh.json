@@ -1086,35 +1086,35 @@
                 "titleWithName": "想法"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "创建限定于 Idea 的新代理",
-                "refresh": "Suggest more"
+                "accept": "构建",
+                "viewWork": "查看 Work",
+                "dismiss": "忽略",
+                "dismissAria": "忽略此想法",
+                "createAgent": "创建限定于该想法的新代理",
+                "refresh": "推荐更多"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "正在生成想法",
+                "subtitle": "个性化建议准备好后会立即显示在这里。"
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "目前没有想法。",
+                "subtitle": "新的建议准备好后会显示在这里。"
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "已达到每日限额。请明天再试。",
+                "generic": "无法刷新想法。请重试。"
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "推荐插件"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "网络短暂异常",
+                "transient-rate-limit": "已被限速",
+                "transient-upstream-5xx": "上游服务错误",
+                "transient-plugin": "插件超时",
+                "permanent-invalid-input": "输入无效",
+                "permanent-unknown": "构建失败"
             }
         },
         "missionsPreview": {

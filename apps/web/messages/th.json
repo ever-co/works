@@ -1086,35 +1086,35 @@
                 "titleWithName": "ไอเดีย"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "สร้างเอเจนต์ใหม่ที่จำกัดอยู่ใน Idea",
-                "refresh": "Suggest more"
+                "accept": "สร้าง",
+                "viewWork": "ดู Work",
+                "dismiss": "ปัดตก",
+                "dismissAria": "ปัดตกไอเดียนี้",
+                "createAgent": "สร้างเอเจนต์ใหม่ที่จำกัดขอบเขตอยู่ในไอเดีย",
+                "refresh": "แนะนำเพิ่มเติม"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "กำลังสร้างไอเดีย",
+                "subtitle": "คำแนะนำที่ปรับให้เหมาะกับคุณจะปรากฏที่นี่ทันทีที่พร้อม"
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "ตอนนี้ยังไม่มีไอเดีย",
+                "subtitle": "คำแนะนำใหม่จะปรากฏที่นี่เมื่อพร้อม"
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "ถึงขีดจำกัดรายวันแล้ว ลองอีกครั้งในวันพรุ่งนี้",
+                "generic": "ไม่สามารถรีเฟรชไอเดียได้ โปรดลองอีกครั้ง"
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "ปลั๊กอินที่แนะนำ"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "เครือข่ายขัดข้องชั่วคราว",
+                "transient-rate-limit": "ถูกจำกัดอัตราคำขอ",
+                "transient-upstream-5xx": "บริการภายนอกเกิดข้อผิดพลาด",
+                "transient-plugin": "ปลั๊กอินหมดเวลา",
+                "permanent-invalid-input": "ข้อมูลที่ป้อนไม่ถูกต้อง",
+                "permanent-unknown": "การสร้างล้มเหลว"
             }
         },
         "missionsPreview": {

@@ -1086,35 +1086,35 @@
                 "titleWithName": "आइडिया"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Idea तक सीमित नया एजेंट बनाएँ",
-                "refresh": "Suggest more"
+                "accept": "बनाएँ",
+                "viewWork": "Work देखें",
+                "dismiss": "खारिज करें",
+                "dismissAria": "यह आइडिया खारिज करें",
+                "createAgent": "आइडिया तक सीमित नया एजेंट बनाएँ",
+                "refresh": "और सुझाएँ"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "आइडिया तैयार किए जा रहे हैं",
+                "subtitle": "आपके लिए चुने गए सुझाव तैयार होते ही यहाँ दिखेंगे।"
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "अभी कोई आइडिया नहीं है।",
+                "subtitle": "नए सुझाव तैयार होने पर यहाँ दिखेंगे।"
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "आज की सीमा पूरी हो गई है। कल फिर से प्रयास करें।",
+                "generic": "आइडिया रीफ़्रेश नहीं हो सके। कृपया फिर से प्रयास करें।"
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "सुझाए गए प्लगइन"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "नेटवर्क में क्षणिक रुकावट",
+                "transient-rate-limit": "दर सीमा पूरी हो गई",
+                "transient-upstream-5xx": "बाहरी सेवा में त्रुटि",
+                "transient-plugin": "प्लगइन का समय समाप्त",
+                "permanent-invalid-input": "अमान्य इनपुट",
+                "permanent-unknown": "बिल्ड विफल"
             }
         },
         "missionsPreview": {

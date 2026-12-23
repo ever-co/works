@@ -1086,35 +1086,35 @@
                 "titleWithName": "Ý tưởng"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Tạo tác nhân mới giới hạn trong Idea",
-                "refresh": "Suggest more"
+                "accept": "Dựng",
+                "viewWork": "Xem Work",
+                "dismiss": "Bỏ qua",
+                "dismissAria": "Bỏ qua ý tưởng này",
+                "createAgent": "Tạo Agent mới giới hạn trong Ý tưởng",
+                "refresh": "Gợi ý thêm"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "Đang tạo ý tưởng",
+                "subtitle": "Các gợi ý dành riêng cho bạn sẽ xuất hiện ở đây ngay khi sẵn sàng."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "Hiện chưa có ý tưởng nào.",
+                "subtitle": "Các gợi ý mới sẽ xuất hiện ở đây khi sẵn sàng."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "Đã đạt giới hạn hằng ngày. Hãy thử lại vào ngày mai.",
+                "generic": "Không thể làm mới ý tưởng. Vui lòng thử lại."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "Plugin gợi ý"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Mạng chập chờn",
+                "transient-rate-limit": "Bị giới hạn tốc độ",
+                "transient-upstream-5xx": "Lỗi dịch vụ bên ngoài",
+                "transient-plugin": "Plugin hết thời gian chờ",
+                "permanent-invalid-input": "Dữ liệu nhập không hợp lệ",
+                "permanent-unknown": "Dựng thất bại"
             }
         },
         "missionsPreview": {

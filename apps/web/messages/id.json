@@ -1086,35 +1086,35 @@
                 "titleWithName": "Ide"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Buat agen baru yang terbatas pada Idea",
-                "refresh": "Suggest more"
+                "accept": "Bangun",
+                "viewWork": "Lihat Work",
+                "dismiss": "Tutup",
+                "dismissAria": "Tutup ide ini",
+                "createAgent": "Buat Agen baru dengan cakupan Ide",
+                "refresh": "Sarankan lagi"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "Sedang membuat ide",
+                "subtitle": "Saran yang disesuaikan untuk Anda akan muncul di sini segera setelah siap."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "Belum ada ide saat ini.",
+                "subtitle": "Saran baru akan muncul di sini jika sudah siap."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "Batas harian tercapai. Coba lagi besok.",
+                "generic": "Tidak dapat menyegarkan ide. Silakan coba lagi."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "Plugin yang disarankan"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Gangguan jaringan sesaat",
+                "transient-rate-limit": "Batas laju tercapai",
+                "transient-upstream-5xx": "Kesalahan layanan eksternal",
+                "transient-plugin": "Waktu plugin habis",
+                "permanent-invalid-input": "Masukan tidak valid",
+                "permanent-unknown": "Gagal membangun"
             }
         },
         "missionsPreview": {

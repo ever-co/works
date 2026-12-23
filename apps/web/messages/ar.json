@@ -1086,35 +1086,35 @@
                 "titleWithName": "الأفكار"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
+                "accept": "بناء",
+                "viewWork": "عرض الـ Work",
                 "dismiss": "تجاهل",
                 "dismissAria": "تجاهل هذه الفكرة",
-                "createAgent": "إنشاء وكيل جديد مرتبط بـ Idea",
-                "refresh": "Suggest more"
+                "createAgent": "إنشاء وكيل جديد ضمن نطاق الفكرة",
+                "refresh": "اقتراح المزيد"
             },
             "researching": {
-                "title": "صياغة الأفكار من ملفك الشخصي...",
-                "subtitle": "يستغرق عادة أقل من دقيقة."
+                "title": "جارٍ توليد الأفكار",
+                "subtitle": "ستظهر هنا اقتراحات مخصّصة لك فور جاهزيتها."
             },
             "empty": {
                 "title": "لا توجد أفكار حالياً.",
                 "subtitle": "ستظهر المقترحات الجديدة هنا عندما تكون جاهزة."
             },
             "errors": {
-                "rateLimited": "تم الوصول إلى الحصة اليومية. جرب مرة غداً.",
-                "generic": "لم يتمكن من تحديث الأفكار. يرجى المحاولة مرة أخرى."
+                "rateLimited": "تم بلوغ الحد اليومي. حاول مرة أخرى غدًا.",
+                "generic": "تعذّر تحديث الأفكار. يرجى المحاولة مرة أخرى."
             },
             "plugins": {
                 "label": "الإضافات المقترحة"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "انقطاع وجيز في الشبكة",
+                "transient-rate-limit": "تم بلوغ حد المعدل",
+                "transient-upstream-5xx": "خطأ في خدمة خارجية",
+                "transient-plugin": "انتهت مهلة الإضافة",
+                "permanent-invalid-input": "مدخلات غير صالحة",
+                "permanent-unknown": "فشل البناء"
             }
         },
         "missionsPreview": {

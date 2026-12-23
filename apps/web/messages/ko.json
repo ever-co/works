@@ -1086,35 +1086,35 @@
                 "titleWithName": "아이디어"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Idea 범위의 새 에이전트 만들기",
-                "refresh": "Suggest more"
+                "accept": "빌드",
+                "viewWork": "Work 보기",
+                "dismiss": "거절",
+                "dismissAria": "이 아이디어 거절",
+                "createAgent": "아이디어 범위의 새 에이전트 만들기",
+                "refresh": "더 제안받기"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "아이디어 생성 중",
+                "subtitle": "맞춤 제안이 준비되는 대로 여기에 표시됩니다."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "지금은 아이디어가 없습니다.",
+                "subtitle": "새로운 제안이 준비되면 여기에 표시됩니다."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "일일 한도에 도달했습니다. 내일 다시 시도하세요.",
+                "generic": "아이디어를 새로 고칠 수 없습니다. 다시 시도해 주세요."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "추천 플러그인"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "일시적인 네트워크 장애",
+                "transient-rate-limit": "요청 한도 초과",
+                "transient-upstream-5xx": "외부 서비스 오류",
+                "transient-plugin": "플러그인 시간 초과",
+                "permanent-invalid-input": "잘못된 입력",
+                "permanent-unknown": "빌드 실패"
             }
         },
         "missionsPreview": {

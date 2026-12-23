@@ -1086,35 +1086,35 @@
                 "titleWithName": "Ідеї"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Створити нового агента в межах Idea",
-                "refresh": "Suggest more"
+                "accept": "Зібрати",
+                "viewWork": "Відкрити Work",
+                "dismiss": "Відхилити",
+                "dismissAria": "Відхилити цю ідею",
+                "createAgent": "Створити нового агента в межах ідеї",
+                "refresh": "Запропонувати ще"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "Генерування ідей",
+                "subtitle": "Персоналізовані пропозиції з’являться тут, щойно будуть готові."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "Зараз ідей немає.",
+                "subtitle": "Нові пропозиції з’являться тут, коли будуть готові."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "Денний ліміт вичерпано. Спробуйте ще раз завтра.",
+                "generic": "Не вдалося оновити ідеї. Спробуйте ще раз."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "Рекомендовані плагіни"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Короткочасний збій мережі",
+                "transient-rate-limit": "Досягнуто ліміту запитів",
+                "transient-upstream-5xx": "Помилка зовнішнього сервісу",
+                "transient-plugin": "Плагін не відповів вчасно",
+                "permanent-invalid-input": "Неприпустимі вхідні дані",
+                "permanent-unknown": "Збірка не вдалася"
             }
         },
         "missionsPreview": {

@@ -1086,35 +1086,35 @@
                 "titleWithName": "Idee"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Crea un nuovo agente limitato a una Idea",
-                "refresh": "Suggest more"
+                "accept": "Costruisci",
+                "viewWork": "Visualizza Work",
+                "dismiss": "Scarta",
+                "dismissAria": "Scarta questa idea",
+                "createAgent": "Crea un nuovo agente limitato a un’Idea",
+                "refresh": "Suggerisci altre idee"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "Generazione delle idee",
+                "subtitle": "I suggerimenti personalizzati compariranno qui non appena saranno pronti."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "Nessuna idea al momento.",
+                "subtitle": "I nuovi suggerimenti compariranno qui quando saranno pronti."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "Limite giornaliero raggiunto. Riprova domani.",
+                "generic": "Impossibile aggiornare le idee. Riprova."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "Plugin suggeriti"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Breve interruzione di rete",
+                "transient-rate-limit": "Limite di richieste raggiunto",
+                "transient-upstream-5xx": "Errore di un servizio esterno",
+                "transient-plugin": "Tempo limite del plugin superato",
+                "permanent-invalid-input": "Input non valido",
+                "permanent-unknown": "Build fallita"
             }
         },
         "missionsPreview": {

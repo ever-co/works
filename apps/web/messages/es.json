@@ -1086,16 +1086,16 @@
                 "titleWithName": "Ideas"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
+                "accept": "Construir",
+                "viewWork": "Ver el Work",
                 "dismiss": "Descartar",
                 "dismissAria": "Descartar esta idea",
                 "createAgent": "Crear un nuevo agente limitado a una Idea",
-                "refresh": "Suggest more"
+                "refresh": "Sugerir más"
             },
             "researching": {
-                "title": "Redactando ideas de tu perfil...",
-                "subtitle": "Esto suele tardar menos de un minuto."
+                "title": "Generando ideas",
+                "subtitle": "Las sugerencias personalizadas aparecerán aquí en cuanto estén listas."
             },
             "empty": {
                 "title": "No hay ideas por ahora.",
@@ -1109,12 +1109,12 @@
                 "label": "Plugins sugeridos"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Breve fallo de red",
+                "transient-rate-limit": "Límite de peticiones alcanzado",
+                "transient-upstream-5xx": "Error de un servicio externo",
+                "transient-plugin": "Tiempo de espera del complemento agotado",
+                "permanent-invalid-input": "Entrada no válida",
+                "permanent-unknown": "Construcción fallida"
             }
         },
         "missionsPreview": {

@@ -1086,35 +1086,35 @@
                 "titleWithName": "Fikirler"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Idea kapsamında yeni bir ajan oluştur",
-                "refresh": "Suggest more"
+                "accept": "Yap",
+                "viewWork": "Work’ü görüntüle",
+                "dismiss": "Kapat",
+                "dismissAria": "Bu fikri kapat",
+                "createAgent": "Fikir kapsamında yeni bir Ajan oluştur",
+                "refresh": "Daha fazla öner"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "Fikirler üretiliyor",
+                "subtitle": "Kişiselleştirilmiş öneriler hazır olur olmaz burada görünecek."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "Şu anda fikir yok.",
+                "subtitle": "Yeni öneriler hazır olduğunda burada görünür."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "Günlük sınıra ulaşıldı. Yarın yeniden deneyin.",
+                "generic": "Fikirler yenilenemedi. Lütfen yeniden deneyin."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "Önerilen eklentiler"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Kısa süreli ağ kesintisi",
+                "transient-rate-limit": "Hız sınırına ulaşıldı",
+                "transient-upstream-5xx": "Harici hizmet hatası",
+                "transient-plugin": "Eklenti zaman aşımı",
+                "permanent-invalid-input": "Geçersiz girdi",
+                "permanent-unknown": "Yapım başarısız"
             }
         },
         "missionsPreview": {

@@ -1086,16 +1086,16 @@
                 "titleWithName": "רעיונות"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
+                "accept": "בנה",
+                "viewWork": "הצג את ה-Work",
                 "dismiss": "דחה",
                 "dismissAria": "דחה רעיון זה",
-                "createAgent": "צור סוכן חדש בהיקף Idea",
-                "refresh": "Suggest more"
+                "createAgent": "צור סוכן חדש בהיקף הרעיון",
+                "refresh": "הצע עוד"
             },
             "researching": {
-                "title": "מכין רעיונות מהפרופיל שלך...",
-                "subtitle": "זה בדרך כלל לוקח פחות מדקה."
+                "title": "מייצר רעיונות",
+                "subtitle": "הצעות מותאמות אישית יופיעו כאן ברגע שיהיו מוכנות."
             },
             "empty": {
                 "title": "אין רעיונות כרגע.",
@@ -1109,12 +1109,12 @@
                 "label": "תוספים מוצעים"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "תקלת רשת רגעית",
+                "transient-rate-limit": "חריגה ממגבלת הקצב",
+                "transient-upstream-5xx": "שגיאה בשירות חיצוני",
+                "transient-plugin": "פסק זמן בתוסף",
+                "permanent-invalid-input": "קלט לא תקין",
+                "permanent-unknown": "הבנייה נכשלה"
             }
         },
         "missionsPreview": {

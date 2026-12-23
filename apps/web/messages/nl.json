@@ -1086,35 +1086,35 @@
                 "titleWithName": "Ideeën"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Nieuwe agent maken die beperkt is tot een Idea",
-                "refresh": "Suggest more"
+                "accept": "Bouwen",
+                "viewWork": "Work bekijken",
+                "dismiss": "Afwijzen",
+                "dismissAria": "Dit idee afwijzen",
+                "createAgent": "Nieuwe agent maken die beperkt is tot een idee",
+                "refresh": "Meer voorstellen"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "Ideeën genereren",
+                "subtitle": "Gepersonaliseerde suggesties verschijnen hier zodra ze klaar zijn."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "Op dit moment geen ideeën.",
+                "subtitle": "Nieuwe suggesties verschijnen hier zodra ze klaar zijn."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "Daglimiet bereikt. Probeer het morgen opnieuw.",
+                "generic": "De ideeën konden niet worden vernieuwd. Probeer het opnieuw."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "Voorgestelde plug-ins"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Korte netwerkstoring",
+                "transient-rate-limit": "Snelheidslimiet bereikt",
+                "transient-upstream-5xx": "Fout bij een externe dienst",
+                "transient-plugin": "Tijdslimiet van plug-in overschreden",
+                "permanent-invalid-input": "Ongeldige invoer",
+                "permanent-unknown": "Build mislukt"
             }
         },
         "missionsPreview": {

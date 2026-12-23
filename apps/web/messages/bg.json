@@ -1086,16 +1086,16 @@
                 "titleWithName": "Идеи"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
+                "accept": "Изгради",
+                "viewWork": "Преглед на Work",
                 "dismiss": "Отхвърляне",
                 "dismissAria": "Отхвърлете тази идея",
-                "createAgent": "Създаване на нов агент, ограничен до Idea",
-                "refresh": "Suggest more"
+                "createAgent": "Създаване на нов агент, ограничен до идеята",
+                "refresh": "Предложи още"
             },
             "researching": {
-                "title": "Изготвяне на идеи от вашия профил…",
-                "subtitle": "Обикновено отнема по-малко от минута."
+                "title": "Генериране на идеи",
+                "subtitle": "Персонализираните предложения ще се появят тук веднага щом са готови."
             },
             "empty": {
                 "title": "Няма идеи в момента.",
@@ -1109,12 +1109,12 @@
                 "label": "Предложени добавки"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Кратък проблем с мрежата",
+                "transient-rate-limit": "Достигнат е лимитът за заявки",
+                "transient-upstream-5xx": "Грешка на външна услуга",
+                "transient-plugin": "Добавката не отговори навреме",
+                "permanent-invalid-input": "Невалидни входни данни",
+                "permanent-unknown": "Неуспешно изграждане"
             }
         },
         "missionsPreview": {

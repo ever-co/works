@@ -1086,16 +1086,16 @@
                 "titleWithName": "Idées"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
+                "accept": "Construire",
+                "viewWork": "Voir le Work",
                 "dismiss": "Rejeter",
                 "dismissAria": "Rejeter cette idée",
-                "createAgent": "Créer un nouvel agent limité à une Idea",
-                "refresh": "Suggest more"
+                "createAgent": "Créer un nouvel agent limité à une idée",
+                "refresh": "Suggérer d’autres idées"
             },
             "researching": {
-                "title": "Élaboration d'idées à partir de votre profil…",
-                "subtitle": "Cela prend généralement moins d'une minute."
+                "title": "Génération d’idées",
+                "subtitle": "Des suggestions personnalisées apparaîtront ici dès qu’elles seront prêtes."
             },
             "empty": {
                 "title": "Aucune idée pour le moment.",
@@ -1109,12 +1109,12 @@
                 "label": "Plugins suggérés"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Brève coupure réseau",
+                "transient-rate-limit": "Limite de débit atteinte",
+                "transient-upstream-5xx": "Erreur d’un service externe",
+                "transient-plugin": "Délai du plugin dépassé",
+                "permanent-invalid-input": "Entrée non valide",
+                "permanent-unknown": "Échec de la construction"
             }
         },
         "missionsPreview": {
