@@ -268,11 +268,12 @@ export class OrganizationInvitationFlowService {
         const existing = await this.users.findByEmail(normalized).catch(() => null);
         const inTenant = !!existing?.tenantId && existing.tenantId === tenantId;
         if (existing && inTenant) {
-            const tenant = await this.tenants.findById(tenantId).catch(() => null);
-            if (
-                tenant?.ownerUserId === existing.id ||
-                (await this.members.findByOrgAndUser(organization.id, existing.id))
-            ) {
+            const alreadyMember = await this.belongsToOrganization(
+                organization.id,
+                tenantId,
+                existing.id,
+            );
+            if (alreadyMember) {
                 return { status: 'already_member', invitation: null, userId: existing.id };
             }
         }
@@ -324,6 +325,23 @@ export class OrganizationInvitationFlowService {
         }
         await this.mailInvitation(organization, actorUserId, issued);
         return { status: 'invited', invitation: issued.invitation, userId: null };
+    }
+
+    /**
+     * Whether a person of the Tenant already belongs to the Organization: the Tenant owner, who
+     * holds no roster row anywhere in their own Tenant, or a person on its roster.
+     */
+    private async belongsToOrganization(
+        organizationId: string,
+        tenantId: string,
+        userId: string,
+    ): Promise<boolean> {
+        const tenant = await this.tenants.findById(tenantId).catch(() => null);
+        if (tenant?.ownerUserId === userId) {
+            return true;
+        }
+        const rosterRow = await this.members.findByOrgAndUser(organizationId, userId);
+        return Boolean(rosterRow);
     }
 
     /** The live (pending, unexpired) invitation of `emailNormalized` in an Organization, or `null`. */
