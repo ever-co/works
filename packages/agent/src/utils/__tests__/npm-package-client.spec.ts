@@ -237,14 +237,14 @@ describe('loadNpmPackageClient', () => {
             expect(await filesIn(dest)).toEqual(['new.js']);
         });
 
-        it('refuses a package with a file above the folder', async () => {
-            const extraction = unpack([
+        it('leaves out a file above the folder', async () => {
+            const dest = await unpack([
                 file('package/index.js', ''),
                 file('package/../../outside.js', ''),
                 file('package/dist/../../../outside.js', ''),
             ]);
 
-            await expect(extraction).rejects.toThrow('incomplete: 2 of its files');
+            expect(await filesIn(dest)).toEqual(['index.js']);
             expect(await fs.readdir(root)).not.toContain('outside.js');
         });
 

@@ -1,5 +1,6 @@
 import { mkdir, rm } from 'fs/promises';
 import * as path from 'path';
+import { isNativeError } from 'util/types';
 import { Logger } from '@nestjs/common';
 
 export type NpmPackageManifest = {
@@ -31,9 +32,6 @@ interface PackageEntry {
 
 const READ_WRITE = 0o666;
 const EXECUTABLE = 0o111;
-
-/** With these warnings `tar` leaves out a file and goes on. All others are harmless, the files are there. */
-const MISSING_FILE_WARNINGS = ['TAR_ENTRY_ERROR', 'TAR_ENTRY_INVALID'];
 
 const logger = new Logger('NpmPackageClient');
 
@@ -77,8 +75,8 @@ async function unpack(tarball: Uint8Array, dest: string, executables: string[]):
             entry.mode = fileMode(entry, executables);
             return keepWithNpmIgnoreName(entry, npmIgnores);
         },
-        onwarn: (code, message) => {
-            if (MISSING_FILE_WARNINGS.includes(code)) missingFiles.push(message);
+        onwarn: (code, message, data) => {
+            if (isFileLost(code, data)) missingFiles.push(message);
             else logger.warn(`${code}: ${message}`);
         },
     });
@@ -89,6 +87,16 @@ async function unpack(tarball: Uint8Array, dest: string, executables: string[]):
                 `First reason: ${missingFiles[0]}`,
         );
     }
+}
+
+/**
+ * `tar` goes on after a file it could not write or read, and only warns. A failed write comes with
+ * the error itself. A file left out on purpose, such as one above the folder, comes without one.
+ */
+function isFileLost(warning: string, data: unknown): boolean {
+    const isDamaged = warning === 'TAR_ENTRY_INVALID';
+    const isNotWritten = isNativeError(data);
+    return isDamaged || isNotWritten;
 }
 
 function fileMode(entry: PackageEntry, executables: string[]): number {
