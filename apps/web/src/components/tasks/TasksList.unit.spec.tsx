@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/en.json';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 import type { Task, TaskBoardQuery, TaskBoardResult, TaskStatus } from '@/lib/api/tasks';
 import { TasksList, type TasksListBoardData } from './TasksList';
 
@@ -367,5 +368,42 @@ describe('TasksList — filtered count', () => {
             (_, element) => element?.textContent === '\u20663 / 3\u2069',
         );
         expect(count.tagName).toBe('SPAN');
+    });
+});
+
+describe('TasksList in German', () => {
+    const inGerman = (node: React.ReactNode) => (
+        <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">
+            {node}
+        </NextIntlClientProvider>
+    );
+
+    it('names the status of a card, and of a row in the table', () => {
+        const { rerender } = render(
+            inGerman(
+                <TasksList tasks={[task({ status: 'in_progress' })]} enableStatusFilter={false} />,
+            ),
+        );
+        expect(screen.getByText('In Bearbeitung')).toBeInTheDocument();
+
+        rerender(
+            inGerman(
+                <TasksList
+                    view="table"
+                    tasks={[task({ status: 'in_review' })]}
+                    enableStatusFilter={false}
+                />,
+            ),
+        );
+        expect(screen.getByText('In Prüfung')).toBeInTheDocument();
+        expect(screen.getByRole('columnheader', { name: 'Aktualisiert' })).toBeInTheDocument();
+    });
+
+    it('names the chosen status when no Task has it', () => {
+        render(inGerman(<TasksList tasks={[task({ status: 'todo' })]} />));
+
+        fireEvent.click(screen.getByRole('button', { name: 'In Bearbeitung' }));
+
+        expect(screen.getByText(/\(In Bearbeitung\)$/)).toBeInTheDocument();
     });
 });

@@ -74,7 +74,7 @@ Per Slack's own scope rules that is `chat:write` for posting, `channels:history`
 ### How to: connect a Slack workspace
 
 1. Create a Slack app in the workspace you want to connect. Copy the **Bot User OAuth token** (`xoxb-…`) from **OAuth & Permissions** and the **Signing secret** from **Basic Information**.
-2. In Ever Works, open **Sidebar → Plugins** (`/plugins`), find **Slack Connector**, and press **Enable**. In the dialog, leave **Also enable for all works** ticked — account-level _on_ does not cascade on its own — and press **Enable** again to commit.
+2. In Ever Works, open **Sidebar → Plugins** (`/plugins`), find **Slack Connector**, and press **Enable**. In the dialog, leave **Also enable for all Works** ticked — account-level _on_ does not cascade on its own — and press **Enable** again to commit.
 3. Open the plugin's settings page and fill it in, then press **Save Settings**. Save is blocked while the plugin is disabled, so enable first and paste second.
 
     | Field              | Required    | Value                                                                             |
@@ -245,7 +245,7 @@ Every connector except the Slack app is pure setup: enable, paste credentials, w
 ### How to: enable and configure one
 
 1. Open **Sidebar → Plugins** (`/plugins`), or go straight to **Settings → Plugins → Connectors** (`/settings/plugins/connector`). Use **Search plugins…** if the catalog is long.
-2. Press **Enable** on the card. In the dialog — _"Configure how this plugin is enabled across your works."_ — leave **Also enable for all works** ticked and press **Enable** again.
+2. Press **Enable** on the card. In the dialog — _"Configure how this plugin is enabled across your Works."_ — leave **Also enable for all Works** ticked and press **Enable** again.
 3. Open the plugin's settings form, paste the credentials from the table above, and press **Save Settings**. Enabled is not the same as configured: a connector with a missing required field reports itself **not configured** and its sweep is skipped quietly.
 4. Narrow the sweep while you are there. `teamIds`, `databaseIds`, `projectKeys`, `objectTypes`, `entityTypes`, `driveFolderIds`, `calendarIds`, `surfaces` and `eventChannelIds` all scope what gets pulled — empty usually means "everything", which is rarely what you want on a large workspace.
 5. Decide on history **before the first sweep**. `backfillDays` widens the _first_ pull only: `0` (the default) is off, `1`–`90` reaches that many days back, and anything else — negatives, `NaN`, garbage — is clamped to `0`. Setting it after the first sweep has already run does nothing.
@@ -360,7 +360,7 @@ Work down this list; each row fails in a distinctive way.
 | Check                                                  | Where                                                        | Healthy looks like                                                                                                  |
 | ------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | The plugin is **enabled**, not just configured         | `/plugins`                                                   | The card reads **Disable**, meaning it is currently on.                                                             |
-| It is enabled **for your Works**, not only the account | `/works/:id/plugins`                                         | The plugin is on for the Work. Account-level _on_ does not cascade unless **Also enable for all works** was ticked. |
+| It is enabled **for your Works**, not only the account | `/works/:id/plugins`                                         | The plugin is on for the Work. Account-level _on_ does not cascade unless **Also enable for all Works** was ticked. |
 | Required credentials are filled in                     | The plugin's settings page                                   | No unfilled required field; no warning dot on the category in the Settings sidebar.                                 |
 | Webhook deliveries are being accepted                  | Slack **Event Subscriptions** / GitHub **Recent Deliveries** | `200`, not `401`.                                                                                                   |
 | Events are landing                                     | `GET /api/ingest/events` or `/activity`                      | Rows appear within one 5-minute tick.                                                                               |

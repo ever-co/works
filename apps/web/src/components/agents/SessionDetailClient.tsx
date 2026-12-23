@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     AlertTriangle,
     ChevronDown,
@@ -16,6 +16,7 @@ import { Link } from '@/i18n/navigation';
 import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { formatMoneyCents } from '@/lib/utils/money';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type {
@@ -199,6 +200,7 @@ export function SessionDetailClient({
     const t = useTranslations('dashboard.agentsPage.sessions');
     const dateTimeText = useDateTimeText();
     const td = useTranslations('dashboard.agentsPage.sessions.detail');
+    const locale = useLocale();
     const durationText = useRunDurationText();
 
     const [run, setRun] = useState(initialDetail.run);
@@ -475,7 +477,7 @@ export function SessionDetailClient({
                 )}
                 {run.costCents != null && (
                     <span className="inline-flex items-center gap-1 rounded border border-border/60 dark:border-border-dark/60 px-2 py-0.5 font-mono">
-                        ${(run.costCents / 100).toFixed(2)}
+                        {formatMoneyCents(run.costCents, 'usd', locale)}
                     </span>
                 )}
             </div>

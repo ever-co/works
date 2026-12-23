@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "Konfirmasi akun {appName} Anda",
+        "byline": "oleh {companyOwner}",
+        "heading": "Selamat datang di {appName}, {firstName}",
+        "headingNoName": "Selamat datang di {appName}",
+        "intro": "Konfirmasi alamat email Anda untuk memulai.",
+        "button": "Konfirmasi Alamat Email",
+        "linkHelp": "Ada masalah? Salin dan tempel tautan ini di browser Anda:",
+        "ignore": "Jika Anda tidak membuat akun, abaikan saja email ini.",
+        "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
+    },
+    "forgot-password": {
+        "subject": "Reset kata sandi {appName} Anda",
+        "byline": "oleh {companyOwner}",
+        "heading": "Reset Kata Sandi Anda",
+        "intro": "Halo {firstName}, kami menerima permintaan untuk mereset kata sandi akun {appName} Anda. Klik tombol di bawah untuk membuat kata sandi baru.",
+        "introNoName": "Kami menerima permintaan untuk mereset kata sandi akun {appName} Anda. Klik tombol di bawah untuk membuat kata sandi baru.",
+        "button": "Reset Kata Sandi",
+        "expiry": "Demi keamanan, tautan ini kedaluwarsa dalam {expiresIn}.",
+        "ignore": "Tidak merasa meminta ini? Abaikan saja email ini.",
+        "unchanged": "Kata sandi Anda tidak akan berubah kecuali Anda mengklik tombol di atas.",
+        "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
+    },
+    "magic-link": {
+        "subject": "Masuk ke {appName}",
+        "byline": "oleh {companyOwner}",
+        "heading": "Masuk ke {appName}",
+        "intro": "Halo {firstName}, klik tombol di bawah untuk masuk ke akun {appName} Anda. Tidak perlu kata sandi.",
+        "introNoName": "Klik tombol di bawah untuk masuk ke akun {appName} Anda. Tidak perlu kata sandi.",
+        "button": "Masuk ke {appName}",
+        "expiry": "Tautan ini kedaluwarsa dalam {expiresIn} dan hanya bisa digunakan sekali.",
+        "ignore": "Tidak merasa meminta ini? Abaikan saja email ini.",
+        "mistake": "Mungkin seseorang salah mengetik alamat email Anda.",
+        "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
+    },
+    "welcome": {
+        "subject": "Selamat datang di {appName}!",
+        "byline": "oleh {companyOwner}",
+        "heading": "Semua sudah siap, {firstName}!",
+        "headingNoName": "Semua sudah siap!",
+        "intro": "Akun Anda sudah siap. Mulai membangun dengan AI dalam hitungan menit.",
+        "stepsTitle": "Mulai dalam 3 langkah mudah:",
+        "step1Title": "1. Buat Work pertama Anda",
+        "step1Text": "Jelaskan apa yang ingin Anda bangun: situs web, aplikasi, direktori, dan lainnya",
+        "step2Title": "2. Buat dengan AI",
+        "step2Text": "Gunakan generator AI untuk membuat dan menata konten secara otomatis",
+        "step3Title": "3. Terbitkan Work Anda",
+        "step3Text": "Tayangkan secara online dan biarkan AI menjaganya tetap terbaru",
+        "button": "Buat Work Pertama Anda",
+        "help": "Butuh bantuan? Balas email ini atau kunjungi pusat bantuan kami.",
+        "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
+    }
+}

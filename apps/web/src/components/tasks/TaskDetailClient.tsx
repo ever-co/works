@@ -188,6 +188,7 @@ export function TaskDetailClient({
 }) {
     const t = useTranslations('dashboard.tasksPage.detail');
     const dateTimeText = useDateTimeText();
+    const tTasks = useTranslations('dashboard.tasksPage');
     const tStatus = useTranslations('dashboard.tasksPage.status');
     const tPriority = useTranslations('dashboard.tasksPage.priority');
     const [messages, setMessages] = useState(initialChat);
@@ -395,7 +396,7 @@ export function TaskDetailClient({
                     className="inline-flex items-center gap-1.5 text-xs text-text-muted hover:text-text dark:hover:text-text-dark transition-colors"
                 >
                     <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
-                    Tasks
+                    {tTasks('title')}
                 </Link>
             </div>
 

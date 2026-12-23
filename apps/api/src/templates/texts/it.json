@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "Conferma il tuo account {appName}",
+        "byline": "di {companyOwner}",
+        "heading": "Ti diamo il benvenuto in {appName}, {firstName}",
+        "headingNoName": "Ti diamo il benvenuto in {appName}",
+        "intro": "Conferma il tuo indirizzo email per iniziare.",
+        "button": "Conferma indirizzo email",
+        "linkHelp": "Problemi con il pulsante? Copia e incolla questo link nel browser:",
+        "ignore": "Se non hai creato un account, puoi ignorare questa email.",
+        "copyright": "© {currentYear} {companyOwner} Tutti i diritti riservati."
+    },
+    "forgot-password": {
+        "subject": "Reimposta la tua password di {appName}",
+        "byline": "di {companyOwner}",
+        "heading": "Reimposta la tua password",
+        "intro": "Ciao {firstName}, abbiamo ricevuto una richiesta di reimpostazione della password del tuo account {appName}. Fai clic sul pulsante qui sotto per creare una nuova password.",
+        "introNoName": "Abbiamo ricevuto una richiesta di reimpostazione della password del tuo account {appName}. Fai clic sul pulsante qui sotto per creare una nuova password.",
+        "button": "Reimposta password",
+        "expiry": "Per motivi di sicurezza, questo link scade tra {expiresIn}.",
+        "ignore": "Non l'hai richiesto tu? Puoi ignorare questa email.",
+        "unchanged": "La tua password non cambierà finché non fai clic sul pulsante qui sopra.",
+        "copyright": "© {currentYear} {companyOwner} Tutti i diritti riservati."
+    },
+    "magic-link": {
+        "subject": "Accedi a {appName}",
+        "byline": "di {companyOwner}",
+        "heading": "Accedi a {appName}",
+        "intro": "Ciao {firstName}, fai clic sul pulsante qui sotto per accedere al tuo account {appName}. Non serve la password.",
+        "introNoName": "Fai clic sul pulsante qui sotto per accedere al tuo account {appName}. Non serve la password.",
+        "button": "Accedi a {appName}",
+        "expiry": "Questo link scade tra {expiresIn} e si può usare una sola volta.",
+        "ignore": "Non l'hai richiesto tu? Puoi ignorare questa email.",
+        "mistake": "Qualcuno potrebbe aver digitato per errore il tuo indirizzo email.",
+        "copyright": "© {currentYear} {companyOwner} Tutti i diritti riservati."
+    },
+    "welcome": {
+        "subject": "Ti diamo il benvenuto in {appName}!",
+        "byline": "di {companyOwner}",
+        "heading": "È tutto pronto, {firstName}!",
+        "headingNoName": "È tutto pronto!",
+        "intro": "Il tuo account è pronto. Inizia a creare con l'IA in pochi minuti.",
+        "stepsTitle": "Inizia in 3 semplici passaggi:",
+        "step1Title": "1. Crea il tuo primo Work",
+        "step1Text": "Descrivi cosa vuoi creare: un sito web, un'app, una directory e altro ancora",
+        "step2Title": "2. Genera con l'IA",
+        "step2Text": "Usa il generatore IA per creare e organizzare i contenuti in automatico",
+        "step3Title": "3. Pubblica il tuo Work",
+        "step3Text": "Mettilo online e lascia che l'IA lo tenga aggiornato",
+        "button": "Crea il tuo primo Work",
+        "help": "Serve aiuto? Rispondi a questa email o visita il nostro centro assistenza.",
+        "copyright": "© {currentYear} {companyOwner} Tutti i diritti riservati."
+    }
+}

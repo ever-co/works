@@ -39,6 +39,7 @@ import {
     UserConfirmedEvent,
     UserCreatedEvent,
     UserForgotPasswordEvent,
+    UserMagicLinkRequestedEvent,
     UserNewDeviceLoginEvent,
     UserPasswordChangedEvent,
 } from '../events';
@@ -116,6 +117,44 @@ describe('MailService (listener layer)', () => {
         });
     });
 
+    describe('the account e-mails keep the person out of the mail log', () => {
+        const LINK = 'https://app.test/link';
+        it.each([
+            [
+                'confirmation',
+                (s: MailService) =>
+                    s.sendSignupConfirmation(new UserCreatedEvent(fakeUser(), 't', LINK)),
+            ],
+            [
+                'reset',
+                (s: MailService) =>
+                    s.sendForgotPassword(new UserForgotPasswordEvent(fakeUser(), 't', LINK)),
+            ],
+            [
+                'sign-in link',
+                (s: MailService) =>
+                    s.sendMagicLink(new UserMagicLinkRequestedEvent(fakeUser(), 't', LINK)),
+            ],
+            [
+                'welcome',
+                (s: MailService) => s.sendWelcomeEmail(new UserConfirmedEvent(fakeUser(), LINK)),
+            ],
+        ])(
+            'the %s e-mail logs the user id only, and the send hides the address',
+            async (_label, send) => {
+                mailer.sendMail.mockRejectedValueOnce(new Error('smtp down'));
+
+                await send(service);
+
+                expect(mailer.sendMail.mock.calls[0][1]).toEqual({ redactRecipient: true });
+                const logged = JSON.stringify(errorSpy.mock.calls[0]);
+                expect(logged).toContain('user-1');
+                expect(logged).not.toContain('recipient@test.example');
+                expect(logged).not.toContain('alice');
+            },
+        );
+    });
+
     describe('sendSignupConfirmation (UserCreatedEvent)', () => {
         it('sends confirm email with subject derived from appName and full template context', async () => {
             setBranding({ APP_NAME: 'EW' });
@@ -153,7 +192,7 @@ describe('MailService (listener layer)', () => {
 
             await expect(service.sendSignupConfirmation(event)).resolves.toBeUndefined();
             expect(errorSpy).toHaveBeenCalledWith(
-                'Failed to send signup confirmation to bob@x.test',
+                'Failed to send signup confirmation to user user-1',
                 boom.stack,
             );
         });
@@ -167,7 +206,7 @@ describe('MailService (listener layer)', () => {
             );
             await service.sendSignupConfirmation(event);
             expect(errorSpy).toHaveBeenCalledWith(
-                'Failed to send signup confirmation to bob@x.test',
+                'Failed to send signup confirmation to user user-1',
                 'no-stack',
             );
         });
@@ -217,7 +256,7 @@ describe('MailService (listener layer)', () => {
             );
             await expect(service.sendForgotPassword(event)).resolves.toBeUndefined();
             expect(errorSpy).toHaveBeenCalledWith(
-                'Failed to send forgot-password email to c@x.test',
+                'Failed to send forgot-password email to user user-1',
                 boom.stack,
             );
         });
@@ -298,6 +337,7 @@ describe('MailService (listener layer)', () => {
                         dashboardUrl: 'https://app.test/dashboard',
                     }),
                 }),
+                { redactRecipient: true },
             );
         });
 

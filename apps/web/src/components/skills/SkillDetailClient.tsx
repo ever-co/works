@@ -145,7 +145,7 @@ function BodyEditor({ skill }: { skill: Skill }) {
             await updateSkillAction(skill.id, { instructionsMd: next });
             setStatus('saved');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Save failed');
+            setError(err instanceof Error ? err.message : t('saveFailed'));
             setStatus('error');
         }
     }
@@ -539,7 +539,7 @@ function BindingsPanel({
     const handleAdd = (e: React.FormEvent) => {
         e.preventDefault();
         if (targetType !== 'tenant' && !targetId.trim()) {
-            setError('targetId is required for non-tenant scopes.');
+            setError(t('targetRequired'));
             return;
         }
         setError(null);
@@ -554,7 +554,7 @@ function BindingsPanel({
                     setBindings((prev) => [...prev, created]);
                     setTargetId('');
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : 'Bind failed');
+                    setError(err instanceof Error ? err.message : t('bindFailed'));
                 }
             })();
         });
@@ -568,7 +568,7 @@ function BindingsPanel({
                 await deleteBindingAction(bindingId);
             } catch (err) {
                 setBindings(before);
-                setError(err instanceof Error ? err.message : 'Unbind failed');
+                setError(err instanceof Error ? err.message : t('unbindFailed'));
             }
         })();
     };
@@ -751,7 +751,7 @@ function SkillBindingTargetPicker({
     const t = useTranslations('dashboard.skillsPage.detail.picker');
     const [options, setOptions] = useState<Option[]>([]);
     const [loading, setLoading] = useState(false);
-    const [loadError, setLoadError] = useState<string | null>(null);
+    const [loadFailed, setLoadFailed] = useState(false);
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
     const [activeIndex, setActiveIndex] = useState(0);
@@ -776,7 +776,7 @@ function SkillBindingTargetPicker({
         }
         let cancelled = false;
         setLoading(true);
-        setLoadError(null);
+        setLoadFailed(false);
         void (async () => {
             try {
                 // FU-8 post-CI fix: route through a server action
@@ -787,10 +787,8 @@ function SkillBindingTargetPicker({
                 // breaks the Next.js build.
                 const next = await loadBindingTargetOptionsAction(targetType);
                 if (!cancelled) setOptions(next);
-            } catch (err) {
-                if (!cancelled) {
-                    setLoadError(err instanceof Error ? err.message : 'Failed to load options');
-                }
+            } catch {
+                if (!cancelled) setLoadFailed(true);
             } finally {
                 if (!cancelled) setLoading(false);
             }
@@ -817,7 +815,7 @@ function SkillBindingTargetPicker({
         );
     }
 
-    if (loadError || (!loading && options.length === 0)) {
+    if (loadFailed || (!loading && options.length === 0)) {
         return (
             <Input
                 id="skill-binding-target"
@@ -825,7 +823,7 @@ function SkillBindingTargetPicker({
                 type="text"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                placeholder={loadError ? t('pasteUuid') : t('noOptionsPasteUuid')}
+                placeholder={loadFailed ? t('pasteUuid') : t('noOptionsPasteUuid')}
                 autoComplete="off"
                 spellCheck={false}
                 className="h-8 px-2 text-xs font-mono"
@@ -943,6 +941,7 @@ function SkillBindingTargetPicker({
 }
 
 function DangerZone({ skillId }: { skillId: string }) {
+    const t = useTranslations('dashboard.skillsPage.detail.danger');
     const [confirming, setConfirming] = useState(false);
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
@@ -961,7 +960,7 @@ function DangerZone({ skillId }: { skillId: string }) {
                     // now the Skills block on the Agents tab.
                     router.push(ROUTES.DASHBOARD_AGENTS_SKILLS);
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : 'Delete failed');
+                    setError(err instanceof Error ? err.message : t('failed'));
                     setConfirming(false);
                 }
             })();
@@ -970,10 +969,8 @@ function DangerZone({ skillId }: { skillId: string }) {
 
     return (
         <section className="rounded-xl border border-danger/30 bg-danger/5 p-5 space-y-3">
-            <h2 className="text-sm font-medium text-danger">Danger zone</h2>
-            <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                Deleting a Skill removes it permanently. Bindings cascade automatically.
-            </p>
+            <h2 className="text-sm font-medium text-danger">{t('title')}</h2>
+            <p className="text-xs text-text-secondary dark:text-text-secondary-dark">{t('body')}</p>
             {confirming ? (
                 <div className="flex items-center gap-2">
                     <Button
@@ -982,10 +979,10 @@ function DangerZone({ skillId }: { skillId: string }) {
                         onClick={() => setConfirming(false)}
                         disabled={pending}
                     >
-                        Cancel
+                        {t('cancel')}
                     </Button>
                     <Button size="sm" variant="danger" onClick={handleDelete} disabled={pending}>
-                        {pending ? '…' : 'Confirm delete'}
+                        {pending ? '…' : t('confirm')}
                     </Button>
                 </div>
             ) : (
@@ -995,7 +992,7 @@ function DangerZone({ skillId }: { skillId: string }) {
                     onClick={() => setConfirming(true)}
                     className="text-danger"
                 >
-                    Delete this Skill
+                    {t('delete')}
                 </Button>
             )}
             {error && (

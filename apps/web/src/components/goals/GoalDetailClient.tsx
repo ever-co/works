@@ -327,11 +327,11 @@ export function GoalDetailClient({
                                 <span>{t('loop.iteration', { n: goal.iteration })}</span>
                                 <span>
                                     {t('loop.spent', {
-                                        spent: formatCents(goal.spentCents),
+                                        spent: formatCents(goal.spentCents, locale),
                                         cap:
                                             goal.spendCapCents === null
                                                 ? t('loop.uncapped')
-                                                : formatCents(goal.spendCapCents),
+                                                : formatCents(goal.spendCapCents, locale),
                                     })}
                                 </span>
                                 <DodRollup summary={goal.dodSummary} />
@@ -729,10 +729,10 @@ export function GoalDetailClient({
                                 <DetailRow label={t('limits.fields.spendCap')}>
                                     {goal.spendCapCents === null
                                         ? t('loop.uncapped')
-                                        : formatCents(goal.spendCapCents)}
+                                        : formatCents(goal.spendCapCents, locale)}
                                 </DetailRow>
                                 <DetailRow label={t('limits.spentToDate')}>
-                                    {formatCents(goal.spentCents)}
+                                    {formatCents(goal.spentCents, locale)}
                                 </DetailRow>
                                 <DetailRow label={t('limits.fields.wallClock')}>
                                     {goal.wallClockLimitHours ?? t('loop.uncapped')}

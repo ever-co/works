@@ -10,6 +10,7 @@ import { applyPull } from '@/app/actions/account-transfer';
 // Route handlers, not server actions: Next caps a server action body at 1 MB,
 // so an export over 1 MB could not be imported back.
 import { applyAccountImport, previewAccountImport } from '@/lib/account/account-import.client';
+import { importResultCounts } from '@/lib/account/import-result-counts';
 import type {
     AccountExportPayload,
     ImportPreview,
@@ -378,6 +379,7 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
 
     // Result step
     if (step === 'result' && result) {
+        const counts = importResultCounts(result);
         return (
             <div className="space-y-4">
                 <div
@@ -412,51 +414,21 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                         </h3>
                     </div>
 
-                    {(result.worksCreated > 0 ||
-                        result.worksUpdated > 0 ||
-                        result.worksSkipped > 0 ||
-                        result.userPluginsImported > 0) && (
+                    {counts.length > 0 && (
                         <div className="divide-y divide-border/30 dark:divide-border-dark/30">
-                            {result.worksCreated > 0 && (
-                                <div className="px-5 py-2.5 flex items-center justify-between text-sm">
+                            {counts.map(({ key, count }) => (
+                                <div
+                                    key={key}
+                                    className="px-5 py-2.5 flex items-center justify-between gap-3 text-sm"
+                                >
                                     <span className="text-text-muted dark:text-text-muted-dark">
-                                        {t('worksCreated')}
+                                        {t(key)}
                                     </span>
                                     <span className="font-semibold tabular-nums text-text dark:text-text-dark">
-                                        {result.worksCreated}
+                                        {count}
                                     </span>
                                 </div>
-                            )}
-                            {result.worksUpdated > 0 && (
-                                <div className="px-5 py-2.5 flex items-center justify-between text-sm">
-                                    <span className="text-text-muted dark:text-text-muted-dark">
-                                        {t('worksUpdated')}
-                                    </span>
-                                    <span className="font-semibold tabular-nums text-text dark:text-text-dark">
-                                        {result.worksUpdated}
-                                    </span>
-                                </div>
-                            )}
-                            {result.worksSkipped > 0 && (
-                                <div className="px-5 py-2.5 flex items-center justify-between text-sm">
-                                    <span className="text-text-muted dark:text-text-muted-dark">
-                                        {t('worksSkipped')}
-                                    </span>
-                                    <span className="font-semibold tabular-nums text-text dark:text-text-dark">
-                                        {result.worksSkipped}
-                                    </span>
-                                </div>
-                            )}
-                            {result.userPluginsImported > 0 && (
-                                <div className="px-5 py-2.5 flex items-center justify-between text-sm">
-                                    <span className="text-text-muted dark:text-text-muted-dark">
-                                        {t('pluginsImported')}
-                                    </span>
-                                    <span className="font-semibold tabular-nums text-text dark:text-text-dark">
-                                        {result.userPluginsImported}
-                                    </span>
-                                </div>
-                            )}
+                            ))}
                         </div>
                     )}
                 </div>

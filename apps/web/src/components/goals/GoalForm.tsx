@@ -309,7 +309,7 @@ export function GoalForm() {
                     <h2 className="text-sm font-semibold text-text dark:text-text-dark">
                         {t('sections.target')}
                     </h2>
-                    <div className="grid gap-4 @lg/main:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 @lg/main:grid-cols-3">
                         <div>
                             <label className={fieldLabel}>{t('fields.comparator')}</label>
                             <Select

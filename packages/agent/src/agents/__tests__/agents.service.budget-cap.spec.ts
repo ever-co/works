@@ -157,11 +157,14 @@ describe('AgentsService.setBudgetCap', () => {
 describe('AgentsService.setBudgetCap on an Agent its budget refused', () => {
     const FIVE_MINUTES = '*/5 * * * *';
 
-    function expectNextFiveMinuteSlot(slot: unknown): void {
+    // Measured from a time taken before the save: the slot can be a single
+    // millisecond after the moment it was computed, so a clock read after the
+    // save can already have passed it.
+    function expectNextFiveMinuteSlot(slot: unknown, before: number): void {
         expect(slot).toBeInstanceOf(Date);
-        const millisAhead = (slot as Date).getTime() - Date.now();
-        expect(millisAhead).toBeGreaterThan(0);
-        expect(millisAhead).toBeLessThanOrEqual(6 * 60_000);
+        const time = (slot as Date).getTime();
+        expect(time).toBeGreaterThan(before);
+        expect(time).toBeLessThanOrEqual(Date.now() + 6 * 60_000);
     }
 
     it('brings a scheduled Agent back to its next slot when the cap is raised', async () => {
@@ -170,12 +173,13 @@ describe('AgentsService.setBudgetCap on an Agent its budget refused', () => {
             makeBudget(),
         );
 
+        const before = Date.now();
         await service.setBudgetCap('u1', 'a1', 9000);
 
         expect(repo.resumeBudgetRefusedHeartbeat).toHaveBeenCalledTimes(1);
         const [agentId, slot] = repo.resumeBudgetRefusedHeartbeat.mock.calls[0];
         expect(agentId).toBe('a1');
-        expectNextFiveMinuteSlot(slot);
+        expectNextFiveMinuteSlot(slot, before);
     });
 
     it('brings it back when the cap is removed', async () => {
@@ -184,10 +188,11 @@ describe('AgentsService.setBudgetCap on an Agent its budget refused', () => {
             makeBudget(),
         );
 
+        const before = Date.now();
         await service.setBudgetCap('u1', 'a1', null);
 
         expect(repo.resumeBudgetRefusedHeartbeat).toHaveBeenCalledTimes(1);
-        expectNextFiveMinuteSlot(repo.resumeBudgetRefusedHeartbeat.mock.calls[0][1]);
+        expectNextFiveMinuteSlot(repo.resumeBudgetRefusedHeartbeat.mock.calls[0][1], before);
     });
 
     it('moves nothing for an Agent without a schedule', async () => {

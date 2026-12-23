@@ -389,6 +389,40 @@ describe('AgentsSkillsTasksImportService — skill invocationSlug + files round-
         expect(summary.skills.errors[0]).toContain('file import is unavailable');
     });
 
+    it.each([
+        ['mission', 'a Mission'],
+        ['idea', 'an Idea'],
+        ['work', 'a Work'],
+        ['agent', 'an Agent'],
+    ])('skips a Skill that belonged to a %s and says why', async (ownerType, owner) => {
+        const { svc, skillsService } = makeSvc();
+        const summary = await svc.importTail(
+            'u1',
+            { skills: [skillEntry({ ownerType })] },
+            { importSkills: true },
+        );
+        expect(skillsService.create).not.toHaveBeenCalled();
+        expect(summary.skills).toEqual({
+            imported: 0,
+            skipped: 1,
+            errors: [
+                `cron: not imported, it belonged to ${owner} and only account Skills are imported`,
+            ],
+        });
+    });
+
+    it('skips a Skill of an unknown scope and says why', async () => {
+        const { svc } = makeSvc();
+        const summary = await svc.importTail(
+            'u1',
+            { skills: [skillEntry({ ownerType: 'constructor' })] },
+            { importSkills: true },
+        );
+        expect(summary.skills.errors).toEqual([
+            'cron: not imported, only account Skills are imported',
+        ]);
+    });
+
     it('pre-feature payloads (no invocationSlug, no files) import untouched', async () => {
         const { svc, skillsService, skillFilesService } = makeSvc();
         const summary = await svc.importTail(

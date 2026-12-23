@@ -446,10 +446,10 @@ test.describe('AI Chat — round-trip adaptive (composer + reset + selector)', (
             }
             await expect(welcome).toBeVisible({ timeout: 15_000 });
 
-            // The welcome chips are real buttons; s1 = "Show my works". Clicking one
+            // The welcome chips are real buttons; s1 = "Show my Works". Clicking one
             // calls onSuggestion(text) → sendMessage(text), the same code path as the
             // composer. Capture the round-trip.
-            const suggestionText = 'Show my works';
+            const suggestionText = 'Show my Works';
             const chip = page.getByRole('button', { name: suggestionText, exact: true }).first();
             await expect(chip, 'welcome suggestion chip is present').toBeVisible({
                 timeout: 15_000,

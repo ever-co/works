@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { GoalSession } from '@/lib/api/goals';
 import { formatCents } from './goal-loop-ui';
@@ -17,6 +17,7 @@ import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
  */
 export function GoalResultsPanel({ sessions }: { sessions: GoalSession[] }) {
     const t = useTranslations('dashboard.goalDetail.results');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
 
     // Sessions arrive oldest-first (creation order); the newest one that
@@ -50,7 +51,7 @@ export function GoalResultsPanel({ sessions }: { sessions: GoalSession[] }) {
                         </time>
                     ) : null}
                     <span>
-                        {t('cost')}: {formatCents(latest.costCents)}
+                        {t('cost')}: {formatCents(latest.costCents, locale)}
                     </span>
                     <Link href={`/tasks/${latest.taskId}`} className="text-info hover:underline">
                         {latest.taskSlug}

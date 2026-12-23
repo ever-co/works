@@ -200,6 +200,14 @@ describe('CostsSettings', () => {
         expect(rows[1].textContent).toContain('series.unattributed');
     });
 
+    it('lets a wide table scroll inside its panel instead of widening the page', () => {
+        render(<CostsSettings initialWindowDays={30} initialSnapshot={snapshot()} />);
+
+        const scroller = screen.getByTestId('costs-by-agent-table').parentElement;
+        expect(scroller).toHaveClass('overflow-x-auto');
+        expect(scroller?.parentElement).toHaveClass('min-w-0');
+    });
+
     it('links each agent and task row to its detail page', () => {
         render(<CostsSettings initialWindowDays={30} initialSnapshot={snapshot()} />);
 

@@ -1029,7 +1029,7 @@ export const HELP_ARTICLES = [
             { id: 'enabling-a-plugin', text: 'Enabling a plugin', level: 2 },
             {
                 id: 'also-enable-for-all-works',
-                text: '"Also enable for all works"',
+                text: '"Also enable for all Works"',
                 level: 3,
             },
             { id: 'there-is-no-install-step', text: 'There is no install step', level: 3 },

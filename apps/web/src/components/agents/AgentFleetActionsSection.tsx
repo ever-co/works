@@ -15,6 +15,14 @@ import {
 } from '@/app/actions/fleet-session-git';
 import { Button } from '@/components/ui/button';
 
+/** The words a person writes in a template. The help text names them, so they stay as they are. */
+const PLACEHOLDERS = {
+    branch: '{branch}',
+    base: '{base}',
+    pull: '{pull}',
+    task: '{task}',
+};
+
 /**
  * Session git & actions (FL-06 P3, spec FR-27, S12, §5.7) — the Agent
  * instructions editor's **Fleet actions** section, under `agent.yml`: the
@@ -168,7 +176,7 @@ export function AgentFleetActionsSection({
                     {busy ? t('saving') : t('save')}
                 </Button>
                 <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                    {t('placeholders')}
+                    {t('placeholders', PLACEHOLDERS)}
                 </span>
                 {message ? (
                     <span

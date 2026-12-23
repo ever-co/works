@@ -148,7 +148,7 @@ describe('NeedsALookList', () => {
                 nodes={nodes}
             />,
         );
-        await userEvent.click(screen.getByRole('button', { name: 'Clear limit now' }));
+        await userEvent.click(screen.getByRole('button', { name: 'actions.clearLimit' }));
         await waitFor(() => expect(fetchFleetNeedsALookAction).toHaveBeenCalled());
         expect(handler).toHaveBeenCalledWith(expect.objectContaining({ kind: 'node-throttled' }));
         await waitFor(() =>
@@ -199,7 +199,7 @@ describe('NeedsALookList failures stay in the list (U11, review of PR 2)', () =>
                 nodes={nodes}
             />,
         );
-        const button = screen.getByRole('button', { name: 'Clear limit now' });
+        const button = screen.getByRole('button', { name: 'actions.clearLimit' });
         await userEvent.click(button);
         await waitFor(() =>
             expect(screen.getByTestId('fleet-needs-a-look-error')).toHaveTextContent(
@@ -228,7 +228,7 @@ describe('NeedsALookList failures stay in the list (U11, review of PR 2)', () =>
                 nodes={nodes}
             />,
         );
-        await userEvent.click(screen.getByRole('button', { name: 'Clear limit now' }));
+        await userEvent.click(screen.getByRole('button', { name: 'actions.clearLimit' }));
         await waitFor(() =>
             expect(screen.getByTestId('fleet-needs-a-look-error')).toHaveTextContent(
                 'Node is offline',
@@ -250,7 +250,7 @@ describe('NeedsALookList failures stay in the list (U11, review of PR 2)', () =>
                 nodes={nodes}
             />,
         );
-        await userEvent.click(screen.getByRole('button', { name: 'Clear limit now' }));
+        await userEvent.click(screen.getByRole('button', { name: 'actions.clearLimit' }));
         await waitFor(() =>
             expect(screen.getByTestId('fleet-needs-a-look-error')).toHaveTextContent('failed'),
         );

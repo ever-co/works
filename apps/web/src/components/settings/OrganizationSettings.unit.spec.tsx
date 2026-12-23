@@ -6,6 +6,7 @@ import type { OrganizationResponse } from '@ever-works/contracts/api';
 
 vi.mock('next-intl', () => ({
     useTranslations: (namespace: string) => (key: string) => `${namespace}.${key}`,
+    useLocale: () => 'en',
 }));
 
 vi.mock('@/i18n/navigation', () => ({

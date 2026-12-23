@@ -700,7 +700,7 @@ export function ActivityClient({
                     <>
                         <div
                             data-testid="activity-view-toggle"
-                            className="flex items-center gap-0.5 rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark p-0.5"
+                            className="flex flex-wrap items-center gap-0.5 rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark p-0.5"
                         >
                             {viewTabs.map((tab) => {
                                 const Icon = tab.icon;

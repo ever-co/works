@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "צור את החשבון שלך",
-            "subtitle": "התחל לבנות עבודות מדהימות היום",
+            "subtitle": "התחל לבנות Works מדהימים היום",
             "form": {
                 "name": {
                     "label": "שם מלא",
@@ -1447,7 +1447,8 @@
                 "ideas": "רעיונות",
                 "works": "Works",
                 "sites": "אתרים"
-            }
+            },
+            "add": "הוסף"
         },
         "agentsPreview": {
             "title": "סוכנים",
@@ -1571,7 +1572,8 @@
             },
             "menu": {
                 "chat": "שוחח על זה"
-            }
+            },
+            "loadFailed": "לא ניתן היה לטעון את היוזמות."
         },
         "memoryPage": {
             "files": {
@@ -1699,7 +1701,8 @@
                 "open": "פתוחה",
                 "subtitle": "מה שהסוכנים זוכרים מההרצות שלהם — בנפרד ממסמכים שהועלו.",
                 "title": "זיכרון הסוכנים",
-                "unavailable": "לא מופעל ספק זיכרון סוכנים."
+                "unavailable": "לא מופעל ספק זיכרון סוכנים.",
+                "unavailableHint": "כדי להשתמש בספק, יש להפעיל תוסף זיכרון סוכנים בדף {plugins}."
             },
             "review": {
                 "accept": "אישור",
@@ -2861,6 +2864,15 @@
             "scopedSection": {
                 "addExisting": "הוספת משימה קיימת",
                 "newTask": "משימה חדשה",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> הושלמו",
+                "openCount": "{count, plural, one {משימה פתוחה אחת} two {שתי משימות פתוחות} other {# משימות פתוחות}}",
+                "noneYet": "אין משימות עדיין",
+                "allComplete": "כל המשימות הושלמו",
+                "scopes": {
+                    "workId": "ב-Work הזה",
+                    "missionId": "ביוזמה הזו",
+                    "ideaId": "ברעיון הזה"
+                },
                 "assignTitle": "הוספת משימה קיימת",
                 "assignSubtitle": "בחרו משימה מתור ההמתנה במקום ליצור משימה נוספת.",
                 "assignSearchPlaceholder": "חיפוש משימות…",
@@ -2883,7 +2895,14 @@
                 "confirmBody": "{title} תוסר מהרשימה הזו. המשימה עצמה נשמרת וניתן להוסיף אותה שוב מאוחר יותר.",
                 "confirmCancel": "ביטול",
                 "confirmSubmit": "הסרה",
-                "confirmPending": "מסיר…"
+                "confirmPending": "מסיר…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "כותרת",
+                    "status": "מצב",
+                    "priority": "עדיפות",
+                    "updated": "עודכן"
+                }
             },
             "list": {
                 "newTask": "משימה חדשה",
@@ -3026,7 +3045,7 @@
                     "parkedHint": "ההרצה הזו מושהית. המשך אותה כדי להמשיך באותו סשן, אפשר גם עם הוראה חדשה.",
                     "waitingForAnswer": "הסוכן השהה את ההרצה הזו עם שאלה אליך.",
                     "answerInInbox": "ענה עליה בתיבת הדואר הנכנס",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "ענה על השאלה כאן בשיחה של המשימה או בתיבת הדואר הנכנס כדי להמשיך באותו ענף. כדי לוותר על ההרצה הזו, העבר את השאלה לארכיון בתיבת הדואר הנכנס.",
                     "steerPlaceholder": "שלח הודעה לסוכן הפועל…",
                     "resumePlaceholder": "הוראה אופציונלית להמשך…",
                     "steer": "כוון",
@@ -3305,7 +3324,38 @@
                 "section": "פעילות",
                 "empty": "עדיין לא תועדה פעילות למשימה הזו.",
                 "viewRuns": "הצג הרצות",
-                "truncated": "מוצגות {shown} מתוך {total} רשומות"
+                "truncated": "מוצגות {shown} מתוך {total} רשומות",
+                "rows": {
+                    "created": "נוצרה",
+                    "deleted": "נמחקה",
+                    "edited": "נערכה",
+                    "changed": "שונה: {fields}",
+                    "fields": {
+                        "title": "כותרת",
+                        "description": "תיאור",
+                        "priority": "עדיפות",
+                        "labels": "תוויות",
+                        "parentTaskId": "משימת אב",
+                        "requireAllApprovers": "כלל האישור",
+                        "estimateMinutes": "הערכה",
+                        "dueAt": "תאריך יעד",
+                        "startAt": "תאריך התחלה"
+                    },
+                    "scheduled": "הרצה תוזמנה ל-{time}",
+                    "unscheduled": "ההרצה המתוזמנת הוסרה",
+                    "moved": "הועברה מ{from} ל{to}",
+                    "runStarted": "הרצה התחילה עם סוכן",
+                    "runWaiting": "הרצה עם סוכן ממתינה להתחלה",
+                    "runNotStarted": "הרצה עם סוכן לא התחילה",
+                    "assigneeAdded": "נוסף אחראי",
+                    "assigneeRemoved": "הוסר אחראי",
+                    "blockerAdded": "חסומה על ידי משימה אחרת",
+                    "blockerRemoved": "כבר לא חסומה על ידי משימה אחרת",
+                    "instanceCreated": "מופע התחיל עכשיו",
+                    "commented": "נוספה תגובה",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "משימה"
+                }
             },
             "templates": {
                 "workflowsSection": "תהליכי העבודה שלי",
@@ -3466,7 +3516,20 @@
                 "pickAgent": "בחר איזה סוכן יריץ את המשימה הזו.",
                 "alreadyInFlight": "כבר מתבצעת הרצה של הסוכן הזה.",
                 "runFailed": "ההרצה נכשלה.",
-                "refusedFallback": "ההרצה לא התחילה."
+                "refusedFallback": "ההרצה לא התחילה.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "ההרצה לא התחילה: בהתקנה הזו לא מוגדרת סביבת הרצה לעבודות רקע. יש להגדיר סביבה כזו ואז להריץ את המשימה שוב.",
+                    "agentNotFound": "ההרצה לא התחילה: הסוכן הזה לא נמצא. יש לבחור סוכן אחר.",
+                    "appChangesPaused": "המפעיל השהה את השינויים באפליקציות. המשימות וההיסטוריה שלך נשמרות; אפשר לנסות שוב כשהשינויים יחודשו.",
+                    "noCommitPermission": "הסוכן הזה לא יכול לבצע commit, ושינויים באפליקציה תמיד עוברים דרך ענף.",
+                    "noIsolatedRuntime": "הקוד של האפליקציה הזו יכול לרוץ רק על אחת המכונות שלך או בסביבה מבודדת, ואף אחת מהן לא מוגדרת.",
+                    "noEligibleMachine": "אף אחת מהמכונות שלך לא יכולה לבצע את השינוי הזה באפליקציה כרגע: לאף אחת אין את מה שנדרש. אפשר להגדיר מכונה, או להריץ את המשימה הזו בסביבה מבודדת.",
+                    "missionAgentCannotOpenPullRequests": "המשימה הזו שייכת ליוזמה, וה-Work שלה הוא מאגר. היא רצה רק עם סוכן שמורשה לבצע commit ולפתוח בקשות משיכה.",
+                    "missionTaskIsolationOff": "המשימה הזו שייכת ליוזמה, וה-Work שלה הוא מאגר. היא רצה רק כאשר בידוד המשימות של ה-Work פעיל.",
+                    "missionAgentsMayMerge": "מדיניות המיזוג של ה-Work הזה מאפשרת לסוכנים למזג את בקשות המשיכה של עצמם, והיוזמה לא מאפשרת זאת. המשימות שלה לא מופעלות.",
+                    "missionWorkUnreadable": "לא ניתן היה לקרוא את ה-Work של המשימה הזו, ולכן שום דבר לא הופעל. אפשר לנסות שוב.",
+                    "containmentDowngrade": "המכונה הזו מבצעת שינויים באפליקציה ללא תיקיית בית מבודדת. אפשר לאשר זאת פעם אחת, או להריץ את המשימה הזו בסביבה מבודדת."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "ההרצה התחילה.",
@@ -3495,7 +3558,53 @@
                 "answerRecorded": "נרשם כתשובה שלך לשאלה, אבל לא הגיע לאף הרצה. כדי להמשיך, יש לחדש את ההרצה.",
                 "answerRoutingFailed": "נשמר, אבל לא ניתן היה לשלוח אותו להרצה כתשובה לשאלה. בדקו את השאלה בתיבת הדואר הנכנס וענו שם אם היא עדיין פתוחה.",
                 "answerTooLong": "נשמר, אבל לא נשלח כתשובה לשאלה: הוא ארוך מ-{limit} תווים. קצרו אותו ושלחו שוב, או ענו בתיבת הדואר הנכנס."
-            }
+            },
+            "changesSheet": {
+                "title": "שינויים",
+                "files": "{count, plural, one {קובץ #} two {שני קבצים} other {# קבצים}}",
+                "label": "שינויים במשימה",
+                "loading": "טוען את ההבדלים…",
+                "patchOmitted": "הטלאי הושמט: התשובה הגיעה לגודל המרבי.",
+                "cappedLink": "התצוגה המקדימה הזו מקוצרת. <link>פתיחת כל ההבדלים בבקשת המשיכה</link>.",
+                "capped": "התצוגה המקדימה הזו מקוצרת. אפשר לפתוח את הענף אצל ספק ה-Git כדי לראות את כל ההבדלים.",
+                "empty": "עדיין אין שינויים בקבצים בענף הזה.",
+                "errors": {
+                    "notFound": "למשימה הזו עדיין אין ענף או בקשת משיכה להשוואה.",
+                    "providerUnavailable": "ספק ה-Git המחובר לא יכול לספק הבדלים. אפשר לחבר ספק שתומך בזה או לפתוח את בקשת המשיכה ישירות.",
+                    "failed": "לא ניתן היה לטעון את ההבדלים. כדאי לנסות שוב בעוד רגע."
+                }
+            },
+            "runHistory": {
+                "title": "הרצות",
+                "pages": "עמודי היסטוריית ההרצות",
+                "range": "הרצות {from} עד {to}",
+                "viewLogs": "הצגת יומנים"
+            },
+            "prPill": {
+                "title": "בקשת משיכה #{number}: {state}",
+                "notFoundLong": "לא נמצאה אצל ספק ה-Git (נמחקה או שאינה גלויה עוד לחיבור)",
+                "blocked": "חסומה על ידי הגנת השינויים של App Work, אין למזג אותה במצבה הנוכחי",
+                "states": {
+                    "open": "פתוחה",
+                    "draft": "טיוטה",
+                    "merged": "מוזגה",
+                    "closed": "סגורה",
+                    "notFound": "לא נמצאה"
+                },
+                "refused": "נדחתה",
+                "checks": {
+                    "passing": "הבדיקות עברו",
+                    "failing": "הבדיקות נכשלו",
+                    "pending": "הבדיקות מתבצעות",
+                    "unknown": "לא דווחו בדיקות"
+                },
+                "failingChecks": "נכשלו: {names}"
+            },
+            "templatesPage": {
+                "title": "תבניות משימה",
+                "description": "תבניות משימה מוכנות (מיון באגים, סקירה שבועית, רשימת בדיקה לשחרור) שבהן הסטטוס, התוויות ותתי-המשימות כבר מוגדרים."
+            },
+            "taskTitle": "משימה"
         },
         "skillsPage": {
             "title": "מיומנויות",
@@ -3628,7 +3737,19 @@
                         "config": "תצורה",
                         "asset": "נכס"
                     }
-                }
+                },
+                "danger": {
+                    "title": "אזור סכנה",
+                    "cancel": "ביטול",
+                    "body": "מחיקת מיומנות היא לצמיתות. הקישורים שלה נמחקים אוטומטית.",
+                    "confirm": "אישור המחיקה",
+                    "delete": "מחיקת המיומנות הזו",
+                    "failed": "המחיקה נכשלה"
+                },
+                "saveFailed": "השמירה נכשלה",
+                "targetRequired": "יש לבחור קודם יעד.",
+                "bindFailed": "הקישור נכשל",
+                "unbindFailed": "ביטול הקישור נכשל"
             },
             "newPage": {
                 "title": "כישור חדש",
@@ -3771,6 +3892,12 @@
                 "provenanceCatalogLong": "הותקנה מהקטלוג בתור „{slug}”, גרסה {version}.",
                 "provenanceCapturedLong": "נוסחה מתוך הרצה.",
                 "openRun": "פתח את ההרצה"
+            },
+            "skillTitle": "מיומנות",
+            "slashCommands": "פקודות לוכסן של מיומנויות",
+            "templatesPage": {
+                "title": "תבניות מיומנויות",
+                "description": "טקסטים של מיומנויות לשימוש חוזר (מוסכמות, חומרי עזר, מדריכי סגנון) שהסוכנים שלך יכולים לשלב באמצעות קישורים."
             }
         },
         "templatesPage": {
@@ -4103,7 +4230,8 @@
                 "description": "פורק מלא: מעתיק את המטא-נתונים ואת הרעיונות שלא נדחו (כממתינות). ה-Works לא משוכפלים: הם נשארים מחוברים ליוזמת המקור.",
                 "titleLabel": "כותרת ליוזמה החדשה (לא חובה)",
                 "cancel": "ביטול",
-                "confirm": "שכפל יוזמה"
+                "confirm": "שכפל יוזמה",
+                "copyOf": "עותק של {title}"
             },
             "completeDialog": {
                 "title": "סיום היוזמה הזו",
@@ -4147,7 +4275,8 @@
                     "tasks-filed": "משימות תויקו ב-App Works או ב-Repository Works של היוזמה.",
                     "no-tasks": "אין שום דבר חדש לתייק ב-App Works או ב-Repository Works של היוזמה.",
                     "spawned-and-tasks-filed": "נוצרו רעיונות חדשים ומשימות תויקו ב-App Works או ב-Repository Works של היוזמה."
-                }
+                },
+                "runNowStatus": "הרצה עכשיו: {status}"
             },
             "goals": {
                 "title": "יעדים",
@@ -4216,6 +4345,13 @@
                 "neverRan": "מעולם לא רץ",
                 "viaStandingTasks": "משימות קבועות ב-{name}",
                 "viaStandingTasksUnnamed": "משימות קבועות ב-Work מחובר"
+            },
+            "agentsTab": {
+                "title": "סוכנים",
+                "newAgent": "סוכן חדש",
+                "pageTitle": "סוכנים: יוזמה",
+                "subtitle": "הסוכנים ששייכים ליוזמה הזו.",
+                "empty": "עדיין אין סוכנים ששייכים ליוזמה הזו."
             }
         },
         "ideasPage": {
@@ -4437,11 +4573,12 @@
                     "deleted": "הרעיון נמחק",
                     "actionError": "הפעולה נכשלה. נסה שוב."
                 }
-            }
+            },
+            "loadFailed": "לא ניתן היה לטעון את הרעיונות."
         },
         "header": {
             "welcome": "ברוך שובך, {username}!",
-            "subtitle": "נהל את עבודות ה-AI שלך ועקוב אחר הביצועים שלהן",
+            "subtitle": "נהל את ה-Works מבוססי ה-AI שלך ועקוב אחר הביצועים שלהם",
             "onboarding": {
                 "badge": "הדרכה {currentStep}/{totalSteps}",
                 "dismiss": "הסתר קיצור הדרכה"
@@ -4477,12 +4614,12 @@
                     "title": "טיפים מהירים",
                     "tip1": "צור את ה-Work הראשון שלך על ידי לחיצה על כפתור 'צור Work' בלוח המחוונים.",
                     "tip2": "השתמש במחולל ה-AI כדי למלא אוטומטית את ה-Work שלך בפריטים רלוונטיים.",
-                    "tip3": "חבר את חשבון GitHub שלך כדי לסנכרן ולפרוס את עבודותיך כמאגרים.",
+                    "tip3": "חבר את חשבון GitHub שלך כדי לסנכרן ולפרוס את ה-Works שלך כמאגרים.",
                     "tip4": "הקש ? בכל עת כדי לפתוח מחדש את חלונית העזרה והמשאבים."
                 },
                 "shortcuts": {
                     "title": "קיצורי מקלדת",
-                    "search": "חיפוש עבודות",
+                    "search": "חיפוש Works",
                     "newWork": "צור Work חדש",
                     "help": "פתח עזרה",
                     "hint": "השתמש ב-Cmd ב-Mac או Ctrl ב-Windows/Linux",
@@ -4513,7 +4650,7 @@
                     "a1s2": "ה-AI חוקר מקורות ומנסח פריטים, קטגוריות ותגיות.",
                     "a1s3": "בדקו, ואז ערכו או צרו מחדש כל דבר לפני הפרסום.",
                     "q2": "איך מחברים את GitHub?",
-                    "a2": "חברו אותו כדי לסנכרן ולפרוס את ה-works שלכם כמאגרים:",
+                    "a2": "חברו אותו כדי לסנכרן ולפרוס את ה-Works שלכם כמאגרים:",
                     "a2s1": "פתחו הגדרות ← אינטגרציות ולחצו על חיבור ב-GitHub.",
                     "a2s2": "אשרו את Ever Works ובחרו חשבון או ארגון.",
                     "a2s3": "בחרו את המאגר לסנכרון או פריסה מתוך ה-Work שלכם.",
@@ -4734,7 +4871,7 @@
                 "noAuthoredForm": "לתזמון הזה אין הגדרה משלו שאפשר להעתיק או להעביר",
                 "notAvailableYet": "עדיין לא זמין לתזמון הזה",
                 "nodeOffline": "המחשב מנותק",
-                "consentMissing": "המחשב הופעל ללא --manage"
+                "consentMissing": "המחשב הופעל ללא ‎--manage‎"
             },
             "nextReasons": {
                 "paused": "מושהה: הקצב נשמר",
@@ -4775,7 +4912,7 @@
                     "unparseable": "לא ניתן לקרוא את הקצב שלו",
                     "noAgent": "לא הוקצה סוכן שיריץ אותו",
                     "ownerArchived": "הסוכן שמריץ אותו נמצא בארכיון או כבר לא קיים",
-                    "consentMissing": "המחשב שלו הופעל ללא --manage",
+                    "consentMissing": "המחשב שלו הופעל ללא ‎--manage‎",
                     "nodeRemoved": "המחשב שלו הוסר: העבר את התזמון למחשב אחר",
                     "nodeUnsupported": "הצומת במחשב שלו ישן מדי: עדכן אותו"
                 },
@@ -4835,7 +4972,7 @@
         },
         "activity": {
             "title": "פעילות",
-            "subtitle": "עקוב אחר כל הפעולות בעבודות שלך",
+            "subtitle": "עקוב אחר כל הפעולות ב-Works שלך",
             "viewToggle": {
                 "log": "יומן",
                 "schedules": "תזמונים",
@@ -5138,7 +5275,7 @@
             },
             "kanban": {
                 "empty": "אין פעילויות כאן",
-                "noWork": "אין עבודה",
+                "noWork": "אין Work",
                 "loadMore": "טען עוד {count}",
                 "columns": {
                     "pending": "ממתין",
@@ -5295,7 +5432,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "נהל וארגן את עבודות ה-AI שלך",
+            "subtitle": "נהל וארגן את ה-Works מבוססי ה-AI שלך",
             "summary": {
                 "totalWorks": "סה\"כ Works",
                 "generating": "מייצר",
@@ -5304,20 +5441,20 @@
             "recent": "Works",
             "add": "הוסף",
             "viewAll": "הצג הכל ({count})",
-            "search": "חפש עבודות...",
+            "search": "חפש Works...",
             "create": "צור Work",
-            "showing": "מציג {current} מתוך {total} עבודות",
-            "searchFailed": "נכשל בחיפוש עבודות. נא נסה שוב.",
+            "showing": "מציג {current} מתוך {total} Works",
+            "searchFailed": "נכשל בחיפוש Works. נא נסה שוב.",
             "pagination": {
                 "previous": "קודם",
                 "next": "הבא"
             },
             "empty": {
-                "title": "עדיין אין עבודות",
+                "title": "עדיין אין Works",
                 "description": "צור את ה-Work הראשון שלך המבוסס על AI כדי להתחיל לארגן ולהציג את התוכן שלך.",
                 "action": "צור את ה-Work הראשון שלך",
                 "notFound": {
-                    "title": "לא נמצאו עבודות",
+                    "title": "לא נמצאו Works",
                     "withSearch": "נסה להתאים את מונחי החיפוש",
                     "withoutSearch": "צור את ה-Work הראשון שלך המבוסס על AI כדי להתחיל"
                 }
@@ -5329,7 +5466,7 @@
             "kanban": {
                 "items": "{count} פריטים",
                 "noDescription": "אין תיאור",
-                "empty": "אין עבודות כאן",
+                "empty": "אין Works כאן",
                 "loadMore": "טען עוד {count}",
                 "columns": {
                     "not_started": "לא התחיל",
@@ -5532,7 +5669,7 @@
             },
             "data": {
                 "exportTitle": "ייצוא נתונים",
-                "exportDescription": "הורד את נתוני החשבון שלך כולל עבודות, הגדרות תוספים ומידע פרופיל כקובץ JSON.",
+                "exportDescription": "הורד את נתוני החשבון שלך כולל Works, הגדרות תוספים ומידע פרופיל כקובץ JSON.",
                 "includeSecrets": "כלול הגדרות סודיות (מפתחות API, אסימונים) — מיוצאות כערכים מוסתרים",
                 "secretsWarning": "הגדרות סודיות ייוצאו כערכים מוסתרים. תצטרך להחליף אותם באופן ידני באישורים אמיתיים לפני ייבוא.",
                 "sections": {
@@ -5549,7 +5686,7 @@
                 "exportSuccess": "נתונים יוצאו בהצלחה",
                 "exportError": "נכשל לייצא נתונים",
                 "importTitle": "ייבוא נתונים",
-                "importDescription": "ייבא נתונים מקובץ JSON שיוצא קודם. אתה יכול לפתור קונפליקטים עבור עבודות עם slugs תואמים.",
+                "importDescription": "ייבא נתונים מקובץ JSON שיוצא קודם. אתה יכול לפתור קונפליקטים עבור Works עם slugs תואמים.",
                 "importButton": "ייבוא נתונים",
                 "syncTitle": "סנכרון GitHub",
                 "syncDescription": "סנכרן את תצורת החשבון שלך למאגר GitHub פרטי לגיבוי והעברה בין מופעים.",
@@ -5588,6 +5725,12 @@
                     "worksUpdated": "Works עודכנו",
                     "worksSkipped": "Works דולגו",
                     "pluginsImported": "תוספים יובאו",
+                    "agentsImported": "סוכנים יובאו",
+                    "agentsSkipped": "סוכנים דולגו",
+                    "skillsImported": "מיומנויות יובאו",
+                    "skillsSkipped": "מיומנויות דולגו",
+                    "tasksImported": "משימות יובאו",
+                    "tasksSkipped": "משימות דולגו",
                     "warnings": "אזהרות",
                     "errors": "שגיאות"
                 },
@@ -5623,13 +5766,34 @@
                 "deployment": "פריסה",
                 "search": "חיפוש",
                 "screenshot": "צילומי מסך",
-                "content-extractor": "מגרי תוכן",
+                "content-extractor": "מחלצי תוכן",
                 "data-source": "מקורות נתונים",
                 "git-provider": "ספקי Git",
-                "pipeline": "צינור"
+                "pipeline": "צינור",
+                "form": "טפסים",
+                "integration": "שילובים",
+                "utility": "כלי עזר",
+                "theme": "ערכות נושא",
+                "storage": "אחסון",
+                "database": "מסדי נתונים",
+                "email-provider": "ספקי דוא״ל",
+                "notification-channel": "ערוצי התראות",
+                "connector": "מחברים",
+                "vector-store": "מאגרי וקטורים",
+                "dns": "ספקי DNS",
+                "secret-store-resolver": "מאגרי סודות",
+                "job-runtime": "סביבות הרצת עבודות",
+                "memory": "מסגרות זיכרון",
+                "rag": "צינורות RAG",
+                "metrics": "מדדים",
+                "app-dependency": "תלויות של אפליקציה",
+                "build": "בניות",
+                "identity": "ספקי זהות",
+                "machine-provider": "ספקי מכונות"
             },
             "plugins": {
                 "configure": "הגדר",
+                "configureCategory": "הגדרת {category}",
                 "noPluginsInCategory": "אין תוספים בקטגוריה זו",
                 "requiredSettingsMissing": "הגדרות נדרשות לא הוגדרו",
                 "backToCategory": "חזור ל-{category}",
@@ -5775,8 +5939,8 @@
                 "subtitle": "חבר חשבונות חיצוניים לשיפור הפונקציונליות",
                 "github": {
                     "name": "GitHub",
-                    "connected": "צור ונהל עבודות עם מאגרי GitHub",
-                    "disconnected": "חבר כדי ליצור עבודות ממאגרים",
+                    "connected": "צור ונהל Works עם מאגרי GitHub",
+                    "disconnected": "חבר כדי ליצור Works ממאגרים",
                     "scopes": "היקפים",
                     "organizations": "ארגונים מחוברים",
                     "organizationsHint": "השתמש בחיבור מחדש כדי לתת גישה לארגונים נוספים",
@@ -5881,6 +6045,7 @@
                     },
                     "rotate": {
                         "action": "החלף",
+                        "actionFor": "החלף את {name}",
                         "title": "החלפת מפתח אינטגרציה",
                         "description": "סוד חדש מחליף את הסוד הנוכחי של \"{name}\". הסוד הנוכחי ממשיך לפעול במהלך תקופת החסד, כך שתוכל לעדכן את המערכת האחרת ללא השבתה.",
                         "graceLabel": "תקופת חסד",
@@ -5900,7 +6065,8 @@
                         "title": "ביטול תוקף של מפתח אינטגרציה",
                         "description": "לבטל את התוקף של \"{name}\"? כל מערכת שמשתמשת בו תנותק מיד. פעולה זו אינה הפיכה.",
                         "cancel": "ביטול",
-                        "confirm": "בטל תוקף"
+                        "confirm": "בטל תוקף",
+                        "confirmFor": "בטל את התוקף של {name}"
                     },
                     "messages": {
                         "nameRequired": "אנא הזן שם למפתח",
@@ -5988,7 +6154,7 @@
                     "maxWorks": "עד {count} Works",
                     "cadences": "{count} קצבי תזמון",
                     "dailyFreeCredits": "קרדיטים חינמיים יומיים בשווי {amount}",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "השימוש מחויב מיתרת הקרדיטים שלך",
                     "seatsIncluded": "{count} חברים (עובדים וסוכני AI) כלולים",
                     "trial": "ניסיון חינם של {days} יום במינוי הראשון שלך (קרדיטים של תוכנית Free במהלך תקופת הניסיון)",
                     "current": "התוכנית הנוכחית",
@@ -6550,9 +6716,9 @@
                 },
                 "limits": {
                     "title": "מגבלות משאבים",
-                    "hint": "הצומת אוכף את הנמוך מבין דגלי ההפעלה שלו (--concurrency, --max-cpu, --max-memory) לבין התקרה הזו, החל מפעימת הלב הבאה שלו. תקרה יכולה רק להוריד את מה שהמכונה עושה, והתקנה מחדש במכונה הזו לא יכולה לבטל אותה. השאירו שדה ריק כדי שלא תהיה לו תקרה.",
+                    "hint": "הצומת אוכף את הנמוך מבין דגלי ההפעלה שלו (‎--concurrency‎, --max-cpu, --max-memory) לבין התקרה הזו, החל מפעימת הלב הבאה שלו. תקרה יכולה רק להוריד את מה שהמכונה עושה, והתקנה מחדש במכונה הזו לא יכולה לבטל אותה. השאירו שדה ריק כדי שלא תהיה לו תקרה.",
                     "enforcing": "נאכף: {jobs} Jobs במקביל · CPU {cpu} · זיכרון {memory}",
-                    "notReported": "הצומת הזה לא מדווח על מגבלות (Daemon ישן יותר, או כזה שלא הופעל עם --work).",
+                    "notReported": "הצומת הזה לא מדווח על מגבלות (Daemon ישן יותר, או כזה שלא הופעל עם ‎--work‎).",
                     "noCeilingValue": "ללא תקרה",
                     "ceilingSummary": "תקרת הפלטפורמה: {jobs} Jobs · CPU {cpu} · זיכרון {memory}",
                     "noCeiling": "אין תקרת פלטפורמה: הצומת פועל לפי המגבלות שלו.",
@@ -6608,7 +6774,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON של פרטי הגישה (לעיון בלבד)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "טפסים מבוססי סכמה לכל ספק יגיעו בשלב המשך. בינתיים, הדבק את מבנה ה-JSON מתוך providers.md כהפניה חופשית."
+                    "jsonHelper": "טפסים מבוססי סכמה לכל ספק יגיעו בשלב המשך. בינתיים, הדבק את מבנה ה-JSON מתוך providers.md כהפניה חופשית.",
+                    "noTenantCredentialsTitle": "אין פרטי גישה מהדייר",
+                    "noTenantCredentialsDescription": "רק המפעיל מגדיר את הספק הזה: הוא לא מקבל פרטי גישה מדייר.",
+                    "noSchema": "לא ידועים שדות של פרטי גישה עבור הספק <code>{provider}</code>. ייתכן שרק המפעיל יכול להגדיר אותו.",
+                    "required": "שדה חובה",
+                    "revealSecret": "הצגת הסוד",
+                    "hideSecret": "הסתרת הסוד"
                 },
                 "trigger": {
                     "banner": {
@@ -6625,6 +6797,53 @@
                         "projectRefHelper": "הפניית הפרויקט ב-Trigger.dev (לדוגמה proj_abc123). נדרש ב-BYO / עקיפה.",
                         "apiUrlLabel": "כתובת API (באירוח עצמי בלבד)",
                         "apiUrlHelper": "עקוף את נקודת הקצה של ה-API של Trigger.dev עבור מופע באירוח עצמי. השאר ריק כדי להשתמש ב-https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "מחרוזת החיבור ל-Redis של BullMQ. נדרשת ב-BYO / עקיפה.",
+                        "queuePrefixLabel": "קידומת התורים",
+                        "queuePrefixHelper": "קידומת המפתחות ב-Redis שמפרידה את התורים של הדייר הזה. השאירו ריק כדי להשתמש בערך ברירת מחדל שנגזר מהדייר."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "מחרוזת החיבור ל-Postgres",
+                        "connectionStringHelper": "מחרוזת החיבור של pg-boss. נדרשת ב-BYO / עקיפה.",
+                        "schemaLabel": "סכמת pg-boss",
+                        "schemaHelper": "סכמת Postgres שמפרידה את התורים של הדייר הזה. השאירו ריק כדי להשתמש בסכמת ברירת המחדל של המופע."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "ה-namespace של הדייר הזה ב-Temporal: לכל דייר יש משלו.",
+                        "addressLabel": "כתובת Temporal",
+                        "addressHelper": "נקודת הקצה של gRPC באשכול Temporal של הדייר.",
+                        "tlsCertLabel": "אישור לקוח TLS (PEM)",
+                        "tlsCertHelper": "אישור לקוח mTLS לחיבור לאשכול של הדייר. הדביקו את כל בלוק ה-PEM.",
+                        "tlsKeyLabel": "מפתח לקוח TLS (PEM)",
+                        "tlsKeyHelper": "מפתח לקוח mTLS שמתאים לאישור שלמעלה."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "מפרסם אירועים בפרויקט Inngest של הדייר. רק ל-Inngest המתארח.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "מאמת את בקשות ה-webhook ש-Inngest שולח. רק ל-Inngest המתארח."
+                    }
+                },
+                "node": {
+                    "providerName": "צמתי Fleet",
+                    "fields": {
+                        "apiUrlLabel": "כתובת ה-API של הפלטפורמה",
+                        "apiUrlHelper": "הכתובת שממנה הצמתים מבקשים עבודה, לדוגמה https://api.ever.works. הצמתים רק מתחברים החוצה: לא נפתחת אף יציאה במכונה.",
+                        "leaseTtlSecondsLabel": "משך השמירה (שניות)",
+                        "leaseTtlSecondsHelper": "כמה זמן צומת מחזיק עבודה לפני שעליו לחדש את השמירה. כשצומת נעצר באמצע עבודה, העבודה מוצעת שוב אחרי הזמן הזה.",
+                        "requiredCapabilitiesLabel": "תגי יכולות נדרשים",
+                        "requiredCapabilitiesHelper": "תגים מופרדים בפסיקים שצומת צריך כדי לקחת את העבודה הזו, לדוגמה workspace,git. השאירו ריק כדי לאפשר כל צומת רשום."
                     }
                 },
                 "actions": {
@@ -6842,7 +7061,7 @@
                     "url": "כתובת המאגר",
                     "name": "שם",
                     "mountPath": "נתיב עיגון",
-                    "mountPathHint": "מעוגן ב-/workspace/{path}",
+                    "mountPathHint": "מעוגן ב-‎/workspace/{path}‎",
                     "defaultBranch": "ענף ברירת מחדל",
                     "credentialKey": "מפתח פרטי גישה",
                     "credentialInstallation": "בחר התקנה",
@@ -6868,7 +7087,7 @@
                     "masked": "קובצי env שמורים: {count}. התוכן מוסתר עד שתחשוף אותו.",
                     "reveal": "חשוף",
                     "revealError": "טעינת קובצי env נכשלה",
-                    "add": "הוסף קובץ .env",
+                    "add": "הוסף קובץ ‎.env‎",
                     "remove": "הסר קובץ",
                     "saveAll": "שמור הכול",
                     "saved": "קובצי env נשמרו",
@@ -7605,8 +7824,8 @@
             "views": "{count} צפיות",
             "updated": "עודכן {date}",
             "viewAction": "צפה ←",
-            "openingTitle": "פותח עבודה",
-            "openingMessage": "מכין את העבודה שלך. הפרטים ייפתחו בקרוב. הישאר בדף זה.",
+            "openingTitle": "פותח Work",
+            "openingMessage": "מכין את ה-Work שלך. הפרטים ייפתחו בקרוב. הישאר בדף זה.",
             "statusPopup": {
                 "errorTitle": "היצירה נכשלה",
                 "warningsTitle": "הושלם עם אזהרות",
@@ -7869,7 +8088,7 @@
                     },
                     "ownerClaim": {
                         "label": "בעלים (תביעה)",
-                        "description": "העברת הבעלות על העבודה עם הקבלה.",
+                        "description": "העברת הבעלות על ה-Work עם הקבלה.",
                         "usernameLabel": "שם משתמש אצל הספק (למשל שם משתמש ב-GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "כתובת דוא\"ל (אופציונלי)",
@@ -8361,6 +8580,18 @@
                         "network": "בדוק את כתובת האתר המופעל והנגישות הרשתית.",
                         "parse_error": "הפעל מחדש את אתר התיקיה כך שהוא יחזיר את מטען הפעילות הצפוי."
                     }
+                },
+                "sync": {
+                    "success": "הסנכרון הושלם",
+                    "skipped": "הסנכרון דולג",
+                    "failed": "הסנכרון נכשל",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "בדיקה תקופתית",
+                        "manual": "ידני"
+                    },
+                    "files": "{count, plural, one {קובץ אחד} two {# קבצים} other {# קבצים}}",
+                    "reason": "סיבה: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {נוסף פריט אחד} two {נוספו שני פריטים} other {נוספו # פריטים}} {updated, plural, =0 {} one {עודכן פריט אחד} two {עודכנו שני פריטים} other {עודכנו # פריטים}}"
@@ -10040,8 +10271,8 @@
                         "lastUpdated": "עודכן לאחרונה",
                         "lastChecked": "נבדק לאחרונה",
                         "lastError": "שגיאה אחרונה",
-                        "inheritedState": "העבודה הזו יורשת את ברירת המחדל הנוכחית שלך.",
-                        "explicitState": "העבודה הזו מוצמדת לבחירת תבנית מפורשת.",
+                        "inheritedState": "ה-Work הזה יורש את תבנית ברירת המחדל הנוכחית שלך.",
+                        "explicitState": "ה-Work הזה מוצמד לבחירת תבנית מפורשת.",
                         "originStandard": "תקן",
                         "originForked": "מועתק",
                         "originCustomUrl": "כתובת URL מותאמת",
@@ -11704,6 +11935,7 @@
                     "tooShort": "חייב להיות לפחות {min} תווים.",
                     "tooLong": "חייב להיות לכל היותר {max} תווים.",
                     "patternMismatch": "זה אינו תואם לתבנית שהאפליקציה הזו מבקשת.",
+                    "patternUnsupported": "לא ניתן להשתמש בתבנית שהאפליקציה הזו מבקשת כדי לבדוק את הערך. פשט את התבנית במפרט ה-App.",
                     "generatedValueUseRotate": "ערך זה נוצר אוטומטית. בצע רוטציה כדי להחליף אותו.",
                     "neverRotateNotAcknowledged": "האפליקציה הזו מציינת שערך זה לעולם אינו אמור להשתנות. אשר שאתה מבין זאת לפני ביצוע רוטציה.",
                     "rotateConfirmationMismatch": "השם שהקלדת אינו תואם לשם של ערך זה.",
@@ -11917,7 +12149,7 @@
                 "slugHelp": "מזהה ידידותי ל-URL. מיוצר אוטומטית מהשם — ערוך כדי לדרוס.",
                 "slugChecking": "בודק זמינות…",
                 "slugAvailable": "{slug} זמין",
-                "slugTakenName": "{slug} כבר קיים בעבודות שלך",
+                "slugTakenName": "{slug} כבר קיים ב-Works שלך",
                 "slugUseSuggestion": "השתמש ב-{suggestion}",
                 "slugCheckError": "לא ניתן היה לבדוק זמינות — אפשר עדיין להמשיך",
                 "githubRequired": "נא לחבר את חשבון GitHub שלך תחילה.",
@@ -11974,7 +12206,7 @@
                     "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות ← תוספים כדי להגדיר לפני יצירה.",
                     "nameRequired": "שם ה-Work נדרש",
                     "slugRequired": "Slug של ה-Work נדרש",
-                    "slugTaken": "ה-slug הזה כבר קיים בעבודות שלך. בחר אחר.",
+                    "slugTaken": "ה-slug הזה כבר קיים ב-Works שלך. בחר אחר.",
                     "slugTooLong": "ה-slug יכול להכיל לכל היותר {max} תווים. קצר אותו.",
                     "descriptionRequired": "תיאור ה-Work נדרש",
                     "githubRequired": "נא לחבר את חשבון GitHub שלך תחילה.",
@@ -12437,7 +12669,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} לא מחובר",
-                    "subtitle": "חבר את חשבון ה-{provider} שלך ליצירת עבודות",
+                    "subtitle": "חבר את חשבון ה-{provider} שלך ליצירת Works",
                     "connectButton": "חבר {provider}",
                     "connectingButton": "מתחבר..."
                 }
@@ -12449,6 +12681,7 @@
                 "connected": "מחובר",
                 "connecting": "מתחבר...",
                 "connect": "חבר",
+                "connectProvider": "חבר את {provider}",
                 "connectError": "נכשל בחיבור",
                 "managed": {
                     "title": "Ever Works Git",
@@ -12457,7 +12690,7 @@
             },
             "settings": {
                 "title": "חיבורי ספקי Git",
-                "subtitle": "חבר את חשבונות ספקי ה-git שלך לייבוא מאגרים, יצירת עבודות וניהול הפרויקטים שלך.",
+                "subtitle": "חבר את חשבונות ספקי ה-git שלך לייבוא מאגרים, יצירת Works וניהול הפרויקטים שלך.",
                 "connectedCount": "{count, plural, =0 {אין ספקים מחוברים} =1 {1 ספק מחובר} two {שני ספקים מחוברים} other {# ספקים מחוברים}}",
                 "noProvidersConnected": "אין ספקים מחוברים",
                 "canImport": "ניתן לייבא ולנהל מאגרים",
@@ -12488,7 +12721,7 @@
                 "subtitle": "הגדר ספקי פריסה בהגדרות תוספים",
                 "connected": "מחובר",
                 "notConnected": "לא מחובר",
-                "connectedMessage": "ספק הפריסה שלך מוגדר. כעת ניתן לפרוס עבודות.",
+                "connectedMessage": "ספק הפריסה שלך מוגדר. כעת ניתן לפרוס Works.",
                 "disconnect": "נתק",
                 "disconnecting": "מסיר...",
                 "apiTokenLabel": "טוקן API",
@@ -12526,15 +12759,15 @@
                 "title": "התראות דוא\"ל",
                 "workUpdates": {
                     "label": "עדכוני Work",
-                    "description": "קבל התראות על עדכונים חשובים לעבודות שלך"
+                    "description": "קבל התראות על עדכונים חשובים ל-Works שלך"
                 },
                 "newItems": {
                     "label": "פריטים חדשים",
-                    "description": "קבל התראות כאשר פריטים חדשים מתווספים לעבודות שלך"
+                    "description": "קבל התראות כאשר פריטים חדשים מתווספים ל-Works שלך"
                 },
                 "weeklyDigest": {
                     "label": "סיכום שבועי",
-                    "description": "קבל סיכום שבועי של פעילות העבודות שלך"
+                    "description": "קבל סיכום שבועי של הפעילות ב-Works שלך"
                 },
                 "marketing": {
                     "label": "שיווק ומבצעים",
@@ -12549,7 +12782,7 @@
                 },
                 "comments": {
                     "label": "הערות",
-                    "description": "קבל התראות על הערות בעבודות שלך"
+                    "description": "קבל התראות על הערות ב-Works שלך"
                 },
                 "mentions": {
                     "label": "אזכורים",
@@ -13023,7 +13256,7 @@
             "subtitle": "פעולות בלתי הפיכות והרסניות",
             "export": {
                 "title": "ייצא את הנתונים שלך",
-                "subtitle": "הורד את כל העבודות, הפריטים וההגדרות שלך",
+                "subtitle": "הורד את כל ה-Works, הפריטים וההגדרות שלך",
                 "action": "ייצא נתונים (בקרוב)"
             },
             "delete": {
@@ -13033,7 +13266,7 @@
                 "confirmTitle": "⚠️ זה ימחק לצמיתות:",
                 "confirmItems": [
                     "את החשבון והפרופיל שלך",
-                    "את כל העבודות שלך",
+                    "כל ה-Works שלך",
                     "את כל פריטי ה-Work והנתונים",
                     "מפתחות API ושילובים",
                     "את כל האתרים הקשורים"
@@ -13058,7 +13291,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "צור עבודות בשפה טבעית",
+            "subtitle": "צור Works בשפה טבעית",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "אפשר לשאול על יצירת Works, יצירת תוכן או ארגון הנתונים שלך.",
             "disclosure": "השיחה שלך היא עם עוזר ה-SI של Ever. הוא עלול לטעות. אנחנו שומרים את השיחה הזו עד שתמחק אותה.",
@@ -13066,7 +13299,7 @@
             "welcomeMessage": "שלום! אני יכול לעזור לך ליצור Works בשפה טבעית. שאל משהו כמו \"צור Work לכלי AI\" או תאר מה אתה צריך.",
             "capabilities": {
                 "workCreation": "יצירת Works",
-                "workCreationDesc": "בנה עבודות מתיאורים בשפה טבעית",
+                "workCreationDesc": "בנה Works מתיאורים בשפה טבעית",
                 "webResearch": "מחקר אינטרנט",
                 "webResearchDesc": "חפש ואסוף נתונים מכל האינטרנט",
                 "contentGeneration": "יצירת תוכן",
@@ -13101,34 +13334,34 @@
             "selectProvider": "ספק",
             "notConfigured": "לא מוגדר",
             "gitNotConnected": "ספק Git לא מחובר",
-            "gitNotConnectedDesc": "חבר את ספק ה-Git שלך כדי ליצור ולנהל עבודות.",
+            "gitNotConnectedDesc": "חבר את ספק ה-Git שלך כדי ליצור ולנהל Works.",
             "connectGithub": "חבר GitHub",
             "gitConnectedAs": "מחובר כ-{username} דרך {provider}",
             "deployNotConfigured": "ספק פריסה לא מוגדר",
-            "deployNotConfiguredDesc": "הגדר ספק פריסה כדי לפרסם אתרי עבודות שלך.",
+            "deployNotConfiguredDesc": "הגדר ספק פריסה כדי לפרסם את האתרים של ה-Works שלך.",
             "configureDeployProvider": "הגדר ספק פריסה",
             "deployConfigured": "ספק פריסה מוגדר ({provider})",
             "opened": "נפתח",
             "toolLabels": {
-                "listWorks": "מאחזר עבודות",
-                "getWorkDetails": "טוען עבודה",
+                "listWorks": "מאחזר Works",
+                "getWorkDetails": "טוען Work",
                 "getStats": "טוען נתונים סטטיסטיים",
                 "getWorkItemsSummary": "טוען סיכום פריטים",
                 "getWorkConfig": "טוען הגדרות",
                 "getGenerationHistory": "טוען היסטוריה",
                 "getScheduleStatus": "בודק תזמון",
-                "syncWork": "מסנכרן עבודה",
+                "syncWork": "מסנכרן Work",
                 "checkGitConnection": "בודק את Git",
                 "checkDeployConnection": "בודק חיבור פריסה",
                 "listGitProviders": "בודק ספקים",
                 "listAvailablePipelines": "טוען צינורות עיבוד",
-                "createWorkManual": "יוצר עבודה",
-                "createWorkWithAI": "יוצר עבודה עם AI",
-                "importWork": "מייבא עבודה",
+                "createWorkManual": "יוצר Work",
+                "createWorkWithAI": "יוצר Work עם AI",
+                "importWork": "מייבא Work",
                 "analyzeImportSource": "מנתח מאגר",
                 "inspectAppSource": "בודק מאגר",
-                "updateWork": "מעדכן עבודה",
-                "deleteWork": "מוחק עבודה",
+                "updateWork": "מעדכן Work",
+                "deleteWork": "מוחק Work",
                 "addItem": "מוסיף פריט",
                 "removeItem": "מסיר פריט",
                 "updateItem": "מעדכן פריט",
@@ -13143,7 +13376,7 @@
                 "cancelSchedule": "מבטל תזמון",
                 "webSearch": "מחפש באינטרנט",
                 "getUserInfo": "טוען פרופיל משתמש",
-                "suggestWorks": "מחפש רעיונות לעבודות חדשות",
+                "suggestWorks": "מחפש רעיונות ל-Works חדשים",
                 "navigate": "מנווט",
                 "reloadPage": "מרענן"
             },
@@ -13177,7 +13410,7 @@
             "historyYesterday": "אתמול",
             "historyDaysAgo": "לפני {days} ימים",
             "suggestions": {
-                "s1": "הצג את העבודות שלי",
+                "s1": "הצג את ה-Works שלי",
                 "s2": "צור Work לכלי AI",
                 "s3": "בדוק את חיבור ה-git שלי",
                 "s4": "הצג את הסטטיסטיקות שלי"
@@ -13317,7 +13550,7 @@
             "enabled": "מופעל",
             "disabled": "כבוי",
             "enable": "הפעל",
-            "enableDescription": "הגדר כיצד התוסף הזה מופעל בכל עבודות שלך.",
+            "enableDescription": "הגדר כיצד התוסף הזה מופעל בכל ה-Works שלך.",
             "disable": "כבה",
             "settings": "הגדרות",
             "saveSettings": "שמור הגדרות",
@@ -13354,10 +13587,10 @@
                 "pipeline": "זרימת עבודה"
             },
             "alwaysEnabled": "מופעל תמיד",
-            "disableWarning": "כיבוי תוסף זה יכבה אותו גם בכל עבודות שלך",
+            "disableWarning": "כיבוי תוסף זה יכבה אותו גם בכל ה-Works שלך",
             "cannotDisableSystem": "תוספי מערכת אינם ניתנים לכיבוי",
             "disableFailed": "נכשל בכיבוי התוסף",
-            "autoEnableForWorks": "הפעל גם לכל העבודות",
+            "autoEnableForWorks": "הפעל גם לכל ה-Works",
             "autoEnableForWorksDescription": "תוסף זה יהיה פעיל אוטומטית בכל ה-Works שלך. ניתן עדיין לכבות אותו פר Work.",
             "confirmDisable": "אשר כיבוי",
             "cancel": "ביטול",
@@ -13447,7 +13680,38 @@
                 "saveFailed": "השמירה נכשלה.",
                 "removeLabel": "הסר {login}"
             },
-            "enableFailed": "הפעלת התוסף נכשלה"
+            "enableFailed": "הפעלת התוסף נכשלה",
+            "composio": {
+                "connections": {
+                    "connected": "מחובר",
+                    "connect": "חבר",
+                    "reconnect": "חבר מחדש",
+                    "title": "חיבורי Composio",
+                    "refresh": "רענון החיבורים",
+                    "loading": "טוען ערכות כלים של Composio…",
+                    "loadAccountsFailed": "לא ניתן היה לטעון את החשבונות המחוברים",
+                    "loadToolkitsFailed": "לא ניתן היה לטעון את ערכות הכלים",
+                    "authConfigMissing": "יש להזין את מזהה authConfig ‏(ac_*) של {toolkit} לפני החיבור. אפשר ליצור אותו בלוח הבקרה של Composio.",
+                    "connectFailed": "לא ניתן היה להתחיל את החיבור",
+                    "unsafeRedirect": "התקבלה מ-Composio כתובת הפניה לא בטוחה. החיבור בוטל.",
+                    "empty": "לא התקבלו ערכות כלים. יש להגדיר קודם את מפתח ה-API של Composio בהגדרות התוסף.",
+                    "authConfigLabel": "authConfigId של {toolkit}",
+                    "waiting": "ממתין…"
+                },
+                "triggers": {
+                    "enabled": "מופעל",
+                    "disabled": "מושבת",
+                    "title": "טריגרים של Composio",
+                    "refresh": "רענון הטריגרים",
+                    "loading": "טוען טריגרים של Composio…",
+                    "loadFailed": "לא ניתן היה לטעון את הטריגרים",
+                    "deleteFailed": "לא ניתן היה למחוק את הטריגר",
+                    "empty": "אין עדיין טריגרים. אפשר ליצור אחד באמצעות <code>POST /api/plugins/composio/triggers</code>, מסך לכך יגיע בהמשך.",
+                    "deliveries": "מסירות: התקבלו {received}, נדחו {rejected}",
+                    "lastFired": "הופעל לאחרונה: {date}",
+                    "delete": "מחיקת הטריגר {name}"
+                }
+            }
         },
         "templates": {
             "title": "תבניות",
@@ -13468,7 +13732,7 @@
             },
             "stats": {
                 "defaultLabel": "ברירת מחדל פעילה",
-                "defaultHint": "עבודות חדשות יתחילו מתבנית זו אלא אם תעקוף אותה לכל עבודה.",
+                "defaultHint": "Works חדשים יתחילו מתבנית זו אלא אם תעקוף אותה עבור Work מסוים.",
                 "builtInLabel": "מובנה",
                 "builtInHint": "תבניות Ever Works מתוחזקות.",
                 "customLabel": "מותאם",
@@ -13549,7 +13813,7 @@
             },
             "forkDialog": {
                 "title": "פיצול תבנית תקן",
-                "description": "צור עותק GitHub משלך של תבנית תקן זו, הוסף אותה לקטלוג שלך, וקבע אותה כברירת מחדל לעבודות חדשות.",
+                "description": "צור עותק GitHub משלך של תבנית תקן זו, הוסף אותה לקטלוג שלך, וקבע אותה כברירת מחדל ל-Works חדשים.",
                 "sourceLabel": "מקור תבנית",
                 "targetLabel": "יעד פיצול",
                 "targetPlaceholder": "בחר חשבון GitHub או ארגון",
@@ -13564,7 +13828,7 @@
             },
             "archiveDialog": {
                 "title": "ארכן תבנית מותאמת",
-                "description": "ארכן תבנית זו מהקטלוג שלך. ניתן לארכן רק תבניות שאינן מוקצות כרגע לשום עבודה.",
+                "description": "ארכן תבנית זו מהקטלוג שלך. ניתן לארכן רק תבניות שאינן מוקצות כרגע לשום Work.",
                 "templateLabel": "תבנית",
                 "cancel": "ביטול",
                 "submit": "ארכן תבנית"
@@ -13701,9 +13965,9 @@
             "state": {
                 "defaultBadge": "ברירת מחדל בירושה",
                 "inheritedTitle": "משתמש בתבנית ברירת המחדל",
-                "inheritedDescription": "העבודה הזו תעקוב אחר תבנית ברירת המחדל הנוכחית שלך עד שתצמיד תבנית ספציפית.",
+                "inheritedDescription": "ה-Work הזה יעקוב אחר תבנית ברירת המחדל הנוכחית שלך עד שתצמיד תבנית ספציפית.",
                 "pinnedTitle": "תבנית מוצמדת",
-                "pinnedDescription": "העבודה הזו תמשיך להשתמש בתבנית זו גם אם ברירת המחדל שלך תשתנה בהמשך."
+                "pinnedDescription": "ה-Work הזה ימשיך להשתמש בתבנית זו גם אם ברירת המחדל שלך תשתנה בהמשך."
             },
             "noBlueprintsForKind": "עדיין אין Blueprints לסוג Work זה."
         },
@@ -14093,6 +14357,55 @@
             "campaign": "קמפיין",
             "project": "פרויקט",
             "default": "Work"
+        },
+        "mergePolicyCard": {
+            "workTitle": "מדיניות מיזוג",
+            "workSubtitle": "קובעת אם סוכנים רשאים למזג את בקשות המשיכה שהם פותחים עבור ה-Work הזה, ובאילו תנאים. כל שדה עובר בירושה מהארגון, אלא אם ה-Work הזה קובע אותו.",
+            "origin": {
+                "here": "נקבע כאן",
+                "default": "ברירת המחדל של הפלטפורמה",
+                "tenant": "עבר בירושה מהדייר",
+                "organization": "עבר בירושה מהארגון",
+                "work": "עבר בירושה מה-Work",
+                "agent": "עבר בירושה מהסוכן"
+            },
+            "reset": "איפוס לערך שעבר בירושה",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "סוכנים רשאים למזג בקשות משיכה",
+                    "hint": "פתיחת בקשת משיכה היא הרשאה נפרדת של הסוכן. ההגדרה הזו קובעת לגבי המיזוג שלה."
+                },
+                "requireGreenGate": {
+                    "label": "דרישה למעבר של שער האיכות",
+                    "hint": "כל בדיקות הקבלה של ההרצה חייבות לעבור לפני שסוכן רשאי למזג."
+                },
+                "requireHumanApproval": {
+                    "label": "דרישה לאישור של אדם",
+                    "hint": "סוכן שסיים את העבודה שלו אינו אישור. השאר את ההגדרה הזו פעילה כדי שאדם יישאר מעורב."
+                },
+                "allowedMergeMethods": {
+                    "label": "שיטות מיזוג מותרות",
+                    "hint": "אם לא נבחרה אף שיטה, כל מיזוג של סוכן נדחה."
+                },
+                "protectedBranches": {
+                    "label": "ענפים מוגנים",
+                    "hint": "אחד בכל שורה. סוכנים אינם רשאים לעולם למזג אל הענפים האלה (ללא הבחנה בין אותיות גדולות לקטנות)."
+                }
+            },
+            "summary": {
+                "loading": "המדיניות התקפה נטענת…",
+                "notAllowed": "סוכנים רשאים לפתוח כאן בקשות משיכה, אבל אינם רשאים למזג אותן.",
+                "noMethod": "אף שיטת מיזוג אינה מותרת, ולכן סוכנים אינם יכולים למזג כאן.",
+                "always": "סוכנים רשאים למזג באמצעות {methods}.",
+                "afterGate": "סוכנים רשאים למזג באמצעות {methods} כששער האיכות עבר.",
+                "afterApproval": "סוכנים רשאים למזג באמצעות {methods} לאחר אישור של אדם.",
+                "afterGateAndApproval": "סוכנים רשאים למזג באמצעות {methods} כששער האיכות עבר ולאחר אישור של אדם."
+            },
+            "saveBranches": "שמירת הענפים",
+            "errors": {
+                "loadFailed": "לא ניתן לטעון את מדיניות המיזוג התקפה.",
+                "saveFailed": "לא ניתן לשמור את מדיניות המיזוג."
+            }
         },
         "meetingsPage": {
             "title": "פגישות",
@@ -14918,6 +15231,24 @@
             "seeLicences": "הצג רישיונות",
             "opensInNewTab": "(נפתח בכרטיסייה חדשה)",
             "dismiss": "סגור"
+        },
+        "adminPluginAllowlist": {
+            "package": "חבילה",
+            "source": "מקור",
+            "saving": "שומר…",
+            "enabled": "מופעל",
+            "disabled": "מושבת",
+            "actions": "פעולות",
+            "remove": "הסר",
+            "title": "רשימת התוספים המותרים",
+            "subtitle": "חבילות של צד שלישי שמותר להתקין בזמן ריצה (EW-693). התוספים שלנו, <code>@ever-works/*</code>, מותרים תמיד ואינם מופיעים כאן.",
+            "addTitle": "הוספת חבילה",
+            "packageName": "שם החבילה",
+            "versionRange": "טווח גרסאות",
+            "submit": "הוספה לרשימה",
+            "required": "שם החבילה וטווח הגרסאות נדרשים.",
+            "empty": "הרשימה עדיין ריקה. אפשר להוסיף חבילה למעלה.",
+            "confirmRemove": "להסיר את \"{name}\" מרשימת התוספים המותרים?"
         }
     },
     "layout": {
@@ -14925,7 +15256,7 @@
             "backToHome": "חזור לדף הבית",
             "feature": {
                 "title": "בנה Works עם AI",
-                "subtitle": "צור עבודות יפות וניתנות לחיפוש תוך דקות באמצעות שפה טבעית. ללא צורך בקידוד.",
+                "subtitle": "צור Works יפים וניתנים לחיפוש תוך דקות באמצעות שפה טבעית. ללא צורך בקידוד.",
                 "badge": "מופעל על ידי AI",
                 "benefits": {
                     "ai": {
@@ -15069,7 +15400,7 @@
             "deleteSuccess": "ה-Work נמחק בהצלחה",
             "deletePending": "מוחק… האפליקציה מוסרת מהמקום שבו היא פועלת. ה-Work ייעלם כשזה יסתיים.",
             "deleteFailed": "נכשל במחיקת ה-Work",
-            "fetchFailed": "נכשל בקבלת עבודות",
+            "fetchFailed": "נכשל בקבלת Works",
             "organization": {
                 "requiredWhenOwnerProvided": "ארגון חייב להיות מופעל כאשר הבעלים מסופק"
             },
@@ -15350,6 +15681,19 @@
             "descriptionTooLong": "התיאור יכול להכיל {max} תווים לכל היותר.",
             "saveError": "לא ניתן היה לשמור את השינויים. נא לנסות שוב.",
             "discardConfirm": "לבטל את השינויים שלא נשמרו?"
+        },
+        "pagination": {
+            "emptyPage": "אין תוצאות בדף זה",
+            "previous": "קודם",
+            "next": "הבא",
+            "showing": "מוצגים {from} עד {to}"
+        },
+        "comingSoon": "בקרוב",
+        "soon": "בקרוב",
+        "promptChips": {
+            "pick": "בחירת סוג",
+            "previous": "הצגת האפשרויות הקודמות",
+            "next": "הצגת האפשרויות הבאות"
         }
     },
     "organizations": {
@@ -15949,11 +16293,11 @@
             "errors": {
                 "failed": "לא ניתן היה להגדיר את זהות git.",
                 "readFailed": "לא ניתן היה לקרוא את הגדרות git.",
-                "needsManage": "הפעילו את הצומת עם --manage ב-{node} כדי לקרוא את הגדרות git שלו."
+                "needsManage": "הפעילו את הצומת עם ‎--manage‎ ב-{node} כדי לקרוא את הגדרות git שלו."
             },
             "line": {
                 "loading": "קורא את git ב-{node}…",
-                "needsManage": "Git ב-{node}: הבדיקה דורשת --manage",
+                "needsManage": "Git ב-{node}: הבדיקה דורשת ‎--manage‎",
                 "unknown": "Git ב-{node}: לא ניתן היה לבדוק",
                 "summary": "Git ב-{node}   שם {name} · אימייל {email} · Ever Works יכולה לדחוף עבור סוכנים {push}"
             }
@@ -16000,7 +16344,7 @@
             },
             "reasons": {
                 "offline": "מנותק",
-                "needsWork": "דורש --work ב-{node}",
+                "needsWork": "דורש ‎--work‎ ב-{node}",
                 "missingCli": "{agent} צריך את {cli}",
                 "noSlot": "אין מקום פנוי לסוכן",
                 "notPinned": "לא המחשב ש-{agent} נעוץ אליו",
@@ -16279,7 +16623,7 @@
                 "internal": "משהו השתבש"
             },
             "states": {
-                "consentMissing": "ניהול עותקי עבודה דורש --manage ב-{name}. הריצו את הפקודה הזו ב-{name}:",
+                "consentMissing": "ניהול עותקי עבודה דורש ‎--manage‎ ב-{name}. הריצו את הפקודה הזו ב-{name}:",
                 "offline": "{name} מנותק: {count, plural, one {עותק העבודה היחיד שלו מוצג} two {שני עותקי העבודה שלו מוצגים} other {# עותקי העבודה שלו מוצגים}} לפי המצב הידוע האחרון ({age}).",
                 "lastKnown": "מוצג לפי המצב הידוע האחרון: {hint}",
                 "empty": "אין עדיין עותקי עבודה. הוסיפו תיקיית קוד במחשב וסרקו אותו.",
@@ -16324,11 +16668,11 @@
                 "credentialStripped": "כתובת המאגר המרוחק כללה פרטי גישה, והם הוסרו",
                 "reaperNote": "{note}"
             },
-            "confirmArchive": "להעביר את {name} לסל? התיקייה עצמה לא תשתנה.",
+            "confirmArchive": "להעביר את ‎{name}‎ לסל? התיקייה עצמה לא תשתנה.",
             "disabled": {
-                "scan": "לסריקה, המחשב צריך להיות מחובר עם --manage",
+                "scan": "לסריקה, המחשב צריך להיות מחובר עם ‎--manage‎",
                 "offline": "{name} מנותק",
-                "consentMissing": "דורש --manage ב-{name}",
+                "consentMissing": "דורש ‎--manage‎ ב-{name}",
                 "notAllowed": "רק הבעלים של {name} יכולים לנהל את עותקי העבודה שלו",
                 "killSwitch": "כל המחשבים נעצרו",
                 "missing": "התיקייה כבר לא קיימת",
@@ -16367,7 +16711,7 @@
                 "title": "עותק עבודה חדש",
                 "where": "מחשב",
                 "offline": "מנותק",
-                "needsManage": "דורש --manage",
+                "needsManage": "דורש ‎--manage‎",
                 "how": "אופן היצירה",
                 "clone": "שכפול חדש",
                 "worktree": "worktree של עותק עבודה שקיים כאן",
@@ -16380,7 +16724,7 @@
                 "branchNote": "לשם שכבר קיים במאגר המרוחק או בעותק עבודה אחר תתווסף הסיומת -2, -3, …",
                 "branchPlaceholderClone": "ענף ברירת המחדל של המאגר",
                 "branchNoteClone": "השאירו ריק כדי להישאר בענף ברירת המחדל של המאגר.",
-                "container": "הרצת הפעלות בקונטיינר (התיקייה ממופה ל-/workspace)",
+                "container": "הרצת הפעלות בקונטיינר (התיקייה ממופה ל-‎/workspace‎)",
                 "containerWindows": "לא זמין במחשבי Windows",
                 "containerNoDocker": "דורש Docker ב-{name}",
                 "sharedFolders": "תיקיות משותפות (מקושרות, לא מועתקות)",
@@ -16483,7 +16827,21 @@
                     "warn": "אזהרה",
                     "info": "הערה"
                 },
-                "since": "התחיל {time}"
+                "since": "התחיל {time}",
+                "actions": {
+                    "open": "פתח",
+                    "answer": "ענה",
+                    "showCommand": "הצג פקודה",
+                    "changeLimits": "שנה את המגבלות",
+                    "clearLimit": "נקה את המגבלה עכשיו",
+                    "clearLimits": "נקה את המגבלות עכשיו",
+                    "start": "הפעל",
+                    "cancelRun": "בטל את הרצת ה-workflow…",
+                    "powerOn": "הדלק…",
+                    "powerOff": "כבה…",
+                    "destroy": "השמד…",
+                    "remove": "הסר…"
+                }
             },
             "computers": {
                 "heading": "מחשבים",
@@ -17124,6 +17482,11 @@
                 "output": "פלט",
                 "fullOutput": "פתח את הפלט המלא",
                 "truncated": "החלק האמצעי נשמר במחשב"
+            },
+            "neverRuns": {
+                "consent-missing": "לעולם לא ירוץ · הניהול כבוי: הריצו `ever-works-node start --manage` ב-{computer}",
+                "node-removed": "לעולם לא ירוץ · המחשב הוסר: העבירו את התזמון למחשב אחר",
+                "node-unsupported": "לעולם לא ירוץ · עדכנו את הצומת ב-{computer}"
             }
         },
         "commands": {
@@ -17148,7 +17511,7 @@
                 "reasons": {
                     "offline": "מנותק · נראה לאחרונה לפני {time}",
                     "offlineNever": "מנותק",
-                    "manageOff": "הניהול כבוי: הפעילו את הצומת עם --manage",
+                    "manageOff": "הניהול כבוי: הפעילו את הצומת עם ‎--manage‎",
                     "notAllowed": "הבעלים של {name} לא הרשו לכם להריץ בו פקודות",
                     "paused": "מושהה",
                     "disabled": "מושבת",
@@ -17256,7 +17619,7 @@
                 "consentWork": "סוכנים צריכים שקבלת עבודה תופעל במחשב הזה: ever-works-node start --work",
                 "daemonDown": "ה-Daemon של ההפעלות לא רץ ב-{node}: {reason}",
                 "daemonDownNoReason": "ה-Daemon של ההפעלות לא רץ ב-{node}.",
-                "daemonDownBody": "הוא עולה מעצמו כל עוד הצומת רץ עם --manage או --work. אם הוא ממשיך להיכשל, הריצו ever-works-node doctor ב-{node} כדי לראות למה.",
+                "daemonDownBody": "הוא עולה מעצמו כל עוד הצומת רץ עם ‎--manage‎ או ‎--work‎. אם הוא ממשיך להיכשל, הריצו ever-works-node doctor ב-{node} כדי לראות למה.",
                 "offline": "{node} מנותק, נראה לאחרונה {relative}. ההפעלות שהיו בו מופיעות למטה עם המסך האחרון של כל אחת.",
                 "offlineNever": "{node} מנותק. ההפעלות שהיו בו מופיעות למטה עם המסך האחרון של כל אחת.",
                 "retry": "נסה שוב",
@@ -17294,7 +17657,7 @@
                 "what": "מה",
                 "where": "איפה",
                 "folderLabel": "תיקייה ב-{node}",
-                "folderPlaceholder": "~/code/app",
+                "folderPlaceholder": "‎~/code/app‎",
                 "recent": "אחרונות",
                 "inFolder": "בתיקייה הזו",
                 "worktreeLater": "worktrees חדשים יגיעו יחד עם עותקי העבודה",
@@ -17311,7 +17674,7 @@
                 "costOwner": "ההפעלה הזו משתמשת בהתחברות שלכם ל-{provider} ב-{node}. Ever Works לא מחייבת עליה אסימונים.",
                 "costShell": "shell ב-{node}, עם ההתחברות שלכם. אין עליו שום חיוב.",
                 "costAgent": "{agent} רץ מבודד ב-{node}: עם הגדרות משלו, אף פעם לא שלכם. ההרצה מופיעה תחת פעילות ← הרצות עם העלות שלה.",
-                "noConsent": "הפעלות הבעלים דורשות --manage ב-{node}.",
+                "noConsent": "הפעלות הבעלים דורשות ‎--manage‎ ב-{node}.",
                 "failed": "לא ניתן היה להתחיל את ההפעלה.",
                 "agentPick": "סוכן",
                 "noAgents": "עדיין אין לכם סוכנים. צרו קודם סוכן בדף הסוכנים.",
@@ -17807,7 +18170,7 @@
                 "gone": "כבר לא קיים",
                 "failed": "נכשל",
                 "openFile": "פתח קובץ…",
-                "openFilePlaceholder": "פתח קובץ… למשל /var/log/nginx/error.log",
+                "openFilePlaceholder": "פתח קובץ… למשל ‎/var/log/nginx/error.log‎",
                 "openFileNotAbsolute": "הקלידו נתיב מלא שמתחיל ב-/ או באות כונן."
             },
             "viewer": {
@@ -17859,7 +18222,7 @@
                 "listError": "לא ניתן היה להציג את רשימת היומנים ב-{node}.",
                 "tryAgain": "נסה שוב",
                 "empty": "אין עדיין מה לקרוא ב-{node}",
-                "emptyBody": "אין קובצי יומן בתיקיות המשותפות של המחשב הזה, אין קונטיינרים, ולמשתמש של הצומת אין הרשאה לקרוא את יומן המערכת. שתפו תיקייה עם --files-root או התקינו Docker, וחזרו לכאן.",
+                "emptyBody": "אין קובצי יומן בתיקיות המשותפות של המחשב הזה, אין קונטיינרים, ולמשתמש של הצומת אין הרשאה לקרוא את יומן המערכת. שתפו תיקייה עם ‎--files-root‎ או התקינו Docker, וחזרו לכאן.",
                 "offline": "{node} מנותק, נראה לאחרונה {relative}.",
                 "offlineNever": "{node} מנותק.",
                 "unreachable": "אין כרגע חיבור אל {node}.",
@@ -18055,7 +18418,7 @@
             "menu": {
                 "addItem": "מחשב וירטואלי חדש…",
                 "newOnHost": "מחשב וירטואלי חדש…",
-                "noHost": "עדיין אין ב-Fleet שלכם מחשב שיכול לארח מחשבים וירטואליים: נדרש מחשב Linux או macOS עם Docker, שהצומת בו הופעל עם --manage"
+                "noHost": "עדיין אין ב-Fleet שלכם מחשב שיכול לארח מחשבים וירטואליים: נדרש מחשב Linux או macOS עם Docker, שהצומת בו הופעל עם ‎--manage‎"
             },
             "create": {
                 "title": "מחשב וירטואלי חדש",
@@ -18084,9 +18447,9 @@
             },
             "reasons": {
                 "offline": "{name} מנותק",
-                "consentMissing": "האפשרות ניהול כבויה: הפעילו את הצומת עם --manage ב-{name}",
+                "consentMissing": "האפשרות ניהול כבויה: הפעילו את הצומת עם ‎--manage‎ ב-{name}",
                 "noDocker": "Docker לא נמצא ב-{name}",
-                "noKvm": "מכונות Windows וירטואליות דורשות /dev/kvm במארח Linux x86-64",
+                "noKvm": "מכונות Windows וירטואליות דורשות ‎/dev/kvm‎ במארח Linux x86-64",
                 "windowsHost": "{name} לא יכול לארח מחשבים וירטואליים",
                 "isVirtual": "{name} לא יכול לארח: הוא עצמו מחשב וירטואלי",
                 "limit": "{name} כבר מארח {limit} מחשבים וירטואליים",
