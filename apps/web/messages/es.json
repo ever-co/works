@@ -16,6 +16,7 @@
                 "invalidState": "Estado de autorización inválido. Inténtalo de nuevo.",
                 "unsupportedProvider": "Este proveedor de autenticación no está soportado.",
                 "providerConflict": "Esta cuenta del proveedor ya está vinculada a otro usuario. Usa una cuenta diferente o contacta con soporte si esto es inesperado.",
+                "existingAccountUnverified": "Ya existe una cuenta con este email, pero la dirección nunca se ha verificado, así que no podemos vincularle este inicio de sesión. Si la creaste tú, inicia sesión como lo hiciste entonces. Si no, contacta con soporte.",
                 "callbackFailed": "Error al completar la autenticación. Inténtalo de nuevo."
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "Ahora puedes iniciar sesión con tu nueva contraseña."
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "Contraseña",
+                "magicLink": "Recibir un enlace por email"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "Te enviaremos por email un enlace de un solo uso para iniciar sesión. No necesitas contraseña.",
+                "worksWhenUnverified": "Abrir el enlace demuestra que la dirección es tuya, así que funciona aunque todavía no hayas confirmado tu email.",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "Enviar enlace de acceso",
+                    "submitting": "Enviando..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "Revisa tu bandeja de entrada",
+                    "message": "Si existe una cuenta para {email}, acabamos de enviar un enlace de acceso. Caduca en 15 minutos.",
+                    "resend": "Enviar otro enlace"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "No pudimos enviar el enlace de acceso. Inténtalo de nuevo."
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "Iniciando tu sesión",
+                    "loading": "Comprobando tu enlace de acceso...",
+                    "errorTitle": "Este enlace no se puede usar",
+                    "errorSubtitle": "No pudimos iniciar tu sesión con ese enlace.",
+                    "errorBody": "Tu enlace de acceso no es válido o ha caducado. Los enlaces de acceso solo se pueden usar una vez y son válidos durante 15 minutos.",
+                    "requestNewLink": "Enviar un nuevo enlace",
+                    "missingToken": "A este enlace de acceso le falta el token. Solicita uno nuevo para continuar."
                 }
+            },
+            "accountDeleted": "Tu cuenta se ha eliminado. Hemos enviado una confirmación a tu dirección de email.",
+            "deleteAccount": {
+                "text": "¿Quieres eliminar tu cuenta?",
+                "link": "Solicitar un enlace de eliminación"
             }
         },
         "forgotPassword": {
             "title": "¿Olvidaste tu contraseña?",
             "subtitle": "No te preocupes, te enviaremos instrucciones de restablecimiento",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "Revisa tu email",
+            "successSubtitle": "Si existe una cuenta para esa dirección, las instrucciones para restablecer la contraseña están en camino",
             "form": {
                 "email": {
                     "label": "Dirección de email",
@@ -144,8 +150,8 @@
                 "submitting": "Enviando..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "Instrucciones de restablecimiento enviadas, si la cuenta existe",
+                "message": "Si existe una cuenta para {email}, hemos enviado allí las instrucciones para restablecer la contraseña. Si la dirección no está registrada, no llegará nada, así que comprueba que no tenga errores.",
                 "checkSpam": "Si no ves el email, revisa tu carpeta de spam."
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "Enlace de Restablecimiento Inválido",
                 "missingTokenMessage": "El enlace de restablecimiento de contraseña es inválido o incompleto. Solicita un nuevo restablecimiento de contraseña.",
                 "requestNewLink": "Solicitar Nuevo Enlace de Restablecimiento",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "Este enlace de restablecimiento de contraseña ha caducado. Los enlaces de restablecimiento son válidos durante una hora. Solicita uno nuevo para continuar.",
+                "invalidToken": "Este enlace de restablecimiento de contraseña ya no es válido. Puede que ya se haya usado o que un enlace más reciente lo haya reemplazado. Solicita uno nuevo para continuar.",
+                "rateLimited": "Demasiados intentos en poco tiempo. Espera alrededor de un minuto e inténtalo de nuevo. Tu enlace de restablecimiento no se ha gastado y sigue funcionando.",
+                "upstream": "Algo ha fallado por nuestra parte, no es culpa de tu enlace. Espera un momento e inténtalo de nuevo. Si tu nueva contraseña ya funciona, inicia sesión con ella."
             },
             "backToLogin": "Volver al inicio de sesión"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "Nombre completo",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "Juan Pérez",
+                    "hint": "Debe tener al menos {length} caracteres"
                 },
                 "email": {
                     "label": "Dirección de email",
@@ -229,7 +235,7 @@
                     "termsLink": "Términos de Servicio",
                     "and": "y",
                     "privacyLink": "Política de Privacidad",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "Acepta primero los Términos de Servicio y la Política de Privacidad"
                 },
                 "submit": "Crear cuenta",
                 "submitting": "Creando cuenta..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "Las contraseñas no coinciden",
                 "passwordTooShort": "La contraseña debe tener al menos 8 caracteres",
                 "generic": "Ocurrió un error. Inténtalo de nuevo.",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "Acepta los Términos de Servicio y la Política de Privacidad para continuar.",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "No se pudieron cargar los términos",
+                    "message": "No pudimos cargar los Términos de Servicio y la Política de Privacidad que debes aceptar, así que la creación de cuentas está en pausa. Inténtalo de nuevo en un momento.",
+                    "retry": "Intentar de nuevo"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "Reenviar email de verificación",
+            "subtitle": "Introduce tu dirección de email y te enviaremos un nuevo enlace de verificación",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "Dirección de email",
+                    "placeholder": "Introduce tu email"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "Enviar email de verificación",
+                "submitting": "Enviando..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "Revisa tu email",
+            "successSubtitle": "Si esa dirección aún necesita verificación, un nuevo enlace está en camino",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "Enlace de verificación enviado, si la cuenta lo necesita",
+                "message": "Si existe una cuenta para {email} y aún no está verificada, hemos enviado allí un nuevo enlace de verificación. Si la dirección no está registrada o ya está verificada, no llegará nada, así que comprueba que no tenga errores.",
+                "checkSpam": "Si no ves el email, revisa tu carpeta de spam.",
+                "linkExpiry": "Los enlaces de verificación son válidos durante 24 horas."
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "No se pudo enviar el email de verificación. Inténtalo de nuevo."
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "¿Ya está verificado?",
+            "backToLogin": "Volver al inicio de sesión",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "¿No tienes una cuenta?",
+                "link": "Regístrate"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "Sesión iniciada en Ever ID como {email}",
                 "submit": "Crear cuenta",
                 "cancel": "Cancelar",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "Esta cuenta se vinculará a ever.co/{handle}"
             },
             "accountExists": {
                 "title": "Ya tienes una cuenta de Ever Works",
@@ -1048,7 +1054,7 @@
             "emailVerification": {
                 "title": "Verifica tu correo electrónico",
                 "description": "Hemos enviado un enlace de verificación a tu dirección de correo electrónico. Por favor, revisa tu bandeja de entrada y la carpeta de spam.",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "Puedes seguir usando tu cuenta ahora, pero tendrás que confirmar esta dirección antes de volver a iniciar sesión. Te hemos enviado un enlace por email: revisa la bandeja de entrada y la carpeta de spam, o reenvíalo desde Configuración de perfil.",
                 "action": "Reenviar correo electrónico"
             },
             "verified": {
@@ -14298,9 +14304,9 @@
             "providerConnectFailed": "Fallo al conectar proveedor",
             "forgotPasswordFailed": "Fallo al enviar correo de restablecimiento de contraseña",
             "resetPasswordFailed": "Fallo al restablecer contraseña",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "No se pudo enviar el enlace de acceso",
+            "magicLinkInvalid": "Enlace de acceso no válido o caducado",
+            "resendVerificationFailed": "No se pudo enviar el email de verificación"
         }
     },
     "actions": {
@@ -14445,13 +14451,13 @@
                 "minLength": "El nombre de usuario debe contener al menos {length} caracteres"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "El token no puede estar vacío"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "Debes aceptar los Términos de Servicio y la Política de Privacidad para crear una cuenta."
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "El nombre completo debe tener al menos {length} caracteres"
             }
         }
     },

@@ -16,6 +16,7 @@
                 "invalidState": "Geçersiz yetkilendirme durumu. Lütfen tekrar oturum açmayı deneyin.",
                 "unsupportedProvider": "Bu kimlik doğrulama sağlayıcısı desteklenmiyor.",
                 "providerConflict": "Bu sağlayıcı hesabı başka bir kullanıcıya bağlı. Lütfen farklı bir hesap kullanın veya beklenmedikse destekle iletişime geçin.",
+                "existingAccountUnverified": "Bu e-posta adresiyle zaten bir hesap var, ancak e-posta adresi hiç doğrulanmadığı için bu girişi o hesaba bağlayamıyoruz. Hesabı siz oluşturduysanız, o zaman kullandığınız yöntemle giriş yapın. Siz oluşturmadıysanız destek ekibiyle iletişime geçin.",
                 "callbackFailed": "Kimlik doğrulama tamamlanamadı. Lütfen tekrar deneyin."
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "Artık yeni şifrenizle giriş yapabilirsiniz."
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "Şifre",
+                "magicLink": "Bana bağlantı gönder"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "Giriş yapmanız için size e-postayla tek kullanımlık bir bağlantı göndereceğiz. Şifre gerekmez.",
+                "worksWhenUnverified": "Bağlantıyı açmanız adresin size ait olduğunu kanıtlar. Bu nedenle e-postanızı henüz doğrulamamış olsanız bile bu yöntem çalışır.",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "Giriş bağlantısı gönder",
+                    "submitting": "Gönderiliyor..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "Gelen kutunuzu kontrol edin",
+                    "message": "{email} için bir hesap varsa, az önce oraya bir giriş bağlantısı gönderdik. Bağlantının süresi 15 dakika sonra dolar.",
+                    "resend": "Başka bir bağlantı gönder"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "Giriş bağlantısı gönderilemedi. Lütfen tekrar deneyin."
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "Girişiniz yapılıyor",
+                    "loading": "Giriş bağlantınız doğrulanıyor...",
+                    "errorTitle": "Bu bağlantı kullanılamıyor",
+                    "errorSubtitle": "Bu bağlantıyla giriş yapmanızı sağlayamadık.",
+                    "errorBody": "Giriş bağlantınız geçersiz veya süresi dolmuş. Giriş bağlantıları yalnızca bir kez kullanılabilir ve 15 dakika geçerlidir.",
+                    "requestNewLink": "Yeni bağlantı gönder",
+                    "missingToken": "Bu giriş bağlantısında jeton eksik. Devam etmek için yeni bir bağlantı isteyin."
                 }
+            },
+            "accountDeleted": "Hesabınız silindi. E-posta adresinize bir onay gönderdik.",
+            "deleteAccount": {
+                "text": "Hesabınızı silmek mi istiyorsunuz?",
+                "link": "Silme bağlantısı iste"
             }
         },
         "forgotPassword": {
             "title": "Şifrenizi mi unuttunuz?",
             "subtitle": "Endişelenmeyin, size sıfırlama talimatları göndereceğiz",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "E-postanızı kontrol edin",
+            "successSubtitle": "Bu adrese ait bir hesap varsa, şifre sıfırlama talimatları yola çıktı",
             "form": {
                 "email": {
                     "label": "E-posta adresi",
@@ -144,8 +150,8 @@
                 "submitting": "Gönderiliyor..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "Sıfırlama talimatları gönderildi (hesap varsa)",
+                "message": "{email} için bir hesap varsa, oraya şifre sıfırlama talimatlarını gönderdik. Adres kayıtlı değilse hiçbir şey gelmez, bu yüzden yazım hatası olup olmadığını kontrol edin.",
                 "checkSpam": "E-postayı görmüyorsanız, spam klasörünüzü kontrol edin."
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "Geçersiz Sıfırlama Bağlantısı",
                 "missingTokenMessage": "Şifre sıfırlama bağlantısı geçersiz veya eksik. Lütfen yeni bir şifre sıfırlama isteyin.",
                 "requestNewLink": "Yeni Sıfırlama Bağlantısı İste",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "Bu şifre sıfırlama bağlantısının süresi dolmuş. Sıfırlama bağlantıları bir saat geçerlidir. Devam etmek için yeni bir bağlantı isteyin.",
+                "invalidToken": "Bu şifre sıfırlama bağlantısı artık geçerli değil. Daha önce kullanılmış veya yerini daha yeni bir bağlantı almış olabilir. Devam etmek için yeni bir bağlantı isteyin.",
+                "rateLimited": "Kısa sürede çok fazla deneme yapıldı. Yaklaşık bir dakika bekleyip tekrar deneyin. Sıfırlama bağlantınız kullanılmış sayılmadı, hâlâ geçerli.",
+                "upstream": "Sorun bağlantınızda değil, bizim tarafımızda oluştu. Biraz bekleyip tekrar deneyin. Yeni şifreniz zaten çalışıyorsa onunla giriş yapın."
             },
             "backToLogin": "Girişe dön"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "Tam ad",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "Ahmet Yılmaz",
+                    "hint": "En az {length} karakter olmalı"
                 },
                 "email": {
                     "label": "E-posta adresi",
@@ -229,7 +235,7 @@
                     "termsLink": "Hizmet Şartları",
                     "and": "ve",
                     "privacyLink": "Gizlilik Politikası",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "Lütfen önce Hizmet Şartları ile Gizlilik Politikası metinlerini kabul edin"
                 },
                 "submit": "Hesap Oluştur",
                 "submitting": "Hesap oluşturuluyor..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "Şifreler eşleşmiyor",
                 "passwordTooShort": "Şifre en az 8 karakter olmalıdır",
                 "generic": "Bir hata oluştu. Lütfen tekrar deneyin.",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "Devam etmek için lütfen Hizmet Şartları ile Gizlilik Politikası metinlerini kabul edin.",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "Şartlar yüklenemedi",
+                    "message": "Kabul etmeniz gereken Hizmet Şartları ve Gizlilik Politikası yüklenemedi, bu yüzden hesap oluşturma duraklatıldı. Lütfen birazdan tekrar deneyin.",
+                    "retry": "Tekrar dene"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "Doğrulama e-postasını yeniden gönder",
+            "subtitle": "E-posta adresinizi girin, size yeni bir doğrulama bağlantısı gönderelim",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "E-posta adresi",
+                    "placeholder": "E-postanızı girin"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "Doğrulama e-postası gönder",
+                "submitting": "Gönderiliyor..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "E-postanızı kontrol edin",
+            "successSubtitle": "Bu adresin hâlâ doğrulanması gerekiyorsa, yeni bir bağlantı yola çıktı",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "Doğrulama bağlantısı gönderildi (hesap için gerekiyorsa)",
+                "message": "{email} için henüz doğrulanmamış bir hesap varsa, oraya yeni bir doğrulama bağlantısı gönderdik. Adres kayıtlı değilse veya zaten doğrulanmışsa hiçbir şey gelmez, bu yüzden yazım hatası olup olmadığını kontrol edin.",
+                "checkSpam": "E-postayı görmüyorsanız, spam klasörünüzü kontrol edin.",
+                "linkExpiry": "Doğrulama bağlantıları 24 saat geçerlidir."
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "Doğrulama e-postası gönderilemedi. Lütfen tekrar deneyin."
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "Zaten doğruladınız mı?",
+            "backToLogin": "Girişe dön",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "Hesabınız yok mu?",
+                "link": "Kayıt Ol"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "Ever ID'de {email} olarak oturum açıldı",
                 "submit": "Hesap oluştur",
                 "cancel": "İptal",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "Bu hesap ever.co/{handle} adresine bağlanacak"
             },
             "accountExists": {
                 "title": "Zaten bir Ever Works hesabınız var",
@@ -1048,7 +1054,7 @@
             "emailVerification": {
                 "title": "E-postanızı doğrulayın",
                 "description": "E-posta adresinize bir doğrulama bağlantısı gönderdik. Gelen kutunuzu ve spam klasörünüzü kontrol edin.",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "Hesabınızı şimdi kullanmaya devam edebilirsiniz, ancak yeniden giriş yapabilmeniz için bu adresi doğrulamanız gerekir. Size e-postayla bir bağlantı gönderdik: gelen kutunuzu ve spam klasörünüzü kontrol edin veya Profil Ayarları’ndan yeniden gönderin.",
                 "action": "E-postayı yeniden gönder"
             },
             "verified": {
@@ -14299,9 +14305,9 @@
             "providerConnectFailed": "Sağlayıcıya bağlanma başarısız",
             "forgotPasswordFailed": "Şifre sıfırlama e-postası gönderilemedi",
             "resetPasswordFailed": "Şifre sıfırlanamadı",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "Giriş bağlantısı gönderilemedi",
+            "magicLinkInvalid": "Giriş bağlantısı geçersiz veya süresi dolmuş",
+            "resendVerificationFailed": "Doğrulama e-postası gönderilemedi"
         }
     },
     "actions": {
@@ -14446,13 +14452,13 @@
                 "minLength": "Kullanıcı adı en az {length} karakter içermeli"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "Jeton boş olamaz"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "Hesap oluşturmak için Hizmet Şartları ile Gizlilik Politikası metinlerini kabul etmelisiniz."
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "Tam ad en az {length} karakter olmalı"
             }
         }
     },

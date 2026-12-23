@@ -16,6 +16,7 @@
                 "invalidState": "잘못된 인증 상태입니다. 다시 로그인해 주세요.",
                 "unsupportedProvider": "이 인증 제공자를 지원하지 않습니다.",
                 "providerConflict": "이 제공자 계정이 이미 다른 사용자와 연결되어 있습니다. 다른 계정을 사용하거나 예상치 못한 경우 지원팀에 문의해 주세요.",
+                "existingAccountUnverified": "이 이메일을 사용하는 계정이 이미 있지만 이메일이 한 번도 확인되지 않아 이 로그인을 해당 계정에 연결할 수 없습니다. 직접 만든 계정이라면 만들 때 사용한 방법으로 로그인하세요. 직접 만든 계정이 아니라면 지원팀에 문의하세요.",
                 "callbackFailed": "인증 완료에 실패했습니다. 다시 시도해 주세요."
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "새 비밀번호로 로그인할 수 있습니다."
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "비밀번호",
+                "magicLink": "이메일로 링크 받기"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "한 번만 사용할 수 있는 로그인 링크를 이메일로 보내드립니다. 비밀번호는 필요하지 않습니다.",
+                "worksWhenUnverified": "링크를 열면 본인의 이메일 주소임이 확인되므로, 아직 이메일을 확인하지 않았더라도 사용할 수 있습니다.",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "로그인 링크 보내기",
+                    "submitting": "전송 중..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "받은편지함을 확인하세요",
+                    "message": "{email}에 해당하는 계정이 있는 경우, 해당 주소로 로그인 링크를 방금 보냈습니다. 링크는 15분 후에 만료됩니다.",
+                    "resend": "링크 다시 보내기"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "로그인 링크를 보내지 못했습니다. 다시 시도해 주세요."
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "로그인하는 중",
+                    "loading": "로그인 링크 확인 중...",
+                    "errorTitle": "사용할 수 없는 링크입니다",
+                    "errorSubtitle": "해당 링크로 로그인하지 못했습니다.",
+                    "errorBody": "로그인 링크가 유효하지 않거나 만료되었습니다. 로그인 링크는 한 번만 사용할 수 있으며 15분 동안 유효합니다.",
+                    "requestNewLink": "새 링크 보내기",
+                    "missingToken": "이 로그인 링크에 토큰이 없습니다. 계속하려면 새 링크를 요청하세요."
                 }
+            },
+            "accountDeleted": "계정이 삭제되었습니다. 확인 메일을 이메일 주소로 보냈습니다.",
+            "deleteAccount": {
+                "text": "계정을 삭제하시겠어요?",
+                "link": "삭제 링크 요청"
             }
         },
         "forgotPassword": {
             "title": "비밀번호를 잊으셨나요?",
             "subtitle": "걱정 마세요, 재설정 지침을 보내드리겠습니다",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "이메일을 확인하세요",
+            "successSubtitle": "해당 주소의 계정이 있는 경우, 비밀번호 재설정 안내가 곧 도착합니다",
             "form": {
                 "email": {
                     "label": "이메일 주소",
@@ -144,8 +150,8 @@
                 "submitting": "전송 중..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "계정이 있는 경우 재설정 안내를 보냈습니다",
+                "message": "{email}에 해당하는 계정이 있는 경우, 해당 주소로 비밀번호 재설정 안내를 보냈습니다. 등록되지 않은 주소라면 아무것도 도착하지 않으니 오타가 없는지 다시 확인하세요.",
                 "checkSpam": "이메일을 받지 못했다면 스팸 폴더를 확인해 주세요."
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "잘못된 재설정 링크",
                 "missingTokenMessage": "비밀번호 재설정 링크가 유효하지 않거나 불완전합니다. 새 비밀번호 재설정을 요청해 주세요.",
                 "requestNewLink": "새 재설정 링크 요청",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "이 비밀번호 재설정 링크는 만료되었습니다. 재설정 링크는 1시간 동안 유효합니다. 계속하려면 새 링크를 요청하세요.",
+                "invalidToken": "이 비밀번호 재설정 링크는 더 이상 유효하지 않습니다. 이미 사용되었거나 더 새로운 링크로 대체되었을 수 있습니다. 계속하려면 새 링크를 요청하세요.",
+                "rateLimited": "짧은 시간에 너무 많이 시도했습니다. 1분 정도 기다린 후 다시 시도하세요. 재설정 링크는 아직 사용할 수 있습니다.",
+                "upstream": "링크가 아니라 저희 쪽에서 문제가 발생했습니다. 잠시 기다린 후 다시 시도하세요. 새 비밀번호가 이미 적용되었다면 그 비밀번호로 로그인하세요."
             },
             "backToLogin": "로그인으로 돌아가기"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "전체 이름",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "홍길동",
+                    "hint": "{length}자 이상이어야 합니다"
                 },
                 "email": {
                     "label": "이메일 주소",
@@ -229,7 +235,7 @@
                     "termsLink": "이용 약관",
                     "and": "및",
                     "privacyLink": "개인정보 처리방침",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "먼저 이용 약관과 개인정보 처리방침에 동의해 주세요"
                 },
                 "submit": "계정 생성",
                 "submitting": "계정 생성 중..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "비밀번호가 일치하지 않습니다",
                 "passwordTooShort": "비밀번호는 최소 8자여야 합니다",
                 "generic": "오류가 발생했습니다. 다시 시도해 주세요.",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "계속하려면 이용 약관과 개인정보 처리방침에 동의해 주세요.",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "약관을 불러올 수 없습니다",
+                    "message": "동의해야 하는 이용 약관과 개인정보 처리방침을 불러오지 못해 계정 만들기가 일시 중지되었습니다. 잠시 후 다시 시도해 주세요.",
+                    "retry": "다시 시도"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "확인 이메일 재전송",
+            "subtitle": "이메일 주소를 입력하면 새 확인 링크를 보내드립니다",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "이메일 주소",
+                    "placeholder": "이메일 입력"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "확인 이메일 보내기",
+                "submitting": "전송 중..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "이메일을 확인하세요",
+            "successSubtitle": "해당 주소에 아직 확인이 필요한 경우, 새 링크가 곧 도착합니다",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "계정에 확인이 필요한 경우 확인 링크를 보냈습니다",
+                "message": "{email}에 해당하는 계정이 있고 아직 확인되지 않은 경우, 해당 주소로 새 확인 링크를 보냈습니다. 등록되지 않은 주소이거나 이미 확인된 주소라면 아무것도 도착하지 않으니 오타가 없는지 다시 확인하세요.",
+                "checkSpam": "이메일을 받지 못했다면 스팸 폴더를 확인해 주세요.",
+                "linkExpiry": "확인 링크는 24시간 동안 유효합니다."
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "확인 이메일 발송에 실패했습니다. 다시 시도하세요."
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "이미 확인하셨나요?",
+            "backToLogin": "로그인으로 돌아가기",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "계정이 없으신가요?",
+                "link": "회원가입"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "{email}(으)로 Ever ID에 로그인됨",
                 "submit": "계정 만들기",
                 "cancel": "취소",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "이 계정은 ever.co/{handle}에 연결됩니다"
             },
             "accountExists": {
                 "title": "이미 Ever Works 계정이 있습니다",
@@ -1048,7 +1054,7 @@
             "emailVerification": {
                 "title": "이메일 확인",
                 "description": "이메일 주소로 확인 링크를 보냈습니다. 받은편지함과 스팸 폴더를 확인하세요.",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "지금은 계정을 계속 사용할 수 있지만, 다시 로그인하려면 먼저 이 주소를 확인해야 합니다. 이메일로 링크를 보냈습니다. 받은편지함과 스팸 폴더를 확인하거나 프로필 설정에서 다시 보내세요.",
                 "action": "이메일 재전송"
             },
             "verified": {
@@ -14299,9 +14305,9 @@
             "providerConnectFailed": "공급자 연결 실패",
             "forgotPasswordFailed": "비밀번호 재설정 이메일 발송 실패",
             "resetPasswordFailed": "비밀번호 재설정 실패",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "로그인 링크를 보내지 못했습니다",
+            "magicLinkInvalid": "로그인 링크가 유효하지 않거나 만료되었습니다",
+            "resendVerificationFailed": "인증 이메일을 보내지 못했습니다"
         }
     },
     "actions": {
@@ -14446,13 +14452,13 @@
                 "minLength": "사용자 이름은 최소 {length}자 이상이어야 합니다"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "토큰은 비울 수 없습니다"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "계정을 만들려면 이용 약관과 개인정보 처리방침에 동의해야 합니다."
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "전체 이름은 {length}자 이상이어야 합니다"
             }
         }
     },

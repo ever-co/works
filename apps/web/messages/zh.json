@@ -16,6 +16,7 @@
                 "invalidState": "无效的授权状态。请再次尝试登录。",
                 "unsupportedProvider": "不支持此身份验证提供程序。",
                 "providerConflict": "此提供程序帐户已链接到另一个用户。如果这是意外情况，请使用其他帐户或联系支持。",
+                "existingAccountUnverified": "使用此电子邮件地址的帐户已存在，但该邮箱从未经过验证，因此我们无法将此次登录与该帐户关联。如果该帐户是您创建的，请使用当时的方式登录。如果不是，请联系支持。",
                 "callbackFailed": "无法完成身份验证。请重试。"
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "您现在可以使用新密码登录。"
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "密码",
+                "magicLink": "通过邮件获取登录链接"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "我们会通过电子邮件向您发送一次性登录链接。无需密码。",
+                "worksWhenUnverified": "打开链接即可证明该地址属于您，因此即使您尚未验证电子邮件，也可以使用此方式登录。",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "发送登录链接",
+                    "submitting": "正在发送..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "请查看您的收件箱",
+                    "message": "如果存在与 {email} 对应的帐户，我们刚刚已向该地址发送了登录链接。链接将在 15 分钟后失效。",
+                    "resend": "再发送一个链接"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "无法发送登录链接。请重试。"
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "正在为您登录",
+                    "loading": "正在验证您的登录链接...",
+                    "errorTitle": "此链接无法使用",
+                    "errorSubtitle": "我们无法使用该链接为您登录。",
+                    "errorBody": "您的登录链接无效或已过期。登录链接只能使用一次，有效期为 15 分钟。",
+                    "requestNewLink": "发送新链接",
+                    "missingToken": "此登录链接缺少令牌。请请求新的链接以继续。"
                 }
+            },
+            "accountDeleted": "您的帐户已删除。我们已向您的电子邮件地址发送了确认邮件。",
+            "deleteAccount": {
+                "text": "想要删除您的帐户？",
+                "link": "请求删除链接"
             }
         },
         "forgotPassword": {
             "title": "忘记密码？",
             "subtitle": "别担心，我们会发送重置说明",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "请查看您的邮件",
+            "successSubtitle": "如果存在与该地址对应的帐户，密码重置说明很快就会送达",
             "form": {
                 "email": {
                     "label": "电子邮件地址",
@@ -144,8 +150,8 @@
                 "submitting": "正在发送..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "如果帐户存在，重置说明已发送",
+                "message": "如果存在与 {email} 对应的帐户，我们已向该地址发送了密码重置说明。如果该地址未注册，则不会收到任何邮件，请仔细检查是否有拼写错误。",
                 "checkSpam": "如果您没有看到邮件，请检查垃圾邮件文件夹。"
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "无效的重置链接",
                 "missingTokenMessage": "密码重置链接无效或不完整。请请求新的密码重置。",
                 "requestNewLink": "请求新的重置链接",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "此密码重置链接已过期。重置链接的有效期为一小时。请请求新的链接以继续。",
+                "invalidToken": "此密码重置链接已失效。它可能已被使用，或已被更新的链接取代。请请求新的链接以继续。",
+                "rateLimited": "短时间内尝试次数过多。请等待约一分钟后重试。您的重置链接仍然可用。",
+                "upstream": "问题出在我们这边，与您的链接无关。请稍候片刻再重试；如果新密码已经生效，请直接用它登录。"
             },
             "backToLogin": "返回登录"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "全名",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "张三",
+                    "hint": "至少需要 {length} 个字符"
                 },
                 "email": {
                     "label": "电子邮件地址",
@@ -229,7 +235,7 @@
                     "termsLink": "服务条款",
                     "and": "和",
                     "privacyLink": "隐私政策",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "请先接受服务条款和隐私政策"
                 },
                 "submit": "创建帐户",
                 "submitting": "正在创建帐户..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "密码不匹配",
                 "passwordTooShort": "密码至少 8 个字符",
                 "generic": "发生错误。请重试。",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "请接受服务条款和隐私政策以继续。",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "无法加载条款",
+                    "message": "我们无法加载您需要接受的服务条款和隐私政策，因此帐户创建已暂停。请稍后重试。",
+                    "retry": "重试"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "重新发送验证邮件",
+            "subtitle": "输入您的电子邮件地址，我们会发送新的验证链接",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "电子邮件地址",
+                    "placeholder": "输入您的电子邮件"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "发送验证邮件",
+                "submitting": "正在发送..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "请查看您的邮件",
+            "successSubtitle": "如果该地址仍需验证，新的链接很快就会送达",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "如果帐户需要验证，验证链接已发送",
+                "message": "如果存在与 {email} 对应且尚未验证的帐户，我们已向该地址发送了新的验证链接。如果该地址未注册或已通过验证，则不会收到任何邮件，请仔细检查是否有拼写错误。",
+                "checkSpam": "如果您没有看到邮件，请检查垃圾邮件文件夹。",
+                "linkExpiry": "验证链接的有效期为 24 小时。"
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "发送验证电子邮件失败。请重试。"
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "已经验证过了？",
+            "backToLogin": "返回登录",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "没有帐户？",
+                "link": "注册"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "已以 {email} 身份登录 Ever ID",
                 "submit": "创建帐户",
                 "cancel": "取消",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "此帐户将关联到 ever.co/{handle}"
             },
             "accountExists": {
                 "title": "您已有 Ever Works 帐户",
@@ -1048,7 +1054,7 @@
             "emailVerification": {
                 "title": "验证您的电子邮件",
                 "description": "我们已向您的电子邮件地址发送验证链接。请检查您的收件箱和垃圾邮件文件夹。",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "您现在可以继续使用帐户，但在下次登录之前需要确认此地址。我们已通过电子邮件向您发送链接。请检查收件箱和垃圾邮件文件夹，或在个人资料设置中重新发送。",
                 "action": "重新发送电子邮件"
             },
             "verified": {
@@ -14299,9 +14305,9 @@
             "providerConnectFailed": "连接提供商失败",
             "forgotPasswordFailed": "发送密码重置邮件失败",
             "resetPasswordFailed": "重置密码失败",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "无法发送登录链接",
+            "magicLinkInvalid": "登录链接无效或已过期",
+            "resendVerificationFailed": "发送验证邮件失败"
         }
     },
     "actions": {
@@ -14446,13 +14452,13 @@
                 "minLength": "用户名必须包含至少 {length} 个字符"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "令牌不能为空"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "您必须接受服务条款和隐私政策才能创建帐户。"
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "全名至少需要 {length} 个字符"
             }
         }
     },

@@ -16,6 +16,7 @@
                 "invalidState": "अमान्य प्रमाणीकरण स्थिति। कृपया पुनः साइन इन करने का प्रयास करें।",
                 "unsupportedProvider": "यह प्रमाणीकरण प्रदाता समर्थित नहीं है।",
                 "providerConflict": "यह प्रदाता खाता पहले से ही किसी अन्य उपयोगकर्ता से लिंक है। कृपया दूसरा खाता उपयोग करें या यदि यह अप्रत्याशित है तो समर्थन से संपर्क करें।",
+                "existingAccountUnverified": "इस ईमेल से एक खाता पहले से मौजूद है, लेकिन उसका ईमेल कभी सत्यापित नहीं हुआ, इसलिए हम इस साइन-इन को उससे लिंक नहीं कर सकते। अगर वह खाता आपने बनाया था, तो उसी तरीके से साइन इन करें जो तब इस्तेमाल किया था। अगर नहीं, तो सहायता टीम से संपर्क करें।",
                 "callbackFailed": "प्रमाणीकरण पूरा करने में विफल। कृपया पुनः प्रयास करें।"
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "आप अब अपने नए पासवर्ड से साइन इन कर सकते हैं।"
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "पासवर्ड",
+                "magicLink": "मुझे लिंक ईमेल करें"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "हम आपको साइन इन करने के लिए एक बार इस्तेमाल होने वाला लिंक ईमेल करेंगे। पासवर्ड की ज़रूरत नहीं है।",
+                "worksWhenUnverified": "लिंक खोलने से साबित होता है कि यह पता आपका है, इसलिए यह तब भी काम करता है जब आपने अभी तक अपने ईमेल की पुष्टि नहीं की हो।",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "साइन-इन लिंक भेजें",
+                    "submitting": "भेजा जा रहा है..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "अपना इनबॉक्स देखें",
+                    "message": "अगर {email} के लिए कोई खाता मौजूद है, तो हमने अभी वहाँ एक साइन-इन लिंक भेजा है। यह 15 मिनट में समाप्त हो जाएगा।",
+                    "resend": "एक और लिंक भेजें"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "हम साइन-इन लिंक नहीं भेज सके। कृपया पुनः प्रयास करें।"
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "आपको साइन इन किया जा रहा है",
+                    "loading": "आपका साइन-इन लिंक सत्यापित किया जा रहा है...",
+                    "errorTitle": "यह लिंक इस्तेमाल नहीं किया जा सकता",
+                    "errorSubtitle": "हम उस लिंक से आपको साइन इन नहीं कर सके।",
+                    "errorBody": "आपका साइन-इन लिंक अमान्य है या उसकी समय-सीमा समाप्त हो गई है। साइन-इन लिंक केवल एक बार इस्तेमाल किए जा सकते हैं और 15 मिनट तक मान्य रहते हैं।",
+                    "requestNewLink": "नया लिंक भेजें",
+                    "missingToken": "इस साइन-इन लिंक में टोकन नहीं है। जारी रखने के लिए नया लिंक माँगें।"
                 }
+            },
+            "accountDeleted": "आपका खाता हटा दिया गया है। हमने आपके ईमेल पते पर पुष्टि भेज दी है।",
+            "deleteAccount": {
+                "text": "अपना खाता हटाना चाहते हैं?",
+                "link": "खाता हटाने का लिंक माँगें"
             }
         },
         "forgotPassword": {
             "title": "पासवर्ड भूल गए?",
             "subtitle": "चिंता न करें, हम आपको रीसेट निर्देश भेजेंगे",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "अपना ईमेल देखें",
+            "successSubtitle": "अगर उस पते के लिए कोई खाता मौजूद है, तो पासवर्ड रीसेट करने के निर्देश भेजे जा रहे हैं",
             "form": {
                 "email": {
                     "label": "ईमेल पता",
@@ -144,8 +150,8 @@
                 "submitting": "भेजा जा रहा है..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "रीसेट के निर्देश भेज दिए गए, अगर खाता मौजूद है",
+                "message": "अगर {email} के लिए कोई खाता मौजूद है, तो हमने वहाँ पासवर्ड रीसेट करने के निर्देश भेज दिए हैं। अगर पता पंजीकृत नहीं है, तो कुछ भी नहीं आएगा, इसलिए टाइपिंग की गलतियाँ जाँच लें।",
                 "checkSpam": "यदि ईमेल न दिखे तो स्पैम फोल्डर जांचें।"
             },
             "errors": {
@@ -175,8 +181,8 @@
                     }
                 },
                 "confirmPassword": {
-                    "label": "नया पासवर्ड确认 करें",
-                    "placeholder": "अपना नया पासवर्ड确认 करें",
+                    "label": "नए पासवर्ड की पुष्टि करें",
+                    "placeholder": "अपने नए पासवर्ड की पुष्टि करें",
                     "errors": {
                         "noMatch": "पासवर्ड मेल नहीं खाते"
                     }
@@ -195,10 +201,10 @@
                 "invalidLink": "अमान्य रीसेट लिंक",
                 "missingTokenMessage": "पासवर्ड रीसेट लिंक अमान्य या अपूर्ण है। कृपया नया पासवर्ड रीसेट अनुरोध करें।",
                 "requestNewLink": "नया रीसेट लिंक अनुरोध करें",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "पासवर्ड रीसेट करने का यह लिंक समाप्त हो गया है। रीसेट लिंक एक घंटे तक मान्य रहते हैं। जारी रखने के लिए नया लिंक माँगें।",
+                "invalidToken": "पासवर्ड रीसेट करने का यह लिंक अब मान्य नहीं है। हो सकता है कि इसका उपयोग हो चुका हो या इसकी जगह कोई नया लिंक आ गया हो। जारी रखने के लिए नया लिंक माँगें।",
+                "rateLimited": "थोड़े समय में बहुत अधिक प्रयास हुए। करीब एक मिनट रुककर पुनः प्रयास करें। आपका रीसेट लिंक खर्च नहीं हुआ है, वह अब भी काम करेगा।",
+                "upstream": "गड़बड़ी हमारी ओर से हुई है, आपके लिंक में नहीं। थोड़ा रुककर पुनः प्रयास करें। अगर आपका नया पासवर्ड काम करने लगा है, तो उसी से साइन इन करें।"
             },
             "backToLogin": "लॉगिन पर वापस"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "पूरा नाम",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "राहुल शर्मा",
+                    "hint": "कम से कम {length} वर्ण होने चाहिए"
                 },
                 "email": {
                     "label": "ईमेल पता",
@@ -221,15 +227,15 @@
                     "hint": "कम से कम 8 अक्षरों का होना चाहिए जिसमें लोअरकेस और संख्या/विशेष चिह्न शामिल हो"
                 },
                 "confirmPassword": {
-                    "label": "पासवर्ड确认 करें",
-                    "placeholder": "अपना पासवर्ड确认 करें"
+                    "label": "पासवर्ड की पुष्टि करें",
+                    "placeholder": "अपने पासवर्ड की पुष्टि करें"
                 },
                 "terms": {
                     "text": "मैं सहमत हूं",
                     "termsLink": "सेवा की शर्तें",
                     "and": "और",
                     "privacyLink": "गोपनीयता नीति",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "कृपया पहले सेवा की शर्तें और गोपनीयता नीति स्वीकार करें"
                 },
                 "submit": "खाता बनाएं",
                 "submitting": "खाता बनाया जा रहा है..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "पासवर्ड मेल नहीं खाते",
                 "passwordTooShort": "पासवर्ड कम से कम 8 अक्षरों का होना चाहिए",
                 "generic": "एक त्रुटि हुई। कृपया पुनः प्रयास करें।",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "जारी रखने के लिए कृपया सेवा की शर्तें और गोपनीयता नीति स्वीकार करें।",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "शर्तें लोड नहीं हो सकीं",
+                    "message": "हम वे सेवा की शर्तें और गोपनीयता नीति लोड नहीं कर सके जिन्हें आपको स्वीकार करना है, इसलिए खाता बनाना रोक दिया गया है। कृपया थोड़ी देर में पुनः प्रयास करें।",
+                    "retry": "पुनः प्रयास करें"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "सत्यापन ईमेल पुनः भेजें",
+            "subtitle": "अपना ईमेल पता दर्ज करें, हम एक नया सत्यापन लिंक भेजेंगे",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "ईमेल पता",
+                    "placeholder": "अपना ईमेल दर्ज करें"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "सत्यापन ईमेल भेजें",
+                "submitting": "भेजा जा रहा है..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "अपना ईमेल देखें",
+            "successSubtitle": "अगर उस पते का सत्यापन अभी बाकी है, तो एक नया लिंक भेजा जा रहा है",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "सत्यापन लिंक भेज दिया गया, अगर खाते को इसकी ज़रूरत है",
+                "message": "अगर {email} के लिए कोई खाता मौजूद है और वह अभी तक सत्यापित नहीं है, तो हमने वहाँ एक नया सत्यापन लिंक भेज दिया है। अगर पता पंजीकृत नहीं है या पहले से सत्यापित है, तो कुछ भी नहीं आएगा, इसलिए टाइपिंग की गलतियाँ जाँच लें।",
+                "checkSpam": "यदि ईमेल न दिखे तो स्पैम फोल्डर जांचें।",
+                "linkExpiry": "सत्यापन लिंक 24 घंटे तक मान्य रहते हैं।"
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "सत्यापन ईमेल भेजने में विफल। कृपया पुनः प्रयास करें।"
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "पहले से सत्यापित है?",
+            "backToLogin": "लॉगिन पर वापस",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "खाता नहीं है?",
+                "link": "साइन अप"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "Ever ID में {email} के रूप में साइन इन है",
                 "submit": "खाता बनाएं",
                 "cancel": "रद्द करें",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "यह खाता ever.co/{handle} से लिंक किया जाएगा"
             },
             "accountExists": {
                 "title": "आपके पास पहले से एक Ever Works खाता है",
@@ -1048,7 +1054,7 @@
             "emailVerification": {
                 "title": "अपना ईमेल सत्यापित करें",
                 "description": "हमने आपके ईमेल पते पर सत्यापन लिंक भेज दिया है। कृपया अपना इनबॉक्स और स्पैम फोल्डर जांचें।",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "आप अभी अपने खाते का उपयोग जारी रख सकते हैं, लेकिन दोबारा साइन इन करने से पहले आपको इस पते की पुष्टि करनी होगी। हमने आपको एक लिंक ईमेल किया है: अपना इनबॉक्स और स्पैम फ़ोल्डर देखें, या उसे प्रोफ़ाइल सेटिंग्स से फिर भेजें।",
                 "action": "ईमेल पुनः भेजें"
             },
             "verified": {
@@ -14299,9 +14305,9 @@
             "providerConnectFailed": "प्रदाता से कनेक्ट करने में विफल",
             "forgotPasswordFailed": "पासवर्ड रीसेट ईमेल भेजने में विफल",
             "resetPasswordFailed": "पासवर्ड रीसेट करने में विफल",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "साइन-इन लिंक नहीं भेजा जा सका",
+            "magicLinkInvalid": "साइन-इन लिंक अमान्य है या उसकी समय-सीमा समाप्त हो गई है",
+            "resendVerificationFailed": "सत्यापन ईमेल नहीं भेजा जा सका"
         }
     },
     "actions": {
@@ -14446,13 +14452,13 @@
                 "minLength": "उपयोगकर्ता नाम में कम से कम {length} वर्ण होने चाहिए"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "टोकन खाली नहीं हो सकता"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "खाता बनाने के लिए आपको सेवा की शर्तें और गोपनीयता नीति स्वीकार करनी होगी।"
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "पूरे नाम में कम से कम {length} वर्ण होने चाहिए"
             }
         }
     },

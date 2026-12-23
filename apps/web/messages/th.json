@@ -16,6 +16,7 @@
                 "invalidState": "สถานะอนุญาตไม่ถูกต้อง กรุณาลองเข้าสู่ระบบอีกครั้ง",
                 "unsupportedProvider": "ผู้ให้บริการยืนยันตัวตนนี้ไม่รองรับ",
                 "providerConflict": "บัญชีผู้ให้บริการนี้เชื่อมโยงกับผู้ใช้รายอื่นแล้ว กรุณาใช้บัญชีอื่นหรือติดต่อฝ่ายสนับสนุนหากไม่คาดคิด",
+                "existingAccountUnverified": "มีบัญชีที่ใช้อีเมลนี้อยู่แล้ว แต่อีเมลนั้นยังไม่เคยได้รับการยืนยัน เราจึงเชื่อมโยงการเข้าสู่ระบบนี้กับบัญชีดังกล่าวไม่ได้ หากคุณเป็นผู้สร้างบัญชี โปรดเข้าสู่ระบบด้วยวิธีเดิมที่ใช้ตอนสร้าง หากไม่ใช่ โปรดติดต่อฝ่ายสนับสนุน",
                 "callbackFailed": "ไม่สามารถดำเนินการยืนยันตัวตนให้เสร็จสิ้นได้ กรุณาลองอีกครั้ง"
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "ตอนนี้คุณสามารถเข้าสู่ระบบด้วยรหัสผ่านใหม่ได้"
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "รหัสผ่าน",
+                "magicLink": "ส่งลิงก์ให้ฉันทางอีเมล"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "เราจะส่งลิงก์เข้าสู่ระบบแบบใช้ครั้งเดียวให้คุณทางอีเมล ไม่ต้องใช้รหัสผ่าน",
+                "worksWhenUnverified": "การเปิดลิงก์เป็นการพิสูจน์ว่าคุณเป็นเจ้าของที่อยู่อีเมลนี้ จึงใช้วิธีนี้ได้แม้คุณจะยังไม่ได้ยืนยันอีเมล",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "ส่งลิงก์เข้าสู่ระบบ",
+                    "submitting": "กำลังส่ง..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "ตรวจสอบกล่องจดหมายของคุณ",
+                    "message": "หากมีบัญชีที่ใช้ {email} เราเพิ่งส่งลิงก์เข้าสู่ระบบไปยังที่อยู่นั้น ลิงก์จะหมดอายุใน 15 นาที",
+                    "resend": "ส่งลิงก์อีกครั้ง"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "ไม่สามารถส่งลิงก์เข้าสู่ระบบได้ กรุณาลองอีกครั้ง"
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "กำลังพาคุณเข้าสู่ระบบ",
+                    "loading": "กำลังตรวจสอบลิงก์เข้าสู่ระบบของคุณ...",
+                    "errorTitle": "ใช้ลิงก์นี้ไม่ได้",
+                    "errorSubtitle": "เราไม่สามารถนำคุณเข้าสู่ระบบด้วยลิงก์นั้นได้",
+                    "errorBody": "ลิงก์เข้าสู่ระบบของคุณไม่ถูกต้องหรือหมดอายุแล้ว ลิงก์เข้าสู่ระบบใช้ได้เพียงครั้งเดียวและมีอายุ 15 นาที",
+                    "requestNewLink": "ส่งลิงก์ใหม่",
+                    "missingToken": "ลิงก์เข้าสู่ระบบนี้ไม่มีโทเค็น โปรดขอลิงก์ใหม่เพื่อดำเนินการต่อ"
                 }
+            },
+            "accountDeleted": "บัญชีของคุณถูกลบแล้ว เราได้ส่งอีเมลยืนยันไปยังที่อยู่อีเมลของคุณ",
+            "deleteAccount": {
+                "text": "ต้องการลบบัญชีของคุณหรือ",
+                "link": "ขอลิงก์ลบบัญชี"
             }
         },
         "forgotPassword": {
             "title": "ลืมรหัสผ่านของคุณหรือ",
             "subtitle": "ไม่ต้องกังวล เราจะส่งคำแนะนำการรีเซ็ตให้คุณ",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "ตรวจสอบอีเมลของคุณ",
+            "successSubtitle": "หากมีบัญชีที่ใช้ที่อยู่อีเมลนั้น คำแนะนำการรีเซ็ตรหัสผ่านกำลังจะไปถึงคุณ",
             "form": {
                 "email": {
                     "label": "ที่อยู่อีเมล",
@@ -144,8 +150,8 @@
                 "submitting": "กำลังส่ง..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "ส่งคำแนะนำการรีเซ็ตแล้ว หากมีบัญชีอยู่",
+                "message": "หากมีบัญชีที่ใช้ {email} เราได้ส่งคำแนะนำการรีเซ็ตรหัสผ่านไปยังที่อยู่นั้นแล้ว หากที่อยู่นี้ไม่ได้ลงทะเบียนไว้ คุณจะไม่ได้รับอีเมลใด ๆ โปรดตรวจสอบอีกครั้งว่าไม่ได้พิมพ์ผิด",
                 "checkSpam": "หากคุณไม่เห็นอีเมล กรุณาตรวจสอบโฟลเดอร์สแปม"
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "ลิงก์รีเซ็ตไม่ถูกต้อง",
                 "missingTokenMessage": "ลิงก์รีเซ็ตรหัสผ่านไม่ถูกต้องหรือไม่สมบูรณ์ กรุณาขอรีเซ็ตรหัสผ่านใหม่",
                 "requestNewLink": "ขอ ลิงก์รีเซ็ตใหม่",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "ลิงก์รีเซ็ตรหัสผ่านนี้หมดอายุแล้ว ลิงก์รีเซ็ตมีอายุหนึ่งชั่วโมง โปรดขอลิงก์ใหม่เพื่อดำเนินการต่อ",
+                "invalidToken": "ลิงก์รีเซ็ตรหัสผ่านนี้ใช้ไม่ได้แล้ว อาจถูกใช้ไปแล้วหรือถูกแทนที่ด้วยลิงก์ที่ใหม่กว่า โปรดขอลิงก์ใหม่เพื่อดำเนินการต่อ",
+                "rateLimited": "มีการลองหลายครั้งเกินไปในเวลาอันสั้น โปรดรอประมาณหนึ่งนาทีแล้วลองอีกครั้ง ลิงก์รีเซ็ตของคุณยังใช้ได้อยู่",
+                "upstream": "เกิดข้อผิดพลาดที่ฝั่งของเรา ไม่ได้เกิดจากลิงก์ของคุณ โปรดรอสักครู่แล้วลองอีกครั้ง หากรหัสผ่านใหม่ของคุณใช้ได้แล้ว ให้เข้าสู่ระบบด้วยรหัสผ่านนั้นแทน"
             },
             "backToLogin": "กลับไปเข้าสู่ระบบ"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "ชื่อเต็ม",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "สมชาย ใจดี",
+                    "hint": "ต้องมีอย่างน้อย {length} ตัวอักษร"
                 },
                 "email": {
                     "label": "ที่อยู่อีเมล",
@@ -229,7 +235,7 @@
                     "termsLink": "เงื่อนไขการให้บริการ",
                     "and": "และ",
                     "privacyLink": "นโยบายความเป็นส่วนตัว",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "โปรดยอมรับเงื่อนไขการให้บริการและนโยบายความเป็นส่วนตัวก่อน"
                 },
                 "submit": "สร้างบัญชี",
                 "submitting": "กำลังสร้างบัญชี..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "รหัสผ่านไม่ตรงกัน",
                 "passwordTooShort": "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร",
                 "generic": "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "โปรดยอมรับเงื่อนไขการให้บริการและนโยบายความเป็นส่วนตัวเพื่อดำเนินการต่อ",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "ไม่สามารถโหลดข้อกำหนดได้",
+                    "message": "เราไม่สามารถโหลดเงื่อนไขการให้บริการและนโยบายความเป็นส่วนตัวที่คุณต้องยอมรับได้ การสร้างบัญชีจึงหยุดไว้ชั่วคราว โปรดลองอีกครั้งในอีกสักครู่",
+                    "retry": "ลองอีกครั้ง"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "ส่งอีเมลยืนยันอีกครั้ง",
+            "subtitle": "ป้อนที่อยู่อีเมลของคุณ แล้วเราจะส่งลิงก์ยืนยันใหม่ให้",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "ที่อยู่อีเมล",
+                    "placeholder": "ป้อนอีเมลของคุณ"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "ส่งอีเมลยืนยัน",
+                "submitting": "กำลังส่ง..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "ตรวจสอบอีเมลของคุณ",
+            "successSubtitle": "หากที่อยู่นั้นยังต้องได้รับการยืนยัน ลิงก์ใหม่กำลังจะไปถึงคุณ",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "ส่งลิงก์ยืนยันแล้ว หากบัญชียังต้องได้รับการยืนยัน",
+                "message": "หากมีบัญชีที่ใช้ {email} และยังไม่ได้รับการยืนยัน เราได้ส่งลิงก์ยืนยันใหม่ไปยังที่อยู่นั้นแล้ว หากที่อยู่นี้ไม่ได้ลงทะเบียนไว้หรือได้รับการยืนยันแล้ว คุณจะไม่ได้รับอีเมลใด ๆ โปรดตรวจสอบอีกครั้งว่าไม่ได้พิมพ์ผิด",
+                "checkSpam": "หากคุณไม่เห็นอีเมล กรุณาตรวจสอบโฟลเดอร์สแปม",
+                "linkExpiry": "ลิงก์ยืนยันมีอายุ 24 ชั่วโมง"
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "ไม่สามารถส่งอีเมลยืนยันได้ กรุณาลองอีกครั้ง"
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "ยืนยันแล้วใช่ไหม",
+            "backToLogin": "กลับไปเข้าสู่ระบบ",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "ยังไม่มีบัญชีหรือ",
+                "link": "สมัครสมาชิก"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "เข้าสู่ระบบ Ever ID ในชื่อ {email}",
                 "submit": "สร้างบัญชี",
                 "cancel": "ยกเลิก",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "บัญชีนี้จะเชื่อมโยงกับ ever.co/{handle}"
             },
             "accountExists": {
                 "title": "คุณมีบัญชี Ever Works อยู่แล้ว",
@@ -1048,7 +1054,7 @@
             "emailVerification": {
                 "title": "ยืนยันอีเมลของคุณ",
                 "description": "เราได้ส่งลิงก์ยืนยันไปยังที่อยู่อีเมลของคุณแล้ว กรุณาตรวจสอบกล่องจดหมายเข้าและโฟลเดอร์สแปม",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "คุณใช้บัญชีต่อได้ในตอนนี้ แต่ต้องยืนยันที่อยู่อีเมลนี้ก่อนจึงจะเข้าสู่ระบบครั้งต่อไปได้ เราส่งลิงก์ให้คุณทางอีเมลแล้ว ตรวจสอบกล่องจดหมายเข้าและโฟลเดอร์สแปม หรือส่งอีกครั้งจากการตั้งค่าโปรไฟล์",
                 "action": "ส่งอีเมลใหม่"
             },
             "verified": {
@@ -14299,9 +14305,9 @@
             "providerConnectFailed": "เชื่อมต่อผู้ให้บริการล้มเหลว",
             "forgotPasswordFailed": "ส่งอีเมลตั้งรหัสผ่านใหม่ล้มเหลว",
             "resetPasswordFailed": "ตั้งรหัสผ่านใหม่ล้มเหลว",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "ไม่สามารถส่งลิงก์เข้าสู่ระบบได้",
+            "magicLinkInvalid": "ลิงก์เข้าสู่ระบบไม่ถูกต้องหรือหมดอายุแล้ว",
+            "resendVerificationFailed": "ไม่สามารถส่งอีเมลยืนยันได้"
         }
     },
     "actions": {
@@ -14446,13 +14452,13 @@
                 "minLength": "ชื่อผู้ใช้ต้องมีอย่างน้อย {length} ตัวอักษร"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "โทเค็นต้องไม่ว่างเปล่า"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "คุณต้องยอมรับเงื่อนไขการให้บริการและนโยบายความเป็นส่วนตัวเพื่อสร้างบัญชี"
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "ชื่อเต็มต้องมีอย่างน้อย {length} ตัวอักษร"
             }
         }
     },
