@@ -389,7 +389,7 @@ export function TaskDetailClient({
     const priority = TASK_PRIORITY_PRESENTATION[task.priority];
 
     return (
-        <div className="max-w-screen-xl mx-auto p-6">
+        <div className="max-w-screen-xl mx-auto p-6 wrap-break-word">
             <div className="mb-4">
                 <Link
                     href={ROUTES.DASHBOARD_TASKS}
@@ -408,11 +408,14 @@ export function TaskDetailClient({
                         <div className="text-[11px] font-mono text-text-muted mb-1.5">
                             {task.slug}
                         </div>
-                        <div className="flex items-start justify-between gap-3">
-                            <h1 className="text-2xl font-semibold leading-tight text-text dark:text-text-dark">
+                        {/* The title keeps 22rem, so buttons without room beside it take the next line.
+                            They fill that line, but beside the title nearly all free room is the
+                            title's (999 to 1), so they stay at the end. */}
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                            <h1 className="min-w-0 flex-[999_1_22rem] text-2xl font-semibold leading-tight text-text dark:text-text-dark">
                                 {task.title}
                             </h1>
-                            <div className="flex items-center gap-1.5 shrink-0">
+                            <div className="relative flex grow flex-wrap items-center gap-1.5">
                                 {/* Keyed on the assignment: the picker
                                     caches its candidate list on first open,
                                     so re-assigning must remount it rather

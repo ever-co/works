@@ -234,6 +234,7 @@ function TaskKanbanCard({
     const [diffOpen, setDiffOpen] = useState(false);
     const targets = NEXT_STATUS[task.status] ?? [];
     const runButtonRef = useRef<HTMLDivElement | null>(null);
+    const [runMessageSlot, setRunMessageSlot] = useState<HTMLDivElement | null>(null);
     const changedFiles = task.run?.changedFilesCount ?? null;
     // FL-15 P1 (T-06): "Fix with an agent on this computer" beside Run, when the server allows it.
     const fleetHandoff = useFleetTaskHandoffEnabled();
@@ -278,7 +279,7 @@ function TaskKanbanCard({
                 onDragEnd?.();
             }}
             className={cn(
-                'group flex flex-col gap-2 p-3.5 rounded-lg border',
+                'group flex flex-col gap-2 p-3.5 rounded-lg border wrap-break-word',
                 'bg-card dark:bg-card-primary-dark/70',
                 'transition-all duration-150 cursor-grab active:cursor-grabbing',
                 'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
@@ -370,7 +371,7 @@ function TaskKanbanCard({
             )}
 
             {/* Footer: move menu + updated */}
-            <div className="flex items-center justify-between pt-2 border-t border-border dark:border-border-dark mt-auto">
+            <div className="relative flex items-center justify-between pt-2 border-t border-border dark:border-border-dark mt-auto">
                 {targets.length > 0 ? (
                     <div className="relative">
                         <button
@@ -415,6 +416,7 @@ function TaskKanbanCard({
                             compact
                             open={pickerOpen}
                             onOpenChange={onPickerOpenChange}
+                            messageSlot={runMessageSlot}
                         />
                     </div>
                     {fleetHandoff && (
@@ -425,6 +427,9 @@ function TaskKanbanCard({
                     </span>
                 </div>
             </div>
+
+            {/* What a start answered, across the card: beside the buttons there is no room for it. */}
+            <div ref={setRunMessageSlot} className="empty:hidden" />
 
             {error && (
                 <p className="text-[10px] text-danger" role="alert">
