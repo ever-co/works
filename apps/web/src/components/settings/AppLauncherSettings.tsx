@@ -632,7 +632,7 @@ export function AppLauncherSettings({
             ) : (
                 <table className="w-full border-collapse text-sm">
                     <thead>
-                        <tr className="text-left text-xs uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
+                        <tr className="text-start text-xs uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
                             <th scope="col" className="py-2" />
                             <th scope="col" className="w-16 py-2">
                                 {t('columnShow')}
@@ -653,7 +653,7 @@ export function AppLauncherSettings({
                                 <th
                                     scope="colgroup"
                                     colSpan={4}
-                                    className="pt-4 pb-1 text-left text-xs font-medium uppercase tracking-wider text-text-muted dark:text-text-muted-dark"
+                                    className="pt-4 pb-1 text-start text-xs font-medium uppercase tracking-wider text-text-muted dark:text-text-muted-dark"
                                 >
                                     {sectionHeading(section)}
                                 </th>

@@ -265,7 +265,7 @@ export function DirectoryChatSettings({ workId }: { workId: string }) {
                 className="overflow-hidden rounded-lg border border-card-border bg-card dark:border-border-secondary-dark dark:bg-card-primary-dark/30"
             >
                 <AccordionTrigger className="px-5 py-3.5 hover:bg-surface/50 hover:no-underline dark:hover:bg-surface-dark/50">
-                    <span className="text-left">
+                    <span className="text-start">
                         <span className="block text-sm font-semibold text-text dark:text-text-dark">
                             {t('title')}
                         </span>

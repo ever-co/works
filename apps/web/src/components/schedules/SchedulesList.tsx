@@ -211,7 +211,7 @@ export function SchedulesList() {
                 <span>{t('columns.owner')}</span>
                 <span>{t('columns.cadence')}</span>
                 <span>{t('columns.nextRun')}</span>
-                <span className="text-right">{t('columns.status')}</span>
+                <span className="text-end">{t('columns.status')}</span>
             </div>
 
             <div className="space-y-2">
@@ -311,7 +311,7 @@ function ScheduleRow({ schedule }: { schedule: ScheduleEntry }) {
             </div>
 
             {/* Status */}
-            <div className="@2xl/main:text-right">
+            <div className="@2xl/main:text-end">
                 <span
                     className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${statusStyle}`}
                 >

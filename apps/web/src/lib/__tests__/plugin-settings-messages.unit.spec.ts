@@ -11,7 +11,7 @@ describeAreaStrings({
         'capabilities.dns',
     ],
     sameAsEnglishIn: {
-        title: ['de', 'fr'],
+        title: ['de', 'fr', 'pt'],
         system: ['de', 'pl'],
         docs: ['fr'],
         documentation: ['fr'],

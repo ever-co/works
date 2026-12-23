@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { ShinyText } from './ShinyText';
 
 afterEach(cleanup);
@@ -32,6 +32,12 @@ describe('ShinyText', () => {
             'n',
             'g',
         ]);
+    });
+
+    it('keeps the order of the letters on a right-to-left page', () => {
+        render(<ShinyText text="collect" />);
+
+        expect(screen.getByLabelText('collect')).toHaveAttribute('dir', 'ltr');
     });
 
     it('still shines letter by letter in Cyrillic and Greek', () => {

@@ -164,7 +164,7 @@ export function KbReviewQueue({
                 >
                     {documents.length}
                 </span>
-                <p className="ml-auto max-w-md text-right text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                <p className="ms-auto max-w-md text-end text-[11px] text-text-muted dark:text-text-muted-dark/60">
                     {t('review.subtitle')}
                 </p>
             </header>

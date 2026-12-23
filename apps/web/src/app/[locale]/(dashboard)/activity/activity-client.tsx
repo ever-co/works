@@ -866,7 +866,7 @@ export function ActivityClient({
                                     }}
                                     disabled={loading}
                                     aria-busy={loading && pendingStatusKey === card.key}
-                                    className={`rounded-lg cursor-pointer border px-4 py-3.5 text-left transition-all duration-150 ${
+                                    className={`rounded-lg cursor-pointer border px-4 py-3.5 text-start transition-all duration-150 ${
                                         isActive
                                             ? `${config.activeBorder} ${config.activeBg}`
                                             : 'border-border dark:border-border-dark bg-card dark:bg-card-primary-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark'

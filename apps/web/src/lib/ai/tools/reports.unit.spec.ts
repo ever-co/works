@@ -72,9 +72,9 @@ describe('the report tools', () => {
         expect(artifact).toMatchObject({
             title: 'Kontoausgaben',
             stats: [
-                { label: 'Aktuelle Ausgaben', value: '$12.50' },
+                { label: 'Aktuelle Ausgaben', value: '12,50\u00a0$' },
                 { label: 'Währung', value: 'usd' },
-                { label: 'NewFigure', value: '$1.00' },
+                { label: 'NewFigure', value: '1,00\u00a0$' },
             ],
         });
     });
@@ -95,11 +95,38 @@ describe('the report tools', () => {
         expect(artifact).toHaveProperty('stats', [
             { label: 'Beginn des Zeitraums', value: '01.12.2026' },
             { label: 'Ende des Zeitraums', value: '31.12.2026' },
-            { label: 'Aktuelle Ausgaben', value: '$1250.50' },
-            { label: 'Monatslimit', value: '$5000.00' },
+            { label: 'Aktuelle Ausgaben', value: '1.250,50\u00a0$' },
+            { label: 'Monatslimit', value: '5.000,00\u00a0$' },
             { label: 'Währung', value: 'usd' },
             { label: 'Verbraucht in Prozent', value: 25 },
         ]);
+    });
+
+    it.each([
+        ['en', '$1,250.50', '42%'],
+        ['de', '1.250,50\u00a0$', '42\u00a0%'],
+        ['tr', '$1.250,50', '%42'],
+        ['hi', '$1,250.50', '42%'],
+    ])('write the spend and the budget of a Work the way %s does', async (locale, spend, used) => {
+        answerWith({
+            totalSpendCents: 125050,
+            currency: 'usd',
+            globalBudget: { percentUsed: 42 },
+        });
+        const { artifact } = await run(buildReportTools(locale), 'work_usage_overview', 'work-1');
+        expect(artifact).toMatchObject({
+            stats: [{ value: spend }, {}, {}, { value: used }],
+        });
+    });
+
+    it('name the currency of an amount that is not in US dollars', async () => {
+        answerWith({ totalSpendCents: 1250, currency: 'eur' });
+        const work = await run(buildReportTools('en'), 'work_usage_overview', 'work-1');
+        expect(work.artifact).toMatchObject({ stats: [{ value: '€12.50' }, {}, {}] });
+
+        answerWith({ currentSpendCents: 1250, currency: 'eur' });
+        const account = await run(buildReportTools('en'), 'account_spend_overview');
+        expect(account.artifact).toMatchObject({ stats: [{ value: '€12.50' }, { value: 'eur' }] });
     });
 
     it('write the month of a budget in the language of the page', async () => {

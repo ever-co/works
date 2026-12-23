@@ -238,7 +238,7 @@ export function IntegrationKeysSection({
                 {value}
             </pre>
             <Button variant="secondary" size="sm" onClick={() => copy(value)} className="w-full">
-                <Copy className="w-4 h-4 mr-2" />
+                <Copy className="w-4 h-4 me-2" />
                 {copied ? t('dialog.copied') : t('dialog.copy')}
             </Button>
         </div>
@@ -282,13 +282,13 @@ export function IntegrationKeysSection({
                                     (column) => (
                                         <th
                                             key={column}
-                                            className="text-left px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark"
+                                            className="text-start px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark"
                                         >
                                             {t(`columns.${column}`)}
                                         </th>
                                     ),
                                 )}
-                                <th className="text-right px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
+                                <th className="text-end px-4 py-3 text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                     {t('columns.actions')}
                                 </th>
                             </tr>
@@ -344,7 +344,7 @@ export function IntegrationKeysSection({
                                     <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark">
                                         {dateTimeText(key.lastUsedAt, SHORT_DATE)}
                                     </td>
-                                    <td className="px-4 py-3 text-right whitespace-nowrap">
+                                    <td className="px-4 py-3 text-end whitespace-nowrap">
                                         <Button
                                             variant="ghost"
                                             size="sm"

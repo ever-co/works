@@ -2129,15 +2129,15 @@
             "settings": {
                 "identity": {
                     "runNow": "Jetzt ausführen",
-                    "runStarted": "Lauf gestartet. Verfolge ihn im Tab Aktivität.",
+                    "runStarted": "Lauf gestartet. Verfolgen Sie ihn im Tab Aktivität.",
                     "runAlreadyStarting": "Ein Lauf dieses Agenten startet bereits.",
-                    "runBusy": "Gerade laufen zu viele Läufe. Versuche es gleich noch einmal.",
-                    "runFailed": "Der Lauf konnte nicht gestartet werden. Versuche es erneut.",
-                    "runRefused": "Der Lauf konnte nicht gestartet werden. Prüfe, ob der Agent aktiv ist, und lies die Hinweise oben auf der Seite.",
-                    "runReasonPaused": "Setze den Agenten fort, um ihn jetzt auszuführen.",
-                    "runReasonDraft": "Aktiviere den Agenten, um ihn jetzt auszuführen.",
-                    "runReasonRunning": "Ein Lauf ist im Gange. Verfolge ihn im Tab Aktivität.",
-                    "runReasonArchived": "Stelle den Agenten wieder her, um ihn jetzt auszuführen.",
+                    "runBusy": "Gerade laufen zu viele Läufe. Versuchen Sie es gleich noch einmal.",
+                    "runFailed": "Der Lauf konnte nicht gestartet werden. Versuchen Sie es erneut.",
+                    "runRefused": "Der Lauf konnte nicht gestartet werden. Prüfen Sie, ob der Agent aktiv ist, und lesen Sie die Hinweise oben auf der Seite.",
+                    "runReasonPaused": "Setzen Sie den Agenten fort, um ihn jetzt auszuführen.",
+                    "runReasonDraft": "Aktivieren Sie den Agenten, um ihn jetzt auszuführen.",
+                    "runReasonRunning": "Ein Lauf ist im Gange. Verfolgen Sie ihn im Tab Aktivität.",
+                    "runReasonArchived": "Stellen Sie den Agenten wieder her, um ihn jetzt auszuführen.",
                     "pause": "Pausieren",
                     "resume": "Fortsetzen",
                     "activate": "Aktivieren",
@@ -2245,10 +2245,10 @@
                 "capHint": "Läufe, die starten, nachdem die Ausgaben dieses Agenten das Limit erreicht haben, werden bis zum Beginn des nächsten Zeitraums gestoppt.",
                 "saveCap": "Limit speichern",
                 "removeCap": "Limit entfernen",
-                "capInvalid": "Gib einen Betrag von 0 oder mehr ein, zum Beispiel 50.00.",
+                "capInvalid": "Geben Sie einen Betrag von 0 oder mehr ein, zum Beispiel 50.00.",
                 "capSaved": "Ausgabenlimit gespeichert",
                 "capRemoved": "Ausgabenlimit entfernt",
-                "capSaveFailed": "Das Ausgabenlimit konnte nicht gespeichert werden. Versuche es erneut.",
+                "capSaveFailed": "Das Ausgabenlimit konnte nicht gespeichert werden. Versuchen Sie es erneut.",
                 "readError": {
                     "title": "Das Budget dieses Agenten konnte nicht geladen werden.",
                     "retry": "Erneut versuchen",
@@ -2945,7 +2945,7 @@
                 "labels": "Labels",
                 "labelsPlaceholder": "durch Komma getrennt",
                 "labelsTooLong": "Labels mit mehr als {max} Zeichen werden auf die ersten {max} gekürzt.",
-                "descriptionTooLong": "Mit einer Workflow-Vorlage darf die Beschreibung höchstens {max} Zeichen lang sein (derzeit {count}). Kürze sie.",
+                "descriptionTooLong": "Mit einer Workflow-Vorlage darf die Beschreibung höchstens {max} Zeichen lang sein (derzeit {count}). Kürzen Sie sie.",
                 "dueDate": "Fälligkeitsdatum",
                 "startDate": "Startdatum",
                 "estimateMinutes": "Schätzung (Minuten)",
@@ -2961,8 +2961,8 @@
                 "workScopedTask": "Auf einen Work begrenzte Aufgabe",
                 "missionScopedTask": "Auf eine Mission begrenzte Aufgabe",
                 "ideaScopedTask": "Auf eine Idee begrenzte Aufgabe",
-                "prefillPromptNotice": "Dieses Formular wurde aus einem URL-Link vorausgefüllt. Überprüfe den Inhalt, bevor du die Aufgabe erstellst.",
-                "prefillTemplateNotice": "Aus Vorlage <name>{slug}</name> vorausgefüllt. Überprüfe den Inhalt, bevor du die Aufgabe erstellst.",
+                "prefillPromptNotice": "Dieses Formular wurde aus einem URL-Link vorausgefüllt. Überprüfen Sie den Inhalt, bevor Sie die Aufgabe erstellen.",
+                "prefillTemplateNotice": "Aus Vorlage <name>{slug}</name> vorausgefüllt. Überprüfen Sie den Inhalt, bevor Sie die Aufgabe erstellen.",
                 "priorityP0": "P0 — dringend",
                 "priorityP1": "P1",
                 "priorityP2": "P2",
@@ -3009,7 +3009,7 @@
                 "openFile": "{filename} öffnen",
                 "detachFile": "{filename} trennen",
                 "detachFailed": "Trennen fehlgeschlagen",
-                "attachmentsWorkOnly": "Anhänge sind nur bei Work-bezogenen Aufgaben verfügbar. Wähle im Details-Panel ein Work aus, um Dateien anzuhängen.",
+                "attachmentsWorkOnly": "Anhänge sind nur bei Work-bezogenen Aufgaben verfügbar. Wählen Sie im Details-Panel ein Work aus, um Dateien anzuhängen.",
                 "workNone": "Kein Work (Workspace)",
                 "workPlaceholder": "Work auswählen…",
                 "workUpdateError": "Work konnte nicht aktualisiert werden",
@@ -3612,9 +3612,9 @@
             },
             "taskTitle": "Aufgabe",
             "refusal": {
-                "blockersOpen": "Diese Aufgabe hat noch offene Blocker. Erledige oder entferne sie und verschiebe die Aufgabe dann erneut.",
-                "moveNotAllowed": "Diese Aufgabe hat sich geändert, seit die Seite geladen wurde. Lade die Seite neu und verschiebe die Aufgabe dann erneut.",
-                "notPermitted": "Nur Eigentümer, Zuständige, Freigebende und Prüfende dieser Aufgabe können sie verschieben. Bitte eine dieser Personen darum."
+                "blockersOpen": "Diese Aufgabe hat noch offene Blocker. Erledigen oder entfernen Sie diese und verschieben Sie die Aufgabe dann erneut.",
+                "moveNotAllowed": "Diese Aufgabe hat sich geändert, seit die Seite geladen wurde. Laden Sie die Seite neu und verschieben Sie die Aufgabe dann erneut.",
+                "notPermitted": "Nur Eigentümer, Zuständige, Freigebende und Prüfende dieser Aufgabe können sie verschieben. Bitten Sie eine dieser Personen darum."
             }
         },
         "skillsPage": {
@@ -3773,14 +3773,14 @@
                 "scopeWorkDesc": "Auf ein einzelnes Work beschränkt.",
                 "scopeIdeaDesc": "Auf eine einzelne Idee beschränkt.",
                 "scopeAgentDesc": "Gehört einem einzelnen Agent.",
-                "noMissions": "Noch keine Missionen — erstelle zuerst eine oder wähle einen anderen Bereich.",
+                "noMissions": "Noch keine Missionen. Erstellen Sie zuerst eine oder wählen Sie einen anderen Bereich.",
                 "noWorks": "Noch keine Works. Erstellen Sie zuerst eines oder wählen Sie einen anderen Bereich.",
-                "noIdeas": "Noch keine Ideen — erstelle zuerst eine oder wähle einen anderen Bereich.",
-                "noAgents": "Noch keine Agenten — erstelle zuerst einen oder wähle einen anderen Bereich.",
+                "noIdeas": "Noch keine Ideen. Erstellen Sie zuerst eine oder wählen Sie einen anderen Bereich.",
+                "noAgents": "Noch keine Agenten. Erstellen Sie zuerst einen oder wählen Sie einen anderen Bereich.",
                 "parentLabel": "Auswählen: {scope}",
                 "parentPlaceholder": "Auswählen…",
                 "pickParentHint": "Treffen Sie eine Auswahl, um fortzufahren ({scope}), oder wählen Sie den Bereich „Arbeitsbereich“.",
-                "nextDisabledReason": "Wähle ein übergeordnetes Element, um fortzufahren",
+                "nextDisabledReason": "Wählen Sie ein übergeordnetes Element, um fortzufahren",
                 "scopeSuffix": "Bereich:",
                 "detailsStepTitle": "Beschreiben Sie die Fähigkeit",
                 "titleLabel": "Titel",
@@ -3796,7 +3796,7 @@
                 "create": "Fähigkeit erstellen",
                 "creating": "Wird erstellt...",
                 "titleRequired": "Titel ist erforderlich.",
-                "parentRequired": "Wähle ein übergeordnetes Element für diesen Bereich.",
+                "parentRequired": "Wählen Sie ein übergeordnetes Element für diesen Bereich.",
                 "createFailed": "Fähigkeit konnte nicht erstellt werden",
                 "invocationLabel": "Aufruf-Slug (optional)",
                 "invocationPlaceholder": "plan",
@@ -4210,7 +4210,7 @@
             },
             "editDialog": {
                 "title": "Mission bearbeiten",
-                "description": "Ändere den Titel und die Beschreibung. Die Beschreibung wird als Markdown gespeichert: Wähle mit dem Umschalter Formatiert / Markdown den Editor und ziehe am Feld, um die Größe zu ändern.",
+                "description": "Ändern Sie den Titel und die Beschreibung. Die Beschreibung wird als Markdown gespeichert: Wählen Sie mit dem Umschalter Formatiert / Markdown den Editor und ziehen Sie am Feld, um die Größe zu ändern.",
                 "saved": "Mission aktualisiert"
             },
             "guardrails": {
@@ -4470,15 +4470,15 @@
                     "label": "Work-Typ",
                     "suggested": "Empfohlen",
                     "soon": "Bald",
-                    "repositoryNote": "Das Repository wählst du im nächsten Schritt. Diese Idee wird nicht mit dem Work verknüpft."
+                    "repositoryNote": "Das Repository wählen Sie im nächsten Schritt. Diese Idee wird nicht mit dem Work verknüpft."
                 },
                 "work": {
                     "label": "Zu verbesserndes Work",
                     "hint": "Sein Inhalt wird mit dieser Idee aktualisiert. Es muss mindestens einmal generiert worden sein.",
-                    "empty": "Du hast noch kein Work, das diese Idee verbessern kann.",
+                    "empty": "Sie haben noch kein Work, das diese Idee verbessern kann.",
                     "search": "Works suchen…",
                     "noMatch": "Kein Work passt zu dieser Suche.",
-                    "more": "Nur deine zuletzt geänderten Works werden angezeigt."
+                    "more": "Nur Ihre zuletzt geänderten Works werden angezeigt."
                 },
                 "plugins": {
                     "label": "Plugins",
@@ -4495,7 +4495,7 @@
                 "build": "Bauen",
                 "improve": "Dieses Work verbessern",
                 "improving": "{name} wird mit dieser Idee aktualisiert",
-                "failed": "Der Build wurde nicht gestartet. Bitte versuche es erneut."
+                "failed": "Der Build wurde nicht gestartet. Bitte versuchen Sie es erneut."
             },
             "detail": {
                 "live": "Live",
@@ -4657,19 +4657,19 @@
                     "title": "Häufige Fragen",
                     "q1": "Wie funktioniert die KI-Generierung?",
                     "a1": "Es läuft als kurze, geführte Pipeline ab:",
-                    "a1s1": "Beschreibe deinen Work – Thema, Zielgruppe und Ziel.",
+                    "a1s1": "Beschreiben Sie Ihr Work: Thema, Zielgruppe und Ziel.",
                     "a1s2": "Die KI recherchiert Quellen und erstellt Einträge, Kategorien und Tags.",
-                    "a1s3": "Prüfe und bearbeite oder regeneriere alles vor dem Veröffentlichen.",
+                    "a1s3": "Prüfen und bearbeiten Sie alles vor dem Veröffentlichen oder lassen Sie es neu generieren.",
                     "q2": "Wie verbinde ich GitHub?",
-                    "a2": "Verbinde ihn, um deine Works als Repositorys zu synchronisieren und bereitzustellen:",
-                    "a2s1": "Öffne Einstellungen → Integrationen und klicke bei GitHub auf Verbinden.",
-                    "a2s2": "Autorisiere Ever Works und wähle ein Konto oder eine Organisation.",
-                    "a2s3": "Wähle das Repository zum Synchronisieren oder Bereitstellen aus deinem Work.",
+                    "a2": "Verbinden Sie Ihr GitHub-Konto, um Ihre Works als Repositorys zu synchronisieren und bereitzustellen:",
+                    "a2s1": "Öffnen Sie Einstellungen → Integrationen und klicken Sie bei GitHub auf Verbinden.",
+                    "a2s2": "Autorisieren Sie Ever Works und wählen Sie ein Konto oder eine Organisation.",
+                    "a2s3": "Wählen Sie in Ihrem Work das Repository, das synchronisiert oder bereitgestellt werden soll.",
                     "q3": "Kann ich Elemente nach der Generierung bearbeiten?",
                     "a3": "Ja – jeder Eintrag bleibt jederzeit bearbeitbar:",
-                    "a3s1": "Öffne den Eintrag, um Titel, Inhalt oder Metadaten zu bearbeiten.",
-                    "a3s2": "Oder regeneriere einen einzelnen Eintrag für einen neuen KI-Entwurf.",
-                    "a3s3": "Speichere und deine Änderungen werden sofort übernommen.",
+                    "a3s1": "Öffnen Sie den Eintrag, um Titel, Inhalt oder Metadaten zu bearbeiten.",
+                    "a3s2": "Oder lassen Sie für einen einzelnen Eintrag einen neuen KI-Entwurf generieren.",
+                    "a3s3": "Speichern Sie, und Ihre Änderungen werden sofort übernommen.",
                     "learnMore": "Mehr erfahren"
                 },
                 "system": {
@@ -5292,6 +5292,18 @@
                     "signInRefused": "Anmeldung mit {provider} abgelehnt",
                     "appReadAppWorks": "{app} hat Ihre App Works gelesen",
                     "providerSettingsChanged": "Einstellungen von {provider} geändert"
+                },
+                "knowledge": {
+                    "moved": "{title}: Verschoben von {from} nach {to}",
+                    "edited": "{title}: Bearbeitet",
+                    "archived": "{title}: Archiviert",
+                    "unarchived": "{title}: Aus dem Archiv geholt",
+                    "deleted": "{title}: Gelöscht",
+                    "createdFromUpload": "{title}: Aus einer hochgeladenen Datei erstellt",
+                    "filed": "{title}: In einem Ordner abgelegt",
+                    "unfiled": "{title}: Aus dem Ordner entfernt",
+                    "exported": "{title}: Exportiert",
+                    "linksUpdated": "{title}: Links in {count, plural, one {# Dokument} other {# Dokumenten}} aktualisiert"
                 }
             },
             "pagination": {
@@ -7853,12 +7865,12 @@
             "status": {
                 "active": "Aktiv",
                 "notStarted": "Nicht gestartet",
-                "generating": "Generiere",
+                "generating": "Wird generiert",
                 "generated": "Generiert",
                 "error": "Fehler",
                 "cancelled": "Abgebrochen",
                 "idle": "Leerlauf",
-                "opening": "Öffne"
+                "opening": "Wird geöffnet"
             },
             "role": {
                 "owner": "Besitzer",
@@ -13028,7 +13040,7 @@
             },
             "fields": {
                 "title": "Titel",
-                "titlePlaceholder": "z. B. monatliche Stripe-Einnahmen von {amount}",
+                "titlePlaceholder": "z. B. Stripe: {amount}/Monat",
                 "description": "Beschreibung",
                 "descriptionPlaceholder": "Optionaler Kontext zu diesem Ziel",
                 "goalKind": "Art des Ziels",
@@ -13101,7 +13113,7 @@
             },
             "editDialog": {
                 "title": "Ziel bearbeiten",
-                "description": "Ändere den Titel und die Beschreibung. Die Beschreibung wird als Markdown gespeichert: Wähle mit dem Umschalter Formatiert / Markdown den Editor und ziehe am Feld, um die Größe zu ändern.",
+                "description": "Ändern Sie den Titel und die Beschreibung. Die Beschreibung wird als Markdown gespeichert: Wählen Sie mit dem Umschalter Formatiert / Markdown den Editor und ziehen Sie am Feld, um die Größe zu ändern.",
                 "saved": "Ziel aktualisiert"
             },
             "sections": {
@@ -15764,7 +15776,7 @@
             "slug": {
                 "required": "Slug ist erforderlich",
                 "format": "Slug darf nur Kleinbuchstaben, Zahlen und Bindestriche enthalten",
-                "maxLength": "Der Slug darf höchstens {max} Zeichen lang sein. Kürze ihn."
+                "maxLength": "Der Slug darf höchstens {max} Zeichen lang sein. Kürzen Sie ihn."
             },
             "name": {
                 "required": "Name ist erforderlich",
@@ -15947,7 +15959,7 @@
             "modeRich": "Formatiert",
             "modeMarkdown": "Markdown",
             "loading": "Editor wird geladen…",
-            "hintRich": "Wird als Markdown gespeichert. Nutze die Symbolleiste oder schreibe Markdown: ## Überschrift, - Liste, **fett**.",
+            "hintRich": "Wird als Markdown gespeichert. Nutzen Sie die Symbolleiste oder schreiben Sie Markdown: ## Überschrift, - Liste, **fett**.",
             "hintInline": "Wird als Markdown in einer Zeile gespeichert: **fett**, *kursiv*, `Code` und Links.",
             "richUnavailable": "Als Markdown angezeigt: Dieser Text enthält Formatierungen, die der formatierte Editor nicht erhalten kann (Bild, Fußnote, Aufgabenliste oder HTML).",
             "richUnavailableComplex": "Als Markdown angezeigt: Dieser Text ist für den formatierten Editor zu lang oder zu tief verschachtelt.",
@@ -15955,7 +15967,7 @@
             "resizeHint": "Ziehen oder Pfeiltasten verwenden, um die Größe zu ändern; Doppelklick passt sie wieder an den Text an.",
             "toolbarLabel": "Formatierung",
             "linkPrompt": "Linkadresse (https://…)",
-            "tooLong": "Zu lang: {count} von {max} Zeichen. Kürze den Text, um zu speichern.",
+            "tooLong": "Zu lang: {count} von {max} Zeichen. Kürzen Sie den Text, um zu speichern.",
             "toolbar": {
                 "bold": "Fett",
                 "italic": "Kursiv",

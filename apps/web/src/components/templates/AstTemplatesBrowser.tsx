@@ -60,7 +60,7 @@ export function AstTemplatesBrowser({
                 <button
                     type="button"
                     onClick={() => setFilter(null)}
-                    className={`block w-full text-left text-xs px-2 py-1.5 rounded ${
+                    className={`block w-full text-start text-xs px-2 py-1.5 rounded ${
                         !filter
                             ? 'bg-primary/10 text-primary'
                             : 'text-text-secondary dark:text-text-secondary-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark'
@@ -75,7 +75,7 @@ export function AstTemplatesBrowser({
                             key={cat}
                             type="button"
                             onClick={() => setFilter(cat)}
-                            className={`block w-full text-left text-xs px-2 py-1.5 rounded ${
+                            className={`block w-full text-start text-xs px-2 py-1.5 rounded ${
                                 filter === cat
                                     ? 'bg-primary/10 text-primary'
                                     : 'text-text-secondary dark:text-text-secondary-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark'

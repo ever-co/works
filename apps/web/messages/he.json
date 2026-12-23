@@ -5292,6 +5292,18 @@
                     "signInRefused": "ההתחברות עם {provider} נדחתה",
                     "appReadAppWorks": "{app} קרא את ה-App Works שלך",
                     "providerSettingsChanged": "ההגדרות של {provider} שונו"
+                },
+                "knowledge": {
+                    "moved": "{title}: הועבר מ{from} ל{to}",
+                    "edited": "{title}: נערך",
+                    "archived": "{title}: הועבר לארכיון",
+                    "unarchived": "{title}: הוצא מהארכיון",
+                    "deleted": "{title}: נמחק",
+                    "createdFromUpload": "{title}: נוצר מקובץ שהועלה",
+                    "filed": "{title}: תויק בתיקייה",
+                    "unfiled": "{title}: הוסר מהתיקייה",
+                    "exported": "{title}: בוצע ייצוא",
+                    "linksUpdated": "{title}: הקישורים עודכנו {count, plural, one {במסמך אחד} two {בשני מסמכים} other {ב־# מסמכים}}"
                 }
             },
             "pagination": {
@@ -13028,7 +13040,7 @@
             },
             "fields": {
                 "title": "כותרת",
-                "titlePlaceholder": "לדוגמה: הכנסה חודשית של {amount} מ-Stripe",
+                "titlePlaceholder": "למשל {amount} בחודש מ-Stripe",
                 "description": "תיאור",
                 "descriptionPlaceholder": "הקשר ליעד הזה (לא חובה)",
                 "goalKind": "סוג היעד",
