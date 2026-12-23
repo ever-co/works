@@ -17275,7 +17275,7 @@
             "loading": "Cargando el estado de salud…",
             "error": "No se pudo cargar el estado de salud.",
             "tryAgain": "Reintentar",
-            "footprint": "El historial se conserva por minuto durante 7 días y por hora durante 90 días: unas 10 000 mediciones por semana y computadora.",
+            "footprint": "El historial se conserva por minuto durante 7 días y por hora durante 90 días: unas 10.000 mediciones por semana y computadora.",
             "historyOff": "El historial está desactivado en esta implementación.",
             "refreshNow": "Actualizar ahora",
             "refreshUnavailable": "«Actualizar ahora» llega con la conexión del nodo. La próxima comprobación automática será en menos de un minuto.",

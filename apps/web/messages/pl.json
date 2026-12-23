@@ -11739,7 +11739,7 @@
                 "errors": {
                     "invalidName": "Nazwy zaczynają się od litery lub podkreślenia i zawierają tylko A–Z, 0–9 oraz _.",
                     "reservedName": "Nazwy zaczynające się od EVER_WORKS_ są zarezerwowane dla platformy.",
-                    "valueTooLarge": "Wartość może mieć najwyżej 65 536 bajtów.",
+                    "valueTooLarge": "Wartość może mieć najwyżej 65 536 bajtów.",
                     "controlCharacter": "Wartości nie mogą zawierać znaku NUL.",
                     "lengthMismatch": "Musi mieć dokładnie {expected} znaków — ta ma {actual}.",
                     "tooShort": "Musi mieć co najmniej {min} znaków.",
@@ -17276,7 +17276,7 @@
             "loading": "Wczytywanie kondycji…",
             "error": "Nie udało się wczytać kondycji.",
             "tryAgain": "Spróbuj ponownie",
-            "footprint": "Historia jest przechowywana przez 7 dni z dokładnością do minuty i przez 90 dni z dokładnością do godziny: około 10 000 próbek tygodniowo na komputer.",
+            "footprint": "Historia jest przechowywana przez 7 dni z dokładnością do minuty i przez 90 dni z dokładnością do godziny: około 10 000 próbek tygodniowo na komputer.",
             "historyOff": "Historia jest wyłączona w tym wdrożeniu.",
             "refreshNow": "Odśwież teraz",
             "refreshUnavailable": "Przycisk „Odśwież teraz” zacznie działać, gdy pojawi się połączenie z węzłem. Następne automatyczne sprawdzenie odbędzie się w ciągu minuty.",
