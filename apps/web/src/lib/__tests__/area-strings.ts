@@ -29,7 +29,7 @@ export interface AreaStrings {
     leftOut?: readonly string[];
     /** How many leaves the check reads, so a leaf that moves out of the group fails it. */
     leafCount?: number;
-    /** Values of the placeholders that are formatted as numbers or select a plural form. */
+    /** Values of the placeholders that are formatted as numbers or select a plural form, in English or in a translation. */
     numericValues?: Readonly<Record<string, number>>;
     /** Also require each plural form the language uses, and name the leaf of the area that lacks one. */
     requirePluralForms?: boolean;
@@ -92,10 +92,17 @@ function icuArguments(message: string): string[] {
     return [...new Set([...matches].map((match) => match[1]))];
 }
 
-/** A number for each placeholder the message formats, a recognizable token for the others, each tag kept. */
-function sampleValues(message: string, numericValues: Readonly<Record<string, number>>): Values {
+/**
+ * A number for each placeholder the message or its translation formats, a recognizable token for the
+ * others, each tag kept. A language may count what English shows as it is, as Arabic does with days.
+ */
+function sampleValues(
+    message: string,
+    numericValues: Readonly<Record<string, number>>,
+    translation = message,
+): Values {
     const values: Values = {};
-    const formatted = icuArguments(message);
+    const formatted = [...icuArguments(message), ...icuArguments(translation)];
     for (const name of placeholders(message)) {
         const isNumeric = formatted.includes(name) && name in numericValues;
         values[name] = isNumeric ? numericValues[name] : `⟦${name}⟧`;
@@ -291,7 +298,7 @@ export function describeAreaStrings(area: AreaStrings): void {
                     expect(missing, `${locale}: ${path} lacks plural forms`).toEqual([]);
                 }
 
-                const values = sampleValues(english, numericValues);
+                const values = sampleValues(english, numericValues, text);
                 const rendered = markup(path, values);
                 for (const token of tokensIn(englishMarkup(path, values))) {
                     expect(rendered, `${locale}: ${path} drops ${token}`).toContain(token);

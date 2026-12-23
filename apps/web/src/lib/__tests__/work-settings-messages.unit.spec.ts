@@ -9,13 +9,15 @@ import { localeNames, readLocaleBundle } from './locale-messages';
  * isolation, the default Agent, quality gates, activity sync, external references, website
  * configuration and advanced prompts. Every leaf must exist in each bundle with its own text,
  * keep the English placeholders and format. The App Works parts of the page (app spec, App
- * Launcher exposure, app checks, deleting an App Work) are not covered here.
+ * Launcher exposure, app checks) are not covered here; the dialog that deletes an App Work is.
  */
 describeAreaStrings({
     name: 'Work settings',
     root: 'dashboard.workDetail.settings',
     /** Example values, brand and feature names, and file names: the same text everywhere. */
     sameInEveryLocale: [
+        'deleteAppPreviewSize',
+        'deleteAppTargetEverWorksApps',
         'externalRefs.kinds.chat-channel.placeholder',
         'externalRefs.kinds.doc-database.placeholder',
         'externalRefs.kinds.meeting.placeholder',
@@ -36,6 +38,7 @@ describeAreaStrings({
         'budgets.spendByPlugin.columnPlugin': ['de', 'es', 'fr', 'id', 'it', 'pt', 'vi'],
         'committer.title': ['tr'],
         communityPrProcessing: ['th'],
+        deleteAppPreviewComponent: ['de', 'nl', 'vi'],
         description: ['fr'],
         'externalRefs.kinds.meeting.label': ['de'],
         repositoryTypeSuffix: ['it', 'nl'],
@@ -58,8 +61,8 @@ describeAreaStrings({
         'worksConfig.sourceTypes.awesomeReadme': ['nl', 'ru'],
     },
     /** The App Works parts of the page. */
-    leftOut: ['appSpec', 'appLauncher', 'qualityGates.appChecks', 'deleteApp*'],
-    leafCount: 514,
+    leftOut: ['appSpec', 'appLauncher', 'qualityGates.appChecks'],
+    leafCount: 540,
     /** Placeholders that select a plural form or format a number. */
     numericValues: { count: 3, remaining: 2, attempt: 4 },
 });

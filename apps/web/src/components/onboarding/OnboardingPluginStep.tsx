@@ -175,7 +175,7 @@ function FieldBasedPluginStep({
 
             <div className="flex items-center gap-3 pt-2">
                 <Button onClick={handleSave} loading={isSaving} size="sm">
-                    <Save className="w-4 h-4 mr-1.5" />
+                    <Save className="w-4 h-4 me-1.5" />
                     {t('saveButton')}
                 </Button>
 

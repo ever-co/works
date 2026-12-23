@@ -1,5 +1,6 @@
 'use server';
 
+import { getTranslations } from 'next-intl/server';
 import {
     worksAPI,
     type QuickCreateWorkRequest,
@@ -8,14 +9,8 @@ import {
 import { ApiResponseError } from '@/lib/api/server-api';
 import type { ActionResult } from '@/app/actions/plugins';
 
-/** How the wizard names a provider category of a provider refusal. */
-const PROVIDER_LABELS: Record<string, string> = {
-    pipeline: 'Pipeline',
-    ai: 'AI provider',
-    search: 'Search',
-    contentExtractor: 'Content extractor',
-    screenshot: 'Screenshot',
-};
+/** The provider categories of a refusal the wizard has a name for. */
+const NAMED_PROVIDERS = ['pipeline', 'ai', 'search', 'contentExtractor', 'screenshot'] as const;
 
 /**
  * The message the wizard shows for a failed quick-create. A provider refusal (the API's
@@ -23,20 +18,27 @@ const PROVIDER_LABELS: Record<string, string> = {
  * missing provider on its own line, so a visitor sees what to set up rather than only
  * "One or more selected providers are not available."
  */
-function quickCreateErrorMessage(error: unknown): string {
+async function quickCreateErrorMessage(error: unknown): Promise<string> {
+    const t = await getTranslations('onboarding.setup.console');
     if (!(error instanceof Error)) {
-        return 'Failed to start generation';
+        return t('errors.start');
     }
     const providerErrors =
         error instanceof ApiResponseError ? error.details?.providerErrors : undefined;
     if (!providerErrors || typeof providerErrors !== 'object' || Array.isArray(providerErrors)) {
-        return error.message || 'Failed to start generation';
+        return error.message || t('errors.start');
     }
+    const providerName = (category: string) => {
+        const named = NAMED_PROVIDERS.find((name) => name === category);
+        if (named === undefined) {
+            return category;
+        }
+        return t(`providers.${named}`);
+    };
     const lines = Object.entries(providerErrors as Record<string, unknown>)
         .filter(([, message]) => typeof message === 'string' && message.length > 0)
-        .map(
-            ([category, message]) =>
-                `${PROVIDER_LABELS[category] ?? category}: ${message as string}`,
+        .map(([category, message]) =>
+            t('providers.line', { provider: providerName(category), message: message as string }),
         );
     return [error.message, ...lines].filter(Boolean).join('\n');
 }
@@ -49,7 +51,7 @@ function quickCreateErrorMessage(error: unknown): string {
  */
 export async function quickCreateWorkAction(
     body: QuickCreateWorkRequest,
-): Promise<ActionResult<QuickCreateWorkResponse>> {
+): Promise<ActionResult<QuickCreateWorkResponse> & { code?: string }> {
     try {
         const data = await worksAPI.quickCreate(body);
         return { success: true, data };
@@ -57,7 +59,8 @@ export async function quickCreateWorkAction(
         console.error('Failed to quick-create work:', error);
         return {
             success: false,
-            error: quickCreateErrorMessage(error),
+            error: await quickCreateErrorMessage(error),
+            code: error instanceof ApiResponseError ? error.code : undefined,
         };
     }
 }

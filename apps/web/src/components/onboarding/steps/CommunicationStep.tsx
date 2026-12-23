@@ -133,7 +133,7 @@ export function CommunicationStep({
                                         {expanded ? t('slack.close') : t('slack.action')}
                                         <ChevronDown
                                             className={cn(
-                                                'ml-1.5 h-3.5 w-3.5 transition-transform',
+                                                'ms-1.5 h-3.5 w-3.5 transition-transform',
                                                 expanded && 'rotate-180',
                                             )}
                                         />
@@ -145,7 +145,7 @@ export function CommunicationStep({
                                             data-testid="onboarding-communication-connect-slack"
                                         >
                                             {t('slack.action')}
-                                            <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                                            <ArrowRight className="ms-1.5 h-3.5 w-3.5 rtl:rotate-180" />
                                         </Link>
                                     </Button>
                                 )}
