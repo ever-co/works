@@ -2979,6 +2979,8 @@
                     "unscheduled": "Eksekusi terjadwal dihapus",
                     "moved": "Dipindahkan dari {from} ke {to}",
                     "runStarted": "Eksekusi dimulai dengan agen",
+                    "runWaiting": "Eksekusi dengan agen menunggu dimulai",
+                    "runNotStarted": "Eksekusi dengan agen tidak dimulai",
                     "assigneeAdded": "Penerima tugas ditambahkan",
                     "assigneeRemoved": "Penerima tugas dihapus",
                     "blockerAdded": "Diblokir oleh tugas lain",

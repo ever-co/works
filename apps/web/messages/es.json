@@ -3010,6 +3010,8 @@
                     "unscheduled": "Ejecución programada eliminada",
                     "moved": "Movida de {from} a {to}",
                     "runStarted": "Ejecución iniciada con un agente",
+                    "runWaiting": "Ejecución con un agente en espera de iniciar",
+                    "runNotStarted": "La ejecución con un agente no se inició",
                     "assigneeAdded": "Responsable agregado",
                     "assigneeRemoved": "Responsable quitado",
                     "blockerAdded": "Bloqueada por otra tarea",

@@ -2979,6 +2979,8 @@
                     "unscheduled": "Usunięto zaplanowane uruchomienie",
                     "moved": "Przeniesiono z {from} do {to}",
                     "runStarted": "Uruchomienie rozpoczęte z agentem",
+                    "runWaiting": "Uruchomienie z agentem czeka na start",
+                    "runNotStarted": "Uruchomienie z agentem nie rozpoczęło się",
                     "assigneeAdded": "Dodano wykonawcę",
                     "assigneeRemoved": "Usunięto wykonawcę",
                     "blockerAdded": "Zablokowane przez inne zadanie",

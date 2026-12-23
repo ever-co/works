@@ -3010,6 +3010,8 @@
                     "unscheduled": "Exécution planifiée retirée",
                     "moved": "Déplacée de {from} à {to}",
                     "runStarted": "Exécution lancée avec un agent",
+                    "runWaiting": "Exécution avec un agent en attente de démarrage",
+                    "runNotStarted": "Exécution avec un agent non lancée",
                     "assigneeAdded": "Responsable ajouté",
                     "assigneeRemoved": "Responsable retiré",
                     "blockerAdded": "Bloquée par une autre tâche",

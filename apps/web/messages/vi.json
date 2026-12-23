@@ -2979,6 +2979,8 @@
                     "unscheduled": "Đã gỡ lượt chạy đã lên lịch",
                     "moved": "Đã chuyển từ {from} sang {to}",
                     "runStarted": "Đã bắt đầu chạy với một Agent",
+                    "runWaiting": "Đang chờ bắt đầu chạy với một Agent",
+                    "runNotStarted": "Không bắt đầu chạy với một Agent",
                     "assigneeAdded": "Đã thêm người phụ trách",
                     "assigneeRemoved": "Đã gỡ người phụ trách",
                     "blockerAdded": "Bị chặn bởi một Task khác",

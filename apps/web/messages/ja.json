@@ -2979,6 +2979,8 @@
                     "unscheduled": "予定の実行を取り消し",
                     "moved": "{from} から {to} に移動",
                     "runStarted": "エージェントで実行を開始",
+                    "runWaiting": "エージェントでの実行は開始待ち",
+                    "runNotStarted": "エージェントでの実行は開始されませんでした",
                     "assigneeAdded": "担当者を追加",
                     "assigneeRemoved": "担当者を削除",
                     "blockerAdded": "別のタスクでブロック中",

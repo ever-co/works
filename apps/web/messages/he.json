@@ -3010,6 +3010,8 @@
                     "unscheduled": "ההרצה המתוזמנת הוסרה",
                     "moved": "הועברה מ{from} ל{to}",
                     "runStarted": "הרצה התחילה עם סוכן",
+                    "runWaiting": "הרצה עם סוכן ממתינה להתחלה",
+                    "runNotStarted": "הרצה עם סוכן לא התחילה",
                     "assigneeAdded": "נוסף אחראי",
                     "assigneeRemoved": "הוסר אחראי",
                     "blockerAdded": "חסומה על ידי משימה אחרת",

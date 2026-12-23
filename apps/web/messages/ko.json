@@ -2979,6 +2979,8 @@
                     "unscheduled": "예약된 실행 삭제됨",
                     "moved": "{from}에서 {to}(으)로 이동됨",
                     "runStarted": "에이전트로 실행 시작됨",
+                    "runWaiting": "에이전트 실행 시작 대기 중",
+                    "runNotStarted": "에이전트 실행이 시작되지 않음",
                     "assigneeAdded": "담당자 추가됨",
                     "assigneeRemoved": "담당자 제거됨",
                     "blockerAdded": "다른 작업에 의해 차단됨",

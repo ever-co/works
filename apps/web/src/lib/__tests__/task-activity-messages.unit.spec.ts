@@ -7,7 +7,7 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Task activity',
     root: 'dashboard.tasksPage.activity',
-    leafCount: 29,
+    leafCount: 31,
     sameInEveryLocale: ['rows.line'],
     sameAsEnglishIn: {
         'rows.fields.description': ['fr'],

@@ -3225,6 +3225,8 @@
                     "unscheduled": "Scheduled run removed",
                     "moved": "Moved from {from} to {to}",
                     "runStarted": "Run started with an Agent",
+                    "runWaiting": "Run with an Agent waiting to start",
+                    "runNotStarted": "Run with an Agent did not start",
                     "assigneeAdded": "Assignee added",
                     "assigneeRemoved": "Assignee removed",
                     "blockerAdded": "Blocked by another Task",

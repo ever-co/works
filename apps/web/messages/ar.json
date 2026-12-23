@@ -3010,6 +3010,8 @@
                     "unscheduled": "أُزيل التشغيل المجدول",
                     "moved": "نُقلت من {from} إلى {to}",
                     "runStarted": "بدأ تشغيل مع وكيل",
+                    "runWaiting": "تشغيل مع وكيل بانتظار البدء",
+                    "runNotStarted": "لم يبدأ تشغيل مع وكيل",
                     "assigneeAdded": "تمت إضافة مكلَّف",
                     "assigneeRemoved": "تمت إزالة مكلَّف",
                     "blockerAdded": "معطَّلة بسبب مهمة أخرى",

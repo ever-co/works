@@ -2979,6 +2979,8 @@
                     "unscheduled": "Geplande run verwijderd",
                     "moved": "Verplaatst van {from} naar {to}",
                     "runStarted": "Run gestart met een agent",
+                    "runWaiting": "Run met een agent wacht op start",
+                    "runNotStarted": "Run met een agent niet gestart",
                     "assigneeAdded": "Verantwoordelijke toegevoegd",
                     "assigneeRemoved": "Verantwoordelijke verwijderd",
                     "blockerAdded": "Geblokkeerd door een andere taak",

@@ -2979,6 +2979,8 @@
                     "unscheduled": "已移除计划的运行",
                     "moved": "已从{from}移到{to}",
                     "runStarted": "已用智能体开始运行",
+                    "runWaiting": "用智能体运行正在等待开始",
+                    "runNotStarted": "未能用智能体开始运行",
                     "assigneeAdded": "已添加负责人",
                     "assigneeRemoved": "已移除负责人",
                     "blockerAdded": "被另一个任务阻塞",

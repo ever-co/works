@@ -2979,6 +2979,8 @@
                     "unscheduled": "Planlanan çalıştırma kaldırıldı",
                     "moved": "Taşındı: {from} → {to}",
                     "runStarted": "Bir ajanla çalıştırma başlatıldı",
+                    "runWaiting": "Bir ajanla çalıştırma başlamayı bekliyor",
+                    "runNotStarted": "Bir ajanla çalıştırma başlatılmadı",
                     "assigneeAdded": "Sorumlu eklendi",
                     "assigneeRemoved": "Sorumlu kaldırıldı",
                     "blockerAdded": "Başka bir görev tarafından engellendi",
