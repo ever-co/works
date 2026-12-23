@@ -421,6 +421,18 @@ describe('EverWorksOnboardingWizard — starts the generation by itself for a vi
         expect(await screen.findByTestId('onboarding-console-open-work')).toBeInTheDocument();
     });
 
+    it('gives the advice for a demo limit when its message is in another language', async () => {
+        quickCreateWorkAction.mockResolvedValueOnce({
+            success: false,
+            error: 'Das kostenlose Kontingent ist für heute aufgebraucht',
+            code: 'DEMO_AI_QUOTA',
+        });
+        render(wizard());
+
+        expect(await screen.findByText(/this is a demo with limits/i)).toBeInTheDocument();
+        expect(screen.queryByTestId('onboarding-console-retry')).not.toBeInTheDocument();
+    });
+
     it('starts nothing for a visitor who came without a prompt', async () => {
         window.history.replaceState({}, '', '/onboarding');
         render(wizard());

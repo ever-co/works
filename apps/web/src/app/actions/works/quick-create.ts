@@ -49,7 +49,7 @@ function quickCreateErrorMessage(error: unknown): string {
  */
 export async function quickCreateWorkAction(
     body: QuickCreateWorkRequest,
-): Promise<ActionResult<QuickCreateWorkResponse>> {
+): Promise<ActionResult<QuickCreateWorkResponse> & { code?: string }> {
     try {
         const data = await worksAPI.quickCreate(body);
         return { success: true, data };
@@ -58,6 +58,7 @@ export async function quickCreateWorkAction(
         return {
             success: false,
             error: quickCreateErrorMessage(error),
+            code: error instanceof ApiResponseError ? error.code : undefined,
         };
     }
 }

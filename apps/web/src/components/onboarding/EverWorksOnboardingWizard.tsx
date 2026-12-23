@@ -292,7 +292,8 @@ export function EverWorksOnboardingWizard({
             correlationId,
         });
         if (!result.success) {
-            throw new Error(result.error ?? t('console.errors.start'));
+            // The message is in the page's language, so the code tells the console what went wrong.
+            throw new Error(result.error ?? t('console.errors.start'), { cause: result.code });
         }
         return {
             workId: result.data?.work.id,

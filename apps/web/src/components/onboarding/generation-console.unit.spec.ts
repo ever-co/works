@@ -452,6 +452,36 @@ describe('nextStepsFor — what to do after an error', () => {
         expect(next.actions).toEqual(['retry']);
     });
 
+    it.each(['DEMO_DISABLED', 'DEMO_AI_QUOTA'])(
+        'knows a demo limit by its code when the message is in another language: %s',
+        (code) => {
+            const next = nextStepsFor(
+                'Das kostenlose Kontingent ist für heute aufgebraucht',
+                'start-failed',
+                t,
+                undefined,
+                code,
+            );
+            expect(next.hint).toMatch(/demo with limits/i);
+            expect(next.actions).toEqual(['dashboard']);
+        },
+    );
+
+    it.each(['DEMO_AI_BUSY', 'DEMO_MODEL_UNAVAILABLE'])(
+        'knows a busy demo AI by its code when the message is in another language: %s',
+        (code) => {
+            const next = nextStepsFor(
+                'Die Demo-KI ist ausgelastet',
+                'start-failed',
+                t,
+                undefined,
+                code,
+            );
+            expect(next.hint).toMatch(/wait/i);
+            expect(next.actions).toEqual(['retry']);
+        },
+    );
+
     it('asks a visitor whose session ended to sign in again', () => {
         const next = nextStepsFor(undefined, 'lost', t, 'unauthenticated');
         expect(next.hint).toMatch(/sign in/i);

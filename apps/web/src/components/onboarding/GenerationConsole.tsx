@@ -100,7 +100,9 @@ export function GenerationConsole({
         state.phase === 'failed' ||
         state.phase === 'cancelled' ||
         state.phase === 'lost';
-    const next = failed ? nextStepsFor(state.error, state.phase, t, state.stopReason) : null;
+    const next = failed
+        ? nextStepsFor(state.error, state.phase, t, state.stopReason, state.errorCode)
+        : null;
     const running = state.phase === 'starting' || state.phase === 'generating';
     const showProgress = state.phase === 'generating' || isTerminalPhase(state.phase);
     const progress = state.progress ?? 0;

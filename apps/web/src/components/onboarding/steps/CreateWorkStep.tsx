@@ -170,7 +170,8 @@ export function CreateWorkStep({
             onGenerationStarted?.(started);
         } catch (cause) {
             const message = cause instanceof Error ? cause.message : String(cause);
-            run.startFailed(message || tConsole('errors.start'));
+            const code = cause instanceof Error ? cause.cause : undefined;
+            run.startFailed(message || tConsole('errors.start'), code);
             onBusyChange?.(false);
         } finally {
             setSubmitting(false);

@@ -136,6 +136,7 @@ export function useGenerationConsole({
         start: () => dispatch({ type: 'start', at: nowIso() }),
         started: (work: { id: string; slug: string; name: string }) =>
             dispatch({ type: 'started', work, at: nowIso() }),
-        startFailed: (message: string) => dispatch({ type: 'startFailed', message, at: nowIso() }),
+        startFailed: (message: string, code?: unknown) =>
+            dispatch({ type: 'startFailed', message, code, at: nowIso() }),
     };
 }

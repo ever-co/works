@@ -85,4 +85,15 @@ describe('quickCreateWorkAction', () => {
             error: 'captcha verification failed',
         });
     });
+
+    it('answers with the code of an API error, which reads the same in every language', async () => {
+        quickCreateMock.mockRejectedValue(
+            new ApiResponseError('Das Kontingent ist aufgebraucht', 429, 'DEMO_AI_QUOTA'),
+        );
+
+        await expect(quickCreateWorkAction(body)).resolves.toMatchObject({
+            success: false,
+            code: 'DEMO_AI_QUOTA',
+        });
+    });
 });

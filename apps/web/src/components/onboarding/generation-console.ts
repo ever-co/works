@@ -1,4 +1,5 @@
 import type { useTranslations } from 'next-intl';
+import { demoErrorKey } from '@/lib/demo/demo-errors';
 import { GenerateStatusType } from '@/lib/api/enums';
 import type { GenerateStatus, GenerationStepLog } from '@/lib/api/types-only';
 import { ROUTES } from '@/lib/constants';
@@ -78,6 +79,7 @@ export interface ConsoleState {
     readonly progress?: number;
     readonly itemsProcessed?: number;
     readonly error?: string;
+    readonly errorCode?: unknown;
     /** Consecutive status polls that came back empty. */
     readonly failedPolls: number;
     /** Set in the `lost` phase: why the status stopped being read. */
@@ -89,7 +91,13 @@ export interface ConsoleState {
 export type ConsoleEvent =
     | { readonly type: 'start'; readonly at: string }
     | { readonly type: 'started'; readonly work: StartedWork; readonly at: string }
-    | { readonly type: 'startFailed'; readonly message: string; readonly at: string }
+    | {
+          readonly type: 'startFailed';
+          readonly message: string;
+          /** The API's error code, when it sent one. */
+          readonly code?: unknown;
+          readonly at: string;
+      }
     | { readonly type: 'status'; readonly status: Partial<GenerateStatus>; readonly at: string }
     | { readonly type: 'pollFailed'; readonly at: string }
     | {
@@ -167,6 +175,7 @@ function reduceConsole(state: ConsoleState, event: ConsoleEvent, t: ConsoleTexts
                 startedAt: event.at,
                 endedAt: undefined,
                 error: undefined,
+                errorCode: undefined,
                 // A retry is a new run: the last run's position means nothing.
                 step: undefined,
                 progress: undefined,
@@ -199,6 +208,7 @@ function reduceConsole(state: ConsoleState, event: ConsoleEvent, t: ConsoleTexts
                 ...state,
                 phase: 'start-failed',
                 error: event.message,
+                errorCode: event.code,
                 endedAt: event.at,
                 lines: append(state.lines, [
                     line(event.at, 'error', event.message, state.attempts, 'start-failed'),
@@ -437,6 +447,7 @@ export function nextStepsFor(
     phase: ConsolePhase,
     t: ConsoleTexts,
     stopReason?: PollStopReason,
+    errorCode?: unknown,
 ): NextSteps {
     if (phase === 'lost') {
         if (stopReason === 'unauthenticated') {
@@ -467,14 +478,21 @@ export function nextStepsFor(
     }
     const text = message ?? '';
     // Platform demo mode: the web already words the API's demo codes
-    // (`demo.errors.*`); a limit is not something "Try again" can get past.
-    if (/demo AI is busy|demo AI model is temporarily unavailable/i.test(text)) {
+    // (`demo.errors.*`) in the page's language, so the code is read before the
+    // text; a limit is not something "Try again" can get past.
+    const demoKey = demoErrorKey(errorCode);
+    const isDemoBusy = demoKey === 'aiBusy' || demoKey === 'modelUnavailable';
+    if (isDemoBusy || /demo AI is busy|demo AI model is temporarily unavailable/i.test(text)) {
         return {
             hint: t('hints.demoBusy'),
             actions: ['retry'],
         };
     }
-    if (/not available in the demo|demo AI quota|demo workspace has used/i.test(text)) {
+    const isDemoLimit = demoKey === 'disabled' || demoKey === 'aiQuota';
+    if (
+        isDemoLimit ||
+        /not available in the demo|demo AI quota|demo workspace has used/i.test(text)
+    ) {
         return {
             hint: t('hints.demoLimit'),
             actions: ['dashboard'],
