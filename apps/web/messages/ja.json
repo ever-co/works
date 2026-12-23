@@ -5060,6 +5060,7 @@
                     "deleted": "{title}: 削除",
                     "createdFromUpload": "{title}: アップロードしたファイルから作成",
                     "filed": "{title}: フォルダーに登録",
+                    "unfiled": "{title}: 未分類に移動",
                     "exported": "{title}: エクスポート",
                     "linksUpdated": "{title}: {count, plural, other {# 件のドキュメント}}のリンクを更新"
                 }

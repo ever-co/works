@@ -13,6 +13,7 @@ export type KnowledgeSummaryKey =
     | 'knowledge.deleted'
     | 'knowledge.createdFromUpload'
     | 'knowledge.filed'
+    | 'knowledge.unfiled'
     | 'knowledge.exported'
     | 'knowledge.linksUpdated';
 
@@ -34,7 +35,6 @@ const TITLE_ONLY_KINDS: Record<string, KnowledgeSummaryKey> = {
     kb_document_archived: 'knowledge.archived',
     kb_document_unarchived: 'knowledge.unarchived',
     kb_document_deleted: 'knowledge.deleted',
-    kb_document_filed: 'knowledge.filed',
     kb_document_exported: 'knowledge.exported',
 };
 
@@ -75,6 +75,18 @@ function createdSentence(
     return { key: 'knowledge.createdFromUpload', title };
 }
 
+/** Filing stores the folder the document went to; taking it out of its folder stores `null`. */
+function filedSentence(title: string, details: Record<string, unknown>): KnowledgeSentence | null {
+    if (details.toFolderId === null) {
+        return { key: 'knowledge.unfiled', title };
+    }
+    const folderId = filledText(details.toFolderId);
+    if (folderId === null) {
+        return null;
+    }
+    return { key: 'knowledge.filed', title };
+}
+
 function linksSentence(title: string, details: Record<string, unknown>): KnowledgeSentence | null {
     const count = details.documentsTouched;
     if (typeof count !== 'number') {
@@ -103,6 +115,9 @@ export function knowledgeActivitySentence(
     }
     if (row.actionType === 'kb_document_updated') {
         return updateSentence(title, details);
+    }
+    if (row.actionType === 'kb_document_filed') {
+        return filedSentence(title, details);
     }
     if (row.actionType === 'kb_document_created') {
         return createdSentence(title, details);

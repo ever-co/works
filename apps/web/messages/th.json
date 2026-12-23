@@ -5060,6 +5060,7 @@
                     "deleted": "{title}: ลบแล้ว",
                     "createdFromUpload": "{title}: สร้างจากไฟล์ที่อัปโหลด",
                     "filed": "{title}: จัดเก็บในโฟลเดอร์แล้ว",
+                    "unfiled": "{title}: นำออกจากโฟลเดอร์แล้ว",
                     "exported": "{title}: ส่งออกแล้ว",
                     "linksUpdated": "{title}: อัปเดตลิงก์ใน {count, plural, other {# เอกสาร}}แล้ว"
                 }

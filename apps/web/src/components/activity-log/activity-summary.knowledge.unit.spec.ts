@@ -155,6 +155,26 @@ describe('Activity summary of knowledge document rows', () => {
         expect(summaryIn('ru', row)).toBe('Refund policy: Ссылки обновлены в 1 документе');
     });
 
+    it('says the document was taken out of its folder when the filed row has no folder', () => {
+        const row = documentRow('kb_document_filed', 'Filed knowledge document Refund policy', {
+            ...DOCUMENT,
+            fromFolderId: 'folder-1',
+            toFolderId: null,
+        });
+
+        expect(summaryIn('en', row)).toBe('Refund policy: Taken out of its folder');
+        expect(summaryIn('de', row)).toBe('Refund policy: Aus dem Ordner entfernt');
+    });
+
+    it('keeps the stored summary of a filed row that does not say where the document went', () => {
+        const row = documentRow('kb_document_filed', 'Filed knowledge document Refund policy', {
+            ...DOCUMENT,
+            fromFolderId: 'folder-1',
+        });
+
+        expect(summaryIn('de', row)).toBe('Filed knowledge document Refund policy');
+    });
+
     it('keeps the stored summary of a row written before rows kept the title', () => {
         const row = documentRow(
             'kb_document_archived',
@@ -168,6 +188,16 @@ describe('Activity summary of knowledge document rows', () => {
         );
 
         expect(summaryIn('de', row)).toBe('Archived knowledge document Refund policy');
+    });
+
+    it('keeps the stored summary of a row whose title is empty', () => {
+        const row = documentRow('kb_document_archived', 'Archived knowledge document', {
+            ...DOCUMENT,
+            title: '  ',
+            folderId: null,
+        });
+
+        expect(summaryIn('de', row)).toBe('Archived knowledge document');
     });
 
     it('keeps the stored summary of a kind it has no sentence for', () => {

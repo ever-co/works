@@ -5060,6 +5060,7 @@
                     "deleted": "{title}: Verwijderd",
                     "createdFromUpload": "{title}: Gemaakt van een geüpload bestand",
                     "filed": "{title}: In een map ingedeeld",
+                    "unfiled": "{title}: Uit de map gehaald",
                     "exported": "{title}: Geëxporteerd",
                     "linksUpdated": "{title}: Links bijgewerkt in {count, plural, one {# document} other {# documenten}}"
                 }

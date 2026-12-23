@@ -5060,6 +5060,7 @@
                     "deleted": "{title}: हटाया गया",
                     "createdFromUpload": "{title}: अपलोड की गई फ़ाइल से बनाया गया",
                     "filed": "{title}: एक फ़ोल्डर में दर्ज किया गया",
+                    "unfiled": "{title}: फ़ोल्डर से हटाया गया",
                     "exported": "{title}: निर्यात किया गया",
                     "linksUpdated": "{title}: {count, plural, one {# दस्तावेज़} other {# दस्तावेज़ों}} में लिंक अपडेट किए गए"
                 }

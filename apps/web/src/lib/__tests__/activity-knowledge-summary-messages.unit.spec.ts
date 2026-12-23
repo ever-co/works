@@ -9,7 +9,7 @@ describeAreaStrings({
     name: 'Activity knowledge document rows',
     root: 'dashboard.activity.summary',
     groups: ['knowledge'],
-    leafCount: 9,
+    leafCount: 10,
     numericValues: { count: 3 },
     requirePluralForms: true,
 });

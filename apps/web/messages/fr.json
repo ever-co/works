@@ -5301,6 +5301,7 @@
                     "deleted": "{title} : Supprimé",
                     "createdFromUpload": "{title} : Créé à partir d’un fichier téléversé",
                     "filed": "{title} : Classé dans un dossier",
+                    "unfiled": "{title} : Retiré du dossier",
                     "exported": "{title} : Exporté",
                     "linksUpdated": "{title} : Liens mis à jour dans {count, plural, one {# document} other {# documents}}"
                 }

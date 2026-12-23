@@ -5060,6 +5060,7 @@
                     "deleted": "{title}：已删除",
                     "createdFromUpload": "{title}：已从上传的文件创建",
                     "filed": "{title}：已归入文件夹",
+                    "unfiled": "{title}：已从文件夹中移出",
                     "exported": "{title}：已导出",
                     "linksUpdated": "{title}：已更新 {count, plural, other {# 个文档}}中的链接"
                 }

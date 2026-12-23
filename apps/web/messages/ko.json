@@ -5060,6 +5060,7 @@
                     "deleted": "{title}: 삭제됨",
                     "createdFromUpload": "{title}: 업로드한 파일에서 생성됨",
                     "filed": "{title}: 폴더에 분류됨",
+                    "unfiled": "{title}: 미분류로 이동됨",
                     "exported": "{title}: 내보냄",
                     "linksUpdated": "{title}: 문서 {count, plural, other {#개}}의 링크 업데이트됨"
                 }
