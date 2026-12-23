@@ -355,12 +355,12 @@ export const BACKUP_EXCLUSIONS: readonly BackupExclusion[] = Object.freeze([
 	Object.freeze({
 		code: 'protected_conversations' as const,
 		summary:
-			'The title and settings of a conversation when they carry a protected reply or cannot be read. That conversation appears as id, owner, workspace and dates only.'
+			'The title of a conversation when its title or settings carry a protected reply or cannot be read. That conversation appears as id, owner, workspace and dates only.'
 	}),
 	Object.freeze({
 		code: 'chat_messages' as const,
 		summary:
-			'The messages and participants of AI chats. Each conversation appears by its title, settings and dates only.'
+			'The messages, participants and settings of AI chats. Each conversation appears with its title, owner, model and dates.'
 	}),
 	Object.freeze({
 		code: 'working_records' as const,

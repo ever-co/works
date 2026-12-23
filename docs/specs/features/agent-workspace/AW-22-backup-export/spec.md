@@ -366,10 +366,10 @@ Everything not in this table is exported in full regardless of age.
     7. The platform-administrator flag.
     8. Vector embeddings and their coordinates, because they are derived and regenerate on demand.
     9. Internal caches and the delivery outbox.
-    10. The title and settings of a conversation when they carry a protected reply or cannot be
+    10. The title of a conversation when its title or settings carry a protected reply or cannot be
         read. That conversation appears as id, owner, workspace and dates only.
-    11. The messages and participants of AI chats. Each conversation appears by its title, settings
-        and dates only.
+    11. The messages, participants and settings of AI chats. Each conversation appears with its
+        title, owner, model and dates.
     12. Memory facts, events from connected tools, Fleet sessions and machine history, automatic
         reviews, safety refusals, Work SI records, idea attachment links, reading and onboarding
         progress, and backup history.
