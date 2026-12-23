@@ -7,7 +7,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { localeMessages } from './locale-messages';
 
 const { axis } = vi.hoisted(() => ({
-    axis: { label: (_cents: number): string => '' },
+    axis: { label: (_cents: number): string => '', width: 0 as number | string },
 }));
 
 vi.mock('@/i18n/navigation', () => ({
@@ -19,8 +19,9 @@ vi.mock('recharts', () => ({
     ResponsiveContainer: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
     Tooltip: () => null,
     XAxis: () => null,
-    YAxis: ({ tickFormatter }: { tickFormatter: (cents: number) => string }) => {
-        axis.label = tickFormatter;
+    YAxis: (props: { tickFormatter: (cents: number) => string; width: number | string }) => {
+        axis.label = props.tickFormatter;
+        axis.width = props.width;
         return null;
     },
 }));
@@ -31,6 +32,8 @@ import { SpendTrendCard } from '@/components/dashboard/SpendTrendCard';
 import { StatsOverview } from '@/components/dashboard/StatsOverview';
 import { TopPluginsCard } from '@/components/dashboard/TopPluginsCard';
 import { CostsByModelList } from '@/components/settings/costs/CostsByModelList';
+import { CostsDailyStackedChart } from '@/components/settings/costs/CostsDailyStackedChart';
+import { UsageByDayChart } from '@/components/settings/usage/UsageByDayChart';
 
 const SOURCE_DIR = resolve(process.cwd(), 'src');
 
@@ -46,6 +49,17 @@ const ALLOWED: Readonly<Record<string, string>> = {
     'lib/utils/money.ts': 'the one place that writes money',
     'lib/ai/tools/reports.ts': 'written for the model, with English labels',
     'components/works/detail/history/HistoryTable.tsx': 'a column that is switched off',
+};
+
+const DAYS = [{ day: '2026-05-01', costCents: 140_000 }];
+const USAGE_ROWS = [{ key: '2026-05-01', label: '2026-05-01', units: 1, costCents: 140_000 }];
+const COSTS_CHART = {
+    series: [{ key: 'a1', label: 'Garden researcher', costCents: 140_000 }],
+    days: [{ day: '2026-05-01', totalCostCents: 140_000, costs: { a1: 140_000 } }],
+    emptyLabel: '',
+    otherLabel: '',
+    unattributedLabel: '',
+    unknownAgentLabel: '',
 };
 
 function pageSources(): string[] {
@@ -138,6 +152,17 @@ describe('money in the language of the page', () => {
             />,
         );
         expect(axis.label(1_200)).toBe('12\u00a0$');
+    });
+
+    it.each([
+        ['the dashboard', <SpendTrendCard key="a" buckets={DAYS} currency="usd" periodLabel="" />],
+        ['Usage', <UsageByDayChart key="b" rows={USAGE_ROWS} emptyLabel="" />],
+        ['Costs', <CostsDailyStackedChart key="c" {...COSTS_CHART} />],
+    ])('has room for the whole amount beside the chart of %s', (_name, chart) => {
+        axis.width = 0;
+        renderIn('de', chart);
+        // A fixed width cut the first digits off: 1,400 dollars read "400".
+        expect(axis.width).toBe('auto');
     });
 
     it('on the costs of each model', () => {
