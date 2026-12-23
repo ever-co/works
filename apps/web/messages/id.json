@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "Tambah yang ada",
                 "newTask": "Tugas Baru",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> selesai",
+                "openCount": "{count, plural, other {# Tugas terbuka}}",
+                "noneYet": "Belum ada Tugas",
+                "allComplete": "Semua Tugas selesai",
+                "scopes": {
+                    "workId": "di Work ini",
+                    "missionId": "di Misi ini",
+                    "ideaId": "di Ide ini"
+                },
                 "assignTitle": "Tambahkan Tugas yang ada",
                 "assignSubtitle": "Pilih Tugas dari Daftar tunggu Anda alih-alih membuat yang baru.",
                 "assignSearchPlaceholder": "Cari Tugas…",

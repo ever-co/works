@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "Aggiungi esistente",
                 "newTask": "Nuovo Task",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> completati",
+                "openCount": "{count, plural, one {# Task aperto} other {# Task aperti}}",
+                "noneYet": "Ancora nessun Task",
+                "allComplete": "Tutti i Task completati",
+                "scopes": {
+                    "workId": "in questo Work",
+                    "missionId": "in questa Missione",
+                    "ideaId": "in questa Idea"
+                },
                 "assignTitle": "Aggiungi un Task esistente",
                 "assignSubtitle": "Scegli un Task dal tuo backlog invece di crearne un altro.",
                 "assignSearchPlaceholder": "Cerca Task…",

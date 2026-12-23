@@ -2861,6 +2861,15 @@
             "scopedSection": {
                 "addExisting": "הוספת משימה קיימת",
                 "newTask": "משימה חדשה",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> הושלמו",
+                "openCount": "{count, plural, one {משימה פתוחה אחת} two {שתי משימות פתוחות} other {# משימות פתוחות}}",
+                "noneYet": "אין משימות עדיין",
+                "allComplete": "כל המשימות הושלמו",
+                "scopes": {
+                    "workId": "ב-Work הזה",
+                    "missionId": "ביוזמה הזו",
+                    "ideaId": "ברעיון הזה"
+                },
                 "assignTitle": "הוספת משימה קיימת",
                 "assignSubtitle": "בחרו משימה מתור ההמתנה במקום ליצור משימה נוספת.",
                 "assignSearchPlaceholder": "חיפוש משימות…",

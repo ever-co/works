@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "Thêm Task có sẵn",
                 "newTask": "Task mới",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> hoàn thành",
+                "openCount": "{count, plural, other {# Task đang mở}}",
+                "noneYet": "Chưa có Task nào",
+                "allComplete": "Đã hoàn thành mọi Task",
+                "scopes": {
+                    "workId": "trong Work này",
+                    "missionId": "trong Sứ mệnh này",
+                    "ideaId": "trong Ý tưởng này"
+                },
                 "assignTitle": "Thêm một Task có sẵn",
                 "assignSubtitle": "Chọn một Task từ Hàng đợi của bạn thay vì tạo thêm Task mới.",
                 "assignSearchPlaceholder": "Tìm Task…",

@@ -3076,6 +3076,15 @@
             "scopedSection": {
                 "addExisting": "Add existing",
                 "newTask": "New Task",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> done",
+                "openCount": "{count, plural, one {# open Task} other {# open Tasks}}",
+                "noneYet": "No Tasks yet",
+                "allComplete": "All Tasks complete",
+                "scopes": {
+                    "workId": "Work-scoped",
+                    "missionId": "Mission-scoped",
+                    "ideaId": "Idea-scoped"
+                },
                 "assignTitle": "Add an existing Task",
                 "assignSubtitle": "Pick a Task from your backlog instead of creating another one.",
                 "assignSearchPlaceholder": "Search Tasks…",

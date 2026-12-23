@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "Bestaande Taak toevoegen",
                 "newTask": "Nieuwe Taak",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> klaar",
+                "openCount": "{count, plural, one {# open Taak} other {# open Taken}}",
+                "noneYet": "Nog geen Taken",
+                "allComplete": "Alle Taken voltooid",
+                "scopes": {
+                    "workId": "in dit Work",
+                    "missionId": "in deze Missie",
+                    "ideaId": "in dit Idee"
+                },
                 "assignTitle": "Een bestaande Taak toevoegen",
                 "assignSubtitle": "Kies een Taak uit je backlog in plaats van een nieuwe te maken.",
                 "assignSearchPlaceholder": "Taken zoeken…",

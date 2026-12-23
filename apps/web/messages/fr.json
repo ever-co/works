@@ -2861,6 +2861,15 @@
             "scopedSection": {
                 "addExisting": "Ajouter une existante",
                 "newTask": "Nouvelle Tâche",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> terminées",
+                "openCount": "{count, plural, one {# Tâche ouverte} other {# Tâches ouvertes}}",
+                "noneYet": "Aucune Tâche pour l’instant",
+                "allComplete": "Toutes les Tâches sont terminées",
+                "scopes": {
+                    "workId": "dans ce Work",
+                    "missionId": "dans cette Mission",
+                    "ideaId": "dans cette Idée"
+                },
                 "assignTitle": "Ajouter une Tâche existante",
                 "assignSubtitle": "Choisissez une Tâche dans « En attente » au lieu d’en créer une autre.",
                 "assignSearchPlaceholder": "Rechercher des Tâches…",

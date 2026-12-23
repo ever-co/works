@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "기존 작업 추가",
                 "newTask": "새 작업",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> 완료",
+                "openCount": "{count, plural, other {열린 작업 #개}}",
+                "noneYet": "아직 작업이 없습니다",
+                "allComplete": "모든 작업 완료",
+                "scopes": {
+                    "workId": "이 Work에서",
+                    "missionId": "이 미션에서",
+                    "ideaId": "이 아이디어에서"
+                },
                 "assignTitle": "기존 작업 추가",
                 "assignSubtitle": "새로 만드는 대신 대기열에서 작업을 선택하세요.",
                 "assignSearchPlaceholder": "작업 검색…",

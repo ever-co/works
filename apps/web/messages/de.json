@@ -2861,6 +2861,15 @@
             "scopedSection": {
                 "addExisting": "Vorhandene hinzufügen",
                 "newTask": "Neue Aufgabe",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> erledigt",
+                "openCount": "{count, plural, one {# offene Aufgabe} other {# offene Aufgaben}}",
+                "noneYet": "Noch keine Aufgaben",
+                "allComplete": "Alle Aufgaben abgeschlossen",
+                "scopes": {
+                    "workId": "in diesem Work",
+                    "missionId": "in dieser Mission",
+                    "ideaId": "in dieser Idee"
+                },
                 "assignTitle": "Vorhandene Aufgabe hinzufügen",
                 "assignSubtitle": "Wählen Sie eine Aufgabe aus Ihrem Backlog, statt eine neue zu erstellen.",
                 "assignSearchPlaceholder": "Aufgaben suchen…",
