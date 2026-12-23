@@ -72,7 +72,9 @@ The module is registered globally in `ApiModule`:
 // apps/api/src/api.module.ts
 @Module({
 	imports: [
-		ThrottlerModule.forRoot(throttlerConfig)
+		ThrottlerModule.forRootAsync({
+			useFactory: () => buildThrottlerConfig()
+		})
 		// ...
 	],
 	providers: [
@@ -84,6 +86,8 @@ The module is registered globally in `ApiModule`:
 })
 export class ApiModule {}
 ```
+
+`buildThrottlerConfig()` returns the windows above and adds the shared counter when one is set (see [Storage Backends](#storage-backends)).
 
 ## How Multi-Tier Throttling Works
 
@@ -176,19 +180,15 @@ Retry-After: 42          (only on 429 responses)
 
 ## Storage Backends
 
-By default, Throttler uses in-memory storage. For multi-instance deployments, switch to Redis:
+By default, each API process counts in its own memory. With several API replicas, set `THROTTLER_REDIS_URL` to the same Redis on every one of them, so that they share one count:
 
-```typescript
-import { ThrottlerStorageRedisService } from '@nestjs/throttler-storage-redis';
-
-ThrottlerModule.forRoot({
-	throttlers: throttlerConfig.throttlers,
-	storage: new ThrottlerStorageRedisService({
-		host: process.env.REDIS_HOST || 'localhost',
-		port: parseInt(process.env.REDIS_PORT || '6379')
-	})
-});
+```bash
+THROTTLER_REDIS_URL=redis://your-redis.example.com:6379
 ```
+
+This needs no code change. `buildThrottlerConfig()` in `apps/api/src/config/throttler.config.ts` reads the variable and adds the Redis storage, whose package (`@nest-lab/throttler-storage-redis`) is already a dependency of the API.
+
+If this storage cannot be set up when the API starts, the API logs a warning and starts anyway. The Work SI routes that depend on it then answer `503`, and all other routes count in memory (see [Running Work SI and Company SI](../work-si-hosting.md)).
 
 ## Best Practices
 
@@ -221,7 +221,7 @@ Check if the route uses the `@Public()` decorator -- this skips authentication b
 
 ### Multiple instances counting separately
 
-In production with multiple API replicas, each instance maintains its own in-memory counter. Use Redis storage (shown above) so all instances share a single counter pool.
+In production with multiple API replicas, each instance maintains its own in-memory counter. Set `THROTTLER_REDIS_URL` on every replica so all instances share one count (see [Storage Backends](#storage-backends)).
 
 ## Related Documentation
 
