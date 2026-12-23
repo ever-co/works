@@ -10,11 +10,8 @@ import { Settings, Power, PowerOff, ExternalLink } from 'lucide-react';
 import { PluginIcon } from './PluginIcon';
 import { PluginEnablePanel } from './PluginEnablePanel';
 import { PluginDisableWarning } from './PluginDisableWarning';
-import {
-    getCategoryLabel,
-    getCapabilityLabel,
-    HIDDEN_CAPABILITIES,
-} from '@/lib/utils/plugin-category-icons';
+import { HIDDEN_CAPABILITIES } from '@/lib/utils/plugin-category-icons';
+import { usePluginNames } from './use-plugin-names';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
 
 interface PluginCardProps {
@@ -42,6 +39,7 @@ function safeExternalUrl(raw: string | undefined | null): string | undefined {
 
 export function PluginCard({ plugin }: PluginCardProps) {
     const t = useTranslations('dashboard.plugins');
+    const { categoryName, capabilityName } = usePluginNames();
 
     const {
         isPending,
@@ -111,14 +109,14 @@ export function PluginCard({ plugin }: PluginCardProps) {
                 {/* Capability tags */}
                 <div className="flex flex-wrap gap-1 mb-auto">
                     <span className="text-[11px] px-1.5 py-0.5 rounded-md bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark">
-                        {getCategoryLabel(plugin.category)}
+                        {categoryName(plugin.category)}
                     </span>
                     {visibleCaps.slice(0, 2).map((cap) => (
                         <span
                             key={cap}
                             className="text-[11px] px-1.5 py-0.5 rounded-md bg-surface-tertiary dark:bg-white/6 text-text-muted dark:text-text-muted-dark"
                         >
-                            {getCapabilityLabel(cap)}
+                            {capabilityName(cap)}
                         </span>
                     ))}
                     {visibleCaps.length > 2 && (

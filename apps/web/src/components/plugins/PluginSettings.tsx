@@ -30,7 +30,7 @@ import { GitHubOrganizationsSettings } from '@/components/settings/GitHubOrganiz
 import { PluginOnboardingWizard } from '@/components/settings/PluginOnboardingWizard';
 import { ComposioConnectionsPanel } from './composio/ComposioConnectionsPanel';
 import { ComposioTriggersPanel } from './composio/ComposioTriggersPanel';
-import { getCategoryLabel, getCapabilityLabel } from '@/lib/utils/plugin-category-icons';
+import { usePluginNames } from './use-plugin-names';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
@@ -66,6 +66,7 @@ function isSafeSetupLinkUrl(value: string | undefined | null): boolean {
 export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: PluginSettingsProps) {
     const t = useTranslations('dashboard.plugins');
     const tOnboarding = useTranslations('onboarding.plugins');
+    const { categoryName, capabilityName } = usePluginNames();
     const byokTrigger = plugin.uiHints?.byok?.triggerField;
     const displaySettings = plugin.resolvedSettings || plugin.settings || {};
     const [byokRevealed, setByokRevealed] = useState(
@@ -252,7 +253,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                             key={cap}
                                             className="text-xs px-2 py-0.5 rounded-full bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
                                         >
-                                            {getCapabilityLabel(cap)}
+                                            {capabilityName(cap)}
                                         </span>
                                     ))}
                             </div>
@@ -284,7 +285,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                 </a>
                             )}
                             <span className="text-border dark:text-border-dark">|</span>
-                            <span>{getCategoryLabel(plugin.category)}</span>
+                            <span>{categoryName(plugin.category)}</span>
                         </div>
                     </div>
                 )}

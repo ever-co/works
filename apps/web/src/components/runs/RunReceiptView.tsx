@@ -6,6 +6,7 @@ import type { RunReceipt } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { fixedText } from '@/lib/utils/number-text';
 import { formatCents, formatTokens } from './runs.shared';
 import { RunReceiptFleetCostLine } from './RunReceiptFleetCostLine';
@@ -65,6 +66,7 @@ export function RunReceiptView({
     showSessionLink?: boolean;
 }) {
     const t = useTranslations('dashboard.runsPage.receipt');
+    const { usageName } = usePluginNames();
     const locale = useLocale();
     const { row, cost, counts, filesTouched, knowledge } = receipt;
     const failed = row.status === 'failed';
@@ -155,7 +157,7 @@ export function RunReceiptView({
                                 >
                                     <span className="min-w-0 truncate">
                                         <span className="font-medium text-text dark:text-text-dark">
-                                            {line.capability}
+                                            {usageName(line.capability)}
                                         </span>
                                         <span className="ml-2 font-mono text-text-muted">
                                             {line.modelId ?? t('noModel')}
