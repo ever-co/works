@@ -49,7 +49,7 @@ export function CollapsibleCard({
                     <ChevronDown
                         className={cn(
                             'w-4 h-4 text-text-muted dark:text-text-muted-dark shrink-0 transition-transform duration-200',
-                            !isExpanded && '-rotate-90',
+                            !isExpanded && '-rotate-90 rtl:rotate-90',
                         )}
                     />
                     <div className="flex-1 min-w-0">{header}</div>

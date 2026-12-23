@@ -1,8 +1,12 @@
 'use client';
 
 import { Command } from 'cmdk';
+import { ArrowRight, PanelLeft } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import type { PaletteRow as PaletteRowModel } from './registry/sections';
+
+/** These show a side: "go on", and the side menu at the start of the page. */
+const ICONS_WITH_A_SIDE = new Set([ArrowRight, PanelLeft]);
 
 interface PaletteRowProps {
     row: PaletteRowModel;
@@ -16,7 +20,7 @@ interface PaletteRowProps {
  */
 export function PaletteRow({ row, onActivate }: PaletteRowProps) {
     const Icon = row.icon;
-    const goesOn = row.action.type === 'openList';
+    const hasASide = ICONS_WITH_A_SIDE.has(row.icon);
     return (
         <Command.Item
             value={row.key}
@@ -34,7 +38,7 @@ export function PaletteRow({ row, onActivate }: PaletteRowProps) {
             <Icon
                 className={cn(
                     'h-4 w-4 shrink-0 text-text-muted dark:text-text-muted-dark',
-                    goesOn && 'rtl:rotate-180',
+                    hasASide && 'rtl:rotate-180',
                 )}
                 aria-hidden="true"
             />

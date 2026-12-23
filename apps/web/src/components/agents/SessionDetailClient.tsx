@@ -99,7 +99,7 @@ function ToolCallRow({ entry }: { entry: AgentRunTimelineEntry }) {
                 )}
             >
                 <ChevronDown
-                    className="w-3 h-3 shrink-0 transition-transform -rotate-90 group-open:rotate-0"
+                    className="w-3 h-3 shrink-0 transition-transform -rotate-90 group-open:rotate-0 rtl:rotate-90 rtl:group-open:rotate-0"
                     aria-hidden
                 />
                 <Wrench className="w-3 h-3 shrink-0" aria-hidden />
@@ -488,7 +488,7 @@ export function SessionDetailClient({
                 >
                     <summary className="flex items-center gap-2 px-3 py-2 cursor-pointer select-none text-xs font-medium text-text dark:text-text-dark">
                         <ChevronDown
-                            className="w-3 h-3 transition-transform -rotate-90 group-open:rotate-0"
+                            className="w-3 h-3 transition-transform -rotate-90 group-open:rotate-0 rtl:rotate-90 rtl:group-open:rotate-0"
                             aria-hidden
                         />
                         {td('filesTouched')}
