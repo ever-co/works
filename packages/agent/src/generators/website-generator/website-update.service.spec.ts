@@ -242,6 +242,10 @@ describe('WebsiteUpdateService', () => {
             gitFacade.cloneOrPull
                 .mockRejectedValueOnce(new Error('duplicate path failed'))
                 .mockResolvedValue('/tmp/template-side');
+            // The template checkout holds a file.
+            fsMock.readdir.mockResolvedValueOnce([
+                { name: 'README.md', isDirectory: () => false } as any,
+            ]);
             branchSyncService.syncFromTemplate.mockResolvedValue(null);
             gitFacade.listBranches.mockResolvedValue([{ name: 'main' }]);
 
@@ -644,10 +648,16 @@ describe('WebsiteUpdateService', () => {
                 .mockResolvedValueOnce('/tmp/src')
                 .mockResolvedValueOnce('/tmp/dst');
 
-            // The website clone first: its old files go, its .git stays.
+            // The template's top level is read first, to check it holds files.
+            // Then the website clone: its old files go, its .git stays.
             // Then the template, top-level: a regular file, a .git dir to
             // skip, and a subdir. Recursive call into the subdir: one nested file.
             fsMock.readdir
+                .mockResolvedValueOnce([
+                    { name: 'README.md', isDirectory: () => false } as any,
+                    { name: '.git', isDirectory: () => true } as any,
+                    { name: 'src', isDirectory: () => true } as any,
+                ])
                 .mockResolvedValueOnce([
                     { name: 'old.ts', isDirectory: () => false } as any,
                     { name: '.git', isDirectory: () => true } as any,
@@ -694,7 +704,9 @@ describe('WebsiteUpdateService', () => {
                 .mockResolvedValueOnce('/tmp/src')
                 .mockResolvedValueOnce('/tmp/dst');
 
-            fsMock.readdir.mockResolvedValueOnce([{ name: 'src', isDirectory: () => true } as any]);
+            fsMock.readdir
+                .mockResolvedValueOnce([{ name: 'README.md', isDirectory: () => false } as any])
+                .mockResolvedValueOnce([{ name: 'src', isDirectory: () => true } as any]);
             fsMock.rm.mockRejectedValueOnce(new Error('EBUSY: src'));
             jest.spyOn((service as any).logger, 'warn').mockImplementation(() => undefined);
             jest.spyOn((service as any).logger, 'error').mockImplementation(() => undefined);
@@ -704,6 +716,35 @@ describe('WebsiteUpdateService', () => {
             await expect(service.updateRepository(work as any, { id: 'u' } as any)).rejects.toThrow(
                 'All update methods failed. Last error: EBUSY: src',
             );
+            expect(gitFacade.commit).not.toHaveBeenCalled();
+            expect(gitFacade.push).not.toHaveBeenCalled();
+        });
+
+        it('removes nothing when the template checkout holds only .git', async () => {
+            const work = makeWork();
+            gitFacade.repositoryExists.mockResolvedValue(true);
+            gitFacade.getLatestCommit.mockResolvedValue({ sha: 'a' });
+            gitFacade.cloneOrPull
+                .mockRejectedValueOnce(new Error('duplicate fail'))
+                .mockResolvedValueOnce('/tmp/src')
+                .mockResolvedValueOnce('/tmp/dst');
+
+            fsMock.readdir.mockImplementation(async (dir: string) => {
+                if (dir === '/tmp/src') {
+                    return [{ name: '.git', isDirectory: () => true } as any];
+                }
+                return [
+                    { name: 'README.md', isDirectory: () => false } as any,
+                    { name: '.git', isDirectory: () => true } as any,
+                ];
+            });
+            jest.spyOn((service as any).logger, 'warn').mockImplementation(() => undefined);
+            jest.spyOn((service as any).logger, 'error').mockImplementation(() => undefined);
+
+            await expect(service.updateRepository(work as any, { id: 'u' } as any)).rejects.toThrow(
+                "All update methods failed. Last error: The branch 'main' of the template ever-works/directory-web-template has no files, so the website was not changed.",
+            );
+            expect(fsMock.rm).not.toHaveBeenCalled();
             expect(gitFacade.commit).not.toHaveBeenCalled();
             expect(gitFacade.push).not.toHaveBeenCalled();
         });

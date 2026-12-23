@@ -399,6 +399,7 @@ export class WebsiteUpdateService {
             ],
             gitOptions,
             async ([originalDir, targetDir]) => {
+                await this.assertTemplateHasFiles(originalDir, template, resolvedBranch);
                 await this.replaceRepositoryFiles(originalDir, targetDir);
 
                 // Include deletions and read the replacement files even if their timestamps
@@ -421,6 +422,24 @@ export class WebsiteUpdateService {
         this.logger.log(
             `Successfully updated ${websiteOwner}/${websiteRepo} using template method (branch: ${resolvedBranch})`,
         );
+    }
+
+    /**
+     * The template method deletes every file of the website before it copies the template's, then
+     * force-pushes: a template checkout with nothing in it would leave an empty website.
+     */
+    private async assertTemplateHasFiles(
+        templateDir: string,
+        template: TemplateRef,
+        branch: string,
+    ): Promise<void> {
+        const entries = await fs.readdir(templateDir, { withFileTypes: true });
+        const hasFiles = entries.some((entry) => entry.name !== '.git');
+        if (!hasFiles) {
+            throw new Error(
+                `The branch '${branch}' of the template ${template.owner}/${template.repo} has no files, so the website was not changed.`,
+            );
+        }
     }
 
     /**
