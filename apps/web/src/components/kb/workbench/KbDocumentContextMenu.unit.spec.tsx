@@ -209,6 +209,26 @@ describe('KbDocumentContextMenu', () => {
         });
     });
 
+    it.each([
+        ['beside the menu when there is room', 600, 'start-full', 'top-full'],
+        ['below Lock when the side has no room', 1100, 'top-full', 'start-full'],
+    ])('opens the lock choices %s', (_case, right, expected, unexpected) => {
+        vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
+            new DOMRect(right - 192, 100, 192, 70),
+        );
+        render(
+            <KbDocumentContextMenu workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        fireEvent.click(screen.getByTestId('kb-workbench-context-lock'));
+
+        const choices = screen.getByRole('menu', { name: 'lock' });
+        expect(choices).toHaveClass(expected);
+        expect(choices).not.toHaveClass(unexpected);
+    });
+
     it('shows Unlock instead of Lock when document is locked', () => {
         render(
             <KbDocumentContextMenu

@@ -683,10 +683,20 @@ const ContextMenuPanel = function ContextMenuPanel({
     library,
 }: ContextMenuPanelProps & { ref: React.Ref<HTMLDivElement> }) {
     const [lockSubmenuOpen, setLockSubmenuOpen] = useState(false);
+    const [lockSubmenuBelow, setLockSubmenuBelow] = useState(false);
+    const lockSubmenuRef = useRef<HTMLDivElement | null>(null);
     const menuId = useId();
     // Restore replaces Archive only where it exists: without the library
     // entries an archived document keeps the Archive item it has today.
     const restorable = document.status === 'archived' && Boolean(library);
+
+    useLayoutEffect(() => {
+        const submenu = lockSubmenuRef.current;
+        if (!lockSubmenuOpen || !submenu) return;
+        const box = submenu.getBoundingClientRect();
+        const leavesWindow = box.left < 0 || box.right > window.innerWidth;
+        if (leavesWindow) setLockSubmenuBelow(true);
+    }, [lockSubmenuOpen]);
 
     return (
         <div
@@ -755,10 +765,14 @@ const ContextMenuPanel = function ContextMenuPanel({
                     </button>
                     {lockSubmenuOpen ? (
                         <div
+                            ref={lockSubmenuRef}
                             role="menu"
                             aria-label={labels.lock}
                             className={cn(
-                                'absolute start-full top-0 ms-1 min-w-[12rem] rounded-md border shadow-lg',
+                                'absolute min-w-[12rem] rounded-md border shadow-lg',
+                                lockSubmenuBelow
+                                    ? 'inset-x-0 top-full z-10'
+                                    : 'start-full top-0 ms-1',
                                 'border-border dark:border-border-dark',
                                 'bg-surface dark:bg-surface-dark',
                                 'p-1',
