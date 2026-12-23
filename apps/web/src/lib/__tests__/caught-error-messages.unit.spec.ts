@@ -10,9 +10,10 @@ import { describe, expect, it } from 'vitest';
  * through `readableErrorMessage(error, fallback)` from `@/lib/readable-error-message`, never
  * through `error.message`.
  *
- * This check reads every component and every 'use client' file under `app/`, and finds each
- * read of `.message` on a caught error: in a `catch` block, in a `.catch()` callback, or after
- * `x instanceof Error ?`. A read inside a `console.*` call is logging, not a place.
+ * This check reads every component, every hook under `lib/hooks/` and every other 'use client'
+ * file under `app/` and `lib/`, and finds each read of `.message` on a caught error: in a `catch`
+ * block, in a `.catch()` callback, or after `x instanceof Error ?`. A read inside a `console.*`
+ * call is logging, not a place.
  *
  * The places that were there when the check arrived are counted per file in KNOWN_PLACES. A count
  * may only go down, and the check fails until a fixed file's count is lowered or its line removed.
@@ -207,15 +208,26 @@ function isClientFile(source: string): boolean {
     return /^\s*['"]use client['"]/.test(source);
 }
 
-function scannedFiles(): Array<{ name: string; source: string }> {
-    const components = sourceFiles(join(SRC, 'components')).map((path) => ({
-        path,
-        source: readFileSync(path, 'utf8'),
-    }));
-    const clientPages = sourceFiles(join(SRC, 'app'))
-        .map((path) => ({ path, source: readFileSync(path, 'utf8') }))
+function withSource(path: string): { path: string; source: string } {
+    return { path, source: readFileSync(path, 'utf8') };
+}
+
+function clientFilesUnder(dir: string): Array<{ path: string; source: string }> {
+    return sourceFiles(join(SRC, dir))
+        .map(withSource)
         .filter((file) => isClientFile(file.source));
-    return [...components, ...clientPages].map((file) => ({
+}
+
+function isUnderHooks(path: string): boolean {
+    return relative(SRC, path).split(sep).join('/').startsWith('lib/hooks/');
+}
+
+function scannedFiles(): Array<{ name: string; source: string }> {
+    const components = sourceFiles(join(SRC, 'components')).map(withSource);
+    const hooks = sourceFiles(join(SRC, 'lib', 'hooks')).map(withSource);
+    const clientLib = clientFilesUnder('lib').filter((file) => !isUnderHooks(file.path));
+    const clientPages = clientFilesUnder('app');
+    return [...components, ...hooks, ...clientLib, ...clientPages].map((file) => ({
         name: relative(SRC, file.path).split(sep).join('/'),
         source: file.source,
     }));
