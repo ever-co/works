@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { pageOwnersFirst } from './src/lib/build/page-owners-first';
 import { resolveApiCspHost, resolveApiCspSocketSources } from './src/lib/csp-api-sources';
 
 /**
@@ -149,6 +150,10 @@ const nextConfig: NextConfig = {
                 pathname: '/**',
             },
         ],
+    },
+    webpack(config, { isServer, webpack }) {
+        if (isServer) config.plugins.push(pageOwnersFirst(webpack));
+        return config;
     },
     async headers() {
         return [
