@@ -50,6 +50,18 @@ describe('importResultCounts', () => {
         ]);
     });
 
+    it('lists only the Agent, Skill and Task counts for a file without Works or plugins', () => {
+        const counts = importResultCounts(
+            resultWith({ agentsImported: 3, skillsSkipped: 1, tasksImported: 2 }),
+        );
+
+        expect(counts).toEqual([
+            { key: 'agentsImported', count: 3 },
+            { key: 'skillsSkipped', count: 1 },
+            { key: 'tasksImported', count: 2 },
+        ]);
+    });
+
     it('lists no Agent, Skill or Task count for a file that carries none', () => {
         const counts = importResultCounts(resultWith({ worksUpdated: 3 }));
 
