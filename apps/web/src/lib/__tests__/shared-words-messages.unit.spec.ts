@@ -13,6 +13,17 @@ interface SharedWord {
     words: Readonly<Record<string, string>>;
 }
 
+const UKRAINIAN_PROJECT_TEXTS = [
+    'dashboard.settings.environments.fields.availableInAllProjects',
+    'dashboard.settings.jobRuntime.trigger.banner.byo',
+    'dashboard.settings.jobRuntime.trigger.banner.inherit',
+    'dashboard.settings.jobRuntime.trigger.banner.override',
+    'dashboard.settings.jobRuntime.trigger.fields.projectRefHelper',
+    'dashboard.settings.jobRuntime.trigger.fields.projectRefLabel',
+    'dashboard.settings.jobRuntime.trigger.fields.secretKeyHelper',
+    'dashboard.settings.jobRuntime.trigger.fields.secretKeyLabel',
+];
+
 /**
  * A text that names something the app shows elsewhere (a page of the menu, a section, a field, a
  * filter) uses the word shown there, so people recognise what it points to.
@@ -38,6 +49,8 @@ const SHARED_WORDS: readonly SharedWord[] = [
             he: 'מגבלות',
         },
     },
+    // Ukrainian spells проєкт since its 2019 spelling rules, as the rest of the bundle does.
+    ...UKRAINIAN_PROJECT_TEXTS.map((key) => ({ key, words: { uk: 'проєкт' } })),
 ];
 
 const CASES = SHARED_WORDS.flatMap(({ key, words }) =>
