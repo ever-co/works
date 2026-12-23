@@ -918,6 +918,8 @@ export class AuthService {
         // value to 'off' | 'daily' | 'weekly'.
         if (typeof updateData.digestFrequency === 'string')
             updateFields.digestFrequency = updateData.digestFrequency;
+        // The DTO's @IsIn already limited it to a language the e-mails are written in.
+        if (typeof updateData.locale === 'string') updateFields.locale = updateData.locale;
 
         await this.userRepository.update(userId, updateFields);
 
