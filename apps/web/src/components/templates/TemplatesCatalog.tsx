@@ -488,7 +488,7 @@ function TemplateCard({
                                         onClick={() => onSetDefault(template.id)}
                                         disabled={isDefault || loading}
                                     >
-                                        <Star className="mr-2 h-3.5 w-3.5" />
+                                        <Star className="me-2 h-3.5 w-3.5" />
                                         {isDefault
                                             ? t('card.defaultSelected')
                                             : t('card.makeDefault')}
@@ -998,12 +998,12 @@ export function TemplatesCatalog({
                 <div className="flex flex-col @sm/main:flex-row gap-3">
                     <div className="flex-1">
                         <div className="relative">
-                            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark" />
+                            <Search className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark" />
                             <Input
                                 value={searchQuery}
                                 onChange={(event) => setSearchQuery(event.target.value)}
                                 placeholder={t('filters.searchPlaceholder')}
-                                className="pl-9"
+                                className="ps-9"
                             />
                         </div>
                     </div>

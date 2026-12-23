@@ -169,7 +169,7 @@ export function SkillsPageClient({
                 </label>
                 <div className="relative flex-1">
                     <Search
-                        className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                        className="pointer-events-none absolute start-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                         aria-hidden="true"
                     />
                     <input
@@ -179,7 +179,7 @@ export function SkillsPageClient({
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder={t('search.placeholder')}
-                        className="h-9 w-full rounded-md border border-border/60 bg-card pl-8 pr-3 text-sm text-text outline-none focus:border-primary dark:border-border-dark/60 dark:bg-card-primary-dark dark:text-text-dark"
+                        className="h-9 w-full rounded-md border border-border/60 bg-card ps-8 pe-3 text-sm text-text outline-none focus:border-primary dark:border-border-dark/60 dark:bg-card-primary-dark dark:text-text-dark"
                     />
                 </div>
                 <div className="flex gap-2">

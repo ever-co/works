@@ -329,6 +329,9 @@ describe('ActivityLogService', () => {
                 resourceId: 't-1',
             });
             expect(event.id).toBe('al-2');
+            expect(event.userId).toBe('user-1');
+            expect(event.actionType).toBe(ActivityActionType.TASK_TRANSITIONED);
+            expect(event.summary).toBe('Task t-1 — task_transitioned');
         });
     });
 

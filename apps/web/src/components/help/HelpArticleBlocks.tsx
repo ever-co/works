@@ -279,7 +279,7 @@ export function HelpArticleBlocks({
                             key={key}
                             className="max-w-full overflow-x-auto rounded-lg border border-border dark:border-border-dark"
                         >
-                            <table className="min-w-full border-collapse text-left text-xs">
+                            <table className="min-w-full border-collapse text-start text-xs">
                                 <thead className="bg-surface dark:bg-surface-secondary-dark">
                                     <tr>
                                         {block.header.map((cell, cellIndex) => (

@@ -151,6 +151,7 @@ export function MemoryReviewPanel() {
                                 {doc.title}
                             </p>
                             <p
+                                dir="auto"
                                 className={cn(
                                     'truncate text-xs',
                                     failed.has(doc.id)

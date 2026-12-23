@@ -43,7 +43,7 @@ describeAreaStrings({
         'settings.form.model': ['id', 'nl', 'pl', 'tr'],
         'settings.form.name': ['de'],
         'settings.form.runtime': ['id', 'nl'],
-        'skillBindings.targetAgent': ['de', 'fr', 'nl', 'pl'],
+        'skillBindings.targetAgent': ['de', 'fr', 'nl', 'pl', 'vi'],
         'templatesPage.back': ['fr'],
     },
     numericValues: { count: 3, total: 40 },

@@ -19,7 +19,7 @@ export function HelperPill({
                     : 'bg-destructive/10 text-destructive',
             )}
         >
-            <Icon className="h-4 w-4" aria-hidden />
+            <Icon className="h-4 w-4 shrink-0" aria-hidden />
             {children}
         </span>
     );

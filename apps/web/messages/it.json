@@ -5051,6 +5051,18 @@
                     "signInRefused": "Accesso con {provider} rifiutato",
                     "appReadAppWorks": "{app} ha letto i tuoi App Works",
                     "providerSettingsChanged": "Impostazioni di {provider} modificate"
+                },
+                "knowledge": {
+                    "moved": "{title}: Spostato da {from} a {to}",
+                    "edited": "{title}: Modificato",
+                    "archived": "{title}: Archiviato",
+                    "unarchived": "{title}: Rimosso dall'archivio",
+                    "deleted": "{title}: Eliminato",
+                    "createdFromUpload": "{title}: Creato da un file caricato",
+                    "filed": "{title}: Inserito in una cartella",
+                    "unfiled": "{title}: Tolto dalla cartella",
+                    "exported": "{title}: Esportato",
+                    "linksUpdated": "{title}: Link aggiornati in {count, plural, one {# documento} other {# documenti}}"
                 }
             },
             "pagination": {
@@ -12787,7 +12799,7 @@
             },
             "fields": {
                 "title": "Titolo",
-                "titlePlaceholder": "es. ricavi mensili Stripe di {amount}",
+                "titlePlaceholder": "es. Stripe: {amount} al mese",
                 "description": "Descrizione",
                 "descriptionPlaceholder": "Contesto facoltativo per questo obiettivo",
                 "goalKind": "Tipo di obiettivo",

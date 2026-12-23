@@ -122,14 +122,14 @@ export function TaskWorkflowTemplatesList({
                                         {step.title}
                                         {step.requiresApproval && (
                                             <ShieldCheck
-                                                className="inline-block w-3 h-3 ml-1 text-warning align-text-bottom"
+                                                className="inline-block w-3 h-3 ms-1 text-warning align-text-bottom"
                                                 aria-label={t('requiresApproval')}
                                             />
                                         )}
                                         {step.agentTemplateSlug && (
                                             <span className="ml-1.5 font-mono text-[10px] text-text-muted">
                                                 <GitBranch
-                                                    className="inline-block w-3 h-3 mr-0.5 align-text-bottom"
+                                                    className="inline-block w-3 h-3 me-0.5 align-text-bottom"
                                                     aria-hidden
                                                 />
                                                 {step.agentTemplateSlug}

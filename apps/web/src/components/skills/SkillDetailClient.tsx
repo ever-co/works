@@ -259,10 +259,10 @@ function InvocationSlugSection({ skill }: { skill: Skill }) {
                 {t('helper')}
             </p>
             <form onSubmit={handleSave} className="flex items-center gap-2">
-                <div className="relative flex-1 max-w-xs">
+                <div dir="ltr" className="relative flex-1 max-w-xs">
                     <span
                         aria-hidden="true"
-                        className="absolute left-2 top-1/2 -translate-y-1/2 text-xs font-mono text-text-muted pointer-events-none"
+                        className="absolute start-2 top-1/2 -translate-y-1/2 text-xs font-mono text-text-muted pointer-events-none"
                     >
                         /
                     </span>
@@ -276,7 +276,7 @@ function InvocationSlugSection({ skill }: { skill: Skill }) {
                         autoComplete="off"
                         spellCheck={false}
                         maxLength={64}
-                        className="h-8 pl-5 pr-2 text-xs font-mono"
+                        className="h-8 ps-5 pe-2 text-xs font-mono"
                         data-testid="skill-invocation-slug"
                     />
                 </div>
@@ -671,13 +671,13 @@ function BindingsPanel({
                             {t('targetType')}
                         </label>
                         <div className="relative w-32">
-                            <TargetTypeIcon className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
+                            <TargetTypeIcon className="absolute start-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
                             <Select
                                 id="skill-binding-target-type"
                                 size="xs"
                                 value={targetType}
                                 onValueChange={(v) => setTargetType(v as SkillBindingTargetType)}
-                                className="w-32 [&>button]:pl-7"
+                                className="w-32 [&>button]:ps-7"
                             >
                                 <option value="tenant">{t('tenant')}</option>
                                 <option value="agent">{t('agent')}</option>
@@ -721,7 +721,7 @@ function BindingsPanel({
                         />
                     </div>
                     <Button type="submit" size="sm" disabled={pending}>
-                        <Plus className="w-3.5 h-3.5 mr-1" />
+                        <Plus className="w-3.5 h-3.5 me-1" />
                         {pending ? t('adding') : t('add')}
                     </Button>
                 </form>
@@ -879,7 +879,7 @@ function SkillBindingTargetPicker({
                 if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
             }}
         >
-            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
+            <Search className="absolute start-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
             <Input
                 id="skill-binding-target"
                 variant="form"
@@ -903,11 +903,11 @@ function SkillBindingTargetPicker({
                 }}
                 onKeyDown={handleKeyDown}
                 placeholder={selected ? selected.label : t('searchPlaceholder')}
-                className="h-8 pl-7 pr-7 text-xs"
+                className="h-8 ps-7 pe-7 text-xs"
                 data-testid="skill-binding-target-picker"
             />
             <ChevronDown
-                className={`absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none transition-transform ${open ? 'rotate-180' : ''}`}
+                className={`absolute end-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none transition-transform ${open ? 'rotate-180' : ''}`}
             />
             {open && (
                 <ul
@@ -929,7 +929,7 @@ function SkillBindingTargetPicker({
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => select(o)}
                                     onMouseEnter={() => setActiveIndex(i)}
-                                    className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-left text-xs transition-colors ${
+                                    className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-start text-xs transition-colors ${
                                         i === activeIndex
                                             ? 'bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark'
                                             : 'text-text-secondary dark:text-text-secondary-dark'
