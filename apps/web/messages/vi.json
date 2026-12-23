@@ -11623,134 +11623,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "Mục tiêu",
+            "subtitle": "Các mục tiêu đo được, được tự động đánh giá theo số liệu từ nhà cung cấp chỉ số của bạn. Mỗi Mục tiêu theo dõi một chỉ số trực tiếp hướng tới giá trị đích. Mở một Mục tiêu để xem tiến độ, chạy kiểm tra hoặc đặt kết quả.",
+            "newGoal": "Mục tiêu mới",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "Bản nháp",
+                "active": "Đang hoạt động",
+                "paused": "Đã tạm dừng",
+                "completed": "Hoàn thành"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Đã đạt",
+                "missed": "Không đạt",
+                "abandoned": "Đã từ bỏ"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "Chỉ số",
+                "delivery": "Bàn giao"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "Trạng thái",
+                "anyStatus": "Bất kỳ trạng thái",
+                "apply": "Áp dụng",
+                "reset": "Đặt lại"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "Không thể tải các Mục tiêu."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "Chưa có Mục tiêu nào.",
+                "subtitle": "Tạo một Mục tiêu để theo dõi chỉ số kinh doanh hướng tới giá trị đích, như thu nhập, lượt đăng ký, tỷ lệ rời bỏ, tỷ lệ lỗi. Mục tiêu được tự động đánh giá theo lịch."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Hiển thị {from}-{to}",
+                "noResults": "Không có kết quả nào trên trang này",
+                "previous": "Trước",
+                "next": "Tiếp"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "Tối thiểu",
+                    "lte": "Tối đa"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "Lần kiểm tra tiếp theo:",
+                "windowPrefix": "Khoảng thời gian:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "Hàng ngày",
+                    "week": "Hàng tuần",
+                    "month": "Hàng tháng",
+                    "total": "Tổng cộng",
+                    "point": "Tại một thời điểm"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "Chế độ xem danh sách Mục tiêu",
+                "live": "Đang hoạt động",
+                "archived": "Đã lưu trữ"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "Không có Mục tiêu nào đã lưu trữ",
+                "subtitle": "Mục tiêu bạn lưu trữ sẽ được ẩn khỏi danh sách nhưng vẫn giữ lịch sử và có thể khôi phục bất cứ lúc nào."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "Mục tiêu mới",
+            "subtitle": "Xác định thế nào là hoàn thành: một giá trị đích đo được của chỉ số, hoặc một danh sách bàn giao hoàn toàn không có chỉ số. Mục tiêu mới bắt đầu ở dạng bản nháp. Hãy kích hoạt từ trang chi tiết để bắt đầu đánh giá theo lịch.",
+            "backToGoals": "Quay lại Mục tiêu",
+            "created": "Đã tạo Mục tiêu",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "Nguồn chỉ số",
+                "target": "Giá trị đích",
+                "definitionOfDone": "Định nghĩa hoàn thành",
+                "cadence": "Chu kỳ đánh giá"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "Tiêu đề",
+                "titlePlaceholder": "vd. Thu nhập Stripe hàng tháng đạt $1,000",
+                "description": "Mô tả",
+                "descriptionPlaceholder": "Thông tin thêm về Mục tiêu này (không bắt buộc)",
+                "goalKind": "Loại Mục tiêu",
+                "pluginId": "ID plugin nhà cung cấp",
+                "metricId": "ID chỉ số",
+                "params": "Tham số (JSON)",
+                "paramsHint": "Tham số riêng của nhà cung cấp dưới dạng đối tượng JSON, không bắt buộc (vd. bộ lọc tiền tệ).",
+                "paramsInvalid": "Tham số phải là JSON hợp lệ.",
+                "paramsNotObject": "Tham số phải là một đối tượng JSON.",
+                "comparator": "Hướng",
+                "targetValue": "Giá trị đích",
+                "unit": "Đơn vị",
+                "window": "Khoảng thời gian",
+                "dodCriteria": "Tiêu chí (mỗi dòng một tiêu chí)",
+                "dodCriteriaPlaceholder": "Đã hợp nhất endpoint API\nĐã hợp nhất biểu mẫu web\nĐã cập nhật tài liệu",
+                "dodCriteriaHint": "Mỗi dòng trở thành một tiêu chí đã phê duyệt. Cần ít nhất một tiêu chí; bạn có thể chỉnh danh sách trên trang Mục tiêu sau khi tạo.",
+                "deadline": "Hạn chót (không bắt buộc)",
+                "checkFrequency": "Tần suất kiểm tra (phút)",
+                "checkFrequencyHint": "Tối thiểu {min} phút; giá trị nhỏ hơn sẽ được nâng lên mức tối thiểu."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "Giá trị đích của chỉ số",
+                "delivery": "Bàn giao"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "Đọc một con số từ nhà cung cấp chỉ số theo lịch và hoàn thành khi đạt giá trị đích.",
+                "delivery": "Không có chỉ số. Hoàn thành khi mọi tiêu chí đã phê duyệt trong Định nghĩa hoàn thành đều đã xong hoặc được miễn. Phù hợp với kết quả như “phát hành tính năng X trên ba kho mã”."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "Tối thiểu (tăng đến giá trị đích)",
+                "lte": "Tối đa (giảm đến giá trị đích)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "Hàng ngày",
+                "week": "Hàng tuần",
+                "month": "Hàng tháng",
+                "total": "Tổng cộng",
+                "point": "Tại một thời điểm"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "Tiêu đề là bắt buộc.",
+                "metricSourceRequired": "ID plugin nhà cung cấp và ID chỉ số là bắt buộc.",
+                "targetInvalid": "Giá trị đích phải là một con số.",
+                "unitRequired": "Đơn vị là bắt buộc.",
+                "dodRequired": "Mục tiêu bàn giao cần ít nhất một tiêu chí trong Định nghĩa hoàn thành.",
                 "dodTooLong": "Tối đa 50 tiêu chí, mỗi tiêu chí tối đa 500 ký tự.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "Hạn chót không phải là ngày hợp lệ.",
+                "createFailed": "Không thể tạo Mục tiêu. Vui lòng thử lại."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "Tạo Mục tiêu",
+                "cancel": "Hủy"
             },
             "work": {
                 "label": "Work",
@@ -11759,256 +11759,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "Quay lại Mục tiêu",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "Chỉnh sửa",
+                "evaluateNow": "Đánh giá ngay",
+                "activate": "Kích hoạt",
+                "pause": "Tạm dừng",
+                "delete": "Xóa",
+                "archive": "Lưu trữ",
+                "unarchive": "Bỏ lưu trữ"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "Chỉnh sửa Mục tiêu",
                 "description": "Thay đổi tiêu đề và mô tả. Mô tả được lưu dưới dạng Markdown: dùng nút chuyển Văn bản định dạng / Markdown để chọn trình soạn thảo và kéo hộp để đổi kích thước.",
-                "saved": "Goal updated"
+                "saved": "Đã cập nhật Mục tiêu"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "Tiến độ",
+                "details": "Chi tiết",
+                "outcome": "Kết quả",
+                "limits": "Ngân sách và giới hạn"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "Hiện tại",
+                "target": "Giá trị đích",
+                "noSamples": "Chưa có lần đo nào. Hãy kích hoạt Mục tiêu hoặc chạy đánh giá để bắt đầu thu thập số liệu.",
+                "deliveryHint": "Đây là Mục tiêu bàn giao nên không có chỉ số để vẽ biểu đồ. Tiến độ được tính theo Định nghĩa hoàn thành: Mục tiêu hoàn thành khi mọi tiêu chí đã phê duyệt đều đã xong hoặc được miễn.",
+                "sampleCount": "{count} lần đo"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "Tối thiểu",
+                "lte": "Tối đa"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "Hàng ngày",
+                "week": "Hàng tuần",
+                "month": "Hàng tháng",
+                "total": "Tổng cộng",
+                "point": "Tại một thời điểm"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "Loại",
+                "plugin": "Nhà cung cấp",
+                "metric": "Chỉ số",
+                "window": "Khoảng thời gian",
+                "baseline": "Giá trị ban đầu",
+                "checkFrequency": "Tần suất kiểm tra",
+                "minutes": "{count} phút",
+                "nextCheck": "Lần kiểm tra tiếp theo",
+                "deadline": "Hạn chót",
+                "noDeadline": "Không thời hạn",
+                "lastObserved": "Lần đo gần nhất"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "Mục tiêu này đã kết thúc như thế nào. Kết quả được tự động đặt khi đánh giá và bạn luôn có thể thay đổi.",
+                "overrideLabel": "Thay đổi kết quả thủ công",
+                "overrideNote": "Đặt kết quả sẽ hoàn thành Mục tiêu; xóa kết quả sẽ đưa kết quả về chưa xác định.",
+                "none": "Không có"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Đã đạt",
+                "missed": "Không đạt",
+                "abandoned": "Đã từ bỏ"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "Đã kích hoạt Mục tiêu",
+                "paused": "Đã tạm dừng Mục tiêu",
+                "lifecycleError": "Không thể cập nhật Mục tiêu.",
+                "evaluated": "Đã đánh giá xong",
+                "evaluateError": "Không thể đánh giá Mục tiêu.",
+                "outcomeSaved": "Đã cập nhật kết quả",
+                "outcomeError": "Không thể cập nhật kết quả.",
+                "deleted": "Đã xóa Mục tiêu",
+                "deleteError": "Không thể xóa Mục tiêu.",
+                "loopStarted": "Đã bắt đầu vòng lặp",
+                "loopPaused": "Đã tạm dừng vòng lặp",
+                "loopCancelled": "Đã hủy vòng lặp",
+                "advanced": "Bộ điều phối đã chạy",
+                "restarted": "Đã khởi động lại phiên",
+                "nudged": "Đã gửi chỉ dẫn",
+                "archived": "Đã lưu trữ Mục tiêu",
+                "unarchived": "Đã khôi phục Mục tiêu",
+                "loopError": "Không thể thực hiện thao tác đó với vòng lặp."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "Xóa Mục tiêu này? Lịch sử đo và các liên kết với Sứ mệnh cũng sẽ bị xóa. Không thể hoàn tác thao tác này.",
+                "cancelLoop": "Hủy vòng lặp của Mục tiêu này? Phiên đang chạy cũng bị hủy. Bản thân Mục tiêu và lịch sử vẫn được giữ lại."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "Các phần chi tiết của Mục tiêu",
+                "dod": "Định nghĩa hoàn thành",
+                "progress": "Nhật ký tiến độ",
+                "sessions": "Phiên",
+                "orchestrator": "Bộ điều phối",
+                "results": "Kết quả phiên"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "Đã lưu trữ",
+                "iteration": "Lượt lặp {n}",
+                "spent": "Đã chi {spent} trên {cap}",
+                "uncapped": "Không giới hạn",
+                "nudgeLabel": "Định hướng phiên đang chạy",
+                "nudgePlaceholder": "Tập trung vào nội dung trang giá trước…",
+                "sendNudge": "Gửi chỉ dẫn",
+                "cancelNudge": "Hủy",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "Vòng lặp đang chạy",
+                    "paused": "Vòng lặp đã tạm dừng",
+                    "done": "Vòng lặp đã xong",
+                    "cancelled": "Vòng lặp đã hủy",
+                    "stuck": "Vòng lặp bị kẹt"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "Bắt đầu vòng lặp",
+                    "advance": "Tiến hành ngay",
+                    "nudge": "Chỉ dẫn",
+                    "pause": "Tạm dừng vòng lặp",
+                    "restart": "Khởi động lại phiên",
+                    "cancel": "Hủy vòng lặp",
+                    "adjustLimits": "Điều chỉnh giới hạn"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "Định nghĩa hoàn thành",
+                "hint": "Danh sách quyết định khi nào Mục tiêu này hoàn thành. Bộ điều phối dừng vòng lặp khi mọi tiêu chí đã xong hoặc được miễn.",
+                "rollup": "{done} đã xong · {waived} được miễn · {open} chưa xong",
+                "rollupProposed": "{count} đang chờ phê duyệt",
+                "empty": "Chưa có tiêu chí nào. Hãy thêm tiêu chí đầu tiên để cho bộ điều phối biết thế nào là hoàn thành.",
+                "add": "Thêm",
+                "addLabel": "Tiêu chí mới",
+                "addPlaceholder": "Trang giá ra mắt với ba gói",
+                "atCap": "Mục tiêu này đã đạt số tiêu chí tối đa là {max}.",
+                "approve": "Phê duyệt",
+                "approveAll": "Phê duyệt tất cả",
+                "proposalBanner": "Một lượt chạy lập kế hoạch đã đề xuất {count} tiêu chí. Chúng chưa được tính vào việc hoàn thành cho đến khi bạn phê duyệt.",
+                "markDone": "Đánh dấu đã xong",
+                "waive": "Miễn",
+                "reopen": "Mở lại",
+                "remove": "Gỡ",
+                "edit": "Chỉnh sửa",
+                "editLabel": "Nội dung tiêu chí",
+                "save": "Lưu",
+                "confirmRemove": "Gỡ tiêu chí này khỏi Định nghĩa hoàn thành?",
+                "confirmWaive": "Miễn tiêu chí này",
+                "cancel": "Hủy",
+                "waiveNotePlaceholder": "Vì sao tiêu chí này không còn áp dụng?",
+                "awaitingApproval": "đang chờ phê duyệt",
+                "evidenceLabel": "Bằng chứng",
+                "noteLabel": "Ghi chú",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "Chưa xong",
+                    "done": "Đã xong",
+                    "waived": "Được miễn"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "do một lượt chạy lập kế hoạch đề xuất"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "Đã thêm tiêu chí",
+                    "removed": "Đã gỡ tiêu chí",
+                    "statusSaved": "Đã cập nhật tiêu chí",
+                    "waived": "Đã miễn tiêu chí",
+                    "approved": "Đã phê duyệt tiêu chí",
+                    "error": "Không thể cập nhật Định nghĩa hoàn thành."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "Điều chỉnh giới hạn",
+                "description": "Ngân sách và gợi ý định tuyến cho Mục tiêu này. Để trống một ô để bỏ hẳn mức trần đó.",
+                "save": "Lưu giới hạn",
+                "cancel": "Hủy",
+                "clearHint": "Ô trống nghĩa là “không giới hạn”. Thay đổi áp dụng từ lượt lặp tiếp theo.",
+                "spentToDate": "Đã chi đến nay",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "Hạn mức chi tiêu (USD)",
+                    "spendCapHelp": "Tổng chi tiêu của mọi lượt lặp trong Mục tiêu này.",
+                    "wallClock": "Giới hạn thời gian thực (giờ)",
+                    "wallClockHelp": "Tính từ khi vòng lặp bắt đầu lần đầu tiên.",
+                    "stuckThreshold": "Coi là bị kẹt sau (số lượt lặp)",
+                    "stuckThresholdHelp": "Số lượt lặp không có tiến triển trong Định nghĩa hoàn thành trước khi vòng lặp dừng.",
+                    "maxConcurrentIterations": "Số lượt lặp đồng thời",
+                    "maxConcurrentIterationsHelp": "Số lượt lặp chạy cùng lúc (1-10). Để trống để chạy từng lượt một. Chỉ tăng với Mục tiêu có các lượt lặp không dùng chung nhánh.",
+                    "sessionBudget": "Ngân sách thời gian của phiên (phút)",
+                    "sessionBudgetHelp": "Thời gian chạy tham khảo được chuyển cho Agent được chọn, không bắt buộc tuân theo.",
+                    "gracePeriod": "Thời gian ân hạn (phút)",
+                    "gracePeriodHelp": "Thời gian thêm dành cho phiên đang chạy sau khi hết giới hạn thời gian thực, để phiên có thể kết thúc trọn vẹn.",
+                    "executionTarget": "Nơi thực thi",
+                    "executionTargetDefault": "Mặc định của nền tảng",
+                    "executionTargetHelp": "Gợi ý tham khảo, được ghi lại trong mỗi lần giao việc.",
+                    "plannerModel": "Gợi ý mô hình lập kế hoạch",
+                    "plannerModelHelp": "Văn bản tự do; được chuyển nguyên văn cho các lượt chạy lập kế hoạch.",
+                    "workerModel": "Gợi ý mô hình thực hiện",
+                    "workerModelHelp": "Văn bản tự do; được chuyển nguyên văn cho các lượt chạy của lượt lặp.",
+                    "assignedAgent": "Agent được ghim",
+                    "assignedAgentNone": "Không ghim (luân phiên)",
+                    "assignedAgentHelp": "Định tuyến luôn chọn Agent này. Nếu không ghim, bộ định tuyến luân phiên giữa các Agent đã từng làm Mục tiêu này; với Mục tiêu hoàn toàn mới, nó luân phiên giữa các Agent đủ điều kiện trong phạm vi của Mục tiêu. Nhờ vậy vòng lặp có thể bắt đầu mà không cần ghim.",
                     "assignedAgentDeleted": "Agent đã bị xóa",
                     "assignedAgentDeletedHelp": "Agent được ghim đã bị xóa hoặc không còn khả dụng, nên không có Agent nào nhận công việc này. Hãy chọn Agent khác hoặc bỏ ghim."
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "Đám mây",
+                    "local-runner": "Runner cục bộ"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "Hạn mức chi tiêu không được là số âm."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "Đã lưu giới hạn",
+                    "error": "Không thể lưu giới hạn."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "Chưa có quyết định định tuyến nào",
+                "emptyHint": "Khi vòng lặp chạy, mọi quyết định định tuyến, lần giao việc, chỉ dẫn và lần chạm giới hạn đều xuất hiện ở đây kèm lý do.",
+                "iteration": "lượt lặp {n}",
+                "openTask": "Mở Task của phiên",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "Định tuyến",
+                    "dispatch": "Giao việc",
+                    "complete": "Hoàn thành",
+                    "limit": "Giới hạn",
+                    "nudge": "Chỉ dẫn",
+                    "control": "Điều khiển",
+                    "dod": "Tiêu chí"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "Chưa có phiên nào",
+                "emptyHint": "Mỗi lượt lặp của vòng lặp tạo một Task của phiên và giao cho Agent được chọn. Các Task đó xuất hiện ở đây.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "Lượt lặp",
+                    "task": "Task của phiên",
+                    "runStatus": "Lượt chạy",
+                    "started": "Bắt đầu",
+                    "duration": "Thời lượng",
+                    "cost": "Chi phí"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "Trong hàng đợi",
+                    "running": "Đang chạy",
+                    "completed": "Hoàn thành",
+                    "failed": "Thất bại",
+                    "cancelled": "Đã hủy"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "Tóm tắt phiên gần nhất",
+                "titleWithIteration": "Tóm tắt phiên gần nhất: lượt lặp {n}",
+                "empty": "Chưa có tóm tắt phiên nào",
+                "emptyHint": "Bản tóm tắt của phiên kết thúc gần đây nhất xuất hiện ở đây.",
+                "cost": "Chi phí"
             },
             "work": {
                 "title": "Work",

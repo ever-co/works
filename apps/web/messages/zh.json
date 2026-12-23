@@ -11623,134 +11623,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "目标",
+            "subtitle": "可衡量的目标，系统会根据您的指标提供商自动评估。每个目标都会跟踪一项实时指标，直至达到目标值。打开目标即可查看进度、运行检查或设置结果。",
+            "newGoal": "新建目标",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "草稿",
+                "active": "活跃",
+                "paused": "已暂停",
+                "completed": "已完成"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "已达成",
+                "missed": "未达成",
+                "abandoned": "已放弃"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "指标",
+                "delivery": "交付"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "状态",
+                "anyStatus": "任意状态",
+                "apply": "应用",
+                "reset": "重置"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "无法加载目标。"
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "还没有目标。",
+                "subtitle": "创建一个目标，跟踪收入、注册量、流失率、错误率等业务指标，直至达到目标值。系统会按计划自动评估。"
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "显示第 {from}-{to} 条",
+                "noResults": "此页面没有结果",
+                "previous": "上一页",
+                "next": "下一页"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "至少",
+                    "lte": "至多"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "下次检查：",
+                "windowPrefix": "统计周期：",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "每日",
+                    "week": "每周",
+                    "month": "每月",
+                    "total": "累计",
+                    "point": "时点值"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "目标列表视图",
+                "live": "活跃",
+                "archived": "已归档"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "没有已归档的目标",
+                "subtitle": "归档的目标会从列表中隐藏，但会保留历史记录，并可随时恢复。"
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "新建目标",
+            "subtitle": "定义怎样才算完成：可以是一个可衡量的指标目标值，也可以是完全不含指标的交付清单。新目标以草稿状态开始，在详情页面激活后，系统才会按计划评估。",
+            "backToGoals": "返回目标",
+            "created": "目标已创建",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "指标来源",
+                "target": "目标值",
+                "definitionOfDone": "完成定义",
+                "cadence": "评估频率"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "标题",
+                "titlePlaceholder": "例如：Stripe 月收入达到 $1,000",
+                "description": "描述",
+                "descriptionPlaceholder": "此目标的补充说明（可选）",
+                "goalKind": "目标类型",
+                "pluginId": "提供商插件 ID",
+                "metricId": "指标 ID",
+                "params": "参数（JSON）",
+                "paramsHint": "提供商专用的可选参数，以 JSON 对象形式填写（例如货币筛选条件）。",
+                "paramsInvalid": "参数必须是有效的 JSON。",
+                "paramsNotObject": "参数必须是 JSON 对象。",
+                "comparator": "方向",
+                "targetValue": "目标值",
+                "unit": "单位",
+                "window": "统计周期",
+                "dodCriteria": "标准（每行一条）",
+                "dodCriteriaPlaceholder": "API 端点已合并\n网页表单已合并\n文档已更新",
+                "dodCriteriaHint": "每一行成为一条已批准的标准。至少需要一条；创建后可在目标页面完善列表。",
+                "deadline": "截止日期（可选）",
+                "checkFrequency": "检查频率（分钟）",
+                "checkFrequencyHint": "最少 {min} 分钟；更小的值会自动调整为最小值。"
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "指标目标值",
+                "delivery": "交付"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "按计划从指标提供商读取数值，达到目标值时即完成。",
+                "delivery": "没有指标。当每条已批准的“完成定义”标准都已完成或豁免时，目标即完成。适用于“在三个仓库中发布功能 X”这样的成果。"
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "至少（增长至目标值）",
+                "lte": "至多（降低至目标值）"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "每日",
+                "week": "每周",
+                "month": "每月",
+                "total": "累计",
+                "point": "时点值"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "标题为必填项。",
+                "metricSourceRequired": "提供商插件 ID 和指标 ID 为必填项。",
+                "targetInvalid": "目标值必须是数字。",
+                "unitRequired": "单位为必填项。",
+                "dodRequired": "交付型目标至少需要一条“完成定义”标准。",
                 "dodTooLong": "最多 50 条标准，每条不超过 500 个字符。",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "截止日期不是有效的日期。",
+                "createFailed": "无法创建目标。请重试。"
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "创建目标",
+                "cancel": "取消"
             },
             "work": {
                 "label": "Work",
@@ -11759,256 +11759,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "返回目标",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "编辑",
+                "evaluateNow": "立即评估",
+                "activate": "激活",
+                "pause": "暂停",
+                "delete": "删除",
+                "archive": "归档",
+                "unarchive": "取消归档"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "编辑目标",
                 "description": "修改标题和描述。描述以 Markdown 保存：用“富文本 / Markdown”开关选择编辑器，拖动文本框即可调整大小。",
-                "saved": "Goal updated"
+                "saved": "目标已更新"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "进度",
+                "details": "详细信息",
+                "outcome": "结果",
+                "limits": "预算与限制"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "当前",
+                "target": "目标值",
+                "noSamples": "还没有观测值。激活目标或运行一次评估，即可开始收集数据。",
+                "deliveryHint": "这是交付型目标，没有可绘制图表的指标。进度以“完成定义”为准：当每条已批准的标准都已完成或豁免时，目标即完成。",
+                "sampleCount": "观测值：{count}"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "至少",
+                "lte": "至多"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "每日",
+                "week": "每周",
+                "month": "每月",
+                "total": "累计",
+                "point": "时点值"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "类型",
+                "plugin": "提供商",
+                "metric": "指标",
+                "window": "统计周期",
+                "baseline": "基线值",
+                "checkFrequency": "检查频率",
+                "minutes": "{count} 分钟",
+                "nextCheck": "下次检查",
+                "deadline": "截止日期",
+                "noDeadline": "无截止日期",
+                "lastObserved": "上次观测"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "此目标的最终结果。由评估自动设置，您也可以随时手动更改。",
+                "overrideLabel": "手动更改结果",
+                "overrideNote": "设置结果会使目标完成；清除结果后，结果将恢复为未定。",
+                "none": "无"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "已达成",
+                "missed": "未达成",
+                "abandoned": "已放弃"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "目标已激活",
+                "paused": "目标已暂停",
+                "lifecycleError": "无法更新目标。",
+                "evaluated": "评估已完成",
+                "evaluateError": "无法评估目标。",
+                "outcomeSaved": "结果已更新",
+                "outcomeError": "无法更新结果。",
+                "deleted": "目标已删除",
+                "deleteError": "无法删除目标。",
+                "loopStarted": "循环已启动",
+                "loopPaused": "循环已暂停",
+                "loopCancelled": "循环已取消",
+                "advanced": "编排器已运行",
+                "restarted": "会话已重新启动",
+                "nudged": "引导消息已送达",
+                "archived": "目标已归档",
+                "unarchived": "目标已恢复",
+                "loopError": "无法执行该循环操作。"
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "要删除此目标吗？其观测历史和与使命的关联也会一并移除。此操作无法撤销。",
+                "cancelLoop": "要取消此目标的循环吗？正在进行的会话也会被取消。目标本身及其历史记录会保留。"
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "目标详情分区",
+                "dod": "完成定义",
+                "progress": "进度日志",
+                "sessions": "会话",
+                "orchestrator": "编排器",
+                "results": "成果"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "已归档",
+                "iteration": "第 {n} 次迭代",
+                "spent": "已支出 {spent}，上限 {cap}",
+                "uncapped": "无限制",
+                "nudgeLabel": "引导正在运行的会话",
+                "nudgePlaceholder": "请先专注于定价页面的文案…",
+                "sendNudge": "发送引导消息",
+                "cancelNudge": "取消",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "循环运行中",
+                    "paused": "循环已暂停",
+                    "done": "循环已完成",
+                    "cancelled": "循环已取消",
+                    "stuck": "循环停滞"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "启动循环",
+                    "advance": "立即推进",
+                    "nudge": "引导",
+                    "pause": "暂停循环",
+                    "restart": "重新启动会话",
+                    "cancel": "取消循环",
+                    "adjustLimits": "调整限制"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "完成定义",
+                "hint": "用于判断此目标何时完成的清单。当每条标准都已完成或豁免时，编排器会停止循环。",
+                "rollup": "已完成 {done} · 已豁免 {waived} · 未完成 {open}",
+                "rollupProposed": "{count} 条待批准",
+                "empty": "还没有标准。添加第一条，告诉编排器怎样才算完成。",
+                "add": "添加",
+                "addLabel": "新标准",
+                "addPlaceholder": "定价页面上线并包含三个套餐",
+                "atCap": "此目标的标准数量已达到上限 {max} 条。",
+                "approve": "批准",
+                "approveAll": "全部批准",
+                "proposalBanner": "规划运行提出了 {count} 条标准。在您批准之前，它们不计入完成情况。",
+                "markDone": "标记为已完成",
+                "waive": "豁免",
+                "reopen": "重新打开",
+                "remove": "移除",
+                "edit": "编辑",
+                "editLabel": "标准内容",
+                "save": "保存",
+                "confirmRemove": "要从“完成定义”中移除这条标准吗？",
+                "confirmWaive": "确认豁免",
+                "cancel": "取消",
+                "waiveNotePlaceholder": "为什么不再需要满足这条标准？",
+                "awaitingApproval": "待批准",
+                "evidenceLabel": "证据",
+                "noteLabel": "备注",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "未完成",
+                    "done": "已完成",
+                    "waived": "已豁免"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "由规划运行提出"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "标准已添加",
+                    "removed": "标准已移除",
+                    "statusSaved": "标准已更新",
+                    "waived": "标准已豁免",
+                    "approved": "标准已批准",
+                    "error": "无法更新“完成定义”。"
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "调整限制",
+                "description": "此目标的预算和路由建议。将某个字段留空，即可完全取消该项上限。",
+                "save": "保存限制",
+                "cancel": "取消",
+                "clearHint": "字段留空表示“无限制”。更改将从下一次迭代开始生效。",
+                "spentToDate": "迄今支出",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "支出上限（USD）",
+                    "spendCapHelp": "此目标所有迭代的总支出。",
+                    "wallClock": "实际时长限制（小时）",
+                    "wallClockHelp": "从循环首次启动时开始计算。",
+                    "stuckThreshold": "判定停滞的迭代次数",
+                    "stuckThresholdHelp": "“完成定义”连续多少次迭代没有进展后，循环停止。",
+                    "maxConcurrentIterations": "并发迭代数",
+                    "maxConcurrentIterationsHelp": "同时运行的迭代数量（1-10）。留空则每次运行一个。仅当目标的各次迭代不共用分支时才调高。",
+                    "sessionBudget": "会话预算（分钟）",
+                    "sessionBudgetHelp": "交给所选代理的参考运行时长，不会强制执行。",
+                    "gracePeriod": "宽限期（分钟）",
+                    "gracePeriodHelp": "达到实际时长限制后，留给正在运行的会话的额外时间，使其能够妥善收尾。",
+                    "executionTarget": "执行位置",
+                    "executionTargetDefault": "平台默认",
+                    "executionTargetHelp": "仅供参考，每次派发时都会记录。",
+                    "plannerModel": "规划模型建议",
+                    "plannerModelHelp": "自由文本，会原样传给规划运行。",
+                    "workerModel": "执行模型建议",
+                    "workerModelHelp": "自由文本，会原样传给迭代运行。",
+                    "assignedAgent": "固定的代理",
+                    "assignedAgentNone": "不固定（轮流）",
+                    "assignedAgentHelp": "路由始终选择此代理。如果不固定，路由会在已处理过此目标的代理之间轮流选择；对于全新的目标，则在其范围内符合条件的代理之间轮流选择。因此，不固定代理也可以启动循环。",
                     "assignedAgentDeleted": "已删除的代理",
                     "assignedAgentDeletedHelp": "固定的代理已被删除或不再可用，因此没有代理承接这项工作。请选择其他代理，或取消固定。"
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "云端",
+                    "local-runner": "本地运行器"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "支出上限不能是负数。"
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "限制已保存",
+                    "error": "无法保存限制。"
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "还没有路由决策",
+                "emptyHint": "循环运行后，每一次路由决策、派发、引导和触及限制都会连同理由记录在这里。",
+                "iteration": "第 {n} 次迭代",
+                "openTask": "打开会话任务",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "路由",
+                    "dispatch": "派发",
+                    "complete": "完成",
+                    "limit": "限制",
+                    "nudge": "引导",
+                    "control": "控制",
+                    "dod": "完成定义"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "还没有会话",
+                "emptyHint": "循环的每次迭代都会创建一个会话任务，并分配给所选代理。这些任务会显示在这里。",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "迭代",
+                    "task": "会话任务",
+                    "runStatus": "运行",
+                    "started": "开始时间",
+                    "duration": "时长",
+                    "cost": "费用"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "排队中",
+                    "running": "运行中",
+                    "completed": "已完成",
+                    "failed": "失败",
+                    "cancelled": "已取消"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "最新会话摘要",
+                "titleWithIteration": "最新会话摘要：第 {n} 次迭代",
+                "empty": "还没有会话摘要",
+                "emptyHint": "最近一次结束的会话的摘要会显示在这里。",
+                "cost": "费用"
             },
             "work": {
                 "title": "Work",

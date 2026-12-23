@@ -11862,134 +11862,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "Objectifs",
+            "subtitle": "Des objectifs mesurables, évalués automatiquement à partir de vos fournisseurs d’indicateurs. Chaque objectif suit un indicateur en continu jusqu’à une cible. Ouvrez-en un pour voir sa progression, lancer une vérification ou définir un résultat.",
+            "newGoal": "Nouvel objectif",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "Brouillon",
+                "active": "Actif",
+                "paused": "En pause",
+                "completed": "Terminé"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Atteint",
+                "missed": "Manqué",
+                "abandoned": "Abandonné"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "Indicateur",
+                "delivery": "Livrable"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "Statut",
+                "anyStatus": "Tout statut",
+                "apply": "Appliquer",
+                "reset": "Réinitialiser"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "Impossible de charger les objectifs."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "Aucun objectif pour l’instant.",
+                "subtitle": "Créez un objectif pour suivre un indicateur de votre activité jusqu’à une cible : revenus, inscriptions, attrition, taux d’erreur. L’évaluation est automatique et planifiée."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Affichage de {from}-{to}",
+                "noResults": "Aucun résultat sur cette page",
+                "previous": "Précédent",
+                "next": "Suivant"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "Au moins",
+                    "lte": "Au plus"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "Prochaine vérification :",
+                "windowPrefix": "Période :",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
+                    "day": "Quotidien",
+                    "week": "Hebdomadaire",
+                    "month": "Mensuel",
                     "total": "Total",
-                    "point": "Point-in-time"
+                    "point": "Valeur instantanée"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "Affichage du catalogue d’objectifs",
+                "live": "Actifs",
+                "archived": "Archivés"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "Aucun objectif archivé",
+                "subtitle": "Les objectifs archivés n’apparaissent plus dans le catalogue mais gardent leur historique. Vous pouvez les restaurer à tout moment."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "Nouvel objectif",
+            "subtitle": "Définissez quand l’objectif est atteint : une cible mesurable pour un indicateur, ou une liste de livrables sans aucun indicateur. Les nouveaux objectifs commencent en brouillon. Activez l’objectif depuis sa page de détail pour lancer l’évaluation planifiée.",
+            "backToGoals": "Retour aux objectifs",
+            "created": "Objectif créé",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "Source de l’indicateur",
+                "target": "Cible",
+                "definitionOfDone": "Critères d’achèvement",
+                "cadence": "Cadence d’évaluation"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
+                "title": "Titre",
+                "titlePlaceholder": "ex. Revenu Stripe mensuel de 1 000 $",
                 "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "descriptionPlaceholder": "Contexte facultatif pour cet objectif",
+                "goalKind": "Type d’objectif",
+                "pluginId": "ID du plugin fournisseur",
+                "metricId": "ID de l’indicateur",
+                "params": "Paramètres (JSON)",
+                "paramsHint": "Paramètres facultatifs propres au fournisseur, sous forme d’objet JSON (ex. un filtre de devise).",
+                "paramsInvalid": "Les paramètres doivent être au format JSON valide.",
+                "paramsNotObject": "Les paramètres doivent être un objet JSON.",
+                "comparator": "Sens",
+                "targetValue": "Valeur cible",
+                "unit": "Unité",
+                "window": "Période",
+                "dodCriteria": "Critères (un par ligne)",
+                "dodCriteriaPlaceholder": "Point de terminaison d’API fusionné\nFormulaire web fusionné\nDocumentation à jour",
+                "dodCriteriaHint": "Chaque ligne devient un critère approuvé. Il en faut au moins un. Vous pourrez affiner la liste sur la page de l’objectif après sa création.",
+                "deadline": "Échéance (facultative)",
+                "checkFrequency": "Fréquence de vérification (minutes)",
+                "checkFrequencyHint": "Minimum {min} minutes. Les valeurs inférieures sont ramenées à ce minimum."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "Cible pour un indicateur",
+                "delivery": "Livrable"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "Lit un nombre auprès d’un fournisseur d’indicateurs selon une planification et se termine quand la cible est atteinte.",
+                "delivery": "Aucun indicateur. Se termine quand chaque critère d’achèvement approuvé est rempli ou n’est plus exigé. Pour des résultats comme « livrer la fonctionnalité X dans trois dépôts »."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "Au moins (augmenter jusqu’à la cible)",
+                "lte": "Au plus (réduire jusqu’à la cible)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
+                "day": "Quotidien",
+                "week": "Hebdomadaire",
+                "month": "Mensuel",
                 "total": "Total",
-                "point": "Point-in-time"
+                "point": "Valeur instantanée"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "Le titre est obligatoire.",
+                "metricSourceRequired": "L’ID du plugin fournisseur et l’ID de l’indicateur sont obligatoires.",
+                "targetInvalid": "La valeur cible doit être un nombre.",
+                "unitRequired": "L’unité est obligatoire.",
+                "dodRequired": "Un objectif de type Livrable doit avoir au moins un critère d’achèvement.",
                 "dodTooLong": "Au plus 50 critères, de 500 caractères maximum chacun.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "L’échéance n’est pas une date valide.",
+                "createFailed": "Impossible de créer l’objectif. Veuillez réessayer."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "Créer l’objectif",
+                "cancel": "Annuler"
             },
             "work": {
                 "label": "Work",
@@ -11998,256 +11998,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "Retour aux objectifs",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "Modifier",
+                "evaluateNow": "Évaluer maintenant",
+                "activate": "Activer",
+                "pause": "Mettre en pause",
+                "delete": "Supprimer",
+                "archive": "Archiver",
+                "unarchive": "Désarchiver"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "Modifier l’objectif",
                 "description": "Modifiez le titre et la description. La description est enregistrée en Markdown : utilisez le sélecteur Texte enrichi / Markdown pour choisir l'éditeur, et faites glisser la zone pour la redimensionner.",
-                "saved": "Goal updated"
+                "saved": "Objectif mis à jour"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "Progression",
+                "details": "Détails",
+                "outcome": "Résultat",
+                "limits": "Budget et limites"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "Actuel",
+                "target": "Cible",
+                "noSamples": "Aucune mesure pour l’instant. Activez l’objectif ou lancez une évaluation pour commencer à recueillir des mesures.",
+                "deliveryHint": "Cet objectif est de type Livrable : il n’y a aucun indicateur à représenter. Sa progression correspond aux critères d’achèvement : l’objectif se termine quand chaque critère approuvé est rempli ou n’est plus exigé.",
+                "sampleCount": "Mesures : {count}"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "Au moins",
+                "lte": "Au plus"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
+                "day": "Quotidien",
+                "week": "Hebdomadaire",
+                "month": "Mensuel",
                 "total": "Total",
-                "point": "Point-in-time"
+                "point": "Valeur instantanée"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
+                "kind": "Type",
+                "plugin": "Fournisseur",
+                "metric": "Indicateur",
+                "window": "Période",
+                "baseline": "Valeur de départ",
+                "checkFrequency": "Fréquence de vérification",
                 "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "nextCheck": "Prochaine vérification",
+                "deadline": "Échéance",
+                "noDeadline": "Sans échéance",
+                "lastObserved": "Dernière mesure"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "L’issue de cet objectif. Elle est définie automatiquement par l’évaluation et vous pouvez toujours la modifier.",
+                "overrideLabel": "Modifier le résultat",
+                "overrideNote": "Définir un résultat termine l’objectif. Si vous l’effacez, le résultat est de nouveau ouvert.",
+                "none": "Aucun"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Atteint",
+                "missed": "Manqué",
+                "abandoned": "Abandonné"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "Objectif activé",
+                "paused": "Objectif mis en pause",
+                "lifecycleError": "Impossible de mettre à jour l’objectif.",
+                "evaluated": "Évaluation terminée",
+                "evaluateError": "Impossible d’évaluer l’objectif.",
+                "outcomeSaved": "Résultat mis à jour",
+                "outcomeError": "Impossible de mettre à jour le résultat.",
+                "deleted": "Objectif supprimé",
+                "deleteError": "Impossible de supprimer l’objectif.",
+                "loopStarted": "Boucle démarrée",
+                "loopPaused": "Boucle mise en pause",
+                "loopCancelled": "Boucle annulée",
+                "advanced": "Orchestrateur exécuté",
+                "restarted": "Session redémarrée",
+                "nudged": "Consigne transmise",
+                "archived": "Objectif archivé",
+                "unarchived": "Objectif restauré",
+                "loopError": "Impossible d’exécuter cette action sur la boucle."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "Supprimer cet objectif ? L’historique de ses mesures et ses liens avec des missions seront supprimés. Cette action est irréversible.",
+                "cancelLoop": "Annuler la boucle de cet objectif ? La session en cours est annulée elle aussi. L’objectif lui-même et son historique sont conservés."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
+                "label": "Sections du détail de l’objectif",
+                "dod": "Critères d’achèvement",
+                "progress": "Journal de progression",
                 "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "orchestrator": "Orchestrateur",
+                "results": "Résultats"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "Archivé",
+                "iteration": "Itération {n}",
+                "spent": "Dépensé : {spent} / {cap}",
+                "uncapped": "Aucune limite",
+                "nudgeLabel": "Orienter la session en cours",
+                "nudgePlaceholder": "Concentrez-vous d’abord sur le texte de la page des tarifs…",
+                "sendNudge": "Envoyer la consigne",
+                "cancelNudge": "Annuler",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "Boucle en cours",
+                    "paused": "Boucle en pause",
+                    "done": "Boucle terminée",
+                    "cancelled": "Boucle annulée",
+                    "stuck": "Boucle bloquée"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "Démarrer la boucle",
+                    "advance": "Passer à l’étape suivante",
+                    "nudge": "Donner une consigne",
+                    "pause": "Mettre la boucle en pause",
+                    "restart": "Redémarrer la session",
+                    "cancel": "Annuler la boucle",
+                    "adjustLimits": "Ajuster les limites"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "Critères d’achèvement",
+                "hint": "La liste de contrôle qui détermine quand cet objectif est terminé. L’orchestrateur arrête la boucle dès que chaque critère est rempli ou n’est plus exigé.",
+                "rollup": "Remplis : {done} · Non exigés : {waived} · Ouverts : {open}",
+                "rollupProposed": "En attente d’approbation : {count}",
+                "empty": "Aucun critère pour l’instant. Ajoutez le premier pour indiquer à l’orchestrateur quand l’objectif est terminé.",
+                "add": "Ajouter",
+                "addLabel": "Nouveau critère",
+                "addPlaceholder": "La page des tarifs est en ligne avec trois formules",
+                "atCap": "Cet objectif a atteint le maximum de {max} critères.",
+                "approve": "Approuver",
+                "approveAll": "Tout approuver",
+                "proposalBanner": "Critères proposés par une exécution de planification : {count}. Ils ne comptent pas pour l’achèvement tant que vous ne les avez pas approuvés.",
+                "markDone": "Marquer comme rempli",
+                "waive": "Ne plus exiger",
+                "reopen": "Rouvrir",
+                "remove": "Retirer",
+                "edit": "Modifier",
+                "editLabel": "Texte du critère",
+                "save": "Enregistrer",
+                "confirmRemove": "Retirer ce critère des critères d’achèvement ?",
+                "confirmWaive": "Ne plus exiger ce critère",
+                "cancel": "Annuler",
+                "waiveNotePlaceholder": "Pourquoi ce critère ne s’applique-t-il plus ?",
+                "awaitingApproval": "en attente d’approbation",
+                "evidenceLabel": "Preuve",
+                "noteLabel": "Remarque",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "Ouvert",
+                    "done": "Rempli",
+                    "waived": "Non exigé"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "proposé par une exécution de planification"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "Critère ajouté",
+                    "removed": "Critère retiré",
+                    "statusSaved": "Critère mis à jour",
+                    "waived": "Critère non exigé",
+                    "approved": "Critères approuvés",
+                    "error": "Impossible de mettre à jour les critères d’achèvement."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "Ajuster les limites",
+                "description": "Budgets et indications de routage pour cet objectif. Laissez un champ vide pour supprimer entièrement ce plafond.",
+                "save": "Enregistrer les limites",
+                "cancel": "Annuler",
+                "clearHint": "Un champ vide signifie « aucune limite ». Les modifications s’appliquent à partir de la prochaine itération.",
+                "spentToDate": "Dépensé à ce jour",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "Plafond de dépenses (USD)",
+                    "spendCapHelp": "Dépenses totales sur l’ensemble des itérations de cet objectif.",
+                    "wallClock": "Limite de temps depuis le départ (heures)",
+                    "wallClockHelp": "Mesurée à partir du premier démarrage de la boucle.",
+                    "stuckThreshold": "Bloquée après (itérations)",
+                    "stuckThresholdHelp": "Nombre d’itérations sans progrès sur les critères d’achèvement avant l’arrêt de la boucle.",
+                    "maxConcurrentIterations": "Itérations simultanées",
+                    "maxConcurrentIterationsHelp": "Nombre d’itérations exécutées en même temps (1-10). Laissez vide pour une seule à la fois. N’augmentez cette valeur que pour un objectif dont les itérations ne partagent pas de branche.",
+                    "sessionBudget": "Budget de session (minutes)",
+                    "sessionBudgetHelp": "Budget de durée indicatif transmis à l’agent choisi.",
+                    "gracePeriod": "Délai de grâce (minutes)",
+                    "gracePeriodHelp": "Temps supplémentaire accordé à une session en cours après la limite de temps, pour qu’elle puisse se terminer proprement.",
+                    "executionTarget": "Lieu d’exécution",
+                    "executionTargetDefault": "Par défaut de la plateforme",
+                    "executionTargetHelp": "Indication sans contrainte, enregistrée à chaque transmission.",
+                    "plannerModel": "Modèle suggéré pour la planification",
+                    "plannerModelHelp": "Texte libre, transmis aux exécutions de planification.",
+                    "workerModel": "Modèle suggéré pour les itérations",
+                    "workerModelHelp": "Texte libre, transmis aux exécutions des itérations.",
+                    "assignedAgent": "Agent épinglé",
+                    "assignedAgentNone": "Aucun agent épinglé (à tour de rôle)",
+                    "assignedAgentHelp": "Le routage choisit toujours cet agent. Sans agent épinglé, il choisit à tour de rôle parmi les agents qui ont déjà travaillé sur cet objectif et, pour un tout nouvel objectif, parmi les agents éligibles de son périmètre. La boucle peut donc démarrer sans agent épinglé.",
                     "assignedAgentDeleted": "Agent supprimé",
                     "assignedAgentDeletedHelp": "L’agent épinglé a été supprimé ou n’est plus disponible : aucun agent ne prend ce travail en charge. Choisissez un autre agent ou retirez l’épinglage."
                 },
                 "executionTargets": {
                     "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "local-runner": "Runner local"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "Le plafond de dépenses ne peut pas être négatif."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "Limites enregistrées",
+                    "error": "Impossible d’enregistrer les limites."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "Aucune décision de routage pour l’instant",
+                "emptyHint": "Dès que la boucle tourne, chaque décision de routage, transmission, consigne et limite s’affiche ici avec le raisonnement correspondant.",
+                "iteration": "itération {n}",
+                "openTask": "Ouvrir la tâche de la session",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "Choix",
+                    "dispatch": "Transmission",
+                    "complete": "Achèvement",
+                    "limit": "Limite",
+                    "nudge": "Consigne",
+                    "control": "Contrôle",
+                    "dod": "Critères"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "Aucune session pour l’instant",
+                "emptyHint": "Chaque itération de la boucle crée une tâche de session attribuée à l’agent choisi. Elles apparaissent ici.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "Itération",
+                    "task": "Tâche de session",
+                    "runStatus": "Exécution",
+                    "started": "Démarrée",
+                    "duration": "Durée",
+                    "cost": "Coût"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "En file d’attente",
+                    "running": "En cours",
+                    "completed": "Terminée",
+                    "failed": "Échouée",
+                    "cancelled": "Annulée"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "Résumé de la dernière session",
+                "titleWithIteration": "Résumé de la dernière session : itération {n}",
+                "empty": "Aucun résumé de session pour l’instant",
+                "emptyHint": "Le résumé de la dernière session terminée apparaît ici.",
+                "cost": "Coût"
             },
             "work": {
                 "title": "Work",

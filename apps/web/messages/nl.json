@@ -11623,134 +11623,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "Doelen",
+            "subtitle": "Meetbare doelen die automatisch worden geëvalueerd met de gegevens van je indicatorproviders. Elk doel volgt een actuele indicator tot aan een streefwaarde. Open er een om de voortgang te bekijken, een controle uit te voeren of een resultaat in te stellen.",
+            "newGoal": "Nieuw doel",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "Concept",
+                "active": "Actief",
+                "paused": "Gepauzeerd",
+                "completed": "Voltooid"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Behaald",
+                "missed": "Niet behaald",
+                "abandoned": "Opgegeven"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "Indicator",
+                "delivery": "Oplevering"
             },
             "filterBar": {
                 "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "anyStatus": "Elke status",
+                "apply": "Toepassen",
+                "reset": "Resetten"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "De doelen konden niet worden geladen."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "Nog geen doelen.",
+                "subtitle": "Maak een doel om een zakelijke indicator tot aan een streefwaarde te volgen, zoals inkomsten, aanmeldingen, verloop of foutpercentage. De indicator wordt automatisch volgens een schema geëvalueerd."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}-{to} weergegeven",
+                "noResults": "Geen resultaten op deze pagina",
+                "previous": "Vorige",
+                "next": "Volgende"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "Minimaal",
+                    "lte": "Maximaal"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "Volgende controle:",
+                "windowPrefix": "Periode:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "Dagelijks",
+                    "week": "Wekelijks",
+                    "month": "Maandelijks",
+                    "total": "Totaal",
+                    "point": "Momentopname"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "Weergave van het doelenoverzicht",
+                "live": "Actief",
+                "archived": "Gearchiveerd"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "Geen gearchiveerde doelen",
+                "subtitle": "Doelen die je archiveert, staan niet in het overzicht maar behouden hun geschiedenis. Je kunt ze altijd herstellen."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "Nieuw doel",
+            "subtitle": "Bepaal wanneer het doel is bereikt: met een meetbare streefwaarde voor een indicator, of met een opleverchecklist zonder indicator. Nieuwe doelen beginnen als concept. Activeer het doel op de detailpagina om de geplande evaluatie te starten.",
+            "backToGoals": "Terug naar doelen",
+            "created": "Doel aangemaakt",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "Bron van de indicator",
+                "target": "Streefwaarde",
+                "definitionOfDone": "Afrondingscriteria",
+                "cadence": "Evaluatiefrequentie"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "Titel",
+                "titlePlaceholder": "bijv. maandelijkse Stripe-inkomsten van $ 1.000",
+                "description": "Beschrijving",
+                "descriptionPlaceholder": "Optionele context voor dit doel",
+                "goalKind": "Soort doel",
+                "pluginId": "ID van de provider-plug-in",
+                "metricId": "ID van de indicator",
+                "params": "Parameters (JSON-indeling)",
+                "paramsHint": "Optionele providerspecifieke parameters als JSON-object (bijv. een valutafilter).",
+                "paramsInvalid": "De parameters moeten geldige JSON zijn.",
+                "paramsNotObject": "De parameters moeten een JSON-object zijn.",
+                "comparator": "Richting",
+                "targetValue": "Streefwaarde",
+                "unit": "Eenheid",
+                "window": "Periode",
+                "dodCriteria": "Criteria (één per regel)",
+                "dodCriteriaPlaceholder": "API-eindpunt samengevoegd\nWebformulier samengevoegd\nDocumentatie bijgewerkt",
+                "dodCriteriaHint": "Elke regel wordt een goedgekeurd criterium. Er is er minstens één nodig. Verfijn de lijst na het aanmaken op de pagina van het doel.",
+                "deadline": "Deadline (optioneel)",
+                "checkFrequency": "Controlefrequentie (minuten)",
+                "checkFrequencyHint": "Minimaal {min} minuten. Lagere waarden worden naar dit minimum verhoogd."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "Streefwaarde voor een indicator",
+                "delivery": "Oplevering"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "Leest volgens een schema een getal uit bij een indicatorprovider en is voltooid zodra de streefwaarde is bereikt.",
+                "delivery": "Geen indicator. Is voltooid wanneer elk goedgekeurd afrondingscriterium klaar of vervallen is. Voor resultaten zoals “functie X uitbrengen in drie repositories”."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "Minimaal (groeien naar de streefwaarde)",
+                "lte": "Maximaal (dalen naar de streefwaarde)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "Dagelijks",
+                "week": "Wekelijks",
+                "month": "Maandelijks",
+                "total": "Totaal",
+                "point": "Momentopname"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "Titel is verplicht.",
+                "metricSourceRequired": "De ID van de provider-plug-in en de ID van de indicator zijn verplicht.",
+                "targetInvalid": "De streefwaarde moet een getal zijn.",
+                "unitRequired": "Eenheid is verplicht.",
+                "dodRequired": "Een opleverdoel heeft minstens één afrondingscriterium nodig.",
                 "dodTooLong": "Maximaal 50 criteria van elk maximaal 500 tekens.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "De deadline is geen geldige datum.",
+                "createFailed": "Kon het doel niet aanmaken. Probeer het opnieuw."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "Doel aanmaken",
+                "cancel": "Annuleren"
             },
             "work": {
                 "label": "Work",
@@ -11759,256 +11759,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "Terug naar doelen",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "Bewerken",
+                "evaluateNow": "Nu evalueren",
+                "activate": "Activeren",
+                "pause": "Pauzeren",
+                "delete": "Verwijderen",
+                "archive": "Archiveren",
+                "unarchive": "Uit archief halen"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "Doel bewerken",
                 "description": "Wijzig de titel en de beschrijving. De beschrijving wordt opgeslagen als Markdown: kies de editor met de schakelaar Opgemaakte tekst / Markdown en sleep het vak om het formaat te wijzigen.",
-                "saved": "Goal updated"
+                "saved": "Doel bijgewerkt"
             },
             "sections": {
-                "progress": "Progress",
+                "progress": "Voortgang",
                 "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "outcome": "Resultaat",
+                "limits": "Budget en limieten"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "Huidig",
+                "target": "Streefwaarde",
+                "noSamples": "Nog geen metingen. Activeer het doel of voer een evaluatie uit om metingen te verzamelen.",
+                "deliveryHint": "Dit is een opleverdoel: er is geen indicator om in een grafiek te tonen. De voortgang blijkt uit de afrondingscriteria: het doel is voltooid wanneer elk goedgekeurd criterium klaar of vervallen is.",
+                "sampleCount": "Metingen: {count}"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "Minimaal",
+                "lte": "Maximaal"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "Dagelijks",
+                "week": "Wekelijks",
+                "month": "Maandelijks",
+                "total": "Totaal",
+                "point": "Momentopname"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
+                "kind": "Soort",
+                "plugin": "Aanbieder",
+                "metric": "Indicator",
+                "window": "Periode",
+                "baseline": "Beginwaarde",
+                "checkFrequency": "Controlefrequentie",
                 "minutes": "{count} min",
-                "nextCheck": "Next check",
+                "nextCheck": "Volgende controle",
                 "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "noDeadline": "Geen deadline",
+                "lastObserved": "Laatst gemeten"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "Hoe dit doel is afgelopen. De evaluatie stelt het resultaat automatisch in, en je kunt het altijd aanpassen.",
+                "overrideLabel": "Resultaat aanpassen",
+                "overrideNote": "Als je een resultaat instelt, wordt het doel voltooid. Als je het wist, staat het resultaat weer open.",
+                "none": "Geen"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Behaald",
+                "missed": "Niet behaald",
+                "abandoned": "Opgegeven"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "Doel geactiveerd",
+                "paused": "Doel gepauzeerd",
+                "lifecycleError": "Kon het doel niet bijwerken.",
+                "evaluated": "Evaluatie voltooid",
+                "evaluateError": "Kon het doel niet evalueren.",
+                "outcomeSaved": "Resultaat bijgewerkt",
+                "outcomeError": "Kon het resultaat niet bijwerken.",
+                "deleted": "Doel verwijderd",
+                "deleteError": "Kon het doel niet verwijderen.",
+                "loopStarted": "Lus gestart",
+                "loopPaused": "Lus gepauzeerd",
+                "loopCancelled": "Lus geannuleerd",
+                "advanced": "Orchestrator uitgevoerd",
+                "restarted": "Sessie opnieuw gestart",
+                "nudged": "Bijsturing afgeleverd",
+                "archived": "Doel gearchiveerd",
+                "unarchived": "Doel hersteld",
+                "loopError": "Kon deze actie voor de lus niet uitvoeren."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "Dit doel verwijderen? De meetgeschiedenis en de koppelingen met missies worden verwijderd. Dit kan niet ongedaan worden gemaakt.",
+                "cancelLoop": "De lus van dit doel annuleren? De lopende sessie wordt ook geannuleerd. Het doel zelf en de geschiedenis ervan blijven behouden."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
+                "label": "Onderdelen van de doeldetails",
+                "dod": "Afrondingscriteria",
+                "progress": "Voortgangslogboek",
+                "sessions": "Sessies",
                 "orchestrator": "Orchestrator",
-                "results": "Results"
+                "results": "Resultaten"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "Gearchiveerd",
+                "iteration": "Iteratie {n}",
+                "spent": "Uitgegeven: {spent} / {cap}",
+                "uncapped": "Geen limiet",
+                "nudgeLabel": "De lopende sessie bijsturen",
+                "nudgePlaceholder": "Richt je eerst op de tekst van de prijspagina…",
+                "sendNudge": "Bijsturing versturen",
+                "cancelNudge": "Annuleren",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "Lus actief",
+                    "paused": "Lus gepauzeerd",
+                    "done": "Lus klaar",
+                    "cancelled": "Lus geannuleerd",
+                    "stuck": "Lus vastgelopen"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "Lus starten",
+                    "advance": "Nu volgende stap starten",
+                    "nudge": "Bijsturen",
+                    "pause": "Lus pauzeren",
+                    "restart": "Sessie opnieuw starten",
+                    "cancel": "Lus annuleren",
+                    "adjustLimits": "Limieten aanpassen"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "Afrondingscriteria",
+                "hint": "De checklist die bepaalt wanneer dit doel klaar is. De orchestrator stopt de lus zodra elk criterium klaar of vervallen is.",
+                "rollup": "{done} klaar · {waived} vervallen · {open} open",
+                "rollupProposed": "{count} in afwachting van goedkeuring",
+                "empty": "Nog geen criteria. Voeg het eerste toe, zodat de orchestrator weet wanneer het doel klaar is.",
+                "add": "Toevoegen",
+                "addLabel": "Nieuw criterium",
+                "addPlaceholder": "De prijspagina gaat live met drie abonnementen",
+                "atCap": "Dit doel heeft het maximum van {max} criteria bereikt.",
+                "approve": "Goedkeuren",
+                "approveAll": "Alles goedkeuren",
+                "proposalBanner": "Criteria voorgesteld door een planningsrun: {count}. Ze tellen pas mee voor de voltooiing als je ze goedkeurt.",
+                "markDone": "Als klaar markeren",
+                "waive": "Laten vervallen",
+                "reopen": "Opnieuw openen",
+                "remove": "Verwijderen",
+                "edit": "Bewerken",
+                "editLabel": "Tekst van het criterium",
+                "save": "Opslaan",
+                "confirmRemove": "Dit criterium uit de afrondingscriteria verwijderen?",
+                "confirmWaive": "Criterium laten vervallen",
+                "cancel": "Annuleren",
+                "waiveNotePlaceholder": "Waarom geldt dit niet meer?",
+                "awaitingApproval": "wacht op goedkeuring",
+                "evidenceLabel": "Bewijs",
+                "noteLabel": "Opmerking",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "Openstaand",
+                    "done": "Klaar",
+                    "waived": "Vervallen"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "voorgesteld door een planningsrun"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "Criterium toegevoegd",
+                    "removed": "Criterium verwijderd",
+                    "statusSaved": "Criterium bijgewerkt",
+                    "waived": "Criterium vervallen",
+                    "approved": "Criteria goedgekeurd",
+                    "error": "Kon de afrondingscriteria niet bijwerken."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "Limieten aanpassen",
+                "description": "Budgetten en routeringshints voor dit doel. Laat een veld leeg om die bovengrens helemaal op te heffen.",
+                "save": "Limieten opslaan",
+                "cancel": "Annuleren",
+                "clearHint": "Een leeg veld betekent “geen limiet”. Wijzigingen gelden vanaf de volgende iteratie.",
+                "spentToDate": "Tot nu toe uitgegeven",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "Uitgavenlimiet (USD)",
+                    "spendCapHelp": "Totale uitgaven over alle iteraties van dit doel.",
+                    "wallClock": "Tijdslimiet vanaf de start (uren)",
+                    "wallClockHelp": "Gemeten vanaf de eerste start van de lus.",
+                    "stuckThreshold": "Vastgelopen na (iteraties)",
+                    "stuckThresholdHelp": "Iteraties zonder voortgang bij de afrondingscriteria voordat de lus stopt.",
+                    "maxConcurrentIterations": "Gelijktijdige iteraties",
+                    "maxConcurrentIterationsHelp": "Hoeveel iteraties er tegelijk draaien (1-10). Laat leeg voor één tegelijk. Verhoog dit alleen voor een doel waarvan de iteraties geen branch delen.",
+                    "sessionBudget": "Sessiebudget (minuten)",
+                    "sessionBudgetHelp": "Richtlijn voor de looptijd die de gekozen agent meekrijgt.",
+                    "gracePeriod": "Uitlooptijd (minuten)",
+                    "gracePeriodHelp": "Extra tijd voor een lopende sessie na de tijdslimiet, zodat die netjes kan afronden.",
+                    "executionTarget": "Uitvoeringslocatie",
+                    "executionTargetDefault": "Platformstandaard",
+                    "executionTargetHelp": "Vrijblijvende hint die bij elke overdracht wordt vastgelegd.",
+                    "plannerModel": "Modelhint voor de planning",
+                    "plannerModelHelp": "Vrije tekst, wordt doorgegeven aan planningsruns.",
+                    "workerModel": "Modelhint voor de iteraties",
+                    "workerModelHelp": "Vrije tekst, wordt doorgegeven aan iteratieruns.",
+                    "assignedAgent": "Vast toegewezen agent",
+                    "assignedAgentNone": "Geen vaste agent (om de beurt)",
+                    "assignedAgentHelp": "De routering kiest altijd deze agent. Zonder vaste agent wisselt de routering om de beurt tussen de agents die al aan dit doel hebben gewerkt, en bij een gloednieuw doel tussen de geschikte agents binnen het bereik ervan. De lus kan dus ook zonder vaste agent starten.",
                     "assignedAgentDeleted": "Verwijderde agent",
                     "assignedAgentDeletedHelp": "De vastgezette agent is verwijderd of niet meer beschikbaar, dus geen enkele agent pakt dit werk op. Kies een andere agent of hef de vastzetting op."
                 },
                 "executionTargets": {
                     "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "local-runner": "Lokale runner"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "De uitgavenlimiet mag niet negatief zijn."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "Limieten opgeslagen",
+                    "error": "Kon de limieten niet opslaan."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "Nog geen routeringsbeslissingen",
+                "emptyHint": "Zodra de lus draait, komt hier elke routeringsbeslissing, overdracht, bijsturing en limiet te staan, met de reden erachter.",
+                "iteration": "iteratie {n}",
+                "openTask": "Taak van de sessie openen",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "Keuze",
+                    "dispatch": "Overdracht",
+                    "complete": "Voltooiing",
+                    "limit": "Limiet",
+                    "nudge": "Bijsturing",
+                    "control": "Besturing",
+                    "dod": "Criteria"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "Nog geen sessies",
+                "emptyHint": "Elke iteratie van de lus maakt een sessietaak aan die aan de gekozen agent wordt toegewezen. Ze verschijnen hier.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "Iteratie",
+                    "task": "Sessietaak",
+                    "runStatus": "Uitvoering",
+                    "started": "Gestart",
+                    "duration": "Duur",
+                    "cost": "Kosten"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "In wachtrij",
+                    "running": "Bezig",
+                    "completed": "Voltooid",
+                    "failed": "Mislukt",
+                    "cancelled": "Geannuleerd"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "Samenvatting van de laatste sessie",
+                "titleWithIteration": "Samenvatting van de laatste sessie: iteratie {n}",
+                "empty": "Nog geen sessiesamenvatting",
+                "emptyHint": "De samenvatting van de laatst voltooide sessie verschijnt hier.",
+                "cost": "Kosten"
             },
             "work": {
                 "title": "Work",

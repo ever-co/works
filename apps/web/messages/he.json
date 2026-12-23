@@ -11862,134 +11862,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "יעדים",
+            "subtitle": "יעדים מדידים שמוערכים אוטומטית מול ספקי המדדים שלך. כל יעד עוקב אחר מדד חי בדרך לערך היעד. פתחו יעד כדי לראות את ההתקדמות שלו, להריץ בדיקה או לקבוע תוצאה.",
+            "newGoal": "יעד חדש",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "טיוטה",
+                "active": "פעיל",
+                "paused": "מושהה",
+                "completed": "הושלם"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "הושג",
+                "missed": "לא הושג",
+                "abandoned": "ננטש"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "מדד",
+                "delivery": "תוצר"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "סטטוס",
+                "anyStatus": "כל סטטוס",
+                "apply": "החל",
+                "reset": "אפס"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "לא ניתן היה לטעון את היעדים."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "אין עדיין יעדים.",
+                "subtitle": "צרו יעד כדי לעקוב אחר מדד עסקי בדרך לערך היעד, למשל הכנסות, הרשמות, נטישת לקוחות או שיעור שגיאות. ההערכה מתבצעת אוטומטית לפי לוח זמנים."
             },
             "pagination": {
-                "showing": "מציג {from} עד {to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "מוצגים {from} עד {to}",
+                "noResults": "אין תוצאות בדף זה",
+                "previous": "הקודם",
+                "next": "הבא"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "לפחות",
+                    "lte": "לכל היותר"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "הבדיקה הבאה:",
+                "windowPrefix": "חלון זמן:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "יומי",
+                    "week": "שבועי",
+                    "month": "חודשי",
+                    "total": "סה\"כ",
+                    "point": "נקודת זמן"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "תצוגת רשימת היעדים",
+                "live": "פעילים",
+                "archived": "בארכיון"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "אין יעדים בארכיון",
+                "subtitle": "יעדים שהעברתם לארכיון מוסתרים מהרשימה אבל שומרים על ההיסטוריה שלהם, ואפשר לשחזר אותם בכל עת."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "יעד חדש",
+            "subtitle": "הגדירו איך נראית השלמה: ערך יעד של מדד, או רשימת תיוג לתוצר, ללא מדד כלל. יעדים חדשים מתחילים כטיוטה. הפעילו את היעד מדף הפרטים כדי להתחיל בהערכה המתוזמנת.",
+            "backToGoals": "חזרה ליעדים",
+            "created": "היעד נוצר",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "מקור המדד",
+                "target": "ערך היעד",
+                "definitionOfDone": "הגדרת הסיום",
+                "cadence": "תדירות ההערכה"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "כותרת",
+                "titlePlaceholder": "לדוגמה: הכנסה חודשית של $1,000 מ-Stripe",
+                "description": "תיאור",
+                "descriptionPlaceholder": "הקשר ליעד הזה (לא חובה)",
+                "goalKind": "סוג היעד",
+                "pluginId": "מזהה תוסף הספק",
+                "metricId": "מזהה המדד",
+                "params": "פרמטרים (JSON)",
+                "paramsHint": "פרמטרים אופציונליים ייחודיים לספק, כאובייקט JSON (למשל סינון לפי מטבע).",
+                "paramsInvalid": "הפרמטרים חייבים להיות JSON תקין.",
+                "paramsNotObject": "הפרמטרים חייבים להיות אובייקט JSON.",
+                "comparator": "כיוון",
+                "targetValue": "ערך היעד",
+                "unit": "יחידה",
+                "window": "חלון זמן",
+                "dodCriteria": "קריטריונים (אחד בכל שורה)",
+                "dodCriteriaPlaceholder": "נקודת הקצה של ה-API מוזגה\nטופס האינטרנט מוזג\nהתיעוד עודכן",
+                "dodCriteriaHint": "כל שורה הופכת לקריטריון מאושר אחד. נדרש לפחות קריטריון אחד, ואפשר לשפר את הרשימה בדף היעד אחרי היצירה.",
+                "deadline": "מועד אחרון (לא חובה)",
+                "checkFrequency": "תדירות בדיקה (בדקות)",
+                "checkFrequencyHint": "מספר הדקות המזערי: {min}. ערכים נמוכים יותר יועלו אליו."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "ערך יעד של מדד",
+                "delivery": "תוצר"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "קורא מספר מספק מדדים לפי לוח זמנים, ומושלם כשמגיעים לערך היעד.",
+                "delivery": "ללא מדד. מושלם כשכל קריטריון מאושר בהגדרת הסיום הושלם או סומן כלא נדרש. מתאים לתוצאות כמו „לשחרר את יכולת X בשלושה מאגרים”."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "לפחות (עלייה עד ערך היעד)",
+                "lte": "לכל היותר (ירידה עד ערך היעד)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "יומי",
+                "week": "שבועי",
+                "month": "חודשי",
+                "total": "סה\"כ",
+                "point": "נקודת זמן"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "הכותרת חובה.",
+                "metricSourceRequired": "חובה להזין את מזהה תוסף הספק ואת מזהה המדד.",
+                "targetInvalid": "ערך היעד חייב להיות מספר.",
+                "unitRequired": "היחידה חובה.",
+                "dodRequired": "יעד מסוג תוצר צריך לפחות קריטריון אחד בהגדרת הסיום.",
                 "dodTooLong": "לכל היותר 50 קריטריונים, עד 500 תווים כל אחד.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "המועד האחרון אינו תאריך תקין.",
+                "createFailed": "לא הצלחנו ליצור את היעד. אפשר לנסות שוב."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "צור יעד",
+                "cancel": "ביטול"
             },
             "work": {
                 "label": "Work",
@@ -11998,256 +11998,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "חזרה ליעדים",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "ערוך",
+                "evaluateNow": "הערך עכשיו",
+                "activate": "הפעל",
+                "pause": "השהה",
+                "delete": "מחק",
+                "archive": "העבר לארכיון",
+                "unarchive": "הוצא מהארכיון"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "עריכת היעד",
                 "description": "שנו את הכותרת ואת התיאור. התיאור נשמר כ-Markdown: השתמשו במתג טקסט מעוצב / Markdown כדי לבחור עורך, וגררו את התיבה כדי לשנות את גודלה.",
-                "saved": "Goal updated"
+                "saved": "היעד עודכן"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "התקדמות",
+                "details": "פרטים",
+                "outcome": "תוצאה",
+                "limits": "תקציב ומגבלות"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "נוכחי",
+                "target": "יעד",
+                "noSamples": "אין עדיין מדידות. הפעילו את היעד או הריצו הערכה כדי להתחיל לאסוף מדידות.",
+                "deliveryHint": "זהו יעד מסוג תוצר, ולכן אין מדד להציג בתרשים. ההתקדמות נמדדת לפי הגדרת הסיום: היעד מושלם כשכל קריטריון מאושר הושלם או סומן כלא נדרש.",
+                "sampleCount": "מדידות: {count}"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "לפחות",
+                "lte": "לכל היותר"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "יומי",
+                "week": "שבועי",
+                "month": "חודשי",
+                "total": "סה\"כ",
+                "point": "נקודת זמן"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "סוג",
+                "plugin": "ספק",
+                "metric": "מדד",
+                "window": "חלון זמן",
+                "baseline": "ערך התחלתי",
+                "checkFrequency": "תדירות בדיקה",
+                "minutes": "{count} דק׳",
+                "nextCheck": "הבדיקה הבאה",
+                "deadline": "מועד אחרון",
+                "noDeadline": "ללא מועד אחרון",
+                "lastObserved": "מדידה אחרונה"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "איך היעד הזה הסתיים. התוצאה נקבעת אוטומטית בהערכה, ותמיד אפשר לשנות אותה.",
+                "overrideLabel": "שינוי התוצאה",
+                "overrideNote": "קביעת תוצאה משלימה את היעד, וניקוי שלה פותח את התוצאה מחדש.",
+                "none": "אין"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "הושג",
+                "missed": "לא הושג",
+                "abandoned": "ננטש"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "היעד הופעל",
+                "paused": "היעד הושהה",
+                "lifecycleError": "לא הצלחנו לעדכן את היעד.",
+                "evaluated": "ההערכה הושלמה",
+                "evaluateError": "לא הצלחנו להעריך את היעד.",
+                "outcomeSaved": "התוצאה עודכנה",
+                "outcomeError": "לא הצלחנו לעדכן את התוצאה.",
+                "deleted": "היעד נמחק",
+                "deleteError": "לא הצלחנו למחוק את היעד.",
+                "loopStarted": "הלולאה התחילה",
+                "loopPaused": "הלולאה הושהתה",
+                "loopCancelled": "הלולאה בוטלה",
+                "advanced": "המתזמר רץ",
+                "restarted": "ההפעלה אותחלה מחדש",
+                "nudged": "הזירוז נמסר",
+                "archived": "היעד הועבר לארכיון",
+                "unarchived": "היעד שוחזר",
+                "loopError": "לא הצלחנו לבצע את הפעולה הזו בלולאה."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "למחוק את היעד הזה? היסטוריית המדידות שלו והקישורים שלו ליוזמות יוסרו. אי אפשר לבטל את הפעולה.",
+                "cancelLoop": "לבטל את הלולאה של היעד הזה? גם ההפעלה שמתבצעת כעת תבוטל. היעד עצמו וההיסטוריה שלו יישמרו."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "חלקי דף היעד",
+                "dod": "הגדרת הסיום",
+                "progress": "יומן התקדמות",
+                "sessions": "הפעלות",
+                "orchestrator": "מתזמר",
+                "results": "תוצאות"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "בארכיון",
+                "iteration": "איטרציה {n}",
+                "spent": "הוצאה: {spent}, מגבלה: {cap}",
+                "uncapped": "ללא מגבלה",
+                "nudgeLabel": "הכוונת ההפעלה הנוכחית",
+                "nudgePlaceholder": "קודם להתמקד בטקסט של דף התמחור…",
+                "sendNudge": "שלח זירוז",
+                "cancelNudge": "ביטול",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "הלולאה פועלת",
+                    "paused": "הלולאה מושהית",
+                    "done": "הלולאה הסתיימה",
+                    "cancelled": "הלולאה בוטלה",
+                    "stuck": "הלולאה תקועה"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "הפעל לולאה",
+                    "advance": "קדם עכשיו",
+                    "nudge": "זרז",
+                    "pause": "השהה לולאה",
+                    "restart": "אתחל הפעלה",
+                    "cancel": "בטל לולאה",
+                    "adjustLimits": "שנה מגבלות"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "הגדרת הסיום",
+                "hint": "רשימת התיוג שקובעת מתי היעד הזה הסתיים. המתזמר עוצר את הלולאה ברגע שכל קריטריון הושלם או סומן כלא נדרש.",
+                "rollup": "הושלמו: {done} · לא נדרשים: {waived} · פתוחים: {open}",
+                "rollupProposed": "ממתינים לאישור: {count}",
+                "empty": "אין עדיין קריטריונים. הוסיפו את הראשון כדי שהמתזמר ידע איך נראית השלמה.",
+                "add": "הוסף",
+                "addLabel": "קריטריון חדש",
+                "addPlaceholder": "דף התמחור עולה לאוויר עם שלוש חבילות",
+                "atCap": "היעד הזה הגיע למספר הקריטריונים המרבי: {max}.",
+                "approve": "אישור",
+                "approveAll": "אשר הכול",
+                "proposalBanner": "הרצת תכנון הציעה קריטריונים חדשים (מספר: {count}). הם לא נחשבים להשלמה עד שתאשרו אותם.",
+                "markDone": "סמן כהושלם",
+                "waive": "סמן כלא נדרש",
+                "reopen": "פתח מחדש",
+                "remove": "הסר",
+                "edit": "ערוך",
+                "editLabel": "טקסט הקריטריון",
+                "save": "שמור",
+                "confirmRemove": "להסיר את הקריטריון הזה מהגדרת הסיום?",
+                "confirmWaive": "סמן כלא נדרש",
+                "cancel": "ביטול",
+                "waiveNotePlaceholder": "למה זה כבר לא רלוונטי?",
+                "awaitingApproval": "ממתין לאישור",
+                "evidenceLabel": "ראיה",
+                "noteLabel": "הערה",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "פתוח",
+                    "done": "הושלם",
+                    "waived": "לא נדרש"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "הוצע בהרצת תכנון"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "הקריטריון נוסף",
+                    "removed": "הקריטריון הוסר",
+                    "statusSaved": "הקריטריון עודכן",
+                    "waived": "הקריטריון סומן כלא נדרש",
+                    "approved": "הקריטריונים אושרו",
+                    "error": "לא הצלחנו לעדכן את הגדרת הסיום."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "שינוי מגבלות",
+                "description": "תקציבים והנחיות ניתוב ליעד הזה. השאירו שדה ריק כדי להסיר את המגבלה לגמרי.",
+                "save": "שמור מגבלות",
+                "cancel": "ביטול",
+                "clearHint": "שדה ריק פירושו „ללא מגבלה”. השינויים חלים מהאיטרציה הבאה.",
+                "spentToDate": "הוצאה עד כה",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "מגבלת הוצאה (USD)",
+                    "spendCapHelp": "סך ההוצאה בכל האיטרציות של היעד הזה.",
+                    "wallClock": "מגבלת זמן בפועל (בשעות)",
+                    "wallClockHelp": "נמדדת מהרגע שבו הלולאה התחילה לראשונה.",
+                    "stuckThreshold": "תקועה אחרי (איטרציות)",
+                    "stuckThresholdHelp": "מספר האיטרציות ללא התקדמות בהגדרת הסיום לפני שהלולאה נעצרת.",
+                    "maxConcurrentIterations": "איטרציות במקביל",
+                    "maxConcurrentIterationsHelp": "כמה איטרציות רצות בו-זמנית (1 עד 10). השאירו ריק כדי להריץ אחת בכל פעם. העלו את הערך רק ביעד שהאיטרציות שלו לא חולקות ענף.",
+                    "sessionBudget": "תקציב הפעלה (בדקות)",
+                    "sessionBudgetHelp": "תקציב זמן ריצה לא מחייב שנמסר לסוכן שנבחר.",
+                    "gracePeriod": "תקופת חסד (בדקות)",
+                    "gracePeriodHelp": "זמן נוסף שהפעלה מתבצעת מקבלת אחרי מגבלת הזמן בפועל, כדי שתוכל להסתיים בצורה מסודרת.",
+                    "executionTarget": "מקום הביצוע",
+                    "executionTargetDefault": "ברירת המחדל של הפלטפורמה",
+                    "executionTargetHelp": "הנחיה לא מחייבת שנרשמת בכל שיגור.",
+                    "plannerModel": "מודל מוצע למתכנן",
+                    "plannerModelHelp": "טקסט חופשי שמועבר להרצות התכנון.",
+                    "workerModel": "מודל מוצע לעובד",
+                    "workerModelHelp": "טקסט חופשי שמועבר להרצות האיטרציה.",
+                    "assignedAgent": "סוכן מוצמד",
+                    "assignedAgentNone": "ללא הצמדה (בסבב)",
+                    "assignedAgentHelp": "הניתוב תמיד בוחר בסוכן הזה. ללא הצמדה, הנתב עובר בסבב בין הסוכנים שכבר עבדו על היעד הזה, וביעד חדש לגמרי בין הסוכנים המתאימים בהיקף שלו. כך הלולאה יכולה להתחיל גם בלי סוכן מוצמד.",
                     "assignedAgentDeleted": "סוכן שנמחק",
                     "assignedAgentDeletedHelp": "הסוכן המוצמד נמחק או שאינו זמין עוד, ולכן אף סוכן לא לוקח את העבודה הזו. בחרו סוכן אחר או בטלו את ההצמדה."
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "ענן",
+                    "local-runner": "runner מקומי"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "מגבלת ההוצאה לא יכולה להיות סכום שלילי."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "המגבלות נשמרו",
+                    "error": "לא הצלחנו לשמור את המגבלות."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "אין עדיין החלטות ניתוב",
+                "emptyHint": "כשהלולאה תרוץ, כל החלטת ניתוב, שיגור, זירוז ומגבלה יופיעו כאן יחד עם הנימוק להם.",
+                "iteration": "איטרציה {n}",
+                "openTask": "פתח את משימת ההפעלה",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "ניתוב",
+                    "dispatch": "שיגור",
+                    "complete": "השלמה",
+                    "limit": "מגבלה",
+                    "nudge": "זירוז",
+                    "control": "בקרה",
+                    "dod": "קריטריונים"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "אין עדיין הפעלות",
+                "emptyHint": "כל איטרציה של הלולאה יוצרת משימת הפעלה שמוקצית לסוכן שנבחר. המשימות מופיעות כאן.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "איטרציה",
+                    "task": "משימת הפעלה",
+                    "runStatus": "הרצה",
+                    "started": "התחלה",
+                    "duration": "משך",
+                    "cost": "עלות"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "בתור",
+                    "running": "מתבצעת",
+                    "completed": "הושלמה",
+                    "failed": "נכשלה",
+                    "cancelled": "בוטלה"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "סיכום ההפעלה האחרונה",
+                "titleWithIteration": "סיכום ההפעלה האחרונה: איטרציה {n}",
+                "empty": "אין עדיין סיכום הפעלה",
+                "emptyHint": "הסיכום של ההפעלה האחרונה שהסתיימה מופיע כאן.",
+                "cost": "עלות"
             },
             "work": {
                 "title": "Work",

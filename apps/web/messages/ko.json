@@ -11623,134 +11623,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "목표",
+            "subtitle": "지표 제공자의 수치를 기준으로 자동 평가되는 측정 가능한 목표입니다. 각 목표는 최신 지표를 목푯값과 비교해 추적합니다. 목표를 열면 진행 상황을 보고, 확인을 실행하고, 결과를 설정할 수 있습니다.",
+            "newGoal": "새 목표",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "초안",
+                "active": "활성",
+                "paused": "일시 중지됨",
+                "completed": "완료"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "달성",
+                "missed": "미달성",
+                "abandoned": "포기"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "지표",
+                "delivery": "결과물"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "상태",
+                "anyStatus": "모든 상태",
+                "apply": "적용",
+                "reset": "초기화"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "목표를 불러오지 못했습니다."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "아직 목표가 없습니다.",
+                "subtitle": "목표를 만들면 수입, 가입 수, 이탈률, 오류율 같은 비즈니스 지표를 목푯값과 비교해 추적할 수 있습니다. 평가는 일정에 따라 자동으로 이루어집니다."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}-{to} 표시",
+                "noResults": "이 페이지에 결과가 없습니다",
+                "previous": "이전",
+                "next": "다음"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "최소",
+                    "lte": "최대"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "다음 확인:",
+                "windowPrefix": "집계 기간:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "일간",
+                    "week": "주간",
+                    "month": "월간",
+                    "total": "누적",
+                    "point": "특정 시점"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "목표 목록 보기",
+                "live": "활성",
+                "archived": "보관됨"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "보관된 목표가 없습니다",
+                "subtitle": "보관한 목표는 목록에서 숨겨지지만 기록은 유지되며 언제든지 복원할 수 있습니다."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "새 목표",
+            "subtitle": "무엇을 완료로 볼지 정의하세요. 측정 가능한 지표의 목푯값이나, 지표가 전혀 없는 결과물 체크리스트로 정할 수 있습니다. 새 목표는 초안으로 시작합니다. 상세 페이지에서 활성화하면 일정에 따른 평가가 시작됩니다.",
+            "backToGoals": "목표로 돌아가기",
+            "created": "목표가 생성되었습니다",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "지표 출처",
+                "target": "목푯값",
+                "definitionOfDone": "완료 정의",
+                "cadence": "평가 주기"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "제목",
+                "titlePlaceholder": "예: 월간 Stripe 수입 $1,000",
+                "description": "설명",
+                "descriptionPlaceholder": "이 목표에 대한 추가 설명(선택 사항)",
+                "goalKind": "목표 종류",
+                "pluginId": "제공자 플러그인 ID",
+                "metricId": "지표 ID",
+                "params": "매개변수(JSON)",
+                "paramsHint": "제공자별 매개변수를 JSON 객체로 입력합니다(선택 사항, 예: 통화 필터).",
+                "paramsInvalid": "매개변수는 유효한 JSON이어야 합니다.",
+                "paramsNotObject": "매개변수는 JSON 객체여야 합니다.",
+                "comparator": "방향",
+                "targetValue": "목푯값",
+                "unit": "단위",
+                "window": "집계 기간",
+                "dodCriteria": "기준(한 줄에 하나씩)",
+                "dodCriteriaPlaceholder": "API 엔드포인트 병합 완료\n웹 양식 병합 완료\n문서 업데이트 완료",
+                "dodCriteriaHint": "각 줄이 승인된 기준 하나가 됩니다. 최소 하나는 필요하며, 생성 후 목표 페이지에서 목록을 다듬을 수 있습니다.",
+                "deadline": "기한(선택 사항)",
+                "checkFrequency": "확인 빈도(분)",
+                "checkFrequencyHint": "최솟값은 {min}분입니다. 더 작은 값은 최솟값으로 조정됩니다."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "지표 목푯값",
+                "delivery": "결과물"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "지표 제공자에서 일정에 따라 수치를 읽고, 목푯값에 도달하면 완료됩니다.",
+                "delivery": "지표가 없습니다. 승인된 완료 정의 기준이 모두 완료되거나 면제되면 완료됩니다. \"저장소 세 곳에 기능 X 출시\"와 같은 결과에 적합합니다."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "최소(목푯값까지 증가)",
+                "lte": "최대(목푯값까지 감소)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "일간",
+                "week": "주간",
+                "month": "월간",
+                "total": "누적",
+                "point": "특정 시점"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "제목을 입력해야 합니다.",
+                "metricSourceRequired": "제공자 플러그인 ID와 지표 ID를 입력해야 합니다.",
+                "targetInvalid": "목푯값은 숫자여야 합니다.",
+                "unitRequired": "단위를 입력해야 합니다.",
+                "dodRequired": "결과물 목표에는 완료 정의 기준이 최소 하나 필요합니다.",
                 "dodTooLong": "기준은 최대 50개, 각각 500자까지입니다.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "기한이 유효한 날짜가 아닙니다.",
+                "createFailed": "목표를 만들지 못했습니다. 다시 시도해 주세요."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "목표 만들기",
+                "cancel": "취소"
             },
             "work": {
                 "label": "Work",
@@ -11759,256 +11759,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "목표로 돌아가기",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "편집",
+                "evaluateNow": "지금 평가",
+                "activate": "활성화",
+                "pause": "일시 중지",
+                "delete": "삭제",
+                "archive": "보관",
+                "unarchive": "보관 해제"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "목표 편집",
                 "description": "제목과 설명을 변경합니다. 설명은 Markdown으로 저장됩니다. 서식 있는 텍스트 / Markdown 전환으로 편집기를 선택하고, 상자를 드래그해 크기를 조절할 수 있습니다.",
-                "saved": "Goal updated"
+                "saved": "목표가 업데이트되었습니다"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "진행 상황",
+                "details": "세부 정보",
+                "outcome": "결과",
+                "limits": "예산 및 한도"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "현재",
+                "target": "목푯값",
+                "noSamples": "아직 관측값이 없습니다. 목표를 활성화하거나 평가를 실행하면 데이터 수집이 시작됩니다.",
+                "deliveryHint": "결과물 목표이므로 차트로 표시할 지표가 없습니다. 진행 상황은 완료 정의로 확인합니다. 승인된 기준이 모두 완료되거나 면제되면 목표가 완료됩니다.",
+                "sampleCount": "관측값: {count}개"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "최소",
+                "lte": "최대"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "일간",
+                "week": "주간",
+                "month": "월간",
+                "total": "누적",
+                "point": "특정 시점"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "종류",
+                "plugin": "제공자",
+                "metric": "지표",
+                "window": "집계 기간",
+                "baseline": "시작 값",
+                "checkFrequency": "확인 빈도",
+                "minutes": "{count}분",
+                "nextCheck": "다음 확인",
+                "deadline": "기한",
+                "noDeadline": "기한 없음",
+                "lastObserved": "마지막 관측"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "이 목표가 어떻게 끝났는지 나타냅니다. 평가를 통해 자동으로 설정되며, 언제든지 직접 변경할 수 있습니다.",
+                "overrideLabel": "결과 직접 변경",
+                "overrideNote": "결과를 설정하면 목표가 완료됩니다. 결과를 지우면 다시 미정 상태가 됩니다.",
+                "none": "없음"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "달성",
+                "missed": "미달성",
+                "abandoned": "포기"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "목표가 활성화되었습니다",
+                "paused": "목표가 일시 중지되었습니다",
+                "lifecycleError": "목표를 업데이트하지 못했습니다.",
+                "evaluated": "평가가 완료되었습니다",
+                "evaluateError": "목표를 평가하지 못했습니다.",
+                "outcomeSaved": "결과가 업데이트되었습니다",
+                "outcomeError": "결과를 업데이트하지 못했습니다.",
+                "deleted": "목표가 삭제되었습니다",
+                "deleteError": "목표를 삭제하지 못했습니다.",
+                "loopStarted": "루프가 시작되었습니다",
+                "loopPaused": "루프가 일시 중지되었습니다",
+                "loopCancelled": "루프가 취소되었습니다",
+                "advanced": "오케스트레이터가 실행되었습니다",
+                "restarted": "세션이 다시 시작되었습니다",
+                "nudged": "추가 지시가 전달되었습니다",
+                "archived": "목표가 보관되었습니다",
+                "unarchived": "목표가 복원되었습니다",
+                "loopError": "루프 작업을 실행하지 못했습니다."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "이 목표를 삭제할까요? 관측 기록과 미션 연결도 제거됩니다. 이 작업은 되돌릴 수 없습니다.",
+                "cancelLoop": "이 목표의 루프를 취소할까요? 진행 중인 세션도 취소됩니다. 목표 자체와 기록은 유지됩니다."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "목표 상세 섹션",
+                "dod": "완료 정의",
+                "progress": "진행 로그",
+                "sessions": "세션",
+                "orchestrator": "오케스트레이터",
+                "results": "결과"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "보관됨",
+                "iteration": "{n}번째 반복",
+                "spent": "{cap} 중 {spent} 지출",
+                "uncapped": "한도 없음",
+                "nudgeLabel": "실행 중인 세션에 방향 제시",
+                "nudgePlaceholder": "먼저 요금제 페이지 문구에 집중해 주세요…",
+                "sendNudge": "추가 지시 보내기",
+                "cancelNudge": "취소",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "루프 실행 중",
+                    "paused": "루프 일시 중지됨",
+                    "done": "루프 완료",
+                    "cancelled": "루프 취소됨",
+                    "stuck": "루프 정체됨"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "루프 시작",
+                    "advance": "지금 진행",
+                    "nudge": "추가 지시",
+                    "pause": "루프 일시 중지",
+                    "restart": "세션 다시 시작",
+                    "cancel": "루프 취소",
+                    "adjustLimits": "한도 조정"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "완료 정의",
+                "hint": "이 목표가 언제 끝나는지 결정하는 체크리스트입니다. 모든 기준이 완료되거나 면제되면 오케스트레이터가 루프를 멈춥니다.",
+                "rollup": "완료 {done} · 면제 {waived} · 미완료 {open}",
+                "rollupProposed": "승인 대기 {count}개",
+                "empty": "아직 기준이 없습니다. 첫 번째 기준을 추가해 무엇이 완료인지 오케스트레이터에 알려 주세요.",
+                "add": "추가",
+                "addLabel": "새 기준",
+                "addPlaceholder": "요금제 페이지를 세 가지 플랜으로 출시",
+                "atCap": "이 목표의 기준이 최대 {max}개에 도달했습니다.",
+                "approve": "승인",
+                "approveAll": "모두 승인",
+                "proposalBanner": "계획 실행에서 기준 {count}개를 제안했습니다. 승인하기 전까지는 완료 여부에 반영되지 않습니다.",
+                "markDone": "완료로 표시",
+                "waive": "면제",
+                "reopen": "다시 열기",
+                "remove": "제거",
+                "edit": "편집",
+                "editLabel": "기준 내용",
+                "save": "저장",
+                "confirmRemove": "완료 정의에서 이 기준을 제거할까요?",
+                "confirmWaive": "면제하기",
+                "cancel": "취소",
+                "waiveNotePlaceholder": "이 기준이 더 이상 필요하지 않은 이유는 무엇인가요?",
+                "awaitingApproval": "승인 대기 중",
+                "evidenceLabel": "근거",
+                "noteLabel": "메모",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "미완료",
+                    "done": "완료",
+                    "waived": "면제됨"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "계획 실행에서 제안"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "기준이 추가되었습니다",
+                    "removed": "기준이 제거되었습니다",
+                    "statusSaved": "기준이 업데이트되었습니다",
+                    "waived": "기준이 면제되었습니다",
+                    "approved": "기준이 승인되었습니다",
+                    "error": "완료 정의를 업데이트하지 못했습니다."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "한도 조정",
+                "description": "이 목표의 예산과 라우팅 힌트입니다. 필드를 비워 두면 해당 상한이 완전히 없어집니다.",
+                "save": "한도 저장",
+                "cancel": "취소",
+                "clearHint": "빈 필드는 \"한도 없음\"을 뜻합니다. 변경 사항은 다음 반복부터 적용됩니다.",
+                "spentToDate": "현재까지 지출",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "지출 한도(USD)",
+                    "spendCapHelp": "이 목표의 모든 반복에 걸친 총지출입니다.",
+                    "wallClock": "경과 시간 한도(시간)",
+                    "wallClockHelp": "루프가 처음 시작된 시점부터 측정합니다.",
+                    "stuckThreshold": "정체 판단 기준(반복 횟수)",
+                    "stuckThresholdHelp": "완료 정의에 진전이 없는 반복이 이 횟수만큼 이어지면 루프가 멈춥니다.",
+                    "maxConcurrentIterations": "동시 반복 수",
+                    "maxConcurrentIterationsHelp": "한 번에 실행할 반복의 수입니다(1-10). 비워 두면 한 번에 하나씩 실행합니다. 반복들이 브랜치를 공유하지 않는 목표에서만 늘리세요.",
+                    "sessionBudget": "세션 예산(분)",
+                    "sessionBudgetHelp": "선택된 에이전트에 전달되는 참고용 실행 시간입니다. 강제로 적용되지는 않습니다.",
+                    "gracePeriod": "유예 기간(분)",
+                    "gracePeriodHelp": "경과 시간 한도에 도달한 후 실행 중인 세션이 마무리할 수 있도록 주어지는 추가 시간입니다.",
+                    "executionTarget": "실행 위치",
+                    "executionTargetDefault": "플랫폼 기본값",
+                    "executionTargetHelp": "작업을 전달할 때마다 참고용으로 기록됩니다.",
+                    "plannerModel": "플래너 모델 힌트",
+                    "plannerModelHelp": "자유롭게 입력할 수 있으며, 계획 실행에 그대로 전달됩니다.",
+                    "workerModel": "워커 모델 힌트",
+                    "workerModelHelp": "자유롭게 입력할 수 있으며, 반복 실행에 그대로 전달됩니다.",
+                    "assignedAgent": "고정된 에이전트",
+                    "assignedAgentNone": "고정 없음(라운드 로빈)",
+                    "assignedAgentHelp": "라우팅이 항상 이 에이전트를 선택합니다. 고정하지 않으면 이 목표를 이미 작업한 에이전트들을 순서대로 선택하며, 새 목표의 경우 해당 범위에서 사용할 수 있는 에이전트들을 순서대로 선택합니다. 따라서 고정하지 않아도 루프를 시작할 수 있습니다.",
                     "assignedAgentDeleted": "삭제된 에이전트",
                     "assignedAgentDeletedHelp": "고정된 에이전트가 삭제되었거나 더 이상 사용할 수 없어 이 작업을 맡는 에이전트가 없습니다. 다른 에이전트를 선택하거나 고정을 해제하세요."
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "클라우드",
+                    "local-runner": "로컬 러너"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "지출 한도는 0 이상의 금액이어야 합니다."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "한도가 저장되었습니다",
+                    "error": "한도를 저장하지 못했습니다."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "아직 라우팅 결정이 없습니다",
+                "emptyHint": "루프가 실행되면 모든 라우팅 결정, 작업 전달, 추가 지시, 한도 도달이 그 이유와 함께 여기에 기록됩니다.",
+                "iteration": "{n}번째 반복",
+                "openTask": "세션 작업 열기",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "라우팅",
+                    "dispatch": "작업 전달",
+                    "complete": "완료",
+                    "limit": "한도",
+                    "nudge": "추가 지시",
+                    "control": "제어",
+                    "dod": "완료 정의"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "아직 세션이 없습니다",
+                "emptyHint": "루프가 반복될 때마다 선택된 에이전트에 할당된 세션 작업이 생성됩니다. 생성된 작업은 여기에 표시됩니다.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "반복",
+                    "task": "세션 작업",
+                    "runStatus": "실행",
+                    "started": "시작",
+                    "duration": "소요 시간",
+                    "cost": "비용"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "대기 중",
+                    "running": "실행 중",
+                    "completed": "완료",
+                    "failed": "실패",
+                    "cancelled": "취소됨"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "최근 세션 요약",
+                "titleWithIteration": "최근 세션 요약: {n}번째 반복",
+                "empty": "아직 세션 요약이 없습니다",
+                "emptyHint": "가장 최근에 끝난 세션의 요약이 여기에 표시됩니다.",
+                "cost": "비용"
             },
             "work": {
                 "title": "Work",
