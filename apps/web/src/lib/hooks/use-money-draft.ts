@@ -5,9 +5,9 @@ import {
     moneyDraftText,
     readTypedMoney,
     steppedCents,
-    type PlainAmountReader,
     type TypedMoney,
 } from '@/lib/utils/typed-money';
+import type { PlainNumberReader } from '@/lib/utils/typed-number';
 
 interface MoneyDraftOptions {
     /** The currency of the amount, whose sign the field takes too. */
@@ -33,7 +33,7 @@ function directionOfKey(key: string): StepDirection | null {
  * text field: a number field drops the comma of `12,50` without a word and hands over 1250.
  */
 export function useMoneyDraft(
-    readPlain: PlainAmountReader,
+    readPlain: PlainNumberReader,
     {
         currency = 'usd',
         initialCents = null,
