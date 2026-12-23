@@ -9475,11 +9475,11 @@
                     "modes": {
                         "pull": {
                             "label": "Pull",
-                            "description": "La piattaforma interroga il sito distribuito su richiesta con un segreto HMAC per ogni Work. Il modello deve esporre un endpoint `/_platform/events`."
+                            "description": "La piattaforma interroga il sito distribuito su richiesta con un segreto HMAC per ogni Work. Il modello di sito deve esporre un endpoint `/_platform/events`."
                         },
                         "push": {
                             "label": "Push",
-                            "description": "Il sito distribuito invia ogni evento alla piattaforma via POST con un token bearer condiviso. Accoppiamento più leggero: al modello bastano quattro chiamate fetch."
+                            "description": "Il sito distribuito invia ogni evento alla piattaforma via POST con un token bearer condiviso. Accoppiamento più leggero: al modello di sito bastano quattro chiamate fetch."
                         },
                         "disabled": {
                             "label": "Disattivata",
@@ -9662,11 +9662,11 @@
                     "connection": "Servizio di chat",
                     "work-si": "Work SI per questo Work",
                     "custom": "Work SI self-hosted o endpoint personalizzato",
-                    "template": "Provider del modello Classic",
+                    "template": "Provider del modello di sito Classic",
                     "available": "Questo Work ha un endpoint pubblico di Work SI.",
                     "unavailable": "A questo Work non è assegnato alcun endpoint pubblico di Work SI. Chiedi al tuo amministratore di assegnarne uno o scegli un servizio self-hosted.",
                     "changed": "L’endpoint di Work SI assegnato è cambiato. Salva per aggiornare la directory.",
-                    "nativeHelp": "Il modello Classic richiede una propria chiave del provider di IA sul server del sito web.",
+                    "nativeHelp": "Il modello di sito Classic richiede una propria chiave del provider di IA sul server del sito web.",
                     "endpoint": "Endpoint pubblico della chat",
                     "required": "Inserisci un endpoint pubblico della chat per attivarla. Non includere mai una chiave o un token.",
                     "endpointHelp": "I visitatori inviano le domande direttamente a questo indirizzo. Usa HTTPS o un percorso di questo sito. Non includere mai una chiave o un token.",
