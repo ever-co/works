@@ -377,22 +377,24 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                 {row.agentName ?? t('series.unknownAgent')}
                                             </Link>
                                         </td>
-                                        <td dir="auto" className="py-2 pe-4 max-w-[16rem] truncate">
-                                            {row.taskId ? (
-                                                <Link
-                                                    href={ROUTES.DASHBOARD_TASK(row.taskId)}
-                                                    className="text-primary hover:underline"
-                                                    title={row.taskTitle ?? row.taskId}
-                                                >
-                                                    {row.taskTitle ?? row.taskId}
-                                                </Link>
-                                            ) : (
-                                                <span className="text-text-muted dark:text-text-muted-dark">
-                                                    {t('topRuns.noTask', {
-                                                        trigger: row.triggerKind,
-                                                    })}
-                                                </span>
-                                            )}
+                                        <td className="py-2 pe-4 max-w-[16rem]">
+                                            <div dir="auto" className="truncate">
+                                                {row.taskId ? (
+                                                    <Link
+                                                        href={ROUTES.DASHBOARD_TASK(row.taskId)}
+                                                        className="text-primary hover:underline"
+                                                        title={row.taskTitle ?? row.taskId}
+                                                    >
+                                                        {row.taskTitle ?? row.taskId}
+                                                    </Link>
+                                                ) : (
+                                                    <span className="text-text-muted dark:text-text-muted-dark">
+                                                        {t('topRuns.noTask', {
+                                                            trigger: row.triggerKind,
+                                                        })}
+                                                    </span>
+                                                )}
+                                            </div>
                                         </td>
                                         <td className="py-2 pe-4 text-text-muted dark:text-text-muted-dark">
                                             {row.modelId ?? t('series.noModel')}

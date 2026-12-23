@@ -29,6 +29,14 @@ const TEXT_SIDE = /(?<=[\s'"`:])(?<!\brtl:)text-(?:left|right)\b(?! rtl:text-)/;
 /** A table of code, commands or paths reads from the left everywhere. */
 const READS_FROM_THE_LEFT = /\bdir="ltr"/;
 
+const OPENING_TAG = /<\w[\w.]*\b(?:=>|[^>])*>/g;
+
+/** `dir="auto"` follows the text of the element, and code reads from the left everywhere. */
+const OWN_DIRECTION = /^<(?:bdi|code|kbd|pre)\b|\sdir=/;
+
+const FOLLOWING_SIDE =
+    /(?<=[\s'"`:])-?(?:[mp][se]-|(?:start|end)-|(?:border|rounded)-[se]\b|rounded-[se][se]\b)[^\s'"`]*/g;
+
 /** The prompt box, the voice bar in it, the footer, and the banner at the top. */
 const AROUND_EVERY_PAGE =
     /^components\/(?:footer\/|common\/PromptComposer\.|common\/composer\/VoiceBar\.|dashboard\/JobRuntimeDegradedBanner\.)/;
@@ -102,6 +110,17 @@ describe('the parts every page is built from', () => {
         const fixed = files.filter(({ text }) => TEXT_SIDE.test(text));
 
         expect(fixed.map(({ path }) => path)).toEqual([]);
+    });
+
+    it('leaves the side of an element with its own direction to the element around it', () => {
+        const turnedByTheirText = files.flatMap(({ path, text }) =>
+            (text.match(OPENING_TAG) ?? [])
+                .filter((tag) => OWN_DIRECTION.test(tag))
+                .flatMap((tag) => tag.match(FOLLOWING_SIDE) ?? [])
+                .map((side) => `${path}: ${side}`),
+        );
+
+        expect(turnedByTheirText).toEqual([]);
     });
 
     it('keeps the headings of a table at the start of their column', () => {
