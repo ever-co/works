@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner} सर्वाधिकार सुरक्षित।"
     },
     "defaults": {
-        "inviter": "एक टीम सदस्य"
+        "inviter": "एक टीम सदस्य",
+        "notificationAction": "खोलें"
     },
     "budget-alert": {
         "subject": "[{appName}] {workName} का बजट {threshold}% पर पहुँचा",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "जारी रखने के लिए सीमा बढ़ाएँ या “बजट और उपयोग” में “सीमा से अधिक खर्च की अनुमति दें” चालू करें।",
         "scopeWork": "पूरा Work",
         "scopePlugin": "प्लगइन '{pluginId}'"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{appName} पर {title}",
+        "byline": "सूचना",
+        "reason": "आपको यह ईमेल इसलिए मिला है क्योंकि {eventTitle} के लिए ईमेल सूचनाएँ चालू हैं।",
+        "change": "चुनें कि आपको किन बातों की सूचना मिले",
+        "copyright": "&copy; {currentYear} {companyOwner}।"
+    },
+    "trial-ending": {
+        "title": "आपका निःशुल्क ट्रायल {date} को समाप्त होगा",
+        "message": "आपका {planName} निःशुल्क ट्रायल {date} को समाप्त होगा। उस दिन चेकआउट के समय जोड़े गए आपके कार्ड से आपके चुने गए प्लान और बिलिंग अवधि का शुल्क लिया जाएगा, और प्लान बिना किसी रुकावट के जारी रहेगा। अगर आप इसे जारी नहीं रखना चाहते, तो उससे पहले सेटिंग्स → बिलिंग से रद्द कर दें। तब आपसे कोई शुल्क नहीं लिया जाएगा।",
+        "paidPlan": "सशुल्क प्लान",
+        "eventTitle": "बिलिंग",
+        "action": "बिलिंग प्रबंधित करें"
     }
 }

@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner}. Tous droits réservés."
     },
     "defaults": {
-        "inviter": "Un membre de votre équipe"
+        "inviter": "Un membre de votre équipe",
+        "notificationAction": "Ouvrir"
     },
     "budget-alert": {
         "subject": "[{appName}] Budget à {threshold}% pour {workName}",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "Pour continuer, relevez le plafond ou activez « Autoriser le dépassement » dans Budgets et utilisation.",
         "scopeWork": "Tout le Work",
         "scopePlugin": "plugin « {pluginId} »"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{title} sur {appName}",
+        "byline": "Notification",
+        "reason": "Vous recevez cet e-mail parce que les e-mails sont activés pour {eventTitle}.",
+        "change": "Choisir les notifications que vous recevez",
+        "copyright": "&copy; {currentYear} {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "Votre essai gratuit se termine le {date}",
+        "message": "L’essai gratuit de votre plan {planName} se termine le {date}. À cette date, la carte ajoutée lors du paiement sera débitée pour le plan et la période de facturation que vous avez choisis, et votre plan continuera sans interruption. Si vous ne souhaitez pas continuer, annulez depuis Paramètres → Facturation avant cette date : aucun montant ne vous sera alors prélevé.",
+        "paidPlan": "payant",
+        "eventTitle": "Facturation",
+        "action": "Gérer la facturation"
     }
 }

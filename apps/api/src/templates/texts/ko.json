@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
     },
     "defaults": {
-        "inviter": "팀원"
+        "inviter": "팀원",
+        "notificationAction": "열기"
     },
     "budget-alert": {
         "subject": "[{appName}] {workName} 예산 {threshold}% 도달",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "계속하려면 한도를 올리거나 '예산 및 사용량'에서 '초과 사용 허용'을 켜세요.",
         "scopeWork": "Work 전체",
         "scopePlugin": "플러그인 '{pluginId}'"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{appName}의 {title}",
+        "byline": "알림",
+        "reason": "{eventTitle} 이메일 알림이 켜져 있어 이 이메일을 보내 드립니다.",
+        "change": "받을 알림 변경",
+        "copyright": "&copy; {currentYear} {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "무료 체험이 {date}에 종료됩니다",
+        "message": "{planName} 무료 체험이 {date}에 종료됩니다. 그날 결제 시 등록하신 카드로 선택하신 요금제와 결제 주기에 해당하는 금액이 청구되며, 요금제는 중단 없이 계속됩니다. 계속 이용하지 않으려면 그 전에 설정 → 결제에서 취소하세요. 그러면 요금이 청구되지 않습니다.",
+        "paidPlan": "유료 요금제",
+        "eventTitle": "결제",
+        "action": "결제 관리"
     }
 }

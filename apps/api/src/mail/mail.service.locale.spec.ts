@@ -239,6 +239,24 @@ describe('MailService: the account e-mails in the language of the person', () =>
         expect(render(mail)).toContain('101,00');
     });
 
+    it('writes the e-mail around a notification in the language of the account', async () => {
+        await service.sendNotificationEmail('mara.lind@example.com', 'Mara Lind', {
+            title: 'Build <b>finished</b>',
+            message: 'The site build finished.',
+            eventTitle: 'Builds & deploys',
+            actionUrl: '/works/w-1',
+            settingsPath: '/settings/notifications',
+            locale: 'de',
+        });
+
+        const mail = sent();
+        expect(mail.subject).toBe('[Ever Works] Build finished');
+        expect(mail.context?.actionLabel).toBe('Öffnen');
+        const html = render(mail);
+        expect(html).toContain('<strong>Builds &amp; deploys</strong>');
+        expect(html).toContain('Benachrichtigung');
+    });
+
     it('writes an Arabic e-mail from right to left', async () => {
         await service.sendWelcomeEmail(new UserConfirmedEvent(person('ar'), LINK));
 

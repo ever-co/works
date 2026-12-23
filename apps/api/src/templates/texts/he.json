@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner}. כל הזכויות שמורות."
     },
     "defaults": {
-        "inviter": "אחד מחברי הצוות"
+        "inviter": "אחד מחברי הצוות",
+        "notificationAction": "פתיחה"
     },
     "budget-alert": {
         "subject": "[{appName}] התקציב של {workName} הגיע ל-{threshold}%",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "כדי להמשיך, הגדילו את המגבלה או הפעילו את \"אפשר חריגה\" בדף תקציבים ושימוש.",
         "scopeWork": "כל ה-Work",
         "scopePlugin": "התוסף '{pluginId}'"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{title} ב-{appName}",
+        "byline": "התראה",
+        "reason": "קיבלתם את האימייל הזה כי ההתראות באימייל מופעלות עבור {eventTitle}.",
+        "change": "שינוי ההתראות שאתם מקבלים",
+        "copyright": "&copy; {currentYear} {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "תקופת הניסיון בחינם שלכם מסתיימת ב-{date}",
+        "message": "תקופת הניסיון בחינם של {planName} מסתיימת ב-{date}. באותו יום, הכרטיס שהוספתם בעת התשלום יחויב עבור התוכנית ותקופת החיוב שבחרתם, והתוכנית תמשיך בלי הפסקה. אם אינכם רוצים להמשיך, בטלו דרך הגדרות ← חיוב לפני מועד זה, ולא תחויבו.",
+        "paidPlan": "התוכנית בתשלום",
+        "eventTitle": "חיוב",
+        "action": "ניהול החיוב"
     }
 }

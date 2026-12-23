@@ -174,7 +174,8 @@
         "copyright": "©\n                    {currentYear}\n                    {companyOwner}. All rights reserved."
     },
     "defaults": {
-        "inviter": "A teammate"
+        "inviter": "A teammate",
+        "notificationAction": "Open"
     },
     "budget-alert": {
         "subject": "[{appName}] Budget at {threshold}% for {workName}",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "Raise the cap or toggle \"Allow overage\" in Budgets & Usage to continue.",
         "scopeWork": "Work-wide",
         "scopePlugin": "plugin '{pluginId}'"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{title} on {appName}",
+        "byline": "Notification",
+        "reason": "You get this because\n                    {eventTitle}\n                    is on for Email.",
+        "change": "Change what you hear about",
+        "copyright": "&copy;\n                {currentYear}\n                {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "Your free trial ends on {date}",
+        "message": "Your {planName} free trial ends on {date}. On that date the card you added at checkout is charged for the plan and billing period you chose, and the plan continues without interruption. If you do not want to continue, cancel from Settings → Billing before then and you will not be charged.",
+        "paidPlan": "paid plan",
+        "eventTitle": "Billing",
+        "action": "Manage billing"
     }
 }

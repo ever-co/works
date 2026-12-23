@@ -94,6 +94,7 @@ function notification(actionUrl: string | null): Send {
             actionUrl,
             actionLabel: actionUrl ? 'Open the build' : null,
             settingsPath: '/settings/notifications',
+            locale: user.locale,
         });
 }
 
@@ -269,6 +270,7 @@ const EMAILS: Record<string, EnglishEmail> = {
                 planName: 'Pro',
                 trialEnd: AT,
                 lead: '7d',
+                locale: user.locale,
             }),
     },
 };

@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner}. Bảo lưu mọi quyền."
     },
     "defaults": {
-        "inviter": "Một thành viên trong nhóm"
+        "inviter": "Một thành viên trong nhóm",
+        "notificationAction": "Mở"
     },
     "budget-alert": {
         "subject": "[{appName}] Ngân sách của {workName} đã đạt {threshold}%",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "Để tiếp tục, hãy tăng hạn mức hoặc bật “Cho phép vượt hạn mức” trong Ngân sách và mức sử dụng.",
         "scopeWork": "Toàn bộ Work",
         "scopePlugin": "plugin '{pluginId}'"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{title} trên {appName}",
+        "byline": "Thông báo",
+        "reason": "Bạn nhận được email này vì thông báo qua email cho {eventTitle} đang được bật.",
+        "change": "Thay đổi những thông báo bạn nhận",
+        "copyright": "&copy; {currentYear} {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "Thời gian dùng thử miễn phí của bạn kết thúc vào {date}",
+        "message": "Thời gian dùng thử miễn phí {planName} của bạn kết thúc vào {date}. Vào ngày đó, thẻ bạn đã thêm khi thanh toán sẽ bị tính phí cho gói và chu kỳ thanh toán bạn đã chọn, và gói sẽ tiếp tục mà không bị gián đoạn. Nếu bạn không muốn tiếp tục, hãy hủy trong Cài đặt → Thanh toán trước ngày đó và bạn sẽ không bị tính phí.",
+        "paidPlan": "gói trả phí",
+        "eventTitle": "Thanh toán",
+        "action": "Quản lý thanh toán"
     }
 }

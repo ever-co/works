@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner}. Todos os direitos reservados."
     },
     "defaults": {
-        "inviter": "Um colega de equipe"
+        "inviter": "Um colega de equipe",
+        "notificationAction": "Abrir"
     },
     "budget-alert": {
         "subject": "[{appName}] Orçamento de {workName} em {threshold}%",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "Para continuar, aumente o limite ou ative “Permitir excedente” em Orçamentos e uso.",
         "scopeWork": "Todo o Work",
         "scopePlugin": "plugin '{pluginId}'"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{title} no {appName}",
+        "byline": "Notificação",
+        "reason": "Você está recebendo este e-mail porque as notificações por e-mail de {eventTitle} estão ativadas.",
+        "change": "Alterar as notificações que você recebe",
+        "copyright": "&copy; {currentYear} {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "Seu teste gratuito termina em {date}",
+        "message": "Seu teste gratuito do {planName} termina em {date}. Nessa data, o cartão que você adicionou na finalização da compra será cobrado pelo plano e pelo período de cobrança que você escolheu, e o plano continua sem interrupção. Se não quiser continuar, cancele em Configurações → Cobrança antes dessa data e você não será cobrado.",
+        "paidPlan": "plano pago",
+        "eventTitle": "Cobrança",
+        "action": "Gerenciar cobrança"
     }
 }

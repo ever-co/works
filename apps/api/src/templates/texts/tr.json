@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner}. Tüm hakları saklıdır."
     },
     "defaults": {
-        "inviter": "Bir ekip arkadaşınız"
+        "inviter": "Bir ekip arkadaşınız",
+        "notificationAction": "Aç"
     },
     "budget-alert": {
         "subject": "[{appName}] {workName} için bütçe %{threshold} seviyesinde",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "Devam etmek için limiti yükseltin veya Bütçeler ve Kullanım bölümünde “Limit aşımına izin ver” seçeneğini açın.",
         "scopeWork": "Tüm Work",
         "scopePlugin": "'{pluginId}' eklentisi"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{appName}: {title}",
+        "byline": "Bildirim",
+        "reason": "{eventTitle} için e-posta bildirimleri açık olduğundan bu e-postayı alıyorsunuz.",
+        "change": "Hangi bildirimleri alacağınızı değiştirin",
+        "copyright": "&copy; {currentYear} {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "Ücretsiz deneme süreniz {date} tarihinde sona eriyor",
+        "message": "{planName} için ücretsiz deneme süreniz {date} tarihinde sona eriyor. O tarihte, ödeme sırasında eklediğiniz karttan seçtiğiniz plan ve faturalama dönemi için ücret alınır ve plan kesintisiz devam eder. Devam etmek istemiyorsanız bu tarihten önce Ayarlar → Faturalama bölümünden iptal edin; böylece sizden ücret alınmaz.",
+        "paidPlan": "ücretli planınız",
+        "eventTitle": "Faturalama",
+        "action": "Faturalamayı yönet"
     }
 }

@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
     },
     "defaults": {
-        "inviter": "一位团队成员"
+        "inviter": "一位团队成员",
+        "notificationAction": "打开"
     },
     "budget-alert": {
         "subject": "[{appName}] {workName} 的预算已达 {threshold}%",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "如需继续，请提高上限，或在“预算与用量”中开启“允许超额”。",
         "scopeWork": "整个 Work",
         "scopePlugin": "插件“{pluginId}”"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{appName} 上的 {title}",
+        "byline": "通知",
+        "reason": "您收到此邮件，是因为 {eventTitle} 已开启电子邮件通知。",
+        "change": "更改您接收的通知",
+        "copyright": "&copy; {currentYear} {companyOwner}"
+    },
+    "trial-ending": {
+        "title": "您的免费试用将于 {date} 结束",
+        "message": "您的 {planName} 免费试用将于 {date} 结束。届时，系统将从您结账时添加的银行卡中扣取您所选套餐和计费周期的费用，套餐将不间断地继续。如果您不想继续使用，请在此之前通过“设置 → 账单”取消，这样就不会被扣费。",
+        "paidPlan": "付费套餐",
+        "eventTitle": "账单",
+        "action": "管理账单"
     }
 }

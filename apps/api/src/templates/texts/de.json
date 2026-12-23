@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner}. Alle Rechte vorbehalten."
     },
     "defaults": {
-        "inviter": "Ein Teammitglied"
+        "inviter": "Ein Teammitglied",
+        "notificationAction": "Öffnen"
     },
     "budget-alert": {
         "subject": "[{appName}] Budget für {workName} bei {threshold}%",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "Um fortzufahren, erhöhen Sie das Limit oder aktivieren Sie „Überziehung erlauben“ unter Budgets & Nutzung.",
         "scopeWork": "Gesamtes Work",
         "scopePlugin": "Plugin „{pluginId}“"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{title} bei {appName}",
+        "byline": "Benachrichtigung",
+        "reason": "Sie erhalten diese E-Mail, weil {eventTitle} für E-Mail aktiviert ist.",
+        "change": "Festlegen, worüber Sie benachrichtigt werden",
+        "copyright": "&copy; {currentYear} {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "Ihre kostenlose Testphase endet am {date}",
+        "message": "Ihre kostenlose Testphase für {planName} endet am {date}. An diesem Tag wird die Karte, die Sie beim Bezahlvorgang hinterlegt haben, für den gewählten Plan und Abrechnungszeitraum belastet, und der Plan läuft ohne Unterbrechung weiter. Wenn Sie nicht fortfahren möchten, kündigen Sie vorher unter Einstellungen → Abrechnung, dann wird Ihnen nichts berechnet.",
+        "paidPlan": "den kostenpflichtigen Plan",
+        "eventTitle": "Abrechnung",
+        "action": "Abrechnung verwalten"
     }
 }

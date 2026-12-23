@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner}. Todos los derechos reservados."
     },
     "defaults": {
-        "inviter": "Alguien de tu equipo"
+        "inviter": "Alguien de tu equipo",
+        "notificationAction": "Abrir"
     },
     "budget-alert": {
         "subject": "[{appName}] Presupuesto al {threshold}% en {workName}",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "Para continuar, aumenta el límite o activa «Permitir sobrecarga» en Presupuestos y Uso.",
         "scopeWork": "Todo el Work",
         "scopePlugin": "plugin «{pluginId}»"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{title} en {appName}",
+        "byline": "Notificación",
+        "reason": "Recibes este correo porque las notificaciones por correo electrónico están activadas para {eventTitle}.",
+        "change": "Elegir qué notificaciones recibes",
+        "copyright": "&copy; {currentYear} {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "Tu prueba gratuita termina el {date}",
+        "message": "La prueba gratuita de tu plan {planName} termina el {date}. Ese día, la tarjeta que añadiste durante el pago recibirá el cargo del plan y del período de facturación que elegiste, y el plan continuará sin interrupción. Si no quieres continuar, cancela desde Configuración → Facturación antes de esa fecha y no se te cobrará nada.",
+        "paidPlan": "de pago",
+        "eventTitle": "Facturación",
+        "action": "Gestionar la facturación"
     }
 }

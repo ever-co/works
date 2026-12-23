@@ -46,6 +46,9 @@ const BUDGET_HEADINGS: Record<BudgetThreshold, string> = {
     '100': 'heading100',
     overage: 'headingOverage',
 };
+/** The notification e-mail sets the event its reason names in bold, in every language. */
+const NOTIFICATION_TEXT: EmailTextOptions = { strong: ['eventTitle'] };
+
 const BUDGET_SUBTITLES: Record<BudgetThreshold, string> = {
     '75': 'subtitle75',
     '90': 'subtitle90',
@@ -646,42 +649,52 @@ export class MailService {
     async sendTrialEndingEmail(
         toEmail: string | null,
         recipientName: string,
-        context: { planName: string; trialEnd: Date; lead: '7d' | '3d' },
+        context: {
+            planName: string;
+            trialEnd: Date;
+            lead: '7d' | '3d';
+            /** The language stored for the recipient's account; none means English. */
+            locale?: string | null;
+        },
     ): Promise<boolean> {
         const recipient = this.requireEmail(toEmail, 'trial-ending reminder');
         if (!recipient) {
             return false;
         }
         try {
-            const appName = config.branding.appName();
+            const locale = pickEmailLocale(context.locale);
             const webAppUrl = config.webAppUrl().replace(/\/+$/, '');
-            const planName = this.stripHtmlTags(context.planName) || 'paid plan';
-            const dateLabel = new Intl.DateTimeFormat('en-US', {
+            const planName =
+                this.stripHtmlTags(context.planName) ||
+                emailPhrase('trial-ending', 'paidPlan', locale);
+            const date = new Intl.DateTimeFormat(intlLocaleOf(locale), {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric',
                 timeZone: 'UTC',
             }).format(context.trialEnd);
-            const title = `Your free trial ends on ${dateLabel}`;
+            const title = emailPhrase('trial-ending', 'title', locale, { date });
+            const written = this.writtenIn(
+                'notification',
+                locale,
+                {
+                    firstName: recipientName,
+                    title,
+                    subjectTitle: title,
+                    message: emailPhrase('trial-ending', 'message', locale, { planName, date }),
+                    eventTitle: emailPhrase('trial-ending', 'eventTitle', locale),
+                    actionUrl: toWebAppLink(webAppUrl, '/settings/billing'),
+                    actionLabel: emailPhrase('trial-ending', 'action', locale),
+                    settingsUrl: toWebAppLink(webAppUrl, '/settings/billing') ?? webAppUrl,
+                },
+                NOTIFICATION_TEXT,
+            );
             await this.mailerService.sendMail(
                 {
                     to: recipient,
-                    subject: `[${appName}] ${title}`,
+                    subject: written.subject,
                     template: 'notification',
-                    context: {
-                        ...this.getBrandingContext(),
-                        firstName: recipientName,
-                        title,
-                        message:
-                            `Your ${planName} free trial ends on ${dateLabel}. On that date the card you ` +
-                            `added at checkout is charged for the plan and billing period you chose, and the ` +
-                            `plan continues without interruption. If you do not want to continue, cancel ` +
-                            `from Settings → Billing before then and you will not be charged.`,
-                        eventTitle: 'Billing',
-                        actionUrl: toWebAppLink(webAppUrl, '/settings/billing'),
-                        actionLabel: 'Manage billing',
-                        settingsUrl: toWebAppLink(webAppUrl, '/settings/billing') ?? webAppUrl,
-                    },
+                    context: written.context,
                 },
                 PERSONAL_MAIL,
             );
@@ -720,6 +733,11 @@ export class MailService {
             actionUrl?: string | null;
             actionLabel?: string | null;
             settingsPath: string;
+            /**
+             * The language stored for the recipient's account; none means English. Only the
+             * e-mail around them is translated: title and message come from their producer.
+             */
+            locale?: string | null;
         },
         // EW-P4-3 — `strict`: throw when the provider refuses the email (see
         // `MailerService.sendMail`). Off for every existing caller.
@@ -729,23 +747,31 @@ export class MailService {
         if (!recipient) {
             return false;
         }
-        const appName = config.branding.appName();
+        const locale = pickEmailLocale(context.locale);
         const webAppUrl = config.webAppUrl().replace(/\/+$/, '');
         const actionUrl = toWebAppLink(webAppUrl, context.actionUrl);
-        const mail = {
-            to: recipient,
-            subject: `[${appName}] ${this.stripHtmlTags(context.title)}`,
-            template: 'notification',
-            context: {
-                ...this.getBrandingContext(),
+        const actionLabel =
+            context.actionLabel || emailPhrase('defaults', 'notificationAction', locale);
+        const written = this.writtenIn(
+            'notification',
+            locale,
+            {
                 firstName: recipientName,
                 title: context.title,
+                subjectTitle: this.stripHtmlTags(context.title),
                 message: context.message,
                 eventTitle: context.eventTitle,
                 actionUrl,
-                actionLabel: context.actionLabel || 'Open',
+                actionLabel,
                 settingsUrl: toWebAppLink(webAppUrl, context.settingsPath) ?? webAppUrl,
             },
+            NOTIFICATION_TEXT,
+        );
+        const mail = {
+            to: recipient,
+            subject: written.subject,
+            template: 'notification',
+            context: written.context,
         };
         if (options.strict) {
             await this.mailerService.sendMail(mail, { ...PERSONAL_MAIL, strict: true });

@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner}. Tutti i diritti riservati."
     },
     "defaults": {
-        "inviter": "Un membro del team"
+        "inviter": "Un membro del team",
+        "notificationAction": "Apri"
     },
     "budget-alert": {
         "subject": "[{appName}] Budget al {threshold}% per {workName}",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "Per continuare, aumenta il limite o attiva «Consenti lo sforamento» in Budget e utilizzo.",
         "scopeWork": "Tutto il Work",
         "scopePlugin": "plugin «{pluginId}»"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{title} su {appName}",
+        "byline": "Notifica",
+        "reason": "Ricevi questa email perché le notifiche via email sono attive per {eventTitle}.",
+        "change": "Scegli quali notifiche ricevere",
+        "copyright": "&copy; {currentYear} {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "La tua prova gratuita termina il {date}",
+        "message": "La prova gratuita del tuo piano {planName} termina il {date}. In quella data, sulla carta che hai aggiunto al momento del pagamento verrà addebitato il costo del piano e del periodo di fatturazione che hai scelto, e il piano proseguirà senza interruzioni. Se non vuoi continuare, annulla da Impostazioni → Fatturazione prima di quella data e non ti verrà addebitato nulla.",
+        "paidPlan": "a pagamento",
+        "eventTitle": "Fatturazione",
+        "action": "Gestisci la fatturazione"
     }
 }

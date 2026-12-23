@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner}. Wszelkie prawa zastrzeżone."
     },
     "defaults": {
-        "inviter": "Osoba z zespołu"
+        "inviter": "Osoba z zespołu",
+        "notificationAction": "Otwórz"
     },
     "budget-alert": {
         "subject": "[{appName}] Wykorzystano {threshold}% budżetu Work {workName}",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "Aby kontynuować, podnieś limit albo włącz „Zezwalaj na przekroczenie” w sekcji Budżety i użycie.",
         "scopeWork": "Cały Work",
         "scopePlugin": "wtyczka „{pluginId}”"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{title} w {appName}",
+        "byline": "Powiadomienie",
+        "reason": "Otrzymujesz tę wiadomość, ponieważ masz włączone powiadomienia e-mail o zdarzeniu {eventTitle}.",
+        "change": "Zmień, o czym otrzymujesz powiadomienia",
+        "copyright": "&copy; {currentYear} {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "Twój bezpłatny okres próbny kończy się {date}",
+        "message": "Twój bezpłatny okres próbny {planName} kończy się {date}. Tego dnia karta dodana przy zakupie zostanie obciążona za wybrany plan i okres rozliczeniowy, a plan będzie działał dalej bez przerwy. Jeśli nie chcesz kontynuować, anuluj przed tą datą w sekcji Ustawienia → Rozliczenia, a nie pobierzemy żadnej opłaty.",
+        "paidPlan": "planu płatnego",
+        "eventTitle": "Rozliczenia",
+        "action": "Zarządzaj rozliczeniami"
     }
 }

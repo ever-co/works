@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner}. جميع الحقوق محفوظة."
     },
     "defaults": {
-        "inviter": "أحد زملائك في الفريق"
+        "inviter": "أحد زملائك في الفريق",
+        "notificationAction": "فتح"
     },
     "budget-alert": {
         "subject": "[{appName}] بلغت الميزانية {threshold}% في {workName}",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "للمتابعة، ارفع الحد أو فعّل «السماح بالإنفاق الزائد» في قسم الميزانيات والاستخدام.",
         "scopeWork": "الـ Work بالكامل",
         "scopePlugin": "الإضافة «{pluginId}»"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{title} على {appName}",
+        "byline": "إشعار",
+        "reason": "تصلك هذه الرسالة لأن إشعارات البريد الإلكتروني مفعّلة لحدث {eventTitle}.",
+        "change": "اختر الإشعارات التي تصلك",
+        "copyright": "&copy; {currentYear} {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "تنتهي فترتك التجريبية المجانية في {date}",
+        "message": "تنتهي فترتك التجريبية المجانية في {planName} بتاريخ {date}. في ذلك التاريخ، تُخصم من البطاقة التي أضفتها عند الدفع قيمة الخطة وفترة الفوترة اللتين اخترتهما، وتستمر الخطة دون انقطاع. إذا لم تكن ترغب في المتابعة، فألغِ الاشتراك من الإعدادات ← الفوترة قبل ذلك التاريخ، ولن يُخصم منك أي مبلغ.",
+        "paidPlan": "الخطة المدفوعة",
+        "eventTitle": "الفوترة",
+        "action": "إدارة الفوترة"
     }
 }

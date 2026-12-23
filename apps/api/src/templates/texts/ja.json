@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
     },
     "defaults": {
-        "inviter": "チームメイト"
+        "inviter": "チームメイト",
+        "notificationAction": "開く"
     },
     "budget-alert": {
         "subject": "[{appName}] {workName} の予算が {threshold}% に達しました",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "続けるには、上限を引き上げるか、「予算と使用量」で「超過を許可」をオンにしてください。",
         "scopeWork": "Work 全体",
         "scopePlugin": "プラグイン「{pluginId}」"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{title}（{appName}）",
+        "byline": "通知",
+        "reason": "{eventTitle} のメール通知がオンになっているため、このメールをお送りしています。",
+        "change": "受け取る通知を変更",
+        "copyright": "&copy; {currentYear} {companyOwner}"
+    },
+    "trial-ending": {
+        "title": "無料トライアルは {date} に終了します",
+        "message": "{planName} の無料トライアルは {date} に終了します。同日、チェックアウト時に登録したカードに、お選びいただいたプランと請求期間の料金が請求され、プランは中断なく継続します。継続を希望しない場合は、それまでに「設定 → 請求」からキャンセルしてください。キャンセルすれば料金は請求されません。",
+        "paidPlan": "有料プラン",
+        "eventTitle": "請求",
+        "action": "請求を管理"
     }
 }

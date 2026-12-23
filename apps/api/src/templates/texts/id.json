@@ -174,7 +174,8 @@
         "copyright": "© {currentYear} {companyOwner}. Hak cipta dilindungi undang-undang."
     },
     "defaults": {
-        "inviter": "Seorang rekan tim"
+        "inviter": "Seorang rekan tim",
+        "notificationAction": "Buka"
     },
     "budget-alert": {
         "subject": "[{appName}] Anggaran {workName} mencapai {threshold}%",
@@ -203,5 +204,20 @@
         "guidanceCapReached": "Untuk melanjutkan, naikkan batas atau aktifkan “Izinkan kelebihan pemakaian” di Anggaran & Penggunaan.",
         "scopeWork": "Seluruh Work",
         "scopePlugin": "plugin '{pluginId}'"
+    },
+    "notification": {
+        "subject": "[{appName}] {subjectTitle}",
+        "title": "{title} di {appName}",
+        "byline": "Notifikasi",
+        "reason": "Anda menerima email ini karena notifikasi email untuk {eventTitle} sedang aktif.",
+        "change": "Atur notifikasi yang Anda terima",
+        "copyright": "&copy; {currentYear} {companyOwner}."
+    },
+    "trial-ending": {
+        "title": "Masa uji coba gratis Anda berakhir pada {date}",
+        "message": "Masa uji coba gratis {planName} Anda berakhir pada {date}. Pada tanggal tersebut, kartu yang Anda tambahkan saat checkout akan ditagih untuk paket dan periode penagihan yang Anda pilih, dan paket Anda berlanjut tanpa gangguan. Jika Anda tidak ingin melanjutkan, batalkan melalui Pengaturan → Penagihan sebelum tanggal tersebut dan Anda tidak akan ditagih.",
+        "paidPlan": "paket berbayar",
+        "eventTitle": "Penagihan",
+        "action": "Kelola penagihan"
     }
 }
