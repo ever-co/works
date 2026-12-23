@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "{appName} 계정을 확인해 주세요",
+        "byline": "{companyOwner} 제공",
+        "heading": "{firstName}님, {appName}에 오신 것을 환영합니다",
+        "headingNoName": "{appName}에 오신 것을 환영합니다",
+        "intro": "시작하려면 이메일 주소를 확인해 주세요.",
+        "button": "이메일 주소 확인",
+        "linkHelp": "문제가 있나요? 이 링크를 복사해 브라우저에 붙여 넣으세요:",
+        "ignore": "계정을 만든 적이 없다면 이 이메일은 무시하셔도 됩니다.",
+        "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
+    },
+    "forgot-password": {
+        "subject": "{appName} 비밀번호 재설정",
+        "byline": "{companyOwner} 제공",
+        "heading": "비밀번호 재설정",
+        "intro": "{firstName}님, {appName} 계정의 비밀번호 재설정 요청을 받았습니다. 아래 버튼을 클릭해 새 비밀번호를 만드세요.",
+        "introNoName": "{appName} 계정의 비밀번호 재설정 요청을 받았습니다. 아래 버튼을 클릭해 새 비밀번호를 만드세요.",
+        "button": "비밀번호 재설정",
+        "expiry": "보안을 위해 이 링크는 {expiresIn} 후에 만료됩니다.",
+        "ignore": "요청한 적이 없나요? 이 이메일은 무시하셔도 됩니다.",
+        "unchanged": "위 버튼을 클릭하지 않으면 비밀번호는 바뀌지 않습니다.",
+        "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
+    },
+    "magic-link": {
+        "subject": "{appName}에 로그인",
+        "byline": "{companyOwner} 제공",
+        "heading": "{appName}에 로그인",
+        "intro": "{firstName}님, 아래 버튼을 클릭해 {appName} 계정에 로그인하세요. 비밀번호는 필요 없습니다.",
+        "introNoName": "아래 버튼을 클릭해 {appName} 계정에 로그인하세요. 비밀번호는 필요 없습니다.",
+        "button": "{appName}에 로그인",
+        "expiry": "이 링크는 {expiresIn} 후에 만료되며 한 번만 사용할 수 있습니다.",
+        "ignore": "요청한 적이 없나요? 이 이메일은 무시하셔도 됩니다.",
+        "mistake": "누군가 실수로 회원님의 이메일 주소를 입력했을 수 있습니다.",
+        "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
+    },
+    "welcome": {
+        "subject": "{appName}에 오신 것을 환영합니다!",
+        "byline": "{companyOwner} 제공",
+        "heading": "{firstName}님, 모든 준비가 끝났습니다!",
+        "headingNoName": "모든 준비가 끝났습니다!",
+        "intro": "계정이 준비되었습니다. 몇 분 만에 AI로 만들기 시작하세요.",
+        "stepsTitle": "간단한 3단계로 시작하세요:",
+        "step1Title": "1. 첫 번째 Work 만들기",
+        "step1Text": "만들고 싶은 것을 설명하세요: 웹사이트, 앱, 디렉터리 등",
+        "step2Title": "2. AI로 생성하기",
+        "step2Text": "AI 생성기로 콘텐츠를 자동으로 만들고 정리하세요",
+        "step3Title": "3. Work 배포하기",
+        "step3Text": "라이브로 게시하면 AI가 항상 최신 상태로 유지합니다",
+        "button": "첫 번째 Work 만들기",
+        "help": "도움이 필요하신가요? 이 이메일에 회신하거나 도움말 센터를 방문하세요.",
+        "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
+    }
+}

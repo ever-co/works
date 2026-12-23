@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { FleetNodeView } from '@ever-works/contracts';
 import { CLOUD_PHASE_KEYS, cloudDisplayState, money } from './cloud.shared';
 
@@ -12,14 +12,15 @@ import { CLOUD_PHASE_KEYS, cloudDisplayState, money } from './cloud.shared';
  */
 export function CloudCardLine({ node }: { node: FleetNodeView }) {
     const t = useTranslations('fleet.cloud');
+    const locale = useLocale();
     const cloud = node.cloud;
     if (!cloud) return null;
     const state = cloudDisplayState(node, cloud);
     const base = t('card.line', {
         provider: cloud.providerName,
         region: cloud.regionId,
-        month: money(cloud.monthlyPriceCents, cloud.currency),
-        cost: money(cloud.cost.sinceCreatedCents, cloud.currency),
+        month: money(cloud.monthlyPriceCents, cloud.currency, locale),
+        cost: money(cloud.cost.sinceCreatedCents, cloud.currency, locale),
     });
     let suffix: string | null = null;
     if (state === 'creating')

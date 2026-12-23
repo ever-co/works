@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
+    useTranslations: () => (key: string, values?: { title?: string }) =>
+        key === 'clone.copyOf' ? `Copy of ${values?.title}` : key,
     useLocale: () => 'en',
 }));
 
@@ -326,19 +327,24 @@ describe('MissionDetailClient (Phase 6 PR R)', () => {
             expect(routerPushMock).toHaveBeenCalledWith('/missions/clone-1');
         });
 
-        it('Clone modal Confirm with empty title omits the title arg (server uses "Copy of ..." default)', async () => {
+        it('Clone modal Confirm with empty title sends the name the field suggests', async () => {
             cloneMock.mockClear();
             cloneMock.mockResolvedValueOnce({
                 mission: mkMission({ id: 'clone-2' }),
                 ideasCloned: 0,
                 ideasSkipped: 0,
             });
-            render(<MissionDetailClient mission={mkMission({ id: 'src' })} ideas={[]} />);
+            render(
+                <MissionDetailClient
+                    mission={mkMission({ id: 'src', title: 'Balcony herbs' })}
+                    ideas={[]}
+                />,
+            );
             fireEvent.click(screen.getByText('actions.clone'));
             fireEvent.click(screen.getByText('clone.confirm'));
             await Promise.resolve();
             await Promise.resolve();
-            expect(cloneMock).toHaveBeenCalledWith('src', undefined);
+            expect(cloneMock).toHaveBeenCalledWith('src', 'Copy of Balcony herbs');
         });
 
         it('Inherited Works panel hidden for direct-created Missions (sourceMissionId null)', () => {

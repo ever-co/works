@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { RunReceiptFleetUsage } from '@ever-works/contracts';
 import { UsagePayerNote } from '@/components/fleet/usage/UsagePayerNote';
 import { usageCacheTokens, usageMoney, usageTokens } from '@/components/fleet/usage/usage.shared';
@@ -18,8 +18,9 @@ export function RunReceiptFleetCostLine({
     usage: RunReceiptFleetUsage | null | undefined;
 }) {
     const t = useTranslations('fleet.usage.receipt');
+    const locale = useLocale();
     if (!usage) return null;
-    const cost = usageMoney(usage.costCents);
+    const cost = usageMoney(usage.costCents, locale);
     const figures = {
         computer: usage.nodeName,
         in: usageTokens(usage.tokens.in),

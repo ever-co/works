@@ -41,6 +41,7 @@ import {
 } from '../tasks/job-runtime.providers';
 import { MemoryFactSearchService } from './memory-fact-search.service';
 import { MemoryFactVectorIndexService } from './memory-fact-vector-index.service';
+import { withoutNulCharacters } from '../utils/sanitize.util';
 
 /** Who is acting, and in which workspace. */
 export interface MemoryFactActor {
@@ -699,7 +700,10 @@ export function toMemoryFactDto(
     };
 }
 
-/** Trim and bound a body; the error names the character count, never echoes the text. */
+/**
+ * Trim and bound a body; the error names the character count, never echoes the text.
+ * A NUL character is dropped first: PostgreSQL refuses it in the column.
+ */
 export function validateBody(raw: unknown): string {
     if (typeof raw !== 'string') {
         throw new BadRequestException({
@@ -707,7 +711,7 @@ export function validateBody(raw: unknown): string {
             message: 'A fact needs some text.',
         });
     }
-    const body = raw.trim();
+    const body = withoutNulCharacters(raw).trim();
     if (body.length === 0) {
         throw new BadRequestException({
             code: 'memory_fact_body_required',

@@ -20,6 +20,7 @@ import {
 } from './usage-tab.shared';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (namespace: string) => (key: string, vars?: Record<string, unknown>) => {
         let node: unknown = en;
         for (const part of `${namespace}.${key}`.split('.'))

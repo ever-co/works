@@ -7,7 +7,12 @@ interface ChartSize {
     height: number;
 }
 
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+const page = vi.hoisted(() => ({ locale: 'en' }));
+
+vi.mock('next-intl', () => ({
+    useTranslations: () => (key: string) => key,
+    useLocale: () => page.locale,
+}));
 // The markdown of a chat answer plays no part in its charts.
 vi.mock('@/components/ai/ChatMarkdown', () => ({ ChatMarkdown: () => null }));
 vi.mock('recharts', async (importOriginal) => ({
@@ -89,16 +94,22 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+    page.locale = 'en';
     vi.restoreAllMocks();
 });
 
 describe.each(CHARTS)('the amounts beside the daily chart of %s', (_name, chart) => {
     it.each([
         ['two digits', 4_000, /^\$\d{2}$/],
-        ['four digits', 140_000, /^\$\d{4}$/],
-        ['five digits', 1_400_000, /^\$\d{5}$/],
+        ['four digits', 140_000, /^\$\d,\d{3}$/],
+        ['five digits', 1_400_000, /^\$\d{2},\d{3}$/],
     ])('show all of %s', (_digits, costCents, highest) => {
         expectAllDigits(amountsBeside(chart(costCents)), highest);
+    });
+
+    it('show all of five digits with the dollar sign behind them in German', () => {
+        page.locale = 'de';
+        expectAllDigits(amountsBeside(chart(1_400_000)), /^\d{2}\.\d{3}\u00a0\$$/);
     });
 });
 

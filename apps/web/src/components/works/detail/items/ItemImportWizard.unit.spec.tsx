@@ -121,6 +121,13 @@ describe('ItemImportWizard', () => {
         expect(document.body).not.toHaveTextContent(ENGLISH);
     });
 
+    it('keeps all five steps in the window on a phone', async () => {
+        open('de');
+        const firstStep = await screen.findByText('Hochladen');
+
+        expect(firstStep.parentElement?.parentElement).toHaveClass('flex-wrap');
+    });
+
     it('says in German which files it takes', async () => {
         open('de');
 

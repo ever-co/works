@@ -1,7 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render as renderBare, screen } from '@testing-library/react';
+import type { ReactElement, ReactNode } from 'react';
+import { createTranslator, NextIntlClientProvider } from 'next-intl';
 import { TaskPrPill, describeChecks, safePrUrl } from './TaskPrPill';
 import type { Task } from '@/lib/api/tasks';
+import germanMessages from '../../../messages/de.json';
+import messages from '../../../messages/en.json';
+
+function English({ children }: { children: ReactNode }) {
+    return (
+        <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
+            {children}
+        </NextIntlClientProvider>
+    );
+}
+
+function render(ui: ReactElement) {
+    return renderBare(ui, { wrapper: English });
+}
 
 /**
  * PR insights (kanban run cockpit M5) — the review pill and its CI dot.
@@ -234,25 +250,54 @@ describe('safePrUrl', () => {
 });
 
 describe('describeChecks', () => {
+    const t = createTranslator({ locale: 'en', messages, namespace: 'dashboard.tasksPage.prPill' });
+
     it('describes the rollup when no per-check detail is cached', () => {
-        expect(describeChecks({ ciState: 'pending', prChecks: null })).toBe('checks running');
+        expect(describeChecks({ ciState: 'pending', prChecks: null }, t)).toBe('checks running');
     });
 
     it('counts the checks when they all passed', () => {
         expect(
-            describeChecks({
-                ciState: 'passing',
-                prChecks: [{ name: 'build', status: 'completed', conclusion: 'success' }],
-            }),
+            describeChecks(
+                {
+                    ciState: 'passing',
+                    prChecks: [{ name: 'build', status: 'completed', conclusion: 'success' }],
+                },
+                t,
+            ),
         ).toBe('checks passing (1)');
     });
 
     it('names timed-out checks as failures too', () => {
         expect(
-            describeChecks({
-                ciState: 'failing',
-                prChecks: [{ name: 'slow', status: 'completed', conclusion: 'timed_out' }],
-            }),
+            describeChecks(
+                {
+                    ciState: 'failing',
+                    prChecks: [{ name: 'slow', status: 'completed', conclusion: 'timed_out' }],
+                },
+                t,
+            ),
         ).toBe('Failing: slow');
+    });
+
+    it('names a failed check in the language of the page', () => {
+        const german = createTranslator({
+            locale: 'de',
+            messages: germanMessages,
+            namespace: 'dashboard.tasksPage.prPill',
+        });
+
+        expect(describeChecks({ ciState: 'pending', prChecks: null }, german)).toBe(
+            germanMessages.dashboard.tasksPage.prPill.checks.pending,
+        );
+        expect(
+            describeChecks(
+                {
+                    ciState: 'failing',
+                    prChecks: [{ name: 'slow', status: 'completed', conclusion: 'failure' }],
+                },
+                german,
+            ),
+        ).toBe('Fehlgeschlagen: slow');
     });
 });

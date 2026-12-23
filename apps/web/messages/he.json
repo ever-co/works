@@ -804,9 +804,9 @@
             },
             "teamSizes": {
                 "solo": "רק אני",
-                "small-2-10": "קטן (2–10)",
-                "mid-11-50": "בינוני (11–50)",
-                "large-51-200": "גדול (51–200)",
+                "small-2-10": "קטן (2 עד 10)",
+                "mid-11-50": "בינוני (11 עד 50)",
+                "large-51-200": "גדול (51 עד 200)",
                 "enterprise-200-plus": "ארגון גדול (200+)"
             },
             "suggestions": {
@@ -1435,7 +1435,7 @@
         },
         "missionsPreview": {
             "title": "יוזמות",
-            "viewAll": "הצג הכל ({n}) →",
+            "viewAll": "הצג הכל ({n}) ←",
             "empty": {
                 "title": "אין עדיין יוזמות.",
                 "subtitleRich": "<link>התחל יוזמה</link> כדי לתת לסוכן יעד קבוע שממשיך לייצר עבורך רעיונות."
@@ -1447,12 +1447,13 @@
                 "ideas": "רעיונות",
                 "works": "Works",
                 "sites": "אתרים"
-            }
+            },
+            "add": "הוסף"
         },
         "agentsPreview": {
             "title": "סוכנים",
             "add": "הוסף",
-            "viewAll": "הצג הכל ({n}) →",
+            "viewAll": "הצג הכל ({n}) ←",
             "empty": {
                 "title": "עדיין אין סוכנים.",
                 "subtitleLink": "צור את הסוכן הראשון שלך",
@@ -1469,7 +1470,7 @@
         "recentTasks": {
             "title": "משימות",
             "add": "הוסף",
-            "viewAll": "הצג הכל ({n}) →",
+            "viewAll": "הצג הכל ({n}) ←",
             "empty": {
                 "title": "עדיין אין משימות.",
                 "subtitle": "צור אחת כדי להתחיל לעקוב אחר עבודה."
@@ -1571,7 +1572,8 @@
             },
             "menu": {
                 "chat": "שוחח על זה"
-            }
+            },
+            "loadFailed": "לא ניתן היה לטעון את היוזמות."
         },
         "memoryPage": {
             "files": {
@@ -1699,7 +1701,8 @@
                 "open": "פתוחה",
                 "subtitle": "מה שהסוכנים זוכרים מההרצות שלהם — בנפרד ממסמכים שהועלו.",
                 "title": "זיכרון הסוכנים",
-                "unavailable": "לא מופעל ספק זיכרון סוכנים."
+                "unavailable": "לא מופעל ספק זיכרון סוכנים.",
+                "unavailableHint": "כדי להשתמש בספק, יש להפעיל תוסף זיכרון סוכנים בדף {plugins}."
             },
             "review": {
                 "accept": "אישור",
@@ -1826,7 +1829,7 @@
                 "documentCount": "{count, plural, =0 {אין מסמכים} one {מסמך אחד} two {שני מסמכים} other {# מסמכים}}",
                 "sortLabel": "מיון",
                 "sortRecent": "שונו לאחרונה",
-                "sortTitle": "כותרת א→ת",
+                "sortTitle": "כותרת א←ת",
                 "filterClass": "מחלקה",
                 "filterClassAll": "כל המחלקות",
                 "filterWork": "Work",
@@ -2892,7 +2895,14 @@
                 "confirmBody": "{title} תוסר מהרשימה הזו. המשימה עצמה נשמרת וניתן להוסיף אותה שוב מאוחר יותר.",
                 "confirmCancel": "ביטול",
                 "confirmSubmit": "הסרה",
-                "confirmPending": "מסיר…"
+                "confirmPending": "מסיר…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "כותרת",
+                    "status": "מצב",
+                    "priority": "עדיפות",
+                    "updated": "עודכן"
+                }
             },
             "list": {
                 "newTask": "משימה חדשה",
@@ -3035,7 +3045,7 @@
                     "parkedHint": "ההרצה הזו מושהית. המשך אותה כדי להמשיך באותו סשן, אפשר גם עם הוראה חדשה.",
                     "waitingForAnswer": "הסוכן השהה את ההרצה הזו עם שאלה אליך.",
                     "answerInInbox": "ענה עליה בתיבת הדואר הנכנס",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "ענה על השאלה כאן בשיחה של המשימה או בתיבת הדואר הנכנס כדי להמשיך באותו ענף. כדי לוותר על ההרצה הזו, העבר את השאלה לארכיון בתיבת הדואר הנכנס.",
                     "steerPlaceholder": "שלח הודעה לסוכן הפועל…",
                     "resumePlaceholder": "הוראה אופציונלית להמשך…",
                     "steer": "כוון",
@@ -3136,7 +3146,7 @@
                 "terminalWindowAll": "כל הזמנים",
                 "doneWindowLabel": "הושלמו",
                 "doneWindowDays": "{days, plural, one {יום אחד} two {יומיים} other {# ימים}}",
-                "moveTo": "העבר →",
+                "moveTo": "העבר ←",
                 "runAll": "הרץ הכל",
                 "runAllTitle": "הרץ {count, plural, one {משימה אחת} two {שתי משימות} other {# משימות}} בעמודה {column}",
                 "runAllSummary": "הופעלו {started}/{total}",
@@ -3314,7 +3324,38 @@
                 "section": "פעילות",
                 "empty": "עדיין לא תועדה פעילות למשימה הזו.",
                 "viewRuns": "הצג הרצות",
-                "truncated": "מוצגות {shown} מתוך {total} רשומות"
+                "truncated": "מוצגות {shown} מתוך {total} רשומות",
+                "rows": {
+                    "created": "נוצרה",
+                    "deleted": "נמחקה",
+                    "edited": "נערכה",
+                    "changed": "שונה: {fields}",
+                    "fields": {
+                        "title": "כותרת",
+                        "description": "תיאור",
+                        "priority": "עדיפות",
+                        "labels": "תוויות",
+                        "parentTaskId": "משימת אב",
+                        "requireAllApprovers": "כלל האישור",
+                        "estimateMinutes": "הערכה",
+                        "dueAt": "תאריך יעד",
+                        "startAt": "תאריך התחלה"
+                    },
+                    "scheduled": "הרצה תוזמנה ל-{time}",
+                    "unscheduled": "ההרצה המתוזמנת הוסרה",
+                    "moved": "הועברה מ{from} ל{to}",
+                    "runStarted": "הרצה התחילה עם סוכן",
+                    "runWaiting": "הרצה עם סוכן ממתינה להתחלה",
+                    "runNotStarted": "הרצה עם סוכן לא התחילה",
+                    "assigneeAdded": "נוסף אחראי",
+                    "assigneeRemoved": "הוסר אחראי",
+                    "blockerAdded": "חסומה על ידי משימה אחרת",
+                    "blockerRemoved": "כבר לא חסומה על ידי משימה אחרת",
+                    "instanceCreated": "מופע התחיל עכשיו",
+                    "commented": "נוספה תגובה",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "משימה"
+                }
             },
             "templates": {
                 "workflowsSection": "תהליכי העבודה שלי",
@@ -3475,7 +3516,20 @@
                 "pickAgent": "בחר איזה סוכן יריץ את המשימה הזו.",
                 "alreadyInFlight": "כבר מתבצעת הרצה של הסוכן הזה.",
                 "runFailed": "ההרצה נכשלה.",
-                "refusedFallback": "ההרצה לא התחילה."
+                "refusedFallback": "ההרצה לא התחילה.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "ההרצה לא התחילה: בהתקנה הזו לא מוגדרת סביבת הרצה לעבודות רקע. יש להגדיר סביבה כזו ואז להריץ את המשימה שוב.",
+                    "agentNotFound": "ההרצה לא התחילה: הסוכן הזה לא נמצא. יש לבחור סוכן אחר.",
+                    "appChangesPaused": "המפעיל השהה את השינויים באפליקציות. המשימות וההיסטוריה שלך נשמרות; אפשר לנסות שוב כשהשינויים יחודשו.",
+                    "noCommitPermission": "הסוכן הזה לא יכול לבצע commit, ושינויים באפליקציה תמיד עוברים דרך ענף.",
+                    "noIsolatedRuntime": "הקוד של האפליקציה הזו יכול לרוץ רק על אחת המכונות שלך או בסביבה מבודדת, ואף אחת מהן לא מוגדרת.",
+                    "noEligibleMachine": "אף אחת מהמכונות שלך לא יכולה לבצע את השינוי הזה באפליקציה כרגע: לאף אחת אין את מה שנדרש. אפשר להגדיר מכונה, או להריץ את המשימה הזו בסביבה מבודדת.",
+                    "missionAgentCannotOpenPullRequests": "המשימה הזו שייכת ליוזמה, וה-Work שלה הוא מאגר. היא רצה רק עם סוכן שמורשה לבצע commit ולפתוח בקשות משיכה.",
+                    "missionTaskIsolationOff": "המשימה הזו שייכת ליוזמה, וה-Work שלה הוא מאגר. היא רצה רק כאשר בידוד המשימות של ה-Work פעיל.",
+                    "missionAgentsMayMerge": "מדיניות המיזוג של ה-Work הזה מאפשרת לסוכנים למזג את בקשות המשיכה של עצמם, והיוזמה לא מאפשרת זאת. המשימות שלה לא מופעלות.",
+                    "missionWorkUnreadable": "לא ניתן היה לקרוא את ה-Work של המשימה הזו, ולכן שום דבר לא הופעל. אפשר לנסות שוב.",
+                    "containmentDowngrade": "המכונה הזו מבצעת שינויים באפליקציה ללא תיקיית בית מבודדת. אפשר לאשר זאת פעם אחת, או להריץ את המשימה הזו בסביבה מבודדת."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "ההרצה התחילה.",
@@ -3504,7 +3558,53 @@
                 "answerRecorded": "נרשם כתשובה שלך לשאלה, אבל לא הגיע לאף הרצה. כדי להמשיך, יש לחדש את ההרצה.",
                 "answerRoutingFailed": "נשמר, אבל לא ניתן היה לשלוח אותו להרצה כתשובה לשאלה. בדקו את השאלה בתיבת הדואר הנכנס וענו שם אם היא עדיין פתוחה.",
                 "answerTooLong": "נשמר, אבל לא נשלח כתשובה לשאלה: הוא ארוך מ-{limit} תווים. קצרו אותו ושלחו שוב, או ענו בתיבת הדואר הנכנס."
-            }
+            },
+            "changesSheet": {
+                "title": "שינויים",
+                "files": "{count, plural, one {קובץ #} two {שני קבצים} other {# קבצים}}",
+                "label": "שינויים במשימה",
+                "loading": "טוען את ההבדלים…",
+                "patchOmitted": "הטלאי הושמט: התשובה הגיעה לגודל המרבי.",
+                "cappedLink": "התצוגה המקדימה הזו מקוצרת. <link>פתיחת כל ההבדלים בבקשת המשיכה</link>.",
+                "capped": "התצוגה המקדימה הזו מקוצרת. אפשר לפתוח את הענף אצל ספק ה-Git כדי לראות את כל ההבדלים.",
+                "empty": "עדיין אין שינויים בקבצים בענף הזה.",
+                "errors": {
+                    "notFound": "למשימה הזו עדיין אין ענף או בקשת משיכה להשוואה.",
+                    "providerUnavailable": "ספק ה-Git המחובר לא יכול לספק הבדלים. אפשר לחבר ספק שתומך בזה או לפתוח את בקשת המשיכה ישירות.",
+                    "failed": "לא ניתן היה לטעון את ההבדלים. כדאי לנסות שוב בעוד רגע."
+                }
+            },
+            "runHistory": {
+                "title": "הרצות",
+                "pages": "עמודי היסטוריית ההרצות",
+                "range": "הרצות {from} עד {to}",
+                "viewLogs": "הצגת יומנים"
+            },
+            "prPill": {
+                "title": "בקשת משיכה #{number}: {state}",
+                "notFoundLong": "לא נמצאה אצל ספק ה-Git (נמחקה או שאינה גלויה עוד לחיבור)",
+                "blocked": "חסומה על ידי הגנת השינויים של App Work, אין למזג אותה במצבה הנוכחי",
+                "states": {
+                    "open": "פתוחה",
+                    "draft": "טיוטה",
+                    "merged": "מוזגה",
+                    "closed": "סגורה",
+                    "notFound": "לא נמצאה"
+                },
+                "refused": "נדחתה",
+                "checks": {
+                    "passing": "הבדיקות עברו",
+                    "failing": "הבדיקות נכשלו",
+                    "pending": "הבדיקות מתבצעות",
+                    "unknown": "לא דווחו בדיקות"
+                },
+                "failingChecks": "נכשלו: {names}"
+            },
+            "templatesPage": {
+                "title": "תבניות משימה",
+                "description": "תבניות משימה מוכנות (מיון באגים, סקירה שבועית, רשימת בדיקה לשחרור) שבהן הסטטוס, התוויות ותתי-המשימות כבר מוגדרים."
+            },
+            "taskTitle": "משימה"
         },
         "skillsPage": {
             "title": "מיומנויות",
@@ -3637,7 +3737,19 @@
                         "config": "תצורה",
                         "asset": "נכס"
                     }
-                }
+                },
+                "danger": {
+                    "title": "אזור סכנה",
+                    "cancel": "ביטול",
+                    "body": "מחיקת מיומנות היא לצמיתות. הקישורים שלה נמחקים אוטומטית.",
+                    "confirm": "אישור המחיקה",
+                    "delete": "מחיקת המיומנות הזו",
+                    "failed": "המחיקה נכשלה"
+                },
+                "saveFailed": "השמירה נכשלה",
+                "targetRequired": "יש לבחור קודם יעד.",
+                "bindFailed": "הקישור נכשל",
+                "unbindFailed": "ביטול הקישור נכשל"
             },
             "newPage": {
                 "title": "כישור חדש",
@@ -3780,6 +3892,12 @@
                 "provenanceCatalogLong": "הותקנה מהקטלוג בתור „{slug}”, גרסה {version}.",
                 "provenanceCapturedLong": "נוסחה מתוך הרצה.",
                 "openRun": "פתח את ההרצה"
+            },
+            "skillTitle": "מיומנות",
+            "slashCommands": "פקודות לוכסן של מיומנויות",
+            "templatesPage": {
+                "title": "תבניות מיומנויות",
+                "description": "טקסטים של מיומנויות לשימוש חוזר (מוסכמות, חומרי עזר, מדריכי סגנון) שהסוכנים שלך יכולים לשלב באמצעות קישורים."
             }
         },
         "templatesPage": {
@@ -3851,8 +3969,8 @@
                 "notAvailable": "לא זמין"
             },
             "cost": {
-                "low": "~5–12 אלף טוקנים",
-                "medium": "~15–60 אלף טוקנים",
+                "low": "~5 עד 12 אלף טוקנים",
+                "medium": "~15 עד 60 אלף טוקנים",
                 "high": "מעל ~60 אלף טוקנים",
                 "tooltip": "הערכה של מספר הטוקנים להרצה אחת. העלות בפועל תוצג אחרי ההרצה."
             },
@@ -4112,7 +4230,8 @@
                 "description": "פורק מלא: מעתיק את המטא-נתונים ואת הרעיונות שלא נדחו (כממתינות). ה-Works לא משוכפלים: הם נשארים מחוברים ליוזמת המקור.",
                 "titleLabel": "כותרת ליוזמה החדשה (לא חובה)",
                 "cancel": "ביטול",
-                "confirm": "שכפל יוזמה"
+                "confirm": "שכפל יוזמה",
+                "copyOf": "עותק של {title}"
             },
             "completeDialog": {
                 "title": "סיום היוזמה הזו",
@@ -4156,7 +4275,8 @@
                     "tasks-filed": "משימות תויקו ב-App Works או ב-Repository Works של היוזמה.",
                     "no-tasks": "אין שום דבר חדש לתייק ב-App Works או ב-Repository Works של היוזמה.",
                     "spawned-and-tasks-filed": "נוצרו רעיונות חדשים ומשימות תויקו ב-App Works או ב-Repository Works של היוזמה."
-                }
+                },
+                "runNowStatus": "הרצה עכשיו: {status}"
             },
             "goals": {
                 "title": "יעדים",
@@ -4225,6 +4345,13 @@
                 "neverRan": "מעולם לא רץ",
                 "viaStandingTasks": "משימות קבועות ב-{name}",
                 "viaStandingTasksUnnamed": "משימות קבועות ב-Work מחובר"
+            },
+            "agentsTab": {
+                "title": "סוכנים",
+                "newAgent": "סוכן חדש",
+                "pageTitle": "סוכנים: יוזמה",
+                "subtitle": "הסוכנים ששייכים ליוזמה הזו.",
+                "empty": "עדיין אין סוכנים ששייכים ליוזמה הזו."
             }
         },
         "ideasPage": {
@@ -4283,7 +4410,7 @@
                 "title": "אין רעיונות שתואמים למסננים האלה.",
                 "subtitle": "הצג או הסתר רעיונות שהתקבלו / נדחו, או הוסף רעיון בשדה שלמעלה."
             },
-            "viewAll": "הצג הכל ({n}) →",
+            "viewAll": "הצג הכל ({n}) ←",
             "filterBar": {
                 "search": "חיפוש",
                 "searchPlaceholder": "כותרת או תיאור",
@@ -4446,7 +4573,8 @@
                     "deleted": "הרעיון נמחק",
                     "actionError": "הפעולה נכשלה. נסה שוב."
                 }
-            }
+            },
+            "loadFailed": "לא ניתן היה לטעון את הרעיונות."
         },
         "header": {
             "welcome": "ברוך שובך, {username}!",
@@ -5499,9 +5627,9 @@
                     "autoGenerateBatchSize": "רעיונות לכל מחזור",
                     "autoBuildThrottlePerDay": "מגבלה יומית לבנייה אוטומטית",
                     "missionDefaultOutstandingCap": "מגבלת ברירת מחדל לרעיונות פתוחים לכל יוזמה (-1 = ללא הגבלה)",
-                    "maxAutoRetries": "מקסימום ניסיונות חוזרים (0–5)",
-                    "backoffSeconds": "השהיה התחלתית (שניות, 10–3600)",
-                    "exponentialBackoffFactor": "מקדם השהיה (1.0–4.0)",
+                    "maxAutoRetries": "מקסימום ניסיונות חוזרים (0 עד 5)",
+                    "backoffSeconds": "השהיה התחלתית (שניות, 10 עד 3600)",
+                    "exponentialBackoffFactor": "מקדם השהיה (1.0 עד 4.0)",
                     "accountWideCapEnabled": "הגדר מגבלה חודשית",
                     "accountWideMonthlyCap": "מגבלת הוצאה חודשית (USD)",
                     "accountWideAllowOverage": "אפשר חריגה מעבר למגבלה (עם אזהרה)"
@@ -5638,13 +5766,34 @@
                 "deployment": "פריסה",
                 "search": "חיפוש",
                 "screenshot": "צילומי מסך",
-                "content-extractor": "מגרי תוכן",
+                "content-extractor": "מחלצי תוכן",
                 "data-source": "מקורות נתונים",
                 "git-provider": "ספקי Git",
-                "pipeline": "צינור"
+                "pipeline": "צינור",
+                "form": "טפסים",
+                "integration": "שילובים",
+                "utility": "כלי עזר",
+                "theme": "ערכות נושא",
+                "storage": "אחסון",
+                "database": "מסדי נתונים",
+                "email-provider": "ספקי דוא״ל",
+                "notification-channel": "ערוצי התראות",
+                "connector": "מחברים",
+                "vector-store": "מאגרי וקטורים",
+                "dns": "ספקי DNS",
+                "secret-store-resolver": "מאגרי סודות",
+                "job-runtime": "סביבות הרצת עבודות",
+                "memory": "מסגרות זיכרון",
+                "rag": "צינורות RAG",
+                "metrics": "מדדים",
+                "app-dependency": "תלויות של אפליקציה",
+                "build": "בניות",
+                "identity": "ספקי זהות",
+                "machine-provider": "ספקי מכונות"
             },
             "plugins": {
                 "configure": "הגדר",
+                "configureCategory": "הגדרת {category}",
                 "noPluginsInCategory": "אין תוספים בקטגוריה זו",
                 "requiredSettingsMissing": "הגדרות נדרשות לא הוגדרו",
                 "backToCategory": "חזור ל-{category}",
@@ -5896,6 +6045,7 @@
                     },
                     "rotate": {
                         "action": "החלף",
+                        "actionFor": "החלף את {name}",
                         "title": "החלפת מפתח אינטגרציה",
                         "description": "סוד חדש מחליף את הסוד הנוכחי של \"{name}\". הסוד הנוכחי ממשיך לפעול במהלך תקופת החסד, כך שתוכל לעדכן את המערכת האחרת ללא השבתה.",
                         "graceLabel": "תקופת חסד",
@@ -5915,7 +6065,8 @@
                         "title": "ביטול תוקף של מפתח אינטגרציה",
                         "description": "לבטל את התוקף של \"{name}\"? כל מערכת שמשתמשת בו תנותק מיד. פעולה זו אינה הפיכה.",
                         "cancel": "ביטול",
-                        "confirm": "בטל תוקף"
+                        "confirm": "בטל תוקף",
+                        "confirmFor": "בטל את התוקף של {name}"
                     },
                     "messages": {
                         "nameRequired": "אנא הזן שם למפתח",
@@ -6003,7 +6154,7 @@
                     "maxWorks": "עד {count} Works",
                     "cadences": "{count} קצבי תזמון",
                     "dailyFreeCredits": "קרדיטים חינמיים יומיים בשווי {amount}",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "השימוש מחויב מיתרת הקרדיטים שלך",
                     "seatsIncluded": "{count} חברים (עובדים וסוכני AI) כלולים",
                     "trial": "ניסיון חינם של {days} יום במינוי הראשון שלך (קרדיטים של תוכנית Free במהלך תקופת הניסיון)",
                     "current": "התוכנית הנוכחית",
@@ -6572,9 +6723,9 @@
                     "ceilingSummary": "תקרת הפלטפורמה: {jobs} Jobs · CPU {cpu} · זיכרון {memory}",
                     "noCeiling": "אין תקרת פלטפורמה: הצומת פועל לפי המגבלות שלו.",
                     "fields": {
-                        "maxConcurrentJobs": "מקסימום Jobs במקביל (1–16)",
-                        "maxCpuPercent": "תקרת CPU, % (5–100)",
-                        "maxMemoryMb": "תקרת זיכרון, MB (256–1048576)"
+                        "maxConcurrentJobs": "מקסימום Jobs במקביל (1 עד 16)",
+                        "maxCpuPercent": "תקרת CPU, % (5 עד 100)",
+                        "maxMemoryMb": "תקרת זיכרון, MB (256 עד 1048576)"
                     },
                     "save": "שמירת התקרה",
                     "clear": "ניקוי התקרה",
@@ -7672,7 +7823,7 @@
             "items": "{count} פריטים",
             "views": "{count} צפיות",
             "updated": "עודכן {date}",
-            "viewAction": "צפה →",
+            "viewAction": "צפה ←",
             "openingTitle": "פותח Work",
             "openingMessage": "מכין את ה-Work שלך. הפרטים ייפתחו בקרוב. הישאר בדף זה.",
             "statusPopup": {
@@ -8430,6 +8581,18 @@
                         "parse_error": "הפעל מחדש את אתר התיקיה כך שהוא יחזיר את מטען הפעילות הצפוי."
                     }
                 },
+                "sync": {
+                    "success": "הסנכרון הושלם",
+                    "skipped": "הסנכרון דולג",
+                    "failed": "הסנכרון נכשל",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "בדיקה תקופתית",
+                        "manual": "ידני"
+                    },
+                    "files": "{count, plural, one {קובץ אחד} two {# קבצים} other {# קבצים}}",
+                    "reason": "סיבה: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {נוסף פריט אחד} two {נוספו שני פריטים} other {נוספו # פריטים}} {updated, plural, =0 {} one {עודכן פריט אחד} two {עודכנו שני פריטים} other {עודכנו # פריטים}}"
                 }
@@ -8831,7 +8994,7 @@
                 "requiredInfo": "מידע נדרש",
                 "updateConfiguration": "עדכון הגדרות",
                 "promptRequired": "הנחיה נדרשת",
-                "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות → תוספים כדי להגדיר לפני היצירה.",
+                "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות ← תוספים כדי להגדיר לפני היצירה.",
                 "operationStartedSuccessfully": "הפעולה התחילה בהצלחה",
                 "failedToStartOperation": "נכשל בהתחלת הפעולה",
                 "templateSwitched": "התבנית שונתה. הפעל שוב את היצירה כדי להמשיך עם התבנית החדשה.",
@@ -8920,10 +9083,10 @@
                 "sourceUrlsFieldDescription": "כתובות URL ספציפיות לחילוץ תוכן מהן. אם ריק, היוצר יחפש באינטרנט אוטומטית.",
                 "generationMethodDescription": "בחר אם לעדכן פריטים קיימים או ליצור הכל מאפס.",
                 "websiteRepositoryCreationMethodDescription": "כיצד נוצר מאגר ה-Work. תבנית מומלצת לרוב המקרים.",
-                "maxSearchQueriesDescription": "מספר שאילתות החיפוש שה-AI ייצור כדי למצוא תוכן רלוונטי (1-50).",
-                "resultsPerQueryDescription": "מקסימום תוצאות להביא לשאילתת חיפוש (1-20).",
-                "maxPagesToProcessDescription": "מקסימום עמודי אינטרנט לעיבוד לחילוץ תוכן (1-100).",
-                "relevanceThresholdDescription": "ציון רלוונטיות מינימלי (0-1) לתוכן להכללה. ערכים גבוהים יותר פירושם סינון מחמיר יותר.",
+                "maxSearchQueriesDescription": "מספר שאילתות החיפוש שה-AI ייצור כדי למצוא תוכן רלוונטי (1 עד 50).",
+                "resultsPerQueryDescription": "מקסימום תוצאות להביא לשאילתת חיפוש (1 עד 20).",
+                "maxPagesToProcessDescription": "מקסימום עמודי אינטרנט לעיבוד לחילוץ תוכן (1 עד 100).",
+                "relevanceThresholdDescription": "ציון רלוונטיות מינימלי (0 עד 1) לתוכן להכללה. ערכים גבוהים יותר פירושם סינון מחמיר יותר.",
                 "dataGeneration": "אפשרויות יצירת נתונים",
                 "dataGenerationDescription": "הגדר נפח נתונים ויצירת ישויות",
                 "dataVolumeMode": "מצב נפח נתונים",
@@ -8954,7 +9117,7 @@
                 "useWorkDefault": "השתמש בברירת המחדל של ה-Work",
                 "default": "ברירת מחדל",
                 "notConfigured": "לא מוגדר",
-                "notConfiguredTooltip": "ספק זה דורש הגדרה. בקר בהגדרות → תוספים כדי להגדיר אותו.",
+                "notConfiguredTooltip": "ספק זה דורש הגדרה. בקר בהגדרות ← תוספים כדי להגדיר אותו.",
                 "changeModels": "שינוי",
                 "jsonObjectError": "הערך חייב להיות אובייקט JSON",
                 "invalidJsonError": "פורמט JSON לא תקין"
@@ -9869,7 +10032,7 @@
                     "decisionError": "לא ניתן היה לתעד את הבדיקה. בדקו את ההרשאות שלכם ואת הגרסה הנוכחית.",
                     "rejectDraft": "דחיית הטיוטה",
                     "rejected": "הטיוטה נדחתה. לא נוסף פריט.",
-                    "excerpt": "הדביקו 30–6,000 תווים מהמקור הציבורי. Work SI מקבל את הטקסט הזה ואת כתובת ה-HTTPS שלמעלה. הסירו פרטים פרטיים והשתמשו בכתובת ללא פרמטרים של שאילתה.",
+                    "excerpt": "הדביקו 30 עד 6,000 תווים מהמקור הציבורי. Work SI מקבל את הטקסט הזה ואת כתובת ה-HTTPS שלמעלה. הסירו פרטים פרטיים והשתמשו בכתובת ללא פרמטרים של שאילתה.",
                     "draftAction": "יצירת טיוטה",
                     "draftError": "לא נוצרה טיוטה. בדקו את המקור, חפשו כפילות וודאו של-Work הזה יש מודל פעיל.",
                     "applyDraft": "שימוש בשם ובתיאור האלה",
@@ -9945,7 +10108,7 @@
                     "policyWarn": "אזהרה: הרצה ודיווח בלבד",
                     "policyRequired": "חובה: אדום חוסם",
                     "maxAttemptsLabel": "מספר ניסיונות מרבי לשער",
-                    "maxAttemptsDescription": "כמה פעמים ריצה יכולה לנסות שוב אחרי שער אדום לפני שהיא מוותרת ומבקשת עזרה (1–5).",
+                    "maxAttemptsDescription": "כמה פעמים ריצה יכולה לנסות שוב אחרי שער אדום לפני שהיא מוותרת ומבקשת עזרה (1 עד 5).",
                     "defaultsLabel": "בדיקות ברירת מחדל",
                     "defaultsDescription": "כל משימה ב-Work הזה יורשת אותן. בדיקה של משימה עם אותו מזהה עוקפת את ברירת המחדל שלה.",
                     "defaultsSave": "שמירת בדיקות ברירת המחדל",
@@ -10082,7 +10245,7 @@
                         "updateError": "אירעה שגיאה בעת עדכון המאגר"
                     },
                     "info": {
-                        "deployInfo": "פריסה לוקחת בדרך כלל 1-3 דקות. תקבל קישור ברגע שהיא תסתיים.",
+                        "deployInfo": "פריסה לוקחת בדרך כלל 1 עד 3 דקות. תקבל קישור ברגע שהיא תסתיים.",
                         "updateInfo": "עדכונים מסנכרנים את תוכן ה-Work שלך אל מאגר ה-Work לקראת הפריסה הבאה."
                     },
                     "websiteTemplate": {
@@ -11764,7 +11927,7 @@
             },
             "appEnv": {
                 "errors": {
-                    "invalidName": "שמות מתחילים באות או בקו תחתון ומשתמשים רק ב-A–Z, 0–9 ו-_.",
+                    "invalidName": "שמות מתחילים באות או בקו תחתון ומשתמשים רק באותיות A עד Z, בספרות 0 עד 9 ובקו תחתון.",
                     "reservedName": "שמות שמתחילים ב-EVER_WORKS_ שמורים לפלטפורמה.",
                     "valueTooLarge": "ערך יכול להיות לכל היותר 65,536 בתים.",
                     "controlCharacter": "ערכים אינם יכולים להכיל תו NUL.",
@@ -12037,10 +12200,10 @@
                 "generatingButton": "יוצר Work...",
                 "cancelButton": "בטל",
                 "noteTitle": "הערה:",
-                "noteText": "יצירה עם AI לוקחת בדרך כלל 2-5 דקות בהתאם למורכבות הבקשה. תקבל הודעה כשה-Work שלך יהיה מוכן.",
+                "noteText": "יצירה עם AI לוקחת בדרך כלל 2 עד 5 דקות בהתאם למורכבות הבקשה. תקבל הודעה כשה-Work שלך יהיה מוכן.",
                 "errors": {
                     "promptRequired": "נא תאר איזה סוג Work ברצונך ליצור",
-                    "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות → תוספים כדי להגדיר לפני יצירה.",
+                    "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות ← תוספים כדי להגדיר לפני יצירה.",
                     "nameRequired": "שם ה-Work נדרש",
                     "slugRequired": "Slug של ה-Work נדרש",
                     "slugTaken": "ה-slug הזה כבר קיים ב-Works שלך. בחר אחר.",
@@ -12200,7 +12363,7 @@
                     "expansionFactor": "מטרת הרחבה",
                     "expansionDescription": "פי כמה האוסף הסופי צריך להיות גדול יותר מהמקור?",
                     "recommendedMultiplier": "{value} (מומלץ)",
-                    "preview": "~{seedCount} פריטי זרע → מטרה ~{targetCount} פריטים סופיים (~{newItems} פריטים חדשים לגילוי)",
+                    "preview": "~{seedCount} פריטי זרע ← מטרה ~{targetCount} פריטים סופיים (~{newItems} פריטים חדשים לגילוי)",
                     "enrichmentOptions": "אפשרויות העשרה",
                     "enrichDescriptions": "שכתב תיאורים",
                     "enrichDescriptionsHint": "AI ישכתב וירחיב את כל התיאורים המיובאים",
@@ -12305,7 +12468,7 @@
                     "providerRequired": "אנא בחר ספק Git קודם",
                     "importFailed": "נכשל בייבוא ה-Work",
                     "linkFailed": "נכשל בקישור ה-Work",
-                    "providerNotConfigured": "{provider} לא מוגדר. בקר בהגדרות → תוספים כדי להגדיר לפני ייבוא."
+                    "providerNotConfigured": "{provider} לא מוגדר. בקר בהגדרות ← תוספים כדי להגדיר לפני ייבוא."
                 },
                 "success": {
                     "started": "ייבוא התחיל! מפנה ל-Work שלך...",
@@ -12518,6 +12681,7 @@
                 "connected": "מחובר",
                 "connecting": "מתחבר...",
                 "connect": "חבר",
+                "connectProvider": "חבר את {provider}",
                 "connectError": "נכשל בחיבור",
                 "managed": {
                     "title": "Ever Works Git",
@@ -13516,7 +13680,38 @@
                 "saveFailed": "השמירה נכשלה.",
                 "removeLabel": "הסר {login}"
             },
-            "enableFailed": "הפעלת התוסף נכשלה"
+            "enableFailed": "הפעלת התוסף נכשלה",
+            "composio": {
+                "connections": {
+                    "connected": "מחובר",
+                    "connect": "חבר",
+                    "reconnect": "חבר מחדש",
+                    "title": "חיבורי Composio",
+                    "refresh": "רענון החיבורים",
+                    "loading": "טוען ערכות כלים של Composio…",
+                    "loadAccountsFailed": "לא ניתן היה לטעון את החשבונות המחוברים",
+                    "loadToolkitsFailed": "לא ניתן היה לטעון את ערכות הכלים",
+                    "authConfigMissing": "יש להזין את מזהה authConfig ‏(ac_*) של {toolkit} לפני החיבור. אפשר ליצור אותו בלוח הבקרה של Composio.",
+                    "connectFailed": "לא ניתן היה להתחיל את החיבור",
+                    "unsafeRedirect": "התקבלה מ-Composio כתובת הפניה לא בטוחה. החיבור בוטל.",
+                    "empty": "לא התקבלו ערכות כלים. יש להגדיר קודם את מפתח ה-API של Composio בהגדרות התוסף.",
+                    "authConfigLabel": "authConfigId של {toolkit}",
+                    "waiting": "ממתין…"
+                },
+                "triggers": {
+                    "enabled": "מופעל",
+                    "disabled": "מושבת",
+                    "title": "טריגרים של Composio",
+                    "refresh": "רענון הטריגרים",
+                    "loading": "טוען טריגרים של Composio…",
+                    "loadFailed": "לא ניתן היה לטעון את הטריגרים",
+                    "deleteFailed": "לא ניתן היה למחוק את הטריגר",
+                    "empty": "אין עדיין טריגרים. אפשר ליצור אחד באמצעות <code>POST /api/plugins/composio/triggers</code>, מסך לכך יגיע בהמשך.",
+                    "deliveries": "מסירות: התקבלו {received}, נדחו {rejected}",
+                    "lastFired": "הופעל לאחרונה: {date}",
+                    "delete": "מחיקת הטריגר {name}"
+                }
+            }
         },
         "templates": {
             "title": "תבניות",
@@ -14651,7 +14846,7 @@
                 "title": "מקלדת",
                 "open": "קיצורי מקלדת",
                 "refresh": "רענן את התמונה",
-                "quality": "החלף איכות: חדות → רציפות → יציבות",
+                "quality": "החלף איכות: חדות ← רציפות ← יציבות",
                 "channel": "החלף ערוץ: מסך ↔ מסוף",
                 "node": "בחר מחשב",
                 "sheet": "הרשימה הזו",
@@ -15036,6 +15231,24 @@
             "seeLicences": "הצג רישיונות",
             "opensInNewTab": "(נפתח בכרטיסייה חדשה)",
             "dismiss": "סגור"
+        },
+        "adminPluginAllowlist": {
+            "package": "חבילה",
+            "source": "מקור",
+            "saving": "שומר…",
+            "enabled": "מופעל",
+            "disabled": "מושבת",
+            "actions": "פעולות",
+            "remove": "הסר",
+            "title": "רשימת התוספים המותרים",
+            "subtitle": "חבילות של צד שלישי שמותר להתקין בזמן ריצה (EW-693). התוספים שלנו, <code>@ever-works/*</code>, מותרים תמיד ואינם מופיעים כאן.",
+            "addTitle": "הוספת חבילה",
+            "packageName": "שם החבילה",
+            "versionRange": "טווח גרסאות",
+            "submit": "הוספה לרשימה",
+            "required": "שם החבילה וטווח הגרסאות נדרשים.",
+            "empty": "הרשימה עדיין ריקה. אפשר להוסיף חבילה למעלה.",
+            "confirmRemove": "להסיר את \"{name}\" מרשימת התוספים המותרים?"
         }
     },
     "layout": {
@@ -15468,6 +15681,19 @@
             "descriptionTooLong": "התיאור יכול להכיל {max} תווים לכל היותר.",
             "saveError": "לא ניתן היה לשמור את השינויים. נא לנסות שוב.",
             "discardConfirm": "לבטל את השינויים שלא נשמרו?"
+        },
+        "pagination": {
+            "emptyPage": "אין תוצאות בדף זה",
+            "previous": "קודם",
+            "next": "הבא",
+            "showing": "מוצגים {from} עד {to}"
+        },
+        "comingSoon": "בקרוב",
+        "soon": "בקרוב",
+        "promptChips": {
+            "pick": "בחירת סוג",
+            "previous": "הצגת האפשרויות הקודמות",
+            "next": "הצגת האפשרויות הבאות"
         }
     },
     "organizations": {
@@ -15805,7 +16031,7 @@
             },
             "intro": "נפריע לך רק כשמשהו תקוע ורק בידיך לשחרר אותו. כל השאר נשאר גלוי בפיד החי ובסיכום שלך.",
             "retry": "נסה שוב",
-            "switchLabel": "{event} → {column}",
+            "switchLabel": "⁨{event}⁩ ← ⁨{column}⁩",
             "groups": {
                 "needsYou": "דורש את תשומת ליבך",
                 "needsYouHint": "בשביל אלה נפריע לך",
@@ -15863,7 +16089,7 @@
             "title": "תיבת דואר נכנס",
             "subtitleCount": "דואר נכנס + יוצא עבור סוכן זה. {count} הודעות.",
             "compose": "כתוב",
-            "empty": "אין הודעות עדיין. הקצה כתובת דואר נכנס לסוכן זה תחת הגדרות → אינטגרציות → דואר אלקטרוני כדי להתחיל לקבל דואר.",
+            "empty": "אין הודעות עדיין. הקצה כתובת דואר נכנס לסוכן זה תחת הגדרות ← אינטגרציות ← דואר אלקטרוני כדי להתחיל לקבל דואר.",
             "columns": {
                 "direction": "כיוון",
                 "from": "מאת",
@@ -15873,7 +16099,7 @@
             },
             "directionIn": "נכנס",
             "directionOut": "יוצא",
-            "back": "← חזור לתיבת הדואר"
+            "back": "→ חזור לתיבת הדואר"
         },
         "detail": {
             "from": "מאת",
@@ -19417,13 +19643,13 @@
         "form": {
             "accepted": "ההזמנה אושרה",
             "transferPending": "העברת המאגר ממתינה. אשר אותה אצל ספק ה-Git כדי להשלים את המסירה.",
-            "openTransferPage": "פתח את דף ההעברה →",
+            "openTransferPage": "פתח את דף ההעברה ←",
             "transferCompleted": "העברת המאגר הושלמה.",
             "transferFailed": "ניסיון העברת המאגר נכשל. ההזמנה נרשמה: פנה לאדם שהזמין אותך כדי לנסות שוב.",
             "accessGranted": "כעת יש לך גישה אל <link>{workName}</link>.",
             "keptRepositories": "{count, plural, one {המאגר הזה לא הועבר ונשאר במקומו:} two {המאגרים האלה לא הועברו ונשארים במקומם:} other {המאגרים האלה לא הועברו ונשארים במקומם:}}",
             "noReason": "לא צוינה סיבה.",
-            "goToWork": "עבור אל {workName} →",
+            "goToWork": "עבור אל {workName} ←",
             "accepting": "מאשר…",
             "acceptAndTransfer": "אשר והתחל בהעברה",
             "accept": "אשר את ההזמנה",
@@ -19498,6 +19724,6 @@
         "confirm": "אישור הכתובת הזו",
         "confirming": "מאשר…",
         "confirmed": "הכתובת אושרה. סוכנים יכולים עכשיו לשלוח ממנה דואר.",
-        "invalid": "הקישור הזה אינו תקין או שפג תוקפו (קישורים פועלים במשך 24 שעות). שלחו קישור חדש דרך {settings} ← {integrations} ← {emails}."
+        "invalid": "הקישור הזה אינו תקין או שפג תוקפו (קישורים פועלים במשך 24 שעות). שלחו קישור חדש דרך ⁨{settings}⁩ ← ⁨{integrations}⁩ ← ⁨{emails}⁩."
     }
 }

@@ -1447,7 +1447,8 @@
                 "ideas": "Fikirler",
                 "works": "Works",
                 "sites": "Siteler"
-            }
+            },
+            "add": "Ekle"
         },
         "missionsPage": {
             "title": "Misyonlar",
@@ -1540,7 +1541,8 @@
                 "apply": "Uygula",
                 "reset": "Sıfırla",
                 "status": "Durum"
-            }
+            },
+            "loadFailed": "Misyonlar yüklenemedi."
         },
         "memoryPage": {
             "files": {
@@ -1668,7 +1670,8 @@
                 "open": "Açık",
                 "subtitle": "Ajanlarınızın çalışmalarından hatırladıkları — yüklenen belgelerden ayrı.",
                 "title": "Ajan belleği",
-                "unavailable": "Etkin bir ajan belleği sağlayıcısı yok."
+                "unavailable": "Etkin bir ajan belleği sağlayıcısı yok.",
+                "unavailableHint": "Kullanmak için {plugins} sayfasında bir ajan belleği eklentisini etkinleştirin."
             },
             "review": {
                 "accept": "Kabul et",
@@ -2861,7 +2864,14 @@
                 "confirmBody": "{title} bu listeden kaldırılacak. Görevin kendisi korunur ve daha sonra yeniden eklenebilir.",
                 "confirmCancel": "İptal",
                 "confirmSubmit": "Kaldır",
-                "confirmPending": "Kaldırılıyor…"
+                "confirmPending": "Kaldırılıyor…",
+                "columns": {
+                    "slug": "Slug",
+                    "title": "Başlık",
+                    "status": "Durum",
+                    "priority": "Öncelik",
+                    "updated": "Güncellenme"
+                }
             },
             "list": {
                 "newTask": "Yeni Görev",
@@ -3004,7 +3014,7 @@
                     "parkedHint": "Bu çalıştırma bekletiliyor. Aynı oturuma devam etmek için sürdürün; isterseniz yeni bir talimatla.",
                     "waitingForAnswer": "Ajan bu çalıştırmayı size bir soruyla duraklattı.",
                     "answerInInbox": "Gelen kutusunda yanıtlayın",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Aynı dalda devam etmek için soruyu burada, görevin konuşmasında ya da Gelen kutusunda yanıtlayın. Bu çalıştırmadan vazgeçmek isterseniz soruyu Gelen kutusunda arşivleyin.",
                     "steerPlaceholder": "Çalışan ajana mesaj gönderin…",
                     "resumePlaceholder": "Sürdürmek için isteğe bağlı talimat…",
                     "steer": "Yönlendir",
@@ -3283,7 +3293,38 @@
                 "section": "Aktivite",
                 "empty": "Bu Görev için henüz aktivite kaydedilmedi.",
                 "viewRuns": "Çalıştırmaları görüntüle",
-                "truncated": "{total} girdiden {shown} tanesi gösteriliyor"
+                "truncated": "{total} girdiden {shown} tanesi gösteriliyor",
+                "rows": {
+                    "created": "Oluşturuldu",
+                    "deleted": "Silindi",
+                    "edited": "Düzenlendi",
+                    "changed": "Değiştirildi: {fields}",
+                    "fields": {
+                        "title": "başlık",
+                        "description": "açıklama",
+                        "priority": "öncelik",
+                        "labels": "etiketler",
+                        "parentTaskId": "üst görev",
+                        "requireAllApprovers": "onay kuralı",
+                        "estimateMinutes": "tahmin",
+                        "dueAt": "bitiş tarihi",
+                        "startAt": "başlangıç tarihi"
+                    },
+                    "scheduled": "Çalıştırma {time} için planlandı",
+                    "unscheduled": "Planlanan çalıştırma kaldırıldı",
+                    "moved": "Taşındı: {from} → {to}",
+                    "runStarted": "Bir ajanla çalıştırma başlatıldı",
+                    "runWaiting": "Bir ajanla çalıştırma başlamayı bekliyor",
+                    "runNotStarted": "Bir ajanla çalıştırma başlatılmadı",
+                    "assigneeAdded": "Sorumlu eklendi",
+                    "assigneeRemoved": "Sorumlu kaldırıldı",
+                    "blockerAdded": "Başka bir görev tarafından engellendi",
+                    "blockerRemoved": "Artık başka bir görev tarafından engellenmiyor",
+                    "instanceCreated": "Tekrar şimdi başlatıldı",
+                    "commented": "Yorum eklendi",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Bir görev"
+                }
             },
             "templates": {
                 "workflowsSection": "İş akışlarım",
@@ -3444,7 +3485,20 @@
                 "pickAgent": "Bu Görevi hangi Ajanın çalıştıracağını seçin.",
                 "alreadyInFlight": "Bu Ajanın zaten süren bir çalıştırması var.",
                 "runFailed": "Çalıştırma başarısız oldu.",
-                "refusedFallback": "Çalıştırma başlamadı."
+                "refusedFallback": "Çalıştırma başlamadı.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "Çalıştırma başlamadı: bu kurulumda arka plan işleri için bir çalıştırma ortamı yapılandırılmamış. Bir tane kurun, ardından Görevi yeniden çalıştırın.",
+                    "agentNotFound": "Çalıştırma başlamadı: bu Ajan bulunamadı. Başka bir Ajan seçin.",
+                    "appChangesPaused": "Uygulama değişiklikleri operatör tarafından duraklatıldı. Görevleriniz ve geçmişiniz korunuyor; değişiklikler devam ettiğinde yeniden deneyin.",
+                    "noCommitPermission": "Bu Ajan commit yapamıyor ve bir uygulamadaki değişiklikler her zaman bir daldan geçer.",
+                    "noIsolatedRuntime": "Bu uygulamanın kodu yalnızca makinelerinizden birinde veya yalıtılmış bir ortamda çalışabilir ve hiçbiri kurulu değil.",
+                    "noEligibleMachine": "Makinelerinizden hiçbiri bu uygulama değişikliğini şu anda alamıyor: hiçbirinde gerekenler yok. Bir makine kurun veya bu Görevi yalıtılmış bir ortamda çalıştırın.",
+                    "missionAgentCannotOpenPullRequests": "Bu Görev bir Misyona ait ve Work’ü bir depo. Yalnızca commit yapabilen ve pull request açabilen bir Ajanla çalışır.",
+                    "missionTaskIsolationOff": "Bu Görev bir Misyona ait ve Work’ü bir depo. Yalnızca bu Work’ün görev yalıtımı açıkken çalışır.",
+                    "missionAgentsMayMerge": "Bu Work’ün birleştirme politikası Ajanların kendi pull request’lerini birleştirmesine izin veriyor, Misyon ise buna izin vermiyor. Görevleri başlatılmaz.",
+                    "missionWorkUnreadable": "Bu Görevin Work’ü okunamadı, bu yüzden hiçbir şey başlatılmadı. Yeniden deneyin.",
+                    "containmentDowngrade": "Bu makine, uygulama değişikliklerini yalıtılmış bir ana dizin olmadan çalıştırıyor. Buna bir kez izin verin veya bu Görevi yalıtılmış bir ortamda çalıştırın."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Çalıştırma başladı.",
@@ -3473,7 +3527,53 @@
                 "answerRecorded": "Soruya yanıtınız olarak kaydedildi, ancak bir çalıştırmaya ulaşmadı. Devam etmek için çalıştırmayı sürdürün.",
                 "answerRoutingFailed": "Kaydedildi, ancak sorunun yanıtı olarak çalıştırmaya gönderilemedi. Soruyu gelen kutusunda kontrol edin ve hâlâ açıksa orada yanıtlayın.",
                 "answerTooLong": "Kaydedildi, ancak sorunun yanıtı olarak gönderilmedi: {limit} karakterden uzun. Kısaltıp yeniden gönderin veya gelen kutusunda yanıtlayın."
-            }
+            },
+            "changesSheet": {
+                "title": "Değişiklikler",
+                "files": "{count, plural, one {1 dosya} other {# dosya}}",
+                "label": "Görev değişiklikleri",
+                "loading": "Fark yükleniyor…",
+                "patchOmitted": "Yama atlandı: yanıt en büyük boyutuna ulaştı.",
+                "cappedLink": "Bu önizleme kısaltıldı. <link>Farkın tamamını pull request'te açın</link>.",
+                "capped": "Bu önizleme kısaltıldı. Farkın tamamı için dalı Git sağlayıcınızda açın.",
+                "empty": "Bu dalda henüz dosya değişikliği yok.",
+                "errors": {
+                    "notFound": "Bu Görevin henüz karşılaştırılacak bir dalı veya pull request'i yok.",
+                    "providerUnavailable": "Bağlı Git sağlayıcısı fark gösteremiyor. Bunu destekleyen bir sağlayıcı bağlayın veya pull request'i doğrudan açın.",
+                    "failed": "Fark yüklenemedi. Birazdan tekrar deneyin."
+                }
+            },
+            "runHistory": {
+                "title": "Çalıştırmalar",
+                "pages": "Çalıştırma geçmişi sayfaları",
+                "range": "Çalıştırmalar {from}–{to}",
+                "viewLogs": "Günlükleri görüntüle"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "Git sağlayıcısında bulunamadı (silinmiş veya bağlantı artık göremiyor)",
+                "blocked": "bir App Work'ün değişiklik koruması tarafından engellendi, bu haliyle birleştirmeyin",
+                "states": {
+                    "open": "açık",
+                    "draft": "taslak",
+                    "merged": "birleştirildi",
+                    "closed": "kapalı",
+                    "notFound": "bulunamadı"
+                },
+                "refused": "reddedildi",
+                "checks": {
+                    "passing": "kontroller geçti",
+                    "failing": "kontroller başarısız",
+                    "pending": "kontroller sürüyor",
+                    "unknown": "bildirilen kontrol yok"
+                },
+                "failingChecks": "Başarısız: {names}"
+            },
+            "templatesPage": {
+                "title": "Görev şablonları",
+                "description": "Durumu, etiketleri ve alt görevleri önceden ayarlanmış hazır Görev kalıpları (hata ayıklama sıralaması, haftalık değerlendirme, sürüm kontrol listesi)."
+            },
+            "taskTitle": "Görev"
         },
         "skillsPage": {
             "title": "Yetenekler",
@@ -3559,7 +3659,19 @@
                         "config": "Yapılandırma",
                         "asset": "Varlık"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Tehlike Alanı",
+                    "cancel": "İptal",
+                    "body": "Bir Yeteneği silmek onu kalıcı olarak kaldırır. Bağlantıları otomatik olarak silinir.",
+                    "confirm": "Silmeyi onayla",
+                    "delete": "Bu Yeteneği sil",
+                    "failed": "Silinemedi"
+                },
+                "saveFailed": "Kaydedilemedi",
+                "targetRequired": "Önce bir hedef seçin.",
+                "bindFailed": "Bağlanamadı",
+                "unbindFailed": "Bağlantı kaldırılamadı"
             },
             "tabs": {
                 "label": "Yetenek bölümleri",
@@ -3749,6 +3861,12 @@
                 "provenanceCatalogLong": "Katalogdan “{slug}” olarak yüklendi, sürüm {version}.",
                 "provenanceCapturedLong": "Bir çalıştırmadan taslak olarak hazırlandı.",
                 "openRun": "O çalıştırmayı aç"
+            },
+            "skillTitle": "Yetenek",
+            "slashCommands": "Yetenek eğik çizgi komutları",
+            "templatesPage": {
+                "title": "Yetenek şablonları",
+                "description": "Ajanlarınızın bağlantılarla kullanabileceği, yeniden kullanılabilir Yetenek metinleri (kurallar, kaynaklar, stil kılavuzları)."
             }
         },
         "templatesPage": {
@@ -4081,7 +4199,8 @@
                 "description": "Tam çatal: meta verileri ve reddedilmemiş Fikirleri (Beklemede durumunda) kopyalar. Works klonlanmaz: kaynak Misyona ekli kalır.",
                 "titleLabel": "Yeni Misyonun başlığı (isteğe bağlı)",
                 "cancel": "İptal",
-                "confirm": "Misyonu klonla"
+                "confirm": "Misyonu klonla",
+                "copyOf": "{title} kopyası"
             },
             "completeDialog": {
                 "title": "Bu Misyonu tamamla",
@@ -4125,7 +4244,8 @@
                     "tasks-filed": "Misyonun App Works veya Repository Works’üne işler kaydedildi.",
                     "no-tasks": "Misyonun App Works veya Repository Works’üne kaydedilecek yeni bir şey yok.",
                     "spawned-and-tasks-filed": "Yeni Fikirler oluşturuldu ve Misyonun App Works veya Repository Works’üne işler kaydedildi."
-                }
+                },
+                "runNowStatus": "Şimdi çalıştır: {status}"
             },
             "goals": {
                 "title": "Hedefler",
@@ -4194,6 +4314,13 @@
                 "neverRan": "Hiç çalışmadı",
                 "viaStandingTasks": "{name} üzerinde kalıcı görevler",
                 "viaStandingTasksUnnamed": "Ekli bir Work üzerinde kalıcı görevler"
+            },
+            "agentsTab": {
+                "title": "Ajanlar",
+                "newAgent": "Yeni Ajan",
+                "pageTitle": "Ajanlar: Misyon",
+                "subtitle": "Bu Misyona ait Ajanlar.",
+                "empty": "Bu Misyona ait henüz Ajan yok."
             }
         },
         "ideasPage": {
@@ -4415,7 +4542,8 @@
                     "deleted": "Fikir silindi",
                     "actionError": "İşlem tamamlanamadı. Lütfen tekrar deneyin."
                 }
-            }
+            },
+            "loadFailed": "Fikirler yüklenemedi."
         },
         "header": {
             "welcome": "Tekrar hoş geldiniz, {username}!",
@@ -5400,10 +5528,31 @@
                 "content-extractor": "İçerik Çıkarıcıları",
                 "data-source": "Veri Kaynakları",
                 "git-provider": "Git Sağlayıcıları",
-                "pipeline": "İş Akışı"
+                "pipeline": "İş Akışı",
+                "form": "Formlar",
+                "integration": "Entegrasyonlar",
+                "utility": "Yardımcı Araçlar",
+                "theme": "Temalar",
+                "storage": "Depolama",
+                "database": "Veritabanları",
+                "email-provider": "E-posta Sağlayıcıları",
+                "notification-channel": "Bildirim Kanalları",
+                "connector": "Bağlayıcılar",
+                "vector-store": "Vektör Depoları",
+                "dns": "DNS Sağlayıcıları",
+                "secret-store-resolver": "Gizli Bilgi Depoları",
+                "job-runtime": "İş Çalıştırma Ortamları",
+                "memory": "Bellek Çerçeveleri",
+                "rag": "RAG İş Akışları",
+                "metrics": "Metrikler",
+                "app-dependency": "Uygulama Bağımlılıkları",
+                "build": "Derlemeler",
+                "identity": "Kimlik Sağlayıcıları",
+                "machine-provider": "Makine Sağlayıcıları"
             },
             "plugins": {
                 "configure": "Yapılandır",
+                "configureCategory": "{category} ayarları",
                 "noPluginsInCategory": "Bu kategoride eklenti yok",
                 "requiredSettingsMissing": "Gerekli ayarlar yapılandırılmamış",
                 "backToCategory": "{category} 'e Geri",
@@ -5655,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "Değiştir",
+                        "actionFor": "{name} anahtarını değiştir",
                         "title": "Entegrasyon anahtarını değiştir",
                         "description": "Yeni bir gizli anahtar, \"{name}\" için mevcut olanın yerini alır. Mevcut gizli anahtar ek süre boyunca çalışmaya devam eder, böylece diğer sistemi kesinti olmadan güncelleyebilirsiniz.",
                         "graceLabel": "Ek süre",
@@ -5674,7 +5824,8 @@
                         "title": "Entegrasyon anahtarını iptal et",
                         "description": "\"{name}\" iptal edilsin mi? Onu kullanan tüm sistemlerin bağlantısı hemen kesilir. Bu işlem geri alınamaz.",
                         "cancel": "İptal",
-                        "confirm": "İptal et"
+                        "confirm": "İptal et",
+                        "confirmFor": "{name} anahtarını iptal et"
                     },
                     "messages": {
                         "nameRequired": "Lütfen anahtar için bir ad girin",
@@ -5762,7 +5913,7 @@
                     "maxWorks": "En fazla {count} Work",
                     "cadences": "{count} zamanlama sıklığı",
                     "dailyFreeCredits": "Günlük {amount} ücretsiz kredi",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "Kullanım kredi bakiyenizden faturalandırılır",
                     "seatsIncluded": "{count} üye (çalışanlar ve yapay zekâ ajanları) dahil",
                     "trial": "İlk aboneliğinizde {days} günlük ücretsiz deneme (deneme süresince Free plan kredileri)",
                     "current": "Mevcut plan",
@@ -8188,6 +8339,18 @@
                         "network": "Dağıtılmış sitenin URL’sini ve ağ erişilebilirliğini kontrol edin.",
                         "parse_error": "Beklenen etkinlik verisini döndürmesi için dizin sitesini yeniden dağıtın."
                     }
+                },
+                "sync": {
+                    "success": "Senkronizasyon tamamlandı",
+                    "skipped": "Senkronizasyon atlandı",
+                    "failed": "Senkronizasyon başarısız",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Düzenli denetim",
+                        "manual": "Manuel"
+                    },
+                    "files": "{count, plural, one {# dosya} other {# dosya}}",
+                    "reason": "Neden: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# öğe eklendi} other {# öğe eklendi}} {updated, plural, =0 {} one {# öğe güncellendi} other {# öğe güncellendi}}"
@@ -12278,6 +12441,7 @@
                 "connected": "Bağlandı",
                 "connecting": "Bağlanıyor...",
                 "connect": "Bağla",
+                "connectProvider": "{provider} hesabını bağla",
                 "connectError": "Bağlanmada hata oluştu",
                 "managed": {
                     "title": "Ever Works Git",
@@ -13276,7 +13440,38 @@
                 "saveFailed": "Kaydetme başarısız.",
                 "removeLabel": "{login} öğesini kaldır"
             },
-            "enableFailed": "Eklenti etkinleştirilemedi"
+            "enableFailed": "Eklenti etkinleştirilemedi",
+            "composio": {
+                "connections": {
+                    "connected": "Bağlandı",
+                    "connect": "Bağlan",
+                    "reconnect": "Yeniden Bağlan",
+                    "title": "Composio bağlantıları",
+                    "refresh": "Bağlantıları yenile",
+                    "loading": "Composio araç setleri yükleniyor…",
+                    "loadAccountsFailed": "Bağlı hesaplar yüklenemedi",
+                    "loadToolkitsFailed": "Araç setleri yüklenemedi",
+                    "authConfigMissing": "Bağlanmadan önce {toolkit} için authConfig kimliğini (ac_*) girin. Bunu Composio panelinde oluşturabilirsiniz.",
+                    "connectFailed": "Bağlantı başlatılamadı",
+                    "unsafeRedirect": "Composio güvenli olmayan bir yönlendirme adresi gönderdi. Bağlantı durduruldu.",
+                    "empty": "Araç seti alınmadı. Önce eklenti ayarlarında Composio API anahtarınızı girin.",
+                    "authConfigLabel": "{toolkit} için authConfigId",
+                    "waiting": "Bekleniyor…"
+                },
+                "triggers": {
+                    "enabled": "Etkin",
+                    "disabled": "Devre dışı",
+                    "title": "Composio tetikleyicileri",
+                    "refresh": "Tetikleyicileri yenile",
+                    "loading": "Composio tetikleyicileri yükleniyor…",
+                    "loadFailed": "Tetikleyiciler yüklenemedi",
+                    "deleteFailed": "Tetikleyici silinemedi",
+                    "empty": "Henüz tetikleyici yok. <code>POST /api/plugins/composio/triggers</code> ile bir tane oluşturun, bunun ekranı daha sonra gelecek.",
+                    "deliveries": "Teslimatlar: {received} alındı, {rejected} reddedildi",
+                    "lastFired": "son tetiklenme: {date}",
+                    "delete": "{name} tetikleyicisini sil"
+                }
+            }
         },
         "templates": {
             "title": "Şablonlar",
@@ -15037,6 +15232,24 @@
             "seeLicences": "Lisansları görüntüle",
             "opensInNewTab": "(yeni sekmede açılır)",
             "dismiss": "Kapat"
+        },
+        "adminPluginAllowlist": {
+            "package": "Paket",
+            "source": "Kaynak",
+            "saving": "Kaydediliyor…",
+            "enabled": "Etkin",
+            "disabled": "Devre dışı",
+            "actions": "Eylemler",
+            "remove": "Kaldır",
+            "title": "İzin verilen eklentiler listesi",
+            "subtitle": "Çalışma sırasında kurulmasına izin verilen üçüncü taraf paketler (EW-693). Kendi <code>@ever-works/*</code> eklentilerimize her zaman izin verilir ve bunlar burada listelenmez.",
+            "addTitle": "Paket ekle",
+            "packageName": "Paket adı",
+            "versionRange": "Sürüm aralığı",
+            "submit": "Listeye ekle",
+            "required": "Paket adı ve sürüm aralığı zorunludur.",
+            "empty": "Liste henüz boş. Yukarıdan bir paket ekleyin.",
+            "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?"
         }
     },
     "layout": {
@@ -15469,6 +15682,19 @@
             "descriptionTooLong": "Açıklama en fazla {max} karakter olabilir.",
             "saveError": "Değişiklikler kaydedilemedi. Tekrar deneyin.",
             "discardConfirm": "Kaydedilmemiş değişikliklerden vazgeçilsin mi?"
+        },
+        "pagination": {
+            "emptyPage": "Bu sayfada sonuç yok",
+            "previous": "Önceki",
+            "next": "Sonraki",
+            "showing": "{from}-{to} gösteriliyor"
+        },
+        "comingSoon": "Yakında",
+        "soon": "Yakında",
+        "promptChips": {
+            "pick": "Bir tür seçin",
+            "previous": "Önceki seçenekleri göster",
+            "next": "Sonraki seçenekleri göster"
         }
     },
     "organizations": {
