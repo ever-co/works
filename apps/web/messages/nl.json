@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "Maak uw account aan",
-            "subtitle": "Begin vandaag met het bouwen van geweldige werken",
+            "subtitle": "Begin vandaag met het bouwen van geweldige Works",
             "form": {
                 "name": {
                     "label": "Volledige naam",
@@ -4410,7 +4410,7 @@
         },
         "header": {
             "welcome": "Welkom terug, {username}!",
-            "subtitle": "Beheer je AI-aangedreven werken en volg hun prestaties",
+            "subtitle": "Beheer je AI-aangedreven Works en volg hun prestaties",
             "onboarding": {
                 "badge": "Ingebruikname {currentStep}/{totalSteps}",
                 "dismiss": "Ingebruikname-snelkoppeling verbergen"
@@ -4446,12 +4446,12 @@
                     "title": "Snelle tips",
                     "tip1": "Maak je eerste Work door op de knop 'Work maken' op het dashboard te klikken.",
                     "tip2": "Gebruik de AI-generator om je Work automatisch te vullen met relevante items.",
-                    "tip3": "Verbind je GitHub-account om je werken te synchroniseren en als repositories te implementeren.",
+                    "tip3": "Verbind je GitHub-account om je Works te synchroniseren en als repositories te implementeren.",
                     "tip4": "Druk op elk moment op ? om dit Help & Bronnen-paneel opnieuw te openen."
                 },
                 "shortcuts": {
                     "title": "Toetsenbord-snelkoppelingen",
-                    "search": "Werken doorzoeken",
+                    "search": "Works doorzoeken",
                     "newWork": "Nieuw Work maken",
                     "help": "Help openen",
                     "hint": "Gebruik Cmd op Mac of Ctrl op Windows/Linux",
@@ -4482,7 +4482,7 @@
                     "a1s2": "De AI onderzoekt bronnen en stelt items, categorieën en tags op.",
                     "a1s3": "Bekijk en bewerk of genereer alles opnieuw vóór publicatie.",
                     "q2": "Hoe verbind ik GitHub?",
-                    "a2": "Verbind het om je works als repository’s te synchroniseren en te implementeren:",
+                    "a2": "Verbind het om je Works als repository’s te synchroniseren en te implementeren:",
                     "a2s1": "Open Instellingen → Integraties en klik op Verbinden bij GitHub.",
                     "a2s2": "Autoriseer Ever Works en kies een account of organisatie.",
                     "a2s3": "Kies de repository om te synchroniseren of implementeren vanuit je Work.",
@@ -4594,7 +4594,7 @@
         },
         "activity": {
             "title": "Activiteitenlogboek",
-            "subtitle": "Volg alle bewerkingen in je werken",
+            "subtitle": "Volg alle bewerkingen in je Works",
             "viewToggle": {
                 "log": "Logboek",
                 "schedules": "Planningen",
@@ -4897,7 +4897,7 @@
             },
             "kanban": {
                 "empty": "Geen activiteiten hier",
-                "noWork": "Geen werk",
+                "noWork": "Geen Work",
                 "loadMore": "{count} meer laden",
                 "columns": {
                     "pending": "In afwachting",
@@ -5054,7 +5054,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "Beheer en organiseer je AI-aangedreven werken",
+            "subtitle": "Beheer en organiseer je AI-aangedreven Works",
             "summary": {
                 "totalWorks": "Totaal Works",
                 "generating": "Genereren",
@@ -5062,20 +5062,20 @@
             },
             "recent": "Works",
             "viewAll": "Alle bekijken ({count})",
-            "search": "Werken doorzoeken...",
+            "search": "Works doorzoeken...",
             "create": "Work maken",
-            "showing": "Weergeven van {current} van {total} werken",
-            "searchFailed": "Kon werken niet doorzoeken. Probeer het opnieuw.",
+            "showing": "Weergeven van {current} van {total} Works",
+            "searchFailed": "Kon Works niet doorzoeken. Probeer het opnieuw.",
             "pagination": {
                 "previous": "Vorige",
                 "next": "Volgende"
             },
             "empty": {
-                "title": "Nog geen werken",
+                "title": "Nog geen Works",
                 "description": "Maak je eerste AI-aangedreven Work om te beginnen met organiseren en tonen van je inhoud.",
                 "action": "Maak je eerste Work",
                 "notFound": {
-                    "title": "Geen werken gevonden",
+                    "title": "Geen Works gevonden",
                     "withSearch": "Pas je zoektermen aan",
                     "withoutSearch": "Maak je eerste AI-aangedreven Work om te beginnen"
                 }
@@ -5087,7 +5087,7 @@
             "kanban": {
                 "items": "{count} items",
                 "noDescription": "Geen beschrijving",
-                "empty": "Geen werken hier",
+                "empty": "Geen Works hier",
                 "loadMore": "{count} meer laden",
                 "columns": {
                     "not_started": "Niet gestart",
@@ -5291,7 +5291,7 @@
             },
             "data": {
                 "exportTitle": "Gegevens exporteren",
-                "exportDescription": "Download je accountgegevens inclusief werken, plugin-instellingen en profielinformatie als een JSON-bestand.",
+                "exportDescription": "Download je accountgegevens inclusief Works, plugin-instellingen en profielinformatie als een JSON-bestand.",
                 "includeSecrets": "Geheime instellingen opnemen (API-sleutels, tokens) — geëxporteerd als gemaskeerde waarden",
                 "secretsWarning": "Geheime instellingen worden geëxporteerd als gemaskeerde waarden. Je moet ze handmatig vervangen door echte credentials voordat je importeert.",
                 "sections": {
@@ -5308,7 +5308,7 @@
                 "exportSuccess": "Gegevens succesvol geëxporteerd",
                 "exportError": "Kon gegevens niet exporteren",
                 "importTitle": "Gegevens importeren",
-                "importDescription": "Importeer gegevens uit een eerder geëxporteerd JSON-bestand. Je kunt conflicten oplossen voor werken met overeenkomende slugs.",
+                "importDescription": "Importeer gegevens uit een eerder geëxporteerd JSON-bestand. Je kunt conflicten oplossen voor Works met overeenkomende slugs.",
                 "importButton": "Gegevens importeren",
                 "syncTitle": "GitHub-synchronisatie",
                 "syncDescription": "Synchroniseer je accountconfiguratie naar een privé GitHub-repository voor back-up en migratie tussen instanties.",
@@ -5534,8 +5534,8 @@
                 "subtitle": "Koppel je externe accounts voor uitgebreide functionaliteit",
                 "github": {
                     "name": "GitHub",
-                    "connected": "Maak en beheer werken met GitHub-repositories",
-                    "disconnected": "Verbind om werken te maken vanuit repositories",
+                    "connected": "Maak en beheer Works met GitHub-repositories",
+                    "disconnected": "Verbind om Works te maken vanuit repositories",
                     "scopes": "Bereiken",
                     "organizations": "Gekoppelde organisaties",
                     "organizationsHint": "Gebruik Opnieuw verbinden om toegang te verlenen tot extra organisaties",
@@ -7364,8 +7364,8 @@
             "views": "{count} weergaven",
             "updated": "Bijgewerkt {date}",
             "viewAction": "Bekijken →",
-            "openingTitle": "Werk openen",
-            "openingMessage": "Uw werk wordt voorbereid. Details worden binnenkort geopend. Blijf op deze pagina.",
+            "openingTitle": "Work openen",
+            "openingMessage": "Uw Work wordt voorbereid. Details worden binnenkort geopend. Blijf op deze pagina.",
             "statusPopup": {
                 "errorTitle": "Generatie mislukt",
                 "warningsTitle": "Voltooid met waarschuwingen",
@@ -7628,7 +7628,7 @@
                     },
                     "ownerClaim": {
                         "label": "Eigenaar (overdracht)",
-                        "description": "Draagt het eigendom van het werk over bij acceptatie.",
+                        "description": "Draagt het eigendom van het Work over bij acceptatie.",
                         "usernameLabel": "Gebruikersnaam bij de aanbieder (bijv. GitHub-login)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "E-mailadres (optioneel)",
@@ -9799,8 +9799,8 @@
                         "lastUpdated": "Laatst bijgewerkt",
                         "lastChecked": "Laatst gecontroleerd",
                         "lastError": "Laatste fout",
-                        "inheritedState": "Dit werk erft je huidige standaardtemplate.",
-                        "explicitState": "Dit werk is vastgezet op een expliciete template‑selectie.",
+                        "inheritedState": "Dit Work erft je huidige standaardtemplate.",
+                        "explicitState": "Dit Work is vastgezet op een expliciete template‑selectie.",
                         "originStandard": "Standaard",
                         "originForked": "Geforkt",
                         "originCustomUrl": "Aangepaste URL",
@@ -12197,7 +12197,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} niet verbonden",
-                    "subtitle": "Verbind je {provider}-account om werken te maken",
+                    "subtitle": "Verbind je {provider}-account om Works te maken",
                     "connectButton": "{provider} verbinden",
                     "connectingButton": "Verbinden..."
                 }
@@ -12217,7 +12217,7 @@
             },
             "settings": {
                 "title": "Git-providerverbindingen",
-                "subtitle": "Verbind je git-provideraccounts om repositories te importeren, werken te maken en je projecten te beheren.",
+                "subtitle": "Verbind je git-provideraccounts om repositories te importeren, Works te maken en je projecten te beheren.",
                 "connectedCount": "{count, plural, =0 {Geen providers verbonden} =1 {1 provider verbonden} other {# providers verbonden}}",
                 "noProvidersConnected": "Geen providers verbonden",
                 "canImport": "Je kunt repositories importeren en beheren",
@@ -12248,7 +12248,7 @@
                 "subtitle": "Configureer implementatie-providers in de plugin-instellingen",
                 "connected": "Verbonden",
                 "notConnected": "Niet verbonden",
-                "connectedMessage": "Je implementatie-provider is geconfigureerd. Je kunt nu werken implementeren.",
+                "connectedMessage": "Je implementatie-provider is geconfigureerd. Je kunt nu Works implementeren.",
                 "disconnect": "Ontkoppelen",
                 "disconnecting": "Verwijderen...",
                 "apiTokenLabel": "API-token",
@@ -12286,15 +12286,15 @@
                 "title": "E-mailmeldingen",
                 "workUpdates": {
                     "label": "Work-updates",
-                    "description": "Ontvang meldingen over belangrijke updates van je werken"
+                    "description": "Ontvang meldingen over belangrijke updates van je Works"
                 },
                 "newItems": {
                     "label": "Nieuwe items",
-                    "description": "Ontvang meldingen wanneer nieuwe items aan je werken worden toegevoegd"
+                    "description": "Ontvang meldingen wanneer nieuwe items aan je Works worden toegevoegd"
                 },
                 "weeklyDigest": {
                     "label": "Wekelijkse samenvatting",
-                    "description": "Ontvang een wekelijkse samenvatting van je werk-activiteit"
+                    "description": "Ontvang een wekelijkse samenvatting van de activiteit van je Works"
                 },
                 "marketing": {
                     "label": "Marketing en promoties",
@@ -12309,7 +12309,7 @@
                 },
                 "comments": {
                     "label": "Opmerkingen",
-                    "description": "Ontvang meldingen over opmerkingen bij je werken"
+                    "description": "Ontvang meldingen over opmerkingen bij je Works"
                 },
                 "mentions": {
                     "label": "Vermeldingen",
@@ -12783,7 +12783,7 @@
             "subtitle": "Onomkeerbare en destructieve acties",
             "export": {
                 "title": "Je gegevens exporteren",
-                "subtitle": "Download al je werken, items en instellingen",
+                "subtitle": "Download al je Works, items en instellingen",
                 "action": "Gegevens exporteren (Binnenkort beschikbaar)"
             },
             "delete": {
@@ -12793,7 +12793,7 @@
                 "confirmTitle": "⚠️ Dit verwijdert permanent:",
                 "confirmItems": [
                     "Je account en profiel",
-                    "Al je werken",
+                    "Al je Works",
                     "Alle Work-items en gegevens",
                     "API-sleutels en integraties",
                     "Alle gekoppelde websites"
@@ -12818,7 +12818,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "Maak werken met natuurlijke taal",
+            "subtitle": "Maak Works met natuurlijke taal",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "Vraag naar het maken van Works, het genereren van inhoud of het ordenen van je gegevens.",
             "disclosure": "Je chat met de SI-assistent van Ever. Die kan fouten maken. We bewaren dit gesprek tot je het verwijdert.",
@@ -12826,7 +12826,7 @@
             "welcomeMessage": "Hoi! Ik kan je helpen Works te maken met natuurlijke taal. Vraag iets als \"Maak een Work voor AI-tools\" of beschrijf wat je nodig hebt.",
             "capabilities": {
                 "workCreation": "Work-aanmaak",
-                "workCreationDesc": "Bouw werken op uit natuurlijke taalbeschrijvingen",
+                "workCreationDesc": "Bouw Works op uit natuurlijke taalbeschrijvingen",
                 "webResearch": "Webonderzoek",
                 "webResearchDesc": "Zoek en verzamel gegevens van over het web",
                 "contentGeneration": "Inhoudgeneratie",
@@ -12861,34 +12861,34 @@
             "selectProvider": "Provider",
             "notConfigured": "Niet geconfigureerd",
             "gitNotConnected": "Git-provider niet verbonden",
-            "gitNotConnectedDesc": "Verbind je git-provider om werken te maken en te beheren.",
+            "gitNotConnectedDesc": "Verbind je git-provider om Works te maken en te beheren.",
             "connectGithub": "GitHub verbinden",
             "gitConnectedAs": "Verbonden als {username} via {provider}",
             "deployNotConfigured": "Implementatie-provider niet geconfigureerd",
-            "deployNotConfiguredDesc": "Configureer een implementatie-provider om je werk-websites te publiceren.",
+            "deployNotConfiguredDesc": "Configureer een implementatie-provider om de websites van je Works te publiceren.",
             "configureDeployProvider": "Implementatie-provider configureren",
             "deployConfigured": "Implementatie-provider geconfigureerd ({provider})",
             "opened": "Geopend",
             "toolLabels": {
-                "listWorks": "Werken ophalen",
-                "getWorkDetails": "Werk laden",
+                "listWorks": "Works ophalen",
+                "getWorkDetails": "Work laden",
                 "getStats": "Statistieken laden",
                 "getWorkItemsSummary": "Overzicht van items laden",
                 "getWorkConfig": "Configuratie laden",
                 "getGenerationHistory": "Geschiedenis laden",
                 "getScheduleStatus": "Planning controleren",
-                "syncWork": "Werk synchroniseren",
+                "syncWork": "Work synchroniseren",
                 "checkGitConnection": "Git controleren",
                 "checkDeployConnection": "Implementatieverbinding controleren",
                 "listGitProviders": "Providers controleren",
                 "listAvailablePipelines": "Pipelines laden",
-                "createWorkManual": "Werk aanmaken",
-                "createWorkWithAI": "Werk aanmaken met AI",
-                "importWork": "Werk importeren",
+                "createWorkManual": "Work aanmaken",
+                "createWorkWithAI": "Work aanmaken met AI",
+                "importWork": "Work importeren",
                 "analyzeImportSource": "Repository analyseren",
                 "inspectAppSource": "Repository controleren",
-                "updateWork": "Werk bijwerken",
-                "deleteWork": "Werk verwijderen",
+                "updateWork": "Work bijwerken",
+                "deleteWork": "Work verwijderen",
                 "addItem": "Item toevoegen",
                 "removeItem": "Item verwijderen",
                 "updateItem": "Item bijwerken",
@@ -12903,7 +12903,7 @@
                 "cancelSchedule": "Planning annuleren",
                 "webSearch": "Op het web zoeken",
                 "getUserInfo": "Gebruikersprofiel laden",
-                "suggestWorks": "Ideeën voor nieuwe werken onderzoeken",
+                "suggestWorks": "Ideeën voor nieuwe Works onderzoeken",
                 "navigate": "Pagina openen",
                 "reloadPage": "Vernieuwen"
             },
@@ -12937,7 +12937,7 @@
             "historyYesterday": "Gisteren",
             "historyDaysAgo": "{days}d geleden",
             "suggestions": {
-                "s1": "Toon mijn werken",
+                "s1": "Toon mijn Works",
                 "s2": "Maak een Work voor AI-tools",
                 "s3": "Controleer mijn git-verbinding",
                 "s4": "Toon mijn statistieken"
@@ -13077,7 +13077,7 @@
             "enabled": "Ingeschakeld",
             "disabled": "Uitgeschakeld",
             "enable": "Inschakelen",
-            "enableDescription": "Configureer hoe deze plug-in wordt ingeschakeld in uw werken.",
+            "enableDescription": "Configureer hoe deze plug-in wordt ingeschakeld in uw Works.",
             "disable": "Uitschakelen",
             "settings": "Instellingen",
             "saveSettings": "Instellingen opslaan",
@@ -13114,10 +13114,10 @@
                 "pipeline": "Pipeline"
             },
             "alwaysEnabled": "Altijd ingeschakeld",
-            "disableWarning": "Het uitschakelen van deze plug-in schakelt deze ook uit in al uw werken",
+            "disableWarning": "Het uitschakelen van deze plug-in schakelt deze ook uit in al uw Works",
             "cannotDisableSystem": "Systeemplug-ins kunnen niet worden uitgeschakeld",
             "disableFailed": "Kon plug-in niet uitschakelen",
-            "autoEnableForWorks": "Ook inschakelen voor alle werken",
+            "autoEnableForWorks": "Ook inschakelen voor alle Works",
             "autoEnableForWorksDescription": "Deze plug-in is automatisch actief in al uw Works. U kunt deze nog steeds per Work uitschakelen.",
             "confirmDisable": "Bevestig uitschakelen",
             "cancel": "Annuleren",
@@ -14926,7 +14926,7 @@
             "backToHome": "Terug naar home",
             "feature": {
                 "title": "Works bouwen met AI",
-                "subtitle": "Creëer prachtige, doorzoekbare werken in een paar minuten met natuurlijke taal. Geen codering vereist.",
+                "subtitle": "Creëer prachtige, doorzoekbare Works in een paar minuten met natuurlijke taal. Geen codering vereist.",
                 "badge": "AI-aangedreven",
                 "benefits": {
                     "ai": {
@@ -15070,7 +15070,7 @@
             "deleteSuccess": "Work succesvol verwijderd",
             "deletePending": "Wordt verwijderd… De app wordt weggehaald van de plek waar die draait. Het Work verdwijnt zodra dat klaar is.",
             "deleteFailed": "Work verwijderen mislukt",
-            "fetchFailed": "Werken ophalen mislukt",
+            "fetchFailed": "Works ophalen mislukt",
             "organization": {
                 "requiredWhenOwnerProvided": "Organisatie moet ingeschakeld zijn wanneer eigenaar is opgegeven"
             },

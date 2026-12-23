@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "Tạo tài khoản của bạn",
-            "subtitle": "Bắt đầu xây dựng các công việc tuyệt vời ngay hôm nay",
+            "subtitle": "Bắt đầu xây dựng các Works tuyệt vời ngay hôm nay",
             "form": {
                 "name": {
                     "label": "Họ và tên",
@@ -4410,7 +4410,7 @@
         },
         "header": {
             "welcome": "Chào mừng trở lại, {username}!",
-            "subtitle": "Quản lý các công việc được hỗ trợ bởi AI của bạn và theo dõi hiệu suất của chúng",
+            "subtitle": "Quản lý các Works có AI hỗ trợ và theo dõi hiệu suất của chúng",
             "onboarding": {
                 "badge": "Hướng dẫn {currentStep}/{totalSteps}",
                 "dismiss": "Ẩn lối tắt hướng dẫn"
@@ -4446,12 +4446,12 @@
                     "title": "Mẹo Nhanh",
                     "tip1": "Tạo Work đầu tiên bằng cách nhấp vào nút 'Tạo Work' trên bảng điều khiển.",
                     "tip2": "Sử dụng trình tạo AI để tự động thêm các mục liên quan vào Work của bạn.",
-                    "tip3": "Kết nối tài khoản GitHub của bạn để đồng bộ và triển khai các công việc của bạn dưới dạng kho lưu trữ.",
+                    "tip3": "Kết nối tài khoản GitHub của bạn để đồng bộ và triển khai các Works của bạn dưới dạng kho lưu trữ.",
                     "tip4": "Nhấn ? bất cứ lúc nào để mở lại bảng Trợ giúp & Tài nguyên này."
                 },
                 "shortcuts": {
                     "title": "Phím Tắt Bàn Phím",
-                    "search": "Tìm kiếm công việc",
+                    "search": "Tìm kiếm Works",
                     "newWork": "Tạo Work mới",
                     "help": "Mở trợ giúp",
                     "hint": "Sử dụng Cmd trên Mac hoặc Ctrl trên Windows/Linux",
@@ -4482,7 +4482,7 @@
                     "a1s2": "AI nghiên cứu nguồn và soạn các mục, danh mục và thẻ.",
                     "a1s3": "Xem lại, rồi chỉnh sửa hoặc tạo lại bất kỳ thứ gì trước khi xuất bản.",
                     "q2": "Làm cách nào để kết nối GitHub?",
-                    "a2": "Kết nối để đồng bộ và triển khai works dưới dạng kho lưu trữ:",
+                    "a2": "Kết nối để đồng bộ và triển khai các Works của bạn dưới dạng kho lưu trữ:",
                     "a2s1": "Mở Cài đặt → Tích hợp và nhấp Kết nối ở GitHub.",
                     "a2s2": "Cấp quyền cho Ever Works và chọn tài khoản hoặc tổ chức.",
                     "a2s3": "Chọn kho lưu trữ để đồng bộ hoặc triển khai từ Work của bạn.",
@@ -4594,7 +4594,7 @@
         },
         "activity": {
             "title": "Nhật ký Hoạt động",
-            "subtitle": "Theo dõi tất cả các hoạt động trên các công việc của bạn",
+            "subtitle": "Theo dõi tất cả các hoạt động trên các Works của bạn",
             "viewToggle": {
                 "log": "Nhật ký",
                 "schedules": "Lịch trình",
@@ -4897,7 +4897,7 @@
             },
             "kanban": {
                 "empty": "Không có hoạt động ở đây",
-                "noWork": "Không có công việc",
+                "noWork": "Không có Work",
                 "loadMore": "Tải thêm {count}",
                 "columns": {
                     "pending": "Đang chờ",
@@ -5054,7 +5054,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "Quản lý và tổ chức các công việc được hỗ trợ bởi AI của bạn",
+            "subtitle": "Quản lý và sắp xếp các Works có AI hỗ trợ",
             "summary": {
                 "totalWorks": "Tổng số Works",
                 "generating": "Đang tạo",
@@ -5062,20 +5062,20 @@
             },
             "recent": "Works",
             "viewAll": "Xem tất cả ({count})",
-            "search": "Tìm kiếm công việc...",
+            "search": "Tìm kiếm Works...",
             "create": "Tạo Work",
-            "showing": "Hiển thị {current} trong {total} công việc",
-            "searchFailed": "Không tìm kiếm được công việc. Vui lòng thử lại.",
+            "showing": "Hiển thị {current} trong {total} Works",
+            "searchFailed": "Không tìm kiếm được Works. Vui lòng thử lại.",
             "pagination": {
                 "previous": "Trước",
                 "next": "Tiếp theo"
             },
             "empty": {
-                "title": "Chưa có công việc nào",
+                "title": "Chưa có Work nào",
                 "description": "Tạo Work đầu tiên có AI hỗ trợ để bắt đầu sắp xếp và giới thiệu nội dung của bạn.",
                 "action": "Tạo Work đầu tiên của bạn",
                 "notFound": {
-                    "title": "Không tìm thấy công việc nào",
+                    "title": "Không tìm thấy Work nào",
                     "withSearch": "Hãy thử điều chỉnh từ khóa tìm kiếm",
                     "withoutSearch": "Tạo Work đầu tiên có AI hỗ trợ để bắt đầu"
                 }
@@ -5087,7 +5087,7 @@
             "kanban": {
                 "items": "{count} mục",
                 "noDescription": "Không có mô tả",
-                "empty": "Không có công việc ở đây",
+                "empty": "Không có Work nào ở đây",
                 "loadMore": "Tải thêm {count}",
                 "columns": {
                     "not_started": "Chưa bắt đầu",
@@ -5291,7 +5291,7 @@
             },
             "data": {
                 "exportTitle": "Xuất dữ liệu",
-                "exportDescription": "Tải xuống dữ liệu tài khoản của bạn bao gồm công việc, cài đặt plugin và thông tin hồ sơ dưới dạng tệp JSON.",
+                "exportDescription": "Tải xuống dữ liệu tài khoản của bạn bao gồm các Works, cài đặt plugin và thông tin hồ sơ dưới dạng tệp JSON.",
                 "includeSecrets": "Bao gồm cài đặt bí mật (khóa API, token) — xuất dưới dạng giá trị bị che",
                 "secretsWarning": "Cài đặt bí mật sẽ được xuất dưới dạng giá trị bị che. Bạn cần thay thế thủ công chúng bằng thông tin xác thực thực trước khi nhập.",
                 "sections": {
@@ -5308,7 +5308,7 @@
                 "exportSuccess": "Xuất dữ liệu thành công",
                 "exportError": "Không thể xuất dữ liệu",
                 "importTitle": "Nhập dữ liệu",
-                "importDescription": "Nhập dữ liệu từ tệp JSON đã xuất trước đó. Bạn có thể giải quyết xung đột cho công việc có slug trùng khớp.",
+                "importDescription": "Nhập dữ liệu từ tệp JSON đã xuất trước đó. Bạn có thể giải quyết xung đột cho các Works có slug trùng khớp.",
                 "importButton": "Nhập dữ liệu",
                 "syncTitle": "Đồng bộ GitHub",
                 "syncDescription": "Đồng bộ cấu hình tài khoản của bạn với kho lưu trữ GitHub riêng tư để sao lưu và di chuyển giữa các phiên bản.",
@@ -5534,8 +5534,8 @@
                 "subtitle": "Kết nối tài khoản bên ngoài để tăng cường chức năng",
                 "github": {
                     "name": "GitHub",
-                    "connected": "Tạo và quản lý công việc với kho lưu trữ GitHub",
-                    "disconnected": "Kết nối để tạo công việc từ kho lưu trữ",
+                    "connected": "Tạo và quản lý Works với kho lưu trữ GitHub",
+                    "disconnected": "Kết nối để tạo Works từ kho lưu trữ",
                     "scopes": "Phạm vi",
                     "organizations": "Tổ chức đã kết nối",
                     "organizationsHint": "Sử dụng Kết nối lại để cấp quyền truy cập vào các tổ chức bổ sung",
@@ -7364,8 +7364,8 @@
             "views": "{count} lượt xem",
             "updated": "Cập nhật {date}",
             "viewAction": "Xem →",
-            "openingTitle": "Đang mở công việc",
-            "openingMessage": "Đang chuẩn bị công việc của bạn. Chi tiết sẽ mở sớm. Vui lòng ở lại trang này.",
+            "openingTitle": "Đang mở Work",
+            "openingMessage": "Đang chuẩn bị Work của bạn. Trang chi tiết sẽ sớm mở ra. Vui lòng ở lại trang này.",
             "statusPopup": {
                 "errorTitle": "Tạo thất bại",
                 "warningsTitle": "Hoàn thành với cảnh báo",
@@ -7628,7 +7628,7 @@
                     },
                     "ownerClaim": {
                         "label": "Chủ sở hữu (nhận quyền)",
-                        "description": "Chuyển quyền sở hữu công việc khi chấp nhận.",
+                        "description": "Chuyển quyền sở hữu Work khi lời mời được chấp nhận.",
                         "usernameLabel": "Tên người dùng tại nhà cung cấp (ví dụ: tên đăng nhập GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Địa chỉ email (không bắt buộc)",
@@ -9799,8 +9799,8 @@
                         "lastUpdated": "Cập nhật lần cuối",
                         "lastChecked": "Kiểm tra lần cuối",
                         "lastError": "Lỗi lần cuối",
-                        "inheritedState": "Công việc này đang thừa kế mẫu mặc định hiện tại của bạn.",
-                        "explicitState": "Công việc này được ghim vào một lựa chọn mẫu rõ ràng.",
+                        "inheritedState": "Work này đang kế thừa mẫu mặc định hiện tại của bạn.",
+                        "explicitState": "Work này được cố định với một mẫu đã chọn riêng.",
                         "originStandard": "Chuẩn",
                         "originForked": "Đã fork",
                         "originCustomUrl": "URL tùy chỉnh",
@@ -12197,7 +12197,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} chưa được kết nối",
-                    "subtitle": "Kết nối tài khoản {provider} của bạn để tạo công việc",
+                    "subtitle": "Kết nối tài khoản {provider} của bạn để tạo Works",
                     "connectButton": "Kết nối {provider}",
                     "connectingButton": "Đang kết nối..."
                 }
@@ -12217,7 +12217,7 @@
             },
             "settings": {
                 "title": "Kết nối Nhà cung cấp Git",
-                "subtitle": "Kết nối tài khoản nhà cung cấp git của bạn để nhập kho lưu trữ, tạo công việc và quản lý dự án của bạn.",
+                "subtitle": "Kết nối tài khoản nhà cung cấp git của bạn để nhập kho lưu trữ, tạo Works và quản lý dự án của bạn.",
                 "connectedCount": "{count, plural, =0 {Không có nhà cung cấp nào được kết nối} =1 {1 nhà cung cấp được kết nối} other {# nhà cung cấp được kết nối}}",
                 "noProvidersConnected": "Không có nhà cung cấp nào được kết nối",
                 "canImport": "Bạn có thể nhập và quản lý kho lưu trữ",
@@ -12248,7 +12248,7 @@
                 "subtitle": "Cấu hình nhà cung cấp triển khai trong Cài đặt Plugin",
                 "connected": "Đã kết nối",
                 "notConnected": "Chưa Kết nối",
-                "connectedMessage": "Nhà cung cấp triển khai của bạn đã được cấu hình. Bạn có thể triển khai công việc ngay bây giờ.",
+                "connectedMessage": "Nhà cung cấp triển khai của bạn đã được cấu hình. Bạn có thể triển khai Works ngay bây giờ.",
                 "disconnect": "Ngắt kết nối",
                 "disconnecting": "Đang loại bỏ...",
                 "apiTokenLabel": "Mã thông báo API",
@@ -12286,15 +12286,15 @@
                 "title": "Thông báo Email",
                 "workUpdates": {
                     "label": "Cập nhật Work",
-                    "description": "Nhận thông báo về các cập nhật quan trọng cho công việc của bạn"
+                    "description": "Nhận thông báo về các cập nhật quan trọng cho các Works của bạn"
                 },
                 "newItems": {
                     "label": "Mục Mới",
-                    "description": "Nhận thông báo khi có mục mới được thêm vào công việc của bạn"
+                    "description": "Nhận thông báo khi có mục mới được thêm vào các Works của bạn"
                 },
                 "weeklyDigest": {
                     "label": "Tóm tắt Hàng tuần",
-                    "description": "Nhận tóm tắt hàng tuần về hoạt động công việc của bạn"
+                    "description": "Nhận tóm tắt hàng tuần về hoạt động trên các Works của bạn"
                 },
                 "marketing": {
                     "label": "Tiếp thị & Khuyến mãi",
@@ -12309,7 +12309,7 @@
                 },
                 "comments": {
                     "label": "Bình luận",
-                    "description": "Nhận thông báo về bình luận trên công việc của bạn"
+                    "description": "Nhận thông báo về bình luận trên các Works của bạn"
                 },
                 "mentions": {
                     "label": "Đề cập",
@@ -12783,7 +12783,7 @@
             "subtitle": "Các hành động không thể đảo ngược và phá hủy",
             "export": {
                 "title": "Xuất Dữ liệu Của Bạn",
-                "subtitle": "Tải xuống tất cả công việc, mục và cài đặt của bạn",
+                "subtitle": "Tải xuống tất cả Works, mục và cài đặt của bạn",
                 "action": "Xuất Dữ liệu (Sắp ra mắt)"
             },
             "delete": {
@@ -12793,7 +12793,7 @@
                 "confirmTitle": "⚠️ Điều này sẽ xóa vĩnh viễn:",
                 "confirmItems": [
                     "Tài khoản và hồ sơ của bạn",
-                    "Tất cả công việc của bạn",
+                    "Tất cả Works của bạn",
                     "Tất cả mục và dữ liệu của các Works",
                     "Khóa API và tích hợp",
                     "Tất cả trang web liên quan"
@@ -12818,7 +12818,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "Tạo công việc bằng ngôn ngữ tự nhiên",
+            "subtitle": "Tạo Works bằng ngôn ngữ tự nhiên",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "Hỏi về việc tạo Works, tạo nội dung hoặc sắp xếp dữ liệu của bạn.",
             "disclosure": "Bạn đang trò chuyện với trợ lý SI của Ever. Trợ lý có thể mắc lỗi. Chúng tôi lưu cuộc trò chuyện này cho đến khi bạn xóa.",
@@ -12826,7 +12826,7 @@
             "welcomeMessage": "Xin chào! Tôi có thể giúp bạn tạo Works bằng ngôn ngữ tự nhiên. Hãy thử nhập \"Tạo Work cho công cụ AI\" hoặc mô tả điều bạn cần.",
             "capabilities": {
                 "workCreation": "Tạo Work",
-                "workCreationDesc": "Xây dựng công việc từ mô tả ngôn ngữ tự nhiên",
+                "workCreationDesc": "Xây dựng Works từ mô tả bằng ngôn ngữ tự nhiên",
                 "webResearch": "Nghiên cứu Web",
                 "webResearchDesc": "Tìm kiếm và thu thập dữ liệu từ khắp web",
                 "contentGeneration": "Tạo Nội dung",
@@ -12861,34 +12861,34 @@
             "selectProvider": "Nhà cung cấp",
             "notConfigured": "Chưa cấu hình",
             "gitNotConnected": "Nhà cung cấp Git chưa kết nối",
-            "gitNotConnectedDesc": "Kết nối nhà cung cấp git của bạn để tạo và quản lý công việc.",
+            "gitNotConnectedDesc": "Kết nối nhà cung cấp git của bạn để tạo và quản lý Works.",
             "connectGithub": "Kết nối GitHub",
             "gitConnectedAs": "Đã kết nối với tư cách {username} qua {provider}",
             "deployNotConfigured": "Nhà cung cấp triển khai chưa được cấu hình",
-            "deployNotConfiguredDesc": "Cấu hình nhà cung cấp triển khai để xuất bản trang web công việc của bạn.",
+            "deployNotConfiguredDesc": "Cấu hình nhà cung cấp triển khai để xuất bản trang web của các Works của bạn.",
             "configureDeployProvider": "Cấu hình Nhà cung cấp Triển khai",
             "deployConfigured": "Nhà cung cấp triển khai đã cấu hình ({provider})",
             "opened": "Đã mở",
             "toolLabels": {
-                "listWorks": "Đang tải danh sách công việc",
-                "getWorkDetails": "Đang tải công việc",
+                "listWorks": "Đang tải danh sách Works",
+                "getWorkDetails": "Đang tải Work",
                 "getStats": "Đang tải thống kê",
                 "getWorkItemsSummary": "Đang tải tóm tắt mục",
                 "getWorkConfig": "Đang tải cấu hình",
                 "getGenerationHistory": "Đang tải lịch sử",
                 "getScheduleStatus": "Đang kiểm tra lịch",
-                "syncWork": "Đang đồng bộ công việc",
+                "syncWork": "Đang đồng bộ Work",
                 "checkGitConnection": "Đang kiểm tra Git",
                 "checkDeployConnection": "Đang kiểm tra kết nối triển khai",
                 "listGitProviders": "Đang kiểm tra nhà cung cấp",
                 "listAvailablePipelines": "Đang tải pipeline",
-                "createWorkManual": "Đang tạo công việc",
-                "createWorkWithAI": "Đang tạo công việc bằng AI",
-                "importWork": "Đang nhập công việc",
+                "createWorkManual": "Đang tạo Work",
+                "createWorkWithAI": "Đang tạo Work bằng AI",
+                "importWork": "Đang nhập Work",
                 "analyzeImportSource": "Đang phân tích kho mã",
                 "inspectAppSource": "Đang kiểm tra kho mã",
-                "updateWork": "Đang cập nhật công việc",
-                "deleteWork": "Đang xóa công việc",
+                "updateWork": "Đang cập nhật Work",
+                "deleteWork": "Đang xóa Work",
                 "addItem": "Đang thêm mục",
                 "removeItem": "Đang gỡ mục",
                 "updateItem": "Đang cập nhật mục",
@@ -12903,7 +12903,7 @@
                 "cancelSchedule": "Đang hủy lịch",
                 "webSearch": "Đang tìm kiếm trên web",
                 "getUserInfo": "Đang tải hồ sơ người dùng",
-                "suggestWorks": "Đang tìm ý tưởng cho công việc mới",
+                "suggestWorks": "Đang tìm ý tưởng cho Works mới",
                 "navigate": "Đang chuyển trang",
                 "reloadPage": "Đang làm mới"
             },
@@ -12937,7 +12937,7 @@
             "historyYesterday": "Hôm qua",
             "historyDaysAgo": "{days} ngày trước",
             "suggestions": {
-                "s1": "Hiển thị công việc của tôi",
+                "s1": "Hiển thị các Works của tôi",
                 "s2": "Tạo Work cho công cụ AI",
                 "s3": "Kiểm tra kết nối git của tôi",
                 "s4": "Hiển thị thống kê của tôi"
@@ -13077,7 +13077,7 @@
             "enabled": "Đã bật",
             "disabled": "Đã tắt",
             "enable": "Bật",
-            "enableDescription": "Cấu hình cách plugin này được bật trên các công việc của bạn.",
+            "enableDescription": "Cấu hình cách plugin này được bật trên các Works của bạn.",
             "disable": "Tắt",
             "settings": "Cài đặt",
             "saveSettings": "Lưu cài đặt",
@@ -13114,10 +13114,10 @@
                 "pipeline": "Pipeline"
             },
             "alwaysEnabled": "Luôn bật",
-            "disableWarning": "Tắt plugin này cũng sẽ tắt nó trong tất cả công việc của bạn",
+            "disableWarning": "Tắt plugin này cũng sẽ tắt nó trong tất cả Works của bạn",
             "cannotDisableSystem": "Plugin hệ thống không thể bị tắt",
             "disableFailed": "Không thể tắt plugin",
-            "autoEnableForWorks": "Cũng bật cho tất cả công việc",
+            "autoEnableForWorks": "Đồng thời bật cho tất cả Works",
             "autoEnableForWorksDescription": "Plugin này sẽ tự động hoạt động trong tất cả Works của bạn. Bạn vẫn có thể tắt nó cho từng Work.",
             "confirmDisable": "Xác nhận tắt",
             "cancel": "Hủy",
@@ -14926,7 +14926,7 @@
             "backToHome": "Quay về trang chủ",
             "feature": {
                 "title": "Xây dựng Works với AI",
-                "subtitle": "Tạo công việc đẹp, có thể tìm kiếm trong vài phút bằng ngôn ngữ tự nhiên. Không cần mã hóa.",
+                "subtitle": "Dùng ngôn ngữ tự nhiên để tạo các Works đẹp mắt, có thể tìm kiếm, chỉ trong vài phút. Không cần lập trình.",
                 "badge": "Được hỗ trợ bởi AI",
                 "benefits": {
                     "ai": {
@@ -15070,7 +15070,7 @@
             "deleteSuccess": "Xóa Work thành công",
             "deletePending": "Đang xóa… Ứng dụng đang được gỡ khỏi nơi nó chạy. Work sẽ biến mất khi việc đó hoàn tất.",
             "deleteFailed": "Xóa Work thất bại",
-            "fetchFailed": "Lấy công việc thất bại",
+            "fetchFailed": "Lấy danh sách Works thất bại",
             "organization": {
                 "requiredWhenOwnerProvided": "Tổ chức phải được kích hoạt khi chủ sở hữu được cung cấp"
             },

@@ -28,7 +28,7 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
 };
 
 const COUNTS = [1, 2, 5, 21];
-const SAMPLE_VALUES = { label: 'Deleting work', error: 'Not found' };
+const SAMPLE_VALUES = { label: 'Deleting Work', error: 'Not found' };
 
 type Tree = { [key: string]: string | Tree };
 type Format = (key: string, values: typeof SAMPLE_VALUES & { count: number }) => string;

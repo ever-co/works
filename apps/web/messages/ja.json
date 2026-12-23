@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "アカウントを作成",
-            "subtitle": "今日から素晴らしいワークを作成開始",
+            "subtitle": "今日から素晴らしい Works を作り始めましょう",
             "form": {
                 "name": {
                     "label": "フルネーム",
@@ -4410,7 +4410,7 @@
         },
         "header": {
             "welcome": "おかえりなさい、{username}！",
-            "subtitle": "AI 駆動のワークを管理し、パフォーマンスを追跡",
+            "subtitle": "AI 駆動の Works を管理し、パフォーマンスを追跡",
             "onboarding": {
                 "badge": "オンボーディング {currentStep}/{totalSteps}",
                 "dismiss": "オンボーディングショートカットを非表示"
@@ -4446,12 +4446,12 @@
                     "title": "クイックヒント",
                     "tip1": "ダッシュボードの「Work を作成」ボタンをクリックして最初の Work を作成します。",
                     "tip2": "AI ジェネレーターを使用して、Work に関連アイテムを自動的に追加します。",
-                    "tip3": "GitHub アカウントを接続して、ワークをリポジトリとして同期・デプロイします。",
+                    "tip3": "GitHub アカウントを接続して、Works をリポジトリとして同期・デプロイします。",
                     "tip4": "いつでも ? キーを押すと、この「ヘルプとリソース」パネルを再度開けます。"
                 },
                 "shortcuts": {
                     "title": "キーボードショートカット",
-                    "search": "ワークを検索",
+                    "search": "Works を検索",
                     "newWork": "新しい Work を作成",
                     "help": "ヘルプを開く",
                     "hint": "Mac では Cmd、Windows/Linux では Ctrl を使用",
@@ -4482,7 +4482,7 @@
                     "a1s2": "AI が情報源を調べ、アイテム・カテゴリ・タグを下書きします。",
                     "a1s3": "確認し、公開前に自由に編集または再生成します。",
                     "q2": "GitHubはどう接続しますか？",
-                    "a2": "接続すると、works をリポジトリとして同期・デプロイできます:",
+                    "a2": "接続すると、Works をリポジトリとして同期・デプロイできます:",
                     "a2s1": "設定 → 連携 を開き、GitHub の「接続」をクリックします。",
                     "a2s2": "Ever Works を認可し、アカウントまたは組織を選びます。",
                     "a2s3": "Work から同期またはデプロイするリポジトリを選びます。",
@@ -4594,7 +4594,7 @@
         },
         "activity": {
             "title": "アクティビティログ",
-            "subtitle": "ワーク全体のすべての操作を追跡",
+            "subtitle": "Works 全体のすべての操作を追跡",
             "viewToggle": {
                 "log": "ログ",
                 "schedules": "スケジュール",
@@ -4897,7 +4897,7 @@
             },
             "kanban": {
                 "empty": "ここにアクティビティはありません",
-                "noWork": "作業なし",
+                "noWork": "Work なし",
                 "loadMore": "さらに{count}件読み込む",
                 "columns": {
                     "pending": "保留中",
@@ -5054,7 +5054,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "AI 駆動のワークを管理・整理",
+            "subtitle": "AI 駆動の Works を管理・整理",
             "summary": {
                 "totalWorks": "Works 合計",
                 "generating": "生成中",
@@ -5062,20 +5062,20 @@
             },
             "recent": "Works",
             "viewAll": "すべて表示 ({count})",
-            "search": "ワークを検索...",
+            "search": "Works を検索...",
             "create": "Work を作成",
-            "showing": "{total} ワーク中 {current} を表示中",
-            "searchFailed": "ワークの検索に失敗しました。もう一度お試しください。",
+            "showing": "{total} Works 中 {current} を表示中",
+            "searchFailed": "Works の検索に失敗しました。もう一度お試しください。",
             "pagination": {
                 "previous": "前へ",
                 "next": "次へ"
             },
             "empty": {
-                "title": "まだワークはありません",
+                "title": "まだ Works はありません",
                 "description": "コンテンツの整理と表示を開始するために、最初の AI 駆動 Work を作成してください。",
                 "action": "最初の Work を作成",
                 "notFound": {
-                    "title": "ワークが見つかりません",
+                    "title": "Works が見つかりません",
                     "withSearch": "検索語を調整してみてください",
                     "withoutSearch": "開始するために最初の AI 駆動 Work を作成してください"
                 }
@@ -5087,7 +5087,7 @@
             "kanban": {
                 "items": "{count} アイテム",
                 "noDescription": "説明なし",
-                "empty": "ここに作業はありません",
+                "empty": "ここに Works はありません",
                 "loadMore": "さらに{count}件読み込む",
                 "columns": {
                     "not_started": "未開始",
@@ -5291,7 +5291,7 @@
             },
             "data": {
                 "exportTitle": "データをエクスポート",
-                "exportDescription": "ワーク、プラグイン設定、プロフィール情報を含むアカウントデータを JSON ファイルとしてダウンロードします。",
+                "exportDescription": "Works、プラグイン設定、プロフィール情報を含むアカウントデータを JSON ファイルとしてダウンロードします。",
                 "includeSecrets": "シークレット設定（API キー、トークン）を含める — マスクされた値としてエクスポート",
                 "secretsWarning": "シークレット設定はマスクされた値としてエクスポートされます。インポート前に実際の認証情報に手動で置き換える必要があります。",
                 "sections": {
@@ -5308,7 +5308,7 @@
                 "exportSuccess": "データが正常にエクスポートされました",
                 "exportError": "データのエクスポートに失敗しました",
                 "importTitle": "データをインポート",
-                "importDescription": "以前エクスポートした JSON ファイルからデータをインポートします。スラグが一致するワークの競合を解決できます。",
+                "importDescription": "以前エクスポートした JSON ファイルからデータをインポートします。スラグが一致する Works の競合を解決できます。",
                 "importButton": "データをインポート",
                 "syncTitle": "GitHub 同期",
                 "syncDescription": "バックアップとインスタンス間の移行のために、アカウント設定をプライベート GitHub リポジトリに同期します。",
@@ -5534,8 +5534,8 @@
                 "subtitle": "拡張機能のために外部アカウントを接続",
                 "github": {
                     "name": "GitHub",
-                    "connected": "GitHub リポジトリでワークを作成および管理",
-                    "disconnected": "リポジトリからワークを作成するには接続してください",
+                    "connected": "GitHub リポジトリで Works を作成および管理",
+                    "disconnected": "リポジトリから Works を作成するには接続してください",
                     "scopes": "スコープ",
                     "organizations": "接続済み組織",
                     "organizationsHint": "追加の組織へのアクセスを許可するには再接続を使用",
@@ -7364,8 +7364,8 @@
             "views": "{count} ビュー",
             "updated": "{date} に更新",
             "viewAction": "表示 →",
-            "openingTitle": "ワークを開いています",
-            "openingMessage": "作業を準備しています。詳細はまもなく開きます。このページに留まってください。",
+            "openingTitle": "Work を開いています",
+            "openingMessage": "Work を準備しています。詳細はまもなく開きます。このページに留まってください。",
             "statusPopup": {
                 "errorTitle": "生成に失敗しました",
                 "warningsTitle": "警告付きで完了",
@@ -7628,7 +7628,7 @@
                     },
                     "ownerClaim": {
                         "label": "オーナー（請求）",
-                        "description": "承認時にワークの所有権を移転します。",
+                        "description": "承認時に Work の所有権を移転します。",
                         "usernameLabel": "プロバイダーのユーザー名（例: GitHub のログイン名）",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "メールアドレス（任意）",
@@ -9799,8 +9799,8 @@
                         "lastUpdated": "最終更新",
                         "lastChecked": "最終チェック",
                         "lastError": "最終エラー",
-                        "inheritedState": "このワークは現在のデフォルトテンプレートを継承しています。",
-                        "explicitState": "このワークは明示的に選択されたテンプレートに固定されています。",
+                        "inheritedState": "この Work は現在のデフォルトテンプレートを継承しています。",
+                        "explicitState": "この Work は明示的に選択されたテンプレートに固定されています。",
                         "originStandard": "標準",
                         "originForked": "フォーク済み",
                         "originCustomUrl": "カスタム URL",
@@ -12197,7 +12197,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} が接続されていません",
-                    "subtitle": "{provider} アカウントを接続してワークを作成",
+                    "subtitle": "{provider} アカウントを接続して Works を作成",
                     "connectButton": "{provider} を接続",
                     "connectingButton": "接続中..."
                 }
@@ -12217,7 +12217,7 @@
             },
             "settings": {
                 "title": "Git プロバイダー接続",
-                "subtitle": "Git プロバイダーアカウントを接続して、リポジトリをインポート、ワークを作成、プロジェクトを管理します。",
+                "subtitle": "Git プロバイダーアカウントを接続して、リポジトリをインポート、Works を作成、プロジェクトを管理します。",
                 "connectedCount": "{count, plural, =0 {プロバイダーが接続されていません} =1 {1 つのプロバイダーが接続済み} other {# つのプロバイダーが接続済み}}",
                 "noProvidersConnected": "プロバイダーが接続されていません",
                 "canImport": "リポジトリをインポートおよび管理できます",
@@ -12248,7 +12248,7 @@
                 "subtitle": "プラグイン設定でデプロイプロバイダーを設定",
                 "connected": "接続済み",
                 "notConnected": "未接続",
-                "connectedMessage": "デプロイプロバイダーが設定されました。ワークをデプロイできます。",
+                "connectedMessage": "デプロイプロバイダーが設定されました。Works をデプロイできます。",
                 "disconnect": "切断",
                 "disconnecting": "削除中...",
                 "apiTokenLabel": "API トークン",
@@ -12286,15 +12286,15 @@
                 "title": "メール通知",
                 "workUpdates": {
                     "label": "Work の更新",
-                    "description": "ワークの重要な更新に関する通知を受け取る"
+                    "description": "Works の重要な更新に関する通知を受け取る"
                 },
                 "newItems": {
                     "label": "新規アイテム",
-                    "description": "ワークに新しいアイテムが追加されたときに通知"
+                    "description": "Works に新しいアイテムが追加されたときに通知"
                 },
                 "weeklyDigest": {
                     "label": "週間ダイジェスト",
-                    "description": "ワークアクティビティの週間サマリーを受信"
+                    "description": "Works のアクティビティの週間サマリーを受信"
                 },
                 "marketing": {
                     "label": "マーケティングとプロモーション",
@@ -12309,7 +12309,7 @@
                 },
                 "comments": {
                     "label": "コメント",
-                    "description": "ワークへのコメントに関する通知"
+                    "description": "Works へのコメントに関する通知"
                 },
                 "mentions": {
                     "label": "@メンション",
@@ -12783,7 +12783,7 @@
             "subtitle": "元に戻せない破壊的なアクション",
             "export": {
                 "title": "データをエクスポート",
-                "subtitle": "すべてのワーク、アイテム、設定をダウンロード",
+                "subtitle": "すべての Works、アイテム、設定をダウンロード",
                 "action": "データエクスポート (近日公開)"
             },
             "delete": {
@@ -12793,7 +12793,7 @@
                 "confirmTitle": "⚠️ 以下のものが永久に削除されます：",
                 "confirmItems": [
                     "アカウントとプロフィール",
-                    "すべてのワーク",
+                    "すべての Works",
                     "すべての Work アイテムとデータ",
                     "API キーと統合",
                     "すべての関連ウェブサイト"
@@ -12818,7 +12818,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "自然言語でワークを作成",
+            "subtitle": "自然言語で Works を作成",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "Works の作成、コンテンツの生成、データの整理について質問できます。",
             "disclosure": "Ever の SI アシスタントとチャットしています。誤りを含むことがあります。この会話は削除するまで保存されます。",
@@ -12826,7 +12826,7 @@
             "welcomeMessage": "こんにちは！自然言語を使って Works を作成するお手伝いをします。「AI ツールの Work を作成」などのように尋ねたり、必要なものを説明してください。",
             "capabilities": {
                 "workCreation": "Work 作成",
-                "workCreationDesc": "自然言語の説明からワークを構築",
+                "workCreationDesc": "自然言語の説明から Works を構築",
                 "webResearch": "ウェブリサーチ",
                 "webResearchDesc": "ウェブ全体からデータを検索・収集",
                 "contentGeneration": "コンテンツ生成",
@@ -12861,34 +12861,34 @@
             "selectProvider": "プロバイダー",
             "notConfigured": "未設定",
             "gitNotConnected": "Git プロバイダーが接続されていません",
-            "gitNotConnectedDesc": "ワークの作成と管理のため、Git プロバイダーを接続してください。",
+            "gitNotConnectedDesc": "Works の作成と管理のため、Git プロバイダーを接続してください。",
             "connectGithub": "GitHub を接続",
             "gitConnectedAs": "{provider} 経由で {username} として接続済み",
             "deployNotConfigured": "デプロイプロバイダーが設定されていません",
-            "deployNotConfiguredDesc": "ワークウェブサイトを公開するため、デプロイプロバイダーを設定してください。",
+            "deployNotConfiguredDesc": "Works のウェブサイトを公開するため、デプロイプロバイダーを設定してください。",
             "configureDeployProvider": "デプロイプロバイダーを設定",
             "deployConfigured": "デプロイプロバイダー設定済み ({provider})",
             "opened": "開いた",
             "toolLabels": {
-                "listWorks": "ワークを取得中",
-                "getWorkDetails": "ワークを読み込み中",
+                "listWorks": "Works を取得中",
+                "getWorkDetails": "Work を読み込み中",
                 "getStats": "統計を読み込み中",
                 "getWorkItemsSummary": "アイテムの概要を読み込み中",
                 "getWorkConfig": "設定を読み込み中",
                 "getGenerationHistory": "履歴を読み込み中",
                 "getScheduleStatus": "スケジュールを確認中",
-                "syncWork": "ワークを同期中",
+                "syncWork": "Work を同期中",
                 "checkGitConnection": "Git を確認中",
                 "checkDeployConnection": "デプロイ接続を確認中",
                 "listGitProviders": "プロバイダーを確認中",
                 "listAvailablePipelines": "パイプラインを読み込み中",
-                "createWorkManual": "ワークを作成中",
-                "createWorkWithAI": "AI でワークを作成中",
-                "importWork": "ワークをインポート中",
+                "createWorkManual": "Work を作成中",
+                "createWorkWithAI": "AI で Work を作成中",
+                "importWork": "Work をインポート中",
                 "analyzeImportSource": "リポジトリを分析中",
                 "inspectAppSource": "リポジトリを確認中",
-                "updateWork": "ワークを更新中",
-                "deleteWork": "ワークを削除中",
+                "updateWork": "Work を更新中",
+                "deleteWork": "Work を削除中",
                 "addItem": "アイテムを追加中",
                 "removeItem": "アイテムを削除中",
                 "updateItem": "アイテムを更新中",
@@ -12903,7 +12903,7 @@
                 "cancelSchedule": "スケジュールをキャンセル中",
                 "webSearch": "ウェブを検索中",
                 "getUserInfo": "ユーザープロフィールを読み込み中",
-                "suggestWorks": "新しいワークのアイデアを調査中",
+                "suggestWorks": "新しい Works のアイデアを調査中",
                 "navigate": "ページを移動中",
                 "reloadPage": "更新中"
             },
@@ -12937,7 +12937,7 @@
             "historyYesterday": "昨日",
             "historyDaysAgo": "{days}日前",
             "suggestions": {
-                "s1": "ワークを表示",
+                "s1": "自分の Works を表示",
                 "s2": "AI ツールの Work を作成",
                 "s3": "Git 接続を確認",
                 "s4": "統計を表示"
@@ -13077,7 +13077,7 @@
             "enabled": "有効",
             "disabled": "無効",
             "enable": "有効化",
-            "enableDescription": "このプラグインがワーク間でどのように有効化されるかを構成します。",
+            "enableDescription": "このプラグインが Works 間でどのように有効化されるかを構成します。",
             "disable": "無効化",
             "settings": "設定",
             "saveSettings": "設定を保存",
@@ -13114,10 +13114,10 @@
                 "pipeline": "パイプライン"
             },
             "alwaysEnabled": "常に有効",
-            "disableWarning": "このプラグインを無効にすると、すべてのワークで無効になります",
+            "disableWarning": "このプラグインを無効にすると、すべての Works で無効になります",
             "cannotDisableSystem": "システムプラグインは無効にできません",
             "disableFailed": "プラグインの無効化に失敗しました",
-            "autoEnableForWorks": "すべてのワークでも有効化",
+            "autoEnableForWorks": "すべての Works でも有効化",
             "autoEnableForWorksDescription": "このプラグインはすべての Works で自動的に有効になります。Work ごとに無効にすることは可能です。",
             "confirmDisable": "無効化の確認",
             "cancel": "キャンセル",
@@ -14926,7 +14926,7 @@
             "backToHome": "ホームに戻る",
             "feature": {
                 "title": "AI で Works を構築",
-                "subtitle": "自然言語を使って数分で美しい検索可能なワークを作成。コーディング不要。",
+                "subtitle": "自然言語を使って数分で美しい検索可能な Works を作成。コーディング不要。",
                 "badge": "AI搭載",
                 "benefits": {
                     "ai": {
@@ -15070,7 +15070,7 @@
             "deleteSuccess": "Work が正常に削除されました",
             "deletePending": "削除しています… アプリを実行環境から取り除いています。完了すると、この Work は表示されなくなります。",
             "deleteFailed": "Work の削除に失敗しました",
-            "fetchFailed": "ワークの取得に失敗しました",
+            "fetchFailed": "Works の取得に失敗しました",
             "organization": {
                 "requiredWhenOwnerProvided": "オーナーが指定されている場合、組織を有効にする必要があります"
             },

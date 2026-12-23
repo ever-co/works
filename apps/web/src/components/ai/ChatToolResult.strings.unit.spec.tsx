@@ -52,7 +52,7 @@ describe('ChatToolResult tool lines', () => {
     it('names a running tool in German', () => {
         renderIn('de', { toolName: 'listWorks', state: 'input-available' });
 
-        expect(screen.getByText('Werke werden abgerufen')).toBeInTheDocument();
+        expect(screen.getByText('Works werden abgerufen')).toBeInTheDocument();
     });
 
     it('keeps the readable name of a generated tool', () => {
@@ -65,14 +65,14 @@ describe('ChatToolResult tool lines', () => {
         renderIn('de', { toolName: 'deleteWork', state: 'output-error', errorText: 'Not found' });
 
         expect(
-            screen.getByText('Werk wird gelöscht: fehlgeschlagen (Not found)'),
+            screen.getByText('Work wird gelöscht: fehlgeschlagen (Not found)'),
         ).toBeInTheDocument();
     });
 
     it('says in English that a tool failed, without an error', () => {
         renderIn('en', { toolName: 'deleteWork', state: 'output-error' });
 
-        expect(screen.getByText('Deleting work failed')).toBeInTheDocument();
+        expect(screen.getByText('Deleting Work failed')).toBeInTheDocument();
     });
 
     it('marks a finished tool with its German label', () => {
@@ -82,7 +82,7 @@ describe('ChatToolResult tool lines', () => {
             output: { success: true },
         });
 
-        expect(screen.getByText('Werk wird synchronisiert')).toBeInTheDocument();
+        expect(screen.getByText('Work wird synchronisiert')).toBeInTheDocument();
     });
 });
 

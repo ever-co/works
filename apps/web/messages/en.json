@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "Create your account",
-            "subtitle": "Start building amazing works today",
+            "subtitle": "Start building amazing Works today",
             "form": {
                 "name": {
                     "label": "Full name",
@@ -1400,7 +1400,7 @@
         },
         "inbox": {
             "title": "Inbox",
-            "subtitle": "Questions, approvals and notices your agents and works sent you.",
+            "subtitle": "Questions, approvals and notices your Agents and Works sent you.",
             "unreadCount": "{count} unread",
             "unreadDot": "Unread",
             "tabs": {
@@ -4656,7 +4656,7 @@
         },
         "header": {
             "welcome": "Welcome back, {username}!",
-            "subtitle": "Manage your AI-powered works and track their performance",
+            "subtitle": "Manage your AI-powered Works and track their performance",
             "onboarding": {
                 "badge": "Onboarding {currentStep}/{totalSteps}",
                 "dismiss": "Hide onboarding shortcut"
@@ -4692,12 +4692,12 @@
                     "title": "Quick Tips",
                     "tip1": "Create your first Work by clicking the '+ New Work' button on the dashboard.",
                     "tip2": "Use the AI generator to automatically populate your Work with relevant items.",
-                    "tip3": "Connect your GitHub account to sync and deploy your works as repositories.",
+                    "tip3": "Connect your GitHub account to sync and deploy your Works as repositories.",
                     "tip4": "Press ? anytime to reopen this Help & Resources panel."
                 },
                 "shortcuts": {
                     "title": "Keyboard Shortcuts",
-                    "search": "Search works",
+                    "search": "Search Works",
                     "palette": "Open search & commands",
                     "paletteSlash": "Open search & commands (outside text fields)",
                     "paletteNavigate": "Move through search results",
@@ -4728,7 +4728,7 @@
                     "a1s2": "The AI researches sources and drafts items, categories, and tags.",
                     "a1s3": "Review, then edit or regenerate anything before publishing.",
                     "q2": "How do I connect GitHub?",
-                    "a2": "Connect it to sync and deploy your works as repositories:",
+                    "a2": "Connect it to sync and deploy your Works as repositories:",
                     "a2s1": "Open Settings → Integrations and click Connect on GitHub.",
                     "a2s2": "Authorize Ever Works and choose an account or organization.",
                     "a2s3": "Pick the repository to sync or deploy from your Work.",
@@ -4949,7 +4949,7 @@
         },
         "schedules": {
             "title": "Schedules",
-            "subtitle": "Everything scheduled to run across your works, agents, missions, and tasks",
+            "subtitle": "Everything scheduled to run across your Works, Agents, Missions, and Tasks",
             "fetchFailed": "Failed to load schedules",
             "retry": "Retry",
             "columns": {
@@ -5045,7 +5045,7 @@
                 "openTask": "Open the task",
                 "openAgent": "Open the agent",
                 "openMission": "Open the mission",
-                "openWork": "Open the work",
+                "openWork": "Open the Work",
                 "openTriggers": "Open the triggers",
                 "openComputer": "Open the computer",
                 "seePastRuns": "See past runs",
@@ -5053,7 +5053,7 @@
             },
             "controlReasons": {
                 "eventDriven": "It fires when an outside event arrives, so there is nothing to run now",
-                "managedOnWork": "Managed on the work's own settings",
+                "managedOnWork": "Managed on the Work's own settings",
                 "alreadyPaused": "Already paused",
                 "notPaused": "Not paused",
                 "ended": "This schedule has ended",
@@ -5139,7 +5139,7 @@
             "missionPause": {
                 "confirmTitle": "Pause the whole \"{name}\" mission?",
                 "confirmBody": "This cadence belongs to the mission, so pausing it pauses the mission itself. The mission stops raising new ideas, and so stops producing new work.",
-                "alreadyRaisedNote": "The ideas and works it has already raised are left exactly as they are.",
+                "alreadyRaisedNote": "The Ideas and Works it has already raised are left exactly as they are.",
                 "openMissionInstead": "Open the mission",
                 "confirm": "Pause the mission",
                 "cancel": "Cancel"
@@ -5157,7 +5157,7 @@
                 "description": "Schedules are the work that happens without you — a morning scan, a weekly report, a nightly refresh. Start with one of these.",
                 "recurringTask": "Make a task recurring",
                 "heartbeat": "Give an agent a heartbeat",
-                "workUpdates": "Set a work to update itself"
+                "workUpdates": "Set a Work to update itself"
             },
             "create": {
                 "button": "Create",
@@ -5166,7 +5166,7 @@
         },
         "activity": {
             "title": "Activity",
-            "subtitle": "Track all operations across your works",
+            "subtitle": "Track all operations across your Works",
             "viewToggle": {
                 "log": "Log",
                 "schedules": "Schedules",
@@ -5469,7 +5469,7 @@
             },
             "kanban": {
                 "empty": "No activities here",
-                "noWork": "No work",
+                "noWork": "No Work",
                 "loadMore": "Load {count} more",
                 "columns": {
                     "pending": "Pending",
@@ -5626,7 +5626,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "Manage and organize your AI-powered works",
+            "subtitle": "Manage and organize your AI-powered Works",
             "summary": {
                 "totalWorks": "Total Works",
                 "generating": "Generating",
@@ -5635,20 +5635,20 @@
             "recent": "Works",
             "add": "Add",
             "viewAll": "View all ({count})",
-            "search": "Search works...",
+            "search": "Search Works...",
             "create": "New Work",
-            "showing": "Showing {current} of {total} works",
-            "searchFailed": "Failed to search works. Please try again.",
+            "showing": "Showing {current} of {total} Works",
+            "searchFailed": "Failed to search Works. Please try again.",
             "pagination": {
                 "previous": "Previous",
                 "next": "Next"
             },
             "empty": {
-                "title": "No works yet",
+                "title": "No Works yet",
                 "description": "Create your first AI-powered Work to start organizing and showcasing your content.",
                 "action": "Create Your First Work",
                 "notFound": {
-                    "title": "No works found",
+                    "title": "No Works found",
                     "withSearch": "Try adjusting your search terms",
                     "withoutSearch": "Create your first AI-powered Work to get started"
                 }
@@ -5660,7 +5660,7 @@
             "kanban": {
                 "items": "{count} items",
                 "noDescription": "No description",
-                "empty": "No works here",
+                "empty": "No Works here",
                 "loadMore": "Load {count} more",
                 "columns": {
                     "not_started": "Not Started",
@@ -5863,7 +5863,7 @@
             },
             "data": {
                 "exportTitle": "Export Data",
-                "exportDescription": "Download your account data including works, plugin settings, and profile information as a JSON file.",
+                "exportDescription": "Download your account data including Works, plugin settings, and profile information as a JSON file.",
                 "includeSecrets": "Include secret settings (API keys, tokens) — exported as masked values",
                 "secretsWarning": "Secret settings will be exported as masked values. You will need to manually replace them with real credentials before importing.",
                 "sections": {
@@ -5880,7 +5880,7 @@
                 "exportSuccess": "Data exported successfully",
                 "exportError": "Failed to export data",
                 "importTitle": "Import Data",
-                "importDescription": "Import data from a previously exported JSON file. You can resolve conflicts for works with matching slugs.",
+                "importDescription": "Import data from a previously exported JSON file. You can resolve conflicts for Works with matching slugs.",
                 "importButton": "Import Data",
                 "syncTitle": "GitHub Sync",
                 "syncDescription": "Sync your account configuration to a private GitHub repository for backup and migration between instances.",
@@ -6106,8 +6106,8 @@
                 "subtitle": "Connect your external accounts for enhanced functionality",
                 "github": {
                     "name": "GitHub",
-                    "connected": "Create and manage works with GitHub repositories",
-                    "disconnected": "Connect to create works from repositories",
+                    "connected": "Create and manage Works with GitHub repositories",
+                    "disconnected": "Connect to create Works from repositories",
                     "scopes": "Scopes",
                     "organizations": "Connected Organizations",
                     "organizationsHint": "Use Reconnect to grant access to additional organizations",
@@ -7870,7 +7870,7 @@
                 "mission": "Mission",
                 "recurringTask": "recurring task",
                 "agentHeartbeat": "heartbeat",
-                "workSchedule": "work schedule",
+                "workSchedule": "Work schedule",
                 "missionTick": "mission tick",
                 "sourceValidation": "source check",
                 "dataSync": "data sync",
@@ -7958,8 +7958,8 @@
             "views": "{count} views",
             "updated": "Updated {date}",
             "viewAction": "View →",
-            "openingTitle": "Opening work",
-            "openingMessage": "Preparing your work. Details will open shortly. Stay on this page.",
+            "openingTitle": "Opening Work",
+            "openingMessage": "Preparing your Work. Details will open shortly. Stay on this page.",
             "statusPopup": {
                 "errorTitle": "Generation Failed",
                 "warningsTitle": "Completed with Warnings",
@@ -8126,7 +8126,7 @@
                     },
                     "ownerClaim": {
                         "label": "Owner (claim)",
-                        "description": "Transfer work ownership on accept.",
+                        "description": "Transfer Work ownership on accept.",
                         "usernameLabel": "Provider username (e.g. GitHub login)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Email address (optional)",
@@ -10368,8 +10368,8 @@
                         "lastUpdated": "Last updated",
                         "lastChecked": "Last checked",
                         "lastError": "Last error",
-                        "inheritedState": "This work is inheriting your current default template.",
-                        "explicitState": "This work is pinned to an explicit template selection.",
+                        "inheritedState": "This Work is inheriting your current default template.",
+                        "explicitState": "This Work is pinned to an explicit template selection.",
                         "originStandard": "Standard",
                         "originForked": "Forked",
                         "originCustomUrl": "Custom URL",
@@ -12270,7 +12270,7 @@
                 "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override.",
                 "slugChecking": "Checking availability…",
                 "slugAvailable": "{slug} is available",
-                "slugTakenName": "{slug} already exists in your works",
+                "slugTakenName": "{slug} already exists in your Works",
                 "slugUseSuggestion": "Use {suggestion}",
                 "slugCheckError": "Couldn't check availability — you can still continue",
                 "githubRequired": "Please connect your GitHub account first.",
@@ -12327,7 +12327,7 @@
                     "unconfiguredProviders": "{providers} not configured. Visit Settings → Plugins to set up before generating.",
                     "nameRequired": "Work name is required",
                     "slugRequired": "Work slug is required",
-                    "slugTaken": "This slug already exists in your works. Choose another.",
+                    "slugTaken": "This slug already exists in your Works. Choose another.",
                     "slugTooLong": "The slug can be at most {max} characters long. Shorten it.",
                     "descriptionRequired": "Work description is required",
                     "githubRequired": "Please connect your GitHub account first.",
@@ -12790,7 +12790,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} not connected",
-                    "subtitle": "Connect your {provider} account to create works",
+                    "subtitle": "Connect your {provider} account to create Works",
                     "connectButton": "Connect {provider}",
                     "connectingButton": "Connecting..."
                 }
@@ -12810,7 +12810,7 @@
             },
             "settings": {
                 "title": "Git Provider Connections",
-                "subtitle": "Connect your git provider accounts to import repositories, create works, and manage your projects.",
+                "subtitle": "Connect your git provider accounts to import repositories, create Works, and manage your projects.",
                 "connectedCount": "{count, plural, =0 {No providers connected} =1 {1 provider connected} other {# providers connected}}",
                 "noProvidersConnected": "No providers connected",
                 "canImport": "You can import and manage repositories",
@@ -12841,7 +12841,7 @@
                 "subtitle": "Configure deployment providers in Plugin Settings",
                 "connected": "Connected",
                 "notConnected": "Not Connected",
-                "connectedMessage": "Your deployment provider is configured. You can now deploy works.",
+                "connectedMessage": "Your deployment provider is configured. You can now deploy Works.",
                 "disconnect": "Disconnect",
                 "disconnecting": "Removing...",
                 "apiTokenLabel": "API Token",
@@ -12879,15 +12879,15 @@
                 "title": "Email Notifications",
                 "workUpdates": {
                     "label": "Work Updates",
-                    "description": "Get notified about important updates to your works"
+                    "description": "Get notified about important updates to your Works"
                 },
                 "newItems": {
                     "label": "New Items",
-                    "description": "Get notified when new items are added to your works"
+                    "description": "Get notified when new items are added to your Works"
                 },
                 "weeklyDigest": {
                     "label": "Weekly Digest",
-                    "description": "Receive a weekly summary of activity across your works"
+                    "description": "Receive a weekly summary of activity across your Works"
                 },
                 "marketing": {
                     "label": "Marketing & Promotions",
@@ -12902,7 +12902,7 @@
                 },
                 "comments": {
                     "label": "Comments",
-                    "description": "Get notified about comments on your works"
+                    "description": "Get notified about comments on your Works"
                 },
                 "mentions": {
                     "label": "Mentions",
@@ -13557,7 +13557,7 @@
             "subtitle": "Irreversible and destructive actions",
             "export": {
                 "title": "Export Your Data",
-                "subtitle": "Download all your works, items, and settings",
+                "subtitle": "Download all your Works, items, and settings",
                 "action": "Export Data (Coming Soon)"
             },
             "delete": {
@@ -13567,7 +13567,7 @@
                 "confirmTitle": "⚠️ This will permanently delete:",
                 "confirmItems": [
                     "Your account and profile",
-                    "All your works",
+                    "All your Works",
                     "All Work items and data",
                     "API keys and integrations",
                     "All associated websites"
@@ -13592,7 +13592,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "Create works with natural language",
+            "subtitle": "Create Works with natural language",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "Ask about creating Works, generating content or organizing your data.",
             "disclosure": "You're chatting with Ever's SI assistant. It can make mistakes. We keep this conversation until you delete it.",
@@ -13600,7 +13600,7 @@
             "welcomeMessage": "Hi! I can help you create works using natural language. Ask something like \"Create a Work for AI tools\" or describe what you need.",
             "capabilities": {
                 "workCreation": "Work Creation",
-                "workCreationDesc": "Build works from natural language descriptions",
+                "workCreationDesc": "Build Works from natural language descriptions",
                 "webResearch": "Web Research",
                 "webResearchDesc": "Search and collect data from across the web",
                 "contentGeneration": "Content Generation",
@@ -13635,34 +13635,34 @@
             "selectProvider": "Provider",
             "notConfigured": "Not configured",
             "gitNotConnected": "Git provider not connected",
-            "gitNotConnectedDesc": "Connect your git provider to create and manage works.",
+            "gitNotConnectedDesc": "Connect your git provider to create and manage Works.",
             "connectGithub": "Connect GitHub",
             "gitConnectedAs": "Connected as {username} via {provider}",
             "deployNotConfigured": "Deploy provider not configured",
-            "deployNotConfiguredDesc": "Configure a deployment provider to publish your works' websites.",
+            "deployNotConfiguredDesc": "Configure a deployment provider to publish your Works' websites.",
             "configureDeployProvider": "Configure Deploy Provider",
             "deployConfigured": "Deploy provider configured ({provider})",
             "opened": "Opened",
             "toolLabels": {
-                "listWorks": "Fetching works",
-                "getWorkDetails": "Loading work",
+                "listWorks": "Fetching Works",
+                "getWorkDetails": "Loading Work",
                 "getStats": "Loading stats",
                 "getWorkItemsSummary": "Loading items summary",
                 "getWorkConfig": "Loading config",
                 "getGenerationHistory": "Loading history",
                 "getScheduleStatus": "Checking schedule",
-                "syncWork": "Syncing work",
+                "syncWork": "Syncing Work",
                 "checkGitConnection": "Checking git",
                 "checkDeployConnection": "Checking deploy",
                 "listGitProviders": "Checking providers",
                 "listAvailablePipelines": "Loading pipelines",
-                "createWorkManual": "Creating work",
-                "createWorkWithAI": "Creating work with AI",
-                "importWork": "Importing work",
+                "createWorkManual": "Creating Work",
+                "createWorkWithAI": "Creating Work with AI",
+                "importWork": "Importing Work",
                 "analyzeImportSource": "Analyzing repository",
                 "inspectAppSource": "Checking repository",
-                "updateWork": "Updating work",
-                "deleteWork": "Deleting work",
+                "updateWork": "Updating Work",
+                "deleteWork": "Deleting Work",
                 "addItem": "Adding item",
                 "removeItem": "Removing item",
                 "updateItem": "Updating item",
@@ -13677,7 +13677,7 @@
                 "cancelSchedule": "Cancelling schedule",
                 "webSearch": "Searching the web",
                 "getUserInfo": "Loading user profile",
-                "suggestWorks": "Researching ideas for new works",
+                "suggestWorks": "Researching ideas for new Works",
                 "navigate": "Navigating",
                 "reloadPage": "Refreshing"
             },
@@ -13711,7 +13711,7 @@
             "historyYesterday": "Yesterday",
             "historyDaysAgo": "{days}d ago",
             "suggestions": {
-                "s1": "Show my works",
+                "s1": "Show my Works",
                 "s2": "Build a Work for AI tools",
                 "s3": "Check my git connection",
                 "s4": "Show my stats"
@@ -13851,7 +13851,7 @@
             "enabled": "Enabled",
             "disabled": "Disabled",
             "enable": "Enable",
-            "enableDescription": "Configure how this plugin is enabled across your works.",
+            "enableDescription": "Configure how this plugin is enabled across your Works.",
             "disable": "Disable",
             "settings": "Settings",
             "saveSettings": "Save Settings",
@@ -13888,11 +13888,11 @@
                 "pipeline": "Pipeline"
             },
             "alwaysEnabled": "Always enabled",
-            "disableWarning": "Disabling this plugin will also disable it in all your works",
+            "disableWarning": "Disabling this plugin will also disable it in all your Works",
             "cannotDisableSystem": "System plugins cannot be disabled",
             "disableFailed": "Failed to disable plugin",
             "enableFailed": "Failed to enable plugin",
-            "autoEnableForWorks": "Also enable for all works",
+            "autoEnableForWorks": "Also enable for all Works",
             "autoEnableForWorksDescription": "This plugin will be automatically active in all your works. You can still disable it per Work.",
             "confirmDisable": "Confirm Disable",
             "cancel": "Cancel",
@@ -14002,7 +14002,7 @@
             },
             "stats": {
                 "defaultLabel": "Active default",
-                "defaultHint": "New works start from this template unless you override it per work.",
+                "defaultHint": "New Works start from this template unless you override it per Work.",
                 "builtInLabel": "Built-in",
                 "builtInHint": "Maintained Ever Works templates.",
                 "customLabel": "Custom",
@@ -14083,7 +14083,7 @@
             },
             "forkDialog": {
                 "title": "Fork standard template",
-                "description": "Create your own GitHub copy of this standard template, add it to your catalog, and make it the default for new works.",
+                "description": "Create your own GitHub copy of this standard template, add it to your catalog, and make it the default for new Works.",
                 "sourceLabel": "Template source",
                 "targetLabel": "Fork destination",
                 "targetPlaceholder": "Select a GitHub account or organization",
@@ -14098,7 +14098,7 @@
             },
             "archiveDialog": {
                 "title": "Archive custom template",
-                "description": "Archive this template from your catalog. You can only archive templates that are not currently assigned to any works.",
+                "description": "Archive this template from your catalog. You can only archive templates that are not currently assigned to any Works.",
                 "templateLabel": "Template",
                 "cancel": "Cancel",
                 "submit": "Archive template"
@@ -14235,9 +14235,9 @@
             "state": {
                 "defaultBadge": "Inherited default",
                 "inheritedTitle": "Using default template",
-                "inheritedDescription": "This work will follow your current default template until you pin a specific one.",
+                "inheritedDescription": "This Work will follow your current default template until you pin a specific one.",
                 "pinnedTitle": "Pinned template",
-                "pinnedDescription": "This work will keep using this template even if your default changes later."
+                "pinnedDescription": "This Work will keep using this template even if your default changes later."
             },
             "noBlueprintsForKind": "No blueprints exist for this kind of Work yet."
         },
@@ -15102,7 +15102,7 @@
             "backToHome": "Back to home",
             "feature": {
                 "title": "Build Works with AI",
-                "subtitle": "Create beautiful, searchable works in minutes using natural language. No coding required.",
+                "subtitle": "Create beautiful, searchable Works in minutes using natural language. No coding required.",
                 "badge": "AI-Powered",
                 "benefits": {
                     "ai": {
@@ -15248,7 +15248,7 @@
             "deleteSuccess": "Work deleted successfully",
             "deletePending": "Deleting… the App is being removed from where it runs. The Work disappears once that is done.",
             "deleteFailed": "Failed to delete Work",
-            "fetchFailed": "Failed to fetch works",
+            "fetchFailed": "Failed to fetch Works",
             "organization": {
                 "requiredWhenOwnerProvided": "Organization must be enabled when owner is provided"
             },
@@ -15688,7 +15688,7 @@
             "title": "Move your existing items?",
             "description": "You can pull your existing work into this Organization, or start it empty.",
             "upgradeOption": "Move existing items",
-            "upgradeHelp": "Recommended. Your missions, ideas, and works move into this Organization.",
+            "upgradeHelp": "Recommended. Your Missions, Ideas, and Works move into this Organization.",
             "emptyOption": "Start empty",
             "emptyHelp": "Keep your existing items in your personal account. This Organization starts fresh.",
             "confirm": "Continue",

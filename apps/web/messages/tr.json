@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "Hesabınızı oluşturun",
-            "subtitle": "Bugün harika işler oluşturmaya başlayın",
+            "subtitle": "Bugün harika Works oluşturmaya başlayın",
             "form": {
                 "name": {
                     "label": "Tam ad",
@@ -4410,7 +4410,7 @@
         },
         "header": {
             "welcome": "Tekrar hoş geldiniz, {username}!",
-            "subtitle": "AI destekli işlerinizi yönetin ve performanslarını izleyin",
+            "subtitle": "AI destekli Works'ünüzü yönetin ve performanslarını izleyin",
             "onboarding": {
                 "badge": "Başlangıç {currentStep}/{totalSteps}",
                 "dismiss": "Başlangıç kısayolunu gizle"
@@ -4446,12 +4446,12 @@
                     "title": "Hızlı İpuçları",
                     "tip1": "Panodaki 'Work Oluştur' düğmesine tıklayarak ilk Work'ünüzü oluşturun.",
                     "tip2": "Work'ünüzü ilgili öğelerle otomatik olarak doldurmak için AI üretecisini kullanın.",
-                    "tip3": "İşlerinizi depolar olarak senkronize etmek ve dağıtmak için GitHub hesabınızı bağlayın.",
+                    "tip3": "Works'ünüzü depolar olarak senkronize etmek ve dağıtmak için GitHub hesabınızı bağlayın.",
                     "tip4": "Bu Yardım ve Kaynaklar panelini yeniden açmak için istediğiniz zaman ? tuşuna basın."
                 },
                 "shortcuts": {
                     "title": "Klavye Kısayolları",
-                    "search": "İşleri ara",
+                    "search": "Works ara",
                     "newWork": "Yeni Work oluştur",
                     "help": "Yardımı aç",
                     "hint": "Mac'te Cmd veya Windows/Linux'ta Ctrl kullanın",
@@ -4482,7 +4482,7 @@
                     "a1s2": "Yapay zekâ kaynakları araştırır; öğeler, kategoriler ve etiketler oluşturur.",
                     "a1s3": "İnceleyin, sonra yayımlamadan önce dilediğinizi düzenleyin veya yeniden oluşturun.",
                     "q2": "GitHub'ı nasıl bağlarım?",
-                    "a2": "works’lerinizi depo olarak eşitlemek ve dağıtmak için bağlayın:",
+                    "a2": "Works'ünüzü depo olarak eşitlemek ve dağıtmak için bağlayın:",
                     "a2s1": "Ayarlar → Entegrasyonlar’ı açın ve GitHub’da Bağla’ya tıklayın.",
                     "a2s2": "Ever Works’e izin verin ve bir hesap ya da kuruluş seçin.",
                     "a2s3": "Work’ünüzden eşitlenecek veya dağıtılacak depoyu seçin.",
@@ -4594,7 +4594,7 @@
         },
         "activity": {
             "title": "Etkinlik Günlüğü",
-            "subtitle": "İşlerinizdeki tüm işlemleri izleyin",
+            "subtitle": "Works'ünüzdeki tüm işlemleri izleyin",
             "viewToggle": {
                 "log": "Günlük",
                 "schedules": "Zamanlamalar",
@@ -4897,7 +4897,7 @@
             },
             "kanban": {
                 "empty": "Burada aktivite yok",
-                "noWork": "Çalışma yok",
+                "noWork": "Work yok",
                 "loadMore": "{count} daha yükle",
                 "columns": {
                     "pending": "Bekliyor",
@@ -5054,7 +5054,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "AI destekli işlerinizi yönetin ve düzenleyin",
+            "subtitle": "AI destekli Works'ünüzü yönetin ve düzenleyin",
             "summary": {
                 "totalWorks": "Toplam Works",
                 "generating": "Üretiliyor",
@@ -5062,20 +5062,20 @@
             },
             "recent": "Works",
             "viewAll": "Tümünü görüntüle ({count})",
-            "search": "İşleri ara...",
+            "search": "Works ara...",
             "create": "Work Oluştur",
-            "showing": "{total} işin {current}'i gösteriliyor",
-            "searchFailed": "İşler aranamadı. Lütfen tekrar deneyin.",
+            "showing": "{total} Works içinden {current} tanesi gösteriliyor",
+            "searchFailed": "Works aranamadı. Lütfen tekrar deneyin.",
             "pagination": {
                 "previous": "Önceki",
                 "next": "Sonraki"
             },
             "empty": {
-                "title": "Henüz iş yok",
+                "title": "Henüz Work yok",
                 "description": "İçeriğinizi düzenlemeye ve sergilemeye başlamak için ilk AI destekli Work'ünüzü oluşturun.",
                 "action": "İlk Work'ünüzü Oluşturun",
                 "notFound": {
-                    "title": "İş bulunamadı",
+                    "title": "Work bulunamadı",
                     "withSearch": "Arama terimlerinizi ayarlamayı deneyin",
                     "withoutSearch": "Başlamak için ilk AI destekli Work'ünüzü oluşturun"
                 }
@@ -5087,7 +5087,7 @@
             "kanban": {
                 "items": "{count} öğe",
                 "noDescription": "Açıklama yok",
-                "empty": "Burada çalışma yok",
+                "empty": "Burada Work yok",
                 "loadMore": "{count} daha yükle",
                 "columns": {
                     "not_started": "Başlamadı",
@@ -5291,7 +5291,7 @@
             },
             "data": {
                 "exportTitle": "Veriyi Dışa Aktar",
-                "exportDescription": "İşler, eklenti ayarları ve profil bilgilerini içeren hesap verilerinizi JSON dosyası olarak indirin.",
+                "exportDescription": "Works, eklenti ayarları ve profil bilgilerini içeren hesap verilerinizi JSON dosyası olarak indirin.",
                 "includeSecrets": "Gizli ayarları dahil et (API anahtarları, token'lar) — maskelenmiş değerler olarak dışa aktarılır",
                 "secretsWarning": "Gizli ayarlar maskelenmiş değerler olarak dışa aktarılacaktır. İçe aktarmadan önce bunları gerçek kimlik bilgilerinizle manuel olarak değiştirmeniz gerekecek.",
                 "sections": {
@@ -5308,7 +5308,7 @@
                 "exportSuccess": "Veri başarıyla dışa aktarıldı",
                 "exportError": "Veri dışa aktarılamadı",
                 "importTitle": "Veriyi İçe Aktar",
-                "importDescription": "Önceki bir JSON dışa aktarma dosyasından veri içe aktarın. Eşleşen slug'lara sahip işler için çakışmaları çözebilirsiniz.",
+                "importDescription": "Önceki bir JSON dışa aktarma dosyasından veri içe aktarın. Eşleşen slug'lara sahip Works için çakışmaları çözebilirsiniz.",
                 "importButton": "Veriyi İçe Aktar",
                 "syncTitle": "GitHub Senkronizasyonu",
                 "syncDescription": "Hesap yapılandırmanızı yedekleme ve örnekler arasında geçiş için özel bir GitHub deposuna senkronize edin.",
@@ -5534,8 +5534,8 @@
                 "subtitle": "Gelişmiş işlevsellik için harici hesaplarınızı bağlayın",
                 "github": {
                     "name": "GitHub",
-                    "connected": "GitHub depolarıyla iş oluşturun ve yönetin",
-                    "disconnected": "Depolardan iş oluşturmak için bağlanın",
+                    "connected": "GitHub depolarıyla Works oluşturun ve yönetin",
+                    "disconnected": "Depolardan Works oluşturmak için bağlanın",
                     "scopes": "Kapsamlar",
                     "organizations": "Bağlı Organizasyonlar",
                     "organizationsHint": "Ek organizasyonlara erişim sağlamak için Yeniden Bağlan'ı kullanın",
@@ -7364,8 +7364,8 @@
             "views": "{count} görüntüleme",
             "updated": "{date} güncellendi",
             "viewAction": "Görüntüle →",
-            "openingTitle": "İş açılıyor",
-            "openingMessage": "Çalışmanız hazırlanıyor. Ayrıntılar kısa süre içinde açılacak. Bu sayfada kalın.",
+            "openingTitle": "Work açılıyor",
+            "openingMessage": "Work'ünüz hazırlanıyor. Ayrıntılar kısa süre içinde açılacak. Bu sayfada kalın.",
             "statusPopup": {
                 "errorTitle": "Oluşturma Başarısız",
                 "warningsTitle": "Uyarılarla Tamamlandı",
@@ -7628,7 +7628,7 @@
                     },
                     "ownerClaim": {
                         "label": "Sahip (talep)",
-                        "description": "Kabul edildiğinde işin sahipliğini devreder.",
+                        "description": "Kabul edildiğinde Work'ün sahipliğini devreder.",
                         "usernameLabel": "Sağlayıcı kullanıcı adı (ör. GitHub kullanıcı adı)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "E-posta adresi (isteğe bağlı)",
@@ -9799,8 +9799,8 @@
                         "lastUpdated": "Son güncelleme",
                         "lastChecked": "Son kontrol",
                         "lastError": "Son hata",
-                        "inheritedState": "Bu iş, geçerli varsayılan şablonu devralıyor.",
-                        "explicitState": "Bu iş, açık bir şablon seçimine sabitlenmiştir.",
+                        "inheritedState": "Bu Work, geçerli varsayılan şablonu devralıyor.",
+                        "explicitState": "Bu Work, açık bir şablon seçimine sabitlenmiştir.",
                         "originStandard": "Standart",
                         "originForked": "Forklu",
                         "originCustomUrl": "Özel URL",
@@ -12197,7 +12197,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} bağlı değil",
-                    "subtitle": "İşler oluşturmak için {provider} hesabınızı bağlayın",
+                    "subtitle": "Works oluşturmak için {provider} hesabınızı bağlayın",
                     "connectButton": "{provider} Bağla",
                     "connectingButton": "Bağlanıyor..."
                 }
@@ -12217,7 +12217,7 @@
             },
             "settings": {
                 "title": "Git Sağlayıcısı Bağlantıları",
-                "subtitle": "Depoları içe aktarmak, işler oluşturmak ve projelerinizi yönetmek için git sağlayıcısı hesaplarınızı bağlayın.",
+                "subtitle": "Depoları içe aktarmak, Works oluşturmak ve projelerinizi yönetmek için git sağlayıcısı hesaplarınızı bağlayın.",
                 "connectedCount": "{count, plural, =0 {Bağlı sağlayıcı yok} =1 {1 sağlayıcı bağlı} other {# sağlayıcı bağlı}}",
                 "noProvidersConnected": "Bağlı sağlayıcı yok",
                 "canImport": "Depoları içe aktarabilir ve yönetebilirsiniz",
@@ -12248,7 +12248,7 @@
                 "subtitle": "Dağıtım sağlayıcılarını Eklenti Ayarlarında yapılandırın",
                 "connected": "Bağlandı",
                 "notConnected": "Bağlı Değil",
-                "connectedMessage": "Dağıtım sağlayıcınız yapılandırıldı. Artık işleri dağıtabilirsiniz.",
+                "connectedMessage": "Dağıtım sağlayıcınız yapılandırıldı. Artık Works dağıtabilirsiniz.",
                 "disconnect": "Bağlantıyı Kes",
                 "disconnecting": "Kaldırılıyor...",
                 "apiTokenLabel": "API Jetonu",
@@ -12286,15 +12286,15 @@
                 "title": "E-posta Bildirimleri",
                 "workUpdates": {
                     "label": "Work Güncellemeleri",
-                    "description": "İşlerinizdeki önemli güncellemeler hakkında bildirim alın"
+                    "description": "Works'ünüzdeki önemli güncellemeler hakkında bildirim alın"
                 },
                 "newItems": {
                     "label": "Yeni Ögeler",
-                    "description": "İşlerinize yeni ögeler eklendiğinde bildirim alın"
+                    "description": "Works'ünüze yeni ögeler eklendiğinde bildirim alın"
                 },
                 "weeklyDigest": {
                     "label": "Haftalık Özet",
-                    "description": "İş etkinliğinizin haftalık özetini alın"
+                    "description": "Works'ünüzdeki etkinliğin haftalık özetini alın"
                 },
                 "marketing": {
                     "label": "Pazarlama & Promosyonlar",
@@ -12309,7 +12309,7 @@
                 },
                 "comments": {
                     "label": "Yorumlar",
-                    "description": "İşlerinizdeki yorumlar hakkında bildirim alın"
+                    "description": "Works'ünüzdeki yorumlar hakkında bildirim alın"
                 },
                 "mentions": {
                     "label": "Etiketlemeler",
@@ -12783,7 +12783,7 @@
             "subtitle": "Geri alınamaz ve yıkıcı eylemler",
             "export": {
                 "title": "Verilerinizi Dışa Aktarın",
-                "subtitle": "Tüm işlerinizi, ögelerinizi ve ayarlarınızı indirin",
+                "subtitle": "Tüm Works'ünüzü, ögelerinizi ve ayarlarınızı indirin",
                 "action": "Verileri Dışa Aktar (Yakında)"
             },
             "delete": {
@@ -12793,7 +12793,7 @@
                 "confirmTitle": "⚠️ Bu kalıcı olarak silecektir:",
                 "confirmItems": [
                     "Hesabınız ve profiliniz",
-                    "Tüm işleriniz",
+                    "Tüm Works'ünüz",
                     "Tüm Work ögeleri ve veriler",
                     "API anahtarları ve entegrasyonlar",
                     "Tüm ilişkili web siteleri"
@@ -12818,7 +12818,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "Doğal dil ile işler oluşturun",
+            "subtitle": "Doğal dil ile Works oluşturun",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "Works oluşturma, içerik üretme veya verilerinizi düzenleme hakkında sorun.",
             "disclosure": "Ever'ın SI asistanıyla sohbet ediyorsunuz. Hata yapabilir. Bu sohbeti siz silene kadar saklarız.",
@@ -12826,7 +12826,7 @@
             "welcomeMessage": "Merhaba! Doğal dil kullanarak Works oluşturmanıza yardımcı olabilirim. \"AI araçları için bir Work oluştur\" gibi bir şey sorun veya ihtiyacınızı tarif edin.",
             "capabilities": {
                 "workCreation": "Work Oluşturma",
-                "workCreationDesc": "Doğal dil açıklamalarından işler oluşturun",
+                "workCreationDesc": "Doğal dil açıklamalarından Works oluşturun",
                 "webResearch": "Web Araştırması",
                 "webResearchDesc": "Web'den veri arayın ve toplayın",
                 "contentGeneration": "İçerik Üretimi",
@@ -12861,34 +12861,34 @@
             "selectProvider": "Sağlayıcı",
             "notConfigured": "Yapılandırılmadı",
             "gitNotConnected": "Git sağlayıcısı bağlı değil",
-            "gitNotConnectedDesc": "İşleri oluşturmak ve yönetmek için git sağlayıcınızı bağlayın.",
+            "gitNotConnectedDesc": "Works oluşturmak ve yönetmek için git sağlayıcınızı bağlayın.",
             "connectGithub": "GitHub'ı Bağla",
             "gitConnectedAs": "{provider} aracılığıyla {username} olarak bağlı",
             "deployNotConfigured": "Dağıtım sağlayıcısı yapılandırılmadı",
-            "deployNotConfiguredDesc": "İş web sitelerinizi yayınlamak için bir dağıtım sağlayıcısı yapılandırın.",
+            "deployNotConfiguredDesc": "Works'ünüzün web sitelerini yayınlamak için bir dağıtım sağlayıcısı yapılandırın.",
             "configureDeployProvider": "Dağıtım Sağlayıcısını Yapılandır",
             "deployConfigured": "Dağıtım sağlayıcısı yapılandırıldı ({provider})",
             "opened": "Açıldı",
             "toolLabels": {
-                "listWorks": "İşler getiriliyor",
-                "getWorkDetails": "İş yükleniyor",
+                "listWorks": "Works getiriliyor",
+                "getWorkDetails": "Work yükleniyor",
                 "getStats": "İstatistikler yükleniyor",
                 "getWorkItemsSummary": "Öğe özeti yükleniyor",
                 "getWorkConfig": "Yapılandırma yükleniyor",
                 "getGenerationHistory": "Geçmiş yükleniyor",
                 "getScheduleStatus": "Zamanlama kontrol ediliyor",
-                "syncWork": "İş eşitleniyor",
+                "syncWork": "Work eşitleniyor",
                 "checkGitConnection": "Git kontrol ediliyor",
                 "checkDeployConnection": "Dağıtım bağlantısı kontrol ediliyor",
                 "listGitProviders": "Sağlayıcılar kontrol ediliyor",
                 "listAvailablePipelines": "İşlem hatları yükleniyor",
-                "createWorkManual": "İş oluşturuluyor",
-                "createWorkWithAI": "İş yapay zekâyla oluşturuluyor",
-                "importWork": "İş içe aktarılıyor",
+                "createWorkManual": "Work oluşturuluyor",
+                "createWorkWithAI": "Work yapay zekâyla oluşturuluyor",
+                "importWork": "Work içe aktarılıyor",
                 "analyzeImportSource": "Depo analiz ediliyor",
                 "inspectAppSource": "Depo inceleniyor",
-                "updateWork": "İş güncelleniyor",
-                "deleteWork": "İş siliniyor",
+                "updateWork": "Work güncelleniyor",
+                "deleteWork": "Work siliniyor",
                 "addItem": "Öğe ekleniyor",
                 "removeItem": "Öğe kaldırılıyor",
                 "updateItem": "Öğe güncelleniyor",
@@ -12903,7 +12903,7 @@
                 "cancelSchedule": "Zamanlama iptal ediliyor",
                 "webSearch": "Web'de aranıyor",
                 "getUserInfo": "Kullanıcı profili yükleniyor",
-                "suggestWorks": "Yeni işler için fikir araştırılıyor",
+                "suggestWorks": "Yeni Works için fikir araştırılıyor",
                 "navigate": "Sayfaya gidiliyor",
                 "reloadPage": "Yenileniyor"
             },
@@ -12937,7 +12937,7 @@
             "historyYesterday": "Dün",
             "historyDaysAgo": "{days}g önce",
             "suggestions": {
-                "s1": "İşlerimi göster",
+                "s1": "Works'ümü göster",
                 "s2": "AI araçları için bir Work oluştur",
                 "s3": "Git bağlantımı kontrol et",
                 "s4": "İstatistiklerimi göster"
@@ -13077,7 +13077,7 @@
             "enabled": "Etkin",
             "disabled": "Devre dışı",
             "enable": "Etkinleştir",
-            "enableDescription": "Bu eklentinin işlerinizde nasıl etkinleştirileceğini yapılandırın.",
+            "enableDescription": "Bu eklentinin Works'ünüzde nasıl etkinleştirileceğini yapılandırın.",
             "disable": "Devre dışı bırak",
             "settings": "Ayarlar",
             "saveSettings": "Ayarları Kaydet",
@@ -13114,10 +13114,10 @@
                 "pipeline": "İş Akışı"
             },
             "alwaysEnabled": "Her zaman etkin",
-            "disableWarning": "Bu eklentiyi devre dışı bırakmak, tüm işlerdeki eklentiyi de devre dışı bırakacaktır",
+            "disableWarning": "Bu eklentiyi devre dışı bırakmak, tüm Works'ünüzde de devre dışı bırakacaktır",
             "cannotDisableSystem": "Sistem eklentileri devre dışı bırakılamaz",
             "disableFailed": "Eklenti devre dışı bırakılamadı",
-            "autoEnableForWorks": "Tüm işler için de etkinleştir",
+            "autoEnableForWorks": "Tüm Works için de etkinleştir",
             "autoEnableForWorksDescription": "Bu eklenti, tüm Works'ünüzde otomatik olarak etkin olacaktır. Hala Work başına devre dışı bırakabilirsiniz.",
             "confirmDisable": "Devre Dışı Bırakmayı Onayla",
             "cancel": "İptal",
@@ -14926,7 +14926,7 @@
             "backToHome": "Ana sayfaya dön",
             "feature": {
                 "title": "AI ile Works Oluşturun",
-                "subtitle": "Doğal dil kullanarak dakikalar içinde güzel, aranabilir işler oluşturun. Kodlama gerekmez.",
+                "subtitle": "Doğal dil kullanarak dakikalar içinde güzel, aranabilir Works oluşturun. Kodlama gerekmez.",
                 "badge": "AI Destekli",
                 "benefits": {
                     "ai": {
@@ -15070,7 +15070,7 @@
             "deleteSuccess": "Work başarıyla silindi",
             "deletePending": "Siliniyor… Uygulama çalıştığı yerden kaldırılıyor. Bu tamamlandığında Work kaybolur.",
             "deleteFailed": "Work silinemedi",
-            "fetchFailed": "İşler getirilemedi",
+            "fetchFailed": "Works getirilemedi",
             "organization": {
                 "requiredWhenOwnerProvided": "Sahip sağlandığında organizasyon etkinleştirilmelidir"
             },

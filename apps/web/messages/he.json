@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "צור את החשבון שלך",
-            "subtitle": "התחל לבנות עבודות מדהימות היום",
+            "subtitle": "התחל לבנות Works מדהימים היום",
             "form": {
                 "name": {
                     "label": "שם מלא",
@@ -4441,7 +4441,7 @@
         },
         "header": {
             "welcome": "ברוך שובך, {username}!",
-            "subtitle": "נהל את עבודות ה-AI שלך ועקוב אחר הביצועים שלהן",
+            "subtitle": "נהל את ה-Works מבוססי ה-AI שלך ועקוב אחר הביצועים שלהם",
             "onboarding": {
                 "badge": "הדרכה {currentStep}/{totalSteps}",
                 "dismiss": "הסתר קיצור הדרכה"
@@ -4477,12 +4477,12 @@
                     "title": "טיפים מהירים",
                     "tip1": "צור את ה-Work הראשון שלך על ידי לחיצה על כפתור 'צור Work' בלוח המחוונים.",
                     "tip2": "השתמש במחולל ה-AI כדי למלא אוטומטית את ה-Work שלך בפריטים רלוונטיים.",
-                    "tip3": "חבר את חשבון GitHub שלך כדי לסנכרן ולפרוס את עבודותיך כמאגרים.",
+                    "tip3": "חבר את חשבון GitHub שלך כדי לסנכרן ולפרוס את ה-Works שלך כמאגרים.",
                     "tip4": "הקש ? בכל עת כדי לפתוח מחדש את חלונית העזרה והמשאבים."
                 },
                 "shortcuts": {
                     "title": "קיצורי מקלדת",
-                    "search": "חיפוש עבודות",
+                    "search": "חיפוש Works",
                     "newWork": "צור Work חדש",
                     "help": "פתח עזרה",
                     "hint": "השתמש ב-Cmd ב-Mac או Ctrl ב-Windows/Linux",
@@ -4513,7 +4513,7 @@
                     "a1s2": "ה-AI חוקר מקורות ומנסח פריטים, קטגוריות ותגיות.",
                     "a1s3": "בדקו, ואז ערכו או צרו מחדש כל דבר לפני הפרסום.",
                     "q2": "איך מחברים את GitHub?",
-                    "a2": "חברו אותו כדי לסנכרן ולפרוס את ה-works שלכם כמאגרים:",
+                    "a2": "חברו אותו כדי לסנכרן ולפרוס את ה-Works שלכם כמאגרים:",
                     "a2s1": "פתחו הגדרות ← אינטגרציות ולחצו על חיבור ב-GitHub.",
                     "a2s2": "אשרו את Ever Works ובחרו חשבון או ארגון.",
                     "a2s3": "בחרו את המאגר לסנכרון או פריסה מתוך ה-Work שלכם.",
@@ -4835,7 +4835,7 @@
         },
         "activity": {
             "title": "פעילות",
-            "subtitle": "עקוב אחר כל הפעולות בעבודות שלך",
+            "subtitle": "עקוב אחר כל הפעולות ב-Works שלך",
             "viewToggle": {
                 "log": "יומן",
                 "schedules": "תזמונים",
@@ -5138,7 +5138,7 @@
             },
             "kanban": {
                 "empty": "אין פעילויות כאן",
-                "noWork": "אין עבודה",
+                "noWork": "אין Work",
                 "loadMore": "טען עוד {count}",
                 "columns": {
                     "pending": "ממתין",
@@ -5295,7 +5295,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "נהל וארגן את עבודות ה-AI שלך",
+            "subtitle": "נהל וארגן את ה-Works מבוססי ה-AI שלך",
             "summary": {
                 "totalWorks": "סה\"כ Works",
                 "generating": "מייצר",
@@ -5304,20 +5304,20 @@
             "recent": "Works",
             "add": "הוסף",
             "viewAll": "הצג הכל ({count})",
-            "search": "חפש עבודות...",
+            "search": "חפש Works...",
             "create": "צור Work",
-            "showing": "מציג {current} מתוך {total} עבודות",
-            "searchFailed": "נכשל בחיפוש עבודות. נא נסה שוב.",
+            "showing": "מציג {current} מתוך {total} Works",
+            "searchFailed": "נכשל בחיפוש Works. נא נסה שוב.",
             "pagination": {
                 "previous": "קודם",
                 "next": "הבא"
             },
             "empty": {
-                "title": "עדיין אין עבודות",
+                "title": "עדיין אין Works",
                 "description": "צור את ה-Work הראשון שלך המבוסס על AI כדי להתחיל לארגן ולהציג את התוכן שלך.",
                 "action": "צור את ה-Work הראשון שלך",
                 "notFound": {
-                    "title": "לא נמצאו עבודות",
+                    "title": "לא נמצאו Works",
                     "withSearch": "נסה להתאים את מונחי החיפוש",
                     "withoutSearch": "צור את ה-Work הראשון שלך המבוסס על AI כדי להתחיל"
                 }
@@ -5329,7 +5329,7 @@
             "kanban": {
                 "items": "{count} פריטים",
                 "noDescription": "אין תיאור",
-                "empty": "אין עבודות כאן",
+                "empty": "אין Works כאן",
                 "loadMore": "טען עוד {count}",
                 "columns": {
                     "not_started": "לא התחיל",
@@ -5532,7 +5532,7 @@
             },
             "data": {
                 "exportTitle": "ייצוא נתונים",
-                "exportDescription": "הורד את נתוני החשבון שלך כולל עבודות, הגדרות תוספים ומידע פרופיל כקובץ JSON.",
+                "exportDescription": "הורד את נתוני החשבון שלך כולל Works, הגדרות תוספים ומידע פרופיל כקובץ JSON.",
                 "includeSecrets": "כלול הגדרות סודיות (מפתחות API, אסימונים) — מיוצאות כערכים מוסתרים",
                 "secretsWarning": "הגדרות סודיות ייוצאו כערכים מוסתרים. תצטרך להחליף אותם באופן ידני באישורים אמיתיים לפני ייבוא.",
                 "sections": {
@@ -5549,7 +5549,7 @@
                 "exportSuccess": "נתונים יוצאו בהצלחה",
                 "exportError": "נכשל לייצא נתונים",
                 "importTitle": "ייבוא נתונים",
-                "importDescription": "ייבא נתונים מקובץ JSON שיוצא קודם. אתה יכול לפתור קונפליקטים עבור עבודות עם slugs תואמים.",
+                "importDescription": "ייבא נתונים מקובץ JSON שיוצא קודם. אתה יכול לפתור קונפליקטים עבור Works עם slugs תואמים.",
                 "importButton": "ייבוא נתונים",
                 "syncTitle": "סנכרון GitHub",
                 "syncDescription": "סנכרן את תצורת החשבון שלך למאגר GitHub פרטי לגיבוי והעברה בין מופעים.",
@@ -5775,8 +5775,8 @@
                 "subtitle": "חבר חשבונות חיצוניים לשיפור הפונקציונליות",
                 "github": {
                     "name": "GitHub",
-                    "connected": "צור ונהל עבודות עם מאגרי GitHub",
-                    "disconnected": "חבר כדי ליצור עבודות ממאגרים",
+                    "connected": "צור ונהל Works עם מאגרי GitHub",
+                    "disconnected": "חבר כדי ליצור Works ממאגרים",
                     "scopes": "היקפים",
                     "organizations": "ארגונים מחוברים",
                     "organizationsHint": "השתמש בחיבור מחדש כדי לתת גישה לארגונים נוספים",
@@ -7605,8 +7605,8 @@
             "views": "{count} צפיות",
             "updated": "עודכן {date}",
             "viewAction": "צפה →",
-            "openingTitle": "פותח עבודה",
-            "openingMessage": "מכין את העבודה שלך. הפרטים ייפתחו בקרוב. הישאר בדף זה.",
+            "openingTitle": "פותח Work",
+            "openingMessage": "מכין את ה-Work שלך. הפרטים ייפתחו בקרוב. הישאר בדף זה.",
             "statusPopup": {
                 "errorTitle": "היצירה נכשלה",
                 "warningsTitle": "הושלם עם אזהרות",
@@ -7869,7 +7869,7 @@
                     },
                     "ownerClaim": {
                         "label": "בעלים (תביעה)",
-                        "description": "העברת הבעלות על העבודה עם הקבלה.",
+                        "description": "העברת הבעלות על ה-Work עם הקבלה.",
                         "usernameLabel": "שם משתמש אצל הספק (למשל שם משתמש ב-GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "כתובת דוא\"ל (אופציונלי)",
@@ -10040,8 +10040,8 @@
                         "lastUpdated": "עודכן לאחרונה",
                         "lastChecked": "נבדק לאחרונה",
                         "lastError": "שגיאה אחרונה",
-                        "inheritedState": "העבודה הזו יורשת את ברירת המחדל הנוכחית שלך.",
-                        "explicitState": "העבודה הזו מוצמדת לבחירת תבנית מפורשת.",
+                        "inheritedState": "ה-Work הזה יורש את תבנית ברירת המחדל הנוכחית שלך.",
+                        "explicitState": "ה-Work הזה מוצמד לבחירת תבנית מפורשת.",
                         "originStandard": "תקן",
                         "originForked": "מועתק",
                         "originCustomUrl": "כתובת URL מותאמת",
@@ -11917,7 +11917,7 @@
                 "slugHelp": "מזהה ידידותי ל-URL. מיוצר אוטומטית מהשם — ערוך כדי לדרוס.",
                 "slugChecking": "בודק זמינות…",
                 "slugAvailable": "{slug} זמין",
-                "slugTakenName": "{slug} כבר קיים בעבודות שלך",
+                "slugTakenName": "{slug} כבר קיים ב-Works שלך",
                 "slugUseSuggestion": "השתמש ב-{suggestion}",
                 "slugCheckError": "לא ניתן היה לבדוק זמינות — אפשר עדיין להמשיך",
                 "githubRequired": "נא לחבר את חשבון GitHub שלך תחילה.",
@@ -11974,7 +11974,7 @@
                     "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות → תוספים כדי להגדיר לפני יצירה.",
                     "nameRequired": "שם ה-Work נדרש",
                     "slugRequired": "Slug של ה-Work נדרש",
-                    "slugTaken": "ה-slug הזה כבר קיים בעבודות שלך. בחר אחר.",
+                    "slugTaken": "ה-slug הזה כבר קיים ב-Works שלך. בחר אחר.",
                     "slugTooLong": "ה-slug יכול להכיל לכל היותר {max} תווים. קצר אותו.",
                     "descriptionRequired": "תיאור ה-Work נדרש",
                     "githubRequired": "נא לחבר את חשבון GitHub שלך תחילה.",
@@ -12437,7 +12437,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} לא מחובר",
-                    "subtitle": "חבר את חשבון ה-{provider} שלך ליצירת עבודות",
+                    "subtitle": "חבר את חשבון ה-{provider} שלך ליצירת Works",
                     "connectButton": "חבר {provider}",
                     "connectingButton": "מתחבר..."
                 }
@@ -12457,7 +12457,7 @@
             },
             "settings": {
                 "title": "חיבורי ספקי Git",
-                "subtitle": "חבר את חשבונות ספקי ה-git שלך לייבוא מאגרים, יצירת עבודות וניהול הפרויקטים שלך.",
+                "subtitle": "חבר את חשבונות ספקי ה-git שלך לייבוא מאגרים, יצירת Works וניהול הפרויקטים שלך.",
                 "connectedCount": "{count, plural, =0 {אין ספקים מחוברים} =1 {1 ספק מחובר} two {שני ספקים מחוברים} other {# ספקים מחוברים}}",
                 "noProvidersConnected": "אין ספקים מחוברים",
                 "canImport": "ניתן לייבא ולנהל מאגרים",
@@ -12488,7 +12488,7 @@
                 "subtitle": "הגדר ספקי פריסה בהגדרות תוספים",
                 "connected": "מחובר",
                 "notConnected": "לא מחובר",
-                "connectedMessage": "ספק הפריסה שלך מוגדר. כעת ניתן לפרוס עבודות.",
+                "connectedMessage": "ספק הפריסה שלך מוגדר. כעת ניתן לפרוס Works.",
                 "disconnect": "נתק",
                 "disconnecting": "מסיר...",
                 "apiTokenLabel": "טוקן API",
@@ -12526,15 +12526,15 @@
                 "title": "התראות דוא\"ל",
                 "workUpdates": {
                     "label": "עדכוני Work",
-                    "description": "קבל התראות על עדכונים חשובים לעבודות שלך"
+                    "description": "קבל התראות על עדכונים חשובים ל-Works שלך"
                 },
                 "newItems": {
                     "label": "פריטים חדשים",
-                    "description": "קבל התראות כאשר פריטים חדשים מתווספים לעבודות שלך"
+                    "description": "קבל התראות כאשר פריטים חדשים מתווספים ל-Works שלך"
                 },
                 "weeklyDigest": {
                     "label": "סיכום שבועי",
-                    "description": "קבל סיכום שבועי של פעילות העבודות שלך"
+                    "description": "קבל סיכום שבועי של הפעילות ב-Works שלך"
                 },
                 "marketing": {
                     "label": "שיווק ומבצעים",
@@ -12549,7 +12549,7 @@
                 },
                 "comments": {
                     "label": "הערות",
-                    "description": "קבל התראות על הערות בעבודות שלך"
+                    "description": "קבל התראות על הערות ב-Works שלך"
                 },
                 "mentions": {
                     "label": "אזכורים",
@@ -13023,7 +13023,7 @@
             "subtitle": "פעולות בלתי הפיכות והרסניות",
             "export": {
                 "title": "ייצא את הנתונים שלך",
-                "subtitle": "הורד את כל העבודות, הפריטים וההגדרות שלך",
+                "subtitle": "הורד את כל ה-Works, הפריטים וההגדרות שלך",
                 "action": "ייצא נתונים (בקרוב)"
             },
             "delete": {
@@ -13033,7 +13033,7 @@
                 "confirmTitle": "⚠️ זה ימחק לצמיתות:",
                 "confirmItems": [
                     "את החשבון והפרופיל שלך",
-                    "את כל העבודות שלך",
+                    "כל ה-Works שלך",
                     "את כל פריטי ה-Work והנתונים",
                     "מפתחות API ושילובים",
                     "את כל האתרים הקשורים"
@@ -13058,7 +13058,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "צור עבודות בשפה טבעית",
+            "subtitle": "צור Works בשפה טבעית",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "אפשר לשאול על יצירת Works, יצירת תוכן או ארגון הנתונים שלך.",
             "disclosure": "השיחה שלך היא עם עוזר ה-SI של Ever. הוא עלול לטעות. אנחנו שומרים את השיחה הזו עד שתמחק אותה.",
@@ -13066,7 +13066,7 @@
             "welcomeMessage": "שלום! אני יכול לעזור לך ליצור Works בשפה טבעית. שאל משהו כמו \"צור Work לכלי AI\" או תאר מה אתה צריך.",
             "capabilities": {
                 "workCreation": "יצירת Works",
-                "workCreationDesc": "בנה עבודות מתיאורים בשפה טבעית",
+                "workCreationDesc": "בנה Works מתיאורים בשפה טבעית",
                 "webResearch": "מחקר אינטרנט",
                 "webResearchDesc": "חפש ואסוף נתונים מכל האינטרנט",
                 "contentGeneration": "יצירת תוכן",
@@ -13101,34 +13101,34 @@
             "selectProvider": "ספק",
             "notConfigured": "לא מוגדר",
             "gitNotConnected": "ספק Git לא מחובר",
-            "gitNotConnectedDesc": "חבר את ספק ה-Git שלך כדי ליצור ולנהל עבודות.",
+            "gitNotConnectedDesc": "חבר את ספק ה-Git שלך כדי ליצור ולנהל Works.",
             "connectGithub": "חבר GitHub",
             "gitConnectedAs": "מחובר כ-{username} דרך {provider}",
             "deployNotConfigured": "ספק פריסה לא מוגדר",
-            "deployNotConfiguredDesc": "הגדר ספק פריסה כדי לפרסם אתרי עבודות שלך.",
+            "deployNotConfiguredDesc": "הגדר ספק פריסה כדי לפרסם את האתרים של ה-Works שלך.",
             "configureDeployProvider": "הגדר ספק פריסה",
             "deployConfigured": "ספק פריסה מוגדר ({provider})",
             "opened": "נפתח",
             "toolLabels": {
-                "listWorks": "מאחזר עבודות",
-                "getWorkDetails": "טוען עבודה",
+                "listWorks": "מאחזר Works",
+                "getWorkDetails": "טוען Work",
                 "getStats": "טוען נתונים סטטיסטיים",
                 "getWorkItemsSummary": "טוען סיכום פריטים",
                 "getWorkConfig": "טוען הגדרות",
                 "getGenerationHistory": "טוען היסטוריה",
                 "getScheduleStatus": "בודק תזמון",
-                "syncWork": "מסנכרן עבודה",
+                "syncWork": "מסנכרן Work",
                 "checkGitConnection": "בודק את Git",
                 "checkDeployConnection": "בודק חיבור פריסה",
                 "listGitProviders": "בודק ספקים",
                 "listAvailablePipelines": "טוען צינורות עיבוד",
-                "createWorkManual": "יוצר עבודה",
-                "createWorkWithAI": "יוצר עבודה עם AI",
-                "importWork": "מייבא עבודה",
+                "createWorkManual": "יוצר Work",
+                "createWorkWithAI": "יוצר Work עם AI",
+                "importWork": "מייבא Work",
                 "analyzeImportSource": "מנתח מאגר",
                 "inspectAppSource": "בודק מאגר",
-                "updateWork": "מעדכן עבודה",
-                "deleteWork": "מוחק עבודה",
+                "updateWork": "מעדכן Work",
+                "deleteWork": "מוחק Work",
                 "addItem": "מוסיף פריט",
                 "removeItem": "מסיר פריט",
                 "updateItem": "מעדכן פריט",
@@ -13143,7 +13143,7 @@
                 "cancelSchedule": "מבטל תזמון",
                 "webSearch": "מחפש באינטרנט",
                 "getUserInfo": "טוען פרופיל משתמש",
-                "suggestWorks": "מחפש רעיונות לעבודות חדשות",
+                "suggestWorks": "מחפש רעיונות ל-Works חדשים",
                 "navigate": "מנווט",
                 "reloadPage": "מרענן"
             },
@@ -13177,7 +13177,7 @@
             "historyYesterday": "אתמול",
             "historyDaysAgo": "לפני {days} ימים",
             "suggestions": {
-                "s1": "הצג את העבודות שלי",
+                "s1": "הצג את ה-Works שלי",
                 "s2": "צור Work לכלי AI",
                 "s3": "בדוק את חיבור ה-git שלי",
                 "s4": "הצג את הסטטיסטיקות שלי"
@@ -13317,7 +13317,7 @@
             "enabled": "מופעל",
             "disabled": "כבוי",
             "enable": "הפעל",
-            "enableDescription": "הגדר כיצד התוסף הזה מופעל בכל עבודות שלך.",
+            "enableDescription": "הגדר כיצד התוסף הזה מופעל בכל ה-Works שלך.",
             "disable": "כבה",
             "settings": "הגדרות",
             "saveSettings": "שמור הגדרות",
@@ -13354,10 +13354,10 @@
                 "pipeline": "זרימת עבודה"
             },
             "alwaysEnabled": "מופעל תמיד",
-            "disableWarning": "כיבוי תוסף זה יכבה אותו גם בכל עבודות שלך",
+            "disableWarning": "כיבוי תוסף זה יכבה אותו גם בכל ה-Works שלך",
             "cannotDisableSystem": "תוספי מערכת אינם ניתנים לכיבוי",
             "disableFailed": "נכשל בכיבוי התוסף",
-            "autoEnableForWorks": "הפעל גם לכל העבודות",
+            "autoEnableForWorks": "הפעל גם לכל ה-Works",
             "autoEnableForWorksDescription": "תוסף זה יהיה פעיל אוטומטית בכל ה-Works שלך. ניתן עדיין לכבות אותו פר Work.",
             "confirmDisable": "אשר כיבוי",
             "cancel": "ביטול",
@@ -13468,7 +13468,7 @@
             },
             "stats": {
                 "defaultLabel": "ברירת מחדל פעילה",
-                "defaultHint": "עבודות חדשות יתחילו מתבנית זו אלא אם תעקוף אותה לכל עבודה.",
+                "defaultHint": "Works חדשים יתחילו מתבנית זו אלא אם תעקוף אותה עבור Work מסוים.",
                 "builtInLabel": "מובנה",
                 "builtInHint": "תבניות Ever Works מתוחזקות.",
                 "customLabel": "מותאם",
@@ -13549,7 +13549,7 @@
             },
             "forkDialog": {
                 "title": "פיצול תבנית תקן",
-                "description": "צור עותק GitHub משלך של תבנית תקן זו, הוסף אותה לקטלוג שלך, וקבע אותה כברירת מחדל לעבודות חדשות.",
+                "description": "צור עותק GitHub משלך של תבנית תקן זו, הוסף אותה לקטלוג שלך, וקבע אותה כברירת מחדל ל-Works חדשים.",
                 "sourceLabel": "מקור תבנית",
                 "targetLabel": "יעד פיצול",
                 "targetPlaceholder": "בחר חשבון GitHub או ארגון",
@@ -13564,7 +13564,7 @@
             },
             "archiveDialog": {
                 "title": "ארכן תבנית מותאמת",
-                "description": "ארכן תבנית זו מהקטלוג שלך. ניתן לארכן רק תבניות שאינן מוקצות כרגע לשום עבודה.",
+                "description": "ארכן תבנית זו מהקטלוג שלך. ניתן לארכן רק תבניות שאינן מוקצות כרגע לשום Work.",
                 "templateLabel": "תבנית",
                 "cancel": "ביטול",
                 "submit": "ארכן תבנית"
@@ -13701,9 +13701,9 @@
             "state": {
                 "defaultBadge": "ברירת מחדל בירושה",
                 "inheritedTitle": "משתמש בתבנית ברירת המחדל",
-                "inheritedDescription": "העבודה הזו תעקוב אחר תבנית ברירת המחדל הנוכחית שלך עד שתצמיד תבנית ספציפית.",
+                "inheritedDescription": "ה-Work הזה יעקוב אחר תבנית ברירת המחדל הנוכחית שלך עד שתצמיד תבנית ספציפית.",
                 "pinnedTitle": "תבנית מוצמדת",
-                "pinnedDescription": "העבודה הזו תמשיך להשתמש בתבנית זו גם אם ברירת המחדל שלך תשתנה בהמשך."
+                "pinnedDescription": "ה-Work הזה ימשיך להשתמש בתבנית זו גם אם ברירת המחדל שלך תשתנה בהמשך."
             },
             "noBlueprintsForKind": "עדיין אין Blueprints לסוג Work זה."
         },
@@ -14925,7 +14925,7 @@
             "backToHome": "חזור לדף הבית",
             "feature": {
                 "title": "בנה Works עם AI",
-                "subtitle": "צור עבודות יפות וניתנות לחיפוש תוך דקות באמצעות שפה טבעית. ללא צורך בקידוד.",
+                "subtitle": "צור Works יפים וניתנים לחיפוש תוך דקות באמצעות שפה טבעית. ללא צורך בקידוד.",
                 "badge": "מופעל על ידי AI",
                 "benefits": {
                     "ai": {
@@ -15069,7 +15069,7 @@
             "deleteSuccess": "ה-Work נמחק בהצלחה",
             "deletePending": "מוחק… האפליקציה מוסרת מהמקום שבו היא פועלת. ה-Work ייעלם כשזה יסתיים.",
             "deleteFailed": "נכשל במחיקת ה-Work",
-            "fetchFailed": "נכשל בקבלת עבודות",
+            "fetchFailed": "נכשל בקבלת Works",
             "organization": {
                 "requiredWhenOwnerProvided": "ארגון חייב להיות מופעל כאשר הבעלים מסופק"
             },
