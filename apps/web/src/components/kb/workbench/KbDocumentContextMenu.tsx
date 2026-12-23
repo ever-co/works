@@ -4,6 +4,7 @@ import {
     useCallback,
     useEffect,
     useId,
+    useLayoutEffect,
     useMemo,
     useRef,
     useState,
@@ -38,6 +39,7 @@ import { DocumentFilePicker } from '@/components/knowledge/DocumentFilePicker';
 import { knowledgeLibraryClient } from '@/components/knowledge/library-client';
 import { shelfBlockReason } from '@/components/knowledge/shelf-block-reason';
 import { useLibraryDocument } from '@/components/knowledge/use-library-document';
+import { menuStart } from './menu-position';
 import type {
     KbDocumentDto,
     KbDocumentMoveResult,
@@ -174,6 +176,26 @@ export function KbDocumentContextMenu({
         },
         [openAt],
     );
+
+    // The menu grows after it opened, when the library entries arrive.
+    useLayoutEffect(() => {
+        const menu = menuRef.current;
+        if (!menu || !position) return;
+        const keepInWindow = () => {
+            const top = menuStart(position.y, menu.offsetHeight, window.innerHeight);
+            const left = menuStart(position.x, menu.offsetWidth, window.innerWidth);
+            menu.style.top = `${top}px`;
+            menu.style.left = `${left}px`;
+        };
+        keepInWindow();
+        const observer = new ResizeObserver(keepInWindow);
+        observer.observe(menu);
+        window.addEventListener('resize', keepInWindow);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener('resize', keepInWindow);
+        };
+    }, [position]);
 
     // Close on outside click + ESC while menu is open.
     useEffect(() => {
@@ -663,10 +685,20 @@ const ContextMenuPanel = function ContextMenuPanel({
     library,
 }: ContextMenuPanelProps & { ref: React.Ref<HTMLDivElement> }) {
     const [lockSubmenuOpen, setLockSubmenuOpen] = useState(false);
+    const [lockSubmenuBelow, setLockSubmenuBelow] = useState(false);
+    const lockSubmenuRef = useRef<HTMLDivElement | null>(null);
     const menuId = useId();
     // Restore replaces Archive only where it exists: without the library
     // entries an archived document keeps the Archive item it has today.
     const restorable = document.status === 'archived' && Boolean(library);
+
+    useLayoutEffect(() => {
+        const submenu = lockSubmenuRef.current;
+        if (!lockSubmenuOpen || !submenu) return;
+        const box = submenu.getBoundingClientRect();
+        const leavesWindow = box.left < 0 || box.right > window.innerWidth;
+        if (leavesWindow) setLockSubmenuBelow(true);
+    }, [lockSubmenuOpen]);
 
     return (
         <div
@@ -677,7 +709,8 @@ const ContextMenuPanel = function ContextMenuPanel({
             aria-label={`KB document actions for ${document.path}`}
             style={{ top: position.y, left: position.x }}
             className={cn(
-                'fixed z-50 min-w-[14rem] rounded-md border shadow-lg',
+                // Without a width of its own the menu is as narrow as the room beside the pointer.
+                'fixed z-50 w-max min-w-[14rem] max-w-[calc(100vw-1rem)] rounded-md border shadow-lg',
                 'border-border dark:border-border-dark',
                 'bg-surface dark:bg-surface-dark',
                 'p-1 text-sm',
@@ -735,10 +768,14 @@ const ContextMenuPanel = function ContextMenuPanel({
                     </button>
                     {lockSubmenuOpen ? (
                         <div
+                            ref={lockSubmenuRef}
                             role="menu"
                             aria-label={labels.lock}
                             className={cn(
-                                'absolute start-full top-0 ms-1 min-w-[12rem] rounded-md border shadow-lg',
+                                'absolute min-w-[12rem] rounded-md border shadow-lg',
+                                lockSubmenuBelow
+                                    ? 'inset-x-0 top-full z-10'
+                                    : 'start-full top-0 ms-1',
                                 'border-border dark:border-border-dark',
                                 'bg-surface dark:bg-surface-dark',
                                 'p-1',
