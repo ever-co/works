@@ -6,9 +6,9 @@ import { useTranslations } from 'next-intl';
 import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 
-/** Map a known error message to the most relevant settings page. */
 type SettingsAction = 'configureAi' | 'connectGithub' | 'updateGit' | 'viewBudgets' | 'openPlugins';
 
+/** Map a known error message to the most relevant settings page. */
 export function getSettingsLink(
     error: string,
     workId: string,
