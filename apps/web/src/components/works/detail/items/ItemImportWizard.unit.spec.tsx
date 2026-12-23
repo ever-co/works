@@ -38,10 +38,14 @@ const result = {
     pr_number: 7,
 };
 
-type Answer = { ok: boolean; status: number; json: () => Promise<unknown> };
+interface Answer {
+    ok: boolean;
+    status: number;
+    json: () => Promise<unknown>;
+}
 
 function answer(body: unknown, status = 200): Answer {
-    return { ok: status < 400, status, json: async () => body };
+    return { ok: status < 400, status, json: () => Promise.resolve(body) };
 }
 
 let answers: Record<string, Answer>;
@@ -54,9 +58,9 @@ beforeEach(() => {
     };
     vi.stubGlobal(
         'fetch',
-        vi.fn(async (url: string) => {
+        vi.fn((url: string) => {
             const path = url.replace('/api/works/work-1', '');
-            return answers[path];
+            return Promise.resolve(answers[path]);
         }),
     );
 });
@@ -73,10 +77,9 @@ function open(locale: string): void {
     );
 }
 
-function chooseFile(name: string): void {
-    const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+function chooseFile(name: string, browse = 'Datei auswählen'): void {
     const file = new File(['Titel,Link'], name, { type: 'text/csv' });
-    fireEvent.change(input, { target: { files: [file] } });
+    fireEvent.change(screen.getByLabelText(browse), { target: { files: [file] } });
 }
 
 function press(name: string): void {
@@ -141,7 +144,7 @@ describe('ItemImportWizard', () => {
     it('counts what an update writes, in English too', async () => {
         open('en');
 
-        chooseFile('recipes.csv');
+        chooseFile('recipes.csv', 'Browse file');
         await screen.findByText('File column');
         press('Continue');
         await screen.findByText('Total rows');
