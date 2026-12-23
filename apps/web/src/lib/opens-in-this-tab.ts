@@ -3,5 +3,6 @@ type ModifierKeys = Pick<MouseEvent, 'metaKey' | 'ctrlKey' | 'shiftKey' | 'altKe
 export function opensInThisTab(click: ModifierKeys, link: HTMLAnchorElement): boolean {
     const withModifier = click.metaKey || click.ctrlKey || click.shiftKey || click.altKey;
     const inThisTab = link.target === '' || link.target === '_self';
-    return inThisTab && !withModifier;
+    const isDownload = link.hasAttribute('download');
+    return inThisTab && !withModifier && !isDownload;
 }

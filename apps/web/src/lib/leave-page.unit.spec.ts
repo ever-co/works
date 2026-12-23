@@ -61,9 +61,10 @@ describe('openDocument', () => {
         document.body.replaceChildren();
     });
 
-    function clickLink(href: string, click: MouseEventInit = {}): void {
+    function clickLink(href: string, click: MouseEventInit = {}, download?: string): void {
         const link = document.createElement('a');
         link.href = href;
+        if (download) link.download = download;
         link.innerHTML = '<span>Open</span>';
         link.addEventListener('click', (event) => event.preventDefault());
         document.body.append(link);
@@ -98,6 +99,15 @@ describe('openDocument', () => {
         answer();
         await expect(opening).resolves.toBe(false);
         expect(location.assign).not.toHaveBeenCalled();
+    });
+
+    it('goes on after a download, which a save may start by itself, or a jump on the page', async () => {
+        const opening = openDocument(TASK);
+        clickLink('blob:http://localhost:3000/1', {}, 'account.json');
+        clickLink('/activity#today');
+
+        answer();
+        await expect(opening).resolves.toBe(true);
     });
 
     it('goes on after a second click on the same address, or a click for a new tab', async () => {

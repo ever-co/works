@@ -20,6 +20,11 @@ export async function waitForEarlierActions(): Promise<void> {
     clearTimeout(timer);
 }
 
+function isJumpOnThisPage(link: HTMLAnchorElement): boolean {
+    const page = window.location.href.split('#')[0];
+    return link.href.startsWith(`${page}#`);
+}
+
 /** Calls back when the person clicks a link to another address, until the returned function is called. */
 function onOtherLink(href: string, callback: () => void): () => void {
     const ownAddress = new URL(href, window.location.href).href;
@@ -27,6 +32,7 @@ function onOtherLink(href: string, callback: () => void): () => void {
         if (!(event.target instanceof Element)) return;
         const link = event.target.closest<HTMLAnchorElement>('a[href]');
         if (link === null || link.href === ownAddress) return;
+        if (isJumpOnThisPage(link)) return;
         if (opensInThisTab(event, link)) callback();
     };
     document.addEventListener('click', listener, true);
