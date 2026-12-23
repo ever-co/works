@@ -751,7 +751,7 @@ function SkillBindingTargetPicker({
     const t = useTranslations('dashboard.skillsPage.detail.picker');
     const [options, setOptions] = useState<Option[]>([]);
     const [loading, setLoading] = useState(false);
-    const [loadError, setLoadError] = useState<string | null>(null);
+    const [loadFailed, setLoadFailed] = useState(false);
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState('');
     const [activeIndex, setActiveIndex] = useState(0);
@@ -776,7 +776,7 @@ function SkillBindingTargetPicker({
         }
         let cancelled = false;
         setLoading(true);
-        setLoadError(null);
+        setLoadFailed(false);
         void (async () => {
             try {
                 // FU-8 post-CI fix: route through a server action
@@ -787,10 +787,8 @@ function SkillBindingTargetPicker({
                 // breaks the Next.js build.
                 const next = await loadBindingTargetOptionsAction(targetType);
                 if (!cancelled) setOptions(next);
-            } catch (err) {
-                if (!cancelled) {
-                    setLoadError(err instanceof Error ? err.message : t('loadFailed'));
-                }
+            } catch {
+                if (!cancelled) setLoadFailed(true);
             } finally {
                 if (!cancelled) setLoading(false);
             }
@@ -798,7 +796,7 @@ function SkillBindingTargetPicker({
         return () => {
             cancelled = true;
         };
-    }, [targetType, t]);
+    }, [targetType]);
 
     // Keep the keyboard-highlighted option visible while arrowing
     // through a list longer than the dropdown's max height.
@@ -817,7 +815,7 @@ function SkillBindingTargetPicker({
         );
     }
 
-    if (loadError || (!loading && options.length === 0)) {
+    if (loadFailed || (!loading && options.length === 0)) {
         return (
             <Input
                 id="skill-binding-target"
@@ -825,7 +823,7 @@ function SkillBindingTargetPicker({
                 type="text"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                placeholder={loadError ? t('pasteUuid') : t('noOptionsPasteUuid')}
+                placeholder={loadFailed ? t('pasteUuid') : t('noOptionsPasteUuid')}
                 autoComplete="off"
                 spellCheck={false}
                 className="h-8 px-2 text-xs font-mono"

@@ -61,20 +61,26 @@ function AboutLink() {
 }
 
 function Copyright() {
+    const t = useTranslations('common.footer');
     return (
         <div className="text-xs text-text-muted dark:text-text-muted-dark">
-            © {COPYRIGHT_YEAR}-Present,{' '}
-            <a
-                href={COMPANY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                // Underlined, not told apart from the copyright text by colour alone (WCAG 1.4.1).
-                className="text-primary dark:text-primary-dark underline underline-offset-2 transition-colors"
-                aria-label={`Visit ${COMPANY_NAME} website`}
-            >
-                {COMPANY_NAME}
-            </a>{' '}
-            By {COMPANY_OWNER_NAME} All rights reserved.
+            {t.rich('copyright', {
+                year: String(COPYRIGHT_YEAR),
+                company: COMPANY_NAME,
+                owner: COMPANY_OWNER_NAME,
+                link: (chunks) => (
+                    <a
+                        href={COMPANY_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        // Underlined, not told apart from the copyright text by colour alone (WCAG 1.4.1).
+                        className="text-primary dark:text-primary-dark underline underline-offset-2 transition-colors"
+                        aria-label={t('visit', { company: COMPANY_NAME })}
+                    >
+                        {chunks}
+                    </a>
+                ),
+            })}
         </div>
     );
 }

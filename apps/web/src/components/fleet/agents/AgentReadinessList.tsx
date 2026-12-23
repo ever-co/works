@@ -231,7 +231,7 @@ function AgentRow({
                 </span>
                 <span
                     className={cn(
-                        'ml-auto shrink-0 text-[11px] font-medium whitespace-nowrap',
+                        'ms-auto shrink-0 text-[11px] font-medium whitespace-nowrap',
                         agentLabelClass(tone),
                     )}
                     data-testid={`agent-readiness-status-${nodeId}-${agent.provider}`}
@@ -251,7 +251,7 @@ function AgentRow({
 
             {reason ? (
                 <p
-                    className={cn(small, 'pl-3', compact ? 'line-clamp-2' : 'break-words')}
+                    className={cn(small, 'ps-3', compact ? 'line-clamp-2' : 'break-words')}
                     title={reason}
                     data-testid={`agent-readiness-reason-${nodeId}-${agent.provider}`}
                     data-reason-code={agent.reasonCode ?? undefined}
@@ -263,7 +263,7 @@ function AgentRow({
             {/* A verdict a run proved carries its age; one that has aged out keeps the failure in view. */}
             {failure && failureWhen ? (
                 <p
-                    className={cn(small, 'pl-3', compact ? 'line-clamp-2' : 'break-words')}
+                    className={cn(small, 'ps-3', compact ? 'line-clamp-2' : 'break-words')}
                     data-testid={`agent-readiness-failure-${nodeId}-${agent.provider}`}
                     data-failure-mode={failure.mode}
                     data-before-sign-in-check={failure.beforeSignInCheck ? 'true' : undefined}
@@ -284,7 +284,7 @@ function AgentRow({
             ) : null}
 
             {!compact && installed ? (
-                <p className={cn(small, 'pl-3 break-all')}>
+                <p className={cn(small, 'ps-3 break-all')}>
                     {t(`authMethod.${agent.authMethod}` as never)}
                     {agent.account ? ` · ${agent.account}` : ''}
                 </p>
@@ -296,7 +296,7 @@ function AgentRow({
             {/* A reading is a snapshot of a past run: say how old it is. */}
             {usage.windows.length > 0 && usageWhen ? (
                 <p
-                    className={cn(small, 'pl-3')}
+                    className={cn(small, 'ps-3')}
                     data-testid={`agent-usage-as-of-${nodeId}-${agent.provider}`}
                 >
                     {t('usageAsOf', { when: usageWhen })}
@@ -305,7 +305,7 @@ function AgentRow({
 
             {installed && agent.status !== 'unsupported' ? (
                 <p
-                    className={cn(small, 'pl-3')}
+                    className={cn(small, 'ps-3')}
                     data-testid={`agent-readiness-last-success-${nodeId}-${agent.provider}`}
                 >
                     {lastSuccess ? t('lastSuccess', { when: lastSuccess }) : t('lastSuccessNever')}
@@ -333,7 +333,7 @@ function UsageBar({ window }: { window: FleetAgentUsageWindow }) {
           : label;
 
     return (
-        <div className="pl-3 space-y-0.5" data-testid={`agent-usage-${window.window}`}>
+        <div className="ps-3 space-y-0.5" data-testid={`agent-usage-${window.window}`}>
             <p className="flex items-baseline justify-between gap-2 text-[11px] text-text-muted dark:text-text-muted-dark">
                 <span className="truncate">{figure}</span>
                 {resetsText ? (
@@ -381,11 +381,11 @@ function RunStats({ nodeId, stats }: { nodeId: string; stats: FleetNodeRunStats 
             data-capped={stats.capped === true ? 'true' : undefined}
         >
             <dt>{t('runs.last24h')}</dt>
-            <dd className="text-right" data-testid={`agent-readiness-runs-24h-${nodeId}`}>
+            <dd className="text-end" data-testid={`agent-readiness-runs-24h-${nodeId}`}>
                 {line('last24h')}
             </dd>
             <dt>{t('runs.last7d')}</dt>
-            <dd className="text-right" data-testid={`agent-readiness-runs-7d-${nodeId}`}>
+            <dd className="text-end" data-testid={`agent-readiness-runs-7d-${nodeId}`}>
                 {line('last7d')}
             </dd>
         </dl>

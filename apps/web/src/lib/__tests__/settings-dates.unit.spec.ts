@@ -1,3 +1,7 @@
 import { describePageLanguageDates } from './page-language-dates';
 
-describePageLanguageDates('Settings', ['components/settings', 'components/plugins']);
+describePageLanguageDates('Settings', [
+    'app/[locale]/(dashboard)/admin',
+    'components/settings',
+    'components/plugins',
+]);

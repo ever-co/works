@@ -1,171 +1,88 @@
 import { describe, expect, it } from 'vitest';
 import { localeNames, readLocaleBundle } from './locale-messages';
-import { namesTheProduct } from './product-word';
+import { isOnlyTheProductWord, namesTheProduct } from './product-word';
 
-/** Menu entries, column heads, filters, buttons and titles that name a Work. */
-const LABELS = [
-    'onboarding.steps.work.title',
-    'onboarding.steps.work.action',
-    'dashboard.agentsPreview.scope.work',
-    'dashboard.missionsPage.buildOnApp.appWork',
-    'dashboard.missionsPage.buildOnApp.appWorkPlaceholder',
-    'dashboard.tasksPage.detail.scopeWork',
-    'dashboard.missionDetail.attachedWorks.detachDialog.confirm',
-    'dashboard.missionDetail.attachedWorks.detachDialog.error',
-    'dashboard.missionDetail.output.tasksOnWorks',
-    'dashboard.header.help.shortcuts.newWork',
-    'dashboard.commandPalette.groups.works',
-    'dashboard.commandPalette.commands.newWork',
-    'dashboard.activity.columns.work',
-    'dashboard.activity.filters.types.workCreated',
-    'dashboard.activity.filters.types.workUpdated',
-    'dashboard.activity.filters.types.workDeleted',
-    'dashboard.activity.filters.types.worksConfigSync',
-    'dashboard.works.title',
-    'dashboard.works.summary.totalWorks',
-    'dashboard.works.create',
-    'dashboard.works.empty.action',
-    'dashboard.settings.tabs.workAgent',
-    'dashboard.settings.workAgent.sections.agent.title',
-    'dashboard.settings.workAgent.fields.enabled',
-    'dashboard.settings.workAgent.fields.maxWorksPerRun',
-    'dashboard.settings.workAgent.fields.maxItemsPerWork',
-    'dashboard.settings.workAgent.fields.confirmBeforeCreate',
-    'dashboard.settings.workAgent.metrics.works',
-    'dashboard.settings.workAgent.toasts.settingsSaved',
-    'dashboard.settings.workAgent.toasts.goalQueued',
-    'dashboard.settings.data.import.works',
-    'dashboard.settings.data.import.worksCreated',
-    'dashboard.settings.data.import.worksUpdated',
-    'dashboard.settings.data.import.worksSkipped',
-    'dashboard.stats.totalWorks',
-    'dashboard.adminUsage.columnWork',
-    'dashboard.workList.title',
-    'dashboard.workList.createButton',
-    'dashboard.workDetail.agentsDropdown.heading',
-    'dashboard.workDetail.agentsDropdown.unassign',
-    'dashboard.workDetail.tabs.tooltips.tasks',
-    'dashboard.workDetail.schedule.page.fallbackName',
-    'dashboard.workDetail.stats.worksOwned',
-    'dashboard.workDetail.info.title',
-    'dashboard.workDetail.info.websiteRepo',
-    'dashboard.workDetail.info.repoHelp.work.title',
-    'dashboard.workDetail.activity.created',
-    'dashboard.workDetail.activity.workCreated',
-    'dashboard.workDetail.items.title',
-    'dashboard.workDetail.generator.workName',
-    'dashboard.workDetail.generator.recreateWork',
-    'dashboard.workDetail.generator.offTopicCreateNew',
-    'dashboard.workDetail.generator.websiteRepositoryCreationMethod',
-    'dashboard.workDetail.generator.workNamePlaceholder',
-    'dashboard.workDetail.generator.useWorkDefault',
-    'dashboard.workDetail.settings.worksConfig.fields.websiteRepo',
-    'dashboard.workDetail.settings.workName',
-    'dashboard.workDetail.settings.deleteWebsiteRepository',
-    'dashboard.workDetail.settings.deleteButton',
-    'dashboard.workDetail.settings.deleteSuccess',
-    'dashboard.workDetail.settings.deleteFailed',
-    'dashboard.workDetail.settings.websiteConfig.sections.siteName.placeholder',
-    'dashboard.workDetail.deploy.form.deployment.title',
-    'dashboard.workDetail.deploy.form.updateRepository.title',
-    'dashboard.workDetail.deploy.form.updateRepository.websiteRepository',
-    'dashboard.workDetail.deploy.form.websiteTemplate.selectorLabel',
-    'dashboard.workDetail.deploy.form.configDialog.siteNamePlaceholder',
-    'dashboard.workDetail.appSource.overview.repository',
-    'dashboard.workCreation.title',
-    'dashboard.workCreation.buttons.manual',
-    'dashboard.workCreation.buttons.import',
-    'dashboard.workCreation.ai.workNameLabel',
-    'dashboard.workCreation.ai.promptLabel',
-    'dashboard.workCreation.ai.slugLabel',
-    'dashboard.workCreation.ai.errors.nameRequired',
-    'dashboard.workCreation.ai.errors.slugRequired',
-    'dashboard.workCreation.ai.errors.descriptionRequired',
-    'dashboard.workCreation.ai.errors.createFailed',
-    'dashboard.workCreation.repo.formTitle',
-    'dashboard.workCreation.repo.nameLabel',
-    'dashboard.workCreation.repo.slugLabel',
-    'dashboard.workCreation.manual.nameLabel',
-    'dashboard.workCreation.manual.slugLabel',
-    'dashboard.workCreation.manual.createButton',
-    'dashboard.workCreation.manual.nameRequired',
-    'dashboard.workCreation.manual.slugRequired',
-    'dashboard.workCreation.manual.descriptionRequired',
-    'dashboard.workCreation.manual.createFailed',
-    'dashboard.workCreation.import.formTitle',
-    'dashboard.workCreation.import.nameLabel',
-    'dashboard.workCreation.import.namePlaceholder',
-    'dashboard.workCreation.import.importButton',
-    'dashboard.workCreation.import.importing.title',
-    'dashboard.workCreation.import.linkConfirm.websiteRepo',
-    'dashboard.workCreation.import.errors.nameRequired',
-    'dashboard.workCreation.import.errors.importFailed',
-    'dashboard.workCreation.import.errors.linkFailed',
-    'dashboard.workCreation.import.success.linked',
-    'dashboard.workCreation.app.formTitle',
-    'dashboard.notifications.email.workUpdates.label',
-    'dashboard.goalNew.work.label',
-    'dashboard.goalNew.work.none',
-    'dashboard.goalDetail.work.title',
-    'dashboard.goalDetail.work.none',
-    'dashboard.goalDetail.work.changeLabel',
-    'dashboard.goalDetail.work.saved',
-    'dashboard.goalDetail.work.saveError',
-    'dashboard.meetingDetail.details.work',
-    'dashboard.meetingDetail.fields.work',
-    'dashboard.meetingDetail.fields.workNone',
-    'dashboard.sidebar.newWork',
-    'dashboard.sidebar.activityIndicator',
-    'dashboard.sidebar.navigation.works',
-    'dashboard.aiChat.capabilities.workCreation',
-    'dashboard.aiChat.stats.works',
-    'dashboard.aiChat.conversations.contextTypes.work',
-    'dashboard.workPlugins.title',
-    'dashboard.workPlugins.enableForWork',
-    'dashboard.workPlugins.disableForWork',
-    'dashboard.workPlugins.workSettingsInfo',
-    'dashboard.workPlugins.settingsModalTitle',
-    'dashboard.appLauncher.emptyWorksCreateApp',
-    'dashboard.appLauncher.emptyWorksGoToWorks',
-    'anonymousAccount.reminder.ready',
-    'layout.auth.feature.title',
-    'metadata.pages.works',
-    'metadata.pages.newWork',
-    'metadata.pages.work',
-    'actions.works.createFailed',
-    'actions.works.updateFailed',
-    'actions.works.invalidId',
-    'actions.works.deleteSuccess',
-    'actions.works.deleteFailed',
-    'actions.works.import.failed',
-    'dashboard.workCreation.import.detectedType.worksConfig',
-    'dashboard.meetingsPage.filterBar.work',
-    'dashboard.meetingsPage.filterBar.anyWork',
-    'dashboard.meetingNew.fields.work',
-    'dashboard.meetingNew.fields.workNone',
+/** English texts where the word is the verb, or work in its ordinary sense. */
+const NOT_THE_PRODUCT = new Set([
+    'dashboard.appLauncher.lineTeams',
+    'dashboard.missionDetail.team.viaWork',
+    'dashboard.settings.admin.everId.checkOk',
+    'dashboard.settings.fleet.killSwitch.stoppedBody',
+    'onboarding.setup.connect.description',
+]);
+
+/** Groups no other translation check reads, so an English text left in them is caught here. */
+const READ_ONLY_HERE = [
+    'anonymousAccount.',
+    'dashboard.aiChat.capabilities.',
+    'dashboard.appLauncher.',
+    'dashboard.meetingDetail.',
+    'dashboard.settings.data.',
+    'dashboard.settings.notifications.',
+    'dashboard.workList.',
+    'dashboard.workPlugins.',
+    'layout.',
 ];
 
 type Tree = { [key: string]: string | Tree };
 
-function textAt(bundle: Tree, path: string): string {
-    let node: string | Tree | undefined = bundle;
-    for (const key of path.split('.')) {
-        if (node === undefined || typeof node === 'string') {
-            return '';
-        }
-        node = node[key];
+function childPath(prefix: string, key: string): string {
+    if (prefix === '') {
+        return key;
     }
-    if (typeof node !== 'string') {
-        return '';
-    }
-    return node;
+    return `${prefix}.${key}`;
 }
 
+function entriesOf(node: Tree, prefix: string): Array<[path: string, text: string]> {
+    return Object.entries(node).flatMap(([key, value]) => {
+        const path = childPath(prefix, key);
+        if (typeof value === 'string') {
+            return [[path, value]];
+        }
+        return entriesOf(value, path);
+    });
+}
+
+function textsOf(locale: string): Map<string, string> {
+    return new Map(entriesOf(readLocaleBundle(locale) as Tree, ''));
+}
+
+function isReadOnlyHere(path: string): boolean {
+    return READ_ONLY_HERE.some((group) => path.startsWith(group));
+}
+
+const TRANSLATED_LOCALES = localeNames().filter((locale) => locale !== 'en');
+const ENGLISH = textsOf('en');
+const PRODUCT_TEXTS = [...ENGLISH].filter(([path, text]) => {
+    return namesTheProduct(text) && !NOT_THE_PRODUCT.has(path);
+});
+
 describe('the product word Work', () => {
-    it.each(localeNames())('stays in the labels of %s', (locale) => {
-        const bundle = readLocaleBundle(locale) as Tree;
-        const withoutTheWord = LABELS.filter((path) => !namesTheProduct(textAt(bundle, path)));
+    it('is still in the English texts listed as exceptions', () => {
+        const outdated = [...NOT_THE_PRODUCT].filter((path) => {
+            return !namesTheProduct(ENGLISH.get(path) ?? '');
+        });
+
+        expect(outdated).toEqual([]);
+    });
+
+    it.each(TRANSLATED_LOCALES)('stays in every text of %s that names a Work', (locale) => {
+        const texts = textsOf(locale);
+        const withoutTheWord = PRODUCT_TEXTS.map(([path]) => path).filter((path) => {
+            const text = texts.get(path);
+            return text !== undefined && !namesTheProduct(text);
+        });
 
         expect(withoutTheWord).toEqual([]);
+    });
+
+    it.each(TRANSLATED_LOCALES)('is not the only thing translated into %s', (locale) => {
+        const texts = textsOf(locale);
+        const leftInEnglish = PRODUCT_TEXTS.filter(([path, english]) => {
+            const isLeftInEnglish = texts.get(path) === english && !isOnlyTheProductWord(english);
+            return isLeftInEnglish && isReadOnlyHere(path);
+        });
+
+        expect(leftInEnglish).toEqual([]);
     });
 });

@@ -12,11 +12,12 @@ describeAreaStrings({
     sameInEveryLocale: ['attachedWorks.workLabel'],
     /** Locales whose own word is spelled like the English one. */
     sameAsEnglishIn: {
+        'agentsTab.title': ['fr'],
         'output.ideas': ['es'],
         'output.title': ['it'],
         'sections.ideas': ['es'],
         'tabs.agents': ['fr'],
         'team.agents': ['fr'],
     },
-    leafCount: 171,
+    leafCount: 178,
 });

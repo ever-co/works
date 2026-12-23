@@ -26,6 +26,7 @@ import {
     formatAppBuildDuration,
     shortSha,
 } from '@/lib/works/app-builds.shared';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { AppBuildStatusChip } from './AppBuildStatusChip';
 import { AppBuildBlockedNotice } from './AppBuildBlockedNotice';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
@@ -116,6 +117,7 @@ export function AppBuildDrawer({
     onRebuild,
 }: AppBuildDrawerProps) {
     const t = useTranslations('dashboard.workDetail.builds');
+    const unitText = useDurationUnitText();
     const [detail, setDetail] = useState<AppBuildDetail | null>(null);
     const [loading, setLoading] = useState(false);
     const [loadFailed, setLoadFailed] = useState(false);
@@ -267,7 +269,7 @@ export function AppBuildDrawer({
                                 <Row label={t('detail.runner')}>{view.runnerLabel}</Row>
                             )}
                             <Row label={t('detail.duration')}>
-                                {formatAppBuildDuration(view.durationSeconds) ||
+                                {formatAppBuildDuration(view.durationSeconds, unitText) ||
                                     t('detail.notAvailable')}
                             </Row>
                             {imageReference && (

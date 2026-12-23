@@ -307,7 +307,7 @@ export function BudgetsUsageClient({
                                                 {row.capability}
                                             </td>
                                             <td className="py-2 text-right text-text dark:text-text-dark">
-                                                {row.units.toLocaleString()}
+                                                {row.units.toLocaleString(locale)}
                                             </td>
                                             <td className="py-2 text-right text-text dark:text-text-dark">
                                                 {formatCents(row.costCents, currency)}

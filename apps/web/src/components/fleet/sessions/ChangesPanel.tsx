@@ -36,7 +36,7 @@ function ChangedFileRow({ file }: { file: FleetCheckoutChangedFile }) {
                 aria-expanded={open}
                 disabled={!file.patch}
                 className={cn(
-                    'w-full flex items-center gap-2 px-2.5 py-1.5 text-left',
+                    'w-full flex items-center gap-2 px-2.5 py-1.5 text-start',
                     'bg-surface-secondary/60 dark:bg-surface-secondary-dark/40',
                     file.patch
                         ? 'hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark'
@@ -44,7 +44,8 @@ function ChangedFileRow({ file }: { file: FleetCheckoutChangedFile }) {
                 )}
             >
                 <span
-                    className="flex-1 truncate text-[11px] font-mono text-text dark:text-text-dark"
+                    dir="ltr"
+                    className="flex-1 truncate text-[11px] font-mono text-text dark:text-text-dark rtl:text-right"
                     title={file.path}
                 >
                     {file.previousPath ? `${file.previousPath} → ${file.path}` : file.path}
@@ -57,7 +58,10 @@ function ChangedFileRow({ file }: { file: FleetCheckoutChangedFile }) {
                         {t('binary')}
                     </span>
                 ) : counts ? (
-                    <span className="shrink-0 text-[10px] font-mono text-text-muted dark:text-text-muted-dark">
+                    <span
+                        dir="ltr"
+                        className="shrink-0 text-[10px] font-mono text-text-muted dark:text-text-muted-dark"
+                    >
                         {counts}
                     </span>
                 ) : null}
@@ -70,6 +74,7 @@ function ChangedFileRow({ file }: { file: FleetCheckoutChangedFile }) {
             {open && file.patch ? (
                 // Text only (spec FR-10): every line is a text node inside <pre>; nothing is parsed as markup.
                 <pre
+                    dir="ltr"
                     className="m-0 max-h-[60vh] overflow-auto text-[10px] leading-4 font-mono p-2"
                     data-testid="fleet-changes-patch"
                 >
@@ -183,7 +188,7 @@ export function ChangesPanel({
                 role="dialog"
                 aria-label={t('title')}
                 onClick={(event) => event.stopPropagation()}
-                className="w-full max-w-2xl h-full overflow-y-auto bg-card dark:bg-card-primary-dark border-l border-border/60 dark:border-border-dark/60 p-4 space-y-3"
+                className="w-full max-w-2xl h-full overflow-y-auto bg-card dark:bg-card-primary-dark border-s border-border/60 dark:border-border-dark/60 p-4 space-y-3"
                 data-testid="fleet-changes-panel"
             >
                 <header className="flex items-center gap-2">

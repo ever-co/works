@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Link2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -42,6 +43,7 @@ export interface ConnectEverPlatformCardProps {
  * answered "Not now" never sees it flash.
  */
 export function ConnectEverPlatformCard({ suggestion, onNotNow }: ConnectEverPlatformCardProps) {
+    const t = useTranslations('onboarding.setup.connect');
     const key = connectCardStorageKey(suggestion?.userId ?? '');
     const stored = useStored(key);
     // Hides it at once even where the browser refuses to store anything.
@@ -68,23 +70,20 @@ export function ConnectEverPlatformCard({ suggestion, onNotNow }: ConnectEverPla
                 />
                 <div className="min-w-0">
                     <p className="text-sm font-semibold text-text dark:text-text-dark">
-                        Connect to Ever Platform{' '}
+                        {t('title')}{' '}
                         <span className="font-normal text-text-muted dark:text-text-muted-dark">
-                            (optional)
+                            {t('optional')}
                         </span>
                     </p>
                     <p className="mt-1 text-sm text-text-muted dark:text-text-muted-dark">
-                        Work with other organizations, get a public profile and handle, free credits
-                        and Ever ID sign-in, and keep licences and members in one place. Ever Works
-                        works in full without it, and you can connect later from Settings.
+                        {t('description')}
                     </p>
                     {suggestion.needsOperator ? (
                         <p
                             className="mt-1 text-sm text-text-muted dark:text-text-muted-dark"
                             data-testid="connect-ever-platform-operator"
                         >
-                            Connecting is switched on by this installation&apos;s operator. Settings
-                            shows how.
+                            {t('operator')}
                         </p>
                     ) : null}
                     <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -95,7 +94,7 @@ export function ConnectEverPlatformCard({ suggestion, onNotNow }: ConnectEverPla
                             size="sm"
                             className={EQUAL_WEIGHT}
                         >
-                            Connect
+                            {t('connect')}
                         </Button>
                         <Button
                             variant="ghost"
@@ -104,7 +103,7 @@ export function ConnectEverPlatformCard({ suggestion, onNotNow }: ConnectEverPla
                             onClick={notNow}
                             data-testid="connect-ever-platform-not-now"
                         >
-                            Not now
+                            {t('notNow')}
                         </Button>
                     </div>
                 </div>

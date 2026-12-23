@@ -77,7 +77,7 @@ export function SessionFooter({
                 <span>{t('detail.isolated', { agent: isolatedAgentName, node: nodeName })}</span>
             )}
             {recordingSlot ?? (recordingState === 'recording' ? <span>●</span> : null)}
-            <span className="ml-auto tabular-nums" data-testid="fleet-session-bandwidth">
+            <span className="ms-auto tabular-nums" data-testid="fleet-session-bandwidth">
                 {t('detail.bandwidth', { rate: formatBytes(bytesPerSecond) })}
             </span>
         </footer>

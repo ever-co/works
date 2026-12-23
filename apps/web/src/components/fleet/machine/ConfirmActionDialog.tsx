@@ -83,7 +83,7 @@ export function ConfirmActionDialog({
                             data-testid="fleet-machine-blast-radius"
                         >
                             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-                            <span>{model.sentence}</span>
+                            <bdi>{model.sentence}</bdi>
                         </p>
                     ) : null}
                     {model.class === 'confirm-destructive' && model.typeName ? (

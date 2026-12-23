@@ -24,6 +24,7 @@ import { timeSortKeyColumnSql, timeSortKeyParameterSql } from '../time-sort-key'
 import type { SubAgentScope } from '@ever-works/contracts';
 // Pure leaf (type-only imports of its own) — no runtime graph, no cycle.
 import { isAgentReviewRunScope } from '../../tasks-domain/task-agent-review';
+import { withoutNulCharacters } from '../../utils/sanitize.util';
 
 /**
  * Statuses a run may be transitioned OUT OF by a normal terminal write.
@@ -655,7 +656,11 @@ export class AgentRunRepository {
         const result = await this.repository
             .createQueryBuilder()
             .update(AgentRun)
-            .set({ status: 'failed', finishedAt: new Date(), errorMessage })
+            .set({
+                status: 'failed',
+                finishedAt: new Date(),
+                errorMessage: withoutNulCharacters(errorMessage),
+            })
             .where('id IN (:...runIds)', { runIds })
             .andWhere('status IN (:...statuses)', { statuses: NON_TERMINAL })
             .execute();
@@ -1039,7 +1044,10 @@ export class AgentRunRepository {
     }
 
     async markFailed(runId: string, errorMessage: string): Promise<void> {
-        const ok = await this.casTerminal(runId, NON_TERMINAL, { status: 'failed', errorMessage });
+        const ok = await this.casTerminal(runId, NON_TERMINAL, {
+            status: 'failed',
+            errorMessage: withoutNulCharacters(errorMessage),
+        });
         if (!ok) await this.warnTerminalNoOp(runId, 'markFailed');
         // Wave 9 M2 — failed runs still consumed provider spend; the
         // accumulator sums whatever the run actually metered (often 0).
@@ -1056,7 +1064,10 @@ export class AgentRunRepository {
      * live run.
      */
     async markDispatchFailed(runId: string, errorMessage: string): Promise<void> {
-        const ok = await this.casTerminal(runId, QUEUED_ONLY, { status: 'failed', errorMessage });
+        const ok = await this.casTerminal(runId, QUEUED_ONLY, {
+            status: 'failed',
+            errorMessage: withoutNulCharacters(errorMessage),
+        });
         if (!ok) await this.warnTerminalNoOp(runId, 'markDispatchFailed');
         // Wave 9 M2 — a dispatch-failed run normally metered nothing (the
         // settler skips runs with zero tagged events); kept for the ONE

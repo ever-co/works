@@ -330,14 +330,14 @@ export function ComputerActionsMenu({
         denied: string | null = null,
     ) => (
         <DropdownMenuItem onClick={onClick} disabled={denied !== null || isPending}>
-            <span className="flex flex-col items-start text-left" data-testid={testId}>
+            <span className="flex flex-col items-start text-start" data-testid={testId}>
                 <span className="flex items-center gap-2">
                     {icon}
                     {label}
                 </span>
                 {denied && (
                     <span
-                        className="pl-6 text-xs text-text-muted dark:text-text-muted-dark"
+                        className="ps-6 text-xs text-text-muted dark:text-text-muted-dark"
                         data-testid={`${testId}-denied`}
                     >
                         {denied}
