@@ -6107,8 +6107,8 @@
                     "agentRuns": "Execuções de agentes",
                     "periodNote": "Período exibido: {period}",
                     "expired": "Créditos expirados",
-                    "pricingNote": "{perDollar} créditos = US$ 1 de uso cobrado pela plataforma.",
-                    "pricingNoteWithMargin": "{perDollar} créditos = US$ 1 de uso cobrado pela plataforma. A tarifa da plataforma inclui uma margem de serviço de {margin}% sobre os preços de tabela dos provedores."
+                    "pricingNote": "{perDollar} créditos = {amount} de uso cobrado pela plataforma.",
+                    "pricingNoteWithMargin": "{perDollar} créditos = {amount} de uso cobrado pela plataforma. A tarifa da plataforma inclui uma margem de serviço de {margin}% sobre os preços de tabela dos provedores."
                 },
                 "charts": {
                     "byDay": "Uso por dia",

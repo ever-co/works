@@ -6107,8 +6107,8 @@
                     "agentRuns": "代理运行次数",
                     "periodNote": "显示时段：{period}",
                     "expired": "已过期积分",
-                    "pricingNote": "{perDollar} 积分 = $1 的平台计费用量。",
-                    "pricingNoteWithMargin": "{perDollar} 积分 = $1 的平台计费用量。平台费率在提供商标价的基础上包含 {margin}% 的服务费。"
+                    "pricingNote": "{perDollar} 积分 = {amount} 的平台计费用量。",
+                    "pricingNoteWithMargin": "{perDollar} 积分 = {amount} 的平台计费用量。平台费率在提供商标价的基础上包含 {margin}% 的服务费。"
                 },
                 "charts": {
                     "byDay": "每日用量",

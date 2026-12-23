@@ -6348,8 +6348,8 @@
                     "agentRuns": "Agent-Ausführungen",
                     "periodNote": "Angezeigter Zeitraum: {period}",
                     "expired": "Abgelaufene Credits",
-                    "pricingNote": "{perDollar} Credits = 1 USD an Nutzung, die über die Plattform abgerechnet wird.",
-                    "pricingNoteWithMargin": "{perDollar} Credits = 1 USD an Nutzung, die über die Plattform abgerechnet wird. Der Plattformtarif enthält eine Servicemarge von {margin} % auf die Listenpreise der Anbieter."
+                    "pricingNote": "{perDollar} Credits = {amount} an Nutzung, die über die Plattform abgerechnet wird.",
+                    "pricingNoteWithMargin": "{perDollar} Credits = {amount} an Nutzung, die über die Plattform abgerechnet wird. Der Plattformtarif enthält eine Servicemarge von {margin} % auf die Listenpreise der Anbieter."
                 },
                 "charts": {
                     "byDay": "Nutzung pro Tag",

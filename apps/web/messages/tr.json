@@ -6107,8 +6107,8 @@
                     "agentRuns": "Ajan çalıştırmaları",
                     "periodNote": "Gösterilen dönem: {period}",
                     "expired": "Süresi dolan krediler",
-                    "pricingNote": "{perDollar} kredi = platform üzerinden faturalandırılan $1 tutarında kullanım.",
-                    "pricingNoteWithMargin": "{perDollar} kredi = platform üzerinden faturalandırılan $1 tutarında kullanım. Platform ücreti, sağlayıcıların liste fiyatlarının üzerine %{margin} hizmet marjı içerir."
+                    "pricingNote": "{perDollar} kredi = platform üzerinden faturalandırılan {amount} tutarında kullanım.",
+                    "pricingNoteWithMargin": "{perDollar} kredi = platform üzerinden faturalandırılan {amount} tutarında kullanım. Platform ücreti, sağlayıcıların liste fiyatlarının üzerine %{margin} hizmet marjı içerir."
                 },
                 "charts": {
                     "byDay": "Günlük kullanım",

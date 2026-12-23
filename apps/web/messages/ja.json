@@ -6107,8 +6107,8 @@
                     "agentRuns": "エージェントの実行数",
                     "periodNote": "表示期間: {period}",
                     "expired": "期限切れのクレジット",
-                    "pricingNote": "{perDollar} クレジット = プラットフォーム請求の使用量 $1 分。",
-                    "pricingNoteWithMargin": "{perDollar} クレジット = プラットフォーム請求の使用量 $1 分。プラットフォームの料金には、プロバイダーの定価に対する {margin}% のサービスマージンが含まれます。"
+                    "pricingNote": "{perDollar} クレジット = プラットフォーム請求の使用量 {amount} 分。",
+                    "pricingNoteWithMargin": "{perDollar} クレジット = プラットフォーム請求の使用量 {amount} 分。プラットフォームの料金には、プロバイダーの定価に対する {margin}% のサービスマージンが含まれます。"
                 },
                 "charts": {
                     "byDay": "日別の使用量",

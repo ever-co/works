@@ -6107,8 +6107,8 @@
                     "agentRuns": "Uruchomienia agentów",
                     "periodNote": "Wyświetlany okres: {period}",
                     "expired": "Wygasłe kredyty",
-                    "pricingNote": "{perDollar} kredytów = $1 użycia rozliczanego przez platformę.",
-                    "pricingNoteWithMargin": "{perDollar} kredytów = $1 użycia rozliczanego przez platformę. Stawka platformy zawiera {margin}% marży usługowej ponad cenniki dostawców."
+                    "pricingNote": "{perDollar} kredytów = {amount} użycia rozliczanego przez platformę.",
+                    "pricingNoteWithMargin": "{perDollar} kredytów = {amount} użycia rozliczanego przez platformę. Stawka platformy zawiera {margin}% marży usługowej ponad cenniki dostawców."
                 },
                 "charts": {
                     "byDay": "Użycie według dnia",

@@ -6107,8 +6107,8 @@
                     "agentRuns": "Agent-runs",
                     "periodNote": "Getoonde periode: {period}",
                     "expired": "Verlopen credits",
-                    "pricingNote": "{perDollar} credits = $1 aan gebruik dat via het platform wordt gefactureerd.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 aan gebruik dat via het platform wordt gefactureerd. Het platformtarief bevat een servicemarge van {margin}% bovenop de catalogusprijzen van de providers."
+                    "pricingNote": "{perDollar} credits = {amount} aan gebruik dat via het platform wordt gefactureerd.",
+                    "pricingNoteWithMargin": "{perDollar} credits = {amount} aan gebruik dat via het platform wordt gefactureerd. Het platformtarief bevat een servicemarge van {margin}% bovenop de catalogusprijzen van de providers."
                 },
                 "charts": {
                     "byDay": "Gebruik per dag",

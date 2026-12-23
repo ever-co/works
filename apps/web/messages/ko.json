@@ -6107,8 +6107,8 @@
                     "agentRuns": "에이전트 실행",
                     "periodNote": "표시 기간: {period}",
                     "expired": "만료된 크레딧",
-                    "pricingNote": "{perDollar}크레딧 = 플랫폼 청구 사용량 $1.",
-                    "pricingNoteWithMargin": "{perDollar}크레딧 = 플랫폼 청구 사용량 $1. 플랫폼 요금에는 제공자 정가 대비 {margin}%의 서비스 마진이 포함됩니다."
+                    "pricingNote": "{perDollar}크레딧 = 플랫폼 청구 사용량 {amount}.",
+                    "pricingNoteWithMargin": "{perDollar}크레딧 = 플랫폼 청구 사용량 {amount}. 플랫폼 요금에는 제공자 정가 대비 {margin}%의 서비스 마진이 포함됩니다."
                 },
                 "charts": {
                     "byDay": "일별 사용량",

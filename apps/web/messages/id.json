@@ -6107,8 +6107,8 @@
                     "agentRuns": "Eksekusi agen",
                     "periodNote": "Menampilkan periode {period}",
                     "expired": "Kredit kedaluwarsa",
-                    "pricingNote": "{perDollar} kredit = $1 penggunaan yang ditagih platform.",
-                    "pricingNoteWithMargin": "{perDollar} kredit = $1 penggunaan yang ditagih platform. Tarif platform sudah termasuk margin layanan {margin}% di atas harga daftar penyedia."
+                    "pricingNote": "{perDollar} kredit = {amount} penggunaan yang ditagih platform.",
+                    "pricingNoteWithMargin": "{perDollar} kredit = {amount} penggunaan yang ditagih platform. Tarif platform sudah termasuk margin layanan {margin}% di atas harga daftar penyedia."
                 },
                 "charts": {
                     "byDay": "Penggunaan per hari",

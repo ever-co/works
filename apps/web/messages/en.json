@@ -7245,8 +7245,8 @@
                     "worksActive": "Works active",
                     "agentRuns": "Agent runs",
                     "periodNote": "Showing period {period}",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "pricingNote": "{perDollar} credits = {amount} of platform-billed usage.",
+                    "pricingNoteWithMargin": "{perDollar} credits = {amount} of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
                 },
                 "charts": {
                     "byDay": "Usage per day",

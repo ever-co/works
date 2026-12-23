@@ -6107,8 +6107,8 @@
                     "agentRuns": "Lượt chạy của tác nhân",
                     "periodNote": "Đang hiển thị kỳ {period}",
                     "expired": "Tín dụng đã hết hạn",
-                    "pricingNote": "{perDollar} tín dụng = $1 mức sử dụng do nền tảng tính phí.",
-                    "pricingNoteWithMargin": "{perDollar} tín dụng = $1 mức sử dụng do nền tảng tính phí. Giá của nền tảng đã bao gồm {margin}% phí dịch vụ trên giá niêm yết của nhà cung cấp."
+                    "pricingNote": "{perDollar} tín dụng = {amount} mức sử dụng do nền tảng tính phí.",
+                    "pricingNoteWithMargin": "{perDollar} tín dụng = {amount} mức sử dụng do nền tảng tính phí. Giá của nền tảng đã bao gồm {margin}% phí dịch vụ trên giá niêm yết của nhà cung cấp."
                 },
                 "charts": {
                     "byDay": "Mức sử dụng mỗi ngày",
