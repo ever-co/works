@@ -19,7 +19,7 @@ import {
     Trash2,
     Zap,
 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { StatusPill } from '@/components/work-agent';
@@ -153,6 +153,7 @@ export function GoalDetailClient({
 }: GoalDetailClientProps) {
     const t = useTranslations('dashboard.goalDetail');
     const dateTimeText = useDateTimeText();
+    const locale = useLocale();
     const router = useRouter();
 
     const [goal, setGoalState] = useState<Goal>(initial);
@@ -614,7 +615,7 @@ export function GoalDetailClient({
                                             {t('progress.current')}
                                         </p>
                                         <p className="text-2xl font-semibold text-text dark:text-text-dark tabular-nums">
-                                            {formatMetricValue(goal.currentValue, unit)}
+                                            {formatMetricValue(goal.currentValue, locale, unit)}
                                         </p>
                                     </div>
                                     <span
@@ -632,7 +633,7 @@ export function GoalDetailClient({
                                             {t('progress.target')}
                                         </p>
                                         <p className="text-2xl font-semibold text-text-secondary dark:text-text-secondary-dark tabular-nums">
-                                            {formatMetricValue(goal.targetValue, unit)}
+                                            {formatMetricValue(goal.targetValue, locale, unit)}
                                         </p>
                                     </div>
                                 </div>
@@ -680,7 +681,7 @@ export function GoalDetailClient({
                                             {t(`window.${goal.window}`)}
                                         </DetailRow>
                                         <DetailRow label={t('details.baseline')}>
-                                            {formatMetricValue(goal.baselineValue, unit)}
+                                            {formatMetricValue(goal.baselineValue, locale, unit)}
                                         </DetailRow>
                                     </>
                                 ) : null}
