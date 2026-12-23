@@ -18941,7 +18941,7 @@
                 "download": "⬇ {label} → tarayıcınız",
                 "upload": "⬆ {label} → {node}",
                 "copy": "⇄ {label} · {from} → {to}",
-                "running": "{percent}% · {speed}/s",
+                "running": "%{percent} · {speed}/s",
                 "runningNoTotal": "{moved} · {speed}/s",
                 "cancel": "İptal",
                 "done": "Bitti: {seconds} sn içinde {size}",

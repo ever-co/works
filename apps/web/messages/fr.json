@@ -1304,7 +1304,7 @@
                     "blockingRunParked": "Exécution en pause",
                     "blockingTaskBlocked": "Tâche bloquée",
                     "dormant": "Ouverte depuis plus de 30 jours",
-                    "confidence": "{percent} % de certitude",
+                    "confidence": "{percent} % de certitude",
                     "notScored": "non évaluée"
                 },
                 "detail": {
@@ -4116,7 +4116,7 @@
             "currentSpend": "Dépenses actuelles",
             "cap": "Plafond mensuel",
             "noCap": "Aucun plafond défini",
-            "percentUsed": "{percent} % utilisés",
+            "percentUsed": "{percent} % utilisés",
             "blocked": "Plafond dépassé : bloqué",
             "overCap": "Plafond dépassé",
             "loading": "Loading budget…",
@@ -5841,7 +5841,7 @@
                 "subtitle": "Mettez à jour vos informations de profil et votre avatar",
                 "budgetAlerts": {
                     "title": "Alertes par e-mail sur le budget",
-                    "description": "Recevez un e-mail lorsque les dépenses mensuelles d'un Work dépassent 75 %, 90 %, 100 % ou dépassent le plafond. La notification dans l'application est toujours envoyée, peu importe ce paramètre.",
+                    "description": "Recevez un e-mail lorsque les dépenses mensuelles d'un Work dépassent 75 %, 90 %, 100 % ou dépassent le plafond. La notification dans l'application est toujours envoyée, peu importe ce paramètre.",
                     "toggleLabel": "M'envoyer des alertes par e-mail sur le budget"
                 },
                 "fields": {
@@ -6209,7 +6209,7 @@
                     "comingSoon": "Les paiements arrivent bientôt",
                     "comingSoonBody": "Les recharges par carte ne sont pas encore disponibles sur ce déploiement. Votre solde continue de suivre les attributions et l'utilisation.",
                     "packPrice": "{price}, paiement unique",
-                    "packBonus": "+{percent}% de bonus",
+                    "packBonus": "+{percent} % de bonus",
                     "redirecting": "Redirection…",
                     "checkoutError": "Impossible de lancer le paiement"
                 },
@@ -6369,7 +6369,7 @@
                     "periodNote": "Période affichée : {period}",
                     "expired": "Crédits expirés",
                     "pricingNote": "{perDollar} crédits = 1 USD d’utilisation facturée par la plateforme.",
-                    "pricingNoteWithMargin": "{perDollar} crédits = 1 USD d’utilisation facturée par la plateforme. Le tarif de la plateforme inclut une marge de service de {margin} % sur les prix catalogue des fournisseurs."
+                    "pricingNoteWithMargin": "{perDollar} crédits = 1 USD d’utilisation facturée par la plateforme. Le tarif de la plateforme inclut une marge de service de {margin} % sur les prix catalogue des fournisseurs."
                 },
                 "charts": {
                     "byDay": "Utilisation par jour",
@@ -7811,7 +7811,7 @@
         },
         "budgets": {
             "overviewTitle": "Dépenses en {period}",
-            "overviewProgressLabel": "{percent}% du plafond de {cap}",
+            "overviewProgressLabel": "{percent} % du plafond de {cap}",
             "overviewOverageSuffix": " (dépassement autorisé)",
             "overviewEmpty": "Aucun plafond mensuel défini. Ajoutez-en un dans Budgets & Usage pour activer les alertes.",
             "topPluginsTitle": "Plugins les plus utilisés",
@@ -7891,8 +7891,8 @@
                 "untitledTask": "Tâche sans titre",
                 "openTaskCost": "Ouvrir la section Coût de {title}",
                 "alert": {
-                    "75": "75 % du budget utilisé",
-                    "90": "90 % du budget utilisé",
+                    "75": "75 % du budget utilisé",
+                    "90": "90 % du budget utilisé",
                     "100": "Budget atteint",
                     "none": "Dans les limites du budget",
                     "overage": "Budget dépassé (le dépassement est autorisé)"
@@ -9524,16 +9524,16 @@
                 },
                 "budgets": {
                     "title": "Budgets et utilisation",
-                    "description": "Définissez des plafonds de dépenses mensuels pour ce Work. Les alertes se déclenchent à 75 %, 90 %, 100 % ; à 100 %, les nouveaux appels de plugin sont bloqués sauf si le dépassement est autorisé.",
+                    "description": "Définissez des plafonds de dépenses mensuels pour ce Work. Les alertes se déclenchent à 75 %, 90 %, 100 % ; à 100 %, les nouveaux appels de plugin sont bloqués sauf si le dépassement est autorisé.",
                     "periodLabel": "{period} · dépensé {spent}",
                     "globalCap": {
                         "heading": "Plafond global",
                         "capLabel": "Plafond mensuel ({currency})",
-                        "allowOverageLabel": "Autoriser le dépassement (avertir mais ne pas bloquer à 100%)",
+                        "allowOverageLabel": "Autoriser le dépassement (avertir mais ne pas bloquer à 100 %)",
                         "createButton": "Créer un plafond global",
                         "saveButton": "Enregistrer",
                         "removeButton": "Supprimer",
-                        "rowSpend": "Dépensé {spent} de {cap} ({percent}%)",
+                        "rowSpend": "Dépensé {spent} de {cap} ({percent} %)",
                         "overageSuffix": " · dépassement autorisé",
                         "errorPositive": "Entrez une valeur de plafond positive (par ex. 50.00).",
                         "createSuccess": "Création du plafond global réussie",
@@ -9547,7 +9547,7 @@
                         "heading": "Plafonds par plugin",
                         "subheading": "Optionnel. Définit un plafond pour un seul plugin en plus du plafond global.",
                         "empty": "Aucun plafond par plugin. Ajoutez-en un ci-dessous.",
-                        "rowSpend": "Dépensé {spent} de {cap} ({percent}%)",
+                        "rowSpend": "Dépensé {spent} de {cap} ({percent} %)",
                         "overageSuffix": " · dépassement autorisé",
                         "addHeading": "Ajouter un plafond de plugin",
                         "pluginIdLabel": "Plugin",
@@ -10877,7 +10877,7 @@
                         "label": "Taux de rappel",
                         "explainer": "Parmi les documents que nous présentons à un agent, combien il a réellement utilisés. Un taux bas signifie que nous injectons les mauvais éléments.",
                         "detail": "{cited} documents injectés sur {retrieved} ont été cités.",
-                        "noSignal": "Aucun document n'a encore été cité, cela ne peut donc pas être mesuré : un 0 % ici serait une supposition, pas un fait."
+                        "noSignal": "Aucun document n'a encore été cité, cela ne peut donc pas être mesuré : un 0 % ici serait une supposition, pas un fait."
                     },
                     "stale": {
                         "label": "Décisions obsolètes",
@@ -15228,7 +15228,7 @@
                 "organizationScope": "cette organisation",
                 "runs": "{count, plural, one {# exécution} other {# exécutions}} · {avg} en moyenne par exécution",
                 "noAverage": "—",
-                "capBar": "{percent} % du plafond de l'ensemble de votre compte sur cette période de facturation",
+                "capBar": "{percent} % du plafond de l'ensemble de votre compte sur cette période de facturation",
                 "capScopeNote": "Le plafond s'applique à l'ensemble de vos organisations.",
                 "manageDescription": "Ouvre les dépenses de l'ensemble du compte",
                 "blocked": "Les nouvelles exécutions sont bloquées.",
@@ -15930,7 +15930,7 @@
                 "collapseTitle": "{name} : cliquez pour replier",
                 "remove": "Retirer le dossier {name}",
                 "failed": "Échecs : {failed} sur {count}",
-                "uploading": "{progress} % · {count, plural, one {# fichier} other {# fichiers}}",
+                "uploading": "{progress} % · {count, plural, one {# fichier} other {# fichiers}}",
                 "ready": "{count, plural, one {# fichier} other {# fichiers}} · {size}"
             },
             "preview": {
@@ -17189,7 +17189,7 @@
             "draining": "Termine ses jobs et n’en accepte pas de nouveaux",
             "quarantined": "S’est arrêté de lui-même : {reason}",
             "quarantinedNoReason": "S’est arrêté de lui-même",
-            "throttledCpu": "Nouveau travail en pause : CPU au-dessus du plafond ({value} % sur {limit} %)",
+            "throttledCpu": "Nouveau travail en pause : CPU au-dessus du plafond ({value} % sur {limit} %)",
             "throttledMemory": "Nouveau travail en pause : mémoire au-dessus du plafond ({value} Mo sur {limit} Mo)",
             "throttledDisk": "Nouveau travail en pause : espace disque libre sous le minimum ({value} sur {limit})",
             "throttled": "Nouveau travail en pause : {reason}",
@@ -17221,13 +17221,13 @@
             "gpu": "GPU",
             "load": "Charge",
             "services": "Services",
-            "percentValue": "{value} %",
+            "percentValue": "{value} %",
             "memoryUsed": "{used} sur {total}",
             "diskFree": "{free} libres",
             "diskFloor": "Seuil du nœud : {floor}",
             "diskNoFloor": "Aucun seuil d’espace disque défini",
             "gpuNone": "Aucun GPU",
-            "gpuUsage": "Utilisé à {util}%",
+            "gpuUsage": "Utilisé à {util} %",
             "gpuMemory": "{used} sur {total}",
             "gpuMore": "+{count} de plus",
             "loadCores": "{count, plural, one {# cœur} other {# cœurs}}",
@@ -17326,9 +17326,9 @@
             "loading": "Chargement de l’historique…",
             "error": "Impossible de charger l’historique.",
             "tryAgain": "Réessayer",
-            "valuePercent": "{value} %",
-            "summary": "{metric} : {mean} % en moyenne sur {range}, pic de {peak} % le {time}.",
-            "summaryNoPeak": "{metric} : {mean} % en moyenne sur {range}.",
+            "valuePercent": "{value} %",
+            "summary": "{metric} : {mean} % en moyenne sur {range}, pic de {peak} % le {time}.",
+            "summaryNoPeak": "{metric} : {mean} % en moyenne sur {range}.",
             "summaryNone": "{metric} : aucune mesure sur {range}.",
             "gapNote": "Les interruptions d’une courbe sont des moments où l’ordinateur ne donnait pas de nouvelles.",
             "sparklineLabel": "CPU sur la dernière heure"
@@ -18940,7 +18940,7 @@
                 "download": "⬇ {label} → votre navigateur",
                 "upload": "⬆ {label} → {node}",
                 "copy": "⇄ {label} · {from} → {to}",
-                "running": "{percent}% · {speed}/s",
+                "running": "{percent} % · {speed}/s",
                 "runningNoTotal": "{moved} · {speed}/s",
                 "cancel": "Annuler",
                 "done": "Terminé : {size} en {seconds} s",
@@ -19324,7 +19324,7 @@
                 "hours": "heures",
                 "hoursLabel": "Heures d’inactivité pour « {mode} »",
                 "range": "Saisissez un nombre entier d’heures, de {min} à {max}.",
-                "meaning": "Inactif signifie : aucune session au travail, aucun job en cours, CPU sous 5 % pendant toute la durée.",
+                "meaning": "Inactif signifie : aucune session au travail, aucun job en cours, CPU sous 5 % pendant toute la durée.",
                 "neverDestroys": "Ever Works ne détruit jamais un ordinateur cloud de sa propre initiative.",
                 "save": "Enregistrer",
                 "cancel": "Annuler",
@@ -19375,7 +19375,7 @@
                 "lineNoScan": "Utilisation 7 j · {cost} · analyse activée · aucune analyse pour le moment",
                 "tokensOnly": "jetons uniquement",
                 "offline": "hors ligne",
-                "catchingUp": "rattrapage en cours · {pct} % analysés",
+                "catchingUp": "rattrapage en cours · {pct} % analysés",
                 "open": "Ouvrir l’utilisation",
                 "off": "L’analyse de l’utilisation est désactivée : exécutez `ever-works-node start --usage-scan` sur {computer}",
                 "unsupported": "Mettez à jour le nœud sur {computer} pour signaler l’utilisation",
@@ -19397,7 +19397,7 @@
                 "otherHidden": "Non affichées : les sessions non démarrées depuis Ever Works sur des ordinateurs dont vous n’êtes pas propriétaire",
                 "priceList": "Calculé aux prix catalogue des modèles, v{version}.",
                 "priceListMixed": "Calculé aux prix catalogue des modèles, {versions} ; v{version} en vigueur depuis le {since}.",
-                "catchingUp": "rattrapage en cours · {pct} % analysés sur {computer}",
+                "catchingUp": "rattrapage en cours · {pct} % analysés sur {computer}",
                 "byModel": "Par modèle",
                 "nothingYet": "Rien n’a encore été compté sur cette période.",
                 "unknownModel": "(inconnu) {model}",
@@ -19703,7 +19703,7 @@
                 "secondary": "Limite secondaire",
                 "usage": "Limite d’utilisation"
             },
-            "usage": "{window} : {percent} % utilisés",
+            "usage": "{window} : {percent} % utilisés",
             "usageLimited": "{window} : atteinte",
             "lastSuccess": "Dernière exécution réussie {when}",
             "lastSuccessNever": "Aucune exécution réussie enregistrée pour le moment",

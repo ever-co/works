@@ -19325,7 +19325,7 @@
                 "hours": "h",
                 "hoursLabel": "Godziny bezczynności dla „{mode}”",
                 "range": "Wpisz pełną liczbę godzin od {min} do {max}.",
-                "meaning": "Bezczynność oznacza: żadna sesja nie pracuje, żadne zlecenie nie jest w toku, CPU poniżej 5 % przez cały ten czas.",
+                "meaning": "Bezczynność oznacza: żadna sesja nie pracuje, żadne zlecenie nie jest w toku, CPU poniżej 5% przez cały ten czas.",
                 "neverDestroys": "Ever Works nigdy nie niszczy komputera w chmurze samodzielnie.",
                 "save": "Zapisz",
                 "cancel": "Anuluj",
