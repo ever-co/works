@@ -9425,7 +9425,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "What happens to the running App",
                 "deleteAppPreviewLoading": "Checking what is running…",
-                "deleteAppPreviewUnavailable": "What is running could not be checked right now. Deleting still removes the App from where it runs first; if that cannot be done, nothing is deleted.",
+                "deleteAppPreviewUnavailable": "What is running could not be checked right now. If removing the App cannot be started, nothing is deleted. If the removal starts but fails, the Work is still deleted and the App may keep running.",
                 "deleteAppPreviewNothingDeployed": "Nothing is deployed, so there is nothing to remove from a cluster.",
                 "deleteAppPreviewDeleting": "A deletion is already in progress. Deleting again re-checks it.",
                 "deleteAppPreviewDeployInProgress": "A Deployment is running. Cancel it from the Deploy tab, or wait for it to finish, before deleting.",
