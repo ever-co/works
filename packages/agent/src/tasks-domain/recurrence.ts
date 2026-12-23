@@ -3,6 +3,7 @@ import { fleetZonedInstant } from '@ever-works/contracts';
 import { TaskStatus, type Task } from '../entities/task.entity';
 import { parseCron } from '../missions/cron-matcher';
 import { computeNextCronFire } from '../schedules/cadence';
+import { createSlotFinder } from './recurrence-slots';
 
 /**
  * Tasks feature — Phase 17.2 / 17.3.
@@ -269,9 +270,8 @@ export function computeNextOccurrence(ctx: NextOccurrenceContext): Date | null {
         return null;
     }
     const start = searchStart(ctx.from, ctx.now);
-    const next = timeZone
-        ? firstZonedSlotAfter((cursor) => parsed.after(cursor, false), start, timeZone)
-        : parsed.after(start, false);
+    const nextSlot = createSlotFinder(parsed);
+    const next = timeZone ? firstZonedSlotAfter(nextSlot, start, timeZone) : nextSlot(start);
     if (!next) return null;
     if (ctx.recurrenceEndsAt && next.getTime() > ctx.recurrenceEndsAt.getTime()) {
         return null;
