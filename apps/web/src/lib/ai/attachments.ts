@@ -97,6 +97,14 @@ export function splitAttachmentsBlock(message: string): {
     return { text: message.slice(0, first.index), attachments: readAttachmentLines(first[1]) };
 }
 
+/** The name an upload has in the storage: `<sha256>.<ext>`. As a title it is cut to 57 characters. */
+const STORAGE_NAME = /^(?:[a-f0-9]{64}(?:\.\w+)?|[a-f0-9]{57}\.\.\.)$/;
+
+/** The name a person gave the file. Null for the name of the storage, which says nothing. */
+export function readableFileName(name: string): string | null {
+    return STORAGE_NAME.test(name) ? null : name;
+}
+
 /**
  * Pull the `<sha256>` upload ids out of attachment refs.
  *

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
     attachmentUploadIds,
     formatAttachmentsBlock,
+    readableFileName,
     splitAttachmentsBlock,
     type ChatAttachmentRef,
 } from './attachments';
@@ -139,5 +140,12 @@ describe('splitAttachmentsBlock', () => {
         `${formatAttachmentsBlock([PLAN])}\n\nWhat is this block?`,
     ])('leaves the words of a person alone: %j', (message) => {
         expect(splitAttachmentsBlock(message)).toEqual({ text: message, attachments: [] });
+    });
+});
+
+describe('the name of the storage', () => {
+    it('is no name for a person', () => {
+        expect(readableFileName(`${SHA}.png`)).toBeNull();
+        expect(readableFileName('garden-plan.png')).toBe('garden-plan.png');
     });
 });
