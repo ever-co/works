@@ -1086,35 +1086,35 @@
                 "titleWithName": "Идеи"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Создать нового агента в рамках Idea",
-                "refresh": "Suggest more"
+                "accept": "Собрать",
+                "viewWork": "Открыть Work",
+                "dismiss": "Отклонить",
+                "dismissAria": "Отклонить эту идею",
+                "createAgent": "Создать нового агента в рамках идеи",
+                "refresh": "Предложить ещё"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "Генерация идей",
+                "subtitle": "Персональные предложения появятся здесь, как только будут готовы."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "Сейчас идей нет.",
+                "subtitle": "Новые предложения появятся здесь, когда будут готовы."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "Дневной лимит исчерпан. Попробуйте снова завтра.",
+                "generic": "Не удалось обновить идеи. Попробуйте снова."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "Рекомендуемые плагины"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Кратковременный сбой сети",
+                "transient-rate-limit": "Достигнут лимит запросов",
+                "transient-upstream-5xx": "Ошибка внешнего сервиса",
+                "transient-plugin": "Плагин не ответил вовремя",
+                "permanent-invalid-input": "Недопустимые входные данные",
+                "permanent-unknown": "Сборка не удалась"
             }
         },
         "missionsPreview": {
@@ -4789,7 +4789,7 @@
                     "cancelled": "Отменено"
                 }
             },
-            "add": "Add"
+            "add": "Добавить"
         },
         "settings": {
             "title": "Настройки",
@@ -11062,78 +11062,78 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Начните что-то новое",
+            "subtitle": "Расскажите, что вы хотите создать. Выберите вид ниже, чтобы уточнить результат.",
+            "promptLabel": "Что вы хотите создать?",
+            "promptPlaceholder": "Опишите, что вам нужно, например «Еженедельная подборка новых ИИ-агентов для программирования» или «Лендинг для запуска моего SaaS».",
+            "chipLabel": "Выберите вид",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "mission": "Миссия",
+                "idea": "Идея",
+                "website": "Сайт",
+                "landing-page": "Лендинг",
+                "blog": "Блог",
+                "directory": "Каталог",
+                "awesome-repo": "Awesome-репозиторий",
+                "knowledge-base": "База знаний",
                 "repo": "Репозиторий",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
+                "company": "Компания",
+                "agent": "Агент",
+                "task": "Задача",
                 "app": "Приложение",
-                "store": "Store"
+                "store": "Магазин"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "Постоянная Цель, над которой агент продолжает работать: создаёт Идеи по расписанию или однократно.",
+                "idea": "Разовое описание, которое агент превращает в план Work, готовый к сборке.",
+                "agent": "ИИ-коллега, который работает с миссиями, Works или со всем вашим рабочим пространством.",
+                "task": "Отслеживаемый элемент, назначенный человеку или Агенту.",
+                "website": "Многостраничный сайт компании, услуги или бренда со сгенерированным контентом и кодом.",
+                "landing-page": "Одна страница с одной целью: списки ожидания, запуски продуктов, запись на вебинары, сбор контактов.",
+                "blog": "Блог с категориями, RSS, подсветкой кода и контентом, готовым для SEO.",
+                "directory": "Сайт-каталог с отобранными элементами, поиском, фильтрами и структурированными данными.",
+                "awesome-repo": "Репозиторий в формате awesome-list: индекс в Markdown, ссылки по категориям и обновляемые метаданные.",
+                "knowledge-base": "Центр помощи с практическими руководствами и справочными статьями, сгруппированными по разделам.",
                 "repo": "Существующий репозиторий кода как Work — к нему привязываются задачи, цели и запуски флота. Ничего не генерируется и не разворачивается.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "Зарегистрируйте новое юридическое лицо. Оно станет Организацией в вашем аккаунте.",
                 "app": "Запускайте и развивайте любой репозиторий GitHub — привяжите его или сделайте форк, а затем выберите, где он будет работать.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Каталог товаров с ценами, категориями и тегами, где у каждого товара есть ссылка на его страницу. Оформления заказа пока нет."
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "Создать",
+            "or": "или",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Добавьте описание (не менее 10 символов), чтобы начать."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "Миссия создана",
+                "ideaCreated": "Идея добавлена",
+                "submitError": "Не удалось создать. Попробуйте снова.",
+                "agentDraft": "Открываем настройку агента: завершите её, чтобы создать агента.",
+                "taskDraft": "Открываем настройку задачи: завершите её, чтобы создать задачу."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Создать Work с помощью ИИ",
+                    "subtitle": "Опишите, что вам нужно, и агент подготовит план, готовый к утверждению.",
+                    "cta": "Начать"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Создать Work вручную",
+                    "subtitle": "Настройте каждый шаг сами: провайдер, шаблон, элементы и развертывание.",
+                    "cta": "Настроить сейчас"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Импортировать существующий Work",
+                    "subtitle": "Перенесите Work, который у вас уже есть: репозиторий, элементы и настройки провайдера.",
+                    "cta": "Импортировать сейчас"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "Создать"
         },
         "workCreation": {
             "title": "Создать новый Work",
-            "subtitle": "Выберите, как вы хотите создать свою работу",
+            "subtitle": "Опишите, что вы хотите создать, или перейдите к ручной настройке либо импортируйте существующий репозиторий.",
             "backToOptions": "Назад к вариантам",
             "sidebar": {
                 "selectedProvider": "Провайдер Git",
@@ -11156,7 +11156,7 @@
                 "personalHelp": "Репозиторий будет создан в вашем личном аккаунте GitHub",
                 "organizationHelp": "Репозиторий будет создан в организации {org}",
                 "connectRequired": "Подключите провайдер Git в боковой панели, чтобы выбрать, где будет создан ваш репозиторий.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "Репозиторий будет создан в управляемой организации Ever Works на GitHub."
             },
             "ai": {
                 "title": "Создать с помощью ИИ",
@@ -11165,7 +11165,7 @@
                 "formTitle": "Создать работу с помощью ИИ",
                 "formSubtitle": "Опишите идею работы и позвольте ИИ настроить и сгенерировать начальный контент",
                 "workNameLabel": "Название Work",
-                "workNamePlaceholder": "e.g., Awesome AI Tools",
+                "workNamePlaceholder": "например, Лучшие ИИ-инструменты",
                 "workNameHelp": "ИИ предложит название, если оставить пустым",
                 "promptLabel": "Опишите ваш Work",
                 "slugChecking": "Проверка доступности…",
@@ -11175,11 +11175,11 @@
                 "slugCheckError": "Не удалось проверить доступность — вы всё равно можете продолжить",
                 "githubRequired": "Сначала подключите аккаунт GitHub.",
                 "promptPlaceholder": "Опишите, какую работу вы хотите создать, какие элементы она должна содержать и любые конкретные требования...",
-                "inspirationText": "Нужен вдохновение? Попробуйте одно из этих:",
+                "inspirationText": "Нужно вдохновение? Попробуйте один из вариантов:",
                 "examplePrompts": {
                     "0": {
                         "name": "Инструменты ИИ для разработчиков",
-                        "prompt": "Создайте работу лучших инструментов ИИ для разработчиков"
+                        "prompt": "Создайте Work с каталогом лучших ИИ-инструментов для разработчиков"
                     },
                     "1": {
                         "name": "Хаб компонентов React",
@@ -11187,7 +11187,7 @@
                     },
                     "2": {
                         "name": "Инструменты для удаленных команд",
-                        "prompt": "Сгенерируйте работу приложений для продуктивности удаленных команд"
+                        "prompt": "Создайте Work с каталогом приложений для продуктивности удалённых команд"
                     },
                     "3": {
                         "name": "Устойчивая мода",
@@ -11195,7 +11195,7 @@
                     },
                     "4": {
                         "name": "Самостоятельно размещаемые приложения",
-                        "prompt": "Создайте каталог self-hosted приложений с открытым исходным кодом — альтернатив популярным SaaS-инструментам"
+                        "prompt": "Создайте каталог self-hosted альтернатив популярным SaaS-инструментам с открытым исходным кодом"
                     },
                     "5": {
                         "name": "ИИ-агенты для кодинга",
@@ -11234,7 +11234,7 @@
                     "createFailed": "Не удалось создать Work"
                 },
                 "success": {
-                    "started": "Создание работы начато!",
+                    "started": "Work создан, генерируется контент…",
                     "generating": "ИИ генерирует контент. Это может занять несколько минут...",
                     "created": "Работа успешно создана!"
                 },
@@ -11245,9 +11245,9 @@
                 "organizationNameLabel": "Название организации",
                 "organizationNamePlaceholder": "Введите название организации",
                 "websiteTemplateHelperText": "Выберите шаблон работы, который будет использоваться при первом создании репозитория работы.",
-                "slugLabel": "Work Slug",
+                "slugLabel": "Slug Work",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "Идентификатор, подходящий для URL. Создаётся автоматически из названия; отредактируйте, чтобы изменить."
             },
             "repo": {
                 "formTitle": "Новый Work — Репозиторий",
@@ -11276,12 +11276,12 @@
                 "formTitle": "Создать работу вручную",
                 "formSubtitle": "Настройте работу с полным контролем над всеми параметрами",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "Заполнено по предложению ИИ.",
+                    "subtitle": "Перед созданием можно всё изменить."
                 },
                 "basicInfo": "Основная информация",
                 "nameLabel": "Название Work *",
-                "namePlaceholder": "e.g., Awesome AI Tools",
+                "namePlaceholder": "например, Лучшие ИИ-инструменты",
                 "slugLabel": "Слаг Work *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Сначала подключите аккаунт GitHub.",
@@ -11326,7 +11326,7 @@
                 },
                 "worksConfigRestore": {
                     "title": "Восстановить настройки .works/works.yml",
-                    "description": "Применить поставщика ИИ, модель, расписание и связанные репозитории из этого репозитория."
+                    "description": "Применить провайдера ИИ, модель, расписание и связанные настройки репозитория из этого репозитория."
                 },
                 "sourceMethod": {
                     "url": {
@@ -11373,7 +11373,7 @@
                     "providers": "Провайдеры: {providers}"
                 },
                 "nameLabel": "Название Work",
-                "namePlaceholder": "e.g., My Awesome Work",
+                "namePlaceholder": "например, Мой лучший Work",
                 "advancedSettings": "Расширенные настройки",
                 "advancedSubtitle": "Настройте организацию и параметры репозитория",
                 "attribution": {
@@ -11383,7 +11383,7 @@
                 "research": {
                     "title": "Режим импорта и исследования",
                     "description": "Элементы из исходного репозитория будут использованы как исходные данные для исследования. Пайплайн ИИ обнаружит новые элементы, перепишет описания и расширит таксономию.",
-                    "seedDetected": "~{count} обнаружено исходных элементов",
+                    "seedDetected": "Обнаружено исходных элементов: ~{count}",
                     "expansionFactor": "Цель расширения",
                     "expansionDescription": "Во сколько раз больше должна быть итоговая коллекция по сравнению с исходной?",
                     "recommendedMultiplier": "{value} (рекомендуется)",
@@ -11394,20 +11394,20 @@
                     "expandTaxonomy": "Расширить категории и теги",
                     "expandTaxonomyHint": "Сгенерировать новые категории и теги сверх таксономии источника",
                     "parsePrIssues": "Разобрать PR и issues",
-                    "parsePrIssuesHint": "Извлечь дополнительные элементы из pull-запросов и issues",
+                    "parsePrIssuesHint": "Извлечь дополнительные элементы из пул-реквестов и issues",
                     "legalNote": "Примечание:",
                     "legalDescription": "Режим исследования использует исходный репозиторий только как входные данные. Итоговая коллекция будет состоять преимущественно из вновь обнаруженных элементов с оригинальными описаниями, сгенерированными ИИ. Контент источника не копируется дословно.",
                     "importButton": "Начать импорт и исследование",
                     "importingButton": "Запуск пайплайна исследования...",
                     "mainRepository": {
                         "title": "Репозиторий GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Выберите, должен ли Ever Works создать сгенерированный репозиторий README или оставить исходный репозиторий README главным источником.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "Клонировать / создать заново",
                             "description": "Создать для этой работы новый генерируемый репозиторий README. Репозитории данных и работы всё равно будут созданы."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "Использовать исходный README",
                             "description": "Не создавать генерируемый репозиторий README. Ссылки на репозиторий GitHub будут вести на исходный репозиторий README."
                         }
                     }
@@ -11501,68 +11501,68 @@
                 "slugConflict": {
                     "title": "Конфликт имени репозитория",
                     "description": "Репозитории с таким именем уже существуют в вашем аккаунте. Можно использовать другое имя или принять предложение.",
-                    "useSuggestion": "Использовать \"{slug}\" вместо"
+                    "useSuggestion": "Использовать «{slug}» вместо этого"
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "Какой вид Work вы хотите создать?",
+            "or": "или",
             "kinds": {
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "Сайт",
+                "landing-page": "Лендинг",
+                "blog": "Блог",
+                "directory": "Каталог",
+                "awesome-repo": "Awesome-репозиторий",
+                "knowledge-base": "База знаний",
                 "repo": "Репозиторий",
                 "app": "Приложение",
-                "store": "Store"
+                "store": "Магазин"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "website": "Многостраничный сайт компании, услуги или бренда со сгенерированным контентом и кодом.",
+                "landing-page": "Одна страница с одной целью: списки ожидания, запуски продуктов, запись на вебинары, сбор контактов.",
+                "blog": "Блог с категориями, RSS, подсветкой кода и контентом, готовым для SEO.",
+                "directory": "Сайт-каталог с отобранными элементами, поиском, фильтрами и структурированными данными.",
+                "awesome-repo": "Репозиторий в формате awesome-list: индекс в Markdown, ссылки по категориям и обновляемые метаданные.",
+                "knowledge-base": "Центр помощи с практическими руководствами и справочными статьями, сгруппированными по разделам.",
                 "repo": "Существующий репозиторий кода как Work — к нему привязываются задачи, цели и запуски флота. Ничего не генерируется и не разворачивается.",
                 "app": "Запускайте и развивайте любой репозиторий GitHub — привяжите его или сделайте форк, а затем выберите, где он будет работать.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Каталог товаров с ценами, категориями и тегами, где у каждого товара есть ссылка на его страницу. Оформления заказа пока нет."
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "Добавьте описание (не менее 10 символов), чтобы начать.",
+                "submitTitle": "Создать с помощью ИИ"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "Создать Work вручную",
+                "import": "Импортировать существующий Work"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Начать кампанию",
+                "title": "Начать кампанию",
+                "subtitle": "Опишите кампанию, и мы подготовим всё для вывода на рынок: Work кампании, цель с желаемым результатом, готовых агентов для вывода на рынок и задачи для первых этапов пайплайна.",
+                "nameLabel": "Название кампании",
+                "namePlaceholder": "Запуск для разработчиков в 3-м квартале",
+                "objectiveLabel": "Желаемый результат",
+                "objectivePlaceholder": "Назначить 25 квалифицированных демонстраций с командами платформенной разработки",
+                "targetLabel": "Целевое значение (необязательно)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "демонстрации",
+                "channelsLabel": "Каналы (необязательно)",
+                "channelsPlaceholder": "email, linkedin, рассылка",
+                "channelsHelper": "Через запятую. Записываются как метки в задачах пайплайна, созданных в начале.",
+                "submit": "Начать кампанию",
+                "submitting": "Подготовка вашей кампании…",
+                "success": "Кампания «{name}» готова",
+                "failed": "Не удалось начать кампанию",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Что будет подготовлено",
+                    "work": "Work вида «кампания»",
+                    "goal": "Цель, в которой записан желаемый результат",
+                    "agents": "Готовые агенты для вывода на рынок",
+                    "tasks": "Задачи для первых этапов пайплайна",
+                    "pipeline": "Пайплайн вывода на рынок как предпочтительный пайплайн этого Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Не удалось закрепить пайплайн вывода на рынок за этим Work; вместо этого запуски будут определять пайплайн автоматически."
             },
             "app": {
                 "composerPlaceholder": "например, «https://github.com/owner/repo — open-source приложение, собственную копию которого вы хотите получить»",
@@ -11633,6 +11633,10 @@
                 "promptHint": "Blueprint {name} запрашивает эти значения. Их можно изменить позже в настройках.",
                 "promptRequired": "Обязательно",
                 "promptsIncomplete": "Сначала заполните значения, необходимые приложению.",
+                "handoff": {
+                    "blueprintNotFound": "Приложения, выбранного на Ever Platform, нет в здешнем каталоге приложений. Выберите приложение ниже или вставьте репозиторий.",
+                    "forInstall": "Вы установили это приложение на Ever Platform. Приложение, которое вы создадите здесь, будет относиться именно к этой установке."
+                },
                 "autoProvision": "Пусть агент разберётся, как это запустить",
                 "autoProvisionHelp": "Запускается, когда репозиторий готов. Расходует токены ИИ и минуты раннеров сборки в пределах лимитов подготовки ресурсов. Это можно отменить или снять отметку и запустить позже из обзора кнопкой Provision.",
                 "deployTargetTitle": "Где оно должно работать?",
@@ -12737,13 +12741,13 @@
             "title": "Шаблоны",
             "subtitle": "Просматривайте встроенные шаблоны работ, управляйте своим пользовательским каталогом и контролируйте, с какого шаблона начинаются новые работы.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "Шаблоны миссий",
+                "work": "Шаблоны Work",
+                "website": "Шаблоны сайтов"
             },
             "actions": {
                 "addTemplate": "Добавить пользовательский шаблон",
-                "customizeTemplate": "Create with AI",
+                "customizeTemplate": "Создать с помощью ИИ",
                 "refreshTemplates": "Обновить шаблоны"
             },
             "hero": {
@@ -12752,7 +12756,7 @@
             },
             "stats": {
                 "defaultLabel": "Активное значение по умолчанию",
-                "defaultHint": "Новые работы начинаются с этого шаблона, если вы не переопределяете его для каждой работы.",
+                "defaultHint": "Новые Works начинаются с этого шаблона, если вы не переопределите его для отдельного Work.",
                 "builtInLabel": "Встроенный",
                 "builtInHint": "Поддерживаемые шаблоны Ever Works.",
                 "customLabel": "Пользовательский",
@@ -12778,30 +12782,30 @@
                 "defaultSelected": "Выбрано значение по умолчанию",
                 "makeDefault": "Сделать значением по умолчанию",
                 "fork": "Форкнуть",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "Использовать",
+                "useTemplateFull": "Использовать этот шаблон",
+                "moreActions": "Другие действия",
                 "edit": "Редактировать",
                 "archive": "Архивировать",
-                "customizeAgain": "Customize again",
-                "viewStatus": "View customization status",
-                "catalogOnly": "Только элемент каталога",
+                "customizeAgain": "Персонализировать снова",
+                "viewStatus": "Посмотреть статус персонализации",
+                "catalogOnly": "Элемент каталога",
                 "openRepository": "Открыть репозиторий",
-                "previewAlt": "{name} превью",
+                "previewAlt": "Превью {name}",
                 "frameworkAgnostic": "Независимо от фреймворка",
                 "branch": "Ветка: {branch}",
                 "syncBranches": "{count} веток синхронизации",
                 "betaBranch": "Бета: {branch}",
                 "noDescription": "Описание пока отсутствует.",
                 "status": {
-                    "pending": "Queued",
-                    "forking": "Forking",
-                    "customizing": "Customizing",
-                    "pushing": "Pushing",
-                    "succeeded": "Customized",
-                    "failed": "Last run failed"
+                    "pending": "В очереди",
+                    "forking": "Создание форка",
+                    "customizing": "Персонализация",
+                    "pushing": "Отправка",
+                    "succeeded": "Персонализирован",
+                    "failed": "Последний запуск не удался"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "Синхронизировать с базовым шаблоном"
             },
             "dialog": {
                 "title": "Добавить пользовательский шаблон",
@@ -12823,7 +12827,7 @@
                 "descriptionPlaceholder": "Для чего лучше всего подходит этот шаблон",
                 "branchLabel": "Основная ветка",
                 "branchPlaceholder": "main",
-                "branchHelp": "Оставьте пустым, чтобы использовать основную ветку по умолчанию.",
+                "branchHelp": "Оставьте пустым, чтобы использовать ветку main.",
                 "betaBranchLabel": "Бета-ветка",
                 "betaBranchPlaceholder": "beta",
                 "betaBranchHelp": "Необязательно. Ветка, используемая для бета-развёртываний.",
@@ -12836,8 +12840,8 @@
                 "description": "Создайте свою копию этого стандартного шаблона в GitHub, добавьте её в каталог и сделайте значением по умолчанию для новых работ.",
                 "sourceLabel": "Источник шаблона",
                 "targetLabel": "Назначение форка",
-                "targetPlaceholder": "Select a GitHub account or organization",
-                "targetHelp": "Форк будет создан под {target}.",
+                "targetPlaceholder": "Выберите аккаунт или организацию GitHub",
+                "targetHelp": "Форк будет создан в {target}.",
                 "personalTarget": "Личный аккаунт ({login})",
                 "organizationTarget": "Организация ({login})",
                 "noTargets": "Подключите GitHub и загрузите свои организации перед форком шаблона.",
@@ -12866,7 +12870,7 @@
                 "addSuccess": "Шаблон сохранён из URL GitHub.",
                 "addFailed": "Не удалось сохранить шаблон.",
                 "updateSuccess": "Детали шаблона обновлены.",
-                "updateFailed": "Не удалось обновить детали шаблон.",
+                "updateFailed": "Не удалось обновить детали шаблона.",
                 "archiveSuccess": "Шаблон заархивирован из вашего каталога.",
                 "archiveFailed": "Не удалось заархивировать шаблон.",
                 "forkSuccess": "Форкнут {repository}, добавлен в ваш каталог и установлен как значение по умолчанию.",
@@ -12874,82 +12878,82 @@
                 "forkFailed": "Не удалось форкнуть шаблон.",
                 "refreshSuccess": "Каталог шаблонов обновлён.",
                 "refreshFailed": "Не удалось обновить шаблоны.",
-                "defaultUpdated": "Значение по умолчанию шаблона обновлено.",
-                "defaultFailed": "Не удалось обновить значение по умолчанию шаблона.",
-                "customizeFailed": "Failed to start template customization.",
-                "customizationSucceeded": "Template customization completed.",
-                "customizationFailed": "Template customization failed.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "defaultUpdated": "Шаблон по умолчанию обновлён.",
+                "defaultFailed": "Не удалось обновить шаблон по умолчанию.",
+                "customizeFailed": "Не удалось начать персонализацию шаблона.",
+                "customizationSucceeded": "Персонализация шаблона завершена.",
+                "customizationFailed": "Персонализация шаблона не удалась.",
+                "syncBaseSuccess": "Шаблон синхронизирован с базовым.",
+                "syncBaseUpToDate": "Шаблон уже соответствует последней версии базового.",
+                "syncBaseFailed": "Не удалось синхронизировать шаблон с базовым."
             },
             "customizeDialog": {
-                "title": "Create a custom template with AI",
-                "titleIterate": "Customize {name} again",
-                "titleStatus": "Customization status — {name}",
-                "description": "We duplicate a base template into a new repo in your GitHub account, then run your chosen AI agent against it to apply UI-only changes. Functionality stays untouched.",
-                "descriptionIterate": "Run another round of agent edits on the same repository. A new commit is pushed each time.",
-                "descriptionStatus": "Live status of the latest customization run for this template.",
-                "templateLabel": "Template",
-                "templateIterateHelp": "Re-running on this existing custom template's repository.",
-                "nameLabel": "Template name",
-                "namePlaceholder": "e.g. Dark Purple Theme",
-                "nameHelp": "Shown in your catalog and used to name the new GitHub repo.",
-                "baseLabel": "Base template",
-                "baseHelp": "Only bases marked AI-customizable are listed.",
-                "providerLabel": "Code-edit agent",
-                "providerHelp": "Pick one of your installed code-edit plugins. The default is preselected.",
-                "aiProviderLabel": "AI provider",
-                "aiProviderHelp": "{plugin} runs against an external LLM — pick which one to use.",
-                "targetLabel": "GitHub destination",
-                "targetHelp": "Where to create the new repo. Personal account or an org you belong to.",
-                "personalTarget": "Personal account ({login})",
-                "organizationTarget": "Organization ({login})",
-                "promptLabel": "Describe the UI you want",
-                "promptPlaceholder": "Example: switch to a dark theme with subtle purple accents, rounded corners, and a more modern serif headline font.",
-                "promptIteratePlaceholder": "Example: increase the sidebar contrast and switch the headline font to Inter.",
-                "promptHelp": "Be specific about styling. New features are out of scope — UI only.",
-                "submit": "Create custom template",
-                "submitIterate": "Run customization",
-                "retry": "Retry",
-                "cancel": "Cancel",
-                "done": "Done",
-                "successHelp": "Your custom template is ready. It now appears in your catalog.",
+                "title": "Создать пользовательский шаблон с помощью ИИ",
+                "titleIterate": "Персонализировать {name} снова",
+                "titleStatus": "Статус персонализации: {name}",
+                "description": "Мы копируем базовый шаблон в новый репозиторий в вашем аккаунте GitHub, а затем запускаем в нём выбранного ИИ-агента, чтобы внести изменения только в интерфейс. Функциональность остаётся нетронутой.",
+                "descriptionIterate": "Запустите ещё один раунд правок агента в том же репозитории. Каждый раз отправляется новый коммит.",
+                "descriptionStatus": "Текущий статус последнего запуска персонализации этого шаблона.",
+                "templateLabel": "Шаблон",
+                "templateIterateHelp": "Повторный запуск в репозитории этого существующего пользовательского шаблона.",
+                "nameLabel": "Имя шаблона",
+                "namePlaceholder": "например, Тёмно-фиолетовая тема",
+                "nameHelp": "Показывается в вашем каталоге и используется как имя нового репозитория GitHub.",
+                "baseLabel": "Базовый шаблон",
+                "baseHelp": "В списке только базовые шаблоны, помеченные как доступные для персонализации с помощью ИИ.",
+                "providerLabel": "Агент для правки кода",
+                "providerHelp": "Выберите один из установленных плагинов для правки кода. Плагин по умолчанию уже выбран.",
+                "aiProviderLabel": "Провайдер ИИ",
+                "aiProviderHelp": "{plugin} работает с внешней LLM: выберите, какую использовать.",
+                "targetLabel": "Место назначения на GitHub",
+                "targetHelp": "Где создать новый репозиторий: в личном аккаунте или в организации, в которой вы состоите.",
+                "personalTarget": "Личный аккаунт ({login})",
+                "organizationTarget": "Организация ({login})",
+                "promptLabel": "Опишите нужный вам интерфейс",
+                "promptPlaceholder": "Пример: переключить на тёмную тему с ненавязчивыми фиолетовыми акцентами, скруглёнными углами и более современным шрифтом с засечками в заголовках.",
+                "promptIteratePlaceholder": "Пример: увеличить контраст боковой панели и сменить шрифт заголовков на Inter.",
+                "promptHelp": "Опишите стиль конкретно. Новые функции сюда не входят: только интерфейс.",
+                "submit": "Создать пользовательский шаблон",
+                "submitIterate": "Запустить персонализацию",
+                "retry": "Повторить",
+                "cancel": "Отмена",
+                "done": "Готово",
+                "successHelp": "Ваш пользовательский шаблон готов. Теперь он есть в вашем каталоге.",
                 "status": {
-                    "pending": "Queued…",
-                    "forking": "Provisioning the new repo…",
-                    "customizing": "Agent is applying your changes…",
-                    "pushing": "Pushing changes…",
-                    "succeeded": "Customization completed successfully.",
-                    "failed": "Customization failed."
+                    "pending": "В очереди…",
+                    "forking": "Подготовка нового репозитория…",
+                    "customizing": "Агент вносит ваши изменения…",
+                    "pushing": "Отправка изменений…",
+                    "succeeded": "Персонализация успешно завершена.",
+                    "failed": "Персонализация не удалась."
                 },
                 "toast": {
-                    "started": "Customization started — this typically takes a few minutes.",
-                    "success": "Template customized successfully.",
-                    "failed": "Template customization failed.",
-                    "startFailed": "Could not start the customization."
+                    "started": "Персонализация начата: обычно это занимает несколько минут.",
+                    "success": "Шаблон успешно персонализирован.",
+                    "failed": "Персонализация шаблона не удалась.",
+                    "startFailed": "Не удалось начать персонализацию."
                 },
                 "messages": {
-                    "nameRequired": "Template name is required.",
-                    "baseRequired": "Choose a base template.",
-                    "providerRequired": "Choose a code-edit agent.",
-                    "aiProviderRequired": "Choose an AI provider for the selected agent.",
-                    "promptTooShort": "Describe the changes in at least a few words.",
-                    "noCustomizableBases": "No customizable base templates are available.",
-                    "noProviders": "No code-edit agent plugins are installed or enabled. Install one from the plugin catalog (e.g. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} requires an AI provider, but none are installed or enabled. Install one (e.g. openai, anthropic, google) from the plugin catalog.",
-                    "noTargets": "Connect a GitHub account to choose a destination.",
-                    "browsePlugins": "Browse plugin catalog",
-                    "noRuns": "No customization runs yet for this template."
+                    "nameRequired": "Укажите имя шаблона.",
+                    "baseRequired": "Выберите базовый шаблон.",
+                    "providerRequired": "Выберите агента для правки кода.",
+                    "aiProviderRequired": "Выберите провайдера ИИ для выбранного агента.",
+                    "promptTooShort": "Опишите изменения хотя бы несколькими словами.",
+                    "noCustomizableBases": "Нет доступных базовых шаблонов, которые можно персонализировать.",
+                    "noProviders": "Ни один плагин агента для правки кода не установлен или не включён. Установите его из каталога плагинов (например, claude-code, codex, gemini, opencode).",
+                    "noAiProviders": "{plugin} требует провайдера ИИ, но ни один не установлен или не включён. Установите его (например, openai, anthropic, google) из каталога плагинов.",
+                    "noTargets": "Подключите аккаунт GitHub, чтобы выбрать место назначения.",
+                    "browsePlugins": "Открыть каталог плагинов",
+                    "noRuns": "У этого шаблона ещё не было запусков персонализации."
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "Синхронизация с базовым шаблоном",
+                "description": "Синхронизируйте этот пользовательский шаблон с последней версией кода встроенного базового шаблона.",
+                "templateLabel": "Пользовательский шаблон",
+                "cancel": "Отмена",
+                "submit": "Синхронизировать и заменить",
+                "warning": "Это действие заменяет репозиторий пользовательского шаблона последней версией кода базового шаблона, а затем отправляет его на GitHub. Стили, созданные ИИ, и ручные изменения кода в репозитории шаблона могут быть перезаписаны."
             }
         },
         "templateSelector": {
@@ -12961,18 +12965,18 @@
             "changeAnywayLink": "Изменить всё равно",
             "typeLabel": "Тип шаблона",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "Сайт",
+                "landing": "Лендинг",
+                "blog": "Блог",
+                "directory": "Каталог",
+                "store": "Магазин",
+                "company": "Компания",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Поиск шаблонов…",
             "searchAriaLabel": "Поиск шаблонов",
             "groupYourTemplates": "Ваши шаблоны",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "Blueprint",
             "featuredBadge": "Рекомендуемый",
             "defaultBadge": "По умолчанию",
             "empty": "Нет шаблонов, соответствующих вашему запросу.",
@@ -12987,9 +12991,9 @@
                 "inheritedTitle": "Используется шаблон по умолчанию",
                 "inheritedDescription": "Эта работа будет следовать вашему текущему шаблону по умолчанию, пока вы не закрепите конкретный.",
                 "pinnedTitle": "Закреплённый шаблон",
-                "pinnedDescription": "Эта работа будет продолжать использовать этот шаблон даже если ваше значение по умолчанию изменится позже."
+                "pinnedDescription": "Этот Work будет и дальше использовать этот шаблон, даже если ваше значение по умолчанию позже изменится."
             },
-            "noBlueprintsForKind": "Для этого вида работы заготовок пока нет."
+            "noBlueprintsForKind": "Для этого вида Work пока нет Blueprint."
         },
         "workPlugins": {
             "title": "Плагины Work",
@@ -13573,16 +13577,16 @@
         },
         "workKind": {
             "label": "Тип",
-            "website": "Website",
-            "landing-page": "Landing Page",
-            "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "website": "Сайт",
+            "landing-page": "Лендинг",
+            "blog": "Блог",
+            "directory": "Каталог",
+            "awesome-repo": "Awesome-репозиторий",
             "repo": "Репозиторий",
             "app": "Приложение",
             "knowledge-base": "База знаний",
             "store": "Магазин",
-            "company": "Company",
+            "company": "Компания",
             "campaign": "Кампания",
             "project": "Проект",
             "default": "Work"

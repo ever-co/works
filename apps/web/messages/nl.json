@@ -1086,35 +1086,35 @@
                 "titleWithName": "Ideeën"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Nieuwe agent maken die beperkt is tot een Idea",
-                "refresh": "Suggest more"
+                "accept": "Bouwen",
+                "viewWork": "Work bekijken",
+                "dismiss": "Afwijzen",
+                "dismissAria": "Dit idee afwijzen",
+                "createAgent": "Nieuwe agent maken die beperkt is tot een idee",
+                "refresh": "Meer voorstellen"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "Ideeën genereren",
+                "subtitle": "Gepersonaliseerde suggesties verschijnen hier zodra ze klaar zijn."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "Op dit moment geen ideeën.",
+                "subtitle": "Nieuwe suggesties verschijnen hier zodra ze klaar zijn."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "Daglimiet bereikt. Probeer het morgen opnieuw.",
+                "generic": "De ideeën konden niet worden vernieuwd. Probeer het opnieuw."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "Voorgestelde plug-ins"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Korte netwerkstoring",
+                "transient-rate-limit": "Snelheidslimiet bereikt",
+                "transient-upstream-5xx": "Fout bij een externe dienst",
+                "transient-plugin": "Tijdslimiet van plug-in overschreden",
+                "permanent-invalid-input": "Ongeldige invoer",
+                "permanent-unknown": "Build mislukt"
             }
         },
         "missionsPreview": {
@@ -4789,7 +4789,7 @@
                     "cancelled": "Geannuleerd"
                 }
             },
-            "add": "Add"
+            "add": "Toevoegen"
         },
         "settings": {
             "title": "Instellingen",
@@ -11062,78 +11062,78 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Begin iets nieuws",
+            "subtitle": "Vertel ons wat je wilt bouwen. Kies hieronder een soort om het resultaat te sturen.",
+            "promptLabel": "Wat wil je bouwen?",
+            "promptPlaceholder": "Beschrijf wat je wilt, bijv. “Een wekelijkse, samengestelde lijst met nieuwe AI-codeeragents” of “Landingspagina voor de lancering van mijn SaaS”.",
+            "chipLabel": "Kies een soort",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
+                "mission": "Missie",
+                "idea": "Idee",
                 "website": "Website",
-                "landing-page": "Landing Page",
+                "landing-page": "Landingspagina",
                 "blog": "Blog",
                 "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "awesome-repo": "Awesome-repo",
+                "knowledge-base": "Kennisbank",
                 "repo": "Repository",
-                "company": "Company",
+                "company": "Bedrijf",
                 "agent": "Agent",
-                "task": "Task",
+                "task": "Taak",
                 "app": "App",
-                "store": "Store"
+                "store": "Winkel"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "Een bestaande code-repository als Work — taken, doelen en fleet-runs koppelen eraan. Er wordt niets gegenereerd of gedeployed.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "mission": "Een doorlopend doel waar de agent aan blijft werken. Genereert ideeën volgens een schema of eenmalig.",
+                "idea": "Een eenmalige briefing die de agent omzet in een Work-plan dat je kunt bouwen.",
+                "agent": "Een AI-teamlid dat actief is in missies, Works of je hele werkruimte.",
+                "task": "Een item dat je kunt volgen, toegewezen aan een persoon of een agent.",
+                "website": "Een website met meerdere pagina’s voor een bedrijf, dienst of merk: gegenereerde inhoud + code.",
+                "landing-page": "Eén gerichte pagina: wachtlijsten, productlanceringen, aanmeldingen voor webinars, leads verzamelen.",
+                "blog": "Een blog met categorieën, RSS, codemarkering en inhoud die klaar is voor SEO.",
+                "directory": "Een samengestelde directory-site met zoeken, filters en gestructureerde itemgegevens.",
+                "awesome-repo": "Een repo met een awesome-lijst: markdown-index, links per categorie en metadata die je kunt vernieuwen.",
+                "knowledge-base": "Een helpcentrum met praktische handleidingen en naslagartikelen, gegroepeerd in secties.",
+                "repo": "Een bestaande code-repository als Work: taken, doelen en Fleet-runs worden eraan gekoppeld. Er wordt niets gegenereerd of gedeployed.",
+                "company": "Registreer een nieuwe entiteit. Die wordt een organisatie in je account.",
                 "app": "Draai en ontwikkel elke GitHub-repository verder: koppel of fork hem en kies daarna waar hij draait.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Een productcatalogus: producten met prijzen, categorieën en tags, die elk naar een eigen pagina linken. Nog zonder online betalen."
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "Aanmaken",
+            "or": "of",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Voeg een beschrijving toe (minimaal 10 tekens) om te beginnen."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "Missie aangemaakt",
+                "ideaCreated": "Idee toegevoegd",
+                "submitError": "Aanmaken is niet gelukt. Probeer het opnieuw.",
+                "agentDraft": "Agentinstellingen worden geopend: rond ze af om de agent aan te maken.",
+                "taskDraft": "Taakinstellingen worden geopend: rond ze af om de taak aan te maken."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Work aanmaken met AI",
+                    "subtitle": "Beschrijf wat je wilt en laat de agent een plan voorbereiden dat klaar is voor goedkeuring.",
+                    "cta": "Aan de slag"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Work handmatig aanmaken",
+                    "subtitle": "Configureer elke stap zelf: provider, sjabloon, items en deployment.",
+                    "cta": "Nu configureren"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Bestaand Work importeren",
+                    "subtitle": "Breng een Work binnen dat je al hebt: repository, items en providerinstellingen.",
+                    "cta": "Nu importeren"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "Aanmaken"
         },
         "workCreation": {
-            "title": "Nieuw werk aanmaken",
-            "subtitle": "Kies hoe je je werk wilt aanmaken",
+            "title": "Nieuw Work",
+            "subtitle": "Beschrijf wat je wilt bouwen, of ga naar de handmatige configuratie of importeer een bestaande repository.",
             "backToOptions": "Terug naar opties",
             "sidebar": {
                 "selectedProvider": "Git-provider",
@@ -11156,45 +11156,45 @@
                 "personalHelp": "De repository wordt aangemaakt onder je persoonlijke GitHub-account",
                 "organizationHelp": "De repository wordt aangemaakt onder de {org}-organisatie",
                 "connectRequired": "Verbind een Git-provider in de zijbalk om te kiezen waar je repository wordt aangemaakt.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "De repository wordt aangemaakt in de GitHub-organisatie die Ever Works beheert."
             },
             "ai": {
                 "title": "Aanmaken met AI",
-                "subtitle": "Beschrijf je werk-idee in natuurlijke taal en laat AI de setup regelen",
+                "subtitle": "Beschrijf je Work in natuurlijke taal en laat AI de setup regelen",
                 "getStarted": "Aan de slag",
-                "formTitle": "Werk aanmaken met AI",
-                "formSubtitle": "Beschrijf je werk-idee en laat AI de setup en initiële content-generatie regelen",
-                "workNameLabel": "Werk-naam",
+                "formTitle": "Nieuw Work met AI",
+                "formSubtitle": "Beschrijf je Work en laat AI de setup en het genereren van de eerste inhoud regelen",
+                "workNameLabel": "Work-naam",
                 "workNamePlaceholder": "bijv. Awesome AI Tools",
                 "workNameHelp": "AI stelt een naam voor als je dit leeg laat",
-                "promptLabel": "Beschrijf je werk",
+                "promptLabel": "Beschrijf je Work",
                 "slugChecking": "Beschikbaarheid controleren…",
                 "slugAvailable": "{slug} is beschikbaar",
-                "slugTakenName": "{slug} bestaat al in je werken",
+                "slugTakenName": "{slug} bestaat al in je Works",
                 "slugUseSuggestion": "{suggestion} gebruiken",
                 "slugCheckError": "Kon beschikbaarheid niet controleren — je kunt toch doorgaan",
                 "githubRequired": "Verbind eerst je GitHub-account.",
-                "promptPlaceholder": "Beschrijf welk soort werk je wilt aanmaken, welke items het moet bevatten en eventuele specifieke eisen...",
+                "promptPlaceholder": "Beschrijf wat voor Work je wilt aanmaken, welke items het moet bevatten en eventuele specifieke eisen...",
                 "inspirationText": "Inspiratie nodig? Probeer een van deze:",
                 "examplePrompts": {
                     "0": {
-                        "name": "AI Developer Tools",
-                        "prompt": "Maak een werk van de beste AI-tools voor ontwikkelaars"
+                        "name": "AI-tools voor ontwikkelaars",
+                        "prompt": "Bouw een Work met een overzicht van de beste AI-tools voor ontwikkelaars"
                     },
                     "1": {
-                        "name": "React Components Hub",
+                        "name": "Hub voor React-componenten",
                         "prompt": "Bouw een gecureerde lijst van open-source React-componenten"
                     },
                     "2": {
-                        "name": "Remote Team Tools",
-                        "prompt": "Genereer een werk van productiviteitsapps voor remote teams"
+                        "name": "Tools voor remote teams",
+                        "prompt": "Bouw een Work met een overzicht van productiviteitsapps voor remote teams"
                     },
                     "3": {
-                        "name": "Sustainable Fashion",
-                        "prompt": "Maak een collectie van duurzame mode-merken"
+                        "name": "Duurzame mode",
+                        "prompt": "Maak een collectie van duurzame modemerken"
                     },
                     "4": {
-                        "name": "Self-Hosted Apps",
+                        "name": "Self-hosted apps",
                         "prompt": "Maak een directory van zelf te hosten, open-source alternatieven voor populaire SaaS-tools"
                     },
                     "5": {
@@ -11203,7 +11203,7 @@
                     },
                     "6": {
                         "name": "Tools voor Indie Makers",
-                        "prompt": "Bouw een werk dat tools en diensten voor indie makers en solo-oprichters catalogiseert"
+                        "prompt": "Bouw een Work dat tools en diensten voor indie makers en solo-oprichters catalogiseert"
                     },
                     "7": {
                         "name": "Ontwerp-inspiratie",
@@ -11218,25 +11218,25 @@
                     "3": "Richt GitHub-repository in met juiste documentatie"
                 },
                 "generateButton": "Genereren met AI",
-                "generatingButton": "Werk genereren...",
+                "generatingButton": "Work genereren...",
                 "cancelButton": "Annuleren",
                 "noteTitle": "Opmerking:",
-                "noteText": "AI-generatie duurt meestal 2-5 minuten afhankelijk van de complexiteit van je verzoek. Je krijgt een melding als je werk klaar is.",
+                "noteText": "AI-generatie duurt meestal 2-5 minuten, afhankelijk van de complexiteit van je verzoek. Je krijgt een melding als je Work klaar is.",
                 "errors": {
-                    "promptRequired": "Beschrijf alsjeblieft welk soort werk je wilt aanmaken",
-                    "unconfiguredProviders": "{providers} niet geconfigureerd. Ga naar Instellingen → Plugins om in te stellen voor genereren.",
-                    "nameRequired": "Werk-naam is verplicht",
-                    "slugRequired": "Werk-slug is verplicht",
-                    "slugTaken": "Deze slug bestaat al in je werken. Kies een andere.",
+                    "promptRequired": "Beschrijf wat voor Work je wilt aanmaken",
+                    "unconfiguredProviders": "{providers} niet geconfigureerd. Ga naar Instellingen → Plug-ins om ze in te stellen voordat je genereert.",
+                    "nameRequired": "Work-naam is verplicht",
+                    "slugRequired": "Work-slug is verplicht",
+                    "slugTaken": "Deze slug bestaat al in je Works. Kies een andere.",
                     "slugTooLong": "De slug mag maximaal {max} tekens lang zijn. Maak hem korter.",
-                    "descriptionRequired": "Werk-beschrijving is verplicht",
+                    "descriptionRequired": "Work-beschrijving is verplicht",
                     "githubRequired": "Verbind eerst je GitHub-account.",
-                    "createFailed": "Fout bij aanmaken werk"
+                    "createFailed": "Aanmaken van Work mislukt"
                 },
                 "success": {
-                    "started": "Werk-aanmaken gestart!",
+                    "started": "Work aangemaakt, inhoud wordt gegenereerd…",
                     "generating": "AI genereert content. Dit kan enkele minuten duren...",
-                    "created": "Werk succesvol aangemaakt!"
+                    "created": "Work succesvol aangemaakt!"
                 },
                 "advancedSettings": "Geavanceerde instellingen",
                 "advancedSubtitle": "Configureer organisatie- en repository-instellingen",
@@ -11244,10 +11244,10 @@
                 "organizationHelp": "Maak repositories aan onder een organisatie in plaats van je persoonlijke account",
                 "organizationNameLabel": "Organisatienaam",
                 "organizationNamePlaceholder": "Voer organisatienaam in",
-                "websiteTemplateHelperText": "Kies de Work-template die wordt gebruikt wanneer de Work-repository voor het eerst wordt aangemaakt.",
-                "slugLabel": "Work Slug",
+                "websiteTemplateHelperText": "Kies de Work-sjabloon die wordt gebruikt wanneer de Work-repository voor het eerst wordt aangemaakt.",
+                "slugLabel": "Work-slug",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "URL-vriendelijke aanduiding. Wordt automatisch gemaakt van de naam; bewerk hem om een andere te gebruiken."
             },
             "repo": {
                 "formTitle": "Nieuw Work — Repository",
@@ -11257,7 +11257,7 @@
                 "urlHelp": "Een GitHub-repository waartoe je toegang hebt. Die wordt ongewijzigd de data-repository van het Work.",
                 "nameLabel": "Work-naam",
                 "slugLabel": "Work-slug",
-                "slugHelp": "URL-vriendelijke identifier. Afgeleid van de repositorynaam — bewerk om te overschrijven.",
+                "slugHelp": "URL-vriendelijke aanduiding. Afgeleid van de repositorynaam; bewerk hem om een andere te gebruiken.",
                 "descriptionLabel": "Beschrijving",
                 "submitButton": "Repository registreren",
                 "creatingButton": "Registreren…",
@@ -11267,59 +11267,59 @@
                 "success": "Repository geregistreerd als Work",
                 "createFailed": "Repository registreren mislukt",
                 "noteTitle": "Let op:",
-                "noteText": "Voor een Repository-Work worden geen websitetemplate, provider-repository of deployment aangemaakt. Koppel de Git-provider die de repository host zodat agents deze kunnen klonen."
+                "noteText": "Voor een Repository-Work worden geen websitesjabloon, provider-repository of deployment aangemaakt. Koppel de Git-provider die de repository host, zodat agents deze kunnen klonen."
             },
             "manual": {
                 "title": "Handmatig aanmaken",
-                "subtitle": "Configureer je werk met volledige controle over elke instelling en optie",
+                "subtitle": "Configureer je Work met volledige controle over elke instelling en optie",
                 "configureNow": "Nu configureren",
-                "formTitle": "Werk handmatig aanmaken",
-                "formSubtitle": "Configureer je werk met volledige controle over elke instelling",
+                "formTitle": "Nieuw Work: handmatig instellen",
+                "formSubtitle": "Configureer je Work met volledige controle over elke instelling",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "Vooraf ingevuld op basis van een AI-suggestie.",
+                    "subtitle": "Pas gerust alles aan voordat je aanmaakt."
                 },
                 "basicInfo": "Basisinformatie",
-                "nameLabel": "Werk-naam *",
+                "nameLabel": "Work-naam *",
                 "namePlaceholder": "bijv. Awesome AI Tools",
-                "slugLabel": "Werk-slug *",
+                "slugLabel": "Work-slug *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Verbind eerst je GitHub-account.",
-                "slugHelp": "URL-vriendelijke identifier (alleen kleine letters, cijfers en koppeltekens)",
+                "slugHelp": "URL-vriendelijke aanduiding (alleen kleine letters, cijfers en koppeltekens)",
                 "descriptionLabel": "Beschrijving *",
                 "descriptionPlaceholder": "Een gecureerde lijst van de beste AI-tools en resources voor ontwikkelaars",
                 "advancedSettings": "Geavanceerde instellingen",
                 "advancedSubtitle": "Organisatie, aangepaste headers en meer",
                 "organizationLabel": "Aanmaken onder organisatie",
-                "organizationHelp": "Maak dit werk aan onder een GitHub-organisatie in plaats van je persoonlijke account",
+                "organizationHelp": "Maak dit Work aan onder een GitHub-organisatie in plaats van je persoonlijke account",
                 "organizationNameLabel": "Organisatienaam",
                 "organizationNamePlaceholder": "mijn-organisatie",
-                "websiteTemplateHelperText": "Kies de Work-template die wordt gebruikt wanneer de Work-repository voor het eerst wordt aangemaakt.",
+                "websiteTemplateHelperText": "Kies de Work-sjabloon die wordt gebruikt wanneer de Work-repository voor het eerst wordt aangemaakt.",
                 "headerLabel": "Aangepaste README-header",
                 "headerPlaceholder": "Voeg aangepaste content toe bovenaan je README-bestand",
                 "headerOverwrite": "Standaard header volledig vervangen",
                 "footerLabel": "Aangepaste README-footer",
                 "footerPlaceholder": "Voeg aangepaste content toe onderaan je README-bestand",
                 "footerOverwrite": "Standaard footer volledig vervangen",
-                "createButton": "Werk aanmaken",
-                "creatingButton": "Werk aanmaken...",
+                "createButton": "Work aanmaken",
+                "creatingButton": "Work aanmaken...",
                 "cancelButton": "Annuleren",
-                "nameRequired": "Werk-naam is verplicht",
-                "slugRequired": "Werk-slug is verplicht",
-                "descriptionRequired": "Werk-beschrijving is verplicht",
-                "createFailed": "Fout bij aanmaken werk",
+                "nameRequired": "Work-naam is verplicht",
+                "slugRequired": "Work-slug is verplicht",
+                "descriptionRequired": "Work-beschrijving is verplicht",
+                "createFailed": "Aanmaken van Work mislukt",
                 "success": {
-                    "created": "Werk succesvol aangemaakt!"
+                    "created": "Work succesvol aangemaakt!"
                 }
             },
             "import": {
                 "title": "Bestaande importeren",
-                "subtitle": "Importeer een werk vanuit een bestaande GitHub-repository",
+                "subtitle": "Importeer een Work vanuit een bestaande GitHub-repository",
                 "importNow": "Nu importeren",
                 "aiProviderSettings": "AI-provider",
-                "aiProviderSettingsDescription": "Kies welke AI-provider te gebruiken voor het parsen van de README",
-                "formTitle": "Werk importeren vanuit GitHub",
-                "formSubtitle": "Importeer items vanuit een bestaande GitHub-repository om je werk te maken",
+                "aiProviderSettingsDescription": "Kies welke AI-provider je wilt gebruiken om de README te parsen",
+                "formTitle": "Work importeren vanuit GitHub",
+                "formSubtitle": "Importeer items vanuit een bestaande GitHub-repository om je Work te maken",
                 "sync": {
                     "title": "Gesynchroniseerd houden",
                     "description": "Updates automatisch ophalen uit de bronrepository."
@@ -11342,7 +11342,7 @@
                 "urlPlaceholder": "https://github.com/owner/repository",
                 "urlHelp": "Voer de volledige URL van een GitHub-repository in",
                 "supportedFormats": {
-                    "title": "Ondersteunde repository-formats",
+                    "title": "Ondersteunde repositoryformaten",
                     "dataRepo": {
                         "title": "Data-repository",
                         "description": "Repositories met .works/works.yml en data/-mapstructuur"
@@ -11362,7 +11362,7 @@
                     "worksConfig": "Works-configrepository"
                 },
                 "badges": {
-                    "dataRepo": "Data Repo",
+                    "dataRepo": "Data-repo",
                     "awesomeReadme": "Awesome List",
                     "worksConfig": ".works/works.yml"
                 },
@@ -11372,22 +11372,22 @@
                     "schedule": "Schema: {cadence}",
                     "providers": "Providers: {providers}"
                 },
-                "nameLabel": "Werk-naam",
-                "namePlaceholder": "bijv. Mijn Awesome Werk",
+                "nameLabel": "Work-naam",
+                "namePlaceholder": "bijv. Mijn Awesome Work",
                 "advancedSettings": "Geavanceerde instellingen",
                 "advancedSubtitle": "Configureer organisatie- en repository-instellingen",
                 "attribution": {
                     "title": "Bronvermelding:",
-                    "text": "Dit werk verwijst naar {url} als bron"
+                    "text": "Dit Work verwijst naar {url} als bron"
                 },
                 "research": {
                     "title": "Import- en onderzoeksmodus",
                     "description": "Items uit de bronrepository worden gebruikt als onderzoeksseeds. De AI-pipeline ontdekt nieuwe items, herschrijft beschrijvingen en breidt de taxonomie uit.",
                     "seedDetected": "~{count} seed-items gedetecteerd",
                     "expansionFactor": "Uitbreidingsdoel",
-                    "expansionDescription": "Hoeveel keer groter moet de finale collectie zijn dan de bron?",
+                    "expansionDescription": "Hoeveel keer groter moet de uiteindelijke collectie zijn dan de bron?",
                     "recommendedMultiplier": "{value} (aanbevolen)",
-                    "preview": "~{seedCount} seed-items → doel ~{targetCount} finale items (~{newItems} nieuwe items om te ontdekken)",
+                    "preview": "~{seedCount} seed-items → doel ~{targetCount} items in totaal (~{newItems} nieuwe items om te ontdekken)",
                     "enrichmentOptions": "Verrijkingsopties",
                     "enrichDescriptions": "Beschrijvingen herschrijven",
                     "enrichDescriptionsHint": "AI herschrijft en breidt alle geïmporteerde beschrijvingen uit",
@@ -11396,30 +11396,30 @@
                     "parsePrIssues": "PR's en issues parsen",
                     "parsePrIssuesHint": "Extra items extraheren uit pull requests en issues",
                     "legalNote": "Opmerking:",
-                    "legalDescription": "Onderzoeksmodus gebruikt de bronrepository alleen als inputdata. De finale collectie bestaat voornamelijk uit nieuw ontdekte items met originele, AI-gegenereerde beschrijvingen. Broncontent wordt niet verbatim gekopieerd.",
+                    "legalDescription": "Onderzoeksmodus gebruikt de bronrepository alleen als invoergegevens. De uiteindelijke collectie bestaat voornamelijk uit nieuw ontdekte items met originele, door AI gegenereerde beschrijvingen. Inhoud uit de bron wordt niet letterlijk gekopieerd.",
                     "importButton": "Import en onderzoek starten",
                     "importingButton": "Onderzoeks-pipeline starten...",
                     "mainRepository": {
                         "title": "GitHub-repository",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Kies of Ever Works een gegenereerde README-repository moet aanmaken of de README-repository van de bron als belangrijkste referentie moet behouden.",
                         "clone": {
-                            "title": "Clone / recreate",
-                            "description": "Maak een nieuwe gegenereerde README-repository aan voor deze Work. De Data- en Work-repository worden nog steeds aangemaakt."
+                            "title": "Klonen / opnieuw aanmaken",
+                            "description": "Maak een nieuwe gegenereerde README-repository aan voor dit Work. De data- en Work-repository worden nog steeds aangemaakt."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "README van de bron hergebruiken",
                             "description": "Maak geen gegenereerde README-repository aan. Links naar de GitHub-repository verwijzen naar de oorspronkelijke README-repository."
                         }
                     }
                 },
                 "analyzeButton": "Repository analyseren",
-                "importButton": "Werk importeren",
+                "importButton": "Work importeren",
                 "importingButton": "Importeren...",
                 "backButton": "Terug",
                 "cancelButton": "Annuleren",
                 "importing": {
-                    "title": "Werk importeren",
-                    "subtitle": "Je werk instellen vanuit de bronrepository..."
+                    "title": "Work importeren",
+                    "subtitle": "Je Work wordt ingesteld vanuit de bronrepository..."
                 },
                 "repositorySelector": {
                     "title": "Repository selecteren",
@@ -11429,7 +11429,7 @@
                     "noResults": "Geen repositories die bij je zoekopdracht passen",
                     "tryAgain": "Opnieuw proberen",
                     "loadMore": "Meer laden",
-                    "showing": "Tonende {shown} van {total} repositories",
+                    "showing": "{shown} van {total} repositories getoond",
                     "today": "Vandaag",
                     "yesterday": "Gisteren",
                     "daysAgo": "{days} dagen geleden",
@@ -11451,21 +11451,21 @@
                     "repositoryWithItems": "Repository: {owner}/{repo} ({itemCount} items)",
                     "importCopy": {
                         "title": "Importeren en kopiëren",
-                        "description": "Maak nieuwe repositories met een kopie van de data. Beste voor forken of fris beginnen."
+                        "description": "Maak nieuwe repositories met een kopie van de data. Ideaal om te forken of opnieuw te beginnen."
                     },
                     "linkExisting": {
                         "title": "Bestaande koppelen",
                         "description": "Gebruik je bestaande repository direct. Geen kopiëren, wijzigingen synchroniseren automatisch."
                     },
                     "research": {
-                        "title": "Importeren en onderzoek",
+                        "title": "Importeren en onderzoeken",
                         "description": "Gebruik als onderzoeksseed, ontdek automatisch nieuwe items en verrijk content met AI."
                     },
                     "back": "Terug"
                 },
                 "linkConfirm": {
                     "title": "Repository koppelen",
-                    "descriptionMissing": "Sommige repositories niet gevonden. Je kunt doorgaan zonder of ze nu aanmaken.",
+                    "descriptionMissing": "Sommige repositories zijn niet gevonden. Je kunt zonder deze repositories doorgaan of ze nu aanmaken.",
                     "descriptionReady": "Alle repositories gevonden. Klaar om te koppelen.",
                     "dataRepo": "Data-repository",
                     "markdownRepo": "Markdown-repository",
@@ -11479,24 +11479,24 @@
                     "linking": "Koppelen...",
                     "linkRepos": "Repositories koppelen"
                 },
-                "detectionFailed": "We konden het format niet automatisch detecteren. Selecteer hoe deze repository te importeren.",
+                "detectionFailed": "We konden het formaat niet automatisch detecteren. Kies hoe je deze repository wilt importeren.",
                 "detectionFailedMissingConfig": "Geen ondersteunde configuratie gevonden. Voeg .works/works.yml toe aan de repository, of kies een handmatig importformaat hieronder.",
                 "errors": {
                     "urlRequired": "Voer een GitHub-repository-URL in",
-                    "unsupportedFormat": "Dit repository-format wordt niet ondersteund. Gebruik een Data-repository of Awesome List-format.",
+                    "unsupportedFormat": "Dit repositoryformaat wordt niet ondersteund. Gebruik het formaat Data-repository of Awesome List.",
                     "analyzeFailed": "Fout bij analyseren repository",
                     "analyzeForLinkingFailed": "Fout bij analyseren voor koppelen",
-                    "nameRequired": "Werk-naam is verplicht",
+                    "nameRequired": "Work-naam is verplicht",
                     "noAnalysis": "Analyseer eerst een repository",
                     "githubRequired": "Verbind eerst je GitHub-account",
                     "providerRequired": "Selecteer eerst een git-provider",
-                    "importFailed": "Fout bij importeren werk",
-                    "linkFailed": "Fout bij koppelen werk",
-                    "providerNotConfigured": "{provider} is niet geconfigureerd. Ga naar Instellingen → Plugins om in te stellen voor importeren."
+                    "importFailed": "Importeren van Work mislukt",
+                    "linkFailed": "Koppelen van Work mislukt",
+                    "providerNotConfigured": "{provider} is niet geconfigureerd. Ga naar Instellingen → Plug-ins om deze in te stellen voordat je importeert."
                 },
                 "success": {
-                    "started": "Import gestart! Doorsturen naar je werk...",
-                    "linked": "Werk succesvol gekoppeld"
+                    "started": "Import gestart! Je wordt doorgestuurd naar je Work...",
+                    "linked": "Work succesvol gekoppeld"
                 },
                 "slugConflict": {
                     "title": "Repository-naamconflict",
@@ -11504,69 +11504,69 @@
                     "useSuggestion": "Gebruik \"{slug}\" in plaats daarvan"
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "Wat voor soort Work wil je bouwen?",
+            "or": "of",
             "kinds": {
                 "website": "Website",
-                "landing-page": "Landing Page",
+                "landing-page": "Landingspagina",
                 "blog": "Blog",
                 "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "awesome-repo": "Awesome-repo",
+                "knowledge-base": "Kennisbank",
                 "repo": "Repository",
                 "app": "App",
-                "store": "Store"
+                "store": "Winkel"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "Een bestaande code-repository als Work — taken, doelen en fleet-runs koppelen eraan. Er wordt niets gegenereerd of gedeployed.",
+                "website": "Een website met meerdere pagina’s voor een bedrijf, dienst of merk: gegenereerde inhoud + code.",
+                "landing-page": "Eén gerichte pagina: wachtlijsten, productlanceringen, aanmeldingen voor webinars, leads verzamelen.",
+                "blog": "Een blog met categorieën, RSS, codemarkering en inhoud die klaar is voor SEO.",
+                "directory": "Een samengestelde directory-site met zoeken, filters en gestructureerde itemgegevens.",
+                "awesome-repo": "Een repo met een awesome-lijst: markdown-index, links per categorie en metadata die je kunt vernieuwen.",
+                "knowledge-base": "Een helpcentrum met praktische handleidingen en naslagartikelen, gegroepeerd in secties.",
+                "repo": "Een bestaande code-repository als Work: taken, doelen en Fleet-runs worden eraan gekoppeld. Er wordt niets gegenereerd of gedeployed.",
                 "app": "Draai en ontwikkel elke GitHub-repository verder: koppel of fork hem en kies daarna waar hij draait.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Een productcatalogus: producten met prijzen, categorieën en tags, die elk naar een eigen pagina linken. Nog zonder online betalen."
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "Voeg een beschrijving toe (minimaal 10 tekens) om te beginnen.",
+                "submitTitle": "Aanmaken met AI"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "Work handmatig aanmaken",
+                "import": "Bestaand Work importeren"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Een campagne starten",
+                "title": "Een campagne starten",
+                "subtitle": "Beschrijf de campagne en wij richten alles voor de go-to-market in: een campagne-Work, een doel voor de doelstelling, de kant-en-klare go-to-market-agents en taken voor de eerste fasen van de pipeline.",
+                "nameLabel": "Naam van de campagne",
+                "namePlaceholder": "Lancering voor ontwikkelaars Q3",
+                "objectiveLabel": "Doelstelling",
+                "objectivePlaceholder": "25 gekwalificeerde demo’s boeken met platformengineeringteams",
+                "targetLabel": "Streefwaarde (optioneel)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "demo’s",
+                "channelsLabel": "Kanalen (optioneel)",
+                "channelsPlaceholder": "e-mail, linkedin, nieuwsbrief",
+                "channelsHelper": "Gescheiden door komma’s. Worden als labels vastgelegd op de pipelinetaken die aan het begin worden aangemaakt.",
+                "submit": "Campagne starten",
+                "submitting": "Je campagne wordt ingericht…",
+                "success": "Campagne “{name}” is klaar",
+                "failed": "De campagne kon niet worden gestart",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Wat er wordt ingericht",
+                    "work": "Een Work van het type campagne",
+                    "goal": "Een doel waarin de doelstelling is vastgelegd",
+                    "agents": "De kant-en-klare go-to-market-agents",
+                    "tasks": "Taken voor de eerste fasen van de pipeline",
+                    "pipeline": "De go-to-market-pipeline als voorkeurspipeline van dit Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "De go-to-market-pipeline kon niet aan dit Work worden vastgezet; runs detecteren in plaats daarvan automatisch een pipeline."
             },
             "app": {
                 "composerPlaceholder": "bijv. \"https://github.com/owner/repo — een open-source-app waarvan je een eigen kopie wilt\"",
-                "formTitle": "Nieuwe App Work",
+                "formTitle": "Nieuw App Work",
                 "formSubtitle": "Begin met een willekeurige GitHub-repository. Ever Works koppelt hem of maakt een eigen kopie voor je, en helpt je daarna om hem te draaien en verder aan te passen.",
                 "urlLabel": "Repository-URL",
                 "urlPlaceholder": "https://github.com/owner/repo",
@@ -11595,7 +11595,7 @@
                 "blueprintBadge": {
                     "verified": "Geverifieerde Blueprint",
                     "available": "Blueprint beschikbaar",
-                    "none": "Geen Blueprint — een agent zoekt uit hoe hij moet draaien",
+                    "none": "Geen Blueprint: een agent zoekt uit hoe de app moet draaien",
                     "unavailable": "Blueprint-controle niet beschikbaar"
                 },
                 "existingAppWork": "Je hebt al een App Work voor deze repository: {name}.",
@@ -11624,7 +11624,7 @@
                 "ownerOrganization": "organisatie",
                 "ownerNotChecked": "niet gecontroleerd op een bestaande fork",
                 "existingFork": "Je hebt al een fork: {fullName}. Ever Works gebruikt die.",
-                "privateCopyTradeOff": "Een privékopie is op GitHub niet gekoppeld aan het origineel, dus kan er geen pull requests naar het oorspronkelijke project mee worden geopend. Upstream-wijzigingen komen binnen als pull requests in je kopie.",
+                "privateCopyTradeOff": "Een privékopie is op GitHub niet gekoppeld aan het origineel, dus kun je er geen pull requests mee openen naar het oorspronkelijke project. Upstream-wijzigingen komen binnen als pull requests in je kopie.",
                 "linkSetupNote": "Ever Works opent een pull request die één bestand toevoegt: .works/works.yml. Merge hem om af te ronden.",
                 "existingForkSetupNote": "Ever Works heeft deze fork niet aangemaakt, dus wordt er een pull request geopend die .works/works.yml toevoegt.",
                 "linkSetupNoteBlueprint": "Ever Works opent een pull request die .works/works.yml en de bestanden van de Blueprint toevoegt. Merge hem om af te ronden.",
@@ -11633,7 +11633,11 @@
                 "promptHint": "De Blueprint {name} vraagt om deze waarden. Je kunt ze later wijzigen in Instellingen.",
                 "promptRequired": "Verplicht",
                 "promptsIncomplete": "Vul eerst de waarden in die de app nodig heeft.",
-                "autoProvision": "Laat een agent uitzoeken hoe hij moet draaien",
+                "handoff": {
+                    "blueprintNotFound": "De app die je op Ever Platform hebt gekozen, staat hier niet in de Apps-catalogus. Kies hieronder een app, of plak een repository.",
+                    "forInstall": "Je hebt deze app op Ever Platform geïnstalleerd. De App die je hier aanmaakt, is de App waar die installatie voor bedoeld is."
+                },
+                "autoProvision": "Laat een agent uitzoeken hoe de app moet draaien",
                 "autoProvisionHelp": "Start zodra de repository klaar is. Dit verbruikt AI-tokens en buildrunner-minuten, binnen de provisioninglimieten. Je kunt het annuleren, of dit uitvinken en het later starten vanuit het Overzicht met Provision.",
                 "deployTargetTitle": "Waar moet hij draaien?",
                 "deployTargets": {
@@ -11659,10 +11663,10 @@
                 "nameLabel": "Naam",
                 "slugLabel": "Slug",
                 "descriptionLabel": "Beschrijving",
-                "slugHelp": "URL-vriendelijke identificatie. Afgeleid van de repositorynaam — bewerk om te overschrijven.",
+                "slugHelp": "URL-vriendelijke aanduiding. Afgeleid van de repositorynaam; bewerk hem om een andere te gebruiken.",
                 "invalidSlug": "Gebruik alleen kleine letters, cijfers en koppeltekens, bijvoorbeeld tasks-app",
                 "cancel": "Annuleren",
-                "createFailed": "Kon de App Work niet maken. Probeer het opnieuw.",
+                "createFailed": "Kon het App Work niet maken. Probeer het opnieuw.",
                 "success": {
                     "link": "App Work gemaakt.",
                     "fork": "Fork aangevraagd — we laten het je weten zodra hij klaar is.",
@@ -11687,7 +11691,7 @@
                     "copy_name_unavailable": "{owner} heeft al repository's met de namen {name} tot en met {name}-copy-5.",
                     "in_use_by_another_account": "Een ander account gebruikt deze repository al in Ever Works. Vraag de eigenaar om je als lid toe te voegen.",
                     "app_work_exists": "Je hebt al een App Work voor {fullName}: {workName}.",
-                    "create_in_progress": "Deze App Work wordt al gemaakt.",
+                    "create_in_progress": "Dit App Work wordt al gemaakt.",
                     "rate_limited": "GitHub beperkt het aantal verzoeken van je account. Probeer het opnieuw om {time}.",
                     "managed_hosting_unavailable": "Binnenkort beschikbaar — beheerde hosting voor apps is nog niet open.",
                     "cluster_target_unavailable": "Er is geen deploymentoptie geïnstalleerd die apps kan draaien.",
@@ -12737,13 +12741,13 @@
             "title": "Sjablonen",
             "subtitle": "Blader door de ingebouwde Work-sjablonen, beheer je aangepaste catalogus, en bepaal welke sjabloon nieuwe Works gebruiken.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "Missiesjablonen",
+                "work": "Work-sjablonen",
+                "website": "Websitesjablonen"
             },
             "actions": {
                 "addTemplate": "Aangepaste sjabloon toevoegen",
-                "customizeTemplate": "Create with AI",
+                "customizeTemplate": "Aanmaken met AI",
                 "refreshTemplates": "Sjablonen verversen"
             },
             "hero": {
@@ -12752,7 +12756,7 @@
             },
             "stats": {
                 "defaultLabel": "Actieve standaard",
-                "defaultHint": "Nieuwe werken beginnen met deze sjabloon tenzij je deze per werk overschrijft.",
+                "defaultHint": "Nieuwe Works beginnen met deze sjabloon, tenzij je dat per Work anders instelt.",
                 "builtInLabel": "Ingebouwd",
                 "builtInHint": "Onderhouden Ever Works‑sjablonen.",
                 "customLabel": "Aangepast",
@@ -12769,7 +12773,7 @@
                 "builtIn": "Ingebouwd",
                 "custom": "Aangepast",
                 "standard": "Standaard",
-                "forked": "Forked",
+                "forked": "Geforkt",
                 "customUrl": "Aangepaste URL",
                 "standardSource": "Ever Works standaard",
                 "forkedSource": "Geforkt naar je GitHub",
@@ -12777,31 +12781,31 @@
                 "default": "Standaard",
                 "defaultSelected": "Standaard geselecteerd",
                 "makeDefault": "Maak standaard",
-                "fork": "Fork",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "fork": "Forken",
+                "useTemplate": "Gebruiken",
+                "useTemplateFull": "Deze sjabloon gebruiken",
+                "moreActions": "Meer acties",
                 "edit": "Bewerken",
                 "archive": "Archiveren",
-                "customizeAgain": "Customize again",
-                "viewStatus": "View customization status",
+                "customizeAgain": "Opnieuw aanpassen",
+                "viewStatus": "Aanpassingsstatus bekijken",
                 "catalogOnly": "Catalogus-item",
                 "openRepository": "Repository openen",
-                "previewAlt": "{name} preview",
+                "previewAlt": "Voorbeeld van {name}",
                 "frameworkAgnostic": "Framework‑onafhankelijk",
-                "branch": "Tak: {branch}",
-                "syncBranches": "{count} sync‑takken",
+                "branch": "Branch: {branch}",
+                "syncBranches": "{count} sync-branches",
                 "betaBranch": "Bèta: {branch}",
                 "noDescription": "Nog geen beschrijving.",
                 "status": {
-                    "pending": "Queued",
-                    "forking": "Forking",
-                    "customizing": "Customizing",
-                    "pushing": "Pushing",
-                    "succeeded": "Customized",
-                    "failed": "Last run failed"
+                    "pending": "In wachtrij",
+                    "forking": "Wordt geforkt",
+                    "customizing": "Wordt aangepast",
+                    "pushing": "Wordt gepusht",
+                    "succeeded": "Aangepast",
+                    "failed": "Laatste run mislukt"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "Synchroniseren met basis"
             },
             "dialog": {
                 "title": "Aangepaste sjabloon toevoegen",
@@ -12810,7 +12814,7 @@
                 "editDescription": "Werk de weergegevens en preview‑afbeelding bij die worden gebruikt voor deze aangepaste sjabloon in je catalogus.",
                 "repositoryUrlLabel": "GitHub‑repository‑URL",
                 "repositoryUrlPlaceholder": "https://github.com/your-org/your-template",
-                "repositoryUrlLockedHelp": "De bronsrepository‑URL kan niet worden gewijzigd nadat de sjabloon is toegevoegd.",
+                "repositoryUrlLockedHelp": "De bronrepository-URL kan niet worden gewijzigd nadat de sjabloon is toegevoegd.",
                 "nameLabel": "Sjabloonnaam",
                 "namePlaceholder": "Optionele weergavenaam",
                 "frameworkLabel": "Framework",
@@ -12821,26 +12825,26 @@
                 "previewImageHelp": "Optioneel. Gebruik een gecureerde screenshot als je de GitHub‑repository‑preview wilt overschrijven.",
                 "descriptionLabel": "Korte beschrijving",
                 "descriptionPlaceholder": "Waarvoor deze sjabloon het meest geschikt is",
-                "branchLabel": "Standaardtak",
+                "branchLabel": "Standaardbranch",
                 "branchPlaceholder": "main",
-                "branchHelp": "Laat leeg om standaard op main te worden.",
-                "betaBranchLabel": "Bèta‑tak",
+                "branchHelp": "Laat leeg om standaard main te gebruiken.",
+                "betaBranchLabel": "Bèta-branch",
                 "betaBranchPlaceholder": "beta",
-                "betaBranchHelp": "Optioneel. Tak die wordt gebruikt voor bèta‑implementaties.",
+                "betaBranchHelp": "Optioneel. Branch die wordt gebruikt voor bèta-deployments.",
                 "cancel": "Annuleren",
                 "submit": "Sjabloon opslaan",
                 "saveChanges": "Wijzigingen opslaan"
             },
             "forkDialog": {
                 "title": "Standaardsjabloon forken",
-                "description": "Maak je eigen GitHub‑kopie van deze standaardsjabloon, voeg het toe aan je catalogus en stel het in als standaard voor nieuwe werken.",
+                "description": "Maak je eigen GitHub-kopie van deze standaardsjabloon, voeg hem toe aan je catalogus en stel hem in als standaard voor nieuwe Works.",
                 "sourceLabel": "Sjabloonbron",
                 "targetLabel": "Fork‑bestemming",
                 "targetPlaceholder": "Selecteer een GitHub‑account of organisatie",
                 "targetHelp": "De fork wordt gemaakt onder {target}.",
                 "personalTarget": "Persoonlijk account ({login})",
                 "organizationTarget": "Organisatie ({login})",
-                "noTargets": "Verbind GitHub en laad je organisaties voordat je een sjabloon fork.",
+                "noTargets": "Verbind GitHub en laad je organisaties voordat je een sjabloon forkt.",
                 "resultLabel": "Nieuwe repository",
                 "none": "jouw geselecteerde account",
                 "cancel": "Annuleren",
@@ -12848,7 +12852,7 @@
             },
             "archiveDialog": {
                 "title": "Aangepaste sjabloon archiveren",
-                "description": "Archiveer deze sjabloon uit je catalogus. Je kunt alleen sjablonen archiveren die momenteel niet aan enige werken zijn toegewezen.",
+                "description": "Archiveer deze sjabloon uit je catalogus. Je kunt alleen sjablonen archiveren die momenteel aan geen enkel Work zijn toegewezen.",
                 "templateLabel": "Sjabloon",
                 "cancel": "Annuleren",
                 "submit": "Sjabloon archiveren"
@@ -12864,92 +12868,92 @@
                 "repositoryUrlInvalid": "Voer een geldige GitHub‑repository‑URL in, bijvoorbeeld https://github.com/eigenaar/repository.",
                 "forkTargetRequired": "Kies een GitHub‑account of organisatie voor de fork.",
                 "addSuccess": "Sjabloon opgeslagen vanuit GitHub‑URL.",
-                "addFailed": "Mislukt om sjabloon op te slaan.",
+                "addFailed": "De sjabloon kon niet worden opgeslagen.",
                 "updateSuccess": "Sjabloongegevens bijgewerkt.",
-                "updateFailed": "Mislukt om sjabloongegevens bij te werken.",
+                "updateFailed": "De sjabloongegevens konden niet worden bijgewerkt.",
                 "archiveSuccess": "Sjabloon gearchiveerd uit je catalogus.",
-                "archiveFailed": "Mislukt om sjabloon te archiveren.",
-                "forkSuccess": "Geforkt {repository}, toegevoegd aan je catalogus, en ingesteld als jouw standaard.",
+                "archiveFailed": "De sjabloon kon niet worden gearchiveerd.",
+                "forkSuccess": "{repository} is geforkt, aan je catalogus toegevoegd en ingesteld als je standaard.",
                 "forkExisting": "{repository} zat al in je catalogus en is nu je standaard geforkte sjabloon.",
-                "forkFailed": "Mislukt om sjabloon te forken.",
+                "forkFailed": "De sjabloon kon niet worden geforkt.",
                 "refreshSuccess": "Sjablonencatalogus vernieuwd.",
-                "refreshFailed": "Mislukt om sjablonen te vernieuwen.",
+                "refreshFailed": "De sjablonen konden niet worden vernieuwd.",
                 "defaultUpdated": "Standaardsjabloon bijgewerkt.",
-                "defaultFailed": "Mislukt om standaardsjabloon bij te werken.",
-                "customizeFailed": "Failed to start template customization.",
-                "customizationSucceeded": "Template customization completed.",
-                "customizationFailed": "Template customization failed.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "defaultFailed": "De standaardsjabloon kon niet worden bijgewerkt.",
+                "customizeFailed": "Het aanpassen van de sjabloon kon niet worden gestart.",
+                "customizationSucceeded": "De sjabloon is aangepast.",
+                "customizationFailed": "Het aanpassen van de sjabloon is mislukt.",
+                "syncBaseSuccess": "Sjabloon gesynchroniseerd met de basis.",
+                "syncBaseUpToDate": "De sjabloon is al bijgewerkt tot de versie van de basis.",
+                "syncBaseFailed": "De sjabloon kon niet met de basis worden gesynchroniseerd."
             },
             "customizeDialog": {
-                "title": "Create a custom template with AI",
-                "titleIterate": "Customize {name} again",
-                "titleStatus": "Customization status — {name}",
-                "description": "We duplicate a base template into a new repo in your GitHub account, then run your chosen AI agent against it to apply UI-only changes. Functionality stays untouched.",
-                "descriptionIterate": "Run another round of agent edits on the same repository. A new commit is pushed each time.",
-                "descriptionStatus": "Live status of the latest customization run for this template.",
-                "templateLabel": "Template",
-                "templateIterateHelp": "Re-running on this existing custom template's repository.",
-                "nameLabel": "Template name",
-                "namePlaceholder": "e.g. Dark Purple Theme",
-                "nameHelp": "Shown in your catalog and used to name the new GitHub repo.",
-                "baseLabel": "Base template",
-                "baseHelp": "Only bases marked AI-customizable are listed.",
-                "providerLabel": "Code-edit agent",
-                "providerHelp": "Pick one of your installed code-edit plugins. The default is preselected.",
-                "aiProviderLabel": "AI provider",
-                "aiProviderHelp": "{plugin} runs against an external LLM — pick which one to use.",
-                "targetLabel": "GitHub destination",
-                "targetHelp": "Where to create the new repo. Personal account or an org you belong to.",
-                "personalTarget": "Personal account ({login})",
-                "organizationTarget": "Organization ({login})",
-                "promptLabel": "Describe the UI you want",
-                "promptPlaceholder": "Example: switch to a dark theme with subtle purple accents, rounded corners, and a more modern serif headline font.",
-                "promptIteratePlaceholder": "Example: increase the sidebar contrast and switch the headline font to Inter.",
-                "promptHelp": "Be specific about styling. New features are out of scope — UI only.",
-                "submit": "Create custom template",
-                "submitIterate": "Run customization",
-                "retry": "Retry",
-                "cancel": "Cancel",
-                "done": "Done",
-                "successHelp": "Your custom template is ready. It now appears in your catalog.",
+                "title": "Een aangepaste sjabloon maken met AI",
+                "titleIterate": "{name} opnieuw aanpassen",
+                "titleStatus": "Aanpassingsstatus: {name}",
+                "description": "We dupliceren een basissjabloon naar een nieuwe repo in je GitHub-account en laten de AI-agent van je keuze daar alleen de UI aanpassen. De functionaliteit blijft ongewijzigd.",
+                "descriptionIterate": "Voer nog een ronde agentbewerkingen uit op dezelfde repository. Elke keer wordt er een nieuwe commit gepusht.",
+                "descriptionStatus": "Actuele status van de laatste aanpassing van deze sjabloon.",
+                "templateLabel": "Sjabloon",
+                "templateIterateHelp": "Wordt opnieuw uitgevoerd op de repository van deze bestaande aangepaste sjabloon.",
+                "nameLabel": "Sjabloonnaam",
+                "namePlaceholder": "bijv. Donkerpaars thema",
+                "nameHelp": "Wordt getoond in je catalogus en gebruikt als naam voor de nieuwe GitHub-repo.",
+                "baseLabel": "Basissjabloon",
+                "baseHelp": "Alleen basissjablonen die met AI kunnen worden aangepast, staan in de lijst.",
+                "providerLabel": "Agent voor codebewerking",
+                "providerHelp": "Kies een van je geïnstalleerde plug-ins voor codebewerking. De standaard is al geselecteerd.",
+                "aiProviderLabel": "AI-provider",
+                "aiProviderHelp": "{plugin} werkt met een externe LLM: kies welke je wilt gebruiken.",
+                "targetLabel": "GitHub-bestemming",
+                "targetHelp": "Waar de nieuwe repo wordt aangemaakt. Je persoonlijke account of een organisatie waar je lid van bent.",
+                "personalTarget": "Persoonlijk account ({login})",
+                "organizationTarget": "Organisatie ({login})",
+                "promptLabel": "Beschrijf de UI die je wilt",
+                "promptPlaceholder": "Voorbeeld: schakel over naar een donker thema met subtiele paarse accenten, afgeronde hoeken en een moderner schreeflettertype voor de koppen.",
+                "promptIteratePlaceholder": "Voorbeeld: verhoog het contrast van de zijbalk en verander het lettertype van de koppen in Inter.",
+                "promptHelp": "Wees specifiek over de vormgeving. Nieuwe functies vallen hier niet onder: alleen de UI.",
+                "submit": "Aangepaste sjabloon maken",
+                "submitIterate": "Aanpassing uitvoeren",
+                "retry": "Opnieuw",
+                "cancel": "Annuleren",
+                "done": "Klaar",
+                "successHelp": "Je aangepaste sjabloon is klaar. Hij staat nu in je catalogus.",
                 "status": {
-                    "pending": "Queued…",
-                    "forking": "Provisioning the new repo…",
-                    "customizing": "Agent is applying your changes…",
-                    "pushing": "Pushing changes…",
-                    "succeeded": "Customization completed successfully.",
-                    "failed": "Customization failed."
+                    "pending": "In wachtrij…",
+                    "forking": "De nieuwe repo wordt ingericht…",
+                    "customizing": "De agent voert je wijzigingen door…",
+                    "pushing": "Wijzigingen worden gepusht…",
+                    "succeeded": "De aanpassing is voltooid.",
+                    "failed": "De aanpassing is mislukt."
                 },
                 "toast": {
-                    "started": "Customization started — this typically takes a few minutes.",
-                    "success": "Template customized successfully.",
-                    "failed": "Template customization failed.",
-                    "startFailed": "Could not start the customization."
+                    "started": "De aanpassing is gestart. Dit duurt meestal een paar minuten.",
+                    "success": "De sjabloon is aangepast.",
+                    "failed": "Het aanpassen van de sjabloon is mislukt.",
+                    "startFailed": "De aanpassing kon niet worden gestart."
                 },
                 "messages": {
-                    "nameRequired": "Template name is required.",
-                    "baseRequired": "Choose a base template.",
-                    "providerRequired": "Choose a code-edit agent.",
-                    "aiProviderRequired": "Choose an AI provider for the selected agent.",
-                    "promptTooShort": "Describe the changes in at least a few words.",
-                    "noCustomizableBases": "No customizable base templates are available.",
-                    "noProviders": "No code-edit agent plugins are installed or enabled. Install one from the plugin catalog (e.g. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} requires an AI provider, but none are installed or enabled. Install one (e.g. openai, anthropic, google) from the plugin catalog.",
-                    "noTargets": "Connect a GitHub account to choose a destination.",
-                    "browsePlugins": "Browse plugin catalog",
-                    "noRuns": "No customization runs yet for this template."
+                    "nameRequired": "De sjabloonnaam is verplicht.",
+                    "baseRequired": "Kies een basissjabloon.",
+                    "providerRequired": "Kies een agent voor codebewerking.",
+                    "aiProviderRequired": "Kies een AI-provider voor de geselecteerde agent.",
+                    "promptTooShort": "Beschrijf de wijzigingen in minstens een paar woorden.",
+                    "noCustomizableBases": "Er zijn geen basissjablonen beschikbaar die je kunt aanpassen.",
+                    "noProviders": "Er zijn geen agentplug-ins voor codebewerking geïnstalleerd of ingeschakeld. Installeer er een uit de plug-incatalogus (bijv. claude-code, codex, gemini, opencode).",
+                    "noAiProviders": "{plugin} heeft een AI-provider nodig, maar er is er geen geïnstalleerd of ingeschakeld. Installeer er een (bijv. openai, anthropic, google) uit de plug-incatalogus.",
+                    "noTargets": "Koppel een GitHub-account om een bestemming te kiezen.",
+                    "browsePlugins": "Plug-incatalogus bekijken",
+                    "noRuns": "Nog geen aanpassingen uitgevoerd voor deze sjabloon."
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "Synchroniseren met basissjabloon",
+                "description": "Synchroniseer deze aangepaste sjabloon met de nieuwste code van de ingebouwde basissjabloon.",
+                "templateLabel": "Aangepaste sjabloon",
+                "cancel": "Annuleren",
+                "submit": "Synchroniseren en vervangen",
+                "warning": "Dit vervangt de repository van de aangepaste sjabloon door de nieuwste code van de basissjabloon en pusht die daarna naar GitHub. Vormgeving door AI en handmatige codewijzigingen in de sjabloonrepo kunnen worden overschreven."
             }
         },
         "templateSelector": {
@@ -12962,11 +12966,11 @@
             "typeLabel": "Sjabloontype",
             "chipType": {
                 "website": "Website",
-                "landing": "Landing",
+                "landing": "Landingspagina",
                 "blog": "Blog",
                 "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "store": "Winkel",
+                "company": "Bedrijf",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Sjablonen zoeken…",
@@ -12979,17 +12983,17 @@
             "resultCount": "{count, plural, =0 {Geen sjablonen} one {# sjabloon} other {# sjablonen}}",
             "origin": {
                 "standard": "Standaard",
-                "forked": "Forked",
+                "forked": "Geforkt",
                 "customUrl": "Aangepaste URL"
             },
             "state": {
                 "defaultBadge": "Geërfde standaard",
-                "inheritedTitle": "Standaardsjabloon gebruiken",
-                "inheritedDescription": "Dit werk volgt je huidige standaardsjabloon totdat je een specifieke sjabloon vastzet.",
+                "inheritedTitle": "Standaardsjabloon in gebruik",
+                "inheritedDescription": "Dit Work volgt je huidige standaardsjabloon totdat je een specifieke sjabloon vastzet.",
                 "pinnedTitle": "Vastgezette sjabloon",
-                "pinnedDescription": "Dit werk blijft deze sjabloon gebruiken, zelfs als je standaard later verandert."
+                "pinnedDescription": "Dit Work blijft deze sjabloon gebruiken, zelfs als je standaard later verandert."
             },
-            "noBlueprintsForKind": "Er zijn nog geen blueprints voor dit soort Work."
+            "noBlueprintsForKind": "Er zijn nog geen Blueprints voor dit soort Work."
         },
         "workPlugins": {
             "title": "Work-plug-ins",
@@ -13574,15 +13578,15 @@
         "workKind": {
             "label": "Type",
             "website": "Website",
-            "landing-page": "Landing Page",
+            "landing-page": "Landingspagina",
             "blog": "Blog",
             "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "awesome-repo": "Awesome-repo",
             "repo": "Repository",
             "app": "App",
             "knowledge-base": "Kennisbank",
             "store": "Winkel",
-            "company": "Company",
+            "company": "Bedrijf",
             "campaign": "Campagne",
             "project": "Project",
             "default": "Work"

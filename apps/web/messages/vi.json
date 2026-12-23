@@ -1086,35 +1086,35 @@
                 "titleWithName": "Ý tưởng"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Tạo tác nhân mới giới hạn trong Idea",
-                "refresh": "Suggest more"
+                "accept": "Dựng",
+                "viewWork": "Xem Work",
+                "dismiss": "Bỏ qua",
+                "dismissAria": "Bỏ qua ý tưởng này",
+                "createAgent": "Tạo Agent mới giới hạn trong Ý tưởng",
+                "refresh": "Gợi ý thêm"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "Đang tạo ý tưởng",
+                "subtitle": "Các gợi ý dành riêng cho bạn sẽ xuất hiện ở đây ngay khi sẵn sàng."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "Hiện chưa có ý tưởng nào.",
+                "subtitle": "Các gợi ý mới sẽ xuất hiện ở đây khi sẵn sàng."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "Đã đạt giới hạn hằng ngày. Hãy thử lại vào ngày mai.",
+                "generic": "Không thể làm mới ý tưởng. Vui lòng thử lại."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "Plugin gợi ý"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Mạng chập chờn",
+                "transient-rate-limit": "Bị giới hạn tốc độ",
+                "transient-upstream-5xx": "Lỗi dịch vụ bên ngoài",
+                "transient-plugin": "Plugin hết thời gian chờ",
+                "permanent-invalid-input": "Dữ liệu nhập không hợp lệ",
+                "permanent-unknown": "Dựng thất bại"
             }
         },
         "missionsPreview": {
@@ -4789,7 +4789,7 @@
                     "cancelled": "Đã hủy"
                 }
             },
-            "add": "Add"
+            "add": "Thêm"
         },
         "settings": {
             "title": "Cài đặt",
@@ -11062,78 +11062,78 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Bắt đầu điều gì đó mới",
+            "subtitle": "Hãy cho chúng tôi biết bạn muốn xây dựng gì. Chọn một loại bên dưới để định hướng kết quả.",
+            "promptLabel": "Bạn muốn xây dựng gì?",
+            "promptPlaceholder": "Mô tả điều bạn muốn, vd. “Danh sách tuyển chọn hằng tuần các tác nhân lập trình AI mới” hoặc “Trang đích cho đợt ra mắt SaaS của tôi”.",
+            "chipLabel": "Chọn loại",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
+                "mission": "Sứ mệnh",
+                "idea": "Ý tưởng",
+                "website": "Trang web",
+                "landing-page": "Trang đích",
                 "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "directory": "Danh bạ",
+                "awesome-repo": "Kho mã Awesome",
+                "knowledge-base": "Cơ sở tri thức",
                 "repo": "Kho mã",
-                "company": "Company",
+                "company": "Công ty",
                 "agent": "Agent",
                 "task": "Task",
-                "app": "App",
-                "store": "Store"
+                "app": "Ứng dụng",
+                "store": "Cửa hàng"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "Một kho mã nguồn hiện có dưới dạng Work — Task, Goal và các lượt chạy fleet gắn vào đó. Không có gì được tạo ra hay triển khai.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "mission": "Một Mục tiêu lâu dài mà Agent liên tục thực hiện, tạo Ý tưởng theo lịch hoặc một lần.",
+                "idea": "Một bản mô tả ngắn dùng một lần, được Agent biến thành kế hoạch Work mà bạn có thể dựng.",
+                "agent": "Một đồng đội AI hoạt động trên các Sứ mệnh, Works hoặc toàn bộ không gian làm việc của bạn.",
+                "task": "Một mục có thể theo dõi, được giao cho một người hoặc một Agent.",
+                "website": "Trang web nhiều trang cho doanh nghiệp, dịch vụ hoặc thương hiệu, với nội dung và mã được tạo tự động.",
+                "landing-page": "Trang web một trang có mục đích rõ ràng: danh sách chờ, ra mắt sản phẩm, đăng ký hội thảo trực tuyến, thu thập khách hàng tiềm năng.",
+                "blog": "Blog có chuyên mục, RSS, tô sáng mã và nội dung sẵn sàng cho SEO.",
+                "directory": "Trang danh bạ được tuyển chọn, có tìm kiếm, bộ lọc và dữ liệu mục có cấu trúc.",
+                "awesome-repo": "Kho mã dạng danh sách awesome: mục lục Markdown, liên kết theo danh mục và siêu dữ liệu có thể làm mới.",
+                "knowledge-base": "Trung tâm trợ giúp gồm các bài hướng dẫn và bài tham khảo, được nhóm theo từng phần.",
+                "repo": "Một kho mã nguồn hiện có dưới dạng Work: Task, Mục tiêu và các lượt chạy fleet gắn vào đó. Không có gì được tạo ra hay triển khai.",
+                "company": "Đăng ký một pháp nhân mới. Pháp nhân này sẽ trở thành một Tổ chức trong tài khoản của bạn.",
                 "app": "Chạy và phát triển bất kỳ kho mã GitHub nào — liên kết hoặc fork nó, rồi chọn nơi nó chạy.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Danh mục sản phẩm: các sản phẩm có giá, chuyên mục và thẻ, mỗi sản phẩm liên kết đến trang riêng. Chưa có tính năng thanh toán."
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "Tạo",
+            "or": "hoặc",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Hãy thêm mô tả (ít nhất 10 ký tự) để bắt đầu."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "Đã tạo Sứ mệnh",
+                "ideaCreated": "Đã thêm Ý tưởng",
+                "submitError": "Không thể tạo. Vui lòng thử lại.",
+                "agentDraft": "Đang mở phần thiết lập Agent, hãy hoàn tất để tạo.",
+                "taskDraft": "Đang mở phần thiết lập Task, hãy hoàn tất để tạo."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Tạo Work bằng AI",
+                    "subtitle": "Mô tả điều bạn muốn và để Agent chuẩn bị một kế hoạch sẵn sàng để phê duyệt.",
+                    "cta": "Bắt đầu"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Tạo Work thủ công",
+                    "subtitle": "Tự cấu hình từng bước: nhà cung cấp, mẫu, mục và triển khai.",
+                    "cta": "Cấu hình ngay"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Nhập Work hiện có",
+                    "subtitle": "Đưa vào một Work bạn đã có: kho mã, mục và cài đặt nhà cung cấp.",
+                    "cta": "Nhập ngay"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "Tạo"
         },
         "workCreation": {
-            "title": "Tạo Công Việc Mới",
-            "subtitle": "Chọn cách bạn muốn tạo công việc của mình",
+            "title": "Work mới",
+            "subtitle": "Mô tả điều bạn muốn xây dựng, hoặc chuyển sang thiết lập thủ công hay nhập một kho mã có sẵn.",
             "backToOptions": "Quay lại các tùy chọn",
             "sidebar": {
                 "selectedProvider": "Nhà Cung Cấp Git",
@@ -11141,45 +11141,45 @@
             },
             "deployProvider": {
                 "title": "Nhà Cung Cấp Triển Khai",
-                "description": "Chọn nơi triển khai Công việc của bạn",
+                "description": "Chọn nơi triển khai Work của bạn",
                 "noProviders": "Không có nhà cung cấp triển khai nào khả dụng",
                 "notConfigured": "Chưa cấu hình",
                 "configured": "Sẵn sàng triển khai",
                 "configureLink": "Cấu hình"
             },
             "organizationSelector": {
-                "label": "Chủ Sở Hữu Kho Lưu Trữ",
+                "label": "Chủ sở hữu kho mã",
                 "loading": "Đang tải các tổ chức...",
                 "personal": "Tài Khoản Cá Nhân",
-                "personalAccount": "Kho lưu trữ sẽ được tạo dưới tài khoản cá nhân của bạn",
+                "personalAccount": "Kho mã sẽ được tạo dưới tài khoản cá nhân của bạn",
                 "organizations": "Các Tổ Chức",
-                "personalHelp": "Kho lưu trữ sẽ được tạo dưới tài khoản GitHub cá nhân của bạn",
-                "organizationHelp": "Kho lưu trữ sẽ được tạo dưới tổ chức {org}",
-                "connectRequired": "Kết nối nhà cung cấp Git trong thanh bên để chọn nơi kho lưu trữ của bạn sẽ được tạo.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "personalHelp": "Kho mã sẽ được tạo dưới tài khoản GitHub cá nhân của bạn",
+                "organizationHelp": "Kho mã sẽ được tạo dưới tổ chức {org}",
+                "connectRequired": "Kết nối nhà cung cấp Git trong thanh bên để chọn nơi kho mã của bạn sẽ được tạo.",
+                "managedByEverWorks": "Kho mã sẽ được tạo trong tổ chức GitHub do Ever Works quản lý."
             },
             "ai": {
                 "title": "Tạo Bằng AI",
-                "subtitle": "Mô tả ý tưởng công việc của bạn bằng ngôn ngữ tự nhiên và để AI xử lý việc thiết lập",
+                "subtitle": "Mô tả Work của bạn bằng ngôn ngữ tự nhiên và để AI xử lý việc thiết lập",
                 "getStarted": "Bắt đầu",
-                "formTitle": "Tạo Công Việc Bằng AI",
-                "formSubtitle": "Mô tả ý tưởng công việc của bạn và để AI xử lý việc thiết lập và tạo nội dung ban đầu",
-                "workNameLabel": "Tên Công Việc",
+                "formTitle": "Work mới: tạo bằng AI",
+                "formSubtitle": "Mô tả Work của bạn và để AI xử lý việc thiết lập và tạo nội dung ban đầu",
+                "workNameLabel": "Tên Work",
                 "workNamePlaceholder": "ví dụ: Awesome AI Tools",
                 "workNameHelp": "AI sẽ gợi ý tên nếu bạn để trống",
-                "promptLabel": "Mô Tả Công Việc Của Bạn",
+                "promptLabel": "Mô tả Work của bạn",
                 "slugChecking": "Đang kiểm tra tính khả dụng…",
                 "slugAvailable": "{slug} khả dụng",
-                "slugTakenName": "{slug} đã tồn tại trong các công việc của bạn",
+                "slugTakenName": "{slug} đã tồn tại trong các Works của bạn",
                 "slugUseSuggestion": "Dùng {suggestion}",
                 "slugCheckError": "Không thể kiểm tra tính khả dụng — bạn vẫn có thể tiếp tục",
                 "githubRequired": "Vui lòng kết nối tài khoản GitHub của bạn trước.",
-                "promptPlaceholder": "Mô tả loại công việc bạn muốn tạo, các mục nó nên chứa và bất kỳ yêu cầu cụ thể nào...",
+                "promptPlaceholder": "Mô tả loại Work bạn muốn tạo, các mục nó nên chứa và bất kỳ yêu cầu cụ thể nào...",
                 "inspirationText": "Cần cảm hứng? Thử một trong số này:",
                 "examplePrompts": {
                     "0": {
                         "name": "Công Cụ AI Cho Nhà Phát Triển",
-                        "prompt": "Tạo công việc các công cụ AI tốt nhất cho nhà phát triển"
+                        "prompt": "Tạo một Work liệt kê các công cụ AI tốt nhất cho nhà phát triển"
                     },
                     "1": {
                         "name": "Trung Tâm Thành Phần React",
@@ -11187,7 +11187,7 @@
                     },
                     "2": {
                         "name": "Công Cụ Cho Nhóm Từ Xa",
-                        "prompt": "Tạo công việc các ứng dụng tăng năng suất cho nhóm từ xa"
+                        "prompt": "Tạo một Work liệt kê các ứng dụng tăng năng suất cho nhóm từ xa"
                     },
                     "3": {
                         "name": "Thời Trang Bền Vững",
@@ -11203,7 +11203,7 @@
                     },
                     "6": {
                         "name": "Công Cụ Cho Nhà Phát Triển Indie",
-                        "prompt": "Xây dựng công việc liệt kê các công cụ và dịch vụ cho nhà phát triển indie và nhà sáng lập độc lập"
+                        "prompt": "Xây dựng một Work liệt kê các công cụ và dịch vụ cho nhà phát triển indie và nhà sáng lập độc lập"
                     },
                     "7": {
                         "name": "Cảm Hứng Thiết Kế",
@@ -11218,40 +11218,40 @@
                     "3": "Thiết lập kho GitHub với tài liệu phù hợp"
                 },
                 "generateButton": "Tạo Bằng AI",
-                "generatingButton": "Đang Tạo Công Việc...",
+                "generatingButton": "Đang tạo Work...",
                 "cancelButton": "Hủy",
                 "noteTitle": "Lưu Ý:",
-                "noteText": "Việc tạo bằng AI thường mất 2-5 phút tùy thuộc vào độ phức tạp của yêu cầu. Bạn sẽ được thông báo khi công việc sẵn sàng.",
+                "noteText": "Việc tạo bằng AI thường mất 2-5 phút tùy thuộc vào độ phức tạp của yêu cầu. Bạn sẽ được thông báo khi Work của bạn sẵn sàng.",
                 "errors": {
-                    "promptRequired": "Vui lòng mô tả loại công việc bạn muốn tạo",
-                    "unconfiguredProviders": "{providers} chưa được cấu hình. Truy cập Cài Đặt → Plugins để thiết lập trước khi tạo.",
-                    "nameRequired": "Tên công việc là bắt buộc",
-                    "slugRequired": "Slug công việc là bắt buộc",
-                    "slugTaken": "Slug này đã tồn tại trong các công việc của bạn. Hãy chọn slug khác.",
+                    "promptRequired": "Vui lòng mô tả loại Work bạn muốn tạo",
+                    "unconfiguredProviders": "{providers} chưa được cấu hình. Truy cập Cài đặt → Plugin để thiết lập trước khi tạo.",
+                    "nameRequired": "Tên Work là bắt buộc",
+                    "slugRequired": "Slug của Work là bắt buộc",
+                    "slugTaken": "Slug này đã tồn tại trong các Works của bạn. Hãy chọn slug khác.",
                     "slugTooLong": "Slug chỉ được dài tối đa {max} ký tự. Hãy rút ngắn.",
-                    "descriptionRequired": "Mô tả công việc là bắt buộc",
+                    "descriptionRequired": "Mô tả Work là bắt buộc",
                     "githubRequired": "Vui lòng kết nối tài khoản GitHub của bạn trước.",
-                    "createFailed": "Tạo công việc thất bại"
+                    "createFailed": "Tạo Work thất bại"
                 },
                 "success": {
-                    "started": "Bắt đầu tạo công việc!",
+                    "started": "Đã tạo Work, đang tạo nội dung…",
                     "generating": "AI đang tạo nội dung. Có thể mất vài phút...",
-                    "created": "Công việc được tạo thành công!"
+                    "created": "Đã tạo Work thành công!"
                 },
                 "advancedSettings": "Cài Đặt Nâng Cao",
-                "advancedSubtitle": "Cấu hình cài đặt tổ chức và kho lưu trữ",
-                "organizationLabel": "Kho Lưu Trữ Tổ Chức",
-                "organizationHelp": "Tạo kho lưu trữ dưới tổ chức thay vì tài khoản cá nhân của bạn",
+                "advancedSubtitle": "Cấu hình cài đặt tổ chức và kho mã",
+                "organizationLabel": "Kho mã của tổ chức",
+                "organizationHelp": "Tạo kho mã dưới tổ chức thay vì tài khoản cá nhân của bạn",
                 "organizationNameLabel": "Tên Tổ Chức",
                 "organizationNamePlaceholder": "Nhập tên tổ chức",
-                "websiteTemplateHelperText": "Chọn mẫu Công việc sẽ được dùng khi kho Công việc được tạo lần đầu.",
-                "slugLabel": "Work Slug",
+                "websiteTemplateHelperText": "Chọn mẫu Work sẽ được dùng khi kho mã của Work được tạo lần đầu.",
+                "slugLabel": "Slug của Work",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "Định danh thân thiện với URL. Được tạo tự động từ tên, chỉnh sửa để ghi đè."
             },
             "repo": {
                 "formTitle": "Work mới — Kho mã",
-                "formSubtitle": "Đăng ký một kho mã nguồn hiện có làm Work. Không có gì được tạo ra hay triển khai — Task, Goal và các lượt chạy fleet chỉ làm việc trong kho mã đó.",
+                "formSubtitle": "Đăng ký một kho mã nguồn hiện có làm Work. Không có gì được tạo ra hay triển khai: Task, Mục tiêu và các lượt chạy fleet chỉ làm việc trong kho mã đó.",
                 "urlLabel": "URL kho mã",
                 "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "Một kho GitHub mà bạn có quyền truy cập. Nó trở thành kho dữ liệu của Work nguyên trạng.",
@@ -11267,59 +11267,59 @@
                 "success": "Đã đăng ký kho mã làm Work",
                 "createFailed": "Không thể đăng ký kho mã",
                 "noteTitle": "Lưu ý:",
-                "noteText": "Work dạng Kho mã không tạo template website, kho của nhà cung cấp hay triển khai. Hãy kết nối nhà cung cấp Git lưu trữ kho mã để các agent có thể clone."
+                "noteText": "Work dạng Kho mã không tạo mẫu website, kho mã của nhà cung cấp hay triển khai. Hãy kết nối nhà cung cấp Git lưu trữ kho mã để các agent có thể clone."
             },
             "manual": {
                 "title": "Tạo Thủ Công",
-                "subtitle": "Cấu hình công việc với toàn quyền kiểm soát mọi cài đặt và tùy chọn",
+                "subtitle": "Cấu hình Work với toàn quyền kiểm soát mọi cài đặt và tùy chọn",
                 "configureNow": "Cấu hình ngay",
-                "formTitle": "Tạo Công Việc Thủ Công",
-                "formSubtitle": "Cấu hình công việc với toàn quyền kiểm soát mọi cài đặt",
+                "formTitle": "Work mới: thiết lập thủ công",
+                "formSubtitle": "Cấu hình Work với toàn quyền kiểm soát mọi cài đặt",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "Được điền sẵn từ một gợi ý của AI.",
+                    "subtitle": "Bạn có thể chỉnh sửa mọi thứ trước khi tạo."
                 },
                 "basicInfo": "Thông Tin Cơ Bản",
-                "nameLabel": "Tên Công Việc *",
+                "nameLabel": "Tên Work *",
                 "namePlaceholder": "ví dụ: Awesome AI Tools",
-                "slugLabel": "Slug Công Việc *",
+                "slugLabel": "Slug của Work *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Vui lòng kết nối tài khoản GitHub của bạn trước.",
-                "slugHelp": "Định danh thân thiện với URL (chữ cái thường, số và dấu gạch ngang chỉ)",
+                "slugHelp": "Định danh thân thiện với URL (chỉ gồm chữ cái thường, số và dấu gạch ngang)",
                 "descriptionLabel": "Mô Tả *",
                 "descriptionPlaceholder": "Danh sách được chọn lọc các công cụ và tài nguyên AI tốt nhất cho nhà phát triển",
                 "advancedSettings": "Cài Đặt Nâng Cao",
                 "advancedSubtitle": "Tổ chức, tiêu đề tùy chỉnh và hơn thế",
                 "organizationLabel": "Tạo Dưới Tổ Chức",
-                "organizationHelp": "Tạo công việc này dưới tổ chức GitHub thay vì tài khoản cá nhân của bạn",
+                "organizationHelp": "Tạo Work này dưới tổ chức GitHub thay vì tài khoản cá nhân của bạn",
                 "organizationNameLabel": "Tên Tổ Chức",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "Chọn mẫu Công việc sẽ được dùng khi kho Công việc được tạo lần đầu.",
+                "websiteTemplateHelperText": "Chọn mẫu Work sẽ được dùng khi kho mã của Work được tạo lần đầu.",
                 "headerLabel": "Tiêu Đề README Tùy Chỉnh",
                 "headerPlaceholder": "Thêm nội dung tùy chỉnh vào đầu file README của bạn",
                 "headerOverwrite": "Thay thế hoàn toàn tiêu đề mặc định",
                 "footerLabel": "Chân Trang README Tùy Chỉnh",
                 "footerPlaceholder": "Thêm nội dung tùy chỉnh vào cuối file README của bạn",
                 "footerOverwrite": "Thay thế hoàn toàn chân trang mặc định",
-                "createButton": "Tạo Công Việc",
-                "creatingButton": "Đang Tạo Công Việc...",
+                "createButton": "Work mới",
+                "creatingButton": "Đang tạo Work...",
                 "cancelButton": "Hủy",
-                "nameRequired": "Tên công việc là bắt buộc",
-                "slugRequired": "Slug công việc là bắt buộc",
-                "descriptionRequired": "Mô tả công việc là bắt buộc",
-                "createFailed": "Tạo công việc thất bại",
+                "nameRequired": "Tên Work là bắt buộc",
+                "slugRequired": "Slug của Work là bắt buộc",
+                "descriptionRequired": "Mô tả Work là bắt buộc",
+                "createFailed": "Tạo Work thất bại",
                 "success": {
-                    "created": "Công việc được tạo thành công!"
+                    "created": "Đã tạo Work thành công!"
                 }
             },
             "import": {
-                "title": "Nhập Công Việc Hiện Có",
-                "subtitle": "Nhập công việc từ kho GitHub hiện có",
+                "title": "Nhập Work hiện có",
+                "subtitle": "Nhập Work từ kho GitHub hiện có",
                 "importNow": "Nhập ngay",
                 "aiProviderSettings": "Nhà Cung Cấp AI",
                 "aiProviderSettingsDescription": "Chọn nhà cung cấp AI để phân tích README",
-                "formTitle": "Nhập Công Việc Từ GitHub",
-                "formSubtitle": "Nhập các mục từ kho GitHub hiện có để tạo công việc của bạn",
+                "formTitle": "Nhập Work từ GitHub",
+                "formSubtitle": "Nhập các mục từ kho GitHub hiện có để tạo Work của bạn",
                 "sync": {
                     "title": "Giữ Đồng Bộ",
                     "description": "Tự động kéo cập nhật từ kho nguồn."
@@ -11359,7 +11359,7 @@
                 "detectedType": {
                     "dataRepo": "Phát Hiện Kho Dữ Liệu",
                     "awesomeReadme": "Phát Hiện Danh Sách Awesome",
-                    "worksConfig": "Kho cấu hình works"
+                    "worksConfig": "Kho cấu hình Works"
                 },
                 "badges": {
                     "dataRepo": "Kho Dữ Liệu",
@@ -11372,13 +11372,13 @@
                     "schedule": "Lịch trình: {cadence}",
                     "providers": "Nhà cung cấp: {providers}"
                 },
-                "nameLabel": "Tên Công Việc",
-                "namePlaceholder": "ví dụ: Công Việc Awesome Của Tôi",
+                "nameLabel": "Tên Work",
+                "namePlaceholder": "ví dụ: Work Awesome của tôi",
                 "advancedSettings": "Cài Đặt Nâng Cao",
-                "advancedSubtitle": "Cấu hình cài đặt tổ chức và kho lưu trữ",
+                "advancedSubtitle": "Cấu hình cài đặt tổ chức và kho mã",
                 "attribution": {
                     "title": "Ghi Công Nguồn:",
-                    "text": "Công việc này sẽ tham chiếu {url} làm nguồn"
+                    "text": "Work này sẽ tham chiếu {url} làm nguồn"
                 },
                 "research": {
                     "title": "Chế Độ Nhập & Nghiên Cứu",
@@ -11400,26 +11400,26 @@
                     "importButton": "Bắt Đầu Nhập & Nghiên Cứu",
                     "importingButton": "Đang bắt đầu đường ống nghiên cứu...",
                     "mainRepository": {
-                        "title": "Kho lưu trữ GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "title": "Kho mã GitHub",
+                        "description": "Chọn xem Ever Works nên tạo tự động một kho mã README mới hay giữ kho mã README nguồn làm tham chiếu chính.",
                         "clone": {
-                            "title": "Clone / recreate",
-                            "description": "Tạo một kho lưu trữ README được tạo tự động mới cho Công việc này. Kho dữ liệu và kho Công việc vẫn được tạo."
+                            "title": "Clone / tạo lại",
+                            "description": "Tạo một kho mã README được tạo tự động mới cho Work này. Kho dữ liệu và kho Work vẫn được tạo."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
-                            "description": "Không tạo kho lưu trữ README được tạo tự động. Các liên kết kho lưu trữ GitHub sẽ trỏ đến kho lưu trữ README nguồn."
+                            "title": "Dùng lại README nguồn",
+                            "description": "Không tạo kho mã README được tạo tự động. Các liên kết kho mã GitHub sẽ trỏ đến kho mã README nguồn."
                         }
                     }
                 },
                 "analyzeButton": "Phân Tích Kho",
-                "importButton": "Nhập Công Việc",
+                "importButton": "Nhập Work",
                 "importingButton": "Đang Nhập...",
                 "backButton": "Quay Lại",
                 "cancelButton": "Hủy",
                 "importing": {
-                    "title": "Đang Nhập Công Việc",
-                    "subtitle": "Đang thiết lập công việc của bạn từ kho nguồn..."
+                    "title": "Đang nhập Work",
+                    "subtitle": "Đang thiết lập Work của bạn từ kho nguồn..."
                 },
                 "repositorySelector": {
                     "title": "Chọn Kho",
@@ -11436,7 +11436,7 @@
                     "weeksAgo": "{weeks} tuần trước",
                     "repositoriesLoaded": "kho đã tải",
                     "moreAvailable": "có thêm",
-                    "ownerLabel": "Chủ Sở Hữu Kho",
+                    "ownerLabel": "Chủ sở hữu kho mã",
                     "personalAccount": "Tài Khoản Cá Nhân",
                     "organizations": "Tổ Chức",
                     "showingPersonalRepos": "Hiển thị kho cá nhân của bạn",
@@ -11469,12 +11469,12 @@
                     "descriptionReady": "Tất cả kho được tìm thấy. Sẵn sàng liên kết.",
                     "dataRepo": "Kho Dữ Liệu",
                     "markdownRepo": "Kho Markdown",
-                    "websiteRepo": "Kho Công việc",
+                    "websiteRepo": "Kho Work",
                     "found": "Tìm thấy",
                     "notFound": "Không tìm thấy",
                     "cancel": "Hủy",
-                    "continueWithout": "Tiếp tục không",
-                    "createMissing": "Tạo thiếu",
+                    "continueWithout": "Tiếp tục mà không có",
+                    "createMissing": "Tạo phần còn thiếu",
                     "creating": "Đang tạo...",
                     "linking": "Đang liên kết...",
                     "linkRepos": "Liên kết kho"
@@ -11486,17 +11486,17 @@
                     "unsupportedFormat": "Định dạng kho này không được hỗ trợ. Vui lòng sử dụng định dạng Kho Dữ Liệu hoặc Danh Sách Awesome.",
                     "analyzeFailed": "Phân tích kho thất bại",
                     "analyzeForLinkingFailed": "Phân tích để liên kết thất bại",
-                    "nameRequired": "Tên công việc là bắt buộc",
+                    "nameRequired": "Tên Work là bắt buộc",
                     "noAnalysis": "Vui lòng phân tích kho trước",
                     "githubRequired": "Vui lòng kết nối tài khoản GitHub của bạn trước",
                     "providerRequired": "Vui lòng chọn nhà cung cấp Git trước",
-                    "importFailed": "Nhập công việc thất bại",
-                    "linkFailed": "Liên kết công việc thất bại",
-                    "providerNotConfigured": "{provider} chưa được cấu hình. Truy cập Cài Đặt → Plugins để thiết lập trước khi nhập."
+                    "importFailed": "Nhập Work thất bại",
+                    "linkFailed": "Liên kết Work thất bại",
+                    "providerNotConfigured": "{provider} chưa được cấu hình. Truy cập Cài đặt → Plugin để thiết lập trước khi nhập."
                 },
                 "success": {
-                    "started": "Bắt đầu nhập! Đang chuyển hướng đến công việc của bạn...",
-                    "linked": "Công việc liên kết thành công"
+                    "started": "Bắt đầu nhập! Đang chuyển hướng đến Work của bạn...",
+                    "linked": "Đã liên kết Work thành công"
                 },
                 "slugConflict": {
                     "title": "Xung đột tên kho",
@@ -11504,65 +11504,65 @@
                     "useSuggestion": "Sử dụng \"{slug}\" thay thế"
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "Bạn muốn xây dựng loại Work nào?",
+            "or": "hoặc",
             "kinds": {
-                "website": "Website",
-                "landing-page": "Landing Page",
+                "website": "Trang web",
+                "landing-page": "Trang đích",
                 "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "directory": "Danh bạ",
+                "awesome-repo": "Kho mã Awesome",
+                "knowledge-base": "Cơ sở tri thức",
                 "repo": "Kho mã",
-                "app": "App",
-                "store": "Store"
+                "app": "Ứng dụng",
+                "store": "Cửa hàng"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "Một kho mã nguồn hiện có dưới dạng Work — Task, Goal và các lượt chạy fleet gắn vào đó. Không có gì được tạo ra hay triển khai.",
+                "website": "Trang web nhiều trang cho doanh nghiệp, dịch vụ hoặc thương hiệu, với nội dung và mã được tạo tự động.",
+                "landing-page": "Trang web một trang có mục đích rõ ràng: danh sách chờ, ra mắt sản phẩm, đăng ký hội thảo trực tuyến, thu thập khách hàng tiềm năng.",
+                "blog": "Blog có chuyên mục, RSS, tô sáng mã và nội dung sẵn sàng cho SEO.",
+                "directory": "Trang danh bạ được tuyển chọn, có tìm kiếm, bộ lọc và dữ liệu mục có cấu trúc.",
+                "awesome-repo": "Kho mã dạng danh sách awesome: mục lục Markdown, liên kết theo danh mục và siêu dữ liệu có thể làm mới.",
+                "knowledge-base": "Trung tâm trợ giúp gồm các bài hướng dẫn và bài tham khảo, được nhóm theo từng phần.",
+                "repo": "Một kho mã nguồn hiện có dưới dạng Work: Task, Mục tiêu và các lượt chạy fleet gắn vào đó. Không có gì được tạo ra hay triển khai.",
                 "app": "Chạy và phát triển bất kỳ kho mã GitHub nào — liên kết hoặc fork nó, rồi chọn nơi nó chạy.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Danh mục sản phẩm: các sản phẩm có giá, chuyên mục và thẻ, mỗi sản phẩm liên kết đến trang riêng. Chưa có tính năng thanh toán."
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "Hãy thêm mô tả (ít nhất 10 ký tự) để bắt đầu.",
+                "submitTitle": "Tạo bằng AI"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "Tạo Work thủ công",
+                "import": "Nhập Work hiện có"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Bắt đầu chiến dịch",
+                "title": "Bắt đầu chiến dịch",
+                "subtitle": "Hãy mô tả chiến dịch và chúng tôi sẽ thiết lập toàn bộ phần đưa sản phẩm ra thị trường (go-to-market): một Work dạng chiến dịch, một mục tiêu cho mục đích đề ra, các Agent go-to-market dựng sẵn và các Task cho những giai đoạn đầu của đường ống.",
+                "nameLabel": "Tên chiến dịch",
+                "namePlaceholder": "Ra mắt cho nhà phát triển quý 3",
+                "objectiveLabel": "Mục đích",
+                "objectivePlaceholder": "Đặt 25 buổi demo chất lượng với các đội kỹ thuật nền tảng",
+                "targetLabel": "Chỉ tiêu (không bắt buộc)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "buổi demo",
+                "channelsLabel": "Kênh (không bắt buộc)",
+                "channelsPlaceholder": "email, linkedin, bản tin",
+                "channelsHelper": "Phân tách bằng dấu phẩy. Được ghi làm nhãn trên các Task của đường ống được tạo lúc ban đầu.",
+                "submit": "Bắt đầu chiến dịch",
+                "submitting": "Đang thiết lập chiến dịch của bạn…",
+                "success": "Chiến dịch “{name}” đã sẵn sàng",
+                "failed": "Không thể bắt đầu chiến dịch",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Những gì sẽ được thiết lập",
+                    "work": "Một Work thuộc loại chiến dịch",
+                    "goal": "Một mục tiêu thể hiện mục đích đề ra",
+                    "agents": "Các Agent go-to-market dựng sẵn",
+                    "tasks": "Các Task cho những giai đoạn đầu của đường ống",
+                    "pipeline": "Đường ống go-to-market làm đường ống ưu tiên của Work này"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Không thể ghim đường ống go-to-market vào Work này; thay vào đó, các lượt chạy sẽ tự động phát hiện đường ống."
             },
             "app": {
                 "composerPlaceholder": "vd. “https://github.com/owner/repo — một ứng dụng mã nguồn mở bạn muốn có bản sao riêng”",
@@ -11633,6 +11633,10 @@
                 "promptHint": "Blueprint {name} yêu cầu các giá trị này. Bạn có thể thay đổi chúng sau trong Cài đặt.",
                 "promptRequired": "Bắt buộc",
                 "promptsIncomplete": "Hãy điền các giá trị ứng dụng cần trước.",
+                "handoff": {
+                    "blueprintNotFound": "Ứng dụng bạn đã chọn trên Ever Platform không có trong danh mục Ứng dụng ở đây. Hãy chọn một ứng dụng bên dưới hoặc dán một kho mã.",
+                    "forInstall": "Bạn đã cài đặt ứng dụng này trên Ever Platform. Ứng dụng bạn tạo ở đây chính là ứng dụng dành cho bản cài đặt đó."
+                },
                 "autoProvision": "Để một agent tìm cách chạy nó",
                 "autoProvisionHelp": "Bắt đầu khi kho mã sẵn sàng. Quá trình này tiêu tốn token AI và số phút của runner build, trong giới hạn cấp phát. Bạn có thể hủy, hoặc bỏ chọn mục này và bắt đầu sau từ Tổng quan bằng “Cấp phát”.",
                 "deployTargetTitle": "Nó nên chạy ở đâu?",
@@ -12735,15 +12739,15 @@
         },
         "templates": {
             "title": "Mẫu",
-            "subtitle": "Duyệt các mẫu Công việc có sẵn, quản lý danh mục tùy chỉnh của bạn, và kiểm soát mẫu nào được dùng để bắt đầu công việc mới.",
+            "subtitle": "Duyệt các mẫu Work có sẵn, quản lý danh mục tùy chỉnh của bạn, và kiểm soát mẫu nào được dùng để bắt đầu Works mới.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "Mẫu Sứ mệnh",
+                "work": "Mẫu Work",
+                "website": "Mẫu trang web"
             },
             "actions": {
                 "addTemplate": "Thêm mẫu tùy chỉnh",
-                "customizeTemplate": "Create with AI",
+                "customizeTemplate": "Tạo bằng AI",
                 "refreshTemplates": "Làm mới các mẫu"
             },
             "hero": {
@@ -12752,18 +12756,18 @@
             },
             "stats": {
                 "defaultLabel": "Mặc định đang hoạt động",
-                "defaultHint": "Các công việc mới sẽ bắt đầu từ mẫu này trừ khi bạn ghi đè cho từng công việc.",
+                "defaultHint": "Các Works mới sẽ bắt đầu từ mẫu này trừ khi bạn ghi đè cho từng Work.",
                 "builtInLabel": "Có sẵn",
                 "builtInHint": "Các mẫu được duy trì bởi Ever Works.",
                 "customLabel": "Tùy chỉnh",
-                "customHint": "Được lưu từ các repository GitHub hoặc fork của riêng bạn.",
+                "customHint": "Được lưu từ các kho mã GitHub hoặc bản fork của riêng bạn.",
                 "none": "Không có mặc định"
             },
             "filters": {
                 "all": "Tất cả",
                 "builtIn": "Có sẵn",
                 "custom": "Tùy chỉnh",
-                "searchPlaceholder": "Tìm kiếm mẫu, framework hoặc repository..."
+                "searchPlaceholder": "Tìm kiếm mẫu, framework hoặc kho mã..."
             },
             "card": {
                 "builtIn": "Có sẵn",
@@ -12778,39 +12782,39 @@
                 "defaultSelected": "Mặc định được chọn",
                 "makeDefault": "Đặt làm mặc định",
                 "fork": "Fork",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "Dùng",
+                "useTemplateFull": "Dùng mẫu này",
+                "moreActions": "Thao tác khác",
                 "edit": "Chỉnh sửa",
                 "archive": "Lưu trữ",
-                "customizeAgain": "Customize again",
-                "viewStatus": "View customization status",
+                "customizeAgain": "Tùy chỉnh lại",
+                "viewStatus": "Xem trạng thái tùy chỉnh",
                 "catalogOnly": "Mục danh mục",
-                "openRepository": "Mở repository",
-                "previewAlt": "{name} xem trước",
+                "openRepository": "Mở kho mã",
+                "previewAlt": "Xem trước {name}",
                 "frameworkAgnostic": "Không phụ thuộc framework",
                 "branch": "Nhánh: {branch}",
                 "syncBranches": "{count} nhánh đồng bộ",
                 "betaBranch": "Beta: {branch}",
                 "noDescription": "Chưa có mô tả.",
                 "status": {
-                    "pending": "Queued",
-                    "forking": "Forking",
-                    "customizing": "Customizing",
-                    "pushing": "Pushing",
-                    "succeeded": "Customized",
-                    "failed": "Last run failed"
+                    "pending": "Trong hàng đợi",
+                    "forking": "Đang fork",
+                    "customizing": "Đang tùy chỉnh",
+                    "pushing": "Đang đẩy",
+                    "succeeded": "Đã tùy chỉnh",
+                    "failed": "Lượt chạy gần nhất thất bại"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "Đồng bộ từ mẫu gốc"
             },
             "dialog": {
                 "title": "Thêm mẫu tùy chỉnh",
-                "description": "Lưu một repository GitHub vào danh mục mẫu cá nhân của bạn. Phần đầu này lưu siêu dữ liệu mẫu để có thể được chọn trong quy trình gán nhiệm vụ tiếp theo.",
+                "description": "Lưu một kho mã GitHub vào danh mục mẫu cá nhân của bạn. Phần đầu này lưu siêu dữ liệu mẫu để có thể chọn mẫu trong quy trình gán tiếp theo.",
                 "editTitle": "Chỉnh sửa mẫu tùy chỉnh",
                 "editDescription": "Cập nhật chi tiết hiển thị và hình ảnh xem trước được sử dụng cho mẫu tùy chỉnh này trong danh mục của bạn.",
-                "repositoryUrlLabel": "URL repository GitHub",
+                "repositoryUrlLabel": "URL kho mã GitHub",
                 "repositoryUrlPlaceholder": "https://github.com/your-org/your-template",
-                "repositoryUrlLockedHelp": "URL nguồn repository không thể thay đổi sau khi mẫu được thêm.",
+                "repositoryUrlLockedHelp": "Không thể thay đổi URL của kho mã nguồn sau khi đã thêm mẫu.",
                 "nameLabel": "Tên mẫu",
                 "namePlaceholder": "Tên hiển thị tùy chọn",
                 "frameworkLabel": "Framework",
@@ -12818,7 +12822,7 @@
                 "frameworkUnspecified": "Chưa chỉ định",
                 "previewImageLabel": "URL hình ảnh xem trước",
                 "previewImagePlaceholder": "https://example.com/template-preview.png",
-                "previewImageHelp": "Tùy chọn. Sử dụng ảnh chụp màn hình đã được curated nếu bạn muốn ghi đè lên xem trước repository GitHub.",
+                "previewImageHelp": "Tùy chọn. Dùng một ảnh chụp màn hình được chọn lọc nếu bạn muốn thay thế bản xem trước của kho mã GitHub.",
                 "descriptionLabel": "Mô tả ngắn",
                 "descriptionPlaceholder": "Mẫu này tốt nhất dùng để làm gì",
                 "branchLabel": "Nhánh mặc định",
@@ -12833,35 +12837,35 @@
             },
             "forkDialog": {
                 "title": "Fork mẫu chuẩn",
-                "description": "Tạo bản sao GitHub của bạn từ mẫu chuẩn này, thêm nó vào danh mục của bạn, và đặt làm mặc định cho các công việc mới.",
+                "description": "Tạo bản sao GitHub của riêng bạn từ mẫu chuẩn này, thêm nó vào danh mục của bạn, và đặt làm mặc định cho các Works mới.",
                 "sourceLabel": "Nguồn mẫu",
                 "targetLabel": "Đích fork",
-                "targetPlaceholder": "Select a GitHub account or organization",
+                "targetPlaceholder": "Chọn một tài khoản hoặc tổ chức GitHub",
                 "targetHelp": "Fork sẽ được tạo dưới {target}.",
                 "personalTarget": "Tài khoản cá nhân ({login})",
                 "organizationTarget": "Tổ chức ({login})",
                 "noTargets": "Kết nối GitHub và tải các tổ chức của bạn trước khi fork một mẫu.",
-                "resultLabel": "Repository mới",
+                "resultLabel": "Kho mã mới",
                 "none": "tài khoản bạn đã chọn",
                 "cancel": "Hủy",
                 "submit": "Fork và đặt làm mặc định"
             },
             "archiveDialog": {
                 "title": "Lưu trữ mẫu tùy chỉnh",
-                "description": "Lưu trữ mẫu này từ danh mục của bạn. Bạn chỉ có thể lưu trữ các mẫu mà hiện chưa được gán cho bất kỳ công việc nào.",
+                "description": "Lưu trữ mẫu này từ danh mục của bạn. Bạn chỉ có thể lưu trữ các mẫu hiện chưa được gán cho bất kỳ Work nào.",
                 "templateLabel": "Mẫu",
                 "cancel": "Hủy",
                 "submit": "Lưu trữ mẫu"
             },
             "empty": {
                 "title": "Không tìm thấy mẫu",
-                "default": "Chưa có mẫu nào khớp với view này.",
+                "default": "Chưa có mẫu nào khớp với chế độ xem này.",
                 "search": "Thử từ khóa tìm kiếm khác hoặc xóa bộ lọc hiện tại.",
                 "resetFilters": "Đặt lại bộ lọc"
             },
             "messages": {
-                "repositoryUrlRequired": "Cần URL repository GitHub.",
-                "repositoryUrlInvalid": "Nhập một URL repository GitHub hợp lệ như https://github.com/owner/repository.",
+                "repositoryUrlRequired": "Cần URL kho mã GitHub.",
+                "repositoryUrlInvalid": "Nhập một URL kho mã GitHub hợp lệ như https://github.com/owner/repository.",
                 "forkTargetRequired": "Chọn một tài khoản GitHub hoặc tổ chức để fork.",
                 "addSuccess": "Mẫu đã được lưu từ URL GitHub.",
                 "addFailed": "Không thể lưu mẫu.",
@@ -12870,86 +12874,86 @@
                 "archiveSuccess": "Mẫu đã được lưu trữ từ danh mục của bạn.",
                 "archiveFailed": "Không thể lưu trữ mẫu.",
                 "forkSuccess": "Đã fork {repository}, thêm vào danh mục của bạn, và đặt làm mặc định.",
-                "forkExisting": "{repository} đã có trong danh mục của bạn và giờ là mẫu forked mặc định của bạn.",
+                "forkExisting": "{repository} đã có trong danh mục của bạn và giờ là mẫu đã fork mặc định của bạn.",
                 "forkFailed": "Không thể fork mẫu.",
                 "refreshSuccess": "Danh mục mẫu đã được làm mới.",
                 "refreshFailed": "Không thể làm mới các mẫu.",
                 "defaultUpdated": "Mẫu mặc định đã được cập nhật.",
                 "defaultFailed": "Không thể cập nhật mẫu mặc định.",
-                "customizeFailed": "Failed to start template customization.",
-                "customizationSucceeded": "Template customization completed.",
-                "customizationFailed": "Template customization failed.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "customizeFailed": "Không thể bắt đầu tùy chỉnh mẫu.",
+                "customizationSucceeded": "Đã hoàn tất tùy chỉnh mẫu.",
+                "customizationFailed": "Tùy chỉnh mẫu thất bại.",
+                "syncBaseSuccess": "Đã đồng bộ mẫu từ mẫu gốc.",
+                "syncBaseUpToDate": "Mẫu đã khớp với phiên bản mới nhất của mẫu gốc.",
+                "syncBaseFailed": "Không thể đồng bộ mẫu từ mẫu gốc."
             },
             "customizeDialog": {
-                "title": "Create a custom template with AI",
-                "titleIterate": "Customize {name} again",
-                "titleStatus": "Customization status — {name}",
-                "description": "We duplicate a base template into a new repo in your GitHub account, then run your chosen AI agent against it to apply UI-only changes. Functionality stays untouched.",
-                "descriptionIterate": "Run another round of agent edits on the same repository. A new commit is pushed each time.",
-                "descriptionStatus": "Live status of the latest customization run for this template.",
-                "templateLabel": "Template",
-                "templateIterateHelp": "Re-running on this existing custom template's repository.",
-                "nameLabel": "Template name",
-                "namePlaceholder": "e.g. Dark Purple Theme",
-                "nameHelp": "Shown in your catalog and used to name the new GitHub repo.",
-                "baseLabel": "Base template",
-                "baseHelp": "Only bases marked AI-customizable are listed.",
-                "providerLabel": "Code-edit agent",
-                "providerHelp": "Pick one of your installed code-edit plugins. The default is preselected.",
-                "aiProviderLabel": "AI provider",
-                "aiProviderHelp": "{plugin} runs against an external LLM — pick which one to use.",
-                "targetLabel": "GitHub destination",
-                "targetHelp": "Where to create the new repo. Personal account or an org you belong to.",
-                "personalTarget": "Personal account ({login})",
-                "organizationTarget": "Organization ({login})",
-                "promptLabel": "Describe the UI you want",
-                "promptPlaceholder": "Example: switch to a dark theme with subtle purple accents, rounded corners, and a more modern serif headline font.",
-                "promptIteratePlaceholder": "Example: increase the sidebar contrast and switch the headline font to Inter.",
-                "promptHelp": "Be specific about styling. New features are out of scope — UI only.",
-                "submit": "Create custom template",
-                "submitIterate": "Run customization",
-                "retry": "Retry",
-                "cancel": "Cancel",
-                "done": "Done",
-                "successHelp": "Your custom template is ready. It now appears in your catalog.",
+                "title": "Tạo mẫu tùy chỉnh bằng AI",
+                "titleIterate": "Tùy chỉnh lại {name}",
+                "titleStatus": "Trạng thái tùy chỉnh: {name}",
+                "description": "Chúng tôi sao chép một mẫu gốc sang kho mã mới trong tài khoản GitHub của bạn, rồi chạy AI Agent bạn chọn để chỉ thay đổi giao diện. Chức năng vẫn giữ nguyên.",
+                "descriptionIterate": "Chạy thêm một vòng chỉnh sửa bằng Agent trên cùng kho mã. Mỗi lần đều đẩy một commit mới.",
+                "descriptionStatus": "Trạng thái trực tiếp của lượt tùy chỉnh gần nhất cho mẫu này.",
+                "templateLabel": "Mẫu",
+                "templateIterateHelp": "Chạy lại trên kho mã của mẫu tùy chỉnh hiện có này.",
+                "nameLabel": "Tên mẫu",
+                "namePlaceholder": "vd. Giao diện tím đậm",
+                "nameHelp": "Hiển thị trong danh mục của bạn và dùng để đặt tên kho mã GitHub mới.",
+                "baseLabel": "Mẫu gốc",
+                "baseHelp": "Chỉ liệt kê các mẫu gốc được đánh dấu là có thể tùy chỉnh bằng AI.",
+                "providerLabel": "Agent chỉnh sửa mã",
+                "providerHelp": "Chọn một trong các plugin chỉnh sửa mã bạn đã cài đặt. Plugin mặc định đã được chọn sẵn.",
+                "aiProviderLabel": "Nhà cung cấp AI",
+                "aiProviderHelp": "{plugin} chạy với một LLM bên ngoài, hãy chọn LLM cần dùng.",
+                "targetLabel": "Đích trên GitHub",
+                "targetHelp": "Nơi tạo kho mã mới. Có thể là tài khoản cá nhân hoặc một tổ chức mà bạn tham gia.",
+                "personalTarget": "Tài khoản cá nhân ({login})",
+                "organizationTarget": "Tổ chức ({login})",
+                "promptLabel": "Mô tả giao diện bạn muốn",
+                "promptPlaceholder": "Ví dụ: chuyển sang giao diện tối với điểm nhấn tím nhẹ, góc bo tròn và phông chữ tiêu đề có chân hiện đại hơn.",
+                "promptIteratePlaceholder": "Ví dụ: tăng độ tương phản của thanh bên và đổi phông chữ tiêu đề sang Inter.",
+                "promptHelp": "Hãy mô tả cụ thể về kiểu dáng. Tính năng mới nằm ngoài phạm vi, chỉ thay đổi giao diện.",
+                "submit": "Tạo mẫu tùy chỉnh",
+                "submitIterate": "Chạy tùy chỉnh",
+                "retry": "Thử lại",
+                "cancel": "Hủy",
+                "done": "Xong",
+                "successHelp": "Mẫu tùy chỉnh của bạn đã sẵn sàng. Mẫu hiện có trong danh mục của bạn.",
                 "status": {
-                    "pending": "Queued…",
-                    "forking": "Provisioning the new repo…",
-                    "customizing": "Agent is applying your changes…",
-                    "pushing": "Pushing changes…",
-                    "succeeded": "Customization completed successfully.",
-                    "failed": "Customization failed."
+                    "pending": "Trong hàng đợi…",
+                    "forking": "Đang thiết lập kho mã mới…",
+                    "customizing": "Agent đang áp dụng các thay đổi của bạn…",
+                    "pushing": "Đang đẩy các thay đổi…",
+                    "succeeded": "Đã hoàn tất tùy chỉnh thành công.",
+                    "failed": "Tùy chỉnh thất bại."
                 },
                 "toast": {
-                    "started": "Customization started — this typically takes a few minutes.",
-                    "success": "Template customized successfully.",
-                    "failed": "Template customization failed.",
-                    "startFailed": "Could not start the customization."
+                    "started": "Đã bắt đầu tùy chỉnh, thường mất vài phút.",
+                    "success": "Đã tùy chỉnh mẫu thành công.",
+                    "failed": "Tùy chỉnh mẫu thất bại.",
+                    "startFailed": "Không thể bắt đầu tùy chỉnh."
                 },
                 "messages": {
-                    "nameRequired": "Template name is required.",
-                    "baseRequired": "Choose a base template.",
-                    "providerRequired": "Choose a code-edit agent.",
-                    "aiProviderRequired": "Choose an AI provider for the selected agent.",
-                    "promptTooShort": "Describe the changes in at least a few words.",
-                    "noCustomizableBases": "No customizable base templates are available.",
-                    "noProviders": "No code-edit agent plugins are installed or enabled. Install one from the plugin catalog (e.g. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} requires an AI provider, but none are installed or enabled. Install one (e.g. openai, anthropic, google) from the plugin catalog.",
-                    "noTargets": "Connect a GitHub account to choose a destination.",
-                    "browsePlugins": "Browse plugin catalog",
-                    "noRuns": "No customization runs yet for this template."
+                    "nameRequired": "Cần có tên mẫu.",
+                    "baseRequired": "Hãy chọn một mẫu gốc.",
+                    "providerRequired": "Hãy chọn một Agent chỉnh sửa mã.",
+                    "aiProviderRequired": "Hãy chọn nhà cung cấp AI cho Agent đã chọn.",
+                    "promptTooShort": "Hãy mô tả các thay đổi bằng ít nhất vài từ.",
+                    "noCustomizableBases": "Không có mẫu gốc nào có thể tùy chỉnh.",
+                    "noProviders": "Chưa cài đặt hoặc bật plugin Agent chỉnh sửa mã nào. Hãy cài đặt một plugin từ danh mục plugin (vd. claude-code, codex, gemini, opencode).",
+                    "noAiProviders": "{plugin} cần một nhà cung cấp AI, nhưng chưa có nhà cung cấp nào được cài đặt hoặc bật. Hãy cài đặt một nhà cung cấp (vd. openai, anthropic, google) từ danh mục plugin.",
+                    "noTargets": "Kết nối tài khoản GitHub để chọn đích.",
+                    "browsePlugins": "Duyệt danh mục plugin",
+                    "noRuns": "Chưa có lượt tùy chỉnh nào cho mẫu này."
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "Đồng bộ từ mẫu gốc",
+                "description": "Đồng bộ mẫu tùy chỉnh này với mã mới nhất của mẫu gốc có sẵn.",
+                "templateLabel": "Mẫu tùy chỉnh",
+                "cancel": "Hủy",
+                "submit": "Đồng bộ và thay thế",
+                "warning": "Thao tác này thay thế kho mã của mẫu tùy chỉnh bằng mã mới nhất của mẫu gốc, rồi đẩy lên GitHub. Phần tạo kiểu bằng AI và các thay đổi mã thủ công trong kho mã của mẫu có thể bị ghi đè."
             }
         },
         "templateSelector": {
@@ -12958,15 +12962,15 @@
             "defaultOptionWithName": "Sử dụng mặc định ({name})",
             "optionLabel": "{name}",
             "optionDefaultLabel": "{name} (Mặc định)",
-            "changeAnywayLink": "Thay đổi ngay comunque",
+            "changeAnywayLink": "Vẫn thay đổi",
             "typeLabel": "Loại mẫu",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
+                "website": "Trang web",
+                "landing": "Trang đích",
                 "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "directory": "Danh bạ",
+                "store": "Cửa hàng",
+                "company": "Công ty",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Tìm kiếm mẫu…",
@@ -12985,11 +12989,11 @@
             "state": {
                 "defaultBadge": "Mặc định được thừa kế",
                 "inheritedTitle": "Đang sử dụng mẫu mặc định",
-                "inheritedDescription": "Công việc này sẽ tuân theo mẫu mặc định hiện tại của bạn cho đến khi bạn ghim một mẫu cụ thể.",
+                "inheritedDescription": "Work này sẽ tuân theo mẫu mặc định hiện tại của bạn cho đến khi bạn ghim một mẫu cụ thể.",
                 "pinnedTitle": "Mẫu đã ghim",
-                "pinnedDescription": "Công việc này sẽ tiếp tục sử dụng mẫu này ngay cả khi mặc định của bạn thay đổi sau này."
+                "pinnedDescription": "Work này sẽ tiếp tục sử dụng mẫu này ngay cả khi mặc định của bạn thay đổi sau này."
             },
-            "noBlueprintsForKind": "Chưa có blueprint nào cho loại Công việc này."
+            "noBlueprintsForKind": "Chưa có blueprint nào cho loại Work này."
         },
         "workPlugins": {
             "title": "Plugin của Work",
@@ -13573,16 +13577,16 @@
         },
         "workKind": {
             "label": "Loại",
-            "website": "Website",
-            "landing-page": "Landing Page",
+            "website": "Trang web",
+            "landing-page": "Trang đích",
             "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "directory": "Danh bạ",
+            "awesome-repo": "Kho mã Awesome",
             "repo": "Kho mã",
             "app": "Ứng dụng",
             "knowledge-base": "Cơ sở tri thức",
             "store": "Cửa hàng",
-            "company": "Company",
+            "company": "Công ty",
             "campaign": "Chiến dịch",
             "project": "Dự án",
             "default": "Work"

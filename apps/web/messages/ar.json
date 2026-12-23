@@ -1086,35 +1086,35 @@
                 "titleWithName": "الأفكار"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
+                "accept": "بناء",
+                "viewWork": "عرض الـ Work",
                 "dismiss": "تجاهل",
                 "dismissAria": "تجاهل هذه الفكرة",
-                "createAgent": "إنشاء وكيل جديد مرتبط بـ Idea",
-                "refresh": "Suggest more"
+                "createAgent": "إنشاء وكيل جديد ضمن نطاق الفكرة",
+                "refresh": "اقتراح المزيد"
             },
             "researching": {
-                "title": "صياغة الأفكار من ملفك الشخصي...",
-                "subtitle": "يستغرق عادة أقل من دقيقة."
+                "title": "جارٍ توليد الأفكار",
+                "subtitle": "ستظهر هنا اقتراحات مخصّصة لك فور جاهزيتها."
             },
             "empty": {
                 "title": "لا توجد أفكار حالياً.",
                 "subtitle": "ستظهر المقترحات الجديدة هنا عندما تكون جاهزة."
             },
             "errors": {
-                "rateLimited": "تم الوصول إلى الحصة اليومية. جرب مرة غداً.",
-                "generic": "لم يتمكن من تحديث الأفكار. يرجى المحاولة مرة أخرى."
+                "rateLimited": "تم بلوغ الحد اليومي. حاول مرة أخرى غدًا.",
+                "generic": "تعذّر تحديث الأفكار. يرجى المحاولة مرة أخرى."
             },
             "plugins": {
                 "label": "الإضافات المقترحة"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "انقطاع وجيز في الشبكة",
+                "transient-rate-limit": "تم بلوغ حد المعدل",
+                "transient-upstream-5xx": "خطأ في خدمة خارجية",
+                "transient-plugin": "انتهت مهلة الإضافة",
+                "permanent-invalid-input": "مدخلات غير صالحة",
+                "permanent-unknown": "فشل البناء"
             }
         },
         "missionsPreview": {
@@ -11302,97 +11302,97 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "ابدأ شيئًا جديدًا",
+            "subtitle": "أخبرنا بما تريد بناءه. اختر نوعًا أدناه لتوجيه النتيجة.",
+            "promptLabel": "ماذا تريد أن تبني؟",
+            "promptPlaceholder": "صف ما تريده، مثل «قائمة أسبوعية منتقاة بأحدث وكلاء البرمجة بالذكاء الاصطناعي» أو «صفحة هبوط لإطلاق منتج SaaS الخاص بي».",
+            "chipLabel": "اختر نوعًا",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
+                "mission": "مبادرة",
+                "idea": "فكرة",
                 "agent": "وكيل",
                 "task": "مهمة",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "موقع ويب",
+                "landing-page": "صفحة هبوط",
+                "blog": "مدونة",
+                "directory": "دليل",
+                "awesome-repo": "مستودع Awesome",
+                "knowledge-base": "قاعدة المعرفة",
                 "repo": "مستودع",
-                "company": "Company",
+                "company": "شركة",
                 "app": "تطبيق",
-                "store": "Store"
+                "store": "متجر"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "هدف مستمر يواصل الوكيل العمل عليه، ويولّد الأفكار وفق جدول زمني أو مرة واحدة.",
+                "idea": "وصف موجز يُقدَّم مرة واحدة ويحوّله الوكيل إلى خطة Work يمكنك بناؤها.",
+                "agent": "زميل عمل بالذكاء الاصطناعي ينشط في المبادرات أو الـ Works أو في مساحة العمل كلها.",
+                "task": "بند يمكن تتبّعه، مُسند إلى شخص أو وكيل.",
+                "website": "موقع متعدد الصفحات لنشاط تجاري أو خدمة أو علامة تجارية، بمحتوى وكود مولَّدين.",
+                "landing-page": "صفحة واحدة مركّزة: قوائم الانتظار، وإطلاق المنتجات، والتسجيل في الندوات عبر الإنترنت، وجمع بيانات العملاء المحتملين.",
+                "blog": "مدونة بفئات وخلاصة RSS وتمييز للكود ومحتوى جاهز لمحركات البحث.",
+                "directory": "موقع دليل منسّق بعناية، مع بحث وفلاتر وبيانات منظمة للعناصر.",
+                "awesome-repo": "مستودع لقائمة Awesome: فهرس Markdown وروابط مصنّفة وبيانات وصفية قابلة للتحديث.",
+                "knowledge-base": "مركز مساعدة يضم أدلة إرشادية ومقالات مرجعية مجمّعة في أقسام.",
                 "repo": "مستودع كود موجود كعمل — ترتبط به المهام والأهداف وعمليات الأسطول. لا يتم توليد أو نشر أي شيء.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "سجّل كيانًا جديدًا. يصبح منظمة في حسابك.",
                 "app": "شغّل أي مستودع GitHub وطوّره — اربطه أو أنشئ نسخة متفرعة منه، ثم اختر مكان تشغيله.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "كتالوج منتجات بأسعار وفئات ووسوم، ولكل منتج رابط إلى صفحته الخاصة. لا يتوفر إتمام الشراء بعد."
             },
-            "submit": "Create",
+            "submit": "إنشاء",
             "submitTitle": "إنشاء",
-            "or": "or",
+            "or": "أو",
             "hints": {
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "أضف وصفًا (على الأقل 10 أحرف) للبدء."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
+                "missionCreated": "تم إنشاء المبادرة",
+                "ideaCreated": "تمت إضافة الفكرة",
                 "agentDraft": "فتح إعداد الوكيل — أكمل لإنشاء.",
                 "taskDraft": "فتح إعداد المهمة — أكمل لإنشاء.",
-                "submitError": "Couldn't create. Please try again."
+                "submitError": "تعذّر الإنشاء. يُرجى المحاولة مرة أخرى."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "إنشاء Work بالذكاء الاصطناعي",
+                    "subtitle": "صف ما تريده ودع الوكيل يُعدّ خطة جاهزة للموافقة.",
+                    "cta": "ابدأ"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "إنشاء Work يدويًا",
+                    "subtitle": "اضبط كل خطوة بنفسك: المزوّد والقالب والعناصر والنشر.",
+                    "cta": "تهيئة الآن"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "استيراد Work موجود",
+                    "subtitle": "أحضر Work لديك بالفعل: المستودع والعناصر وإعدادات المزوّد.",
+                    "cta": "استيراد الآن"
                 }
             }
         },
         "workCreation": {
             "title": "إنشاء Work جديد",
-            "subtitle": "اختر كيفية إنشاء عملك",
+            "subtitle": "صف ما تريد بناءه، أو انتقل إلى الإعداد اليدوي أو استورد مستودعًا موجودًا.",
             "backToOptions": "العودة إلى الخيارات",
-            "promptLabel": "ما نوع العمل الذي تريد بناؤه؟",
+            "promptLabel": "ما نوع الـ Work الذي تريد بناءه؟",
             "or": "أو",
             "kinds": {
                 "website": "موقع ويب",
                 "landing-page": "صفحة هبوط",
                 "blog": "مدونة",
                 "directory": "دليل",
-                "awesome-repo": "مستودع رائع",
+                "awesome-repo": "مستودع Awesome",
                 "knowledge-base": "قاعدة المعرفة",
                 "repo": "مستودع",
                 "app": "تطبيق",
                 "store": "متجر"
             },
             "kindDescriptions": {
-                "website": "موقع متعدد الصفحات للأعمال أو الخدمات أو العلامات التجارية — محتوى مولد + كود.",
-                "landing-page": "صفحة مركزة — قوائم الانتظار، إطلاق المنتجات، تسجيلات الندوات، التقاط العملاء.",
-                "blog": "مدونة مع فئات، RSS، تمييز الكود، ومحتوى جاهز لمحركات البحث.",
-                "directory": "موقع دليل مختار مع بحث، فلتر، وبيانات عنصر منظم.",
-                "awesome-repo": "مستودق قائمة رائع — فهرس ماركداون، روابط مصنفة، وبيانات قابلة للتحديث.",
+                "website": "موقع متعدد الصفحات لنشاط تجاري أو خدمة أو علامة تجارية، بمحتوى وكود مولَّدين.",
+                "landing-page": "صفحة واحدة مركّزة: قوائم الانتظار، وإطلاق المنتجات، والتسجيل في الندوات عبر الإنترنت، وجمع بيانات العملاء المحتملين.",
+                "blog": "مدونة بفئات وخلاصة RSS وتمييز للكود ومحتوى جاهز لمحركات البحث.",
+                "directory": "موقع دليل منسّق بعناية، مع بحث وفلاتر وبيانات منظمة للعناصر.",
+                "awesome-repo": "مستودع لقائمة Awesome: فهرس Markdown وروابط مصنّفة وبيانات وصفية قابلة للتحديث.",
                 "knowledge-base": "مركز مساعدة يضم أدلة إرشادية ومقالات مرجعية مجمّعة في أقسام.",
                 "repo": "مستودع كود موجود كعمل — ترتبط به المهام والأهداف وعمليات الأسطول. لا يتم توليد أو نشر أي شيء.",
                 "app": "شغّل أي مستودع GitHub وطوّره — اربطه أو أنشئ نسخة متفرعة منه، ثم اختر مكان تشغيله.",
@@ -11426,8 +11426,8 @@
                 "organizations": "المنظمات",
                 "personalHelp": "سيتم إنشاء المستودع تحت حساب GitHub الشخصي الخاص بك",
                 "organizationHelp": "سيتم إنشاء المستودع تحت المنظمة {org}",
-                "connectRequired": "ربط مزود Git في الشريط الجانبي لاختيار مكان إنشاء مستودعك.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "connectRequired": "اربط مزود Git في الشريط الجانبي لاختيار مكان إنشاء مستودعك.",
+                "managedByEverWorks": "سيُنشأ المستودع في منظمة GitHub التي يديرها Ever Works."
             },
             "ai": {
                 "title": "إنشاء باستخدام الذكاء الاصطناعي",
@@ -11440,7 +11440,7 @@
                 "workNameHelp": "سيقترح الذكاء الاصطناعي اسمًا إذا تركت هذا فارغًا",
                 "promptLabel": "صف الـ Work الخاص بك",
                 "slugLabel": "معرّف الـ Work",
-                "slugPlaceholder": "أدوات-ذكاء-اصطناعي-رائعة",
+                "slugPlaceholder": "awesome-ai-tools",
                 "slugHelp": "معرّف صديق لـ URL. يتم إنشاؤه تلقائيًا من الاسم — عدّل لتجاوزه.",
                 "slugChecking": "جارٍ التحقق من التوفر…",
                 "slugAvailable": "{slug} متاح",
@@ -11508,7 +11508,7 @@
                     "createFailed": "فشل في إنشاء الـ Work"
                 },
                 "success": {
-                    "started": "بدء إنشاء العمل!",
+                    "started": "تم إنشاء الـ Work، جارٍ توليد المحتوى…",
                     "generating": "الذكاء الاصطناعي يولد المحتوى. قد يستغرق هذا بضع دقائق...",
                     "created": "تم إنشاء العمل بنجاح!"
                 },
@@ -11648,37 +11648,37 @@
                 "advancedSettings": "إعدادات متقدمة",
                 "advancedSubtitle": "تهيئة إعدادات المنظمة والمستودع",
                 "attribution": {
-                    "title": "الإسناد المصدر:",
+                    "title": "إسناد المصدر:",
                     "text": "سيشير هذا العمل إلى {url} كمصدر له"
                 },
                 "research": {
                     "title": "وضع الاستيراد والبحث",
-                    "description": "ستُستخدم العناصر من المستودع المصدر كبذور بحث. سيكتشف خط أنابيب الذكاء الاصطناعي عناصر جديدة، ويعيد كتابة الوصفات، ويوسع التصنيف.",
+                    "description": "ستُستخدم العناصر من المستودع المصدر كبذور بحث. سيكتشف خط أنابيب الذكاء الاصطناعي عناصر جديدة، ويعيد كتابة الأوصاف، ويوسع التصنيف.",
                     "seedDetected": "~{count} عنصر بذرة مكتشف",
                     "expansionFactor": "هدف التوسع",
-                    "expansionDescription": "كم مرة يجب أن يكون المجموعة النهائية أكبر من المصدر؟",
+                    "expansionDescription": "كم مرة يجب أن تكون المجموعة النهائية أكبر من المصدر؟",
                     "recommendedMultiplier": "{value} (موصى به)",
                     "preview": "~{seedCount} عنصر بذرة → هدف ~{targetCount} عنصر نهائي (~{newItems} عناصر جديدة للاكتشاف)",
                     "enrichmentOptions": "خيارات الإثراء",
-                    "enrichDescriptions": "إعادة كتابة الوصفات",
-                    "enrichDescriptionsHint": "سيعيد الذكاء الاصطناعي كتابة وتوسيع جميع الوصفات المستوردة",
+                    "enrichDescriptions": "إعادة كتابة الأوصاف",
+                    "enrichDescriptionsHint": "سيعيد الذكاء الاصطناعي كتابة جميع الأوصاف المستوردة وتوسيعها",
                     "expandTaxonomy": "توسيع الفئات والوسوم",
                     "expandTaxonomyHint": "توليد فئات ووسوم جديدة خارج تصنيف المصدر",
                     "parsePrIssues": "تحليل طلبات السحب والإشكاليات",
                     "parsePrIssuesHint": "استخراج عناصر إضافية من طلبات السحب والإشكاليات",
                     "legalNote": "ملاحظة:",
-                    "legalDescription": "وضع البحث يستخدم المستودع المصدر كبيانات إدخال فقط. ستتكون المجموعة النهائية بشكل أساسي من عناصر مكتشفة حديثًا مع وصفات أصلية مولدة بالذكاء الاصطناعي. لا يتم نسخ محتوى المصدر حرفيًا.",
+                    "legalDescription": "وضع البحث يستخدم المستودع المصدر كبيانات إدخال فقط. ستتكون المجموعة النهائية بشكل أساسي من عناصر مكتشفة حديثًا مع أوصاف أصلية مولدة بالذكاء الاصطناعي. لا يتم نسخ محتوى المصدر حرفيًا.",
                     "importButton": "بدء الاستيراد والبحث",
                     "importingButton": "بدء خط أنابيب البحث...",
                     "mainRepository": {
                         "title": "مستودع GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "اختر ما إذا كان على Ever Works إنشاء مستودع README مولَّد، أو الإبقاء على مستودع README المصدر مرجعًا رئيسيًا.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "استنساخ أو إعادة إنشاء",
                             "description": "إنشاء مستودع README مولَّد جديد لهذا العمل. مع ذلك سيتم إنشاء مستودعي البيانات والعمل."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "إعادة استخدام README المصدر",
                             "description": "لا تُنشئ مستودع README مولَّدًا. ستشير روابط مستودع GitHub إلى مستودع README المصدر."
                         }
                     }
@@ -11722,7 +11722,7 @@
                     "repositoryWithItems": "المستودع: {owner}/{repo} ({itemCount} عناصر)",
                     "importCopy": {
                         "title": "استيراد ونسخ",
-                        "description": "إنشاء مستودعات جديدة مع نسخة من البيانات. الأفضل للـ forking أو البدء من جديد."
+                        "description": "إنشاء مستودعات جديدة مع نسخة من البيانات. الأفضل لإنشاء نسخة متفرعة أو البدء من جديد."
                     },
                     "linkExisting": {
                         "title": "ربط موجود",
@@ -11776,32 +11776,32 @@
                 }
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "بدء حملة",
+                "title": "بدء حملة",
+                "subtitle": "صِف الحملة، ونجهّز لك إعداد دخول السوق بالكامل: Work للحملة، وهدف يعبّر عن الغاية، ووكلاء دخول السوق الجاهزين، ومهام للمراحل الأولى من خط الأنابيب.",
+                "nameLabel": "اسم الحملة",
+                "namePlaceholder": "إطلاق الربع الثالث للمطوّرين",
+                "objectiveLabel": "الغاية",
+                "objectivePlaceholder": "حجز 25 عرضًا توضيحيًا مؤهلًا مع فرق هندسة المنصات",
+                "targetLabel": "القيمة المستهدفة (اختياري)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "عروض توضيحية",
+                "channelsLabel": "القنوات (اختياري)",
+                "channelsPlaceholder": "بريد إلكتروني, linkedin, نشرة بريدية",
+                "channelsHelper": "افصل بينها بالفاصلة (,). تُسجَّل كعلامات على مهام خط الأنابيب المُنشأة في البداية.",
+                "submit": "بدء الحملة",
+                "submitting": "جارٍ تجهيز حملتك…",
+                "success": "الحملة «{name}» جاهزة",
+                "failed": "تعذّر بدء الحملة",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "ما الذي سيُجهَّز",
+                    "work": "Work من نوع حملة",
+                    "goal": "هدف يعبّر عن الغاية",
+                    "agents": "وكلاء دخول السوق الجاهزون",
+                    "tasks": "مهام للمراحل الأولى من خط الأنابيب",
+                    "pipeline": "خط أنابيب دخول السوق كتفضيل خط الأنابيب لهذا الـ Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "تعذّر تثبيت خط أنابيب دخول السوق على هذا الـ Work، لذا ستحدد عمليات التشغيل خط أنابيب تلقائيًا بدلًا منه."
             },
             "app": {
                 "composerPlaceholder": "مثال: «https://github.com/owner/repo — تطبيق مفتوح المصدر تريد نسختك الخاصة منه»",
@@ -11872,6 +11872,10 @@
                 "promptHint": "يطلب الـBlueprint ‏{name} هذه القيم. يمكنك تغييرها لاحقًا في الإعدادات.",
                 "promptRequired": "مطلوب",
                 "promptsIncomplete": "املأ القيم التي يحتاجها التطبيق أولًا.",
+                "handoff": {
+                    "blueprintNotFound": "التطبيق الذي اخترته على Ever Platform غير موجود في كتالوج التطبيقات هنا. اختر تطبيقًا أدناه، أو الصق رابط مستودع.",
+                    "forInstall": "ثبّتَّ هذا التطبيق على Ever Platform. التطبيق الذي تنشئه هنا هو المقصود بذلك التثبيت."
+                },
                 "autoProvision": "دع وكيلًا يكتشف طريقة تشغيله",
                 "autoProvisionHelp": "يبدأ عندما يصبح المستودع جاهزًا. يستهلك رموز الذكاء الاصطناعي ودقائق مشغّلات البناء ضمن حدود التجهيز. يمكنك إلغاؤه، أو إلغاء تحديد هذا الخيار وبدئه لاحقًا من «نظرة عامة» عبر «تجهيز».",
                 "deployTargetTitle": "أين يجب أن يعمل؟",
@@ -12976,9 +12980,9 @@
             "title": "القوالب",
             "subtitle": "استعرض قوالب العمل المدمجة، وأدر كتالوجك المخصص، وتحكم في القالب الذي تبدأ منه الأعمال الجديدة.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "قوالب المبادرات",
+                "work": "قوالب Work",
+                "website": "قوالب مواقع الويب"
             },
             "actions": {
                 "addTemplate": "إضافة قالب مخصص",
@@ -12987,7 +12991,7 @@
             },
             "hero": {
                 "eyebrow": "كتالوج القوالب",
-                "catalogHint": "يمكن لأي قالب في هذا الكتالوج أن يصبح افتراضيًا. شتّت قالبًا جاهزًا لتحويله إلى نقطة انطلاقك الخاصة."
+                "catalogHint": "يمكن لأي قالب في هذا الكتالوج أن يصبح افتراضيًا. أنشئ نسخة متفرعة من قالب جاهز لتحويله إلى نقطة انطلاقك الخاصة."
             },
             "stats": {
                 "defaultLabel": "الافتراضي النشط",
@@ -12995,7 +12999,7 @@
                 "builtInLabel": "جاهز",
                 "builtInHint": "قوالب Ever Works المُحافظة عليها.",
                 "customLabel": "مخصص",
-                "customHint": "محفوظة من مستودعات GitHub الخاصة بك أو من الشُتّـت.",
+                "customHint": "محفوظة من مستودعات GitHub الخاصة بك أو من نسخك المتفرعة.",
                 "none": "لا يوجد افتراضي"
             },
             "filters": {
@@ -13008,25 +13012,25 @@
                 "builtIn": "جاهز",
                 "custom": "مخصص",
                 "standard": "قياسي",
-                "forked": "مُشَتّت",
+                "forked": "نسخة متفرعة",
                 "customUrl": "عنوان URL مخصص",
                 "standardSource": "المعيار القياسي لـ Ever Works",
-                "forkedSource": "مشَتّت إلى GitHub الخاص بك",
+                "forkedSource": "نسخة متفرعة في GitHub الخاص بك",
                 "customUrlSource": "أُضيف من عنوان URL لـ GitHub",
                 "default": "افتراضي",
                 "defaultSelected": "تم تحديد الافتراضي",
                 "makeDefault": "اجعله افتراضيًا",
-                "fork": "شُتّت",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "fork": "إنشاء نسخة متفرعة",
+                "useTemplate": "استخدام",
+                "useTemplateFull": "استخدام هذا القالب",
+                "moreActions": "إجراءات أخرى",
                 "edit": "تعديل",
                 "archive": "أرشفة",
                 "customizeAgain": "تخصيص مرة أخرى",
                 "viewStatus": "عرض حالة التخصيص",
                 "catalogOnly": "عنصر الكتالوج فقط",
                 "openRepository": "فتح المستودع",
-                "previewAlt": "{name} معاينة",
+                "previewAlt": "معاينة {name}",
                 "frameworkAgnostic": "غير متعلق بإطار",
                 "branch": "الفرع: {branch}",
                 "syncBranches": "{count} فروع مزامنة",
@@ -13040,11 +13044,11 @@
                     "succeeded": "تم التخصيص",
                     "failed": "فشل آخر تشغيل"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "مزامنة من القالب الأساسي"
             },
             "dialog": {
                 "title": "إضافة قالب مخصص",
-                "description": "احفظ مستودع GitHub في كتالوج القوالب الشخصي الخاص بك. يخزن هذا الجزء الأول بيانات تعريف القالب بحيث يمكن اختياره في تدفق المهمة التالي.",
+                "description": "احفظ مستودع GitHub في كتالوج القوالب الشخصي الخاص بك. يخزن هذا الجزء الأول بيانات تعريف القالب بحيث يمكن اختياره في خطوة التعيين التالية.",
                 "editTitle": "تعديل قالب مخصص",
                 "editDescription": "حدّث تفاصيل العرض وصورة المعاينة المستخدمة لهذا القالب المخصص في كتالوجك.",
                 "repositoryUrlLabel": "رابط مستودع GitHub",
@@ -13057,12 +13061,12 @@
                 "frameworkUnspecified": "غير محدد",
                 "previewImageLabel": "رابط صورة المعاينة",
                 "previewImagePlaceholder": "https://example.com/template-preview.png",
-                "previewImageHelp": "اختياري. استخدم لقطة شاشة مُعَدّة إذا تريدOverride معاينة مستودع GitHub.",
+                "previewImageHelp": "اختياري. استخدم لقطة شاشة مختارة إذا أردت استبدال معاينة مستودع GitHub.",
                 "descriptionLabel": "وصف قصير",
                 "descriptionPlaceholder": "ما هو أفضل استخدام لهذا القالب",
                 "branchLabel": "الفرع الافتراضي",
                 "branchPlaceholder": "main",
-                "branchHelp": "اتركه فارغًا لتتعيين الافتراضي إلى main.",
+                "branchHelp": "اتركه فارغًا لاستخدام main افتراضيًا.",
                 "betaBranchLabel": "فرع بيتا",
                 "betaBranchPlaceholder": "beta",
                 "betaBranchHelp": "اختياري. فرع يستخدم للنشرات التجريبية.",
@@ -13071,19 +13075,19 @@
                 "saveChanges": "حفظ التغييرات"
             },
             "forkDialog": {
-                "title": "شُتّت القالب القياسي",
-                "description": "أنسخ قالبًا قياسيًا على GitHub الخاص بك، أضفه إلى كتالوجك، واجعله الافتراضي للأعمال الجديدة.",
+                "title": "إنشاء نسخة متفرعة من القالب القياسي",
+                "description": "أنشئ نسختك الخاصة من هذا القالب القياسي على GitHub، وأضفها إلى كتالوجك، واجعلها الافتراضية للـ Works الجديدة.",
                 "sourceLabel": "مصدر القالب",
-                "targetLabel": "وجهة الشُتّت",
+                "targetLabel": "وجهة النسخة المتفرعة",
                 "targetPlaceholder": "حدد حسابًا أو مؤسسة على GitHub",
-                "targetHelp": "سيتم إنشاء الشُتّت تحت {target}.",
+                "targetHelp": "سيتم إنشاء النسخة المتفرعة تحت {target}.",
                 "personalTarget": "حساب شخصي ({login})",
                 "organizationTarget": "منظمة ({login})",
-                "noTargets": "وصّل GitHub وحمّل مؤسساتك قبل شُتّت قالب.",
+                "noTargets": "اربط GitHub وحمّل مؤسساتك قبل إنشاء نسخة متفرعة من قالب.",
                 "resultLabel": "مستودع جديد",
                 "none": "الحساب المحدد لديك",
                 "cancel": "إلغاء",
-                "submit": "شُتّت واجعله افتراضيًا"
+                "submit": "إنشاء نسخة متفرعة وجعلها افتراضية"
             },
             "archiveDialog": {
                 "title": "أرشفة قالب مخصص",
@@ -13101,16 +13105,16 @@
             "messages": {
                 "repositoryUrlRequired": "مطلوب رابط مستودع GitHub.",
                 "repositoryUrlInvalid": "أدخل رابط مستودع GitHub صالح مثل https://github.com/owner/repository.",
-                "forkTargetRequired": "اختر حسابًا أو مؤسسة على GitHub للشُتّت.",
+                "forkTargetRequired": "اختر حسابًا أو مؤسسة على GitHub للنسخة المتفرعة.",
                 "addSuccess": "تم حفظ القالب من عنوان URL لـ GitHub.",
                 "addFailed": "فشل حفظ القالب.",
                 "updateSuccess": "تم تحديث تفاصيل القالب.",
                 "updateFailed": "فشل تحديث تفاصيل القالب.",
                 "archiveSuccess": "تم أرشفة القالب من كتالوجك.",
                 "archiveFailed": "فشل أرشفة القالب.",
-                "forkSuccess": "تم شُتّت {repository}, أضيف إلى كتالوجك، وتم تعيينه كافتراضي لك.",
-                "forkExisting": "{repository} كان موجودًا بالفعل في كتالوجك وهو الآن القالب المشَتّت الافتراضي لك.",
-                "forkFailed": "فشل شُتّت القالب.",
+                "forkSuccess": "تم إنشاء نسخة متفرعة من {repository} وإضافتها إلى كتالوجك وتعيينها افتراضيًا لك.",
+                "forkExisting": "{repository} كان موجودًا بالفعل في كتالوجك، وهو الآن قالبك الافتراضي المتفرّع.",
+                "forkFailed": "فشل إنشاء نسخة متفرعة من القالب.",
                 "refreshSuccess": "تم تحديث كتالوج القوالب.",
                 "refreshFailed": "فشل تحديث القوالب.",
                 "defaultUpdated": "تم تحديث القالب الافتراضي.",
@@ -13118,15 +13122,15 @@
                 "customizeFailed": "فشل بدء تخصيص القالب.",
                 "customizationSucceeded": "اكتمل تخصيص القالب.",
                 "customizationFailed": "فشل تخصيص القالب.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "syncBaseSuccess": "تمت مزامنة القالب من قالبه الأساسي.",
+                "syncBaseUpToDate": "القالب محدَّث بالفعل وفق قالبه الأساسي.",
+                "syncBaseFailed": "تعذّرت مزامنة القالب من قالبه الأساسي."
             },
             "customizeDialog": {
                 "title": "إنشاء قالب مخصص بالذكاء الاصطناعي",
                 "titleIterate": "تخصيص {name} مرة أخرى",
                 "titleStatus": "حالة التخصيص — {name}",
-                "description": "نكرن قالب أساسي إلى مستودع جديد في حسابك على GitHub، ثم نركض الوكيل الذكي المختار ضده لتنفيذ تغييرات واجهة المستخدم فقط. وظيفية القالب تظل كما هي.",
+                "description": "ننسخ قالبًا أساسيًا إلى مستودع جديد في حسابك على GitHub، ثم نشغّل عليه وكيل الذكاء الاصطناعي الذي اخترته لتطبيق تغييرات على واجهة المستخدم فقط. تبقى وظائف القالب كما هي.",
                 "descriptionIterate": "تشغيل جولة أخرى من تعديلات الوكيل في نفس المستودع. يتم إدخال التزام (commit) جديد في كل مرة.",
                 "descriptionStatus": "حالة مباشرة لأحدث تشغيل تخصيص لهذا القالب.",
                 "templateLabel": "القالب",
@@ -13135,17 +13139,17 @@
                 "namePlaceholder": "مثال: السمة البنفسجية الداكنة",
                 "nameHelp": "يظهر في فهرسك ويستخدم لتسمية المستودع الجديد على GitHub.",
                 "baseLabel": "القالب الأساسي",
-                "baseHelp": "تم سرد القواعد المميزة بأنها قابلة للتخصيص بالذكاء الاصطناعي فقط.",
+                "baseHelp": "لا تظهر إلا القوالب الأساسية المعلَّمة بأنها قابلة للتخصيص بالذكاء الاصطناعي.",
                 "providerLabel": "وكيل تعديل الكود",
                 "providerHelp": "اختر واحدًا من إضافات تعديل الكود المثبتة. الافتراضي محدد مسبقًا.",
                 "aiProviderLabel": "مزود الذكاء الاصطناعي",
-                "aiProviderHelp": "{plugin} يعامل مقابل نموذج لغوي كبير خارجي — اختر أي واحد تستخدمه.",
+                "aiProviderHelp": "يعمل {plugin} عبر نموذج لغوي كبير (LLM) خارجي. اختر المزوّد الذي تريد استخدامه.",
                 "targetLabel": "وجهة GitHub",
                 "targetHelp": "أين يتم إنشاء المستودع الجديد. حساب شخصي أو منظمة تنتمي إليها.",
                 "personalTarget": "حساب شخصي ({login})",
                 "organizationTarget": "منظمة ({login})",
                 "promptLabel": "صف واجهة المستخدم التي تريدها",
-                "promptPlaceholder": "مثال: التبديل إلى سمة داكنة مع لمسات بنفسجية خفيفة، زوايا دائرية، وعنوان محرف حديث أكثر.",
+                "promptPlaceholder": "مثال: التبديل إلى سمة داكنة بلمسات بنفسجية خفيفة وزوايا دائرية وخط عناوين serif أكثر حداثة.",
                 "promptIteratePlaceholder": "مثال: زيادة تباين الشريط الجانبي والتبديل إلى خط عنوان Inter.",
                 "promptHelp": "كن محددًا حول التصميم. الميزات الجديدة خارج نطاق التركيز — واجهة المستخدم فقط.",
                 "submit": "إنشاء قالب مخصص",
@@ -13166,29 +13170,29 @@
                     "started": "بدأ التخصيص — عادة ما يستغرق بضع دقائق.",
                     "success": "تم تخصيص القالب بنجاح.",
                     "failed": "فشل تخصيص القالب.",
-                    "startFailed": "لم يتمكن من بدء التخصيص."
+                    "startFailed": "تعذّر بدء التخصيص."
                 },
                 "messages": {
                     "nameRequired": "اسم القالب مطلوب.",
                     "baseRequired": "اختر قالبًا أساسيًا.",
                     "providerRequired": "اختر وكيل تعديل كود.",
                     "aiProviderRequired": "اختر مزود ذكاء اصطناعي للوكيل المحدد.",
-                    "promptTooShort": "صف التغييرات في كلمات على الأقل.",
+                    "promptTooShort": "صف التغييرات في بضع كلمات على الأقل.",
                     "noCustomizableBases": "لا توجد قوالب أساسية قابلة للتخصيص متاحة.",
                     "noProviders": "لا توجد إضافات وكيل تعديل كود مثبتة أو مفعلة. قم بتثبيت واحدة من فهرس الإضافات (مثل claude-code، codex، gemini، opencode).",
                     "noAiProviders": "يتطلب {plugin} مزود ذكاء اصطناعي، لكن لا توجد مثبتة أو مفعلة. قم بتثبيت واحد (مثل openai، anthropic، google) من فهرس الإضافات.",
-                    "noTargets": "اتصل بحساب GitHub لاختيار وجهة.",
+                    "noTargets": "اربط حساب GitHub لاختيار وجهة.",
                     "browsePlugins": "استعرض فهرس الإضافات",
                     "noRuns": "لا توجد عمليات تخصيص بعد لهذا القالب."
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "مزامنة من القالب الأساسي",
+                "description": "زامن هذا القالب المخصص مع أحدث كود للقالب الأساسي المدمج.",
+                "templateLabel": "القالب المخصص",
+                "cancel": "إلغاء",
+                "submit": "مزامنة واستبدال",
+                "warning": "يستبدل هذا الإجراء محتوى مستودع القالب المخصص بأحدث كود للقالب الأساسي، ثم يدفعه إلى GitHub. قد تُستبدل تعديلات المظهر بالذكاء الاصطناعي وتغييرات الكود اليدوية في مستودع القالب."
             }
         },
         "templateSelector": {
@@ -13200,25 +13204,25 @@
             "changeAnywayLink": "غير مع ذلك",
             "typeLabel": "نوع القالب",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "موقع ويب",
+                "landing": "صفحة هبوط",
+                "blog": "مدونة",
+                "directory": "دليل",
+                "store": "متجر",
+                "company": "شركة",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "البحث في القوالب…",
             "searchAriaLabel": "البحث في القوالب",
             "groupYourTemplates": "قوالبك",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "المخططات",
             "featuredBadge": "مميز",
             "defaultBadge": "افتراضي",
             "empty": "لا توجد قوالب تطابق بحثك.",
             "resultCount": "{count, plural, =0 {لا قوالب} one {قالب واحد} two {قالبان} few {# قوالب} many {# قالبًا} other {# قالب}}",
             "origin": {
                 "standard": "قياسي",
-                "forked": "مُشَتّت",
+                "forked": "نسخة متفرعة",
                 "customUrl": "عنوان URL مخصص"
             },
             "state": {
@@ -13603,16 +13607,16 @@
         },
         "workKind": {
             "label": "النوع",
-            "website": "Website",
-            "landing-page": "Landing Page",
-            "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "website": "موقع ويب",
+            "landing-page": "صفحة هبوط",
+            "blog": "مدونة",
+            "directory": "دليل",
+            "awesome-repo": "مستودع Awesome",
             "repo": "مستودع",
             "app": "تطبيق",
             "knowledge-base": "قاعدة المعرفة",
             "store": "متجر",
-            "company": "Company",
+            "company": "شركة",
             "campaign": "حملة",
             "project": "مشروع",
             "default": "Work"

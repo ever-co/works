@@ -1086,16 +1086,16 @@
                 "titleWithName": "Идеи"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
+                "accept": "Изгради",
+                "viewWork": "Преглед на Work",
                 "dismiss": "Отхвърляне",
                 "dismissAria": "Отхвърлете тази идея",
-                "createAgent": "Създаване на нов агент, ограничен до Idea",
-                "refresh": "Suggest more"
+                "createAgent": "Създаване на нов агент, ограничен до идеята",
+                "refresh": "Предложи още"
             },
             "researching": {
-                "title": "Изготвяне на идеи от вашия профил…",
-                "subtitle": "Обикновено отнема по-малко от минута."
+                "title": "Генериране на идеи",
+                "subtitle": "Персонализираните предложения ще се появят тук веднага щом са готови."
             },
             "empty": {
                 "title": "Няма идеи в момента.",
@@ -1109,12 +1109,12 @@
                 "label": "Предложени добавки"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Кратък проблем с мрежата",
+                "transient-rate-limit": "Достигнат е лимитът за заявки",
+                "transient-upstream-5xx": "Грешка на външна услуга",
+                "transient-plugin": "Добавката не отговори навреме",
+                "permanent-invalid-input": "Невалидни входни данни",
+                "permanent-unknown": "Неуспешно изграждане"
             }
         },
         "missionsPreview": {
@@ -11302,77 +11302,77 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Започнете нещо ново",
+            "subtitle": "Кажете ни какво искате да създадете. Изберете вид по-долу, за да насочите резултата.",
+            "promptLabel": "Какво искате да създадете?",
+            "promptPlaceholder": "Опишете какво искате, напр. „Седмичен подбран списък с нови AI агенти за програмиране“ или „Landing страница за старта на моя SaaS“.",
+            "chipLabel": "Изберете вид",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
+                "mission": "Мисия",
+                "idea": "Идея",
                 "agent": "Агент",
                 "task": "Задача",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "Уебсайт",
+                "landing-page": "Landing страница",
+                "blog": "Блог",
+                "directory": "Директория",
+                "awesome-repo": "Awesome хранилище",
+                "knowledge-base": "База знания",
                 "repo": "Хранилище",
-                "company": "Company",
+                "company": "Компания",
                 "app": "Приложение",
-                "store": "Store"
+                "store": "Магазин"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "Постоянна Цел, по която агентът продължава да работи: генерира Идеи по график или еднократно.",
+                "idea": "Еднократно описание, което агентът превръща в план за Work, готов за изграждане.",
+                "agent": "AI колега, който действа в мисии, Works или в цялото ви работно пространство.",
+                "task": "Елемент, чийто напредък може да се проследява, възложен на човек или на Агент.",
+                "website": "Многостраничен сайт за бизнес, услуга или марка с генерирано съдържание и код.",
+                "landing-page": "Една страница с една цел: списъци с чакащи, представяне на продукти, записване за уебинари, събиране на контакти.",
+                "blog": "Блог с категории, RSS, подчертаване на код и съдържание, готово за SEO.",
+                "directory": "Сайт директория с подбрани елементи, търсене, филтри и структурирани данни за елементите.",
+                "awesome-repo": "Хранилище от тип awesome-list: Markdown индекс, връзки по категории и метаданни, които могат да се обновяват.",
+                "knowledge-base": "Център за помощ с ръководства и справочни статии, групирани в раздели.",
                 "repo": "Съществуващо кодово хранилище като Работа — задачи, цели и изпълнения на флота се прикачват към него. Нищо не се генерира или разгръща.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "Регистрирайте ново юридическо лице. То става Организация във вашия акаунт.",
                 "app": "Стартирайте и развивайте всяко GitHub хранилище — свържете го или направете форк, след което изберете къде да работи.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Каталог с продукти с цени, категории и етикети, всеки с връзка към собствената си страница. Все още без онлайн плащане."
             },
-            "submit": "Create",
+            "submit": "Създай",
             "submitTitle": "Създай",
-            "or": "or",
+            "or": "или",
             "hints": {
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Добавете описание (поне 10 символа), за да започнете."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "agentDraft": "Отваряне на настройките на агента — завърши, за да създадеш.",
-                "taskDraft": "Отваряне на настройките на задачата — завърши, за да създадеш.",
-                "submitError": "Couldn't create. Please try again."
+                "missionCreated": "Мисията е създадена",
+                "ideaCreated": "Идеята е добавена",
+                "agentDraft": "Отваряне на настройките на агента: завършете ги, за да го създадете.",
+                "taskDraft": "Отваряне на настройките на задачата: завършете ги, за да я създадете.",
+                "submitError": "Създаването не успя. Опитайте отново."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Създай Work с AI",
+                    "subtitle": "Опишете какво искате и оставете агента да подготви план, готов за одобрение.",
+                    "cta": "Започни"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Създай Work ръчно",
+                    "subtitle": "Настройте всяка стъпка сами: доставчик, шаблон, елементи и разполагане.",
+                    "cta": "Настрой сега"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Импортирай съществуващ Work",
+                    "subtitle": "Добавете Work, който вече имате: хранилище, елементи и настройки на доставчика.",
+                    "cta": "Импортирай сега"
                 }
             }
         },
         "workCreation": {
             "title": "Създаване на нов Work",
-            "subtitle": "Изберете как искате да създадете работата си",
+            "subtitle": "Опишете какво искате да създадете, преминете към ръчна настройка или импортирайте съществуващо хранилище.",
             "backToOptions": "Назад към опциите",
             "promptLabel": "Какъв вид работа искаш да изградиш?",
             "or": "или",
@@ -11381,30 +11381,30 @@
                 "landing-page": "Landing страница",
                 "blog": "Блог",
                 "directory": "Директория",
-                "awesome-repo": "Awesome Repo",
+                "awesome-repo": "Awesome хранилище",
                 "knowledge-base": "База знания",
                 "repo": "Хранилище",
                 "app": "Приложение",
                 "store": "Магазин"
             },
             "kindDescriptions": {
-                "website": "Многостраничен сайт за бизнес, услуга или марка — генерирано съдържание + код.",
-                "landing-page": "Фокусирана едностранна страница — списъци с чакащи, лансиране на продукти, регистрации за уебинари, улавяне на лидове.",
+                "website": "Многостраничен сайт за бизнес, услуга или марка с генерирано съдържание и код.",
+                "landing-page": "Една страница с една цел: списъци с чакащи, представяне на продукти, записване за уебинари, събиране на контакти.",
                 "blog": "Блог с категории, RSS, подчертаване на код и съдържание, готово за SEO.",
-                "directory": "Подбран сайт директория с търсене, филтри и структурирани данни за елементите.",
-                "awesome-repo": "Хранилище от тип awesome-list — markdown индекс, категоризирани връзки и обновяеми метаданни.",
+                "directory": "Сайт директория с подбрани елементи, търсене, филтри и структурирани данни за елементите.",
+                "awesome-repo": "Хранилище от тип awesome-list: Markdown индекс, връзки по категории и метаданни, които могат да се обновяват.",
                 "knowledge-base": "Център за помощ с ръководства и справочни статии, групирани в раздели.",
                 "repo": "Съществуващо кодово хранилище като Работа — задачи, цели и изпълнения на флота се прикачват към него. Нищо не се генерира или разгръща.",
                 "app": "Стартирайте и развивайте всяко GitHub хранилище — свържете го или направете форк, след което изберете къде да работи.",
                 "store": "Каталог с продукти с цени, категории и етикети, всеки с връзка към собствената си страница. Все още без онлайн плащане."
             },
             "promptHints": {
-                "minLength": "Добави описание (поне 10 символа), за да започнеш.",
-                "submitTitle": "Създай с ИИ"
+                "minLength": "Добавете описание (поне 10 символа), за да започнете.",
+                "submitTitle": "Създай с AI"
             },
             "buttons": {
-                "manual": "Създай работа ръчно",
-                "import": "Импортирай съществуваща работа"
+                "manual": "Създай Work ръчно",
+                "import": "Импортирай съществуващ Work"
             },
             "sidebar": {
                 "selectedProvider": "Git доставчик",
@@ -11427,7 +11427,7 @@
                 "personalHelp": "Хранилището ще бъде създадено под вашата лична GitHub сметка",
                 "organizationHelp": "Хранилището ще бъде създадено под организацията {org}",
                 "connectRequired": "Свържете Git доставчик в страничната лента, за да изберете къде ще бъде създадено хранилището ви.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "Хранилището ще бъде създадено в управляваната организация на Ever Works в GitHub."
             },
             "ai": {
                 "title": "Създай с AI",
@@ -11436,10 +11436,10 @@
                 "formTitle": "Създай работа с AI",
                 "formSubtitle": "Опишете идеята си за работа и нека AI се погрижи за настройката и генерирането на начално съдържание",
                 "workNameLabel": "Име на Work",
-                "workNamePlaceholder": "нпр. Awesome AI Tools",
+                "workNamePlaceholder": "напр. Awesome AI Tools",
                 "workNameHelp": "AI ще предложи име, ако оставите това празно",
                 "promptLabel": "Опишете вашия Work",
-                "slugLabel": "Работен Slug",
+                "slugLabel": "Идентификатор на Work",
                 "slugPlaceholder": "awesome-ai-tools",
                 "slugHelp": "Идентификатор, подходящ за URL. Автоматично генериран от името — редактирай, за да промениш.",
                 "slugChecking": "Проверка на наличността…",
@@ -11498,7 +11498,7 @@
                 "noteText": "Генерирането с AI обикновено отнема 2-5 минути в зависимост от сложността на заявката ви. Ще бъдете уведомени, когато работата ви е готова.",
                 "errors": {
                     "promptRequired": "Моля, опишете каква работа искате да създадете",
-                    "unconfiguredProviders": "{providers} не са конфигурирани. Посетете Настройки → Плъгини, за да ги настроите преди генериране.",
+                    "unconfiguredProviders": "{providers} не са конфигурирани. Отидете в Настройки → Добавки, за да ги настроите преди генериране.",
                     "nameRequired": "Името на Work е задължително",
                     "slugRequired": "Slug-ът на Work е задължителен",
                     "slugTaken": "Този slug вече съществува в работите ви. Изберете друг.",
@@ -11508,7 +11508,7 @@
                     "createFailed": "Грешка при създаване на Work"
                 },
                 "success": {
-                    "started": "Създаването на работа започна!",
+                    "started": "Work е създаден, генерира се съдържание…",
                     "generating": "AI генерира съдържание. Това може да отнеме няколко минути...",
                     "created": "Работата е създадена успешно!"
                 },
@@ -11552,11 +11552,11 @@
                 },
                 "basicInfo": "Основна информация",
                 "nameLabel": "Име на Work *",
-                "namePlaceholder": "нпр. Awesome AI Tools",
+                "namePlaceholder": "напр. Awesome AI Tools",
                 "slugLabel": "Slug на Work *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Моля, свържете първо вашата GitHub сметка.",
-                "slugHelp": "Идентификатор, приятен за URL (само малки букви, цифри и тирета)",
+                "slugHelp": "Идентификатор, подходящ за URL (само малки букви, цифри и тирета)",
                 "descriptionLabel": "Описание *",
                 "descriptionPlaceholder": "Куриран списък с най-добрите AI инструменти и ресурси за разработчици",
                 "advancedSettings": "Разширени настройки",
@@ -11644,12 +11644,12 @@
                     "providers": "Доставчици: {providers}"
                 },
                 "nameLabel": "Име на Work",
-                "namePlaceholder": "нпр. My Awesome Work",
+                "namePlaceholder": "напр. Моят страхотен Work",
                 "advancedSettings": "Разширени настройки",
                 "advancedSubtitle": "Конфигурирайте организация и настройки на хранилището",
                 "attribution": {
                     "title": "Посочване на източника:",
-                    "text": "Тази работа ще позовава {url} като свой източник"
+                    "text": "Този Work ще посочва {url} като свой източник"
                 },
                 "research": {
                     "title": "Режим Импорт & Проучване",
@@ -11672,13 +11672,13 @@
                     "importingButton": "Стартиране на процеса за проучване...",
                     "mainRepository": {
                         "title": "GitHub репозиторий",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Изберете дали Ever Works да създаде генерирано README хранилище, или да запази изходното README хранилище като основен източник.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "Клониране / пресъздаване",
                             "description": "Създаване на нов генериран README репозиторий за тази работа. Репозиторият за данни и репозиторият на работата все пак се създават."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "Използване на изходния README",
                             "description": "Без създаване на генериран README репозиторий. Връзките към GitHub репозитория ще сочат към изходния README репозиторий."
                         }
                     }
@@ -11703,8 +11703,8 @@
                     "showing": "Показва се {shown} от {total} хранилища",
                     "today": "Днес",
                     "yesterday": "Вчера",
-                    "daysAgo": "{days} дни преди",
-                    "weeksAgo": "{weeks} седмици преди",
+                    "daysAgo": "преди {days} дни",
+                    "weeksAgo": "преди {weeks} седмици",
                     "repositoriesLoaded": "заредени хранилища",
                     "moreAvailable": "още налични",
                     "ownerLabel": "Собственик на хранилището",
@@ -11751,7 +11751,7 @@
                     "linkRepos": "Свържи хранилища"
                 },
                 "detectionFailed": "Не можахме автоматично да открием формата. Моля, изберете как да импортирате това хранилище.",
-                "detectionFailedMissingConfig": "Не беше намерена поддържана конфигурация. Добавете .works/works.yml в репозиторито или изберете ръчен формат за импортиране по-долу.",
+                "detectionFailedMissingConfig": "Не беше намерена поддържана конфигурация. Добавете .works/works.yml в хранилището или изберете ръчен формат за импортиране по-долу.",
                 "errors": {
                     "urlRequired": "Моля, въведете GitHub URL на хранилище",
                     "unsupportedFormat": "Този формат на хранилище не се поддържа. Моля, използвайте формат Хранилище с данни или Awesome списък.",
@@ -11763,7 +11763,7 @@
                     "providerRequired": "Моля, първо изберете git доставчик",
                     "importFailed": "Грешка при импортиране на Work",
                     "linkFailed": "Грешка при свързване на Work",
-                    "providerNotConfigured": "{provider} не е конфигуриран. Посетете Настройки → Плъгини, за да го настроите преди импортиране."
+                    "providerNotConfigured": "{provider} не е конфигуриран. Отидете в Настройки → Добавки, за да го настроите преди импортиране."
                 },
                 "success": {
                     "started": "Импортът започна! Пренасочваме към работата ви...",
@@ -11776,32 +11776,32 @@
                 }
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Започни кампания",
+                "title": "Започни кампания",
+                "subtitle": "Опишете кампанията и ние ще подготвим всичко за излизане на пазара: Work за кампанията, цел с желания резултат, готови агенти за излизане на пазара и задачи за първите етапи на конвейера.",
+                "nameLabel": "Име на кампанията",
+                "namePlaceholder": "Представяне за разработчици през 3-то тримесечие",
+                "objectiveLabel": "Желан резултат",
+                "objectivePlaceholder": "Уговаряне на 25 квалифицирани демонстрации с екипи по платформено инженерство",
+                "targetLabel": "Целева стойност (по избор)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "демонстрации",
+                "channelsLabel": "Канали (по избор)",
+                "channelsPlaceholder": "имейл, linkedin, бюлетин",
+                "channelsHelper": "Разделени със запетая. Записват се като етикети в задачите от конвейера, създадени в началото.",
+                "submit": "Започни кампанията",
+                "submitting": "Кампанията ви се подготвя…",
+                "success": "Кампанията „{name}“ е готова",
+                "failed": "Кампанията не можа да бъде започната",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Какво ще бъде подготвено",
+                    "work": "Work от вид „кампания“",
+                    "goal": "Цел, в която е записан желаният резултат",
+                    "agents": "Готовите агенти за излизане на пазара",
+                    "tasks": "Задачи за първите етапи на конвейера",
+                    "pipeline": "Конвейерът за излизане на пазара като предпочитан конвейер на този Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Конвейерът за излизане на пазара не можа да бъде закрепен към този Work; вместо това изпълненията ще откриват конвейер автоматично."
             },
             "app": {
                 "composerPlaceholder": "напр. „https://github.com/owner/repo — приложение с отворен код, от което искате собствено копие“",
@@ -11872,6 +11872,10 @@
                 "promptHint": "Blueprint {name} изисква тези стойности. Можете да ги промените по-късно в Настройки.",
                 "promptRequired": "Задължително",
                 "promptsIncomplete": "Първо попълнете стойностите, нужни на приложението.",
+                "handoff": {
+                    "blueprintNotFound": "Приложението, което избрахте в Ever Platform, не е в тукашния каталог с приложения. Изберете приложение по-долу или поставете хранилище.",
+                    "forInstall": "Инсталирахте това приложение в Ever Platform. Приложението, което създадете тук, е именно за тази инсталация."
+                },
                 "autoProvision": "Агент да установи как да се стартира",
                 "autoProvisionHelp": "Започва, когато хранилището е готово. Изразходва AI токени и минути на build runner в рамките на лимитите за осигуряване. Можете да го отмените или да махнете отметката и да го стартирате по-късно от Преглед с Осигуряване.",
                 "deployTargetTitle": "Къде да работи?",
@@ -12976,27 +12980,27 @@
             "title": "Шаблони",
             "subtitle": "Прегледайте вградените шаблони за работи, управлявайте вашия персонализиран каталог и контролирайте кой шаблон се използва за стартиране на нови работи.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "Шаблони за мисии",
+                "work": "Шаблони за Work",
+                "website": "Шаблони за уебсайтове"
             },
             "actions": {
                 "addTemplate": "Добавете персонализиран шаблон",
-                "customizeTemplate": "Създаване с AI",
-                "refreshTemplates": "Опрефрешвайте шаблоните"
+                "customizeTemplate": "Създай с AI",
+                "refreshTemplates": "Опресни шаблоните"
             },
             "hero": {
                 "eyebrow": "Каталог на шаблоните",
-                "catalogHint": "Всеки шаблон в този каталог може да стане вашият подразбиран. Форкнете вграден шаблон, за да го направите собствен стартова точка."
+                "catalogHint": "Всеки шаблон в този каталог може да стане ваш шаблон по подразбиране. Форкнете вграден шаблон, за да го превърнете в своя собствена отправна точка."
             },
             "stats": {
-                "defaultLabel": "Активен подразбиране",
-                "defaultHint": "Нови работи започват от този шаблон, освен ако не го overridете за конкретно дело.",
+                "defaultLabel": "Активен по подразбиране",
+                "defaultHint": "Новите Works започват от този шаблон, освен ако не го смените за конкретен Work.",
                 "builtInLabel": "Вграден",
-                "builtInHint": "Поддръжани шаблони на Ever Works.",
+                "builtInHint": "Поддържани шаблони на Ever Works.",
                 "customLabel": "Персонализиран",
                 "customHint": "Запазени от вашите собствени хранилища на GitHub или форкове.",
-                "none": "Няма подразбиране"
+                "none": "Няма шаблон по подразбиране"
             },
             "filters": {
                 "all": "Всички",
@@ -13010,23 +13014,23 @@
                 "standard": "Стандартен",
                 "forked": "Форкнат",
                 "customUrl": "Персонализиран URL",
-                "standardSource": "Стандартен на Ever Works",
-                "forkedSource": "Форкнат в вашето GitHub",
+                "standardSource": "Стандартен шаблон на Ever Works",
+                "forkedSource": "Форкнат във вашия GitHub",
                 "customUrlSource": "Добавено от URL на GitHub",
                 "default": "По подразбиране",
                 "defaultSelected": "Избрано по подразбиране",
                 "makeDefault": "Направи по подразбиране",
                 "fork": "Форк",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "Използвай",
+                "useTemplateFull": "Използвай този шаблон",
+                "moreActions": "Още действия",
                 "edit": "Редактиране",
                 "archive": "Архивиране",
                 "customizeAgain": "Персонализирайте отново",
                 "viewStatus": "Преглед на статуса на персонализацията",
                 "catalogOnly": "Елемент на каталога",
                 "openRepository": "Отвори хранилище",
-                "previewAlt": "{name} преглед",
+                "previewAlt": "Преглед на {name}",
                 "frameworkAgnostic": "Независимо от фреймърк",
                 "branch": "Клон: {branch}",
                 "syncBranches": "{count} синхронизирани клонове",
@@ -13040,50 +13044,50 @@
                     "succeeded": "Персонализирано",
                     "failed": "Последното изпълнение е неуспешно"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "Синхронизирай с базовия шаблон"
             },
             "dialog": {
                 "title": "Добавете персонализиран шаблон",
-                "description": "Запазете хранилище от GitHub в вашия личен каталог на шаблони. Първият слой запазва метаданните на шаблона, за да може да се избере в следващия поток на присвояване.",
+                "description": "Запазете хранилище от GitHub във вашия личен каталог с шаблони. Тази първа част запазва метаданните на шаблона, за да може да бъде избран в следващата стъпка на присвояване.",
                 "editTitle": "Редактиране на персонализиран шаблон",
-                "editDescription": "Актуализирайте детайлите за показ и предварителен образ, използвани за този персонализиран шаблон в вашия каталог.",
+                "editDescription": "Актуализирайте показваните данни и изображението за преглед на този персонализиран шаблон във вашия каталог.",
                 "repositoryUrlLabel": "URL на хранилището в GitHub",
                 "repositoryUrlPlaceholder": "https://github.com/your-org/your-template",
                 "repositoryUrlLockedHelp": "URL на изходното хранилище не може да се промени след добавянето на шаблона.",
                 "nameLabel": "Име на шаблона",
-                "namePlaceholder": "По избор за показване",
+                "namePlaceholder": "Име за показване (по избор)",
                 "frameworkLabel": "Фреймърк",
                 "frameworkSelectPlaceholder": "Изберете фреймърк",
                 "frameworkUnspecified": "Не е указано",
-                "previewImageLabel": "URL на предварителен образ",
+                "previewImageLabel": "URL на изображението за преглед",
                 "previewImagePlaceholder": "https://example.com/template-preview.png",
-                "previewImageHelp": "По избор. Използвайте curaтирано снимка, ако искате да надпишете прегледа на хранилището в GitHub.",
+                "previewImageHelp": "По избор. Използвайте подбрана екранна снимка, ако искате да замените прегледа на хранилището в GitHub.",
                 "descriptionLabel": "Кратко описание",
-                "descriptionPlaceholder": "Защо е най-подходящ този шаблон",
-                "branchLabel": "Подразбиране клон",
+                "descriptionPlaceholder": "За какво е най-подходящ този шаблон",
+                "branchLabel": "Клон по подразбиране",
                 "branchPlaceholder": "main",
-                "branchHelp": "Оставете празна, за да се използва main по подразбиране.",
+                "branchHelp": "Оставете празно, за да се използва main по подразбиране.",
                 "betaBranchLabel": "Бета клон",
                 "betaBranchPlaceholder": "beta",
-                "betaBranchHelp": "По избор. Клон използван за бета разгръщане.",
+                "betaBranchHelp": "По избор. Клон, използван за бета разгръщания.",
                 "cancel": "Отказ",
                 "submit": "Запазете шаблона",
                 "saveChanges": "Запазете промените"
             },
             "forkDialog": {
                 "title": "Форкнете стандартен шаблон",
-                "description": "Съветете собствена копия на GitHub на този стандартен шаблон, добавете я в каталога си и направите я подразбиране за нови работи.",
+                "description": "Създайте свое копие в GitHub на този стандартен шаблон, добавете го в каталога си и го направете шаблон по подразбиране за новите Works.",
                 "sourceLabel": "Източник на шаблона",
-                "targetLabel": "Дестинация на фърка",
-                "targetPlaceholder": "Select a GitHub account or organization",
-                "targetHelp": "Форкът ще се създаде под {target}.",
+                "targetLabel": "Местоназначение на форка",
+                "targetPlaceholder": "Изберете акаунт или организация в GitHub",
+                "targetHelp": "Форкът ще бъде създаден в {target}.",
                 "personalTarget": "Личен акаунт ({login})",
                 "organizationTarget": "Организация ({login})",
-                "noTargets": "Свързете GitHub и заредете вашите организации преди да forkнете шаблон.",
+                "noTargets": "Свържете GitHub и заредете организациите си, преди да форкнете шаблон.",
                 "resultLabel": "Ново хранилище",
-                "none": "Избраният ви акаунт",
+                "none": "избрания от вас акаунт",
                 "cancel": "Отказ",
-                "submit": "Форкнете и задайте като подразбиране"
+                "submit": "Форкни и задай по подразбиране"
             },
             "archiveDialog": {
                 "title": "Архивиране на персонализиран шаблон",
@@ -13094,33 +13098,33 @@
             },
             "empty": {
                 "title": "Няма намерени шаблони",
-                "default": "Няма шаблони, които да отговарят на този изглед до сега.",
-                "search": "Опитайте друг термин за търсене или изчистете текущия фильтър.",
+                "default": "Все още няма шаблони, които да отговарят на този изглед.",
+                "search": "Опитайте друг термин за търсене или изчистете текущия филтър.",
                 "resetFilters": "Нулиране на филтрите"
             },
             "messages": {
                 "repositoryUrlRequired": "URL на хранилището в GitHub е задължителен.",
                 "repositoryUrlInvalid": "Въведете валиден URL на хранилище в GitHub, например https://github.com/owner/repository.",
-                "forkTargetRequired": "Изберете акаунт или организация в GitHub за fork.",
+                "forkTargetRequired": "Изберете акаунт или организация в GitHub за форка.",
                 "addSuccess": "Шаблонът е запазен от URL на GitHub.",
                 "addFailed": "Неуспешно запазване на шаблона.",
                 "updateSuccess": "Детайлите на шаблона са актуализирани.",
                 "updateFailed": "Неуспешно актуализиране на детайлите на шаблона.",
                 "archiveSuccess": "Шаблонът е архивиран от вашия каталог.",
                 "archiveFailed": "Неуспешно архивиране на шаблон.",
-                "forkSuccess": "Форкнато {repository}, добавено в вашия каталог и зададено като вашето подразбиране.",
-                "forkExisting": "{repository} вече беше в вашия каталог и сега е вашият подразбиран forkнат шаблон.",
-                "forkFailed": "Неуспешно forkване на шаблона.",
+                "forkSuccess": "{repository} е форкнато, добавено във вашия каталог и зададено като шаблон по подразбиране.",
+                "forkExisting": "{repository} вече беше във вашия каталог и сега е вашият форкнат шаблон по подразбиране.",
+                "forkFailed": "Неуспешно форкване на шаблона.",
                 "refreshSuccess": "Каталогът на шаблони е обновен.",
                 "refreshFailed": "Неуспешно обновяване на шаблоните.",
-                "defaultUpdated": "Подразбиращия шаблон е актуализиран.",
-                "defaultFailed": "Неуспешно актуализиране на подразбиращия шаблон.",
+                "defaultUpdated": "Шаблонът по подразбиране е актуализиран.",
+                "defaultFailed": "Неуспешно актуализиране на шаблона по подразбиране.",
                 "customizeFailed": "Неуспешно стартиране на персонализацията на шаблона.",
                 "customizationSucceeded": "Персонализацията на шаблона е завършена.",
                 "customizationFailed": "Персонализацията на шаблона е неуспешна.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "syncBaseSuccess": "Шаблонът е синхронизиран с базовия.",
+                "syncBaseUpToDate": "Шаблонът вече съответства на най-новата версия на базовия.",
+                "syncBaseFailed": "Шаблонът не можа да бъде синхронизиран с базовия."
             },
             "customizeDialog": {
                 "title": "Създаване на персонализиран шаблон с AI",
@@ -13183,37 +13187,37 @@
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "Синхронизиране с базовия шаблон",
+                "description": "Синхронизирайте този персонализиран шаблон с най-новия код на вградения базов шаблон.",
+                "templateLabel": "Персонализиран шаблон",
+                "cancel": "Отказ",
+                "submit": "Синхронизирай и замени",
+                "warning": "Това заменя хранилището на персонализирания шаблон с най-новия код на базовия шаблон, след което го изпраща в GitHub. Стилът, създаден от AI, и ръчните промени в кода в хранилището на шаблона може да бъдат презаписани."
             }
         },
         "templateSelector": {
             "label": "Шаблон",
-            "defaultOption": "Използвайте подразбиране",
-            "defaultOptionWithName": "Използвайте подразбиране ({name})",
+            "defaultOption": "Използвай шаблона по подразбиране",
+            "defaultOptionWithName": "Използвай шаблона по подразбиране ({name})",
             "optionLabel": "{name}",
-            "optionDefaultLabel": "{name} (Подразбиране)",
+            "optionDefaultLabel": "{name} (по подразбиране)",
             "changeAnywayLink": "Променете все пак",
             "typeLabel": "Тип шаблон",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "Уебсайт",
+                "landing": "Landing страница",
+                "blog": "Блог",
+                "directory": "Директория",
+                "store": "Магазин",
+                "company": "Компания",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Търсене на шаблони…",
             "searchAriaLabel": "Търсене на шаблони",
             "groupYourTemplates": "Вашите шаблони",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "Blueprint-и",
             "featuredBadge": "Популярен",
-            "defaultBadge": "Подразбиране",
+            "defaultBadge": "По подразбиране",
             "empty": "Няма шаблони, съответстващи на търсенето ви.",
             "resultCount": "{count, plural, =0 {Няма шаблони} one {# шаблон} other {# шаблона}}",
             "origin": {
@@ -13222,13 +13226,13 @@
                 "customUrl": "Персонализиран URL"
             },
             "state": {
-                "defaultBadge": "Наследен подразбиране",
-                "inheritedTitle": "Използване на подразбиращ шаблон",
-                "inheritedDescription": "Тази работа ще следва вашия текущ подразбиращ шаблон, докато не закрепите конкретен.",
+                "defaultBadge": "Наследен по подразбиране",
+                "inheritedTitle": "Използва се шаблонът по подразбиране",
+                "inheritedDescription": "Този Work ще следва текущия ви шаблон по подразбиране, докато не закрепите конкретен.",
                 "pinnedTitle": "Закрепен шаблон",
-                "pinnedDescription": "Тази работа ще продължава да използва този шаблон, дори ако вашият подразбиращ шаблон се промени по-късно."
+                "pinnedDescription": "Този Work ще продължи да използва този шаблон, дори ако шаблонът ви по подразбиране се промени по-късно."
             },
-            "noBlueprintsForKind": "Все още няма заготовки за този вид работа."
+            "noBlueprintsForKind": "Все още няма Blueprint-и за този вид Work."
         },
         "workPlugins": {
             "title": "Плъгини на Work",
@@ -13603,16 +13607,16 @@
         },
         "workKind": {
             "label": "Тип",
-            "website": "Website",
-            "landing-page": "Landing Page",
-            "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "website": "Уебсайт",
+            "landing-page": "Landing страница",
+            "blog": "Блог",
+            "directory": "Директория",
+            "awesome-repo": "Awesome хранилище",
             "repo": "Хранилище",
             "app": "Приложение",
             "knowledge-base": "База знания",
             "store": "Магазин",
-            "company": "Company",
+            "company": "Компания",
             "campaign": "Кампания",
             "project": "Проект",
             "default": "Work"

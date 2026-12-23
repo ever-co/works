@@ -1086,35 +1086,35 @@
                 "titleWithName": "Fikirler"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Idea kapsamında yeni bir ajan oluştur",
-                "refresh": "Suggest more"
+                "accept": "Yap",
+                "viewWork": "Work’ü görüntüle",
+                "dismiss": "Kapat",
+                "dismissAria": "Bu fikri kapat",
+                "createAgent": "Fikir kapsamında yeni bir Ajan oluştur",
+                "refresh": "Daha fazla öner"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "Fikirler üretiliyor",
+                "subtitle": "Kişiselleştirilmiş öneriler hazır olur olmaz burada görünecek."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "Şu anda fikir yok.",
+                "subtitle": "Yeni öneriler hazır olduğunda burada görünür."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "Günlük sınıra ulaşıldı. Yarın yeniden deneyin.",
+                "generic": "Fikirler yenilenemedi. Lütfen yeniden deneyin."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "Önerilen eklentiler"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Kısa süreli ağ kesintisi",
+                "transient-rate-limit": "Hız sınırına ulaşıldı",
+                "transient-upstream-5xx": "Harici hizmet hatası",
+                "transient-plugin": "Eklenti zaman aşımı",
+                "permanent-invalid-input": "Geçersiz girdi",
+                "permanent-unknown": "Yapım başarısız"
             }
         },
         "missionsPreview": {
@@ -4789,7 +4789,7 @@
                     "cancelled": "İptal edildi"
                 }
             },
-            "add": "Add"
+            "add": "Ekle"
         },
         "settings": {
             "title": "Ayarlar",
@@ -11062,78 +11062,78 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Yeni bir şey başlatın",
+            "subtitle": "Ne oluşturmak istediğinizi anlatın. Sonucu yönlendirmek için aşağıdan bir tür seçin.",
+            "promptLabel": "Ne oluşturmak istiyorsunuz?",
+            "promptPlaceholder": "Ne istediğinizi anlatın, örneğin “Yeni AI kodlama ajanlarının haftalık seçki listesi” veya “SaaS lansmanım için açılış sayfası”.",
+            "chipLabel": "Bir tür seçin",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
+                "mission": "Misyon",
+                "idea": "Fikir",
+                "website": "Web Sitesi",
+                "landing-page": "Açılış Sayfası",
                 "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "directory": "Dizin",
+                "awesome-repo": "Awesome Deposu",
+                "knowledge-base": "Bilgi Tabanı",
                 "repo": "Depo",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
-                "app": "App",
-                "store": "Store"
+                "company": "Şirket",
+                "agent": "Ajan",
+                "task": "Görev",
+                "app": "Uygulama",
+                "store": "Mağaza"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "Ajanın üzerinde çalışmayı sürdürdüğü, devam eden bir Hedef. Zamanlamayla veya tek seferde Fikirler üretir.",
+                "idea": "Ajanın, yapabileceğiniz bir Work planına dönüştürdüğü tek seferlik bir özet.",
+                "agent": "Misyonlarda, Work’lerde veya tüm Çalışma alanınızda çalışan bir AI ekip arkadaşı.",
+                "task": "Bir kişiye veya Ajana atanan, takip edilebilir bir öğe.",
+                "website": "Bir işletme, hizmet veya marka için çok sayfalı bir site: içerik ve kod otomatik üretilir.",
+                "landing-page": "Tek konuya odaklanan tek sayfa: bekleme listeleri, ürün lansmanları, webinar kayıtları, potansiyel müşteri toplama.",
+                "blog": "Kategoriler, RSS, kod vurgulama ve SEO’ya hazır içerik sunan bir blog.",
+                "directory": "Arama, filtreler ve yapılandırılmış öğe verileri içeren, özenle seçilmiş bir dizin sitesi.",
+                "awesome-repo": "Bir awesome listesi deposu: Markdown dizini, kategorilere ayrılmış bağlantılar ve yenilenebilir meta veriler.",
+                "knowledge-base": "Bölümlere ayrılmış nasıl yapılır kılavuzları ve başvuru makalelerinden oluşan bir yardım merkezi.",
                 "repo": "Mevcut bir kod deposu Work olarak — görevler, hedefler ve filo çalıştırmaları ona bağlanır. Hiçbir şey üretilmez veya dağıtılmaz.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "Yeni bir tüzel kişilik kaydedin. Hesabınızda bir Kuruluş olur.",
                 "app": "Herhangi bir GitHub deposunu çalıştırın ve geliştirin — bağlayın veya çatallayın, ardından nerede çalışacağını seçin.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Ürün kataloğu: fiyatı, kategorisi ve etiketleri olan ürünler, her biri kendi sayfasına bağlanır. Henüz ödeme adımı yok."
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "Oluştur",
+            "or": "veya",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Başlamak için bir açıklama ekleyin (en az 10 karakter)."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "Misyon oluşturuldu",
+                "ideaCreated": "Fikir eklendi",
+                "submitError": "Oluşturulamadı. Lütfen yeniden deneyin.",
+                "agentDraft": "Ajan kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın.",
+                "taskDraft": "Görev kurulumu açılıyor. Oluşturmak için kurulumu tamamlayın."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "AI ile Work Oluştur",
+                    "subtitle": "Ne istediğinizi anlatın, ajan onaya hazır bir plan hazırlasın.",
+                    "cta": "Başla"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Work’ü Elle Oluştur",
+                    "subtitle": "Her adımı kendiniz yapılandırın: sağlayıcı, şablon, öğeler ve dağıtım.",
+                    "cta": "Şimdi yapılandır"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Mevcut Work’ü İçe Aktar",
+                    "subtitle": "Zaten sahip olduğunuz bir Work’ü getirin: depo, öğeler ve sağlayıcı ayarları.",
+                    "cta": "Şimdi içe aktar"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "Oluştur"
         },
         "workCreation": {
-            "title": "Yeni İş Oluştur",
-            "subtitle": "İşinizi nasıl oluşturmak istediğinizi seçin",
+            "title": "Yeni Work",
+            "subtitle": "Ne oluşturmak istediğinizi anlatın ya da elle kuruluma geçin veya mevcut bir depoyu içe aktarın.",
             "backToOptions": "Seçeneklere dön",
             "sidebar": {
                 "selectedProvider": "Git Sağlayıcısı",
@@ -11141,7 +11141,7 @@
             },
             "deployProvider": {
                 "title": "Dağıtım Sağlayıcısı",
-                "description": "İşinizi nereye dağıtacağınızı seçin",
+                "description": "Work’ünüzü nereye dağıtacağınızı seçin",
                 "noProviders": "Kullanılabilir dağıtım sağlayıcısı yok",
                 "notConfigured": "Yapılandırılmamış",
                 "configured": "Dağıtıma hazır",
@@ -11156,30 +11156,30 @@
                 "personalHelp": "Depo kişisel GitHub hesabınızın altında oluşturulacak",
                 "organizationHelp": "Depo {org} kuruluşunun altında oluşturulacak",
                 "connectRequired": "Deponuzun nerede oluşturulacağını seçmek için kenar çubuğunda bir Git sağlayıcısı bağlayın.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "Depo, Ever Works tarafından yönetilen GitHub kuruluşunda oluşturulacak."
             },
             "ai": {
                 "title": "AI ile Oluştur",
-                "subtitle": "İş fikrinizi doğal dilde tarif edin ve AI kurulumun tamamını halletsin",
+                "subtitle": "Work’ünüzü doğal dilde anlatın, kurulumu AI halletsin",
                 "getStarted": "Başla",
-                "formTitle": "AI ile İş Oluştur",
-                "formSubtitle": "İş fikrinizi tarif edin ve AI kurulum ile ilk içerik üretimini halletsin",
-                "workNameLabel": "İş Adı",
+                "formTitle": "AI ile Yeni Work",
+                "formSubtitle": "Work’ünüzü anlatın, kurulumu ve ilk içerik üretimini AI halletsin",
+                "workNameLabel": "Work Adı",
                 "workNamePlaceholder": "ör. Harika AI Araçları",
                 "workNameHelp": "Bu alanı boş bırakırsanız AI bir ad önerir",
-                "promptLabel": "İşini Tarif Et",
+                "promptLabel": "Work’ünüzü Anlatın",
                 "slugChecking": "Uygunluk kontrol ediliyor…",
                 "slugAvailable": "{slug} kullanılabilir",
-                "slugTakenName": "{slug} işlerinizde zaten mevcut",
+                "slugTakenName": "{slug} Work’lerinizde zaten mevcut",
                 "slugUseSuggestion": "{suggestion} kullan",
                 "slugCheckError": "Uygunluk kontrol edilemedi — yine de devam edebilirsiniz",
                 "githubRequired": "Lütfen önce GitHub hesabınızı bağlayın.",
-                "promptPlaceholder": "Oluşturmak istediğiniz iş türünü, içermesi gereken öğeleri ve özel gereksinimleri tarif edin...",
+                "promptPlaceholder": "Oluşturmak istediğiniz Work türünü, içermesi gereken öğeleri ve özel gereksinimleri tarif edin...",
                 "inspirationText": "İlham mı lazım? Bunlardan birini deneyin:",
                 "examplePrompts": {
                     "0": {
                         "name": "AI Geliştirici Araçları",
-                        "prompt": "Geliştiriciler için en iyi AI araçlarının işini oluştur"
+                        "prompt": "Geliştiriciler için en iyi AI araçlarını kataloglayan bir Work oluştur"
                     },
                     "1": {
                         "name": "React Bileşenleri Merkezi",
@@ -11187,7 +11187,7 @@
                     },
                     "2": {
                         "name": "Uzaktan Ekip Araçları",
-                        "prompt": "Uzaktan ekipler için üretkenlik uygulamalarının işini üret"
+                        "prompt": "Uzaktan çalışan ekipler için üretkenlik uygulamalarını kataloglayan bir Work oluştur"
                     },
                     "3": {
                         "name": "Sürdürülebilir Moda",
@@ -11203,7 +11203,7 @@
                     },
                     "6": {
                         "name": "Indie Üretici Araçları",
-                        "prompt": "Indie üreticiler ve tek kişilik kurucular için araç ve hizmetleri kataloglayan işini oluştur"
+                        "prompt": "Indie üreticiler ve tek kişilik kurucular için araç ve hizmetleri kataloglayan bir Work oluştur"
                     },
                     "7": {
                         "name": "Tasarım İlhamı",
@@ -11218,25 +11218,25 @@
                     "3": "Uygun dokümantasyonla GitHub deposu kur"
                 },
                 "generateButton": "AI ile Üret",
-                "generatingButton": "İş Üretiliyor...",
+                "generatingButton": "Work Üretiliyor...",
                 "cancelButton": "İptal",
                 "noteTitle": "Not:",
-                "noteText": "AI üretimi isteğinizin karmaşıklığına göre genellikle 2-5 dakika sürer. İş hazır olduğunda bildirileceksiniz.",
+                "noteText": "AI üretimi, isteğinizin karmaşıklığına göre genellikle 2-5 dakika sürer. Work’ünüz hazır olduğunda size haber verilecek.",
                 "errors": {
-                    "promptRequired": "Lütfen oluşturmak istediğiniz iş türünü tarif edin",
-                    "unconfiguredProviders": "{providers} yapılandırılmamış. Üretmeden önce Ayarlar → Eklentiler'e gidin.",
-                    "nameRequired": "İş adı gerekli",
-                    "slugRequired": "İş slug'ı gerekli",
-                    "slugTaken": "Bu slug işlerinizde zaten mevcut. Başka bir tane seçin.",
+                    "promptRequired": "Lütfen oluşturmak istediğiniz Work türünü tarif edin",
+                    "unconfiguredProviders": "{providers} yapılandırılmamış. Üretmeden önce kurulum için Ayarlar → Eklentiler’e gidin.",
+                    "nameRequired": "Work adı gerekli",
+                    "slugRequired": "Work slug’ı gerekli",
+                    "slugTaken": "Bu slug Work’lerinizde zaten mevcut. Başka bir tane seçin.",
                     "slugTooLong": "Slug en fazla {max} karakter olabilir. Kısaltın.",
-                    "descriptionRequired": "İş açıklaması gerekli",
+                    "descriptionRequired": "Work açıklaması gerekli",
                     "githubRequired": "Lütfen önce GitHub hesabınızı bağlayın.",
-                    "createFailed": "İş oluşturulamadı"
+                    "createFailed": "Work oluşturulamadı"
                 },
                 "success": {
-                    "started": "İş oluşturma başladı!",
+                    "started": "Work oluşturuldu, içerik üretiliyor…",
                     "generating": "AI içerik üretiyor. Birkaç dakika sürebilir...",
-                    "created": "İş başarıyla oluşturuldu!"
+                    "created": "Work başarıyla oluşturuldu!"
                 },
                 "advancedSettings": "Gelişmiş Ayarlar",
                 "advancedSubtitle": "Kuruluş ve depo ayarlarını yapılandırın",
@@ -11244,10 +11244,10 @@
                 "organizationHelp": "Kişisel hesabınız yerine bir kuruluş altında depolar oluşturun",
                 "organizationNameLabel": "Kuruluş Adı",
                 "organizationNamePlaceholder": "Kuruluş adını girin",
-                "websiteTemplateHelperText": "İş deposu ilk oluşturulduğunda kullanılacak iş şablonunu seçin.",
-                "slugLabel": "Work Slug",
+                "websiteTemplateHelperText": "Work deposu ilk oluşturulduğunda kullanılacak Work şablonunu seçin.",
+                "slugLabel": "Work Slug’ı",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "URL’ye uygun tanımlayıcı. Addan otomatik oluşturulur, değiştirmek için düzenleyin."
             },
             "repo": {
                 "formTitle": "Yeni Work — Depo",
@@ -11270,19 +11270,19 @@
                 "noteText": "Depo türündeki bir Work için web sitesi şablonu, sağlayıcı deposu veya dağıtım oluşturulmaz. Ajanların klonlayabilmesi için depoyu barındıran Git sağlayıcısını bağlayın."
             },
             "manual": {
-                "title": "Manuel Oluştur",
-                "subtitle": "Her ayar ve seçenek üzerinde tam kontrolle işinizi yapılandırın",
+                "title": "Elle Oluştur",
+                "subtitle": "Work’ünüzü her ayar ve seçenek üzerinde tam kontrolle yapılandırın",
                 "configureNow": "Şimdi yapılandır",
-                "formTitle": "İşi Manuel Oluştur",
-                "formSubtitle": "İşinizi her ayar üzerinde tam kontrolle yapılandırın",
+                "formTitle": "Yeni Work: Elle Kurulum",
+                "formSubtitle": "Work’ünüzü her ayar üzerinde tam kontrolle yapılandırın",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "Bir AI önerisinden önceden dolduruldu.",
+                    "subtitle": "Oluşturmadan önce istediğiniz her şeyi değiştirin."
                 },
                 "basicInfo": "Temel Bilgiler",
-                "nameLabel": "İş Adı *",
+                "nameLabel": "Work Adı *",
                 "namePlaceholder": "ör. Harika AI Araçları",
-                "slugLabel": "İş Slug'ı *",
+                "slugLabel": "Work Slug’ı *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Lütfen önce GitHub hesabınızı bağlayın.",
                 "slugHelp": "URL dostu tanımlayıcı (sadece küçük harf, rakam ve tire)",
@@ -11291,35 +11291,35 @@
                 "advancedSettings": "Gelişmiş Ayarlar",
                 "advancedSubtitle": "Kuruluş, özel başlıklar ve daha fazlası",
                 "organizationLabel": "Kuruluş altında oluştur",
-                "organizationHelp": "Bu işi kişisel hesabınız yerine bir GitHub kuruluşu altında oluşturun",
+                "organizationHelp": "Bu Work’ü kişisel hesabınız yerine bir GitHub kuruluşu altında oluşturun",
                 "organizationNameLabel": "Kuruluş Adı",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "İş deposu ilk oluşturulduğunda kullanılacak iş şablonunu seçin.",
+                "websiteTemplateHelperText": "Work deposu ilk oluşturulduğunda kullanılacak Work şablonunu seçin.",
                 "headerLabel": "Özel README Başlığı",
                 "headerPlaceholder": "README dosyanızın üstüne özel içerik ekleyin",
                 "headerOverwrite": "Varsayılan başlığı tamamen değiştir",
-                "footerLabel": "Özel README Altı",
+                "footerLabel": "Özel README Alt Bilgisi",
                 "footerPlaceholder": "README dosyanızın altına özel içerik ekleyin",
                 "footerOverwrite": "Varsayılan alt bilgiyi tamamen değiştir",
-                "createButton": "İş Oluştur",
-                "creatingButton": "İş Oluşturuluyor...",
+                "createButton": "Yeni Work",
+                "creatingButton": "Work Oluşturuluyor...",
                 "cancelButton": "İptal",
-                "nameRequired": "İş adı gerekli",
-                "slugRequired": "İş slug'ı gerekli",
-                "descriptionRequired": "İş açıklaması gerekli",
-                "createFailed": "İş oluşturulamadı",
+                "nameRequired": "Work adı gerekli",
+                "slugRequired": "Work slug’ı gerekli",
+                "descriptionRequired": "Work açıklaması gerekli",
+                "createFailed": "Work oluşturulamadı",
                 "success": {
-                    "created": "İş başarıyla oluşturuldu!"
+                    "created": "Work başarıyla oluşturuldu!"
                 }
             },
             "import": {
-                "title": "Mevcut İçe Aktar",
-                "subtitle": "Mevcut bir GitHub deposundan iş içe aktarın",
+                "title": "Mevcut Olanı İçe Aktar",
+                "subtitle": "Mevcut bir GitHub deposundan bir Work içe aktarın",
                 "importNow": "Şimdi içe aktar",
                 "aiProviderSettings": "AI Sağlayıcısı",
                 "aiProviderSettingsDescription": "README'yi ayrıştırmak için hangi AI sağlayıcısını kullanacağınızı seçin",
-                "formTitle": "GitHub'dan İş İçe Aktar",
-                "formSubtitle": "İş oluşturmak için mevcut bir GitHub deposundan öğeleri içe aktarın",
+                "formTitle": "GitHub’dan Work İçe Aktar",
+                "formSubtitle": "Work’ünüzü oluşturmak için mevcut bir GitHub deposundan öğeleri içe aktarın",
                 "sync": {
                     "title": "Senkronize Tut",
                     "description": "Kaynak deposundan güncellemeleri otomatik çekin."
@@ -11348,7 +11348,7 @@
                         "description": ".works/works.yml ve data/ klasör yapısına sahip depolar"
                     },
                     "awesomeReadme": {
-                        "title": "Harika Liste",
+                        "title": "Awesome Listesi",
                         "description": "Markdown README ile seçkin liste depoları"
                     }
                 },
@@ -11358,12 +11358,12 @@
                 },
                 "detectedType": {
                     "dataRepo": "Veri Deposu Tespit Edildi",
-                    "awesomeReadme": "Harika Liste Tespit Edildi",
+                    "awesomeReadme": "Awesome Listesi Tespit Edildi",
                     "worksConfig": "Works yapılandırma deposu"
                 },
                 "badges": {
                     "dataRepo": "Veri Deposu",
-                    "awesomeReadme": "Harika Liste",
+                    "awesomeReadme": "Awesome Listesi",
                     "worksConfig": ".works/works.yml"
                 },
                 "preview": {
@@ -11372,13 +11372,13 @@
                     "schedule": "Zamanlama: {cadence}",
                     "providers": "Sağlayıcılar: {providers}"
                 },
-                "nameLabel": "İş Adı",
-                "namePlaceholder": "ör. Harika İşim",
+                "nameLabel": "Work Adı",
+                "namePlaceholder": "ör. Harika Work’üm",
                 "advancedSettings": "Gelişmiş Ayarlar",
                 "advancedSubtitle": "Kuruluş ve depo ayarlarını yapılandırın",
                 "attribution": {
-                    "title": "Kaynak Atıf:",
-                    "text": "Bu iş {url}'yi kaynak olarak referans verecek"
+                    "title": "Kaynak Atfı:",
+                    "text": "Bu Work, kaynak olarak {url} adresini gösterecek"
                 },
                 "research": {
                     "title": "İçe Aktar & Araştırma Modu",
@@ -11396,30 +11396,30 @@
                     "parsePrIssues": "PR'leri & sorunları ayrıştır",
                     "parsePrIssuesHint": "Çekme istekleri ve sorunlardan ek öğeler çıkar",
                     "legalNote": "Not:",
-                    "legalDescription": "Araştırma modu kaynak deposunu sadece girdi verisi olarak kullanır. Son koleksiyon esas olarak yeni keşfedilen öğelerden oluşur, orijinal AI üretimi açıklamalı. Kaynak içerik birebir kopyalanmaz.",
+                    "legalDescription": "Araştırma modu, kaynak depoyu yalnızca girdi verisi olarak kullanır. Son koleksiyon, büyük ölçüde AI ile üretilmiş özgün açıklamalara sahip, yeni keşfedilen öğelerden oluşur. Kaynak içerik birebir kopyalanmaz.",
                     "importButton": "İçe Aktar & Araştırmayı Başlat",
                     "importingButton": "Araştırma hattı başlatılıyor...",
                     "mainRepository": {
                         "title": "GitHub deposu",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Ever Works’ün üretilmiş bir README deposu mu oluşturacağını, yoksa kaynak README deposunu ana referans olarak mı tutacağını seçin.",
                         "clone": {
-                            "title": "Clone / recreate",
-                            "description": "Bu iş için yeni bir üretilmiş README deposu oluşturun. Veri ve iş depoları yine de oluşturulur."
+                            "title": "Klonla / yeniden oluştur",
+                            "description": "Bu Work için üretilmiş yeni bir README deposu oluşturun. Veri ve Work depoları yine de oluşturulur."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "Kaynak README’yi yeniden kullan",
                             "description": "Üretilmiş bir README deposu oluşturmayın. GitHub deposu bağlantıları kaynak README deposuna yönlendirir."
                         }
                     }
                 },
                 "analyzeButton": "Depoyu Analiz Et",
-                "importButton": "İş İçe Aktar",
+                "importButton": "Work’ü İçe Aktar",
                 "importingButton": "İçe Aktarılıyor...",
                 "backButton": "Geri",
                 "cancelButton": "İptal",
                 "importing": {
-                    "title": "İş İçe Aktarılıyor",
-                    "subtitle": "İş kaynak deposundan ayarlanıyor..."
+                    "title": "Work İçe Aktarılıyor",
+                    "subtitle": "Work’ünüz kaynak depodan kuruluyor..."
                 },
                 "repositorySelector": {
                     "title": "Depo Seç",
@@ -11451,10 +11451,10 @@
                     "repositoryWithItems": "Depo: {owner}/{repo} ({itemCount} öğe)",
                     "importCopy": {
                         "title": "İçe Aktar & Kopyala",
-                        "description": "Veri kopyasıyla yeni depolar oluşturun. Forklama veya sıfırdan başlama için en iyisi."
+                        "description": "Veri kopyasıyla yeni depolar oluşturun. Çatallama veya sıfırdan başlama için en iyisi."
                     },
                     "linkExisting": {
-                        "title": "Mevcut Bağla",
+                        "title": "Mevcut Olanı Bağla",
                         "description": "Mevcut deponuzu doğrudan kullanın. Kopyalama yok, değişiklikler otomatik senkronize olur."
                     },
                     "research": {
@@ -11469,7 +11469,7 @@
                     "descriptionReady": "Tüm depolar bulundu. Bağlamaya hazır.",
                     "dataRepo": "Veri Deposu",
                     "markdownRepo": "Markdown Deposu",
-                    "websiteRepo": "İş Deposu",
+                    "websiteRepo": "Work Deposu",
                     "found": "Bulundu",
                     "notFound": "Bulunamadı",
                     "cancel": "İptal",
@@ -11479,24 +11479,24 @@
                     "linking": "Bağlanıyor...",
                     "linkRepos": "Depoları bağla"
                 },
-                "detectionFailed": "Formatı otomatik tespit edemedik. Lütfen bu deposunu nasıl içe aktaracağınızı seçin.",
+                "detectionFailed": "Formatı otomatik tespit edemedik. Lütfen bu depoyu nasıl içe aktaracağınızı seçin.",
                 "detectionFailedMissingConfig": "Desteklenen bir yapılandırma bulunamadı. Depoya .works/works.yml ekleyin veya aşağıdan manuel içe aktarma biçimini seçin.",
                 "errors": {
                     "urlRequired": "Lütfen GitHub depo URL'si girin",
-                    "unsupportedFormat": "Bu depo formatı desteklenmiyor. Lütfen Veri Deposu veya Harika Liste formatı kullanın.",
+                    "unsupportedFormat": "Bu depo formatı desteklenmiyor. Lütfen Veri Deposu veya Awesome Listesi formatı kullanın.",
                     "analyzeFailed": "Depo analiz edilemedi",
                     "analyzeForLinkingFailed": "Bağlama için analiz edilemedi",
-                    "nameRequired": "İş adı gerekli",
+                    "nameRequired": "Work adı gerekli",
                     "noAnalysis": "Lütfen önce bir depo analiz edin",
                     "githubRequired": "Lütfen önce GitHub hesabınızı bağlayın",
                     "providerRequired": "Lütfen önce bir git sağlayıcısı seçin",
-                    "importFailed": "İş içe aktarılamadı",
-                    "linkFailed": "İş bağlanamadı",
-                    "providerNotConfigured": "{provider} yapılandırılmamış. İçe aktarmadan önce Ayarlar → Eklentiler'e gidin."
+                    "importFailed": "Work içe aktarılamadı",
+                    "linkFailed": "Work bağlanamadı",
+                    "providerNotConfigured": "{provider} yapılandırılmamış. İçe aktarmadan önce kurmak için Ayarlar → Eklentiler’e gidin."
                 },
                 "success": {
-                    "started": "İçe aktarma başladı! İşinize yönlendiriliyor...",
-                    "linked": "İş başarıyla bağlandı"
+                    "started": "İçe aktarma başladı! Work’ünüze yönlendiriliyorsunuz...",
+                    "linked": "Work başarıyla bağlandı"
                 },
                 "slugConflict": {
                     "title": "Depo adı çakışması",
@@ -11504,65 +11504,65 @@
                     "useSuggestion": "Bunun yerine \"{slug}\" kullanın"
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "Ne tür bir Work oluşturmak istiyorsunuz?",
+            "or": "veya",
             "kinds": {
-                "website": "Website",
-                "landing-page": "Landing Page",
+                "website": "Web Sitesi",
+                "landing-page": "Açılış Sayfası",
                 "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "directory": "Dizin",
+                "awesome-repo": "Awesome Deposu",
+                "knowledge-base": "Bilgi Tabanı",
                 "repo": "Depo",
-                "app": "App",
-                "store": "Store"
+                "app": "Uygulama",
+                "store": "Mağaza"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "website": "Bir işletme, hizmet veya marka için çok sayfalı bir site: içerik ve kod otomatik üretilir.",
+                "landing-page": "Tek konuya odaklanan tek sayfa: bekleme listeleri, ürün lansmanları, webinar kayıtları, potansiyel müşteri toplama.",
+                "blog": "Kategoriler, RSS, kod vurgulama ve SEO’ya hazır içerik sunan bir blog.",
+                "directory": "Arama, filtreler ve yapılandırılmış öğe verileri içeren, özenle seçilmiş bir dizin sitesi.",
+                "awesome-repo": "Bir awesome listesi deposu: Markdown dizini, kategorilere ayrılmış bağlantılar ve yenilenebilir meta veriler.",
+                "knowledge-base": "Bölümlere ayrılmış nasıl yapılır kılavuzları ve başvuru makalelerinden oluşan bir yardım merkezi.",
                 "repo": "Mevcut bir kod deposu Work olarak — görevler, hedefler ve filo çalıştırmaları ona bağlanır. Hiçbir şey üretilmez veya dağıtılmaz.",
                 "app": "Herhangi bir GitHub deposunu çalıştırın ve geliştirin — bağlayın veya çatallayın, ardından nerede çalışacağını seçin.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Ürün kataloğu: fiyatı, kategorisi ve etiketleri olan ürünler, her biri kendi sayfasına bağlanır. Henüz ödeme adımı yok."
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "Başlamak için bir açıklama ekleyin (en az 10 karakter).",
+                "submitTitle": "AI ile Oluştur"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "Work’ü Elle Oluştur",
+                "import": "Mevcut Work’ü İçe Aktar"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Kampanya başlat",
+                "title": "Kampanya başlat",
+                "subtitle": "Kampanyayı anlatın, pazara giriş kurulumunun tamamını biz hazırlayalım: bir kampanya Work’ü, amaç için bir Hedef, hazır pazara giriş ajanları ve pipeline’ın ilk aşamaları için Görevler.",
+                "nameLabel": "Kampanya adı",
+                "namePlaceholder": "3. çeyrek geliştirici lansmanı",
+                "objectiveLabel": "Amaç",
+                "objectivePlaceholder": "Platform mühendisliği ekipleriyle 25 nitelikli demo ayarlamak",
+                "targetLabel": "Hedef değer (isteğe bağlı)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "demo",
+                "channelsLabel": "Kanallar (isteğe bağlı)",
+                "channelsPlaceholder": "e-posta, linkedin, bülten",
+                "channelsHelper": "Virgülle ayırın. Başlangıçta oluşturulan pipeline Görevlerine etiket olarak kaydedilir.",
+                "submit": "Kampanyayı başlat",
+                "submitting": "Kampanyanız hazırlanıyor…",
+                "success": "“{name}” kampanyası hazır",
+                "failed": "Kampanya başlatılamadı",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Neler hazırlanır",
+                    "work": "Kampanya türünde bir Work",
+                    "goal": "Amacı yansıtan bir Hedef",
+                    "agents": "Hazır pazara giriş ajanları",
+                    "tasks": "Pipeline’ın ilk aşamaları için Görevler",
+                    "pipeline": "Bu Work’ün pipeline tercihi olarak pazara giriş pipeline’ı"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Pazara giriş pipeline’ı bu Work’e sabitlenemedi. Çalıştırmalar bunun yerine bir pipeline’ı otomatik algılar."
             },
             "app": {
                 "composerPlaceholder": "örn. “https://github.com/owner/repo — kendi kopyanızı istediğiniz açık kaynaklı bir uygulama”",
@@ -11633,8 +11633,12 @@
                 "promptHint": "{name} Blueprint'i bunları istiyor. Daha sonra Ayarlar'dan değiştirebilirsiniz.",
                 "promptRequired": "Zorunlu",
                 "promptsIncomplete": "Önce uygulamanın ihtiyaç duyduğu değerleri doldurun.",
+                "handoff": {
+                    "blueprintNotFound": "Ever Platform’da seçtiğiniz uygulama buradaki Uygulamalar kataloğunda yok. Aşağıdan bir uygulama seçin veya bir depo yapıştırın.",
+                    "forInstall": "Bu uygulamayı Ever Platform’da yüklediniz. O yükleme, burada oluşturacağınız Uygulama içindir."
+                },
                 "autoProvision": "Nasıl çalıştırılacağını bir ajan bulsun",
-                "autoProvisionHelp": "Depo hazır olduğunda başlar. Hazırlama sınırları dahilinde YZ token'ları ve derleme runner dakikaları harcar. İptal edebilir ya da bu seçeneğin işaretini kaldırıp daha sonra Genel Bakış'tan “Hazırla” ile başlatabilirsiniz.",
+                "autoProvisionHelp": "Depo hazır olduğunda başlar. Hazırlama sınırları dahilinde AI token’ları ve derleme runner dakikaları harcar. İptal edebilir ya da bu seçeneğin işaretini kaldırıp daha sonra Genel Bakış’tan “Hazırla” ile başlatabilirsiniz.",
                 "deployTargetTitle": "Nerede çalışmalı?",
                 "deployTargets": {
                     "none": {
@@ -12735,24 +12739,24 @@
         },
         "templates": {
             "title": "Şablonlar",
-            "subtitle": "Yerleşik iş şablonlarına göz atın, özel kataloğunuzu yönetin ve yeni işlerin hangi şablondan başlayacağını kontrol edin.",
+            "subtitle": "Yerleşik Work şablonlarına göz atın, özel kataloğunuzu yönetin ve yeni Work’lerin hangi şablondan başlayacağını belirleyin.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "Misyon Şablonları",
+                "work": "Work Şablonları",
+                "website": "Web Sitesi Şablonları"
             },
             "actions": {
                 "addTemplate": "Özel şablon ekle",
-                "customizeTemplate": "Create with AI",
+                "customizeTemplate": "AI ile Oluştur",
                 "refreshTemplates": "Şablonları yenile"
             },
             "hero": {
                 "eyebrow": "Şablon kataloğu",
-                "catalogHint": "Bu kataloğudaki her şablon varsayılanınız olabilir. Yerleşik bir şablonu çatallayarak kendi başlangıç noktanızı oluşturabilirsiniz."
+                "catalogHint": "Bu katalogdaki her şablon varsayılanınız olabilir. Yerleşik bir şablonu çatallayarak kendi başlangıç noktanızı oluşturabilirsiniz."
             },
             "stats": {
                 "defaultLabel": "Etkin varsayılan",
-                "defaultHint": "Yeni işler bu şablondan başlar, açıkça geçersiz kılmadıkça.",
+                "defaultHint": "Work bazında geçersiz kılmadığınız sürece yeni Work’ler bu şablondan başlar.",
                 "builtInLabel": "Yerleşik",
                 "builtInHint": "Sürekli güncellenen Ever Works şablonları.",
                 "customLabel": "Özel",
@@ -12766,26 +12770,26 @@
                 "searchPlaceholder": "Şablonlar, framework'ler veya depolar ara..."
             },
             "card": {
-                "builtIn": "Yerleyen",
+                "builtIn": "Yerleşik",
                 "custom": "Özel",
                 "standard": "Standart",
-                "forked": "Forklu",
+                "forked": "Çatallanmış",
                 "customUrl": "Özel URL",
                 "standardSource": "Ever Works standart",
-                "forkedSource": "GitHub'nize çatallandı",
+                "forkedSource": "GitHub hesabınıza çatallandı",
                 "customUrlSource": "GitHub URL'sinden eklendi",
                 "default": "Varsayılan",
                 "defaultSelected": "Varsayılan seçildi",
                 "makeDefault": "Varsayılan yap",
                 "fork": "Çatalla",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "Kullan",
+                "useTemplateFull": "Bu Şablonu kullan",
+                "moreActions": "Diğer işlemler",
                 "edit": "Düzenle",
                 "archive": "Arşivle",
-                "customizeAgain": "Customize again",
-                "viewStatus": "View customization status",
-                "catalogOnly": "Sadece kataloğ",
+                "customizeAgain": "Yeniden özelleştir",
+                "viewStatus": "Özelleştirme durumunu görüntüle",
+                "catalogOnly": "Katalog öğesi",
                 "openRepository": "Depoyu aç",
                 "previewAlt": "{name} önizlemesi",
                 "frameworkAgnostic": "Framework bağımsız",
@@ -12794,20 +12798,20 @@
                 "betaBranch": "Beta: {branch}",
                 "noDescription": "Henüz açıklama yok.",
                 "status": {
-                    "pending": "Queued",
-                    "forking": "Forking",
-                    "customizing": "Customizing",
-                    "pushing": "Pushing",
-                    "succeeded": "Customized",
-                    "failed": "Last run failed"
+                    "pending": "Sırada",
+                    "forking": "Çatallanıyor",
+                    "customizing": "Özelleştiriliyor",
+                    "pushing": "Push ediliyor",
+                    "succeeded": "Özelleştirildi",
+                    "failed": "Son çalıştırma başarısız"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "Temelden eşitle"
             },
             "dialog": {
                 "title": "Özel şablon ekle",
-                "description": "Bir GitHub deposunu kişisel şablon kataloğunuzuna kaydedin. Bu ilk dilim, şablon meta verisini saklar ve sonraki atama akışında seçilebilir.",
+                "description": "Bir GitHub deposunu kişisel şablon kataloğunuza kaydedin. Bu ilk aşama, şablonun sonraki atama akışında seçilebilmesi için meta verisini saklar.",
                 "editTitle": "Özel şablonu düzenle",
-                "editDescription": "Katalogunuzda bu özel şablon için kullanılan görüntüleme ayrıntılarını ve önizleme resmini güncelleyin.",
+                "editDescription": "Kataloğunuzda bu özel şablon için kullanılan görüntüleme ayrıntılarını ve önizleme resmini güncelleyin.",
                 "repositoryUrlLabel": "GitHub deposu URL'si",
                 "repositoryUrlPlaceholder": "https://github.com/your-org/your-template",
                 "repositoryUrlLockedHelp": "Kaynak deposu URL'si şablon eklendikten sonra değiştirilemez.",
@@ -12833,22 +12837,22 @@
             },
             "forkDialog": {
                 "title": "Standart şablonu çatalla",
-                "description": "Bu standart şablonun kendi GitHub kopyasını oluşturun, kataloğunuza ekleyin ve yeni işler için varsayılan yapın.",
+                "description": "Bu standart şablonun kendi GitHub kopyasını oluşturun, kataloğunuza ekleyin ve yeni Work’ler için varsayılan yapın.",
                 "sourceLabel": "Şablon kaynağı",
                 "targetLabel": "Çatallama hedefi",
-                "targetPlaceholder": "Bir GitHub hesabı veya organizasyonu seçin",
-                "targetHelp": "Çatallama {target} altında oluşturulacak.",
+                "targetPlaceholder": "Bir GitHub hesabı veya kuruluşu seçin",
+                "targetHelp": "Çatal {target} altında oluşturulacak.",
                 "personalTarget": "Kişisel hesap ({login})",
-                "organizationTarget": "Organizasyon ({login})",
-                "noTargets": "Bir şablonu çatallamadan önce GitHub'ı bağlayıp organizasyonlarınızı yükleyin.",
+                "organizationTarget": "Kuruluş ({login})",
+                "noTargets": "Bir şablonu çatallamadan önce GitHub’ı bağlayıp kuruluşlarınızı yükleyin.",
                 "resultLabel": "Yeni depo",
-                "none": "seçtiğiniz hesabınız",
+                "none": "seçtiğiniz hesap",
                 "cancel": "İptal",
                 "submit": "Çatalla ve varsayılan yap"
             },
             "archiveDialog": {
-                "title": "Özel şablonu arşivlendi",
-                "description": "Bu şablonu kataloğunuzundan arşivlendi. Şu anda hiçbir işe atanmamış şablonlar sadece arşivlenebilir.",
+                "title": "Özel şablonu arşivle",
+                "description": "Bu şablonu kataloğunuzdan arşivleyin. Yalnızca şu anda hiçbir Work’e atanmamış şablonlar arşivlenebilir.",
                 "templateLabel": "Şablon",
                 "cancel": "İptal",
                 "submit": "Şablonu arşivle"
@@ -12862,13 +12866,13 @@
             "messages": {
                 "repositoryUrlRequired": "GitHub deposu URL'si gereklidir.",
                 "repositoryUrlInvalid": "Geçerli bir GitHub deposu URL'si girin, örneğin https://github.com/owner/repository.",
-                "forkTargetRequired": "Çatallama için bir GitHub hesabı veya organizasyonu seçin.",
+                "forkTargetRequired": "Çatal için bir GitHub hesabı veya kuruluşu seçin.",
                 "addSuccess": "Şablon GitHub URL'sinden kaydedildi.",
                 "addFailed": "Şablon kaydedilemedi.",
                 "updateSuccess": "Şablon detayları güncellendi.",
                 "updateFailed": "Şablon detayları güncellenemedi.",
-                "archiveSuccess": "Şablon kataloğunuzundan arşivlendi.",
-                "archiveFailed": "Şablon arşivlendi edilemedi.",
+                "archiveSuccess": "Şablon kataloğunuzdan arşivlendi.",
+                "archiveFailed": "Şablon arşivlenemedi.",
                 "forkSuccess": "{repository} çatallandı, kataloğunuza eklendi ve varsayılanınız olarak ayarlandı.",
                 "forkExisting": "{repository} zaten kataloğunuzdaydı ve şimdi varsayılan çatallanmış şablonunuz.",
                 "forkFailed": "Şablon çatallama başarısız oldu.",
@@ -12876,80 +12880,80 @@
                 "refreshFailed": "Şablonlar yenilenemedi.",
                 "defaultUpdated": "Varsayılan şablon güncellendi.",
                 "defaultFailed": "Varsayılan şablon güncellenemedi.",
-                "customizeFailed": "Failed to start template customization.",
-                "customizationSucceeded": "Template customization completed.",
-                "customizationFailed": "Template customization failed.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "customizeFailed": "Şablon özelleştirmesi başlatılamadı.",
+                "customizationSucceeded": "Şablon özelleştirmesi tamamlandı.",
+                "customizationFailed": "Şablon özelleştirmesi başarısız oldu.",
+                "syncBaseSuccess": "Şablon, temel şablonundan eşitlendi.",
+                "syncBaseUpToDate": "Şablon, temel şablonuyla zaten güncel.",
+                "syncBaseFailed": "Şablon, temel şablonundan eşitlenemedi."
             },
             "customizeDialog": {
-                "title": "Create a custom template with AI",
-                "titleIterate": "Customize {name} again",
-                "titleStatus": "Customization status — {name}",
-                "description": "We duplicate a base template into a new repo in your GitHub account, then run your chosen AI agent against it to apply UI-only changes. Functionality stays untouched.",
-                "descriptionIterate": "Run another round of agent edits on the same repository. A new commit is pushed each time.",
-                "descriptionStatus": "Live status of the latest customization run for this template.",
-                "templateLabel": "Template",
-                "templateIterateHelp": "Re-running on this existing custom template's repository.",
-                "nameLabel": "Template name",
-                "namePlaceholder": "e.g. Dark Purple Theme",
-                "nameHelp": "Shown in your catalog and used to name the new GitHub repo.",
-                "baseLabel": "Base template",
-                "baseHelp": "Only bases marked AI-customizable are listed.",
-                "providerLabel": "Code-edit agent",
-                "providerHelp": "Pick one of your installed code-edit plugins. The default is preselected.",
-                "aiProviderLabel": "AI provider",
-                "aiProviderHelp": "{plugin} runs against an external LLM — pick which one to use.",
-                "targetLabel": "GitHub destination",
-                "targetHelp": "Where to create the new repo. Personal account or an org you belong to.",
-                "personalTarget": "Personal account ({login})",
-                "organizationTarget": "Organization ({login})",
-                "promptLabel": "Describe the UI you want",
-                "promptPlaceholder": "Example: switch to a dark theme with subtle purple accents, rounded corners, and a more modern serif headline font.",
-                "promptIteratePlaceholder": "Example: increase the sidebar contrast and switch the headline font to Inter.",
-                "promptHelp": "Be specific about styling. New features are out of scope — UI only.",
-                "submit": "Create custom template",
-                "submitIterate": "Run customization",
-                "retry": "Retry",
-                "cancel": "Cancel",
-                "done": "Done",
-                "successHelp": "Your custom template is ready. It now appears in your catalog.",
+                "title": "AI ile özel şablon oluştur",
+                "titleIterate": "{name} şablonunu yeniden özelleştir",
+                "titleStatus": "Özelleştirme durumu: {name}",
+                "description": "Bir temel şablonu GitHub hesabınızdaki yeni bir depoya kopyalarız, ardından seçtiğiniz AI ajanını bu depoda çalıştırarak yalnızca arayüz değişiklikleri yaparız. İşlevler olduğu gibi kalır.",
+                "descriptionIterate": "Aynı depoda ajan düzenlemelerinden bir tur daha çalıştırın. Her seferinde yeni bir commit push edilir.",
+                "descriptionStatus": "Bu şablonun en son özelleştirme çalıştırmasının canlı durumu.",
+                "templateLabel": "Şablon",
+                "templateIterateHelp": "Bu mevcut özel şablonun deposunda yeniden çalıştırılıyor.",
+                "nameLabel": "Şablon adı",
+                "namePlaceholder": "örn. Koyu Mor Tema",
+                "nameHelp": "Kataloğunuzda gösterilir ve yeni GitHub deposunu adlandırmak için kullanılır.",
+                "baseLabel": "Temel şablon",
+                "baseHelp": "Yalnızca AI ile özelleştirilebilir olarak işaretlenmiş temel şablonlar listelenir.",
+                "providerLabel": "Kod düzenleme ajanı",
+                "providerHelp": "Yüklü kod düzenleme eklentilerinizden birini seçin. Varsayılan önceden seçilidir.",
+                "aiProviderLabel": "AI sağlayıcısı",
+                "aiProviderHelp": "{plugin} harici bir LLM ile çalışır. Hangisinin kullanılacağını seçin.",
+                "targetLabel": "GitHub hedefi",
+                "targetHelp": "Yeni deponun oluşturulacağı yer. Kişisel hesap veya üyesi olduğunuz bir kuruluş.",
+                "personalTarget": "Kişisel hesap ({login})",
+                "organizationTarget": "Kuruluş ({login})",
+                "promptLabel": "İstediğiniz arayüzü tarif edin",
+                "promptPlaceholder": "Örnek: hafif mor vurguları, yuvarlatılmış köşeleri ve daha modern bir serif başlık yazı tipi olan koyu bir temaya geç.",
+                "promptIteratePlaceholder": "Örnek: kenar çubuğunun kontrastını artır ve başlık yazı tipini Inter yap.",
+                "promptHelp": "Stil konusunda net olun. Yeni özellikler kapsam dışıdır, yalnızca arayüz değişir.",
+                "submit": "Özel şablon oluştur",
+                "submitIterate": "Özelleştirmeyi çalıştır",
+                "retry": "Yeniden dene",
+                "cancel": "İptal",
+                "done": "Tamam",
+                "successHelp": "Özel şablonunuz hazır. Artık kataloğunuzda görünüyor.",
                 "status": {
-                    "pending": "Queued…",
-                    "forking": "Provisioning the new repo…",
-                    "customizing": "Agent is applying your changes…",
-                    "pushing": "Pushing changes…",
-                    "succeeded": "Customization completed successfully.",
-                    "failed": "Customization failed."
+                    "pending": "Sırada…",
+                    "forking": "Yeni depo hazırlanıyor…",
+                    "customizing": "Ajan değişikliklerinizi uyguluyor…",
+                    "pushing": "Değişiklikler push ediliyor…",
+                    "succeeded": "Özelleştirme başarıyla tamamlandı.",
+                    "failed": "Özelleştirme başarısız oldu."
                 },
                 "toast": {
-                    "started": "Customization started — this typically takes a few minutes.",
-                    "success": "Template customized successfully.",
-                    "failed": "Template customization failed.",
-                    "startFailed": "Could not start the customization."
+                    "started": "Özelleştirme başladı. Bu genellikle birkaç dakika sürer.",
+                    "success": "Şablon başarıyla özelleştirildi.",
+                    "failed": "Şablon özelleştirmesi başarısız oldu.",
+                    "startFailed": "Özelleştirme başlatılamadı."
                 },
                 "messages": {
-                    "nameRequired": "Template name is required.",
-                    "baseRequired": "Choose a base template.",
-                    "providerRequired": "Choose a code-edit agent.",
-                    "aiProviderRequired": "Choose an AI provider for the selected agent.",
-                    "promptTooShort": "Describe the changes in at least a few words.",
-                    "noCustomizableBases": "No customizable base templates are available.",
-                    "noProviders": "No code-edit agent plugins are installed or enabled. Install one from the plugin catalog (e.g. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} requires an AI provider, but none are installed or enabled. Install one (e.g. openai, anthropic, google) from the plugin catalog.",
-                    "noTargets": "Connect a GitHub account to choose a destination.",
-                    "browsePlugins": "Browse plugin catalog",
-                    "noRuns": "No customization runs yet for this template."
+                    "nameRequired": "Şablon adı gerekli.",
+                    "baseRequired": "Bir temel şablon seçin.",
+                    "providerRequired": "Bir kod düzenleme ajanı seçin.",
+                    "aiProviderRequired": "Seçilen ajan için bir AI sağlayıcısı seçin.",
+                    "promptTooShort": "Değişiklikleri en az birkaç kelimeyle anlatın.",
+                    "noCustomizableBases": "Özelleştirilebilir temel şablon yok.",
+                    "noProviders": "Yüklü veya etkin bir kod düzenleme ajanı eklentisi yok. Eklenti kataloğundan bir tane yükleyin (örn. claude-code, codex, gemini, opencode).",
+                    "noAiProviders": "{plugin} için bir AI sağlayıcısı gerekir, ancak yüklü veya etkin bir sağlayıcı yok. Eklenti kataloğundan bir tane yükleyin (örn. openai, anthropic, google).",
+                    "noTargets": "Hedef seçmek için bir GitHub hesabı bağlayın.",
+                    "browsePlugins": "Eklenti kataloğuna göz at",
+                    "noRuns": "Bu şablon için henüz özelleştirme çalıştırması yok."
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "Temel şablondan eşitle",
+                "description": "Bu özel şablonu, yerleşik temel şablonun en son koduyla eşitleyin.",
+                "templateLabel": "Özel şablon",
+                "cancel": "İptal",
+                "submit": "Eşitle ve değiştir",
+                "warning": "Bu işlem, özel şablonun deposunu temel şablonun en son koduyla değiştirir ve ardından GitHub’a push eder. Şablon deposundaki AI stil düzenlemelerinin ve elle yapılan kod değişikliklerinin üzerine yazılabilir."
             }
         },
         "templateSelector": {
@@ -12958,38 +12962,38 @@
             "defaultOptionWithName": "Varsayılanı kullan ({name})",
             "optionLabel": "{name}",
             "optionDefaultLabel": "{name} (Varsayılan)",
-            "changeAnywayLink": "İndi değiştir",
+            "changeAnywayLink": "Yine de değiştir",
             "typeLabel": "Şablon türü",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
+                "website": "Web Sitesi",
+                "landing": "Açılış Sayfası",
                 "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "directory": "Dizin",
+                "store": "Mağaza",
+                "company": "Şirket",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Şablon ara…",
             "searchAriaLabel": "Şablon ara",
             "groupYourTemplates": "Şablonlarınız",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "Blueprint’ler",
             "featuredBadge": "Öne çıkan",
             "defaultBadge": "Varsayılan",
             "empty": "Aramanızla eşleşen şablon yok.",
             "resultCount": "{count, plural, =0 {Şablon yok} one {# şablon} other {# şablon}}",
             "origin": {
                 "standard": "Standart",
-                "forked": "Forklu",
+                "forked": "Çatallanmış",
                 "customUrl": "Özel URL"
             },
             "state": {
                 "defaultBadge": "Devralınan varsayılan",
                 "inheritedTitle": "Varsayılan şablon kullanılıyor",
-                "inheritedDescription": "Bu iş, belirli bir şablonu sabitleyeene kadar geçerli varsayılan şablonu takip edecek.",
+                "inheritedDescription": "Bu Work, belirli bir şablonu sabitleyene kadar geçerli varsayılan şablonunuzu izleyecek.",
                 "pinnedTitle": "Sabitlenen şablon",
-                "pinnedDescription": "Bu iş, varsayılanınız değiştirilse bile bu şablonu kullanmaya devam edecek."
+                "pinnedDescription": "Bu Work, varsayılanınız daha sonra değişse bile bu şablonu kullanmaya devam edecek."
             },
-            "noBlueprintsForKind": "Bu iş türü için henüz blueprint yok."
+            "noBlueprintsForKind": "Bu Work türü için henüz Blueprint yok."
         },
         "workPlugins": {
             "title": "Work Eklentileri",
@@ -13573,16 +13577,16 @@
         },
         "workKind": {
             "label": "Tür",
-            "website": "Website",
-            "landing-page": "Landing Page",
+            "website": "Web Sitesi",
+            "landing-page": "Açılış Sayfası",
             "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "directory": "Dizin",
+            "awesome-repo": "Awesome Deposu",
             "repo": "Depo",
             "app": "Uygulama",
-            "knowledge-base": "Bilgi Bankası",
+            "knowledge-base": "Bilgi Tabanı",
             "store": "Mağaza",
-            "company": "Company",
+            "company": "Şirket",
             "campaign": "Kampanya",
             "project": "Proje",
             "default": "Work"
