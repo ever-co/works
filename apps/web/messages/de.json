@@ -3653,7 +3653,7 @@
                 "noMissions": "Noch keine Missionen — erstelle zuerst eine oder wähle einen anderen Bereich.",
                 "noWorks": "Noch keine Works. Erstellen Sie zuerst eines oder wählen Sie einen anderen Bereich.",
                 "noIdeas": "Noch keine Ideen — erstelle zuerst eine oder wähle einen anderen Bereich.",
-                "noAgents": "Noch keine Agents — erstelle zuerst einen oder wähle einen anderen Bereich.",
+                "noAgents": "Noch keine Agenten — erstelle zuerst einen oder wähle einen anderen Bereich.",
                 "parentLabel": "Auswählen: {scope}",
                 "parentPlaceholder": "Auswählen…",
                 "pickParentHint": "Treffen Sie eine Auswahl, um fortzufahren ({scope}), oder wählen Sie den Bereich „Arbeitsbereich“.",
@@ -10065,7 +10065,7 @@
                     },
                     "updateRepository": {
                         "title": "Work-Repository aktualisieren",
-                        "description": "Synchronisieren Sie die neuesten Änderungen aus dem Template mit dem",
+                        "description": "Synchronisieren Sie die neuesten Änderungen aus der Vorlage mit dem",
                         "websiteRepository": "Work-Repository",
                         "updateButton": "Repository aktualisieren",
                         "updatingButton": "Wird aktualisiert…"
@@ -10086,7 +10086,7 @@
                         "updateInfo": "Updates synchronisieren den Inhalt Ihres Works mit dem Work-Repository für die nächste Bereitstellung."
                     },
                     "websiteTemplate": {
-                        "title": "Automatische Template-Updates",
+                        "title": "Automatische Vorlagen-Updates",
                         "description": "Halten Sie Ihr Work automatisch mit den neuesten Vorlagenänderungen synchron.",
                         "selectorLabel": "Work-Vorlage",
                         "currentTemplateLabel": "Aktuelle Vorlage",
@@ -10100,11 +10100,11 @@
                         "switchConfirmButton": "Vorlage wechseln",
                         "switchCancel": "Abbrechen",
                         "autoUpdate": "Automatisch aktualisieren",
-                        "autoUpdateDescription": "Stündlich nach Template-Updates prüfen und automatisch anwenden.",
-                        "useBeta": "Beta-Version des Templates verwenden",
+                        "autoUpdateDescription": "Stündlich nach Vorlagen-Updates prüfen und automatisch anwenden.",
+                        "useBeta": "Beta-Version der Vorlage verwenden",
                         "useBetaDescription": "Den Stage-Branch anstelle des stabilen Main-Branchs verwenden.",
-                        "redeploy": "Nach Template-Updates neu bereitstellen",
-                        "redeployDescription": "Jedes Template-Update stellt diese Website dann neu bereit. Dabei werden GitHub-Aufrufe gemacht, die auf das Stundenlimit des GitHub-Kontos des Work-Eigentümers angerechnet werden. Solange die Option aus ist, erhält die Website das neue Template mit der nächsten Bereitstellung.",
+                        "redeploy": "Nach Vorlagen-Updates neu bereitstellen",
+                        "redeployDescription": "Jedes Vorlagen-Update stellt diese Website dann neu bereit. Dabei werden GitHub-Aufrufe gemacht, die auf das Stundenlimit des GitHub-Kontos des Work-Eigentümers angerechnet werden. Solange die Option aus ist, erhält die Website die neue Vorlage mit der nächsten Bereitstellung.",
                         "lastUpdated": "Zuletzt aktualisiert",
                         "lastChecked": "Zuletzt geprüft",
                         "lastError": "Letzter Fehler",
@@ -12080,7 +12080,7 @@
                 "success": "Repository als Work registriert",
                 "createFailed": "Repository konnte nicht registriert werden",
                 "noteTitle": "Hinweis:",
-                "noteText": "Für ein Repository-Work werden weder Website-Template noch Provider-Repository noch Deployment angelegt. Verbinden Sie GitHub als Git-Provider, damit Agents es klonen können."
+                "noteText": "Für ein Repository-Work werden weder Website-Vorlage noch Provider-Repository noch Deployment angelegt. Verbinden Sie GitHub als Git-Provider, damit Agenten es klonen können."
             },
             "manual": {
                 "title": "Manuell erstellen",
