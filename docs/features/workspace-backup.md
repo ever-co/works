@@ -75,7 +75,7 @@ carries.
 | `options`               | Whether full history was requested                                             |
 | `domains`               | All fifteen sections, each with status, restorability, counts, files and trims |
 | `files`                 | Included file count and bytes, plus every omitted file with its reason         |
-| `exclusions`            | The nine categories that are never included, verbatim                          |
+| `exclusions`            | The ten categories that are never included, verbatim                           |
 | `totals`                | Record and byte totals                                                         |
 
 The machine-readable version of the table below is served by
@@ -141,20 +141,25 @@ in the manifest with the cutoff it used and the number of rows it left out.
 
 ## What is never included
 
-Nine categories are absent from every archive, at every option setting. The manifest carries this
+Ten categories are absent from every archive, at every option setting. The manifest carries this
 list verbatim so the archive states its own omissions.
 
 1. Password hashes, password-reset tokens, magic-link tokens and email-verification tokens.
 2. Sessions, refresh tokens, and third-party auth provider access and refresh tokens.
 3. API key material. Keys appear as name, prefix, created date and active flag only.
 4. Every stored credential, in plaintext or ciphertext — plugin secrets, connection headers,
-   deployment secrets, webhook and trigger signing secrets, encrypted runtime credentials, and
-   share-link tokens. Only the **names** of the fields that were set are exported.
+   deployment secrets, webhook and trigger signing secrets, and encrypted runtime credentials. Only
+   the **names** of the fields that were set are exported.
 5. Node enrolment and heartbeat secrets.
 6. Payment-provider customer, subscription, payment-method and meter identifiers.
 7. The platform-administrator flag.
 8. Vector embeddings and their coordinates, because they are derived and regenerate on demand.
 9. Internal caches and the delivery outbox.
+10. The title and settings of a conversation when they carry a protected reply or cannot be read. That
+    conversation appears as id, owner, workspace and dates only.
+
+Share-link tokens count as stored credentials (4). A protected reply (10) is one that can only be
+viewed in its original panel.
 
 :::warning The archive is not encrypted
 It holds your workspace's content. It never holds your passwords, API keys or connection
