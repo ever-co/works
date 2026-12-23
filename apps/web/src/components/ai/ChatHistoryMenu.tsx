@@ -44,7 +44,7 @@ function RefreshOnOpen({ onRefresh }: { onRefresh: () => void }) {
     return null;
 }
 
-const menuRowClass = 'gap-2 text-[13px] cursor-pointer';
+const menuRowClass = 'gap-2 text-start text-[13px] cursor-pointer';
 
 /**
  * The History (clock) menu in the Ever SI panel's header (one Ever shell,
@@ -137,10 +137,7 @@ export function ChatHistoryMenu({
                                             if (!isCurrent) onSelectConversation(conversation.id);
                                         }}
                                     >
-                                        <span
-                                            dir="auto"
-                                            className="min-w-0 flex-1 truncate text-left"
-                                        >
+                                        <span dir="auto" className="min-w-0 flex-1 truncate">
                                             {conversation.title || t('historyUntitled')}
                                         </span>
                                         <span className="shrink-0 text-xs tabular-nums text-text-muted dark:text-text-muted-dark">
