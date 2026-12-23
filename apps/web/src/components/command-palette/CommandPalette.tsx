@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import { Dialog, DialogPanel } from '@headlessui/react';
 import { Command } from 'cmdk';
 import { Search, X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { logout } from '@/app/actions/auth';
 import { useChatContextOptional } from '@/components/ai/ChatProvider';
@@ -135,6 +135,7 @@ export function CommandPalette({
     const open = palette?.open ?? false;
     const closePalette = palette?.closePalette;
     const t = useTranslations() as unknown as PaletteTranslator;
+    const locale = useLocale();
     const router = useRouter();
     const pathname = usePathname();
     const appPath = withoutWorkspacePrefix(pathname);
@@ -329,6 +330,7 @@ export function CommandPalette({
         () =>
             buildPaletteSections({
                 t,
+                locale,
                 query,
                 filter,
                 commandContext,
@@ -341,6 +343,7 @@ export function CommandPalette({
             }),
         [
             t,
+            locale,
             query,
             filter,
             commandContext,

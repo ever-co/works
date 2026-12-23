@@ -15,6 +15,7 @@ import type {
     WorkspaceSearchResponse,
 } from '@ever-works/contracts/api';
 import type { PaletteRecentEntry } from '../hooks/use-palette-recents';
+import { formerScreenNames } from './former-screen-names';
 import { localMatchScore } from './local-match';
 import { isRecordKind, PALETTE_KINDS, statusBadge } from './kinds';
 import type {
@@ -87,6 +88,8 @@ export interface PaletteSection {
 
 export interface BuildPaletteSectionsInput {
     t: PaletteTranslator;
+    /** The language of the page; screens also match the names they had in it before. */
+    locale: string;
     query: string;
     filter: PaletteFilter | null;
     commandContext: PaletteCommandContext;
@@ -299,9 +302,14 @@ function screenCandidate(
     query: string,
     filtered: boolean,
 ): Candidate | null {
-    const { t } = input;
+    const { t, locale } = input;
     const ranked = rank(input.screens, (screen) =>
-        localMatchScore(query, screen.title(t), '', screen.breadcrumb?.(t) ?? []),
+        localMatchScore(
+            query,
+            screen.title(t),
+            formerScreenNames(locale, screen.id),
+            screen.breadcrumb?.(t) ?? [],
+        ),
     );
     return localSection(
         t,

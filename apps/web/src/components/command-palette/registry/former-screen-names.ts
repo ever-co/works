@@ -1,0 +1,103 @@
+type NamesByScreen = Readonly<Record<string, readonly string[]>>;
+
+/**
+ * What the menu called a page before each language settled on one word for it, by locale and
+ * screen id. People keep typing the name they learned, so the palette finds the page by it.
+ */
+export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
+    ar: {
+        works: ['الأعمال'],
+        'settings.workAgent': ['وكيل العمل'],
+    },
+    bg: {
+        works: ['Работи'],
+        plugins: ['Добавки'],
+        'settings.workAgent': ['Работен агент'],
+        'work.generator': ['Worker'],
+    },
+    de: {
+        works: ['Werke'],
+        'settings.workAgent': ['Arbeits-Agent'],
+    },
+    es: {
+        works: ['Trabajos'],
+        'settings.workAgent': ['Agente de trabajo'],
+    },
+    fr: {
+        works: ['Travaux'],
+        'settings.workAgent': ['Agent de Travail'],
+        'work.plugins': ['Extensions'],
+    },
+    he: {
+        works: ['עבודות'],
+        'settings.workAgent': ['סוכן עבודה'],
+    },
+    hi: {
+        works: ['कार्य'],
+        'work.deploy': ['तैनाती'],
+    },
+    id: {
+        works: ['Karya'],
+    },
+    it: {
+        works: ['Lavori'],
+        'work.tasks': ['Attività'],
+    },
+    ja: {
+        works: ['ワーク'],
+        'work.kb': ['Memory'],
+    },
+    ko: {
+        works: ['워크'],
+        skills: ['기술'],
+        'work.kb': ['Memory'],
+    },
+    nl: {
+        works: ['Werken'],
+    },
+    pl: {
+        works: ['Prace'],
+        'work.generator': ['Worker'],
+    },
+    pt: {
+        works: ['Trabalhos'],
+        plugins: ['Plug-ins'],
+        'work.generator': ['Worker'],
+    },
+    ru: {
+        works: ['Работы'],
+        'work.generator': ['Worker'],
+    },
+    th: {
+        works: ['งาน'],
+        'work.deploy': ['เผยแพร่'],
+        'work.kb': ['Memory'],
+        'work.plugins': ['ส่วนเสริม'],
+    },
+    tr: {
+        works: ['İşler'],
+        'settings.agentPlugins': ['Aracı eklentileri'],
+    },
+    uk: {
+        works: ['Роботи'],
+        'work.generator': ['Worker'],
+    },
+    vi: {
+        works: ['Công việc'],
+        skills: ['Skills'],
+        'settings.agentPlugins': ['Plugin tác nhân'],
+        'work.kb': ['Memory'],
+        'work.tasks': ['Nhiệm vụ'],
+    },
+    zh: {
+        works: ['作品'],
+        agents: ['代理'],
+        'settings.agentPlugins': ['代理插件'],
+    },
+};
+
+/** The former names of a screen in `locale`, as the comma-separated list the matcher reads. */
+export function formerScreenNames(locale: string, screenId: string): string {
+    const names = FORMER_SCREEN_NAMES[locale]?.[screenId] ?? [];
+    return names.join(',');
+}
