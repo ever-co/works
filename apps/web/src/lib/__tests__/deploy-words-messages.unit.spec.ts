@@ -9,9 +9,12 @@ interface DeployWords {
 }
 
 const WORDS: Record<string, DeployWords> = {
+    de: { refused: /deploy/i, installation: /installation/i },
     es: { refused: /\bimplement|deploy/i, installation: /instalaci[oó]n/i },
+    he: { refused: /deploy|מפריס|מפורס|הפעל מחדש/i, installation: /התקנה/ },
     id: { refused: /penerapan|deploy/i, installation: /instalasi/i },
     it: { refused: /deploy/i, installation: /installazione/i },
+    pt: { refused: /\bimplement|deploy/i, installation: /instalação/i },
 };
 
 // The lead of the App Works writes the texts of this tab.
