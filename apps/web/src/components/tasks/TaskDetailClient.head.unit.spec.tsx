@@ -7,7 +7,7 @@ import { render, screen } from '@testing-library/react';
  */
 
 vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
+    useTranslations: (area: string) => (key: string) => `${area}.${key}`,
     useLocale: () => 'en',
 }));
 vi.mock('@/i18n/navigation', () => ({
@@ -72,6 +72,14 @@ function renderTask(title: string) {
         />,
     );
 }
+
+describe('TaskDetailClient — the way back', () => {
+    it('names the list of Tasks as that page names itself', () => {
+        renderTask('Compare three soil mixes');
+        const back = screen.getByRole('link', { name: 'dashboard.tasksPage.title' });
+        expect(back).toHaveAttribute('href', '/tasks');
+    });
+});
 
 describe('TaskDetailClient — the head on a narrow page', () => {
     it('moves the buttons below the title when both do not fit on one line', () => {

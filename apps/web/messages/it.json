@@ -1668,7 +1668,8 @@
                 "open": "Aperta",
                 "subtitle": "Ciò che i tuoi agenti ricordano dalle loro esecuzioni, distinto dai documenti caricati.",
                 "title": "Memoria degli agenti",
-                "unavailable": "Nessun provider di memoria agenti abilitato."
+                "unavailable": "Nessun provider di memoria agenti abilitato.",
+                "unavailableHint": "Per usarne uno, abilita un plugin di memoria agenti nella pagina {plugins}."
             },
             "review": {
                 "accept": "Accetta",
@@ -3444,7 +3445,20 @@
                 "pickAgent": "Scegli quale Agente deve eseguire questo Task.",
                 "alreadyInFlight": "È già in corso un’esecuzione per questo Agente.",
                 "runFailed": "Esecuzione non riuscita.",
-                "refusedFallback": "L’esecuzione non è stata avviata."
+                "refusedFallback": "L’esecuzione non è stata avviata.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "L’esecuzione non è stata avviata: su questa installazione non è configurato nessun runtime per i job in background. Configurane uno, poi esegui di nuovo il Task.",
+                    "agentNotFound": "L’esecuzione non è stata avviata: questo Agente non è stato trovato. Scegline un altro.",
+                    "appChangesPaused": "Le modifiche alle app sono sospese dall’operatore. I tuoi Task e la cronologia restano; riprova quando le modifiche saranno riprese.",
+                    "noCommitPermission": "Questo Agente non può fare commit, e le modifiche a un’app passano sempre da un branch.",
+                    "noIsolatedRuntime": "Il codice di questa app può essere eseguito solo su una delle tue macchine o in una sandbox isolata, e non ne è configurata nessuna.",
+                    "noEligibleMachine": "Nessuna delle tue macchine può prendere questa modifica dell’app in questo momento: nessuna ha ciò che serve. Configurane una, oppure esegui questo Task in una sandbox isolata.",
+                    "missionAgentCannotOpenPullRequests": "Questo Task appartiene a una Missione e il suo Work è un repository. Viene eseguito solo con un Agente che può fare commit e aprire pull request.",
+                    "missionTaskIsolationOff": "Questo Task appartiene a una Missione e il suo Work è un repository. Viene eseguito solo se l’isolamento dei Task del Work è attivo.",
+                    "missionAgentsMayMerge": "I criteri di unione di questo Work permettono agli Agenti di unire le proprie pull request, e la Missione non lo consente. I suoi Task non vengono avviati.",
+                    "missionWorkUnreadable": "Non è stato possibile leggere il Work di questo Task, quindi non è stato avviato nulla. Riprova.",
+                    "containmentDowngrade": "Questa macchina esegue le modifiche dell’app senza una directory home isolata. Consentilo una volta, oppure esegui questo Task in una sandbox isolata."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Esecuzione avviata.",
