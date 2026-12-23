@@ -1167,7 +1167,7 @@
         "missionsPage": {
             "title": "Missions",
             "subtitle": "Des Objectifs de longue durée qui génèrent en continu des Idées (et des Works) pour vous. Ouvrez une Mission pour régler sa cadence, son plafond ou la construction automatique.",
-            "newMission": "+ New Mission",
+            "newMission": "Nouvelle mission",
             "quickAdd": {
                 "label": "Démarrer une nouvelle Mission",
                 "submitTitle": "Créer la Mission",
@@ -1605,7 +1605,7 @@
         "agentsPage": {
             "title": "Agents",
             "subtitle": "Vos coéquipiers IA. Chaque agent a une âme (qui il est), des instructions et un budget, et agit sur des missions, des Works ou tout votre espace de travail.",
-            "newAgent": "+ Nouvel Agent",
+            "newAgent": "Nouvel Agent",
             "empty": {
                 "title": "Aucun Agent pour l'instant.",
                 "subtitle": "Créez votre premier agent pour déléguer le travail récurrent. Les agents d'étendue Espace de travail agissent sur l'ensemble de votre compte ; ceux d'étendue Mission ou Work restent concentrés sur une seule cible."
@@ -2570,7 +2570,7 @@
                 "confirmPending": "Retrait…"
             },
             "list": {
-                "newTask": "+ Nouvelle Tâche",
+                "newTask": "Nouvelle Tâche",
                 "noDescription": "Pas encore de description",
                 "kanban": "Kanban",
                 "list": "Liste",

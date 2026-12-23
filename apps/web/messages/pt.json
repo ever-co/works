@@ -1136,7 +1136,7 @@
         "missionsPage": {
             "title": "Missões",
             "subtitle": "Objetivos de longa duração que continuam gerando Ideias (e Works) para você. Abra uma para ajustar o ritmo, o limite ou a construção automática.",
-            "newMission": "+ New Mission",
+            "newMission": "Nova missão",
             "empty": {
                 "title": "Nenhuma Missão ainda.",
                 "subtitle": "Inicie uma para dar ao agente um Objetivo persistente. Cada Missão gera Ideias conforme um agendamento (ou uma única vez), com seu próprio limite de Ideias pendentes e sua própria configuração de construção automática.",
@@ -1574,7 +1574,7 @@
         "agentsPage": {
             "title": "Agentes",
             "subtitle": "Seus colegas de equipe de IA. Cada um tem uma alma (quem ele é), instruções e um orçamento, e atua em missões, Works ou em todo o seu espaço de trabalho.",
-            "newAgent": "+ Novo Agente",
+            "newAgent": "Novo Agente",
             "empty": {
                 "title": "Nenhum Agente ainda.",
                 "subtitle": "Crie seu primeiro agente para delegar trabalho recorrente. Agentes com escopo de espaço de trabalho atuam em toda a sua conta; os limitados a uma missão ou a um Work ficam focados em um único alvo."
@@ -2539,7 +2539,7 @@
                 "confirmPending": "Removendo…"
             },
             "list": {
-                "newTask": "+ Nova Tarefa",
+                "newTask": "Nova Tarefa",
                 "noDescription": "Ainda sem descrição",
                 "kanban": "Kanban",
                 "list": "Lista",

@@ -1136,7 +1136,7 @@
         "missionsPage": {
             "title": "Missies",
             "subtitle": "Langlopende Doelen die steeds nieuwe Ideeën (en Works) voor je genereren. Open er een om de frequentie, de limiet of het automatisch bouwen aan te passen.",
-            "newMission": "+ New Mission",
+            "newMission": "Nieuwe missie",
             "empty": {
                 "title": "Nog geen Missies.",
                 "subtitle": "Start er een om de agent een blijvend Doel te geven. Elke Missie genereert Ideeën volgens een schema (of eenmalig), met een eigen limiet voor openstaande Ideeën en een eigen instelling voor automatisch bouwen.",
@@ -1574,7 +1574,7 @@
         "agentsPage": {
             "title": "Agenten",
             "subtitle": "Je AI-collega's. Elke agent heeft een ziel (wie hij is), instructies en een budget, en handelt voor missies, Works of je hele werkruimte.",
-            "newAgent": "+ Nieuwe Agent",
+            "newAgent": "Nieuwe Agent",
             "empty": {
                 "title": "Nog geen Agenten.",
                 "subtitle": "Maak je eerste agent aan om terugkerend werk te delegeren. Agents met de scope Werkruimte handelen in je hele account; agents met de scope Missie of Work blijven gericht op één doel."
@@ -2539,7 +2539,7 @@
                 "confirmPending": "Verwijderen…"
             },
             "list": {
-                "newTask": "+ Nieuwe Taak",
+                "newTask": "Nieuwe Taak",
                 "noDescription": "Nog geen beschrijving",
                 "kanban": "Kanban",
                 "list": "Lijst",

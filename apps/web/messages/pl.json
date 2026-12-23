@@ -1136,7 +1136,7 @@
         "missionsPage": {
             "title": "Misje",
             "subtitle": "Długotrwałe Cele, które stale generują dla Ciebie Pomysły (i Works). Otwórz jedną, aby dostosować jej interwał, limit lub automatyczne budowanie.",
-            "newMission": "+ New Mission",
+            "newMission": "Nowa misja",
             "empty": {
                 "title": "Brak jeszcze Misji.",
                 "subtitle": "Rozpocznij jedną, aby dać agentowi trwały Cel. Każda Misja generuje Pomysły według harmonogramu (lub jednorazowo), z własnym limitem oczekujących Pomysłów i własnym ustawieniem automatycznego budowania.",
@@ -1574,7 +1574,7 @@
         "agentsPage": {
             "title": "Agenci",
             "subtitle": "Twoi współpracownicy AI. Każdy z nich ma duszę (kim jest), instrukcje oraz budżet i działa w misjach, Works lub w całym Twoim obszarze roboczym.",
-            "newAgent": "+ Nowy Agent",
+            "newAgent": "Nowy Agent",
             "empty": {
                 "title": "Brak Agentów.",
                 "subtitle": "Utwórz pierwszego agenta, aby delegować powtarzającą się pracę. Agenci o zasięgu obszaru roboczego działają na całym koncie, a agenci ograniczeni do misji lub Work skupiają się na jednym obiekcie."
@@ -2539,7 +2539,7 @@
                 "confirmPending": "Usuwanie…"
             },
             "list": {
-                "newTask": "+ Nowe Zadanie",
+                "newTask": "Nowe Zadanie",
                 "noDescription": "Brak opisu",
                 "kanban": "Kanban",
                 "list": "Lista",
