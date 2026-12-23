@@ -203,8 +203,12 @@ export class OrganizationInvitationFlowService {
         // Better to say so now than to send an email that leads nowhere.
         const existing = await this.users.findByEmail(normalized).catch(() => null);
         if (existing?.tenantId && existing.tenantId === organization.tenantId) {
-            const alreadyOnRoster = await this.members.findByOrgAndUser(orgId, existing.id);
-            if (alreadyOnRoster) {
+            const alreadyMember = await this.belongsToOrganization(
+                orgId,
+                organization.tenantId,
+                existing.id,
+            );
+            if (alreadyMember) {
                 throw new BadRequestException('user_already_a_member');
             }
             // In the Tenant but not on this Org's roster: adopt them directly
