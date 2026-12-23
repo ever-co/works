@@ -12639,7 +12639,7 @@
             },
             "fields": {
                 "title": "Назва",
-                "titlePlaceholder": "напр. Щомісячний дохід у Stripe: 1000 $",
+                "titlePlaceholder": "напр. Щомісячний дохід у Stripe: {amount}",
                 "description": "Опис",
                 "descriptionPlaceholder": "Необов’язковий контекст для цієї цілі",
                 "goalKind": "Тип цілі",

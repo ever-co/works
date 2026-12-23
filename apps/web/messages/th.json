@@ -12639,7 +12639,7 @@
             },
             "fields": {
                 "title": "ชื่อเรื่อง",
-                "titlePlaceholder": "เช่น รายได้รายเดือนจาก Stripe $1,000",
+                "titlePlaceholder": "เช่น รายได้รายเดือนจาก Stripe {amount}",
                 "description": "คำอธิบาย",
                 "descriptionPlaceholder": "ข้อมูลเพิ่มเติมเกี่ยวกับเป้าหมายนี้ (ไม่บังคับ)",
                 "goalKind": "ประเภทของเป้าหมาย",

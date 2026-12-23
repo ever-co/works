@@ -12639,7 +12639,7 @@
             },
             "fields": {
                 "title": "제목",
-                "titlePlaceholder": "예: 월간 Stripe 수입 $1,000",
+                "titlePlaceholder": "예: 월간 Stripe 수입 {amount}",
                 "description": "설명",
                 "descriptionPlaceholder": "이 목표에 대한 추가 설명(선택 사항)",
                 "goalKind": "목표 종류",

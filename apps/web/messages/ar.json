@@ -12879,7 +12879,7 @@
             },
             "fields": {
                 "title": "العنوان",
-                "titlePlaceholder": "مثال: دخل شهري من Stripe بقيمة $1,000",
+                "titlePlaceholder": "مثال: دخل شهري من Stripe بقيمة {amount}",
                 "description": "الوصف",
                 "descriptionPlaceholder": "سياق اختياري لهذا الهدف",
                 "goalKind": "نوع الهدف",

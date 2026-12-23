@@ -12639,7 +12639,7 @@
             },
             "fields": {
                 "title": "Başlık",
-                "titlePlaceholder": "örn. Aylık $1,000 Stripe geliri",
+                "titlePlaceholder": "örn. Aylık {amount} Stripe geliri",
                 "description": "Açıklama",
                 "descriptionPlaceholder": "Bu Hedef için isteğe bağlı bağlam",
                 "goalKind": "Hedef türü",

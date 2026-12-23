@@ -12879,7 +12879,7 @@
             },
             "fields": {
                 "title": "Titel",
-                "titlePlaceholder": "z. B. monatliche Stripe-Einnahmen von 1.000 $",
+                "titlePlaceholder": "z. B. monatliche Stripe-Einnahmen von {amount}",
                 "description": "Beschreibung",
                 "descriptionPlaceholder": "Optionaler Kontext zu diesem Ziel",
                 "goalKind": "Art des Ziels",

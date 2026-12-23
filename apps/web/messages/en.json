@@ -13232,7 +13232,7 @@
             },
             "fields": {
                 "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
+                "titlePlaceholder": "e.g. Monthly Stripe income of {amount}",
                 "description": "Description",
                 "descriptionPlaceholder": "Optional context for this Goal",
                 "goalKind": "Goal kind",

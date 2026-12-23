@@ -12639,7 +12639,7 @@
             },
             "fields": {
                 "title": "शीर्षक",
-                "titlePlaceholder": "जैसे Stripe से $1,000 की मासिक आय",
+                "titlePlaceholder": "जैसे Stripe से {amount} की मासिक आय",
                 "description": "विवरण",
                 "descriptionPlaceholder": "इस लक्ष्य का संदर्भ (वैकल्पिक)",
                 "goalKind": "लक्ष्य का प्रकार",

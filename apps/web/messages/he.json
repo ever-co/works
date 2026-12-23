@@ -12879,7 +12879,7 @@
             },
             "fields": {
                 "title": "כותרת",
-                "titlePlaceholder": "לדוגמה: הכנסה חודשית של $1,000 מ-Stripe",
+                "titlePlaceholder": "לדוגמה: הכנסה חודשית של {amount} מ-Stripe",
                 "description": "תיאור",
                 "descriptionPlaceholder": "הקשר ליעד הזה (לא חובה)",
                 "goalKind": "סוג היעד",

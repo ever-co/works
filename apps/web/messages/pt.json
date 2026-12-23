@@ -12639,7 +12639,7 @@
             },
             "fields": {
                 "title": "Título",
-                "titlePlaceholder": "ex.: Receita mensal de US$ 1.000 no Stripe",
+                "titlePlaceholder": "ex.: Receita mensal de {amount} no Stripe",
                 "description": "Descrição",
                 "descriptionPlaceholder": "Contexto opcional para este objetivo",
                 "goalKind": "Tipo de objetivo",

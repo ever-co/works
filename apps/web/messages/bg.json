@@ -12879,7 +12879,7 @@
             },
             "fields": {
                 "title": "Заглавие",
-                "titlePlaceholder": "напр. Месечен приход в Stripe: 1000 $",
+                "titlePlaceholder": "напр. Месечен приход в Stripe: {amount}",
                 "description": "Описание",
                 "descriptionPlaceholder": "Незадължителен контекст за тази цел",
                 "goalKind": "Тип цел",

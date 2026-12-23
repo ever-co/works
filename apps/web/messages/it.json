@@ -12639,7 +12639,7 @@
             },
             "fields": {
                 "title": "Titolo",
-                "titlePlaceholder": "es. ricavi mensili Stripe di 1.000 $",
+                "titlePlaceholder": "es. ricavi mensili Stripe di {amount}",
                 "description": "Descrizione",
                 "descriptionPlaceholder": "Contesto facoltativo per questo obiettivo",
                 "goalKind": "Tipo di obiettivo",

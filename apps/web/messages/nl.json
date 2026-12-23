@@ -12639,7 +12639,7 @@
             },
             "fields": {
                 "title": "Titel",
-                "titlePlaceholder": "bijv. maandelijkse Stripe-inkomsten van $ 1.000",
+                "titlePlaceholder": "bijv. maandelijkse Stripe-inkomsten van {amount}",
                 "description": "Beschrijving",
                 "descriptionPlaceholder": "Optionele context voor dit doel",
                 "goalKind": "Soort doel",

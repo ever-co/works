@@ -40,6 +40,7 @@ import { CostsByModelList } from '@/components/settings/costs/CostsByModelList';
 import { FleetCostCeiling } from '@/components/settings/FleetCostCeiling';
 
 const SOURCE_DIR = resolve(process.cwd(), 'src');
+const MESSAGES_DIR = resolve(process.cwd(), 'messages');
 
 /** Money written by hand is American on every page. `lib/utils/money.ts` writes it. */
 const MONEY_BY_HAND: readonly RegExp[] = [
@@ -48,6 +49,9 @@ const MONEY_BY_HAND: readonly RegExp[] = [
     />\s*\$\{\(/g,
     /\b(?:formatFleetCloudMoney|formatFleetUsageCents)\b/g,
 ];
+
+/** An amount inside a text: "$5", "5 $", "US$ {price}", "100 000 USD". */
+const MONEY_IN_A_TEXT = /\$\s?[\d{]|[\d}]\s?(?:\$|USD\b)/;
 
 const ALLOWED: Readonly<Record<string, string>> = {
     'lib/utils/money.ts': 'the one place that writes money',
@@ -85,6 +89,12 @@ describe('money in the language of the page', () => {
             .flatMap(moneyByHand);
         expect(findings).toEqual([]);
     }, 120_000);
+
+    it.each(localeNames())('is never written by hand in a text in %s', (locale) => {
+        const bundle = readFileSync(join(MESSAGES_DIR, `${locale}.json`), 'utf8');
+        const findings = bundle.split('\n').filter((line) => MONEY_IN_A_TEXT.test(line));
+        expect(findings).toEqual([]);
+    });
 
     it.each(localeNames())('has the plain dollar sign in %s', (locale) => {
         const amount = formatMoneyCents(123_450, 'usd', locale);
