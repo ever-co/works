@@ -490,7 +490,9 @@ function KbTreeGroup({
                                             className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-muted-dark/60"
                                             aria-hidden="true"
                                         />
-                                        <span className="truncate">{doc.title || doc.path}</span>
+                                        <span dir="auto" className="truncate">
+                                            {doc.title || doc.path}
+                                        </span>
                                         {/* Memory facets — provenance at a
                                             glance. Derived from the source
                                             column + ingest provenance, so a

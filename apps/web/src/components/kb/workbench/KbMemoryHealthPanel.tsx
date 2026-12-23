@@ -229,7 +229,9 @@ export function KbMemoryHealthPanel({
                                     key={topic.query}
                                     className="flex items-baseline gap-2 text-xs text-text-secondary dark:text-text-secondary-dark/80"
                                 >
-                                    <span className="truncate">{topic.query}</span>
+                                    <span dir="auto" className="truncate">
+                                        {topic.query}
+                                    </span>
                                     <span className="ml-auto shrink-0 text-text-muted dark:text-text-muted-dark/60">
                                         {t('gaps.occurrences', { count: topic.occurrences })}
                                     </span>
@@ -257,7 +259,9 @@ export function KbMemoryHealthPanel({
                                     key={doc.documentId}
                                     className="flex items-baseline gap-2 text-xs text-text-secondary dark:text-text-secondary-dark/80"
                                 >
-                                    <span className="truncate">{doc.title}</span>
+                                    <span dir="auto" className="truncate">
+                                        {doc.title}
+                                    </span>
                                     <span className="ml-auto shrink-0 text-text-muted dark:text-text-muted-dark/60">
                                         {t('uncited.retrievals', { count: doc.retrievals })}
                                     </span>

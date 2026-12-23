@@ -324,6 +324,7 @@ export function InboxClient({
                                         )}
                                         <Icon className="shrink-0 w-4 h-4 text-text-secondary dark:text-text-secondary-dark" />
                                         <span
+                                            dir="auto"
                                             className={cn(
                                                 'truncate text-sm',
                                                 item.unread

@@ -284,7 +284,8 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                     <Link
                         href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`}
                         data-testid={`kb-review-row-${doc.id}-title`}
-                        className="block truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
+                        dir="auto"
+                        className="block truncate text-sm rtl:text-right font-medium text-text hover:underline dark:text-text-dark"
                     >
                         {doc.title || doc.path}
                     </Link>
