@@ -3067,7 +3067,7 @@
                 "rulePreview": "Voorbeeld van regel",
                 "ruleInvalid": "ongeldig",
                 "cancel": "Annuleren",
-                "inactiveHint": "Deze taak wordt niet herhaald. Promoveer haar tot een terugkerend sjabloon om volgens een schema nieuwe exemplaren aan te maken.",
+                "inactiveHint": "Deze taak wordt niet herhaald. Promoveer haar tot een terugkerende sjabloon om volgens een schema nieuwe exemplaren aan te maken.",
                 "rule": "Regel",
                 "nextAt": "Volgende op",
                 "ends": "Eindigt",
@@ -3267,7 +3267,7 @@
                 "armedFor": "Start ingesteld op {at}",
                 "firedAt": "Gestart: {at}",
                 "stillScheduled": "Nog steeds gepland voor {at}",
-                "recurringConflict": "Deze taak is een terugkerend sjabloon. Stop de herhaling voordat je een eenmalige uitvoering inplant."
+                "recurringConflict": "Deze taak is een terugkerende sjabloon. Stop de herhaling voordat je een eenmalige uitvoering inplant."
             },
             "subtasks": {
                 "section": "Subtaken",
@@ -3291,8 +3291,8 @@
                 "useInNewTask": "Gebruiken in een nieuwe taak",
                 "stepCount": "Stappen: {count}",
                 "delete": "Sjabloon verwijderen",
-                "deleteConfirm": "Het workflowsjabloon “{name}” verwijderen? Taken die er al mee zijn aangemaakt, blijven behouden.",
-                "deleteError": "Het sjabloon kon niet worden verwijderd",
+                "deleteConfirm": "De workflowsjabloon “{name}” verwijderen? Taken die er al mee zijn aangemaakt, blijven behouden.",
+                "deleteError": "De sjabloon kon niet worden verwijderd",
                 "requiresApproval": "Goedkeuring vereist"
             },
             "extraRepos": {
@@ -5331,7 +5331,7 @@
                     "summary": "Importoverzicht",
                     "works": "Works",
                     "items": "Items",
-                    "userPlugins": "Gebruikersplugins",
+                    "userPlugins": "Gebruikersplug-ins",
                     "version": "Formaatversie",
                     "missingPlugins": "Deze plug-ins zijn niet geïnstalleerd en worden overgeslagen",
                     "conflicts": "Slug-conflicten",
@@ -6771,11 +6771,11 @@
             },
             "agentPlugins": {
                 "title": "Agent-plug-ins",
-                "description": "Pakketten in het open Agent Plugins-formaat leveren skills en MCP-servers aan deze workspace. Ze werken in elke client die de standaard ondersteunt.",
+                "description": "Pakketten in het open Agent Plugins-formaat leveren vaardigheden en MCP-servers aan deze workspace. Ze werken in elke client die de standaard ondersteunt.",
                 "disabled": "Ondersteuning voor agent-plug-ins staat uit op deze omgeving. Een beheerder kan die inschakelen met:",
                 "loadFailed": "Kon geïnstalleerde pakketten niet laden. Dit is een verbindingsprobleem, geen teken dat er niets is geïnstalleerd.",
                 "scanning": "{roots} wordt doorzocht",
-                "searchPlaceholder": "Pakketten en skills zoeken",
+                "searchPlaceholder": "Pakketten en vaardigheden zoeken",
                 "empty": "Nog geen pakketten geïnstalleerd.",
                 "noMatches": "Geen pakketten komen overeen met je zoekopdracht.",
                 "specVersion": "spec {version}",
@@ -7063,7 +7063,7 @@
                         "ui": "Uit (hier uitgeschakeld)",
                         "cloud-managed": "Aan: beheerd door Ever Cloud",
                         "key_unreadable": "Aan, maar de statistieksleutel kan niet worden gelezen (de versleutelingssleutel waarmee hij is opgeslagen ontbreekt of is gewijzigd): er kan niets worden verstuurd. Herstel PLUGIN_SECRET_ENCRYPTION_KEY of stel de identiteit van de instantie opnieuw in.",
-                        "sink_unavailable": "Aan, maar de verzendplugin is niet beschikbaar: er kan niets worden verstuurd"
+                        "sink_unavailable": "Aan, maar de verzendplug-in is niet beschikbaar: er kan niets worden verstuurd"
                     },
                     "sendNow": {
                         "button": "Nu versturen",
@@ -8112,7 +8112,7 @@
                     },
                     "work": {
                         "title": "Work-repository",
-                        "body": "De belangrijkste uitvoer van uw Work. Het platform neemt de Data-repository, past het door jou gekozen Work-sjabloon toe en produceert deze repository — meestal een website of web-app die uitgerold kan worden, maar afhankelijk van het sjabloon kan het ook een mobiele app, een documentatiesite of een ander soort project zijn. Dit is de repository die wordt uitgerold."
+                        "body": "De belangrijkste uitvoer van uw Work. Het platform neemt de Data-repository, past de door jou gekozen Work-sjabloon toe en produceert deze repository — meestal een website of web-app die uitgerold kan worden, maar afhankelijk van de sjabloon kan het ook een mobiele app, een documentatiesite of een ander soort project zijn. Dit is de repository die wordt uitgerold."
                     },
                     "ariaLabel": "Wat is deze repository?"
                 }
@@ -8593,7 +8593,7 @@
                 "unconfiguredProviders": "{providers} niet geconfigureerd. Ga naar Instellingen → Plug-ins om in te stellen voordat u genereert.",
                 "operationStartedSuccessfully": "Operatie succesvol gestart",
                 "failedToStartOperation": "Kon operatie niet starten",
-                "templateSwitched": "Sjabloon gewijzigd. Start de generatie opnieuw om verder te gaan met het nieuwe sjabloon.",
+                "templateSwitched": "Sjabloon gewijzigd. Start de generatie opnieuw om verder te gaan met de nieuwe sjabloon.",
                 "loadingFormSchema": "Laden formulierconfiguratie...",
                 "failedToLoadFormSchema": "Kon formulierconfiguratie niet laden",
                 "selectOption": "Selecteer een optie",
@@ -8603,7 +8603,7 @@
                 "modelOverridePlaceholder": "bijv. openai/gpt-6.1-sol of openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "Optioneel. Gebruikt standaard het geïmporteerde of vorige model, tenzij je het hier overschrijft.",
                 "modelOverrideUnavailable": "Selecteer eerst een geconfigureerde AI‑provider om een model te kiezen uit de beschikbare lijst.",
-                "websiteTemplateHelperText": "Kies het Work-sjabloon dat wordt gebruikt wanneer de Work-repository voor het eerst wordt aangemaakt.",
+                "websiteTemplateHelperText": "Kies de Work-sjabloon die wordt gebruikt wanneer de Work-repository voor het eerst wordt aangemaakt.",
                 "websiteTemplateLockedHelperText": "De sjabloonselectie is vergrendeld na de eerste website‑generatie.",
                 "recommended": "Aanbevolen",
                 "promptPlaceholder": "Beschrijf welke items voor dit Work moeten worden gegenereerd...",
@@ -9009,7 +9009,7 @@
                         "sourceOfferMissing": "Een privérepository heeft een bron aanbiedings-URL nodig voor deze licentie.",
                         "sourceRelationMismatch": "De specificatie declareert `source.relation: {declared}` maar dit App Work is gemaakt als `{recorded}`.",
                         "blueprintUnknown": "De Apps-catalogus vermeldt de Blueprint `{id}` niet.",
-                        "buildStrategyUnavailable": "Geen enkele ingeschakelde build-plugin ondersteunt de `{strategy}`-strategie.",
+                        "buildStrategyUnavailable": "Geen enkele ingeschakelde build-plug-in ondersteunt de `{strategy}`-strategie.",
                         "dependencyUnavailable": "Geen {kind}-provider is beschikbaar.",
                         "trackedBranchMissing": "De gevolgde branch bestaat niet.",
                         "overrideNotAllowed": "`{name}` kan hier niet worden gewijzigd. Wat wel kan worden gewijzigd: {allowed}.",
@@ -9475,11 +9475,11 @@
                     "modes": {
                         "pull": {
                             "label": "Ophalen",
-                            "description": "Het platform haalt op verzoek gegevens op bij de uitgerolde site met een HMAC-geheim per Work. Het sjabloon moet een `/_platform/events`-eindpunt aanbieden."
+                            "description": "Het platform haalt op verzoek gegevens op bij de uitgerolde site met een HMAC-geheim per Work. De sjabloon moet een `/_platform/events`-eindpunt aanbieden."
                         },
                         "push": {
                             "label": "Versturen",
-                            "description": "De uitgerolde site stuurt elk event via POST naar het platform met een gedeeld bearer-token. Lossere koppeling: het sjabloon hoeft maar vier fetch-aanroepen te doen."
+                            "description": "De uitgerolde site stuurt elk event via POST naar het platform met een gedeeld bearer-token. Lossere koppeling: de sjabloon hoeft maar vier fetch-aanroepen te doen."
                         },
                         "disabled": {
                             "label": "Uitgeschakeld",
@@ -9657,16 +9657,16 @@
                     "visibility": "Chat aan bezoekers tonen",
                     "on": "Aan",
                     "off": "Uit",
-                    "inherit": "Deze site volgt de standaard van het sjabloon. Kies Aan of Uit om die te overschrijven.",
+                    "inherit": "Deze site volgt de standaard van de sjabloon. Kies Aan of Uit om die te overschrijven.",
                     "offHelp": "Bezoekers kunnen nog steeds in de gids zoeken. Je chatlay-out wordt bewaard voor later.",
                     "connection": "Chatdienst",
                     "work-si": "Work SI voor dit Work",
                     "custom": "Zelf gehoste Work SI of aangepast eindpunt",
-                    "template": "Provider van het Classic-sjabloon",
+                    "template": "Provider van de Classic-sjabloon",
                     "available": "Dit Work heeft een openbaar Work SI-eindpunt.",
                     "unavailable": "Er is geen openbaar Work SI-eindpunt aan dit Work toegewezen. Vraag je beheerder er een toe te wijzen of kies een zelf gehoste dienst.",
                     "changed": "Het toegewezen Work SI-eindpunt is gewijzigd. Sla op om de gids bij te werken.",
-                    "nativeHelp": "Het Classic-sjabloon heeft een eigen sleutel voor een AI-provider nodig op de websiteserver.",
+                    "nativeHelp": "De Classic-sjabloon heeft een eigen sleutel voor een AI-provider nodig op de websiteserver.",
                     "endpoint": "Openbaar chateindpunt",
                     "required": "Voer een openbaar chateindpunt in om de chat in te schakelen. Voeg nooit een sleutel of token toe.",
                     "endpointHelp": "Bezoekers sturen vragen rechtstreeks naar dit adres. Gebruik HTTPS of een pad op deze site. Voeg nooit een sleutel of token toe.",
@@ -9683,7 +9683,7 @@
                     "sidebar": "Zijbalk",
                     "hero-takeover": "Chat in de hero-sectie",
                     "loadFailed": "De chatinstellingen voor dit Work konden niet worden gelezen.",
-                    "unsupported": "Het geselecteerde websitesjabloon ondersteunt geen chat in de gids.",
+                    "unsupported": "De geselecteerde websitesjabloon ondersteunt geen chat in de gids.",
                     "retry": "Opnieuw proberen",
                     "save": "Chatinstellingen opslaan",
                     "saved": "Chatinstellingen opgeslagen. De wijziging verschijnt wanneer de gids wordt vernieuwd of opnieuw wordt uitgerold.",
@@ -9848,14 +9848,14 @@
                         "title": "Automatische sjabloonupdates",
                         "description": "Houd uw Work automatisch gesynchroniseerd met de nieuwste sjabloonwijzigingen.",
                         "selectorLabel": "Work-sjabloon",
-                        "currentTemplateLabel": "Huidig sjabloon",
+                        "currentTemplateLabel": "Huidige sjabloon",
                         "unknownTemplate": "Geërfde standaard",
-                        "currentHelperText": "Het geselecteerde sjabloon bepaalt hoe de Work-repository wordt geïnitialiseerd en bijgewerkt.",
-                        "switchHelperText": "Het toepassen van een nieuw sjabloon zet de bestaande Work-repository terug naar het geselecteerde sjabloon, als deze al bestaat.",
+                        "currentHelperText": "De geselecteerde sjabloon bepaalt hoe de Work-repository wordt geïnitialiseerd en bijgewerkt.",
+                        "switchHelperText": "Het toepassen van een nieuwe sjabloon zet de bestaande Work-repository terug naar de geselecteerde sjabloon, als deze al bestaat.",
                         "switchAction": "Pas sjabloon toe op Work-repository",
                         "switchActionIdle": "Sjabloon is up‑to‑date",
                         "switchConfirmTitle": "Work-sjabloon overschakelen?",
-                        "switchConfirmDescription": "Als de Work-repository al bestaat, wordt de inhoud vervangen door het geselecteerde sjabloon. Eventuele aangepaste code in die repository gaat verloren.",
+                        "switchConfirmDescription": "Als de Work-repository al bestaat, wordt de inhoud vervangen door de geselecteerde sjabloon. Eventuele aangepaste code in die repository gaat verloren.",
                         "switchConfirmButton": "Sjabloon overschakelen",
                         "switchCancel": "Annuleren",
                         "autoUpdate": "Automatisch bijwerken",
@@ -9863,7 +9863,7 @@
                         "useBeta": "Beta-versie van sjabloon gebruiken",
                         "useBetaDescription": "Gebruik de stage-branch in plaats van de stabiele main-branch.",
                         "redeploy": "Opnieuw uitrollen na sjabloonupdates",
-                        "redeployDescription": "Elke sjabloonupdate rolt deze site dan opnieuw uit. Daarbij worden GitHub-aanroepen gedaan die meetellen voor de uurlimiet van het GitHub-account van de eigenaar van het Work. Zolang dit uit staat, krijgt de site het nieuwe sjabloon bij de volgende uitrol.",
+                        "redeployDescription": "Elke sjabloonupdate rolt deze site dan opnieuw uit. Daarbij worden GitHub-aanroepen gedaan die meetellen voor de uurlimiet van het GitHub-account van de eigenaar van het Work. Zolang dit uit staat, krijgt de site de nieuwe sjabloon bij de volgende uitrol.",
                         "lastUpdated": "Laatst bijgewerkt",
                         "lastChecked": "Laatst gecontroleerd",
                         "lastError": "Laatste fout",
@@ -12292,7 +12292,7 @@
                 "canImport": "Je kunt repositories importeren en beheren",
                 "connectToStart": "Verbind een provider om te beginnen",
                 "noProvidersTitle": "Geen Git-providers beschikbaar",
-                "noProvidersSubtitle": "Er zijn momenteel geen git-providerplugins ingeschakeld. Neem contact op met je beheerder om git-providerplugins in te schakelen.",
+                "noProvidersSubtitle": "Er zijn momenteel geen git-provider-plug-ins ingeschakeld. Neem contact op met je beheerder om git-provider-plug-ins in te schakelen.",
                 "reconnect": "Opnieuw verbinden",
                 "reconnecting": "Opnieuw verbinden...",
                 "disconnect": "Ontkoppelen",
@@ -14017,9 +14017,9 @@
                 "templateHint": "Tijdelijke aanduidingen: '{{trigger.name}}', '{{event.kind}}', '{{event.title}}', '{{event.payload.<key>}}' …",
                 "taskDescription": "Sjabloon voor taakbeschrijving",
                 "taskDescriptionPlaceholder": "Optioneel. Dezelfde tijdelijke aanduidingen als in de titel; laat je dit leeg, dan bevat de taak de volledige inhoud van de gebeurtenis.",
-                "templateSlug": "Slug van het taaksjabloon",
+                "templateSlug": "Slug van de taaksjabloon",
                 "templateSlugPlaceholder": "bijv. bug-triage (optioneel)",
-                "templateSlugHint": "Koppelt een taaksjabloon via de slug zodra er sjablonen beschikbaar zijn; het sjabloon wordt opgezocht wanneer de trigger wordt geactiveerd.",
+                "templateSlugHint": "Koppelt een taaksjabloon via de slug zodra er sjablonen beschikbaar zijn; de sjabloon wordt opgezocht wanneer de trigger wordt geactiveerd.",
                 "agent": "Agent toewijzen",
                 "agentNone": "Geen agent",
                 "agentUnknown": "Deze agent staat niet in je huidige lijst. Mogelijk is hij verwijderd.",
@@ -15621,7 +15621,7 @@
                 "blankDescription": "Begin leeg — voeg later teams en agenten toe.",
                 "meta": "{agents, plural, one {# agent} other {# agenten}} · {teams, plural, one {# team} other {# teams}}",
                 "submitImport": "Aanmaken op basis van sjabloon",
-                "importError": "Kon de organisatie niet aanmaken op basis van dit sjabloon"
+                "importError": "Kon de organisatie niet aanmaken op basis van deze sjabloon"
             }
         },
         "upgrade": {
