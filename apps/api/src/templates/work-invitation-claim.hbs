@@ -89,7 +89,7 @@
                     {{#if expectedProviderUsername}}
                     <tr>
                         <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8;'>{{{text.recipientLabel}}}</td>
-                        <td style='padding: 12px 16px; font-size: 14px; color: #1e293b; font-weight: 500;'>@{{expectedProviderUsername}}</td>
+                        <td style='padding: 12px 16px; font-size: 14px; color: #1e293b; font-weight: 500;'>{{#if rtl}}<bdi>@{{expectedProviderUsername}}</bdi>{{else}}@{{expectedProviderUsername}}{{/if}}</td>
                     </tr>
                     {{/if}}
                     <tr>

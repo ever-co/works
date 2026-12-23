@@ -257,6 +257,23 @@ describe('MailService: the account e-mails in the language of the person', () =>
         expect(html).toContain('Benachrichtigung');
     });
 
+    it('keeps the provider login whole in a right-to-left ownership offer', async () => {
+        const work = { id: 'work-1', name: 'Harbor Notes', slug: 'harbor-notes' } as unknown as Work;
+        const event = new WorkInvitationIssuedEvent(
+            person('en', 'Lio Park'),
+            work,
+            'owner-claim',
+            LINK,
+            'mara.lind@example.com',
+            new Date('2026-12-30T09:30:00.000Z'),
+            'mara-lind',
+            'ar',
+        );
+        await service.sendWorkInvitation(event);
+
+        expect(render(sent())).toContain('<bdi>@mara-lind</bdi>');
+    });
+
     it('writes an Arabic e-mail from right to left', async () => {
         await service.sendWelcomeEmail(new UserConfirmedEvent(person('ar'), LINK));
 
