@@ -59,14 +59,15 @@ cancelled → backlog / todo  (reopen)
 A refused move or edit carries a `code` next to `statusCode`, `error` and
 `message`:
 
-| `code`                  | Status | When                                                                                       |
-| ----------------------- | ------ | ------------------------------------------------------------------------------------------ |
-| `TASK_MOVE_NOT_ALLOWED` | 400    | No move leads from the Task's status to the one asked for.                                 |
-| `TASK_NOT_PERMITTED`    | 403    | The caller sees the Task but is not its owner, an assignee, an approver or a reviewer.     |
-| `TASK_BLOCKERS_OPEN`    | 409    | The move to `in_progress` or `done` waits for open blockers.                               |
-| `TASK_PARENT_CYCLE`     | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks. |
+| `code`                  | Status | When                                                                                                             |
+| ----------------------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
+| `TASK_MOVE_NOT_ALLOWED` | 400    | No move leads from the Task's status to the one asked for, or somebody else moved the Task first: load it again. |
+| `TASK_NOT_PERMITTED`    | 403    | Moves only. The caller sees the Task but is not its owner, an assignee, an approver or a reviewer.               |
+| `TASK_BLOCKERS_OPEN`    | 409    | The move to `in_progress` or `done` waits for open blockers.                                                     |
+| `TASK_PARENT_CYCLE`     | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks.                       |
 
-Other refusals, such as a missing approval, have no `code`.
+Other refusals have no `code`: a missing approval, for example, or the `404` that `PATCH /api/tasks/:id`
+answers to everybody but the owner.
 
 ## Members
 
