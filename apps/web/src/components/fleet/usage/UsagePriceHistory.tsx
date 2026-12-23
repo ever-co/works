@@ -84,7 +84,7 @@ export function UsagePriceHistory({ view }: { view: FleetUsageView }) {
                     </p>
                     <table className="w-full text-xs tabular-nums break-keep">
                         <thead>
-                            <tr className="text-start text-text-muted dark:text-text-muted-dark">
+                            <tr className="text-left rtl:text-right text-text-muted dark:text-text-muted-dark">
                                 <th className="font-normal">{t('model')}</th>
                                 <th className="font-normal">{t('in')}</th>
                                 <th className="font-normal">{t('out')}</th>

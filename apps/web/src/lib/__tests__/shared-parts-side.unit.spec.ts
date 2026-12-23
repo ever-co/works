@@ -6,10 +6,10 @@ const SOURCE = join(__dirname, '..', '..');
 
 /**
  * `pl-9`, `mr-2`, `left-3` or `text-left` keep their side in Arabic and Hebrew. `left-1/2` centres,
- * and `rtl:text-right` speaks of these languages only.
+ * `rtl:text-right` speaks of these languages only, and `text-left rtl:text-right` names both sides.
  */
 const FIXED_SIDE =
-    /(?<=[\s'"`:])(?<!\brtl:)-?(?:(?:left|right|m[lr]|p[lr])-(?!1\/2)(?:[\d.]+|auto|full|px|\[)|text-(?:left|right)\b|(?:border|rounded)-[lr]\b|rounded-[tb][lr]\b)[^\s'"`]*/g;
+    /(?<=[\s'"`:])(?<!\brtl:)-?(?:(?:left|right|m[lr]|p[lr])-(?!1\/2)(?:[\d.]+|auto|full|px|\[)|text-(?:left|right)\b(?! rtl:text-)|(?:border|rounded)-[lr]\b|rounded-[tb][lr]\b)[^\s'"`]*/g;
 
 /** The text field itself, and what stands in the middle of its height: an icon, a button, a check mark. */
 const FIELD_PART =
@@ -24,7 +24,7 @@ const FULL_HEIGHT_PART = /<\w+\b(?:=>|[^>])*\babsolute inset-y-0\b(?:=>|[^>])*>/
 const TABLE_PART = /<(?:table|caption|thead|tbody|tfoot|tr|th|td)\b(?:=>|[^>])*>/g;
 
 /** The text of a row, a menu entry or a card, also when its classes stand in a constant. */
-const TEXT_SIDE = /(?<=[\s'"`:])(?<!\brtl:)text-(?:left|right)\b/;
+const TEXT_SIDE = /(?<=[\s'"`:])(?<!\brtl:)text-(?:left|right)\b(?! rtl:text-)/;
 
 /** A table of code, commands or paths reads from the left everywhere. */
 const READS_FROM_THE_LEFT = /\bdir="ltr"/;

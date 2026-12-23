@@ -456,7 +456,7 @@ function ServiceTable({
     return (
         <div className="relative overflow-x-auto">
             <table className="w-full text-sm break-keep" data-testid="fleet-compose-services">
-                <thead className="text-start text-xs uppercase text-text-muted dark:text-text-muted-dark">
+                <thead className="text-left rtl:text-right text-xs uppercase text-text-muted dark:text-text-muted-dark">
                     <tr>
                         <th className="px-2 py-1">{t('columns.service')}</th>
                         <th className="px-2 py-1">{t('columns.image')}</th>

@@ -245,7 +245,7 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
             ) : (
                 <div className="relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
                     <table className="w-full text-sm break-keep" data-testid="fleet-services-table">
-                        <thead className="text-start text-xs uppercase text-text-muted dark:text-text-muted-dark">
+                        <thead className="text-left rtl:text-right text-xs uppercase text-text-muted dark:text-text-muted-dark">
                             <tr>
                                 <th className="px-3 py-2">{t('columns.name')}</th>
                                 <th className="px-3 py-2">{t('columns.state')}</th>

@@ -239,7 +239,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
             ) : null}
             <div className="relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
                 <table className="w-full text-sm break-keep" data-testid="fleet-processes-table">
-                    <thead className="text-start text-xs uppercase text-text-muted dark:text-text-muted-dark">
+                    <thead className="text-left rtl:text-right text-xs uppercase text-text-muted dark:text-text-muted-dark">
                         <tr>
                             <th className="px-3 py-2">{t('columns.pid')}</th>
                             <th className="px-3 py-2">{t('columns.name')}</th>
