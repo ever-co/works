@@ -101,12 +101,12 @@ function ComputerCardGroup({
                 historyEnabled={historyEnabled}
             />
             {group.children.length > 0 && (
-                <ul className="mt-2 ml-6 space-y-2 border-l border-border dark:border-border-dark pl-3">
+                <ul className="mt-2 ms-6 space-y-2 border-s border-border dark:border-border-dark ps-3">
                     {group.children.map((child) => (
                         <li key={child.id} className="relative">
                             <span
                                 aria-hidden="true"
-                                className="absolute -left-3 top-1/2 w-3 border-t border-border dark:border-border-dark"
+                                className="absolute -start-3 top-1/2 w-3 border-t border-border dark:border-border-dark"
                             />
                             <ComputerCard
                                 node={child}
@@ -244,7 +244,7 @@ function ComputerCard({
                     {cell(t('overview.computers.disk'), health?.diskPercent)}
                 </span>
                 <span
-                    className="ml-auto text-xs text-text-muted dark:text-text-muted-dark whitespace-nowrap"
+                    className="ms-auto text-xs text-text-muted dark:text-text-muted-dark whitespace-nowrap"
                     title={checkedAbsolute}
                     suppressHydrationWarning
                 >
@@ -258,13 +258,13 @@ function ComputerCard({
             {/* FL-03: the state's why beside FL-01's word — a limit's reset time, the
                 node's own reason, "can be woken from build-01" — never a repeat of it. */}
             {mounted ? (
-                <div className="mt-1 ml-6">
+                <div className="mt-1 ms-6">
                     <ComputerStateSentence node={node} wakeVia={node.canWake?.name ?? null} />
                 </div>
             ) : null}
             {hostName && (
                 <p
-                    className="mt-1 ml-6 text-xs text-text-muted dark:text-text-muted-dark"
+                    className="mt-1 ms-6 text-xs text-text-muted dark:text-text-muted-dark"
                     data-testid="fleet-computer-card-host"
                 >
                     {node.virtualKind === 'container'

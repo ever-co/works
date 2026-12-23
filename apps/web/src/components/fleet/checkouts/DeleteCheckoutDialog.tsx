@@ -108,10 +108,12 @@ export function DeleteCheckoutDialog({
                 </p>
             ) : null}
             <p>
-                {preview.summary ??
-                    t(mode === 'forget' ? 'forgetSummary' : 'cleanSummary', {
-                        path: homeRelativePath(row.path),
-                    })}
+                <bdi>
+                    {preview.summary ??
+                        t(mode === 'forget' ? 'forgetSummary' : 'cleanSummary', {
+                            path: homeRelativePath(row.path),
+                        })}
+                </bdi>
             </p>
             {destructive ? (
                 <label className="flex flex-col gap-1">

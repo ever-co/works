@@ -173,7 +173,7 @@ export default function ActionsJobsPanel(_props: FleetOverviewBlockProps) {
                 </h3>
                 {data ? (
                     <span
-                        className="ml-auto text-xs text-text-muted dark:text-text-muted-dark"
+                        className="ms-auto text-xs text-text-muted dark:text-text-muted-dark"
                         data-testid="fleet-actions-jobs-counts"
                     >
                         {t('counts', counts)}

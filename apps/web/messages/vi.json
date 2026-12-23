@@ -413,7 +413,7 @@
     "onboarding": {
         "label": "Bắt đầu sử dụng",
         "title": "Chào mừng đến với Ever Works",
-        "subtitle": "Xây dựng và xuất bản công việc đầu tiên của bạn trong vài phút.",
+        "subtitle": "Xây dựng và xuất bản Work đầu tiên của bạn trong vài phút.",
         "skipButton": "Bỏ qua tạm thời",
         "nextButton": "Tiếp theo",
         "stepIndex": "Bước {index}",
@@ -421,7 +421,7 @@
             "welcome": {
                 "title": "Ever Works là gì?",
                 "description": "Ever Works là một công cụ xây dựng công việc mã nguồn mở. Tạo các công việc nội dung có cấu trúc — công cụ, việc làm, liên kết, sản phẩm — và xuất bản chúng dưới dạng trang web trực tiếp.",
-                "detail": "Hãy thiết lập cho bạn. Kết nối nhà cung cấp của bạn bên dưới, sau đó tạo công việc đầu tiên của bạn.",
+                "detail": "Hãy cùng thiết lập. Kết nối các nhà cung cấp của bạn bên dưới, sau đó tạo Work đầu tiên của bạn.",
                 "feature1": {
                     "title": "Nội dung được hỗ trợ bởi AI",
                     "description": "Tạo và làm phong phú các mục công việc tự động bằng nhà cung cấp AI của bạn"
@@ -432,18 +432,18 @@
                 },
                 "feature3": {
                     "title": "Dựa trên Git",
-                    "description": "Mọi công việc đều là kho lưu trữ GitHub mà bạn sở hữu và kiểm soát"
+                    "description": "Mỗi Work là một kho lưu trữ GitHub do bạn sở hữu và kiểm soát."
                 }
             },
             "work": {
                 "title": "Tạo Work đầu tiên của bạn",
-                "description": "Công việc là trung tâm nội dung của bạn. Thêm các mục, cấu hình bố cục và xuất bản chỉ với một cú nhấp chuột.",
-                "detail": "Bạn đã sẵn sàng! Tạo công việc đầu tiên của bạn để bắt đầu xây dựng và xuất bản nội dung.",
+                "description": "Work là trung tâm nội dung của bạn. Thêm các mục, cấu hình bố cục và xuất bản chỉ với một cú nhấp chuột.",
+                "detail": "Bạn đã sẵn sàng! Tạo Work đầu tiên của bạn để bắt đầu xây dựng và xuất bản nội dung.",
                 "action": "Tạo Work"
             },
             "publish": {
                 "title": "Đưa lên trực tuyến",
-                "description": "Kết nối Vercel hoặc GitHub để triển khai công việc của bạn dưới dạng trang web công khai — không cần cấu hình lưu trữ.",
+                "description": "Kết nối Vercel hoặc GitHub để triển khai Work của bạn dưới dạng trang web công khai — không cần cấu hình hosting.",
                 "action": "Thiết lập xuất bản"
             }
         },
@@ -553,7 +553,7 @@
             "steps": {
                 "model": {
                     "title": "Chọn một mô hình",
-                    "description": "Chọn mô hình Codex bạn muốn chạy cho việc tạo công việc từ đầu đến cuối."
+                    "description": "Chọn mô hình Codex bạn muốn dùng để tạo Work từ đầu đến cuối."
                 },
                 "credentials": {
                     "title": "Thêm thông tin xác thực",
@@ -625,7 +625,7 @@
         "simWizard": {
             "label": "Thiết lập SIM AI",
             "title": "Thiết lập SIM AI trong hai bước",
-            "subtitle": "Thêm khóa API SIM AI của bạn và xác minh kết nối để bắt đầu ủy quyền tạo công việc cho các quy trình làm việc SIM.",
+            "subtitle": "Thêm khóa API SIM AI của bạn và xác minh kết nối để bắt đầu giao việc tạo Work cho các quy trình làm việc SIM.",
             "stepIndex": "Bước {index}",
             "continueButton": "Tiếp tục",
             "steps": {
@@ -826,6 +826,322 @@
                 "seedFailed": "Không thiết lập được các tác nhân khởi đầu của bạn. Hãy thử lại."
             },
             "skipHint": "Không bắt buộc. Hãy bỏ qua nếu bạn không muốn trả lời. Câu trả lời của bạn chỉ giúp cải thiện gợi ý và có thể thay đổi sau."
+        },
+        "setup": {
+            "badge": "Thiết lập",
+            "title": "Bắt đầu với Ever Works",
+            "subtitle": "Chúng tôi hướng dẫn bạn từng bước. Bạn có thể thay đổi mọi lựa chọn sau này trong Cài đặt.",
+            "closeWizard": "Đóng trình hướng dẫn",
+            "saveFailed": "Không thể lưu tiến trình thiết lập của bạn",
+            "footer": {
+                "back": "Quay lại",
+                "next": "Tiếp theo",
+                "finish": "Hoàn tất",
+                "finishLater": "Hoàn tất sau",
+                "skipStep": "Bỏ qua bước này",
+                "skipForNow": "Bỏ qua, thiết lập sau",
+                "refresh": "Làm mới",
+                "refreshStatus": "Làm mới trạng thái",
+                "progress": "Bước {current}/{total}"
+            },
+            "steps": {
+                "welcome": "Chào mừng",
+                "ai-choice": "Lựa chọn AI",
+                "ai-config": "Cấu hình AI",
+                "storage-choice": "Lưu trữ Git",
+                "storage-config": "Cấu hình lưu trữ",
+                "db-choice": "Lưu trữ cơ sở dữ liệu",
+                "deploy-choice": "Nơi triển khai",
+                "deploy-config": "Cấu hình triển khai",
+                "desktop-choice": "Nơi chạy",
+                "profile": "Bạn làm công việc gì?",
+                "roster": "Tác nhân của bạn",
+                "communication": "Giao tiếp",
+                "plugins-catalog": "Plugin và tích hợp",
+                "create-work": "Tạo Work đầu tiên của bạn"
+            },
+            "choices": {
+                "ai": {
+                    "description": "Chọn nhà cung cấp AI dùng để tạo nội dung.",
+                    "configDescription": "Dán thông tin xác thực của bạn bên dưới. Bạn có thể bỏ qua và quay lại sau."
+                },
+                "storage": {
+                    "description": "Bạn muốn đặt kho mã của các Work ở đâu?",
+                    "configTitle": "Kết nối GitHub của bạn",
+                    "configDescription": "Đăng nhập bằng GitHub để chúng tôi có thể tạo kho mã cho các Work của bạn."
+                },
+                "db": {
+                    "description": "Cơ sở dữ liệu của Work nên đặt ở đâu? Ever Works DB được quản lý hoàn toàn. Với cơ sở dữ liệu tùy chỉnh, bạn nhập thông tin kết nối trên trang Triển khai sau khi Work được tạo.",
+                    "configDescription": "Chọn nơi các Work của bạn lưu dữ liệu: Ever Works DB được quản lý (mỗi Work được cấp một cơ sở dữ liệu) hoặc máy chủ Postgres của riêng bạn."
+                },
+                "deploy": {
+                    "description": "Bạn muốn triển khai các Work của mình ở đâu?",
+                    "configDescription": "Thêm thông tin xác thực để triển khai. Bạn có thể thay đổi sau."
+                },
+                "desktop": {
+                    "title": "Nơi Ever Works chạy",
+                    "description": "Bước này không liên quan đến nhà cung cấp. Lựa chọn của bạn quyết định chúng tôi sẽ gợi ý gì tiếp theo khi trình hướng dẫn hoàn tất."
+                },
+                "configure": "Cấu hình {name}",
+                "notInstalled": "Tích hợp này chưa được cài đặt trong môi trường này. Bạn có thể chọn phương án khác, hoặc bỏ qua và cấu hình sau trong Cài đặt → Plugin."
+            },
+            "badges": {
+                "default": "Mặc định",
+                "byok": "BYOK",
+                "planned": "Sắp ra mắt"
+            },
+            "cards": {
+                "ai": {
+                    "ever-works": {
+                        "description": "Dùng nhà cung cấp AI do Ever Works cấu hình. Không cần thiết lập."
+                    },
+                    "openrouter": {
+                        "description": "Gọi AI qua OpenRouter bằng khóa API của riêng bạn."
+                    },
+                    "claude-code": {
+                        "description": "Dùng Anthropic Claude qua Claude Code CLI. OAuth Token sử dụng gói đăng ký Pro/Max của bạn nên không tính thêm phí theo token."
+                    },
+                    "codex": {
+                        "description": "Dùng OpenAI Codex CLI, đăng nhập bằng xác thực thiết bị."
+                    },
+                    "gemini": {
+                        "description": "Dùng Google Gemini bằng khóa API AI Studio của bạn."
+                    },
+                    "grok": {
+                        "description": "Dùng xAI Grok bằng khóa API xAI của bạn."
+                    }
+                },
+                "storage": {
+                    "ever-works-git": {
+                        "description": "Đẩy kho mã của các Work lên một tổ chức GitHub do Ever Works quản lý.",
+                        "planned": "Sắp ra mắt: một tổ chức GitHub do Ever Works quản lý, dành cho kho mã của các Work."
+                    },
+                    "user-github": {
+                        "title": "GitHub của bạn",
+                        "description": "Đẩy kho mã của các Work lên tài khoản hoặc tổ chức GitHub của riêng bạn."
+                    },
+                    "user-gitlab": {
+                        "title": "GitLab của bạn",
+                        "planned": "Sắp ra mắt: dùng GitLab của riêng bạn."
+                    },
+                    "user-git": {
+                        "title": "Git của bạn",
+                        "planned": "Sắp ra mắt: dùng máy chủ Git tự lưu trữ."
+                    }
+                },
+                "db": {
+                    "ever-works-db": {
+                        "description": "Cơ sở dữ liệu được quản lý, tự động cấp cho Work của bạn. Không cần thiết lập.",
+                        "planned": "Sắp ra mắt: cơ sở dữ liệu được quản lý, tự động cấp cho Work của bạn."
+                    },
+                    "custom": {
+                        "title": "Cơ sở dữ liệu tùy chỉnh",
+                        "description": "Dùng cơ sở dữ liệu của riêng bạn: nhập chuỗi kết nối trong lúc thiết lập (dùng cho tất cả Work của bạn, mỗi Work có một cơ sở dữ liệu được tạo riêng)."
+                    }
+                },
+                "deploy": {
+                    "ever-works": {
+                        "description": "Triển khai lên cụm tenant của Ever Works ({limit, plural, other {tối đa # Work đang hoạt động}} cho mỗi tài khoản).",
+                        "planned": "Sắp ra mắt: triển khai được quản lý trên cụm tenant của Ever Works."
+                    },
+                    "vercel": {
+                        "description": "Triển khai lên nhóm Vercel của riêng bạn bằng token API của bạn."
+                    },
+                    "k8s": {
+                        "description": "Triển khai lên cụm Kubernetes của riêng bạn: chỉ cần dán kubeconfig."
+                    }
+                },
+                "desktop": {
+                    "cloud": {
+                        "title": "Nền tảng do Ever Works lưu trữ",
+                        "description": "Mọi thứ chạy trên Ever Works. Không cần cài đặt gì."
+                    },
+                    "desktop": {
+                        "title": "Trên máy của tôi",
+                        "description": "Ever Works Desktop chạy API và ứng dụng web ngay trên máy của bạn, đồng thời giám sát và quản lý chúng giúp bạn."
+                    },
+                    "own-nodes": {
+                        "title": "Trên nhiều máy của riêng tôi",
+                        "description": "Nền tảng có thể chạy ở bất cứ đâu bạn muốn, còn máy của bạn thực hiện công việc. Hãy đăng ký các máy đó làm node trong Fleet."
+                    }
+                }
+            },
+            "welcome": {
+                "title": "Chào mừng đến với Ever Works",
+                "description": "Ever Works là nền tảng mở để các tác nhân AI làm việc, giúp bạn xây dựng ứng dụng web giàu nội dung và kho mã Git, rồi xuất bản thành trang web hoạt động thật. Bạn có thể tạo nhanh danh bạ, trang web, trang đích, blog và danh sách awesome, hoặc tiến xa hơn với Sứ mệnh, Tác nhân, Nhiệm vụ và Công ty. Tất cả đều do AI tạo, được lưu trong Git và triển khai chỉ bằng một cú nhấp. Phần thiết lập ngắn này ghi lại vài lựa chọn mặc định (AI, lưu trữ, triển khai). Bạn có thể thay đổi bất kỳ lựa chọn nào sau này trong Cài đặt.",
+                "buildTitle": "Xây dựng gần như mọi thứ",
+                "buildDescription": "Danh bạ, trang web, trang đích, blog và danh sách awesome, cùng với Sứ mệnh, Tác nhân, Nhiệm vụ và Công ty.",
+                "generatedTitle": "Do AI tạo và lưu trong Git",
+                "generatedDescription": "Nội dung, mục, thẻ và danh mục được tạo cho bạn và được quản lý phiên bản trong một kho mã Git thật.",
+                "deployTitle": "Triển khai bằng một cú nhấp",
+                "deployDescription": "Xuất bản lên cụm do Ever Works quản lý hoặc dùng cụm của riêng bạn. Mọi dự án đều trở thành trang web hoạt động thật.",
+                "next": "Các bước tiếp theo"
+            },
+            "connect": {
+                "title": "Kết nối với Ever Platform",
+                "optional": "(không bắt buộc)",
+                "description": "Làm việc với các tổ chức khác, có hồ sơ công khai và tên người dùng, tín dụng miễn phí và đăng nhập bằng Ever ID, đồng thời quản lý giấy phép và thành viên ở một nơi. Ever Works vẫn hoạt động đầy đủ khi không kết nối, và bạn có thể kết nối sau trong Cài đặt.",
+                "operator": "Tính năng kết nối do người vận hành bản cài đặt này bật. Xem cách thực hiện trong Cài đặt.",
+                "connect": "Kết nối",
+                "notNow": "Để sau"
+            },
+            "integrations": {
+                "title": "Tích hợp cho người dùng nâng cao",
+                "description": "Hầu hết mọi người bỏ qua bước này. Bạn có thể kết nối bất kỳ tích hợp nào sau này trong <link>Cài đặt → Plugin</link>. Nhấp vào một thẻ nếu bạn muốn xem ngay.",
+                "empty": "Hiện không có tích hợp bổ sung nào.",
+                "configure": "Cấu hình",
+                "close": "Đóng"
+            },
+            "quickStart": {
+                "badge": "Bắt đầu nhanh",
+                "title": "Xây dựng từ ý tưởng của bạn",
+                "description": "Bạn đã bắt đầu bằng một prompt, nên Work của bạn được thiết lập với các giá trị mặc định bên dưới. Bạn có thể thay đổi bất kỳ giá trị nào sau này trong Cài đặt.",
+                "progress": "Tiến trình bắt đầu nhanh",
+                "done": "xong",
+                "idea": "Ý tưởng của bạn",
+                "generate": "Tạo nội dung",
+                "generating": "Đang tạo nội dung",
+                "open": "Mở Work của bạn",
+                "ai": "AI",
+                "storage": "Lưu trữ Git",
+                "hosting": "Lưu trữ web",
+                "customize": "Chuyển sang tùy chỉnh thiết lập ({count, plural, other {# bước}})",
+                "close": "Đóng",
+                "intro": "Xem lại hoặc điều chỉnh prompt của bạn, rồi bắt đầu tạo nội dung. Chúng tôi tạo Work theo thiết lập ở bên trái và xây dựng nội dung cho Work đó. Bạn có thể theo dõi từng bước bên dưới."
+            },
+            "kinds": {
+                "website": "Trang web",
+                "landing-page": "Trang đích",
+                "blog": "Blog",
+                "directory": "Trang web danh bạ",
+                "awesome-repo": "Kho mã Awesome",
+                "knowledge-base": "Cơ sở tri thức",
+                "store": "Cửa hàng"
+            },
+            "create": {
+                "headings": {
+                    "first": "Tạo Work đầu tiên của bạn",
+                    "idle": "Sẵn sàng tạo nội dung",
+                    "running": "Đang xây dựng Work của bạn",
+                    "start-failed": "Chúng tôi không thể bắt đầu tạo nội dung",
+                    "generated": "Work của bạn đã sẵn sàng",
+                    "stopped": "Quá trình tạo nội dung đã dừng",
+                    "lost": "Đã ngừng theo dõi quá trình tạo nội dung"
+                },
+                "first": "Mọi thứ đã sẵn sàng. Nhấn nút bên dưới để bắt đầu xây dựng. Các lựa chọn trước đó của bạn đã được lưu và mọi Work mới đều sẽ dùng chúng.",
+                "review": "Chúng tôi đã lưu các lựa chọn của bạn trong trình hướng dẫn. Xem lại hoặc điều chỉnh prompt bên dưới, rồi bắt đầu tạo nội dung: kho mã, các mục và việc triển khai, tất cả trong một lần.",
+                "starting": "Đang tạo Work và kho mã của Work, sau đó sẽ bắt đầu tạo nội dung. Hãy theo dõi bên dưới.",
+                "generating": "Work của bạn đã có và nội dung đang được tạo. Hãy theo dõi bên dưới hoặc mở Work. Dù chọn cách nào, quá trình tạo nội dung vẫn tiếp tục.",
+                "generated": "Đã xong tất cả. Đang mở Work của bạn…",
+                "failed": "Work của bạn đã được tạo, nhưng quá trình tạo nội dung đã dừng. Nhật ký bên dưới cho biết dừng ở đâu.",
+                "cancelled": "Quá trình tạo nội dung đã bị hủy.",
+                "lost": "Trang này đã ngừng theo dõi quá trình tạo nội dung. Ghi chú bên dưới cho biết lý do và việc cần làm.",
+                "prompt": "Prompt",
+                "kind": "Loại: {kind}",
+                "generateNow": "Tạo nội dung ngay",
+                "createFirst": "Tạo Work đầu tiên của bạn",
+                "nextSteps": {
+                    "desktop": {
+                        "title": "Hoàn tất thiết lập trên máy tính của bạn",
+                        "description": "Ever Works Desktop giám sát và quản lý API cùng ứng dụng web trên máy này. Hãy kiểm tra xem các dịch vụ có hoạt động bình thường không, rồi chọn môi trường chạy tác vụ nền mà bạn muốn chúng dùng."
+                    },
+                    "own-nodes": {
+                        "title": "Thêm node đầu tiên của bạn",
+                        "description": "Đăng ký các máy sẽ thực hiện công việc của bạn. Cấp token đăng ký tại đây, rồi chạy ứng dụng Desktop Node hoặc node không giao diện trên từng máy."
+                    }
+                }
+            },
+            "console": {
+                "label": "Bảng theo dõi quá trình tạo nội dung",
+                "elapsed": "Thời gian đã trôi qua",
+                "progress": "Tiến trình tạo nội dung",
+                "log": "Nhật ký tạo nội dung",
+                "items": "{count, plural, other {Đã tạo # mục}}",
+                "step": "Bước {current}/{total}: {name}",
+                "phases": {
+                    "idle": "Sẵn sàng",
+                    "starting": "Đang tạo Work của bạn…",
+                    "start-failed": "Không thể bắt đầu",
+                    "generating": "Đang tạo nội dung…",
+                    "generated": "Xong",
+                    "failed": "Tạo nội dung thất bại",
+                    "cancelled": "Đã hủy",
+                    "lost": "Đã ngừng theo dõi"
+                },
+                "noStep": {
+                    "done": "Đã xong tất cả các bước",
+                    "stopped": "Đã dừng trước bước đầu tiên",
+                    "lost": "Chưa có bước nào được báo cáo",
+                    "waiting": "Đang chờ bước đầu tiên…"
+                },
+                "lines": {
+                    "retry": "Đang thử lại…",
+                    "check": "Đang kiểm tra prompt và thiết lập của bạn",
+                    "create": "Đang tạo Work và kho mã Git của Work, có thể mất tới một phút",
+                    "created": "Đã tạo Work “{name}”",
+                    "started": "Đã bắt đầu tạo nội dung",
+                    "waiting": "Đang chờ trình tạo nội dung nhận tác vụ…",
+                    "unreachable": "Hiện không thể kết nối với máy chủ, hệ thống vẫn đang thử lại. Dù vậy, nội dung của Work vẫn tiếp tục được tạo.",
+                    "done": "Xong, nội dung của Work đã được tạo. Đang mở…",
+                    "failed": "Tạo nội dung thất bại: {error}",
+                    "cancelled": "Quá trình tạo nội dung đã bị hủy."
+                },
+                "stopped": {
+                    "unauthenticated": "Phiên của bạn đã kết thúc nên trang này không thể đọc tiến trình nữa. Quá trình tạo nội dung vẫn tiếp tục.",
+                    "not-found": "Không còn tìm thấy Work này nữa. Có thể Work đã bị xóa.",
+                    "unreachable": "Đã ngừng theo dõi: máy chủ đã không phản hồi trong một lúc. Quá trình tạo nội dung vẫn tiếp tục trên máy chủ."
+                },
+                "providers": {
+                    "pipeline": "Đường ống",
+                    "ai": "Nhà cung cấp AI",
+                    "search": "Tìm kiếm",
+                    "contentExtractor": "Trình trích xuất nội dung",
+                    "screenshot": "Chụp màn hình",
+                    "line": "{provider}: {message}"
+                },
+                "errors": {
+                    "start": "Không thể bắt đầu tạo nội dung. Vui lòng thử lại.",
+                    "generation": "Quá trình tạo nội dung đã dừng do lỗi."
+                },
+                "hints": {
+                    "signIn": "Đăng nhập lại để theo dõi tiến trình trên trang của Work. Nếu bạn đang dùng thử Ever Works mà không có tài khoản, hãy đăng ký để giữ lại các Work bạn tạo.",
+                    "missing": "Mở bảng điều khiển để xem các Work của bạn.",
+                    "running": "Quá trình tạo nội dung vẫn tiếp tục. Mở Work để xem đã đến đâu, hoặc kiểm tra kết nối mạng của bạn.",
+                    "failed": "Work của bạn đã được tạo, nhưng quá trình tạo nội dung đã dừng. Mở Work để đọc toàn bộ nhật ký và bắt đầu tạo lại nội dung từ tab Worker, hoặc thử lại ngay tại đây.",
+                    "cancelled": "Quá trình tạo nội dung đã bị hủy. Mở Work để bắt đầu lại từ tab Worker.",
+                    "demoBusy": "AI của bản demo đang chịu tải cao. Hãy đợi vài giây rồi nhấn “Thử lại”.",
+                    "demoLimit": "Đây là bản demo có giới hạn, và thông báo ở trên cho biết bạn đã chạm giới hạn nào. Hãy đăng ký tài khoản của riêng bạn để tiến xa hơn, hoặc mở bảng điều khiển để tiếp tục xem thêm.",
+                    "providers": "Một nhà cung cấp mà Work này cần chưa được thiết lập. Hãy thiết lập trong Cài đặt → Plugin, rồi nhấn “Thử lại”. Prompt của bạn vẫn được giữ ở đây.",
+                    "quota": "Bạn đã đạt đến số lượng Work đang hoạt động mà tài khoản của bạn cho phép. Hãy mở bảng điều khiển để gỡ một Work bạn không còn cần, rồi thử lại.",
+                    "captcha": "Chúng tôi không thể xác minh trình duyệt này. Nhấn “Thử lại” để chạy lại bước kiểm tra. Nếu vẫn không được, hãy cho phép trang web này trong trình chặn nội dung của bạn rồi thử thêm một lần nữa.",
+                    "throttled": "Quá nhiều lần thử trong thời gian ngắn. Hãy đợi một phút rồi thử lại.",
+                    "generic": "Không có gì bị mất, prompt của bạn vẫn ở đây. Hãy thử lại. Nếu vẫn không được, hãy mở bảng điều khiển và tạo Work từ đó."
+                },
+                "openWork": "Mở Work của bạn",
+                "retry": "Thử lại",
+                "openPlugins": "Mở cài đặt Plugin",
+                "signIn": "Đăng nhập",
+                "openDashboard": "Đến bảng điều khiển",
+                "openHint": "Bạn có thể mở Work ngay bây giờ. Quá trình tạo nội dung vẫn tiếp tục ở đó và trong nền."
+            },
+            "leaving": {
+                "workTitle": "Đang mở {name}…",
+                "workDescription": "Nội dung của Work đang được tạo. Tiến trình và nhật ký vẫn tiếp tục trên trang của Work. Lần tải đầu tiên có thể mất vài giây.",
+                "dashboardTitle": "Đang mở bảng điều khiển của bạn…",
+                "dashboardDescription": "Đang tải tài khoản của bạn. Lần tải đầu tiên có thể mất vài giây."
+            },
+            "guest": {
+                "starting": "Đang chuẩn bị không gian làm việc của bạn…",
+                "title": "Cùng bắt đầu nào",
+                "retry": "Thử lại",
+                "signUp": "Đăng ký",
+                "errors": {
+                    "attempted": "Chúng tôi không thể bắt đầu phiên khách. Vui lòng đăng ký để tiếp tục.",
+                    "throttled": "Quá nhiều lần thử. Vui lòng thử lại sau giây lát.",
+                    "captcha": "Chúng tôi không thể xác minh trình duyệt của bạn. Vui lòng đăng ký để tiếp tục.",
+                    "error": "Không thể bắt đầu phiên khách. Vui lòng đăng ký để tiếp tục."
+                }
+            }
         }
     },
     "dashboard": {
@@ -1047,7 +1363,7 @@
         "title": "Bảng điều khiển",
         "connectGithub": {
             "title": "Kết nối tài khoản GitHub của bạn",
-            "description": "GitHub là bắt buộc để tạo và quản lý kho lưu trữ công việc. Kết nối tài khoản của bạn để bắt đầu.",
+            "description": "Cần có GitHub để tạo và quản lý kho lưu trữ Work. Hãy kết nối tài khoản của bạn để bắt đầu.",
             "connect": "Kết nối GitHub",
             "dismiss": "Tôi sẽ làm điều này sau"
         },
@@ -1136,7 +1452,7 @@
         "missionsPage": {
             "title": "Sứ mệnh",
             "subtitle": "Các Mục tiêu dài hạn liên tục tạo Ý tưởng (và Works) cho bạn. Mở một Sứ mệnh để điều chỉnh chu kỳ, giới hạn hoặc chế độ tự động dựng.",
-            "newMission": "+ New Mission",
+            "newMission": "Sứ mệnh mới",
             "empty": {
                 "title": "Chưa có Sứ mệnh nào.",
                 "subtitle": "Bắt đầu một Sứ mệnh để giao cho tác nhân một Mục tiêu lâu dài. Mỗi Sứ mệnh tạo Ý tưởng theo lịch (hoặc một lần), với giới hạn Ý tưởng chờ xử lý và cài đặt tự động dựng riêng.",
@@ -1192,9 +1508,9 @@
                 "proposeNeedsAppWork": "Hãy chọn một App Work trước.",
                 "rulesProposed": "Đã mở một tác vụ trên App Work để thay đổi quy tắc ứng dụng.",
                 "rulesFailed": "Không thể mở tác vụ. Hãy thử lại.",
-                "create": "Tạo nhiệm vụ",
+                "create": "Tạo Sứ mệnh",
                 "templateUnreadable": "Không thể đọc mẫu, nên chỉ những giá trị bạn đã nhập được sử dụng.",
-                "templatePartial": "Đã tạo nhiệm vụ, nhưng không thể áp dụng một phần của mẫu."
+                "templatePartial": "Đã tạo Sứ mệnh, nhưng không thể áp dụng một phần của mẫu."
             },
             "menu": {
                 "chat": "Trò chuyện về mục này"
@@ -1574,7 +1890,7 @@
         "agentsPage": {
             "title": "Tác nhân",
             "subtitle": "Những đồng đội AI của bạn. Mỗi tác nhân có một linh hồn (tác nhân là ai), hướng dẫn và ngân sách, đồng thời hoạt động trên các sứ mệnh, Work hoặc toàn bộ không gian làm việc của bạn.",
-            "newAgent": "+ Agent mới",
+            "newAgent": "Agent mới",
             "empty": {
                 "title": "Chưa có Agent nào.",
                 "subtitle": "Hãy tạo tác nhân đầu tiên để giao những công việc lặp lại. Tác nhân có phạm vi Không gian làm việc hoạt động trên toàn bộ tài khoản của bạn; tác nhân có phạm vi sứ mệnh hoặc Work chỉ tập trung vào một mục tiêu duy nhất."
@@ -2539,7 +2855,7 @@
                 "confirmPending": "Đang gỡ…"
             },
             "list": {
-                "newTask": "+ Task mới",
+                "newTask": "Task mới",
                 "noDescription": "Chưa có mô tả",
                 "kanban": "Bảng Kanban",
                 "list": "Danh sách",
@@ -2661,7 +2977,7 @@
                 "created": "Đã tạo",
                 "updated": "Đã cập nhật",
                 "scopeWork": "Work",
-                "scopeMission": "Nhiệm vụ",
+                "scopeMission": "Sứ mệnh",
                 "scopeIdea": "Ý tưởng",
                 "delete": {
                     "action": "Xóa",
@@ -2700,14 +3016,14 @@
                 "attachmentAttachAs": "Đính kèm dưới dạng",
                 "attachmentRoleInitial": "Đầu vào",
                 "attachmentRoleResult": "Kết quả",
-                "missionNone": "Không có Nhiệm vụ",
-                "missionPlaceholder": "Chọn một Nhiệm vụ…",
-                "missionUpdateError": "Không thể cập nhật Nhiệm vụ",
+                "missionNone": "Không có Sứ mệnh",
+                "missionPlaceholder": "Chọn một Sứ mệnh…",
+                "missionUpdateError": "Không thể cập nhật Sứ mệnh",
                 "ideaNone": "Không có Ý tưởng",
                 "ideaPlaceholder": "Chọn một Ý tưởng…",
                 "ideaUpdateError": "Không thể cập nhật Ý tưởng",
                 "openWork": "Mở Work này",
-                "openMission": "Mở Nhiệm vụ này",
+                "openMission": "Mở Sứ mệnh này",
                 "openIdea": "Mở Ý tưởng này",
                 "openAgent": "Mở Agent này",
                 "extraRepos": "Kho lưu trữ bổ sung",
@@ -3654,8 +3970,8 @@
                 "attach": "Đính kèm",
                 "detach": "Gỡ",
                 "detachDialog": {
-                    "title": "Gỡ Công việc này?",
-                    "body": "{title} sẽ được gỡ khỏi Nhiệm vụ này. Bản thân Công việc không bao giờ bị thay đổi — thao tác này chỉ xóa liên kết.",
+                    "title": "Gỡ Work này?",
+                    "body": "{title} sẽ được gỡ khỏi Sứ mệnh này. Bản thân Work không bao giờ bị thay đổi — thao tác này chỉ xóa liên kết.",
                     "confirm": "Gỡ Work",
                     "cancel": "Hủy",
                     "detaching": "Đang gỡ…",
@@ -3716,12 +4032,12 @@
                 "clone": "Nhân bản"
             },
             "deleteDialog": {
-                "title": "Xóa Nhiệm vụ này?",
-                "body": "{title} sẽ bị xóa vĩnh viễn. Các Ý tưởng và Công việc con vẫn được giữ lại, nhưng liên kết ngược của chúng tới Nhiệm vụ này sẽ bị mất. Không thể hoàn tác thao tác này.",
-                "confirm": "Xóa Nhiệm vụ",
+                "title": "Xóa Sứ mệnh này?",
+                "body": "{title} sẽ bị xóa vĩnh viễn. Các Ý tưởng và Works con vẫn được giữ lại, nhưng liên kết ngược của chúng tới Sứ mệnh này sẽ bị mất. Không thể hoàn tác thao tác này.",
+                "confirm": "Xóa Sứ mệnh",
                 "cancel": "Hủy",
                 "deleting": "Đang xóa…",
-                "error": "Không thể xóa Nhiệm vụ"
+                "error": "Không thể xóa Sứ mệnh"
             },
             "editDialog": {
                 "title": "Chỉnh sửa Sứ mệnh",
@@ -3797,25 +4113,25 @@
                     "no-ideas": "Tick đã chạy nhưng không tạo Ý tưởng nào",
                     "failed": "Chạy ngay thất bại",
                     "cron-no-match": "Tick đã chạy (bỏ qua cron)",
-                    "tasks-filed": "Đã ghi các tác vụ vào App Works hoặc Repository Works của Nhiệm vụ.",
-                    "no-tasks": "Không có gì mới để ghi vào App Works hoặc Repository Works của Nhiệm vụ.",
-                    "spawned-and-tasks-filed": "Đã tạo Ý tưởng mới và ghi các tác vụ vào App Works hoặc Repository Works của Nhiệm vụ."
+                    "tasks-filed": "Đã ghi các tác vụ vào App Works hoặc Repository Works của Sứ mệnh.",
+                    "no-tasks": "Không có gì mới để ghi vào App Works hoặc Repository Works của Sứ mệnh.",
+                    "spawned-and-tasks-filed": "Đã tạo Ý tưởng mới và ghi các tác vụ vào App Works hoặc Repository Works của Sứ mệnh."
                 }
             },
             "goals": {
                 "title": "Mục tiêu",
-                "empty": "Chưa có Mục tiêu nào được đính kèm vào Nhiệm vụ này. Hãy đính kèm một Mục tiêu bên dưới để xác định thế nào là thành công.",
+                "empty": "Chưa có Mục tiêu nào được đính kèm vào Sứ mệnh này. Hãy đính kèm một Mục tiêu bên dưới để xác định thế nào là thành công.",
                 "attachTitle": "Đính kèm Mục tiêu",
                 "goalLabel": "Mục tiêu",
                 "goalPlaceholder": "Chọn một Mục tiêu",
                 "primaryLabel": "Đặt làm chính",
                 "primaryBadge": "Chính",
-                "primaryTooltip": "Mục tiêu chính của Nhiệm vụ này - mỗi lần chỉ có một Mục tiêu được đặt làm chính.",
+                "primaryTooltip": "Mục tiêu chính của Sứ mệnh này - mỗi lần chỉ có một Mục tiêu được đặt làm chính.",
                 "attach": "Đính kèm",
                 "detach": "Gỡ",
                 "detachDialog": {
                     "title": "Gỡ Mục tiêu này?",
-                    "body": "{title} sẽ được gỡ khỏi Nhiệm vụ này. Bản thân Mục tiêu không bị xóa — nó vẫn nằm trên trang Mục tiêu và trong mọi Nhiệm vụ khác mà nó được đính kèm.",
+                    "body": "{title} sẽ được gỡ khỏi Sứ mệnh này. Bản thân Mục tiêu không bị xóa — nó vẫn nằm trên trang Mục tiêu và trong mọi Sứ mệnh khác mà nó được đính kèm.",
                     "confirm": "Gỡ Mục tiêu",
                     "cancel": "Hủy",
                     "detaching": "Đang gỡ…",
@@ -3824,7 +4140,7 @@
                 "alreadyLinkedOption": "{title} (đã đính kèm)",
                 "noGoalsToAttach": "Bạn chưa có Mục tiêu nào. Hãy tạo một Mục tiêu trên trang Mục tiêu, rồi đính kèm tại đây.",
                 "pickerTruncated": "Đang hiển thị 100 Mục tiêu gần đây nhất của bạn - mở trang Mục tiêu để xem danh sách đầy đủ.",
-                "invariantNote": "Việc đính kèm Mục tiêu không bao giờ thay đổi trạng thái của Nhiệm vụ này - hoàn thành một Nhiệm vụ vẫn là một thao tác rõ ràng.",
+                "invariantNote": "Việc đính kèm Mục tiêu không bao giờ thay đổi trạng thái của Sứ mệnh này - hoàn thành một Sứ mệnh vẫn là một thao tác rõ ràng.",
                 "toasts": {
                     "attached": "Đã đính kèm Mục tiêu",
                     "attachError": "Không thể đính kèm Mục tiêu",
@@ -3842,8 +4158,8 @@
                 "appliesTo": "Áp dụng cho các Works được đính kèm dưới dạng “Cải thiện” hoặc “Vận hành”.",
                 "noAppWork": "Đính kèm một App Work hoặc Repository Work dưới dạng “Cải thiện” hoặc “Vận hành” để ghi tác vụ vào đó.",
                 "repoIsolationOff": "“Cô lập tác vụ” đang tắt trên một Repository Work đính kèm, nên không có tác vụ nào được ghi vào đó. Hãy bật “Cô lập tác vụ” trong phần cài đặt của Work đó.",
-                "repoAgentCannotOpenPullRequests": "Agent sẽ chạy các tác vụ trên một Repository Work đính kèm không có quyền commit và mở pull request, nên không có tác vụ nào được ghi vào đó. Hãy chọn một agent có cả hai quyền cho đầu ra tác vụ của Nhiệm vụ này, hoặc cấp các quyền đó cho agent của Work.",
-                "repoAllowsAgentMerge": "Chính sách merge của một Repository Work đính kèm cho phép agent tự merge pull request của mình, nên Nhiệm vụ này không ghi tác vụ nào vào đó. Hãy tắt merge bởi agent cho Work đó để Nhiệm vụ có thể ghi tác vụ vào đó.",
+                "repoAgentCannotOpenPullRequests": "Agent sẽ chạy các tác vụ trên một Repository Work đính kèm không có quyền commit và mở pull request, nên không có tác vụ nào được ghi vào đó. Hãy chọn một agent có cả hai quyền cho đầu ra tác vụ của Sứ mệnh này, hoặc cấp các quyền đó cho agent của Work.",
+                "repoAllowsAgentMerge": "Chính sách merge của một Repository Work đính kèm cho phép agent tự merge pull request của mình, nên Sứ mệnh này không ghi tác vụ nào vào đó. Hãy tắt merge bởi agent cho Work đó để Sứ mệnh có thể ghi tác vụ vào đó.",
                 "tasksOnWorks": "Tác vụ trên các Works đính kèm",
                 "nothingToFile": "Không có App Work hoặc Repository Work đính kèm để ghi tác vụ.",
                 "tasksOnWorksEmpty": "Chưa có tác vụ nào được ghi.",
@@ -4005,7 +4321,7 @@
             },
             "detail": {
                 "live": "Trực tiếp",
-                "fromMission": "Từ một Nhiệm vụ",
+                "fromMission": "Từ một Sứ mệnh",
                 "sections": {
                     "description": "Ý tưởng",
                     "build": "Trạng thái dựng",
@@ -4108,7 +4424,9 @@
                 "empty": "Không có thông báo mới",
                 "fetchFailed": "Không tải được thông báo",
                 "dismissFailed": "Không thể xóa thông báo",
-                "settingsLink": "Cài đặt thông báo →"
+                "settingsLink": "Cài đặt thông báo →",
+                "unreadCount": "({count} chưa đọc)",
+                "markAllRead": "Đánh dấu tất cả là đã đọc"
             },
             "help": {
                 "title": "Trợ giúp & Tài nguyên",
@@ -4126,8 +4444,8 @@
                 },
                 "quickTips": {
                     "title": "Mẹo Nhanh",
-                    "tip1": "Tạo công việc đầu tiên bằng cách nhấp vào nút 'Tạo Công việc' trên bảng điều khiển.",
-                    "tip2": "Sử dụng trình tạo AI để tự động điền công việc của bạn với các mục liên quan.",
+                    "tip1": "Tạo Work đầu tiên bằng cách nhấp vào nút 'Tạo Work' trên bảng điều khiển.",
+                    "tip2": "Sử dụng trình tạo AI để tự động thêm các mục liên quan vào Work của bạn.",
                     "tip3": "Kết nối tài khoản GitHub của bạn để đồng bộ và triển khai các công việc của bạn dưới dạng kho lưu trữ.",
                     "tip4": "Nhấn ? bất cứ lúc nào để mở lại bảng Trợ giúp & Tài nguyên này."
                 },
@@ -4754,12 +5072,12 @@
             },
             "empty": {
                 "title": "Chưa có công việc nào",
-                "description": "Tạo công việc được hỗ trợ bởi AI đầu tiên để bắt đầu tổ chức và trưng bày nội dung của bạn.",
+                "description": "Tạo Work đầu tiên có AI hỗ trợ để bắt đầu sắp xếp và giới thiệu nội dung của bạn.",
                 "action": "Tạo Work đầu tiên của bạn",
                 "notFound": {
                     "title": "Không tìm thấy công việc nào",
                     "withSearch": "Hãy thử điều chỉnh từ khóa tìm kiếm",
-                    "withoutSearch": "Tạo công việc được hỗ trợ bởi AI đầu tiên để bắt đầu"
+                    "withoutSearch": "Tạo Work đầu tiên có AI hỗ trợ để bắt đầu"
                 }
             },
             "viewMode": {
@@ -4829,14 +5147,14 @@
                 "columnShow": "Hiển thị",
                 "columnPin": "Ghim",
                 "notLive": "Chưa hoạt động — không có địa chỉ",
-                "exposureOff": "Bị ẩn bởi Công việc · Bật trong cài đặt của Công việc",
+                "exposureOff": "Bị ẩn bởi Work · Bật trong cài đặt của Work",
                 "pinCounter": "Đã dùng {count} trong 6 ghim",
                 "pinLimit": "Giới hạn là sáu ghim. Hãy bỏ ghim một mục trước.",
                 "moveUp": "Di chuyển lên",
                 "moveDown": "Di chuyển xuống",
                 "sectionPlatforms": "Ứng dụng Ever",
                 "sectionWorksShort": "Ứng dụng của bạn",
-                "exposureOffAction": "Bị ẩn bởi Công việc · Bật trong cài đặt của Công việc",
+                "exposureOffAction": "Bị ẩn bởi Work · Bật trong cài đặt của Work",
                 "showToggleLabel": "Hiển thị {name}",
                 "pinToggleLabel": "Ghim {name}",
                 "dragHandleLabel": "Sắp xếp lại {name}",
@@ -5078,9 +5396,9 @@
                     "title": "Đường ống mặc định",
                     "description": "Chọn đường ống nào được sử dụng mặc định khi tạo mục công việc.",
                     "autoLabel": "Tự động",
-                    "autoDescription": "Sử dụng đường ống được hệ thống giải quyết cho mỗi công việc",
+                    "autoDescription": "Sử dụng đường ống do hệ thống xác định cho mỗi Work",
                     "enforceLabel": "Áp dụng mặc định này",
-                    "enforceDescription": "Luôn chọn trước đường ống này, ngay cả khi công việc có đường ống riêng được cấu hình. Bạn vẫn có thể chuyển đổi đường ống thủ công trong biểu mẫu.",
+                    "enforceDescription": "Luôn chọn trước đường ống này, ngay cả khi Work đã được cấu hình đường ống riêng. Bạn vẫn có thể đổi đường ống thủ công trong biểu mẫu.",
                     "saveFailed": "Không thể lưu đường ống mặc định"
                 },
                 "voiceDefault": {
@@ -5098,7 +5416,7 @@
                 "subtitle": "Cập nhật thông tin hồ sơ và ảnh đại diện",
                 "budgetAlerts": {
                     "title": "Email cảnh báo ngân sách",
-                    "description": "Nhận email khi chi tiêu hàng tháng của một công việc vượt quá 75%, 90%, 100% hoặc vượt hạn mức. Thông báo trong ứng dụng luôn được gửi bất kể cài đặt này.",
+                    "description": "Nhận email khi chi tiêu hàng tháng của một Work chạm mốc 75%, 90%, 100% hạn mức hoặc vượt hạn mức. Thông báo trong ứng dụng luôn được gửi, bất kể cài đặt này.",
                     "toggleLabel": "Gửi email cảnh báo ngân sách cho tôi"
                 },
                 "fields": {
@@ -5191,7 +5509,7 @@
                     "cannotDisconnect": "Hãy thêm một cách đăng nhập khác trước — Ever ID là cách duy nhất của tài khoản này.",
                     "setPassword": "Đặt mật khẩu",
                     "turnedOff": "Đăng nhập bằng Ever ID đã bị tắt trên bản cài đặt này.",
-                    "appsTitle": "Ứng dụng có thể xem Công việc Ứng dụng của bạn",
+                    "appsTitle": "Ứng dụng có thể xem các App Works của bạn",
                     "appLastUsed": "{app} — lần cuối dùng {ago}",
                     "manageInEverId": "Quản lý trong Ever ID",
                     "opensInNewTab": "(mở trong thẻ mới)",
@@ -6999,7 +7317,7 @@
         },
         "adminUsage": {
             "title": "Mức sử dụng nền tảng",
-            "description": "Chi tiêu của mọi người dùng và mọi công việc trong kỳ hiện tại. Chỉ dành cho nhà vận hành tự lưu trữ.",
+            "description": "Chi tiêu của mọi người dùng và mọi Work trong kỳ hiện tại. Chỉ dành cho người vận hành phiên bản tự lưu trữ.",
             "periodLabel": "{period}",
             "totalSpend": "Tổng chi tiêu: {amount}",
             "empty": "Không có mức sử dụng nào được ghi nhận trong kỳ này.",
@@ -7190,7 +7508,7 @@
                 "trigger": "Tác nhân",
                 "heading": "Agents của Work này",
                 "emptyTitle": "Chưa có Agent nào",
-                "emptySubtitle": "Tạo một Agent để tự động hóa Công việc này.",
+                "emptySubtitle": "Tạo một Agent để tự động hóa Work này.",
                 "pause": "Tạm dừng Agent",
                 "activate": "Kích hoạt Agent",
                 "pausedToast": "Đã tạm dừng Agent",
@@ -7199,20 +7517,20 @@
                 "newAgent": "Agent mới",
                 "moreAgents": "+{count} khác",
                 "assignExisting": "Gán Agent có sẵn",
-                "assignTitle": "Gán một Agent cho Công việc này",
-                "assignSubtitle": "Đưa một Agent bạn đã có vào Công việc này thay vì tạo thêm một Agent mới.",
+                "assignTitle": "Gán một Agent cho Work này",
+                "assignSubtitle": "Đưa một Agent bạn đã có vào Work này thay vì tạo thêm một Agent mới.",
                 "assignSearchPlaceholder": "Tìm Agent…",
                 "assignLoading": "Đang tải Agent…",
                 "assignNoneAvailable": "Không còn Agent nào khác để gán.",
                 "assignNoMatches": "Không có Agent nào khớp với tìm kiếm đó.",
                 "assignLoadFailed": "Không thể tải Agent",
-                "assignedToast": "Đã gán {name} cho Công việc này",
+                "assignedToast": "Đã gán {name} cho Work này",
                 "assignFailed": "Không thể gán Agent",
                 "assignCancel": "Hủy",
                 "assignedLabel": "Đã gán",
-                "assignedHint": "Được gán cho Công việc này — không được tạo ở đây",
+                "assignedHint": "Được gán cho Work này — không được tạo ở đây",
                 "unassign": "Gỡ khỏi Work này",
-                "unassignedToast": "Đã gỡ {name} khỏi Công việc này",
+                "unassignedToast": "Đã gỡ {name} khỏi Work này",
                 "unassignFailed": "Không thể gỡ Agent"
             },
             "failedToGenerateItems": "Không thể tạo các mục. Vui lòng thử lại.",
@@ -7267,7 +7585,7 @@
             },
             "members": {
                 "title": "Thành viên đội ngũ",
-                "subtitle": "Quản lý những người có quyền truy cập vào công việc này và quyền hạn của họ.",
+                "subtitle": "Quản lý những người có quyền truy cập vào Work này và quyền hạn của họ.",
                 "inviteMember": "Mời thành viên",
                 "noMembers": "Chưa có thành viên đội ngũ. Mời ai đó để cộng tác.",
                 "roles": {
@@ -7279,13 +7597,13 @@
                 },
                 "roleDescriptions": {
                     "owner": "Kiểm soát đầy đủ bao gồm xóa và quản lý thành viên.",
-                    "manager": "Có thể chỉnh sửa công việc và quản lý thành viên, nhưng không thể xóa.",
-                    "editor": "Có thể chỉnh sửa nội dung công việc và chạy tạo.",
-                    "viewer": "Truy cập chỉ đọc để xem công việc."
+                    "manager": "Có thể chỉnh sửa Work và quản lý thành viên, nhưng không thể xóa Work.",
+                    "editor": "Có thể chỉnh sửa nội dung Work và chạy các lượt tạo nội dung.",
+                    "viewer": "Chỉ có quyền xem Work."
                 },
                 "invite": {
                     "title": "Mời thành viên đội ngũ",
-                    "description": "Thêm thành viên mới để cộng tác trên công việc này.",
+                    "description": "Thêm thành viên mới để cộng tác trên Work này.",
                     "emailLabel": "Địa chỉ email",
                     "emailPlaceholder": "colleague@example.com",
                     "roleLabel": "Vai trò",
@@ -7332,7 +7650,7 @@
                 },
                 "confirmRemove": {
                     "title": "Xóa thành viên",
-                    "description": "Bạn có chắc chắn muốn xóa {username} khỏi công việc này không? Họ sẽ mất toàn bộ quyền truy cập.",
+                    "description": "Bạn có chắc chắn muốn xóa {username} khỏi Work này không? Họ sẽ mất toàn bộ quyền truy cập.",
                     "confirm": "Xóa",
                     "cancel": "Hủy"
                 },
@@ -7448,7 +7766,7 @@
                     },
                     "empty": {
                         "title": "Chạy tạo thủ công trước",
-                        "description": "Hoàn tất một lần chạy thủ công thành công để mở khóa lập lịch tự động. Khi công việc có dữ liệu, chúng tôi có thể giữ nó mới cho bạn.",
+                        "description": "Hoàn tất một lần chạy thủ công thành công để mở khóa tính năng lập lịch tự động. Khi Work của bạn đã có dữ liệu, chúng tôi có thể giúp nội dung luôn được cập nhật.",
                         "refresh": "Làm mới trạng thái"
                     },
                     "requiresGeneration": "Chạy ít nhất một lần tạo mục trước khi bật lịch trình."
@@ -7466,7 +7784,7 @@
             "statusCard": {
                 "notStarted": {
                     "title": "Chưa bắt đầu tạo",
-                    "description": "Bắt đầu tạo mục cho công việc của bạn để điền nội dung.",
+                    "description": "Hãy bắt đầu tạo các mục để bổ sung nội dung cho Work của bạn.",
                     "action": "Bắt đầu Work"
                 },
                 "generating": {
@@ -7480,7 +7798,7 @@
                 },
                 "generated": {
                     "title": "Tạo hoàn tất",
-                    "description": "Công việc của bạn đã được điền mục thành công.",
+                    "description": "Đã thêm các mục vào Work của bạn thành công.",
                     "withWarnings": "Hoàn tất kèm cảnh báo:",
                     "viewItems": "Xem mục",
                     "regenerate": "Tạo lại"
@@ -7524,7 +7842,7 @@
             },
             "comparisons": {
                 "title": "So sánh",
-                "subtitle": "Trang so sánh A vs B giữa các mục công việc",
+                "subtitle": "Trang so sánh A vs B giữa các mục trong Work này",
                 "vs": "vs",
                 "winner": "Người thắng: {name}",
                 "tie": "Hòa",
@@ -7718,15 +8036,15 @@
                 "repoHelp": {
                     "data": {
                         "title": "Kho dữ liệu",
-                        "body": "Nguồn dữ liệu chuẩn cho Công việc của bạn. Kho này chứa siêu dữ liệu và nội dung mà nền tảng duy trì cho bạn — với một Directory thì đó là toàn bộ mục, danh mục và thẻ; với các loại Công việc khác thì đó là nội dung có cấu trúc nằm phía sau các trang. Agent ghi vào đây trước tiên, và mọi thứ còn lại đều được tạo ra từ đó. Kho này hiếm khi thay đổi và bạn có thể chỉnh sửa thủ công một cách an toàn."
+                        "body": "Nguồn dữ liệu chuẩn cho Work của bạn. Kho này chứa siêu dữ liệu và nội dung mà nền tảng duy trì cho bạn — với một Directory thì đó là toàn bộ mục, danh mục và thẻ; với các loại Work khác thì đó là nội dung có cấu trúc nằm phía sau các trang. Agent ghi vào đây trước tiên, và mọi thứ còn lại đều được tạo ra từ đó. Kho này hiếm khi thay đổi và bạn có thể chỉnh sửa thủ công một cách an toàn."
                     },
                     "provider": {
                         "title": "Kho {provider}",
-                        "body": "Phiên bản dễ đọc, dễ duyệt của Công việc của bạn, được AI tạo ra từ Kho dữ liệu. Kho này được xuất bản lên {provider} nhưng không bao giờ được triển khai ở đâu cả — mọi người đọc trực tiếp trên {provider}. Với một danh sách Awesome, đó là một README được biên tập; với các loại Công việc khác, đó là bản Markdown tương đương của cùng nội dung. Bạn có thể tắt việc tạo kho này trong Cài đặt."
+                        "body": "Phiên bản dễ đọc, dễ duyệt của Work của bạn, được AI tạo ra từ Kho dữ liệu. Kho này được xuất bản lên {provider} nhưng không bao giờ được triển khai ở đâu cả — mọi người đọc trực tiếp trên {provider}. Với một danh sách Awesome, đó là một README được biên tập; với các loại Work khác, đó là bản Markdown tương đương của cùng nội dung. Bạn có thể tắt việc tạo kho này trong Cài đặt."
                     },
                     "work": {
                         "title": "Kho Work",
-                        "body": "Đầu ra chính của Công việc của bạn. Nền tảng lấy Kho dữ liệu, áp dụng mẫu Công việc bạn đã chọn và tạo ra kho lưu trữ này — thường là một trang web hoặc ứng dụng web có thể triển khai, nhưng tùy theo mẫu, nó cũng có thể là ứng dụng di động, trang tài liệu hoặc bất kỳ loại dự án nào khác. Đây chính là kho lưu trữ được đem đi triển khai."
+                        "body": "Đầu ra chính của Work của bạn. Nền tảng lấy Kho dữ liệu, áp dụng mẫu Work bạn đã chọn và tạo ra kho lưu trữ này — thường là một trang web hoặc ứng dụng web có thể triển khai, nhưng tùy theo mẫu, nó cũng có thể là ứng dụng di động, trang tài liệu hoặc bất kỳ loại dự án nào khác. Đây chính là kho lưu trữ được đem đi triển khai."
                     },
                     "ariaLabel": "Kho lưu trữ này là gì?"
                 }
@@ -7752,7 +8070,7 @@
             },
             "activity": {
                 "title": "Bảng tin hoạt động",
-                "subtitle": "Mọi thứ đang diễn ra trong công việc này",
+                "subtitle": "Mọi thứ đang diễn ra trong Work này",
                 "noActivity": "Chưa có hoạt động",
                 "created": "Đã tạo Work",
                 "workCreated": "Work đã được tạo thành công",
@@ -7809,9 +8127,9 @@
             },
             "items": {
                 "title": "Các mục trong Work",
-                "subtitle": "Quản lý và sắp xếp các mục trong danh mục của bạn",
+                "subtitle": "Quản lý và sắp xếp các mục trong Work của bạn",
                 "noItemsTitle": "Chưa Có Mục Nào",
-                "noItemsDescription": "Danh mục của bạn chưa có mục nào. Tạo mục để điền nội dung vào danh mục của bạn.",
+                "noItemsDescription": "Work của bạn chưa có mục nào. Hãy tạo các mục để bổ sung nội dung cho Work.",
                 "generateItems": "Tạo Mục",
                 "searchPlaceholder": "Tìm kiếm mục...",
                 "allCategories": "Tất Cả Danh Mục",
@@ -7874,7 +8192,7 @@
                     "screenshotFailed": "Không thể chụp ảnh màn hình",
                     "screenshotError": "Đã xảy ra lỗi khi chụp ảnh màn hình",
                     "featured": "Mục Nổi Bật",
-                    "featuredHelp": "Đánh dấu mục này là nổi bật trong danh mục",
+                    "featuredHelp": "Đánh dấu mục này là nổi bật trong Work này",
                     "markdown": "Nội dung (Markdown, tùy chọn)",
                     "markdownPlaceholder": "# Tiêu đề\n\nMô tả chi tiết. Hỗ trợ GitHub Flavored Markdown.",
                     "markdownHelp": "Nội dung dài cho trang chi tiết của mục. Khi để trống, hệ thống dùng một nội dung ngắn được tạo từ tên + mô tả + URL nguồn. Hỗ trợ GitHub Flavored Markdown.",
@@ -7884,7 +8202,7 @@
                     "adding": "Đang thêm...",
                     "addItem": "Thêm Mục",
                     "success": "Đã thêm mục thành công",
-                    "successDescription": "Mục đã được thêm vào danh mục của bạn",
+                    "successDescription": "Mục đã được thêm vào Work của bạn",
                     "failed": "Không thể thêm mục",
                     "error": "Đã xảy ra lỗi khi thêm mục",
                     "errors": {
@@ -8200,7 +8518,7 @@
                     "navigationLabel": "Tab Worker"
                 },
                 "regenerationWarning": "Cảnh báo Tái tạo",
-                "regenerationWarningDescription": "Công việc này đã được tạo. Bắt đầu tạo mới sẽ thay thế các mục hiện có.",
+                "regenerationWarningDescription": "Nội dung của Work này đã được tạo. Nếu bắt đầu một lượt tạo mới, các mục hiện có sẽ bị thay thế.",
                 "requiredInfo": "Thông tin Bắt buộc",
                 "updateConfiguration": "Cập nhật Cấu hình",
                 "promptRequired": "Prompt là bắt buộc",
@@ -8217,10 +8535,10 @@
                 "modelOverridePlaceholder": "ví dụ: openai/gpt-6.1-sol hoặc openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "Tùy chọn. Mặc định sử dụng mô hình đã nhập hoặc mô hình trước đó trừ khi bạn ghi đè ở đây.",
                 "modelOverrideUnavailable": "Hãy chọn một nhà cung cấp AI đã được cấu hình trước để chọn một model từ danh sách có sẵn.",
-                "websiteTemplateHelperText": "Chọn mẫu Công việc sẽ được dùng khi kho Công việc được tạo lần đầu.",
+                "websiteTemplateHelperText": "Chọn mẫu Work sẽ được dùng khi kho Work được tạo lần đầu.",
                 "websiteTemplateLockedHelperText": "Lựa chọn mẫu bị khóa sau khi tạo website lần đầu.",
                 "recommended": "Được khuyến nghị",
-                "promptPlaceholder": "Mô tả các mục nên được tạo cho công việc này...",
+                "promptPlaceholder": "Mô tả các mục cần tạo cho Work này...",
                 "promptHelperText": "Hãy cụ thể về loại nội dung bạn muốn tạo",
                 "repositoryDescription": "Mô tả Kho",
                 "repositoryPlaceholder": "Mô tả ngắn gọn về kho (tùy chọn)",
@@ -8231,7 +8549,7 @@
                 "showAdvancedOptions": "Hiển thị Tùy chọn Nâng cao",
                 "hideAdvancedOptions": "Ẩn Tùy chọn Nâng cao",
                 "offTopicTitle": "Prompt này có vẻ thuộc chủ đề khác",
-                "offTopicDescription": "Prompt này có vẻ không khớp với “{name}”. Bạn vẫn có thể cập nhật công việc này, hoặc tạo công việc mới từ prompt này.",
+                "offTopicDescription": "Prompt này có vẻ không khớp với “{name}”. Bạn vẫn có thể cập nhật Work này, hoặc tạo Work mới từ prompt này.",
                 "offTopicUpdateAnyway": "Vẫn cập nhật",
                 "offTopicCreateNew": "Tạo Work mới",
                 "cancel": "Hủy",
@@ -8280,7 +8598,7 @@
                 "aiFirstGenerationDescription": "Bật tạo AI cho các mục ban đầu trước tìm kiếm web.",
                 "contentFiltering": "Lọc Nội dung",
                 "contentFilteringDescription": "Bật lọc chất lượng nội dung",
-                "recreateConfirmTitle": "Tái tạo dữ liệu công việc?",
+                "recreateConfirmTitle": "Tái tạo dữ liệu Work?",
                 "recreateConfirmDescription": "Tái tạo sẽ xóa các mục hiện có và tạo lại từ đầu. Hành động này không thể hoàn tác.",
                 "confirmRecreate": "Có, tái tạo",
                 "recreateInlineTitle": "Tái tạo sẽ xóa các mục hiện có",
@@ -8292,7 +8610,7 @@
                 "targetKeywordsDescription": "Từ khóa hướng dẫn tìm kiếm AI và tạo nội dung. Từ khóa cụ thể hơn mang lại kết quả tốt hơn.",
                 "sourceUrlsFieldDescription": "URL cụ thể để trích xuất nội dung. Nếu trống, trình tạo sẽ tự động tìm kiếm web.",
                 "generationMethodDescription": "Chọn cập nhật các mục hiện có hoặc tái tạo mọi thứ từ đầu.",
-                "websiteRepositoryCreationMethodDescription": "Cách tạo kho Công việc. Mẫu được khuyến nghị cho hầu hết các trường hợp.",
+                "websiteRepositoryCreationMethodDescription": "Cách tạo kho Work. Nên chọn \"Mẫu\" trong hầu hết các trường hợp.",
                 "maxSearchQueriesDescription": "Số truy vấn tìm kiếm AI tạo để tìm nội dung liên quan (1-50).",
                 "resultsPerQueryDescription": "Số kết quả tối đa lấy trên mỗi truy vấn tìm kiếm (1-20).",
                 "maxPagesToProcessDescription": "Số trang web tối đa xử lý để trích xuất nội dung (1-100).",
@@ -8713,7 +9031,7 @@
                 },
                 "budgets": {
                     "title": "Ngân sách và mức sử dụng",
-                    "description": "Đặt hạn mức chi tiêu hàng tháng cho công việc này. Cảnh báo được gửi ở mức 75%, 90%, 100%; ở mức 100%, các lệnh gọi plugin mới bị chặn trừ khi cho phép vượt hạn mức.",
+                    "description": "Đặt hạn mức chi tiêu hàng tháng cho Work này. Cảnh báo được gửi ở mức 75%, 90%, 100%; ở mức 100%, các lệnh gọi plugin mới bị chặn trừ khi cho phép vượt hạn mức.",
                     "periodLabel": "{period} · đã chi {spent}",
                     "globalCap": {
                         "heading": "Hạn mức chung",
@@ -8742,7 +9060,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "vd. openai",
                         "pluginSelectPlaceholder": "Chọn một plugin…",
-                        "noEligiblePlugins": "Bật một plugin AI, tìm kiếm, chụp màn hình hoặc trích xuất nội dung cho công việc này để đặt hạn mức cho từng plugin.",
+                        "noEligiblePlugins": "Bật một plugin AI, tìm kiếm, chụp màn hình hoặc trích xuất nội dung cho Work này để đặt hạn mức cho từng plugin.",
                         "allPluginsCapped": "Tất cả plugin đủ điều kiện đều đã có hạn mức.",
                         "noMatchingPlugins": "Không có plugin nào khớp với tìm kiếm này.",
                         "capLabel": "Hạn mức hàng tháng ({currency})",
@@ -8805,8 +9123,8 @@
                 "generalSettings": "Cài đặt chung",
                 "appLauncher": {
                     "title": "Hiển thị trong Trình khởi chạy ứng dụng",
-                    "description": "Liệt kê địa chỉ đang hoạt động của Công việc này trong Trình khởi chạy ứng dụng của thành viên. Thao tác này không xuất bản trang web và không cấp quyền truy cập cho bất kỳ ai.",
-                    "disabledNotLive": "Khả dụng khi Công việc này có địa chỉ đang hoạt động.",
+                    "description": "Liệt kê địa chỉ đang hoạt động của Work này trong Trình khởi chạy ứng dụng của thành viên. Thao tác này không xuất bản trang web và không cấp quyền truy cập cho bất kỳ ai.",
+                    "disabledNotLive": "Khả dụng khi Work này có địa chỉ đang hoạt động.",
                     "viewerReadOnly": "Chỉ người chỉnh sửa mới có thể thay đổi mục này.",
                     "resetToDefault": "Đặt lại về mặc định",
                     "switchLabel": "Hiển thị trong Trình khởi chạy ứng dụng",
@@ -8826,25 +9144,51 @@
                 "customHeaderPlaceholder": "Thêm nội dung tùy chỉnh vào tiêu đề README",
                 "overwriteDefaultHeader": "Ghi đè tiêu đề mặc định",
                 "customFooter": "Chân trang tùy chỉnh",
-                "cantDeleteWhileGenerating": "Không thể xóa công việc trong khi các mục đang được tạo.",
+                "cantDeleteWhileGenerating": "Không thể xóa Work trong khi các mục đang được tạo.",
                 "customFooterPlaceholder": "Thêm nội dung tùy chỉnh vào chân trang README",
                 "overwriteDefaultFooter": "Ghi đè chân trang mặc định",
                 "dangerZone": "Vùng nguy hiểm",
                 "dangerTitle": "Vùng nguy hiểm",
-                "deleteWarning": "Một khi bạn xóa công việc, không thể khôi phục. Vui lòng chắc chắn.",
-                "dangerDescription": "Một khi bạn xóa công việc, không thể khôi phục. Vui lòng chắc chắn.",
+                "deleteWarning": "Sau khi xóa, Work không thể khôi phục được. Hãy chắc chắn trước khi tiếp tục.",
+                "dangerDescription": "Sau khi xóa, Work không thể khôi phục được. Hãy chắc chắn trước khi tiếp tục.",
                 "deleteOptions": "Chọn những gì để xóa:",
                 "deleteDataRepository": "Xóa kho lưu trữ dữ liệu",
                 "deleteDataRepositoryDescription": "Xóa kho lưu trữ dữ liệu JSON khỏi GitHub",
                 "deleteMarkdownRepository": "Xóa kho lưu trữ markdown",
                 "deleteMarkdownRepositoryDescription": "Xóa kho lưu trữ markdown chứa README",
                 "deleteWebsiteRepository": "Xóa kho lưu trữ Work",
-                "deleteWebsiteRepositoryDescription": "Xóa kho lưu trữ Công việc đã triển khai",
+                "deleteWebsiteRepositoryDescription": "Xóa kho lưu trữ Work đã triển khai",
+                "deleteAppWorkloadsNote": "Ứng dụng bị dừng và gỡ khỏi {target}. Dữ liệu đã lưu được giữ lại, trừ khi bạn chọn khác.",
+                "deleteAppStoredData": "Xóa cả dữ liệu đã lưu",
+                "deleteAppStoredDataHelper": "Xóa các volume và cơ sở dữ liệu của ứng dụng. Không thể hoàn tác thao tác này.",
+                "deleteAppStoredDataTypeToConfirm": "Nhập {slug} để xác nhận",
+                "deleteAppWorkloadsNotRemoved": "Đã xóa App Work, nhưng không thể gỡ ứng dụng của nó khỏi {target}: {reason}",
+                "deleteAppFork": "Xóa cả bản fork {fullName} của tôi trên GitHub",
+                "deleteAppPrivateCopy": "Xóa cả bản sao riêng tư {fullName} của tôi trên GitHub",
+                "deleteAppForkHelper": "Không thể hoàn tác việc xóa kho lưu trữ. Kho lưu trữ gốc không bao giờ bị động đến.",
+                "deleteAppForkTypeToConfirm": "Nhập {fullName} để xác nhận",
+                "deleteAppLinkNote": "Kho lưu trữ được liên kết {fullName} không bao giờ bị xóa.",
+                "deleteAppRepositoryNotOurs": "Work này không tạo ra {fullName}, nên không thể xóa kho lưu trữ đó từ đây.",
+                "deleteAppTargetNone": "Không có",
+                "deleteAppTargetYourCluster": "cụm của bạn",
+                "deleteAppTargetEverWorksApps": "Ever Works Apps",
+                "deleteAppPreviewTitle": "Điều gì xảy ra với ứng dụng đang chạy",
+                "deleteAppPreviewLoading": "Đang kiểm tra những gì đang chạy…",
+                "deleteAppPreviewUnavailable": "Hiện không thể kiểm tra những gì đang chạy. Nếu không thể bắt đầu gỡ ứng dụng thì không có gì bị xóa. Nếu việc gỡ đã bắt đầu nhưng thất bại, Work vẫn bị xóa và ứng dụng có thể tiếp tục chạy.",
+                "deleteAppPreviewNothingDeployed": "Chưa có gì được triển khai, nên không có gì để gỡ khỏi cụm.",
+                "deleteAppPreviewDeleting": "Việc xóa đang diễn ra. Xóa lần nữa sẽ kiểm tra lại việc xóa đó.",
+                "deleteAppPreviewDeployInProgress": "Một Lượt triển khai đang chạy. Trước khi xóa, hãy hủy nó trong tab \"Triển khai\" hoặc chờ nó hoàn tất.",
+                "deleteAppPreviewRemoves": "Bị gỡ khỏi {target}",
+                "deleteAppPreviewKeeps": "Được giữ lại, trừ khi bạn xóa cả dữ liệu đã lưu",
+                "deleteAppPreviewDestroysWithData": "Cũng bị xóa, cùng với dữ liệu bên trong",
+                "deleteAppPreviewComponent": "Workload {name}",
+                "deleteAppPreviewManagedDns": "Bản ghi của tên miền phụ được quản lý",
+                "deleteAppPreviewSize": "{size} GiB",
                 "deleteConfirm": "Bạn có chắc chắn không?",
-                "deleteConfirmDetail": "Hành động này không thể hoàn tác. Công việc và các kho lưu trữ được chọn sẽ bị xóa vĩnh viễn.",
-                "confirmWorkName": "Nhập tên công việc để xác nhận",
+                "deleteConfirmDetail": "Hành động này không thể hoàn tác. Work và các kho lưu trữ được chọn sẽ bị xóa vĩnh viễn.",
+                "confirmWorkName": "Nhập tên Work để xác nhận",
                 "confirmWorkNameDescription": "Nhập \"{name}\" để xác nhận xóa",
-                "deleteNameMismatch": "Tên công việc không khớp",
+                "deleteNameMismatch": "Tên Work không khớp",
                 "deleteButton": "Xóa Work",
                 "deleteConfirmButton": "Có, Xóa",
                 "deleteSuccess": "Đã xóa Work thành công",
@@ -8857,7 +9201,7 @@
                 "updateFailed": "Cập nhật cài đặt thất bại",
                 "deployProvider": {
                     "title": "Nhà cung cấp triển khai",
-                    "description": "Chọn nơi triển khai Công việc của bạn",
+                    "description": "Chọn nơi triển khai Work của bạn",
                     "configure": "Cấu hình",
                     "ready": "Sẵn sàng triển khai",
                     "notConfigured": "Chưa cấu hình",
@@ -8894,7 +9238,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "Đánh giá độ liên quan",
-                            "description": "Hướng dẫn bổ sung để lọc các trang web theo độ liên quan đến chủ đề công việc của bạn.",
+                            "description": "Hướng dẫn bổ sung để lọc các trang web theo độ liên quan đến chủ đề Work của bạn.",
                             "placeholder": "ví dụ, Chỉ bao gồm các trang tập trung vào dự án mã nguồn mở..."
                         },
                         "itemGeneration": {
@@ -8945,7 +9289,7 @@
                 "communityPrUpdateFailed": "Cập nhật cài đặt PR cộng đồng thất bại",
                 "websiteConfig": {
                     "title": "Cấu hình Trang web",
-                    "subtitle": "Tùy chỉnh giao diện và hành vi của trang web công việc",
+                    "subtitle": "Tùy chỉnh giao diện và hành vi của trang web Work của bạn",
                     "loadFailed": "Tải cài đặt trang web thất bại",
                     "saveSuccess": "Cài đặt trang web lưu thành công",
                     "saveFailed": "Lưu cài đặt trang web thất bại",
@@ -8966,7 +9310,7 @@
                         "siteUrl": {
                             "label": "URL Trang web",
                             "placeholder": "https://example.com",
-                            "helper": "URL của công ty hoặc trang web công việc của bạn"
+                            "helper": "URL trang web của công ty hoặc Work của bạn"
                         },
                         "global": {
                             "title": "Tính năng Toàn cục",
@@ -9048,7 +9392,7 @@
                 },
                 "committer": {
                     "title": "Người cam kết Git",
-                    "description": "Ghi đè tên và email người cam kết cho các commit git trong công việc này. Để trống để sử dụng cài đặt cấp người dùng hoặc mặc định tài khoản.",
+                    "description": "Ghi đè tên và email của người commit cho các commit git trong Work này. Để trống để sử dụng cài đặt cấp người dùng hoặc mặc định của tài khoản.",
                     "nameLabel": "Tên Người cam kết",
                     "emailLabel": "Email Người cam kết",
                     "save": "Lưu Người cam kết",
@@ -9091,7 +9435,7 @@
                 },
                 "providerRepoTitle": "Kho {provider}",
                 "providerRepoEnableLabel": "Tạo kho {provider}",
-                "providerRepoEnableDescription": "Phiên bản có thể đọc của Công việc này do AI tạo và xuất bản trên {provider}. Nó không bao giờ được triển khai — mọi người đọc trực tiếp trên {provider}.",
+                "providerRepoEnableDescription": "Phiên bản dễ duyệt của Work này, do AI tạo ra và được xuất bản lên {provider}. Phiên bản này không bao giờ được triển khai — mọi người đọc trực tiếp trên {provider}.",
                 "providerRepoEnabled": "Đã bật tạo kho {provider}",
                 "providerRepoDisabled": "Đã tắt tạo kho {provider}",
                 "providerRepoUpdateFailed": "Không thể cập nhật cài đặt kho",
@@ -9116,7 +9460,7 @@
                 },
                 "defaultAgent": {
                     "title": "Tác nhân mặc định",
-                    "subtitle": "Tác nhân chạy các tác vụ mới của Work này khi không ai chọn tác nhân: Chạy, các tác vụ của một nhiệm vụ, lần lặp đầu tiên của một mục tiêu và các thay đổi ứng dụng đều thử tác nhân này trước.",
+                    "subtitle": "Tác nhân chạy các tác vụ mới của Work này khi không ai chọn tác nhân: Chạy, các tác vụ của một Sứ mệnh, lần lặp đầu tiên của một mục tiêu và các thay đổi ứng dụng đều thử tác nhân này trước.",
                     "label": "Tác nhân mặc định",
                     "description": "Dùng cho một tác nhân phục vụ nhiều Work. Khi không có mặc định, tác nhân duy nhất của Work sẽ chạy các tác vụ của Work đó. Tác nhân bạn lưu trữ sau này sẽ bị bỏ qua.",
                     "none": "Không có mặc định (dùng tác nhân duy nhất của Work)",
@@ -9369,13 +9713,13 @@
                 },
                 "noProviderAlert": {
                     "title": "Không có Nhà cung cấp Triển khai",
-                    "description": "Chọn nhà cung cấp triển khai để triển khai Công việc của bạn.",
+                    "description": "Chọn nhà cung cấp triển khai để triển khai Work của bạn.",
                     "selectButton": "Chọn & Tiếp tục",
                     "noProviders": "Không có nhà cung cấp triển khai nào khả dụng. Cài đặt plugin triển khai trước."
                 },
                 "noTokenAlert": {
                     "title": "Cần Token {provider}",
-                    "description": "Để triển khai công việc của bạn, bạn cần cấu hình token API {provider} trong Cài đặt Plugin.",
+                    "description": "Để triển khai Work của bạn, bạn cần cấu hình token API {provider} trong Cài đặt Plugin.",
                     "unknownProvider": "Nhà cung cấp triển khai",
                     "configureButton": "Cấu hình trong Cài đặt Plugin",
                     "getTokenButton": "Lấy Token API",
@@ -9384,18 +9728,18 @@
                         "step1": "Nhấp 'Lấy Token API' để mở bảng điều khiển nhà cung cấp của bạn",
                         "step2": "Tạo token mới với quyền triển khai",
                         "step3": "Cấu hình token API {provider} của bạn trong Cài đặt Plugin > {provider}",
-                        "step4": "Quay lại đây để triển khai công việc của bạn"
+                        "step4": "Quay lại đây để triển khai Work của bạn"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "Triển khai Không Khả dụng",
-                    "description": "Chủ sở hữu công việc chưa cấu hình triển khai. Vui lòng liên hệ chủ sở hữu công việc để thiết lập triển khai.",
+                    "description": "Chủ sở hữu Work chưa cấu hình triển khai. Vui lòng liên hệ chủ sở hữu Work để thiết lập triển khai.",
                     "hint": "Là cộng tác viên, bạn có thể kích hoạt triển khai sau khi chủ sở hữu cấu hình nhà cung cấp triển khai của họ."
                 },
                 "form": {
                     "deployment": {
                         "title": "Triển khai Work",
-                        "description": "Triển khai kho lưu trữ Công việc của bạn.",
+                        "description": "Triển khai kho lưu trữ Work của bạn.",
                         "deployButton": "Triển khai đến {provider}",
                         "unknownProvider": "Nhà cung cấp",
                         "deployingButton": "Đang triển khai...",
@@ -9403,7 +9747,7 @@
                         "successMessage": "Trang web của bạn đã được triển khai thành công!",
                         "teamSelection": {
                             "title": "Chọn Nhóm",
-                            "description": "Chọn nhóm để triển khai công việc này.",
+                            "description": "Chọn nhóm đích để triển khai Work này.",
                             "label": "Nhóm",
                             "placeholder": "Chọn một nhóm",
                             "confirmButton": "Triển khai đến nhóm",
@@ -9430,20 +9774,20 @@
                     },
                     "info": {
                         "deployInfo": "Triển khai thường mất 1-3 phút. Bạn sẽ nhận được URL khi hoàn tất.",
-                        "updateInfo": "Cập nhật sẽ đồng bộ nội dung Công việc của bạn sang kho lưu trữ Công việc cho lần triển khai tiếp theo."
+                        "updateInfo": "Cập nhật sẽ đồng bộ nội dung Work của bạn sang kho lưu trữ Work cho lần triển khai tiếp theo."
                     },
                     "websiteTemplate": {
                         "title": "Cập nhật Tự động Mẫu",
-                        "description": "Giữ Công việc của bạn tự động đồng bộ với các thay đổi mẫu mới nhất.",
+                        "description": "Luôn tự động đồng bộ Work của bạn với những thay đổi mới nhất của mẫu.",
                         "selectorLabel": "Mẫu Work",
                         "currentTemplateLabel": "Mẫu hiện tại",
                         "unknownTemplate": "Mặc định được thừa kế",
-                        "currentHelperText": "Mẫu đã chọn kiểm soát cách khởi tạo và cập nhật kho Công việc.",
-                        "switchHelperText": "Áp dụng một mẫu mới sẽ đặt lại kho Công việc hiện có từ mẫu đã chọn nếu kho đó đã tồn tại.",
-                        "switchAction": "Áp dụng mẫu cho kho Công việc",
+                        "currentHelperText": "Mẫu đã chọn quyết định cách khởi tạo và cập nhật kho lưu trữ Work.",
+                        "switchHelperText": "Nếu kho lưu trữ Work đã tồn tại, việc áp dụng mẫu mới sẽ đặt lại kho đó theo mẫu đã chọn.",
+                        "switchAction": "Áp dụng mẫu cho kho lưu trữ Work",
                         "switchActionIdle": "Mẫu đã được cập nhật",
-                        "switchConfirmTitle": "Chuyển đổi mẫu Công việc?",
-                        "switchConfirmDescription": "Nếu kho Công việc đã tồn tại, nội dung của nó sẽ được thay thế bằng mẫu đã chọn. Mã tùy chỉnh trong kho đó sẽ bị mất.",
+                        "switchConfirmTitle": "Đổi sang mẫu Work khác?",
+                        "switchConfirmDescription": "Nếu kho lưu trữ Work đã tồn tại, nội dung của kho sẽ được thay thế bằng mẫu đã chọn. Mọi mã tùy chỉnh trong kho đó sẽ bị mất.",
                         "switchConfirmButton": "Chuyển đổi mẫu",
                         "switchCancel": "Hủy",
                         "autoUpdate": "Cập nhật tự động",
@@ -9451,7 +9795,7 @@
                         "useBeta": "Sử dụng phiên bản beta của mẫu",
                         "useBetaDescription": "Sử dụng nhánh stage thay vì nhánh chính ổn định.",
                         "redeploy": "Triển khai lại sau khi mẫu được cập nhật",
-                        "redeployDescription": "Khi bật, mỗi lần mẫu được cập nhật, trang web này sẽ được triển khai lại. Mỗi lần triển khai lại thực hiện các lệnh gọi đến GitHub, được tính vào giới hạn theo giờ của tài khoản GitHub của chủ sở hữu. Khi tắt, trang web nhận mẫu mới trong lần triển khai tiếp theo.",
+                        "redeployDescription": "Khi bật, mỗi lần mẫu được cập nhật, trang web này sẽ được triển khai lại. Mỗi lần triển khai lại thực hiện các lệnh gọi đến GitHub, được tính vào giới hạn theo giờ của tài khoản GitHub của chủ sở hữu Work. Khi tắt, trang web nhận mẫu mới trong lần triển khai tiếp theo.",
                         "lastUpdated": "Cập nhật lần cuối",
                         "lastChecked": "Kiểm tra lần cuối",
                         "lastError": "Lỗi lần cuối",
@@ -9550,6 +9894,30 @@
                     "currentValue": "Đã đặt: {masked}",
                     "notSet": "Chưa đặt",
                     "hint": "Được áp dụng trong lần triển khai tiếp theo. Được lưu trữ dưới dạng mã hóa; giá trị không bao giờ được hiển thị lại đầy đủ."
+                },
+                "runtimeEnv": {
+                    "title": "Cơ sở dữ liệu và môi trường",
+                    "loading": "Đang tải…",
+                    "loadFailed": "Không thể tải môi trường chạy",
+                    "switchedToShared": "Đã chuyển sang Ever Works DB. Hãy triển khai lại để áp dụng cho trang web đang hoạt động.",
+                    "saved": "Đã lưu DATABASE_URL. Hãy triển khai lại để áp dụng cho trang web đang hoạt động.",
+                    "saveFailed": "Không thể lưu cài đặt cơ sở dữ liệu",
+                    "testSucceeded": "Kết nối thành công.",
+                    "testFailed": "Kết nối không thành công.",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "Được quản lý cho bạn",
+                    "customTitle": "CSDL tùy chỉnh",
+                    "customSubtitle": "Dùng của riêng bạn",
+                    "sharedActive": "Bạn đang dùng Ever Works DB",
+                    "sharedNote": "Một cơ sở dữ liệu được quản lý sẽ tự động được tạo cho Work này nên không cần thông tin kết nối. Hãy chuyển sang “{custom}” ở trên để dùng của riêng bạn.",
+                    "useShared": "Dùng Ever Works DB",
+                    "valueUnavailable": "Không có giá trị hiện tại. Hãy thử lại để xem hoặc thay đổi.",
+                    "notConfigured": "Chưa được cấu hình. Các tính năng cần cơ sở dữ liệu (đăng nhập, bài gửi, mục yêu thích) không dùng được trên trang web này cho đến khi được đặt.",
+                    "testButton": "Kiểm tra",
+                    "saveButton": "Lưu",
+                    "hint": "Được áp dụng trong lần triển khai tiếp theo. Lưu trữ mã hóa, hiển thị dạng che.",
+                    "managedTitle": "Do Ever Works quản lý",
+                    "managedNote": "Do nền tảng tự động tạo và không thể chỉnh sửa."
                 }
             },
             "kb": {
@@ -10546,7 +10914,7 @@
                     "saveFailed": "Không thể lưu đích: {reason}",
                     "changeNote": "Thay đổi đích không gỡ bỏ bất cứ thứ gì đang chạy.",
                     "routeUnavailable": "Thay đổi đích chưa khả dụng trên phiên bản này.",
-                    "ownerOnly": "Chỉ chủ sở hữu công việc mới có thể thay đổi nơi ứng dụng chạy hoặc kết nối cụm mới."
+                    "ownerOnly": "Chỉ chủ sở hữu Work mới có thể thay đổi nơi ứng dụng chạy hoặc kết nối cụm mới."
                 },
                 "connect": {
                     "title": "Kết nối cụm của bạn",
@@ -10588,7 +10956,7 @@
                     "saveBlocked": "Có thể lưu khi việc kiểm tra đạt với đầy đủ quyền bắt buộc.",
                     "saved": "Đã kết nối cụm.",
                     "saveFailed": "Không thể lưu kết nối cụm: {reason}",
-                    "ownerOnly": "Chỉ chủ sở hữu công việc mới có thể kết nối cụm hoặc thay đổi Context của cụm."
+                    "ownerOnly": "Chỉ chủ sở hữu Work mới có thể kết nối cụm hoặc thay đổi Context của cụm."
                 },
                 "check": {
                     "ok": "Đã kết nối",
@@ -10731,7 +11099,7 @@
                         "remove": "Đã yêu cầu gỡ.",
                         "cancelDeploy": "Đã yêu cầu hủy."
                     },
-                    "deleteDataOwnerOnly": "Chỉ chủ sở hữu công việc mới có thể xóa dữ liệu đã lưu."
+                    "deleteDataOwnerOnly": "Chỉ chủ sở hữu Work mới có thể xóa dữ liệu đã lưu."
                 },
                 "environment": {
                     "title": "Môi trường",
@@ -10873,7 +11241,7 @@
                         "requested": "Đang xóa dữ liệu của {kind}.",
                         "failed": "Không thể xóa dữ liệu. {reason}"
                     },
-                    "deleteDataOwnerOnly": "Chỉ chủ sở hữu công việc mới có thể xóa dữ liệu này.",
+                    "deleteDataOwnerOnly": "Chỉ chủ sở hữu Work mới có thể xóa dữ liệu này.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -10902,8 +11270,8 @@
                         }
                     }
                 },
-                "ownerRequired": "Chỉ chủ sở hữu công việc mới có thể làm việc này.",
-                "ownerConfirmCluster": "Một thành viên khác đã lưu kết nối cụm này, nên chủ sở hữu công việc cần triển khai một lần để xác nhận.",
+                "ownerRequired": "Chỉ chủ sở hữu Work mới có thể làm việc này.",
+                "ownerConfirmCluster": "Một thành viên khác đã lưu kết nối cụm này, nên chủ sở hữu Work cần triển khai một lần để xác nhận.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -12426,7 +12794,7 @@
                 "confirmItems": [
                     "Tài khoản và hồ sơ của bạn",
                     "Tất cả công việc của bạn",
-                    "Tất cả mục và dữ liệu công việc",
+                    "Tất cả mục và dữ liệu của các Works",
                     "Khóa API và tích hợp",
                     "Tất cả trang web liên quan"
                 ],
@@ -12455,7 +12823,7 @@
             "welcomeSubtitle": "Hỏi về việc tạo Works, tạo nội dung hoặc sắp xếp dữ liệu của bạn.",
             "disclosure": "Bạn đang trò chuyện với trợ lý SI của Ever. Trợ lý có thể mắc lỗi. Chúng tôi lưu cuộc trò chuyện này cho đến khi bạn xóa.",
             "disclosureTemporary": "Bạn đang trò chuyện với trợ lý SI của Ever. Trợ lý có thể mắc lỗi. Cuộc trò chuyện này bị xóa cùng tài khoản tạm thời này.",
-            "welcomeMessage": "Chào! Tôi có thể giúp bạn tạo công việc bằng ngôn ngữ tự nhiên. Hỏi điều gì đó như \"Tạo công việc cho công cụ AI\" hoặc mô tả những gì bạn cần.",
+            "welcomeMessage": "Xin chào! Tôi có thể giúp bạn tạo Works bằng ngôn ngữ tự nhiên. Hãy thử nhập \"Tạo Work cho công cụ AI\" hoặc mô tả điều bạn cần.",
             "capabilities": {
                 "workCreation": "Tạo Work",
                 "workCreationDesc": "Xây dựng công việc từ mô tả ngôn ngữ tự nhiên",
@@ -12570,11 +12938,11 @@
             "historyDaysAgo": "{days} ngày trước",
             "suggestions": {
                 "s1": "Hiển thị công việc của tôi",
-                "s2": "Tạo công việc công cụ AI",
+                "s2": "Tạo Work cho công cụ AI",
                 "s3": "Kiểm tra kết nối git của tôi",
                 "s4": "Hiển thị thống kê của tôi"
             },
-            "feelingLucky": "Gợi ý một công việc để tạo",
+            "feelingLucky": "Gợi ý một Work để tạo",
             "errors": {
                 "unableToSend": "Không thể gửi tin nhắn"
             },
@@ -12621,7 +12989,7 @@
                 "tryAgain": "Thử lại",
                 "contextChip": "{type}: {name}",
                 "contextTypes": {
-                    "mission": "Nhiệm vụ",
+                    "mission": "Sứ mệnh",
                     "task": "Task",
                     "work": "Work",
                     "idea": "Ý tưởng",
@@ -12715,7 +13083,7 @@
             "saveSettings": "Lưu cài đặt",
             "saveAndVerify": "Lưu và xác minh",
             "verifiesOnSaveHint": "Khi lưu plugin này, kết nối sẽ được kiểm tra và thông tin cụm/tài khoản sẽ được trả về.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Đã kết nối với cụm “{name}” ({version}).",
             "verifySuccessHeader": "Đã xác minh kết nối.",
             "verifyNoIngressClasses": "Không tìm thấy IngressClass nào trên cụm này. Hãy cài đặt ingress-nginx hoặc Traefik, rồi lưu lại để làm mới.",
             "settingsTitle": "Cài đặt plugin",
@@ -12750,7 +13118,7 @@
             "cannotDisableSystem": "Plugin hệ thống không thể bị tắt",
             "disableFailed": "Không thể tắt plugin",
             "autoEnableForWorks": "Cũng bật cho tất cả công việc",
-            "autoEnableForWorksDescription": "Plugin này sẽ tự động hoạt động trong tất cả công việc của bạn. Bạn vẫn có thể tắt nó từng công việc.",
+            "autoEnableForWorksDescription": "Plugin này sẽ tự động hoạt động trong tất cả Works của bạn. Bạn vẫn có thể tắt nó cho từng Work.",
             "confirmDisable": "Xác nhận tắt",
             "cancel": "Hủy",
             "missingRequiredFields": "Thiếu các trường bắt buộc: {fields}",
@@ -13101,7 +13469,7 @@
         },
         "workPlugins": {
             "title": "Plugin của Work",
-            "subtitle": "Cấu hình plugin cho công việc này",
+            "subtitle": "Cấu hình plugin cho Work này",
             "active": "Hoạt động",
             "enable": "Bật",
             "disable": "Tắt",
@@ -13120,7 +13488,7 @@
             "noPlugins": "Không có plugin nào khả dụng",
             "showAllPlugins": "Hiển thị tất cả plugin",
             "capabilityProviders": "Nhà cung cấp khả năng",
-            "capabilityProvidersDescription": "Chọn plugin nào cung cấp từng khả năng cho công việc này",
+            "capabilityProvidersDescription": "Chọn plugin nào cung cấp từng khả năng cho Work này",
             "noProvidersAvailable": "Không có nhà cung cấp nào khả dụng",
             "categories": {
                 "git": "Git",
@@ -13139,11 +13507,11 @@
                 "unableToSend": "Không thể gửi tin nhắn."
             },
             "settingsModalTitle": "Cài đặt Work",
-            "settingsModalDescription": "Ghi đè cài đặt cho công việc này. Các trường chưa đặt sẽ kế thừa từ cài đặt người dùng của bạn.",
+            "settingsModalDescription": "Ghi đè cài đặt cho Work này. Các trường chưa đặt sẽ kế thừa từ cài đặt người dùng của bạn.",
             "inheritedFrom": "Kế thừa: {value}",
             "inheritedSecret": "Kế thừa: ••••••••",
             "resetToDefaults": "Đặt lại mặc định",
-            "resetConfirm": "Thao tác này sẽ xóa tất cả ghi đè cụ thể cho công việc. Cài đặt sẽ quay về giá trị cấp người dùng.",
+            "resetConfirm": "Thao tác này sẽ xóa tất cả các ghi đè dành riêng cho Work. Cài đặt sẽ quay về giá trị cấp người dùng của bạn.",
             "resetSuccess": "Đã đặt lại cài đặt về mặc định",
             "cancel": "Hủy",
             "clickToConfigure": "Nhấp để cấu hình",
@@ -13764,7 +14132,7 @@
                 "source": "Nguồn",
                 "work": "Work",
                 "workNone": "Toàn tổ chức (không có Work)",
-                "workHint": "Chuyển cuộc họp đến một Công việc, hoặc để ở phạm vi toàn tổ chức.",
+                "workHint": "Gắn cuộc họp với một Work, hoặc để ở phạm vi toàn tổ chức.",
                 "sourceUrl": "Liên kết bản ghi hình (tùy chọn)",
                 "externalId": "ID cuộc họp của nhà cung cấp (tùy chọn)",
                 "externalIdHint": "Dùng để tránh trùng lặp khi trình kết nối đồng bộ cùng cuộc họp này về sau.",
@@ -13833,7 +14201,7 @@
                 "noParticipants": "Chưa ghi nhận người tham dự nào."
             },
             "edit": {
-                "hint": "Sửa thời gian, đổi tên cuộc họp, chỉnh danh sách người tham dự, liên kết bản ghi, hoặc chuyển sang một Công việc."
+                "hint": "Sửa thời gian, đổi tên cuộc họp, chỉnh danh sách người tham dự, liên kết với bản ghi âm hoặc ghi hình, hoặc chuyển cuộc họp sang một Work khác."
             },
             "fields": {
                 "title": "Tiêu đề",
@@ -14647,7 +15015,8 @@
             "resendVerification": "Gửi lại email xác thực",
             "help": "Trợ giúp",
             "deleteAccount": "Xóa tài khoản của bạn",
-            "about": "Giới thiệu"
+            "about": "Giới thiệu",
+            "onboarding": "Bắt đầu"
         }
     },
     "api": {
@@ -14690,12 +15059,12 @@
             },
             "oauthRequired": "Yêu cầu kết nối OAuth. Vui lòng kết nối tài khoản {provider} trước.",
             "githubRequired": "Yêu cầu kết nối GitHub. Vui lòng kết nối tài khoản GitHub trước.",
-            "createSuccess": "Tạo công việc thành công!",
+            "createSuccess": "Tạo Work thành công!",
             "createFailed": "Tạo Work thất bại",
-            "updateSuccess": "Cập nhật công việc thành công!",
+            "updateSuccess": "Cập nhật Work thành công!",
             "updateFailed": "Cập nhật Work thất bại",
-            "invalidGeneratedData": "Tạo dữ liệu công việc hợp lệ thất bại",
-            "aiGenerationStarted": "Tạo công việc đã bắt đầu! AI đang tạo nội dung...",
+            "invalidGeneratedData": "Không tạo được dữ liệu Work hợp lệ",
+            "aiGenerationStarted": "Đã tạo Work. AI đang tạo nội dung…",
             "generationNotStarted": "Work đã được tạo, nhưng quá trình tạo nội dung không khởi động: {reason}. Hãy mở Work để thử lại.",
             "invalidId": "ID Work không hợp lệ",
             "deleteSuccess": "Xóa Work thành công",
@@ -14719,7 +15088,7 @@
                 "invalidUrl": "Nhập URL kho mã GitHub, ví dụ https://github.com/owner/repo",
                 "inspectFailed": "Không thể kiểm tra kho mã này. Hãy thử lại."
             },
-            "kindUnavailable": "Loại công việc này chưa khả dụng."
+            "kindUnavailable": "Loại Work này chưa khả dụng."
         },
         "generator": {
             "promptRequired": "Prompt là bắt buộc",
@@ -14785,7 +15154,7 @@
         "deploy": {
             "deployFailed": "Triển khai thất bại",
             "updateRepositoryFailed": "Cập nhật kho lưu trữ thất bại",
-            "updateSettingsFailed": "Cập nhật cài đặt mẫu Công việc thất bại"
+            "updateSettingsFailed": "Cập nhật cài đặt mẫu Work thất bại"
         }
     },
     "validation": {
@@ -14844,7 +15213,9 @@
             "build": "Bản dựng",
             "web": "Web",
             "api": "API",
-            "about": "Giới thiệu"
+            "about": "Giới thiệu",
+            "copyright": "© {year}-nay, <link>{company}</link>, bởi {owner}. Bảo lưu mọi quyền.",
+            "visit": "Truy cập trang web {company}"
         },
         "markdown": {
             "showMore": "Hiện thêm",
@@ -15047,7 +15418,7 @@
             "selectLabel": "Tổ chức",
             "visionLabel": "Tầm nhìn",
             "visionPlaceholder": "Ví dụ: Trở thành nền tảng được lựa chọn hàng đầu để các nhóm nhỏ khởi đầu và phát triển doanh nghiệp do AI vận hành.",
-            "visionHelp": "Được chia sẻ với mọi tác nhân AI làm việc trong Tổ chức này: việc tạo Ý tưởng, các lượt chạy Nhiệm vụ và tác vụ của tác nhân đều nhận nội dung này làm ngữ cảnh.",
+            "visionHelp": "Được chia sẻ với mọi tác nhân AI làm việc trong Tổ chức này: việc tạo Ý tưởng, các lượt chạy Sứ mệnh và tác vụ của tác nhân đều nhận nội dung này làm ngữ cảnh.",
             "lastUpdated": "Tầm nhìn được cập nhật lần cuối",
             "save": "Lưu",
             "saved": "Đã lưu",
@@ -15108,7 +15479,7 @@
             "visionToggle": "Thêm tầm nhìn công ty (không bắt buộc)",
             "visionLabel": "Tầm nhìn",
             "visionPlaceholder": "Ví dụ: Trở thành nền tảng được lựa chọn hàng đầu để các nhóm nhỏ khởi đầu và phát triển doanh nghiệp do AI vận hành.",
-            "visionHelp": "Không bắt buộc. Định hướng cho mọi tác nhân làm việc trong Tổ chức này: việc tạo Ý tưởng, các lượt chạy Nhiệm vụ và tác vụ của tác nhân đều nhận nội dung này làm ngữ cảnh. Bạn có thể thêm hoặc chỉnh sửa sau trong Cài đặt.",
+            "visionHelp": "Không bắt buộc. Định hướng cho mọi tác nhân làm việc trong Tổ chức này: việc tạo Ý tưởng, các lượt chạy Sứ mệnh và tác vụ của tác nhân đều nhận nội dung này làm ngữ cảnh. Bạn có thể thêm hoặc chỉnh sửa sau trong Cài đặt.",
             "title": "Tạo Tổ chức",
             "description": "Đặt tên cho Tổ chức của bạn. Chúng tôi sẽ cấp một slug duy nhất cho URL của tổ chức.",
             "nameLabel": "Tên",
@@ -15139,7 +15510,7 @@
             "title": "Chuyển các mục hiện có của bạn?",
             "description": "Bạn có thể đưa những gì đã làm vào Tổ chức này hoặc bắt đầu với một Tổ chức trống.",
             "upgradeOption": "Chuyển các mục hiện có",
-            "upgradeHelp": "Khuyên dùng. Các Nhiệm vụ, Ý tưởng và Work của bạn sẽ chuyển vào Tổ chức này.",
+            "upgradeHelp": "Khuyên dùng. Các Sứ mệnh, Ý tưởng và Work của bạn sẽ chuyển vào Tổ chức này.",
             "emptyOption": "Bắt đầu trống",
             "emptyHelp": "Giữ các mục hiện có trong tài khoản cá nhân của bạn. Tổ chức này bắt đầu từ đầu.",
             "confirm": "Tiếp tục",
@@ -15151,7 +15522,7 @@
         },
         "registerCompany": {
             "title": "Đăng ký công ty",
-            "description": "Đăng ký một pháp nhân mới. Chúng tôi sẽ tạo một Tổ chức trong tài khoản của bạn để bạn vận hành các Nhiệm vụ, Ý tưởng và Work trong đó.",
+            "description": "Đăng ký một pháp nhân mới. Chúng tôi sẽ tạo một Tổ chức trong tài khoản của bạn để bạn vận hành các Sứ mệnh, Ý tưởng và Work trong đó.",
             "nameLabel": "Tên công ty",
             "namePlaceholder": "Acme Inc.",
             "countryCodeLabel": "Quốc gia (ISO 3166-1)",
@@ -17533,6 +17904,7 @@
             "removeUnusedCount": "Gỡ image không dùng ({count} · {size})",
             "logs": "Nhật ký",
             "working": "đang xử lý…",
+            "internalPort": "(nội bộ {port})",
             "ownerOnly": "Chỉ chủ sở hữu của {name} mới thay đổi được container và image của máy này.",
             "notInstalled": "Docker chưa được cài đặt trên {name}.",
             "installLink": "Cách cài đặt Docker",
@@ -18779,7 +19151,7 @@
             "save": "Lưu tài khoản của tôi"
         },
         "strip": {
-            "message": "Bạn đang dùng tài khoản tạm thời. Hãy đăng ký để giữ lại các công việc của bạn.",
+            "message": "Bạn đang dùng tài khoản tạm thời. Hãy đăng ký để giữ lại các Works của bạn.",
             "deletedInDays": "Bị xóa sau {days, plural, other {# ngày}} {hours} giờ",
             "deletedInHours": "Bị xóa sau {hours} giờ",
             "deletedSoon": "Bị xóa sau chưa đầy một giờ",
@@ -18788,16 +19160,16 @@
         "save": {
             "metaTitle": "Lưu tài khoản của bạn",
             "title": "Lưu tài khoản của bạn",
-            "intro": "Thêm email và mật khẩu để giữ lại tài khoản này. Không có gì bị di chuyển: các công việc của bạn, kho lưu trữ của chúng và phần cài đặt của bạn vẫn ở nguyên chỗ cũ.",
-            "deadlineDays": "Nếu không, tài khoản này và các công việc của nó sẽ bị xóa sau {days, plural, other {# ngày}} {hours} giờ.",
-            "deadlineHours": "Nếu không, tài khoản này và các công việc của nó sẽ bị xóa sau {hours} giờ.",
-            "deadlineSoon": "Nếu không, tài khoản này và các công việc của nó sẽ bị xóa sau chưa đầy một giờ.",
-            "deadlineUnknown": "Nếu không, tài khoản này và các công việc của nó sẽ bị xóa sau vài ngày.",
+            "intro": "Thêm email và mật khẩu để giữ lại tài khoản này. Không có gì bị di chuyển: các Works của bạn, kho lưu trữ của chúng và phần cài đặt của bạn vẫn ở nguyên chỗ cũ.",
+            "deadlineDays": "Nếu không, tài khoản này và các Works của nó sẽ bị xóa sau {days, plural, other {# ngày}} {hours} giờ.",
+            "deadlineHours": "Nếu không, tài khoản này và các Works của nó sẽ bị xóa sau {hours} giờ.",
+            "deadlineSoon": "Nếu không, tài khoản này và các Works của nó sẽ bị xóa sau chưa đầy một giờ.",
+            "deadlineUnknown": "Nếu không, tài khoản này và các Works của nó sẽ bị xóa sau vài ngày.",
             "worksHeading": "Được giữ cùng tài khoản của bạn",
             "worksMore": "và {count} công việc khác",
             "submit": "Lưu tài khoản của tôi",
             "submitting": "Đang lưu…",
-            "otherAccount": "Đăng nhập vào tài khoản khác sẽ không chuyển các công việc này sang tài khoản đó.",
+            "otherAccount": "Đăng nhập vào tài khoản khác sẽ không chuyển các Works này sang tài khoản đó.",
             "usernameLabel": "Tên người dùng (không bắt buộc)",
             "usernamePlaceholder": "nguyen-van-a",
             "usernameHint": "Để trống để nhận một tên dựa trên email của bạn. Bạn có thể đổi tên sau.",
@@ -18807,7 +19179,7 @@
             "orSaveWith": "Hoặc lưu bằng",
             "providerNeedsTerms": "Trước tiên, hãy chấp nhận Điều khoản Dịch vụ và Chính sách Bảo mật ở trên",
             "errors": {
-                "emailTaken": "Email này đã có tài khoản. Hãy dùng email khác để giữ các công việc này trong tài khoản này.",
+                "emailTaken": "Email này đã có tài khoản. Hãy dùng email khác để giữ các Works này trong tài khoản này.",
                 "notTemporary": "Tài khoản này đã được lưu, hoặc không thể lưu tại đây.",
                 "tooManyAttempts": "Quá nhiều lần thử. Hãy đợi một lúc rồi thử lại.",
                 "rejected": "Không thể lưu tài khoản với các thông tin này. Hãy kiểm tra lại rồi thử lại.",
@@ -18830,28 +19202,28 @@
         },
         "savedSignIn": {
             "title": "Tài khoản của bạn đã được lưu",
-            "body": "Hãy xác nhận email nếu được yêu cầu, rồi đăng nhập bằng email và mật khẩu của bạn. Các công việc của bạn đang chờ.",
-            "bodyWithProvider": "Đăng nhập bằng {provider}. Các công việc của bạn đang chờ."
+            "body": "Hãy xác nhận email nếu được yêu cầu, rồi đăng nhập bằng email và mật khẩu của bạn. Các Works của bạn đang chờ bạn.",
+            "bodyWithProvider": "Đăng nhập bằng {provider}. Các Works của bạn đang chờ bạn."
         },
         "saved": {
             "title": "Đã lưu tài khoản",
-            "description": "Các công việc vẫn ở lại với bạn. Từ giờ, hãy đăng nhập bằng email và mật khẩu của bạn.",
-            "descriptionWithProvider": "Các công việc vẫn ở lại với bạn. Từ giờ, hãy đăng nhập bằng {provider}."
+            "description": "Bạn vẫn giữ các Works của mình. Từ giờ, hãy đăng nhập bằng email và mật khẩu của bạn.",
+            "descriptionWithProvider": "Bạn vẫn giữ các Works của mình. Từ giờ, hãy đăng nhập bằng {provider}."
         },
         "reminder": {
             "ready": "Work của bạn đã sẵn sàng",
-            "kept": "Công việc này nằm trong một tài khoản tạm thời",
+            "kept": "Work này nằm trong một tài khoản tạm thời",
             "description": "Hãy lưu tài khoản để giữ lại công việc này. Tài khoản tạm thời sẽ bị xóa sau vài ngày.",
             "action": "Lưu tài khoản của tôi"
         },
         "login": {
             "title": "Bạn đang đăng nhập bằng một tài khoản tạm thời",
-            "body": "Nếu đăng nhập vào tài khoản khác, các công việc của tài khoản này sẽ bị bỏ lại và bị xóa cùng với nó. Hãy lưu tài khoản này trước để giữ lại chúng.",
+            "body": "Nếu đăng nhập vào tài khoản khác, các Works của tài khoản này sẽ bị bỏ lại và bị xóa cùng với nó. Hãy lưu tài khoản này trước để giữ lại chúng.",
             "action": "Lưu tài khoản này trước"
         },
         "signOut": {
             "title": "Đăng xuất khỏi tài khoản tạm thời?",
-            "body": "Sau khi đăng xuất, bạn không thể quay lại tài khoản tạm thời, và các công việc của nó sẽ bị xóa cùng với nó. Hãy lưu tài khoản trước để giữ lại chúng.",
+            "body": "Sau khi đăng xuất, bạn không thể quay lại tài khoản tạm thời, và các Works của nó sẽ bị xóa cùng với nó. Hãy lưu tài khoản trước để giữ lại chúng.",
             "save": "Lưu tài khoản của tôi",
             "confirm": "Vẫn đăng xuất",
             "cancel": "Hủy"
@@ -18933,5 +19305,63 @@
             "stateChanged": "Người khác vừa chấp nhận hoặc thu hồi lời mời này.",
             "claimFailed": "Không thể hoàn tất việc nhận quyền sở hữu. Vui lòng thử lại."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Lời mời tham gia tổ chức",
+        "page": {
+            "title": "Bạn được mời tham gia {organizationName}",
+            "sentTo": "Lời mời này đã được gửi tới <address>{email}</address>. Hãy đăng nhập bằng địa chỉ đó để chấp nhận.",
+            "expires": "Hết hạn {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "Lời mời này đã hết hạn",
+                "body": "Lời mời chỉ có hiệu lực trong thời gian giới hạn. Hãy nhờ người đã mời bạn gửi lời mời mới."
+            },
+            "revoked": {
+                "title": "Lời mời này đã bị hủy",
+                "body": "Tổ chức đã rút lại lời mời này. Nếu bạn cho rằng đó là nhầm lẫn, hãy liên hệ trực tiếp với họ."
+            },
+            "alreadyAccepted": {
+                "title": "Lời mời này đã được sử dụng",
+                "body": "Mỗi lời mời chỉ có thể được chấp nhận một lần. Nếu bạn đã tham gia, chỉ cần đăng nhập."
+            },
+            "notFound": {
+                "title": "Chúng tôi không tìm thấy lời mời này",
+                "body": "Liên kết có thể không đầy đủ. Hãy sao chép lại từ email của bạn và kiểm tra xem đã lấy trọn địa chỉ chưa."
+            },
+            "other": {
+                "title": "Lời mời này không khả dụng",
+                "body": "Đã xảy ra lỗi khi tải. Hãy thử lại liên kết sau giây lát."
+            }
+        },
+        "form": {
+            "joined": "Bạn đã tham gia {organizationName}",
+            "alreadyMember": "Bạn đã là thành viên của {organizationName}",
+            "goToDashboard": "Đi tới bảng điều khiển",
+            "accept": "Chấp nhận lời mời",
+            "signIn": "Đăng nhập",
+            "or": "hoặc",
+            "createAccount": "tạo tài khoản"
+        },
+        "failures": {
+            "emailMismatch": "Lời mời này dành cho {email}. Bạn đang đăng nhập bằng tài khoản khác. Hãy đăng xuất rồi đăng nhập bằng địa chỉ đó.",
+            "otherOrganization": "Tài khoản của bạn đã thuộc về một tổ chức khác. Không thể chuyển tài khoản giữa các tổ chức; hãy nhờ người gửi mời một địa chỉ chưa được sử dụng.",
+            "noEmail": "Tài khoản của bạn không có địa chỉ email nên không thể khớp với lời mời gắn với email.",
+            "expired": "Lời mời này đã hết hạn. Hãy nhờ người đã mời bạn gửi lời mời mới.",
+            "revoked": "Tổ chức đã hủy lời mời này.",
+            "alreadyAccepted": "Lời mời này đã được sử dụng. Nếu đó là bạn, chỉ cần đăng nhập.",
+            "notFound": "Chúng tôi không tìm thấy lời mời này. Hãy sao chép lại liên kết từ email của bạn.",
+            "other": "Chúng tôi không thể chấp nhận lời mời này. Nếu bạn chưa đăng nhập, hãy dùng một trong các lựa chọn bên dưới."
+        }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Xác nhận địa chỉ email",
+        "title": "Xác nhận địa chỉ email này",
+        "intro": "Địa chỉ này được thêm để các tác nhân AI gửi email từ đó. Chỉ xác nhận nếu bạn đã biết trước điều này.",
+        "confirm": "Xác nhận địa chỉ này",
+        "confirming": "Đang xác nhận…",
+        "confirmed": "Đã xác nhận địa chỉ. Giờ đây các tác nhân có thể gửi email từ địa chỉ này.",
+        "invalid": "Liên kết này không hợp lệ hoặc đã hết hạn (liên kết có hiệu lực trong 24 giờ). Hãy gửi liên kết mới từ {settings} → {integrations} → {emails}."
     }
 }

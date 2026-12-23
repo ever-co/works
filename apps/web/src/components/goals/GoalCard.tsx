@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronRight, Gauge, Clock } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
@@ -25,6 +25,7 @@ import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
 export function GoalCard({ goal }: { goal: Goal }) {
     const t = useTranslations('dashboard.goalsPage.card');
     const dateTimeText = useDateTimeText();
+    const locale = useLocale();
     const isDelivery = goal.goalKind === 'delivery';
     const unit = goal.unit ?? undefined;
 
@@ -67,7 +68,7 @@ export function GoalCard({ goal }: { goal: Goal }) {
                 /* Metric: current vs target with comparator glyph. */
                 <div className="mb-3 flex items-center gap-2 rounded-lg border border-border/50 dark:border-border-dark/50 bg-surface/40 dark:bg-surface-dark/30 px-3 py-2">
                     <span className="text-sm font-semibold text-text dark:text-text-dark tabular-nums truncate">
-                        {formatMetricValue(goal.currentValue, unit)}
+                        {formatMetricValue(goal.currentValue, locale, unit)}
                     </span>
                     <span
                         className="text-sm font-semibold text-info shrink-0"
@@ -79,7 +80,7 @@ export function GoalCard({ goal }: { goal: Goal }) {
                         {goal.comparator ? COMPARATOR_GLYPH[goal.comparator] : '—'}
                     </span>
                     <span className="text-sm font-medium text-text-secondary dark:text-text-secondary-dark tabular-nums truncate">
-                        {formatMetricValue(goal.targetValue, unit)}
+                        {formatMetricValue(goal.targetValue, locale, unit)}
                     </span>
                 </div>
             )}

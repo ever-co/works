@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { Button } from '@/components/ui/button';
 import {
@@ -30,6 +31,7 @@ interface OrgInviteFormProps {
  * the dashboard with their invitation silently spent.
  */
 export function OrgInviteForm({ token, organizationName, invitedEmailMasked }: OrgInviteFormProps) {
+    const t = useTranslations('orgInvite');
     const router = useRouter();
     const [pending, startTransition] = useTransition();
     const [state, setState] = useState<AcceptOrgInviteState | null>(null);
@@ -54,17 +56,17 @@ export function OrgInviteForm({ token, organizationName, invitedEmailMasked }: O
             >
                 <p className="font-medium">
                     {state.status === 'joined'
-                        ? `You've joined ${organizationName}`
-                        : `You're already a member of ${organizationName}`}
+                        ? t('form.joined', { organizationName })
+                        : t('form.alreadyMember', { organizationName })}
                 </p>
                 <Button size="sm" onClick={() => router.push('/dashboard')}>
-                    Go to dashboard
+                    {t('form.goToDashboard')}
                 </Button>
             </div>
         );
     }
 
-    const failure = state?.status === 'error' ? state.error : null;
+    const failure = state?.status === 'error' ? failureKey(state.error) : null;
 
     return (
         <div className="space-y-3">
@@ -73,7 +75,7 @@ export function OrgInviteForm({ token, organizationName, invitedEmailMasked }: O
                     className="rounded-md border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950 p-3 text-sm"
                     data-testid="org-invite-accept-error"
                 >
-                    {explainFailure(failure, invitedEmailMasked)}
+                    {t(`failures.${failure}`, { email: invitedEmailMasked })}
                 </div>
             ) : null}
 
@@ -84,7 +86,7 @@ export function OrgInviteForm({ token, organizationName, invitedEmailMasked }: O
                 className="w-full"
                 data-testid="org-invite-accept"
             >
-                Accept invitation
+                {t('form.accept')}
             </Button>
 
             <div className="flex items-center gap-2 text-sm">
@@ -95,9 +97,9 @@ export function OrgInviteForm({ token, organizationName, invitedEmailMasked }: O
                     className="underline disabled:opacity-50"
                     data-testid="org-invite-signin"
                 >
-                    Sign in
+                    {t('form.signIn')}
                 </button>
-                <span className="text-text-secondary">or</span>
+                <span className="text-text-secondary">{t('form.or')}</span>
                 <button
                     type="button"
                     onClick={() => goToAuth('register')}
@@ -105,37 +107,40 @@ export function OrgInviteForm({ token, organizationName, invitedEmailMasked }: O
                     className="underline disabled:opacity-50"
                     data-testid="org-invite-register"
                 >
-                    create an account
+                    {t('form.createAccount')}
                 </button>
             </div>
         </div>
     );
 }
 
+type FailureKey =
+    | 'emailMismatch'
+    | 'otherOrganization'
+    | 'noEmail'
+    | 'expired'
+    | 'revoked'
+    | 'alreadyAccepted'
+    | 'notFound'
+    | 'other';
+
 /**
  * Each failure gets its own next action. Collapsing these into one message is
  * what makes an invitation flow feel broken: "wrong account" and "expired"
  * need opposite responses, and only one of them is worth emailing anyone about.
  */
-function explainFailure(error: OrgInviteError, invitedEmailMasked: string): string {
-    switch (error) {
-        case 'invitation_email_mismatch':
-            return `This invitation is for ${invitedEmailMasked}. You're signed in as a different account — sign out and back in with that address.`;
-        case 'user_already_in_another_tenant':
-            return 'Your account already belongs to another organization. Accounts cannot be moved between organizations; ask the sender to invite an address that is not in use yet.';
-        case 'account_has_no_email':
-            return 'Your account has no email address, so an email-bound invitation cannot be matched to it.';
-        case 'invitation_expired':
-            return 'This invitation has expired. Ask whoever invited you to send a new one.';
-        case 'invitation_revoked':
-            return 'This invitation was cancelled by the organization.';
-        case 'invitation_already_accepted':
-            return 'This invitation has already been used. If that was you, just sign in.';
-        case 'invitation_not_found':
-            return 'We could not find this invitation. Copy the link from your email again.';
-        default:
-            // The most common cause of an unclassified failure here is simply
-            // not being signed in, so point at the two buttons below.
-            return 'We could not accept this invitation. If you are not signed in yet, use one of the options below.';
-    }
+const FAILURES: Readonly<Partial<Record<OrgInviteError, FailureKey>>> = {
+    invitation_email_mismatch: 'emailMismatch',
+    user_already_in_another_tenant: 'otherOrganization',
+    account_has_no_email: 'noEmail',
+    invitation_expired: 'expired',
+    invitation_revoked: 'revoked',
+    invitation_already_accepted: 'alreadyAccepted',
+    invitation_not_found: 'notFound',
+};
+
+function failureKey(error: OrgInviteError): FailureKey {
+    // The most common cause of an unclassified failure here is simply
+    // not being signed in, so `other` points at the two buttons below.
+    return FAILURES[error] ?? 'other';
 }

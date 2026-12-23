@@ -66,7 +66,7 @@ export function ProfileStep({ roles, teamSize, onToggleRole, onSelectTeamSize }:
                                 data-testid={`onboarding-profile-role-${role.id}`}
                                 onClick={() => onToggleRole(role.id)}
                                 className={cn(
-                                    'group relative w-full text-left rounded-xl border bg-surface dark:bg-surface-dark p-3 transition-all',
+                                    'group relative w-full text-start rounded-xl border bg-surface dark:bg-surface-dark p-3 transition-all',
                                     'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                                     'cursor-pointer hover:border-primary/40 hover:bg-surface-secondary/40 dark:hover:bg-white/5',
                                     selected
@@ -248,7 +248,7 @@ function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
                                 <div className="min-w-0 flex-1">
                                     <p className="text-sm font-semibold text-text dark:text-text-dark truncate">
                                         {template.name}
-                                        <span className="ml-2 font-normal text-xs text-text-muted dark:text-text-muted-dark">
+                                        <span className="ms-2 font-normal text-xs text-text-muted dark:text-text-muted-dark">
                                             {template.title}
                                         </span>
                                     </p>
@@ -265,17 +265,17 @@ function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
                                 >
                                     {isCreated ? (
                                         <>
-                                            <Check className="mr-1.5 h-3.5 w-3.5" />
+                                            <Check className="me-1.5 h-3.5 w-3.5" />
                                             {t('created')}
                                         </>
                                     ) : isCreating ? (
                                         <>
-                                            <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                                            <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />
                                             {t('creating')}
                                         </>
                                     ) : (
                                         <>
-                                            <Plus className="mr-1.5 h-3.5 w-3.5" />
+                                            <Plus className="me-1.5 h-3.5 w-3.5" />
                                             {t('create')}
                                         </>
                                     )}
@@ -317,12 +317,12 @@ function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
                 >
                     {seeding ? (
                         <>
-                            <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                            <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />
                             {t('seeding')}
                         </>
                     ) : (
                         <>
-                            <Sparkles className="mr-1.5 h-3.5 w-3.5" />
+                            <Sparkles className="me-1.5 h-3.5 w-3.5" />
                             {t('seedAll')}
                         </>
                     )}

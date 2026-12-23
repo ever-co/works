@@ -47,6 +47,7 @@ export function RuntimeEnvManagement({ work }: RuntimeEnvManagementProps) {
 }
 
 function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
+    const t = useTranslations('dashboard.workDetail.deploy.runtimeEnv');
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
     const [databaseUrl, setDatabaseUrl] = useState<{
@@ -58,7 +59,7 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
     const [mode, setMode] = useState<DbMode>('custom');
     const [sharedAvailable, setSharedAvailable] = useState(false);
     const [value, setValue] = useState('');
-    const [loadError, setLoadError] = useState<string | null>(null);
+    const [loadError, setLoadError] = useState<{ message?: string } | null>(null);
     const [test, setTest] = useState<{ status: 'idle' | 'ok' | 'fail'; message?: string }>({
         status: 'idle',
     });
@@ -80,13 +81,13 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                     // (the value may exist, we just failed to read it) and
                     // disable edits while `loadError` is set.
                     setDatabaseUrl({ configured: false, masked: null });
-                    setLoadError(result.error ?? 'Failed to load runtime env');
+                    setLoadError({ message: result.error });
                 }
             })
             .catch((err: unknown) => {
                 if (cancelled) return;
                 setDatabaseUrl({ configured: false, masked: null });
-                setLoadError(err instanceof Error ? err.message : 'Failed to load runtime env');
+                setLoadError({ message: err instanceof Error ? err.message : undefined });
             });
         return () => {
             cancelled = true;
@@ -107,14 +108,10 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                 if (result.mode) setMode(result.mode);
                 if (nextMode === 'custom') setValue('');
                 setTest({ status: 'idle' });
-                toast.success(
-                    nextMode === 'shared'
-                        ? 'Switched to the Ever Works DB — redeploy to apply it to the live site.'
-                        : 'DATABASE_URL saved — redeploy to apply it to the live site.',
-                );
+                toast.success(nextMode === 'shared' ? t('switchedToShared') : t('saved'));
                 router.refresh();
             } else {
-                toast.error(result.error ?? 'Failed to save database settings');
+                toast.error(result.error ?? t('saveFailed'));
             }
         });
     };
@@ -127,8 +124,8 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
             const result = await testWorkDbConnection(work.id, next);
             setTest(
                 result.ok
-                    ? { status: 'ok', message: 'Connection succeeded.' }
-                    : { status: 'fail', message: result.error ?? 'Connection failed.' },
+                    ? { status: 'ok', message: t('testSucceeded') }
+                    : { status: 'fail', message: result.error ?? t('testFailed') },
             );
         });
     };
@@ -137,16 +134,20 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
         <div className="rounded-lg border border-border bg-card p-4">
             <div className="mb-3 flex items-center gap-2">
                 <Database className="h-4 w-4 text-muted-foreground" />
-                <h3 className="text-sm font-semibold">Database &amp; environment</h3>
+                <h3 className="text-sm font-semibold">{t('title')}</h3>
             </div>
 
             {isLoading ? (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Loader2 className="h-4 w-4 animate-spin" /> Loading…
+                    <Loader2 className="h-4 w-4 animate-spin" /> {t('loading')}
                 </div>
             ) : (
                 <div className="space-y-4">
-                    {loadError && <p className="text-sm text-destructive">{loadError}</p>}
+                    {loadError && (
+                        <p className="text-sm text-destructive">
+                            {loadError.message || t('loadFailed')}
+                        </p>
+                    )}
 
                     {/* Shared vs Custom selector (Ever Works DB only offered when available) */}
                     {sharedAvailable && (
@@ -156,16 +157,16 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                                 disabled={isPending || hasLoadError}
                                 onClick={() => setMode('shared')}
                                 icon={<Server className="h-4 w-4" />}
-                                title="Ever Works DB"
-                                subtitle="Managed for you"
+                                title={t('sharedTitle')}
+                                subtitle={t('sharedSubtitle')}
                             />
                             <ModeCard
                                 active={mode === 'custom'}
                                 disabled={isPending || hasLoadError}
                                 onClick={() => setMode('custom')}
                                 icon={<Database className="h-4 w-4" />}
-                                title="Custom DB"
-                                subtitle="Bring your own"
+                                title={t('customTitle')}
+                                subtitle={t('customSubtitle')}
                             />
                         </div>
                     )}
@@ -177,12 +178,10 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                             <Server className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                             <div>
                                 <p className="text-sm font-medium text-foreground">
-                                    You are using the Ever Works DB
+                                    {t('sharedActive')}
                                 </p>
                                 <p className="mt-0.5 text-xs text-muted-foreground">
-                                    A managed database is provisioned automatically for this Work —
-                                    no connection details needed. Switch to “Custom DB” above to use
-                                    your own.
+                                    {t('sharedNote', { custom: t('customTitle') })}
                                 </p>
                                 {!databaseUrl?.configured && (
                                     <Button
@@ -196,7 +195,7 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                                         ) : (
                                             <Server className="h-4 w-4" />
                                         )}
-                                        <span className="ml-1">Use Ever Works DB</span>
+                                        <span className="ml-1">{t('useShared')}</span>
                                     </Button>
                                 )}
                             </div>
@@ -214,12 +213,11 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                                 </p>
                             ) : hasLoadError ? (
                                 <p className="text-xs text-muted-foreground">
-                                    Current value unavailable — retry to view or change it.
+                                    {t('valueUnavailable')}
                                 </p>
                             ) : (
                                 <p className="text-xs text-muted-foreground">
-                                    Not configured — DB-backed features (logins, submissions,
-                                    favorites) are unavailable on this site until set.
+                                    {t('notConfigured')}
                                 </p>
                             )}
                             <div className="mt-2 flex gap-2">
@@ -240,7 +238,7 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                                     disabled={isPending || hasLoadError || !value.trim()}
                                     size="sm"
                                 >
-                                    Test
+                                    {t('testButton')}
                                 </Button>
                                 <Button
                                     onClick={() => apply('custom', value)}
@@ -252,7 +250,7 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                                     ) : (
                                         <Save className="h-4 w-4" />
                                     )}
-                                    <span className="ml-1">Save</span>
+                                    <span className="ml-1">{t('saveButton')}</span>
                                 </Button>
                             </div>
                             {test.status === 'ok' && (
@@ -265,9 +263,7 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                                     <XCircle className="h-3 w-3 shrink-0" /> {test.message}
                                 </p>
                             )}
-                            <p className="mt-1 text-xs text-muted-foreground">
-                                Applied on the next deploy. Stored encrypted; shown masked.
-                            </p>
+                            <p className="mt-1 text-xs text-muted-foreground">{t('hint')}</p>
                         </div>
                     )}
 
@@ -283,7 +279,7 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                     {managed.length > 0 && (
                         <div>
                             <div className="mb-1 flex items-center gap-1 text-xs font-medium text-muted-foreground">
-                                <Lock className="h-3 w-3" /> Managed by Ever Works
+                                <Lock className="h-3 w-3" /> {t('managedTitle')}
                             </div>
                             <div className="flex flex-wrap gap-1">
                                 {managed.map((name) => (
@@ -295,9 +291,7 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                                     </span>
                                 ))}
                             </div>
-                            <p className="mt-1 text-xs text-muted-foreground">
-                                Auto-generated by the platform — not editable.
-                            </p>
+                            <p className="mt-1 text-xs text-muted-foreground">{t('managedNote')}</p>
                         </div>
                     )}
                 </div>

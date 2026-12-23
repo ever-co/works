@@ -45,7 +45,7 @@ export default async function SessionPage({ sessionId }: FleetSessionPageProps) 
                     href={ROUTES.DASHBOARD_FLEET}
                     className="inline-flex items-center gap-1 text-sm text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                 >
-                    <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                    <ArrowLeft className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                     {t('detail.back')}
                 </Link>
                 <p role="status" className="text-sm text-text dark:text-text-dark">

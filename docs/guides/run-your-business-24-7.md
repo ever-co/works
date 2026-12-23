@@ -228,7 +228,7 @@ Mechanics worth knowing:
 
 - The dispatcher runs every `AGENT_DISPATCH_INTERVAL_MINUTES` (**default 1**) and picks up Agents whose next heartbeat is due. When a run ends, the next slot is the next cron match after that moment, so a late or long run skips the slots it missed instead of shifting your cadence.
 - `manual` means the Agent has no heartbeat: nothing dispatches it on a schedule, it does not appear in the Schedules view, and `POST /api/agents/:id/run-now` runs one heartbeat on demand.
-- The API refuses to save a cron expression it cannot parse, or one with no time in the next 400 days (`Invalid heartbeatCadence`), so a typo never leaves an Agent silently not firing.
+- The API refuses to save a cron expression it cannot parse, or one with no time in the next 400 days, eight years for one on 29 February (`Invalid heartbeatCadence`), so a typo never leaves an Agent silently not firing.
 - The Agent Dashboard tab shows **Heartbeat** and **Next heartbeat** as stat tiles, and every heartbeat also appears in the account-wide Schedules view (below).
 - **Idle behavior** — _Propose work_, _Do nothing_ or _Observe only_ — decides what an idle tick is allowed to become.
 

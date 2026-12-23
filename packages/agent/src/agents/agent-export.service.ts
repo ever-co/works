@@ -65,19 +65,53 @@ export const SCHEDULE_NOT_IMPORTED_WARNING =
 export const SCHEDULE_KEPT_WARNING =
     'The schedule was not imported because it has no upcoming time. The Agent keeps the one it had.';
 
+export const SCHEDULE_TOO_LONG_NOT_IMPORTED_WARNING =
+    'The schedule was not imported because it is longer than 64 characters. Set a new one on the Agent.';
+
+export const SCHEDULE_TOO_LONG_KEPT_WARNING =
+    'The schedule was not imported because it is longer than 64 characters. The Agent keeps the one it had.';
+
+/** The longest schedule an Agent stores, as a save allows. */
+const CADENCE_MAX_LENGTH = 64;
+
+/** Why a save would refuse an imported schedule. */
+type ScheduleRefusal = 'too-long' | 'no-upcoming-time';
+
+const SCHEDULE_NOT_IMPORTED_WARNINGS: Record<ScheduleRefusal, string> = {
+    'too-long': SCHEDULE_TOO_LONG_NOT_IMPORTED_WARNING,
+    'no-upcoming-time': SCHEDULE_NOT_IMPORTED_WARNING,
+};
+
+const SCHEDULE_KEPT_WARNINGS: Record<ScheduleRefusal, string> = {
+    'too-long': SCHEDULE_TOO_LONG_KEPT_WARNING,
+    'no-upcoming-time': SCHEDULE_KEPT_WARNING,
+};
+
 /**
- * The envelope's schedule when a save would accept it (none, manual, or a schedule with an
- * upcoming time), otherwise none, so the rest of the Agent still imports.
+ * Why a save would refuse the envelope's schedule, or null when it would accept it (none,
+ * manual, or a schedule of at most 64 characters with an upcoming time). A refused schedule
+ * is left out, so the rest of the Agent still imports.
  */
-function importableCadence(cadence: string | null): string | null {
+function scheduleRefusal(cadence: string | null): ScheduleRefusal | null {
     if (!isScheduledCadence(cadence)) {
-        return cadence;
+        return null;
+    }
+    if (cadence.length > CADENCE_MAX_LENGTH) {
+        return 'too-long';
     }
     const next = computeNextHeartbeat(cadence, new Date());
     if (next === null) {
+        return 'no-upcoming-time';
+    }
+    return null;
+}
+
+/** When an Agent on `cadence` runs next, counted from now, as a save sets it. */
+function nextRunOf(cadence: string | null): Date | null {
+    if (!isScheduledCadence(cadence)) {
         return null;
     }
-    return cadence;
+    return computeNextHeartbeat(cadence, new Date());
 }
 
 /**
@@ -437,9 +471,13 @@ export class AgentExportService {
 
         let finalSlug = originalSlug;
         let conflictResolution: AgentImportResult['conflictResolution'] = 'none';
-        const heartbeatCadence = importableCadence(envelope.runtime.heartbeatCadence);
+        const refusal = scheduleRefusal(envelope.runtime.heartbeatCadence);
+        const scheduleLeftOut = refusal !== null;
+        let heartbeatCadence = envelope.runtime.heartbeatCadence;
+        if (scheduleLeftOut) {
+            heartbeatCadence = null;
+        }
         const warnings: string[] = [];
-        const scheduleLeftOut = heartbeatCadence !== envelope.runtime.heartbeatCadence;
 
         if (conflict) {
             if (mode === 'skip') {
@@ -460,8 +498,8 @@ export class AgentExportService {
                 // A refused save leaves the schedule as it was, and so does an
                 // overwrite: writing none would stop an Agent that runs on its own.
                 await this.applyEnvelopeToExisting(conflict, envelope, !scheduleLeftOut);
-                if (scheduleLeftOut) {
-                    warnings.push(SCHEDULE_KEPT_WARNING);
+                if (refusal !== null) {
+                    warnings.push(SCHEDULE_KEPT_WARNINGS[refusal]);
                 }
                 conflictResolution = 'overwritten';
                 const refreshed = (await this.agents.findByIdAndUser(
@@ -514,8 +552,8 @@ export class AgentExportService {
                 ? AgentAvatarMode.INITIALS
                 : envelope.avatar.mode;
 
-        if (scheduleLeftOut) {
-            warnings.push(SCHEDULE_NOT_IMPORTED_WARNING);
+        if (refusal !== null) {
+            warnings.push(SCHEDULE_NOT_IMPORTED_WARNINGS[refusal]);
         }
         const created = await this.agents.create({
             userId,
@@ -797,6 +835,17 @@ export class AgentExportService {
         };
         if (writeSchedule) {
             patch.heartbeatCadence = envelope.runtime.heartbeatCadence;
+            // As on a save: an active Agent given a new schedule runs at its
+            // next time, not at the time the old schedule had set. A file
+            // without the field leaves the schedule as it was.
+            const fileHasSchedule = envelope.runtime.heartbeatCadence !== undefined;
+            const differsFromAgent =
+                envelope.runtime.heartbeatCadence !== (target.heartbeatCadence ?? null);
+            const scheduleChanged = fileHasSchedule && differsFromAgent;
+            const runsOnSchedule = target.status === AgentStatus.ACTIVE;
+            if (scheduleChanged && runsOnSchedule) {
+                patch.nextHeartbeatAt = nextRunOf(envelope.runtime.heartbeatCadence);
+            }
         }
         await this.agents.updateById(target.id, patch);
     }

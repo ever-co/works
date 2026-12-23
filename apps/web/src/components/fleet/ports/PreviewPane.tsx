@@ -171,12 +171,12 @@ export function PreviewPane({
             <header className="flex items-center gap-2 border-b border-border px-3 py-2 text-sm dark:border-border-dark">
                 <span className="font-medium">{t('title', { name: nodeName, port })}</span>
                 {phase === 'live' && (
-                    <span className="ml-auto flex items-center gap-1 text-xs font-semibold text-success">
+                    <span className="ms-auto flex items-center gap-1 text-xs font-semibold text-success">
                         <span className="h-2 w-2 rounded-full bg-success" aria-hidden />
                         {t('live')}
                     </span>
                 )}
-                <span className={phase === 'live' ? '' : 'ml-auto'}>
+                <span className={phase === 'live' ? '' : 'ms-auto'}>
                     <Button
                         variant="ghost"
                         size="icon"

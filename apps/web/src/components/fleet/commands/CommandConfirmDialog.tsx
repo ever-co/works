@@ -54,7 +54,10 @@ export function CommandConfirmDialog({
                     <DialogDescription>{t('description')}</DialogDescription>
                 </DialogHeader>
                 <div className="space-y-3">
-                    <pre className="overflow-auto whitespace-pre-wrap break-words rounded bg-black/5 p-2 font-mono text-xs text-text dark:bg-white/5 dark:text-text-dark">
+                    <pre
+                        dir="ltr"
+                        className="overflow-auto whitespace-pre-wrap break-words rounded bg-black/5 p-2 font-mono text-xs text-text dark:bg-white/5 dark:text-text-dark"
+                    >
                         {`$ ${details.command}`}
                     </pre>
                     <ul className="space-y-1 text-sm" data-testid="fleet-command-confirm-lines">

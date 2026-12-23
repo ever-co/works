@@ -130,7 +130,7 @@ export function NeedsALookList({
                     className="text-xs font-semibold uppercase tracking-wide text-text-muted dark:text-text-muted-dark"
                 >
                     {t('heading')}
-                    {!failed && items.length > 0 && <span className="ml-1">({items.length})</span>}
+                    {!failed && items.length > 0 && <span className="ms-1">({items.length})</span>}
                     {/* Never "nothing" for a read that failed or was cut short. */}
                     {!failed && (
                         <span className="sr-only">{`. ${t(
@@ -221,11 +221,11 @@ export function NeedsALookList({
                                         <span className="mx-1.5 text-text-muted dark:text-text-muted-dark">
                                             ·
                                         </span>
-                                        {item.title}
+                                        <bdi>{item.title}</bdi>
                                     </p>
                                     {(item.detail || item.since) && (
                                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                                            {item.detail}
+                                            <bdi>{item.detail}</bdi>
                                             {item.detail && ' · '}
                                             <span
                                                 title={

@@ -115,7 +115,9 @@ export function RunContainerDialog({
                                         })
                                     }
                                 />
-                                <span aria-hidden>→</span>
+                                <span aria-hidden className="inline-block rtl:-scale-x-100">
+                                    →
+                                </span>
                                 <input
                                     className={FIELD}
                                     inputMode="numeric"
@@ -248,7 +250,9 @@ export function RunContainerDialog({
                                         })
                                     }
                                 />
-                                <span aria-hidden>→</span>
+                                <span aria-hidden className="inline-block rtl:-scale-x-100">
+                                    →
+                                </span>
                                 <input
                                     className={FIELD}
                                     aria-label={t('volumeTarget')}
@@ -345,6 +349,7 @@ export function RunContainerDialog({
                                 {t('preview')}
                             </span>
                             <code
+                                dir="ltr"
                                 className="block break-all rounded bg-surface-secondary dark:bg-surface-secondary-dark p-2 font-mono text-xs"
                                 data-testid="fleet-docker-run-preview"
                             >

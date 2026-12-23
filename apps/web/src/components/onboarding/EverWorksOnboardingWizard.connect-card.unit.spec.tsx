@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render as renderPlain, screen, waitFor, within } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import { renderInEnglish as render } from '@/lib/__tests__/english-texts';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 import userEvent from '@testing-library/user-event';
 import { ONBOARDING_DEFAULT_STATE } from '@ever-works/contracts/api';
 import type { OnboardingCatalogResponse, OnboardingStateResponse } from '@ever-works/contracts/api';
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
-}));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({
         href,
@@ -91,8 +91,8 @@ const SUGGESTION: ConnectSuggestion = {
     needsOperator: false,
 };
 
-function renderWizard(connectSuggestion?: ConnectSuggestion | null) {
-    render(
+function wizard(connectSuggestion?: ConnectSuggestion | null) {
+    return (
         <EverWorksOnboardingWizard
             open
             initialState={STATE}
@@ -102,8 +102,12 @@ function renderWizard(connectSuggestion?: ConnectSuggestion | null) {
             initialDeviceAuthStatuses={{}}
             connectSuggestion={connectSuggestion}
             onClose={vi.fn()}
-        />,
+        />
     );
+}
+
+function renderWizard(connectSuggestion?: ConnectSuggestion | null) {
+    render(wizard(connectSuggestion));
 }
 
 const onWelcome = () => screen.findByText('Welcome to Ever Works');
@@ -172,5 +176,24 @@ describe('EverWorksOnboardingWizard — the optional "Connect to Ever Platform" 
         renderWizard(SUGGESTION);
         expect(await screen.findByTestId('onboarding-quick-start')).toBeInTheDocument();
         expect(screen.queryByTestId('connect-ever-platform-card')).toBeNull();
+    });
+});
+
+describe('EverWorksOnboardingWizard: the list of steps', () => {
+    it("names every step in the page's language", async () => {
+        const german = localeMessages('de');
+        const { steps } = german.onboarding.setup;
+        renderPlain(
+            <NextIntlClientProvider locale="de" timeZone="UTC" messages={german}>
+                {wizard()}
+            </NextIntlClientProvider>,
+        );
+
+        const list = within(await screen.findByRole('navigation'));
+        const names = list.getAllByRole('button').map((button) => button.textContent);
+
+        expect(names).toContain(`1${steps.welcome}`);
+        expect(names).toContain(`2${steps['ai-choice']}`);
+        expect(names.filter((name) => name?.includes('onboarding.'))).toEqual([]);
     });
 });

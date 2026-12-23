@@ -61,7 +61,11 @@ it('breaks a long image name before it pushes the actions out of the table', asy
     render(<DockerTab node={node} flags={{}} />);
 
     const image = await screen.findByText('registry.example.com/northwind/garden-web:2026.12.1');
-    expect(image).toHaveClass('min-w-[9rem]', 'max-w-[12rem]', '[overflow-wrap:anywhere]');
+    expect(image.closest('td')).toHaveClass(
+        'min-w-[9rem]',
+        'max-w-[12rem]',
+        '[overflow-wrap:anywhere]',
+    );
     const actions = screen
         .getByTestId('fleet-docker-container')
         .querySelector('td:last-child > div');

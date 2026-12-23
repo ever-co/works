@@ -13,7 +13,7 @@ import type { UserPlugin } from '@/lib/api/plugins';
 import { OnboardingPageClient } from './onboarding-page-client';
 import { getDemoConfig } from '@/lib/feature-flags/demo';
 import { redirect } from '@/i18n/navigation';
-import { getLocale } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { ROUTES } from '@/lib/constants';
 import { AnonymousOnboardingBootstrap } from './anonymous-bootstrap';
 import { getSaveAccountStripForRequest } from '@/lib/anonymous/save-account-strip';
@@ -26,10 +26,13 @@ import { getSaveAccountStripForRequest } from '@/lib/anonymous/save-account-stri
 // page. Never statically rendered: depends on the auth cookie.
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-    title: 'Get started',
-    robots: { index: false, follow: false }, // never index the funnel URL
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('metadata.pages');
+    return {
+        title: t('onboarding'),
+        robots: { index: false, follow: false }, // never index the funnel URL
+    };
+}
 
 const FALLBACK_CATALOG: OnboardingCatalogResponse = {
     ai: [],

@@ -104,7 +104,8 @@ export function SessionActionsLedger({
                                     rel="noopener noreferrer"
                                     className="text-primary hover:underline"
                                 >
-                                    → #{entry.prNumber}
+                                    <span className="inline-block rtl:-scale-x-100">→</span>{' '}
+                                    {`#${entry.prNumber}`}
                                 </a>
                             ) : null}
                             {entry.delivery === 'undelivered' ? (
