@@ -12,6 +12,7 @@ vi.mock('next-intl/navigation', () => ({
     createNavigation: () => ({
         Link: ({ href, children, ...props }: React.ComponentProps<'a'> & { href: unknown }) => (
             <a
+                data-router-link=""
                 {...props}
                 href={
                     typeof href === 'string'
@@ -98,6 +99,41 @@ describe('workspace-aware navigation', () => {
             'href',
             '/org/ever/agents',
         );
+    });
+
+    it.each([
+        ['/activity', '/org/ever/tasks/1'],
+        ['/org/yo/activity', '/org/ever/tasks/1'],
+    ])('loads a new document for a link from %s into another workspace', (page, href) => {
+        navigationMocks.pathname = page;
+        const onClick = vi.fn((event: React.MouseEvent) => event.preventDefault());
+        render(
+            <Link href={href} className="font-medium" prefetch={false} onClick={onClick}>
+                Order the seeds
+            </Link>,
+        );
+
+        const link = screen.getByRole('link', { name: 'Order the seeds' });
+        expect(link).not.toHaveAttribute('data-router-link');
+        expect(link).not.toHaveAttribute('prefetch');
+        expect(link).toHaveAttribute('href', href);
+        expect(link).toHaveClass('font-medium');
+        fireEvent.click(link);
+        expect(onClick).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+        ['/activity', '/tasks/1', '/tasks/1'],
+        ['/org/ever/activity', '/org/ever/tasks/1', '/org/ever/tasks/1'],
+        ['/org/ever/activity', '/tasks/1', '/org/ever/tasks/1'],
+        ['/org/ever/activity', '/login', '/login'],
+    ])('keeps the router for a link from %s to %s', (page, href, target) => {
+        navigationMocks.pathname = page;
+        render(<Link href={href}>Order the seeds</Link>);
+
+        const link = screen.getByRole('link', { name: 'Order the seeds' });
+        expect(link).toHaveAttribute('data-router-link');
+        expect(link).toHaveAttribute('href', target);
     });
 
     it('applies the workspace transform through push, replace, and prefetch', () => {

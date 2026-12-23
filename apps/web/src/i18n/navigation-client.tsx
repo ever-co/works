@@ -1,7 +1,12 @@
 'use client';
 
 import { forwardRef, useMemo, type ComponentProps, type ComponentRef } from 'react';
-import { buildWorkspaceHref, isWorkspaceExitPath, parseWorkspacePath } from '@/lib/workspace-scope';
+import {
+    buildWorkspaceHref,
+    isWorkspaceExitPath,
+    parseWorkspacePath,
+    serializeWorkspaceScope,
+} from '@/lib/workspace-scope';
 import { navigationBase } from './navigation-base';
 
 type LinkProps = ComponentProps<typeof navigationBase.Link>;
@@ -56,11 +61,37 @@ export function withWorkspaceHref<T extends WorkspaceNavigableHref>(
     ) as T;
 }
 
-/** Workspace-aware drop-in replacement for next-intl's Link. */
+function leadsIntoAnotherOrganization(href: LinkHref, currentPathname: string): href is string {
+    const namesOrganization = typeof href === 'string' && href.startsWith('/org/');
+    if (!namesOrganization) return false;
+    try {
+        const target = serializeWorkspaceScope(parseWorkspacePath(href));
+        return target !== serializeWorkspaceScope(parseWorkspacePath(currentPathname));
+    } catch {
+        return false;
+    }
+}
+
+const ROUTER_PROPS = new Set(['locale', 'onNavigate', 'prefetch', 'replace', 'scroll', 'shallow']);
+
+function anchorProps(props: Omit<LinkProps, 'href'>): ComponentProps<'a'> {
+    const own = Object.entries(props).filter(([name]) => !ROUTER_PROPS.has(name));
+    return Object.fromEntries(own);
+}
+
+/**
+ * Workspace-aware drop-in replacement for next-intl's Link.
+ *
+ * A link into another workspace loads a new document, as the workspace switcher does. Otherwise a
+ * save still waiting on this page would be sent to the new address and run in that workspace.
+ */
 export const Link = forwardRef<ComponentRef<typeof navigationBase.Link>, LinkProps>(
     function WorkspaceLink({ href, ...props }, ref) {
         const pathname = navigationBase.usePathname();
         const scopedHref = withWorkspaceHref(href as WorkspaceNavigableHref, pathname) as LinkHref;
+        if (leadsIntoAnotherOrganization(scopedHref, pathname)) {
+            return <a ref={ref} {...anchorProps(props)} href={scopedHref} />;
+        }
         return <navigationBase.Link ref={ref} href={scopedHref} {...props} />;
     },
 );
