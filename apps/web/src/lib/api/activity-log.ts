@@ -13,6 +13,8 @@ export interface ActivityLogEntry {
     metadata?: Record<string, any>;
     ipAddress?: string;
     userAgent?: string;
+    /** The Organization of the row: `null` for the personal workspace. */
+    organizationId?: string | null;
     createdAt: string;
     updatedAt: string;
     work?: {

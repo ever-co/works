@@ -108,6 +108,7 @@ export function KbOriginalsPanel({ workId, refreshToken = 0 }: KbOriginalsPanelP
                             aria-hidden="true"
                         />
                         <span
+                            dir="auto"
                             className="truncate text-xs font-medium text-text dark:text-text-dark"
                             title={upload.originalFilename}
                         >

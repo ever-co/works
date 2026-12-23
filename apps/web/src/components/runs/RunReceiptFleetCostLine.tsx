@@ -23,9 +23,9 @@ export function RunReceiptFleetCostLine({
     const cost = usageMoney(usage.costCents, locale);
     const figures = {
         computer: usage.nodeName,
-        in: usageTokens(usage.tokens.in),
-        out: usageTokens(usage.tokens.out),
-        cache: usageTokens(usageCacheTokens(usage.tokens)),
+        in: usageTokens(usage.tokens.in, locale),
+        out: usageTokens(usage.tokens.out, locale),
+        cache: usageTokens(usageCacheTokens(usage.tokens), locale),
     };
     return (
         <div

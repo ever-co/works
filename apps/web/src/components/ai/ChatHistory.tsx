@@ -64,7 +64,7 @@ export function ChatHistory({ onClose }: ChatHistoryProps) {
                         'transition-colors cursor-pointer',
                     )}
                 >
-                    <ArrowLeft className="w-4 h-4" />
+                    <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
                 </button>
                 <span className="text-sm font-medium text-text dark:text-white">
                     {t('history')}

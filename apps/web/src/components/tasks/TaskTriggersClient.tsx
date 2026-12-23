@@ -479,7 +479,7 @@ export function TaskTriggersClient({
             </div>
 
             {triggers.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-border py-10 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
+                <p className="rounded-lg border border-dashed border-border px-4 py-10 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
                     {t('empty')}
                 </p>
             ) : (

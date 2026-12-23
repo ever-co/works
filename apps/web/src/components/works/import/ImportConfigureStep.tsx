@@ -579,7 +579,7 @@ export function ImportConfigureStep({
                     size="lg"
                     className="px-6"
                 >
-                    <ArrowLeft className="w-5 h-5" />
+                    <ArrowLeft className="w-5 h-5 rtl:rotate-180" />
                     {t('backButton')}
                 </Button>
                 <Button

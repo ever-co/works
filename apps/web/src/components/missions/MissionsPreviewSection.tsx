@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
-import { StatusPill } from '@/components/work-agent';
+import { MissionStatusPill } from './MissionStatusPill';
 import type { Mission } from '@/lib/api/missions';
 import type { WorkProposal } from '@/lib/api/work-proposals';
 
@@ -178,7 +178,7 @@ function MissionPreviewCard({
 
             {/* Badges */}
             <div className="flex flex-wrap items-center gap-1.5">
-                <StatusPill status={mission.status} />
+                <MissionStatusPill status={mission.status} />
                 {isScheduled && (
                     <span className="inline-flex items-center gap-1 rounded-full border border-info/25 bg-info/8 dark:bg-info/12 px-1.5 py-0.5 text-[10px] font-normal text-info">
                         <CalendarClock className="w-3 h-3" />

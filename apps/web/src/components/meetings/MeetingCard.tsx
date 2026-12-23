@@ -55,7 +55,7 @@ export function MeetingCard({ meeting }: { meeting: Meeting }) {
                         </p>
                     ) : null}
                 </div>
-                <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-text-muted opacity-0 transition-opacity group-hover:opacity-100 dark:text-text-muted-dark" />
+                <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-text-muted opacity-0 transition-opacity group-hover:opacity-100 dark:text-text-muted-dark rtl:rotate-180" />
             </div>
 
             <div className="mb-3 flex items-center gap-2 rounded-lg border border-border/50 bg-surface/40 px-3 py-2 dark:border-border-dark/50 dark:bg-surface-dark/30">

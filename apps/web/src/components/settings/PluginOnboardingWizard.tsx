@@ -682,7 +682,7 @@ export function PluginOnboardingWizard({
                             onClick={() => setStep((current) => current + 1)}
                         >
                             {tWizard('continue')}
-                            <ArrowRight className="w-4 h-4" />
+                            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                         </Button>
                     </div>
                 )}

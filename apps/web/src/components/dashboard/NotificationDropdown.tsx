@@ -1,5 +1,6 @@
 'use client';
 
+import { TextArrow } from '@/components/ui/text-arrow';
 import { useRouter } from '@/i18n/navigation';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslations } from 'next-intl';
@@ -120,7 +121,7 @@ function NotificationItem({
                         </span>
                         {notification.actionUrl && notification.actionLabel && (
                             <span className="text-xs font-medium text-primary dark:text-primary-dark">
-                                {notification.actionLabel} &rarr;
+                                {notification.actionLabel} <TextArrow />
                             </span>
                         )}
                     </div>

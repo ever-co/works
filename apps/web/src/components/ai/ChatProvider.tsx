@@ -11,7 +11,7 @@ import {
 } from 'react';
 import { useChat, type UIMessage } from '@ai-sdk/react';
 import { DefaultChatTransport } from 'ai';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import type { ProviderOption } from '@/lib/api/types-only';
 import { getGlobalFormSchema } from '@/app/actions/dashboard/generator-form';
@@ -238,6 +238,7 @@ export const transport = new DefaultChatTransport({
 
 export function ChatProvider({ children }: { children: React.ReactNode }) {
     const t = useTranslations('dashboard.aiChat');
+    const locale = useLocale();
     const pathname = usePathname();
     const pathnameRef = useRef(pathname);
     const [providers, setProviders] = useState<ProviderOption[]>([]);
@@ -536,12 +537,13 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
                         ...(selectedModelRef.current ? { model: selectedModelRef.current } : {}),
                         conversationId: conversationIdRef.current,
                         currentPageUrl: pathnameRef.current,
+                        locale,
                         attachmentIds: attachmentUploadIds(refs),
                     },
                 },
             );
         },
-        [t, updateConversationId],
+        [locale, t, updateConversationId],
     );
 
     const resetChat = useCallback(() => {

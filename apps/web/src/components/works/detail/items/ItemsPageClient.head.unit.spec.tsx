@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
@@ -28,6 +28,10 @@ vi.mock('./ItemsEmptyState', () => ({ ItemsEmptyState: () => null }));
 import { ItemsPageClient } from './ItemsPageClient';
 
 describe('ItemsPageClient: the head on a phone', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     it('moves the buttons under the text instead of squeezing the text', () => {
         render(<ItemsPageClient workId="w-1" />);
         const text = screen.getByRole('heading', { level: 2, name: 'title' }).parentElement;
@@ -36,5 +40,27 @@ describe('ItemsPageClient: the head on a phone', () => {
         expect(screen.getByRole('button', { name: 'addItem' }).parentElement).toHaveClass(
             'flex-wrap',
         );
+    });
+
+    it('scrolls the row of views in itself instead of the whole page', () => {
+        render(<ItemsPageClient workId="w-1" />);
+        const views = screen.getByRole('navigation', { name: 'tabs.navigationLabel' });
+        expect(views.parentElement).toHaveClass('max-w-full', 'overflow-x-auto');
+    });
+
+    it('brings a chosen view past the edge of the row fully into sight', () => {
+        vi.spyOn(HTMLDivElement.prototype, 'getBoundingClientRect').mockReturnValue(
+            new DOMRect(0, 0, 340, 40),
+        );
+        vi.spyOn(HTMLButtonElement.prototype, 'getBoundingClientRect').mockReturnValue(
+            new DOMRect(310, 0, 90, 30),
+        );
+        render(<ItemsPageClient workId="w-1" />);
+        const row = screen.getByRole('navigation', { name: 'tabs.navigationLabel' }).parentElement!;
+        row.scrollLeft = 0;
+
+        fireEvent.click(screen.getByRole('button', { name: 'tabs.tags' }));
+
+        expect(row.scrollLeft).toBe(60);
     });
 });

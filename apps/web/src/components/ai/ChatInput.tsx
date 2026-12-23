@@ -472,7 +472,7 @@ export function ChatInput({
                                         'disabled:cursor-not-allowed disabled:opacity-40',
                                     )}
                                 >
-                                    <SendHorizonal className="w-3.5 h-3.5" />
+                                    <SendHorizonal className="w-3.5 h-3.5 rtl:rotate-180" />
                                 </button>
                             )}
                         </div>

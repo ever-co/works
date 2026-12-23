@@ -187,6 +187,7 @@ export function MemoryFilePreview({ row, onClose }: MemoryFilePreviewProps) {
                             </div>
                         ) : wantsText && textState !== 'failed' ? (
                             <pre
+                                dir="auto"
                                 data-testid="memory-files-preview-text"
                                 className="whitespace-pre-wrap break-words rounded border border-card-border dark:border-white/9 p-3 text-xs text-text dark:text-text-dark"
                             >

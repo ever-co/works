@@ -109,9 +109,13 @@ describe('sessions.shared (FL-04 P1b)', () => {
 
     it('says how long a session ran', () => {
         const now = new Date('2026-10-21T10:05:00.000Z');
-        expect(sessionElapsed(view(), now)).toBe('1 h 05 min');
-        expect(sessionElapsed(view({ startedAt: '2026-10-21T10:04:30.000Z' }), now)).toBe('30 s');
-        expect(sessionElapsed(view({ endedAt: '2026-10-21T09:12:00.000Z' }), now)).toBe('12 min');
+        expect(sessionElapsed(view(), now, 'en')).toBe('1 h 05 min');
+        expect(sessionElapsed(view({ startedAt: '2026-10-21T10:04:30.000Z' }), now, 'en')).toBe(
+            '30 s',
+        );
+        expect(sessionElapsed(view({ endedAt: '2026-10-21T09:12:00.000Z' }), now, 'en')).toBe(
+            '12 min',
+        );
     });
 
     it('groups live before ended and counts the owner limit', () => {

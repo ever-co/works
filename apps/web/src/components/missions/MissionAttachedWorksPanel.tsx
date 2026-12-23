@@ -249,7 +249,7 @@ export function MissionAttachedWorksPanel({
                                             <span className="truncate text-sm text-text dark:text-text-dark group-hover:text-primary transition-colors">
                                                 {primaryLabel}
                                             </span>
-                                            <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                            <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 opacity-0 group-hover:opacity-100 transition-opacity rtl:rotate-180" />
                                         </span>
                                         {secondaryLabel && (
                                             <span className="block truncate text-[11px] text-text-muted dark:text-text-muted-dark">

@@ -1,5 +1,6 @@
 'use client';
 
+import { AGENT_STATUS_KEYS } from '@/components/agents/agent-status-keys';
 import { RecordVisibilityPanel } from '@/components/record-visibility';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -349,6 +350,7 @@ export function IdeaDetailClient({
     const t = useTranslations('dashboard.proposals');
     const tPage = useTranslations('dashboard.ideasPage');
     const tDetail = useTranslations('dashboard.ideasPage.detail');
+    const tAgent = useTranslations('dashboard.agentsPage.card');
     const locale = useLocale();
     const router = useRouter();
 
@@ -572,7 +574,7 @@ export function IdeaDetailClient({
                         href={ROUTES.DASHBOARD_IDEAS}
                         className="inline-flex min-w-0 items-center gap-1 text-xs text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark transition-colors"
                     >
-                        <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
+                        <ChevronLeft className="w-3.5 h-3.5 shrink-0 rtl:rotate-180" />
                         <span className="truncate">{tPage('title')}</span>
                     </Link>
 
@@ -868,7 +870,7 @@ export function IdeaDetailClient({
                                                     )}
                                                 </span>
                                             )}
-                                            <ArrowRight className="w-3.5 h-3.5 shrink-0 text-text-muted" />
+                                            <ArrowRight className="w-3.5 h-3.5 shrink-0 text-text-muted rtl:rotate-180" />
                                         </Link>
                                     </li>
                                 ))}
@@ -918,7 +920,7 @@ export function IdeaDetailClient({
                                                     {agent.name}
                                                 </span>
                                                 <span className="shrink-0 rounded-full border border-border dark:border-border-dark px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
-                                                    {agent.status}
+                                                    {tAgent(AGENT_STATUS_KEYS[agent.status])}
                                                 </span>
                                             </Link>
                                             {/* Only ASSIGNED Agents can be taken off the
@@ -1060,7 +1062,7 @@ export function IdeaDetailClient({
                                 className="mt-4 inline-flex max-w-full items-center gap-0.5 text-xs font-medium text-success hover:text-success/80 transition-colors"
                             >
                                 <span className="min-w-0 truncate">{t('actions.viewWork')}</span>
-                                <ChevronRight className="w-3 h-3 shrink-0" />
+                                <ChevronRight className="w-3 h-3 shrink-0 rtl:rotate-180" />
                             </Link>
                         )}
                     </section>

@@ -30,6 +30,14 @@ interface PackageEntry {
     mode?: number;
 }
 
+/** Packages come from the registry only. Decision record 003 says why `pacote` must not get anything else. */
+const REGISTRY_ONLY: RegistryOptions = {
+    allowDirectory: 'none',
+    allowFile: 'none',
+    allowGit: 'none',
+    allowRemote: 'none',
+};
+
 const READ_WRITE = 0o666;
 const EXECUTABLE = 0o111;
 
@@ -44,10 +52,11 @@ export async function loadNpmPackageClient(): Promise<NpmPackageClient> {
     const registry = mod.default ?? mod;
 
     return {
-        manifest: (spec, opts) => registry.manifest(spec, opts),
+        manifest: (spec, opts) => registry.manifest(spec, { ...opts, ...REGISTRY_ONLY }),
         extract: async (spec, dest, opts) => {
-            const manifest = await registry.manifest(spec, opts);
-            const tarball = await registry.tarball(spec, opts);
+            const registryOptions = { ...opts, ...REGISTRY_ONLY };
+            const manifest = await registry.manifest(spec, registryOptions);
+            const tarball = await registry.tarball(spec, registryOptions);
             const executables = Object.values(manifest.bin ?? {});
             await rm(dest, { recursive: true, force: true });
             await mkdir(dest, { recursive: true });

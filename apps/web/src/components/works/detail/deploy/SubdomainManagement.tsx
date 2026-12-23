@@ -203,7 +203,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                         {t('editLabel')}
                                     </label>
                                     <div className="flex gap-2">
-                                        <div className="flex-1 flex items-center gap-1">
+                                        <div dir="ltr" className="flex-1 flex items-center gap-1">
                                             <Input
                                                 id={`subdomain-input-${work.id}`}
                                                 value={value}

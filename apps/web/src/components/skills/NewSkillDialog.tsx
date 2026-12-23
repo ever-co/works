@@ -282,7 +282,10 @@ export function NewSkillDialog({
                             className="gap-1.5"
                         >
                             {t('startFromScratch')}
-                            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            <ChevronRight
+                                className="w-3.5 h-3.5 rtl:rotate-180"
+                                aria-hidden="true"
+                            />
                         </Button>
                     </div>
                 </section>
@@ -366,7 +369,10 @@ export function NewSkillDialog({
                                 onClick={() => setStep('template')}
                                 className="gap-1.5"
                             >
-                                <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                                <ChevronLeft
+                                    className="w-3.5 h-3.5 rtl:rotate-180"
+                                    aria-hidden="true"
+                                />
                                 {t('back')}
                             </Button>
                         ) : (
@@ -391,7 +397,10 @@ export function NewSkillDialog({
                                 className="gap-1.5"
                             >
                                 {t('next')}
-                                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                <ChevronRight
+                                    className="w-3.5 h-3.5 rtl:rotate-180"
+                                    aria-hidden="true"
+                                />
                             </Button>
                         </div>
                     </div>
@@ -505,7 +514,10 @@ export function NewSkillDialog({
                             onClick={() => setStep('scope')}
                             className="gap-1.5"
                         >
-                            <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                            <ChevronLeft
+                                className="w-3.5 h-3.5 rtl:rotate-180"
+                                aria-hidden="true"
+                            />
                             {t('back')}
                         </Button>
                         <Button

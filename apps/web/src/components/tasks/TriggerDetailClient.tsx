@@ -223,7 +223,7 @@ export function TriggerDetailClient({
                         {curlOpen ? (
                             <ChevronDown className="h-3.5 w-3.5" />
                         ) : (
-                            <ChevronRight className="h-3.5 w-3.5" />
+                            <ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" />
                         )}
                         {t('curlTitle')}
                     </button>
