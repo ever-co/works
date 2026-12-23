@@ -16303,9 +16303,9 @@
         },
         "channels": {
             "title": "قنوات الإشعارات",
-            "subtitle": "اتصل بـ Discord أو Slack أو Telegram أو WhatsApp أو Novu لتسليم الإشعارات عبر قنوات متعددة.",
+            "subtitle": "اربط Discord أو Slack أو Telegram أو WhatsApp أو Novu لتصلك الإشعارات عبر عدة قنوات.",
             "addChannel": "إضافة قناة",
-            "empty": "لا توجد قنوات بعد. أضف webhook Discord أو webhook وارد Slack أو روبوت Telegram أو سير عمل Novu لبدء توزيع الإشعارات خارج التطبيق.",
+            "empty": "لا توجد قنوات بعد. أضف خطّاف ويب من Discord أو خطّاف ويب واردًا من Slack أو روبوت Telegram أو سير عمل في Novu لتصلك الإشعارات خارج التطبيق أيضًا.",
             "columns": {
                 "name": "الاسم",
                 "provider": "المزود",
@@ -16313,13 +16313,44 @@
             },
             "actions": {
                 "test": "اختبار",
+                "testing": "جارٍ الاختبار…",
                 "edit": "تعديل",
                 "disable": "تعطيل",
-                "remove": "إزالة"
+                "remove": "إزالة",
+                "removing": "جارٍ الإزالة…"
             },
             "testResult": {
-                "delivered": "تم التوصيل ✓",
-                "failed": "فشل الاختبار"
+                "delivered": "تم تسليم الاختبار ✓",
+                "failed": "فشل الاختبار",
+                "sent": "تم الإرسال",
+                "sentDelivered": "تم الإرسال (تم التسليم)",
+                "sentQueued": "تم الإرسال (في قائمة الانتظار)"
+            },
+            "errors": {
+                "fieldRequired": "املأ الحقل «{field}».",
+                "createFailed": "تعذّر إنشاء القناة.",
+                "removeFailed": "تعذّرت إزالة القناة"
+            },
+            "dialog": {
+                "label": "إضافة قناة إشعارات",
+                "description": "اختر مزودًا وأدخل بيانات التسليم الخاصة به. يمكنك إرسال اختبار بعد الحفظ.",
+                "namePlaceholder": "قناتي على {provider}",
+                "cancel": "إلغاء",
+                "create": "إنشاء القناة",
+                "creating": "جارٍ الإنشاء…"
+            },
+            "fields": {
+                "webhookUrl": "رابط خطّاف الويب",
+                "incomingWebhookUrl": "رابط خطّاف الويب الوارد",
+                "botToken": "رمز الروبوت",
+                "chatId": "معرّف المحادثة",
+                "chatIdPlaceholder": "‎@channel‎ أو معرّف رقمي",
+                "accessToken": "رمز الوصول",
+                "phoneNumberId": "معرّف رقم الهاتف",
+                "recipient": "المستلم",
+                "apiKey": "مفتاح API",
+                "workflowId": "معرّف سير العمل",
+                "subscriberId": "معرّف المشترك"
             }
         },
         "preferences": {

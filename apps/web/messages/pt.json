@@ -16303,24 +16303,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "Canais de notificação",
+            "subtitle": "Conecte o Discord, o Slack, o Telegram, o WhatsApp ou o Novu para receber notificações em vários canais.",
+            "addChannel": "Adicionar canal",
+            "empty": "Nenhum canal ainda. Adicione um webhook do Discord, um webhook de entrada do Slack, um bot do Telegram ou um fluxo de trabalho do Novu para receber notificações também fora do aplicativo.",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "Nome",
+                "provider": "Provedor",
+                "verified": "Verificado"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "Testar",
+                "testing": "Testando…",
+                "edit": "Editar",
+                "disable": "Desativar",
+                "remove": "Remover",
+                "removing": "Removendo…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "Teste entregue ✓",
+                "failed": "O teste falhou",
+                "sent": "Enviado",
+                "sentDelivered": "Enviado (entregue)",
+                "sentQueued": "Enviado (na fila)"
+            },
+            "errors": {
+                "fieldRequired": "Preencha o campo “{field}”.",
+                "createFailed": "Não foi possível criar o canal.",
+                "removeFailed": "Não foi possível remover o canal"
+            },
+            "dialog": {
+                "label": "Adicionar canal de notificação",
+                "description": "Escolha um provedor e informe os dados de entrega dele. Depois de salvar, você pode enviar um teste.",
+                "namePlaceholder": "Meu canal do {provider}",
+                "cancel": "Cancelar",
+                "create": "Criar canal",
+                "creating": "Criando…"
+            },
+            "fields": {
+                "webhookUrl": "URL do webhook",
+                "incomingWebhookUrl": "URL do webhook de entrada",
+                "botToken": "Token do bot",
+                "chatId": "ID do chat",
+                "chatIdPlaceholder": "@canal ou ID numérico",
+                "accessToken": "Token de acesso",
+                "phoneNumberId": "ID do número de telefone",
+                "recipient": "Destinatário",
+                "apiKey": "Chave de API",
+                "workflowId": "ID do fluxo de trabalho",
+                "subscriberId": "ID do assinante"
             }
         },
         "preferences": {

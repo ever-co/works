@@ -16303,24 +16303,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "Meldingskanalen",
+            "subtitle": "Koppel Discord, Slack, Telegram, WhatsApp of Novu om meldingen via meerdere kanalen te ontvangen.",
+            "addChannel": "Kanaal toevoegen",
+            "empty": "Nog geen kanalen. Voeg een Discord-webhook, een inkomende Slack-webhook, een Telegram-bot of een Novu-workflow toe om meldingen ook buiten de app te ontvangen.",
             "columns": {
-                "name": "Name",
+                "name": "Naam",
                 "provider": "Provider",
-                "verified": "Verified"
+                "verified": "Geverifieerd"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "Testen",
+                "testing": "Bezig met testen…",
+                "edit": "Bewerken",
+                "disable": "Uitschakelen",
+                "remove": "Verwijderen",
+                "removing": "Bezig met verwijderen…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "Test bezorgd ✓",
+                "failed": "Test mislukt",
+                "sent": "Verzonden",
+                "sentDelivered": "Verzonden (bezorgd)",
+                "sentQueued": "Verzonden (in wachtrij)"
+            },
+            "errors": {
+                "fieldRequired": "Vul ‘{field}’ in.",
+                "createFailed": "Het kanaal kon niet worden aangemaakt.",
+                "removeFailed": "Het kanaal kon niet worden verwijderd"
+            },
+            "dialog": {
+                "label": "Meldingskanaal toevoegen",
+                "description": "Kies een provider en vul de bezorggegevens in. Na het opslaan kun je een test versturen.",
+                "namePlaceholder": "Mijn {provider}-kanaal",
+                "cancel": "Annuleren",
+                "create": "Kanaal aanmaken",
+                "creating": "Aanmaken…"
+            },
+            "fields": {
+                "webhookUrl": "Webhook-URL",
+                "incomingWebhookUrl": "URL van de inkomende webhook",
+                "botToken": "Bottoken",
+                "chatId": "Chat-ID",
+                "chatIdPlaceholder": "@kanaal of numerieke ID",
+                "accessToken": "Toegangstoken",
+                "phoneNumberId": "ID van het telefoonnummer",
+                "recipient": "Ontvanger",
+                "apiKey": "API-sleutel",
+                "workflowId": "Workflow-ID",
+                "subscriberId": "Abonnee-ID"
             }
         },
         "preferences": {

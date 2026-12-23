@@ -16313,13 +16313,44 @@
             },
             "actions": {
                 "test": "Testen",
+                "testing": "Wird getestet…",
                 "edit": "Bearbeiten",
                 "disable": "Deaktivieren",
-                "remove": "Entfernen"
+                "remove": "Entfernen",
+                "removing": "Wird entfernt…"
             },
             "testResult": {
                 "delivered": "Test zugestellt ✓",
-                "failed": "Test fehlgeschlagen"
+                "failed": "Test fehlgeschlagen",
+                "sent": "Gesendet",
+                "sentDelivered": "Gesendet (zugestellt)",
+                "sentQueued": "Gesendet (in der Warteschlange)"
+            },
+            "errors": {
+                "fieldRequired": "Füllen Sie „{field}“ aus.",
+                "createFailed": "Der Kanal konnte nicht erstellt werden.",
+                "removeFailed": "Der Kanal konnte nicht entfernt werden"
+            },
+            "dialog": {
+                "label": "Benachrichtigungskanal hinzufügen",
+                "description": "Wählen Sie einen Anbieter und geben Sie seine Zustelldaten ein. Nach dem Speichern können Sie einen Test senden.",
+                "namePlaceholder": "Mein {provider}-Kanal",
+                "cancel": "Abbrechen",
+                "create": "Kanal erstellen",
+                "creating": "Wird erstellt…"
+            },
+            "fields": {
+                "webhookUrl": "Webhook-URL",
+                "incomingWebhookUrl": "URL des eingehenden Webhooks",
+                "botToken": "Bot-Token",
+                "chatId": "Chat-ID",
+                "chatIdPlaceholder": "@kanal oder numerische ID",
+                "accessToken": "Zugriffstoken",
+                "phoneNumberId": "Telefonnummern-ID",
+                "recipient": "Empfänger",
+                "apiKey": "API-Schlüssel",
+                "workflowId": "Workflow-ID",
+                "subscriberId": "Abonnenten-ID"
             }
         },
         "preferences": {

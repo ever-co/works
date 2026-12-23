@@ -16303,9 +16303,9 @@
         },
         "channels": {
             "title": "Канали за известия",
-            "subtitle": "Свържи Discord, Slack, Telegram, WhatsApp или Novu за доставка на известия през множество канали.",
+            "subtitle": "Свържете Discord, Slack, Telegram, WhatsApp или Novu, за да получавате известия през няколко канала.",
             "addChannel": "Добави канал",
-            "empty": "Все още няма канали. Добави Discord webhook, входящ Slack webhook, Telegram bot или Novu workflow, за да започнеш да разпращаш известия извън приложението.",
+            "empty": "Все още няма канали. Добавете уебхук на Discord, входящ уебхук на Slack, бот в Telegram или работен процес в Novu, за да получавате известия и извън приложението.",
             "columns": {
                 "name": "Име",
                 "provider": "Доставчик",
@@ -16313,13 +16313,44 @@
             },
             "actions": {
                 "test": "Тест",
+                "testing": "Тестване…",
                 "edit": "Редактирай",
                 "disable": "Деактивирай",
-                "remove": "Премахни"
+                "remove": "Премахни",
+                "removing": "Премахване…"
             },
             "testResult": {
                 "delivered": "Тестът е доставен ✓",
-                "failed": "Тестът е неуспешен"
+                "failed": "Тестът е неуспешен",
+                "sent": "Изпратено",
+                "sentDelivered": "Изпратено (доставено)",
+                "sentQueued": "Изпратено (в опашката)"
+            },
+            "errors": {
+                "fieldRequired": "Попълнете полето „{field}“.",
+                "createFailed": "Каналът не можа да бъде създаден.",
+                "removeFailed": "Каналът не можа да бъде премахнат"
+            },
+            "dialog": {
+                "label": "Добавяне на канал за известия",
+                "description": "Изберете доставчик и въведете данните му за доставка. След запазването можете да изпратите тест.",
+                "namePlaceholder": "Моят канал в {provider}",
+                "cancel": "Отказ",
+                "create": "Създай канал",
+                "creating": "Създаване…"
+            },
+            "fields": {
+                "webhookUrl": "URL на уебхук",
+                "incomingWebhookUrl": "URL на входящия уебхук",
+                "botToken": "Токен на бота",
+                "chatId": "ID на чата",
+                "chatIdPlaceholder": "@канал или числов ID",
+                "accessToken": "Токен за достъп",
+                "phoneNumberId": "ID на телефонния номер",
+                "recipient": "Получател",
+                "apiKey": "API ключ",
+                "workflowId": "ID на работния процес",
+                "subscriberId": "ID на абоната"
             }
         },
         "preferences": {

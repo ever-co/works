@@ -16303,24 +16303,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "ช่องทางการแจ้งเตือน",
+            "subtitle": "เชื่อมต่อ Discord, Slack, Telegram, WhatsApp หรือ Novu เพื่อรับการแจ้งเตือนผ่านหลายช่องทาง",
+            "addChannel": "เพิ่มช่องทาง",
+            "empty": "ยังไม่มีช่องทาง เพิ่มเว็บฮุกของ Discord เว็บฮุกขาเข้าของ Slack บอต Telegram หรือเวิร์กโฟลว์ของ Novu เพื่อรับการแจ้งเตือนนอกแอปด้วย",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "ชื่อ",
+                "provider": "ผู้ให้บริการ",
+                "verified": "ยืนยันแล้ว"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "ทดสอบ",
+                "testing": "กำลังทดสอบ…",
+                "edit": "แก้ไข",
+                "disable": "ปิดใช้งาน",
+                "remove": "นำออก",
+                "removing": "กำลังนำออก…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "ส่งข้อความทดสอบถึงแล้ว ✓",
+                "failed": "การทดสอบไม่สำเร็จ",
+                "sent": "ส่งแล้ว",
+                "sentDelivered": "ส่งแล้ว (ถึงปลายทางแล้ว)",
+                "sentQueued": "ส่งแล้ว (อยู่ในคิว)"
+            },
+            "errors": {
+                "fieldRequired": "กรอก “{field}”",
+                "createFailed": "สร้างช่องทางไม่สำเร็จ",
+                "removeFailed": "นำช่องทางออกไม่สำเร็จ"
+            },
+            "dialog": {
+                "label": "เพิ่มช่องทางการแจ้งเตือน",
+                "description": "เลือกผู้ให้บริการแล้วกรอกรายละเอียดการส่ง เมื่อบันทึกแล้วคุณส่งข้อความทดสอบได้",
+                "namePlaceholder": "ช่องทาง {provider} ของฉัน",
+                "cancel": "ยกเลิก",
+                "create": "สร้างช่องทาง",
+                "creating": "กำลังสร้าง…"
+            },
+            "fields": {
+                "webhookUrl": "URL เว็บฮุก",
+                "incomingWebhookUrl": "URL เว็บฮุกขาเข้า",
+                "botToken": "โทเค็นของบอต",
+                "chatId": "ID แชท",
+                "chatIdPlaceholder": "@channel หรือ ID ที่เป็นตัวเลข",
+                "accessToken": "โทเค็นการเข้าถึง",
+                "phoneNumberId": "ID หมายเลขโทรศัพท์",
+                "recipient": "ผู้รับ",
+                "apiKey": "คีย์ API",
+                "workflowId": "ID เวิร์กโฟลว์",
+                "subscriberId": "ID ผู้สมัครรับข้อมูล"
             }
         },
         "preferences": {

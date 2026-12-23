@@ -16303,9 +16303,9 @@
         },
         "channels": {
             "title": "Canaux de notification",
-            "subtitle": "Connectez Discord, Slack, Telegram, WhatsApp ou Novu pour une livraison multi-canal de notifications.",
+            "subtitle": "Connectez Discord, Slack, Telegram, WhatsApp ou Novu pour recevoir les notifications sur plusieurs canaux.",
             "addChannel": "Ajouter un canal",
-            "empty": "Aucun canal pour le moment. Ajoutez un webhook Discord, un webhook entrant Slack, un bot Telegram ou un workflow Novu pour commencer à diffuser les notifications en dehors de l'application.",
+            "empty": "Aucun canal pour le moment. Ajoutez un webhook Discord, un webhook entrant Slack, un bot Telegram ou un workflow Novu pour recevoir aussi les notifications en dehors de l’application.",
             "columns": {
                 "name": "Nom",
                 "provider": "Fournisseur",
@@ -16313,13 +16313,44 @@
             },
             "actions": {
                 "test": "Tester",
+                "testing": "Test en cours…",
                 "edit": "Modifier",
                 "disable": "Désactiver",
-                "remove": "Supprimer"
+                "remove": "Retirer",
+                "removing": "Retrait…"
             },
             "testResult": {
-                "delivered": "Test délivré ✓",
-                "failed": "Test échoué"
+                "delivered": "Test remis ✓",
+                "failed": "Échec du test",
+                "sent": "Envoyé",
+                "sentDelivered": "Envoyé (remis)",
+                "sentQueued": "Envoyé (en file d’attente)"
+            },
+            "errors": {
+                "fieldRequired": "Remplissez le champ « {field} ».",
+                "createFailed": "Impossible de créer le canal.",
+                "removeFailed": "Impossible de retirer le canal"
+            },
+            "dialog": {
+                "label": "Ajouter un canal de notification",
+                "description": "Choisissez un fournisseur et saisissez ses informations d’envoi. Vous pourrez envoyer un test après l’enregistrement.",
+                "namePlaceholder": "Mon canal {provider}",
+                "cancel": "Annuler",
+                "create": "Créer le canal",
+                "creating": "Création…"
+            },
+            "fields": {
+                "webhookUrl": "URL du webhook",
+                "incomingWebhookUrl": "URL du webhook entrant",
+                "botToken": "Jeton du bot",
+                "chatId": "ID du chat",
+                "chatIdPlaceholder": "@canal ou identifiant numérique",
+                "accessToken": "Jeton d’accès",
+                "phoneNumberId": "ID du numéro de téléphone",
+                "recipient": "Destinataire",
+                "apiKey": "Clé API",
+                "workflowId": "ID du workflow",
+                "subscriberId": "ID de l’abonné"
             }
         },
         "preferences": {

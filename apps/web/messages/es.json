@@ -16303,9 +16303,9 @@
         },
         "channels": {
             "title": "Canales de notificación",
-            "subtitle": "Conecta Discord, Slack, Telegram, WhatsApp o Novu para la entrega de notificaciones multi-canal.",
-            "addChannel": "Agregar canal",
-            "empty": "Aún no hay canales. Agrega un webhook de Discord, webhook entrante de Slack, bot de Telegram o flujo de trabajo de Novu para empezar a distribuir notificaciones fuera de la aplicación.",
+            "subtitle": "Conecta Discord, Slack, Telegram, WhatsApp o Novu para recibir notificaciones por varios canales.",
+            "addChannel": "Añadir canal",
+            "empty": "Aún no hay canales. Añade un webhook de Discord, un webhook entrante de Slack, un bot de Telegram o un flujo de trabajo de Novu para recibir notificaciones también fuera de la aplicación.",
             "columns": {
                 "name": "Nombre",
                 "provider": "Proveedor",
@@ -16313,13 +16313,44 @@
             },
             "actions": {
                 "test": "Probar",
+                "testing": "Probando…",
                 "edit": "Editar",
                 "disable": "Deshabilitar",
-                "remove": "Eliminar"
+                "remove": "Quitar",
+                "removing": "Quitando…"
             },
             "testResult": {
                 "delivered": "Prueba entregada ✓",
-                "failed": "Prueba fallida"
+                "failed": "Prueba fallida",
+                "sent": "Enviado",
+                "sentDelivered": "Enviado (entregado)",
+                "sentQueued": "Enviado (en cola)"
+            },
+            "errors": {
+                "fieldRequired": "Rellena el campo «{field}».",
+                "createFailed": "No se pudo crear el canal.",
+                "removeFailed": "No se pudo quitar el canal"
+            },
+            "dialog": {
+                "label": "Añadir canal de notificación",
+                "description": "Elige un proveedor e introduce sus datos de entrega. Después de guardar puedes enviar una prueba.",
+                "namePlaceholder": "Mi canal de {provider}",
+                "cancel": "Cancelar",
+                "create": "Crear canal",
+                "creating": "Creando…"
+            },
+            "fields": {
+                "webhookUrl": "URL del webhook",
+                "incomingWebhookUrl": "URL del webhook entrante",
+                "botToken": "Token del bot",
+                "chatId": "ID del chat",
+                "chatIdPlaceholder": "@canal o ID numérico",
+                "accessToken": "Token de acceso",
+                "phoneNumberId": "ID del número de teléfono",
+                "recipient": "Destinatario",
+                "apiKey": "Clave API",
+                "workflowId": "ID del flujo de trabajo",
+                "subscriberId": "ID del suscriptor"
             }
         },
         "preferences": {

@@ -16303,24 +16303,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "Bildirim Kanalları",
+            "subtitle": "Bildirimleri birden fazla kanaldan almak için Discord, Slack, Telegram, WhatsApp veya Novu bağlayın.",
+            "addChannel": "Kanal ekle",
+            "empty": "Henüz kanal yok. Bildirimleri uygulamanın dışında da almak için bir Discord webhook’u, gelen Slack webhook’u, Telegram botu veya Novu iş akışı ekleyin.",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "Ad",
+                "provider": "Sağlayıcı",
+                "verified": "Doğrulandı"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "Test et",
+                "testing": "Test ediliyor…",
+                "edit": "Düzenle",
+                "disable": "Devre dışı bırak",
+                "remove": "Kaldır",
+                "removing": "Kaldırılıyor…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "Test teslim edildi ✓",
+                "failed": "Test başarısız",
+                "sent": "Gönderildi",
+                "sentDelivered": "Gönderildi (teslim edildi)",
+                "sentQueued": "Gönderildi (sırada)"
+            },
+            "errors": {
+                "fieldRequired": "“{field}” alanını doldurun.",
+                "createFailed": "Kanal oluşturulamadı.",
+                "removeFailed": "Kanal kaldırılamadı"
+            },
+            "dialog": {
+                "label": "Bildirim kanalı ekle",
+                "description": "Bir sağlayıcı seçin ve teslimat bilgilerini girin. Kaydettikten sonra bir test gönderebilirsiniz.",
+                "namePlaceholder": "{provider} kanalım",
+                "cancel": "İptal",
+                "create": "Kanal oluştur",
+                "creating": "Oluşturuluyor…"
+            },
+            "fields": {
+                "webhookUrl": "Webhook URL’si",
+                "incomingWebhookUrl": "Gelen webhook URL’si",
+                "botToken": "Bot jetonu",
+                "chatId": "Sohbet kimliği",
+                "chatIdPlaceholder": "@kanal veya sayısal kimlik",
+                "accessToken": "Erişim jetonu",
+                "phoneNumberId": "Telefon numarası kimliği",
+                "recipient": "Alıcı",
+                "apiKey": "API anahtarı",
+                "workflowId": "İş akışı kimliği",
+                "subscriberId": "Abone kimliği"
             }
         },
         "preferences": {
