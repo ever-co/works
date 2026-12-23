@@ -615,19 +615,6 @@ function Calendar({ props }: { props: Record<string, unknown> }) {
     );
 }
 
-/**
- * props: a `HitlQuestion` (judgment layer G8s).
- *
- * The agent parks on a typed question instead of a free-text "please
- * advise" line; this renders the question as the control a human would
- * expect to see. Read-only by design in this increment — answering
- * happens on the escalation surface that owns the write path — but the
- * SHAPE is the contract's, so an answer widget can drop straight in.
- *
- * Parsed with the contract's own `parseHitlQuestion`, so an unknown or
- * malformed payload shows a visible "unreadable" state rather than
- * throwing inside the canvas.
- */
 /** What is asked and how it can be answered, in one line. */
 function describeQuestion(question: HitlQuestion, t: CanvasTranslator): string {
     const { prompt } = question;
@@ -649,6 +636,19 @@ function describeQuestion(question: HitlQuestion, t: CanvasTranslator): string {
     }
 }
 
+/**
+ * props: a `HitlQuestion` (judgment layer G8s).
+ *
+ * The agent parks on a typed question instead of a free-text "please
+ * advise" line; this renders the question as the control a human would
+ * expect to see. Read-only by design in this increment — answering
+ * happens on the escalation surface that owns the write path — but the
+ * SHAPE is the contract's, so an answer widget can drop straight in.
+ *
+ * Parsed with the contract's own `parseHitlQuestion`, so an unknown or
+ * malformed payload shows a visible "unreadable" state rather than
+ * throwing inside the canvas.
+ */
 function HitlQuestionView({ props }: { props: Record<string, unknown> }) {
     const t = useTranslations('dashboard.aiChat.canvas');
     const question = parseHitlQuestion(props);
