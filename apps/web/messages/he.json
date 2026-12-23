@@ -1086,16 +1086,16 @@
                 "titleWithName": "רעיונות"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
+                "accept": "בנה",
+                "viewWork": "הצג את ה-Work",
                 "dismiss": "דחה",
                 "dismissAria": "דחה רעיון זה",
-                "createAgent": "צור סוכן חדש בהיקף Idea",
-                "refresh": "Suggest more"
+                "createAgent": "צור סוכן חדש בהיקף הרעיון",
+                "refresh": "הצע עוד"
             },
             "researching": {
-                "title": "מכין רעיונות מהפרופיל שלך...",
-                "subtitle": "זה בדרך כלל לוקח פחות מדקה."
+                "title": "מייצר רעיונות",
+                "subtitle": "הצעות מותאמות אישית יופיעו כאן ברגע שיהיו מוכנות."
             },
             "empty": {
                 "title": "אין רעיונות כרגע.",
@@ -1109,12 +1109,12 @@
                 "label": "תוספים מוצעים"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "תקלת רשת רגעית",
+                "transient-rate-limit": "חריגה ממגבלת הקצב",
+                "transient-upstream-5xx": "שגיאה בשירות חיצוני",
+                "transient-plugin": "פסק זמן בתוסף",
+                "permanent-invalid-input": "קלט לא תקין",
+                "permanent-unknown": "הבנייה נכשלה"
             }
         },
         "missionsPreview": {
@@ -11302,77 +11302,77 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "התחל משהו חדש",
+            "subtitle": "ספר לנו מה ברצונך לבנות. בחר סוג למטה כדי לכוון את התוצאה.",
+            "promptLabel": "מה ברצונך לבנות?",
+            "promptPlaceholder": "תאר מה אתה רוצה, למשל \"רשימה שבועית אצורה של סוכני קוד חדשים מבוססי AI\" או \"דף נחיתה להשקת ה-SaaS שלי\".",
+            "chipLabel": "בחירת סוג",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
+                "mission": "יוזמה",
+                "idea": "רעיון",
                 "agent": "סוכן",
                 "task": "משימה",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "אתר אינטרנט",
+                "landing-page": "דף נחיתה",
+                "blog": "בלוג",
+                "directory": "מדריך",
+                "awesome-repo": "מאגר Awesome",
+                "knowledge-base": "מאגר ידע",
                 "repo": "מאגר",
-                "company": "Company",
-                "app": "App",
-                "store": "Store"
+                "company": "חברה",
+                "app": "אפליקציה",
+                "store": "חנות"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "יעד מתמשך שהסוכן ממשיך לעבוד עליו, ומפיק רעיונות לפי תזמון או באופן חד-פעמי.",
+                "idea": "תקציר חד-פעמי שהסוכן הופך לתוכנית של Work שאפשר לבנות.",
+                "agent": "חבר צוות מבוסס AI שפועל ביוזמות, ב-Works או בכל סביבת העבודה.",
+                "task": "פריט שאפשר לעקוב אחריו, משויך לאדם או לסוכן.",
+                "website": "אתר מרובה עמודים לעסק, לשירות או למותג, עם תוכן וקוד שנוצרים אוטומטית.",
+                "landing-page": "עמוד יחיד וממוקד: רשימות המתנה, השקות מוצרים, הרשמות לוובינרים ואיסוף לידים.",
+                "blog": "בלוג עם קטגוריות, RSS, הדגשת קוד ותוכן מוכן ל-SEO.",
+                "directory": "אתר מדריך אצור עם חיפוש, מסננים ונתוני פריטים מובנים.",
+                "awesome-repo": "מאגר של רשימת Awesome: אינדקס Markdown, קישורים מסווגים ומטא-נתונים שאפשר לרענן.",
+                "knowledge-base": "מרכז עזרה עם מדריכים ומאמרי עיון, מאורגנים במדורים.",
                 "repo": "מאגר קוד קיים כ-Work — משימות, יעדים והרצות צי מצטרפים אליו. שום דבר לא נוצר או נפרס.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "רישום ישות חדשה. היא תהפוך לארגון בחשבון שלך.",
                 "app": "הרץ ופתח כל מאגר GitHub — קשר אותו או צור לו Fork, ואז בחר היכן הוא ירוץ.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "קטלוג מוצרים עם מחירים, קטגוריות ותגיות, וכל מוצר מקשר לעמוד משלו. עדיין ללא תשלום באתר."
             },
-            "submit": "Create",
+            "submit": "צור",
             "submitTitle": "צור",
-            "or": "or",
+            "or": "או",
             "hints": {
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "הוסף תיאור (לפחות 10 תווים) כדי להתחיל."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
+                "missionCreated": "היוזמה נוצרה",
+                "ideaCreated": "הרעיון נוסף",
                 "agentDraft": "פותח הגדרות סוכן — סיים כדי ליצור.",
                 "taskDraft": "פותח הגדרות משימה — סיים כדי ליצור.",
-                "submitError": "Couldn't create. Please try again."
+                "submitError": "לא ניתן היה ליצור. נסה שוב."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "צור Work עם AI",
+                    "subtitle": "תאר מה אתה רוצה ותן לסוכן להכין תוכנית מוכנה לאישור.",
+                    "cta": "התחל"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "צור Work ידנית",
+                    "subtitle": "הגדר כל שלב בעצמך: ספק, תבנית, פריטים ופריסה.",
+                    "cta": "הגדר עכשיו"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "ייבא Work קיים",
+                    "subtitle": "הבא Work שכבר יש לך: מאגר, פריטים והגדרות ספק.",
+                    "cta": "ייבא עכשיו"
                 }
             }
         },
         "workCreation": {
             "title": "צור עבודה חדשה",
-            "subtitle": "בחר כיצד ברצונך ליצור את העבודה שלך",
+            "subtitle": "תאר מה ברצונך לבנות, עבור להגדרה ידנית או ייבא מאגר קיים.",
             "backToOptions": "חזור לאפשרויות",
             "promptLabel": "איזה סוג עבודה אתה רוצה לבנות?",
             "or": "או",
@@ -11381,18 +11381,18 @@
                 "landing-page": "דף נחיתה",
                 "blog": "בלוג",
                 "directory": "מדריך",
-                "awesome-repo": "מאגר מצוין",
+                "awesome-repo": "מאגר Awesome",
                 "knowledge-base": "מאגר ידע",
                 "repo": "מאגר",
-                "app": "App",
+                "app": "אפליקציה",
                 "store": "חנות"
             },
             "kindDescriptions": {
-                "website": "אתר רב-עמוד לעסק, שירות או מותג — תוכן וקוד שנוצרו.",
-                "landing-page": "דף נחיתה ממוקד — רשימות המתנה, השקות מוצרים, הרשמות להרצאות, איסוף לידים.",
-                "blog": "בלוג עם קטגוריות, RSS, הדגשת קוד, ותוכן מוכן ל-SEO.",
-                "directory": "אתר מדריך מוקטלג עם חיפוש, מסננים, ונתוני פריטים מסודרים.",
-                "awesome-repo": "מאגר רשימה מצוינת — אינדקס markdown, קישורים מקוטלגים, ומטא-נתונים ניתנים לרענון.",
+                "website": "אתר מרובה עמודים לעסק, לשירות או למותג, עם תוכן וקוד שנוצרים אוטומטית.",
+                "landing-page": "עמוד יחיד וממוקד: רשימות המתנה, השקות מוצרים, הרשמות לוובינרים ואיסוף לידים.",
+                "blog": "בלוג עם קטגוריות, RSS, הדגשת קוד ותוכן מוכן ל-SEO.",
+                "directory": "אתר מדריך אצור עם חיפוש, מסננים ונתוני פריטים מובנים.",
+                "awesome-repo": "מאגר של רשימת Awesome: אינדקס Markdown, קישורים מסווגים ומטא-נתונים שאפשר לרענן.",
                 "knowledge-base": "מרכז עזרה עם מדריכים ומאמרי עיון, מאורגנים במדורים.",
                 "repo": "מאגר קוד קיים כ-Work — משימות, יעדים והרצות צי מצטרפים אליו. שום דבר לא נוצר או נפרס.",
                 "app": "הרץ ופתח כל מאגר GitHub — קשר אותו או צור לו Fork, ואז בחר היכן הוא ירוץ.",
@@ -11427,7 +11427,7 @@
                 "personalHelp": "המאגר ייווצר תחת חשבון GitHub אישי שלך",
                 "organizationHelp": "המאגר ייווצר תחת הארגון {org}",
                 "connectRequired": "חבר ספק Git בסרגל הצד כדי לבחור היכן ייווצר המאגר שלך.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "המאגר ייווצר בארגון ה-GitHub המנוהל של Ever Works."
             },
             "ai": {
                 "title": "צור עם AI",
@@ -11440,7 +11440,7 @@
                 "workNameHelp": "AI יציע שם אם תשאיר זאת ריק",
                 "promptLabel": "תאר את העבודה שלך",
                 "slugLabel": "קיצור עבודה",
-                "slugPlaceholder": "כלי-ai-מצוינים",
+                "slugPlaceholder": "awesome-ai-tools",
                 "slugHelp": "מזהה ידידותי ל-URL. מיוצר אוטומטית מהשם — ערוך כדי לדרוס.",
                 "slugChecking": "בודק זמינות…",
                 "slugAvailable": "{slug} זמין",
@@ -11508,7 +11508,7 @@
                     "createFailed": "נכשל ביצירת עבודה"
                 },
                 "success": {
-                    "started": "התחילה יצירת עבודה!",
+                    "started": "ה-Work נוצר. מייצר תוכן…",
                     "generating": "AI יוצר תוכן. זה עשוי לקחת כמה דקות...",
                     "created": "עבודה נוצרה בהצלחה!"
                 },
@@ -11548,7 +11548,7 @@
                 "formSubtitle": "הגדר את העבודה שלך עם שליטה מלאה בכל הגדרה",
                 "proposalBanner": {
                     "title": "מולא מראש מהצעת AI.",
-                    "subtitle": "תיקן כלום לפני יצירה."
+                    "subtitle": "אפשר לשנות כל דבר לפני היצירה."
                 },
                 "basicInfo": "מידע בסיסי",
                 "nameLabel": "שם עבודה *",
@@ -11588,7 +11588,7 @@
                 "subtitle": "ייבא עבודה ממאגר GitHub קיים",
                 "importNow": "ייבא עכשיו",
                 "aiProviderSettings": "ספק AI",
-                "aiProviderSettingsDescription": "בחר איזה ספק AI להשתמש לפרסינג ה-README",
+                "aiProviderSettingsDescription": "בחר באיזה ספק AI להשתמש לניתוח ה-README",
                 "formTitle": "ייבא עבודה מ-GitHub",
                 "formSubtitle": "ייבא פריטים ממאגר GitHub קיים כדי ליצור את העבודה שלך",
                 "sync": {
@@ -11656,7 +11656,7 @@
                     "description": "פריטים ממאגר המקור ישמשו כזרעי מחקר. צינור ה-AI יגלה פריטים חדשים, ישכתב תיאורים וירחיב את הטקסונומיה.",
                     "seedDetected": "~{count} פריטי זרע זוהו",
                     "expansionFactor": "מטרת הרחבה",
-                    "expansionDescription": "כמה פעמים גדולה יותר צריכה האוסף הסופי להיות בהשוואה למקור?",
+                    "expansionDescription": "פי כמה האוסף הסופי צריך להיות גדול יותר מהמקור?",
                     "recommendedMultiplier": "{value} (מומלץ)",
                     "preview": "~{seedCount} פריטי זרע → מטרה ~{targetCount} פריטים סופיים (~{newItems} פריטים חדשים לגילוי)",
                     "enrichmentOptions": "אפשרויות העשרה",
@@ -11667,18 +11667,18 @@
                     "parsePrIssues": "נתח PRs ו-issues",
                     "parsePrIssuesHint": "חלץ פריטים נוספים מבקשות משיכה ו-issues",
                     "legalNote": "הערה:",
-                    "legalDescription": "מצב מחקר משתמש במאגר המקור רק כנתוני קלט. האוסף הסופי יתבסס בעיקר על פריטים חדשים גילויים עם תיאורים מקוריים שנוצרו על ידי AI. תוכן המקור אינו מועתק מילה במילה.",
+                    "legalDescription": "מצב מחקר משתמש במאגר המקור רק כנתוני קלט. האוסף הסופי יתבסס בעיקר על פריטים חדשים שהתגלו, עם תיאורים מקוריים שנוצרו על ידי AI. תוכן המקור אינו מועתק מילה במילה.",
                     "importButton": "התחל ייבוא ומחקר",
                     "importingButton": "מתחיל צינור מחקר...",
                     "mainRepository": {
                         "title": "מאגר GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "בחר אם Ever Works ייצור מאגר README שנוצר אוטומטית, או ישאיר את מאגר ה-README המקורי כמקור העיקרי.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "שכפול או יצירה מחדש",
                             "description": "צור מאגר README חדש שנוצר אוטומטית עבור עבודה זו. מאגר הנתונים ומאגר העבודה ייווצרו בכל מקרה."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "שימוש ב-README המקורי",
                             "description": "אל תיצור מאגר README שנוצר אוטומטית. קישורי מאגר ה-GitHub יפנו אל מאגר ה-README המקורי."
                         }
                     }
@@ -11703,14 +11703,14 @@
                     "showing": "מציג {shown} מתוך {total} מאגרים",
                     "today": "היום",
                     "yesterday": "אתמול",
-                    "daysAgo": "{days} ימים לפני",
-                    "weeksAgo": "{weeks} שבועות לפני",
+                    "daysAgo": "לפני {days} ימים",
+                    "weeksAgo": "לפני {weeks} שבועות",
                     "repositoriesLoaded": "מאגרים נטענו",
                     "moreAvailable": "עוד זמינים",
                     "ownerLabel": "בעל מאגר",
                     "personalAccount": "חשבון אישי",
                     "organizations": "ארגונים",
-                    "showingPersonalRepos": "מציג מאגרים אישיים שלך",
+                    "showingPersonalRepos": "מציג את המאגרים האישיים שלך",
                     "showingOrgRepos": "מציג מאגרים עבור {org}",
                     "errors": {
                         "fetchFailed": "נכשל בטעינת מאגרים"
@@ -11722,10 +11722,10 @@
                     "repositoryWithItems": "מאגר: {owner}/{repo} ({itemCount} פריטים)",
                     "importCopy": {
                         "title": "ייבוא והעתקה",
-                        "description": "צור מאגרים חדשים עם העתקת הנתונים. הטוב ביותר לפורק או התחלה חדשה."
+                        "description": "צור מאגרים חדשים עם עותק של הנתונים. מתאים במיוחד ליצירת Fork או להתחלה מחדש."
                     },
                     "linkExisting": {
-                        "title": "קשר קיים",
+                        "title": "קישור מאגר קיים",
                         "description": "השתמש במאגר קיים ישירות. ללא העתקה, שינויים מסתנכרנים אוטומטית."
                     },
                     "research": {
@@ -11736,7 +11736,7 @@
                 },
                 "linkConfirm": {
                     "title": "קשר מאגר",
-                    "descriptionMissing": "חלק מהמאגרים לא נמצאו. ניתן להמשיך ללא או ליצור אותם עכשיו.",
+                    "descriptionMissing": "חלק מהמאגרים לא נמצאו. ניתן להמשיך בלעדיהם או ליצור אותם עכשיו.",
                     "descriptionReady": "כל המאגרים נמצאו. מוכן לקישור.",
                     "dataRepo": "מאגר נתונים",
                     "markdownRepo": "מאגר Markdown",
@@ -11776,32 +11776,32 @@
                 }
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "התחל קמפיין",
+                "title": "התחלת קמפיין",
+                "subtitle": "תאר את הקמפיין, ואנחנו נקים את כל המערך של היציאה לשוק: Work של קמפיין, יעד שמבטא את המטרה, סוכני היציאה לשוק המוכנים ומשימות לשלבים הראשונים של הצינור.",
+                "nameLabel": "שם הקמפיין",
+                "namePlaceholder": "השקה למפתחים ברבעון השלישי",
+                "objectiveLabel": "מטרה",
+                "objectivePlaceholder": "לקבוע 25 הדגמות איכותיות עם צוותי הנדסת פלטפורמה",
+                "targetLabel": "ערך יעד (לא חובה)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "הדגמות",
+                "channelsLabel": "ערוצים (לא חובה)",
+                "channelsPlaceholder": "אימייל, linkedin, ניוזלטר",
+                "channelsHelper": "מופרדים בפסיקים. נרשמים כתוויות במשימות הצינור שנוצרות בהתחלה.",
+                "submit": "התחל קמפיין",
+                "submitting": "מקים את הקמפיין שלך…",
+                "success": "הקמפיין „{name}” מוכן",
+                "failed": "לא ניתן היה להתחיל את הקמפיין",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "מה יוקם",
+                    "work": "Work מסוג קמפיין",
+                    "goal": "יעד שמבטא את המטרה",
+                    "agents": "סוכני היציאה לשוק המוכנים",
+                    "tasks": "משימות לשלבים הראשונים של הצינור",
+                    "pipeline": "צינור היציאה לשוק כהעדפת הצינור של ה-Work הזה"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "לא ניתן היה לנעוץ את צינור היציאה לשוק ל-Work הזה. ההרצות יזהו צינור אוטומטית במקומו."
             },
             "app": {
                 "composerPlaceholder": "לדוגמה \"https://github.com/owner/repo — אפליקציית קוד פתוח שאתה רוצה עותק משלך שלה\"",
@@ -11872,6 +11872,10 @@
                 "promptHint": "ה-Blueprint {name} מבקש את הערכים האלה. תוכל לשנות אותם מאוחר יותר בהגדרות.",
                 "promptRequired": "חובה",
                 "promptsIncomplete": "מלא קודם את הערכים שהאפליקציה צריכה.",
+                "handoff": {
+                    "blueprintNotFound": "האפליקציה שבחרת ב-Ever Platform לא נמצאת בקטלוג האפליקציות כאן. בחר אפליקציה למטה, או הדבק מאגר.",
+                    "forInstall": "התקנת את האפליקציה הזו ב-Ever Platform. האפליקציה שתיצור כאן היא זו שההתקנה נועדה לה."
+                },
                 "autoProvision": "תן לסוכן לברר כיצד להריץ אותה",
                 "autoProvisionHelp": "מתחיל כשהמאגר מוכן. הוא צורך טוקנים של AI ודקות של build runner, בגבולות מכסות ההקצאה. תוכל לבטל אותו, או לבטל את הסימון ולהפעיל אותו מאוחר יותר מהסקירה הכללית באמצעות הקצאה.",
                 "deployTargetTitle": "היכן זה צריך לרוץ?",
@@ -12976,9 +12980,9 @@
             "title": "תבניות",
             "subtitle": "עיין בתבניות עבודה מובנות, נהל את הקטלוג המותאם שלך, וקבע מאיזו תבנית יתחילו עבודות חדשות.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "תבניות של יוזמות",
+                "work": "תבניות Work",
+                "website": "תבניות אתרים"
             },
             "actions": {
                 "addTemplate": "הוסף תבנית מותאמת",
@@ -13017,16 +13021,16 @@
                 "defaultSelected": "ברירת מחדל נבחרה",
                 "makeDefault": "הפוך לברירת מחדל",
                 "fork": "פיצול",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "השתמש",
+                "useTemplateFull": "השתמש בתבנית הזו",
+                "moreActions": "פעולות נוספות",
                 "edit": "עריכה",
                 "archive": "ארכיון",
                 "customizeAgain": "התאמה אישית שוב",
                 "viewStatus": "הצגת מצב ההתאמה האישית",
-                "catalogOnly": "פריט בקטלוג בלבד",
+                "catalogOnly": "פריט בקטלוג",
                 "openRepository": "פתח מאגר",
-                "previewAlt": "{name} תצוגה מקדימה",
+                "previewAlt": "תצוגה מקדימה של {name}",
                 "frameworkAgnostic": "בלתי תלוי במסגרת",
                 "branch": "ענף: {branch}",
                 "syncBranches": "{count} ענפים מסונכרנים",
@@ -13040,7 +13044,7 @@
                     "succeeded": "התאמה אישית הושלמה",
                     "failed": "הריצה האחרונה נכשלה"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "סנכרן מהבסיס"
             },
             "dialog": {
                 "title": "הוסף תבנית מותאמת",
@@ -13049,7 +13053,7 @@
                 "editDescription": "עדכן את פרטי התצוגה ותמונת התצוגה המקדימה המשמשים לתבנית המותאמת בקטלוג שלך.",
                 "repositoryUrlLabel": "כתובת URL של מאגר GitHub",
                 "repositoryUrlPlaceholder": "https://github.com/your-org/your-template",
-                "repositoryUrlLockedHelp": "כתובת URL של מאגר המקור לא ניתן לשינוי לאחר שהוספת התבנית.",
+                "repositoryUrlLockedHelp": "לא ניתן לשנות את כתובת ה-URL של מאגר המקור לאחר הוספת התבנית.",
                 "nameLabel": "שם תבנית",
                 "namePlaceholder": "שם תצוגה אופציונלי",
                 "frameworkLabel": "מסגרת",
@@ -13083,7 +13087,7 @@
                 "resultLabel": "מאגר חדש",
                 "none": "החשבון שנבחר",
                 "cancel": "ביטול",
-                "submit": "פיצול והפוך לברירת מחדל"
+                "submit": "פצל והפוך לברירת מחדל"
             },
             "archiveDialog": {
                 "title": "ארכן תבנית מותאמת",
@@ -13106,48 +13110,48 @@
                 "addFailed": "השמירה של התבנית נכשלה.",
                 "updateSuccess": "פרטי התבנית עודכנו.",
                 "updateFailed": "העדכון של פרטי התבנית נכשל.",
-                "archiveSuccess": "תבנית אוחסנה מהקטלוג שלך.",
+                "archiveSuccess": "התבנית הועברה לארכיון מהקטלוג שלך.",
                 "archiveFailed": "הארכנה של התבנית נכשלה.",
                 "forkSuccess": "פוצל {repository}, נוסף לקטלוג שלך, ונקבע כברירת המחדל שלך.",
-                "forkExisting": "{repository} כבר היה בקטלוג שלך וכעת הוא תבנית המפוצלת ברירת המחדל שלך.",
+                "forkExisting": "{repository} כבר היה בקטלוג שלך, וכעת הוא התבנית המפוצלת שמוגדרת כברירת המחדל שלך.",
                 "forkFailed": "הפיצול של התבנית נכשל.",
-                "refreshSuccess": "קטלוג התבניות רענן.",
+                "refreshSuccess": "קטלוג התבניות רוענן.",
                 "refreshFailed": "הרענון של התבניות נכשל.",
                 "defaultUpdated": "ברירת המחדל של התבנית עודכנה.",
                 "defaultFailed": "העדכון של ברירת המחדל של התבנית נכשל.",
                 "customizeFailed": "התחלת התאמת התבנית נכשלה.",
                 "customizationSucceeded": "התאמת התבנית הושלמה.",
                 "customizationFailed": "התאמת התבנית נכשלה.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "syncBaseSuccess": "התבנית סונכרנה מתבנית הבסיס שלה.",
+                "syncBaseUpToDate": "התבנית כבר מעודכנת ביחס לתבנית הבסיס שלה.",
+                "syncBaseFailed": "סנכרון התבנית מתבנית הבסיס נכשל."
             },
             "customizeDialog": {
                 "title": "יצירת תבנית מותאמת אישית עם בינה מלאכותית",
                 "titleIterate": "התאמת {name} שוב",
                 "titleStatus": "מצב ההתאמה האישית - {name}",
                 "description": "אנחנו משכפלים תבנית בסיסית למאגר חדש בחשבון ה-GitHub שלך, ואז מריצים את סוכן הבינה המלאכותית שבחרת עליו כדי להחיל שינויים בממשק בלבד. הפונקציונליות נשארת ללא שינוי.",
-                "descriptionIterate": "הפעלת סבב נוסף של עריכות סוכן באותו מאגר. כל פעם נדחף התחייבות חדשה.",
+                "descriptionIterate": "הפעלת סבב נוסף של עריכות סוכן באותו מאגר. בכל פעם נדחף commit חדש.",
                 "descriptionStatus": "מצב חי של הריצה האחרונה של ההתאמה האישית עבור תבנית זו.",
                 "templateLabel": "תבנית",
                 "templateIterateHelp": "הפעלה מחדש על מאגר התבנית המותאמת אישית הקיימת.",
                 "nameLabel": "שם התבנית",
-                "namePlaceholder": "למשל, עיצוב סגנון סגול כהה",
-                "nameHelp": "מופיע בקטלוג שלך ומשמש לקריאת המאגר החדש ב-GitHub.",
+                "namePlaceholder": "למשל, ערכת נושא סגולה כהה",
+                "nameHelp": "מופיע בקטלוג שלך ומשמש כשם המאגר החדש ב-GitHub.",
                 "baseLabel": "תבנית בסיס",
                 "baseHelp": "רק תבניות בסיס שסומנו כניתנות להתאמה עם בינה מלאכותית מופיעות ברשימה.",
                 "providerLabel": "סוכן עריכת קוד",
-                "providerHelp": "בחר אחד מן תוספי עריכת הקוד המותקנים שלך. ברירת המחדל נבחרה מראש.",
+                "providerHelp": "בחר אחד מתוספי עריכת הקוד המותקנים שלך. ברירת המחדל נבחרה מראש.",
                 "aiProviderLabel": "ספק בינה מלאכותית",
-                "aiProviderHelp": "{plugin} פועל נגד מודל שפה חיצוני — בחר איזה להשתמש בו.",
+                "aiProviderHelp": "{plugin} פועל מול מודל שפה (LLM) חיצוני. בחר באיזה מהם להשתמש.",
                 "targetLabel": "יעד GitHub",
                 "targetHelp": "איפה ליצור את המאגר החדש. חשבון אישי או ארגון שאתה שייך אליו.",
                 "personalTarget": "חשבון אישי ({login})",
                 "organizationTarget": "ארגון ({login})",
-                "promptLabel": "תאר את הממשק שברצונך",
+                "promptLabel": "תאר את הממשק שאתה רוצה",
                 "promptPlaceholder": "דוגמה: עבור לעיצוב כהה עם גווני סגול עדינים, פינות מעוגלות, וגופן כותרת סריף מודרני יותר.",
                 "promptIteratePlaceholder": "דוגמה: הגבר את ניגודיות הסרגל הצדדי והחלף את גופן הכותרת ל-Inter.",
-                "promptHelp": "הי ספציפי לגבי סגנון. תכונות חדשות אינן בטווח — ממשק בלבד.",
+                "promptHelp": "היה ספציפי לגבי העיצוב. תכונות חדשות אינן בתחום: ממשק בלבד.",
                 "submit": "יצירת תבנית מותאמת אישית",
                 "submitIterate": "הפעלת התאמה אישית",
                 "retry": "ניסיון נוסף",
@@ -13156,7 +13160,7 @@
                 "successHelp": "התבנית המותאמת אישית שלך מוכנה. היא מופיעה כעת בקטלוג שלך.",
                 "status": {
                     "pending": "בתור...",
-                    "forking": "מספק את המאגר החדש...",
+                    "forking": "מכין את המאגר החדש…",
                     "customizing": "הסוכן מיישם את השינויים שלך...",
                     "pushing": "דוחף שינויים...",
                     "succeeded": "ההתאמה האישית הושלמה בהצלחה.",
@@ -13173,7 +13177,7 @@
                     "baseRequired": "בחר תבנית בסיס.",
                     "providerRequired": "בחר סוכן עריכת קוד.",
                     "aiProviderRequired": "בחר ספק בינה מלאכותית עבור הסוכן הנבחר.",
-                    "promptTooShort": "תאר את השינויים בלפחות מספר מילים.",
+                    "promptTooShort": "תאר את השינויים לפחות בכמה מילים.",
                     "noCustomizableBases": "אין תבניות בסיס ניתנות להתאמה זמינות.",
                     "noProviders": "אין תוספי סוכני עריכת קוד מותקנים או מופעלים. התקן אחד מקטלוג התוספים (למשל claude-code, codex, gemini, opencode).",
                     "noAiProviders": "ל-{plugin} נדרש ספק בינה מלאכותית, אך אף אחד לא מותקן או מופעל. התקן אחד (למשל openai, anthropic, google) מקטלוג התוספים.",
@@ -13183,12 +13187,12 @@
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "סנכרון מתבנית הבסיס",
+                "description": "סנכרון התבנית המותאמת אישית הזו לקוד העדכני ביותר של תבנית הבסיס המובנית.",
+                "templateLabel": "תבנית מותאמת אישית",
+                "cancel": "ביטול",
+                "submit": "סנכרן והחלף",
+                "warning": "הפעולה מחליפה את תוכן המאגר של התבנית המותאמת אישית בקוד העדכני ביותר של תבנית הבסיס, ואז דוחפת אותו ל-GitHub. עיצוב שנוצר ב-AI ושינויי קוד ידניים במאגר התבנית עלולים להידרס."
             }
         },
         "templateSelector": {
@@ -13200,12 +13204,12 @@
             "changeAnywayLink": "שנה בכל מקרה",
             "typeLabel": "סוג תבנית",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "אתר אינטרנט",
+                "landing": "דף נחיתה",
+                "blog": "בלוג",
+                "directory": "מדריך",
+                "store": "חנות",
+                "company": "חברה",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "חיפוש תבניות…",
@@ -13222,13 +13226,13 @@
                 "customUrl": "כתובת URL מותאמת"
             },
             "state": {
-                "defaultBadge": "ברירת מחדל מורשת",
+                "defaultBadge": "ברירת מחדל בירושה",
                 "inheritedTitle": "משתמש בתבנית ברירת המחדל",
                 "inheritedDescription": "העבודה הזו תעקוב אחר תבנית ברירת המחדל הנוכחית שלך עד שתצמיד תבנית ספציפית.",
                 "pinnedTitle": "תבנית מוצמדת",
                 "pinnedDescription": "העבודה הזו תמשיך להשתמש בתבנית זו גם אם ברירת המחדל שלך תשתנה בהמשך."
             },
-            "noBlueprintsForKind": "עדיין אין שרטוטים לסוג עבודה זה."
+            "noBlueprintsForKind": "עדיין אין Blueprints לסוג Work זה."
         },
         "workPlugins": {
             "title": "תוספי עבודה",
@@ -13603,16 +13607,16 @@
         },
         "workKind": {
             "label": "סוג",
-            "website": "Website",
-            "landing-page": "Landing Page",
-            "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "website": "אתר אינטרנט",
+            "landing-page": "דף נחיתה",
+            "blog": "בלוג",
+            "directory": "מדריך",
+            "awesome-repo": "מאגר Awesome",
             "repo": "מאגר",
             "app": "אפליקציה",
             "knowledge-base": "מאגר ידע",
             "store": "חנות",
-            "company": "Company",
+            "company": "חברה",
             "campaign": "קמפיין",
             "project": "פרויקט",
             "default": "Work"

@@ -1086,16 +1086,16 @@
                 "titleWithName": "Ideen"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
+                "accept": "Bauen",
+                "viewWork": "Work anzeigen",
                 "dismiss": "Verwerfen",
                 "dismissAria": "Diese Idee verwerfen",
-                "createAgent": "Neuen auf eine Idea begrenzten Agenten erstellen",
-                "refresh": "Suggest more"
+                "createAgent": "Neuen, auf eine Idee begrenzten Agenten erstellen",
+                "refresh": "Weitere vorschlagen"
             },
             "researching": {
-                "title": "Entwurf von Ideen aus Ihrem Profil...",
-                "subtitle": "Das dauert in der Regel unter einer Minute."
+                "title": "Ideen werden generiert",
+                "subtitle": "Personalisierte Vorschläge erscheinen hier, sobald sie fertig sind."
             },
             "empty": {
                 "title": "Aktuell keine Ideen.",
@@ -1109,12 +1109,12 @@
                 "label": "Empfohlene Plugins"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Kurze Netzwerkstörung",
+                "transient-rate-limit": "Ratenlimit erreicht",
+                "transient-upstream-5xx": "Fehler bei einem externen Dienst",
+                "transient-plugin": "Zeitüberschreitung beim Plugin",
+                "permanent-invalid-input": "Ungültige Eingabe",
+                "permanent-unknown": "Build fehlgeschlagen"
             }
         },
         "missionsPreview": {
@@ -11302,97 +11302,97 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Etwas Neues starten",
+            "subtitle": "Sagen Sie uns, was Sie bauen möchten. Wählen Sie unten eine Art aus, um das Ergebnis in diese Richtung zu lenken.",
+            "promptLabel": "Was möchten Sie bauen?",
+            "promptPlaceholder": "Beschreiben Sie, was Sie möchten, z. B. „Eine wöchentlich kuratierte Liste neuer KI-Coding-Agenten“ oder „Landingpage für meinen SaaS-Launch“.",
+            "chipLabel": "Art auswählen",
             "chips": {
                 "mission": "Mission",
-                "idea": "Idea",
+                "idea": "Idee",
                 "agent": "Agent",
                 "task": "Aufgabe",
                 "website": "Website",
-                "landing-page": "Landing Page",
+                "landing-page": "Landingpage",
                 "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "directory": "Verzeichnis",
+                "awesome-repo": "Awesome-Repo",
+                "knowledge-base": "Wissensdatenbank",
                 "repo": "Repository",
-                "company": "Company",
+                "company": "Unternehmen",
                 "app": "App",
-                "store": "Store"
+                "store": "Shop"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "Ein bestehendes Code-Repository als Work — Tasks, Goals und Fleet-Läufe hängen daran. Nichts wird generiert oder deployt.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "mission": "Ein fortlaufendes Ziel, an dem der Agent weiterarbeitet. Erzeugt Ideen nach Zeitplan oder einmalig.",
+                "idea": "Ein einmaliges Briefing, aus dem der Agent einen Work-Plan macht, den Sie bauen können.",
+                "agent": "Ein KI-Teammitglied, das in Missionen, Works oder Ihrem gesamten Arbeitsbereich handelt.",
+                "task": "Ein nachverfolgbarer Punkt, der einer Person oder einem Agenten zugewiesen ist.",
+                "website": "Eine mehrseitige Website für ein Unternehmen, eine Dienstleistung oder eine Marke: generierte Inhalte + Code.",
+                "landing-page": "Ein fokussierter One-Pager: Wartelisten, Produktstarts, Webinar-Anmeldungen, Lead-Erfassung.",
+                "blog": "Ein Blog mit Kategorien, RSS, Code-Highlighting und SEO-optimierten Inhalten.",
+                "directory": "Eine kuratierte Verzeichnis-Website mit Suche, Filtern und strukturierten Artikeldaten.",
+                "awesome-repo": "Ein Awesome-Listen-Repo: Markdown-Index, kategorisierte Links und aktualisierbare Metadaten.",
+                "knowledge-base": "Ein Hilfe-Center mit Anleitungen und Referenzartikeln, gruppiert in Abschnitte.",
+                "repo": "Ein bestehendes Code-Repository als Work: Aufgaben, Ziele und Fleet-Läufe hängen daran. Nichts wird generiert oder deployt.",
+                "company": "Registrieren Sie ein neues Unternehmen. Es wird zu einer Organisation in Ihrem Konto.",
                 "app": "Betreiben und entwickeln Sie jedes GitHub-Repository weiter — verknüpfen oder forken Sie es und wählen Sie dann, wo es läuft.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Ein Produktkatalog mit Preisen, Kategorien und Tags, jedes Produkt verlinkt auf seine eigene Seite. Noch ohne Checkout."
             },
-            "submit": "Create",
+            "submit": "Erstellen",
             "submitTitle": "Erstellen",
-            "or": "or",
+            "or": "oder",
             "hints": {
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Fügen Sie eine Beschreibung (mindestens 10 Zeichen) hinzu, um zu beginnen."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
+                "missionCreated": "Mission erstellt",
+                "ideaCreated": "Idee hinzugefügt",
                 "agentDraft": "Agenteneinstellung wird geöffnet — zum Erstellen fertigstellen.",
                 "taskDraft": "Aufgabeneinstellung wird geöffnet — zum Erstellen fertigstellen.",
-                "submitError": "Couldn't create. Please try again."
+                "submitError": "Das Erstellen hat nicht funktioniert. Bitte versuchen Sie es erneut."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Work mit KI erstellen",
+                    "subtitle": "Beschreiben Sie, was Sie möchten, und lassen Sie den Agenten einen Plan vorbereiten, den Sie nur noch freigeben müssen.",
+                    "cta": "Loslegen"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Work manuell erstellen",
+                    "subtitle": "Konfigurieren Sie jeden Schritt selbst: Anbieter, Vorlage, Einträge und Bereitstellung.",
+                    "cta": "Jetzt konfigurieren"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Vorhandenes Work importieren",
+                    "subtitle": "Übernehmen Sie ein Work, das Sie bereits haben: Repository, Einträge und Anbietereinstellungen.",
+                    "cta": "Jetzt importieren"
                 }
             }
         },
         "workCreation": {
             "title": "Neues Werk erstellen",
-            "subtitle": "Wählen Sie aus, wie Sie Ihr Werk erstellen möchten",
+            "subtitle": "Beschreiben Sie, was Sie bauen möchten, oder starten Sie direkt mit der manuellen Einrichtung oder dem Import eines bestehenden Repositorys.",
             "backToOptions": "Zurück zu den Optionen",
-            "promptLabel": "Art der Arbeit, die Sie erstellen möchten?",
+            "promptLabel": "Welche Art von Work möchten Sie bauen?",
             "or": "oder",
             "kinds": {
                 "website": "Website",
-                "landing-page": "Landing Page",
+                "landing-page": "Landingpage",
                 "blog": "Blog",
                 "directory": "Verzeichnis",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "awesome-repo": "Awesome-Repo",
+                "knowledge-base": "Wissensdatenbank",
                 "repo": "Repository",
                 "app": "App",
-                "store": "Store"
+                "store": "Shop"
             },
             "kindDescriptions": {
-                "website": "Eine mehrseitige Website für ein Unternehmen, eine Dienstleistung oder eine Marke — generierte Inhalte + Code.",
-                "landing-page": "Eine fokussierte One-Page-Seite — Wartelisten, Produktstarts, Webanmeldungen, Lead-Erfassung.",
+                "website": "Eine mehrseitige Website für ein Unternehmen, eine Dienstleistung oder eine Marke: generierte Inhalte + Code.",
+                "landing-page": "Ein fokussierter One-Pager: Wartelisten, Produktstarts, Webinar-Anmeldungen, Lead-Erfassung.",
                 "blog": "Ein Blog mit Kategorien, RSS, Code-Highlighting und SEO-optimierten Inhalten.",
                 "directory": "Eine kuratierte Verzeichnis-Website mit Suche, Filtern und strukturierten Artikeldaten.",
-                "awesome-repo": "Ein awesome-list Repo — Markdown-Index, kategorisierte Links und aktualisierbare Metadaten.",
+                "awesome-repo": "Ein Awesome-Listen-Repo: Markdown-Index, kategorisierte Links und aktualisierbare Metadaten.",
                 "knowledge-base": "Ein Hilfe-Center mit Anleitungen und Referenzartikeln, gruppiert in Abschnitte.",
                 "repo": "Ein bestehendes Code-Repository als Work — Tasks, Goals und Fleet-Läufe hängen daran. Nichts wird generiert oder deployt.",
                 "app": "Betreiben und entwickeln Sie jedes GitHub-Repository weiter — verknüpfen oder forken Sie es und wählen Sie dann, wo es läuft.",
@@ -11403,8 +11403,8 @@
                 "submitTitle": "Mit KI erstellen"
             },
             "buttons": {
-                "manual": "Arbeit manuell erstellen",
-                "import": "Vorhandene Arbeit importieren"
+                "manual": "Work manuell erstellen",
+                "import": "Vorhandenes Work importieren"
             },
             "sidebar": {
                 "selectedProvider": "Git-Anbieter",
@@ -11427,26 +11427,26 @@
                 "personalHelp": "Das Repository wird unter Ihrem persönlichen GitHub-Konto erstellt",
                 "organizationHelp": "Das Repository wird unter der {org}-Organisation erstellt",
                 "connectRequired": "Verbinden Sie einen Git-Anbieter in der Seitenleiste, um auszuwählen, wo Ihr Repository erstellt wird.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "Das Repository wird in der von Ever Works verwalteten GitHub-Organisation erstellt."
             },
             "ai": {
                 "title": "Mit KI erstellen",
-                "subtitle": "Beschreiben Sie Ihre Werk-Idee in natürlicher Sprache und lassen Sie KI den Setup übernehmen",
+                "subtitle": "Beschreiben Sie Ihr Work in natürlicher Sprache und lassen Sie die KI das Setup übernehmen",
                 "getStarted": "Loslegen",
                 "formTitle": "Werk mit KI erstellen",
-                "formSubtitle": "Beschreiben Sie Ihre Werk-Idee und lassen Sie KI den Setup und die anfängliche Inhaltserstellung übernehmen",
+                "formSubtitle": "Beschreiben Sie Ihr Work und lassen Sie die KI das Setup und die Erstellung der ersten Inhalte übernehmen",
                 "workNameLabel": "Werkname",
                 "workNamePlaceholder": "z. B. Awesome AI Tools",
                 "workNameHelp": "KI schlägt einen Namen vor, wenn Sie dies leer lassen",
                 "promptLabel": "Beschreiben Sie Ihr Werk",
-                "slugLabel": "Arbeit-Slug",
+                "slugLabel": "Work-Slug",
                 "slugPlaceholder": "awesome-ki-tools",
                 "slugHelp": "URL-freundlicher Bezeichner. Wird automatisch aus dem Namen generiert — zum Überschreiben bearbeiten.",
                 "slugChecking": "Verfügbarkeit wird geprüft…",
                 "slugAvailable": "{slug} ist verfügbar",
-                "slugTakenName": "{slug} existiert bereits in deinen Werken",
+                "slugTakenName": "{slug} existiert bereits in Ihren Works",
                 "slugUseSuggestion": "{suggestion} verwenden",
-                "slugCheckError": "Verfügbarkeit konnte nicht geprüft werden – du kannst trotzdem fortfahren",
+                "slugCheckError": "Verfügbarkeit konnte nicht geprüft werden, Sie können aber trotzdem fortfahren",
                 "githubRequired": "Bitte verbinden Sie zuerst Ihr GitHub-Konto.",
                 "promptPlaceholder": "Beschreiben Sie, welches Werk Sie erstellen möchten, welche Einträge es enthalten soll und spezifische Anforderungen…",
                 "inspirationText": "Brauchen Sie Inspiration? Probieren Sie eines davon aus:",
@@ -11501,14 +11501,14 @@
                     "unconfiguredProviders": "{providers} nicht konfiguriert. Besuchen Sie Einstellungen → Plugins, um es vor der Generierung einzurichten.",
                     "nameRequired": "Werkname ist erforderlich",
                     "slugRequired": "Werkslug ist erforderlich",
-                    "slugTaken": "Dieser Slug existiert bereits in deinen Werken. Wähle einen anderen.",
-                    "slugTooLong": "Der Slug darf höchstens {max} Zeichen lang sein. Kürze ihn.",
+                    "slugTaken": "Dieser Slug existiert bereits in Ihren Works. Wählen Sie einen anderen.",
+                    "slugTooLong": "Der Slug darf höchstens {max} Zeichen lang sein. Kürzen Sie ihn.",
                     "descriptionRequired": "Werkbeschreibung ist erforderlich",
                     "githubRequired": "Bitte verbinden Sie zuerst Ihr GitHub-Konto.",
                     "createFailed": "Fehler beim Erstellen des Werks"
                 },
                 "success": {
-                    "started": "Werkerstellung gestartet!",
+                    "started": "Work erstellt, Inhalte werden generiert…",
                     "generating": "KI generiert Inhalt. Dies kann ein paar Minuten dauern…",
                     "created": "Werk erfolgreich erstellt!"
                 },
@@ -11522,7 +11522,7 @@
             },
             "repo": {
                 "formTitle": "Neues Work — Repository",
-                "formSubtitle": "Registrieren Sie ein bestehendes Code-Repository als Work. Nichts wird generiert oder deployt — Tasks, Goals und Fleet-Läufe arbeiten einfach in diesem Repository.",
+                "formSubtitle": "Registrieren Sie ein bestehendes Code-Repository als Work. Nichts wird generiert oder deployt: Aufgaben, Ziele und Fleet-Läufe arbeiten einfach in diesem Repository.",
                 "urlLabel": "Repository-URL",
                 "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "Ein GitHub-Repository, auf das Sie Zugriff haben. Es wird unverändert zum Daten-Repository des Works.",
@@ -11533,7 +11533,7 @@
                 "submitButton": "Repository registrieren",
                 "creatingButton": "Wird registriert…",
                 "cancelButton": "Abbrechen",
-                "invalidUrl": "Gib eine Repository-URL wie https://github.com/owner/repo ein",
+                "invalidUrl": "Geben Sie eine Repository-URL wie https://github.com/owner/repo ein",
                 "invalidSlug": "Nur Kleinbuchstaben, Ziffern und Bindestriche, zum Beispiel my-repo",
                 "success": "Repository als Work registriert",
                 "createFailed": "Repository konnte nicht registriert werden",
@@ -11547,7 +11547,7 @@
                 "formTitle": "Werk manuell erstellen",
                 "formSubtitle": "Konfigurieren Sie Ihr Werk mit voller Kontrolle über jede Einstellung",
                 "proposalBanner": {
-                    "title": "Vorausgefüllt aus einer KI-Vorschlag.",
+                    "title": "Aus einem KI-Vorschlag vorausgefüllt.",
                     "subtitle": "Passen Sie alles vor der Erstellung an."
                 },
                 "basicInfo": "Grundlegende Informationen",
@@ -11653,7 +11653,7 @@
                 },
                 "research": {
                     "title": "Import- & Research-Modus",
-                    "description": "Einträge aus dem Quell-Repository werden als Research-Seeds verwendet. Der KI-Pipeline wird neue Einträge entdecken, Beschreibungen umschreiben und die Taxonomie erweitern.",
+                    "description": "Einträge aus dem Quell-Repository werden als Research-Seeds verwendet. Die KI-Pipeline entdeckt neue Einträge, schreibt Beschreibungen um und erweitert die Taxonomie.",
                     "seedDetected": "~{count} Seed-Einträge erkannt",
                     "expansionFactor": "Erweiterungsziel",
                     "expansionDescription": "Wie vielmal größer soll die endgültige Sammlung im Vergleich zur Quelle sein?",
@@ -11672,13 +11672,13 @@
                     "importingButton": "Research-Pipeline wird gestartet…",
                     "mainRepository": {
                         "title": "GitHub-Repository",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Wählen Sie, ob Ever Works ein generiertes README-Repository erstellen oder das Quell-README-Repository als Hauptreferenz behalten soll.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "Klonen / neu erstellen",
                             "description": "Ein neues generiertes README-Repository für dieses Werk erstellen. Das Data-Repository und das Werk-Repository werden weiterhin erstellt."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "Quell-README wiederverwenden",
                             "description": "Kein generiertes README-Repository erstellen. Die GitHub-Repository-Links verweisen dann auf das Quell-README-Repository."
                         }
                     }
@@ -11690,7 +11690,7 @@
                 "cancelButton": "Abbrechen",
                 "importing": {
                     "title": "Werk wird importiert",
-                    "subtitle": "Richte Ihr Werk aus dem Quell-Repository ein…"
+                    "subtitle": "Ihr Work wird aus dem Quell-Repository eingerichtet…"
                 },
                 "repositorySelector": {
                     "title": "Repository auswählen",
@@ -11703,8 +11703,8 @@
                     "showing": "Zeige {shown} von {total} Repositories",
                     "today": "Heute",
                     "yesterday": "Gestern",
-                    "daysAgo": "{days} Tage zuvor",
-                    "weeksAgo": "{weeks} Wochen zuvor",
+                    "daysAgo": "vor {days} Tagen",
+                    "weeksAgo": "vor {weeks} Wochen",
                     "repositoriesLoaded": "Repositories geladen",
                     "moreAvailable": "weitere verfügbar",
                     "ownerLabel": "Repository-Besitzer",
@@ -11776,32 +11776,32 @@
                 }
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Kampagne starten",
+                "title": "Kampagne starten",
+                "subtitle": "Beschreiben Sie die Kampagne, und wir richten alles für den Go-to-Market ein: ein Kampagnen-Work, ein Ziel für Ihr Vorhaben, die vorgefertigten Go-to-Market-Agenten und Aufgaben für die ersten Phasen der Pipeline.",
+                "nameLabel": "Name der Kampagne",
+                "namePlaceholder": "Entwickler-Launch Q3",
+                "objectiveLabel": "Vorhaben",
+                "objectivePlaceholder": "25 qualifizierte Demos mit Platform-Engineering-Teams buchen",
+                "targetLabel": "Zielwert (optional)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "Demos",
+                "channelsLabel": "Kanäle (optional)",
+                "channelsPlaceholder": "e-mail, linkedin, newsletter",
+                "channelsHelper": "Durch Kommas getrennt. Werden als Labels an den anfangs angelegten Pipeline-Aufgaben festgehalten.",
+                "submit": "Kampagne starten",
+                "submitting": "Ihre Kampagne wird eingerichtet…",
+                "success": "Die Kampagne „{name}“ ist bereit",
+                "failed": "Die Kampagne konnte nicht gestartet werden",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Was dabei eingerichtet wird",
+                    "work": "Ein Work vom Typ Kampagne",
+                    "goal": "Ein Ziel, das Ihr Vorhaben festhält",
+                    "agents": "Die vorgefertigten Go-to-Market-Agenten",
+                    "tasks": "Aufgaben für die ersten Phasen der Pipeline",
+                    "pipeline": "Die Go-to-Market-Pipeline als bevorzugte Pipeline dieses Works"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Die Go-to-Market-Pipeline konnte diesem Work nicht fest zugewiesen werden; Ausführungen ermitteln stattdessen automatisch eine Pipeline."
             },
             "app": {
                 "composerPlaceholder": "z. B. „https://github.com/owner/repo — eine Open-Source-App, von der Sie eine eigene Kopie möchten“",
@@ -11872,6 +11872,10 @@
                 "promptHint": "Der Blueprint {name} fragt diese Werte ab. Sie können sie später in den Einstellungen ändern.",
                 "promptRequired": "Erforderlich",
                 "promptsIncomplete": "Füllen Sie zuerst die Werte aus, die die App benötigt.",
+                "handoff": {
+                    "blueprintNotFound": "Die App, die Sie auf Ever Platform ausgewählt haben, ist hier nicht im Apps-Katalog. Wählen Sie unten eine App aus oder fügen Sie ein Repository ein.",
+                    "forInstall": "Sie haben diese App auf Ever Platform installiert. Die App, die Sie hier erstellen, ist die, zu der diese Installation gehört."
+                },
                 "autoProvision": "Einen Agenten ermitteln lassen, wie es ausgeführt wird",
                 "autoProvisionHelp": "Startet, sobald das Repository bereit ist. Verbraucht KI-Tokens und Build-Runner-Minuten innerhalb der Bereitstellungslimits. Sie können es abbrechen oder dieses Häkchen entfernen und es später in der Übersicht mit „Provisionieren“ starten.",
                 "deployTargetTitle": "Wo soll es laufen?",
@@ -12976,9 +12980,9 @@
             "title": "Vorlagen",
             "subtitle": "Durchsuchen Sie die integrierten Werk-Vorlagen, verwalten Sie Ihren benutzerdefinierten Katalog und steuern Sie, mit welcher Vorlage neue Werke starten.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "Missionsvorlagen",
+                "work": "Work-Vorlagen",
+                "website": "Website-Vorlagen"
             },
             "actions": {
                 "addTemplate": "Benutzerdefinierte Vorlage hinzufügen",
@@ -12991,7 +12995,7 @@
             },
             "stats": {
                 "defaultLabel": "Aktiver Standard",
-                "defaultHint": "Neue Arbeiten starten von dieser Vorlage, außer Sie überschreiben sie pro Arbeit.",
+                "defaultHint": "Neue Works starten mit dieser Vorlage, außer Sie legen pro Work eine andere fest.",
                 "builtInLabel": "Integriert",
                 "builtInHint": "Von Ever Works gepflegte Vorlagen.",
                 "customLabel": "Benutzerdefiniert",
@@ -13017,12 +13021,12 @@
                 "defaultSelected": "Standard ausgewählt",
                 "makeDefault": "Als Standard festlegen",
                 "fork": "Forken",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "Verwenden",
+                "useTemplateFull": "Diese Vorlage verwenden",
+                "moreActions": "Weitere Aktionen",
                 "edit": "Bearbeiten",
                 "archive": "Archivieren",
-                "customizeAgain": "Anpassen",
+                "customizeAgain": "Erneut anpassen",
                 "viewStatus": "Anpassungsstatus anzeigen",
                 "catalogOnly": "Katalogelement",
                 "openRepository": "Repository öffnen",
@@ -13040,7 +13044,7 @@
                     "succeeded": "Angepasst",
                     "failed": "Letzter Lauf fehlgeschlagen"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "Mit der Basis synchronisieren"
             },
             "dialog": {
                 "title": "Benutzerdefinierte Vorlage hinzufügen",
@@ -13072,7 +13076,7 @@
             },
             "forkDialog": {
                 "title": "Standardvorlage forken",
-                "description": "Erstellen Sie Ihre eigene GitHub-Kopie dieser Standardvorlage, fügen Sie sie Ihrem Katalog hinzu und machen Sie sie zur Standardvorlage für neue Arbeiten.",
+                "description": "Erstellen Sie Ihre eigene GitHub-Kopie dieser Standardvorlage, fügen Sie sie Ihrem Katalog hinzu und machen Sie sie zur Standardvorlage für neue Works.",
                 "sourceLabel": "Vorlagenquelle",
                 "targetLabel": "Fork-Ziel",
                 "targetPlaceholder": "Wählen Sie ein GitHub-Konto oder eine Organisation",
@@ -13087,7 +13091,7 @@
             },
             "archiveDialog": {
                 "title": "Benutzerdefinierte Vorlage archivieren",
-                "description": "Archivieren Sie diese Vorlage aus Ihrem Katalog. Sie können nur Vorlagen archivieren, die aktuell keiner Arbeit zugewiesen sind.",
+                "description": "Archivieren Sie diese Vorlage aus Ihrem Katalog. Sie können nur Vorlagen archivieren, die aktuell keinem Work zugewiesen sind.",
                 "templateLabel": "Vorlage",
                 "cancel": "Abbrechen",
                 "submit": "Vorlage archivieren"
@@ -13118,9 +13122,9 @@
                 "customizeFailed": "Anpassung der Vorlage konnte nicht gestartet werden.",
                 "customizationSucceeded": "Anpassung der Vorlage abgeschlossen.",
                 "customizationFailed": "Anpassung der Vorlage fehlgeschlagen.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "syncBaseSuccess": "Vorlage mit ihrer Basis synchronisiert.",
+                "syncBaseUpToDate": "Die Vorlage ist bereits auf dem Stand ihrer Basis.",
+                "syncBaseFailed": "Die Vorlage konnte nicht mit ihrer Basis synchronisiert werden."
             },
             "customizeDialog": {
                 "title": "Eine benutzerdefinierte Vorlage mit KI erstellen",
@@ -13128,13 +13132,13 @@
                 "titleStatus": "Anpassungsstatus — {name}",
                 "description": "Wir duplizieren eine Basisvorlage in ein neues Repository in Ihrem GitHub-Konto, dann führen wir den ausgewählten KI-Agenten darauf aus, um nur UI-Änderungen anzuwenden. Die Funktionalität bleibt unberührt.",
                 "descriptionIterate": "Führen Sie eine weitere Runde von Agentenbearbeitungen auf demselben Repository aus. Jedes Mal wird ein neuer Commit gepusht.",
-                "descriptionStatus": "Live-Status der letzten Anpassungslauf für diese Vorlage.",
+                "descriptionStatus": "Live-Status des letzten Anpassungslaufs für diese Vorlage.",
                 "templateLabel": "Vorlage",
                 "templateIterateHelp": "Wiederholung auf dem Repository dieser vorhandenen benutzerdefinierten Vorlage.",
                 "nameLabel": "Vorlagenname",
                 "namePlaceholder": "z. B. Dunkles Lila-Theme",
                 "nameHelp": "Wird in Ihrem Katalog angezeigt und zur Benennung des neuen GitHub-Repositorys verwendet.",
-                "baseLabel": "Basisschablone",
+                "baseLabel": "Basisvorlage",
                 "baseHelp": "Nur als KI-anpassbar markierte Basisvorlagen sind aufgeführt.",
                 "providerLabel": "Code-Bearbeitungs-Agent",
                 "providerHelp": "Wählen Sie eines Ihrer installierten Code-Bearbeitungs-Plugins. Die Standardeinstellung ist vorausgewählt.",
@@ -13170,7 +13174,7 @@
                 },
                 "messages": {
                     "nameRequired": "Vorlagenname ist erforderlich.",
-                    "baseRequired": "Wählen Sie eine Basisschablone.",
+                    "baseRequired": "Wählen Sie eine Basisvorlage.",
                     "providerRequired": "Wählen Sie einen Code-Bearbeitungs-Agenten.",
                     "aiProviderRequired": "Wählen Sie einen KI-Anbieter für den ausgewählten Agenten.",
                     "promptTooShort": "Beschreiben Sie die Änderungen in mindestens einigen Wörtern.",
@@ -13183,12 +13187,12 @@
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "Mit der Basisvorlage synchronisieren",
+                "description": "Diese benutzerdefinierte Vorlage auf den neuesten Code der integrierten Basisvorlage bringen.",
+                "templateLabel": "Benutzerdefinierte Vorlage",
+                "cancel": "Abbrechen",
+                "submit": "Synchronisieren und ersetzen",
+                "warning": "Dies ersetzt das Repository der benutzerdefinierten Vorlage durch den neuesten Code der Basisvorlage und pusht ihn dann zu GitHub. Von der KI erstellte Gestaltung und manuelle Codeänderungen im Vorlagen-Repository können überschrieben werden."
             }
         },
         "templateSelector": {
@@ -13201,11 +13205,11 @@
             "typeLabel": "Vorlagentyp",
             "chipType": {
                 "website": "Website",
-                "landing": "Landing",
+                "landing": "Landingpage",
                 "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "directory": "Verzeichnis",
+                "store": "Shop",
+                "company": "Unternehmen",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Vorlagen suchen…",
@@ -13224,9 +13228,9 @@
             "state": {
                 "defaultBadge": "Geerbter Standard",
                 "inheritedTitle": "Standardvorlage wird verwendet",
-                "inheritedDescription": "Diese Arbeit wird Ihrer aktuellen Standardvorlage folgen, bis Sie eine bestimmte festlegen.",
+                "inheritedDescription": "Dieses Work folgt Ihrer aktuellen Standardvorlage, bis Sie eine bestimmte festlegen.",
                 "pinnedTitle": "Fixierte Vorlage",
-                "pinnedDescription": "Diese Arbeit wird diese Vorlage weiterhin verwenden, auch wenn Ihre Standardvorlage später geändert wird."
+                "pinnedDescription": "Dieses Work verwendet diese Vorlage weiterhin, auch wenn sich Ihre Standardvorlage später ändert."
             },
             "noBlueprintsForKind": "Für diese Art von Werk gibt es noch keine Blueprints."
         },
@@ -13604,15 +13608,15 @@
         "workKind": {
             "label": "Typ",
             "website": "Website",
-            "landing-page": "Landing Page",
+            "landing-page": "Landingpage",
             "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "directory": "Verzeichnis",
+            "awesome-repo": "Awesome-Repo",
             "repo": "Repository",
             "app": "App",
             "knowledge-base": "Wissensdatenbank",
             "store": "Shop",
-            "company": "Company",
+            "company": "Unternehmen",
             "campaign": "Kampagne",
             "project": "Projekt",
             "default": "Work"

@@ -1086,35 +1086,35 @@
                 "titleWithName": "Ide"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Buat agen baru yang terbatas pada Idea",
-                "refresh": "Suggest more"
+                "accept": "Bangun",
+                "viewWork": "Lihat Work",
+                "dismiss": "Tutup",
+                "dismissAria": "Tutup ide ini",
+                "createAgent": "Buat Agen baru dengan cakupan Ide",
+                "refresh": "Sarankan lagi"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "Sedang membuat ide",
+                "subtitle": "Saran yang disesuaikan untuk Anda akan muncul di sini segera setelah siap."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "Belum ada ide saat ini.",
+                "subtitle": "Saran baru akan muncul di sini jika sudah siap."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "Batas harian tercapai. Coba lagi besok.",
+                "generic": "Tidak dapat menyegarkan ide. Silakan coba lagi."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "Plugin yang disarankan"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Gangguan jaringan sesaat",
+                "transient-rate-limit": "Batas laju tercapai",
+                "transient-upstream-5xx": "Kesalahan layanan eksternal",
+                "transient-plugin": "Waktu plugin habis",
+                "permanent-invalid-input": "Masukan tidak valid",
+                "permanent-unknown": "Gagal membangun"
             }
         },
         "missionsPreview": {
@@ -4789,7 +4789,7 @@
                     "cancelled": "Dibatalkan"
                 }
             },
-            "add": "Add"
+            "add": "Tambah"
         },
         "settings": {
             "title": "Pengaturan",
@@ -11062,78 +11062,78 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Mulai sesuatu yang baru",
+            "subtitle": "Beri tahu kami apa yang ingin Anda bangun. Pilih jenis di bawah untuk mengarahkan hasilnya.",
+            "promptLabel": "Apa yang ingin Anda bangun?",
+            "promptPlaceholder": "Jelaskan apa yang Anda inginkan, misalnya “Daftar mingguan pilihan agen pengkodean AI terbaru” atau “Halaman landing untuk peluncuran SaaS saya”.",
+            "chipLabel": "Pilih jenis",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
+                "mission": "Misi",
+                "idea": "Ide",
+                "website": "Situs Web",
+                "landing-page": "Halaman Landing",
                 "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "directory": "Direktori",
+                "awesome-repo": "Repositori Awesome",
+                "knowledge-base": "Basis Pengetahuan",
                 "repo": "Repositori",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
-                "app": "App",
-                "store": "Store"
+                "company": "Perusahaan",
+                "agent": "Agen",
+                "task": "Tugas",
+                "app": "Aplikasi",
+                "store": "Toko"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "Repositori kode yang sudah ada sebagai Work — Task, Goal, dan eksekusi fleet melekat padanya. Tidak ada yang dibuat atau dideploy.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "mission": "Sasaran berkelanjutan yang terus dikerjakan agen dan menghasilkan Ide sesuai jadwal atau sekali saja.",
+                "idea": "Ringkasan sekali pakai yang diubah agen menjadi rencana Work yang dapat Anda bangun.",
+                "agent": "Rekan tim AI yang bekerja di seluruh Misi, Works, atau seluruh Ruang kerja Anda.",
+                "task": "Item yang dapat dilacak dan ditugaskan kepada seseorang atau Agen.",
+                "website": "Situs multihalaman untuk bisnis, layanan, atau merek, dengan konten dan kode yang dibuat otomatis.",
+                "landing-page": "Satu halaman yang terfokus: daftar tunggu, peluncuran produk, pendaftaran webinar, pengumpulan prospek.",
+                "blog": "Blog dengan kategori, RSS, penyorotan kode, dan konten siap SEO.",
+                "directory": "Situs direktori terkurasi dengan pencarian, filter, dan data item terstruktur.",
+                "awesome-repo": "Repositori awesome-list: indeks Markdown, tautan berkategori, dan metadata yang dapat diperbarui.",
+                "knowledge-base": "Pusat bantuan berisi panduan dan artikel referensi, dikelompokkan dalam beberapa bagian.",
+                "repo": "Repositori kode yang sudah ada sebagai Work: Tugas, Sasaran, dan eksekusi Fleet terhubung ke repositori ini. Tidak ada yang dibuat atau dideploy.",
+                "company": "Daftarkan entitas baru. Entitas ini menjadi Organisasi di akun Anda.",
                 "app": "Jalankan dan kembangkan repositori GitHub apa pun — tautkan atau fork, lalu pilih tempat menjalankannya.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Katalog produk: produk dengan harga, kategori, dan tag, masing-masing tertaut ke halamannya sendiri. Belum ada checkout."
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "Buat",
+            "or": "atau",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Tambahkan deskripsi (minimal 10 karakter) untuk memulai."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "Misi dibuat",
+                "ideaCreated": "Ide ditambahkan",
+                "submitError": "Tidak dapat membuat. Silakan coba lagi.",
+                "agentDraft": "Membuka penyiapan Agen. Selesaikan untuk membuatnya.",
+                "taskDraft": "Membuka penyiapan Tugas. Selesaikan untuk membuatnya."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Buat Work dengan AI",
+                    "subtitle": "Jelaskan apa yang Anda inginkan dan biarkan agen menyiapkan rencana yang siap disetujui.",
+                    "cta": "Mulai"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Buat Work Secara Manual",
+                    "subtitle": "Konfigurasikan setiap langkah sendiri: penyedia, template, item, dan deploy.",
+                    "cta": "Konfigurasi sekarang"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Impor Work yang Ada",
+                    "subtitle": "Bawa Work yang sudah Anda miliki: repositori, item, dan pengaturan penyedia.",
+                    "cta": "Impor sekarang"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "Buat"
         },
         "workCreation": {
-            "title": "Buat Karya Baru",
-            "subtitle": "Pilih cara Anda ingin membuat karya",
+            "title": "Work Baru",
+            "subtitle": "Jelaskan apa yang ingin Anda bangun, atau langsung ke penyiapan manual, atau impor repositori yang sudah ada.",
             "backToOptions": "Kembali ke opsi",
             "sidebar": {
                 "selectedProvider": "Penyedia Git",
@@ -11141,7 +11141,7 @@
             },
             "deployProvider": {
                 "title": "Penyedia Deploy",
-                "description": "Pilih tempat untuk menyebarkan karya Anda",
+                "description": "Pilih tempat untuk men-deploy Work Anda",
                 "noProviders": "Tidak ada penyedia deploy yang tersedia",
                 "notConfigured": "Belum dikonfigurasi",
                 "configured": "Siap untuk deploy",
@@ -11156,30 +11156,30 @@
                 "personalHelp": "Repositori akan dibuat di bawah akun GitHub pribadi Anda",
                 "organizationHelp": "Repositori akan dibuat di bawah organisasi {org}",
                 "connectRequired": "Hubungkan penyedia Git di sidebar untuk memilih tempat repositori Anda dibuat.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "Repositori akan dibuat di organisasi GitHub yang dikelola Ever Works."
             },
             "ai": {
                 "title": "Buat dengan AI",
-                "subtitle": "Jelaskan ide karya Anda dalam bahasa alami dan biarkan AI menangani pengaturan",
+                "subtitle": "Jelaskan Work Anda dalam bahasa alami dan biarkan AI menangani penyiapannya",
                 "getStarted": "Mulai",
-                "formTitle": "Buat Karya dengan AI",
-                "formSubtitle": "Jelaskan ide karya Anda dan biarkan AI menangani pengaturan dan pembuatan konten awal",
-                "workNameLabel": "Nama Karya",
+                "formTitle": "Work Baru dengan AI",
+                "formSubtitle": "Jelaskan Work Anda dan biarkan AI menangani penyiapan serta pembuatan konten awal",
+                "workNameLabel": "Nama Work",
                 "workNamePlaceholder": "misalnya, Awesome AI Tools",
                 "workNameHelp": "AI akan menyarankan nama jika Anda biarkan kosong",
-                "promptLabel": "Jelaskan Karya Anda",
+                "promptLabel": "Jelaskan Work Anda",
                 "slugChecking": "Memeriksa ketersediaan…",
                 "slugAvailable": "{slug} tersedia",
-                "slugTakenName": "{slug} sudah ada di karya Anda",
+                "slugTakenName": "{slug} sudah ada di Works Anda",
                 "slugUseSuggestion": "Gunakan {suggestion}",
                 "slugCheckError": "Tidak dapat memeriksa ketersediaan — Anda tetap bisa melanjutkan",
                 "githubRequired": "Harap hubungkan akun GitHub Anda terlebih dahulu.",
-                "promptPlaceholder": "Jelaskan jenis karya yang ingin Anda buat, item apa yang harus dikandung, dan persyaratan khusus apa pun...",
+                "promptPlaceholder": "Jelaskan jenis Work yang ingin Anda buat, item apa saja yang harus dimuat, dan persyaratan khusus apa pun...",
                 "inspirationText": "Butuh inspirasi? Coba salah satu ini:",
                 "examplePrompts": {
                     "0": {
                         "name": "Alat Pengembang AI",
-                        "prompt": "Buat karya alat AI terbaik untuk pengembang"
+                        "prompt": "Bangun Work yang mengatalogkan alat AI terbaik untuk pengembang"
                     },
                     "1": {
                         "name": "Pusat Komponen React",
@@ -11187,7 +11187,7 @@
                     },
                     "2": {
                         "name": "Alat Tim Jarak Jauh",
-                        "prompt": "Hasilkan karya aplikasi produktivitas untuk tim jarak jauh"
+                        "prompt": "Bangun Work yang mengatalogkan aplikasi produktivitas untuk tim jarak jauh"
                     },
                     "3": {
                         "name": "Fashion Berkelanjutan",
@@ -11203,11 +11203,11 @@
                     },
                     "6": {
                         "name": "Alat Pembuat Indie",
-                        "prompt": "Bangun karya yang mengatalogkan alat dan layanan untuk pembuat indie dan pendiri solo"
+                        "prompt": "Bangun Work yang mengatalogkan alat dan layanan untuk pembuat indie dan pendiri solo"
                     },
                     "7": {
                         "name": "Inspirasi Desain",
-                        "prompt": "Buat koleksi situs inspirasi desain untuk landing page dan portofolio"
+                        "prompt": "Buat koleksi situs inspirasi desain untuk halaman landing dan portofolio"
                     }
                 },
                 "featuresTitle": "Apa yang akan dilakukan AI untuk Anda:",
@@ -11218,25 +11218,25 @@
                     "3": "Siapkan repositori GitHub dengan dokumentasi yang tepat"
                 },
                 "generateButton": "Hasilkan dengan AI",
-                "generatingButton": "Membuat Karya...",
+                "generatingButton": "Membuat Work...",
                 "cancelButton": "Batal",
                 "noteTitle": "Catatan:",
-                "noteText": "Pembuatan AI biasanya memakan waktu 2-5 menit tergantung kompleksitas permintaan Anda. Anda akan diberi tahu saat karya siap.",
+                "noteText": "Pembuatan dengan AI biasanya memakan waktu 2-5 menit, tergantung kompleksitas permintaan Anda. Anda akan diberi tahu saat Work Anda siap.",
                 "errors": {
-                    "promptRequired": "Harap jelaskan jenis karya yang ingin Anda buat",
+                    "promptRequired": "Harap jelaskan jenis Work yang ingin Anda buat",
                     "unconfiguredProviders": "{providers} belum dikonfigurasi. Kunjungi Pengaturan → Plugin untuk menyiapkan sebelum membuat.",
-                    "nameRequired": "Nama karya wajib",
-                    "slugRequired": "Slug karya wajib",
-                    "slugTaken": "Slug ini sudah ada di karya Anda. Pilih yang lain.",
+                    "nameRequired": "Nama Work wajib diisi",
+                    "slugRequired": "Slug Work wajib diisi",
+                    "slugTaken": "Slug ini sudah ada di Works Anda. Pilih yang lain.",
                     "slugTooLong": "Slug paling banyak {max} karakter. Persingkat slug ini.",
-                    "descriptionRequired": "Deskripsi karya wajib",
+                    "descriptionRequired": "Deskripsi Work wajib diisi",
                     "githubRequired": "Harap hubungkan akun GitHub Anda terlebih dahulu.",
-                    "createFailed": "Gagal membuat karya"
+                    "createFailed": "Gagal membuat Work"
                 },
                 "success": {
-                    "started": "Pembuatan karya dimulai!",
+                    "started": "Work dibuat. Konten sedang dibuat…",
                     "generating": "AI sedang membuat konten. Ini mungkin memakan waktu beberapa menit...",
-                    "created": "Karya berhasil dibuat!"
+                    "created": "Work berhasil dibuat!"
                 },
                 "advancedSettings": "Pengaturan Lanjutan",
                 "advancedSubtitle": "Konfigurasi pengaturan organisasi dan repositori",
@@ -11244,14 +11244,14 @@
                 "organizationHelp": "Buat repositori di bawah organisasi bukan akun pribadi Anda",
                 "organizationNameLabel": "Nama Organisasi",
                 "organizationNamePlaceholder": "Masukkan nama organisasi",
-                "websiteTemplateHelperText": "Pilih template Karya yang akan digunakan saat repositori Karya pertama kali dibuat.",
-                "slugLabel": "Work Slug",
+                "websiteTemplateHelperText": "Pilih template Work yang akan digunakan saat repositori Work pertama kali dibuat.",
+                "slugLabel": "Slug Work",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "Pengenal yang ramah URL. Dibuat otomatis dari nama, ubah untuk menggantinya."
             },
             "repo": {
                 "formTitle": "Work Baru — Repositori",
-                "formSubtitle": "Daftarkan repositori kode yang sudah ada sebagai Work. Tidak ada yang dibuat atau dideploy — Task, Goal, dan eksekusi fleet cukup bekerja di repositori tersebut.",
+                "formSubtitle": "Daftarkan repositori kode yang sudah ada sebagai Work. Tidak ada yang dibuat atau dideploy: Tugas, Sasaran, dan eksekusi Fleet cukup berjalan di repositori tersebut.",
                 "urlLabel": "URL Repositori",
                 "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "Repositori GitHub yang dapat Anda akses. Repositori ini menjadi repositori data Work apa adanya.",
@@ -11267,22 +11267,22 @@
                 "success": "Repositori terdaftar sebagai Work",
                 "createFailed": "Gagal mendaftarkan repositori",
                 "noteTitle": "Catatan:",
-                "noteText": "Tidak ada template situs, repositori penyedia, atau deployment yang dibuat untuk Work Repositori. Hubungkan penyedia Git yang menghosting repositori agar agen dapat mengklonanya."
+                "noteText": "Tidak ada template situs, repositori penyedia, atau deployment yang dibuat untuk Work Repositori. Hubungkan penyedia Git yang menghosting repositori agar agen dapat mengkloningnya."
             },
             "manual": {
                 "title": "Buat Secara Manual",
-                "subtitle": "Konfigurasi karya Anda dengan kontrol penuh atas setiap pengaturan dan opsi",
+                "subtitle": "Konfigurasikan Work Anda dengan kontrol penuh atas setiap pengaturan dan opsi",
                 "configureNow": "Konfigurasi sekarang",
-                "formTitle": "Buat Karya Secara Manual",
-                "formSubtitle": "Konfigurasi karya Anda dengan kontrol penuh atas setiap pengaturan",
+                "formTitle": "Work Baru: Penyiapan Manual",
+                "formSubtitle": "Konfigurasikan Work Anda dengan kontrol penuh atas setiap pengaturan",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "Diisi otomatis dari saran AI.",
+                    "subtitle": "Sesuaikan apa pun sebelum membuat."
                 },
                 "basicInfo": "Informasi Dasar",
-                "nameLabel": "Nama Karya *",
+                "nameLabel": "Nama Work *",
                 "namePlaceholder": "misalnya, Awesome AI Tools",
-                "slugLabel": "Slug Karya *",
+                "slugLabel": "Slug Work *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Harap hubungkan akun GitHub Anda terlebih dahulu.",
                 "slugHelp": "Pengidentifikasi ramah URL (huruf kecil, angka, dan tanda hubung saja)",
@@ -11291,35 +11291,35 @@
                 "advancedSettings": "Pengaturan Lanjutan",
                 "advancedSubtitle": "Organisasi, header khusus, dan lainnya",
                 "organizationLabel": "Buat di bawah organisasi",
-                "organizationHelp": "Buat karya ini di bawah organisasi GitHub bukan akun pribadi Anda",
+                "organizationHelp": "Buat Work ini di bawah organisasi GitHub, bukan di akun pribadi Anda",
                 "organizationNameLabel": "Nama Organisasi",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "Pilih template Karya yang akan digunakan saat repositori Karya pertama kali dibuat.",
+                "websiteTemplateHelperText": "Pilih template Work yang akan digunakan saat repositori Work pertama kali dibuat.",
                 "headerLabel": "Header README Khusus",
                 "headerPlaceholder": "Tambahkan konten khusus di atas file README Anda",
                 "headerOverwrite": "Ganti header default sepenuhnya",
                 "footerLabel": "Footer README Khusus",
                 "footerPlaceholder": "Tambahkan konten khusus di bawah file README Anda",
                 "footerOverwrite": "Ganti footer default sepenuhnya",
-                "createButton": "Buat Karya",
-                "creatingButton": "Membuat Karya...",
+                "createButton": "Work Baru",
+                "creatingButton": "Membuat Work...",
                 "cancelButton": "Batal",
-                "nameRequired": "Nama karya wajib",
-                "slugRequired": "Slug karya wajib",
-                "descriptionRequired": "Deskripsi karya wajib",
-                "createFailed": "Gagal membuat karya",
+                "nameRequired": "Nama Work wajib diisi",
+                "slugRequired": "Slug Work wajib diisi",
+                "descriptionRequired": "Deskripsi Work wajib diisi",
+                "createFailed": "Gagal membuat Work",
                 "success": {
-                    "created": "Karya berhasil dibuat!"
+                    "created": "Work berhasil dibuat!"
                 }
             },
             "import": {
                 "title": "Impor yang Ada",
-                "subtitle": "Impor karya dari repositori GitHub yang ada",
+                "subtitle": "Impor Work dari repositori GitHub yang sudah ada",
                 "importNow": "Impor sekarang",
                 "aiProviderSettings": "Penyedia AI",
                 "aiProviderSettingsDescription": "Pilih penyedia AI mana yang digunakan untuk mengurai README",
-                "formTitle": "Impor Karya dari GitHub",
-                "formSubtitle": "Impor item dari repositori GitHub yang ada untuk membuat karya Anda",
+                "formTitle": "Impor Work dari GitHub",
+                "formSubtitle": "Impor item dari repositori GitHub yang sudah ada untuk membuat Work Anda",
                 "sync": {
                     "title": "Tetap disinkronkan",
                     "description": "Tarik pembaruan secara otomatis dari repositori sumber."
@@ -11348,7 +11348,7 @@
                         "description": "Repositori dengan .works/works.yml dan struktur folder data/"
                     },
                     "awesomeReadme": {
-                        "title": "Daftar Hebat",
+                        "title": "Daftar Awesome",
                         "description": "Repositori daftar terkurasi dengan README markdown"
                     }
                 },
@@ -11358,12 +11358,12 @@
                 },
                 "detectedType": {
                     "dataRepo": "Repositori Data Terdeteksi",
-                    "awesomeReadme": "Daftar Hebat Terdeteksi",
+                    "awesomeReadme": "Daftar Awesome Terdeteksi",
                     "worksConfig": "Repositori konfigurasi Works"
                 },
                 "badges": {
                     "dataRepo": "Repo Data",
-                    "awesomeReadme": "Daftar Hebat",
+                    "awesomeReadme": "Daftar Awesome",
                     "worksConfig": ".works/works.yml"
                 },
                 "preview": {
@@ -11372,13 +11372,13 @@
                     "schedule": "Jadwal: {cadence}",
                     "providers": "Penyedia: {providers}"
                 },
-                "nameLabel": "Nama Karya",
-                "namePlaceholder": "misalnya, Karya Hebat Saya",
+                "nameLabel": "Nama Work",
+                "namePlaceholder": "misalnya, Work Hebat Saya",
                 "advancedSettings": "Pengaturan Lanjutan",
                 "advancedSubtitle": "Konfigurasi pengaturan organisasi dan repositori",
                 "attribution": {
                     "title": "Atribusi Sumber:",
-                    "text": "Karya ini akan mereferensikan {url} sebagai sumbernya"
+                    "text": "Work ini akan mereferensikan {url} sebagai sumbernya"
                 },
                 "research": {
                     "title": "Mode Impor & Riset",
@@ -11401,25 +11401,25 @@
                     "importingButton": "Memulai pipeline riset...",
                     "mainRepository": {
                         "title": "Repositori GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Pilih apakah Ever Works membuat repositori README yang dihasilkan otomatis atau mempertahankan repositori README sumber sebagai referensi utama.",
                         "clone": {
-                            "title": "Clone / recreate",
-                            "description": "Buat repositori README hasil generasi yang baru untuk karya ini. Repositori Data dan Karya tetap dibuat."
+                            "title": "Klon / buat ulang",
+                            "description": "Buat repositori README baru yang dihasilkan otomatis untuk Work ini. Repositori Data dan Work tetap dibuat."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
-                            "description": "Jangan buat repositori README hasil generasi. Tautan repositori GitHub akan mengarah ke repositori README sumber."
+                            "title": "Gunakan kembali README sumber",
+                            "description": "Jangan buat repositori README yang dihasilkan otomatis. Tautan repositori GitHub akan mengarah ke repositori README sumber."
                         }
                     }
                 },
                 "analyzeButton": "Analisis Repositori",
-                "importButton": "Impor Karya",
+                "importButton": "Impor Work",
                 "importingButton": "Mengimpor...",
                 "backButton": "Kembali",
                 "cancelButton": "Batal",
                 "importing": {
-                    "title": "Mengimpor Karya",
-                    "subtitle": "Menyiapkan karya Anda dari repositori sumber..."
+                    "title": "Mengimpor Work",
+                    "subtitle": "Menyiapkan Work Anda dari repositori sumber..."
                 },
                 "repositorySelector": {
                     "title": "Pilih Repositori",
@@ -11459,7 +11459,7 @@
                     },
                     "research": {
                         "title": "Impor & Riset",
-                        "description": "Gunakan sebagai benih riset, otomatis temukan item baru dan kaya konten dengan AI."
+                        "description": "Gunakan sebagai benih riset, temukan item baru secara otomatis, dan perkaya konten dengan AI."
                     },
                     "back": "Kembali"
                 },
@@ -11469,7 +11469,7 @@
                     "descriptionReady": "Semua repositori ditemukan. Siap dihubungkan.",
                     "dataRepo": "Repositori Data",
                     "markdownRepo": "Repositori Markdown",
-                    "websiteRepo": "Repositori Karya",
+                    "websiteRepo": "Repositori Work",
                     "found": "Ditemukan",
                     "notFound": "Tidak ditemukan",
                     "cancel": "Batal",
@@ -11483,20 +11483,20 @@
                 "detectionFailedMissingConfig": "Tidak ditemukan konfigurasi yang didukung. Tambahkan .works/works.yml ke repositori, atau pilih format impor manual di bawah ini.",
                 "errors": {
                     "urlRequired": "Harap masukkan URL repositori GitHub",
-                    "unsupportedFormat": "Format repositori ini tidak didukung. Harap gunakan format Repositori Data atau Daftar Hebat.",
+                    "unsupportedFormat": "Format repositori ini tidak didukung. Harap gunakan format Repositori Data atau Daftar Awesome.",
                     "analyzeFailed": "Gagal menganalisis repositori",
                     "analyzeForLinkingFailed": "Gagal menganalisis untuk penghubungan",
-                    "nameRequired": "Nama karya wajib",
+                    "nameRequired": "Nama Work wajib diisi",
                     "noAnalysis": "Harap analisis repositori terlebih dahulu",
                     "githubRequired": "Harap hubungkan akun GitHub Anda terlebih dahulu",
                     "providerRequired": "Silakan pilih penyedia git terlebih dahulu",
-                    "importFailed": "Gagal mengimpor karya",
-                    "linkFailed": "Gagal menghubungkan karya",
+                    "importFailed": "Gagal mengimpor Work",
+                    "linkFailed": "Gagal menghubungkan Work",
                     "providerNotConfigured": "{provider} belum dikonfigurasi. Kunjungi Pengaturan → Plugin untuk menyiapkannya sebelum mengimpor."
                 },
                 "success": {
-                    "started": "Impor dimulai! Mengarahkan ke karya Anda...",
-                    "linked": "Karya berhasil dihubungkan"
+                    "started": "Impor dimulai! Mengarahkan ke Work Anda...",
+                    "linked": "Work berhasil dihubungkan"
                 },
                 "slugConflict": {
                     "title": "Konflik nama repositori",
@@ -11504,69 +11504,69 @@
                     "useSuggestion": "Gunakan \"{slug}\" sebagai gantinya"
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "Jenis Work apa yang ingin Anda bangun?",
+            "or": "atau",
             "kinds": {
-                "website": "Website",
-                "landing-page": "Landing Page",
+                "website": "Situs Web",
+                "landing-page": "Halaman Landing",
                 "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "directory": "Direktori",
+                "awesome-repo": "Repositori Awesome",
+                "knowledge-base": "Basis Pengetahuan",
                 "repo": "Repositori",
-                "app": "App",
-                "store": "Store"
+                "app": "Aplikasi",
+                "store": "Toko"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "Repositori kode yang sudah ada sebagai Work — Task, Goal, dan eksekusi fleet melekat padanya. Tidak ada yang dibuat atau dideploy.",
+                "website": "Situs multihalaman untuk bisnis, layanan, atau merek, dengan konten dan kode yang dibuat otomatis.",
+                "landing-page": "Satu halaman yang terfokus: daftar tunggu, peluncuran produk, pendaftaran webinar, pengumpulan prospek.",
+                "blog": "Blog dengan kategori, RSS, penyorotan kode, dan konten siap SEO.",
+                "directory": "Situs direktori terkurasi dengan pencarian, filter, dan data item terstruktur.",
+                "awesome-repo": "Repositori awesome-list: indeks Markdown, tautan berkategori, dan metadata yang dapat diperbarui.",
+                "knowledge-base": "Pusat bantuan berisi panduan dan artikel referensi, dikelompokkan dalam beberapa bagian.",
+                "repo": "Repositori kode yang sudah ada sebagai Work: Tugas, Sasaran, dan eksekusi Fleet terhubung ke repositori ini. Tidak ada yang dibuat atau dideploy.",
                 "app": "Jalankan dan kembangkan repositori GitHub apa pun — tautkan atau fork, lalu pilih tempat menjalankannya.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Katalog produk: produk dengan harga, kategori, dan tag, masing-masing tertaut ke halamannya sendiri. Belum ada checkout."
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "Tambahkan deskripsi (minimal 10 karakter) untuk memulai.",
+                "submitTitle": "Buat dengan AI"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "Buat Work Secara Manual",
+                "import": "Impor Work yang Ada"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Mulai kampanye",
+                "title": "Mulai kampanye",
+                "subtitle": "Jelaskan kampanyenya dan kami menyiapkan seluruh kebutuhan go-to-market: sebuah Work kampanye, sasaran untuk tujuannya, agen go-to-market siap pakai, dan tugas untuk tahap awal pipeline.",
+                "nameLabel": "Nama kampanye",
+                "namePlaceholder": "Peluncuran untuk developer kuartal ke-3",
+                "objectiveLabel": "Tujuan",
+                "objectivePlaceholder": "Menjadwalkan 25 demo berkualitas dengan tim platform engineering",
+                "targetLabel": "Target (opsional)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "demo",
+                "channelsLabel": "Saluran (opsional)",
+                "channelsPlaceholder": "email, linkedin, buletin",
+                "channelsHelper": "Pisahkan dengan koma. Dicatat sebagai label pada tugas pipeline yang dibuat di awal.",
+                "submit": "Mulai kampanye",
+                "submitting": "Menyiapkan kampanye Anda…",
+                "success": "Kampanye “{name}” siap",
+                "failed": "Tidak dapat memulai kampanye",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Yang akan disiapkan",
+                    "work": "Sebuah Work berjenis kampanye",
+                    "goal": "Sasaran yang memuat tujuan kampanye",
+                    "agents": "Agen go-to-market siap pakai",
+                    "tasks": "Tugas untuk tahap awal pipeline",
+                    "pipeline": "Pipeline go-to-market sebagai preferensi pipeline Work ini"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Pipeline go-to-market tidak dapat disematkan ke Work ini. Sebagai gantinya, eksekusi akan mendeteksi pipeline secara otomatis."
             },
             "app": {
                 "composerPlaceholder": "mis. \"https://github.com/owner/repo — aplikasi open-source yang ingin Anda miliki salinannya sendiri\"",
-                "formTitle": "Karya App baru",
+                "formTitle": "App Work Baru",
                 "formSubtitle": "Mulai dari repositori GitHub apa pun. Ever Works menautkannya atau membuat salinan milik Anda sendiri, lalu membantu Anda menjalankan dan terus mengubahnya.",
                 "urlLabel": "URL repositori",
                 "urlPlaceholder": "https://github.com/owner/repo",
@@ -11598,7 +11598,7 @@
                     "none": "Tidak ada Blueprint — agen akan mencari cara menjalankannya",
                     "unavailable": "Pemeriksaan Blueprint tidak tersedia"
                 },
-                "existingAppWork": "Anda sudah memiliki Karya App untuk repositori ini: {name}.",
+                "existingAppWork": "Anda sudah memiliki App Work untuk repositori ini: {name}.",
                 "openExistingAppWork": "Buka",
                 "scanIncomplete": "Tidak semua akun diperiksa untuk fork yang sudah ada.",
                 "modesTitle": "Bagaimana Ever Works harus menggunakan repositori ini?",
@@ -11633,6 +11633,10 @@
                 "promptHint": "Blueprint {name} meminta nilai-nilai ini. Anda dapat mengubahnya nanti di Pengaturan.",
                 "promptRequired": "Wajib",
                 "promptsIncomplete": "Isi terlebih dahulu nilai yang dibutuhkan aplikasi.",
+                "handoff": {
+                    "blueprintNotFound": "Aplikasi yang Anda pilih di Ever Platform tidak ada di katalog Aplikasi di sini. Pilih aplikasi di bawah, atau tempelkan repositori.",
+                    "forInstall": "Anda memasang aplikasi ini di Ever Platform. Aplikasi yang Anda buat di sini adalah aplikasi untuk pemasangan tersebut."
+                },
                 "autoProvision": "Biarkan agen mencari cara menjalankannya",
                 "autoProvisionHelp": "Dimulai saat repositori siap. Proses ini menggunakan token AI dan menit runner build, dalam batas penyediaan. Anda dapat membatalkannya, atau hapus centang ini dan mulai nanti dari Ringkasan dengan Sediakan.",
                 "deployTargetTitle": "Di mana aplikasi ini harus berjalan?",
@@ -11651,9 +11655,9 @@
                     }
                 },
                 "submit": {
-                    "link": "Tautkan dan buat Karya App",
-                    "fork": "Fork dan buat Karya App",
-                    "private-copy": "Salin dan buat Karya App"
+                    "link": "Tautkan dan buat App Work",
+                    "fork": "Fork dan buat App Work",
+                    "private-copy": "Salin dan buat App Work"
                 },
                 "submitPending": "Membuat…",
                 "nameLabel": "Nama",
@@ -11662,15 +11666,15 @@
                 "slugHelp": "Pengenal yang ramah URL. Diturunkan dari nama repositori — edit untuk menggantinya.",
                 "invalidSlug": "Gunakan hanya huruf kecil, angka, dan tanda hubung, misalnya tasks-app",
                 "cancel": "Batal",
-                "createFailed": "Tidak dapat membuat Karya App. Coba lagi.",
+                "createFailed": "Tidak dapat membuat App Work. Coba lagi.",
                 "success": {
-                    "link": "Karya App dibuat.",
+                    "link": "App Work dibuat.",
                     "fork": "Fork diminta — kami akan memberi tahu Anda saat siap.",
                     "private-copy": "Penyalinan dimulai — kami akan memberi tahu Anda saat siap."
                 },
                 "reasons": {
                     "invalid_url": "Masukkan URL repositori GitHub seperti https://github.com/owner/repo",
-                    "provider_not_connected": "Hubungkan GitHub untuk membuat Karya App.",
+                    "provider_not_connected": "Hubungkan GitHub untuk membuat App Work.",
                     "insufficient_scope": "Hubungkan ulang GitHub untuk memberikan akses repositori.",
                     "not_found": "Kami tidak dapat menemukan repositori ini, atau akun GitHub Anda tidak dapat membacanya.",
                     "sso_authorization_required": "{owner} mengharuskan Anda mengotorisasi Ever Works untuk organisasinya di GitHub.",
@@ -11686,12 +11690,12 @@
                     "uses_lfs": "Menggunakan Git LFS, yang tidak dapat dibawa oleh salinan pribadi. Buat fork sebagai gantinya.",
                     "copy_name_unavailable": "{owner} sudah memiliki repositori bernama {name} hingga {name}-copy-5.",
                     "in_use_by_another_account": "Akun lain sudah menggunakan repositori ini di Ever Works. Minta pemiliknya untuk menambahkan Anda sebagai anggota.",
-                    "app_work_exists": "Anda sudah memiliki Karya App untuk {fullName}: {workName}.",
-                    "create_in_progress": "Karya App ini sedang dibuat.",
+                    "app_work_exists": "Anda sudah memiliki App Work untuk {fullName}: {workName}.",
+                    "create_in_progress": "App Work ini sudah dalam proses pembuatan.",
                     "rate_limited": "GitHub sedang membatasi laju akun Anda. Coba lagi pada {time}.",
                     "managed_hosting_unavailable": "Segera hadir — hosting terkelola untuk aplikasi belum dibuka.",
-                    "cluster_target_unavailable": "Tidak ada opsi penerapan yang dapat menjalankan aplikasi yang terpasang.",
-                    "app_works_disabled": "Karya App tidak tersedia di instans ini.",
+                    "cluster_target_unavailable": "Belum ada opsi penerapan terpasang yang dapat menjalankan aplikasi.",
+                    "app_works_disabled": "App Works tidak tersedia di instans ini.",
                     "blueprint_mismatch": "Blueprint untuk repositori ini telah berubah. Periksa repositori lagi."
                 },
                 "catalog": {
@@ -11700,7 +11704,7 @@
                     "listLabel": "Blueprint aplikasi",
                     "loading": "Memuat katalog Aplikasi…",
                     "unavailable": "Katalog Aplikasi tidak tersedia saat ini. Tempel URL repositori sebagai gantinya.",
-                    "disabled": "Karya App tidak tersedia di instans ini.",
+                    "disabled": "App Works tidak tersedia di instans ini.",
                     "error": "Tidak dapat memuat katalog Aplikasi. Coba lagi, atau tempel URL repositori.",
                     "empty": "Belum ada Blueprint aplikasi yang dipublikasikan. Tempel URL repositori sebagai gantinya.",
                     "noMatches": "Tidak ada aplikasi yang cocok dengan pencarian Anda.",
@@ -12735,15 +12739,15 @@
         },
         "templates": {
             "title": "Template",
-            "subtitle": "Jelajahi template Karya bawaan, kelola katalog khusus Anda, dan kontrol template mana yang digunakan untuk memulai karya baru.",
+            "subtitle": "Jelajahi template Work bawaan, kelola katalog kustom Anda, dan atur template mana yang menjadi titik awal Works baru.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "Template Misi",
+                "work": "Template Work",
+                "website": "Template Situs Web"
             },
             "actions": {
                 "addTemplate": "Tambahkan template khusus",
-                "customizeTemplate": "Create with AI",
+                "customizeTemplate": "Buat dengan AI",
                 "refreshTemplates": "Segarkan template"
             },
             "hero": {
@@ -12752,7 +12756,7 @@
             },
             "stats": {
                 "defaultLabel": "Default aktif",
-                "defaultHint": "Pekerjaan baru dimulai dari template ini kecuali Anda menggantinya per pekerjaan.",
+                "defaultHint": "Works baru dimulai dari template ini kecuali Anda menggantinya per Work.",
                 "builtInLabel": "Bawaan",
                 "builtInHint": "Template Ever Works yang dirawat.",
                 "customLabel": "Kustom",
@@ -12769,39 +12773,39 @@
                 "builtIn": "Bawaan",
                 "custom": "Kustom",
                 "standard": "Standar",
-                "forked": "Forked",
+                "forked": "Di-fork",
                 "customUrl": "URL Kustom",
                 "standardSource": "Standar Ever Works",
-                "forkedSource": "Fork ke GitHub Anda",
+                "forkedSource": "Di-fork ke GitHub Anda",
                 "customUrlSource": "Ditambahkan dari URL GitHub",
                 "default": "Default",
                 "defaultSelected": "Default dipilih",
                 "makeDefault": "Jadikan default",
                 "fork": "Fork",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "Gunakan",
+                "useTemplateFull": "Gunakan Template ini",
+                "moreActions": "Tindakan lainnya",
                 "edit": "Edit",
                 "archive": "Arsipkan",
-                "customizeAgain": "Customize again",
-                "viewStatus": "View customization status",
+                "customizeAgain": "Sesuaikan lagi",
+                "viewStatus": "Lihat status penyesuaian",
                 "catalogOnly": "Item katalog",
                 "openRepository": "Buka repositori",
-                "previewAlt": "{name} pratinjau",
+                "previewAlt": "Pratinjau {name}",
                 "frameworkAgnostic": "Agnostik framework",
                 "branch": "Cabang: {branch}",
                 "syncBranches": "{count} cabang sinkron",
                 "betaBranch": "Beta: {branch}",
                 "noDescription": "Belum ada deskripsi.",
                 "status": {
-                    "pending": "Queued",
-                    "forking": "Forking",
-                    "customizing": "Customizing",
-                    "pushing": "Pushing",
-                    "succeeded": "Customized",
-                    "failed": "Last run failed"
+                    "pending": "Dalam antrean",
+                    "forking": "Membuat fork",
+                    "customizing": "Menyesuaikan",
+                    "pushing": "Melakukan push",
+                    "succeeded": "Disesuaikan",
+                    "failed": "Eksekusi terakhir gagal"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "Sinkronkan dari template dasar"
             },
             "dialog": {
                 "title": "Tambahkan template khusus",
@@ -12818,7 +12822,7 @@
                 "frameworkUnspecified": "Tidak ditentukan",
                 "previewImageLabel": "URL gambar pratinjau",
                 "previewImagePlaceholder": "https://example.com/template-preview.png",
-                "previewImageHelp": "Opsional. Gunakan gambar layar yang sudah diedit jika Anda ingin menggantikan pratinjau repositori GitHub.",
+                "previewImageHelp": "Opsional. Gunakan tangkapan layar pilihan jika Anda ingin menggantikan pratinjau repositori GitHub.",
                 "descriptionLabel": "Deskripsi singkat",
                 "descriptionPlaceholder": "Apa yang paling sesuai dengan template ini",
                 "branchLabel": "Cabang default",
@@ -12833,7 +12837,7 @@
             },
             "forkDialog": {
                 "title": "Fork template standar",
-                "description": "Buat salinan GitHub Anda sendiri dari template standar ini, tambahkan ke katalog Anda, dan jadikan default untuk pekerjaan baru.",
+                "description": "Buat salinan GitHub Anda sendiri dari template standar ini, tambahkan ke katalog Anda, dan jadikan default untuk Works baru.",
                 "sourceLabel": "Sumber template",
                 "targetLabel": "Tujuan fork",
                 "targetPlaceholder": "Pilih akun GitHub atau organisasi",
@@ -12848,7 +12852,7 @@
             },
             "archiveDialog": {
                 "title": "Arsipkan template khusus",
-                "description": "Arsipkan template ini dari katalog Anda. Anda hanya dapat mengarsipkan template yang tidak sedang ditugaskan ke pekerjaan apa pun.",
+                "description": "Arsipkan template ini dari katalog Anda. Anda hanya dapat mengarsipkan template yang tidak sedang ditetapkan ke Work mana pun.",
                 "templateLabel": "Template",
                 "cancel": "Batal",
                 "submit": "Arsipkan template"
@@ -12869,87 +12873,87 @@
                 "updateFailed": "Gagal memperbarui detail template.",
                 "archiveSuccess": "Template terarsip dari katalog Anda.",
                 "archiveFailed": "Gagal mengarsipkan template.",
-                "forkSuccess": "Fork {repository}, ditambahkan ke katalog Anda, dan ditetapkan sebagai default Anda.",
+                "forkSuccess": "{repository} di-fork, ditambahkan ke katalog Anda, dan ditetapkan sebagai default Anda.",
                 "forkExisting": "{repository} sudah ada dalam katalog Anda dan kini menjadi template fork default Anda.",
                 "forkFailed": "Gagal membuat fork template.",
                 "refreshSuccess": "Katalog template diperbarui.",
                 "refreshFailed": "Gagal memperbarui template.",
                 "defaultUpdated": "Template default diperbarui.",
                 "defaultFailed": "Gagal memperbarui template default.",
-                "customizeFailed": "Failed to start template customization.",
-                "customizationSucceeded": "Template customization completed.",
-                "customizationFailed": "Template customization failed.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "customizeFailed": "Gagal memulai penyesuaian template.",
+                "customizationSucceeded": "Penyesuaian template selesai.",
+                "customizationFailed": "Penyesuaian template gagal.",
+                "syncBaseSuccess": "Template disinkronkan dari template dasarnya.",
+                "syncBaseUpToDate": "Template sudah sesuai dengan versi terbaru template dasarnya.",
+                "syncBaseFailed": "Gagal menyinkronkan template dari template dasarnya."
             },
             "customizeDialog": {
-                "title": "Create a custom template with AI",
-                "titleIterate": "Customize {name} again",
-                "titleStatus": "Customization status — {name}",
-                "description": "We duplicate a base template into a new repo in your GitHub account, then run your chosen AI agent against it to apply UI-only changes. Functionality stays untouched.",
-                "descriptionIterate": "Run another round of agent edits on the same repository. A new commit is pushed each time.",
-                "descriptionStatus": "Live status of the latest customization run for this template.",
+                "title": "Buat template khusus dengan AI",
+                "titleIterate": "Sesuaikan {name} lagi",
+                "titleStatus": "Status penyesuaian: {name}",
+                "description": "Kami menyalin template dasar ke repositori baru di akun GitHub Anda, lalu menjalankan agen AI pilihan Anda di sana untuk menerapkan perubahan UI saja. Fungsinya tetap sama.",
+                "descriptionIterate": "Jalankan satu putaran lagi pengeditan oleh agen di repositori yang sama. Commit baru di-push setiap kali.",
+                "descriptionStatus": "Status langsung dari eksekusi penyesuaian terbaru untuk template ini.",
                 "templateLabel": "Template",
-                "templateIterateHelp": "Re-running on this existing custom template's repository.",
-                "nameLabel": "Template name",
-                "namePlaceholder": "e.g. Dark Purple Theme",
-                "nameHelp": "Shown in your catalog and used to name the new GitHub repo.",
-                "baseLabel": "Base template",
-                "baseHelp": "Only bases marked AI-customizable are listed.",
-                "providerLabel": "Code-edit agent",
-                "providerHelp": "Pick one of your installed code-edit plugins. The default is preselected.",
-                "aiProviderLabel": "AI provider",
-                "aiProviderHelp": "{plugin} runs against an external LLM — pick which one to use.",
-                "targetLabel": "GitHub destination",
-                "targetHelp": "Where to create the new repo. Personal account or an org you belong to.",
-                "personalTarget": "Personal account ({login})",
-                "organizationTarget": "Organization ({login})",
-                "promptLabel": "Describe the UI you want",
-                "promptPlaceholder": "Example: switch to a dark theme with subtle purple accents, rounded corners, and a more modern serif headline font.",
-                "promptIteratePlaceholder": "Example: increase the sidebar contrast and switch the headline font to Inter.",
-                "promptHelp": "Be specific about styling. New features are out of scope — UI only.",
-                "submit": "Create custom template",
-                "submitIterate": "Run customization",
-                "retry": "Retry",
-                "cancel": "Cancel",
-                "done": "Done",
-                "successHelp": "Your custom template is ready. It now appears in your catalog.",
+                "templateIterateHelp": "Dijalankan ulang di repositori template khusus yang sudah ada ini.",
+                "nameLabel": "Nama template",
+                "namePlaceholder": "mis. Tema Ungu Tua",
+                "nameHelp": "Ditampilkan di katalog Anda dan digunakan sebagai nama repositori GitHub yang baru.",
+                "baseLabel": "Template dasar",
+                "baseHelp": "Hanya template dasar yang ditandai dapat disesuaikan dengan AI yang ditampilkan.",
+                "providerLabel": "Agen pengedit kode",
+                "providerHelp": "Pilih salah satu plugin pengedit kode yang terpasang. Plugin default sudah dipilih.",
+                "aiProviderLabel": "Penyedia AI",
+                "aiProviderHelp": "{plugin} berjalan dengan LLM eksternal. Pilih yang akan digunakan.",
+                "targetLabel": "Tujuan GitHub",
+                "targetHelp": "Tempat repositori baru dibuat. Akun pribadi atau organisasi tempat Anda menjadi anggota.",
+                "personalTarget": "Akun pribadi ({login})",
+                "organizationTarget": "Organisasi ({login})",
+                "promptLabel": "Jelaskan UI yang Anda inginkan",
+                "promptPlaceholder": "Contoh: ganti ke tema gelap dengan aksen ungu yang halus, sudut membulat, dan font serif yang lebih modern untuk judul.",
+                "promptIteratePlaceholder": "Contoh: tingkatkan kontras sidebar dan ganti font judul menjadi Inter.",
+                "promptHelp": "Jelaskan gaya secara spesifik. Fitur baru tidak termasuk, hanya UI.",
+                "submit": "Buat template khusus",
+                "submitIterate": "Jalankan penyesuaian",
+                "retry": "Coba lagi",
+                "cancel": "Batal",
+                "done": "Selesai",
+                "successHelp": "Template khusus Anda sudah siap. Kini template ini muncul di katalog Anda.",
                 "status": {
-                    "pending": "Queued…",
-                    "forking": "Provisioning the new repo…",
-                    "customizing": "Agent is applying your changes…",
-                    "pushing": "Pushing changes…",
-                    "succeeded": "Customization completed successfully.",
-                    "failed": "Customization failed."
+                    "pending": "Dalam antrean…",
+                    "forking": "Menyiapkan repositori baru…",
+                    "customizing": "Agen sedang menerapkan perubahan Anda…",
+                    "pushing": "Melakukan push perubahan…",
+                    "succeeded": "Penyesuaian berhasil diselesaikan.",
+                    "failed": "Penyesuaian gagal."
                 },
                 "toast": {
-                    "started": "Customization started — this typically takes a few minutes.",
-                    "success": "Template customized successfully.",
-                    "failed": "Template customization failed.",
-                    "startFailed": "Could not start the customization."
+                    "started": "Penyesuaian dimulai. Biasanya ini memerlukan beberapa menit.",
+                    "success": "Template berhasil disesuaikan.",
+                    "failed": "Penyesuaian template gagal.",
+                    "startFailed": "Tidak dapat memulai penyesuaian."
                 },
                 "messages": {
-                    "nameRequired": "Template name is required.",
-                    "baseRequired": "Choose a base template.",
-                    "providerRequired": "Choose a code-edit agent.",
-                    "aiProviderRequired": "Choose an AI provider for the selected agent.",
-                    "promptTooShort": "Describe the changes in at least a few words.",
-                    "noCustomizableBases": "No customizable base templates are available.",
-                    "noProviders": "No code-edit agent plugins are installed or enabled. Install one from the plugin catalog (e.g. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} requires an AI provider, but none are installed or enabled. Install one (e.g. openai, anthropic, google) from the plugin catalog.",
-                    "noTargets": "Connect a GitHub account to choose a destination.",
-                    "browsePlugins": "Browse plugin catalog",
-                    "noRuns": "No customization runs yet for this template."
+                    "nameRequired": "Nama template wajib diisi.",
+                    "baseRequired": "Pilih template dasar.",
+                    "providerRequired": "Pilih agen pengedit kode.",
+                    "aiProviderRequired": "Pilih penyedia AI untuk agen yang dipilih.",
+                    "promptTooShort": "Jelaskan perubahannya setidaknya dengan beberapa kata.",
+                    "noCustomizableBases": "Tidak ada template dasar yang dapat disesuaikan.",
+                    "noProviders": "Tidak ada plugin agen pengedit kode yang terpasang atau aktif. Pasang salah satu dari katalog plugin (mis. claude-code, codex, gemini, opencode).",
+                    "noAiProviders": "{plugin} memerlukan penyedia AI, tetapi tidak ada yang terpasang atau aktif. Pasang salah satu (mis. openai, anthropic, google) dari katalog plugin.",
+                    "noTargets": "Hubungkan akun GitHub untuk memilih tujuan.",
+                    "browsePlugins": "Jelajahi katalog plugin",
+                    "noRuns": "Belum ada eksekusi penyesuaian untuk template ini."
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "Sinkronkan dari template dasar",
+                "description": "Sinkronkan template khusus ini dengan kode terbaru dari template dasar bawaan.",
+                "templateLabel": "Template khusus",
+                "cancel": "Batal",
+                "submit": "Sinkronkan dan ganti",
+                "warning": "Tindakan ini mengganti repositori template khusus dengan kode terbaru dari template dasar, lalu melakukan push ke GitHub. Gaya buatan AI dan perubahan kode manual di repositori template dapat tertimpa."
             }
         },
         "templateSelector": {
@@ -12958,38 +12962,38 @@
             "defaultOptionWithName": "Gunakan default ({name})",
             "optionLabel": "{name}",
             "optionDefaultLabel": "{name} (default)",
-            "changeAnywayLink": "Ubah tetap saja",
+            "changeAnywayLink": "Tetap ubah",
             "typeLabel": "Jenis template",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
+                "website": "Situs Web",
+                "landing": "Halaman Landing",
                 "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "directory": "Direktori",
+                "store": "Toko",
+                "company": "Perusahaan",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Cari template…",
             "searchAriaLabel": "Cari template",
             "groupYourTemplates": "Template Anda",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "Blueprint",
             "featuredBadge": "Unggulan",
             "defaultBadge": "Default",
             "empty": "Tidak ada template yang cocok dengan pencarian Anda.",
             "resultCount": "{count, plural, =0 {Tidak ada template} other {# template}}",
             "origin": {
                 "standard": "Standar",
-                "forked": "Forked",
+                "forked": "Di-fork",
                 "customUrl": "URL Kustom"
             },
             "state": {
                 "defaultBadge": "Default yang diwarisi",
                 "inheritedTitle": "Menggunakan template default",
-                "inheritedDescription": "Kerja ini akan mengikuti template default Anda saat ini hingga Anda menempelkan satu yang spesifik.",
-                "pinnedTitle": "Template yang ditempelkan",
-                "pinnedDescription": "Kerja ini akan terus menggunakan template ini meski default Anda berubah nanti."
+                "inheritedDescription": "Work ini akan mengikuti template default Anda saat ini hingga Anda menyematkan template tertentu.",
+                "pinnedTitle": "Template yang disematkan",
+                "pinnedDescription": "Work ini akan terus menggunakan template ini meskipun default Anda berubah nanti."
             },
-            "noBlueprintsForKind": "Belum ada blueprint untuk jenis Karya ini."
+            "noBlueprintsForKind": "Belum ada Blueprint untuk jenis Work ini."
         },
         "workPlugins": {
             "title": "Plugin Karya",
@@ -13572,17 +13576,17 @@
             }
         },
         "workKind": {
-            "label": "Tipe",
-            "website": "Website",
-            "landing-page": "Landing Page",
+            "label": "Jenis",
+            "website": "Situs Web",
+            "landing-page": "Halaman Landing",
             "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "directory": "Direktori",
+            "awesome-repo": "Repositori Awesome",
             "repo": "Repositori",
             "app": "Aplikasi",
             "knowledge-base": "Basis Pengetahuan",
             "store": "Toko",
-            "company": "Company",
+            "company": "Perusahaan",
             "campaign": "Kampanye",
             "project": "Proyek",
             "default": "Work"
