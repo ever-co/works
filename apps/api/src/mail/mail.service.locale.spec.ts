@@ -10,6 +10,7 @@ import {
     UserCreatedEvent,
     UserForgotPasswordEvent,
     UserMagicLinkRequestedEvent,
+    UserPasswordChangedEvent,
 } from '../events';
 import type { MailerService } from './providers/mailer.service';
 import type { SendMailOptions } from './types';
@@ -67,6 +68,24 @@ describe('MailService: the account e-mails in the language of the person', () =>
         await service.sendWelcomeEmail(new UserConfirmedEvent(person('ja'), LINK));
 
         expect(render(sent())).toContain('<html lang="ja">');
+    });
+
+    it('writes the password change in the stored language, with the date written that way', async () => {
+        const changedAt = new Date('2026-12-23T09:30:00.000Z');
+        await service.sendPasswordChanged(new UserPasswordChangedEvent(person('de'), changedAt));
+
+        const mail = sent();
+        expect(mail.subject).toBe('Ihr Ever Works-Passwort wurde geändert');
+        expect(mail.context?.changedAt).toContain('Dezember 2026');
+        const html = render(mail);
+        expect(html).toContain('<html lang="de">');
+        expect(html).toContain('Geändert am:');
+    });
+
+    it('writes the password change in English for an account with no language', async () => {
+        await service.sendPasswordChanged(new UserPasswordChangedEvent(person(null), new Date()));
+
+        expect(sent().subject).toBe('Your Ever Works password has been changed');
     });
 
     it('writes an Arabic e-mail from right to left', async () => {

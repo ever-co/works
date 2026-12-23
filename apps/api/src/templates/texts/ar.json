@@ -50,5 +50,20 @@
         "button": "أنشئ أول Work لك",
         "help": "هل تحتاج إلى مساعدة؟ رُدّ على هذه الرسالة أو زُر مركز المساعدة.",
         "copyright": "© {currentYear} {companyOwner} جميع الحقوق محفوظة."
+    },
+    "password-changed": {
+        "subject": "تم تغيير كلمة المرور لحسابك في {appName}",
+        "byline": "من {companyOwner}",
+        "heading": "تم تغيير كلمة المرور بنجاح",
+        "intro": "{firstName}، تم تغيير كلمة المرور لحسابك في {appName} بنجاح.",
+        "introNoName": "تم تغيير كلمة المرور لحسابك في {appName} بنجاح.",
+        "changedOnLabel": "تاريخ التغيير:",
+        "ipAddressLabel": "عنوان IP:",
+        "locationLabel": "الموقع:",
+        "deviceLabel": "الجهاز:",
+        "browserLabel": "المتصفح:",
+        "notYou": "إذا لم تُجرِ هذا التغيير، فأمّن حسابك على الفور.",
+        "button": "تأمين حسابي",
+        "copyright": "© {currentYear} {companyOwner} جميع الحقوق محفوظة."
     }
 }

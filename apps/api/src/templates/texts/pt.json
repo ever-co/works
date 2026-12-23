@@ -50,5 +50,20 @@
         "button": "Criar seu primeiro Work",
         "help": "Precisa de ajuda? Responda a este e-mail ou visite nossa central de ajuda.",
         "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
+    },
+    "password-changed": {
+        "subject": "Sua senha do {appName} foi alterada",
+        "byline": "por {companyOwner}",
+        "heading": "Senha alterada com sucesso",
+        "intro": "{firstName}, sua senha do {appName} foi alterada com sucesso.",
+        "introNoName": "Sua senha do {appName} foi alterada com sucesso.",
+        "changedOnLabel": "Alterada em:",
+        "ipAddressLabel": "Endereço IP:",
+        "locationLabel": "Localização:",
+        "deviceLabel": "Dispositivo:",
+        "browserLabel": "Navegador:",
+        "notYou": "Se não foi você que fez essa alteração, proteja sua conta imediatamente.",
+        "button": "Proteger minha conta",
+        "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
     }
 }

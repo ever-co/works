@@ -50,5 +50,20 @@
         "button": "Créer votre premier Work",
         "help": "Besoin d’aide ? Répondez à cet e-mail ou consultez notre centre d’aide.",
         "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
+    },
+    "password-changed": {
+        "subject": "Votre mot de passe {appName} a été modifié",
+        "byline": "par {companyOwner}",
+        "heading": "Mot de passe modifié avec succès",
+        "intro": "{firstName}, votre mot de passe {appName} a bien été modifié.",
+        "introNoName": "Votre mot de passe {appName} a bien été modifié.",
+        "changedOnLabel": "Modifié le :",
+        "ipAddressLabel": "Adresse IP :",
+        "locationLabel": "Localisation :",
+        "deviceLabel": "Appareil :",
+        "browserLabel": "Navigateur :",
+        "notYou": "Si vous n’êtes pas à l’origine de cette modification, sécurisez votre compte immédiatement.",
+        "button": "Sécuriser mon compte",
+        "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
     }
 }

@@ -50,5 +50,20 @@
         "button": "Maak je eerste Work",
         "help": "Hulp nodig? Beantwoord deze e-mail of bezoek ons helpcentrum.",
         "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
+    },
+    "password-changed": {
+        "subject": "Je {appName}-wachtwoord is gewijzigd",
+        "byline": "door {companyOwner}",
+        "heading": "Wachtwoord succesvol gewijzigd",
+        "intro": "{firstName}, je {appName}-wachtwoord is succesvol gewijzigd.",
+        "introNoName": "Je {appName}-wachtwoord is succesvol gewijzigd.",
+        "changedOnLabel": "Gewijzigd op:",
+        "ipAddressLabel": "IP-adres:",
+        "locationLabel": "Locatie:",
+        "deviceLabel": "Apparaat:",
+        "browserLabel": "Browser:",
+        "notYou": "Heb je deze wijziging niet zelf gedaan? Beveilig dan meteen je account.",
+        "button": "Mijn account beveiligen",
+        "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
     }
 }

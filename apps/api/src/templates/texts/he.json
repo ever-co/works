@@ -50,5 +50,20 @@
         "button": "יצירת ה-Work הראשון שלכם",
         "help": "צריכים עזרה? השיבו לאימייל הזה או בקרו במרכז העזרה שלנו.",
         "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
+    },
+    "password-changed": {
+        "subject": "הסיסמה שלכם ב-{appName} שונתה",
+        "byline": "מאת {companyOwner}",
+        "heading": "הסיסמה שונתה בהצלחה",
+        "intro": "{firstName}, הסיסמה שלכם ב-{appName} שונתה בהצלחה.",
+        "introNoName": "הסיסמה שלכם ב-{appName} שונתה בהצלחה.",
+        "changedOnLabel": "תאריך השינוי:",
+        "ipAddressLabel": "כתובת IP:",
+        "locationLabel": "מיקום:",
+        "deviceLabel": "מכשיר:",
+        "browserLabel": "דפדפן:",
+        "notYou": "אם לא אתם ביצעתם את השינוי הזה, אבטחו את החשבון שלכם מיד.",
+        "button": "אבטחת החשבון שלי",
+        "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
     }
 }

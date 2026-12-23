@@ -50,5 +50,20 @@
         "button": "Erstes Work erstellen",
         "help": "Brauchen Sie Hilfe? Antworten Sie auf diese E-Mail oder besuchen Sie unser Hilfe-Center.",
         "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
+    },
+    "password-changed": {
+        "subject": "Ihr {appName}-Passwort wurde geändert",
+        "byline": "von {companyOwner}",
+        "heading": "Passwort erfolgreich geändert",
+        "intro": "{firstName}, Ihr {appName}-Passwort wurde erfolgreich geändert.",
+        "introNoName": "Ihr {appName}-Passwort wurde erfolgreich geändert.",
+        "changedOnLabel": "Geändert am:",
+        "ipAddressLabel": "IP-Adresse:",
+        "locationLabel": "Standort:",
+        "deviceLabel": "Gerät:",
+        "browserLabel": "Browser:",
+        "notYou": "Wenn Sie diese Änderung nicht vorgenommen haben, sichern Sie Ihr Konto bitte sofort.",
+        "button": "Mein Konto sichern",
+        "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
     }
 }

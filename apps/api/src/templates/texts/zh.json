@@ -50,5 +50,20 @@
         "button": "创建您的第一个 Work",
         "help": "需要帮助？回复此邮件或访问我们的帮助中心。",
         "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
+    },
+    "password-changed": {
+        "subject": "您的 {appName} 密码已更改",
+        "byline": "由 {companyOwner} 提供",
+        "heading": "密码已成功更改",
+        "intro": "{firstName}，您的 {appName} 密码已成功更改。",
+        "introNoName": "您的 {appName} 密码已成功更改。",
+        "changedOnLabel": "更改时间：",
+        "ipAddressLabel": "IP 地址：",
+        "locationLabel": "位置：",
+        "deviceLabel": "设备：",
+        "browserLabel": "浏览器：",
+        "notYou": "如果这不是您本人的操作，请立即保护您的账户。",
+        "button": "保护我的账户",
+        "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
     }
 }

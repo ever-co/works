@@ -50,5 +50,20 @@
         "button": "最初の Work を作成",
         "help": "お困りですか？このメールに返信するか、ヘルプセンターをご覧ください。",
         "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
+    },
+    "password-changed": {
+        "subject": "{appName} のパスワードが変更されました",
+        "byline": "提供：{companyOwner}",
+        "heading": "パスワードの変更が完了しました",
+        "intro": "{firstName} さん、{appName} のパスワードが正常に変更されました。",
+        "introNoName": "{appName} のパスワードが正常に変更されました。",
+        "changedOnLabel": "変更日時：",
+        "ipAddressLabel": "IP アドレス：",
+        "locationLabel": "場所：",
+        "deviceLabel": "デバイス：",
+        "browserLabel": "ブラウザ：",
+        "notYou": "この変更に心当たりがない場合は、すぐにアカウントを保護してください。",
+        "button": "アカウントを保護する",
+        "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
     }
 }

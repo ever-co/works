@@ -14,7 +14,12 @@ import {
     WorkInvitationIssuedEvent,
 } from '../events';
 import { stripHtmlTags as stripTagsToText } from '../common/strip-html-tags';
-import { DEFAULT_EMAIL_LOCALE, pickEmailLocale, type EmailLocale } from './email-locale';
+import {
+    DEFAULT_EMAIL_LOCALE,
+    intlLocaleOf,
+    pickEmailLocale,
+    type EmailLocale,
+} from './email-locale';
 import {
     formatDuration,
     writtenEmail,
@@ -264,30 +269,30 @@ export class MailService {
     @OnEvent(UserPasswordChangedEvent.EVENT_NAME)
     async sendPasswordChanged(data: UserPasswordChangedEvent): Promise<void> {
         try {
-            const secureAccountUrl = data.secureAccountUrl;
-            const appName = config.branding.appName();
-
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
+            // The language stored for the account, also when the change was made from a
+            // page shown in another one.
+            const locale = pickEmailLocale(data.user.locale);
+            const written = this.writtenIn('password-changed', locale, {
+                firstName: data.user.username,
+                changedAt: this.formatDateTime(data.changedAt, locale),
+                // Security: strip HTML tags from header-derived fields before
+                // passing them into the Handlebars context (defence-in-depth).
+                ipAddress: this.stripHtmlTags(data.ipAddress),
+                location: this.stripHtmlTags(data.location),
+                device: this.stripHtmlTags(data.device),
+                browser: this.stripHtmlTags(data.browser),
+                secureAccountUrl: data.secureAccountUrl,
+            });
             await this.mailerService.sendMail(
                 {
                     to: recipient,
-                    subject: `Your ${appName} password has been changed`,
+                    subject: written.subject,
                     template: 'password-changed',
-                    context: {
-                        ...this.getBrandingContext(),
-                        firstName: data.user.username,
-                        changedAt: this.formatDateTime(data.changedAt),
-                        // Security: strip HTML tags from header-derived fields before
-                        // passing them into the Handlebars context (defence-in-depth).
-                        ipAddress: this.stripHtmlTags(data.ipAddress),
-                        location: this.stripHtmlTags(data.location),
-                        device: this.stripHtmlTags(data.device),
-                        browser: this.stripHtmlTags(data.browser),
-                        secureAccountUrl,
-                    },
+                    context: written.context,
                 },
                 PERSONAL_MAIL,
             );
@@ -744,8 +749,8 @@ export class MailService {
     /**
      * Helper method to format date/time consistently
      */
-    private formatDateTime(date: Date): string {
-        return new Intl.DateTimeFormat('en-US', {
+    private formatDateTime(date: Date, locale: EmailLocale = DEFAULT_EMAIL_LOCALE): string {
+        return new Intl.DateTimeFormat(intlLocaleOf(locale), {
             year: 'numeric',
             month: 'long',
             day: 'numeric',

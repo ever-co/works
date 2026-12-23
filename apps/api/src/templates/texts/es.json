@@ -50,5 +50,20 @@
         "button": "Crea tu primer Work",
         "help": "¿Necesitas ayuda? Responde a este correo o visita nuestro centro de ayuda.",
         "copyright": "© {currentYear} {companyOwner} Todos los derechos reservados."
+    },
+    "password-changed": {
+        "subject": "Tu contraseña de {appName} se ha cambiado",
+        "byline": "por {companyOwner}",
+        "heading": "Contraseña cambiada correctamente",
+        "intro": "{firstName}, tu contraseña de {appName} se ha cambiado correctamente.",
+        "introNoName": "Tu contraseña de {appName} se ha cambiado correctamente.",
+        "changedOnLabel": "Fecha del cambio:",
+        "ipAddressLabel": "Dirección IP:",
+        "locationLabel": "Ubicación:",
+        "deviceLabel": "Dispositivo:",
+        "browserLabel": "Navegador:",
+        "notYou": "Si no hiciste este cambio, protege tu cuenta de inmediato.",
+        "button": "Proteger mi cuenta",
+        "copyright": "© {currentYear} {companyOwner} Todos los derechos reservados."
     }
 }

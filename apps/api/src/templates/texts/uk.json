@@ -50,5 +50,20 @@
         "button": "Створити перший Work",
         "help": "Потрібна допомога? Дайте відповідь на цей лист або завітайте до нашого довідкового центру.",
         "copyright": "© {currentYear} {companyOwner} Усі права захищено."
+    },
+    "password-changed": {
+        "subject": "Ваш пароль у {appName} змінено",
+        "byline": "від {companyOwner}",
+        "heading": "Пароль успішно змінено",
+        "intro": "{firstName}, ваш пароль у {appName} успішно змінено.",
+        "introNoName": "Ваш пароль у {appName} успішно змінено.",
+        "changedOnLabel": "Дата зміни:",
+        "ipAddressLabel": "IP-адреса:",
+        "locationLabel": "Місцезнаходження:",
+        "deviceLabel": "Пристрій:",
+        "browserLabel": "Браузер:",
+        "notYou": "Якщо ви не змінювали пароль, негайно захистіть свій обліковий запис.",
+        "button": "Захистити мій обліковий запис",
+        "copyright": "© {currentYear} {companyOwner} Усі права захищено."
     }
 }

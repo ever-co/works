@@ -50,5 +50,20 @@
         "button": "अपना पहला Work बनाएँ",
         "help": "मदद चाहिए? इस ईमेल का जवाब दें या हमारे सहायता केंद्र पर जाएँ।",
         "copyright": "© {currentYear} {companyOwner} सर्वाधिकार सुरक्षित।"
+    },
+    "password-changed": {
+        "subject": "आपका {appName} पासवर्ड बदल दिया गया है",
+        "byline": "{companyOwner} द्वारा",
+        "heading": "पासवर्ड सफलतापूर्वक बदला गया",
+        "intro": "नमस्ते {firstName}, आपका {appName} पासवर्ड सफलतापूर्वक बदल दिया गया है।",
+        "introNoName": "आपका {appName} पासवर्ड सफलतापूर्वक बदल दिया गया है।",
+        "changedOnLabel": "बदलने का समय:",
+        "ipAddressLabel": "IP पता:",
+        "locationLabel": "स्थान:",
+        "deviceLabel": "डिवाइस:",
+        "browserLabel": "ब्राउज़र:",
+        "notYou": "अगर यह बदलाव आपने नहीं किया है, तो कृपया तुरंत अपना खाता सुरक्षित करें।",
+        "button": "मेरा खाता सुरक्षित करें",
+        "copyright": "© {currentYear} {companyOwner} सर्वाधिकार सुरक्षित।"
     }
 }

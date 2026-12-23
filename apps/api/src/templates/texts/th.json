@@ -50,5 +50,20 @@
         "button": "สร้าง Work แรกของคุณ",
         "help": "หากต้องการความช่วยเหลือ ตอบกลับอีเมลนี้หรือไปที่ศูนย์ช่วยเหลือของเรา",
         "copyright": "© {currentYear} {companyOwner} สงวนลิขสิทธิ์"
+    },
+    "password-changed": {
+        "subject": "รหัสผ่าน {appName} ของคุณถูกเปลี่ยนแล้ว",
+        "byline": "โดย {companyOwner}",
+        "heading": "เปลี่ยนรหัสผ่านเรียบร้อยแล้ว",
+        "intro": "สวัสดีคุณ {firstName} รหัสผ่าน {appName} ของคุณถูกเปลี่ยนเรียบร้อยแล้ว",
+        "introNoName": "รหัสผ่าน {appName} ของคุณถูกเปลี่ยนเรียบร้อยแล้ว",
+        "changedOnLabel": "เปลี่ยนเมื่อ:",
+        "ipAddressLabel": "ที่อยู่ IP:",
+        "locationLabel": "ตำแหน่ง:",
+        "deviceLabel": "อุปกรณ์:",
+        "browserLabel": "เบราว์เซอร์:",
+        "notYou": "หากคุณไม่ได้เป็นผู้เปลี่ยนรหัสผ่าน โปรดรักษาความปลอดภัยของบัญชีทันที",
+        "button": "รักษาความปลอดภัยบัญชีของฉัน",
+        "copyright": "© {currentYear} {companyOwner} สงวนลิขสิทธิ์"
     }
 }

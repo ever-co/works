@@ -50,5 +50,20 @@
         "button": "İlk Work'ünüzü oluşturun",
         "help": "Yardım mı gerekiyor? Bu e-postayı yanıtlayın veya yardım merkezimizi ziyaret edin.",
         "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
+    },
+    "password-changed": {
+        "subject": "{appName} şifreniz değiştirildi",
+        "byline": "{companyOwner} tarafından",
+        "heading": "Şifre başarıyla değiştirildi",
+        "intro": "{firstName}, {appName} şifreniz başarıyla değiştirildi.",
+        "introNoName": "{appName} şifreniz başarıyla değiştirildi.",
+        "changedOnLabel": "Değiştirilme zamanı:",
+        "ipAddressLabel": "IP adresi:",
+        "locationLabel": "Konum:",
+        "deviceLabel": "Cihaz:",
+        "browserLabel": "Tarayıcı:",
+        "notYou": "Bu değişikliği siz yapmadıysanız lütfen hesabınızı hemen güvence altına alın.",
+        "button": "Hesabımı güvence altına al",
+        "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
     }
 }

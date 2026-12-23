@@ -50,5 +50,20 @@
         "button": "Utwórz swój pierwszy Work",
         "help": "Potrzebujesz pomocy? Odpowiedz na tę wiadomość lub odwiedź nasze centrum pomocy.",
         "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
+    },
+    "password-changed": {
+        "subject": "Twoje hasło do {appName} zostało zmienione",
+        "byline": "od {companyOwner}",
+        "heading": "Hasło zostało pomyślnie zmienione",
+        "intro": "{firstName}, Twoje hasło do {appName} zostało pomyślnie zmienione.",
+        "introNoName": "Twoje hasło do {appName} zostało pomyślnie zmienione.",
+        "changedOnLabel": "Data zmiany:",
+        "ipAddressLabel": "Adres IP:",
+        "locationLabel": "Lokalizacja:",
+        "deviceLabel": "Urządzenie:",
+        "browserLabel": "Przeglądarka:",
+        "notYou": "Jeśli ta zmiana nie pochodzi od Ciebie, natychmiast zabezpiecz swoje konto.",
+        "button": "Zabezpiecz moje konto",
+        "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
     }
 }

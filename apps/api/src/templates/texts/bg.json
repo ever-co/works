@@ -50,5 +50,20 @@
         "button": "Създайте първия си Work",
         "help": "Имате нужда от помощ? Отговорете на този имейл или посетете нашия център за помощ.",
         "copyright": "© {currentYear} {companyOwner} Всички права запазени."
+    },
+    "password-changed": {
+        "subject": "Паролата ви в {appName} е сменена",
+        "byline": "от {companyOwner}",
+        "heading": "Паролата е сменена успешно",
+        "intro": "{firstName}, паролата ви в {appName} беше сменена успешно.",
+        "introNoName": "Паролата ви в {appName} беше сменена успешно.",
+        "changedOnLabel": "Сменена на:",
+        "ipAddressLabel": "IP адрес:",
+        "locationLabel": "Местоположение:",
+        "deviceLabel": "Устройство:",
+        "browserLabel": "Браузър:",
+        "notYou": "Ако не сте направили тази промяна, защитете акаунта си незабавно.",
+        "button": "Защитете акаунта си",
+        "copyright": "© {currentYear} {companyOwner} Всички права запазени."
     }
 }

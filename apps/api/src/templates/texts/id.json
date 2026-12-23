@@ -50,5 +50,20 @@
         "button": "Buat Work Pertama Anda",
         "help": "Butuh bantuan? Balas email ini atau kunjungi pusat bantuan kami.",
         "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
+    },
+    "password-changed": {
+        "subject": "Kata sandi {appName} Anda telah diubah",
+        "byline": "oleh {companyOwner}",
+        "heading": "Kata Sandi Berhasil Diubah",
+        "intro": "{firstName}, kata sandi {appName} Anda telah berhasil diubah.",
+        "introNoName": "Kata sandi {appName} Anda telah berhasil diubah.",
+        "changedOnLabel": "Diubah pada:",
+        "ipAddressLabel": "Alamat IP:",
+        "locationLabel": "Lokasi:",
+        "deviceLabel": "Perangkat:",
+        "browserLabel": "Browser:",
+        "notYou": "Jika Anda tidak melakukan perubahan ini, segera amankan akun Anda.",
+        "button": "Amankan Akun Saya",
+        "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
     }
 }

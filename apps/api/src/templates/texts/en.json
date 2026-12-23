@@ -50,5 +50,20 @@
         "button": "Create Your First Work",
         "help": "Need help? Reply to this email or visit our help center.",
         "copyright": "© {currentYear} {companyOwner} All rights reserved."
+    },
+    "password-changed": {
+        "subject": "Your {appName} password has been changed",
+        "byline": "by {companyOwner}",
+        "heading": "Password Changed Successfully",
+        "intro": "{firstName}, your\n                {appName} password has been changed successfully.",
+        "introNoName": "Your\n                {appName} password has been changed successfully.",
+        "changedOnLabel": "Changed on:",
+        "ipAddressLabel": "IP Address:",
+        "locationLabel": "Location:",
+        "deviceLabel": "Device:",
+        "browserLabel": "Browser:",
+        "notYou": "If you didn't make this change, please secure your account immediately.",
+        "button": "Secure My Account",
+        "copyright": "© {currentYear} {companyOwner} All rights reserved."
     }
 }

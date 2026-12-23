@@ -50,5 +50,20 @@
         "button": "Tạo Work đầu tiên của bạn",
         "help": "Cần trợ giúp? Hãy trả lời email này hoặc truy cập trung tâm trợ giúp của chúng tôi.",
         "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
+    },
+    "password-changed": {
+        "subject": "Mật khẩu {appName} của bạn đã được thay đổi",
+        "byline": "của {companyOwner}",
+        "heading": "Đã đổi mật khẩu thành công",
+        "intro": "{firstName}, mật khẩu {appName} của bạn đã được thay đổi thành công.",
+        "introNoName": "Mật khẩu {appName} của bạn đã được thay đổi thành công.",
+        "changedOnLabel": "Thời điểm thay đổi:",
+        "ipAddressLabel": "Địa chỉ IP:",
+        "locationLabel": "Vị trí:",
+        "deviceLabel": "Thiết bị:",
+        "browserLabel": "Trình duyệt:",
+        "notYou": "Nếu bạn không thực hiện thay đổi này, hãy bảo vệ tài khoản của bạn ngay lập tức.",
+        "button": "Bảo vệ tài khoản của tôi",
+        "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
     }
 }
