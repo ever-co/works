@@ -22,6 +22,8 @@ interface Props {
     onSelect: (nodeId: string) => void;
     /** Injected so relative times are testable. */
     now?: number;
+    /** For a trigger at the end of its row: the list then opens back into the page. */
+    alignEnd?: boolean;
 }
 
 /**
@@ -35,7 +37,10 @@ interface Props {
  * picker says so, and links there.
  */
 export const ComputerNodePicker = forwardRef<ComputerNodePickerHandle, Props>(
-    function ComputerNodePicker({ agentId, agentName, nodes, selectedNodeId, onSelect, now }, ref) {
+    function ComputerNodePicker(
+        { agentId, agentName, nodes, selectedNodeId, onSelect, now, alignEnd = false },
+        ref,
+    ) {
         const t = useTranslations('dashboard.computer.nodePicker');
         const tState = useTranslations('dashboard.runner.nodeState');
         const tRelative = useTranslations('dashboard.runner.relative');
@@ -82,7 +87,11 @@ export const ComputerNodePicker = forwardRef<ComputerNodePickerHandle, Props>(
                 {open ? (
                     <div
                         data-testid="computer-node-picker"
-                        className="absolute left-0 top-full z-40 mt-1 w-[min(92vw,34rem)] rounded-lg border border-border bg-surface p-2 shadow-lg dark:border-border-dark dark:bg-surface-dark"
+                        className={cn(
+                            'absolute top-full z-40 mt-1 w-[min(34rem,calc(100vw-5rem))] rounded-lg border border-border bg-surface p-2 shadow-lg dark:border-border-dark dark:bg-surface-dark',
+                            alignEnd && 'end-0',
+                            !alignEnd && 'start-0',
+                        )}
                     >
                         <p className="px-2 pt-1 text-[11px] font-semibold uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
                             {t('heading', { agent: agentName })}

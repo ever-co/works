@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
@@ -17,6 +18,7 @@ interface ItemsImportButtonProps {
  * "Item Import & Export" section under Settings.
  */
 export function ItemsImportButton({ workId }: ItemsImportButtonProps) {
+    const t = useTranslations('dashboard.workDetail.items.import');
     const [enabled, setEnabled] = useState<boolean | null>(null);
     const [isOpen, setIsOpen] = useState(false);
 
@@ -52,7 +54,7 @@ export function ItemsImportButton({ workId }: ItemsImportButtonProps) {
                 className={cn('inline-flex items-center gap-2 whitespace-nowrap', 'text-sm')}
             >
                 <Upload className="w-4 h-4" />
-                Import
+                {t('button')}
             </Button>
             <ItemImportWizard workId={workId} isOpen={isOpen} onClose={() => setIsOpen(false)} />
         </>

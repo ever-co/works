@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { UploadError } from '@/lib/api/uploads';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { EntityAttachmentsSection } from './EntityAttachmentsSection';
 
@@ -18,12 +19,15 @@ afterEach(cleanup);
 
 const TEST_ID = 'attachments';
 
-function renderWithUploader(uploader: (file: File) => Promise<{ id: string; url?: string }>) {
+function renderWithUploader(
+    uploader: (file: File) => Promise<{ id: string; url?: string }>,
+    onAttach = vi.fn(),
+) {
     render(
         <NextIntlClientProvider locale="de" messages={localeMessages('de')}>
             <EntityAttachmentsSection
                 initial={[]}
-                onAttach={vi.fn()}
+                onAttach={onAttach}
                 onDetach={vi.fn()}
                 uploader={uploader}
                 testId={TEST_ID}
@@ -52,5 +56,13 @@ describe('EntityAttachmentsSection upload errors', () => {
         renderWithUploader(() => Promise.reject('offline'));
 
         expect(await screen.findByRole('alert')).toHaveTextContent('Upload fehlgeschlagen');
+    });
+
+    it('says the upload failed in German when a production build hides why the attach failed', async () => {
+        const onAttach = vi.fn(() => Promise.reject(hiddenServerError()));
+        renderWithUploader(() => Promise.resolve({ id: 'upload-1' }), onAttach);
+
+        expect(await screen.findByRole('alert')).toHaveTextContent(/^Upload fehlgeschlagen$/);
+        expect(onAttach).toHaveBeenCalledWith('upload-1');
     });
 });

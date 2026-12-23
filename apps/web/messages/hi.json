@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "अपना पहला कार्य बनाएं",
+                "title": "अपना पहला Work बनाएं",
                 "description": "कार्य आपका सामग्री हब है। आइटम जोड़ें, लेआउट कॉन्फ़िगर करें, और एक क्लिक में इसे प्रकाशित करें।",
                 "detail": "आप तैयार हैं! सामग्री बनाने और प्रकाशित करने के लिए अपना पहला कार्य बनाएं।",
-                "action": "कार्य बनाएं"
+                "action": "Work बनाएं"
             },
             "publish": {
                 "title": "लाइव जाएं",
@@ -1086,35 +1086,35 @@
                 "titleWithName": "आइडिया"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Idea तक सीमित नया एजेंट बनाएँ",
-                "refresh": "Suggest more"
+                "accept": "बनाएँ",
+                "viewWork": "Work देखें",
+                "dismiss": "खारिज करें",
+                "dismissAria": "यह आइडिया खारिज करें",
+                "createAgent": "आइडिया तक सीमित नया एजेंट बनाएँ",
+                "refresh": "और सुझाएँ"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "आइडिया तैयार किए जा रहे हैं",
+                "subtitle": "आपके लिए चुने गए सुझाव तैयार होते ही यहाँ दिखेंगे।"
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "अभी कोई आइडिया नहीं है।",
+                "subtitle": "नए सुझाव तैयार होने पर यहाँ दिखेंगे।"
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "आज की सीमा पूरी हो गई है। कल फिर से प्रयास करें।",
+                "generic": "आइडिया रीफ़्रेश नहीं हो सके। कृपया फिर से प्रयास करें।"
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "सुझाए गए प्लगइन"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "नेटवर्क में क्षणिक रुकावट",
+                "transient-rate-limit": "दर सीमा पूरी हो गई",
+                "transient-upstream-5xx": "बाहरी सेवा में त्रुटि",
+                "transient-plugin": "प्लगइन का समय समाप्त",
+                "permanent-invalid-input": "अमान्य इनपुट",
+                "permanent-unknown": "बिल्ड विफल"
             }
         },
         "missionsPreview": {
@@ -1185,7 +1185,7 @@
                 "appWorkPlaceholder": "कोई App Work चुनें",
                 "noAppWorks": "आपके पास अभी कोई App Work नहीं है। पहले Works से एक जोड़ें।",
                 "summary": "हर सोमवार 08:00 UTC · हर सप्ताह अधिकतम {count} Tasks · प्रति रन {amount}",
-                "backlogNote": "नए Tasks आपकी मंज़ूरी के लिए Backlog में इंतज़ार करते हैं।",
+                "backlogNote": "नए Tasks आपकी मंज़ूरी के लिए बैकलॉग में इंतज़ार करते हैं।",
                 "suggestedGoals": "सुझाए गए लक्ष्य (ड्राफ़्ट के रूप में बनाए जाते हैं):",
                 "rules": "सुझाए गए ऐप नियम: स्कीमा बदलाव कोई व्यक्ति मर्ज करता है, अधिकतम {lines} पंक्तियों के PR",
                 "proposeRules": "ये नियम प्रस्तावित करें",
@@ -2660,7 +2660,7 @@
                 "scope": "स्कोप",
                 "created": "बनाया गया",
                 "updated": "अपडेट किया गया",
-                "scopeWork": "काम",
+                "scopeWork": "Work",
                 "scopeMission": "मिशन",
                 "scopeIdea": "विचार",
                 "delete": {
@@ -2727,12 +2727,12 @@
                 "dayOfMonth": "महीने का दिन",
                 "timezone": "समय क्षेत्र",
                 "save": "अनुसूची सहेजें",
-                "cron": "Cron expression",
-                "cronHint": "Five fields: minute hour day-of-month month day-of-week, evaluated in UTC. Examples: “0 9 * * 1” Mondays at 09:00, “*/15 * * * *” every 15 minutes, “0 0 1 * *” the 1st of each month.",
-                "errorPickWeekday": "Pick at least one weekday.",
-                "errorTimeRequired": "Pick a time of day: the schedule runs at that time in its time zone.",
-                "errorInvalidRule": "A valid recurrence rule is required.",
-                "errorInvalidCron": "A cron expression needs exactly 5 fields.",
+                "cron": "Cron एक्सप्रेशन",
+                "cronHint": "पाँच फ़ील्ड: मिनट, घंटा, महीने का दिन, महीना, सप्ताह का दिन, जिनका समय UTC में गिना जाता है। उदाहरण: “0 9 * * 1” हर सोमवार 09:00 बजे, “*/15 * * * *” हर 15 मिनट में, “0 0 1 * *” हर महीने की 1 तारीख को।",
+                "errorPickWeekday": "सप्ताह का कम से कम एक दिन चुनें।",
+                "errorTimeRequired": "दिन का एक समय चुनें: शेड्यूल अपने समय क्षेत्र में उसी समय चलता है।",
+                "errorInvalidRule": "दोहराव का एक मान्य नियम ज़रूरी है।",
+                "errorInvalidCron": "cron एक्सप्रेशन में ठीक 5 फ़ील्ड होने चाहिए।",
                 "frequency": "आवृत्ति",
                 "endsAt": "समाप्ति (वैकल्पिक)",
                 "maxOccurrences": "अधिकतम पुनरावृत्तियाँ (वैकल्पिक)",
@@ -2811,43 +2811,43 @@
                 "dropRefusedCancelled": "रद्द किए गए कार्य को केवल “बैकलॉग” या “करने के लिए” में ही फिर से खोला जा सकता है।"
             },
             "runChip": {
-                "queued": "Queued",
-                "running": "Running",
-                "completed": "Completed",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "tokens": "{count} tokens"
+                "queued": "कतार में",
+                "running": "चल रहा है",
+                "completed": "पूर्ण",
+                "failed": "विफल",
+                "cancelled": "रद्द",
+                "tokens": "टोकन: {count}"
             },
             "branch": {
-                "section": "Branch",
-                "branch": "Branch",
-                "copy": "Copy branch name",
-                "copied": "Copied",
-                "baseSha": "Base",
-                "state": "State",
-                "pullRequest": "Pull request",
-                "openPr": "Open PR",
-                "conflictTitle": "This branch has merge conflicts",
-                "resolve": "Resolve conflicts",
-                "resolving": "Resolving…",
-                "resolveError": "Failed to resolve conflicts",
-                "discard": "Discard branch",
-                "discardConfirm": "Discard this Task's branch? All unmerged changes on the branch will be permanently lost. This cannot be undone.",
-                "discardConfirmMultiRepo": "Discard this Task's branches in {count} repositories? Every unmerged change is permanently lost, and any pull request still open on those branches is closed. This cannot be undone.",
-                "discardError": "Failed to discard branch",
-                "isolationLabel": "Task isolation",
-                "isolationDescription": "Override the Work-level isolation setting for this Task. When off, agents work directly against the Work's repositories.",
-                "isolationInherit": "Inherit from Work",
-                "isolationOn": "On — isolated branch",
-                "isolationOff": "Off — work directly",
-                "isolationSaveError": "Failed to update isolation override",
-                "linkedPullRequests": "Also in",
-                "linkedPrPushed": "branch pushed, no pull request yet",
-                "linkedPrFailed": "branch pushed; opening the pull request failed",
-                "linkedPrRefused": "refused by an App Work's change rules",
-                "linkedPrRefusedDoNotMerge": "This pull request now carries a change those rules refuse. Do not merge it as it stands.",
-                "linkedPrNeedsAttention": "needs attention",
-                "guardRefusalTitle": "An App Work's change guard blocked this branch"
+                "section": "ब्रांच",
+                "branch": "ब्रांच",
+                "copy": "ब्रांच का नाम कॉपी करें",
+                "copied": "कॉपी हो गया",
+                "baseSha": "बेस",
+                "state": "स्थिति",
+                "pullRequest": "पुल रिक्वेस्ट",
+                "openPr": "पुल रिक्वेस्ट खोलें",
+                "conflictTitle": "इस ब्रांच में मर्ज कॉन्फ़्लिक्ट हैं",
+                "resolve": "कॉन्फ़्लिक्ट सुलझाएँ",
+                "resolving": "सुलझाया जा रहा है…",
+                "resolveError": "कॉन्फ़्लिक्ट सुलझाए नहीं जा सके",
+                "discard": "ब्रांच खारिज करें",
+                "discardConfirm": "इस कार्य की ब्रांच खारिज करें? ब्रांच के वे सभी बदलाव जो मर्ज नहीं हुए हैं, हमेशा के लिए खो जाएँगे। इसे पूर्ववत नहीं किया जा सकता।",
+                "discardConfirmMultiRepo": "{count} रिपॉज़िटरी में इस कार्य की ब्रांच खारिज करें? जो भी बदलाव मर्ज नहीं हुआ है वह हमेशा के लिए खो जाएगा, और उन ब्रांच पर अब भी खुली हर पुल रिक्वेस्ट बंद हो जाएगी। इसे पूर्ववत नहीं किया जा सकता।",
+                "discardError": "ब्रांच खारिज नहीं की जा सकी",
+                "isolationLabel": "कार्य अलगाव",
+                "isolationDescription": "इस कार्य के लिए Work स्तर की अलगाव सेटिंग को ओवरराइड करें। बंद होने पर एजेंट सीधे Work की रिपॉज़िटरी पर काम करते हैं।",
+                "isolationInherit": "Work से विरासत में लें",
+                "isolationOn": "चालू: अलग ब्रांच",
+                "isolationOff": "बंद: सीधे काम",
+                "isolationSaveError": "अलगाव का ओवरराइड अपडेट नहीं हो सका",
+                "linkedPullRequests": "इनमें भी",
+                "linkedPrPushed": "ब्रांच पुश हो गई, अभी कोई पुल रिक्वेस्ट नहीं",
+                "linkedPrFailed": "ब्रांच पुश हो गई; पुल रिक्वेस्ट खोलना विफल रहा",
+                "linkedPrRefused": "किसी App Work के बदलाव नियमों ने अस्वीकार किया",
+                "linkedPrRefusedDoNotMerge": "इस पुल रिक्वेस्ट में अब ऐसा बदलाव है जिसे वे नियम अस्वीकार करते हैं। इसे मौजूदा स्थिति में मर्ज न करें।",
+                "linkedPrNeedsAttention": "ध्यान देने की ज़रूरत है",
+                "guardRefusalTitle": "किसी App Work की बदलाव सुरक्षा ने इस ब्रांच को रोक दिया"
             },
             "gateChip": {
                 "green": "गेट पास",
@@ -2856,58 +2856,58 @@
                 "none": "कोई जाँच नहीं"
             },
             "decisionConflicts": {
-                "title": "This may re-open {count} settled decision(s)",
-                "subtitle": "Your organization already recorded a call on this subject.",
-                "overlap": "Shared terms: {terms}",
-                "advisory": "Advisory only — nothing is blocked. Open a decision to read the rationale, or supersede it if the call has changed.",
+                "title": "इससे पहले से तय निर्णय फिर से खुल सकते हैं (संख्या: {count})",
+                "subtitle": "आपके संगठन ने इस विषय पर पहले ही एक निर्णय दर्ज किया है।",
+                "overlap": "साझा शब्द: {terms}",
+                "advisory": "केवल जानकारी के लिए: कुछ भी रोका नहीं गया है। कारण पढ़ने के लिए निर्णय खोलें, या राय बदल गई हो तो उसकी जगह नया निर्णय दर्ज करें।",
                 "signal": {
-                    "strong": "Strong match",
-                    "moderate": "Possible match"
+                    "strong": "मज़बूत मिलान",
+                    "moderate": "संभावित मिलान"
                 }
             },
             "checks": {
-                "title": "Checks",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save",
-                "saveError": "Failed to save checks",
-                "empty": "No acceptance checks declared. This Task inherits the Work's default checks, if any.",
-                "optional": "optional",
-                "notRun": "not run yet",
-                "exit": "exit {code}",
-                "attempts": "Attempt {count}",
-                "attemptsOf": "Attempt {count} of {max}",
-                "maxAttempts": "Max gate attempts",
-                "maxAttemptsInherit": "Inherit from Work",
+                "title": "जाँच",
+                "edit": "संपादित करें",
+                "cancel": "रद्द करें",
+                "save": "सहेजें",
+                "saveError": "जाँचें सहेजी नहीं जा सकीं",
+                "empty": "कोई स्वीकृति जाँच तय नहीं की गई है। अगर Work की डिफ़ॉल्ट जाँचें हैं, तो यह कार्य उन्हें विरासत में लेता है।",
+                "optional": "वैकल्पिक",
+                "notRun": "अभी नहीं चली",
+                "exit": "एग्ज़िट कोड {code}",
+                "attempts": "प्रयास {count}",
+                "attemptsOf": "प्रयास {count} / {max}",
+                "maxAttempts": "गेट के अधिकतम प्रयास",
+                "maxAttemptsInherit": "Work से विरासत में लें",
                 "result": {
-                    "green": "Passed",
-                    "red": "Failed",
-                    "timeout": "Timeout",
-                    "error": "Error",
-                    "notAdmitted": "Not admitted",
-                    "missingTool": "Error — a tool this check needs is missing on this machine"
+                    "green": "पास",
+                    "red": "विफल",
+                    "timeout": "समय समाप्त",
+                    "error": "त्रुटि",
+                    "notAdmitted": "स्वीकार नहीं की गई",
+                    "missingTool": "त्रुटि: इस जाँच के लिए ज़रूरी एक टूल इस मशीन पर नहीं है"
                 }
             },
             "checksEditor": {
-                "empty": "No checks yet. Add a command whose exit code decides green or red.",
-                "name": "Name",
-                "namePlaceholder": "e.g. Build",
-                "id": "Id",
-                "kind": "Kind",
-                "command": "Command",
-                "commandPlaceholder": "e.g. pnpm build",
-                "timeout": "Timeout (s)",
-                "required": "Required",
-                "remove": "Remove",
-                "addCheck": "Add check",
-                "tooManyChecks": "A Task can have at most {max} checks; this one has {count}. Remove some, then save.",
-                "commandTooLong": "The command of the check “{name}” is {length} characters long; a check command can be at most {max} characters.",
+                "empty": "अभी तक कोई जाँच नहीं। ऐसी कमांड जोड़ें जिसका एग्ज़िट कोड तय करे कि नतीजा हरा है या लाल।",
+                "name": "नाम",
+                "namePlaceholder": "जैसे बिल्ड",
+                "id": "आईडी",
+                "kind": "प्रकार",
+                "command": "कमांड",
+                "commandPlaceholder": "जैसे pnpm build",
+                "timeout": "समय सीमा (सेकंड)",
+                "required": "आवश्यक",
+                "remove": "हटाएँ",
+                "addCheck": "जाँच जोड़ें",
+                "tooManyChecks": "किसी कार्य में अधिकतम {max} जाँचें हो सकती हैं; इसमें {count} हैं। कुछ हटाएँ, फिर सहेजें।",
+                "commandTooLong": "“{name}” जाँच की कमांड {length} वर्ण लंबी है; जाँच की कमांड अधिकतम {max} वर्णों की हो सकती है।",
                 "kinds": {
-                    "build": "Build",
-                    "test": "Test",
-                    "lint": "Lint",
-                    "typecheck": "Type check",
-                    "custom": "Custom"
+                    "build": "बिल्ड",
+                    "test": "टेस्ट",
+                    "lint": "लिंट",
+                    "typecheck": "टाइप जाँच",
+                    "custom": "कस्टम"
                 }
             },
             "planning": {
@@ -2925,34 +2925,34 @@
                 "overdue": "नियत तिथि बीत चुकी · {date}"
             },
             "schedule": {
-                "section": "Schedule",
-                "modeOnce": "Run once",
-                "modeScheduled": "Scheduled",
-                "modeRecurring": "Recurring",
-                "onceHint": "This Task runs when it is dispatched — there is no schedule.",
-                "scheduledHint": "Run this Task once, automatically, at the time you pick.",
-                "recurringHint": "Spawn a fresh instance of this Task on a repeating cadence.",
-                "runAt": "Run at",
-                "save": "Schedule",
-                "unschedule": "Remove schedule",
-                "scheduleError": "Failed to schedule this Task",
-                "unscheduleError": "Failed to remove the schedule",
-                "errorInvalidDate": "Pick a valid date and time.",
-                "errorPastDate": "Pick a time in the future.",
-                "armedFor": "Armed for {at}",
-                "firedAt": "Dispatched at {at}",
-                "stillScheduled": "Still scheduled for {at}",
-                "recurringConflict": "This Task is a recurring template. Stop the recurrence before scheduling a one-shot run."
+                "section": "शेड्यूल",
+                "modeOnce": "एक बार चलाएँ",
+                "modeScheduled": "निर्धारित",
+                "modeRecurring": "पुनरावर्ती",
+                "onceHint": "यह कार्य तब चलता है जब इसे शुरू किया जाता है। इसका कोई शेड्यूल नहीं है।",
+                "scheduledHint": "इस कार्य को आपके चुने हुए समय पर एक बार अपने आप चलाएँ।",
+                "recurringHint": "तय अंतराल पर इस कार्य की नई प्रति बनाएँ।",
+                "runAt": "चलाने का समय",
+                "save": "शेड्यूल करें",
+                "unschedule": "शेड्यूल हटाएँ",
+                "scheduleError": "यह कार्य शेड्यूल नहीं किया जा सका",
+                "unscheduleError": "शेड्यूल हटाया नहीं जा सका",
+                "errorInvalidDate": "मान्य तिथि और समय चुनें।",
+                "errorPastDate": "भविष्य का कोई समय चुनें।",
+                "armedFor": "शुरू होने का समय: {at}",
+                "firedAt": "शुरू किया गया: {at}",
+                "stillScheduled": "अब भी इस समय के लिए निर्धारित: {at}",
+                "recurringConflict": "यह कार्य एक पुनरावर्ती टेम्पलेट है। एक बार का रन शेड्यूल करने से पहले दोहराव रोकें।"
             },
             "subtasks": {
-                "section": "Sub-tasks",
-                "empty": "No sub-tasks yet.",
-                "add": "Add",
-                "addPlaceholder": "Add a sub-task…",
-                "addError": "Failed to add the sub-task",
-                "approvalPending": "Approval",
-                "approvalCleared": "Approved",
-                "approvalCount": "{approved} of {total} approvers signed off"
+                "section": "उप-कार्य",
+                "empty": "अभी तक कोई उप-कार्य नहीं।",
+                "add": "जोड़ें",
+                "addPlaceholder": "उप-कार्य जोड़ें…",
+                "addError": "उप-कार्य नहीं जोड़ा जा सका",
+                "approvalPending": "स्वीकृति बाकी",
+                "approvalCleared": "स्वीकृत",
+                "approvalCount": "{total} में से {approved} स्वीकृतिकर्ताओं ने स्वीकृति दी"
             },
             "activity": {
                 "section": "गतिविधि",
@@ -2961,14 +2961,14 @@
                 "truncated": "{total} में से {shown} प्रविष्टियाँ दिखाई जा रही हैं"
             },
             "templates": {
-                "workflowsSection": "My workflows",
-                "workflowsEmpty": "No workflow templates yet.",
-                "useInNewTask": "Use in a new Task",
-                "stepCount": "{count} steps",
-                "delete": "Delete template",
-                "deleteConfirm": "Delete the workflow template “{name}”? Tasks already created from it are kept.",
-                "deleteError": "Failed to delete the template",
-                "requiresApproval": "Requires approval"
+                "workflowsSection": "मेरे वर्कफ़्लो",
+                "workflowsEmpty": "अभी तक कोई वर्कफ़्लो टेम्पलेट नहीं।",
+                "useInNewTask": "नए कार्य में उपयोग करें",
+                "stepCount": "चरण: {count}",
+                "delete": "टेम्पलेट हटाएँ",
+                "deleteConfirm": "वर्कफ़्लो टेम्पलेट “{name}” हटाएँ? इससे पहले बनाए गए कार्य बने रहेंगे।",
+                "deleteError": "टेम्पलेट हटाया नहीं जा सका",
+                "requiresApproval": "स्वीकृति ज़रूरी है"
             },
             "extraRepos": {
                 "loading": "रिपॉज़िटरी लोड हो रही हैं…",
@@ -2977,16 +2977,16 @@
                 "emptyLink": "सेटिंग्स → रिपॉज़िटरी में एक जोड़ें"
             },
             "proposeUpstream": {
-                "action": "Propose upstream",
-                "theUpstream": "the upstream project",
-                "yourFork": "your fork",
-                "notAvailableYet": "This change can be proposed upstream, but preparing an upstream pull request isn't available yet.",
-                "unavailable": "This Task can't be proposed upstream right now.",
-                "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
+                "action": "मूल प्रोजेक्ट को प्रस्ताव भेजें",
+                "theUpstream": "मूल प्रोजेक्ट",
+                "yourFork": "आपका फ़ोर्क",
+                "notAvailableYet": "यह बदलाव मूल प्रोजेक्ट को प्रस्तावित किया जा सकता है, लेकिन उसके लिए पुल रिक्वेस्ट तैयार करना अभी उपलब्ध नहीं है।",
+                "unavailable": "यह कार्य अभी मूल प्रोजेक्ट को प्रस्तावित नहीं किया जा सकता।",
+                "privateCopy": "निजी प्रति GitHub पर {upstream} से जुड़ी नहीं होती, इसलिए वहाँ पुल रिक्वेस्ट प्रस्तावित नहीं कर सकती। योगदान देने के लिए फ़ोर्क का उपयोग करें।",
+                "activeProposal": "इस कार्य का एक प्रस्ताव पहले से है। नया शुरू करने के बजाय उसे खोलें।",
                 "limits": {
                     "openPerUpstream": "{upstream} पर आपकी {count, plural, one {# पुल रिक्वेस्ट पहले से खुली है} other {# पुल रिक्वेस्ट पहले से खुली हैं}}।",
-                    "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
+                    "window": "फ़िलहाल आप इस सीमा तक पहुँच चुके हैं (सीमा: हर 24 घंटे में {count})। अगली {time} पर उपलब्ध होगी।"
                 }
             },
             "delivery": {
@@ -3098,8 +3098,8 @@
                 }
             },
             "appRules": {
-                "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox.",
-                "allowOnThisMachine": "Allow on this machine"
+                "containmentDowngrade": "यह मशीन ऐप में बदलाव आइसोलेटेड होम डायरेक्टरी के बिना चलाती है। इसकी एक बार अनुमति दें, या इस कार्य को आइसोलेटेड सैंडबॉक्स में चलाएँ।",
+                "allowOnThisMachine": "इस मशीन पर अनुमति दें"
             },
             "runMenu": {
                 "run": "चलाएँ",
@@ -3122,32 +3122,32 @@
                 "refusedFallback": "रन शुरू नहीं हुआ।"
             },
             "deliveryPosts": {
-                "runStarted": "Run started.",
-                "prOpened": "Opened pull request #{number}.",
-                "checksPassed": "Checks passed.",
-                "checksFailed": "Checks failed: {names}.",
-                "checksFailedUnnamed": "Checks failed.",
-                "merged": "Merged into {branch}.",
-                "mergedNoBranch": "Merged.",
-                "buildStarted": "Build #{number} started.",
-                "buildStartedUnnumbered": "Build started.",
-                "buildSucceeded": "Build #{number} succeeded.",
-                "buildSucceededUnnumbered": "Build succeeded.",
-                "buildFailed": "Build #{number} failed: {reason}.",
-                "buildFailedUnnumbered": "Build failed: {reason}.",
-                "buildFailedNoReason": "Build #{number} failed.",
-                "buildFailedUnnumberedNoReason": "Build failed.",
-                "deploying": "Deploying.",
-                "live": "Live at {url}.",
-                "liveNoUrl": "Live.",
-                "deployFailed": "Deployment failed: {outcome}.",
-                "followUpOpened": "Opened follow-up {taskSlug}.",
-                "closedWithoutDeploy": "Closed without deploying.",
-                "answerSent": "Sent to @{slug} as the answer to its question.",
-                "answerSentUnnamed": "Sent to the agent as the answer to its question.",
-                "answerRecorded": "Recorded as your answer to the question, but it did not reach a run. Resume the run to continue.",
-                "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
-                "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox."
+                "runStarted": "रन शुरू हो गया।",
+                "prOpened": "पुल रिक्वेस्ट #{number} खोली गई।",
+                "checksPassed": "जाँचें पास हुईं।",
+                "checksFailed": "जाँचें विफल रहीं: {names}।",
+                "checksFailedUnnamed": "जाँचें विफल रहीं।",
+                "merged": "{branch} में मर्ज किया गया।",
+                "mergedNoBranch": "मर्ज किया गया।",
+                "buildStarted": "बिल्ड #{number} शुरू हुआ।",
+                "buildStartedUnnumbered": "बिल्ड शुरू हुआ।",
+                "buildSucceeded": "बिल्ड #{number} सफल रहा।",
+                "buildSucceededUnnumbered": "बिल्ड सफल रहा।",
+                "buildFailed": "बिल्ड #{number} विफल रहा: {reason}।",
+                "buildFailedUnnumbered": "बिल्ड विफल रहा: {reason}।",
+                "buildFailedNoReason": "बिल्ड #{number} विफल रहा।",
+                "buildFailedUnnumberedNoReason": "बिल्ड विफल रहा।",
+                "deploying": "डिप्लॉय हो रहा है।",
+                "live": "{url} पर लाइव है।",
+                "liveNoUrl": "लाइव है।",
+                "deployFailed": "डिप्लॉयमेंट विफल रहा: {outcome}।",
+                "followUpOpened": "फ़ॉलो-अप कार्य {taskSlug} खोला गया।",
+                "closedWithoutDeploy": "डिप्लॉय किए बिना बंद किया गया।",
+                "answerSent": "@{slug} को उसके सवाल के जवाब के रूप में भेजा गया।",
+                "answerSentUnnamed": "एजेंट को उसके सवाल के जवाब के रूप में भेजा गया।",
+                "answerRecorded": "इसे सवाल पर आपके जवाब के रूप में दर्ज किया गया, लेकिन यह किसी रन तक नहीं पहुँचा। जारी रखने के लिए रन फिर शुरू करें।",
+                "answerRoutingFailed": "सहेजा गया, लेकिन सवाल के जवाब के रूप में रन को भेजा नहीं जा सका। इनबॉक्स में सवाल देखें और अगर वह अब भी खुला है तो वहीं जवाब दें।",
+                "answerTooLong": "सहेजा गया, लेकिन सवाल के जवाब के रूप में नहीं भेजा गया: यह {limit} वर्णों से लंबा है। इसे छोटा करके फिर भेजें, या इनबॉक्स में जवाब दें।"
             }
         },
         "skillsPage": {
@@ -3656,10 +3656,10 @@
                 "detachDialog": {
                     "title": "इस कार्य को अलग करें?",
                     "body": "{title} को इस मिशन से हटा दिया जाएगा। कार्य स्वयं कभी नहीं बदला जाता — इससे केवल संदर्भ हटता है।",
-                    "confirm": "कार्य अलग करें",
+                    "confirm": "Work अलग करें",
                     "cancel": "रद्द करें",
                     "detaching": "अलग किया जा रहा है…",
-                    "error": "कार्य अलग नहीं किया जा सका"
+                    "error": "Work अलग नहीं किया जा सका"
                 },
                 "noWorksToAttach": "आपके पास अभी जोड़ने के लिए कोई Works नहीं है।",
                 "relations": {
@@ -4134,7 +4134,7 @@
                 "shortcuts": {
                     "title": "कीबोर्ड शॉर्टकट",
                     "search": "कार्य खोजें",
-                    "newWork": "नया कार्य बनाएं",
+                    "newWork": "नया Work बनाएं",
                     "help": "सहायता खोलें",
                     "hint": "Mac पर Cmd या Windows/Linux पर Ctrl का उपयोग करें",
                     "palette": "खोज और कमांड खोलें",
@@ -4291,7 +4291,7 @@
             "columns": {
                 "status": "स्थिति",
                 "dateTime": "तारीख / समय",
-                "work": "कार्य",
+                "work": "Work",
                 "type": "प्रकार",
                 "summary": "सारांश"
             },
@@ -4306,9 +4306,9 @@
                     "appFork": "फ़ोर्क",
                     "appActions": "विरासत में मिले वर्कफ़्लो",
                     "appUpstream": "स्रोत रिपॉज़िटरी",
-                    "workCreated": "कार्य बनाया गया",
-                    "workUpdated": "कार्य अपडेट किया गया",
-                    "workDeleted": "कार्य हटाया गया",
+                    "workCreated": "Work बनाया गया",
+                    "workUpdated": "Work अपडेट किया गया",
+                    "workDeleted": "Work हटाया गया",
                     "pluginEnabled": "प्लगइन सक्षम किया गया",
                     "pluginDisabled": "प्लगइन अक्षम किया गया",
                     "pluginConfigured": "प्लगइन कॉन्फ़िगर किया गया",
@@ -4352,7 +4352,7 @@
                     "settingsUpdated": "सेटिंग्स अपडेट की गईं",
                     "websiteSettingsUpdated": "वेबसाइट सेटिंग्स अपडेट की गईं",
                     "promptsUpdated": "प्रॉम्प्ट अपडेट किए गए",
-                    "worksConfigSync": "कार्य कॉन्फ़िगरेशन सिंक किया गया",
+                    "worksConfigSync": "Works कॉन्फ़िगरेशन सिंक किया गया",
                     "providerConnected": "प्रदाता कनेक्ट किया गया",
                     "relayTokenIssued": "रिले टोकन जारी किया गया",
                     "chatConversation": "चैट बातचीत",
@@ -4735,17 +4735,17 @@
             }
         },
         "works": {
-            "title": "कार्य",
+            "title": "Works",
             "subtitle": "अपने AI-संचालित कार्य प्रबंधित और व्यवस्थित करें",
             "summary": {
-                "totalWorks": "कुल कार्य",
+                "totalWorks": "कुल Works",
                 "generating": "जनरेट हो रही",
                 "totalItems": "कुल आइटम"
             },
             "recent": "Works",
             "viewAll": "सभी देखें ({count})",
             "search": "कार्य खोजें...",
-            "create": "कार्य बनाएं",
+            "create": "नया Work",
             "showing": "{total} कार्यों में से {current} दिखा रहे हैं",
             "searchFailed": "कार्य खोजने में विफल। कृपया पुनः प्रयास करें।",
             "pagination": {
@@ -4755,7 +4755,7 @@
             "empty": {
                 "title": "अभी कोई कार्य नहीं",
                 "description": "अपने कंटेंट को व्यवस्थित और प्रदर्शित करने के लिए अपना पहला AI-संचालित कार्य बनाएं।",
-                "action": "अपना पहला कार्य बनाएं",
+                "action": "अपना पहला Work बनाएं",
                 "notFound": {
                     "title": "कोई कार्य नहीं मिला",
                     "withSearch": "अपने खोज शब्दों को समायोजित करने का प्रयास करें",
@@ -4789,7 +4789,7 @@
                     "cancelled": "रद्द"
                 }
             },
-            "add": "Add"
+            "add": "जोड़ें"
         },
         "settings": {
             "title": "सेटिंग्स",
@@ -5002,7 +5002,7 @@
                     "invalidJson": "अमान्य JSON फ़ाइल",
                     "previewError": "आयात फ़ाइल का विश्लेषण करने में विफल",
                     "summary": "आयात सारांश",
-                    "works": "कार्य",
+                    "works": "Works",
                     "items": "आइटम",
                     "userPlugins": "उपयोगकर्ता प्लगइन",
                     "version": "फ़ॉर्मेट संस्करण",
@@ -5025,9 +5025,9 @@
                     "validationErrors": "सत्यापन त्रुटियाँ",
                     "resultSuccess": "आयात सफलतापूर्वक पूरा हुआ",
                     "resultFailed": "आयात विफल",
-                    "worksCreated": "कार्य बनाए गए",
-                    "worksUpdated": "कार्य अपडेट किए गए",
-                    "worksSkipped": "कार्य छोड़ दिए गए",
+                    "worksCreated": "Works बनाए गए",
+                    "worksUpdated": "Works अपडेट किए गए",
+                    "worksSkipped": "Works छोड़ दिए गए",
                     "pluginsImported": "प्लगइन आयात किए गए",
                     "warnings": "चेतावनियाँ",
                     "errors": "त्रुटियाँ"
@@ -6930,7 +6930,7 @@
         "stats": {
             "totalMissions": "कुल मिशन",
             "totalIdeas": "कुल आइडिया",
-            "totalWorks": "कुल कार्य",
+            "totalWorks": "कुल Works",
             "totalItems": "कुल आइटम",
             "activeWebsites": "सक्रिय वेबसाइटें",
             "monthSpend": "इस माह का खर्च",
@@ -7057,8 +7057,8 @@
             }
         },
         "workList": {
-            "title": "आपके कार्य",
-            "createButton": "कार्य बनाएँ"
+            "title": "आपके Works",
+            "createButton": "नया Work"
         },
         "workDetail": {
             "pause": {
@@ -7188,7 +7188,7 @@
             },
             "agentsDropdown": {
                 "trigger": "एजेंट",
-                "heading": "इस काम के एजेंट",
+                "heading": "इस Work के एजेंट",
                 "emptyTitle": "अभी तक कोई एजेंट नहीं",
                 "emptySubtitle": "इस काम को स्वचालित करने के लिए एक एजेंट बनाएं।",
                 "pause": "एजेंट रोकें",
@@ -7211,7 +7211,7 @@
                 "assignCancel": "रद्द करें",
                 "assignedLabel": "असाइन किया गया",
                 "assignedHint": "इस काम को असाइन किया गया — यहाँ नहीं बनाया गया",
-                "unassign": "इस काम से हटाएं",
+                "unassign": "इस Work से हटाएं",
                 "unassignedToast": "{name} इस काम से हटाया गया",
                 "unassignFailed": "एजेंट हटाया नहीं जा सका"
             },
@@ -7347,7 +7347,7 @@
                 "page": {
                     "title": "अनुसूचित अपडेट",
                     "subtitle": "{name} के लिए समर्पित कैडेंस और विफलता हैंडलिंग के साथ ताज़ा करने को स्वचालित करें।",
-                    "fallbackName": "यह कार्य",
+                    "fallbackName": "इस Work",
                     "loadFailed": "अनुसूची सेटिंग्स लोड करने में विफल।",
                     "providerCategories": {
                         "pipeline": "पाइपलाइन",
@@ -7510,7 +7510,7 @@
                 "teamMembers": "टीम सदस्य",
                 "agents": "एजेंट",
                 "openTasks": "खुले कार्य",
-                "worksOwned": "वर्क",
+                "worksOwned": "Works",
                 "pageViews": "पेज व्यू",
                 "sessions": "सत्र",
                 "conversions": "रूपांतरण",
@@ -7688,7 +7688,7 @@
                 }
             },
             "info": {
-                "title": "कार्य जानकारी",
+                "title": "Work की जानकारी",
                 "yourRole": "आपकी भूमिका",
                 "role": {
                     "owner": "मालिक",
@@ -7699,7 +7699,7 @@
                 "slug": "स्लग",
                 "repositories": "रिपॉजिटरीज़",
                 "dataRepo": "डेटा रिपॉजिटरी",
-                "websiteRepo": "कार्य रिपॉजिटरी",
+                "websiteRepo": "Work रिपॉजिटरी",
                 "mainRepo": "{provider} रिपॉजिटरी",
                 "repoHelp": {
                     "data": {
@@ -7711,7 +7711,7 @@
                         "body": "आपके कार्य का एक पठनीय, ब्राउज़ करने योग्य संस्करण, जिसे AI डेटा रिपॉजिटरी से जनरेट करता है। इसे {provider} पर प्रकाशित किया जाता है, लेकिन कहीं भी तैनात नहीं किया जाता — लोग इसे सीधे {provider} पर पढ़ते हैं। किसी अद्भुत सूची के लिए इसका अर्थ है एक क्यूरेट किया गया README; अन्य कार्य प्रकारों के लिए यह उसी सामग्री का समकक्ष Markdown दृश्य है। आप सेटिंग्स में इसका जनरेशन बंद कर सकते हैं।"
                     },
                     "work": {
-                        "title": "कार्य रिपॉजिटरी",
+                        "title": "Work रिपॉजिटरी",
                         "body": "आपके कार्य का मुख्य आउटपुट। प्लेटफ़ॉर्म डेटा रिपॉजिटरी लेता है, आपके चुने हुए कार्य टेम्प्लेट को लागू करता है, और यह रिपॉजिटरी तैयार करता है — आमतौर पर एक तैनात करने योग्य वेबसाइट या वेब ऐप, लेकिन टेम्प्लेट के आधार पर यह एक मोबाइल ऐप, डॉक्स साइट या कोई अन्य प्रोजेक्ट भी हो सकता है। यही वह रिपॉजिटरी है जिसे तैनात किया जाता है।"
                     },
                     "ariaLabel": "यह रिपॉजिटरी क्या है?"
@@ -7754,8 +7754,8 @@
                 "title": "गतिविधि फ़ीड",
                 "subtitle": "इस कार्य में जो कुछ भी हो रहा है",
                 "noActivity": "अभी तक कोई गतिविधि नहीं",
-                "created": "कार्य बनाया गया",
-                "workCreated": "कार्य सफलतापूर्वक बनाया गया",
+                "created": "Work बनाया गया",
+                "workCreated": "Work सफलतापूर्वक बनाया गया",
                 "justNow": "अभी",
                 "empty": {
                     "title": "अभी तक कोई गतिविधि नहीं",
@@ -7808,7 +7808,7 @@
                 }
             },
             "items": {
-                "title": "कार्य आइटम",
+                "title": "Work आइटम",
                 "subtitle": "अपने कार्य में आइटम प्रबंधित और व्यवस्थित करें",
                 "noItemsTitle": "अभी कोई आइटम नहीं",
                 "noItemsDescription": "आपके कार्य में अभी कोई आइटम नहीं हैं। अपने कार्य को सामग्री से भरने के लिए आइटम उत्पन्न करें।",
@@ -8098,6 +8098,97 @@
                     "saving": "सहेज रहे हैं...",
                     "saveSuccess": "स्रोत सत्यापन सेटिंग्स सहेजी गईं",
                     "saveFailed": "स्रोत सत्यापन सेटिंग्स सहेजने में विफल"
+                },
+                "import": {
+                    "button": "आयात करें",
+                    "title": "आइटम आयात करें",
+                    "description": "CSV या Excel फ़ाइल अपलोड करें। जब तक आप आयात की पुष्टि नहीं करते, कुछ भी लिखा नहीं जाता।",
+                    "close": "बंद करें",
+                    "dismiss": "हटाएँ",
+                    "steps": {
+                        "upload": "अपलोड",
+                        "mapping": "मैपिंग",
+                        "preview": "पूर्वावलोकन",
+                        "confirm": "पुष्टि",
+                        "results": "परिणाम"
+                    },
+                    "cancel": "रद्द करें",
+                    "back": "पीछे",
+                    "continue": "जारी रखें",
+                    "confirmImport": "आयात की पुष्टि करें",
+                    "done": "हो गया",
+                    "errors": {
+                        "fileType": "फ़ाइल .csv, .xls या .xlsx होनी चाहिए",
+                        "validate": "फ़ाइल की जाँच नहीं हो सकी",
+                        "execute": "आयात पूरा नहीं हो सका",
+                        "sample": "नमूना डाउनलोड नहीं हो सका",
+                        "sampleReason": "नमूना डाउनलोड नहीं हो सका: {reason}",
+                        "request": "अनुरोध विफल रहा ({status})"
+                    },
+                    "upload": {
+                        "checking": "फ़ाइल पढ़ी और जाँची जा रही है…",
+                        "drop": "CSV या Excel फ़ाइल यहाँ खींचकर लाएँ",
+                        "or": "या",
+                        "browse": "फ़ाइल चुनें",
+                        "limit": "प्रति अपलोड अधिकतम {count} पंक्तियाँ। केवल CSV / XLSX / XLS।",
+                        "sampleHint": "शुरुआत के लिए नमूना चाहिए?",
+                        "sampleCsv": "नमूना CSV डाउनलोड करें",
+                        "sampleExcel": "नमूना Excel डाउनलोड करें",
+                        "downloadingCsv": "CSV डाउनलोड हो रहा है…",
+                        "downloadingExcel": "Excel डाउनलोड हो रहा है…"
+                    },
+                    "mapping": {
+                        "intro": "अपनी फ़ाइल के हर कॉलम को आइटम के किसी फ़ील्ड से जोड़ें। आवश्यक: <code>name</code>, <code>description</code>, <code>source_url</code> और <code>category</code> (या <code>categories</code>)।",
+                        "fileColumn": "फ़ाइल का कॉलम",
+                        "itemField": "आइटम का फ़ील्ड",
+                        "skip": "(छोड़ें)",
+                        "alreadyMapped": "पहले से जुड़ा है"
+                    },
+                    "preview": {
+                        "total": "कुल पंक्तियाँ",
+                        "valid": "मान्य",
+                        "invalid": "अमान्य",
+                        "duplicates": "डुप्लिकेट",
+                        "note": "अभी कुछ भी लिखा नहीं गया है। आयात की पुष्टि आप अगले चरण में करेंगे।",
+                        "row": "पंक्ति",
+                        "status": "स्थिति",
+                        "problems": "त्रुटियाँ / चेतावनियाँ",
+                        "rowValid": "मान्य",
+                        "rowInvalid": "अमान्य",
+                        "rowDuplicate": "डुप्लिकेट",
+                        "duplicateOf": "मौजूदा आइटम का डुप्लिकेट",
+                        "firstRows": "{total} में से पहली {shown} पंक्तियाँ दिखाई जा रही हैं।"
+                    },
+                    "confirm": {
+                        "intro": "आयात के लिए तैयार। चुनें कि डुप्लिकेट और छूटे हुए फ़ील्ड का क्या करना है, फिर <strong>{action}</strong> पर क्लिक करें।",
+                        "duplicates": "डुप्लिकेट का क्या करें",
+                        "skip": "डुप्लिकेट छोड़ें (अनुशंसित)",
+                        "update": "मौजूदा आइटम अपडेट करें",
+                        "skipHint": "छोड़ी जाने वाली डुप्लिकेट पंक्तियाँ: {count}",
+                        "updateHint": "बदले जाने वाले मौजूदा आइटम: {count}",
+                        "status": "नए आइटम की डिफ़ॉल्ट स्थिति",
+                        "pending": "लंबित",
+                        "published": "प्रकाशित",
+                        "statusHint": "उन पंक्तियों पर लागू जिनकी अपनी स्थिति नहीं है।",
+                        "summary": "सारांश",
+                        "create": "बनाए जाने वाले आइटम: <value>{count}</value>",
+                        "createOrUpdate": "बनाए या अपडेट किए जाने वाले आइटम: <value>{count}</value>",
+                        "invalidRows": "छोड़ी जाने वाली अमान्य पंक्तियाँ: <value>{count}</value>",
+                        "duplicateRows": "छोड़ी जाने वाली डुप्लिकेट पंक्तियाँ: <value>{count}</value>",
+                        "commitNote": "डेटा रिपॉजिटरी में एक ही कमिट जोड़ा जाएगा। यदि स्वतः स्वीकृति बंद है, तो इसके बजाय एक पुल रिक्वेस्ट खोला जाता है।"
+                    },
+                    "results": {
+                        "completed": "आयात पूरा हुआ।",
+                        "created": "बनाए गए",
+                        "updated": "अपडेट किए गए",
+                        "skipped": "छोड़े गए",
+                        "errors": "त्रुटियाँ",
+                        "prOpened": "पुल रिक्वेस्ट #{number} खोला गया",
+                        "prNote": "पुल रिक्वेस्ट मर्ज होने के बाद आइटम दिखाई देंगे।",
+                        "directCommit": "आइटम सीधे मुख्य ब्रांच में कमिट किए गए (स्वतः स्वीकृति चालू है)।",
+                        "rowErrors": "पंक्ति के अनुसार त्रुटियाँ",
+                        "rowError": "<strong>पंक्ति {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -8120,7 +8211,7 @@
                 "loadingFormSchema": "फ़ॉर्म कॉन्फ़िगरेशन लोड हो रहा है...",
                 "failedToLoadFormSchema": "फ़ॉर्म कॉन्फ़िगरेशन लोड करने में विफल",
                 "selectOption": "एक विकल्प चुनें",
-                "workName": "कार्य का नाम",
+                "workName": "Work का नाम",
                 "generationPrompt": "Worker प्रॉम्प्ट",
                 "modelOverride": "एआई मॉडल ओवरराइड",
                 "modelOverridePlaceholder": "जैसे openai/gpt-6.1-sol या openrouter/openai/gpt-6.1-sol",
@@ -8136,13 +8227,13 @@
                 "startGeneration": "Work शुरू करें",
                 "regenerateItems": "आइटम पुनःउत्पन्न करें",
                 "updateItems": "उत्पादन चलाएँ",
-                "recreateWork": "कार्य पुनःबनाएँ",
+                "recreateWork": "Work पुनः बनाएँ",
                 "showAdvancedOptions": "उन्नत विकल्प दिखाएँ",
                 "hideAdvancedOptions": "उन्नत विकल्प छिपाएँ",
                 "offTopicTitle": "यह प्रॉम्प्ट किसी दूसरे विषय का लगता है",
                 "offTopicDescription": "यह “{name}” से मेल खाता नहीं लगता। आप फिर भी इस कार्य को अपडेट कर सकते हैं, या इस प्रॉम्प्ट से नया कार्य बना सकते हैं।",
                 "offTopicUpdateAnyway": "फिर भी अपडेट करें",
-                "offTopicCreateNew": "नया कार्य बनाएं",
+                "offTopicCreateNew": "नया Work बनाएं",
                 "cancel": "रद्द करें",
                 "companyInformation": "कंपनी जानकारी",
                 "companyInfoDescription": "ब्रांडेड कंटेंट के लिए वैकल्पिक कंपनी विवरण",
@@ -8175,10 +8266,10 @@
                 "enableBadgeEvaluationDescription": "आइटमों को गुणवत्ता बैज मूल्यांकन और जोड़ें",
                 "captureScreenshots": "आइटम स्क्रीनशॉट कैप्चर करें",
                 "captureScreenshotsDescription": "उत्पादन के दौरान प्रत्येक आइटम के लिए स्वचालित रूप से स्क्रीनशॉट या उत्पाद छवियाँ कैप्चर करें",
-                "websiteRepositoryCreationMethod": "कार्य रिपॉजिटरी निर्माण विधि",
+                "websiteRepositoryCreationMethod": "Work रिपॉजिटरी निर्माण विधि",
                 "methodDuplicate": "डुप्लिकेट करें",
                 "methodFork": "फ़ोर्क करें",
-                "workNamePlaceholder": "कार्य का नाम दर्ज करें",
+                "workNamePlaceholder": "Work का नाम दर्ज करें",
                 "methodCreateFromTemplate": "टेम्पलेट से बनाएँ",
                 "aiProcessingConfiguration": "AI प्रसंस्करण कॉन्फ़िगरेशन",
                 "maxSearchQueries": "अधिकतम खोज क्वेरी",
@@ -8233,7 +8324,7 @@
                 "aiProviderDescription": "कंटेंट उत्पादन और निकासी के लिए AI मॉडल प्रदाता",
                 "contentExtractorProvider": "कंटेंट एक्सट्रैक्टर",
                 "contentExtractorProviderDescription": "वेब पृष्ठों से कंटेंट निकालने के लिए प्रदाता",
-                "useWorkDefault": "कार्य डिफ़ॉल्ट का उपयोग करें",
+                "useWorkDefault": "Work डिफ़ॉल्ट का उपयोग करें",
                 "default": "डिफ़ॉल्ट",
                 "notConfigured": "कॉन्फ़िगर नहीं किया गया",
                 "notConfiguredTooltip": "इस प्रदाता को कॉन्फ़िगरेशन की आवश्यकता है। इसे सेटअप करने के लिए Settings → Plugins पर जाएँ।",
@@ -8702,7 +8793,7 @@
                         "model": "मॉडल",
                         "schedule": "अनुसूची",
                         "providers": "प्रदाता",
-                        "websiteRepo": "कार्य रिपो"
+                        "websiteRepo": "Work रिपो"
                     },
                     "sourceTypes": {
                         "dataRepo": "डेटा रिपॉजिटरी",
@@ -8723,7 +8814,7 @@
                     "saveFailed": "सहेजा नहीं जा सका। फिर से प्रयास करें।"
                 },
                 "generalTitle": "सामान्य सेटिंग्स",
-                "workName": "कार्य का नाम",
+                "workName": "Work का नाम",
                 "description": "विवरण",
                 "organizationRepository": "संगठन रिपॉजिटरी",
                 "organizationHelp": "अपने व्यक्तिगत खाते के बजाय संगठन के तहत रिपॉजिटरी बनाएं",
@@ -8747,17 +8838,17 @@
                 "deleteDataRepositoryDescription": "GitHub से JSON डेटा रिपॉजिटरी हटाएं",
                 "deleteMarkdownRepository": "मार्कडाउन रिपॉजिटरी हटाएं",
                 "deleteMarkdownRepositoryDescription": "README युक्त मार्कडाउन रिपॉजिटरी हटाएं",
-                "deleteWebsiteRepository": "कार्य रिपॉजिटरी हटाएं",
+                "deleteWebsiteRepository": "Work रिपॉजिटरी हटाएं",
                 "deleteWebsiteRepositoryDescription": "डिप्लॉय की गई कार्य रिपॉजिटरी हटाएं",
                 "deleteConfirm": "क्या आप बिल्कुल सुनिश्चित हैं?",
                 "deleteConfirmDetail": "यह क्रिया पूर्ववत नहीं की जा सकती। कार्य और चयनित रिपॉजिटरी स्थायी रूप से हटा दी जाएंगी।",
                 "confirmWorkName": "पुष्टि के लिए कार्य का नाम टाइप करें",
                 "confirmWorkNameDescription": "हटाने की पुष्टि के लिए \"{name}\" टाइप करें",
                 "deleteNameMismatch": "कार्य का नाम मेल नहीं खाता",
-                "deleteButton": "कार्य हटाएं",
+                "deleteButton": "Work हटाएं",
                 "deleteConfirmButton": "हाँ, हटाएं",
-                "deleteSuccess": "कार्य सफलतापूर्वक हटा दिया गया",
-                "deleteFailed": "कार्य हटाने में विफल",
+                "deleteSuccess": "Work सफलतापूर्वक हटा दिया गया",
+                "deleteFailed": "Work हटाने में विफल",
                 "yesDelete": "हाँ, हटाएं",
                 "cancel": "रद्द करें",
                 "saveChanges": "परिवर्तन सहेजें",
@@ -8869,7 +8960,7 @@
                         "siteName": {
                             "title": "साइट पहचान",
                             "label": "साइट का नाम",
-                            "placeholder": "मेरा कार्य",
+                            "placeholder": "मेरा Work",
                             "helper": "आपकी वेबसाइट हेडर और ब्राउज़र टैब पर प्रदर्शित नाम"
                         },
                         "siteUrl": {
@@ -9256,6 +9347,19 @@
                         "tooLong": "पहचानकर्ता अधिकतम {max} अक्षरों के हो सकते हैं।",
                         "tooMany": "प्रति प्रकार अधिकतम {max} पहचानकर्ता।"
                     }
+                },
+                "itemImportExport": {
+                    "title": "आइटम आयात और निर्यात",
+                    "description": "CSV या Excel में एक साथ कई आइटम आयात और निर्यात करें।",
+                    "intro": "दोनों डिफ़ॉल्ट रूप से बंद हैं। आइटम पेज पर निर्यात मेनू और आयात विज़ार्ड दिखाने के लिए इन्हें चालू करें।",
+                    "exportLabel": "आइटम निर्यात चालू करें",
+                    "importLabel": "आइटम आयात चालू करें",
+                    "maxRows": "प्रति आयात अधिकतम पंक्तियाँ",
+                    "maxRowsHelp": "ऊपरी सीमा {max} है और डिफ़ॉल्ट {standard} है। सीमा से बड़ी फ़ाइलें कुछ भी लिखे जाने से पहले अस्वीकार कर दी जाती हैं।",
+                    "save": "सेटिंग्स सहेजें",
+                    "saved": "आयात और निर्यात सेटिंग्स सहेजी गईं",
+                    "saveFailed": "सेटिंग्स सहेजी नहीं जा सकीं",
+                    "loadFailed": "आयात और निर्यात सेटिंग्स लोड नहीं हो सकीं"
                 }
             },
             "deploy": {
@@ -9290,7 +9394,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "कार्य तैनात करें",
+                        "title": "Work तैनात करें",
                         "description": "अपनी कार्य रिपॉजिटरी तैनात करें।",
                         "deployButton": "{provider} पर तैनात करें",
                         "unknownProvider": "प्रदाता",
@@ -9307,9 +9411,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "कार्य रिपॉजिटरी अपडेट करें",
+                        "title": "Work रिपॉजिटरी अपडेट करें",
                         "description": "टेम्पलेट से नवीनतम परिवर्तनों को सिंक करें",
-                        "websiteRepository": "कार्य रिपॉजिटरी",
+                        "websiteRepository": "Work रिपॉजिटरी",
                         "updateButton": "रिपॉजिटरी अपडेट करें",
                         "updatingButton": "अपडेट कर रहे हैं..."
                     },
@@ -9331,7 +9435,7 @@
                     "websiteTemplate": {
                         "title": "स्वचालित टेम्पलेट अपडेट",
                         "description": "अपने कार्य को नवीनतम टेम्प्लेट परिवर्तनों के साथ स्वचालित रूप से सिंक रखें।",
-                        "selectorLabel": "कार्य टेम्प्लेट",
+                        "selectorLabel": "Work टेम्प्लेट",
                         "currentTemplateLabel": "वर्तमान टेम्प्लेट",
                         "unknownTemplate": "वरासत में मिला डिफ़ॉल्ट",
                         "currentHelperText": "चयनित टेम्प्लेट कार्य रिपॉज़िटरी को कैसे प्रारंभ और अपडेट किया जाता है, इसका नियंत्रण करता है।",
@@ -9364,7 +9468,7 @@
                         "title": "तैनात करने से पहले कॉन्फ़िगर करें",
                         "description": "तैनाती से पहले अपनी वेबसाइट सेटिंग्स की समीक्षा और अनुकूलित करें",
                         "siteName": "साइट नाम",
-                        "siteNamePlaceholder": "मेरा कार्य",
+                        "siteNamePlaceholder": "मेरा Work",
                         "siteNameHelper": "आपकी वेबसाइट पर प्रदर्शित नाम (पूर्वनिर्धारित: Acme)",
                         "tabGeneral": "सामान्य",
                         "tabHeader": "हेडर",
@@ -10057,7 +10161,7 @@
                 "overview": {
                     "changesPaused": "ऑपरेटर ने ऐप्स में बदलाव रोक दिए हैं।",
                     "title": "ऐप",
-                    "repository": "कार्य रिपॉज़िटरी",
+                    "repository": "Work रिपॉज़िटरी",
                     "upstream": "अपस्ट्रीम",
                     "relationLabel": "संबंध",
                     "readinessLabel": "तैयारी",
@@ -11062,78 +11166,78 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "कुछ नया शुरू करें",
+            "subtitle": "बताएँ कि आप क्या बनाना चाहते हैं। नतीजे को किसी खास दिशा में ले जाने के लिए नीचे एक प्रकार चुनें।",
+            "promptLabel": "आप क्या बनाना चाहते हैं?",
+            "promptPlaceholder": "बताएँ कि आप क्या चाहते हैं, जैसे “नए AI कोडिंग एजेंटों की साप्ताहिक चुनिंदा सूची” या “मेरे SaaS लॉन्च के लिए लैंडिंग पेज”।",
+            "chipLabel": "प्रकार चुनें",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "mission": "मिशन",
+                "idea": "आइडिया",
+                "website": "वेबसाइट",
+                "landing-page": "लैंडिंग पेज",
+                "blog": "ब्लॉग",
+                "directory": "डायरेक्टरी",
+                "awesome-repo": "Awesome रिपॉज़िटरी",
+                "knowledge-base": "ज्ञान आधार",
                 "repo": "रिपॉज़िटरी",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
-                "app": "App",
-                "store": "Store"
+                "company": "कंपनी",
+                "agent": "एजेंट",
+                "task": "टास्क",
+                "app": "ऐप",
+                "store": "स्टोर"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "एक मौजूदा कोड रिपॉज़िटरी Work के रूप में — टास्क, गोल और फ़्लीट रन इससे जुड़ते हैं। कुछ भी जनरेट या डिप्लॉय नहीं होता।",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "mission": "एक चलता रहने वाला लक्ष्य जिस पर एजेंट लगातार काम करता है और शेड्यूल पर या एक बार में आइडिया तैयार करता है।",
+                "idea": "एक बार का विवरण जिसे एजेंट ऐसे Work के प्लान में बदलता है जिसे आप बना सकते हैं।",
+                "agent": "एक AI साथी जो मिशन, Works या आपके पूरे वर्कस्पेस में काम करता है।",
+                "task": "ट्रैक किया जा सकने वाला एक काम, जो किसी व्यक्ति या एजेंट को सौंपा जाता है।",
+                "website": "किसी व्यवसाय, सेवा या ब्रांड के लिए कई पेजों वाली साइट, जनरेट की गई सामग्री और कोड के साथ।",
+                "landing-page": "एक ही विषय पर केंद्रित एक पेज: वेटलिस्ट, प्रोडक्ट लॉन्च, वेबिनार साइनअप, लीड जुटाना।",
+                "blog": "श्रेणियों, RSS, कोड हाइलाइटिंग और SEO के लिए तैयार सामग्री वाला ब्लॉग।",
+                "directory": "खोज, फ़िल्टर और व्यवस्थित आइटम डेटा वाली चुनिंदा आइटम की डायरेक्टरी साइट।",
+                "awesome-repo": "awesome-list रिपॉज़िटरी: Markdown इंडेक्स, श्रेणियों में बँटे लिंक और रीफ़्रेश किया जा सकने वाला मेटाडेटा।",
+                "knowledge-base": "अनुभागों में बँटी गाइड और संदर्भ लेखों वाला सहायता केंद्र।",
+                "repo": "Work के रूप में एक मौजूदा कोड रिपॉज़िटरी: टास्क, लक्ष्य और फ़्लीट रन इससे जुड़ते हैं। कुछ भी जनरेट या डिप्लॉय नहीं होता।",
+                "company": "नई इकाई रजिस्टर करें। यह आपके खाते में एक संगठन बन जाती है।",
                 "app": "किसी भी GitHub रिपॉज़िटरी को चलाएँ और विकसित करें — इसे लिंक या फ़ॉर्क करें, फिर चुनें कि यह कहाँ चलेगी।",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "एक प्रोडक्ट कैटलॉग: कीमत, श्रेणी और टैग वाले प्रोडक्ट, हर एक अपने पेज से जुड़ा। चेकआउट अभी उपलब्ध नहीं है।"
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "बनाएँ",
+            "or": "या",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "शुरू करने के लिए विवरण जोड़ें (कम से कम 10 वर्ण)।"
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "मिशन बनाया गया",
+                "ideaCreated": "आइडिया जोड़ा गया",
+                "submitError": "बनाया नहीं जा सका। कृपया फिर से प्रयास करें।",
+                "agentDraft": "एजेंट सेटअप खुल रहा है। बनाने के लिए सेटअप पूरा करें।",
+                "taskDraft": "टास्क सेटअप खुल रहा है। बनाने के लिए सेटअप पूरा करें।"
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "AI के साथ Work बनाएँ",
+                    "subtitle": "बताएँ कि आप क्या चाहते हैं और एजेंट को स्वीकृति के लिए तैयार प्लान बनाने दें।",
+                    "cta": "शुरू करें"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Work मैन्युअल रूप से बनाएँ",
+                    "subtitle": "हर चरण खुद कॉन्फ़िगर करें: प्रदाता, टेम्प्लेट, आइटम और डिप्लॉय।",
+                    "cta": "अभी कॉन्फ़िगर करें"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "मौजूदा Work आयात करें",
+                    "subtitle": "अपना पहले से मौजूद Work लाएँ: रिपॉज़िटरी, आइटम और प्रदाता सेटिंग्स।",
+                    "cta": "अभी आयात करें"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "बनाएँ"
         },
         "workCreation": {
-            "title": "नया कार्य बनाएँ",
-            "subtitle": "अपना कार्य बनाने का तरीका चुनें",
+            "title": "नया Work",
+            "subtitle": "बताएँ कि आप क्या बनाना चाहते हैं, या सीधे मैन्युअल सेटअप पर जाएँ या कोई मौजूदा रिपॉज़िटरी आयात करें।",
             "backToOptions": "विकल्पों पर वापस",
             "sidebar": {
                 "selectedProvider": "Git प्रदाता",
@@ -11141,7 +11245,7 @@
             },
             "deployProvider": {
                 "title": "डिप्लॉय प्रदाता",
-                "description": "अपना कार्य डिप्लॉय करने के स्थान का चयन करें",
+                "description": "चुनें कि अपना Work कहाँ डिप्लॉय करना है",
                 "noProviders": "कोई डिप्लॉय प्रदाता उपलब्ध नहीं",
                 "notConfigured": "कॉन्फ़िगर नहीं किया गया",
                 "configured": "डिप्लॉय करने के लिए तैयार",
@@ -11156,30 +11260,30 @@
                 "personalHelp": "रिपॉजिटरी आपके व्यक्तिगत GitHub खाते के अंतर्गत बनाई जाएगी",
                 "organizationHelp": "रिपॉजिटरी {org} संगठन के अंतर्गत बनाई जाएगी",
                 "connectRequired": "साइडबार में एक Git प्रदाता से कनेक्ट करें ताकि आप चुन सकें कि आपकी रिपॉजिटरी कहाँ बनाई जाए।",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "रिपॉज़िटरी Ever Works द्वारा प्रबंधित GitHub संगठन में बनाई जाएगी।"
             },
             "ai": {
                 "title": "एआई के साथ बनाएँ",
-                "subtitle": "अपने कार्य विचार का प्राकृतिक भाषा में वर्णन करें और एआई को सेटअप संभालने दें",
+                "subtitle": "अपने Work का प्राकृतिक भाषा में वर्णन करें और एआई को सेटअप संभालने दें",
                 "getStarted": "शुरू करें",
-                "formTitle": "एआई के साथ कार्य बनाएँ",
-                "formSubtitle": "अपने कार्य विचार का वर्णन करें और एआई को सेटअप तथा प्रारंभिक सामग्री उत्पन्न करने दें",
-                "workNameLabel": "कार्य का नाम",
+                "formTitle": "नया Work: एआई के साथ",
+                "formSubtitle": "अपने Work का वर्णन करें और एआई को सेटअप तथा प्रारंभिक सामग्री उत्पन्न करने दें",
+                "workNameLabel": "Work का नाम",
                 "workNamePlaceholder": "उदाहरण: अद्भुत एआई उपकरण",
                 "workNameHelp": "यदि आप इसे खाली छोड़ देते हैं तो एआई एक नाम सुझाएगा",
-                "promptLabel": "अपने कार्य का वर्णन करें",
+                "promptLabel": "अपने Work का वर्णन करें",
                 "slugChecking": "उपलब्धता जाँच रहे हैं…",
                 "slugAvailable": "{slug} उपलब्ध है",
-                "slugTakenName": "{slug} पहले से ही आपके कार्यों में मौजूद है",
+                "slugTakenName": "{slug} आपके Works में पहले से मौजूद है",
                 "slugUseSuggestion": "{suggestion} का उपयोग करें",
                 "slugCheckError": "उपलब्धता जाँच नहीं सके — आप फिर भी जारी रख सकते हैं",
                 "githubRequired": "कृपया पहले अपना GitHub खाता जोड़ें।",
-                "promptPlaceholder": "वर्णन करें कि आप किस प्रकार का कार्य बनाना चाहते हैं, इसमें क्या आइटम होने चाहिए, और कोई विशिष्ट आवश्यकताएँ...",
+                "promptPlaceholder": "वर्णन करें कि आप किस प्रकार का Work बनाना चाहते हैं, इसमें कौन से आइटम होने चाहिए, और कोई विशिष्ट आवश्यकताएँ...",
                 "inspirationText": "प्रेरणा चाहिए? इनमें से एक आज़माएँ:",
                 "examplePrompts": {
                     "0": {
                         "name": "एआई डेवलपर उपकरण",
-                        "prompt": "डेवलपर्स के लिए सर्वश्रेष्ठ एआई उपकरणों का कार्य बनाएँ"
+                        "prompt": "डेवलपर्स के लिए सर्वश्रेष्ठ एआई उपकरणों की सूची वाला Work बनाएँ"
                     },
                     "1": {
                         "name": "रिएक्ट घटक हब",
@@ -11187,7 +11291,7 @@
                     },
                     "2": {
                         "name": "रिमोट टीम उपकरण",
-                        "prompt": "रिमोट टीमों के लिए उत्पादकता ऐप्स का कार्य उत्पन्न करें"
+                        "prompt": "रिमोट टीमों के लिए उत्पादकता ऐप्स की सूची वाला Work बनाएँ"
                     },
                     "3": {
                         "name": "टिकाऊ फैशन",
@@ -11203,7 +11307,7 @@
                     },
                     "6": {
                         "name": "इंडी मेकर उपकरण",
-                        "prompt": "इंडी मेकर्स और सोलो फाउंडर्स के लिए उपकरणों और सेवाओं की सूची बनाने वाला कार्य बनाएँ"
+                        "prompt": "इंडी मेकर्स और सोलो फाउंडर्स के लिए उपकरणों और सेवाओं की सूची वाला Work बनाएँ"
                     },
                     "7": {
                         "name": "डिज़ाइन प्रेरणा",
@@ -11218,25 +11322,25 @@
                     "3": "उचित दस्तावेज़ीकरण के साथ GitHub रिपॉजिटरी सेट करें"
                 },
                 "generateButton": "एआई के साथ उत्पन्न करें",
-                "generatingButton": "कार्य उत्पन्न हो रहा है...",
+                "generatingButton": "Work उत्पन्न हो रहा है...",
                 "cancelButton": "रद्द करें",
                 "noteTitle": "नोट:",
-                "noteText": "एआई उत्पन्न करने में आमतौर पर आपके अनुरोध की जटिलता के आधार पर 2-5 मिनट लगते हैं। जब आपका कार्य तैयार हो जाएगा तो आपको सूचित किया जाएगा।",
+                "noteText": "एआई से उत्पन्न करने में आमतौर पर आपके अनुरोध की जटिलता के आधार पर 2-5 मिनट लगते हैं। आपका Work तैयार होने पर आपको सूचित किया जाएगा।",
                 "errors": {
-                    "promptRequired": "कृपया वर्णन करें कि आप किस प्रकार का कार्य बनाना चाहते हैं",
-                    "unconfiguredProviders": "{providers} कॉन्फ़िगर नहीं किए गए। उत्पन्न करने से पहले सेटिंग्स → प्लगइन्स पर जाएँ।",
-                    "nameRequired": "कार्य का नाम आवश्यक है",
-                    "slugRequired": "कार्य स्लग आवश्यक है",
-                    "slugTaken": "यह slug पहले से ही आपके कार्यों में मौजूद है। कोई दूसरा चुनें।",
-                    "slugTooLong": "slug अधिकतम {max} अक्षरों का हो सकता है। इसे छोटा करें।",
-                    "descriptionRequired": "कार्य विवरण आवश्यक है",
+                    "promptRequired": "कृपया वर्णन करें कि आप किस प्रकार का Work बनाना चाहते हैं",
+                    "unconfiguredProviders": "{providers} कॉन्फ़िगर नहीं किए गए हैं। उत्पन्न करने से पहले इन्हें सेट अप करने के लिए सेटिंग्स → प्लगइन्स पर जाएँ।",
+                    "nameRequired": "Work का नाम आवश्यक है",
+                    "slugRequired": "Work स्लग आवश्यक है",
+                    "slugTaken": "यह स्लग आपके Works में पहले से मौजूद है। कोई दूसरा चुनें।",
+                    "slugTooLong": "स्लग अधिकतम {max} वर्णों का हो सकता है। इसे छोटा करें।",
+                    "descriptionRequired": "Work का विवरण आवश्यक है",
                     "githubRequired": "कृपया पहले अपना GitHub खाता जोड़ें।",
-                    "createFailed": "कार्य बनाने में विफल"
+                    "createFailed": "Work बनाने में विफल"
                 },
                 "success": {
-                    "started": "कार्य निर्माण शुरू हो गया!",
+                    "started": "Work बन गया, सामग्री उत्पन्न की जा रही है…",
                     "generating": "एआई सामग्री उत्पन्न कर रहा है। इसमें कुछ मिनट लग सकते हैं...",
-                    "created": "कार्य सफलतापूर्वक बनाया गया!"
+                    "created": "Work सफलतापूर्वक बनाया गया!"
                 },
                 "advancedSettings": "उन्नत सेटिंग्स",
                 "advancedSubtitle": "संगठन और रिपॉजिटरी सेटिंग्स कॉन्फ़िगर करें",
@@ -11244,14 +11348,14 @@
                 "organizationHelp": "अपने व्यक्तिगत खाते के बजाय संगठन के अंतर्गत रिपॉजिटरी बनाएँ",
                 "organizationNameLabel": "संगठन का नाम",
                 "organizationNamePlaceholder": "संगठन का नाम दर्ज करें",
-                "websiteTemplateHelperText": "वह कार्य टेम्प्लेट चुनें जो कार्य रिपॉज़िटरी पहली बार बनाए जाने पर उपयोग किया जाएगा।",
-                "slugLabel": "Work Slug",
+                "websiteTemplateHelperText": "वह Work टेम्प्लेट चुनें जो Work रिपॉज़िटरी पहली बार बनाए जाने पर उपयोग किया जाएगा।",
+                "slugLabel": "Work स्लग",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "URL के लिए उपयुक्त पहचानकर्ता। नाम से अपने आप बनता है; बदलने के लिए संपादित करें।"
             },
             "repo": {
                 "formTitle": "नया Work — रिपॉज़िटरी",
-                "formSubtitle": "एक मौजूदा कोड रिपॉज़िटरी को Work के रूप में रजिस्टर करें। कुछ भी जनरेट या डिप्लॉय नहीं होता — टास्क, गोल और फ़्लीट रन बस उसी रिपॉज़िटरी में काम करते हैं।",
+                "formSubtitle": "एक मौजूदा कोड रिपॉज़िटरी को Work के रूप में रजिस्टर करें। कुछ भी जनरेट या डिप्लॉय नहीं होता: टास्क, लक्ष्य और फ़्लीट रन बस उसी रिपॉज़िटरी में काम करते हैं।",
                 "urlLabel": "रिपॉज़िटरी URL",
                 "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "कोई GitHub रिपॉज़िटरी जिस तक आपकी पहुँच हो। यह जैसी है वैसी ही Work की डेटा रिपॉज़िटरी बन जाती है।",
@@ -11267,22 +11371,22 @@
                 "success": "रिपॉज़िटरी Work के रूप में रजिस्टर हो गई",
                 "createFailed": "रिपॉज़िटरी रजिस्टर नहीं हो सकी",
                 "noteTitle": "नोट:",
-                "noteText": "रिपॉज़िटरी Work के लिए कोई वेबसाइट टेम्प्लेट, प्रोवाइडर रिपॉज़िटरी या डिप्लॉयमेंट नहीं बनता। रिपॉज़िटरी होस्ट करने वाला Git प्रोवाइडर कनेक्ट करें ताकि एजेंट उसे क्लोन कर सकें।"
+                "noteText": "रिपॉज़िटरी Work के लिए कोई वेबसाइट टेम्प्लेट, प्रदाता रिपॉज़िटरी या डिप्लॉयमेंट नहीं बनता। रिपॉज़िटरी होस्ट करने वाला Git प्रदाता कनेक्ट करें ताकि एजेंट उसे क्लोन कर सकें।"
             },
             "manual": {
                 "title": "मैन्युअल रूप से बनाएँ",
-                "subtitle": "हर सेटिंग और विकल्प पर पूर्ण नियंत्रण के साथ अपना कार्य कॉन्फ़िगर करें",
+                "subtitle": "हर सेटिंग और विकल्प पर पूर्ण नियंत्रण के साथ अपना Work कॉन्फ़िगर करें",
                 "configureNow": "अभी कॉन्फ़िगर करें",
-                "formTitle": "मैन्युअल रूप से कार्य बनाएँ",
-                "formSubtitle": "हर सेटिंग पर पूर्ण नियंत्रण के साथ अपना कार्य कॉन्फ़िगर करें",
+                "formTitle": "नया Work: मैन्युअल सेटअप",
+                "formSubtitle": "हर सेटिंग पर पूर्ण नियंत्रण के साथ अपना Work कॉन्फ़िगर करें",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "एआई के सुझाव से पहले से भरा गया।",
+                    "subtitle": "बनाने से पहले कुछ भी बदल लें।"
                 },
                 "basicInfo": "मूल जानकारी",
-                "nameLabel": "कार्य का नाम *",
+                "nameLabel": "Work का नाम *",
                 "namePlaceholder": "उदाहरण: अद्भुत एआई उपकरण",
-                "slugLabel": "कार्य स्लग *",
+                "slugLabel": "Work स्लग *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "कृपया पहले अपना GitHub खाता जोड़ें।",
                 "slugHelp": "URL-अनुकूल पहचानकर्ता (केवल छोटे अक्षर, संख्याएँ, और हाइफ़न)",
@@ -11291,35 +11395,35 @@
                 "advancedSettings": "उन्नत सेटिंग्स",
                 "advancedSubtitle": "संगठन, कस्टम हेडर, और अधिक",
                 "organizationLabel": "संगठन के अंतर्गत बनाएँ",
-                "organizationHelp": "इस कार्य को GitHub संगठन के अंतर्गत बनाएँ न कि अपने व्यक्तिगत खाते के अंतर्गत",
+                "organizationHelp": "इस Work को अपने व्यक्तिगत खाते के बजाय किसी GitHub संगठन के अंतर्गत बनाएँ",
                 "organizationNameLabel": "संगठन का नाम",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "वह कार्य टेम्प्लेट चुनें जो कार्य रिपॉज़िटरी पहली बार बनाए जाने पर उपयोग किया जाएगा।",
+                "websiteTemplateHelperText": "वह Work टेम्प्लेट चुनें जो Work रिपॉज़िटरी पहली बार बनाए जाने पर उपयोग किया जाएगा।",
                 "headerLabel": "कस्टम README हेडर",
                 "headerPlaceholder": "अपने README फ़ाइल के शीर्ष पर कस्टम सामग्री जोड़ें",
                 "headerOverwrite": "पूर्वनिर्धारित हेडर को पूरी तरह बदलें",
                 "footerLabel": "कस्टम README फ़ूटर",
                 "footerPlaceholder": "अपने README फ़ाइल के नीचे कस्टम सामग्री जोड़ें",
                 "footerOverwrite": "पूर्वनिर्धारित फ़ूटर को पूरी तरह बदलें",
-                "createButton": "कार्य बनाएँ",
-                "creatingButton": "कार्य बनाया जा रहा है...",
+                "createButton": "नया Work",
+                "creatingButton": "Work बनाया जा रहा है...",
                 "cancelButton": "रद्द करें",
-                "nameRequired": "कार्य का नाम आवश्यक है",
-                "slugRequired": "कार्य स्लग आवश्यक है",
-                "descriptionRequired": "कार्य विवरण आवश्यक है",
-                "createFailed": "कार्य बनाने में विफल",
+                "nameRequired": "Work का नाम आवश्यक है",
+                "slugRequired": "Work स्लग आवश्यक है",
+                "descriptionRequired": "Work का विवरण आवश्यक है",
+                "createFailed": "Work बनाने में विफल",
                 "success": {
-                    "created": "कार्य सफलतापूर्वक बनाया गया!"
+                    "created": "Work सफलतापूर्वक बनाया गया!"
                 }
             },
             "import": {
                 "title": "मौजूदा आयात करें",
-                "subtitle": "मौजूदा GitHub रिपॉजिटरी से कार्य आयात करें",
+                "subtitle": "मौजूदा GitHub रिपॉज़िटरी से Work आयात करें",
                 "importNow": "अभी आयात करें",
                 "aiProviderSettings": "एआई प्रदाता",
                 "aiProviderSettingsDescription": "README पार्स करने के लिए कौन सा एआई प्रदाता उपयोग करें",
-                "formTitle": "GitHub से कार्य आयात करें",
-                "formSubtitle": "मौजूदा GitHub रिपॉजिटरी से आइटम आयात करके अपना कार्य बनाएँ",
+                "formTitle": "GitHub से Work आयात करें",
+                "formSubtitle": "मौजूदा GitHub रिपॉज़िटरी से आइटम आयात करके अपना Work बनाएँ",
                 "sync": {
                     "title": "समन्वित रखें",
                     "description": "स्रोत रिपॉजिटरी से अपडेट स्वचालित रूप से लें।"
@@ -11348,7 +11452,7 @@
                         "description": ".works/works.yml और data/ फ़ोल्डर संरचना वाली रिपॉजिटरीज़"
                     },
                     "awesomeReadme": {
-                        "title": "अद्भुत सूची",
+                        "title": "Awesome सूची",
                         "description": "मार्कडाउन README वाली क्यूरेटेड सूची रिपॉजिटरीज़"
                     }
                 },
@@ -11358,27 +11462,27 @@
                 },
                 "detectedType": {
                     "dataRepo": "डेटा रिपॉजिटरी का पता चला",
-                    "awesomeReadme": "अद्भुत सूची का पता चला",
-                    "worksConfig": "वर्क्स कॉन्फ़िग रिपॉजिटरी"
+                    "awesomeReadme": "Awesome सूची का पता चला",
+                    "worksConfig": "Works कॉन्फ़िग रिपॉज़िटरी"
                 },
                 "badges": {
                     "dataRepo": "डेटा रिपो",
-                    "awesomeReadme": "अद्भुत सूची",
+                    "awesomeReadme": "Awesome सूची",
                     "worksConfig": ".works/works.yml"
                 },
                 "preview": {
                     "items": "आइटम",
                     "categories": "श्रेणियाँ",
-                    "schedule": "अनुसूची: {cadence}",
+                    "schedule": "शेड्यूल: {cadence}",
                     "providers": "प्रदाता: {providers}"
                 },
-                "nameLabel": "कार्य का नाम",
-                "namePlaceholder": "उदाहरण: मेरा अद्भुत कार्य",
+                "nameLabel": "Work का नाम",
+                "namePlaceholder": "उदाहरण: मेरा अद्भुत Work",
                 "advancedSettings": "उन्नत सेटिंग्स",
                 "advancedSubtitle": "संगठन और रिपॉजिटरी सेटिंग्स कॉन्फ़िगर करें",
                 "attribution": {
                     "title": "स्रोत क्रेडिट:",
-                    "text": "यह कार्य {url} को अपने स्रोत के रूप में संदर्भित करेगा"
+                    "text": "यह Work {url} को अपने स्रोत के रूप में संदर्भित करेगा"
                 },
                 "research": {
                     "title": "आयात और अनुसंधान मोड",
@@ -11401,25 +11505,25 @@
                     "importingButton": "अनुसंधान पाइपलाइन शुरू हो रही है...",
                     "mainRepository": {
                         "title": "GitHub रिपॉजिटरी",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "चुनें कि Ever Works एक जनरेट की गई README रिपॉज़िटरी बनाए या स्रोत README रिपॉज़िटरी को मुख्य संदर्भ के रूप में रखे।",
                         "clone": {
-                            "title": "Clone / recreate",
-                            "description": "इस कार्य के लिए एक नई जनरेट की गई README रिपॉजिटरी बनाएँ। डेटा और कार्य रिपॉजिटरी फिर भी बनाई जाती हैं।"
+                            "title": "क्लोन / फिर से बनाएँ",
+                            "description": "इस Work के लिए एक नई जनरेट की गई README रिपॉज़िटरी बनाएँ। डेटा और Work रिपॉज़िटरी फिर भी बनाई जाती हैं।"
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "स्रोत README का फिर से उपयोग करें",
                             "description": "जनरेट की गई README रिपॉजिटरी न बनाएँ। GitHub रिपॉजिटरी लिंक स्रोत README रिपॉजिटरी की ओर इंगित करेंगे।"
                         }
                     }
                 },
                 "analyzeButton": "रिपॉजिटरी विश्लेषण करें",
-                "importButton": "कार्य आयात करें",
+                "importButton": "Work आयात करें",
                 "importingButton": "आयात हो रहा है...",
                 "backButton": "वापस",
                 "cancelButton": "रद्द करें",
                 "importing": {
-                    "title": "कार्य आयात हो रहा है",
-                    "subtitle": "स्रोत रिपॉजिटरी से आपका कार्य सेटअप हो रहा है..."
+                    "title": "Work आयात हो रहा है",
+                    "subtitle": "स्रोत रिपॉज़िटरी से आपका Work सेटअप हो रहा है..."
                 },
                 "repositorySelector": {
                     "title": "रिपॉजिटरी चुनें",
@@ -11451,7 +11555,7 @@
                     "repositoryWithItems": "रिपॉजिटरी: {owner}/{repo} ({itemCount} आइटम)",
                     "importCopy": {
                         "title": "आयात और कॉपी",
-                        "description": "डेटा की कॉपी के साथ नई रिपॉजिटरीज़ बनाएँ। फोर्किंग या ताज़ा शुरू करने के लिए सर्वोत्तम।"
+                        "description": "डेटा की कॉपी के साथ नई रिपॉज़िटरी बनाएँ। फ़ॉर्क करने या नए सिरे से शुरू करने के लिए सबसे अच्छा।"
                     },
                     "linkExisting": {
                         "title": "मौजूदा लिंक करें",
@@ -11465,11 +11569,11 @@
                 },
                 "linkConfirm": {
                     "title": "रिपॉजिटरी लिंक करें",
-                    "descriptionMissing": "कुछ रिपॉजिटरीज़ नहीं मिलीं। आप बिना उनके जारी रख सकते हैं या अभी बनाएँ।",
+                    "descriptionMissing": "कुछ रिपॉज़िटरी नहीं मिलीं। आप उनके बिना जारी रख सकते हैं या उन्हें अभी बना सकते हैं।",
                     "descriptionReady": "सभी रिपॉजिटरीज़ मिल गईं। लिंक करने के लिए तैयार।",
                     "dataRepo": "डेटा रिपॉजिटरी",
                     "markdownRepo": "मार्कडाउन रिपॉजिटरी",
-                    "websiteRepo": "कार्य रिपॉजिटरी",
+                    "websiteRepo": "Work रिपॉज़िटरी",
                     "found": "मिली",
                     "notFound": "नहीं मिली",
                     "cancel": "रद्द करें",
@@ -11480,93 +11584,93 @@
                     "linkRepos": "रिपॉजिटरीज़ लिंक करें"
                 },
                 "detectionFailed": "हम प्रारूप का स्वचालित रूप से पता नहीं लगा सके। कृपया बताएँ कि इस रिपॉजिटरी को कैसे आयात करें।",
-                "detectionFailedMissingConfig": "कोई समर्थित कॉन्फ़िग़ नहीं मिला। रिपॉजिटरी में .works/works.yml जोड़ें, या नीचे मैनुअल आयात प्रारूप चुनें।",
+                "detectionFailedMissingConfig": "कोई समर्थित कॉन्फ़िग नहीं मिला। रिपॉज़िटरी में .works/works.yml जोड़ें, या नीचे मैन्युअल आयात प्रारूप चुनें।",
                 "errors": {
                     "urlRequired": "कृपया GitHub रिपॉजिटरी URL दर्ज करें",
-                    "unsupportedFormat": "यह रिपॉजिटरी प्रारूप समर्थित नहीं है। कृपया डेटा रिपॉजिटरी या अद्भुत सूची प्रारूप उपयोग करें।",
+                    "unsupportedFormat": "यह रिपॉज़िटरी प्रारूप समर्थित नहीं है। कृपया डेटा रिपॉज़िटरी या Awesome सूची प्रारूप उपयोग करें।",
                     "analyzeFailed": "रिपॉजिटरी विश्लेषण करने में विफल",
                     "analyzeForLinkingFailed": "लिंकिंग के लिए विश्लेषण करने में विफल",
-                    "nameRequired": "कार्य का नाम आवश्यक है",
+                    "nameRequired": "Work का नाम आवश्यक है",
                     "noAnalysis": "कृपया पहले एक रिपॉजिटरी विश्लेषण करें",
                     "githubRequired": "कृपया पहले अपना GitHub खाता जोड़ें",
                     "providerRequired": "कृपया पहले एक git प्रदाता चुनें",
-                    "importFailed": "कार्य आयात करने में विफल",
-                    "linkFailed": "कार्य लिंक करने में विफल",
-                    "providerNotConfigured": "{provider} कॉन्फ़िगर नहीं किया गया। आयात करने से पहले सेटिंग्स → प्लगइन्स पर जाएँ।"
+                    "importFailed": "Work आयात करने में विफल",
+                    "linkFailed": "Work लिंक करने में विफल",
+                    "providerNotConfigured": "{provider} कॉन्फ़िगर नहीं किया गया है। आयात करने से पहले इसे सेट अप करने के लिए सेटिंग्स → प्लगइन्स पर जाएँ।"
                 },
                 "success": {
-                    "started": "आयात शुरू हो गया! आपके कार्य पर रीडायरेक्ट हो रहा है...",
-                    "linked": "कार्य सफलतापूर्वक लिंक हो गया"
+                    "started": "आयात शुरू हो गया! आपके Work पर रीडायरेक्ट हो रहा है...",
+                    "linked": "Work सफलतापूर्वक लिंक हो गया"
                 },
                 "slugConflict": {
                     "title": "रिपॉजिटरी नाम संघर्ष",
-                    "description": "इस नाम वाली रिपॉजिटरीज़ पहले से आपके खाते में मौजूद हैं। आप अलग नाम उपयोग कर सकते हैं या सुझाव स्वीकार करें।",
-                    "useSuggestion": "\"{slug}\" का उपयोग करें"
+                    "description": "इस नाम वाली रिपॉज़िटरी पहले से आपके खाते में मौजूद हैं। आप कोई दूसरा नाम उपयोग कर सकते हैं या सुझाव स्वीकार कर सकते हैं।",
+                    "useSuggestion": "इसके बजाय “{slug}” का उपयोग करें"
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "आप किस प्रकार का Work बनाना चाहते हैं?",
+            "or": "या",
             "kinds": {
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "वेबसाइट",
+                "landing-page": "लैंडिंग पेज",
+                "blog": "ब्लॉग",
+                "directory": "डायरेक्टरी",
+                "awesome-repo": "Awesome रिपॉज़िटरी",
+                "knowledge-base": "ज्ञान आधार",
                 "repo": "रिपॉज़िटरी",
-                "app": "App",
-                "store": "Store"
+                "app": "ऐप",
+                "store": "स्टोर"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "एक मौजूदा कोड रिपॉज़िटरी Work के रूप में — टास्क, गोल और फ़्लीट रन इससे जुड़ते हैं। कुछ भी जनरेट या डिप्लॉय नहीं होता।",
+                "website": "किसी व्यवसाय, सेवा या ब्रांड के लिए कई पेजों वाली साइट, जनरेट की गई सामग्री और कोड के साथ।",
+                "landing-page": "एक ही विषय पर केंद्रित एक पेज: वेटलिस्ट, प्रोडक्ट लॉन्च, वेबिनार साइनअप, लीड जुटाना।",
+                "blog": "श्रेणियों, RSS, कोड हाइलाइटिंग और SEO के लिए तैयार सामग्री वाला ब्लॉग।",
+                "directory": "खोज, फ़िल्टर और व्यवस्थित आइटम डेटा वाली चुनिंदा आइटम की डायरेक्टरी साइट।",
+                "awesome-repo": "awesome-list रिपॉज़िटरी: Markdown इंडेक्स, श्रेणियों में बँटे लिंक और रीफ़्रेश किया जा सकने वाला मेटाडेटा।",
+                "knowledge-base": "अनुभागों में बँटी गाइड और संदर्भ लेखों वाला सहायता केंद्र।",
+                "repo": "Work के रूप में एक मौजूदा कोड रिपॉज़िटरी: टास्क, लक्ष्य और फ़्लीट रन इससे जुड़ते हैं। कुछ भी जनरेट या डिप्लॉय नहीं होता।",
                 "app": "किसी भी GitHub रिपॉज़िटरी को चलाएँ और विकसित करें — इसे लिंक या फ़ॉर्क करें, फिर चुनें कि यह कहाँ चलेगी।",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "एक प्रोडक्ट कैटलॉग: कीमत, श्रेणी और टैग वाले प्रोडक्ट, हर एक अपने पेज से जुड़ा। चेकआउट अभी उपलब्ध नहीं है।"
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "शुरू करने के लिए विवरण जोड़ें (कम से कम 10 वर्ण)।",
+                "submitTitle": "एआई के साथ बनाएँ"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "Work मैन्युअल रूप से बनाएँ",
+                "import": "मौजूदा Work आयात करें"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "कैंपेन शुरू करें",
+                "title": "कैंपेन शुरू करें",
+                "subtitle": "कैंपेन के बारे में बताएँ और हम पूरा गो-टू-मार्केट सेटअप तैयार करेंगे: एक कैंपेन Work, उद्देश्य के लिए एक लक्ष्य, पहले से बने गो-टू-मार्केट एजेंट और पाइपलाइन के पहले चरणों के लिए टास्क।",
+                "nameLabel": "कैंपेन का नाम",
+                "namePlaceholder": "तीसरी तिमाही का डेवलपर लॉन्च",
+                "objectiveLabel": "उद्देश्य",
+                "objectivePlaceholder": "प्लेटफ़ॉर्म इंजीनियरिंग टीमों के साथ 25 योग्य डेमो बुक करना",
+                "targetLabel": "लक्ष्य मान (वैकल्पिक)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "डेमो",
+                "channelsLabel": "चैनल (वैकल्पिक)",
+                "channelsPlaceholder": "ईमेल, linkedin, न्यूज़लेटर",
+                "channelsHelper": "अल्पविराम से अलग करें। ये शुरुआत में बनाए गए पाइपलाइन टास्क पर लेबल के रूप में दर्ज होते हैं।",
+                "submit": "कैंपेन शुरू करें",
+                "submitting": "आपका कैंपेन तैयार किया जा रहा है…",
+                "success": "कैंपेन “{name}” तैयार है",
+                "failed": "कैंपेन शुरू नहीं किया जा सका",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "इससे क्या तैयार होगा",
+                    "work": "कैंपेन प्रकार का एक Work",
+                    "goal": "उद्देश्य को दर्शाने वाला एक लक्ष्य",
+                    "agents": "पहले से बने गो-टू-मार्केट एजेंट",
+                    "tasks": "पाइपलाइन के पहले चरणों के लिए टास्क",
+                    "pipeline": "इस Work की पाइपलाइन पसंद के रूप में गो-टू-मार्केट पाइपलाइन"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "गो-टू-मार्केट पाइपलाइन को इस Work पर पिन नहीं किया जा सका; इसके बजाय रन अपने आप कोई पाइपलाइन पहचानेंगे।"
             },
             "app": {
                 "composerPlaceholder": "उदा. \"https://github.com/owner/repo — एक ओपन-सोर्स ऐप जिसकी आप अपनी कॉपी चाहते हैं\"",
-                "formTitle": "नया App कार्य",
+                "formTitle": "नया App Work",
                 "formSubtitle": "किसी भी GitHub रिपॉज़िटरी से शुरू करें। Ever Works उसे लिंक करता है या आपकी अपनी कॉपी बनाता है, फिर उसे चलाने और उसमें बदलाव करते रहने में आपकी मदद करता है।",
                 "urlLabel": "रिपॉज़िटरी URL",
                 "urlPlaceholder": "https://github.com/owner/repo",
@@ -11598,7 +11702,7 @@
                     "none": "कोई Blueprint नहीं — एक एजेंट पता लगाएगा कि इसे कैसे चलाना है",
                     "unavailable": "Blueprint जाँच उपलब्ध नहीं"
                 },
-                "existingAppWork": "इस रिपॉज़िटरी के लिए आपके पास पहले से एक App कार्य है: {name}।",
+                "existingAppWork": "इस रिपॉज़िटरी के लिए आपके पास पहले से एक App Work है: {name}।",
                 "openExistingAppWork": "इसे खोलें",
                 "scanIncomplete": "मौजूदा फ़ॉर्क के लिए हर खाते की जाँच नहीं की गई।",
                 "modesTitle": "Ever Works को इस रिपॉज़िटरी का उपयोग कैसे करना चाहिए?",
@@ -11633,6 +11737,10 @@
                 "promptHint": "{name} Blueprint इन्हें माँगता है। आप इन्हें बाद में सेटिंग्स में बदल सकते हैं।",
                 "promptRequired": "आवश्यक",
                 "promptsIncomplete": "पहले वे मान भरें जिनकी ऐप को ज़रूरत है।",
+                "handoff": {
+                    "blueprintNotFound": "आपने Ever Platform पर जो ऐप चुना है वह यहाँ के ऐप्स कैटलॉग में नहीं है। नीचे से कोई ऐप चुनें, या रिपॉज़िटरी पेस्ट करें।",
+                    "forInstall": "आपने यह ऐप Ever Platform पर इंस्टॉल किया है। यहाँ आप जो ऐप बनाते हैं, वह इंस्टॉल उसी के लिए है।"
+                },
                 "autoProvision": "एक एजेंट को पता लगाने दें कि इसे कैसे चलाना है",
                 "autoProvisionHelp": "रिपॉज़िटरी तैयार होने पर शुरू होता है। यह प्रोविज़निंग सीमाओं के भीतर AI टोकन और बिल्ड रनर मिनट खर्च करता है। आप इसे रद्द कर सकते हैं, या इसका चयन हटाकर बाद में अवलोकन से प्रोविज़न के साथ शुरू कर सकते हैं।",
                 "deployTargetTitle": "इसे कहाँ चलना चाहिए?",
@@ -11651,9 +11759,9 @@
                     }
                 },
                 "submit": {
-                    "link": "लिंक करें और App कार्य बनाएँ",
-                    "fork": "फ़ॉर्क करें और App कार्य बनाएँ",
-                    "private-copy": "कॉपी करें और App कार्य बनाएँ"
+                    "link": "लिंक करें और App Work बनाएँ",
+                    "fork": "फ़ॉर्क करें और App Work बनाएँ",
+                    "private-copy": "कॉपी करें और App Work बनाएँ"
                 },
                 "submitPending": "बनाया जा रहा है…",
                 "nameLabel": "नाम",
@@ -11662,15 +11770,15 @@
                 "slugHelp": "URL-अनुकूल पहचानकर्ता। रिपॉज़िटरी के नाम से बनाया गया — बदलने के लिए संपादित करें।",
                 "invalidSlug": "केवल लोअरकेस अक्षर, अंक और हाइफ़न का उपयोग करें, उदाहरण के लिए tasks-app",
                 "cancel": "रद्द करें",
-                "createFailed": "App कार्य नहीं बनाया जा सका। फिर से प्रयास करें।",
+                "createFailed": "App Work नहीं बनाया जा सका। फिर से प्रयास करें।",
                 "success": {
-                    "link": "App कार्य बनाया गया।",
+                    "link": "App Work बनाया गया।",
                     "fork": "फ़ॉर्क का अनुरोध किया गया — तैयार होने पर हम आपको बताएँगे।",
                     "private-copy": "कॉपी शुरू हो गई — तैयार होने पर हम आपको बताएँगे।"
                 },
                 "reasons": {
                     "invalid_url": "https://github.com/owner/repo जैसा GitHub रिपॉज़िटरी URL दर्ज करें",
-                    "provider_not_connected": "App कार्य बनाने के लिए GitHub कनेक्ट करें।",
+                    "provider_not_connected": "App Work बनाने के लिए GitHub कनेक्ट करें।",
                     "insufficient_scope": "रिपॉज़िटरी एक्सेस देने के लिए GitHub को फिर से कनेक्ट करें।",
                     "not_found": "हमें यह रिपॉज़िटरी नहीं मिली, या आपका GitHub खाता इसे पढ़ नहीं सकता।",
                     "sso_authorization_required": "{owner} के लिए ज़रूरी है कि आप GitHub पर उसके संगठन के लिए Ever Works को अधिकृत करें।",
@@ -11686,12 +11794,12 @@
                     "uses_lfs": "Git LFS का उपयोग करती है, जिसे निजी कॉपी साथ नहीं ले जा सकती। इसके बजाय इसे फ़ॉर्क करें।",
                     "copy_name_unavailable": "{owner} के पास पहले से {name} से {name}-copy-5 तक नाम वाली रिपॉज़िटरी हैं।",
                     "in_use_by_another_account": "Ever Works में कोई दूसरा खाता पहले से इस रिपॉज़िटरी का उपयोग कर रहा है। उसके मालिक से आपको सदस्य के रूप में जोड़ने के लिए कहें।",
-                    "app_work_exists": "{fullName} के लिए आपके पास पहले से एक App कार्य है: {workName}।",
-                    "create_in_progress": "यह App कार्य पहले से बनाया जा रहा है।",
+                    "app_work_exists": "{fullName} के लिए आपके पास पहले से एक App Work है: {workName}।",
+                    "create_in_progress": "यह App Work पहले से बनाया जा रहा है।",
                     "rate_limited": "GitHub आपके खाते की दर सीमित कर रहा है। {time} पर फिर से प्रयास करें।",
                     "managed_hosting_unavailable": "जल्द आ रहा है — ऐप्स के लिए प्रबंधित होस्टिंग अभी खुली नहीं है।",
                     "cluster_target_unavailable": "ऐप्स चला सकने वाला कोई डिप्लॉयमेंट विकल्प इंस्टॉल नहीं है।",
-                    "app_works_disabled": "इस इंस्टेंस पर App कार्य उपलब्ध नहीं हैं।",
+                    "app_works_disabled": "इस इंस्टेंस पर App Works उपलब्ध नहीं हैं।",
                     "blueprint_mismatch": "इस रिपॉज़िटरी का Blueprint बदल गया है। रिपॉज़िटरी को फिर से जाँचें।"
                 },
                 "catalog": {
@@ -11700,7 +11808,7 @@
                     "listLabel": "App Blueprints",
                     "loading": "Apps कैटलॉग लोड हो रहा है…",
                     "unavailable": "Apps कैटलॉग अभी उपलब्ध नहीं है। इसके बजाय रिपॉज़िटरी URL पेस्ट करें।",
-                    "disabled": "इस इंस्टेंस पर App कार्य उपलब्ध नहीं हैं।",
+                    "disabled": "इस इंस्टेंस पर App Works उपलब्ध नहीं हैं।",
                     "error": "Apps कैटलॉग लोड नहीं हो सका। फिर से प्रयास करें, या रिपॉज़िटरी URL पेस्ट करें।",
                     "empty": "अभी कोई App Blueprint प्रकाशित नहीं है। इसके बजाय रिपॉज़िटरी URL पेस्ट करें।",
                     "noMatches": "आपकी खोज से कोई ऐप मेल नहीं खाता।",
@@ -11809,7 +11917,7 @@
             "email": {
                 "title": "ईमेल सूचनाएँ",
                 "workUpdates": {
-                    "label": "कार्य अपडेट",
+                    "label": "Work अपडेट",
                     "description": "अपने कार्यों के महत्वपूर्ण अपडेट के बारे में सूचित प्राप्त करें"
                 },
                 "newItems": {
@@ -12256,11 +12364,11 @@
         "sidebar": {
             "menu": "मेनू",
             "aiChat": "Ever SI",
-            "newWork": "नया कार्य",
+            "newWork": "नया Work",
             "new": "नया",
             "create": "बनाएँ",
             "createMore": "और…",
-            "activityIndicator": "कार्य जेनरेट हो रहा है",
+            "activityIndicator": "Work जनरेट हो रहा है",
             "inboxUnread": "{count} अपठित संदेश",
             "navigation": {
                 "dashboard": "डैशबोर्ड",
@@ -12270,7 +12378,7 @@
                 "missions": "मिशन",
                 "goals": "लक्ष्य",
                 "ideas": "आइडिया",
-                "works": "कार्य",
+                "works": "Works",
                 "tasks": "टास्क",
                 "agents": "एजेंट",
                 "memory": "Memory",
@@ -12349,7 +12457,7 @@
             "disclosureTemporary": "आप Ever के SI सहायक से बात कर रहे हैं। यह गलतियाँ कर सकता है। यह बातचीत इस अस्थायी खाते के साथ हटा दी जाती है।",
             "welcomeMessage": "नमस्ते! मैं प्राकृतिक भाषा का उपयोग करके कार्य बनाने में आपकी सहायता कर सकता हूँ। कुछ ऐसा पूछें जैसे \"AI टूल्स के लिए एक कार्य बनाएँ\" या बताएँ कि आपको क्या चाहिए।",
             "capabilities": {
-                "workCreation": "कार्य निर्माण",
+                "workCreation": "Work निर्माण",
                 "workCreationDesc": "प्राकृतिक भाषा विवरणों से कार्य बनाएँ",
                 "webResearch": "वेब अनुसंधान",
                 "webResearchDesc": "वेब भर से डेटा खोजें और एकत्र करें",
@@ -12451,7 +12559,7 @@
             },
             "inCanvas": "कैनवास में",
             "stats": {
-                "works": "कार्य",
+                "works": "Works",
                 "items": "आइटम",
                 "websites": "वेबसाइटें"
             },
@@ -12515,7 +12623,7 @@
                 "contextTypes": {
                     "mission": "मिशन",
                     "task": "टास्क",
-                    "work": "कार्य",
+                    "work": "Work",
                     "idea": "विचार",
                     "agent": "एजेंट"
                 },
@@ -12735,15 +12843,15 @@
         },
         "templates": {
             "title": "टेम्प्लेट",
-            "subtitle": "बिल्ट-इन कार्य टेम्प्लेट्स ब्राउज़ करें, अपने कस्टम कैटलॉग को मैनेज करें, और नियंत्रित करें कि नए कार्य किस टेम्प्लेट से शुरू हों।",
+            "subtitle": "बिल्ट-इन Work टेम्प्लेट ब्राउज़ करें, अपना कस्टम कैटलॉग मैनेज करें, और नियंत्रित करें कि नए Works किस टेम्प्लेट से शुरू हों।",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "मिशन टेम्प्लेट",
+                "work": "Work टेम्प्लेट",
+                "website": "वेबसाइट टेम्प्लेट"
             },
             "actions": {
                 "addTemplate": "कस्टम टेम्प्लेट जोड़ें",
-                "customizeTemplate": "Create with AI",
+                "customizeTemplate": "एआई के साथ बनाएँ",
                 "refreshTemplates": "टेम्प्लेट रिफ़्रेश करें"
             },
             "hero": {
@@ -12752,11 +12860,11 @@
             },
             "stats": {
                 "defaultLabel": "सक्रिय डिफ़ॉल्ट",
-                "defaultHint": "नए कार्य इस टेम्प्लेट से शुरू होते हैं, जब तक आप प्रति कार्य इसे ओवरराइड नहीं करते।",
+                "defaultHint": "नए Works इस टेम्प्लेट से शुरू होते हैं, जब तक आप किसी Work के लिए इसे ओवरराइड नहीं करते।",
                 "builtInLabel": "बिल्ट-इन",
                 "builtInHint": "Ever Works द्वारा रखरखाव किए गए टेम्प्लेट",
                 "customLabel": "कस्टम",
-                "customHint": "अपने propios GitHub रिपॉज़िटरी या फ़ॉर्क से संग्रहीत",
+                "customHint": "आपकी अपनी GitHub रिपॉज़िटरी या फ़ॉर्क से सहेजे गए।",
                 "none": "डिफ़ॉल्ट नहीं"
             },
             "filters": {
@@ -12778,39 +12886,39 @@
                 "defaultSelected": "डिफ़ॉल्ट चयनित",
                 "makeDefault": "डिफ़ॉल्ट बनाएं",
                 "fork": "फ़ॉर्क",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "उपयोग करें",
+                "useTemplateFull": "इस टेम्प्लेट का उपयोग करें",
+                "moreActions": "और क्रियाएँ",
                 "edit": "संपादित करें",
                 "archive": "आर्काइव",
-                "customizeAgain": "Customize again",
-                "viewStatus": "View customization status",
-                "catalogOnly": "केवल कैटलॉग आइटम",
-                "openRepository": "रिपॉज़िटर खोलें",
-                "previewAlt": "{name} प्रीवью",
+                "customizeAgain": "फिर से कस्टमाइज़ करें",
+                "viewStatus": "कस्टमाइज़ेशन की स्थिति देखें",
+                "catalogOnly": "कैटलॉग आइटम",
+                "openRepository": "रिपॉज़िटरी खोलें",
+                "previewAlt": "{name} का प्रीव्यू",
                 "frameworkAgnostic": "फ्रेमवर्क से स्वतंत्र",
-                "branch": "शाखा: {branch}",
-                "syncBranches": "{count} सिंक शाखाएँ",
+                "branch": "ब्रांच: {branch}",
+                "syncBranches": "{count} सिंक ब्रांच",
                 "betaBranch": "बीटा: {branch}",
                 "noDescription": "अभी तक कोई विवरण नहीं",
                 "status": {
-                    "pending": "Queued",
-                    "forking": "Forking",
-                    "customizing": "Customizing",
-                    "pushing": "Pushing",
-                    "succeeded": "Customized",
-                    "failed": "Last run failed"
+                    "pending": "कतार में",
+                    "forking": "फ़ॉर्क हो रहा है",
+                    "customizing": "कस्टमाइज़ हो रहा है",
+                    "pushing": "पुश हो रहा है",
+                    "succeeded": "कस्टमाइज़ किया गया",
+                    "failed": "पिछला रन विफल"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "बेस से सिंक करें"
             },
             "dialog": {
                 "title": "कस्टम टेम्प्लेट जोड़ें",
-                "description": "अपने व्यक्तिगत टेम्प्लेट कैटलॉग में एक GitHub रिपॉज़िटर संग्रहीत करें। यह पहला भाग टेम्प्लेट मेटाडेटा संग्रहीत करता है ताकि इसे अगले असाइनमेंट फ़्लो में चयन किया जा सके।",
+                "description": "अपने व्यक्तिगत टेम्प्लेट कैटलॉग में एक GitHub रिपॉज़िटरी सहेजें। यह पहला चरण टेम्प्लेट मेटाडेटा सहेजता है ताकि इसे अगले असाइनमेंट फ़्लो में चुना जा सके।",
                 "editTitle": "कस्टम टेम्प्लेट संपादित करें",
                 "editDescription": "अपने कैटलॉग में इस कस्टम टेम्प्लेट के लिए उपयोग किए जाने वाले प्रदर्शन विवरण और पूर्वावलोकन छवि को अपडेट करें।",
-                "repositoryUrlLabel": "GitHub रिपॉज़िटर URL",
+                "repositoryUrlLabel": "GitHub रिपॉज़िटरी URL",
                 "repositoryUrlPlaceholder": "https://github.com/your-org/your-template",
-                "repositoryUrlLockedHelp": "स्रोत रिपॉज़िटर URL टेम्प्लेट जोड़े जाने के बाद नहीं बदला जा सकता।",
+                "repositoryUrlLockedHelp": "टेम्प्लेट जोड़े जाने के बाद स्रोत रिपॉज़िटरी URL नहीं बदला जा सकता।",
                 "nameLabel": "टेम्प्लेट का नाम",
                 "namePlaceholder": "वैकल्पिक प्रदर्शन नाम",
                 "frameworkLabel": "फ्रेमवर्क",
@@ -12818,22 +12926,22 @@
                 "frameworkUnspecified": "निर्दिष्ट नहीं",
                 "previewImageLabel": "प्रीव्यू इमेज URL",
                 "previewImagePlaceholder": "https://example.com/template-preview.png",
-                "previewImageHelp": "वैकल्पिक. यदि आप GitHub रिपॉज़िटर पूर्वावलोकन को ओवरराइड करना चाहते हैं तो एकキュरेटेड स्क्रीनशॉट उपयोग करें।",
+                "previewImageHelp": "वैकल्पिक। यदि आप GitHub रिपॉज़िटरी के प्रीव्यू को ओवरराइड करना चाहते हैं तो कोई चुनिंदा स्क्रीनशॉट उपयोग करें।",
                 "descriptionLabel": "लघु विवरण",
                 "descriptionPlaceholder": "यह टेम्प्लेट किसके लिए सबसे अच्छा है",
-                "branchLabel": "डिफ़ॉल्ट शाखा",
+                "branchLabel": "डिफ़ॉल्ट ब्रांच",
                 "branchPlaceholder": "main",
                 "branchHelp": "खाली छोड़ने पर डिफ़ॉल्ट रूप से main माना जाएगा।",
-                "betaBranchLabel": "बीटा शाखा",
+                "betaBranchLabel": "बीटा ब्रांच",
                 "betaBranchPlaceholder": "beta",
-                "betaBranchHelp": "वैकल्पिक. बीटा डिप्लॉयमेंट के लिए उपयोग की जाने वाली शाखा।",
+                "betaBranchHelp": "वैकल्पिक। बीटा डिप्लॉयमेंट के लिए उपयोग की जाने वाली ब्रांच।",
                 "cancel": "रद्द करें",
                 "submit": "टेम्प्लेट सहेजें",
                 "saveChanges": "परिवर्तन सहेजें"
             },
             "forkDialog": {
                 "title": "मानक टेम्प्लेट का फ़ॉर्क",
-                "description": "इस मानक टेम्प्लेट की अपनी GitHub कॉपी बनाएँ, इसे अपने कैटलॉग में जोड़ें, और नए कार्यों के लिए इसे डिफ़ॉल्ट बनाएँ।",
+                "description": "इस मानक टेम्प्लेट की अपनी GitHub कॉपी बनाएँ, इसे अपने कैटलॉग में जोड़ें, और नए Works के लिए इसे डिफ़ॉल्ट बनाएँ।",
                 "sourceLabel": "टेम्प्लेट स्रोत",
                 "targetLabel": "फ़ॉर्क गंतव्य",
                 "targetPlaceholder": "एक GitHub खाता या संगठन चुनें",
@@ -12841,14 +12949,14 @@
                 "personalTarget": "व्यक्तिगत खाता ({login})",
                 "organizationTarget": "संगठन ({login})",
                 "noTargets": "एक टेम्प्लेट का फ़ॉर्क करने से पहले GitHub से जुड़ें और अपने संगठन लोड करें।",
-                "resultLabel": "नया रिपॉज़िटर",
+                "resultLabel": "नई रिपॉज़िटरी",
                 "none": "आपका चयनित खाता",
                 "cancel": "रद्द करें",
                 "submit": "फ़ॉर्क करें और डिफ़ॉल्ट बनाएँ"
             },
             "archiveDialog": {
                 "title": "कस्टम टेम्प्लेट आर्काइव करें",
-                "description": "अपने कैटलॉग से इस टेम्प्लेट को आर्काइव करें। आप केवल उन्हीं टेम्प्लेट्स को आर्काइव कर सकते हैं जो वर्तमान में किसी कार्य से असाइन नहीं हैं।",
+                "description": "अपने कैटलॉग से इस टेम्प्लेट को आर्काइव करें। आप केवल उन्हीं टेम्प्लेट को आर्काइव कर सकते हैं जो अभी किसी Work को असाइन नहीं हैं।",
                 "templateLabel": "टेम्प्लेट",
                 "cancel": "रद्द करें",
                 "submit": "टेम्प्लेट आर्काइव करें"
@@ -12860,8 +12968,8 @@
                 "resetFilters": "फ़िल्टर रीसेट करें"
             },
             "messages": {
-                "repositoryUrlRequired": "GitHub रिपॉज़िटर URL आवश्यक है",
-                "repositoryUrlInvalid": "एक वैध GitHub रिपॉज़िटर URL दर्ज करें जैसे https://github.com/owner/repository",
+                "repositoryUrlRequired": "GitHub रिपॉज़िटरी URL आवश्यक है।",
+                "repositoryUrlInvalid": "https://github.com/owner/repository जैसा कोई मान्य GitHub रिपॉज़िटरी URL दर्ज करें।",
                 "forkTargetRequired": "फ़ॉर्क के लिए एक GitHub खाता या संगठन चुनें",
                 "addSuccess": "GitHub URL से टेम्प्लेट संग्रहीत किया गया",
                 "addFailed": "टेम्प्लेट संग्रहीत करने में विफल",
@@ -12870,86 +12978,86 @@
                 "archiveSuccess": "आपके कैटलॉग से टेम्प्लेट आर्काइव किया गया",
                 "archiveFailed": "टेम्प्लेट आर्काइव करने में विफल",
                 "forkSuccess": "{repository} को फ़ॉर्क किया गया, इसे आपके कैटलॉग में जोड़ा गया, और इसे आपके डिफ़ॉल्ट के रूप में सेट किया गया।",
-                "forkExisting": "{repository} पहले से आपके कैटलॉग में था और अब यह आपके डिफ़ॉल्ट फ़ॉर्क्ड टेम्प्लेट है।",
+                "forkExisting": "{repository} पहले से आपके कैटलॉग में था और अब यह आपका डिफ़ॉल्ट फ़ॉर्क किया गया टेम्प्लेट है।",
                 "forkFailed": "टेम्प्लेट फ़ॉर्क करने में विफल",
                 "refreshSuccess": "टेम्प्लेट कैटलॉग रिफ़्रेश किया गया",
                 "refreshFailed": "टेम्प्लेट रिफ़्रेश करने में विफल",
                 "defaultUpdated": "डिफ़ॉल्ट टेम्प्लेट अपडेट किया गया",
                 "defaultFailed": "डिफ़ॉल्ट टेम्प्लेट अपडेट करने में विफल",
-                "customizeFailed": "Failed to start template customization.",
-                "customizationSucceeded": "Template customization completed.",
-                "customizationFailed": "Template customization failed.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "customizeFailed": "टेम्प्लेट का कस्टमाइज़ेशन शुरू नहीं हो सका।",
+                "customizationSucceeded": "टेम्प्लेट का कस्टमाइज़ेशन पूरा हुआ।",
+                "customizationFailed": "टेम्प्लेट का कस्टमाइज़ेशन विफल रहा।",
+                "syncBaseSuccess": "टेम्प्लेट को उसके बेस से सिंक किया गया।",
+                "syncBaseUpToDate": "टेम्प्लेट पहले से अपने बेस के साथ अद्यतित है।",
+                "syncBaseFailed": "टेम्प्लेट को बेस से सिंक नहीं किया जा सका।"
             },
             "customizeDialog": {
-                "title": "Create a custom template with AI",
-                "titleIterate": "Customize {name} again",
-                "titleStatus": "Customization status — {name}",
-                "description": "We duplicate a base template into a new repo in your GitHub account, then run your chosen AI agent against it to apply UI-only changes. Functionality stays untouched.",
-                "descriptionIterate": "Run another round of agent edits on the same repository. A new commit is pushed each time.",
-                "descriptionStatus": "Live status of the latest customization run for this template.",
-                "templateLabel": "Template",
-                "templateIterateHelp": "Re-running on this existing custom template's repository.",
-                "nameLabel": "Template name",
-                "namePlaceholder": "e.g. Dark Purple Theme",
-                "nameHelp": "Shown in your catalog and used to name the new GitHub repo.",
-                "baseLabel": "Base template",
-                "baseHelp": "Only bases marked AI-customizable are listed.",
-                "providerLabel": "Code-edit agent",
-                "providerHelp": "Pick one of your installed code-edit plugins. The default is preselected.",
-                "aiProviderLabel": "AI provider",
-                "aiProviderHelp": "{plugin} runs against an external LLM — pick which one to use.",
-                "targetLabel": "GitHub destination",
-                "targetHelp": "Where to create the new repo. Personal account or an org you belong to.",
-                "personalTarget": "Personal account ({login})",
-                "organizationTarget": "Organization ({login})",
-                "promptLabel": "Describe the UI you want",
-                "promptPlaceholder": "Example: switch to a dark theme with subtle purple accents, rounded corners, and a more modern serif headline font.",
-                "promptIteratePlaceholder": "Example: increase the sidebar contrast and switch the headline font to Inter.",
-                "promptHelp": "Be specific about styling. New features are out of scope — UI only.",
-                "submit": "Create custom template",
-                "submitIterate": "Run customization",
-                "retry": "Retry",
-                "cancel": "Cancel",
-                "done": "Done",
-                "successHelp": "Your custom template is ready. It now appears in your catalog.",
+                "title": "AI के साथ कस्टम टेम्प्लेट बनाएँ",
+                "titleIterate": "{name} को फिर से कस्टमाइज़ करें",
+                "titleStatus": "कस्टमाइज़ेशन की स्थिति: {name}",
+                "description": "हम एक बेस टेम्प्लेट को आपके GitHub खाते की नई रिपॉज़िटरी में कॉपी करते हैं, फिर उस पर आपका चुना हुआ AI एजेंट चलाते हैं जो केवल UI में बदलाव करता है। काम करने का तरीका वैसा ही रहता है।",
+                "descriptionIterate": "उसी रिपॉज़िटरी पर एजेंट के संपादन का एक और दौर चलाएँ। हर बार एक नया कमिट पुश होता है।",
+                "descriptionStatus": "इस टेम्प्लेट के सबसे नए कस्टमाइज़ेशन रन की लाइव स्थिति।",
+                "templateLabel": "टेम्प्लेट",
+                "templateIterateHelp": "इसी मौजूदा कस्टम टेम्प्लेट की रिपॉज़िटरी पर फिर से चलाया जा रहा है।",
+                "nameLabel": "टेम्प्लेट का नाम",
+                "namePlaceholder": "जैसे गहरी बैंगनी थीम",
+                "nameHelp": "आपके कैटलॉग में दिखता है और नई GitHub रिपॉज़िटरी का नाम रखने में इस्तेमाल होता है।",
+                "baseLabel": "बेस टेम्प्लेट",
+                "baseHelp": "केवल वे बेस टेम्प्लेट दिखते हैं जिन्हें AI से कस्टमाइज़ करने योग्य चिह्नित किया गया है।",
+                "providerLabel": "कोड संपादन एजेंट",
+                "providerHelp": "अपने इंस्टॉल किए गए कोड संपादन प्लगइन में से एक चुनें। डिफ़ॉल्ट पहले से चुना हुआ है।",
+                "aiProviderLabel": "AI प्रदाता",
+                "aiProviderHelp": "{plugin} एक बाहरी LLM के साथ चलता है। चुनें कि कौन सा उपयोग करना है।",
+                "targetLabel": "GitHub गंतव्य",
+                "targetHelp": "नई रिपॉज़िटरी कहाँ बनानी है। व्यक्तिगत खाता या वह संगठन जिसके आप सदस्य हैं।",
+                "personalTarget": "व्यक्तिगत खाता ({login})",
+                "organizationTarget": "संगठन ({login})",
+                "promptLabel": "आप जैसा UI चाहते हैं उसका वर्णन करें",
+                "promptPlaceholder": "उदाहरण: हल्के बैंगनी एक्सेंट, गोल कोनों और शीर्षकों के लिए ज़्यादा आधुनिक सेरिफ़ फ़ॉन्ट वाली गहरी थीम लागू करें।",
+                "promptIteratePlaceholder": "उदाहरण: साइडबार का कंट्रास्ट बढ़ाएँ और शीर्षकों का फ़ॉन्ट Inter करें।",
+                "promptHelp": "स्टाइल के बारे में स्पष्ट लिखें। नई सुविधाएँ इसमें शामिल नहीं हैं, केवल UI।",
+                "submit": "कस्टम टेम्प्लेट बनाएँ",
+                "submitIterate": "कस्टमाइज़ेशन चलाएँ",
+                "retry": "पुनः प्रयास",
+                "cancel": "रद्द करें",
+                "done": "हो गया",
+                "successHelp": "आपका कस्टम टेम्प्लेट तैयार है। अब यह आपके कैटलॉग में दिखता है।",
                 "status": {
-                    "pending": "Queued…",
-                    "forking": "Provisioning the new repo…",
-                    "customizing": "Agent is applying your changes…",
-                    "pushing": "Pushing changes…",
-                    "succeeded": "Customization completed successfully.",
-                    "failed": "Customization failed."
+                    "pending": "कतार में…",
+                    "forking": "नई रिपॉज़िटरी तैयार की जा रही है…",
+                    "customizing": "एजेंट आपके बदलाव लागू कर रहा है…",
+                    "pushing": "बदलाव पुश किए जा रहे हैं…",
+                    "succeeded": "कस्टमाइज़ेशन सफलतापूर्वक पूरा हुआ।",
+                    "failed": "कस्टमाइज़ेशन विफल रहा।"
                 },
                 "toast": {
-                    "started": "Customization started — this typically takes a few minutes.",
-                    "success": "Template customized successfully.",
-                    "failed": "Template customization failed.",
-                    "startFailed": "Could not start the customization."
+                    "started": "कस्टमाइज़ेशन शुरू हो गया। इसमें आम तौर पर कुछ मिनट लगते हैं।",
+                    "success": "टेम्प्लेट सफलतापूर्वक कस्टमाइज़ किया गया।",
+                    "failed": "टेम्प्लेट का कस्टमाइज़ेशन विफल रहा।",
+                    "startFailed": "कस्टमाइज़ेशन शुरू नहीं किया जा सका।"
                 },
                 "messages": {
-                    "nameRequired": "Template name is required.",
-                    "baseRequired": "Choose a base template.",
-                    "providerRequired": "Choose a code-edit agent.",
-                    "aiProviderRequired": "Choose an AI provider for the selected agent.",
-                    "promptTooShort": "Describe the changes in at least a few words.",
-                    "noCustomizableBases": "No customizable base templates are available.",
-                    "noProviders": "No code-edit agent plugins are installed or enabled. Install one from the plugin catalog (e.g. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} requires an AI provider, but none are installed or enabled. Install one (e.g. openai, anthropic, google) from the plugin catalog.",
-                    "noTargets": "Connect a GitHub account to choose a destination.",
-                    "browsePlugins": "Browse plugin catalog",
-                    "noRuns": "No customization runs yet for this template."
+                    "nameRequired": "टेम्प्लेट का नाम ज़रूरी है।",
+                    "baseRequired": "बेस टेम्प्लेट चुनें।",
+                    "providerRequired": "कोड संपादन एजेंट चुनें।",
+                    "aiProviderRequired": "चुने गए एजेंट के लिए AI प्रदाता चुनें।",
+                    "promptTooShort": "बदलावों का कम से कम कुछ शब्दों में वर्णन करें।",
+                    "noCustomizableBases": "कस्टमाइज़ करने योग्य कोई बेस टेम्प्लेट उपलब्ध नहीं है।",
+                    "noProviders": "कोई कोड संपादन एजेंट प्लगइन इंस्टॉल या सक्षम नहीं है। प्लगइन कैटलॉग से एक इंस्टॉल करें (जैसे claude-code, codex, gemini, opencode)।",
+                    "noAiProviders": "{plugin} के लिए AI प्रदाता ज़रूरी है, लेकिन कोई भी इंस्टॉल या सक्षम नहीं है। प्लगइन कैटलॉग से एक इंस्टॉल करें (जैसे openai, anthropic, google)।",
+                    "noTargets": "गंतव्य चुनने के लिए GitHub खाता कनेक्ट करें।",
+                    "browsePlugins": "प्लगइन कैटलॉग ब्राउज़ करें",
+                    "noRuns": "इस टेम्प्लेट के लिए अभी तक कोई कस्टमाइज़ेशन रन नहीं है।"
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "बेस टेम्प्लेट से सिंक करें",
+                "description": "इस कस्टम टेम्प्लेट को बिल्ट-इन बेस टेम्प्लेट के सबसे नए कोड से सिंक करें।",
+                "templateLabel": "कस्टम टेम्प्लेट",
+                "cancel": "रद्द करें",
+                "submit": "सिंक करें और बदलें",
+                "warning": "यह कस्टम टेम्प्लेट की रिपॉज़िटरी को बेस टेम्प्लेट के सबसे नए कोड से बदल देता है, फिर उसे GitHub पर पुश करता है। टेम्प्लेट रिपॉज़िटरी में AI की स्टाइलिंग और हाथ से किए गए कोड के बदलाव मिट सकते हैं।"
             }
         },
         "templateSelector": {
@@ -12961,18 +13069,18 @@
             "changeAnywayLink": "फिर भी बदलें",
             "typeLabel": "टेम्प्लेट प्रकार",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "वेबसाइट",
+                "landing": "लैंडिंग पेज",
+                "blog": "ब्लॉग",
+                "directory": "डायरेक्टरी",
+                "store": "स्टोर",
+                "company": "कंपनी",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "टेम्प्लेट खोजें…",
             "searchAriaLabel": "टेम्प्लेट खोजें",
             "groupYourTemplates": "आपके टेम्प्लेट",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "ब्लूप्रिंट",
             "featuredBadge": "विशेष",
             "defaultBadge": "डिफ़ॉल्ट",
             "empty": "आपकी खोज से कोई टेम्प्लेट मेल नहीं खाता।",
@@ -12983,28 +13091,28 @@
                 "customUrl": "कस्टम URL"
             },
             "state": {
-                "defaultBadge": "वरासत में मिला डिफ़ॉल्ट",
+                "defaultBadge": "विरासत में मिला डिफ़ॉल्ट",
                 "inheritedTitle": "डिफ़ॉल्ट टेम्प्लेट का उपयोग हो रहा है",
-                "inheritedDescription": "यह कार्य आपके वर्तमान डिफ़ॉल्ट टेम्प्लेट का पालन करेगा जब तक आप किसी विशिष्ट टेम्प्लेट को पिन नहीं करते।",
-                "pinnedTitle": "पinned टेम्प्लेट",
-                "pinnedDescription": "यह कार्य इस टेम्प्लेट का उपयोग जारी रखेगा भले ही बाद में आपका डिफ़ॉल्ट बदल जाए।"
+                "inheritedDescription": "यह Work आपके मौजूदा डिफ़ॉल्ट टेम्प्लेट का पालन करेगा, जब तक आप कोई खास टेम्प्लेट पिन नहीं करते।",
+                "pinnedTitle": "पिन किया गया टेम्प्लेट",
+                "pinnedDescription": "यह Work इस टेम्प्लेट का उपयोग जारी रखेगा, भले ही बाद में आपका डिफ़ॉल्ट बदल जाए।"
             },
-            "noBlueprintsForKind": "इस प्रकार के कार्य के लिए अभी कोई ब्लूप्रिंट नहीं है।"
+            "noBlueprintsForKind": "इस प्रकार के Work के लिए अभी कोई ब्लूप्रिंट नहीं है।"
         },
         "workPlugins": {
-            "title": "कार्य प्लगइन्स",
+            "title": "Work प्लगइन्स",
             "subtitle": "इस कार्य के लिए प्लगइन्स कॉन्फ़िगर करें",
             "active": "सक्रिय",
             "enable": "सक्षम करें",
             "disable": "अक्षम करें",
-            "enableForWork": "इस कार्य के लिए सक्षम करें",
-            "disableForWork": "इस कार्य के लिए अक्षम करें",
+            "enableForWork": "इस Work के लिए सक्षम करें",
+            "disableForWork": "इस Work के लिए अक्षम करें",
             "enableAtUserLevelFirst": "पहले अपनी सेटिंग्स में इस प्लगइन को सक्षम करें",
             "disabledByUser": "उपयोगकर्ता स्तर पर अक्षम",
             "systemAlwaysEnabled": "सिस्टम प्लगइन - हमेशा सक्षम",
             "showSettings": "सेटिंग्स दिखाएँ",
             "hideSettings": "सेटिंग्स छिपाएँ",
-            "workSettingsInfo": "यहाँ कार्य-विशिष्ट सेटिंग्स कॉन्फ़िगर करें",
+            "workSettingsInfo": "यहाँ Work-विशिष्ट सेटिंग्स कॉन्फ़िगर करें",
             "save": "सहेजें",
             "saved": "सहेजा गया",
             "showInstalledOnly": "केवल स्थापित दिखाएँ",
@@ -13030,7 +13138,7 @@
             "errors": {
                 "unableToSend": "संदेश भेजने में असमर्थ।"
             },
-            "settingsModalTitle": "कार्य सेटिंग्स",
+            "settingsModalTitle": "Work सेटिंग्स",
             "settingsModalDescription": "इस कार्य के लिए सेटिंग्स ओवरराइड करें। असेट फ़ील्ड्स आपके उपयोगकर्ता सेटिंग्स से विरासत में मिलती हैं।",
             "inheritedFrom": "विरासित: {value}",
             "inheritedSecret": "विरासित: ••••••••",
@@ -13213,7 +13321,8 @@
                 "weekday": "{day, select, sun {हर रविवार} mon {हर सोमवार} tue {हर मंगलवार} wed {हर बुधवार} thu {हर गुरुवार} fri {हर शुक्रवार} other {हर शनिवार}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "हर महीने की {day} तारीख को",
-                "whenAt": "{when} {time} बजे"
+                "whenAt": "{when} {time} बजे",
+                "whenAtMinute": "{when}, मिनट {minute} पर"
             },
             "statuses": {
                 "active": "सक्रिय",
@@ -13573,17 +13682,17 @@
         },
         "workKind": {
             "label": "प्रकार",
-            "website": "Website",
-            "landing-page": "Landing Page",
-            "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "website": "वेबसाइट",
+            "landing-page": "लैंडिंग पेज",
+            "blog": "ब्लॉग",
+            "directory": "डायरेक्टरी",
+            "awesome-repo": "Awesome रिपॉज़िटरी",
             "repo": "रिपॉज़िटरी",
             "app": "ऐप",
-            "knowledge-base": "ज्ञानकोष",
+            "knowledge-base": "ज्ञान आधार",
             "store": "स्टोर",
-            "company": "Company",
-            "campaign": "अभियान",
+            "company": "कंपनी",
+            "campaign": "कैंपेन",
             "project": "परियोजना",
             "default": "Work"
         },
@@ -13606,8 +13715,8 @@
             "filterBar": {
                 "source": "स्रोत",
                 "anySource": "कोई भी स्रोत",
-                "work": "कार्य",
-                "anyWork": "कोई भी कार्य",
+                "work": "Work",
+                "anyWork": "कोई भी Work",
                 "apply": "लागू करें",
                 "reset": "रीसेट करें"
             },
@@ -13653,8 +13762,8 @@
                 "startedAtHint": "वर्तमान समय का उपयोग करने के लिए खाली छोड़ें।",
                 "endedAt": "समाप्ति समय (वैकल्पिक)",
                 "source": "स्रोत",
-                "work": "कार्य",
-                "workNone": "पूरे संगठन में (कोई कार्य नहीं)",
+                "work": "Work",
+                "workNone": "पूरे संगठन के लिए (कोई Work नहीं)",
                 "workHint": "मीटिंग को किसी एक कार्य से जोड़ें, या इसे पूरे संगठन के लिए रहने दें।",
                 "sourceUrl": "रिकॉर्डिंग लिंक (वैकल्पिक)",
                 "externalId": "प्रदाता की मीटिंग आईडी (वैकल्पिक)",
@@ -13716,7 +13825,7 @@
                 "endedAt": "समाप्त हुई",
                 "openEnded": "अभी भी चल रही है",
                 "duration": "अवधि",
-                "work": "कार्य",
+                "work": "Work",
                 "orgWide": "पूरे संगठन में",
                 "externalId": "प्रदाता आईडी",
                 "createdAt": "दर्ज की गई",
@@ -13731,8 +13840,8 @@
                 "startedAt": "प्रारंभ समय",
                 "endedAt": "समाप्ति समय",
                 "sourceUrl": "रिकॉर्डिंग लिंक",
-                "work": "कार्य",
-                "workNone": "पूरे संगठन में (कोई कार्य नहीं)",
+                "work": "Work",
+                "workNone": "पूरे संगठन के लिए (कोई Work नहीं)",
                 "participants": "प्रतिभागी",
                 "participantName": "नाम",
                 "participantEmail": "ईमेल (वैकल्पिक)",
@@ -13786,17 +13895,17 @@
             "cadence": "हर {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "टास्क",
+            "add": "जोड़ें",
+            "viewAll": "सभी देखें ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "अभी तक कोई टास्क नहीं।",
+                "subtitle": "काम ट्रैक करना शुरू करने के लिए एक बनाएँ।"
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "टास्क का दृश्य बदलें",
+                "list": "सूची दृश्य",
+                "cards": "कार्ड दृश्य"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13843,35 +13952,35 @@
             "dismiss": "बंद करें"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "रनर",
+            "ariaLabel": "लोकल रनर: {total} में से {online} ऑनलाइन",
+            "count": "{total} में से {online} ऑनलाइन",
+            "popoverTitle": "लोकल रनर",
+            "refreshNow": "अभी रीफ़्रेश करें",
+            "refreshCaption": "हर {seconds} सेकंड में रीफ़्रेश होता है",
+            "manage": "रनर प्रबंधित करें",
+            "staleWarning": "रीफ़्रेश नहीं हो सका। अंतिम ज्ञात स्थिति दिखाई जा रही है।",
+            "loadUnavailable": "जॉब की गतिविधि कुछ समय के लिए उपलब्ध नहीं है।",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "चल रहा है",
+                "busy": "व्यस्त",
+                "offline": "ऑफ़लाइन",
+                "none": "कोई नहीं"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "ऑनलाइन",
+                "busy": "व्यस्त",
+                "offline": "ऑफ़लाइन",
+                "paused": "रुका हुआ",
+                "disabled": "अक्षम",
+                "enrolling": "एनरोल हो रहा है"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "पिछली हार्टबीट",
+                "daemonVersion": "डेमन",
+                "cliVersion": "एजेंट CLI",
+                "diskFree": "खाली डिस्क",
+                "notInstalled": "इंस्टॉल नहीं है"
             },
             "relative": {
                 "second": "{value} से. पहले",
@@ -14235,8 +14344,8 @@
             "footerHelper": "आपको साइन इन करना पड़ सकता है।",
             "manageLink": "ऐप्स प्रबंधित करें",
             "emptyWorks": "आपके द्वारा तैनात किए गए ऐप्स यहाँ दिखाई देंगे।",
-            "emptyWorksCreateApp": "ऐप कार्य बनाएं",
-            "emptyWorksGoToWorks": "कार्यों पर जाएं",
+            "emptyWorksCreateApp": "App Work बनाएं",
+            "emptyWorksGoToWorks": "Works पर जाएं",
             "allHidden": "आपने अपने सभी ऐप्स छिपा दिए हैं।",
             "catalogError": "Ever apps लोड नहीं हो सके।",
             "worksError": "आपके ऐप्स लोड नहीं हो सके।",
@@ -14341,7 +14450,7 @@
                 "missions": "मिशन",
                 "tasks": "टास्क",
                 "agents": "एजेंट",
-                "works": "कार्य",
+                "works": "Works",
                 "ideas": "आइडिया",
                 "skills": "कौशल",
                 "teams": "टीमें",
@@ -14363,7 +14472,7 @@
             "commands": {
                 "newMission": "नया मिशन",
                 "newIdea": "नया आइडिया",
-                "newWork": "नया कार्य",
+                "newWork": "नया Work",
                 "newTask": "नया टास्क",
                 "newAgent": "नया एजेंट",
                 "newTeam": "नई टीम",
@@ -14448,7 +14557,7 @@
         "auth": {
             "backToHome": "होम पर वापस जाएं",
             "feature": {
-                "title": "AI के साथ कार्य बनाएं",
+                "title": "AI के साथ Works बनाएं",
                 "subtitle": "प्राकृतिक भाषा का उपयोग करके मिनटों में सुंदर, खोजने योग्य कार्य बनाएं। कोडिंग की आवश्यकता नहीं।",
                 "badge": "AI-संचालित",
                 "benefits": {
@@ -14511,9 +14620,9 @@
             "authError": "प्रमाणीकरण त्रुटि",
             "dashboard": "डैशबोर्ड",
             "activity": "गतिविधि लॉग",
-            "works": "कार्य",
-            "newWork": "नया कार्य",
-            "work": "कार्य",
+            "works": "Works",
+            "newWork": "नया Work",
+            "work": "Work",
             "overview": "अवलोकन",
             "items": "आइटम्स",
             "generator": "Worker",
@@ -14582,16 +14691,16 @@
             "oauthRequired": "OAuth कनेक्शन आवश्यक। कृपया पहले अपना {provider} खाता कनेक्ट करें।",
             "githubRequired": "GitHub कनेक्शन आवश्यक। कृपया पहले अपना GitHub खाता कनेक्ट करें।",
             "createSuccess": "कार्य सफलतापूर्वक बनाया गया!",
-            "createFailed": "कार्य बनाने में विफल",
+            "createFailed": "Work बनाने में विफल",
             "updateSuccess": "कार्य सफलतापूर्वक अपडेट किया गया!",
-            "updateFailed": "कार्य अपडेट करने में विफल",
+            "updateFailed": "Work अपडेट करने में विफल",
             "invalidGeneratedData": "वैध कार्य डेटा उत्पन्न करने में विफल",
             "aiGenerationStarted": "कार्य निर्माण शुरू! AI सामग्री उत्पन्न कर रहा है...",
             "generationNotStarted": "Work बन गया, लेकिन उसका जनरेशन शुरू नहीं हुआ: {reason}। पुनः प्रयास करने के लिए उसे खोलें।",
-            "invalidId": "अवैध कार्य आईडी",
-            "deleteSuccess": "कार्य सफलतापूर्वक हटाया गया",
+            "invalidId": "अमान्य Work आईडी",
+            "deleteSuccess": "Work सफलतापूर्वक हटाया गया",
             "deletePending": "हटाया जा रहा है… ऐप जहाँ चल रहा है, उसे वहाँ से हटाया जा रहा है। यह पूरा होते ही Work दिखना बंद हो जाएगा।",
-            "deleteFailed": "कार्य हटाने में विफल",
+            "deleteFailed": "Work हटाने में विफल",
             "fetchFailed": "कार्य लाने में विफल",
             "organization": {
                 "requiredWhenOwnerProvided": "जब मालिक प्रदान किया जाता है तो संगठन सक्षम होना चाहिए"
@@ -14600,7 +14709,7 @@
                 "invalidUrl": "कृपया एक वैध URL दर्ज करें",
                 "analyzeFailed": "रिपॉजिटरी विश्लेषण करने में विफल",
                 "started": "आयात सफलतापूर्वक शुरू हुआ",
-                "failed": "कार्य आयात करने में विफल",
+                "failed": "Work आयात करने में विफल",
                 "fetchReposFailed": "रिपॉजिटरीज़ लाने में विफल"
             },
             "app": {
@@ -18731,7 +18840,7 @@
             "descriptionWithProvider": "आपके कार्य आपके पास ही रहेंगे। अब से {provider} से साइन इन करें।"
         },
         "reminder": {
-            "ready": "आपका कार्य तैयार है",
+            "ready": "आपका Work तैयार है",
             "kept": "यह कार्य एक अस्थायी खाते में है",
             "description": "इसे रखने के लिए अपना खाता सहेजें। अस्थायी खाते कुछ दिनों बाद हटा दिए जाते हैं।",
             "action": "मेरा खाता सहेजें"

@@ -147,7 +147,7 @@ Retry policy is set per job, because a chat notification and a customer's webhoo
 
 ### When an Agent keeps failing
 
-Every failed heartbeat increments the Agent's error count. Once it reaches that Agent's **Pause after failures** threshold (default `3`, editable on the Agent's **Settings** tab), the Agent flips to `error` status and its next heartbeat is cleared — the dispatcher stops waking it, so a broken Agent cannot burn its [budget](./budgets-and-usage.md) overnight. A successful run resets the counter. Resume the Agent once you have fixed the cause.
+Every failed heartbeat increments the Agent's error count. Once it reaches that Agent's **Pause after failures** threshold (default `3`, editable on the Agent's **Settings** tab), the Agent flips to `error` status and its next heartbeat is cleared — the dispatcher stops waking it, so a broken Agent cannot burn its [budget](./budgets-and-usage.md) overnight. A successful heartbeat resets the counter. Resume the Agent once you have fixed the cause.
 
 ### When a Worker dies mid-job
 

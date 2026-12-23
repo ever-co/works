@@ -83,7 +83,7 @@ export function ChatProviderSelector({
             {open && (
                 <div
                     className={cn(
-                        'absolute right-0 mt-1.5 z-50',
+                        'absolute end-0 mt-1.5 z-50',
                         'w-56 rounded-xl overflow-hidden',
                         'bg-white dark:bg-surface-dark',
                         'border border-border dark:border-white/10',

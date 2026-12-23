@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
@@ -145,6 +146,14 @@ describe('MaxOpenInstancesEditor (a Task that is already recurring)', () => {
         await waitFor(() =>
             expect(screen.getByRole('alert').textContent).toBe('Refused by the server'),
         );
+    });
+
+    it("shows the control's own text when a production build hides the refusal", async () => {
+        setTaskRecurringAction.mockRejectedValueOnce(hiddenServerError());
+        render(<MaxOpenInstancesEditor task={makeTask()} />);
+        fireEvent.change(screen.getByTestId('task-recurring-max-open'), { target: { value: '2' } });
+        fireEvent.click(screen.getByTestId('task-recurring-max-open-save'));
+        await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('saveError'));
     });
 });
 

@@ -74,6 +74,9 @@ export function useCadenceText() {
             return schedule.cadenceHuman || schedule.cadenceRaw || '—';
         }
         const when = withoutTime(cadence);
+        if ('minute' in cadence && cadence.minute !== undefined) {
+            return t('whenAtMinute', { when, minute: String(cadence.minute) });
+        }
         const time = 'at' in cadence ? cadence.at : null;
         return time ? t('whenAt', { when, time }) : when;
     };

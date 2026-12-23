@@ -16,10 +16,10 @@ they printed.
 ```
  COMPUTER › build-01 › Schedules
  build-01 keeps time in Europe/Paris · you are in America/New_York                          [ New schedule ]
- ● Nightly tests      pnpm test               weekdays 02:00   next Tue 02:00 (Mon 20:00 yours)   last ✓   Synced to build-01
- ● Pull all checkouts git pull --ff-only      every 30 min     next Tue 14:30 (08:30 yours)       last ✓   Synced to build-01
- ⏸ Rebuild docs       pnpm docs:build         daily 03:00      paused by you
- ⚠ Disk report        df -h | mail …          hourly           NEVER RUNS · needs --manage
+ ● Nightly tests      pnpm test             Every weekday at 02:00   next Tue 02:00 (Mon 20:00 yours)   last ✓   Synced to build-01
+ ● Pull all checkouts git pull --ff-only    Every 30 minutes         next Tue 14:30 (08:30 yours)       last ✓   Synced to build-01
+ ⏸ Rebuild docs       pnpm docs:build       Every day at 03:00       paused by you
+ ⚠ Disk report        df -h | mail …        Every hour               NEVER RUNS · needs --manage
 ```
 
 :::info Status: shipped behind a flag
@@ -43,14 +43,14 @@ schedules.
 
 ## When it runs
 
-| Form            | Example             | Notes                                                            |
-| --------------- | ------------------- | ---------------------------------------------------------------- |
-| Every N minutes | every 30 min        | 1–59 minutes; restarts every hour (every 25 min = :00, :25, :50) |
-| Hourly          | hourly              | on the hour                                                      |
-| Daily           | daily 08:30         |                                                                  |
-| Weekdays        | weekdays 02:00      | Monday to Friday                                                 |
-| Specific days   | Mon, Wed, Fri 09:00 |                                                                  |
-| Cron            | `0 2 1 * *`         | five fields: minute hour day month weekday                       |
+| Form            | Shown as                                | Notes                                                            |
+| --------------- | --------------------------------------- | ---------------------------------------------------------------- |
+| Every N minutes | Every 30 minutes                        | 1–59 minutes; restarts every hour (every 25 min = :00, :25, :50) |
+| Hourly          | Every hour                              | on the hour                                                      |
+| Daily           | Every day at 08:30                      |                                                                  |
+| Weekdays        | Every weekday at 02:00                  | Monday to Friday                                                 |
+| Specific days   | Monday, Wednesday, and Friday at 09:00  |                                                                  |
+| Cron            | Monthly on day 1 at 02:00 (`0 2 1 * *`) | five fields: minute hour day month weekday                       |
 
 Every time is the **computer's** own (its time zone is reported by the node); the tab and the dialog show yours beside
 it. On a day the clocks jump forward, a time that does not exist (02:30) runs as far past the jump (03:30); on a day
