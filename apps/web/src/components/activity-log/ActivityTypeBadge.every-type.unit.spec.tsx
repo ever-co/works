@@ -35,6 +35,7 @@ type Messages = ReturnType<typeof localeMessages>;
 
 /** Types whose label is the same word in English and in these locales. */
 const SAME_AS_ENGLISH_IN: Record<string, string[]> = {
+    deployment: ['nl'],
     app_fork: ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt'],
     app_upstream: ['de', 'nl'],
     import: ['de', 'fr', 'pl'],

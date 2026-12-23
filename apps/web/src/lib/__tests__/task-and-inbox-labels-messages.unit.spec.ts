@@ -34,6 +34,7 @@ type LabelPath = (typeof PATHS)[number];
 const SAME_AS_ENGLISH_IN: Partial<Record<LabelPath, readonly string[]>> = {
     'dashboard.tasksPage.cost.total': ['es', 'fr', 'id', 'pt'],
     'dashboard.tasksPage.delivery.openBuilds': ['de', 'fr', 'nl', 'pt'],
+    'dashboard.tasksPage.delivery.openDeployments': ['nl'],
 };
 
 const SAMPLE_VALUES = { count: 3, amount: '$1.20', minutes: 42, payer: 'GitHub', id: '0f3a9c2e' };
