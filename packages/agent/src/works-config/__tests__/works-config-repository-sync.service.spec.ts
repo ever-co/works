@@ -5,6 +5,9 @@ jest.mock('@src/generators/data-generator/data-repository', () => ({
     DataRepository: { create: jest.fn().mockResolvedValue({ dir: '/tmp/data-repo' }) },
 }));
 
+const NOT_A_FAST_FORWARD =
+    'Push rejected because it was not a simple fast-forward. Use "force: true" to override.';
+
 describe('WorksConfigRepositorySyncService', () => {
     // `workId` appears in every facade options object below on purpose. Without
     // it, GitFacade.resolveToken cannot reach its managed-storage short-circuit
@@ -122,16 +125,12 @@ describe('WorksConfigRepositorySyncService', () => {
         );
     });
 
-    it('force pushes when the synced config push is rejected as non-fast-forward', async () => {
+    it('pulls again and pushes again when the synced config push is rejected as non-fast-forward', async () => {
         const { service, gitFacade } = createService([
             { path: '.works/works.yml', status: 'modified' },
         ]);
         gitFacade.push
-            .mockRejectedValueOnce(
-                new Error(
-                    'Push rejected because it was not a simple fast-forward. Use "force: true" to override.',
-                ),
-            )
+            .mockRejectedValueOnce(new Error(NOT_A_FAST_FORWARD))
             .mockResolvedValueOnce(undefined);
 
         await service.syncWork({
@@ -140,16 +139,83 @@ describe('WorksConfigRepositorySyncService', () => {
             reason: 'provider_changed',
         });
 
+        expect(gitFacade.pull).toHaveBeenCalledTimes(2);
+        expect(gitFacade.pull).toHaveBeenNthCalledWith(
+            2,
+            '/tmp/data-repo',
+            { name: 'User One', email: 'user@example.com' },
+            { userId: 'user-1', providerId: 'github', workId: 'dir-1' },
+        );
         expect(gitFacade.push).toHaveBeenCalledTimes(2);
         expect(gitFacade.push).toHaveBeenNthCalledWith(
-            1,
+            2,
             { dir: '/tmp/data-repo' },
             { userId: 'user-1', providerId: 'github', workId: 'dir-1' },
         );
-        expect(gitFacade.push).toHaveBeenNthCalledWith(
-            2,
-            { dir: '/tmp/data-repo', force: true },
-            { userId: 'user-1', providerId: 'github', workId: 'dir-1' },
+        expect(gitFacade.pull.mock.invocationCallOrder[1]).toBeLessThan(
+            gitFacade.push.mock.invocationCallOrder[1],
+        );
+    });
+
+    it('keeps a commit somebody pushed between the pull and the push', async () => {
+        const { service, gitFacade } = createService([
+            { path: '.works/works.yml', status: 'modified' },
+        ]);
+        const remote = ['generation'];
+        let local: string[] = [];
+        gitFacade.cloneOrPull.mockImplementation(async () => {
+            local = [...remote];
+            return '/tmp/data-repo';
+        });
+        gitFacade.commit.mockImplementation(async () => {
+            local.push('works.yml');
+            return 'commit-sha';
+        });
+        const pullRemote = async () => {
+            const missing = remote.filter((commit) => !local.includes(commit));
+            local.push(...missing);
+        };
+        gitFacade.pull.mockImplementation(pullRemote).mockImplementationOnce(async () => {
+            await pullRemote();
+            // Marie saves an item right after this sync pulled.
+            remote.push('item-edit');
+        });
+        gitFacade.push.mockImplementation(async ({ force }: { force?: boolean }) => {
+            const isFastForward = remote.every((commit) => local.includes(commit));
+            if (!isFastForward && !force) {
+                throw new Error(NOT_A_FAST_FORWARD);
+            }
+            remote.splice(0, remote.length, ...local);
+        });
+
+        await service.syncWork({
+            workId: 'dir-1',
+            userId: 'user-1',
+            reason: 'provider_changed',
+        });
+
+        expect(remote).toEqual(['generation', 'works.yml', 'item-edit']);
+    });
+
+    it('leaves the remote alone and reports when the push is still refused', async () => {
+        const { service, gitFacade, eventEmitter } = createService([
+            { path: '.works/works.yml', status: 'modified' },
+        ]);
+        gitFacade.push.mockRejectedValue(new Error(NOT_A_FAST_FORWARD));
+
+        await service.syncWork({
+            workId: 'dir-1',
+            userId: 'user-1',
+            reason: 'provider_changed',
+        });
+
+        expect(gitFacade.push).toHaveBeenCalledTimes(3);
+        for (const [pushOptions] of gitFacade.push.mock.calls) {
+            expect(pushOptions).toEqual({ dir: '/tmp/data-repo' });
+        }
+        expect(eventEmitter.emit).toHaveBeenCalledWith(
+            WorksConfigSyncFailedEvent.EVENT_NAME,
+            expect.objectContaining({ errorMessage: NOT_A_FAST_FORWARD }),
         );
     });
 
