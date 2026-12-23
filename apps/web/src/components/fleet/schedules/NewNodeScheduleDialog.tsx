@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     FLEET_AGENT_SESSION_PROVIDERS,
     FLEET_SCHEDULE_NAME_MAX_LENGTH,
@@ -24,6 +24,7 @@ import {
     viewerTimeZone,
     type CadenceDraft,
 } from './schedules.shared';
+import { useNodeCadenceText } from './use-node-cadence-text';
 
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 const FORMS: CadenceDraft['form'][] = ['every', 'hourly', 'daily', 'weekdays', 'days', 'cron'];
@@ -82,12 +83,14 @@ export function NewNodeScheduleDialog({
     const [agentConfirmation, setAgentConfirmation] =
         useState<FleetAgentSessionScheduleConfirmation | null>(null);
     const tn = useTranslations('fleet.schedules');
+    const locale = useLocale();
+    const nodeCadenceText = useNodeCadenceText();
 
     const target = nodes.find((candidate) => candidate.id === nodeId) ?? node;
     const viewerZone = useMemo(() => viewerTimeZone(), []);
     const computerZone = target.timeZone ?? null;
     const built = cadenceFromDraft(draft);
-    const preview = previewFires(built.cadence, computerZone, viewerZone, Date.now());
+    const preview = previewFires(built.cadence, computerZone, viewerZone, Date.now(), locale);
     useEffect(() => {
         if (kind !== 'agent' || agents !== null) return;
         let cancelled = false;
@@ -153,6 +156,9 @@ export function NewNodeScheduleDialog({
         }
         setError(result.error.hint ?? t('failed'));
     };
+    /** The draft cannot change while a confirmation is shown, so it is what the platform describes. */
+    const confirmedCadence = (cadenceHuman: string): string =>
+        built.cadence ? nodeCadenceText(built.cadence, cadenceHuman) : cadenceHuman;
     const patch = (next: Partial<CadenceDraft>) => setDraft((current) => ({ ...current, ...next }));
 
     const save = async (confirm: boolean) => {
@@ -216,7 +222,8 @@ export function NewNodeScheduleDialog({
                         })}
                     </p>
                     <p className="text-xs">
-                        {agentConfirmation.agentName} · {agentConfirmation.cadenceHuman}
+                        {agentConfirmation.agentName} ·{' '}
+                        {confirmedCadence(agentConfirmation.cadenceHuman)}
                     </p>
                     <p className="text-xs" data-testid="fleet-schedule-credential-note">
                         {tn('unattendedCredentialNote', { computer: agentConfirmation.nodeName })}
@@ -260,7 +267,7 @@ export function NewNodeScheduleDialog({
                         })}
                     </p>
                     <p className="text-xs">
-                        {t('confirmWhen', { cadence: confirmation.cadenceHuman })}
+                        {t('confirmWhen', { cadence: confirmedCadence(confirmation.cadenceHuman) })}
                     </p>
                     <p className="text-xs font-medium text-warning">⚠ {t('sandbox')}</p>
                     <div className="flex justify-end gap-2">

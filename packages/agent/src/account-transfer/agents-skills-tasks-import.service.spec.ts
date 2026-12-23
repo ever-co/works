@@ -1,3 +1,4 @@
+import { SCHEDULE_NOT_IMPORTED_WARNING } from '../agents/agent-export.service';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
 import type { ExportedTask } from './agents-skills-tasks-types';
 
@@ -398,5 +399,33 @@ describe('AgentsSkillsTasksImportService — skill invocationSlug + files round-
         expect(summary.skills.imported).toBe(1);
         expect(skillsService.update).not.toHaveBeenCalled();
         expect(skillFilesService.add).not.toHaveBeenCalled();
+    });
+});
+
+describe('AgentsSkillsTasksImportService — Agents', () => {
+    it('counts an Agent imported without its schedule as imported, and lists the schedule', async () => {
+        const agentExport = {
+            importOne: jest.fn().mockResolvedValue({ warnings: [SCHEDULE_NOT_IMPORTED_WARNING] }),
+        };
+        const svc = new AgentsSkillsTasksImportService(agentExport as any, {} as any, {} as any);
+        const tail = { agents: [{ identity: { slug: 'ceo' } }] };
+
+        const summary = await svc.importTail('u1', tail as any, { importAgents: true });
+
+        expect(summary.agents).toEqual({
+            imported: 1,
+            skipped: 0,
+            errors: [`ceo: ${SCHEDULE_NOT_IMPORTED_WARNING}`],
+        });
+    });
+
+    it('adds nothing for an Agent imported whole', async () => {
+        const agentExport = { importOne: jest.fn().mockResolvedValue({ warnings: [] }) };
+        const svc = new AgentsSkillsTasksImportService(agentExport as any, {} as any, {} as any);
+        const tail = { agents: [{ identity: { slug: 'ceo' } }] };
+
+        const summary = await svc.importTail('u1', tail as any, { importAgents: true });
+
+        expect(summary.agents).toEqual({ imported: 1, skipped: 0, errors: [] });
     });
 });

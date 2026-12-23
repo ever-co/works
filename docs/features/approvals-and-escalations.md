@@ -224,7 +224,7 @@ Approvals and escalations are the human-facing layer. Underneath, several mechan
 
 `pauseAfterFailures` defaults to **3** and accepts 1–20. Set it on the Agent's **Settings** tab (`/agents/:id/settings`) in the **Pause after failures** field, alongside the permission switches that gate what the Agent may do at all.
 
-A heartbeat its budget refused never ran, and one a person interrupted says nothing about whether the Agent works: neither changes the count. A capped Agent keeps its schedule, records `budget-blocked` as its last run, and runs again once the next budget period begins. Resuming an Agent starts its count again from zero.
+A heartbeat its budget refused never ran, nor did one the job runtime could not queue, and one a person interrupted says nothing about whether the Agent works: none of them changes the count. A heartbeat that could not be queued records `dispatch-failed` and is offered again at the next dispatcher tick. A capped Agent keeps its schedule, records `budget-blocked` as its last run, and runs again once the next budget period begins. Resuming an Agent starts its count again from zero.
 
 ### The doom-loop detector
 

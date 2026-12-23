@@ -86,12 +86,12 @@ export function CommandRunCard({
             }}
             tabIndex={0}
         >
-            <header className="mb-2 flex items-baseline justify-between gap-3">
-                <h3 className="truncate text-sm font-semibold text-text dark:text-text-dark">
+            <header className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3">
+                <h3 className="max-w-full truncate text-sm font-semibold text-text dark:text-text-dark">
                     {name}
                 </h3>
                 <span
-                    className={`shrink-0 text-xs ${TONE_CLASS[end.tone]}`}
+                    className={`min-w-0 break-words text-xs ${TONE_CLASS[end.tone]}`}
                     data-testid="fleet-command-card-end"
                 >
                     {t(end.key, end.values)}

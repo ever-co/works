@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useTransition, type KeyboardEvent } from 'react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { Gauge, RefreshCw } from 'lucide-react';
 import {
     deriveSkillCardState,
@@ -41,7 +42,7 @@ interface PanelState {
  */
 export function SkillReadinessPanel({ skill }: { skill: Skill }) {
     const t = useTranslations('dashboard.skillsPage.readiness');
-    const format = useFormatter();
+    const relativeTimeText = useRelativeTimeText();
     const [state, setState] = useState<PanelState>({
         cardState: deriveSkillCardState(skill),
         detail: skill.readinessDetail ?? null,
@@ -125,7 +126,7 @@ export function SkillReadinessPanel({ skill }: { skill: Skill }) {
                         <span data-testid="skill-readiness-checked">
                             {state.checkedAt
                                 ? t('checkedAgo', {
-                                      ago: format.relativeTime(new Date(state.checkedAt)),
+                                      ago: relativeTimeText(state.checkedAt),
                                   })
                                 : t('neverChecked')}
                         </span>

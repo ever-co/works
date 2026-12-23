@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     fleetNodeScheduleRowId,
     type FleetNodeView,
@@ -12,7 +12,9 @@ import {
 import { getFleetUsageTaskCostsAction } from '@/app/actions/fleet/usage';
 import { pauseSchedule, resumeSchedule, runScheduleNow } from '@/app/actions/dashboard/schedules';
 import { runScheduleNowAskingPastLimit } from '@/components/schedules/run-schedule-now';
+import { useCadenceText } from '@/components/schedules/use-cadence-text';
 import { Button } from '@/components/ui/button';
+import { useMounted } from '@/lib/hooks/use-mounted';
 import { NewNodeScheduleDialog } from './NewNodeScheduleDialog';
 import { ScheduleRunHistory } from './ScheduleRunHistory';
 import { ScheduleUsageCost } from './ScheduleUsageCost';
@@ -25,6 +27,7 @@ import {
     viewerTimeZone,
     type AgentSessionScheduleRow,
 } from './schedules.shared';
+import { useNodeCadenceText } from './use-node-cadence-text';
 
 /** How often the list is read again while something runs or waits to sync; otherwise. */
 const FAST_POLL_MS = 10_000;
@@ -56,6 +59,9 @@ export function SchedulesPanel({
     const t = useTranslations('fleet.schedules');
     // The Schedules workspace's own wording for a recurring Task at its open-instance limit.
     const tSchedules = useTranslations('dashboard.schedules');
+    const locale = useLocale();
+    const cadenceText = useCadenceText();
+    const nodeCadenceText = useNodeCadenceText();
     const search = useSearchParams();
     const [rows, setRows] = useState<FleetScheduleView[] | null>(null);
     // FL-13 P2 — Agent-session schedules (pinned recurring Tasks) and the breaker's Undo.
@@ -98,6 +104,7 @@ export function SchedulesPanel({
             : null,
     );
     const viewerZone = useMemo(() => viewerTimeZone(), []);
+    const mounted = useMounted();
     const computerZone = node.timeZone ?? null;
     const managed = node.consents?.manage === true;
     const supported = node.kind === 'node';
@@ -264,13 +271,15 @@ export function SchedulesPanel({
         );
     }
 
+    const zonesText = computerZone
+        ? t('tab.zones', { computer: node.name, zone: computerZone, viewerZone })
+        : t('tab.zonesUnknown', { computer: node.name, viewerZone });
+
     return (
         <div className="space-y-3" onKeyDown={onKeyDown} data-testid="fleet-schedules-tab">
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                    {computerZone
-                        ? t('tab.zones', { computer: node.name, zone: computerZone, viewerZone })
-                        : t('tab.zonesUnknown', { computer: node.name, viewerZone })}
+                    {mounted && zonesText}
                 </p>
                 <div className="flex gap-2">
                     <Button
@@ -359,6 +368,7 @@ export function SchedulesPanel({
                             schedule.nextRunAt,
                             schedule.nodeTimeZone,
                             viewerZone,
+                            locale,
                         );
                         const disabled = busyId === schedule.id;
                         return (
@@ -366,7 +376,7 @@ export function SchedulesPanel({
                                 <div className="flex flex-wrap items-center gap-2 px-3 py-2 text-sm">
                                     <button
                                         type="button"
-                                        className="flex min-w-0 flex-1 items-center gap-2 text-left"
+                                        className="flex min-w-0 flex-[1_1_14rem] items-center gap-2 text-start"
                                         aria-expanded={expanded === schedule.id}
                                         onClick={() =>
                                             setExpanded(
@@ -380,12 +390,16 @@ export function SchedulesPanel({
                                         >
                                             {SCHEDULE_GLYPHS[glyph]}
                                         </span>
-                                        <span className="font-medium">{schedule.name}</span>
+                                        <span className="min-w-0 break-words font-medium">
+                                            {schedule.name}
+                                        </span>
                                         <span className="truncate font-mono text-xs text-text-muted dark:text-text-muted-dark">
                                             {schedule.command}
                                         </span>
                                     </button>
-                                    <span className="text-xs">{schedule.cadenceHuman}</span>
+                                    <span className="text-xs">
+                                        {nodeCadenceText(schedule.cadence, schedule.cadenceHuman)}
+                                    </span>
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                         {schedule.neverRuns
                                             ? schedule.neverRuns.hint
@@ -520,6 +534,7 @@ export function SchedulesPanel({
                                 row.nextRunAt,
                                 node.timeZone ?? null,
                                 viewerZone,
+                                locale,
                             );
                             const disabled = busyId === row.id;
                             return (
@@ -536,7 +551,10 @@ export function SchedulesPanel({
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                         {t('agentSessions.row', {
                                             agent: row.agentName ?? '—',
-                                            cadence: row.cadenceHuman,
+                                            cadence: cadenceText({
+                                                ...row,
+                                                sourceType: 'recurring_task',
+                                            }),
                                         })}
                                     </span>
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">

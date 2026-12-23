@@ -326,8 +326,11 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                         {t('noContainers', { name: node.name })}
                     </p>
                 ) : (
-                    <div className="overflow-x-auto rounded-xl border border-border dark:border-border-dark">
-                        <table className="w-full text-sm" data-testid="fleet-docker-containers">
+                    <div className="relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
+                        <table
+                            className="w-full text-sm break-keep"
+                            data-testid="fleet-docker-containers"
+                        >
                             <thead className="text-left text-xs uppercase text-text-muted dark:text-text-muted-dark">
                                 <tr>
                                     <th className="px-3 py-2">{t('columns.name')}</th>
@@ -368,7 +371,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                     {container.name}
                                                 </span>
                                             </td>
-                                            <td className="px-3 py-1.5 font-mono text-xs">
+                                            <td className="min-w-[9rem] max-w-[12rem] px-3 py-1.5 font-mono text-xs [overflow-wrap:anywhere]">
                                                 {container.image}
                                             </td>
                                             <td className="px-3 py-1.5">
@@ -389,7 +392,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 {container.composeProject ?? '—'}
                                             </td>
                                             <td className="px-3 py-1.5">
-                                                <div className="flex justify-end gap-1">
+                                                <div className="flex min-w-[14rem] flex-wrap justify-end gap-1">
                                                     {container.actions.map((action) => (
                                                         <Button
                                                             key={action}
@@ -410,11 +413,13 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                         </Button>
                                                     ))}
                                                     {container.state === 'running' ? (
-                                                        <ShellInsideButton
-                                                            nodeId={node.id}
-                                                            container={container.id}
-                                                            disabled={!allowed}
-                                                        />
+                                                        <div className="shrink-0">
+                                                            <ShellInsideButton
+                                                                nodeId={node.id}
+                                                                container={container.id}
+                                                                disabled={!allowed}
+                                                            />
+                                                        </div>
                                                     ) : null}
                                                     <Button
                                                         type="button"
@@ -487,8 +492,11 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                             {t('images.empty', { name: node.name })}
                         </p>
                     ) : (
-                        <div className="overflow-x-auto rounded-xl border border-border dark:border-border-dark">
-                            <table className="w-full text-sm" data-testid="fleet-docker-images">
+                        <div className="relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
+                            <table
+                                className="w-full text-sm break-keep"
+                                data-testid="fleet-docker-images"
+                            >
                                 <thead className="text-left text-xs uppercase text-text-muted dark:text-text-muted-dark">
                                     <tr>
                                         <th className="px-3 py-2">{t('images.columns.tag')}</th>
@@ -528,7 +536,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                     : t('images.unused')}
                                             </td>
                                             <td className="px-3 py-1.5">
-                                                <div className="flex justify-end gap-1">
+                                                <div className="flex min-w-[16rem] flex-wrap justify-end gap-1 md:min-w-0">
                                                     <Button
                                                         type="button"
                                                         size="sm"

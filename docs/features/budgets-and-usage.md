@@ -93,6 +93,8 @@ A refusal:
 - Writes no usage row: the refused call never reaches the plugin.
 - Triggers the budget-alert handler (in-app notification + email + analytics event).
 
+An Agent's own cap refuses its run before any AI call. The Agent keeps its schedule and its failure count, and while the cap holds, its scheduled heartbeats are tried at most once an hour: an Agent that runs every five minutes makes one refused run an hour, not twelve, and an hourly or slower Agent keeps its own slots. It never waits past the first slot of the next budget period, and saving its cap on the Agent's **Budgets** tab puts it back on its next slot.
+
 An alert without refusal (overage allowed):
 
 - Each threshold alerts once per budget period.

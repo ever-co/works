@@ -12,6 +12,7 @@ import {
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import {
     Dialog,
     DialogClose,
@@ -83,20 +84,6 @@ interface FleetNodeDrawerProps {
 const MAX_TAGS = 16;
 const MAX_TAG_LENGTH = 32;
 
-function formatMoment(value: string | null): string {
-    if (!value) return '-';
-    try {
-        return new Date(value).toLocaleString(undefined, {
-            month: 'short',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-        });
-    } catch {
-        return value;
-    }
-}
-
 /** Tailwind classes for the job status badge; `failed` is the one that must stand out. */
 function jobStatusBadgeClass(status: FleetJobView['status']): string {
     switch (status) {
@@ -141,6 +128,8 @@ export function FleetNodeDrawer({
     onDrain,
 }: FleetNodeDrawerProps) {
     const t = useTranslations('dashboard.settings.fleet');
+    const dateTimeText = useDateTimeText();
+    const formatMoment = (value: string | null) => dateTimeText(value, DAY_AND_TIME);
     // Fleet agent readiness: the Agents block.
     const tAgents = useTranslations('fleet.agents');
     const [tags, setTags] = useState<string[]>([]);
@@ -606,21 +595,23 @@ export function FleetNodeDrawer({
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                             {t('costCeiling.nodeHint')}
                         </p>
-                        <div className="flex items-center gap-2">
-                            <Input
-                                inputMode="decimal"
-                                value={ceilingDraft}
-                                onChange={(event) => setCeilingDraft(event.target.value)}
-                                onKeyDown={(event) => {
-                                    if (event.key === 'Enter') {
-                                        event.preventDefault();
-                                        saveCeiling();
-                                    }
-                                }}
-                                placeholder={t('costCeiling.inputPlaceholder')}
-                                aria-label={t('costCeiling.nodeTitle')}
-                                data-testid="fleet-node-cost-ceiling-input"
-                            />
+                        <div className="flex flex-wrap items-center gap-2">
+                            <div className="min-w-0 flex-[1_1_18rem]">
+                                <Input
+                                    inputMode="decimal"
+                                    value={ceilingDraft}
+                                    onChange={(event) => setCeilingDraft(event.target.value)}
+                                    onKeyDown={(event) => {
+                                        if (event.key === 'Enter') {
+                                            event.preventDefault();
+                                            saveCeiling();
+                                        }
+                                    }}
+                                    placeholder={t('costCeiling.inputPlaceholder')}
+                                    aria-label={t('costCeiling.nodeTitle')}
+                                    data-testid="fleet-node-cost-ceiling-input"
+                                />
+                            </div>
                             <Button
                                 onClick={saveCeiling}
                                 loading={isPending}

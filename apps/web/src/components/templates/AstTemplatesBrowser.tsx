@@ -66,7 +66,7 @@ export function AstTemplatesBrowser({
                             : 'text-text-secondary dark:text-text-secondary-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark'
                     }`}
                 >
-                    All ({entries.length})
+                    {t('all', { count: entries.length })}
                 </button>
                 {categories.map((cat) => {
                     const count = entries.filter((e) => e.category === cat).length;

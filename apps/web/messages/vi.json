@@ -16,6 +16,7 @@
                 "invalidState": "Trạng thái ủy quyền không hợp lệ. Vui lòng thử đăng nhập lại.",
                 "unsupportedProvider": "Nhà cung cấp xác thực này không được hỗ trợ.",
                 "providerConflict": "Tài khoản nhà cung cấp này đã được liên kết với người dùng khác. Vui lòng sử dụng tài khoản khác hoặc liên hệ hỗ trợ nếu điều này không mong đợi.",
+                "existingAccountUnverified": "Đã có tài khoản dùng email này, nhưng email đó chưa bao giờ được xác thực nên chúng tôi không thể liên kết lượt đăng nhập này với tài khoản đó. Nếu bạn đã tạo tài khoản, hãy đăng nhập theo cách bạn đã dùng khi đó. Nếu không phải bạn, hãy liên hệ hỗ trợ.",
                 "callbackFailed": "Không thể hoàn tất xác thực. Vui lòng thử lại."
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "Bạn giờ có thể đăng nhập với mật khẩu mới."
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "Mật khẩu",
+                "magicLink": "Gửi liên kết qua email cho tôi"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "Chúng tôi sẽ gửi cho bạn liên kết đăng nhập dùng một lần qua email. Không cần mật khẩu.",
+                "worksWhenUnverified": "Việc mở liên kết chứng minh bạn là chủ của địa chỉ này, nên cách này vẫn dùng được ngay cả khi bạn chưa xác thực email.",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "Gửi liên kết đăng nhập",
+                    "submitting": "Đang gửi..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "Kiểm tra hộp thư đến của bạn",
+                    "message": "Nếu tồn tại tài khoản cho {email}, chúng tôi vừa gửi một liên kết đăng nhập đến địa chỉ này. Liên kết hết hạn sau 15 phút.",
+                    "resend": "Gửi liên kết khác"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "Không thể gửi liên kết đăng nhập. Vui lòng thử lại."
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "Đang đăng nhập cho bạn",
+                    "loading": "Đang kiểm tra liên kết đăng nhập của bạn...",
+                    "errorTitle": "Không thể dùng liên kết này",
+                    "errorSubtitle": "Chúng tôi không thể đăng nhập cho bạn bằng liên kết đó.",
+                    "errorBody": "Liên kết đăng nhập của bạn không hợp lệ hoặc đã hết hạn. Liên kết đăng nhập chỉ dùng được một lần và có hiệu lực trong 15 phút.",
+                    "requestNewLink": "Gửi liên kết mới",
+                    "missingToken": "Liên kết đăng nhập này thiếu mã token. Hãy yêu cầu một liên kết mới để tiếp tục."
                 }
+            },
+            "accountDeleted": "Tài khoản của bạn đã bị xóa. Chúng tôi đã gửi thư xác nhận đến địa chỉ email của bạn.",
+            "deleteAccount": {
+                "text": "Bạn muốn xóa tài khoản?",
+                "link": "Yêu cầu liên kết xóa tài khoản"
             }
         },
         "forgotPassword": {
             "title": "Quên mật khẩu của bạn?",
             "subtitle": "Đừng lo, chúng tôi sẽ gửi hướng dẫn đặt lại",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "Kiểm tra email của bạn",
+            "successSubtitle": "Nếu tồn tại tài khoản cho địa chỉ đó, hướng dẫn đặt lại mật khẩu đang được gửi đến",
             "form": {
                 "email": {
                     "label": "Địa chỉ email",
@@ -144,8 +150,8 @@
                 "submitting": "Đang gửi..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "Đã gửi hướng dẫn đặt lại, nếu tài khoản tồn tại",
+                "message": "Nếu tồn tại tài khoản cho {email}, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu đến đó. Nếu địa chỉ chưa được đăng ký, bạn sẽ không nhận được gì, vì vậy hãy kiểm tra kỹ xem có gõ sai không.",
                 "checkSpam": "Nếu bạn không thấy email, hãy kiểm tra thư mục spam."
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "Liên kết Đặt lại Không hợp lệ",
                 "missingTokenMessage": "Liên kết đặt lại mật khẩu không hợp lệ hoặc không đầy đủ. Vui lòng yêu cầu đặt lại mật khẩu mới.",
                 "requestNewLink": "Yêu cầu Liên kết Đặt lại Mới",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "Liên kết đặt lại mật khẩu này đã hết hạn. Liên kết đặt lại có hiệu lực trong một giờ. Hãy yêu cầu một liên kết mới để tiếp tục.",
+                "invalidToken": "Liên kết đặt lại mật khẩu này không còn hiệu lực. Có thể liên kết đã được dùng hoặc đã được thay bằng một liên kết mới hơn. Hãy yêu cầu một liên kết mới để tiếp tục.",
+                "rateLimited": "Quá nhiều lần thử trong thời gian ngắn. Hãy đợi khoảng một phút rồi thử lại. Liên kết đặt lại của bạn vẫn dùng được.",
+                "upstream": "Đã xảy ra sự cố ở phía chúng tôi, không phải do liên kết của bạn. Hãy đợi một lát rồi thử lại; nếu mật khẩu mới đã dùng được, hãy đăng nhập bằng mật khẩu đó."
             },
             "backToLogin": "Quay lại đăng nhập"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "Họ và tên",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "Nguyễn Văn A",
+                    "hint": "Phải có ít nhất {length} ký tự"
                 },
                 "email": {
                     "label": "Địa chỉ email",
@@ -229,7 +235,7 @@
                     "termsLink": "Điều khoản Dịch vụ",
                     "and": "và",
                     "privacyLink": "Chính sách Bảo mật",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "Trước tiên, vui lòng chấp nhận Điều khoản Dịch vụ và Chính sách Bảo mật"
                 },
                 "submit": "Tạo tài khoản",
                 "submitting": "Đang tạo tài khoản..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "Mật khẩu không khớp",
                 "passwordTooShort": "Mật khẩu phải có ít nhất 8 ký tự",
                 "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "Vui lòng chấp nhận Điều khoản Dịch vụ và Chính sách Bảo mật để tiếp tục.",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "Không thể tải các điều khoản",
+                    "message": "Chúng tôi không thể tải Điều khoản Dịch vụ và Chính sách Bảo mật mà bạn cần chấp nhận, nên việc tạo tài khoản đang tạm dừng. Vui lòng thử lại sau giây lát.",
+                    "retry": "Thử lại"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "Gửi lại email xác thực",
+            "subtitle": "Nhập địa chỉ email của bạn, chúng tôi sẽ gửi một liên kết xác thực mới",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "Địa chỉ email",
+                    "placeholder": "Nhập email của bạn"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "Gửi email xác thực",
+                "submitting": "Đang gửi..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "Kiểm tra email của bạn",
+            "successSubtitle": "Nếu địa chỉ đó vẫn cần xác thực, một liên kết mới đang được gửi đến",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "Đã gửi liên kết xác thực, nếu tài khoản cần xác thực",
+                "message": "Nếu tồn tại tài khoản cho {email} và tài khoản đó chưa được xác thực, chúng tôi đã gửi một liên kết xác thực mới đến đó. Nếu địa chỉ chưa được đăng ký hoặc đã được xác thực, bạn sẽ không nhận được gì, vì vậy hãy kiểm tra kỹ xem có gõ sai không.",
+                "checkSpam": "Nếu bạn không thấy email, hãy kiểm tra thư mục spam.",
+                "linkExpiry": "Liên kết xác thực có hiệu lực trong 24 giờ."
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "Không thể gửi email xác thực. Vui lòng thử lại."
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "Đã xác thực?",
+            "backToLogin": "Quay lại đăng nhập",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "Chưa có tài khoản?",
+                "link": "Đăng ký"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "Đã đăng nhập Ever ID với tư cách {email}",
                 "submit": "Tạo tài khoản",
                 "cancel": "Hủy",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "Tài khoản này sẽ được liên kết với ever.co/{handle}"
             },
             "accountExists": {
                 "title": "Bạn đã có tài khoản Ever Works",
@@ -854,6 +860,11 @@
                 "bulkApprovedSkipped": "Đã phê duyệt {approved} hành động, {skipped} đã được quyết định",
                 "bulkApprovedExcluded": "Đã phê duyệt {approved} hành động; {excluded} cần quyết định riêng",
                 "error": "Đã xảy ra lỗi. Vui lòng thử lại."
+            },
+            "seeAll": "Xem tất cả quyết định",
+            "proposal": {
+                "fileEdit": "Nội dung mới được đề xuất cho {file} ({bytes} byte): sẽ được ghi đúng như hiển thị nếu bạn phê duyệt",
+                "escalation": "Đóng yêu cầu chuyển cấp {id}. Việc phê duyệt không khởi động lại công việc đang chờ yêu cầu này."
             }
         },
         "inbox": {
@@ -1048,7 +1059,7 @@
             "emailVerification": {
                 "title": "Xác minh email của bạn",
                 "description": "Chúng tôi đã gửi liên kết xác minh đến địa chỉ email của bạn. Vui lòng kiểm tra hộp thư đến và thư rác.",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "Bạn có thể tiếp tục dùng tài khoản ngay bây giờ, nhưng cần xác nhận địa chỉ này trước khi có thể đăng nhập lại. Chúng tôi đã gửi cho bạn một liên kết qua email. Hãy kiểm tra hộp thư đến và thư mục spam, hoặc gửi lại từ Cài đặt hồ sơ.",
                 "action": "Gửi lại email"
             },
             "verified": {
@@ -1591,7 +1602,9 @@
                 "lastRunCancelled": "đã hủy",
                 "lastRunDispatchFailed": "không thể bắt đầu",
                 "lastRunRecoveredStuck": "đã khôi phục sau khi bị treo",
-                "lastRunUnknown": "không rõ"
+                "lastRunUnknown": "không rõ",
+                "lastRunBudgetBlocked": "bị dừng do ngân sách",
+                "lastRunInterrupted": "bị ngắt"
             },
             "tabs": {
                 "dashboard": "Bảng điều khiển",
@@ -1764,6 +1777,54 @@
                     "propose": "Đề xuất công việc",
                     "noop": "Không làm gì",
                     "observe": "Chỉ quan sát"
+                },
+                "form": {
+                    "identity": "Thông tin cơ bản",
+                    "name": "Tên",
+                    "jobTitle": "Chức danh",
+                    "capabilities": "Khả năng",
+                    "runtime": "Môi trường chạy",
+                    "runtimeHint": "Mô hình, chu kỳ và hành vi khi nhàn rỗi của tác nhân này.",
+                    "aiProvider": "Nhà cung cấp AI",
+                    "accountDefault": "Mặc định của tài khoản",
+                    "customProvider": "Nhập ID nhà cung cấp…",
+                    "customProviderExample": "ví dụ: openrouter",
+                    "model": "Mô hình",
+                    "modelHint": "Để trống để dùng mặc định của nhà cung cấp.",
+                    "modelNeedsProvider": "Hãy chọn nhà cung cấp AI trước.",
+                    "environment": "Môi trường",
+                    "environmentNone": "Không có (mặc định)",
+                    "heartbeatCadence": "Chu kỳ nhịp đập",
+                    "heartbeatCadencePlaceholder": "manual hoặc biểu thức cron",
+                    "customCadence": "Nhập biểu thức cron…",
+                    "idleBehavior": "Hành vi khi nhàn rỗi",
+                    "skillContextTokens": "Số token ngữ cảnh cho kỹ năng",
+                    "pauseAfterFailures": "Số lần thất bại trước khi tạm dừng",
+                    "permissions": "Quyền",
+                    "permissionsHint": "Kiểm soát những gì tác nhân này được phép tự làm.",
+                    "save": "Lưu cài đặt",
+                    "mergePolicy": "Chính sách hợp nhất",
+                    "mergePolicyHint": "Tác nhân này có được hợp nhất các pull request do chính nó mở hay không, và với điều kiện nào."
+                },
+                "cadence": {
+                    "manual": "Thủ công",
+                    "manualHint": "Chỉ chạy khi bạn kích hoạt",
+                    "hourly": "Hàng giờ",
+                    "everySixHours": "Mỗi 6 giờ",
+                    "daily": "Hàng ngày lúc 09:00",
+                    "weekly": "Hàng tuần vào thứ Hai",
+                    "monthly": "Hàng tháng vào ngày 1"
+                },
+                "toast": {
+                    "organizationSaved": "Đã lưu cài đặt tổ chức",
+                    "organizationSaveFailed": "Không thể lưu cài đặt tổ chức",
+                    "saved": "Đã lưu cài đặt tác nhân",
+                    "saveFailed": "Không thể lưu cài đặt",
+                    "paused": "Đã tạm dừng tác nhân",
+                    "pausedDuringRun": "Đã tạm dừng tác nhân. Lượt chạy đang diễn ra vẫn sẽ chạy đến khi hoàn tất.",
+                    "activated": "Đã kích hoạt tác nhân",
+                    "statusFailed": "Không thể cập nhật trạng thái",
+                    "mergePolicySaveFailed": "Không thể lưu chính sách hợp nhất"
                 }
             },
             "guardrails": {
@@ -2098,7 +2159,7 @@
                     "none": "Không có quyền truy cập",
                     "scopes": {
                         "default": "nền tảng",
-                        "tenant": "tenant",
+                        "tenant": "không gian làm việc",
                         "organization": "tổ chức",
                         "work": "Work",
                         "agent": "tác nhân"
@@ -2117,6 +2178,170 @@
             "skillsBlock": {
                 "title": "Skill",
                 "subtitle": "Các Skill mà tác nhân của bạn có thể dùng: Skill đã cài đặt, Skill có trong danh mục và Skill tùy chỉnh do bạn viết."
+            },
+            "overview": {
+                "noTitle": "Chưa đặt chức danh",
+                "scope": "Phạm vi: {scope}",
+                "defaultModel": "mô hình mặc định",
+                "heartbeat": "Nhịp đập",
+                "manual": "Thủ công",
+                "idleBehavior": "Hành vi khi nhàn rỗi",
+                "lastRun": "Chạy lần cuối",
+                "nextHeartbeat": "Nhịp đập tiếp theo",
+                "healthy": "Hoạt động bình thường",
+                "failing": "Các lượt chạy gần đây đang thất bại",
+                "errorCount": "{count, plural, other {# lỗi}}",
+                "pausesAfter": "{count, plural, other {tạm dừng sau # lần thất bại liên tiếp}}",
+                "lastRunStatus": "lượt chạy cuối: {status}",
+                "capabilities": "Khả năng",
+                "capabilitiesEmpty": "Chưa đặt khả năng nào."
+            },
+            "permissions": {
+                "canCreateAgents": "Tạo tác nhân",
+                "canAssignTasks": "Giao Task",
+                "canEditSkills": "Chỉnh sửa kỹ năng",
+                "canEditAgentFiles": "Chỉnh sửa hướng dẫn",
+                "canSpend": "Chi tiêu ngân sách",
+                "canCommitToRepo": "Commit vào kho mã",
+                "canOpenPullRequests": "Mở pull request",
+                "canCallExternalTools": "Gọi công cụ bên ngoài"
+            },
+            "activity": {
+                "title": "Hoạt động",
+                "total": "{count, plural, other {Tổng cộng # lượt chạy}}",
+                "loading": "Đang tải…",
+                "expand": "Mở rộng",
+                "dateTime": "Ngày / Giờ",
+                "type": "Loại",
+                "summary": "Tóm tắt",
+                "duration": "Thời lượng",
+                "status": "Trạng thái",
+                "empty": "Chưa có hoạt động nào. Các lượt chạy và thay đổi trạng thái của tác nhân sẽ được ghi lại tại đây khi bộ điều phối kích hoạt nhịp đập đầu tiên.",
+                "noSummary": "(không có tóm tắt)",
+                "cancel": "Hủy",
+                "loadingDetails": "Đang tải chi tiết lượt chạy…",
+                "detailsFailed": "Không thể tải chi tiết lượt chạy.",
+                "retry": "Thử lại",
+                "run": "Lượt chạy",
+                "created": "Tạo lúc",
+                "started": "Bắt đầu lúc",
+                "finished": "Kết thúc lúc",
+                "task": "Task",
+                "chatMessage": "Tin nhắn trò chuyện",
+                "memorySession": "Phiên bộ nhớ",
+                "error": "Lỗi",
+                "steps": "Các bước ({count})",
+                "stepsEmpty": "Không có nhật ký bước nào được ghi lại cho lượt chạy này.",
+                "metadata": "siêu dữ liệu",
+                "showing": "{total, plural, other {Hiển thị {from} đến {to} trong tổng số # lượt chạy}}",
+                "page": "Trang {page} / {pages}",
+                "previous": "Trước",
+                "next": "Tiếp theo",
+                "events": {
+                    "created": "Đã tạo",
+                    "paused": "Đã tạm dừng",
+                    "resumed": "Đã tiếp tục",
+                    "archived": "Đã lưu trữ",
+                    "unarchived": "Đã bỏ lưu trữ",
+                    "exported": "Đã xuất",
+                    "imported": "Đã nhập",
+                    "budgetExceeded": "Vượt ngân sách",
+                    "blockedOnCredential": "Đang chờ thông tin xác thực",
+                    "runHeld": "Đã tạm giữ lượt chạy",
+                    "runsReleased": "Đã giải phóng lượt chạy",
+                    "runCancelled": "Đã hủy lượt chạy",
+                    "runTriggered": "Đã kích hoạt lượt chạy",
+                    "taskAssigned": "Đã giao Task",
+                    "collaboratorEnabled": "Đã bật cộng tác viên",
+                    "collaboratorDisabled": "Đã tắt cộng tác viên",
+                    "collaboratorRemoved": "Đã gỡ cộng tác viên"
+                },
+                "eventLines": {
+                    "created": "Đã tạo tác nhân <time></time>",
+                    "paused": "Đã tạm dừng tác nhân <time></time>",
+                    "resumed": "Đã tiếp tục tác nhân <time></time>",
+                    "archived": "Đã lưu trữ tác nhân <time></time>",
+                    "unarchived": "Đã bỏ lưu trữ tác nhân <time></time>",
+                    "exported": "Đã xuất tác nhân <time></time>",
+                    "imported": "Đã nhập tác nhân <time></time>",
+                    "budgetExceeded": "Tác nhân đã vượt ngân sách <time></time>",
+                    "blockedOnCredential": "Tác nhân bị chặn vì chờ thông tin xác thực <time></time>",
+                    "runHeld": "Đã tạm giữ lượt chạy của tác nhân <time></time>",
+                    "runsReleased": "Đã giải phóng các lượt chạy của tác nhân <time></time>",
+                    "runCancelled": "Đã hủy lượt chạy của tác nhân <time></time>",
+                    "runTriggered": "Đã kích hoạt lượt chạy của tác nhân <time></time>",
+                    "taskAssigned": "Đã giao Task cho tác nhân <time></time>",
+                    "collaboratorEnabled": "Đã bật cộng tác viên của tác nhân <time></time>",
+                    "collaboratorDisabled": "Đã tắt cộng tác viên của tác nhân <time></time>",
+                    "collaboratorRemoved": "Đã gỡ cộng tác viên của tác nhân <time></time>",
+                    "other": "Sự kiện của tác nhân: {event} <time></time>"
+                }
+            },
+            "agentInbox": {
+                "title": "Hộp thư đến",
+                "summary": "{count, plural, other {Email đến và đi của tác nhân này. Có # thư.}}",
+                "compose": "Soạn thư",
+                "empty": "Chưa có thư nào. Hãy gán một địa chỉ email nhận cho tác nhân này trong Cài đặt → Tích hợp → Địa chỉ email để bắt đầu nhận thư.",
+                "direction": "Chiều",
+                "from": "Từ",
+                "to": "Đến",
+                "cc": "Cc",
+                "subject": "Tiêu đề",
+                "when": "Thời gian",
+                "status": "Trạng thái",
+                "message": "Nội dung",
+                "optional": "(không bắt buộc)",
+                "inboundShort": "đến",
+                "outboundShort": "đi",
+                "inbound": "thư đến",
+                "outbound": "thư đi",
+                "via": "qua {provider}",
+                "back": "Quay lại Hộp thư đến",
+                "bodyTitle": "Nội dung thư",
+                "sent": "Đã gửi ✓ (ID nhà cung cấp: {id})",
+                "send": "Gửi",
+                "sending": "Đang gửi…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "Cần có ít nhất một người nhận.",
+                    "invalidTo": "Địa chỉ người nhận không hợp lệ: {address}",
+                    "invalidCc": "Địa chỉ Cc không hợp lệ: {address}",
+                    "subjectRequired": "Cần nhập tiêu đề.",
+                    "bodyRequired": "Cần nhập nội dung thư.",
+                    "sendFailed": "Gửi thất bại. Vui lòng thử lại."
+                }
+            },
+            "skillBindings": {
+                "title": "Kỹ năng",
+                "count": "{count, plural, other {# liên kết đang hoạt động}}",
+                "empty": "Chưa có kỹ năng nào được gắn. Hãy gắn một kỹ năng vào tác nhân này từ trang chi tiết kỹ năng.",
+                "priority": "ưu tiên {priority}",
+                "binding": "gắn với: {target}",
+                "removeTitle": "Gỡ liên kết",
+                "remove": "Gỡ",
+                "targetAgent": "Tác nhân"
+            },
+            "instructions": {
+                "conflict": "Có một chỉnh sửa khác diễn ra cùng lúc. Hãy làm mới để tải phiên bản mới nhất, rồi áp dụng lại thay đổi của bạn.",
+                "saveFailed": "Lưu thất bại. Hãy kiểm tra kết quả quét thông tin bí mật, giới hạn kích thước (64 KB) hoặc mạng rồi thử lại."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Chức danh (không bắt buộc)",
+                "comingSoon": "{description} (sắp ra mắt)",
+                "scopeWithParent": "Phạm vi <strong>{scope}</strong>: <strong>{parent}</strong>",
+                "managerFailed": "Đã tạo tác nhân, nhưng không thể đặt người quản lý cho tác nhân",
+                "teamFailed": "Đã tạo tác nhân, nhưng không thể thêm tác nhân vào nhóm",
+                "failed": "Không thể tạo tác nhân",
+                "scopeOnly": "Phạm vi: <strong>{scope}</strong>"
+            },
+            "scorecardEditor": {
+                "removeMetric": "Xóa {label}",
+                "removeUnnamedMetric": "Xóa chỉ số"
+            },
+            "templatesPage": {
+                "title": "Mẫu tác nhân",
+                "back": "Tác nhân",
+                "description": "Các tác nhân dựng sẵn mà bạn có thể tạo chỉ với một cú nhấp. Nhấp vào “Sử dụng mẫu” để mở quy trình tạo mới với nội dung đã được điền sẵn."
             }
         },
         "runsPage": {
@@ -2316,7 +2541,7 @@
             "list": {
                 "newTask": "+ Task mới",
                 "noDescription": "Chưa có mô tả",
-                "kanban": "Kanban",
+                "kanban": "Bảng Kanban",
                 "list": "Danh sách",
                 "filter": {
                     "status": "Trạng thái",
@@ -2336,7 +2561,7 @@
                     "previous": "Trước",
                     "next": "Tiếp theo"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "Duyệt mẫu"
             },
             "newDialog": {
                 "title": "Tạo Task mới",
@@ -2349,6 +2574,11 @@
                 "labelsPlaceholder": "phân cách bằng dấu phẩy",
                 "labelsTooLong": "Nhãn dài hơn {max} ký tự sẽ được rút gọn còn {max} ký tự đầu.",
                 "descriptionTooLong": "Với mẫu quy trình, phần mô tả chỉ được dài tối đa {max} ký tự (hiện có {count}). Hãy rút ngắn.",
+                "dueDate": "Hạn chót",
+                "startDate": "Ngày bắt đầu",
+                "estimateMinutes": "Thời gian ước tính (phút)",
+                "errorStartAfterDue": "Ngày bắt đầu không được sau hạn chót.",
+                "errorEstimate": "Thời gian ước tính phải là số phút nguyên từ 0 đến 525600.",
                 "labelsHint": "Phân tách nhiều nhãn bằng dấu phẩy.",
                 "labelsAutoHint": "Được lấy từ tiêu đề cho đến khi bạn chỉnh sửa. Phân tách nhiều nhãn bằng dấu phẩy.",
                 "organize": "Sắp xếp",
@@ -2369,27 +2599,27 @@
                 "createError": "Không thể tạo nhiệm vụ",
                 "cancel": "Hủy",
                 "create": "Tạo",
-                "acceptanceChecks": "Acceptance checks",
-                "acceptanceChecksHint": "Commands that must exit 0 before this Task's agent work can open a pull request. Leave empty to inherit the Work's default checks.",
-                "maxGateAttempts": "Max gate attempts",
-                "maxGateAttemptsInherit": "Inherit from Work",
-                "modeLabel": "What to create",
-                "modeBlank": "Blank task",
-                "modeTemplate": "From template",
-                "template": "Workflow template",
-                "templateOption": "{name} — {steps} steps",
-                "templatesEmpty": "No workflow templates available",
-                "templatesLoadError": "Failed to load workflow templates",
-                "templateRequired": "Pick a workflow template first.",
-                "branchName": "Branch name (optional)",
+                "acceptanceChecks": "Kiểm tra chấp nhận",
+                "acceptanceChecksHint": "Các lệnh phải thoát với mã 0 trước khi Agent có thể mở pull request cho Task này. Để trống để kế thừa các kiểm tra mặc định của Work.",
+                "maxGateAttempts": "Số lần thử cổng tối đa",
+                "maxGateAttemptsInherit": "Kế thừa từ Work",
+                "modeLabel": "Nội dung cần tạo",
+                "modeBlank": "Task trống",
+                "modeTemplate": "Từ mẫu",
+                "template": "Mẫu quy trình",
+                "templateOption": "{name} ({steps} bước)",
+                "templatesEmpty": "Không có mẫu quy trình nào",
+                "templatesLoadError": "Không thể tải mẫu quy trình",
+                "templateRequired": "Hãy chọn một mẫu quy trình trước.",
+                "branchName": "Tên nhánh (không bắt buộc)",
                 "branchNamePlaceholder": "feat/my-feature",
-                "willCreate": "Will create a parent Task plus {steps} sub-tasks:",
-                "stepApproval": "approval",
-                "featureName": "Feature name",
-                "featureDescription": "Feature description",
-                "createFromTemplate": "Create workflow",
-                "extraRepos": "Also work in",
-                "extraReposHint": "Optional. Repositories checked here are checked out next to the Work's repository when the task runs on one of your machines; each one that changes gets its own pull request. The agent's attached repositories are included automatically."
+                "willCreate": "Sẽ tạo một Task cha cùng {steps} Task con:",
+                "stepApproval": "phê duyệt",
+                "featureName": "Tên tính năng",
+                "featureDescription": "Mô tả tính năng",
+                "createFromTemplate": "Tạo quy trình",
+                "extraRepos": "Làm việc thêm trong",
+                "extraReposHint": "Không bắt buộc. Các kho lưu trữ được chọn ở đây sẽ được checkout cạnh kho lưu trữ của Work khi Task chạy trên một máy của bạn; mỗi kho có thay đổi sẽ có pull request riêng. Các kho lưu trữ đã đính kèm vào Agent được tự động đưa vào."
             },
             "detail": {
                 "moveTo": "Di chuyển đến",
@@ -2443,32 +2673,33 @@
                     "error": "Không thể xóa nhiệm vụ"
                 },
                 "runControls": {
-                    "title": "Run controls",
-                    "liveHint": "This run is live. Send a message to steer it — the agent picks it up between steps.",
-                    "fleetLiveHint": "This run is executing on a fleet node, which cannot take messages mid-run. If the agent needs you it pauses with a question in your Inbox; otherwise let it finish.",
-                    "parkedHint": "This run is parked. Resume it to continue the same session, optionally with a new instruction.",
-                    "waitingForAnswer": "The agent paused this run with a question for you.",
-                    "answerInInbox": "Answer it in the Inbox",
+                    "title": "Điều khiển lượt chạy",
+                    "liveHint": "Lượt chạy này đang diễn ra. Gửi tin nhắn để điều hướng nó: Agent sẽ nhận tin nhắn giữa các bước.",
+                    "fleetLiveHint": "Lượt chạy này đang thực thi trên một node Fleet, nơi không thể nhận tin nhắn giữa chừng. Nếu cần bạn, Agent sẽ tạm dừng và để lại câu hỏi trong Hộp thư đến của bạn; nếu không, hãy để nó chạy xong.",
+                    "parkedHint": "Lượt chạy này đang tạm hoãn. Hãy tiếp tục để chạy tiếp cùng phiên, có thể kèm một chỉ dẫn mới.",
+                    "waitingForAnswer": "Agent đã tạm dừng lượt chạy này kèm một câu hỏi dành cho bạn.",
+                    "answerInInbox": "Trả lời trong Hộp thư đến",
                     "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
-                    "steerPlaceholder": "Message the running agent…",
-                    "resumePlaceholder": "Optional instruction to resume with…",
-                    "steer": "Steer",
-                    "interrupt": "Interrupt",
-                    "resume": "Resume",
-                    "attach": "Attach",
-                    "attachHint": "Open this run's live terminal session",
-                    "awaitingInput": "Awaiting input",
-                    "confirmInterrupt": "Ask this agent to stop after its current step? It will finish with a summary of the work done so far.",
-                    "steerInjected": "Message delivered to the running agent.",
-                    "steerNeedsNewRun": "That run already finished, so the message was not delivered. Mention the agent in the conversation to start a new run.",
-                    "interruptRequested": "Interrupt requested — the agent will stop after its current step.",
-                    "resumeDispatched": "Resumed — a new run is picking up the same session.",
-                    "resumeQueued": "Resume queued — it starts as soon as a concurrency slot frees up.",
-                    "genericError": "That run control could not be applied."
+                    "steerPlaceholder": "Nhắn cho Agent đang chạy…",
+                    "resumePlaceholder": "Chỉ dẫn khi tiếp tục (không bắt buộc)…",
+                    "steer": "Điều hướng",
+                    "interrupt": "Ngắt",
+                    "resume": "Tiếp tục",
+                    "attach": "Kết nối",
+                    "attachHint": "Mở phiên dòng lệnh trực tiếp của lượt chạy này",
+                    "awaitingInput": "Đang chờ dữ liệu nhập",
+                    "confirmInterrupt": "Yêu cầu Agent này dừng sau bước hiện tại? Nó sẽ kết thúc kèm bản tóm tắt công việc đã làm đến lúc này.",
+                    "steerInjected": "Đã gửi tin nhắn tới Agent đang chạy.",
+                    "steerNeedsNewRun": "Lượt chạy đó đã kết thúc nên tin nhắn chưa được gửi. Hãy nhắc đến Agent trong cuộc trò chuyện để bắt đầu một lượt chạy mới.",
+                    "interruptRequested": "Đã yêu cầu ngắt: Agent sẽ dừng sau bước hiện tại.",
+                    "resumeDispatched": "Đã tiếp tục: một lượt chạy mới đang tiếp nối cùng phiên.",
+                    "resumeQueued": "Đã xếp lệnh tiếp tục vào hàng đợi: lượt chạy sẽ bắt đầu ngay khi có một suất chạy đồng thời trống.",
+                    "genericError": "Không thể áp dụng thao tác điều khiển lượt chạy đó.",
+                    "allDecisions": "Xem mọi quyết định của Task này"
                 },
-                "attachmentAttachAs": "Attach as",
-                "attachmentRoleInitial": "Input",
-                "attachmentRoleResult": "Result",
+                "attachmentAttachAs": "Đính kèm dưới dạng",
+                "attachmentRoleInitial": "Đầu vào",
+                "attachmentRoleResult": "Kết quả",
                 "missionNone": "Không có Nhiệm vụ",
                 "missionPlaceholder": "Chọn một Nhiệm vụ…",
                 "missionUpdateError": "Không thể cập nhật Nhiệm vụ",
@@ -2479,8 +2710,8 @@
                 "openMission": "Mở Nhiệm vụ này",
                 "openIdea": "Mở Ý tưởng này",
                 "openAgent": "Mở Agent này",
-                "extraRepos": "Also in",
-                "extraReposUpdateError": "Failed to update the extra repositories",
+                "extraRepos": "Kho lưu trữ bổ sung",
+                "extraReposUpdateError": "Không thể cập nhật các kho lưu trữ bổ sung",
                 "systemAuthor": "Ever Works"
             },
             "recurring": {
@@ -2619,10 +2850,10 @@
                 "guardRefusalTitle": "Cơ chế bảo vệ thay đổi của một App Work đã chặn nhánh này"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "Đã qua cổng",
+                "red": "Không qua cổng",
+                "skipped": "Đã bỏ qua cổng",
+                "none": "Không có kiểm tra"
             },
             "decisionConflicts": {
                 "title": "Điều này có thể mở lại {count} quyết định đã chốt",
@@ -2724,10 +2955,10 @@
                 "approvalCount": "{approved} trên {total} người phê duyệt đã chấp thuận"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "Hoạt động",
+                "empty": "Chưa có hoạt động nào được ghi lại cho Task này.",
+                "viewRuns": "Xem lượt chạy",
+                "truncated": "Đang hiển thị {shown} trên {total} mục"
             },
             "templates": {
                 "workflowsSection": "Quy trình của tôi",
@@ -2740,10 +2971,10 @@
                 "requiresApproval": "Cần phê duyệt"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "Đang tải kho lưu trữ…",
+                "loadError": "Không thể tải các kho lưu trữ của bạn.",
+                "empty": "Danh mục của bạn chưa có kho lưu trữ nào.",
+                "emptyLink": "Thêm trong Cài đặt → Kho lưu trữ"
             },
             "proposeUpstream": {
                 "action": "Đề xuất lên dự án gốc",
@@ -3030,8 +3261,8 @@
                 "installFailed": "Cài đặt thất bại"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
-                "new": "New Skill",
+                "summary": "{count, plural, =0 {Chưa có kỹ năng nào tự viết.} other {# kỹ năng tự viết.}}",
+                "new": "Skill mới",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
@@ -3199,6 +3430,7 @@
             "title": "Templates",
             "subtitle": "Các điểm khởi đầu được xây dựng sẵn cho Agents, Skills, và Tasks.",
             "empty": "Chưa có mẫu nào có sẵn.",
+            "all": "Tất cả ({count, number})",
             "useTemplate": "Sử dụng mẫu",
             "browse": "Duyệt mẫu",
             "entity": {
@@ -3401,26 +3633,26 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Chi tiêu hiện tại",
+            "cap": "Hạn mức hằng tháng",
+            "noCap": "Chưa đặt hạn mức",
+            "percentUsed": "Đã dùng {percent}%",
+            "blocked": "Vượt hạn mức: đã bị chặn",
+            "overCap": "Vượt hạn mức",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "Đang hiển thị 100 Works gần đây nhất của bạn. Mở trang Works để xem danh sách đầy đủ.",
+                "title": "Works đính kèm",
+                "empty": "Chưa có Work nào được đính kèm vào Sứ mệnh này. Hãy đính kèm một Work bên dưới.",
+                "attachTitle": "Đính kèm một Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "Chọn một Work",
+                "relationLabel": "Quan hệ",
+                "attach": "Đính kèm",
+                "detach": "Gỡ",
                 "detachDialog": {
                     "title": "Gỡ Công việc này?",
                     "body": "{title} sẽ được gỡ khỏi Nhiệm vụ này. Bản thân Công việc không bao giờ bị thay đổi — thao tác này chỉ xóa liên kết.",
@@ -3429,59 +3661,59 @@
                     "detaching": "Đang gỡ…",
                     "error": "Không thể gỡ Công việc"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "Bạn chưa có Work nào để đính kèm.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Đã tạo",
+                    "improves": "Cải thiện",
+                    "operates": "Vận hành",
+                    "markets": "Tiếp thị",
+                    "researches": "Nghiên cứu",
+                    "retires": "Ngừng hoạt động"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "Đã đính kèm Work",
+                    "attachError": "Không thể đính kèm Work",
+                    "detached": "Đã gỡ Work",
+                    "detachError": "Không thể gỡ Work"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "Quay lại Sứ mệnh",
             "tabs": {
                 "overview": "Tổng quan",
                 "tasks": "Nhiệm vụ",
                 "agents": "Tác nhân"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "Theo lịch",
+                "oneShot": "Một lần",
+                "cloned": "Đã nhân bản",
+                "clonedTooltip": "Sứ mệnh này là bản fork đầy đủ của một Sứ mệnh khác"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "Cài đặt Sứ mệnh",
+                "guardrails": "Ghi đè rào chắn",
+                "liveRuns": "Lượt chạy đang diễn ra",
+                "ideas": "Ý tưởng",
+                "relatedWorks": "Works liên quan",
+                "inheritedWorks": "Works liên quan (kế thừa)",
+                "activity": "Hoạt động",
+                "spend": "Chi tiêu theo thời gian"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "Lịch chạy (cron, UTC)",
+                "autoBuildWorks": "Tự động dựng Works từ các Ý tưởng được tạo",
+                "capInherit": "Kế thừa giới hạn mặc định cấp người dùng",
+                "outstandingCap": "Giới hạn Ý tưởng chờ xử lý (-1 = không giới hạn)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "Chỉnh sửa",
+                "saveSettings": "Lưu cài đặt",
+                "pause": "Tạm dừng",
+                "resume": "Tiếp tục",
+                "complete": "Hoàn thành",
+                "delete": "Xóa",
+                "runNow": "Chạy ngay",
+                "clone": "Nhân bản"
             },
             "deleteDialog": {
                 "title": "Xóa Nhiệm vụ này?",
@@ -3492,79 +3724,79 @@
                 "error": "Không thể xóa Nhiệm vụ"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "Chỉnh sửa Sứ mệnh",
                 "description": "Thay đổi tiêu đề và mô tả. Mô tả được lưu dưới dạng Markdown: dùng nút chuyển Văn bản định dạng / Markdown để chọn trình soạn thảo và kéo hộp để đổi kích thước.",
-                "saved": "Mission updated"
+                "saved": "Đã cập nhật Sứ mệnh"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "Sứ mệnh này đang dùng các thiết lập ghi đè rào chắn tùy chỉnh.",
+                "inheriting": "Chưa đặt ghi đè nào: đang dùng rào chắn Work Agent chung của bạn."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "Không có lượt chạy nào đang diễn ra."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "Sứ mệnh này chưa tạo Ý tưởng nào."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "Chưa có Works nào được dựng từ các Ý tưởng của Sứ mệnh này."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "Kế thừa từ",
+                "empty": "Sứ mệnh nguồn không có Works nào để kế thừa."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "Dòng thời gian hoạt động sẽ xuất hiện tại đây khi các tick của Sứ mệnh bắt đầu chạy."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "Biểu đồ chi tiêu sẽ xuất hiện tại đây khi ngân sách được thiết lập."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "Nhân bản Sứ mệnh này",
+                "description": "Bản fork đầy đủ: sao chép siêu dữ liệu và các Ý tưởng chưa bị loại bỏ (ở trạng thái Đang chờ). Works KHÔNG được nhân bản, chúng vẫn được đính kèm vào Sứ mệnh gốc.",
+                "titleLabel": "Tiêu đề cho Sứ mệnh mới (không bắt buộc)",
+                "cancel": "Hủy",
+                "confirm": "Nhân bản Sứ mệnh"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "Hoàn thành Sứ mệnh này",
+                "description": "Có thể ghi lại phán quyết kết luận cho Sứ mệnh này. “Không có phán quyết” sẽ hoàn thành Sứ mệnh mà không ghi lại kết quả.",
+                "outcomeLabel": "Kết quả (không bắt buộc)",
+                "noVerdict": "Không có phán quyết",
+                "cancel": "Hủy",
+                "confirm": "Hoàn thành Sứ mệnh"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "Thành công",
+                "partially_succeeded": "Thành công một phần",
+                "failed": "Thất bại",
+                "cancelled": "Đã hủy",
+                "superseded": "Đã bị thay thế"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "Kết quả được ghi lại khi Sứ mệnh này hoàn thành",
+            "completedAtLabel": "Hoàn thành lúc",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "Đã lưu cài đặt Sứ mệnh",
+                "settingsError": "Không thể lưu cài đặt",
+                "paused": "Đã tạm dừng Sứ mệnh",
+                "pauseError": "Không thể tạm dừng",
+                "resumed": "Đã tiếp tục Sứ mệnh",
+                "resumeError": "Không thể tiếp tục",
+                "completed": "Đã đánh dấu Sứ mệnh là hoàn thành",
+                "completeError": "Không thể hoàn thành",
+                "deleted": "Đã xóa Sứ mệnh",
+                "deleteError": "Không thể xóa",
+                "runNowError": "Không thể chạy ngay",
+                "cloned": "Đã nhân bản: mang theo {ideasCloned} Ý tưởng, bỏ qua {ideasSkipped} Ý tưởng đã loại bỏ.",
+                "cloneError": "Không thể nhân bản Sứ mệnh",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "Đã xếp lệnh chạy ngay vào hàng đợi (phần giữ chỗ)",
+                    "queued": "Đã xếp tick vào hàng đợi",
+                    "spawned": "Đã tạo Ý tưởng mới",
+                    "cap-hit": "Đã đạt giới hạn Ý tưởng chờ xử lý; không tạo thêm gì",
+                    "no-ideas": "Tick đã chạy nhưng không tạo Ý tưởng nào",
+                    "failed": "Chạy ngay thất bại",
+                    "cron-no-match": "Tick đã chạy (bỏ qua cron)",
                     "tasks-filed": "Đã ghi các tác vụ vào App Works hoặc Repository Works của Nhiệm vụ.",
                     "no-tasks": "Không có gì mới để ghi vào App Works hoặc Repository Works của Nhiệm vụ.",
                     "spawned-and-tasks-filed": "Đã tạo Ý tưởng mới và ghi các tác vụ vào App Works hoặc Repository Works của Nhiệm vụ."
@@ -3624,19 +3856,19 @@
                 "next": "Tiếp"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "Nhóm và Agent",
+                "loading": "Đang tải…",
+                "unavailable": "Không thể tải danh sách những ai làm việc cho Sứ mệnh này.",
+                "empty": "Chưa có Nhóm nào phụ trách Sứ mệnh này, và cũng không có Agent nào được giới hạn trong Sứ mệnh này hoặc các Works đính kèm của nó.",
+                "teamNoAgents": "Không có Agent nào trong Nhóm này mà bạn có thể xem.",
+                "otherAgents": "Các Agent khác",
+                "agents": "Các Agent",
+                "viaMission": "Giới hạn trong Sứ mệnh này",
+                "viaWork": "Làm việc trên {name}",
+                "viaWorkUnnamed": "Làm việc trên một Work đính kèm",
+                "neverRan": "Chưa từng chạy",
+                "viaStandingTasks": "Task định kỳ trên {name}",
+                "viaStandingTasksUnnamed": "Task định kỳ trên một Work đính kèm"
             }
         },
         "ideasPage": {
@@ -3875,7 +4107,8 @@
                 "title": "Thông báo",
                 "empty": "Không có thông báo mới",
                 "fetchFailed": "Không tải được thông báo",
-                "dismissFailed": "Không thể xóa thông báo"
+                "dismissFailed": "Không thể xóa thông báo",
+                "settingsLink": "Cài đặt thông báo →"
             },
             "help": {
                 "title": "Trợ giúp & Tài nguyên",
@@ -3903,7 +4136,11 @@
                     "search": "Tìm kiếm công việc",
                     "newWork": "Tạo công việc mới",
                     "help": "Mở trợ giúp",
-                    "hint": "Sử dụng Cmd trên Mac hoặc Ctrl trên Windows/Linux"
+                    "hint": "Sử dụng Cmd trên Mac hoặc Ctrl trên Windows/Linux",
+                    "palette": "Mở tìm kiếm và lệnh",
+                    "paletteSlash": "Mở tìm kiếm và lệnh (ngoài các ô nhập văn bản)",
+                    "paletteNavigate": "Di chuyển qua các kết quả tìm kiếm",
+                    "paletteFilter": "Thu hẹp kết quả tìm kiếm về một nhóm"
                 },
                 "links": {
                     "title": "Tài nguyên",
@@ -3943,6 +4180,98 @@
                     "operational": "Tất cả hệ thống đang hoạt động",
                     "environment": "Môi trường"
                 }
+            }
+        },
+        "whatsNew": {
+            "title": "Có gì mới",
+            "controlLabel": "Có gì mới",
+            "controlLabelUnread": "Có gì mới: {count} mục chưa đọc",
+            "close": "Đóng “Có gì mới”",
+            "subtitleUnread": "{count} bản cập nhật bạn chưa đọc",
+            "subtitleUnreadOne": "1 bản cập nhật bạn chưa đọc",
+            "subtitleCaughtUp": "Bạn đã đọc hết",
+            "markAllRead": "Đánh dấu tất cả là đã đọc",
+            "markedAllRead": "Bạn đã đọc hết",
+            "unread": "Chưa đọc",
+            "pinned": "Đã ghim",
+            "filters": {
+                "label": "Lọc bản cập nhật theo mảng",
+                "all": "Tất cả",
+                "agents": "Tác nhân và sứ mệnh",
+                "decisions": "Quyết định và an toàn",
+                "knowledge": "Tri thức và Memory",
+                "connections": "Kết nối và máy tính",
+                "costs": "Lượt chạy và chi phí",
+                "platform": "Nền tảng",
+                "emptyTooltip": "Chưa có bản cập nhật nào trong mảng này"
+            },
+            "kinds": {
+                "new": "Mới",
+                "improved": "Cải tiến",
+                "fixed": "Đã sửa",
+                "security": "Bảo mật"
+            },
+            "empty": {
+                "title": "Chưa có bản cập nhật nào",
+                "description": "Các bản phát hành mới sẽ hiển thị ở đây."
+            },
+            "emptyFiltered": {
+                "title": "Chưa có gì ở đây",
+                "description": "Không có bản cập nhật nào trong “{category}”.",
+                "action": "Hiển thị tất cả bản cập nhật"
+            },
+            "error": {
+                "title": "Không thể tải các bản cập nhật.",
+                "retry": "Thử lại"
+            }
+        },
+        "helpCenter": {
+            "title": "Trợ giúp",
+            "tabLabel": "Hướng dẫn sử dụng",
+            "openTooltip": "Trợ giúp: nhấn ?",
+            "close": "Đóng trợ giúp",
+            "searchLabel": "Tìm trong hướng dẫn sử dụng",
+            "searchPlaceholder": "Tìm trong hướng dẫn sử dụng…",
+            "clearSearch": "Xóa tìm kiếm",
+            "onThisScreen": "Về trang này",
+            "browse": "Duyệt",
+            "articleCount": "{count, plural, other {# bài viết}}",
+            "resultCount": "{count, plural, other {# kết quả}}",
+            "noResults": "Không có kết quả nào cho “{query}”.",
+            "back": "Quay lại Trợ giúp",
+            "reviewedOn": "Ngày rà soát: {date}",
+            "onThisPage": "Nội dung trang này",
+            "related": "Bài viết liên quan",
+            "openScreen": "Mở “{screen}”",
+            "buildStamp": "Hướng dẫn sử dụng cho bản dựng {version} · {commit}",
+            "openFullPage": "Mở toàn trang",
+            "pageSubtitle": "Hướng dẫn sử dụng cho bản dựng bạn đang chạy.",
+            "englishOnly": "Bài viết này chỉ có bằng tiếng Anh.",
+            "headingMoved": "Mục đó đã được chuyển đi. Đây là toàn bộ bài viết.",
+            "dismiss": "Đóng",
+            "externalLink": "Mở bên ngoài ứng dụng",
+            "loadingArticle": "Đang tải bài viết…",
+            "bodyUnavailable": "Toàn văn bài viết này hiện không khả dụng.",
+            "readOnDocsSite": "Đọc trên trang tài liệu",
+            "retry": "Thử lại",
+            "sections": {
+                "startHere": "Bắt đầu tại đây",
+                "runningTheLoop": "Vận hành chu trình làm việc",
+                "yourAgents": "Tác nhân của bạn",
+                "setupAndConnections": "Thiết lập và kết nối",
+                "moneyAndLimits": "Chi phí và giới hạn",
+                "whenSomethingGoesWrong": "Khi có sự cố"
+            },
+            "notInBuild": {
+                "title": "Bài viết đó không có trong bản dựng này.",
+                "body": "Bản triển khai này đang chạy {version}. Bài viết mà liên kết dẫn tới có thể được thêm vào sau, hoặc đã bị gỡ.",
+                "bodyUnknownVersion": "Bài viết mà liên kết dẫn tới có thể được thêm vào sau, hoặc đã bị gỡ.",
+                "suggestions": "Có phải ý bạn là những bài này?",
+                "browseAll": "Duyệt tất cả bài viết"
+            },
+            "link": {
+                "howThisWorks": "Cách hoạt động",
+                "whyAmISeeingThis": "Vì sao tôi thấy nội dung này?"
             }
         },
         "activity": {
@@ -4505,7 +4834,7 @@
                 "pinLimit": "Giới hạn là sáu ghim. Hãy bỏ ghim một mục trước.",
                 "moveUp": "Di chuyển lên",
                 "moveDown": "Di chuyển xuống",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ứng dụng Ever",
                 "sectionWorksShort": "Ứng dụng của bạn",
                 "exposureOffAction": "Bị ẩn bởi Công việc · Bật trong cài đặt của Công việc",
                 "showToggleLabel": "Hiển thị {name}",
@@ -5427,7 +5756,7 @@
                     "expiresAt": "Hết hạn",
                     "expired": "Đã hết hạn",
                     "revoke": "Thu hồi",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Đã xoay vòng",
                     "revoked": "Đã thu hồi token đăng ký.",
                     "revokeTitle": "Thu hồi token đăng ký này?",
                     "revokeDescription": "Token sẽ ngừng hoạt động ngay lập tức. Máy được cấp token này sẽ không thể đăng ký cho đến khi bạn cấp token mới.",
@@ -6599,18 +6928,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Tổng số Sứ mệnh",
+            "totalIdeas": "Tổng số Ý tưởng",
             "totalWorks": "Tổng công việc",
             "totalItems": "Tổng mục",
             "activeWebsites": "Trang web hoạt động",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Chi tiêu tháng này",
             "fromLastMonth": "từ tháng trước",
             "teams": "Nhóm",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Agent",
+            "agentsActive": "Đang hoạt động: {count}",
+            "tasksInFlight": "Task đang thực hiện",
+            "tasksBlocked": "Bị chặn: {count}",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6640,40 +6969,57 @@
                     "title": "Vượt ngân sách",
                     "subtitle": "Chi tiêu tài khoản đã đạt giới hạn"
                 }
-            }
+            },
+            "alsoBroken": "Các sự cố khác"
         },
         "soon": {
             "title": "Sắp tới",
             "more": "+{n} khác",
             "source": {
-                "work": "Công việc",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "work": "Work",
+                "mission": "Sứ mệnh",
+                "recurringTask": "nhiệm vụ định kỳ",
+                "agentHeartbeat": "nhịp đập",
+                "workSchedule": "lịch của Work",
+                "missionTick": "lượt sứ mệnh",
+                "sourceValidation": "kiểm tra nguồn",
+                "dataSync": "đồng bộ dữ liệu",
+                "inboundTrigger": "trình kích hoạt",
+                "nodeSchedule": "lịch của máy tính",
+                "appUpstreamSync": "đồng bộ kho nguồn"
+            },
+            "todayTitle": "Hôm nay",
+            "ranAt": "đã chạy lúc {time}",
+            "emptyTitle": "Hôm nay không có gì được lên lịch.",
+            "emptyAction": "Thiết lập lịch trình",
+            "nothingElse": "Hôm nay không còn gì khác được lên lịch.",
+            "statusPaused": "tạm dừng",
+            "statusError": "lỗi",
+            "ranLabel": "Đã chạy hôm nay"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Mức sử dụng nền tảng",
             "description": "Chi tiêu của mọi người dùng và mọi công việc trong kỳ hiện tại. Chỉ dành cho nhà vận hành tự lưu trữ.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
+            "totalSpend": "Tổng chi tiêu: {amount}",
+            "empty": "Không có mức sử dụng nào được ghi nhận trong kỳ này.",
+            "columnUser": "Người dùng",
             "columnEmail": "Email",
-            "columnWork": "Công việc",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnWork": "Work",
+            "columnUnits": "Đơn vị",
+            "columnCost": "Chi phí",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "Chi tiêu trong {period}",
+            "overviewProgressLabel": "{percent}% của hạn mức {cap}",
+            "overviewOverageSuffix": " (cho phép vượt hạn mức)",
+            "overviewEmpty": "Chưa đặt hạn mức hằng tháng. Hãy thêm hạn mức trong Ngân sách và mức sử dụng để bật cảnh báo.",
+            "topPluginsTitle": "Các plugin chi tiêu nhiều nhất",
+            "topPluginsEmpty": "Chưa có mức sử dụng nào được ghi nhận trong kỳ này.",
+            "trendTitle": "Chi tiêu hằng ngày: {period}",
+            "trendEmpty": "Chưa có mức sử dụng nào được ghi nhận trong kỳ này.",
+            "trendDayLabel": "Ngày {day}"
         },
         "workCard": {
             "status": {
@@ -6715,27 +7061,133 @@
             "createButton": "Tạo công việc"
         },
         "workDetail": {
+            "pause": {
+                "badge": "Đã tạm dừng",
+                "badgeTooltip": "Đã tạm dừng: không có gì mới bắt đầu cho Work này cho đến khi nó được tiếp tục",
+                "pause": "Tạm dừng",
+                "resume": "Tiếp tục",
+                "dialogTitle": "Tạm dừng {name}",
+                "dialogDescription": "Những gì đang chạy sẽ chạy đến khi hoàn tất. Không có gì mới bắt đầu cho Work này (cập nhật theo lịch, đồng bộ, kiểm tra, lượt chạy của tác nhân cho các tác vụ của Work) cho đến khi bạn tiếp tục.",
+                "reasonLabel": "Ghi chú (tùy chọn)",
+                "reasonPlaceholder": "Lý do tạm dừng",
+                "cancel": "Hủy",
+                "confirm": "Tạm dừng Work",
+                "pausedToast": "Đã tạm dừng {name}",
+                "resumedToast": "{name} đã hoạt động trở lại",
+                "resumedToastReleased": "{name} đã hoạt động trở lại, đã giải phóng {count, plural, other {# lượt chạy bị giữ lại}}",
+                "pauseError": "Không thể tạm dừng Work",
+                "resumeError": "Không thể tiếp tục Work"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "Chi tiêu tháng này",
+                "loading": "Đang tải chi tiêu…",
+                "unavailable": "Không thể đọc chi tiêu.",
+                "spend": "Đã chi",
+                "cap": "Ngân sách hàng tháng",
+                "remaining": "Còn lại",
+                "noBudget": "Chưa đặt ngân sách hàng tháng cho Work này.",
+                "unknown": "Không rõ",
+                "tasksTitle": "Các thay đổi tốn kém nhất tháng này",
+                "tasksHint": "Chi phí của từng thay đổi, cùng các lượt chạy và biên nhận, nằm trong phần Chi phí của tác vụ tương ứng.",
+                "untitledTask": "Tác vụ không có tiêu đề",
+                "openTaskCost": "Mở phần Chi phí của {title}",
+                "alert": {
+                    "75": "Đã dùng 75% ngân sách",
+                    "90": "Đã dùng 90% ngân sách",
+                    "100": "Đã đạt ngân sách",
+                    "none": "Trong phạm vi ngân sách",
+                    "overage": "Vượt ngân sách (được phép vượt)"
+                }
+            },
+            "appProvisioning": {
+                "title": "Cấp phát",
+                "headline": {
+                    "notStarted": "Chưa được cấp phát. Quá trình cấp phát kiểm tra kho mã và ghi spec ứng dụng (.works/works.yml) thông qua một pull request.",
+                    "blueprintSpec": "Không cần thiết: spec của ứng dụng này đến từ Blueprint của nó.",
+                    "autoProvisionOff": "Chưa bắt đầu: tính năng tự động cấp phát đã bị tắt khi tạo App Work này.",
+                    "awaitingOwner": "Đang chờ chủ sở hữu Work bắt đầu.",
+                    "queued": "Trong hàng đợi: đang chờ tác nhân bắt đầu.",
+                    "running": "Quá trình cấp phát đang chạy.",
+                    "inReview": "Một pull request có spec ứng dụng đã sẵn sàng để xem lại.",
+                    "blocked": "Quá trình cấp phát bị chặn và cần bạn phản hồi trong tác vụ.",
+                    "succeeded": "Đã cấp phát.",
+                    "cancelled": "Lần cấp phát gần nhất đã bị hủy."
+                },
+                "trigger": {
+                    "autoCreate": "Được bắt đầu khi tạo App Work.",
+                    "manual": "Được một thành viên bắt đầu.",
+                    "smokeFailed": "Được bắt đầu vì kiểm tra khói thất bại sau một lần đồng bộ từ kho nguồn.",
+                    "targetUpdated": "Được bắt đầu vì đích triển khai đã thay đổi.",
+                    "buildFailed": "Được bắt đầu vì spec ứng dụng đã hợp nhất không build hoặc khởi động được."
+                },
+                "status": {
+                    "backlog": "Hàng đợi",
+                    "todo": "Cần làm",
+                    "inProgress": "Đang tiến hành",
+                    "inReview": "Đang xem xét",
+                    "blocked": "Bị chặn",
+                    "done": "Hoàn thành",
+                    "cancelled": "Đã hủy",
+                    "unknown": "Không rõ"
+                },
+                "banner": {
+                    "upstreamBroke": "Lần đồng bộ gần nhất từ kho nguồn đã làm hỏng kiểm tra khói của ứng dụng này. Một tác vụ cấp phát lại đang xem xét những gì đã thay đổi ở kho nguồn."
+                },
+                "awaitingOwnerNote": "Việc bắt đầu sẽ chạy tác nhân của chủ sở hữu bằng thông tin xác thực của chủ sở hữu, vì vậy chỉ chủ sở hữu mới có thể nhấn “Chạy” trên tác vụ.",
+                "openTask": "Mở tác vụ {slug}",
+                "openPullRequest": "Mở pull request",
+                "actions": {
+                    "provision": "Cấp phát",
+                    "reprovision": "Cấp phát lại",
+                    "restart": "Bắt đầu lại từ đầu",
+                    "cancel": "Hủy"
+                },
+                "dialog": {
+                    "back": "Quay lại",
+                    "start": {
+                        "title": "Cấp phát App Work này?",
+                        "description": "Một tác nhân kiểm tra kho mã và mở một pull request chỉ ghi .works/works.yml và .works/overlay/. Không có gì khác trong kho mã thay đổi, và không có gì được hợp nhất mà không có bạn.",
+                        "confirm": "Cấp phát"
+                    },
+                    "restart": {
+                        "title": "Bắt đầu lại quá trình cấp phát từ đầu?",
+                        "description": "Một tác vụ cấp phát đang mở. Bắt đầu lại từ đầu sẽ tạo một tác vụ cấp phát mới; tác vụ đang mở được giữ nguyên, vì vậy hãy hủy nó nếu bạn không còn cần nữa.",
+                        "confirm": "Bắt đầu lại từ đầu"
+                    },
+                    "cancel": {
+                        "title": "Hủy cấp phát?",
+                        "description": "Quá trình cấp phát đang chạy sẽ bị dừng và tác vụ của nó bị hủy. Mọi thứ đã được push vẫn nằm trên nhánh của nó; không có pull request nào được hợp nhất.",
+                        "confirm": "Hủy cấp phát"
+                    }
+                },
+                "toasts": {
+                    "start": "Đã bắt đầu cấp phát.",
+                    "restart": "Đã bắt đầu lại quá trình cấp phát từ đầu.",
+                    "cancel": "Đã hủy cấp phát."
+                },
+                "errors": {
+                    "alreadyProvisioning": "Một tác vụ cấp phát đang mở.",
+                    "nothingToCancel": "Không có quá trình cấp phát nào đang chạy.",
+                    "cancelRefused": "Không thể hủy tác vụ cấp phát. Hãy mở tác vụ để xem lý do.",
+                    "notAppWork": "Chỉ App Work mới có thể được cấp phát.",
+                    "notFound": "Không tìm thấy Work này.",
+                    "failed": "Thao tác không thành công. Hãy thử lại sau giây lát."
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "Sứ mệnh",
+                "subtitle": "Các sứ mệnh của bạn có liên quan đến Work này. Sứ mệnh không bao giờ sở hữu Work: đây chỉ là các tham chiếu.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Tạo ra",
+                    "improves": "Cải thiện",
+                    "operates": "Vận hành",
+                    "markets": "Quảng bá",
+                    "researches": "Nghiên cứu",
+                    "retires": "Ngừng sử dụng"
                 }
             },
             "agentsDropdown": {
-                "trigger": "Agents",
+                "trigger": "Tác nhân",
                 "heading": "Agents của Công việc này",
                 "emptyTitle": "Chưa có Agent nào",
                 "emptySubtitle": "Tạo một Agent để tự động hóa Công việc này.",
@@ -6795,7 +7247,7 @@
                 "deploy": "Triển khai",
                 "members": "Thành viên",
                 "settings": "Cài đặt",
-                "kb": "Memory",
+                "kb": "Bộ nhớ",
                 "tooltips": {
                     "activity": "Bảng tin hoạt động",
                     "kb": "Cơ sở tri thức",
@@ -7181,7 +7633,7 @@
                     "totalItems": "Tổng",
                     "duration": "Thời lượng",
                     "startedAt": "Bắt đầu",
-                    "tokens": "Tokens",
+                    "tokens": "Token",
                     "cost": "Chi phí"
                 },
                 "loadMore": "Tải thêm",
@@ -7299,60 +7751,60 @@
                 "dataRepository": "Kho dữ liệu"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "Bảng tin hoạt động",
                 "subtitle": "Mọi thứ đang diễn ra trong công việc này",
                 "noActivity": "Chưa có hoạt động",
                 "created": "Đã tạo công việc",
                 "workCreated": "Công việc đã được tạo thành công",
                 "justNow": "Vừa xong",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "Chưa có hoạt động",
+                    "body": "Hãy chạy một lượt tạo, thêm một mục hoặc chờ khách truy cập để thấy các sự kiện tại đây."
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "Làm mới",
                     "viewAll": "View all",
                     "loadMore": "Load More",
                     "loadingMore": "Loading…"
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "Lọc theo danh mục",
+                    "all": "Tất cả",
+                    "generation": "Tạo",
+                    "items": "Mục",
+                    "deployment": "Triển khai",
+                    "settings": "Cài đặt",
+                    "comparisons": "So sánh",
+                    "communityPr": "PR cộng đồng",
+                    "users": "Người dùng",
+                    "submissions": "Mục được gửi",
+                    "reports": "Báo cáo",
+                    "sync": "Đồng bộ"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "Chưa có sự kiện từ trang đã triển khai",
+                        "disabled": "Đồng bộ với trang đã triển khai đang tắt trong Cài đặt",
+                        "timeout": "Sự kiện từ trang đã triển khai tạm thời không khả dụng",
+                        "unauthorized": "Trang đã triển khai đã từ chối yêu cầu",
+                        "upstream_5xx": "Hiện không thể truy cập trang đã triển khai",
+                        "network": "Lỗi mạng khi truy cập trang đã triển khai",
+                        "parse_error": "Phản hồi không mong đợi từ trang đã triển khai"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "Lần đồng bộ thành công gần nhất: {time}",
+                    "lastSuccessNever": "Chưa từng đồng bộ. Sẽ thử lại trong lần triển khai tiếp theo.",
                     "action": {
-                        "not_provisioned": "Redeploy the directory site with the latest activity feed endpoint.",
-                        "disabled": "Turn on activity sync in Settings to collect website events.",
-                        "timeout": "Retry refresh or check the deployed site if this keeps happening.",
-                        "unauthorized": "Rotate the activity sync secret, then redeploy the directory site.",
-                        "upstream_5xx": "Check the deployed site logs and retry after it recovers.",
-                        "network": "Check the deployed site URL and network reachability.",
-                        "parse_error": "Redeploy the directory site so it returns the expected activity payload."
+                        "not_provisioned": "Hãy triển khai lại trang danh bạ với điểm cuối bảng tin hoạt động mới nhất.",
+                        "disabled": "Bật đồng bộ hoạt động trong Cài đặt để thu thập sự kiện của trang web.",
+                        "timeout": "Hãy thử làm mới lại, hoặc kiểm tra trang đã triển khai nếu tình trạng này tiếp diễn.",
+                        "unauthorized": "Xoay khóa bí mật đồng bộ hoạt động, rồi triển khai lại trang danh bạ.",
+                        "upstream_5xx": "Kiểm tra nhật ký của trang đã triển khai và thử lại sau khi trang phục hồi.",
+                        "network": "Kiểm tra URL của trang đã triển khai và khả năng truy cập qua mạng.",
+                        "parse_error": "Triển khai lại trang danh bạ để trang trả về dữ liệu hoạt động như mong đợi."
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} other {đã thêm #}} {updated, plural, =0 {} other {đã cập nhật #}}"
                 }
             },
             "items": {
@@ -7364,7 +7816,7 @@
                 "searchPlaceholder": "Tìm kiếm mục...",
                 "allCategories": "Tất Cả Danh Mục",
                 "showing": "Đang hiển thị {current} trong {total} mục",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "Vui lòng chờ, chúng tôi đang tải các mục của bạn từ kho dữ liệu của Work này…",
                 "noMatch": "Không có mục nào khớp với tiêu chí tìm kiếm",
                 "source": "Nguồn",
                 "viewOnWebsite": "Xem trên trang web",
@@ -7423,9 +7875,9 @@
                     "screenshotError": "Đã xảy ra lỗi khi chụp ảnh màn hình",
                     "featured": "Mục Nổi Bật",
                     "featuredHelp": "Đánh dấu mục này là nổi bật trong danh mục",
-                    "markdown": "Content (Markdown, optional)",
-                    "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
-                    "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
+                    "markdown": "Nội dung (Markdown, tùy chọn)",
+                    "markdownPlaceholder": "# Tiêu đề\n\nMô tả chi tiết. Hỗ trợ GitHub Flavored Markdown.",
+                    "markdownHelp": "Nội dung dài cho trang chi tiết của mục. Khi để trống, hệ thống dùng một nội dung ngắn được tạo từ tên + mô tả + URL nguồn. Hỗ trợ GitHub Flavored Markdown.",
                     "updateWithPR": "Tạo Pull Request",
                     "updateWithPRHelp": "Gửi thay đổi dưới dạng pull request thay vì commit trực tiếp",
                     "cancel": "Hủy",
@@ -7444,11 +7896,11 @@
                 },
                 "editDisplay": "Chỉnh Sửa Hiển Thị",
                 "editDisplayDescription": "Chuyển đổi trạng thái nổi bật và đặt thứ tự hiển thị.",
-                "editContent": "Edit content",
+                "editContent": "Chỉnh sửa nội dung",
                 "editContentDescription": "Chỉnh sửa nội dung markdown dài cho mục này. Được ghi vào '<slug>'.md trong kho dữ liệu.",
-                "editContentSuccess": "Item content updated.",
-                "editContentFailed": "Failed to update item content.",
-                "editContentError": "An error occurred while updating item content.",
+                "editContentSuccess": "Đã cập nhật nội dung của mục.",
+                "editContentFailed": "Không thể cập nhật nội dung của mục.",
+                "editContentError": "Đã xảy ra lỗi khi cập nhật nội dung của mục.",
                 "orderLabel": "Thứ Tự Hiển Thị (tùy chọn)",
                 "orderHelp": "Số nhỏ hơn sẽ hiển thị sớm hơn trong nhóm nổi bật/không nổi bật.",
                 "orderInvalid": "Thứ tự hiển thị phải là số nguyên từ 0 trở lên.",
@@ -7830,60 +8282,60 @@
             "upstream": {
                 "tabName": "Kho nguồn",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "Không còn nhận pull request: {upstream} đã được lưu trữ.",
+                    "collaboratorsOnly": "Hiện chỉ pull request từ cộng tác viên mới được chấp nhận trên {upstream}.",
+                    "blocked": "GitHub đã từ chối: tài khoản của bạn không thể mở pull request trên {upstream}.",
+                    "networkMismatch": "Bản fork này không còn được kết nối với {upstream} trên GitHub.",
+                    "aiNotAccepted": "Người đóng góp được {upstream} yêu cầu không gửi các thay đổi do AI tạo ra.",
+                    "dcoRequired": "Bạn phải tự ký xác nhận (Signed-off-by) từng commit theo yêu cầu của {upstream}. Ever Works không bao giờ thêm chữ ký xác nhận thay bạn.",
+                    "tooLarge": "Thay đổi này quá lớn để đề xuất lên nguồn ({lines} dòng thay đổi; giới hạn {limit}). Trước tiên, hãy chia nó thành các tác vụ nhỏ hơn.",
+                    "rateLimited": "Bạn có thể mở {count, plural, other {# pull request}} trên {upstream} mỗi ngày. Lần tiếp theo có thể mở vào {time}.",
+                    "doesNotPort": "Thay đổi này phụ thuộc vào các tùy chỉnh trong bản fork của bạn mà {upstream} không có.",
+                    "checksRed": "Một bước kiểm tra được {upstream} nêu trong tài liệu đã thất bại: {command}.",
+                    "tooManyExtraFiles": "Thay đổi đã chuẩn bị động đến nhiều tệp hơn thay đổi ban đầu.",
+                    "connectionScope": "Kết nối GitHub của bạn cần quyền mở pull request. Hãy kết nối lại GitHub.",
+                    "notForkPusher": "Chỉ người có tài khoản GitHub có thể push lên {fork} mới có thể đề xuất lên nguồn.",
+                    "notFork": "Chỉ bản fork mới có thể đề xuất thay đổi lên nguồn. App Work này liên kết đến {upstream} thay vì fork.",
                     "disabled": "Pull request lên kho nguồn đang tắt cho không gian làm việc này. Quản trị viên có thể bật lại.",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "Thay đổi này phải được hợp nhất vào bản fork của bạn trước khi có thể đề xuất lên nguồn.",
+                    "excludedPath": "Thay đổi này động đến {path}, phần mà {upstream} yêu cầu người đóng góp không thay đổi.",
+                    "secretDetected": "Có nội dung trong thay đổi này trông giống thông tin bí mật. Hãy xóa nội dung đó trước khi đề xuất lên nguồn.",
+                    "notSingleCommit": "Đề xuất lên nguồn cần đúng một commit; thay đổi này có {count, plural, other {# commit}}.",
+                    "fingerprintMismatch": "Thay đổi này không còn là thay đổi đã được phê duyệt. Hãy xem lại và phê duyệt lần nữa.",
+                    "approvalExpired": "Phê duyệt đã hết hạn trước khi pull request được mở. Hãy phê duyệt lần nữa.",
+                    "timedOut": "Việc chuẩn bị mất quá nhiều thời gian.",
+                    "providerUnsupported": "Nền tảng lưu trữ {upstream} chưa hỗ trợ mở pull request từ Ever Works.",
+                    "publishingOff": "Tính năng xuất bản đang tắt trong cài đặt quyền tự chủ của bạn, nên Ever Works không mở pull request này. Hãy bật xuất bản, rồi đề xuất lại.",
+                    "pullRequestsDisabled": "Pull request đã bị tắt trên {upstream}, nên hiện không thể mở gì ở đó.",
+                    "outsideContributorCap": "Số pull request mà người ngoài dự án có thể mở cùng lúc bị {upstream} giới hạn, và bạn đã đạt giới hạn đó. Hãy đóng hoặc hợp nhất một pull request của bạn ở đó, rồi thử lại.",
+                    "platformCapReached": "Ever Works đã mở hết giới hạn hằng ngày là {count, plural, other {# pull request}} trên {upstream}. Lần tiếp theo có thể mở vào {time}.",
+                    "maintainerOptOut": "Vì {upstream} yêu cầu không nhận đóng góp tự động, Ever Works sẽ không mở pull request ở đó.",
+                    "deniedUpstream": "Ever Works đã được yêu cầu không mở pull request trên {upstream}.",
+                    "reportInvalid": "Lượt chạy chuẩn bị không báo cáo những gì nó tìm thấy, nên không có gì được đề xuất. Hãy thử lại."
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "Pull request lên nguồn",
+                    "description": "Các thay đổi từ App Work này được đề xuất cho dự án nguồn, cùng trạng thái của chúng ở đó.",
+                    "theUpstream": "dự án nguồn",
+                    "empty": "Chưa có pull request nào lên nguồn.",
+                    "loadFailed": "Không thể tải các pull request lên nguồn. Hãy tải lại trang để thử lại.",
+                    "privateCopy": "Bản sao riêng tư không được kết nối với {upstream} trên GitHub, nên không thể đề xuất pull request ở đó. Hãy dùng bản fork để đóng góp.",
+                    "draft": "Bản nháp",
+                    "openedDirectly": "Được mở trực tiếp",
+                    "opensInNewTab": "(mở trong thẻ mới)",
+                    "head": "Từ {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "Đang chuẩn bị",
+                        "needs_signature": "Cần chữ ký của bạn",
+                        "awaiting_approval": "Đang chờ bạn phê duyệt",
+                        "opening": "Đang tạo",
+                        "open": "Đang mở",
+                        "merged": "Đã hợp nhất",
+                        "closed": "Đã đóng",
+                        "refused": "Bị từ chối",
+                        "failed": "Thất bại",
+                        "expired": "Đã hết hạn",
+                        "withdrawn": "Đã rút lại"
                     }
                 }
             },
@@ -7945,22 +8397,22 @@
                     "enableBuildWorkflow": "Bật quy trình làm việc build"
                 },
                 "editAccessRequired": "Bạn cần quyền chỉnh sửa App Work này để làm việc đó.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, =1 {Đã hợp nhất pull request đồng bộ (1 commit)} other {Đã hợp nhất pull request đồng bộ (# commit)}}",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "title": "Kho nguồn đã thay đổi {count, plural, =1 {1 tệp quy trình làm việc} other {# tệp quy trình làm việc}}. Không có gì được đồng bộ.",
+                    "incomplete": "Các thay đổi của kho nguồn quá lớn để kiểm tra mọi tệp xem có thay đổi quy trình làm việc hay không. Không có gì được đồng bộ.",
+                    "explain": "Việc đồng bộ cho phép các quy trình làm việc này chạy trong kho mã này với thông tin bí mật của kho. Hãy xem lại các thay đổi trước.",
+                    "review": "Xem lại các thay đổi",
+                    "syncAnyway": "Vẫn đồng bộ",
+                    "confirm": "Vẫn đồng bộ? Các quy trình làm việc này có thể chạy với thông tin bí mật của kho mã này.",
+                    "confirmYes": "Có, vẫn đồng bộ",
+                    "cancel": "Hủy",
+                    "ownerOnly": "Chỉ chủ sở hữu Work hoặc một Chủ sở hữu của tổ chức chứa Work đó mới có thể chấp nhận các thay đổi quy trình làm việc từ kho nguồn.",
+                    "released": "Các thay đổi quy trình làm việc từ kho nguồn này đã được chấp nhận {ago}.",
+                    "confirmationRequired": "Kho nguồn đã thay đổi các tệp quy trình làm việc. Chủ sở hữu Work hoặc một Chủ sở hữu của tổ chức chứa Work đó phải xem lại các tệp này trước khi App Work này có thể đồng bộ.",
+                    "changed": "Kho nguồn đã thay đổi kể từ khi bạn xem lại. Hãy xem lại các thay đổi mới trước.",
+                    "noHold": "Không có thay đổi quy trình làm việc nào từ kho nguồn đang chờ xem lại.",
+                    "ownerRequired": "Chỉ chủ sở hữu Work hoặc một Chủ sở hữu của tổ chức chứa Work đó mới có thể chấp nhận các thay đổi quy trình làm việc từ kho nguồn."
                 }
             },
             "settings": {
@@ -8125,7 +8577,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, other {# xung đột: đã giữ giá trị của bạn.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -8808,8 +9260,8 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "loadingStatus": "Đang tải trạng thái triển khai...",
+                    "openWebsite": "Mở trang web"
                 },
                 "noProviderAlert": {
                     "title": "Không có Nhà cung cấp Triển khai",
@@ -8958,42 +9410,42 @@
                     "copyButton": "Sao chép"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "URL trang / Tên miền phụ",
+                    "description": "Địa chỉ mặc định được quản lý của bạn trên ever.works. Có thể thêm tên miền tùy chỉnh bên dưới.",
+                    "loading": "Đang tải tên miền phụ…",
+                    "loadFailed": "Không thể tải tên miền phụ",
+                    "loadFailedHint": "Tên miền phụ hiện tại không khả dụng. Hãy thử lại để xem hoặc thay đổi.",
+                    "notAllocated": "Chưa có tên miền phụ được quản lý. Tên miền phụ sẽ được cấp trong lần triển khai tiếp theo.",
+                    "currentLabel": "Địa chỉ hiện tại",
+                    "openLink": "Mở {url}",
+                    "pendingDnsBadge": "Đang lan truyền DNS",
+                    "liveBadge": "Đang hoạt động",
+                    "editLabel": "Thay đổi tên miền phụ",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "Lưu",
+                    "saveSuccess": "Đã cập nhật tên miền phụ.",
+                    "saveFailed": "Không thể cập nhật tên miền phụ",
+                    "invalidFormat": "Dùng 3-63 chữ cái thường, chữ số hoặc dấu gạch nối (không được bắt đầu hoặc kết thúc bằng dấu gạch nối).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "Tên miền phụ được quản lý của Work này ở chế độ chỉ đọc."
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "Biến môi trường",
+                    "description": "Các cài đặt theo từng trang mà trang danh bạ đã triển khai đọc khi chạy (ví dụ: khóa thanh toán Stripe). Chỉ có thể đặt các khóa được liệt kê ở đây.",
+                    "placeholderSet": "Nhập giá trị mới để thay thế giá trị hiện tại",
+                    "placeholderUnset": "Nhập giá trị",
+                    "saveButton": "Lưu",
+                    "removeButton": "Xóa",
+                    "saveAria": "Lưu {key}",
+                    "removeAria": "Xóa {key}",
+                    "saveSuccess": "Đã lưu biến môi trường. Hãy triển khai lại để áp dụng cho trang đang hoạt động.",
+                    "saveFailed": "Không thể lưu biến môi trường",
+                    "removeSuccess": "Đã xóa biến môi trường. Hãy triển khai lại để áp dụng cho trang đang hoạt động.",
+                    "removeFailed": "Không thể xóa biến môi trường",
+                    "currentSecret": "Đã đặt (giá trị bị ẩn)",
+                    "currentValue": "Đã đặt: {masked}",
+                    "notSet": "Chưa đặt",
+                    "hint": "Được áp dụng trong lần triển khai tiếp theo. Được lưu trữ dưới dạng mã hóa; giá trị không bao giờ được hiển thị lại đầy đủ."
                 }
             },
             "kb": {
@@ -9501,66 +9953,66 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "đang chạy",
+                "queued": "trong hàng đợi",
+                "awaiting": "đang chờ phản hồi",
+                "failedLast24h": "thất bại (24 giờ)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "Pull request",
+                "subtitle": "{count} đang mở trên các kho mã của Work này",
+                "loading": "Đang tải các pull request…",
+                "noOpen": "Không có pull request nào đang mở trong kho mã này.",
+                "repoError": "Không thể liệt kê các pull request: {message}",
+                "openExternal": "Mở pull request #{number} trên nhà cung cấp Git",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "Không có pull request nào đang mở",
+                    "body": "Các pull request được mở trên các kho mã của Work này sẽ hiển thị tại đây, kèm đánh giá của tác nhân."
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "kho chính",
+                    "website": "kho trang web",
+                    "data": "kho dữ liệu"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "Đang mở",
+                    "merged": "Đã hợp nhất",
+                    "closed": "Đã đóng"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "Đã đánh giá ({count})",
+                    "notReviewed": "Chưa đánh giá"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "Đang tải nội dung khác biệt…",
+                    "refresh": "Làm mới",
+                    "requestReview": "Yêu cầu tác nhân đánh giá",
+                    "reviews": "Đánh giá của tác nhân",
+                    "noReviews": "Chưa có đánh giá nào của tác nhân được ghi nhận cho pull request này.",
+                    "fileNotes": "{count} ghi chú trong tệp",
+                    "notPosted": "chưa đăng lên pull request",
+                    "diff": "Khác biệt",
+                    "noDiff": "Không có thay đổi tệp nào để hiển thị.",
+                    "truncated": "Nội dung khác biệt đã bị cắt bớt",
+                    "fileTruncated": "đã bị cắt bớt"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "Không thể tải các pull request",
+                    "diff": "Không thể tải nội dung khác biệt",
+                    "review": "Không thể chạy đánh giá của tác nhân"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "Hoạt động bên ngoài",
+                "subtitle": "Các sự kiện được nhập từ các trình kết nối cho Work này: kho mã, công cụ theo dõi, tài liệu, trò chuyện và cuộc họp.",
+                "loading": "Đang tải hoạt động bên ngoài…",
+                "empty": "Chưa có sự kiện bên ngoài nào cho Work này. Hãy kết nối một trình kết nối và gán kênh, kho mã hoặc dự án của nó cho Work này.",
+                "emptyFiltered": "Không có sự kiện bên ngoài nào từ {source} cho Work này.",
+                "error": "Không thể tải các sự kiện bên ngoài",
+                "untitled": "Sự kiện không có tiêu đề",
+                "openSource": "Mở bản gốc trong hệ thống nguồn",
                 "filters": {
-                    "all": "All sources"
+                    "all": "Tất cả các nguồn"
                 }
             },
             "appSource": {
@@ -9604,7 +10056,7 @@
                 },
                 "overview": {
                     "changesPaused": "Nhà vận hành đã tạm dừng các thay đổi đối với ứng dụng.",
-                    "title": "App",
+                    "title": "Ứng dụng",
                     "repository": "Kho mã Work",
                     "upstream": "Kho nguồn",
                     "relationLabel": "Quan hệ",
@@ -9646,6 +10098,30 @@
                     "button": "Trò chuyện về App này"
                 },
                 "editAccessRequired": "Bạn cần quyền chỉnh sửa App Work này để thử lại."
+            },
+            "appChange": {
+                "button": "Yêu cầu thay đổi",
+                "title": "Yêu cầu thay đổi ứng dụng này",
+                "description": "Hãy mô tả thay đổi bằng lời của bạn. Một tác nhân sẽ thực hiện thay đổi trên một nhánh và mở pull request để bạn xem lại; không có gì đến được ứng dụng đang chạy cho đến khi pull request đó được hợp nhất.",
+                "label": "Cần thay đổi điều gì?",
+                "placeholder": "Ví dụ: thêm nút bật/tắt chế độ tối vào trang cài đặt.",
+                "counter": "{count} / {max} ký tự",
+                "cancel": "Hủy",
+                "submit": "Gửi yêu cầu thay đổi",
+                "close": "Đóng",
+                "filed": "Đã ghi nhận thay đổi là {slug}.",
+                "openTask": "Mở tác vụ",
+                "awaitingOwner": "Thay đổi đã được ghi nhận cho chủ sở hữu của App Work, người quyết định khi nào bắt đầu.",
+                "cloudPushOff": "Chỉ lượt chạy trên một trong các máy tính của bạn mới có thể xuất bản thay đổi này; lượt chạy trên đám mây chỉ giữ thay đổi trong môi trường của nó.",
+                "errors": {
+                    "agentRequired": "Chưa có tác nhân nào được thiết lập để thay đổi App Work này. Hãy tạo một tác nhân (ví dụ: từ mẫu App Engineer) hoặc chỉ định một tác nhân, rồi thử lại.",
+                    "switchOff": "Nhà vận hành đã tạm dừng các thay đổi đối với ứng dụng. Các tác vụ và lịch sử của bạn vẫn được giữ lại; hãy thử lại sau.",
+                    "appSpecMissing": "App Work này chưa có spec ứng dụng. Hãy hợp nhất pull request thiết lập, rồi thử lại.",
+                    "agentNotEligible": "Tác nhân đó không thể thay đổi App Work.",
+                    "notAppWork": "Work này không phải là App Work.",
+                    "invalid": "Hãy mô tả thay đổi trong 1 đến 4.000 ký tự.",
+                    "generic": "Không thể yêu cầu thay đổi. Hãy thử lại."
+                }
             },
             "builds": {
                 "title": "Bản dựng",
@@ -9706,7 +10182,7 @@
                     "buildValueNameReserved": "{name} được Ever Works dành riêng và không thể truyền vào bản dựng. Hãy đổi tên mục môi trường.",
                     "buildServicePortRequired": "Dịch vụ build {service} cần một cổng: Ever Works không biết “{image}” lắng nghe trên cổng nào.",
                     "verificationDependencyUnsupported": "Quá trình xác minh chưa thể khởi động {kind}. Thay vào đó, việc kiểm tra sẽ chạy trên cụm.",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "Kết nối GitHub của bạn không thể ghi tệp workflow, vì vậy Ever Works không thể thêm workflow build. Hãy kết nối lại GitHub và cho phép quyền “workflow”."
                 },
                 "blockedAction": {
                     "reviewPullRequest": "Xem xét pull request",
@@ -9725,7 +10201,7 @@
                     },
                     "diskFull": {
                         "title": "Hết dung lượng đĩa",
-                        "suggestion": "Bật “Giải phóng đĩa runner” trong cài đặt build, hoặc thu nhỏ build context bằng tệp .dockerignore."
+                        "suggestion": "Bật “Giải phóng đĩa runner trước khi build” trong cài đặt build, hoặc thu nhỏ build context bằng tệp .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "Dockerfile thất bại ở bước {step}/{total}",
@@ -9872,48 +10348,51 @@
                     "open": "Mở Bản dựng"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "Cài đặt build",
+                    "title": "Cài đặt build",
+                    "description": "Cách build ứng dụng này. Các thay đổi áp dụng cho bản dựng tiếp theo.",
+                    "loading": "Đang tải cài đặt build…",
+                    "loadFailed": "Không thể tải cài đặt build. Hãy đóng hộp thoại này và thử lại.",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "Runner lớn hơn",
+                        "help": "Chỉ dành cho kho mã riêng tư. Hãy dùng runner lớn hơn khi bản dựng cần nhiều bộ nhớ hơn runner tiêu chuẩn. Để trống nhãn để dùng runner tiêu chuẩn.",
+                        "label": "Nhãn runner",
+                        "memory": "Bộ nhớ (GiB)",
+                        "vcpu": "vCPU (tùy chọn)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "Giải phóng đĩa runner trước khi build",
+                    "reclaimDiskHelp": "Xóa các công cụ cài sẵn mà bản dựng không cần, để image lớn vừa với runner.",
+                    "attestations": "Xuất bản chứng thực nguồn gốc bản dựng (attestation)",
+                    "attestationsHelp": "Chỉ dành cho kho mã công khai. Bất kỳ ai cũng có thể kiểm tra image được build ở đâu.",
+                    "allowBuildValuesOnPullRequests": "Gửi các giá trị build đã lưu đến pull request",
+                    "allowBuildValuesOnPullRequestsHelp": "Tắt theo mặc định. Khi tắt, pull request từ kho mã này được build mà không có các giá trị đã lưu.",
+                    "allowBuildValuesOnPullRequestsWarning": "Mọi mã trong một pull request đều có thể đọc các giá trị này trong khi build. Chỉ bật tùy chọn này nếu bản dựng của pull request không thể hoạt động khi thiếu giá trị đã lưu.",
+                    "verificationPromptedValuesRequireApproval": "Yêu cầu phê duyệt trước khi lượt xác minh dùng các giá trị do người dùng nhập",
+                    "verificationPromptedValuesRequireApprovalHelp": "Lượt xác minh chỉ nhận được các giá trị bạn đã nhập khi thay đổi không động đến tệp build nào, hoặc sau khi bạn phê duyệt.",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "Dùng 1 đến 64 chữ cái, chữ số, dấu chấm, dấu gạch dưới hoặc dấu gạch nối.",
+                        "memoryRequired": "Hãy nhập bộ nhớ của runner. Bước kiểm tra bộ nhớ cần giá trị này khi đã đặt nhãn.",
+                        "memoryRange": "Nhập một số nguyên từ {min} đến {max}.",
+                        "vcpuRange": "Nhập một số nguyên từ {min} đến {max}, hoặc để trống."
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "Lưu",
+                    "cancel": "Hủy",
+                    "saved": "Đã lưu cài đặt build. Chúng áp dụng cho bản dựng tiếp theo.",
+                    "saveFailed": "Không thể lưu cài đặt build. Hãy thử lại.",
+                    "viewerDisabled": "Chỉ những thành viên có thể chỉnh sửa ứng dụng này mới có thể thay đổi cài đặt build của nó."
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "Trước tiên, hãy xác minh địa chỉ email của tài khoản bạn.",
+                    "planRequired": "Ever Works Apps cần có gói trả phí.",
+                    "ownerQuarantined": "Một ứng dụng của tài khoản này đã bị cách ly.",
+                    "capReached": "Tài khoản này đã chạy đủ số ứng dụng được phép trên Ever Works Apps.",
+                    "eligibilityUnavailable": "Hiện không thể kiểm tra điều kiện sử dụng; hãy thử lại sau vài phút.",
+                    "unknown": "Không đủ điều kiện ({reason})."
+                },
+                "hints": {
+                    "capReachedPaidPlan": "Gói trả phí cho phép nhiều ứng dụng hơn trên Ever Works Apps. Hãy nâng cấp gói của bạn để nâng giới hạn này."
                 }
             },
             "appDeploy": {
@@ -10213,9 +10692,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {Không có gì để nhập} other {Nhập # thay đổi}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {Không có gì thay đổi} other {Đã nhập # giá trị}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -11257,7 +11736,7 @@
                 "connectError": "Kết nối thất bại",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Kho mã của bạn được tạo trong tổ chức GitHub do Ever Works quản lý, không cần kết nối gì. Bạn có thể thay đổi trong phần thiết lập ban đầu, mục Lưu trữ."
                 }
             },
             "settings": {
@@ -11376,134 +11855,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "Mục tiêu",
+            "subtitle": "Các mục tiêu đo được, được tự động đánh giá theo số liệu từ nhà cung cấp chỉ số của bạn. Mỗi Mục tiêu theo dõi một chỉ số trực tiếp hướng tới giá trị đích. Mở một Mục tiêu để xem tiến độ, chạy kiểm tra hoặc đặt kết quả.",
+            "newGoal": "Mục tiêu mới",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "Bản nháp",
+                "active": "Đang hoạt động",
+                "paused": "Đã tạm dừng",
+                "completed": "Hoàn thành"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Đã đạt",
+                "missed": "Không đạt",
+                "abandoned": "Đã từ bỏ"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "Chỉ số",
+                "delivery": "Bàn giao"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "Trạng thái",
+                "anyStatus": "Bất kỳ trạng thái",
+                "apply": "Áp dụng",
+                "reset": "Đặt lại"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "Không thể tải các Mục tiêu."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "Chưa có Mục tiêu nào.",
+                "subtitle": "Tạo một Mục tiêu để theo dõi chỉ số kinh doanh hướng tới giá trị đích, như thu nhập, lượt đăng ký, tỷ lệ rời bỏ, tỷ lệ lỗi. Mục tiêu được tự động đánh giá theo lịch."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Hiển thị {from}-{to}",
+                "noResults": "Không có kết quả nào trên trang này",
+                "previous": "Trước",
+                "next": "Tiếp"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "Tối thiểu",
+                    "lte": "Tối đa"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "Lần kiểm tra tiếp theo:",
+                "windowPrefix": "Khoảng thời gian:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "Hàng ngày",
+                    "week": "Hàng tuần",
+                    "month": "Hàng tháng",
+                    "total": "Tổng cộng",
+                    "point": "Tại một thời điểm"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "Chế độ xem danh sách Mục tiêu",
+                "live": "Đang hoạt động",
+                "archived": "Đã lưu trữ"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "Không có Mục tiêu nào đã lưu trữ",
+                "subtitle": "Mục tiêu bạn lưu trữ sẽ được ẩn khỏi danh sách nhưng vẫn giữ lịch sử và có thể khôi phục bất cứ lúc nào."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "Mục tiêu mới",
+            "subtitle": "Xác định thế nào là hoàn thành: một giá trị đích đo được của chỉ số, hoặc một danh sách bàn giao hoàn toàn không có chỉ số. Mục tiêu mới bắt đầu ở dạng bản nháp. Hãy kích hoạt từ trang chi tiết để bắt đầu đánh giá theo lịch.",
+            "backToGoals": "Quay lại Mục tiêu",
+            "created": "Đã tạo Mục tiêu",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "Nguồn chỉ số",
+                "target": "Giá trị đích",
+                "definitionOfDone": "Định nghĩa hoàn thành",
+                "cadence": "Chu kỳ đánh giá"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "Tiêu đề",
+                "titlePlaceholder": "vd. Thu nhập Stripe hàng tháng đạt $1,000",
+                "description": "Mô tả",
+                "descriptionPlaceholder": "Thông tin thêm về Mục tiêu này (không bắt buộc)",
+                "goalKind": "Loại Mục tiêu",
+                "pluginId": "ID plugin nhà cung cấp",
+                "metricId": "ID chỉ số",
+                "params": "Tham số (JSON)",
+                "paramsHint": "Tham số riêng của nhà cung cấp dưới dạng đối tượng JSON, không bắt buộc (vd. bộ lọc tiền tệ).",
+                "paramsInvalid": "Tham số phải là JSON hợp lệ.",
+                "paramsNotObject": "Tham số phải là một đối tượng JSON.",
+                "comparator": "Hướng",
+                "targetValue": "Giá trị đích",
+                "unit": "Đơn vị",
+                "window": "Khoảng thời gian",
+                "dodCriteria": "Tiêu chí (mỗi dòng một tiêu chí)",
+                "dodCriteriaPlaceholder": "Đã hợp nhất endpoint API\nĐã hợp nhất biểu mẫu web\nĐã cập nhật tài liệu",
+                "dodCriteriaHint": "Mỗi dòng trở thành một tiêu chí đã phê duyệt. Cần ít nhất một tiêu chí; bạn có thể chỉnh danh sách trên trang Mục tiêu sau khi tạo.",
+                "deadline": "Hạn chót (không bắt buộc)",
+                "checkFrequency": "Tần suất kiểm tra (phút)",
+                "checkFrequencyHint": "Tối thiểu {min} phút; giá trị nhỏ hơn sẽ được nâng lên mức tối thiểu."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "Giá trị đích của chỉ số",
+                "delivery": "Bàn giao"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "Đọc một con số từ nhà cung cấp chỉ số theo lịch và hoàn thành khi đạt giá trị đích.",
+                "delivery": "Không có chỉ số. Hoàn thành khi mọi tiêu chí đã phê duyệt trong Định nghĩa hoàn thành đều đã xong hoặc được miễn. Phù hợp với kết quả như “phát hành tính năng X trên ba kho mã”."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "Tối thiểu (tăng đến giá trị đích)",
+                "lte": "Tối đa (giảm đến giá trị đích)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "Hàng ngày",
+                "week": "Hàng tuần",
+                "month": "Hàng tháng",
+                "total": "Tổng cộng",
+                "point": "Tại một thời điểm"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "Tiêu đề là bắt buộc.",
+                "metricSourceRequired": "ID plugin nhà cung cấp và ID chỉ số là bắt buộc.",
+                "targetInvalid": "Giá trị đích phải là một con số.",
+                "unitRequired": "Đơn vị là bắt buộc.",
+                "dodRequired": "Mục tiêu bàn giao cần ít nhất một tiêu chí trong Định nghĩa hoàn thành.",
                 "dodTooLong": "Tối đa 50 tiêu chí, mỗi tiêu chí tối đa 500 ký tự.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "Hạn chót không phải là ngày hợp lệ.",
+                "createFailed": "Không thể tạo Mục tiêu. Vui lòng thử lại."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "Tạo Mục tiêu",
+                "cancel": "Hủy"
             },
             "work": {
                 "label": "Work",
@@ -11512,256 +11991,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "Quay lại Mục tiêu",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "Chỉnh sửa",
+                "evaluateNow": "Đánh giá ngay",
+                "activate": "Kích hoạt",
+                "pause": "Tạm dừng",
+                "delete": "Xóa",
+                "archive": "Lưu trữ",
+                "unarchive": "Bỏ lưu trữ"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "Chỉnh sửa Mục tiêu",
                 "description": "Thay đổi tiêu đề và mô tả. Mô tả được lưu dưới dạng Markdown: dùng nút chuyển Văn bản định dạng / Markdown để chọn trình soạn thảo và kéo hộp để đổi kích thước.",
-                "saved": "Goal updated"
+                "saved": "Đã cập nhật Mục tiêu"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "Tiến độ",
+                "details": "Chi tiết",
+                "outcome": "Kết quả",
+                "limits": "Ngân sách và giới hạn"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "Hiện tại",
+                "target": "Giá trị đích",
+                "noSamples": "Chưa có lần đo nào. Hãy kích hoạt Mục tiêu hoặc chạy đánh giá để bắt đầu thu thập số liệu.",
+                "deliveryHint": "Đây là Mục tiêu bàn giao nên không có chỉ số để vẽ biểu đồ. Tiến độ được tính theo Định nghĩa hoàn thành: Mục tiêu hoàn thành khi mọi tiêu chí đã phê duyệt đều đã xong hoặc được miễn.",
+                "sampleCount": "{count} lần đo"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "Tối thiểu",
+                "lte": "Tối đa"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "Hàng ngày",
+                "week": "Hàng tuần",
+                "month": "Hàng tháng",
+                "total": "Tổng cộng",
+                "point": "Tại một thời điểm"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "Loại",
+                "plugin": "Nhà cung cấp",
+                "metric": "Chỉ số",
+                "window": "Khoảng thời gian",
+                "baseline": "Giá trị ban đầu",
+                "checkFrequency": "Tần suất kiểm tra",
+                "minutes": "{count} phút",
+                "nextCheck": "Lần kiểm tra tiếp theo",
+                "deadline": "Hạn chót",
+                "noDeadline": "Không thời hạn",
+                "lastObserved": "Lần đo gần nhất"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "Mục tiêu này đã kết thúc như thế nào. Kết quả được tự động đặt khi đánh giá và bạn luôn có thể thay đổi.",
+                "overrideLabel": "Thay đổi kết quả thủ công",
+                "overrideNote": "Đặt kết quả sẽ hoàn thành Mục tiêu; xóa kết quả sẽ đưa kết quả về chưa xác định.",
+                "none": "Không có"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Đã đạt",
+                "missed": "Không đạt",
+                "abandoned": "Đã từ bỏ"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "Đã kích hoạt Mục tiêu",
+                "paused": "Đã tạm dừng Mục tiêu",
+                "lifecycleError": "Không thể cập nhật Mục tiêu.",
+                "evaluated": "Đã đánh giá xong",
+                "evaluateError": "Không thể đánh giá Mục tiêu.",
+                "outcomeSaved": "Đã cập nhật kết quả",
+                "outcomeError": "Không thể cập nhật kết quả.",
+                "deleted": "Đã xóa Mục tiêu",
+                "deleteError": "Không thể xóa Mục tiêu.",
+                "loopStarted": "Đã bắt đầu vòng lặp",
+                "loopPaused": "Đã tạm dừng vòng lặp",
+                "loopCancelled": "Đã hủy vòng lặp",
+                "advanced": "Bộ điều phối đã chạy",
+                "restarted": "Đã khởi động lại phiên",
+                "nudged": "Đã gửi chỉ dẫn",
+                "archived": "Đã lưu trữ Mục tiêu",
+                "unarchived": "Đã khôi phục Mục tiêu",
+                "loopError": "Không thể thực hiện thao tác đó với vòng lặp."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "Xóa Mục tiêu này? Lịch sử đo và các liên kết với Sứ mệnh cũng sẽ bị xóa. Không thể hoàn tác thao tác này.",
+                "cancelLoop": "Hủy vòng lặp của Mục tiêu này? Phiên đang chạy cũng bị hủy. Bản thân Mục tiêu và lịch sử vẫn được giữ lại."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "Các phần chi tiết của Mục tiêu",
+                "dod": "Định nghĩa hoàn thành",
+                "progress": "Nhật ký tiến độ",
+                "sessions": "Phiên",
+                "orchestrator": "Bộ điều phối",
+                "results": "Kết quả phiên"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "Đã lưu trữ",
+                "iteration": "Lượt lặp {n}",
+                "spent": "Đã chi {spent} trên {cap}",
+                "uncapped": "Không giới hạn",
+                "nudgeLabel": "Định hướng phiên đang chạy",
+                "nudgePlaceholder": "Tập trung vào nội dung trang giá trước…",
+                "sendNudge": "Gửi chỉ dẫn",
+                "cancelNudge": "Hủy",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "Vòng lặp đang chạy",
+                    "paused": "Vòng lặp đã tạm dừng",
+                    "done": "Vòng lặp đã xong",
+                    "cancelled": "Vòng lặp đã hủy",
+                    "stuck": "Vòng lặp bị kẹt"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "Bắt đầu vòng lặp",
+                    "advance": "Tiến hành ngay",
+                    "nudge": "Chỉ dẫn",
+                    "pause": "Tạm dừng vòng lặp",
+                    "restart": "Khởi động lại phiên",
+                    "cancel": "Hủy vòng lặp",
+                    "adjustLimits": "Điều chỉnh giới hạn"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "Định nghĩa hoàn thành",
+                "hint": "Danh sách quyết định khi nào Mục tiêu này hoàn thành. Bộ điều phối dừng vòng lặp khi mọi tiêu chí đã xong hoặc được miễn.",
+                "rollup": "{done} đã xong · {waived} được miễn · {open} chưa xong",
+                "rollupProposed": "{count} đang chờ phê duyệt",
+                "empty": "Chưa có tiêu chí nào. Hãy thêm tiêu chí đầu tiên để cho bộ điều phối biết thế nào là hoàn thành.",
+                "add": "Thêm",
+                "addLabel": "Tiêu chí mới",
+                "addPlaceholder": "Trang giá ra mắt với ba gói",
+                "atCap": "Mục tiêu này đã đạt số tiêu chí tối đa là {max}.",
+                "approve": "Phê duyệt",
+                "approveAll": "Phê duyệt tất cả",
+                "proposalBanner": "Một lượt chạy lập kế hoạch đã đề xuất {count} tiêu chí. Chúng chưa được tính vào việc hoàn thành cho đến khi bạn phê duyệt.",
+                "markDone": "Đánh dấu đã xong",
+                "waive": "Miễn",
+                "reopen": "Mở lại",
+                "remove": "Gỡ",
+                "edit": "Chỉnh sửa",
+                "editLabel": "Nội dung tiêu chí",
+                "save": "Lưu",
+                "confirmRemove": "Gỡ tiêu chí này khỏi Định nghĩa hoàn thành?",
+                "confirmWaive": "Miễn tiêu chí này",
+                "cancel": "Hủy",
+                "waiveNotePlaceholder": "Vì sao tiêu chí này không còn áp dụng?",
+                "awaitingApproval": "đang chờ phê duyệt",
+                "evidenceLabel": "Bằng chứng",
+                "noteLabel": "Ghi chú",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "Chưa xong",
+                    "done": "Đã xong",
+                    "waived": "Được miễn"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "do một lượt chạy lập kế hoạch đề xuất"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "Đã thêm tiêu chí",
+                    "removed": "Đã gỡ tiêu chí",
+                    "statusSaved": "Đã cập nhật tiêu chí",
+                    "waived": "Đã miễn tiêu chí",
+                    "approved": "Đã phê duyệt tiêu chí",
+                    "error": "Không thể cập nhật Định nghĩa hoàn thành."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "Điều chỉnh giới hạn",
+                "description": "Ngân sách và gợi ý định tuyến cho Mục tiêu này. Để trống một ô để bỏ hẳn mức trần đó.",
+                "save": "Lưu giới hạn",
+                "cancel": "Hủy",
+                "clearHint": "Ô trống nghĩa là “không giới hạn”. Thay đổi áp dụng từ lượt lặp tiếp theo.",
+                "spentToDate": "Đã chi đến nay",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "Hạn mức chi tiêu (USD)",
+                    "spendCapHelp": "Tổng chi tiêu của mọi lượt lặp trong Mục tiêu này.",
+                    "wallClock": "Giới hạn thời gian thực (giờ)",
+                    "wallClockHelp": "Tính từ khi vòng lặp bắt đầu lần đầu tiên.",
+                    "stuckThreshold": "Coi là bị kẹt sau (số lượt lặp)",
+                    "stuckThresholdHelp": "Số lượt lặp không có tiến triển trong Định nghĩa hoàn thành trước khi vòng lặp dừng.",
+                    "maxConcurrentIterations": "Số lượt lặp đồng thời",
+                    "maxConcurrentIterationsHelp": "Số lượt lặp chạy cùng lúc (1-10). Để trống để chạy từng lượt một. Chỉ tăng với Mục tiêu có các lượt lặp không dùng chung nhánh.",
+                    "sessionBudget": "Ngân sách thời gian của phiên (phút)",
+                    "sessionBudgetHelp": "Thời gian chạy tham khảo được chuyển cho Agent được chọn, không bắt buộc tuân theo.",
+                    "gracePeriod": "Thời gian ân hạn (phút)",
+                    "gracePeriodHelp": "Thời gian thêm dành cho phiên đang chạy sau khi hết giới hạn thời gian thực, để phiên có thể kết thúc trọn vẹn.",
+                    "executionTarget": "Nơi thực thi",
+                    "executionTargetDefault": "Mặc định của nền tảng",
+                    "executionTargetHelp": "Gợi ý tham khảo, được ghi lại trong mỗi lần giao việc.",
+                    "plannerModel": "Gợi ý mô hình lập kế hoạch",
+                    "plannerModelHelp": "Văn bản tự do; được chuyển nguyên văn cho các lượt chạy lập kế hoạch.",
+                    "workerModel": "Gợi ý mô hình thực hiện",
+                    "workerModelHelp": "Văn bản tự do; được chuyển nguyên văn cho các lượt chạy của lượt lặp.",
+                    "assignedAgent": "Agent được ghim",
+                    "assignedAgentNone": "Không ghim (luân phiên)",
+                    "assignedAgentHelp": "Định tuyến luôn chọn Agent này. Nếu không ghim, bộ định tuyến luân phiên giữa các Agent đã từng làm Mục tiêu này; với Mục tiêu hoàn toàn mới, nó luân phiên giữa các Agent đủ điều kiện trong phạm vi của Mục tiêu. Nhờ vậy vòng lặp có thể bắt đầu mà không cần ghim.",
                     "assignedAgentDeleted": "Agent đã bị xóa",
                     "assignedAgentDeletedHelp": "Agent được ghim đã bị xóa hoặc không còn khả dụng, nên không có Agent nào nhận công việc này. Hãy chọn Agent khác hoặc bỏ ghim."
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "Đám mây",
+                    "local-runner": "Runner cục bộ"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "Hạn mức chi tiêu không được là số âm."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "Đã lưu giới hạn",
+                    "error": "Không thể lưu giới hạn."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "Chưa có quyết định định tuyến nào",
+                "emptyHint": "Khi vòng lặp chạy, mọi quyết định định tuyến, lần giao việc, chỉ dẫn và lần chạm giới hạn đều xuất hiện ở đây kèm lý do.",
+                "iteration": "lượt lặp {n}",
+                "openTask": "Mở Task của phiên",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "Định tuyến",
+                    "dispatch": "Giao việc",
+                    "complete": "Hoàn thành",
+                    "limit": "Giới hạn",
+                    "nudge": "Chỉ dẫn",
+                    "control": "Điều khiển",
+                    "dod": "Tiêu chí"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "Chưa có phiên nào",
+                "emptyHint": "Mỗi lượt lặp của vòng lặp tạo một Task của phiên và giao cho Agent được chọn. Các Task đó xuất hiện ở đây.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "Lượt lặp",
+                    "task": "Task của phiên",
+                    "runStatus": "Lượt chạy",
+                    "started": "Bắt đầu",
+                    "duration": "Thời lượng",
+                    "cost": "Chi phí"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "Trong hàng đợi",
+                    "running": "Đang chạy",
+                    "completed": "Hoàn thành",
+                    "failed": "Thất bại",
+                    "cancelled": "Đã hủy"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "Tóm tắt phiên gần nhất",
+                "titleWithIteration": "Tóm tắt phiên gần nhất: lượt lặp {n}",
+                "empty": "Chưa có tóm tắt phiên nào",
+                "emptyHint": "Bản tóm tắt của phiên kết thúc gần đây nhất xuất hiện ở đây.",
+                "cost": "Chi phí"
             },
             "work": {
                 "title": "Work",
@@ -11782,7 +12261,7 @@
             "create": "Tạo",
             "createMore": "Thêm…",
             "activityIndicator": "Đang tạo công việc",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "{count} tin nhắn chưa đọc",
             "navigation": {
                 "dashboard": "Bảng điều khiển",
                 "inbox": "Hộp thư đến",
@@ -11815,8 +12294,10 @@
                 "helpDocs": "Trợ giúp & Tài liệu",
                 "support": "Hỗ trợ",
                 "keyboardShortcuts": "Phím tắt Bàn phím",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Thanh toán",
+                "usageCredits": "Mức sử dụng và tín dụng",
+                "docsSite": "Trang tài liệu",
+                "about": "Giới thiệu về Ever Works"
             },
             "signOut": "Đăng xuất",
             "signingOut": "Đang đăng xuất..."
@@ -11845,13 +12326,17 @@
                 "confirmPlaceholder": "Nhập email của bạn",
                 "confirmButton": "Có, Xóa Tài khoản Của Tôi",
                 "deleting": "Đang xóa...",
-                "cancel": "Hủy"
+                "cancel": "Hủy",
+                "emailLinkHint": "Bạn muốn xác nhận qua email, hoặc không đăng nhập được?",
+                "emailLinkAction": "Nhận liên kết xóa qua email"
             },
             "messages": {
                 "confirmEmail": "Vui lòng nhập email chính xác để xác nhận",
                 "deleteSuccess": "Đã xóa tài khoản thành công",
                 "deleteFailed": "Xóa tài khoản thất bại",
-                "unexpectedError": "Đã xảy ra lỗi không mong muốn"
+                "unexpectedError": "Đã xảy ra lỗi không mong muốn",
+                "previewFailed": "Không thể tải danh sách những gì sẽ bị xóa. Bạn vẫn có thể xóa tài khoản.",
+                "billingCancelFailed": "Chúng tôi không thể hủy gói đăng ký của bạn với nhà cung cấp dịch vụ thanh toán, nên chưa có gì bị xóa. Vui lòng thử lại sau vài phút."
             }
         },
         "aiChat": {
@@ -12120,11 +12605,11 @@
             "disable": "Tắt",
             "settings": "Cài đặt",
             "saveSettings": "Lưu cài đặt",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "Lưu và xác minh",
+            "verifiesOnSaveHint": "Khi lưu plugin này, kết nối sẽ được kiểm tra và thông tin cụm/tài khoản sẽ được trả về.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "Đã xác minh kết nối.",
+            "verifyNoIngressClasses": "Không tìm thấy IngressClass nào trên cụm này. Hãy cài đặt ingress-nginx hoặc Traefik, rồi lưu lại để làm mới.",
             "settingsTitle": "Cài đặt plugin",
             "settingsSaved": "Đã lưu cài đặt thành công",
             "noSettings": "Plugin này không có cài đặt có thể cấu hình",
@@ -12185,21 +12670,21 @@
                 "modify": "Sửa đổi",
                 "cancel": "Hủy",
                 "enterNewValue": "Nhập giá trị mới...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "vd. nginx",
+                "clusterIngressClassUseDefault": "Mặc định của cụm",
+                "clusterIngressClassDefault": "mặc định",
+                "clusterIngressClassUnknown": "controller không xác định",
+                "clusterIngressClassPreVerify": "Lưu và xác minh để phát hiện danh sách IngressClass của cụm này. Để trống để dùng mặc định của cụm.",
+                "clusterIngressClassEmpty": "Không phát hiện ingress controller nào. Hãy cài đặt ingress-nginx, Traefik hoặc một controller khác trong cụm của bạn, rồi lưu lại để làm mới danh sách này.",
+                "githubPackagesOAuthConnect": "Ủy quyền bằng GitHub (read:packages)",
+                "githubPackagesOAuthFailed": "Không thể bắt đầu ủy quyền GitHub. Hãy thử lại hoặc dán PAT thủ công.",
+                "githubPackagesTokenTooBroad": "Token này còn có {scopes}, nên các lần triển khai không dùng nó nữa. Hãy ủy quyền lại bằng GitHub để thay thế bằng token chỉ đọc.",
+                "githubConnectHint": "Hãy kết nối tài khoản GitHub từ bảng điều khiển trước khi cấu hình plugin này.",
+                "personalAccount": "(cá nhân)",
+                "organizations": "Tổ chức",
+                "pickOwnerFirst": "Hãy chọn chủ sở hữu trước.",
+                "loadingRepos": "Đang tải kho mã…",
+                "selectRepo": "Chọn một kho mã"
             },
             "oauth": {
                 "title": "Kết nối tài khoản",
@@ -12246,7 +12731,7 @@
                 "saveFailed": "Lưu thất bại.",
                 "removeLabel": "Xóa {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Không thể bật plugin"
         },
         "templates": {
             "title": "Mẫu",
@@ -12616,23 +13101,24 @@
                 "roleLead": "Trưởng nhóm",
                 "roleMember": "Thành viên",
                 "emptyRoster": "Chưa có thành viên nào — hãy thêm Agent hoặc đồng nghiệp vào nhóm này.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "Tài nguyên",
+                "resourcesSubtitle": "Các Work, Agent và những thứ khác thuộc về nhóm này.",
+                "emptyResources": "Chưa gắn tài nguyên nào. Hãy gắn các Work hoặc Agent mà nhóm này sở hữu.",
+                "addResourceCta": "Gắn tài nguyên",
+                "addResourceTypeLabel": "Loại",
+                "addResourceSelectLabel": "Tài nguyên",
+                "addResourceSearchPlaceholder": "Tìm kiếm…",
+                "addResourceSubmit": "Gắn",
+                "attaching": "Đang gắn…",
+                "removeResource": "Gỡ",
                 "resourceTypeWork": "Work",
                 "resourceTypeAgent": "Agent",
-                "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupWork": "Work",
+                "resourceGroupAgent": "Agent",
+                "resourceGroupMission": "Sứ mệnh",
+                "resourceGroupIdea": "Ý tưởng",
+                "resourceGroupTask": "Task",
+                "resourceGroupGoal": "Mục tiêu"
             },
             "settings": {
                 "title": "Cài đặt nhóm",
@@ -12655,8 +13141,8 @@
                 "deleteFailed": "Không thể xóa nhóm",
                 "memberAddFailed": "Không thể thêm thành viên",
                 "memberRemoveFailed": "Không thể xóa thành viên",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "Không thể gắn tài nguyên",
+                "resourceDetachFailed": "Không thể gỡ tài nguyên"
             }
         },
         "orgChartPage": {
@@ -13283,21 +13769,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Agent",
+            "add": "Thêm",
+            "viewAll": "Xem tất cả ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Chưa có Agent nào.",
+                "subtitleLink": "Tạo Agent đầu tiên của bạn",
+                "subtitleSuffix": "để giao những công việc lặp lại."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "Không gian làm việc",
+                "mission": "Sứ mệnh",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "Ý tưởng"
             },
-            "cadence": "every {cadence}"
+            "cadence": "mỗi {cadence}"
         },
         "recentTasks": {
             "title": "Task",
@@ -13314,41 +13800,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Danh sách cho phép môi trường chạy của tenant",
+            "subtitle": "Lớp danh sách riêng cho từng tenant, do người vận hành quản lý, đặt trên danh sách cho phép nhà cung cấp môi trường chạy tác vụ nền. Để trống nghĩa là tenant kế thừa danh sách cho phép toàn cục. Thay đổi có hiệu lực ở lần phân giải tiếp theo của bộ điều phối và được ghi vào nhật ký kiểm tra.",
+            "gatingDisabledBanner": "Giới hạn theo từng tenant đang tắt. Danh sách bên dưới được giữ lại nhưng bị bỏ qua cho đến khi đặt EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Tenant kế thừa danh sách cho phép toàn cục (không có giới hạn riêng cho tenant).",
+            "restrictedBanner": "Tenant chỉ được dùng: {providers}.",
+            "pickerLabel": "Nhà cung cấp được phép",
+            "pickerHelper": "Chọn mọi nhà cung cấp môi trường chạy tác vụ nền mà tenant này được phép chọn. Lưu sẽ thay thế toàn bộ danh sách trong một lần. Xóa sẽ làm trống danh sách riêng để tenant quay về danh sách cho phép toàn cục.",
+            "savedListLabel": "Hiện đã lưu",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Lưu danh sách cho phép",
+                "clear": "Xóa (kế thừa toàn cục)",
+                "removeProvider": "Gỡ {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Đã lưu danh sách cho phép môi trường chạy của tenant",
+                "saveError": "Không thể lưu danh sách cho phép môi trường chạy của tenant",
+                "deleteSuccess": "Đã gỡ nhà cung cấp khỏi danh sách cho phép của tenant",
+                "deleteError": "Không thể gỡ nhà cung cấp khỏi danh sách cho phép của tenant",
+                "noProviders": "Không có nhà cung cấp nào trong danh sách cho phép riêng của tenant."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "Đang kết nối…",
+            "stateAttached": "Trực tiếp",
+            "stateEnded": "Phiên đã kết thúc ({reason})",
+            "stateCannotConnect": "Không thể kết nối: lượt chạy này không hỗ trợ truyền trực tiếp dòng lệnh.",
+            "stateRefused": "Bạn không có quyền truy cập dòng lệnh này.",
+            "readOnly": "chỉ đọc",
+            "reconnect": "Kết nối lại",
+            "waitingForOutput": "Đang chờ kết quả đầu ra…",
+            "noRuns": "Chưa có lượt chạy nào. Dòng lệnh được kết nối với các lượt chạy của Agent.",
+            "runPickerLabel": "Lượt chạy",
+            "startSession": "Bắt đầu phiên",
+            "startingSession": "Đang bắt đầu…",
+            "startFailed": "Không thể bắt đầu phiên dòng lệnh cho lượt chạy này."
         },
         "jobRuntimeBanner": {
             "title": "Chưa cấu hình môi trường chạy tác vụ nền.",
@@ -13654,7 +14140,8 @@
                 "needsYou": "cần bạn xử lý",
                 "workingNow": "đang làm việc",
                 "doneToday": "hoàn thành hôm nay",
-                "failedToday": "thất bại hôm nay"
+                "failedToday": "thất bại hôm nay",
+                "title": "Tổng quan hôm nay"
             },
             "thisWeek": {
                 "title": "Tuần này",
@@ -13737,7 +14224,7 @@
             "controlTooltip": "Ever apps và ứng dụng của bạn",
             "panelTitle": "Ứng dụng",
             "sectionPinned": "Đã ghim",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ứng dụng Ever",
             "sectionWorks": "Ứng dụng của bạn",
             "chipCurrent": "Bạn đang ở đây",
             "chipBeta": "Beta",
@@ -13782,6 +14269,61 @@
             "alsoSignOutEverId": "Đăng xuất cả khỏi Ever ID",
             "cancel": "Hủy",
             "confirm": "Đăng xuất"
+        },
+        "about": {
+            "title": "Giới thiệu",
+            "product": {
+                "description": "Xưởng làm việc cho AI: một runtime dạng tác nhân, mã nguồn mở và có thể mở rộng, chuyên nghiên cứu, ra mắt và duy trì toàn bộ doanh nghiệp, 24/7.",
+                "license": "Mã nguồn mở, phát hành theo <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "Chi tiết phiên bản",
+                "web": "Ứng dụng web",
+                "api": "API",
+                "inSync": "Cùng bản dựng",
+                "different": "Khác bản dựng",
+                "apiUnavailable": "API không báo cáo phiên bản của mình.",
+                "viewCommit": "Xem commit {sha} trên GitHub",
+                "ref": "Từ {ref}",
+                "builtAt": "Dựng lúc {time}"
+            },
+            "environment": {
+                "title": "Môi trường",
+                "build": "Bản dựng",
+                "name": "Môi trường",
+                "apiAddress": "Địa chỉ API",
+                "copyApiAddress": "Sao chép địa chỉ API",
+                "copied": "Đã sao chép",
+                "copyFailed": "Không thể sao chép. Hãy chọn địa chỉ để sao chép.",
+                "notAvailable": "Không có thông tin",
+                "builds": {
+                    "development": "Phát triển",
+                    "production": "Production"
+                },
+                "names": {
+                    "local": "Cục bộ",
+                    "dev": "Phát triển (dev)",
+                    "stage": "Tiền phát hành (stage)",
+                    "prod": "Production (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "Tìm hiểu thêm",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "Trên GitHub",
+                "description": "Ever Works được phát triển công khai: theo dõi các bản phát hành, báo cáo vấn đề hoặc đóng góp.",
+                "repository": "Kho mã",
+                "releases": "Bản phát hành",
+                "issues": "Vấn đề",
+                "pullRequests": "Pull request",
+                "contributors": "Người đóng góp",
+                "contributingGuide": "Hướng dẫn đóng góp"
+            },
+            "opensInNewTab": "(mở trong thẻ mới)"
         },
         "commandPalette": {
             "trigger": "Tìm kiếm…",
@@ -13890,6 +14432,16 @@
                 "removeFilter": "Bỏ bộ lọc",
                 "close": "Đóng"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "Bạn có {used, number} thành viên. Giấy phép của bạn bao gồm {covered, number}.",
+            "overLicenceDetail": "Thêm {gap, plural, other {# thành viên}}: ${price, number} cho mỗi thành viên mỗi tháng.",
+            "noLicence": "Bạn có {used, number} thành viên. Miễn phí theo giấy phép AGPL.",
+            "noLicenceDetail": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và ${price, number} cho mỗi thành viên thêm mỗi tháng.",
+            "addMembers": "Thêm thành viên",
+            "seeLicences": "Xem giấy phép",
+            "opensInNewTab": "(mở trong thẻ mới)",
+            "dismiss": "Đóng"
         }
     },
     "layout": {
@@ -14003,9 +14555,9 @@
             "providerConnectFailed": "Kết nối nhà cung cấp thất bại",
             "forgotPasswordFailed": "Gửi email đặt lại mật khẩu thất bại",
             "resetPasswordFailed": "Đặt lại mật khẩu thất bại",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "Không thể gửi liên kết đăng nhập",
+            "magicLinkInvalid": "Liên kết đăng nhập không hợp lệ hoặc đã hết hạn",
+            "resendVerificationFailed": "Không thể gửi email xác thực"
         }
     },
     "actions": {
@@ -14150,13 +14702,13 @@
                 "minLength": "Tên người dùng phải chứa ít nhất {length} ký tự"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "Token không được để trống"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "Bạn phải chấp nhận Điều khoản Dịch vụ và Chính sách Bảo mật để tạo tài khoản."
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "Họ và tên phải có ít nhất {length} ký tự"
             }
         }
     },

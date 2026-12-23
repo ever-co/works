@@ -22,15 +22,15 @@ with `view=shared` or `view=organization`.
 
 ## CRUD
 
-| Method | Path                     | Description                                 |
-| ------ | ------------------------ | ------------------------------------------- |
-| GET    | `/api/agents`            | List my Agents (scope/status/target/search) |
-| POST   | `/api/agents`            | Create a new Agent (30/min)                 |
-| GET    | `/api/agents/:id`        | Get one                                     |
-| PATCH  | `/api/agents/:id`        | Partial update (30/min)                     |
-| DELETE | `/api/agents/:id`        | Archive (soft); pass `?hard=true` to delete |
-| POST   | `/api/agents/:id/pause`  | ACTIVE → PAUSED (30/min)                    |
-| POST   | `/api/agents/:id/resume` | PAUSED/ERROR → ACTIVE (30/min)              |
+| Method | Path                     | Description                                                                                   |
+| ------ | ------------------------ | --------------------------------------------------------------------------------------------- |
+| GET    | `/api/agents`            | List my Agents (scope/status/target/search)                                                   |
+| POST   | `/api/agents`            | Create a new Agent (30/min)                                                                   |
+| GET    | `/api/agents/:id`        | Get one                                                                                       |
+| PATCH  | `/api/agents/:id`        | Partial update (30/min)                                                                       |
+| DELETE | `/api/agents/:id`        | Archive (soft); pass `?hard=true` to delete                                                   |
+| POST   | `/api/agents/:id/pause`  | ACTIVE/RUNNING/ERROR → PAUSED (30/min)                                                        |
+| POST   | `/api/agents/:id/resume` | PAUSED/ERROR → ACTIVE, or back to RUNNING while the run it was paused in still works (30/min) |
 
 ## Agent definition files
 
@@ -57,7 +57,9 @@ Per-Agent JSON envelope round-trip (Phase 6a, N5 override).
 ## Notes
 
 - Status transitions are guarded by the state-machine in
-  `AgentsService.transition()`. Disallowed moves return 400.
+  `AgentsService.transition()`. Disallowed moves return 400. An
+  Agent resumed while the run it was paused in still works answers
+  `running`, not `active`: that run releases it when it ends.
 - Activity-log rows, for the person who acted: `AGENT_CREATED`,
   `AGENT_PAUSED`, `AGENT_RESUMED`, `AGENT_ARCHIVED`, `AGENT_UNARCHIVED`,
   `AGENT_DELETED`, `AGENT_FILE_EDITED`, `AGENT_FILE_REVERTED`,

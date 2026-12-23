@@ -2,7 +2,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
-    useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
+    useTranslations: (ns: string) => {
+        const t = (key: string) => `${ns}.${key}`;
+        const rich = (key: string, values: { parent?: string }) =>
+            [t(key), values.parent].filter(Boolean).join(' ');
+        return Object.assign(t, { rich });
+    },
 }));
 
 vi.mock('next/navigation', () => ({

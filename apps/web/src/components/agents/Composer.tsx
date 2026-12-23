@@ -19,6 +19,7 @@ interface Props {
  */
 export function Composer({ agentId }: Props) {
     const t = useTranslations('dashboard.agentsPage.email');
+    const tInbox = useTranslations('dashboard.agentsPage.agentInbox');
     const [to, setTo] = useState('');
     const [cc, setCc] = useState('');
     const [subject, setSubject] = useState('');
@@ -43,15 +44,15 @@ export function Composer({ agentId }: Props) {
     return (
         <form onSubmit={onSubmit} className="space-y-4">
             <header className="flex items-center justify-between">
-                <h1 className="text-2xl font-semibold">Compose</h1>
+                <h1 className="text-2xl font-semibold">{tInbox('compose')}</h1>
                 <a href={`/agents/${agentId}/inbox`} className="text-sm text-muted-foreground">
-                    ← Back to inbox
+                    ← {tInbox('back')}
                 </a>
             </header>
 
             {result?.ok ? (
                 <div className="rounded-md border border-green-300 bg-green-50 p-3 text-sm text-green-800">
-                    Sent ✓ (provider id: {result.providerMessageId})
+                    {tInbox('sent', { id: result.providerMessageId ?? '—' })}
                 </div>
             ) : null}
             {result && !result.ok ? (
@@ -78,20 +79,21 @@ export function Composer({ agentId }: Props) {
 
             <div className="space-y-1">
                 <label htmlFor="to" className="text-sm font-medium">
-                    To
+                    {tInbox('to')}
                 </label>
                 <input
                     id="to"
                     value={to}
                     onChange={(e) => setTo(e.target.value)}
-                    placeholder="recipient@example.com, another@example.com"
+                    placeholder={tInbox('recipientsExample')}
                     className="w-full rounded-md border px-3 py-2 text-sm"
                 />
             </div>
 
             <div className="space-y-1">
                 <label htmlFor="cc" className="text-sm font-medium">
-                    Cc <span className="text-muted-foreground">(optional)</span>
+                    {tInbox('cc')}{' '}
+                    <span className="text-muted-foreground">{tInbox('optional')}</span>
                 </label>
                 <input
                     id="cc"
@@ -103,7 +105,7 @@ export function Composer({ agentId }: Props) {
 
             <div className="space-y-1">
                 <label htmlFor="subject" className="text-sm font-medium">
-                    Subject
+                    {tInbox('subject')}
                 </label>
                 <input
                     id="subject"
@@ -115,7 +117,7 @@ export function Composer({ agentId }: Props) {
 
             <div className="space-y-1">
                 <label htmlFor="body" className="text-sm font-medium">
-                    Message
+                    {tInbox('message')}
                 </label>
                 <textarea
                     id="body"
@@ -131,7 +133,7 @@ export function Composer({ agentId }: Props) {
                 disabled={isPending}
                 className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
             >
-                {isPending ? 'Sending…' : 'Send'}
+                {isPending ? tInbox('sending') : tInbox('send')}
             </button>
         </form>
     );

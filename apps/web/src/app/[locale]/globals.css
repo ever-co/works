@@ -16,8 +16,14 @@
     --color-surface: #fafafa;
     --color-surface-secondary: #f1f5f9;
     --color-surface-tertiary: #e2e8f0;
+    /* Hover and keyboard highlight of rows, menu items and options: the same tint as the
+       ghost button's hover. */
+    --color-surface-hover: var(--color-surface-secondary);
 
     --color-card: #ffffff;
+    /* Light halves of card-primary-dark and card-secondary-dark, as most components pair them. */
+    --color-card-primary: var(--color-card);
+    --color-card-secondary: var(--color-surface-secondary);
     --color-card-hover: #f8fafc;
     --color-card-border: #e2e8f0;
 
@@ -37,6 +43,7 @@
 
     --color-border: #e2e8f0;
     --color-border-secondary: #cbd5e1;
+    --color-border-hover: var(--color-border-secondary);
 
     --color-success: #05df72;
     --color-warning: #f59e0b;
@@ -58,6 +65,7 @@
     --color-input-bg-dark: #101827;
     --color-surface-secondary-dark: #ffffff08;
     --color-surface-tertiary-dark: #334155;
+    --color-surface-hover-dark: var(--color-surface-secondary-dark);
 
     --color-card-dark: #1e293b;
     --color-card-primary-dark: #ffffff08;
@@ -66,12 +74,18 @@
     --color-card-hover-dark: #334155;
     --color-card-border-dark: #232f43;
 
+    /* `primary` already turns lighter in dark mode (`.dark` sets `--primary`), so the dark
+       half of a `text-primary dark:text-primary-dark` pair is the same colour. */
+    --color-primary-dark: var(--color-primary);
+
     --color-text-dark: #e2e8f0;
     --color-text-secondary-dark: #9ca3af;
     --color-text-muted-dark: #6b7280;
 
     --color-border-dark: #ffffff17;
     --color-border-secondary-dark: #ffffff17;
+    /* White at 20%, the hover border of most dark cards. */
+    --color-border-hover-dark: #ffffff33;
 
     /* Button colors */
     --color-button-primary: #000000;

@@ -264,7 +264,10 @@ export function SessionStartDialog({
                             <legend className="text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                 {t('start.who')}
                             </legend>
-                            <div className="grid gap-2 sm:grid-cols-2" role="radiogroup">
+                            <div
+                                className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+                                role="radiogroup"
+                            >
                                 <button
                                     type="button"
                                     role="radio"
@@ -338,7 +341,10 @@ export function SessionStartDialog({
                             <legend className="text-xs font-medium text-text-muted dark:text-text-muted-dark">
                                 {t('start.what')}
                             </legend>
-                            <div className="grid gap-2 sm:grid-cols-3" role="radiogroup">
+                            <div
+                                className="grid grid-cols-1 gap-2 sm:grid-cols-3"
+                                role="radiogroup"
+                            >
                                 {SESSION_DIALOG_PROVIDERS.map((option) => {
                                     const installed = providerInstalled(node, option);
                                     const forAgent =

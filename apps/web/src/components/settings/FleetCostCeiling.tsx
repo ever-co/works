@@ -144,22 +144,24 @@ export function FleetCostCeiling() {
                 >
                     {t('inputLabel')}
                 </label>
-                <div className="flex items-center gap-2">
-                    <Input
-                        id="fleet-cost-ceiling-input"
-                        inputMode="decimal"
-                        value={draft}
-                        onChange={(event) => setDraft(event.target.value)}
-                        onKeyDown={(event) => {
-                            if (event.key === 'Enter') {
-                                event.preventDefault();
-                                handleSave();
-                            }
-                        }}
-                        placeholder={t('inputPlaceholder')}
-                        disabled={isPending || !view}
-                        data-testid="fleet-cost-ceiling-input"
-                    />
+                <div className="flex flex-wrap items-center gap-2">
+                    <div className="min-w-0 flex-[1_1_18rem]">
+                        <Input
+                            id="fleet-cost-ceiling-input"
+                            inputMode="decimal"
+                            value={draft}
+                            onChange={(event) => setDraft(event.target.value)}
+                            onKeyDown={(event) => {
+                                if (event.key === 'Enter') {
+                                    event.preventDefault();
+                                    handleSave();
+                                }
+                            }}
+                            placeholder={t('inputPlaceholder')}
+                            disabled={isPending || !view}
+                            data-testid="fleet-cost-ceiling-input"
+                        />
+                    </div>
                     <Button
                         onClick={handleSave}
                         loading={isPending}

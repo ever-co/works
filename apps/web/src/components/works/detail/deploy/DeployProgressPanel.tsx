@@ -188,15 +188,15 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
                 <div
                     className={cn(
                         'shrink-0 w-10 h-10 rounded-full flex items-center justify-center',
-                        isReady && 'bg-success/10 dark:bg-success-dark/10',
-                        isError && 'bg-error/10 dark:bg-error-dark/10',
+                        isReady && 'bg-success/10',
+                        isError && 'bg-danger/10',
                         isInFlight && 'bg-primary/10 dark:bg-primary-dark/10',
                         (isCanceled || stateKey === 'UNKNOWN') &&
                             'bg-surface-secondary dark:bg-surface-secondary-dark',
                     )}
                 >
                     {isReady && <CheckCircle2 className="w-5 h-5 text-success" />}
-                    {isError && <AlertCircle className="w-5 h-5 text-error" />}
+                    {isError && <AlertCircle className="w-5 h-5 text-danger" />}
                     {isInFlight && <Loader2 className="w-5 h-5 animate-spin text-primary" />}
                     {(isCanceled || stateKey === 'UNKNOWN') && (
                         <Clock className="w-5 h-5 text-text-muted dark:text-text-muted-dark" />
@@ -212,7 +212,7 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
                             className={cn(
                                 'text-xs px-2 py-0.5 rounded-full font-medium',
                                 isReady && 'bg-success/10 text-success',
-                                isError && 'bg-error/10 text-error',
+                                isError && 'bg-danger/10 text-danger',
                                 isInFlight && 'bg-primary/10 text-primary',
                                 (isCanceled || stateKey === 'UNKNOWN') &&
                                     'bg-surface-secondary text-text-muted',

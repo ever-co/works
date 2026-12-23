@@ -619,7 +619,7 @@ export default function FilesTab({ node }: FleetComputerTabProps) {
     return (
         <div className="space-y-3" data-testid="fleet-files-tab">
             <div className="flex flex-wrap items-center gap-2 text-sm">
-                <label className="inline-flex items-center gap-2">
+                <label className="inline-flex max-w-full items-center gap-2">
                     <span className="text-text-muted dark:text-text-muted-dark">
                         {t('roots.label')}
                     </span>
@@ -630,7 +630,7 @@ export default function FilesTab({ node }: FleetComputerTabProps) {
                             setRootId(event.target.value);
                             setPath('');
                         }}
-                        className="rounded-md border border-border dark:border-border-dark bg-transparent px-2 py-1"
+                        className="min-w-0 rounded-md border border-border dark:border-border-dark bg-transparent px-2 py-1"
                         data-testid="fleet-files-root"
                     >
                         {(roots?.roots ?? []).map((candidate) => (

@@ -171,7 +171,7 @@ export function RunnerStatusPill({
                         'absolute bottom-full mb-2 z-50 w-72 max-h-96 overflow-y-auto',
                         'rounded-lg border border-border dark:border-border-dark',
                         'bg-surface dark:bg-surface-dark shadow-lg p-3 space-y-3',
-                        isCollapsed ? 'left-0' : 'left-0 right-0',
+                        isCollapsed ? 'start-0' : 'inset-x-0',
                     )}
                 >
                     <div className="flex items-center justify-between gap-2">

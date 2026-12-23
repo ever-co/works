@@ -1,6 +1,7 @@
 'use client';
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
+import { useTranslations } from 'next-intl';
 import {
     CheckCircle2,
     ChevronDown,
@@ -18,6 +19,7 @@ import {
 } from '@/app/actions/agents';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
 import { cn } from '@/lib/utils/cn';
+import { useRunDurationText } from './use-run-duration-text';
 
 interface AgentRunRow {
     id: string;
@@ -103,7 +105,12 @@ const RUN_STATUS_CONFIG: Record<
     },
 };
 
+/** The statuses `dashboard.agentsPage.sessions.status` names. */
+const RUN_STATUSES = ['queued', 'running', 'completed', 'failed', 'cancelled'] as const;
+
 function RunStatusBadge({ status }: { status: string }) {
+    const t = useTranslations('dashboard.agentsPage.sessions.status');
+    const known = RUN_STATUSES.find((candidate) => candidate === status);
     const config = RUN_STATUS_CONFIG[status] ?? RUN_STATUS_CONFIG.queued;
     const Icon = config.icon;
     return (
@@ -111,10 +118,13 @@ function RunStatusBadge({ status }: { status: string }) {
             className={`inline-flex whitespace-nowrap items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${config.color} ${config.bg}`}
         >
             <Icon className={`w-3 h-3 ${config.spin ? 'animate-spin' : ''}`} />
-            {status}
+            {known ? t(known) : status}
         </span>
     );
 }
+
+/** What started a run, as `dashboard.runsPage.trigger` names it. */
+const TRIGGER_KINDS = ['heartbeat', 'manual', 'task', 'chat', 'event'] as const;
 
 // Mirrors ActivityTypeBadge colors on /activity.
 const TRIGGER_KIND_COLORS: Record<string, string> = {
@@ -125,66 +135,77 @@ const TRIGGER_KIND_COLORS: Record<string, string> = {
     event: 'bg-gray-50 text-gray-700 dark:bg-gray-900/20 dark:text-gray-300',
 };
 
-const EVENT_PRESENTATION: Record<string, { label: string; className: string }> = {
+const DEFAULT_TYPE_COLOR = 'bg-gray-50 text-gray-700 dark:bg-gray-900/20 dark:text-gray-300';
+
+/** Each event's color and its key in `dashboard.agentsPage.activity.events`. */
+const EVENT_PRESENTATION = {
     agent_created: {
-        label: 'created',
+        key: 'created',
         className: 'bg-green-50 text-green-700 dark:bg-green-900/20 dark:text-green-300',
     },
     agent_paused: {
-        label: 'paused',
+        key: 'paused',
         className: 'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300',
     },
     agent_resumed: {
-        label: 'resumed',
+        key: 'resumed',
         className: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300',
     },
     agent_archived: {
-        label: 'archived',
+        key: 'archived',
         className: 'bg-gray-50 text-gray-700 dark:bg-gray-900/20 dark:text-gray-300',
     },
     agent_unarchived: {
-        label: 'unarchived',
+        key: 'unarchived',
         className: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300',
     },
     agent_exported: {
-        label: 'exported',
+        key: 'exported',
         className: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300',
     },
     agent_imported: {
-        label: 'imported',
+        key: 'imported',
         className: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/20 dark:text-indigo-300',
     },
     agent_budget_exceeded: {
-        label: 'budget exceeded',
+        key: 'budgetExceeded',
         className: 'bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-300',
     },
+    agent_blocked_on_credential: { key: 'blockedOnCredential', className: DEFAULT_TYPE_COLOR },
+    agent_run_held: { key: 'runHeld', className: DEFAULT_TYPE_COLOR },
+    agent_runs_released: { key: 'runsReleased', className: DEFAULT_TYPE_COLOR },
+    agent_run_cancelled: { key: 'runCancelled', className: DEFAULT_TYPE_COLOR },
+    agent_run_triggered: { key: 'runTriggered', className: DEFAULT_TYPE_COLOR },
+    agent_task_assigned: { key: 'taskAssigned', className: DEFAULT_TYPE_COLOR },
     // Agent Collaborators — allow-list edits (Collaborators tab).
     agent_collaborator_enabled: {
-        label: 'collaborator enabled',
+        key: 'collaboratorEnabled',
         className: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/20 dark:text-emerald-300',
     },
     agent_collaborator_disabled: {
-        label: 'collaborator disabled',
+        key: 'collaboratorDisabled',
         className: 'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300',
     },
     agent_collaborator_removed: {
-        label: 'collaborator removed',
+        key: 'collaboratorRemoved',
         className: 'bg-gray-50 text-gray-700 dark:bg-gray-900/20 dark:text-gray-300',
     },
-};
+} as const;
 
-const DEFAULT_TYPE_COLOR = 'bg-gray-50 text-gray-700 dark:bg-gray-900/20 dark:text-gray-300';
+type KnownEventType = keyof typeof EVENT_PRESENTATION;
 
-const eventPresentation = (actionType: string) =>
-    EVENT_PRESENTATION[actionType] ?? {
-        label: actionType.replace(/^agent_/, '').replace(/_/g, ' '),
-        className: DEFAULT_TYPE_COLOR,
-    };
+function isKnownEvent(actionType: string): actionType is KnownEventType {
+    return Object.hasOwn(EVENT_PRESENTATION, actionType);
+}
+
+/** An event this build has no name for shows its stored type in plain words. */
+const storedEventWords = (actionType: string) =>
+    actionType.replace(/^agent_/, '').replace(/_/g, ' ');
 
 function TypePill({ label, className }: { label: string; className: string }) {
     return (
         <span
-            className={`inline-flex whitespace-nowrap px-2 py-0.5 rounded-full text-xs font-medium capitalize ${className}`}
+            className={`inline-flex whitespace-nowrap px-2 py-0.5 rounded-full text-xs font-medium ${className}`}
         >
             {label}
         </span>
@@ -195,12 +216,6 @@ const LOG_LEVEL_STYLES: Record<AgentRunLogRow['level'], string> = {
     INFO: 'bg-surface-secondary dark:bg-surface-secondary-dark text-text-muted dark:text-text-muted-dark',
     WARN: 'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300',
     ERROR: 'bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-300',
-};
-
-const formatDuration = (ms: number | null): string => {
-    if (ms == null) return '—';
-    if (ms < 1000) return `${ms}ms`;
-    return `${(ms / 1000).toFixed(1)}s`;
 };
 
 /** When a run did something, as /activity shows it; a dash while it has not happened. */
@@ -226,6 +241,9 @@ export function AgentActivityClient({
     initialEvents = [],
     focusRunId = null,
 }: Props) {
+    const t = useTranslations('dashboard.agentsPage.activity');
+    const tTrigger = useTranslations('dashboard.runsPage.trigger');
+    const durationText = useRunDurationText();
     const [rows, setRows] = useState<AgentRunRow[]>(initial.data);
     const [meta, setMeta] = useState(initial.meta);
     const [events, setEvents] = useState<AgentEventRow[]>(initialEvents);
@@ -402,13 +420,45 @@ export function AgentActivityClient({
 
     const page = Math.floor(meta.offset / meta.limit) + 1;
     const totalPages = Math.max(1, Math.ceil(meta.total / meta.limit));
+    let firstShown = 0;
+    if (rows.length > 0) firstShown = meta.offset + 1;
+
+    const triggerLabel = (triggerKind: string): string => {
+        const known = TRIGGER_KINDS.find((candidate) => candidate === triggerKind);
+        if (!known) return triggerKind;
+        return tTrigger(known);
+    };
+
+    const describeEvent = ({ actionType, createdAt }: AgentEventRow) => {
+        const time = () => (
+            <Timestamp
+                value={createdAt}
+                variant="relative"
+                className="text-text-muted dark:text-text-muted-dark"
+            />
+        );
+        if (!isKnownEvent(actionType)) {
+            const event = storedEventWords(actionType);
+            return {
+                label: event,
+                line: t.rich('eventLines.other', { event, time }),
+                className: DEFAULT_TYPE_COLOR,
+            };
+        }
+        const { key, className } = EVENT_PRESENTATION[actionType];
+        return {
+            label: t(`events.${key}`),
+            line: t.rich(`eventLines.${key}`, { time }),
+            className,
+        };
+    };
 
     return (
         <div className="p-6 max-w-screen-2xl mx-auto space-y-4">
             <header className="flex items-center justify-between">
-                <h2 className="text-sm font-medium text-text dark:text-text-dark">Activity</h2>
+                <h2 className="text-sm font-medium text-text dark:text-text-dark">{t('title')}</h2>
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                    {meta.total} run{meta.total === 1 ? '' : 's'} total
+                    {t('total', { count: meta.total })}
                 </p>
             </header>
 
@@ -416,7 +466,7 @@ export function AgentActivityClient({
                 {pending && feed.length > 0 && (
                     <div className="pointer-events-none absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-border dark:border-border-dark bg-card/95 dark:bg-card-primary-dark/95 px-2.5 py-1 text-xs text-text-muted dark:text-text-muted-dark shadow-sm backdrop-blur-sm">
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        Loading…
+                        {t('loading')}
                     </div>
                 )}
                 <div className="overflow-x-auto">
@@ -424,25 +474,25 @@ export function AgentActivityClient({
                         <thead className="bg-muted/50 dark:bg-muted/20">
                             <tr>
                                 <th scope="col" className="w-8 px-3 py-3">
-                                    <span className="sr-only">Expand</span>
+                                    <span className="sr-only">{t('expand')}</span>
                                 </th>
                                 <th scope="col" className={TH_CLASS}>
-                                    Date / Time
+                                    {t('dateTime')}
                                 </th>
                                 <th scope="col" className={TH_CLASS}>
-                                    Type
+                                    {t('type')}
                                 </th>
                                 <th scope="col" className={TH_CLASS}>
-                                    Summary
+                                    {t('summary')}
                                 </th>
                                 <th scope="col" className={`whitespace-nowrap ${TH_CLASS}`}>
-                                    Duration
+                                    {t('duration')}
                                 </th>
                                 <th
                                     scope="col"
                                     className={`w-[9rem] whitespace-nowrap ${TH_CLASS}`}
                                 >
-                                    Status
+                                    {t('status')}
                                 </th>
                             </tr>
                         </thead>
@@ -453,15 +503,14 @@ export function AgentActivityClient({
                                         colSpan={6}
                                         className="px-4 py-10 text-center text-xs text-text-muted dark:text-text-muted-dark"
                                     >
-                                        No activity yet. The Agent will record runs and status
-                                        changes here once the dispatcher fires its first heartbeat.
+                                        {t('empty')}
                                     </td>
                                 </tr>
                             )}
                             {feed.map((item) => {
                                 if (item.kind === 'event') {
                                     const e = item.event;
-                                    const p = eventPresentation(e.actionType);
+                                    const event = describeEvent(e);
                                     return (
                                         <tr
                                             key={`evt-${e.id}`}
@@ -472,18 +521,16 @@ export function AgentActivityClient({
                                                 <Timestamp value={e.createdAt} variant="stacked" />
                                             </td>
                                             <td className="px-4 py-3">
-                                                <TypePill label={p.label} className={p.className} />
+                                                <TypePill
+                                                    label={event.label}
+                                                    className={event.className}
+                                                />
                                             </td>
                                             <td
                                                 className="px-4 py-3 text-xs text-text dark:text-text-dark"
                                                 colSpan={2}
                                             >
-                                                Agent {p.label}{' '}
-                                                <Timestamp
-                                                    value={e.createdAt}
-                                                    variant="relative"
-                                                    className="text-text-muted dark:text-text-muted-dark"
-                                                />
+                                                {event.line}
                                             </td>
                                             <td className="w-[9rem] whitespace-nowrap px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark">
                                                 —
@@ -531,7 +578,7 @@ export function AgentActivityClient({
                                             </td>
                                             <td className="px-4 py-3">
                                                 <TypePill
-                                                    label={r.triggerKind}
+                                                    label={triggerLabel(r.triggerKind)}
                                                     className={
                                                         TRIGGER_KIND_COLORS[r.triggerKind] ??
                                                         DEFAULT_TYPE_COLOR
@@ -544,7 +591,7 @@ export function AgentActivityClient({
                                                         <div className="line-clamp-2 break-words">
                                                             {r.summary ??
                                                                 r.errorMessage ??
-                                                                '(no summary)'}
+                                                                t('noSummary')}
                                                         </div>
                                                         {r.errorMessage && r.summary ? (
                                                             <div className="mt-0.5 line-clamp-1 break-words text-red-600 dark:text-red-400">
@@ -567,13 +614,13 @@ export function AgentActivityClient({
                                                         >
                                                             {pending && cancellingId === r.id
                                                                 ? '…'
-                                                                : 'Cancel'}
+                                                                : t('cancel')}
                                                         </button>
                                                     )}
                                                 </div>
                                             </td>
                                             <td className="px-4 py-3 text-xs text-text-muted dark:text-text-muted-dark whitespace-nowrap tabular-nums">
-                                                {formatDuration(r.durationMs)}
+                                                {durationText.activityRow(r.durationMs)}
                                             </td>
                                             <td className="w-[9rem] whitespace-nowrap px-4 py-3 align-top">
                                                 <RunStatusBadge status={r.status} />
@@ -599,11 +646,11 @@ export function AgentActivityClient({
                                                             {detail === undefined ? (
                                                                 <p className="inline-flex items-center gap-1.5 text-xs text-text-muted dark:text-text-muted-dark">
                                                                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                                                    Loading run details…
+                                                                    {t('loadingDetails')}
                                                                 </p>
                                                             ) : detail === null ? (
                                                                 <p className="text-xs text-red-600 dark:text-red-400">
-                                                                    Could not load run details.{' '}
+                                                                    {t('detailsFailed')}{' '}
                                                                     <button
                                                                         type="button"
                                                                         className="underline cursor-pointer"
@@ -612,19 +659,19 @@ export function AgentActivityClient({
                                                                             retryDetail(r.id);
                                                                         }}
                                                                     >
-                                                                        Retry
+                                                                        {t('retry')}
                                                                     </button>
                                                                 </p>
                                                             ) : (
                                                                 <>
                                                                     <div className="rounded-md border border-border dark:border-border-dark bg-card dark:bg-card-primary-dark/30 p-3">
                                                                         <p className="text-xs mb-3 font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark">
-                                                                            Run
+                                                                            {t('run')}
                                                                         </p>
                                                                         <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-xs sm:grid-cols-4">
                                                                             <div>
                                                                                 <dt className="text-text-muted dark:text-text-muted-dark">
-                                                                                    Created
+                                                                                    {t('created')}
                                                                                 </dt>
                                                                                 <dd className="text-text dark:text-text-dark">
                                                                                     <Timestamp
@@ -636,7 +683,7 @@ export function AgentActivityClient({
                                                                             </div>
                                                                             <div>
                                                                                 <dt className="text-text-muted dark:text-text-muted-dark">
-                                                                                    Started
+                                                                                    {t('started')}
                                                                                 </dt>
                                                                                 <dd className="text-text dark:text-text-dark">
                                                                                     <Timestamp
@@ -648,7 +695,7 @@ export function AgentActivityClient({
                                                                             </div>
                                                                             <div>
                                                                                 <dt className="text-text-muted dark:text-text-muted-dark">
-                                                                                    Finished
+                                                                                    {t('finished')}
                                                                                 </dt>
                                                                                 <dd className="text-text dark:text-text-dark">
                                                                                     <Timestamp
@@ -660,10 +707,10 @@ export function AgentActivityClient({
                                                                             </div>
                                                                             <div>
                                                                                 <dt className="text-text-muted dark:text-text-muted-dark">
-                                                                                    Duration
+                                                                                    {t('duration')}
                                                                                 </dt>
                                                                                 <dd className="text-text dark:text-text-dark tabular-nums">
-                                                                                    {formatDuration(
+                                                                                    {durationText.activityRow(
                                                                                         detail.durationMs,
                                                                                     )}
                                                                                 </dd>
@@ -671,7 +718,7 @@ export function AgentActivityClient({
                                                                             {detail.taskId ? (
                                                                                 <div>
                                                                                     <dt className="text-text-muted dark:text-text-muted-dark">
-                                                                                        Task
+                                                                                        {t('task')}
                                                                                     </dt>
                                                                                     <dd className="text-text dark:text-text-dark break-all font-mono text-[11px]">
                                                                                         {
@@ -683,7 +730,9 @@ export function AgentActivityClient({
                                                                             {detail.chatMessageId ? (
                                                                                 <div>
                                                                                     <dt className="text-text-muted dark:text-text-muted-dark">
-                                                                                        Chat message
+                                                                                        {t(
+                                                                                            'chatMessage',
+                                                                                        )}
                                                                                     </dt>
                                                                                     <dd className="text-text dark:text-text-dark break-all font-mono text-[11px]">
                                                                                         {
@@ -695,8 +744,9 @@ export function AgentActivityClient({
                                                                             {detail.memorySessionId ? (
                                                                                 <div>
                                                                                     <dt className="text-text-muted dark:text-text-muted-dark">
-                                                                                        Memory
-                                                                                        session
+                                                                                        {t(
+                                                                                            'memorySession',
+                                                                                        )}
                                                                                     </dt>
                                                                                     <dd className="text-text dark:text-text-dark break-all font-mono text-[11px]">
                                                                                         {
@@ -710,7 +760,7 @@ export function AgentActivityClient({
                                                                     {detail.summary ? (
                                                                         <section className="space-y-2">
                                                                             <h5 className="text-xs font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark">
-                                                                                Summary
+                                                                                {t('summary')}
                                                                             </h5>
                                                                             <p className="text-xs text-text dark:text-text-dark whitespace-pre-wrap">
                                                                                 {detail.summary}
@@ -720,7 +770,7 @@ export function AgentActivityClient({
                                                                     {detail.errorMessage ? (
                                                                         <section className="space-y-2">
                                                                             <h5 className="text-xs font-semibold uppercase tracking-wide text-red-600 dark:text-red-400">
-                                                                                Error
+                                                                                {t('error')}
                                                                             </h5>
                                                                             <p className="text-xs text-red-600 dark:text-red-400 whitespace-pre-wrap break-all">
                                                                                 {
@@ -731,15 +781,15 @@ export function AgentActivityClient({
                                                                     ) : null}
                                                                     <section className="space-y-2">
                                                                         <h5 className="text-xs font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark">
-                                                                            Steps (
-                                                                            {detail.logs.length})
+                                                                            {t('steps', {
+                                                                                count: detail.logs
+                                                                                    .length,
+                                                                            })}
                                                                         </h5>
                                                                         {detail.logs.length ===
                                                                         0 ? (
                                                                             <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                                                                                No step logs were
-                                                                                recorded for this
-                                                                                run.
+                                                                                {t('stepsEmpty')}
                                                                             </p>
                                                                         ) : (
                                                                             <ol className="divide-y divide-border dark:divide-border-dark rounded-md border border-border dark:border-border-dark overflow-hidden">
@@ -783,7 +833,9 @@ export function AgentActivityClient({
                                                                                                     0 ? (
                                                                                                     <details className="mt-1">
                                                                                                         <summary className="cursor-pointer text-[10px] text-text-muted dark:text-text-muted-dark">
-                                                                                                            metadata
+                                                                                                            {t(
+                                                                                                                'metadata',
+                                                                                                            )}
                                                                                                         </summary>
                                                                                                         <pre className="mt-1 overflow-x-auto rounded-md border border-border dark:border-border-dark bg-surface-secondary dark:bg-surface-secondary-dark p-2.5 text-[11px] font-mono text-text-secondary dark:text-text-secondary-dark">
                                                                                                             {JSON.stringify(
@@ -826,12 +878,15 @@ export function AgentActivityClient({
             {totalPages > 1 && (
                 <div className="flex items-center justify-between">
                     <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                        Showing {rows.length === 0 ? 0 : meta.offset + 1} to{' '}
-                        {meta.offset + rows.length} of {meta.total} runs
+                        {t('showing', {
+                            from: firstShown,
+                            to: meta.offset + rows.length,
+                            total: meta.total,
+                        })}
                     </p>
                     <div className="flex items-center gap-3">
                         <span className="text-sm text-text-muted dark:text-text-muted-dark">
-                            Page {page} of {totalPages}
+                            {t('page', { page, pages: totalPages })}
                         </span>
                         <div className="flex gap-1.5">
                             <button
@@ -839,14 +894,14 @@ export function AgentActivityClient({
                                 disabled={meta.offset === 0 || pending}
                                 className="px-2.5 py-1 text-xs rounded-md border border-border dark:border-border-dark disabled:opacity-40 hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark transition-colors"
                             >
-                                Previous
+                                {t('previous')}
                             </button>
                             <button
                                 onClick={() => paginate(meta.offset + meta.limit)}
                                 disabled={meta.offset + meta.limit >= meta.total || pending}
                                 className="px-2.5 py-1 text-xs rounded-md border border-border dark:border-border-dark disabled:opacity-40 hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark transition-colors"
                             >
-                                Next
+                                {t('next')}
                             </button>
                         </div>
                     </div>

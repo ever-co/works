@@ -613,8 +613,11 @@ export function FleetSettings({
                             {t('cluster.empty')}
                         </p>
                     ) : (
-                        <div className="overflow-x-auto rounded-lg border border-border dark:border-border-dark">
-                            <table className="w-full text-sm" data-testid="fleet-cluster-table">
+                        <div className="relative overflow-x-auto rounded-lg border border-border dark:border-border-dark">
+                            <table
+                                className="w-full text-sm break-keep"
+                                data-testid="fleet-cluster-table"
+                            >
                                 <thead>
                                     <tr className="border-b border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-left">
                                         <th className="px-4 py-2.5 font-medium text-text-muted dark:text-text-muted-dark">

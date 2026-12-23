@@ -66,7 +66,7 @@ const Switch = React.forwardRef<HTMLDivElement, SwitchProps>(
                     onKeyDown={handleKeyDown}
                     className={cn(
                         'relative inline-flex h-5 w-9 items-center rounded-full transition-colors',
-                        'focus:outline-none focus:ring-2 focus:ring-ring dark:focus:ring-ring-dark focus:ring-offset-2',
+                        'focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
                         'focus:ring-offset-background dark:focus:ring-offset-background-dark',
                         checked
                             ? 'bg-primary-500 dark:bg-primary-500'
