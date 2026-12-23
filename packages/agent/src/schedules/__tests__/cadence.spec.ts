@@ -18,6 +18,13 @@ describe('describeCron', () => {
         expect(describeCron('0 0 1 * *')).toBe('Monthly on day 1 at 00:00');
     });
 
+    it('names the minute of an hourly cron that does not run on the full hour', () => {
+        expect(describeCron('17 * * * *')).toBe('Every hour at minute 17');
+        expect(describeCron('17 */2 * * *')).toBe('Every 2 hours at minute 17');
+        expect(describeCron('05 */1 * * *')).toBe('Every hour at minute 5');
+        expect(describeCron('00 */2 * * *')).toBe('Every 2 hours');
+    });
+
     it('maps the literal "manual" cadence', () => {
         expect(describeCron('manual')).toBe('Manual');
     });

@@ -19,6 +19,12 @@ function capitalize(text: string): string {
     return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+/** An hourly cadence runs on the full hour unless its cron names another minute. */
+function atMinute(text: string, minute: string): string {
+    const value = Number(minute);
+    return value === 0 ? text : `${text} at minute ${value}`;
+}
+
 /**
  * Best-effort cron → human text for the well-known cadences the platform
  * produces (minutely / hourly / daily / weekly / monthly). Anything more
@@ -52,12 +58,13 @@ export function describeCron(expr: string | null | undefined): string {
         return n === 1 ? 'Every minute' : `Every ${n} minutes`;
     }
 
-    if (isLiteral(min) && hour === '*' && allWild) return 'Every hour';
+    if (isLiteral(min) && hour === '*' && allWild) return atMinute('Every hour', min);
 
     const hourStep = /^\*\/(\d+)$/.exec(hour);
     if (isLiteral(min) && hourStep && allWild) {
         const n = Number(hourStep[1]);
-        return n === 1 ? 'Every hour' : `Every ${n} hours`;
+        const text = n === 1 ? 'Every hour' : `Every ${n} hours`;
+        return atMinute(text, min);
     }
 
     if (isLiteral(min) && isLiteral(hour) && dom === '*' && month === '*' && dow === '*') {
