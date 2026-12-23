@@ -1,3 +1,4 @@
+import { mkdir, rm } from 'fs/promises';
 import * as path from 'path';
 import { Logger } from '@nestjs/common';
 
@@ -19,7 +20,7 @@ interface RegistryClient {
 
 export interface NpmPackageClient {
     manifest(spec: string, opts?: RegistryOptions): Promise<NpmPackageManifest>;
-    /** Unpacks the package into `dest`, an existing directory. Nothing is written before its integrity is verified. */
+    /** Replaces the content of `dest` with the package. Nothing is written before its integrity is verified. */
     extract(spec: string, dest: string, opts?: RegistryOptions): Promise<void>;
 }
 
@@ -47,6 +48,8 @@ export async function loadNpmPackageClient(): Promise<NpmPackageClient> {
             const manifest = await registry.manifest(spec, opts);
             const tarball = await registry.tarball(spec, opts);
             const executables = Object.values(manifest.bin ?? {});
+            await rm(dest, { recursive: true, force: true });
+            await mkdir(dest, { recursive: true });
             await unpack(tarball, dest, executables);
         },
     };

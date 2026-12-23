@@ -185,6 +185,17 @@ describe('loadNpmPackageClient', () => {
         expect(await filesIn(dest)).toEqual([]);
     });
 
+    it('replaces what was in the folder', async () => {
+        const registry = await startRegistry(await pack([file('package/new.js', '')]));
+        const dest = await emptyDir();
+        await fs.writeFile(path.join(dest, 'old.js'), '');
+        const client = await loadNpmPackageClient();
+
+        await client.extract(SPEC, dest, { registry });
+
+        expect(await filesIn(dest)).toEqual(['new.js']);
+    });
+
     it('leaves out links and files outside the package', async () => {
         const tarball = await pack([
             ...pluginFiles(),
