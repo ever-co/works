@@ -73,22 +73,70 @@ function listedInWords(parts: string[]): string {
     return `${parts.slice(0, -1).join(', ')} and ${last}`;
 }
 
-/**
- * The line an import adds for a Task it created without some of what the file carried,
- * naming the number the Task has now; `undefined` when the Task arrived whole.
- */
-export function importedTaskWarning(
-    task: ExportedTask,
-    importedSlug: string | undefined,
-): string | undefined {
-    const parts = taskPartsLeftBehind(task);
-    if (parts.length === 0) {
-        return undefined;
-    }
+/** A Task of the file the import created, and the number it has in the account now. */
+export interface ImportedTask {
+    task: ExportedTask;
+    importedSlug: string | undefined;
+}
+
+/** How many Tasks get a line of their own before the rest are counted in one line. */
+export const TASK_LOSS_LINE_LIMIT = 20;
+
+function losesOnlyItsStatus(task: ExportedTask, parts: string[]): boolean {
+    return parts.length === 1 && !keepsDefaultStatus(task.status);
+}
+
+function ownLine(task: ExportedTask, importedSlug: string | undefined, parts: string[]): string {
     const leftBehind = listedInWords(parts);
     const keepsItsNumber = !importedSlug || importedSlug === task.slug;
     if (keepsItsNumber) {
-        return `${task.slug}: imported without ${leftBehind}`;
+        return `Task ${task.slug}: imported without ${leftBehind}`;
     }
-    return `${task.slug}: imported as ${importedSlug} without ${leftBehind}`;
+    return `Task ${task.slug}: imported as ${importedSlug} without ${leftBehind}`;
+}
+
+function statusOnlyLine(count: number): string {
+    if (count === 1) {
+        return '1 Task starts in the backlog: an import does not carry its status';
+    }
+    return `${count} Tasks start in the backlog: an import does not carry their status`;
+}
+
+function notListedLine(count: number): string {
+    if (count === 1) {
+        return '1 more Task was imported without part of what it carried';
+    }
+    return `${count} more Tasks were imported without part of what they carried`;
+}
+
+/**
+ * The lines an import result shows for Tasks it created without part of what the file
+ * carried, short enough to read next to the Tasks it could not import: the Tasks that lost
+ * only their status share one line, each other Task gets its own up to `limit`, and the
+ * rest are counted.
+ */
+export function taskLossLines(imported: ImportedTask[], limit = TASK_LOSS_LINE_LIMIT): string[] {
+    let statusOnly = 0;
+    const own: string[] = [];
+    for (const { task, importedSlug } of imported) {
+        const parts = taskPartsLeftBehind(task);
+        if (parts.length === 0) {
+            continue;
+        }
+        if (losesOnlyItsStatus(task, parts)) {
+            statusOnly += 1;
+            continue;
+        }
+        own.push(ownLine(task, importedSlug, parts));
+    }
+    const lines: string[] = [];
+    if (statusOnly > 0) {
+        lines.push(statusOnlyLine(statusOnly));
+    }
+    lines.push(...own.slice(0, limit));
+    const notListed = own.length - limit;
+    if (notListed > 0) {
+        lines.push(notListedLine(notListed));
+    }
+    return lines;
 }

@@ -1,6 +1,8 @@
 import { SCHEDULE_NOT_IMPORTED_WARNING } from '../agents/agent-export.service';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
 import type { ExportedTask } from './agents-skills-tasks-types';
+import { recordTailSummary } from './account-import-tail';
+import type { ImportResult } from './types';
 
 /**
  * Account-transfer whitelist sweep — the v2 payload tail's Task side.
@@ -270,8 +272,9 @@ describe('AgentsSkillsTasksImportService — Task settings round-trip', () => {
         expect(summary.tasks).toEqual({
             imported: 1,
             skipped: 0,
-            errors: [
-                'T-1: imported as T-2 without its status "todo", its chat message and its assignee',
+            errors: [],
+            leftBehind: [
+                'Task T-1: imported as T-2 without its status "todo", its chat message and its assignee',
             ],
         });
     });
@@ -285,7 +288,55 @@ describe('AgentsSkillsTasksImportService — Task settings round-trip', () => {
             { importTasks: true },
         );
 
-        expect(summary.tasks).toEqual({ imported: 1, skipped: 0, errors: [] });
+        expect(summary.tasks).toEqual({ imported: 1, skipped: 0, errors: [], leftBehind: [] });
+    });
+
+    it('shows a Task it could not import first, among a few hundred imported without their status', async () => {
+        const { svc, tasksService } = makeSvc();
+        tasksService.create.mockImplementation(
+            async (_userId: string, input: { title: string }) => {
+                if (input.title === 'Task 150') {
+                    throw new Error('title is too long');
+                }
+                return { id: `id-${input.title}` };
+            },
+        );
+        const doneTask = (number: number) =>
+            makeTask({ slug: `T-${number}`, title: `Task ${number}`, status: 'done' });
+        const chattedTask = (number: number) =>
+            makeTask({
+                slug: `T-${number}`,
+                title: `Task ${number}`,
+                status: 'backlog',
+                chat: [
+                    {
+                        authorType: 'user',
+                        authorIdentifier: 'lena.hart',
+                        body: 'Done.',
+                        createdAt: '2026-12-02T09:00:00.000Z',
+                    },
+                ],
+            });
+        // Every thirtieth Task has a chat message; Task 150 is one of them and fails.
+        const tasks = Array.from({ length: 300 }, (_, index) => {
+            const number = index + 1;
+            if (number % 30 === 0) {
+                return chattedTask(number);
+            }
+            return doneTask(number);
+        });
+        const result = { warnings: [] as string[] } as ImportResult;
+
+        recordTailSummary(result, await svc.importTail('u1', { tasks }, { importTasks: true }));
+
+        expect(result.tasksImported).toBe(299);
+        expect(result.warnings).toEqual([
+            'Task T-150: title is too long',
+            '290 Tasks start in the backlog: an import does not carry their status',
+            ...[30, 60, 90, 120, 180, 210, 240, 270, 300].map(
+                (number) => `Task T-${number}: imported without its chat message`,
+            ),
+        ]);
     });
 
     it('omits all three for a pre-sweep payload that never carried them', async () => {

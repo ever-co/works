@@ -11,7 +11,7 @@ import {
     type AgentsSkillsTasksImportOptions,
     type ExportedSkillFile,
 } from './agents-skills-tasks-types';
-import { importedTaskWarning } from './imported-task-losses';
+import { taskLossLines, type ImportedTask } from './imported-task-losses';
 
 /** Per-Task isolation override values (drop-if-unrecognized on import). */
 const TASK_ISOLATION_MODES: readonly string[] = ['on', 'off'];
@@ -121,7 +121,13 @@ function skillFileNotInExportWarning(skillSlug: string, filename: string): strin
 export interface AgentsSkillsTasksImportSummary {
     agents: { imported: number; skipped: number; errors: string[] };
     skills: { imported: number; skipped: number; errors: string[] };
-    tasks: { imported: number; skipped: number; errors: string[] };
+    tasks: {
+        imported: number;
+        skipped: number;
+        errors: string[];
+        /** What the Tasks it did import left behind, as the result shows it, after the errors. */
+        leftBehind?: string[];
+    };
 }
 
 /**
@@ -268,6 +274,7 @@ export class AgentsSkillsTasksImportService {
             // (resolved post-import once the rest of the payload exists).
             // The importer creates each Task at tenant scope (no
             // missionId/ideaId/workId).
+            const importedTasks: ImportedTask[] = [];
             for (const task of tail.tasks) {
                 try {
                     // User-authored Task settings round-trip with the same
@@ -305,17 +312,13 @@ export class AgentsSkillsTasksImportService {
                         ...(extraRepos !== undefined ? { extraRepos } : {}),
                     });
                     summary.tasks.imported += 1;
-                    // A part the Task import left out is listed the way an Agent's
-                    // schedule is: the Task itself counts as imported.
-                    const leftBehind = importedTaskWarning(task, created?.slug);
-                    if (leftBehind) {
-                        summary.tasks.errors.push(leftBehind);
-                    }
+                    importedTasks.push({ task, importedSlug: created?.slug });
                 } catch (err) {
                     const msg = err instanceof Error ? err.message : String(err);
                     summary.tasks.errors.push(`${task.slug}: ${msg}`);
                 }
             }
+            summary.tasks.leftBehind = taskLossLines(importedTasks);
         }
 
         return summary;
