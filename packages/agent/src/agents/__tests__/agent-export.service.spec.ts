@@ -387,6 +387,59 @@ describe('AgentExportService', () => {
             });
         });
 
+        describe('an overwrite that changes the schedule of an active Agent', () => {
+            function overwriteWith(cadence: string | null, over: Partial<Agent> = {}) {
+                const existing = makeAgent({
+                    id: 'existing-ceo',
+                    heartbeatCadence: '0 * * * *',
+                    nextHeartbeatAt: new Date(Date.now() + 30 * 60_000),
+                    ...over,
+                });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const env = baseEnvelope();
+                env.runtime.heartbeatCadence = cadence;
+                return svc.importOne('u1', env, { onConflict: 'overwrite' });
+            }
+
+            it('gives it the next time of its new schedule in the same write', async () => {
+                const before = Date.now();
+
+                await overwriteWith('*/15 * * * *');
+
+                expect(agents.updateById).toHaveBeenCalledTimes(1);
+                const patch = agents.updateById.mock.calls[0][1];
+                expect(patch.heartbeatCadence).toBe('*/15 * * * *');
+                const next = patch.nextHeartbeatAt as Date;
+                expect(next.getTime()).toBeGreaterThan(before);
+                expect(next.getTime()).toBeLessThanOrEqual(Date.now() + 15 * 60_000);
+                expect(next.getUTCMinutes() % 15).toBe(0);
+            });
+
+            it('clears the next time when the new schedule is manual', async () => {
+                await overwriteWith('manual');
+
+                const patch = agents.updateById.mock.calls[0][1];
+                expect(patch.heartbeatCadence).toBe('manual');
+                expect(patch.nextHeartbeatAt).toBeNull();
+            });
+
+            it('keeps the next time when the schedule stays the same', async () => {
+                await overwriteWith('0 * * * *');
+
+                const patch = agents.updateById.mock.calls[0][1];
+                expect('nextHeartbeatAt' in patch).toBe(false);
+            });
+
+            it('leaves the next time to the resume of a paused Agent', async () => {
+                await overwriteWith('*/15 * * * *', { status: AgentStatus.PAUSED });
+
+                const patch = agents.updateById.mock.calls[0][1];
+                expect(patch.heartbeatCadence).toBe('*/15 * * * *');
+                expect('nextHeartbeatAt' in patch).toBe(false);
+            });
+        });
+
         it.each([null, 'manual', '*/15 * * * *'])(
             'keeps the schedule %p as it is, on create and on overwrite',
             async (cadence) => {

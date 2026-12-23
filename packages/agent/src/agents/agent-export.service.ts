@@ -87,6 +87,14 @@ function importableCadence(cadence: string | null): string | null {
     return cadence;
 }
 
+/** When an Agent on `cadence` runs next, counted from now, as a save sets it. */
+function nextRunOf(cadence: string | null): Date | null {
+    if (!isScheduledCadence(cadence)) {
+        return null;
+    }
+    return computeNextHeartbeat(cadence, new Date());
+}
+
 /**
  * Review-fix I7: shared canonical-hash function. Mirrors the
  * algorithm in `AgentFileService.hashOf` so import-overwrite refresh
@@ -804,6 +812,14 @@ export class AgentExportService {
         };
         if (writeSchedule) {
             patch.heartbeatCadence = envelope.runtime.heartbeatCadence;
+            // As on a save: an active Agent given a new schedule runs at its
+            // next time, not at the time the old schedule had set.
+            const scheduleChanged =
+                envelope.runtime.heartbeatCadence !== (target.heartbeatCadence ?? null);
+            const runsOnSchedule = target.status === AgentStatus.ACTIVE;
+            if (scheduleChanged && runsOnSchedule) {
+                patch.nextHeartbeatAt = nextRunOf(envelope.runtime.heartbeatCadence);
+            }
         }
         await this.agents.updateById(target.id, patch);
     }
