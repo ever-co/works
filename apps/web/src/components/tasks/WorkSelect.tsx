@@ -6,6 +6,7 @@ import { Select } from '@/components/ui/select';
 import { getWorks } from '@/app/actions/dashboard/works';
 import { cn } from '@/lib/utils/cn';
 import { normalizeWorkKind, WORK_KINDS, WORK_KIND_PRESENTATION } from '@/lib/work-kinds/catalog';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /** Matches the bulk Work read the Teams page already does. */
 const WORK_PICKER_LIMIT = 100;
@@ -128,7 +129,7 @@ export function WorkSelect({
                 }
             } catch (err) {
                 if (!cancelled) {
-                    setLoadError(err instanceof Error ? err.message : 'Failed to load Works.');
+                    setLoadError(readableErrorMessage(err, 'Failed to load Works.'));
                 }
             } finally {
                 if (!cancelled) setLoading(false);

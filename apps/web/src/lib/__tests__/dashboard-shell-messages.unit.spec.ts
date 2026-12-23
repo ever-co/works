@@ -65,6 +65,7 @@ describeAreaStrings({
     sameAsEnglishIn: {
         agents: ['fr'],
         teams: ['de', 'nl'],
+        totalWorks: ['id'],
     },
     notRendered: ['tasksNoBlockers'],
     leafCount: 12,

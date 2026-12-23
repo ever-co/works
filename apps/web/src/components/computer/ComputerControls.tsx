@@ -140,7 +140,7 @@ export function ComputerControls({
 
             <span className="text-xs text-text-muted dark:text-text-muted-dark">{t('noCost')}</span>
 
-            <div ref={menuRef} className="relative ml-auto">
+            <div ref={menuRef} className="relative ms-auto">
                 <Button
                     size="sm"
                     variant="ghost"
@@ -154,7 +154,7 @@ export function ComputerControls({
                     <div
                         role="menu"
                         data-testid="computer-more-menu"
-                        className="absolute bottom-full right-0 z-40 mb-1 w-64 rounded-lg border border-border bg-surface p-1 text-sm shadow-lg dark:border-border-dark dark:bg-surface-dark"
+                        className="absolute bottom-full end-0 z-40 mb-1 w-64 rounded-lg border border-border bg-surface p-1 text-sm shadow-lg dark:border-border-dark dark:bg-surface-dark"
                     >
                         <button
                             type="button"

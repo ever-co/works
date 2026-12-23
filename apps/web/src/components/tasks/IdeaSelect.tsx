@@ -7,6 +7,7 @@ import { Select } from '@/components/ui/select';
 import { listProposalsAction } from '@/app/actions/dashboard/work-proposals';
 import { cn } from '@/lib/utils/cn';
 import type { WorkProposalStatus } from '@/lib/api/work-proposals';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /** Matches the bulk read the Work and Agent pickers already do. */
 const IDEA_PICKER_LIMIT = 100;
@@ -143,7 +144,7 @@ export function IdeaSelect({
                 );
             } catch (err) {
                 if (!cancelled) {
-                    setLoadError(err instanceof Error ? err.message : 'Failed to load Ideas.');
+                    setLoadError(readableErrorMessage(err, 'Failed to load Ideas.'));
                 }
             } finally {
                 if (!cancelled) setLoading(false);

@@ -54,6 +54,11 @@ Per-Agent JSON envelope round-trip (Phase 6a, N5 override).
 | GET    | `/api/agents/:id/export`                                           | Returns `AgentExportEnvelope` (identity / model / runtime / avatar / files / bindings / budget). (30/min) |
 | POST   | `/api/agents/import?onConflict=&scope=&missionId=&ideaId=&workId=` | Import an envelope. Conflict modes: `skip` / `overwrite` / `rename` (default rename). (30/min)            |
 
+The import answers `201` with `{ created, conflictResolution, originalSlug, finalSlug, warnings }`.
+`warnings` holds one sentence for each part left out of the Agent. Today that is
+a schedule with no upcoming time: a new Agent is created without a schedule, and
+an overwritten Agent keeps the one it had.
+
 ## Notes
 
 - Status transitions are guarded by the state-machine in

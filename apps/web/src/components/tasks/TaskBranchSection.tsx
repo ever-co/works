@@ -24,6 +24,7 @@ import {
 import { activeGuardRefusal } from './task-guard-refusal';
 import { safePrUrl } from './TaskPrPill';
 import { BRANCH_VIEW_TONES, branchViewTone, resolveBranchPrView } from './task-pr-view';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * Wave 2 M7 — Task detail "Branch" cockpit.
@@ -111,7 +112,7 @@ function BranchPanel({ task }: { task: Task }) {
                     await resolveTaskConflictsAction(task.id);
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('resolveError'));
+                    setError(readableErrorMessage(err, t('resolveError')));
                 }
             })();
         });
@@ -137,7 +138,7 @@ function BranchPanel({ task }: { task: Task }) {
                     await discardTaskBranchAction(task.id);
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('discardError'));
+                    setError(readableErrorMessage(err, t('discardError')));
                 }
             })();
         });
@@ -432,7 +433,7 @@ function IsolationOverridePanel({ task }: { task: Task }) {
                     router.refresh();
                 } catch (err) {
                     setMode(previous);
-                    setError(err instanceof Error ? err.message : t('isolationSaveError'));
+                    setError(readableErrorMessage(err, t('isolationSaveError')));
                 }
             })();
         });

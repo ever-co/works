@@ -2,6 +2,7 @@ import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import type { Task } from '@/lib/api/tasks';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 // Returns the key, plus the ICU values when the caller passed any — so a
 // test can assert WHICH message was chosen and what count it was given
@@ -270,6 +271,17 @@ describe('TaskBranchSection - the discard confirmation matches what discard does
         fireEvent.click(screen.getByTestId('task-discard-branch'));
 
         expect(discardTaskBranchAction).not.toHaveBeenCalled();
+    });
+
+    it("shows the panel's own text when a production build hides the refusal", async () => {
+        vi.spyOn(window, 'confirm').mockReturnValue(true);
+        vi.mocked(discardTaskBranchAction).mockRejectedValueOnce(hiddenServerError());
+        render(<TaskBranchSection task={make({ linkedPullRequests: null })} />);
+
+        fireEvent.click(screen.getByTestId('task-discard-branch'));
+
+        expect(await screen.findByText('discardError')).toBeInTheDocument();
+        expect(screen.queryByText(/Minified React error/)).toBeNull();
     });
 });
 

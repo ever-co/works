@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
+import { interruptAgentRunAction } from '@/app/actions/agents';
 import { TaskRunControls } from './TaskRunControls';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
 
@@ -193,5 +195,24 @@ describe('TaskRunControls — a live FLEET run cannot be steered (self-build sli
         render(<TaskRunControls run={run({ runnerKind: 'fleet-node:claude-code' })} />);
         expect(screen.getByTestId('task-run-steer-input')).toBeTruthy();
         expect(screen.getByTestId('task-run-resume')).toBeTruthy();
+    });
+});
+
+describe('TaskRunControls — a refusal hidden by a production build', () => {
+    it("shows the strip's own text, never React's", async () => {
+        const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
+        vi.mocked(interruptAgentRunAction).mockRejectedValueOnce(hiddenServerError());
+        render(
+            <TaskRunControls
+                run={run({ status: 'running', awaitingInput: false, finishedAt: null })}
+            />,
+        );
+
+        fireEvent.click(screen.getByTestId('task-run-interrupt'));
+
+        expect((await screen.findByTestId('task-run-error')).textContent).toBe(
+            'dashboard.tasksPage.detail.runControls.genericError',
+        );
+        confirmSpy.mockRestore();
     });
 });

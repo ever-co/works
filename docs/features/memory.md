@@ -47,12 +47,12 @@ The search box ("Search across everything the organization knows…") runs a lex
 
 Four chip groups filter the feed. Each chip carries its own count, toggles on click, and **Clear all** resets the search and every chip at once.
 
-| Chip       | Values                                                                                                                                         |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Type**   | The KB document classes: `brand`, `legal`, `seo`, `style`, `glossary`, `competitors`, `personas`, `research`, `output`, `freeform`, `decision` |
-| **Work**   | Every Work in the Organization that has documents. Organization-level documents show an **Organization** badge instead of a Work link          |
-| **Source** | `user`, `agent`, `imported`, `seeded` — who or what wrote the document                                                                         |
-| **Status** | `draft`, `active`, `archived`                                                                                                                  |
+| Chip       | Values                                                                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **Type**   | The KB document classes: Brand, Legal, SEO, Style, Glossary, Competitors, Personas, Research, Outputs, Freeform and Decision          |
+| **Work**   | Every Work in the Organization that has documents. Organization-level documents show an **Organization** badge instead of a Work link |
+| **Source** | User, Agent, Imported or Seeded: who or what wrote the document                                                                       |
+| **Status** | Draft, Active or Archived                                                                                                             |
 
 Each row shows the title, a class chip, the description excerpt, the source Work (a link straight into that Work's workbench) or the **Organization** badge, and the last-updated date. Rows also carry the **Promoted** and **Superseded** badges left by the last consolidation pass; a superseded document stays fully readable and simply recedes visually.
 

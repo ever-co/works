@@ -234,7 +234,7 @@ export function KbCitationHover({
                     data-testid="kb-citation-popover"
                     data-status={state.status === 'idle' ? 'loading' : state.status}
                     className={cn(
-                        'absolute left-0 top-full z-50 mt-1 w-72 rounded-md border p-3 text-xs shadow-md',
+                        'absolute start-0 top-full z-50 mt-1 w-72 rounded-md border p-3 text-xs shadow-md',
                         'border-border bg-card dark:border-border-dark dark:bg-card-primary-dark',
                         'text-text dark:text-text-dark',
                     )}

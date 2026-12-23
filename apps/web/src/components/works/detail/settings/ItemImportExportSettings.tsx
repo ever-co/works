@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -30,6 +31,7 @@ const DEFAULT_FORM: FormState = {
     import_enabled: false,
     import_max_rows: 500,
 };
+const MAX_ROWS_CEILING = 2000;
 
 /**
  * Per-directory toggles for the CSV/Excel item import + export feature
@@ -38,6 +40,7 @@ const DEFAULT_FORM: FormState = {
  * are sent, so the deep-merge on the server preserves every other setting.
  */
 export function ItemImportExportSettings({ workId }: ItemImportExportSettingsProps) {
+    const t = useTranslations('dashboard.workDetail.settings.itemImportExport');
     const [isExpanded, setIsExpanded] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [hasLoaded, setHasLoaded] = useState(false);
@@ -67,7 +70,7 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
             })
             .catch(() => {
                 if (!cancelled) {
-                    toast.error('Failed to load item import/export settings');
+                    toast.error(t('loadFailed'));
                 }
             })
             .finally(() => {
@@ -78,7 +81,7 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
         return () => {
             cancelled = true;
         };
-    }, [isExpanded, hasLoaded, workId]);
+    }, [isExpanded, hasLoaded, workId, t]);
 
     const handleSave = async () => {
         setIsSaving(true);
@@ -89,12 +92,12 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                 import_max_rows: formData.import_max_rows,
             });
             if (result.success) {
-                toast.success('Item import/export settings saved');
+                toast.success(t('saved'));
             } else {
-                toast.error(result.error || 'Failed to save settings');
+                toast.error(result.error || t('saveFailed'));
             }
         } catch {
-            toast.error('Failed to save settings');
+            toast.error(t('saveFailed'));
         } finally {
             setIsSaving(false);
         }
@@ -117,10 +120,10 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                 <AccordionTrigger className="px-5 py-3.5 hover:no-underline hover:bg-surface/50 dark:hover:bg-surface-dark/50">
                     <div className="text-left">
                         <span className="text-sm font-semibold text-text dark:text-text-dark">
-                            Item Import &amp; Export
+                            {t('title')}
                         </span>
                         <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 font-normal">
-                            Bulk CSV / Excel import and export for directory items.
+                            {t('description')}
                         </p>
                     </div>
                 </AccordionTrigger>
@@ -132,8 +135,7 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                     ) : (
                         <div className="space-y-4">
                             <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                                Both flows are off by default. Enable per directory to expose the
-                                Export dropdown on the items page and the bulk-import wizard.
+                                {t('intro')}
                             </p>
                             <div className="grid grid-cols-1 @md/main:grid-cols-2 gap-4">
                                 <Switch
@@ -144,7 +146,7 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                                             export_enabled: checked,
                                         }))
                                     }
-                                    label="Enable item export"
+                                    label={t('exportLabel')}
                                 />
                                 <Switch
                                     checked={formData.import_enabled}
@@ -154,13 +156,13 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                                             import_enabled: checked,
                                         }))
                                     }
-                                    label="Enable item import"
+                                    label={t('importLabel')}
                                 />
                             </div>
                             <div className="grid grid-cols-1 @md/main:grid-cols-2 gap-4 pt-3 border-t border-card-border dark:border-border-secondary-dark">
                                 <Input
                                     type="number"
-                                    label="Max rows per import upload"
+                                    label={t('maxRows')}
                                     value={String(formData.import_max_rows)}
                                     onChange={(e) => {
                                         const parsed = Number.parseInt(e.target.value, 10);
@@ -173,8 +175,11 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                                         }));
                                     }}
                                     min={1}
-                                    max={2000}
-                                    helperText="Hard ceiling is 2000. Default is 500. Files above the limit are rejected before any write."
+                                    max={MAX_ROWS_CEILING}
+                                    helperText={t('maxRowsHelp', {
+                                        max: MAX_ROWS_CEILING,
+                                        standard: DEFAULT_FORM.import_max_rows,
+                                    })}
                                     variant="form"
                                 />
                             </div>
@@ -186,7 +191,7 @@ export function ItemImportExportSettings({ workId }: ItemImportExportSettingsPro
                                     loading={isSaving}
                                     className="text-sm"
                                 >
-                                    Save Settings
+                                    {t('save')}
                                 </Button>
                             </div>
                         </div>

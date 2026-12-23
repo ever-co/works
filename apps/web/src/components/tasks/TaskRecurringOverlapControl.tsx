@@ -12,6 +12,7 @@ import {
     formatMaxOpenInstances,
     parseMaxOpenInstances,
 } from './recurring-overlap';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /* Same rail scale as `TaskRecurringSection` (label, `xs` input height). */
 const FIELD_LABEL_CLASS = 'block text-[10px] uppercase tracking-wide text-text-muted mb-1';
@@ -93,7 +94,7 @@ export function MaxOpenInstancesEditor({ task }: { task: Task }) {
                     });
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('saveError'));
+                    setError(readableErrorMessage(err, t('saveError')));
                 }
             })();
         });

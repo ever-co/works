@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "创建您的第一个作品",
+                "title": "创建您的第一个 Work",
                 "description": "作品是您的内容中心。添加项目、配置布局，并一键发布。",
                 "detail": "您已准备就绪！创建您的第一个作品，开始构建和发布内容。",
-                "action": "创建作品"
+                "action": "创建 Work"
             },
             "publish": {
                 "title": "上线",
@@ -1394,35 +1394,35 @@
                 "titleWithName": "想法"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "创建限定于 Idea 的新代理",
-                "refresh": "Suggest more"
+                "accept": "构建",
+                "viewWork": "查看 Work",
+                "dismiss": "忽略",
+                "dismissAria": "忽略此想法",
+                "createAgent": "创建限定于该想法的新代理",
+                "refresh": "推荐更多"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "正在生成想法",
+                "subtitle": "个性化建议准备好后会立即显示在这里。"
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "目前没有想法。",
+                "subtitle": "新的建议准备好后会显示在这里。"
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "已达到每日限额。请明天再试。",
+                "generic": "无法刷新想法。请重试。"
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "推荐插件"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "网络短暂异常",
+                "transient-rate-limit": "已被限速",
+                "transient-upstream-5xx": "上游服务错误",
+                "transient-plugin": "插件超时",
+                "permanent-invalid-input": "输入无效",
+                "permanent-unknown": "构建失败"
             }
         },
         "missionsPreview": {
@@ -1493,7 +1493,7 @@
                 "appWorkPlaceholder": "选择一个 App Work",
                 "noAppWorks": "你还没有 App Work。请先在 Works 中添加一个。",
                 "summary": "每周一 08:00 UTC · 每周最多 {count} 个任务 · 每次运行 {amount}",
-                "backlogNote": "新任务会在待办列表中等待你批准。",
+                "backlogNote": "新任务会在“积压任务”中等待你批准。",
                 "suggestedGoals": "建议的目标（以草稿形式创建）：",
                 "rules": "推荐的应用规则：架构变更由人工合并，PR 不超过 {lines} 行",
                 "proposeRules": "提议这些规则",
@@ -2823,7 +2823,7 @@
                 "addExisting": "添加已有",
                 "newTask": "新任务",
                 "assignTitle": "添加已有任务",
-                "assignSubtitle": "从待办列表中选择一个任务，而不是再创建一个。",
+                "assignSubtitle": "从积压任务中选择一个任务，而不是再创建一个。",
                 "assignSearchPlaceholder": "搜索任务…",
                 "assignSearchLabel": "搜索任务",
                 "assignLoading": "正在加载任务…",
@@ -2968,7 +2968,7 @@
                 "scope": "范围",
                 "created": "创建时间",
                 "updated": "更新时间",
-                "scopeWork": "工作",
+                "scopeWork": "Work",
                 "scopeMission": "使命",
                 "scopeIdea": "想法",
                 "delete": {
@@ -3035,12 +3035,12 @@
                 "dayOfMonth": "月中的日子",
                 "timezone": "时区",
                 "save": "保存计划",
-                "cron": "Cron expression",
-                "cronHint": "Five fields: minute hour day-of-month month day-of-week, evaluated in UTC. Examples: “0 9 * * 1” Mondays at 09:00, “*/15 * * * *” every 15 minutes, “0 0 1 * *” the 1st of each month.",
-                "errorPickWeekday": "Pick at least one weekday.",
-                "errorTimeRequired": "Pick a time of day: the schedule runs at that time in its time zone.",
-                "errorInvalidRule": "A valid recurrence rule is required.",
-                "errorInvalidCron": "A cron expression needs exactly 5 fields.",
+                "cron": "Cron 表达式",
+                "cronHint": "共五个字段：分 时 日 月 星期，按 UTC 计算。示例：“0 9 * * 1”表示每周一 09:00，“*/15 * * * *”表示每 15 分钟，“0 0 1 * *”表示每月 1 日。",
+                "errorPickWeekday": "请至少选择一个星期几。",
+                "errorTimeRequired": "请选择一个时间：计划会在其时区的该时间运行。",
+                "errorInvalidRule": "需要有效的重复规则。",
+                "errorInvalidCron": "cron 表达式必须正好包含 5 个字段。",
                 "frequency": "频率",
                 "endsAt": "结束（可选）",
                 "maxOccurrences": "最大次数（可选）",
@@ -3061,7 +3061,7 @@
                 "saveError": "无法保存计划"
             },
             "status": {
-                "backlog": "待办",
+                "backlog": "积压任务",
                 "todo": "待办",
                 "in_progress": "进行中",
                 "in_review": "审核中",
@@ -3100,8 +3100,8 @@
                 "diffUnknown": "± 差异",
                 "priorityTooltip": "优先级：{label}",
                 "emptyBoardTitle": "还没有任务。",
-                "emptyBoardBody": "任务是您交给代理或自己承担的一项工作。创建任务后，它会进入“待办”，随时可以运行。",
-                "emptyBacklog": "待办列表中没有任务。",
+                "emptyBoardBody": "任务是您交给代理或自己承担的一项工作。创建任务后，它会进入“积压任务”，随时可以运行。",
+                "emptyBacklog": "没有积压任务。",
                 "emptyTodo": "没有排队的任务。",
                 "emptyInProgress": "没有正在运行的任务。",
                 "emptyInReview": "没有需要审核的任务。",
@@ -3116,46 +3116,46 @@
                 "errorOpenTable": "改为打开表格视图",
                 "columnErrorTitle": "无法加载此列。",
                 "transitionFailed": "无法移动此任务。",
-                "dropRefusedCancelled": "已取消的任务只能重新打开到“待办”列（Backlog 或 Todo）。"
+                "dropRefusedCancelled": "已取消的任务只能重新打开到“积压任务”或“待办”列。"
             },
             "runChip": {
-                "queued": "Queued",
-                "running": "Running",
-                "completed": "Completed",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "tokens": "{count} tokens"
+                "queued": "排队中",
+                "running": "运行中",
+                "completed": "已完成",
+                "failed": "失败",
+                "cancelled": "已取消",
+                "tokens": "{count} 个令牌"
             },
             "branch": {
-                "section": "Branch",
-                "branch": "Branch",
-                "copy": "Copy branch name",
-                "copied": "Copied",
-                "baseSha": "Base",
-                "state": "State",
-                "pullRequest": "Pull request",
-                "openPr": "Open PR",
-                "conflictTitle": "This branch has merge conflicts",
-                "resolve": "Resolve conflicts",
-                "resolving": "Resolving…",
-                "resolveError": "Failed to resolve conflicts",
-                "discard": "Discard branch",
-                "discardConfirm": "Discard this Task's branch? All unmerged changes on the branch will be permanently lost. This cannot be undone.",
-                "discardConfirmMultiRepo": "Discard this Task's branches in {count} repositories? Every unmerged change is permanently lost, and any pull request still open on those branches is closed. This cannot be undone.",
-                "discardError": "Failed to discard branch",
-                "isolationLabel": "Task isolation",
-                "isolationDescription": "Override the Work-level isolation setting for this Task. When off, agents work directly against the Work's repositories.",
-                "isolationInherit": "Inherit from Work",
-                "isolationOn": "On — isolated branch",
-                "isolationOff": "Off — work directly",
-                "isolationSaveError": "Failed to update isolation override",
-                "linkedPullRequests": "Also in",
-                "linkedPrPushed": "branch pushed, no pull request yet",
-                "linkedPrFailed": "branch pushed; opening the pull request failed",
-                "linkedPrRefused": "refused by an App Work's change rules",
-                "linkedPrRefusedDoNotMerge": "This pull request now carries a change those rules refuse. Do not merge it as it stands.",
-                "linkedPrNeedsAttention": "needs attention",
-                "guardRefusalTitle": "An App Work's change guard blocked this branch"
+                "section": "分支",
+                "branch": "分支",
+                "copy": "复制分支名称",
+                "copied": "已复制",
+                "baseSha": "基础",
+                "state": "状态",
+                "pullRequest": "拉取请求",
+                "openPr": "打开 PR",
+                "conflictTitle": "此分支存在合并冲突",
+                "resolve": "解决冲突",
+                "resolving": "正在解决冲突…",
+                "resolveError": "无法解决冲突",
+                "discard": "舍弃分支",
+                "discardConfirm": "要舍弃此任务的分支吗？该分支上所有未合并的更改都将永久丢失。此操作无法撤销。",
+                "discardConfirmMultiRepo": "要舍弃此任务在 {count} 个仓库中的分支吗？所有未合并的更改都将永久丢失，这些分支上仍处于打开状态的拉取请求也会被关闭。此操作无法撤销。",
+                "discardError": "无法舍弃分支",
+                "isolationLabel": "任务隔离",
+                "isolationDescription": "为此任务覆盖 Work 级别的隔离设置。关闭时，代理直接在 Work 的仓库中工作。",
+                "isolationInherit": "继承自 Work",
+                "isolationOn": "开启：隔离的分支",
+                "isolationOff": "关闭：直接工作",
+                "isolationSaveError": "无法更新隔离覆盖设置",
+                "linkedPullRequests": "同时涉及",
+                "linkedPrPushed": "分支已推送，尚无拉取请求",
+                "linkedPrFailed": "分支已推送，创建拉取请求失败",
+                "linkedPrRefused": "被 App Work 的变更规则拒绝",
+                "linkedPrRefusedDoNotMerge": "此拉取请求现在包含这些规则拒绝的更改。请勿按现状合并。",
+                "linkedPrNeedsAttention": "需要处理",
+                "guardRefusalTitle": "App Work 的变更防护阻止了此分支"
             },
             "gateChip": {
                 "green": "门禁通过",
@@ -3164,58 +3164,58 @@
                 "none": "无检查"
             },
             "decisionConflicts": {
-                "title": "This may re-open {count} settled decision(s)",
-                "subtitle": "Your organization already recorded a call on this subject.",
-                "overlap": "Shared terms: {terms}",
-                "advisory": "Advisory only — nothing is blocked. Open a decision to read the rationale, or supersede it if the call has changed.",
+                "title": "这可能会让 {count} 项已确定的决策被重新讨论",
+                "subtitle": "您的组织已就此主题记录过决策。",
+                "overlap": "共同术语：{terms}",
+                "advisory": "仅供参考，不会阻止任何操作。打开决策可查看理由；如果结论已改变，请用新决策替换它。",
                 "signal": {
-                    "strong": "Strong match",
-                    "moderate": "Possible match"
+                    "strong": "高度匹配",
+                    "moderate": "可能匹配"
                 }
             },
             "checks": {
-                "title": "Checks",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save",
-                "saveError": "Failed to save checks",
-                "empty": "No acceptance checks declared. This Task inherits the Work's default checks, if any.",
-                "optional": "optional",
-                "notRun": "not run yet",
-                "exit": "exit {code}",
-                "attempts": "Attempt {count}",
-                "attemptsOf": "Attempt {count} of {max}",
-                "maxAttempts": "Max gate attempts",
-                "maxAttemptsInherit": "Inherit from Work",
+                "title": "检查",
+                "edit": "编辑",
+                "cancel": "取消",
+                "save": "保存",
+                "saveError": "无法保存检查",
+                "empty": "未声明验收检查。如果 Work 有默认检查，此任务会继承它们。",
+                "optional": "可选",
+                "notRun": "尚未运行",
+                "exit": "退出代码 {code}",
+                "attempts": "第 {count} 次尝试",
+                "attemptsOf": "第 {count} 次尝试，最多 {max} 次",
+                "maxAttempts": "门禁最大尝试次数",
+                "maxAttemptsInherit": "继承自 Work",
                 "result": {
-                    "green": "Passed",
-                    "red": "Failed",
-                    "timeout": "Timeout",
-                    "error": "Error",
-                    "notAdmitted": "Not admitted",
-                    "missingTool": "Error — a tool this check needs is missing on this machine"
+                    "green": "通过",
+                    "red": "失败",
+                    "timeout": "超时",
+                    "error": "错误",
+                    "notAdmitted": "未获准",
+                    "missingTool": "错误：此机器上缺少该检查所需的工具"
                 }
             },
             "checksEditor": {
-                "empty": "No checks yet. Add a command whose exit code decides green or red.",
-                "name": "Name",
-                "namePlaceholder": "e.g. Build",
-                "id": "Id",
-                "kind": "Kind",
-                "command": "Command",
-                "commandPlaceholder": "e.g. pnpm build",
-                "timeout": "Timeout (s)",
-                "required": "Required",
-                "remove": "Remove",
-                "addCheck": "Add check",
-                "tooManyChecks": "A Task can have at most {max} checks; this one has {count}. Remove some, then save.",
-                "commandTooLong": "The command of the check “{name}” is {length} characters long; a check command can be at most {max} characters.",
+                "empty": "还没有检查。请添加一个命令，由其退出代码决定绿色或红色。",
+                "name": "名称",
+                "namePlaceholder": "例如：构建",
+                "id": "ID",
+                "kind": "类型",
+                "command": "命令",
+                "commandPlaceholder": "例如：pnpm build",
+                "timeout": "超时时间（秒）",
+                "required": "必需",
+                "remove": "移除",
+                "addCheck": "添加检查",
+                "tooManyChecks": "一个任务最多可以有 {max} 项检查，此任务有 {count} 项。请移除一些，然后保存。",
+                "commandTooLong": "检查“{name}”的命令有 {length} 个字符；检查命令最多可以有 {max} 个字符。",
                 "kinds": {
-                    "build": "Build",
-                    "test": "Test",
-                    "lint": "Lint",
-                    "typecheck": "Type check",
-                    "custom": "Custom"
+                    "build": "构建",
+                    "test": "测试",
+                    "lint": "代码检查",
+                    "typecheck": "类型检查",
+                    "custom": "自定义"
                 }
             },
             "planning": {
@@ -3233,34 +3233,34 @@
                 "overdue": "已逾期 · {date}"
             },
             "schedule": {
-                "section": "Schedule",
-                "modeOnce": "Run once",
-                "modeScheduled": "Scheduled",
-                "modeRecurring": "Recurring",
-                "onceHint": "This Task runs when it is dispatched — there is no schedule.",
-                "scheduledHint": "Run this Task once, automatically, at the time you pick.",
-                "recurringHint": "Spawn a fresh instance of this Task on a repeating cadence.",
-                "runAt": "Run at",
-                "save": "Schedule",
-                "unschedule": "Remove schedule",
-                "scheduleError": "Failed to schedule this Task",
-                "unscheduleError": "Failed to remove the schedule",
-                "errorInvalidDate": "Pick a valid date and time.",
-                "errorPastDate": "Pick a time in the future.",
-                "armedFor": "Armed for {at}",
-                "firedAt": "Dispatched at {at}",
-                "stillScheduled": "Still scheduled for {at}",
-                "recurringConflict": "This Task is a recurring template. Stop the recurrence before scheduling a one-shot run."
+                "section": "计划",
+                "modeOnce": "运行一次",
+                "modeScheduled": "已计划",
+                "modeRecurring": "重复",
+                "onceHint": "此任务在启动时运行，没有计划。",
+                "scheduledHint": "在您选择的时间自动运行此任务一次。",
+                "recurringHint": "按重复的节奏生成此任务的新实例。",
+                "runAt": "运行时间",
+                "save": "设定计划",
+                "unschedule": "移除计划",
+                "scheduleError": "无法为此任务设定计划",
+                "unscheduleError": "无法移除计划",
+                "errorInvalidDate": "请选择有效的日期和时间。",
+                "errorPastDate": "请选择将来的时间。",
+                "armedFor": "将于 {at} 启动",
+                "firedAt": "已于 {at} 启动",
+                "stillScheduled": "仍计划于 {at} 运行",
+                "recurringConflict": "此任务是周期性模板。请先停止重复，再设定单次运行的计划。"
             },
             "subtasks": {
-                "section": "Sub-tasks",
-                "empty": "No sub-tasks yet.",
-                "add": "Add",
-                "addPlaceholder": "Add a sub-task…",
-                "addError": "Failed to add the sub-task",
-                "approvalPending": "Approval",
-                "approvalCleared": "Approved",
-                "approvalCount": "{approved} of {total} approvers signed off"
+                "section": "子任务",
+                "empty": "还没有子任务。",
+                "add": "添加",
+                "addPlaceholder": "添加子任务…",
+                "addError": "无法添加子任务",
+                "approvalPending": "审批",
+                "approvalCleared": "已批准",
+                "approvalCount": "{total} 位审批人中有 {approved} 位已批准"
             },
             "activity": {
                 "section": "活动",
@@ -3269,14 +3269,14 @@
                 "truncated": "显示 {shown} 条，共 {total} 条"
             },
             "templates": {
-                "workflowsSection": "My workflows",
-                "workflowsEmpty": "No workflow templates yet.",
-                "useInNewTask": "Use in a new Task",
-                "stepCount": "{count} steps",
-                "delete": "Delete template",
-                "deleteConfirm": "Delete the workflow template “{name}”? Tasks already created from it are kept.",
-                "deleteError": "Failed to delete the template",
-                "requiresApproval": "Requires approval"
+                "workflowsSection": "我的工作流",
+                "workflowsEmpty": "还没有工作流模板。",
+                "useInNewTask": "在新任务中使用",
+                "stepCount": "{count} 个步骤",
+                "delete": "删除模板",
+                "deleteConfirm": "要删除工作流模板“{name}”吗？已通过它创建的任务会保留。",
+                "deleteError": "无法删除模板",
+                "requiresApproval": "需要审批"
             },
             "extraRepos": {
                 "loading": "正在加载仓库…",
@@ -3285,16 +3285,16 @@
                 "emptyLink": "在“设置 → 仓库”中添加"
             },
             "proposeUpstream": {
-                "action": "Propose upstream",
-                "theUpstream": "the upstream project",
-                "yourFork": "your fork",
-                "notAvailableYet": "This change can be proposed upstream, but preparing an upstream pull request isn't available yet.",
-                "unavailable": "This Task can't be proposed upstream right now.",
-                "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
+                "action": "向上游提议",
+                "theUpstream": "上游项目",
+                "yourFork": "您的复刻",
+                "notAvailableYet": "此更改可以向上游提议，但准备上游拉取请求的功能尚不可用。",
+                "unavailable": "目前无法向上游提议此任务。",
+                "privateCopy": "私有副本在 GitHub 上未与 {upstream} 关联，因此无法在那里提议拉取请求。请使用复刻来贡献。",
+                "activeProposal": "此任务已有一个提议。请打开它，而不要另行发起。",
                 "limits": {
-                    "openPerUpstream": "您在 {upstream} 上已有 {count, plural, other {# 个未关闭的拉取请求}}。",
-                    "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
+                    "openPerUpstream": "您在 {upstream} 上已有 {count, plural, other {# 个打开的拉取请求}}。",
+                    "window": "您目前已达到此限制（限制：每 24 小时 {count} 个）。下一个可用时间为 {time}。"
                 }
             },
             "delivery": {
@@ -3406,8 +3406,8 @@
                 }
             },
             "appRules": {
-                "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox.",
-                "allowOnThisMachine": "Allow on this machine"
+                "containmentDowngrade": "此机器在没有隔离主目录的情况下运行应用更改。请允许一次，或在隔离的沙盒中运行此任务。",
+                "allowOnThisMachine": "在此机器上允许"
             },
             "runMenu": {
                 "run": "运行",
@@ -3430,32 +3430,32 @@
                 "refusedFallback": "运行未启动。"
             },
             "deliveryPosts": {
-                "runStarted": "Run started.",
-                "prOpened": "Opened pull request #{number}.",
-                "checksPassed": "Checks passed.",
-                "checksFailed": "Checks failed: {names}.",
-                "checksFailedUnnamed": "Checks failed.",
-                "merged": "Merged into {branch}.",
-                "mergedNoBranch": "Merged.",
-                "buildStarted": "Build #{number} started.",
-                "buildStartedUnnumbered": "Build started.",
-                "buildSucceeded": "Build #{number} succeeded.",
-                "buildSucceededUnnumbered": "Build succeeded.",
-                "buildFailed": "Build #{number} failed: {reason}.",
-                "buildFailedUnnumbered": "Build failed: {reason}.",
-                "buildFailedNoReason": "Build #{number} failed.",
-                "buildFailedUnnumberedNoReason": "Build failed.",
-                "deploying": "Deploying.",
-                "live": "Live at {url}.",
-                "liveNoUrl": "Live.",
-                "deployFailed": "Deployment failed: {outcome}.",
-                "followUpOpened": "Opened follow-up {taskSlug}.",
-                "closedWithoutDeploy": "Closed without deploying.",
-                "answerSent": "Sent to @{slug} as the answer to its question.",
-                "answerSentUnnamed": "Sent to the agent as the answer to its question.",
-                "answerRecorded": "Recorded as your answer to the question, but it did not reach a run. Resume the run to continue.",
-                "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
-                "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox."
+                "runStarted": "运行已启动。",
+                "prOpened": "已创建拉取请求 #{number}。",
+                "checksPassed": "检查已通过。",
+                "checksFailed": "检查失败：{names}。",
+                "checksFailedUnnamed": "检查失败。",
+                "merged": "已合并到 {branch}。",
+                "mergedNoBranch": "已合并。",
+                "buildStarted": "构建 #{number} 已启动。",
+                "buildStartedUnnumbered": "构建已启动。",
+                "buildSucceeded": "构建 #{number} 成功。",
+                "buildSucceededUnnumbered": "构建成功。",
+                "buildFailed": "构建 #{number} 失败：{reason}。",
+                "buildFailedUnnumbered": "构建失败：{reason}。",
+                "buildFailedNoReason": "构建 #{number} 失败。",
+                "buildFailedUnnumberedNoReason": "构建失败。",
+                "deploying": "正在部署。",
+                "live": "已在 {url} 上线。",
+                "liveNoUrl": "已上线。",
+                "deployFailed": "部署失败：{outcome}。",
+                "followUpOpened": "已创建后续任务 {taskSlug}。",
+                "closedWithoutDeploy": "未部署即关闭。",
+                "answerSent": "已作为问题的回答发送给 @{slug}。",
+                "answerSentUnnamed": "已作为问题的回答发送给代理。",
+                "answerRecorded": "已记录为您对该问题的回答，但未送达任何运行。请恢复运行以继续。",
+                "answerRoutingFailed": "已保存，但无法作为问题的回答发送给运行。请在收件箱中查看该问题，如果仍未解决，请在那里回答。",
+                "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。"
             }
         },
         "skillsPage": {
@@ -3964,10 +3964,10 @@
                 "detachDialog": {
                     "title": "解除关联此作品？",
                     "body": "{title} 将从此任务中移除。作品本身不会受到任何影响 — 此操作仅移除关联引用。",
-                    "confirm": "解除关联作品",
+                    "confirm": "解除关联 Work",
                     "cancel": "取消",
                     "detaching": "正在解除关联…",
-                    "error": "解除作品关联失败"
+                    "error": "解除 Work 关联失败"
                 },
                 "noWorksToAttach": "您还没有可关联的 Work。",
                 "relations": {
@@ -4444,7 +4444,7 @@
                 "shortcuts": {
                     "title": "键盘快捷键",
                     "search": "搜索作品",
-                    "newWork": "创建新作品",
+                    "newWork": "创建新 Work",
                     "help": "打开帮助",
                     "hint": "在 Mac 上使用 Cmd，在 Windows/Linux 上使用 Ctrl",
                     "palette": "打开搜索和命令",
@@ -4601,7 +4601,7 @@
             "columns": {
                 "status": "状态",
                 "dateTime": "日期 / 时间",
-                "work": "作品",
+                "work": "Work",
                 "type": "类型",
                 "summary": "摘要"
             },
@@ -4616,9 +4616,9 @@
                     "appFork": "复刻",
                     "appActions": "继承的工作流",
                     "appUpstream": "上游仓库",
-                    "workCreated": "作品已创建",
-                    "workUpdated": "作品已更新",
-                    "workDeleted": "作品已删除",
+                    "workCreated": "Work 已创建",
+                    "workUpdated": "Work 已更新",
+                    "workDeleted": "Work 已删除",
                     "pluginEnabled": "插件已启用",
                     "pluginDisabled": "插件已禁用",
                     "pluginConfigured": "插件已配置",
@@ -4662,7 +4662,7 @@
                     "settingsUpdated": "设置已更新",
                     "websiteSettingsUpdated": "网站设置已更新",
                     "promptsUpdated": "提示词已更新",
-                    "worksConfigSync": "作品配置已同步",
+                    "worksConfigSync": "Works 配置已同步",
                     "providerConnected": "提供商已连接",
                     "relayTokenIssued": "中继令牌已签发",
                     "chatConversation": "聊天对话",
@@ -5012,7 +5012,7 @@
                 "taskAssigned": "<b>{actor}</b> 分配了一项任务",
                 "taskBlockerAdded": "<b>{actor}</b> 为一项任务添加了阻塞",
                 "taskBlockerRemoved": "<b>{actor}</b> 移除了一项任务的阻塞",
-                "taskTransitioned": "<b>{actor}</b> 将一项任务移至{to, select, backlog {“待办”} todo {“待办”} in_progress {“进行中”} in_review {“审核中”} blocked {“受阻”} done {“完成”} cancelled {“已取消”} other {新状态}}",
+                "taskTransitioned": "<b>{actor}</b> 将一项任务移至{to, select, backlog {“积压任务”} todo {“待办”} in_progress {“进行中”} in_review {“审核中”} blocked {“受阻”} done {“完成”} cancelled {“已取消”} other {新状态}}",
                 "taskCommented": "<b>{actor}</b> 评论了一项任务",
                 "taskCompleted": "<b>{actor}</b> 完成了一项任务",
                 "taskMerged": "<b>{actor}</b> 为一项任务合并了{hasPrNumber, select, yes {拉取请求 #{prNumber}} other {一个拉取请求}}",
@@ -5045,17 +5045,17 @@
             }
         },
         "works": {
-            "title": "作品",
+            "title": "Works",
             "subtitle": "管理和组织您的 AI 驱动作品",
             "summary": {
-                "totalWorks": "作品总数",
+                "totalWorks": "Works 总数",
                 "generating": "正在生成",
                 "totalItems": "项目总数"
             },
             "recent": "Works",
             "viewAll": "查看全部 ({count})",
             "search": "搜索作品...",
-            "create": "创建作品",
+            "create": "创建 Work",
             "showing": "显示 {total} 个作品中的 {current} 个",
             "searchFailed": "搜索作品失败。请重试。",
             "pagination": {
@@ -5065,7 +5065,7 @@
             "empty": {
                 "title": "尚无作品",
                 "description": "创建您的第一个 AI 驱动作品，开始组织和展示您的内容。",
-                "action": "创建您的第一个作品",
+                "action": "创建您的第一个 Work",
                 "notFound": {
                     "title": "未找到作品",
                     "withSearch": "尝试调整搜索词",
@@ -5099,7 +5099,7 @@
                     "cancelled": "已取消"
                 }
             },
-            "add": "Add"
+            "add": "添加"
         },
         "settings": {
             "title": "设置",
@@ -5312,7 +5312,7 @@
                     "invalidJson": "无效的 JSON 文件",
                     "previewError": "分析导入文件失败",
                     "summary": "导入摘要",
-                    "works": "作品",
+                    "works": "Works",
                     "items": "项目",
                     "userPlugins": "用户插件",
                     "version": "格式版本",
@@ -5335,9 +5335,9 @@
                     "validationErrors": "验证错误",
                     "resultSuccess": "导入成功完成",
                     "resultFailed": "导入失败",
-                    "worksCreated": "作品已创建",
-                    "worksUpdated": "作品已更新",
-                    "worksSkipped": "作品已跳过",
+                    "worksCreated": "Works 已创建",
+                    "worksUpdated": "Works 已更新",
+                    "worksSkipped": "Works 已跳过",
                     "pluginsImported": "插件已导入",
                     "warnings": "警告",
                     "errors": "错误"
@@ -7240,7 +7240,7 @@
         "stats": {
             "totalMissions": "使命总数",
             "totalIdeas": "想法总数",
-            "totalWorks": "总作品数",
+            "totalWorks": "Works 总数",
             "totalItems": "总项目数",
             "activeWebsites": "活动网站",
             "monthSpend": "本月支出",
@@ -7367,8 +7367,8 @@
             }
         },
         "workList": {
-            "title": "您的作品",
-            "createButton": "创建作品"
+            "title": "您的 Works",
+            "createButton": "创建 Work"
         },
         "workDetail": {
             "pause": {
@@ -7431,7 +7431,7 @@
                     "buildFailed": "因合并后的应用规范构建或启动失败而启动。"
                 },
                 "status": {
-                    "backlog": "待办",
+                    "backlog": "积压任务",
                     "todo": "待办",
                     "inProgress": "进行中",
                     "inReview": "审核中",
@@ -7498,7 +7498,7 @@
             },
             "agentsDropdown": {
                 "trigger": "代理",
-                "heading": "此工作的代理",
+                "heading": "此 Work 的代理",
                 "emptyTitle": "还没有代理",
                 "emptySubtitle": "创建一个代理来自动化此工作。",
                 "pause": "暂停代理",
@@ -7521,7 +7521,7 @@
                 "assignCancel": "取消",
                 "assignedLabel": "已分配",
                 "assignedHint": "已分配到此工作 — 并非在此创建",
-                "unassign": "从此工作中移除",
+                "unassign": "从此 Work 中移除",
                 "unassignedToast": "已将 {name} 从此工作中移除",
                 "unassignFailed": "无法移除代理"
             },
@@ -7657,7 +7657,7 @@
                 "page": {
                     "title": "计划更新",
                     "subtitle": "使用专用节奏和故障处理为 {name} 自动化刷新。",
-                    "fallbackName": "此作品",
+                    "fallbackName": "此 Work",
                     "loadFailed": "加载计划设置失败。",
                     "providerCategories": {
                         "pipeline": "管道",
@@ -7820,7 +7820,7 @@
                 "teamMembers": "团队成员",
                 "agents": "智能体",
                 "openTasks": "未完成任务",
-                "worksOwned": "作品",
+                "worksOwned": "Works",
                 "pageViews": "页面浏览量",
                 "sessions": "会话",
                 "conversions": "转化",
@@ -7998,7 +7998,7 @@
                 }
             },
             "info": {
-                "title": "作品信息",
+                "title": "Work 信息",
                 "yourRole": "您的角色",
                 "role": {
                     "owner": "所有者",
@@ -8009,7 +8009,7 @@
                 "slug": "Slug",
                 "repositories": "仓库",
                 "dataRepo": "数据仓库",
-                "websiteRepo": "作品仓库",
+                "websiteRepo": "Work 仓库",
                 "mainRepo": "{provider} 仓库",
                 "gitProvider": "Git 提供程序",
                 "organization": "组织",
@@ -8035,7 +8035,7 @@
                         "body": "由 AI 基于数据仓库生成的、便于阅读和浏览的作品版本。它会发布到 {provider}，但不会部署到任何地方——人们直接在 {provider} 上阅读。对于 Awesome 列表，它就是一份精选的 README；对于其他类型的作品，则是同一内容对应的 Markdown 视图。您可以在设置中关闭它的生成。"
                     },
                     "work": {
-                        "title": "作品仓库",
+                        "title": "Work 仓库",
                         "body": "您作品的主要产出。平台会取用数据仓库，应用您选择的作品模板，生成这个仓库——通常是一个可部署的网站或 Web 应用，但视模板而定，也可以是移动应用、文档站点或任何其他项目。真正被部署的就是这个仓库。"
                     },
                     "ariaLabel": "这是什么仓库？"
@@ -8064,8 +8064,8 @@
                 "title": "活动动态",
                 "subtitle": "此作品中发生的一切",
                 "noActivity": "尚未有活动",
-                "created": "作品已创建",
-                "workCreated": "作品创建成功",
+                "created": "Work 已创建",
+                "workCreated": "Work 创建成功",
                 "justNow": "刚刚",
                 "empty": {
                     "title": "暂无活动",
@@ -8118,7 +8118,7 @@
                 }
             },
             "items": {
-                "title": "作品项目",
+                "title": "Work 项目",
                 "subtitle": "管理和组织您作品中的项目",
                 "noItemsTitle": "暂无项目",
                 "noItemsDescription": "您的作品中还没有任何项目。生成项目来填充您的作品内容。",
@@ -8408,6 +8408,97 @@
                     "saving": "保存中...",
                     "saveSuccess": "来源验证设置已保存",
                     "saveFailed": "保存来源验证设置失败"
+                },
+                "import": {
+                    "button": "导入",
+                    "title": "导入项目",
+                    "description": "上传 CSV 或 Excel 文件。在您确认导入之前，不会写入任何内容。",
+                    "close": "关闭",
+                    "dismiss": "隐藏",
+                    "steps": {
+                        "upload": "上传",
+                        "mapping": "映射",
+                        "preview": "预览",
+                        "confirm": "确认",
+                        "results": "结果"
+                    },
+                    "cancel": "取消",
+                    "back": "返回",
+                    "continue": "继续",
+                    "confirmImport": "确认导入",
+                    "done": "完成",
+                    "errors": {
+                        "fileType": "文件必须是 .csv、.xls 或 .xlsx 格式",
+                        "validate": "无法检查该文件",
+                        "execute": "无法执行导入",
+                        "sample": "示例下载失败",
+                        "sampleReason": "示例下载失败：{reason}",
+                        "request": "请求失败（{status}）"
+                    },
+                    "upload": {
+                        "checking": "正在读取并检查文件…",
+                        "drop": "将 CSV 或 Excel 文件拖到此处",
+                        "or": "或",
+                        "browse": "选择文件",
+                        "limit": "每次上传最多 {count} 行。仅支持 CSV / XLSX / XLS。",
+                        "sampleHint": "需要一个起点吗？",
+                        "sampleCsv": "下载 CSV 示例",
+                        "sampleExcel": "下载 Excel 示例",
+                        "downloadingCsv": "正在下载 CSV…",
+                        "downloadingExcel": "正在下载 Excel…"
+                    },
+                    "mapping": {
+                        "intro": "将文件中的每一列对应到项目字段。必填：<code>name</code>、<code>description</code>、<code>source_url</code> 和 <code>category</code>（或 <code>categories</code>）。",
+                        "fileColumn": "文件列",
+                        "itemField": "项目字段",
+                        "skip": "（跳过）",
+                        "alreadyMapped": "已被对应"
+                    },
+                    "preview": {
+                        "total": "总行数",
+                        "valid": "有效",
+                        "invalid": "无效",
+                        "duplicates": "重复",
+                        "note": "尚未写入任何内容。您将在下一步确认导入。",
+                        "row": "行",
+                        "status": "状态",
+                        "problems": "错误 / 警告",
+                        "rowValid": "有效",
+                        "rowInvalid": "无效",
+                        "rowDuplicate": "重复",
+                        "duplicateOf": "与现有项目重复",
+                        "firstRows": "显示前 {shown} 行，共 {total} 行。"
+                    },
+                    "confirm": {
+                        "intro": "可以导入了。请选择如何处理重复项和缺失字段，然后点击<strong>{action}</strong>。",
+                        "duplicates": "重复项处理",
+                        "skip": "跳过重复项（推荐）",
+                        "update": "更新现有项目",
+                        "skipHint": "将跳过的重复行：{count}",
+                        "updateHint": "将覆盖的现有项目：{count}",
+                        "status": "新项目的默认状态",
+                        "pending": "待定",
+                        "published": "已发布",
+                        "statusHint": "适用于未指定状态的行。",
+                        "summary": "摘要",
+                        "create": "将创建的项目：<value>{count}</value>",
+                        "createOrUpdate": "将创建或更新的项目：<value>{count}</value>",
+                        "invalidRows": "将跳过的无效行：<value>{count}</value>",
+                        "duplicateRows": "将跳过的重复行：<value>{count}</value>",
+                        "commitNote": "数据仓库中将新增一次提交。如果自动批准已关闭，则会改为创建拉取请求。"
+                    },
+                    "results": {
+                        "completed": "导入已完成。",
+                        "created": "已创建",
+                        "updated": "已更新",
+                        "skipped": "已跳过",
+                        "errors": "错误",
+                        "prOpened": "已创建拉取请求 #{number}",
+                        "prNote": "拉取请求合并后，项目就会显示。",
+                        "directCommit": "项目已直接提交到主分支（自动批准已开启）。",
+                        "rowErrors": "各行错误",
+                        "rowError": "<strong>第 {row} 行：</strong>{message}"
+                    }
                 }
             },
             "generator": {
@@ -8430,7 +8521,7 @@
                 "loadingFormSchema": "正在加载表单配置...",
                 "failedToLoadFormSchema": "加载表单配置失败",
                 "selectOption": "选择选项",
-                "workName": "作品名称",
+                "workName": "Work 名称",
                 "generationPrompt": "Worker 提示",
                 "modelOverride": "AI 模型覆盖",
                 "modelOverridePlaceholder": "例如 openai/gpt-6.1-sol 或 openrouter/openai/gpt-6.1-sol",
@@ -8446,13 +8537,13 @@
                 "startGeneration": "开始 Work",
                 "regenerateItems": "重新生成项目",
                 "updateItems": "运行生成",
-                "recreateWork": "重新创建作品",
+                "recreateWork": "重新创建 Work",
                 "showAdvancedOptions": "显示高级选项",
                 "hideAdvancedOptions": "隐藏高级选项",
                 "offTopicTitle": "此提示似乎属于其他主题",
                 "offTopicDescription": "它似乎与“{name}”不符。您仍可更新此作品，或用此提示创建新作品。",
                 "offTopicUpdateAnyway": "仍然更新",
-                "offTopicCreateNew": "创建新作品",
+                "offTopicCreateNew": "创建新 Work",
                 "cancel": "取消",
                 "companyInformation": "公司信息",
                 "companyInfoDescription": "用于品牌内容的可选公司详细信息",
@@ -8485,10 +8576,10 @@
                 "enableBadgeEvaluationDescription": "评估并为项目添加质量徽章",
                 "captureScreenshots": "捕获项目截图",
                 "captureScreenshotsDescription": "在生成过程中自动为每个项目捕获截图或产品图像",
-                "websiteRepositoryCreationMethod": "作品仓库创建方法",
+                "websiteRepositoryCreationMethod": "Work 仓库创建方法",
                 "methodDuplicate": "复制",
                 "methodFork": "分叉",
-                "workNamePlaceholder": "输入作品名称",
+                "workNamePlaceholder": "输入 Work 名称",
                 "methodCreateFromTemplate": "从模板创建",
                 "aiProcessingConfiguration": "AI 处理配置",
                 "maxSearchQueries": "最大搜索查询数",
@@ -8543,7 +8634,7 @@
                 "aiProviderDescription": "用于内容生成和提取的 AI 模型提供商",
                 "contentExtractorProvider": "内容提取器",
                 "contentExtractorProviderDescription": "用于从网页提取内容的提供商",
-                "useWorkDefault": "使用作品默认",
+                "useWorkDefault": "使用 Work 默认",
                 "default": "默认",
                 "notConfigured": "未配置",
                 "notConfiguredTooltip": "此提供商需要配置。请访问 设置 → 插件 进行设置。",
@@ -9012,7 +9103,7 @@
                         "model": "模型",
                         "schedule": "调度",
                         "providers": "提供商",
-                        "websiteRepo": "作品仓库"
+                        "websiteRepo": "Work 仓库"
                     },
                     "sourceTypes": {
                         "dataRepo": "数据仓库",
@@ -9033,7 +9124,7 @@
                     "saveFailed": "无法保存。请重试。"
                 },
                 "generalTitle": "通用设置",
-                "workName": "作品名称",
+                "workName": "Work 名称",
                 "description": "描述",
                 "organizationRepository": "组织仓库",
                 "organizationHelp": "在组织下创建仓库，而不是您的个人账户",
@@ -9057,17 +9148,17 @@
                 "deleteDataRepositoryDescription": "从 GitHub 删除 JSON 数据仓库",
                 "deleteMarkdownRepository": "删除 Markdown 仓库",
                 "deleteMarkdownRepositoryDescription": "删除包含 README 的 Markdown 仓库",
-                "deleteWebsiteRepository": "删除作品仓库",
+                "deleteWebsiteRepository": "删除 Work 仓库",
                 "deleteWebsiteRepositoryDescription": "移除已部署的作品仓库",
                 "deleteConfirm": "您确定吗？",
                 "deleteConfirmDetail": "此操作无法撤销。作品和选定的仓库将被永久删除。",
                 "confirmWorkName": "输入作品名称以确认",
                 "confirmWorkNameDescription": "输入“{name}”以确认删除",
                 "deleteNameMismatch": "作品名称不匹配",
-                "deleteButton": "删除作品",
+                "deleteButton": "删除 Work",
                 "deleteConfirmButton": "是的，删除",
-                "deleteSuccess": "作品删除成功",
-                "deleteFailed": "删除作品失败",
+                "deleteSuccess": "Work 删除成功",
+                "deleteFailed": "删除 Work 失败",
                 "yesDelete": "是的，删除",
                 "cancel": "取消",
                 "saveChanges": "保存更改",
@@ -9179,7 +9270,7 @@
                         "siteName": {
                             "title": "网站标识",
                             "label": "网站名称",
-                            "placeholder": "我的作品",
+                            "placeholder": "我的 Work",
                             "helper": "显示在网站头部和浏览器标签上的名称"
                         },
                         "siteUrl": {
@@ -9566,6 +9657,19 @@
                         "tooLong": "标识符最多 {max} 个字符。",
                         "tooMany": "每种类型最多 {max} 个标识符。"
                     }
+                },
+                "itemImportExport": {
+                    "title": "项目导入与导出",
+                    "description": "以 CSV 或 Excel 批量导入和导出项目。",
+                    "intro": "两者默认关闭。开启后，项目页面会显示导出菜单和批量导入向导。",
+                    "exportLabel": "启用项目导出",
+                    "importLabel": "启用项目导入",
+                    "maxRows": "每次导入的最大行数",
+                    "maxRowsHelp": "上限为 {max}，默认值为 {standard}。超过上限的文件会在写入之前被拒绝。",
+                    "save": "保存设置",
+                    "saved": "导入和导出设置已保存",
+                    "saveFailed": "无法保存设置",
+                    "loadFailed": "无法加载导入和导出设置"
                 }
             },
             "deploy": {
@@ -9600,7 +9704,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "部署作品",
+                        "title": "部署 Work",
                         "description": "部署您的作品仓库。",
                         "deployButton": "部署到 {provider}",
                         "unknownProvider": "提供商",
@@ -9617,9 +9721,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "更新作品仓库",
+                        "title": "更新 Work 仓库",
                         "description": "将模板的最新更改同步到",
-                        "websiteRepository": "作品仓库",
+                        "websiteRepository": "Work 仓库",
                         "updateButton": "更新仓库",
                         "updatingButton": "正在更新..."
                     },
@@ -9641,7 +9745,7 @@
                     "websiteTemplate": {
                         "title": "自动模板更新",
                         "description": "让您的作品自动与最新的模板更改保持同步。",
-                        "selectorLabel": "作品模板",
+                        "selectorLabel": "Work 模板",
                         "currentTemplateLabel": "当前模板",
                         "unknownTemplate": "继承的默认值",
                         "currentHelperText": "所选模板控制作品仓库的初始化和更新方式。",
@@ -9674,7 +9778,7 @@
                         "title": "部署前配置",
                         "description": "在部署前查看和自定义您的网站设置",
                         "siteName": "网站名称",
-                        "siteNamePlaceholder": "我的作品",
+                        "siteNamePlaceholder": "我的 Work",
                         "siteNameHelper": "显示在您网站上的名称（默认：Acme）",
                         "tabGeneral": "全局",
                         "tabHeader": "页眉",
@@ -11372,78 +11476,78 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "开始新的创作",
+            "subtitle": "告诉我们您想构建什么。在下方选择一种类型，让结果偏向该类型。",
+            "promptLabel": "您想构建什么？",
+            "promptPlaceholder": "描述您想要的内容，例如“每周精选的新 AI 编程代理列表”或“我的 SaaS 发布落地页”。",
+            "chipLabel": "选择类型",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "mission": "使命",
+                "idea": "想法",
+                "website": "网站",
+                "landing-page": "落地页",
+                "blog": "博客",
+                "directory": "目录",
+                "awesome-repo": "Awesome 仓库",
+                "knowledge-base": "知识库",
                 "repo": "代码仓库",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
-                "app": "App",
-                "store": "Store"
+                "company": "公司",
+                "agent": "代理",
+                "task": "任务",
+                "app": "应用",
+                "store": "商店"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "将现有代码仓库注册为 Work — 任务、目标和车队运行都关联到它。不生成也不部署任何内容。",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "mission": "代理持续推进的长期目标：按计划或一次性生成想法。",
+                "idea": "一份一次性的简要说明，代理会将其变成您可以构建的 Work 方案。",
+                "agent": "一位 AI 队友，可在使命、Works 或您的整个工作区中执行操作。",
+                "task": "分配给人员或代理的可跟踪事项。",
+                "website": "面向企业、服务或品牌的多页面网站，自动生成内容和代码。",
+                "landing-page": "主题集中的单页网站，适合候补名单、产品发布、网络研讨会报名和潜在客户收集。",
+                "blog": "带有分类、RSS、代码高亮和 SEO 就绪内容的博客。",
+                "directory": "精选目录网站，带有搜索、筛选和结构化的条目数据。",
+                "awesome-repo": "awesome 列表仓库：包含 Markdown 索引、分类链接和可刷新的元数据。",
+                "knowledge-base": "由操作指南和参考文章组成的帮助中心，按栏目分组。",
+                "repo": "将现有代码仓库注册为 Work：任务、目标和 Fleet 运行都关联到它。不生成也不部署任何内容。",
+                "company": "注册一个新的实体。它会成为您账户中的一个组织。",
                 "app": "运行并持续改进任意 GitHub 仓库——关联或复刻它，然后选择它的运行位置。",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "产品目录：产品带有价格、分类和标签，每个产品都链接到自己的页面。暂不支持结账。"
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "创建",
+            "or": "或",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "请添加描述（至少 10 个字符）以开始。"
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "使命已创建",
+                "ideaCreated": "想法已添加",
+                "submitError": "无法创建。请重试。",
+                "agentDraft": "正在打开代理设置，完成后即可创建。",
+                "taskDraft": "正在打开任务设置，完成后即可创建。"
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "使用 AI 创建 Work",
+                    "subtitle": "描述您的需求，由代理准备一份可供审批的方案。",
+                    "cta": "立即开始"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "手动创建 Work",
+                    "subtitle": "自行配置每个步骤：提供商、模板、项目和部署。",
+                    "cta": "立即配置"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "导入现有 Work",
+                    "subtitle": "导入您已有的 Work，包括仓库、项目和提供商设置。",
+                    "cta": "立即导入"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "创建"
         },
         "workCreation": {
-            "title": "创建新作品",
-            "subtitle": "选择您想要创建作品的方式",
+            "title": "新建 Work",
+            "subtitle": "描述您想构建的内容，也可以直接手动设置或导入现有仓库。",
             "backToOptions": "返回选项",
             "sidebar": {
                 "selectedProvider": "Git 提供商",
@@ -11451,7 +11555,7 @@
             },
             "deployProvider": {
                 "title": "部署提供商",
-                "description": "选择部署您作品的位置",
+                "description": "选择部署您的 Work 的位置",
                 "noProviders": "没有可用的部署提供商",
                 "notConfigured": "未配置",
                 "configured": "准备部署",
@@ -11466,30 +11570,30 @@
                 "personalHelp": "仓库将创建在您的个人 GitHub 账户下",
                 "organizationHelp": "仓库将创建在 {org} 组织下",
                 "connectRequired": "在侧边栏连接 Git 提供商，以选择仓库创建位置。",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "仓库将创建在由 Ever Works 管理的 GitHub 组织中。"
             },
             "ai": {
                 "title": "使用 AI 创建",
-                "subtitle": "用自然语言描述您的作品想法，让 AI 处理设置",
+                "subtitle": "用自然语言描述您的 Work，让 AI 处理设置",
                 "getStarted": "开始",
-                "formTitle": "使用 AI 创建作品",
-                "formSubtitle": "描述您的作品想法，让 AI 处理设置和初始内容生成",
-                "workNameLabel": "作品名称",
+                "formTitle": "新建 Work：使用 AI",
+                "formSubtitle": "描述您的 Work，让 AI 处理设置和初始内容生成",
+                "workNameLabel": "Work 名称",
                 "workNamePlaceholder": "例如，Awesome AI Tools",
                 "workNameHelp": "如果留空，AI 将建议一个名称",
-                "promptLabel": "描述您的作品",
+                "promptLabel": "描述您的 Work",
                 "slugChecking": "正在检查可用性…",
                 "slugAvailable": "{slug} 可用",
-                "slugTakenName": "{slug} 已存在于你的作品中",
+                "slugTakenName": "{slug} 已存在于你的 Works 中",
                 "slugUseSuggestion": "使用 {suggestion}",
                 "slugCheckError": "无法检查可用性 — 你仍可继续",
                 "githubRequired": "请先连接您的 GitHub 账户。",
-                "promptPlaceholder": "描述您想要创建什么样的作品，它应该包含什么项目，以及任何具体要求...",
+                "promptPlaceholder": "描述您想要创建什么样的 Work，它应该包含什么项目，以及任何具体要求...",
                 "inspirationText": "需要灵感？试试这些：",
                 "examplePrompts": {
                     "0": {
                         "name": "AI 开发者工具",
-                        "prompt": "创建一个最佳 AI 开发者工具作品"
+                        "prompt": "创建一个收录最佳 AI 开发者工具的 Work"
                     },
                     "1": {
                         "name": "React 组件中心",
@@ -11497,7 +11601,7 @@
                     },
                     "2": {
                         "name": "远程团队工具",
-                        "prompt": "生成一个远程团队生产力应用的作品"
+                        "prompt": "创建一个收录远程团队生产力应用的 Work"
                     },
                     "3": {
                         "name": "可持续时尚",
@@ -11513,7 +11617,7 @@
                     },
                     "6": {
                         "name": "独立开发者工具",
-                        "prompt": "构建一个编录面向独立开发者和单人创始人的工具与服务的作品"
+                        "prompt": "构建一个编录面向独立开发者和单人创始人的工具与服务的 Work"
                     },
                     "7": {
                         "name": "设计灵感",
@@ -11528,25 +11632,25 @@
                     "3": "设置 GitHub 仓库并附带适当文档"
                 },
                 "generateButton": "使用 AI 生成",
-                "generatingButton": "正在生成作品...",
+                "generatingButton": "正在生成 Work...",
                 "cancelButton": "取消",
                 "noteTitle": "注意：",
-                "noteText": "AI 生成通常需要 2-5 分钟，具体取决于您的请求复杂性。作品准备好时会通知您。",
+                "noteText": "AI 生成通常需要 2-5 分钟，具体取决于您的请求复杂性。Work 准备好时会通知您。",
                 "errors": {
-                    "promptRequired": "请描述您想要创建什么样的作品",
+                    "promptRequired": "请描述您想要创建什么样的 Work",
                     "unconfiguredProviders": "{providers} 未配置。请访问设置 → 插件在生成前进行设置。",
-                    "nameRequired": "作品名称是必填的",
-                    "slugRequired": "作品 slug 是必填的",
-                    "slugTaken": "该 slug 已存在于你的作品中。请选择其他。",
+                    "nameRequired": "Work 名称是必填的",
+                    "slugRequired": "Work slug 是必填的",
+                    "slugTaken": "该 slug 已存在于你的 Works 中。请选择其他。",
                     "slugTooLong": "slug 最多只能有 {max} 个字符，请缩短。",
-                    "descriptionRequired": "作品描述是必填的",
+                    "descriptionRequired": "Work 描述是必填的",
                     "githubRequired": "请先连接您的 GitHub 账户。",
-                    "createFailed": "创建作品失败"
+                    "createFailed": "创建 Work 失败"
                 },
                 "success": {
-                    "started": "作品创建已启动！",
+                    "started": "Work 已创建，正在生成内容…",
                     "generating": "AI 正在生成内容。这可能需要几分钟...",
-                    "created": "作品创建成功！"
+                    "created": "Work 创建成功！"
                 },
                 "advancedSettings": "高级设置",
                 "advancedSubtitle": "配置组织和仓库设置",
@@ -11554,14 +11658,14 @@
                 "organizationHelp": "在组织下创建仓库，而不是个人账户",
                 "organizationNameLabel": "组织名称",
                 "organizationNamePlaceholder": "输入组织名称",
-                "websiteTemplateHelperText": "选择首次创建作品仓库时将使用的作品模板。",
-                "slugLabel": "Work Slug",
+                "websiteTemplateHelperText": "选择首次创建 Work 仓库时将使用的 Work 模板。",
+                "slugLabel": "Work 标识",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "适用于 URL 的标识符。根据名称自动生成，编辑即可覆盖。"
             },
             "repo": {
                 "formTitle": "新建 Work — 代码仓库",
-                "formSubtitle": "将现有代码仓库注册为 Work。不生成也不部署任何内容 — 任务、目标和车队运行只是在该仓库中工作。",
+                "formSubtitle": "将现有代码仓库注册为 Work。不生成也不部署任何内容：任务、目标和 Fleet 运行只是在该仓库中工作。",
                 "urlLabel": "仓库 URL",
                 "urlPlaceholder": "https://github.com/ever-co/works",
                 "urlHelp": "你有权访问的 GitHub 仓库。它将原样成为该 Work 的数据仓库。",
@@ -11581,18 +11685,18 @@
             },
             "manual": {
                 "title": "手动创建",
-                "subtitle": "完全控制每个设置和选项来配置您的作品",
+                "subtitle": "完全控制每个设置和选项来配置您的 Work",
                 "configureNow": "立即配置",
-                "formTitle": "手动创建作品",
-                "formSubtitle": "完全控制每个设置来配置您的作品",
+                "formTitle": "新建 Work：手动设置",
+                "formSubtitle": "完全控制每个设置来配置您的 Work",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "已根据 AI 建议预先填写。",
+                    "subtitle": "创建前可随意调整任何内容。"
                 },
                 "basicInfo": "基本信息",
-                "nameLabel": "作品名称 *",
+                "nameLabel": "Work 名称 *",
                 "namePlaceholder": "例如，Awesome AI Tools",
-                "slugLabel": "作品 Slug *",
+                "slugLabel": "Work Slug *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "请先连接您的 GitHub 账户。",
                 "slugHelp": "URL 友好的标识符（仅限小写字母、数字和连字符）",
@@ -11601,35 +11705,35 @@
                 "advancedSettings": "高级设置",
                 "advancedSubtitle": "组织、自定义标头等",
                 "organizationLabel": "在组织下创建",
-                "organizationHelp": "在 GitHub 组织下创建此作品，而不是个人账户",
+                "organizationHelp": "在 GitHub 组织下创建此 Work，而不是个人账户",
                 "organizationNameLabel": "组织名称",
                 "organizationNamePlaceholder": "my-organization",
-                "websiteTemplateHelperText": "选择首次创建作品仓库时将使用的作品模板。",
+                "websiteTemplateHelperText": "选择首次创建 Work 仓库时将使用的 Work 模板。",
                 "headerLabel": "自定义 README 标头",
                 "headerPlaceholder": "在 README 文件顶部添加自定义内容",
                 "headerOverwrite": "完全替换默认标头",
                 "footerLabel": "自定义 README 尾部",
                 "footerPlaceholder": "在 README 文件底部添加自定义内容",
                 "footerOverwrite": "完全替换默认尾部",
-                "createButton": "创建作品",
-                "creatingButton": "正在创建作品...",
+                "createButton": "新建 Work",
+                "creatingButton": "正在创建 Work...",
                 "cancelButton": "取消",
-                "nameRequired": "作品名称是必填的",
-                "slugRequired": "作品 slug 是必填的",
-                "descriptionRequired": "作品描述是必填的",
-                "createFailed": "创建作品失败",
+                "nameRequired": "Work 名称是必填的",
+                "slugRequired": "Work slug 是必填的",
+                "descriptionRequired": "Work 描述是必填的",
+                "createFailed": "创建 Work 失败",
                 "success": {
-                    "created": "作品创建成功！"
+                    "created": "Work 创建成功！"
                 }
             },
             "import": {
-                "title": "导入现有作品",
-                "subtitle": "从现有 GitHub 仓库导入作品",
+                "title": "导入现有 Work",
+                "subtitle": "从现有 GitHub 仓库导入 Work",
                 "importNow": "立即导入",
                 "aiProviderSettings": "AI 提供商",
                 "aiProviderSettingsDescription": "选择用于解析 README 的 AI 提供商",
-                "formTitle": "从 GitHub 导入作品",
-                "formSubtitle": "从现有 GitHub 仓库导入项目来创建您的作品",
+                "formTitle": "从 GitHub 导入 Work",
+                "formSubtitle": "从现有 GitHub 仓库导入项目来创建您的 Work",
                 "sync": {
                     "title": "保持同步",
                     "description": "自动从源仓库拉取更新。"
@@ -11682,13 +11786,13 @@
                     "schedule": "调度：{cadence}",
                     "providers": "提供商：{providers}"
                 },
-                "nameLabel": "作品名称",
-                "namePlaceholder": "例如，我的 Awesome 作品",
+                "nameLabel": "Work 名称",
+                "namePlaceholder": "例如，我的 Awesome Work",
                 "advancedSettings": "高级设置",
                 "advancedSubtitle": "配置组织和仓库设置",
                 "attribution": {
                     "title": "源归属：",
-                    "text": "此作品将引用 {url} 作为其源"
+                    "text": "此 Work 将引用 {url} 作为其源"
                 },
                 "research": {
                     "title": "导入和研究模式",
@@ -11711,25 +11815,25 @@
                     "importingButton": "正在启动研究管道...",
                     "mainRepository": {
                         "title": "GitHub 仓库",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "选择由 Ever Works 创建一个生成的 README 仓库，还是保留源 README 仓库作为主要参考。",
                         "clone": {
-                            "title": "Clone / recreate",
-                            "description": "为此作品创建一个新的生成 README 仓库。数据仓库和作品仓库仍会被创建。"
+                            "title": "克隆 / 重新创建",
+                            "description": "为此 Work 创建一个新的生成 README 仓库。数据仓库和 Work 仓库仍会被创建。"
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "重用源 README",
                             "description": "不创建生成的 README 仓库。GitHub 仓库链接将指向源 README 仓库。"
                         }
                     }
                 },
                 "analyzeButton": "分析仓库",
-                "importButton": "导入作品",
+                "importButton": "导入 Work",
                 "importingButton": "正在导入...",
                 "backButton": "返回",
                 "cancelButton": "取消",
                 "importing": {
-                    "title": "正在导入作品",
-                    "subtitle": "正在从源仓库设置您的作品..."
+                    "title": "正在导入 Work",
+                    "subtitle": "正在从源仓库设置您的 Work..."
                 },
                 "repositorySelector": {
                     "title": "选择仓库",
@@ -11761,7 +11865,7 @@
                     "repositoryWithItems": "仓库：{owner}/{repo}（{itemCount} 个项目）",
                     "importCopy": {
                         "title": "导入和复制",
-                        "description": "使用数据副本创建新仓库。最适合分叉或从头开始。"
+                        "description": "使用数据副本创建新仓库。最适合复刻或从头开始。"
                     },
                     "linkExisting": {
                         "title": "链接现有",
@@ -11779,11 +11883,11 @@
                     "descriptionReady": "所有仓库已找到。准备链接。",
                     "dataRepo": "数据仓库",
                     "markdownRepo": "Markdown 仓库",
-                    "websiteRepo": "作品仓库",
+                    "websiteRepo": "Work 仓库",
                     "found": "已找到",
                     "notFound": "未找到",
                     "cancel": "取消",
-                    "continueWithout": "不使用继续",
+                    "continueWithout": "跳过并继续",
                     "createMissing": "创建缺失的",
                     "creating": "正在创建...",
                     "linking": "正在链接...",
@@ -11796,17 +11900,17 @@
                     "unsupportedFormat": "不支持此仓库格式。请使用数据仓库或 Awesome 列表格式。",
                     "analyzeFailed": "分析仓库失败",
                     "analyzeForLinkingFailed": "链接分析失败",
-                    "nameRequired": "作品名称是必填的",
+                    "nameRequired": "Work 名称是必填的",
                     "noAnalysis": "请先分析仓库",
                     "githubRequired": "请先连接您的 GitHub 账户",
                     "providerRequired": "请先选择一个 git 提供商",
-                    "importFailed": "导入作品失败",
-                    "linkFailed": "链接作品失败",
+                    "importFailed": "导入 Work 失败",
+                    "linkFailed": "链接 Work 失败",
                     "providerNotConfigured": "{provider} 未配置。请访问设置 → 插件在导入前进行设置。"
                 },
                 "success": {
-                    "started": "导入已启动！正在重定向到您的作品...",
-                    "linked": "作品链接成功"
+                    "started": "导入已启动！正在重定向到您的 Work...",
+                    "linked": "Work 链接成功"
                 },
                 "slugConflict": {
                     "title": "仓库名称冲突",
@@ -11814,65 +11918,65 @@
                     "useSuggestion": "改用 \"{slug}\""
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "您想构建哪种类型的 Work？",
+            "or": "或",
             "kinds": {
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "网站",
+                "landing-page": "落地页",
+                "blog": "博客",
+                "directory": "目录",
+                "awesome-repo": "Awesome 仓库",
+                "knowledge-base": "知识库",
                 "repo": "代码仓库",
-                "app": "App",
-                "store": "Store"
+                "app": "应用",
+                "store": "商店"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
-                "repo": "将现有代码仓库注册为 Work — 任务、目标和车队运行都关联到它。不生成也不部署任何内容。",
+                "website": "面向企业、服务或品牌的多页面网站，自动生成内容和代码。",
+                "landing-page": "主题集中的单页网站，适合候补名单、产品发布、网络研讨会报名和潜在客户收集。",
+                "blog": "带有分类、RSS、代码高亮和 SEO 就绪内容的博客。",
+                "directory": "精选目录网站，带有搜索、筛选和结构化的条目数据。",
+                "awesome-repo": "awesome 列表仓库：包含 Markdown 索引、分类链接和可刷新的元数据。",
+                "knowledge-base": "由操作指南和参考文章组成的帮助中心，按栏目分组。",
+                "repo": "将现有代码仓库注册为 Work：任务、目标和 Fleet 运行都关联到它。不生成也不部署任何内容。",
                 "app": "运行并持续改进任意 GitHub 仓库——关联或复刻它，然后选择它的运行位置。",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "产品目录：产品带有价格、分类和标签，每个产品都链接到自己的页面。暂不支持结账。"
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "请添加描述（至少 10 个字符）以开始。",
+                "submitTitle": "使用 AI 创建"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "手动创建 Work",
+                "import": "导入现有 Work"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "启动营销活动",
+                "title": "启动营销活动",
+                "subtitle": "描述您的营销活动，我们会为您搭建全套上市推广 (GTM) 配置：一个营销活动 Work、一个对应目的的目标、预置的 GTM 代理，以及管道最初几个阶段的任务。",
+                "nameLabel": "营销活动名称",
+                "namePlaceholder": "第三季度开发者发布活动",
+                "objectiveLabel": "目的",
+                "objectivePlaceholder": "与平台工程团队预约 25 场高质量演示",
+                "targetLabel": "目标值（可选）",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "演示",
+                "channelsLabel": "渠道（可选）",
+                "channelsPlaceholder": "邮件, linkedin, 新闻通讯",
+                "channelsHelper": "以逗号分隔。会作为标签记录在最初创建的管道任务上。",
+                "submit": "启动营销活动",
+                "submitting": "正在搭建您的营销活动…",
+                "success": "营销活动“{name}”已就绪",
+                "failed": "无法启动营销活动",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "将搭建的内容",
+                    "work": "一个营销活动类型的 Work",
+                    "goal": "一个体现目的的目标",
+                    "agents": "预置的 GTM 代理",
+                    "tasks": "管道最初几个阶段的任务",
+                    "pipeline": "GTM 管道，作为此 Work 的首选管道"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "无法将 GTM 管道固定到此 Work；运行时会改为自动检测管道。"
             },
             "app": {
                 "composerPlaceholder": "例如“https://github.com/owner/repo — 一个您想拥有自己副本的开源应用”",
@@ -11905,7 +12009,7 @@
                 "blueprintBadge": {
                     "verified": "已验证的 Blueprint",
                     "available": "有可用的 Blueprint",
-                    "none": "无 Blueprint——将由智能体摸索如何运行它",
+                    "none": "无 Blueprint：将由代理摸索如何运行它",
                     "unavailable": "Blueprint 检查不可用"
                 },
                 "existingAppWork": "您已为此仓库创建了 App Work：{name}。",
@@ -11943,7 +12047,11 @@
                 "promptHint": "{name} Blueprint 需要这些值。您可以稍后在“设置”中更改。",
                 "promptRequired": "必填",
                 "promptsIncomplete": "请先填写应用需要的值。",
-                "autoProvision": "让智能体摸索如何运行它",
+                "handoff": {
+                    "blueprintNotFound": "您在 Ever Platform 上选择的应用不在此处的 App 目录中。请在下方选择一个应用，或粘贴一个仓库。",
+                    "forInstall": "您已在 Ever Platform 上安装此应用。您在这里创建的应用就是该安装所对应的应用。"
+                },
+                "autoProvision": "让代理摸索如何运行它",
                 "autoProvisionHelp": "仓库就绪后开始。它会在预配上限内消耗 AI 令牌和构建运行器分钟数。您可以取消，或取消勾选此项，稍后在“概览”中通过“预配”启动。",
                 "deployTargetTitle": "应在哪里运行？",
                 "deployTargets": {
@@ -12015,7 +12123,7 @@
                     "empty": "尚未发布任何 App Blueprint。请改为粘贴仓库 URL。",
                     "noMatches": "没有与您的搜索匹配的应用。",
                     "pick": "从 {name} 开始",
-                    "statusBeta": "Beta",
+                    "statusBeta": "测试版",
                     "statusPlaceholder": "即将推出",
                     "verified": "已验证",
                     "upstreamLine": "来自 {repo}",
@@ -12119,7 +12227,7 @@
             "email": {
                 "title": "电子邮件通知",
                 "workUpdates": {
-                    "label": "作品更新",
+                    "label": "Work 更新",
                     "description": "接收作品重要更新的通知"
                 },
                 "newItems": {
@@ -12566,11 +12674,11 @@
         "sidebar": {
             "menu": "菜单",
             "aiChat": "Ever SI",
-            "newWork": "新建作品",
+            "newWork": "新建 Work",
             "new": "新建",
             "create": "创建",
             "createMore": "更多…",
-            "activityIndicator": "作品生成中",
+            "activityIndicator": "Work 生成中",
             "inboxUnread": "{count} 条未读消息",
             "navigation": {
                 "dashboard": "仪表板",
@@ -12580,7 +12688,7 @@
                 "missions": "使命",
                 "goals": "目标",
                 "ideas": "想法",
-                "works": "作品",
+                "works": "Works",
                 "tasks": "任务",
                 "agents": "代理",
                 "memory": "Memory",
@@ -12659,7 +12767,7 @@
             "disclosureTemporary": "你正在与 Ever 的 SI 助手聊天。它可能会出错。此对话会随此临时账户一起删除。",
             "welcomeMessage": "嗨！我可以使用自然语言帮助您创建作品。例如询问“为 AI 工具创建一个作品”或描述您的需求。",
             "capabilities": {
-                "workCreation": "作品创建",
+                "workCreation": "Work 创建",
                 "workCreationDesc": "从自然语言描述构建作品",
                 "webResearch": "网络研究",
                 "webResearchDesc": "在整个网络上搜索和收集数据",
@@ -12761,7 +12869,7 @@
             },
             "inCanvas": "在画布中",
             "stats": {
-                "works": "作品",
+                "works": "Works",
                 "items": "项目",
                 "websites": "网站"
             },
@@ -12825,7 +12933,7 @@
                 "contextTypes": {
                     "mission": "使命",
                     "task": "任务",
-                    "work": "作品",
+                    "work": "Work",
                     "idea": "想法",
                     "agent": "代理"
                 },
@@ -13045,28 +13153,28 @@
         },
         "templates": {
             "title": "模板",
-            "subtitle": "浏览内置作品模板，管理您的自定义目录，并控制新作品从哪个模板开始。",
+            "subtitle": "浏览内置 Work 模板，管理您的自定义目录，并控制新 Works 从哪个模板开始。",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "使命模板",
+                "work": "Work 模板",
+                "website": "网站模板"
             },
             "actions": {
                 "addTemplate": "添加自定义模板",
-                "customizeTemplate": "Create with AI",
+                "customizeTemplate": "使用 AI 创建",
                 "refreshTemplates": "刷新模板"
             },
             "hero": {
                 "eyebrow": "模板目录",
-                "catalogHint": "此目录中的任何模板都可以成为您的默认模板。fork 一个内置模板以将其转换为您自己的起点。"
+                "catalogHint": "此目录中的任何模板都可以成为您的默认模板。复刻一个内置模板，即可将其变成您自己的起点。"
             },
             "stats": {
                 "defaultLabel": "活跃默认",
-                "defaultHint": "除非您为特定工作覆盖它，否则新工作将从此模板开始。",
+                "defaultHint": "除非您为某个 Work 单独覆盖，否则新 Works 将从此模板开始。",
                 "builtInLabel": "内置",
                 "builtInHint": "Ever Works 维护的模板。",
                 "customLabel": "自定义",
-                "customHint": "保存自您自己的 GitHub 仓库或分支。",
+                "customHint": "保存自您自己的 GitHub 仓库或复刻。",
                 "none": "无默认"
             },
             "filters": {
@@ -13079,23 +13187,23 @@
                 "builtIn": "内置",
                 "custom": "自定义",
                 "standard": "标准",
-                "forked": "派生",
+                "forked": "已复刻",
                 "customUrl": "自定义 URL",
                 "standardSource": "Ever Works 标准",
-                "forkedSource": "分派到您的 GitHub",
+                "forkedSource": "已复刻到您的 GitHub",
                 "customUrlSource": "从 GitHub URL 添加",
                 "default": "默认",
                 "defaultSelected": "已选默认",
                 "makeDefault": "设为默认",
-                "fork": "分派",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "fork": "复刻",
+                "useTemplate": "使用",
+                "useTemplateFull": "使用此模板",
+                "moreActions": "更多操作",
                 "edit": "编辑",
                 "archive": "归档",
-                "customizeAgain": "Customize again",
-                "viewStatus": "View customization status",
-                "catalogOnly": "仅目录项",
+                "customizeAgain": "再次自定义",
+                "viewStatus": "查看自定义状态",
+                "catalogOnly": "目录项",
                 "openRepository": "打开仓库",
                 "previewAlt": "{name} 预览",
                 "frameworkAgnostic": "与框架无关",
@@ -13104,14 +13212,14 @@
                 "betaBranch": "测试版：{branch}",
                 "noDescription": "暂无描述。",
                 "status": {
-                    "pending": "Queued",
-                    "forking": "Forking",
-                    "customizing": "Customizing",
-                    "pushing": "Pushing",
-                    "succeeded": "Customized",
-                    "failed": "Last run failed"
+                    "pending": "排队中",
+                    "forking": "正在复刻",
+                    "customizing": "正在自定义",
+                    "pushing": "正在推送",
+                    "succeeded": "已自定义",
+                    "failed": "上次运行失败"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "从基础模板同步"
             },
             "dialog": {
                 "title": "添加自定义模板",
@@ -13128,7 +13236,7 @@
                 "frameworkUnspecified": "未指定",
                 "previewImageLabel": "预览图像 URL",
                 "previewImagePlaceholder": "https://example.com/template-preview.png",
-                "previewImageHelp": "可选。如果您想要覆盖 GitHub 仓库预览，请使用 curated screenshot。",
+                "previewImageHelp": "可选。如果您想覆盖 GitHub 仓库预览，请使用精心挑选的截图。",
                 "descriptionLabel": "简短描述",
                 "descriptionPlaceholder": "此模板最适合用于何处",
                 "branchLabel": "默认分支",
@@ -13142,23 +13250,23 @@
                 "saveChanges": "保存更改"
             },
             "forkDialog": {
-                "title": "分派标准模板",
-                "description": "创建此标准模板的您自己的 GitHub 副本，将其添加到您的目录中，并将其设为新工作的默认模板。",
+                "title": "复刻标准模板",
+                "description": "创建此标准模板的您自己的 GitHub 副本，将其添加到您的目录中，并将其设为新 Works 的默认模板。",
                 "sourceLabel": "模板来源",
-                "targetLabel": "分派目标",
+                "targetLabel": "复刻目标",
                 "targetPlaceholder": "选择 GitHub 账户或组织",
-                "targetHelp": "分派将在 {target} 下创建。",
+                "targetHelp": "复刻将在 {target} 下创建。",
                 "personalTarget": "个人账户 ({login})",
                 "organizationTarget": "组织 ({login})",
-                "noTargets": "在分派模板之前，请先连接 GitHub 并加载您的组织。",
+                "noTargets": "在复刻模板之前，请先连接 GitHub 并加载您的组织。",
                 "resultLabel": "新仓库",
                 "none": "您选定的账户",
                 "cancel": "取消",
-                "submit": "分派并设为默认"
+                "submit": "复刻并设为默认"
             },
             "archiveDialog": {
                 "title": "归档自定义模板",
-                "description": "从您的目录中归档此模板。仅可归档当前未分配给任何工作的模板。",
+                "description": "从您的目录中归档此模板。仅可归档当前未分配给任何 Work 的模板。",
                 "templateLabel": "模板",
                 "cancel": "取消",
                 "submit": "归档模板"
@@ -13172,94 +13280,94 @@
             "messages": {
                 "repositoryUrlRequired": "需要 GitHub 仓库 URL。",
                 "repositoryUrlInvalid": "请输入有效的 GitHub 仓库 URL，例如 https://github.com/owner/repository。",
-                "forkTargetRequired": "为分派选择一个 GitHub 账户或组织。",
+                "forkTargetRequired": "为复刻选择一个 GitHub 账户或组织。",
                 "addSuccess": "已从 GitHub URL 保存模板。",
                 "addFailed": "保存模板失败。",
                 "updateSuccess": "模板详情已更新。",
                 "updateFailed": "更新模板详情失败。",
                 "archiveSuccess": "模板已从您的目录中归档。",
                 "archiveFailed": "归档模板失败。",
-                "forkSuccess": "已分派 {repository}，添加到您的目录，并将其设为您的默认模板。",
-                "forkExisting": "{repository} 已经存在于您的目录中，现在是您的默认派生模板。",
-                "forkFailed": "分派模板失败。",
+                "forkSuccess": "已复刻 {repository}，添加到您的目录，并将其设为您的默认模板。",
+                "forkExisting": "{repository} 已经存在于您的目录中，现在是您的默认复刻模板。",
+                "forkFailed": "复刻模板失败。",
                 "refreshSuccess": "模板目录已刷新。",
                 "refreshFailed": "刷新模板失败。",
                 "defaultUpdated": "默认模板已更新。",
                 "defaultFailed": "更新默认模板失败。",
-                "customizeFailed": "Failed to start template customization.",
-                "customizationSucceeded": "Template customization completed.",
-                "customizationFailed": "Template customization failed.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "customizeFailed": "无法启动模板自定义。",
+                "customizationSucceeded": "模板自定义已完成。",
+                "customizationFailed": "模板自定义失败。",
+                "syncBaseSuccess": "模板已从其基础模板同步。",
+                "syncBaseUpToDate": "模板已是最新，与其基础模板一致。",
+                "syncBaseFailed": "无法从基础模板同步模板。"
             },
             "customizeDialog": {
-                "title": "Create a custom template with AI",
-                "titleIterate": "Customize {name} again",
-                "titleStatus": "Customization status — {name}",
-                "description": "We duplicate a base template into a new repo in your GitHub account, then run your chosen AI agent against it to apply UI-only changes. Functionality stays untouched.",
-                "descriptionIterate": "Run another round of agent edits on the same repository. A new commit is pushed each time.",
-                "descriptionStatus": "Live status of the latest customization run for this template.",
-                "templateLabel": "Template",
-                "templateIterateHelp": "Re-running on this existing custom template's repository.",
-                "nameLabel": "Template name",
-                "namePlaceholder": "e.g. Dark Purple Theme",
-                "nameHelp": "Shown in your catalog and used to name the new GitHub repo.",
-                "baseLabel": "Base template",
-                "baseHelp": "Only bases marked AI-customizable are listed.",
-                "providerLabel": "Code-edit agent",
-                "providerHelp": "Pick one of your installed code-edit plugins. The default is preselected.",
-                "aiProviderLabel": "AI provider",
-                "aiProviderHelp": "{plugin} runs against an external LLM — pick which one to use.",
-                "targetLabel": "GitHub destination",
-                "targetHelp": "Where to create the new repo. Personal account or an org you belong to.",
-                "personalTarget": "Personal account ({login})",
-                "organizationTarget": "Organization ({login})",
-                "promptLabel": "Describe the UI you want",
-                "promptPlaceholder": "Example: switch to a dark theme with subtle purple accents, rounded corners, and a more modern serif headline font.",
-                "promptIteratePlaceholder": "Example: increase the sidebar contrast and switch the headline font to Inter.",
-                "promptHelp": "Be specific about styling. New features are out of scope — UI only.",
-                "submit": "Create custom template",
-                "submitIterate": "Run customization",
-                "retry": "Retry",
-                "cancel": "Cancel",
-                "done": "Done",
-                "successHelp": "Your custom template is ready. It now appears in your catalog.",
+                "title": "使用 AI 创建自定义模板",
+                "titleIterate": "再次自定义 {name}",
+                "titleStatus": "自定义状态：{name}",
+                "description": "我们会将基础模板复制到您 GitHub 账户中的一个新仓库，然后运行您选择的 AI 代理，仅对界面进行更改。功能保持不变。",
+                "descriptionIterate": "在同一仓库上再运行一轮代理编辑。每次都会推送一个新提交。",
+                "descriptionStatus": "此模板最近一次自定义运行的实时状态。",
+                "templateLabel": "模板",
+                "templateIterateHelp": "在此现有自定义模板的仓库上重新运行。",
+                "nameLabel": "模板名称",
+                "namePlaceholder": "例如：深紫色主题",
+                "nameHelp": "显示在您的目录中，并用于命名新的 GitHub 仓库。",
+                "baseLabel": "基础模板",
+                "baseHelp": "仅列出标记为可用 AI 自定义的基础模板。",
+                "providerLabel": "代码编辑代理",
+                "providerHelp": "选择一个已安装的代码编辑插件。默认插件已预先选中。",
+                "aiProviderLabel": "AI 提供商",
+                "aiProviderHelp": "{plugin} 使用外部 LLM 运行，请选择要使用的 LLM。",
+                "targetLabel": "GitHub 目标位置",
+                "targetHelp": "新仓库的创建位置。可以是个人账户或您所属的组织。",
+                "personalTarget": "个人账户 ({login})",
+                "organizationTarget": "组织 ({login})",
+                "promptLabel": "描述您想要的界面",
+                "promptPlaceholder": "示例：切换为深色主题，配以淡雅的紫色点缀和圆角，标题使用更现代的衬线字体。",
+                "promptIteratePlaceholder": "示例：提高侧边栏的对比度，并将标题字体改为 Inter。",
+                "promptHelp": "请具体描述样式。新功能不在范围内，仅限界面。",
+                "submit": "创建自定义模板",
+                "submitIterate": "运行自定义",
+                "retry": "重试",
+                "cancel": "取消",
+                "done": "完成",
+                "successHelp": "您的自定义模板已就绪，现在会显示在您的目录中。",
                 "status": {
-                    "pending": "Queued…",
-                    "forking": "Provisioning the new repo…",
-                    "customizing": "Agent is applying your changes…",
-                    "pushing": "Pushing changes…",
-                    "succeeded": "Customization completed successfully.",
-                    "failed": "Customization failed."
+                    "pending": "排队中…",
+                    "forking": "正在准备新仓库…",
+                    "customizing": "代理正在应用您的更改…",
+                    "pushing": "正在推送更改…",
+                    "succeeded": "自定义已成功完成。",
+                    "failed": "自定义失败。"
                 },
                 "toast": {
-                    "started": "Customization started — this typically takes a few minutes.",
-                    "success": "Template customized successfully.",
-                    "failed": "Template customization failed.",
-                    "startFailed": "Could not start the customization."
+                    "started": "自定义已启动，通常需要几分钟。",
+                    "success": "模板已成功自定义。",
+                    "failed": "模板自定义失败。",
+                    "startFailed": "无法启动自定义。"
                 },
                 "messages": {
-                    "nameRequired": "Template name is required.",
-                    "baseRequired": "Choose a base template.",
-                    "providerRequired": "Choose a code-edit agent.",
-                    "aiProviderRequired": "Choose an AI provider for the selected agent.",
-                    "promptTooShort": "Describe the changes in at least a few words.",
-                    "noCustomizableBases": "No customizable base templates are available.",
-                    "noProviders": "No code-edit agent plugins are installed or enabled. Install one from the plugin catalog (e.g. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} requires an AI provider, but none are installed or enabled. Install one (e.g. openai, anthropic, google) from the plugin catalog.",
-                    "noTargets": "Connect a GitHub account to choose a destination.",
-                    "browsePlugins": "Browse plugin catalog",
-                    "noRuns": "No customization runs yet for this template."
+                    "nameRequired": "模板名称为必填项。",
+                    "baseRequired": "请选择基础模板。",
+                    "providerRequired": "请选择代码编辑代理。",
+                    "aiProviderRequired": "请为所选代理选择 AI 提供商。",
+                    "promptTooShort": "请至少用几个词描述所需的更改。",
+                    "noCustomizableBases": "没有可自定义的基础模板。",
+                    "noProviders": "尚未安装或启用任何代码编辑代理插件。请从插件目录中安装一个（例如 claude-code、codex、gemini、opencode）。",
+                    "noAiProviders": "{plugin} 需要 AI 提供商，但尚未安装或启用任何提供商。请从插件目录中安装一个（例如 openai、anthropic、google）。",
+                    "noTargets": "请连接 GitHub 账户以选择目标位置。",
+                    "browsePlugins": "浏览插件目录",
+                    "noRuns": "此模板还没有自定义运行。"
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "从基础模板同步",
+                "description": "将此自定义模板与内置基础模板的最新代码同步。",
+                "templateLabel": "自定义模板",
+                "cancel": "取消",
+                "submit": "同步并替换",
+                "warning": "此操作会用基础模板的最新代码替换自定义模板仓库，然后推送到 GitHub。模板仓库中的 AI 样式和手动代码更改可能会被覆盖。"
             }
         },
         "templateSelector": {
@@ -13271,50 +13379,50 @@
             "changeAnywayLink": "仍要更改",
             "typeLabel": "模板类型",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "网站",
+                "landing": "落地页",
+                "blog": "博客",
+                "directory": "目录",
+                "store": "商店",
+                "company": "公司",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "搜索模板…",
             "searchAriaLabel": "搜索模板",
             "groupYourTemplates": "您的模板",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "蓝图",
             "featuredBadge": "精选",
             "defaultBadge": "默认",
             "empty": "没有与您的搜索匹配的模板。",
             "resultCount": "{count, plural, =0 {无模板} other {# 个模板}}",
             "origin": {
                 "standard": "标准",
-                "forked": "派生",
+                "forked": "已复刻",
                 "customUrl": "自定义 URL"
             },
             "state": {
                 "defaultBadge": "继承的默认",
                 "inheritedTitle": "使用默认模板",
-                "inheritedDescription": "此工作将遵循您当前的默认模板，直到您固定一个特定模板。",
+                "inheritedDescription": "此 Work 将遵循您当前的默认模板，直到您固定一个特定模板。",
                 "pinnedTitle": "固定模板",
-                "pinnedDescription": "即使您以后更改默认模板，此工作仍将继续使用此模板。"
+                "pinnedDescription": "即使您以后更改默认模板，此 Work 仍将继续使用此模板。"
             },
-            "noBlueprintsForKind": "此类作品暂无蓝图。"
+            "noBlueprintsForKind": "此类 Work 暂无蓝图。"
         },
         "workPlugins": {
-            "title": "作品插件",
+            "title": "Work 插件",
             "subtitle": "为该作品配置插件",
             "active": "已激活",
             "enable": "启用",
             "disable": "禁用",
-            "enableForWork": "为此作品启用",
-            "disableForWork": "为此作品禁用",
+            "enableForWork": "为此 Work 启用",
+            "disableForWork": "为此 Work 禁用",
             "enableAtUserLevelFirst": "先在您的设置中启用此插件",
             "disabledByUser": "用户级已禁用",
             "systemAlwaysEnabled": "系统插件 - 始终启用",
             "showSettings": "显示设置",
             "hideSettings": "隐藏设置",
-            "workSettingsInfo": "在此配置作品特定设置",
+            "workSettingsInfo": "在此配置 Work 特定设置",
             "save": "保存",
             "saved": "已保存",
             "showInstalledOnly": "仅显示已安装",
@@ -13340,7 +13448,7 @@
             "errors": {
                 "unableToSend": "无法发送消息。"
             },
-            "settingsModalTitle": "作品设置",
+            "settingsModalTitle": "Work 设置",
             "settingsModalDescription": "覆盖此作品的设置。未设置字段将继承自用户设置。",
             "inheritedFrom": "继承：{value}",
             "inheritedSecret": "继承：••••••••",
@@ -13523,7 +13631,8 @@
                 "weekday": "{day, select, sun {每周日} mon {每周一} tue {每周二} wed {每周三} thu {每周四} fri {每周五} other {每周六}}",
                 "weeksOn": "{weeks}（{days}）",
                 "monthDay": "每月 {day} 日",
-                "whenAt": "{when} {time}"
+                "whenAt": "{when} {time}",
+                "whenAtMinute": "{when}，第 {minute} 分钟"
             },
             "statuses": {
                 "active": "活跃",
@@ -13845,7 +13954,7 @@
             },
             "autoStart": {
                 "always": "自动开始",
-                "manual": "保留在待办中"
+                "manual": "保留在积压任务中"
             },
             "detail": {
                 "title": "触发器",
@@ -13883,16 +13992,16 @@
         },
         "workKind": {
             "label": "类型",
-            "website": "Website",
-            "landing-page": "Landing Page",
-            "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "website": "网站",
+            "landing-page": "落地页",
+            "blog": "博客",
+            "directory": "目录",
+            "awesome-repo": "Awesome 仓库",
             "repo": "代码仓库",
             "app": "应用",
             "knowledge-base": "知识库",
             "store": "商店",
-            "company": "Company",
+            "company": "公司",
             "campaign": "营销活动",
             "project": "项目",
             "default": "Work"
@@ -13916,8 +14025,8 @@
             "filterBar": {
                 "source": "来源",
                 "anySource": "任意来源",
-                "work": "作品",
-                "anyWork": "任意作品",
+                "work": "Work",
+                "anyWork": "任意 Work",
                 "apply": "应用",
                 "reset": "重置"
             },
@@ -13963,8 +14072,8 @@
                 "startedAtHint": "留空则使用当前时间。",
                 "endedAt": "结束时间（可选）",
                 "source": "来源",
-                "work": "作品",
-                "workNone": "全组织（不关联作品）",
+                "work": "Work",
+                "workNone": "全组织（不关联 Work）",
                 "workHint": "将会议指向某个作品，或保留为全组织。",
                 "sourceUrl": "录制文件链接（可选）",
                 "externalId": "提供方会议 ID（可选）",
@@ -14026,7 +14135,7 @@
                 "endedAt": "结束",
                 "openEnded": "仍在进行",
                 "duration": "时长",
-                "work": "作品",
+                "work": "Work",
                 "orgWide": "全组织",
                 "externalId": "提供方 ID",
                 "createdAt": "记录于",
@@ -14041,8 +14150,8 @@
                 "startedAt": "开始时间",
                 "endedAt": "结束时间",
                 "sourceUrl": "录制文件链接",
-                "work": "作品",
-                "workNone": "全组织（不关联作品）",
+                "work": "Work",
+                "workNone": "全组织（不关联 Work）",
                 "participants": "参与者",
                 "participantName": "姓名",
                 "participantEmail": "邮箱（可选）",
@@ -14096,17 +14205,17 @@
             "cadence": "每 {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "任务",
+            "add": "添加",
+            "viewAll": "查看全部 ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "还没有任务。",
+                "subtitle": "创建一个任务，开始跟踪工作。"
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "切换任务视图",
+                "list": "列表视图",
+                "cards": "卡片视图"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -14153,35 +14262,35 @@
             "dismiss": "关闭"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "运行器",
+            "ariaLabel": "本地运行器：{total} 个中有 {online} 个在线",
+            "count": "{total} 个中有 {online} 个在线",
+            "popoverTitle": "本地运行器",
+            "refreshNow": "立即刷新",
+            "refreshCaption": "每 {seconds} 秒刷新一次",
+            "manage": "管理运行器",
+            "staleWarning": "无法刷新，当前显示上次已知的状态。",
+            "loadUnavailable": "作业活动暂时不可用。",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "运行中",
+                "busy": "忙碌",
+                "offline": "离线",
+                "none": "无"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "在线",
+                "busy": "忙碌",
+                "offline": "离线",
+                "paused": "已暂停",
+                "disabled": "已禁用",
+                "enrolling": "注册中"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "上次心跳",
+                "daemonVersion": "守护进程",
+                "cliVersion": "代理 CLI",
+                "diskFree": "可用磁盘空间",
+                "notInstalled": "未安装"
             },
             "relative": {
                 "second": "{value} 秒前",
@@ -14545,8 +14654,8 @@
             "footerHelper": "你可能需要登录。",
             "manageLink": "管理应用",
             "emptyWorks": "你部署的应用会显示在这里。",
-            "emptyWorksCreateApp": "创建应用作品",
-            "emptyWorksGoToWorks": "前往作品",
+            "emptyWorksCreateApp": "创建 App Work",
+            "emptyWorksGoToWorks": "前往 Works",
             "allHidden": "你已隐藏所有应用。",
             "catalogError": "无法加载 Ever apps。",
             "worksError": "无法加载你的应用。",
@@ -14651,7 +14760,7 @@
                 "missions": "使命",
                 "tasks": "任务",
                 "agents": "代理",
-                "works": "作品",
+                "works": "Works",
                 "ideas": "想法",
                 "skills": "技能",
                 "teams": "团队",
@@ -14673,7 +14782,7 @@
             "commands": {
                 "newMission": "新建使命",
                 "newIdea": "新建想法",
-                "newWork": "新建作品",
+                "newWork": "新建 Work",
                 "newTask": "新任务",
                 "newAgent": "新代理",
                 "newTeam": "新建团队",
@@ -14758,7 +14867,7 @@
         "auth": {
             "backToHome": "返回首页",
             "feature": {
-                "title": "使用 AI 构建作品",
+                "title": "使用 AI 构建 Works",
                 "subtitle": "使用自然语言在几分钟内创建美丽、可搜索的作品。无需编码。",
                 "badge": "AI 驱动",
                 "benefits": {
@@ -14821,9 +14930,9 @@
             "authError": "认证错误",
             "dashboard": "仪表板",
             "activity": "活动日志",
-            "works": "作品",
-            "newWork": "新作品",
-            "work": "作品",
+            "works": "Works",
+            "newWork": "新 Work",
+            "work": "Work",
             "overview": "概览",
             "items": "项目",
             "generator": "Worker",
@@ -14893,16 +15002,16 @@
             "oauthRequired": "需要 OAuth 连接。请先连接您的 {provider} 账户。",
             "githubRequired": "需要 GitHub 连接。请先连接您的 GitHub 账户。",
             "createSuccess": "作品创建成功！",
-            "createFailed": "创建作品失败",
+            "createFailed": "创建 Work 失败",
             "updateSuccess": "作品更新成功！",
-            "updateFailed": "更新作品失败",
+            "updateFailed": "更新 Work 失败",
             "invalidGeneratedData": "生成有效作品数据失败",
             "aiGenerationStarted": "作品创建已启动！AI 正在生成内容...",
             "generationNotStarted": "Work 已创建，但其生成未能启动：{reason}。请打开该 Work 重试。",
-            "invalidId": "无效的作品 ID",
-            "deleteSuccess": "作品删除成功",
+            "invalidId": "无效的 Work ID",
+            "deleteSuccess": "Work 删除成功",
             "deletePending": "正在删除… 应用正从其运行位置移除。完成后，该 Work 将会消失。",
-            "deleteFailed": "删除作品失败",
+            "deleteFailed": "删除 Work 失败",
             "fetchFailed": "获取作品失败",
             "organization": {
                 "requiredWhenOwnerProvided": "当提供所有者时，必须启用组织"
@@ -14911,7 +15020,7 @@
                 "invalidUrl": "请输入有效的 URL",
                 "analyzeFailed": "分析仓库失败",
                 "started": "导入已成功启动",
-                "failed": "导入作品失败",
+                "failed": "导入 Work 失败",
                 "fetchReposFailed": "获取仓库失败"
             },
             "app": {
@@ -15653,7 +15762,7 @@
         "githubTrigger": {
             "preset": {
                 "button": "GitHub：与我相关",
-                "created": "触发器已创建：审查请求、分配给您的事项以及您的拉取请求现在会成为待办中的任务。",
+                "created": "触发器已创建：审查请求、分配给您的事项以及您的拉取请求现在会成为“积压任务”中的任务。",
                 "failed": "无法创建 GitHub 触发器。"
             },
             "aboutMe": {
@@ -19043,7 +19152,7 @@
             "descriptionWithProvider": "您的作品会一直保留。今后请使用 {provider} 登录。"
         },
         "reminder": {
-            "ready": "您的作品已就绪",
+            "ready": "您的 Work 已就绪",
             "kept": "此作品位于临时账户中",
             "description": "保存您的账户即可保留此作品。临时账户会在几天后删除。",
             "action": "保存我的账户"
