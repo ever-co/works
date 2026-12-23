@@ -1454,6 +1454,34 @@ export class AgentRunRepository {
         ).getOne();
     }
 
+    /**
+     * True when the Agent of this run was claimed again after it: a later
+     * heartbeat or "Run now" run of the same Agent is still queued or
+     * running. Each claim writes its run right after it, so such a run means
+     * the Agent's `running` belongs to that later claim, which happens once
+     * the dispatcher's stuck sweep gave up on this run and it still reached
+     * its end. Releasing the Agent from here would then end the later claim
+     * early. False for an unknown run.
+     */
+    async hasLaterClaimInFlight(runId: string): Promise<boolean> {
+        const later = await this.repository
+            .createQueryBuilder('run')
+            .innerJoin(AgentRun, 'mine', 'mine.id = :runId', { runId })
+            .select('run.id', 'id')
+            .where('run.agentId = mine.agentId')
+            .andWhere('run.id <> mine.id')
+            .andWhere('run.triggerKind IN (:...claimKinds)', {
+                claimKinds: ['heartbeat', 'manual'] satisfies AgentRunTriggerKind[],
+            })
+            .andWhere('run.status IN (:...statuses)', {
+                statuses: ['queued', 'running'] satisfies AgentRunStatus[],
+            })
+            .andWhere('run.createdAt > mine.createdAt')
+            .limit(1)
+            .getRawOne<{ id: string }>();
+        return later !== undefined;
+    }
+
     // ── Run orchestration (Wave 4 M2/M3) ───────────────────────────
 
     /**

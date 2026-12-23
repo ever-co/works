@@ -406,6 +406,24 @@ describe('TriggerInternalApiClient', () => {
             expect(fetchSpy).toHaveBeenCalledTimes(4);
         });
 
+        it('DOES retry AgentRunRepository.hasLaterClaimInFlight — it only reads', async () => {
+            const client = new TriggerInternalApiClient();
+            fetchSpy.mockResolvedValue(errorResponse(500, 'down'));
+
+            const promise = client.callRemote(
+                'AgentRunRepository',
+                'hasLaterClaimInFlight',
+                superjson.serialize(['run-1']) as { json: unknown; meta?: unknown },
+            );
+            promise.catch(() => undefined);
+            await flushAll();
+
+            await expect(promise).rejects.toThrow(
+                'Trigger internal API request failed (500): down',
+            );
+            expect(fetchSpy).toHaveBeenCalledTimes(4);
+        });
+
         it('uses exponential backoff (500ms, 1000ms, 2000ms) between retries', async () => {
             const client = new TriggerInternalApiClient();
             fetchSpy
