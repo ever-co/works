@@ -124,7 +124,7 @@ export function GenerationConsole({
                     />
                     <span
                         data-testid="onboarding-console-status"
-                        className="truncate text-sm font-medium text-text dark:text-text-dark"
+                        className="min-w-0 break-words text-sm font-medium text-text dark:text-text-dark"
                     >
                         {t(`phases.${state.phase}`)}
                     </span>

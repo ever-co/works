@@ -55,6 +55,12 @@ describe('GenerationConsole', () => {
         expect(screen.getByTestId('onboarding-console-status').textContent).toMatch(/creating/i);
     });
 
+    it('shows the whole status, also where it needs two lines', () => {
+        render(<GenerationConsole state={starting()} elapsedMs={4_000} />);
+
+        expect(screen.getByTestId('onboarding-console-status')).not.toHaveClass('truncate');
+    });
+
     it('shows the current step and progress while generating', () => {
         render(
             <GenerationConsole
