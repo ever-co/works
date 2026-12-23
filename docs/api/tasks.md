@@ -42,6 +42,8 @@ done      → in_progress  (reopen)
 cancelled → backlog / todo  (reopen)
 ```
 
+`→ in_progress` requires that no blocker is open. `force=true` does not override it.
+
 `→ done` requires:
 
 1. No open blockers (integrity — `force=true` does NOT override).
@@ -51,6 +53,21 @@ cancelled → backlog / todo  (reopen)
 | Method | Path                        | Description                    |
 | ------ | --------------------------- | ------------------------------ |
 | POST   | `/api/tasks/:id/transition` | Body: `{to, force?}`. (60/min) |
+
+### Refusal codes
+
+A refused move or edit carries a `code` next to `statusCode`, `error` and
+`message`:
+
+| `code`                  | Status | When                                                                                                             |
+| ----------------------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
+| `TASK_MOVE_NOT_ALLOWED` | 400    | No move leads from the Task's status to the one asked for, or somebody else moved the Task first: load it again. |
+| `TASK_NOT_PERMITTED`    | 403    | Moves only. The caller sees the Task but is not its owner, an assignee, an approver or a reviewer.               |
+| `TASK_BLOCKERS_OPEN`    | 409    | The move to `in_progress` or `done` waits for open blockers.                                                     |
+| `TASK_PARENT_CYCLE`     | 409    | The parent asked for in `PATCH /api/tasks/:id` is the Task itself or one of its sub-tasks.                       |
+
+Other refusals have no `code`: a missing approval, for example, or the `404` that `PATCH /api/tasks/:id`
+answers to everybody but the owner.
 
 ## Members
 
