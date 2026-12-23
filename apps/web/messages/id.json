@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "{approved} tindakan disetujui, {skipped} sudah diputuskan",
                 "bulkApprovedExcluded": "{approved} tindakan disetujui; {excluded} masih perlu diputuskan satu per satu",
                 "error": "Terjadi kesalahan. Silakan coba lagi."
+            },
+            "seeAll": "Lihat semua keputusan",
+            "proposal": {
+                "fileEdit": "Usulan {file} baru ({bytes} byte): ditulis persis seperti yang ditampilkan jika Anda menyetujui",
+                "escalation": "Menutup eskalasi {id}. Menyetujui tidak memulai ulang pekerjaan yang menunggunya."
             }
         },
         "inbox": {
@@ -3407,12 +3412,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Pengeluaran saat ini",
+            "cap": "Batas bulanan",
+            "noCap": "Batas belum ditetapkan",
+            "percentUsed": "{percent}% terpakai",
+            "blocked": "Melebihi batas: diblokir",
+            "overCap": "Melebihi batas",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3881,7 +3886,8 @@
                 "title": "Pemberitahuan",
                 "empty": "Tidak ada pemberitahuan baru",
                 "fetchFailed": "Gagal memuat pemberitahuan",
-                "dismissFailed": "Gagal menutup pemberitahuan"
+                "dismissFailed": "Gagal menutup pemberitahuan",
+                "settingsLink": "Pengaturan notifikasi →"
             },
             "help": {
                 "title": "Bantuan & Sumber Daya",
@@ -3909,7 +3915,11 @@
                     "search": "Cari karya",
                     "newWork": "Buat karya baru",
                     "help": "Buka bantuan",
-                    "hint": "Gunakan Cmd di Mac atau Ctrl di Windows/Linux"
+                    "hint": "Gunakan Cmd di Mac atau Ctrl di Windows/Linux",
+                    "palette": "Buka pencarian & perintah",
+                    "paletteSlash": "Buka pencarian & perintah (di luar kolom teks)",
+                    "paletteNavigate": "Berpindah di antara hasil pencarian",
+                    "paletteFilter": "Persempit hasil pencarian ke satu grup"
                 },
                 "links": {
                     "title": "Sumber Daya",
@@ -4603,7 +4613,7 @@
                 "pinLimit": "Enam sematan adalah batasnya. Lepas satu dulu.",
                 "moveUp": "Pindahkan ke atas",
                 "moveDown": "Pindahkan ke bawah",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Aplikasi Ever",
                 "sectionWorksShort": "Aplikasi Anda",
                 "exposureOffAction": "Disembunyikan oleh Karya · Aktifkan di pengaturan Karya",
                 "showToggleLabel": "Tampilkan {name}",
@@ -6697,18 +6707,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Total Misi",
+            "totalIdeas": "Total Ide",
             "totalWorks": "Total Karya",
             "totalItems": "Total Item",
             "activeWebsites": "Situs Web Aktif",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Pengeluaran Bulan Ini",
             "fromLastMonth": "dari bulan lalu",
             "teams": "Tim",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Agen",
+            "agentsActive": "{count} aktif",
+            "tasksInFlight": "Tugas yang sedang berjalan",
+            "tasksBlocked": "{count} terblokir",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6738,7 +6748,8 @@
                     "title": "Anggaran terlampaui",
                     "subtitle": "Pengeluaran akun telah mencapai batasnya"
                 }
-            }
+            },
+            "alsoBroken": "Juga bermasalah"
         },
         "soon": {
             "title": "Segera hadir",
@@ -6766,28 +6777,28 @@
             "ranLabel": "Sudah berjalan hari ini"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Penggunaan platform",
             "description": "Pengeluaran lintas pengguna dan lintas karya untuk periode saat ini. Hanya untuk operator self-hosted.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
+            "totalSpend": "Total pengeluaran: {amount}",
+            "empty": "Tidak ada penggunaan yang tercatat pada periode ini.",
+            "columnUser": "Pengguna",
             "columnEmail": "Email",
-            "columnWork": "Karya",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnWork": "Work",
+            "columnUnits": "Unit",
+            "columnCost": "Biaya",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "Pengeluaran pada {period}",
+            "overviewProgressLabel": "{percent}% dari batas {cap}",
+            "overviewOverageSuffix": " (kelebihan pemakaian diizinkan)",
+            "overviewEmpty": "Batas bulanan belum ditetapkan. Tambahkan di “Anggaran & Penggunaan” untuk mengaktifkan peringatan.",
+            "topPluginsTitle": "Plugin dengan pengeluaran tertinggi",
+            "topPluginsEmpty": "Belum ada penggunaan yang tercatat pada periode ini.",
+            "trendTitle": "Pengeluaran harian: {period}",
+            "trendEmpty": "Belum ada penggunaan yang tercatat pada periode ini.",
+            "trendDayLabel": "Hari ke-{day}"
         },
         "workCard": {
             "status": {
@@ -11504,7 +11515,7 @@
                 "connectError": "Gagal menghubungkan",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Repositori Anda dibuat di organisasi GitHub yang dikelola Ever Works, tidak ada yang perlu dihubungkan. Ubah ini di orientasi awal pada bagian “Penyimpanan”."
                 }
             },
             "settings": {
@@ -12029,7 +12040,7 @@
             "create": "Buat",
             "createMore": "Lainnya…",
             "activityIndicator": "Karya sedang dibuat",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "{count} pesan belum dibaca",
             "navigation": {
                 "dashboard": "Dasbor",
                 "inbox": "Kotak masuk",
@@ -12062,8 +12073,10 @@
                 "helpDocs": "Bantuan & Dokumen",
                 "support": "Dukungan",
                 "keyboardShortcuts": "Pintasan Keyboard",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Penagihan",
+                "usageCredits": "Penggunaan & Kredit",
+                "docsSite": "Situs dokumentasi",
+                "about": "Tentang Ever Works"
             },
             "signOut": "Keluar",
             "signingOut": "Keluar..."
@@ -12092,13 +12105,17 @@
                 "confirmPlaceholder": "Masukkan email Anda",
                 "confirmButton": "Ya, Hapus Akun Saya",
                 "deleting": "Menghapus...",
-                "cancel": "Batal"
+                "cancel": "Batal",
+                "emailLinkHint": "Lebih suka mengonfirmasi lewat email, atau tidak bisa masuk ke akun?",
+                "emailLinkAction": "Dapatkan tautan penghapusan lewat email"
             },
             "messages": {
                 "confirmEmail": "Harap masukkan email Anda dengan benar untuk konfirmasi",
                 "deleteSuccess": "Akun berhasil dihapus",
                 "deleteFailed": "Gagal menghapus akun",
-                "unexpectedError": "Terjadi kesalahan yang tidak diharapkan"
+                "unexpectedError": "Terjadi kesalahan yang tidak diharapkan",
+                "previewFailed": "Tidak dapat memuat apa saja yang akan dihapus. Anda tetap dapat menghapus akun.",
+                "billingCancelFailed": "Kami tidak dapat membatalkan langganan Anda di penyedia pembayaran, jadi tidak ada yang dihapus. Harap coba lagi dalam beberapa menit."
             }
         },
         "aiChat": {
@@ -12367,11 +12384,11 @@
             "disable": "Nonaktifkan",
             "settings": "Pengaturan",
             "saveSettings": "Simpan Pengaturan",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "Simpan & verifikasi",
+            "verifiesOnSaveHint": "Menyimpan plugin ini akan menguji koneksi dan menampilkan info kluster/akun.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "Koneksi terverifikasi.",
+            "verifyNoIngressClasses": "Tidak ada IngressClass di kluster ini. Pasang ingress-nginx atau Traefik, lalu simpan lagi untuk menyegarkan.",
             "settingsTitle": "Pengaturan Plugin",
             "settingsSaved": "Pengaturan disimpan dengan sukses",
             "noSettings": "Plugin ini tidak memiliki pengaturan yang dapat dikonfigurasi",
@@ -12432,21 +12449,21 @@
                 "modify": "Ubah",
                 "cancel": "Batal",
                 "enterNewValue": "Masukkan nilai baru...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "mis. nginx",
+                "clusterIngressClassUseDefault": "Bawaan kluster",
+                "clusterIngressClassDefault": "bawaan",
+                "clusterIngressClassUnknown": "controller tidak dikenal",
+                "clusterIngressClassPreVerify": "Pilih “Simpan & verifikasi” untuk mendeteksi daftar IngressClass kluster ini. Biarkan kosong untuk memakai bawaan kluster.",
+                "clusterIngressClassEmpty": "Tidak ada ingress controller yang terdeteksi. Pasang ingress-nginx, Traefik, atau controller lain di kluster Anda, lalu simpan lagi untuk menyegarkan daftar ini.",
+                "githubPackagesOAuthConnect": "Beri otorisasi dengan GitHub (read:packages)",
+                "githubPackagesOAuthFailed": "Gagal memulai otorisasi GitHub. Coba lagi atau tempelkan PAT secara manual.",
+                "githubPackagesTokenTooBroad": "Token ini juga memuat {scopes}, jadi penerapan tidak lagi menggunakannya. Beri otorisasi dengan GitHub lagi untuk menggantinya dengan token hanya-baca.",
+                "githubConnectHint": "Hubungkan akun GitHub dari dasbor sebelum mengonfigurasi plugin ini.",
+                "personalAccount": "(pribadi)",
+                "organizations": "Organisasi",
+                "pickOwnerFirst": "Pilih pemilik terlebih dahulu.",
+                "loadingRepos": "Memuat repositori…",
+                "selectRepo": "Pilih repositori"
             },
             "oauth": {
                 "title": "Koneksi Akun",
@@ -12493,7 +12510,7 @@
                 "saveFailed": "Gagal menyimpan.",
                 "removeLabel": "Hapus {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Gagal mengaktifkan plugin"
         },
         "templates": {
             "title": "Template",
@@ -12863,23 +12880,24 @@
                 "roleLead": "Ketua",
                 "roleMember": "Anggota",
                 "emptyRoster": "Belum ada anggota — tambahkan Agen atau rekan kerja ke tim ini.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "Sumber Daya",
+                "resourcesSubtitle": "Work, agen, dan lainnya yang dimiliki tim ini.",
+                "emptyResources": "Belum ada sumber daya yang dilampirkan. Lampirkan Work atau Agen milik tim ini.",
+                "addResourceCta": "Lampirkan sumber daya",
+                "addResourceTypeLabel": "Tipe",
+                "addResourceSelectLabel": "Sumber daya",
+                "addResourceSearchPlaceholder": "Cari…",
+                "addResourceSubmit": "Lampirkan",
+                "attaching": "Melampirkan…",
+                "removeResource": "Hapus",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
+                "resourceTypeAgent": "Agen",
                 "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupAgent": "Agen",
+                "resourceGroupMission": "Misi",
+                "resourceGroupIdea": "Ide",
+                "resourceGroupTask": "Tugas",
+                "resourceGroupGoal": "Sasaran"
             },
             "settings": {
                 "title": "Pengaturan Tim",
@@ -12902,8 +12920,8 @@
                 "deleteFailed": "Tidak dapat menghapus tim",
                 "memberAddFailed": "Tidak dapat menambahkan anggota",
                 "memberRemoveFailed": "Tidak dapat menghapus anggota",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "Tidak dapat melampirkan sumber daya",
+                "resourceDetachFailed": "Tidak dapat menghapus sumber daya"
             }
         },
         "orgChartPage": {
@@ -13530,21 +13548,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Agen",
+            "add": "Tambah",
+            "viewAll": "Lihat semua ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Belum ada Agen.",
+                "subtitleLink": "Buat Agen pertama Anda",
+                "subtitleSuffix": "untuk mendelegasikan pekerjaan berulang."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "Ruang kerja",
+                "mission": "Misi",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "Ide"
             },
-            "cadence": "every {cadence}"
+            "cadence": "setiap {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13561,41 +13579,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Daftar izin runtime tenant",
+            "subtitle": "Overlay per tenant yang dikelola operator di atas daftar izin penyedia runtime job. Jika kosong, tenant mewarisi daftar izin global. Perubahan berlaku saat dispatcher menentukan runtime berikutnya dan dicatat dalam audit.",
+            "gatingDisabledBanner": "Pembatasan per tenant dinonaktifkan. Daftar di bawah tetap disimpan tetapi diabaikan sampai EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Tenant mewarisi daftar izin global (tidak ada pembatasan per tenant).",
+            "restrictedBanner": "Tenant dibatasi ke: {providers}.",
+            "pickerLabel": "Penyedia yang diizinkan",
+            "pickerHelper": "Pilih semua penyedia runtime job yang boleh dipilih tenant ini. Menyimpan akan mengganti seluruh daftar sekaligus. Mengosongkan akan menghapus isi overlay sehingga tenant kembali ke daftar izin global.",
+            "savedListLabel": "Tersimpan saat ini",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Simpan daftar izin",
+                "clear": "Kosongkan (warisi global)",
+                "removeProvider": "Hapus {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Daftar izin runtime tenant disimpan",
+                "saveError": "Gagal menyimpan daftar izin runtime tenant",
+                "deleteSuccess": "Penyedia dihapus dari daftar izin tenant",
+                "deleteError": "Gagal menghapus penyedia dari daftar izin tenant",
+                "noProviders": "Tidak ada penyedia dalam daftar izin per tenant."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "Menghubungkan…",
+            "stateAttached": "Aktif",
+            "stateEnded": "Sesi berakhir ({reason})",
+            "stateCannotConnect": "Tidak dapat terhubung: streaming terminal tidak tersedia untuk eksekusi ini.",
+            "stateRefused": "Anda tidak memiliki akses ke terminal ini.",
+            "readOnly": "hanya-baca",
+            "reconnect": "Hubungkan ulang",
+            "waitingForOutput": "Menunggu output…",
+            "noRuns": "Belum ada eksekusi. Terminal terhubung ke eksekusi agen.",
+            "runPickerLabel": "Eksekusi",
+            "startSession": "Mulai sesi",
+            "startingSession": "Memulai…",
+            "startFailed": "Tidak dapat memulai sesi terminal untuk eksekusi ini."
         },
         "jobRuntimeBanner": {
             "title": "Runtime job latar belakang belum dikonfigurasi.",
@@ -13901,7 +13919,8 @@
                 "needsYou": "perlu tindakan Anda",
                 "workingNow": "sedang bekerja",
                 "doneToday": "selesai hari ini",
-                "failedToday": "gagal hari ini"
+                "failedToday": "gagal hari ini",
+                "title": "Sekilas hari ini"
             },
             "thisWeek": {
                 "title": "Minggu ini",
@@ -13984,7 +14003,7 @@
             "controlTooltip": "Ever apps dan aplikasi Anda",
             "panelTitle": "Aplikasi",
             "sectionPinned": "Disematkan",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Aplikasi Ever",
             "sectionWorks": "Aplikasi Anda",
             "chipCurrent": "Anda di sini",
             "chipBeta": "Beta",
@@ -14192,6 +14211,16 @@
                 "removeFilter": "Hapus filter",
                 "close": "Tutup"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "Anda memiliki {used, number} anggota. Lisensi Anda mencakup {covered, number}.",
+            "overLicenceDetail": "Tambah {gap, plural, other {# anggota}}: ${price, number} per anggota per bulan.",
+            "noLicence": "Anda memiliki {used, number} anggota. Gratis di bawah AGPL.",
+            "noLicenceDetail": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan ${price, number} per anggota tambahan per bulan.",
+            "addMembers": "Tambah anggota",
+            "seeLicences": "Lihat lisensi",
+            "opensInNewTab": "(terbuka di tab baru)",
+            "dismiss": "Tutup"
         }
     },
     "layout": {

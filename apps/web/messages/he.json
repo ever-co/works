@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "אושרו {approved} פעולות, {skipped} כבר הוכרעו",
                 "bulkApprovedExcluded": "אושרו {approved} פעולות; {excluded} דורשות החלטה נפרדת",
                 "error": "משהו השתבש. נסה שוב."
+            },
+            "seeAll": "הצג את כל ההחלטות",
+            "proposal": {
+                "fileEdit": "תוכן חדש מוצע עבור {file} (גודל בבתים: {bytes}): אם יאושר, ייכתב בדיוק כפי שהוא מוצג",
+                "escalation": "סוגר את ההסלמה {id}. האישור לא מפעיל מחדש את העבודה שהמתינה לה."
             }
         },
         "inbox": {
@@ -1140,7 +1145,7 @@
             "scope": {
                 "tenant": "סביבת עבודה",
                 "mission": "משימה",
-                "work": "עבודה",
+                "work": "Work",
                 "idea": "רעיון"
             },
             "cadence": "כל {cadence}"
@@ -3438,12 +3443,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "הוצאה נוכחית",
+            "cap": "מגבלה חודשית",
+            "noCap": "לא הוגדרה מגבלה",
+            "percentUsed": "נוצלו {percent}%",
+            "blocked": "מעל המגבלה: חסום",
+            "overCap": "מעל המגבלה",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3912,7 +3917,8 @@
                 "title": "התראות",
                 "empty": "אין התראות חדשות",
                 "fetchFailed": "נכשל בטעינת ההתראות",
-                "dismissFailed": "נכשל בהסרת ההתראה"
+                "dismissFailed": "נכשל בהסרת ההתראה",
+                "settingsLink": "הגדרות התראות ←"
             },
             "help": {
                 "title": "עזרה ומשאבים",
@@ -3940,7 +3946,11 @@
                     "search": "חיפוש עבודות",
                     "newWork": "צור עבודה חדשה",
                     "help": "פתח עזרה",
-                    "hint": "השתמש ב-Cmd ב-Mac או Ctrl ב-Windows/Linux"
+                    "hint": "השתמש ב-Cmd ב-Mac או Ctrl ב-Windows/Linux",
+                    "palette": "פתיחת החיפוש והפקודות",
+                    "paletteSlash": "פתיחת החיפוש והפקודות (מחוץ לשדות טקסט)",
+                    "paletteNavigate": "מעבר בין תוצאות החיפוש",
+                    "paletteFilter": "צמצום תוצאות החיפוש לקבוצה אחת"
                 },
                 "links": {
                     "title": "משאבים",
@@ -4843,7 +4853,7 @@
                 "pinLimit": "שש הצמדות זה המקסימום. הסר הצמדה אחת קודם.",
                 "moveUp": "העבר למעלה",
                 "moveDown": "העבר למטה",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "האפליקציות של Ever",
                 "sectionWorksShort": "האפליקציות שלך",
                 "exposureOffAction": "מוסתר על ידי היצירה · הפעל בהגדרות היצירה",
                 "showToggleLabel": "הצג את {name}",
@@ -6937,12 +6947,12 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "סך כל היוזמות",
+            "totalIdeas": "סך כל הרעיונות",
             "totalWorks": "סה\"ס עבודות",
             "totalItems": "סה\"ס פריטים",
             "activeWebsites": "אתרים פעילים",
-            "monthSpend": "Month Spend",
+            "monthSpend": "הוצאות החודש",
             "agents": "סוכנים",
             "agentsActive": "{count} פעילים",
             "tasksInFlight": "משימות בתהליך",
@@ -6978,7 +6988,8 @@
                     "title": "התקציב חרג",
                     "subtitle": "הוצאות החשבון הגיעו לתקרה"
                 }
-            }
+            },
+            "alsoBroken": "גם אלה תקולים"
         },
         "soon": {
             "title": "בקרוב",
@@ -7013,7 +7024,7 @@
             "empty": "לא נרשם שימוש בתקופה זו.",
             "columnUser": "משתמש",
             "columnEmail": "דואר אלקטרוני",
-            "columnWork": "עבודה",
+            "columnWork": "Work",
             "columnUnits": "יחידות",
             "columnCost": "עלות",
             "loadFailed": "לא ניתן לטעון את נתוני השימוש של המנהל. ייתכן שאין לך הרשאות מנהל פלטפורמה."
@@ -11743,7 +11754,7 @@
                 "connectError": "נכשל בחיבור",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "המאגרים שלך נוצרים בארגון ה-GitHub המנוהל של Ever Works, ואין צורך לחבר דבר. אפשר לשנות זאת בתהליך ההיכרות, תחת „אחסון”."
                 }
             },
             "settings": {
@@ -12268,7 +12279,7 @@
             "create": "יצירה",
             "createMore": "עוד…",
             "activityIndicator": "מייצר עבודה",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "הודעות שלא נקראו: {count}",
             "navigation": {
                 "dashboard": "לוח מחוונים",
                 "inbox": "תיבת דואר נכנס",
@@ -12301,8 +12312,10 @@
                 "helpDocs": "עזרה ומסמכים",
                 "support": "תמיכה",
                 "keyboardShortcuts": "קיצורי מקלדת",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "חיוב",
+                "usageCredits": "שימוש וקרדיטים",
+                "docsSite": "אתר התיעוד",
+                "about": "אודות Ever Works"
             },
             "signOut": "התנתק",
             "signingOut": "מתנתק..."
@@ -12331,13 +12344,17 @@
                 "confirmPlaceholder": "הזן את הדוא\"ל שלך",
                 "confirmButton": "כן, מחק את החשבון שלי",
                 "deleting": "מוחק...",
-                "cancel": "ביטול"
+                "cancel": "ביטול",
+                "emailLinkHint": "מעדיפים לאשר באימייל, או שאין לכם גישה לחשבון?",
+                "emailLinkAction": "קבלת קישור מחיקה באימייל"
             },
             "messages": {
                 "confirmEmail": "אנא הזן את הדוא\"ל שלך נכון כדי לאשר",
                 "deleteSuccess": "חשבון נמחק בהצלחה",
                 "deleteFailed": "נכשל במחיקת חשבון",
-                "unexpectedError": "אירעה שגיאה בלתי צפויה"
+                "unexpectedError": "אירעה שגיאה בלתי צפויה",
+                "previewFailed": "לא ניתן היה לטעון את מה שיימחק. עדיין אפשר למחוק את החשבון.",
+                "billingCancelFailed": "לא הצלחנו לבטל את המנוי שלך אצל ספק התשלומים, ולכן שום דבר לא נמחק. נא לנסות שוב בעוד כמה דקות."
             }
         },
         "aiChat": {
@@ -12680,12 +12697,12 @@
                 "githubPackagesOAuthConnect": "הרשה עם GitHub (read:packages)",
                 "githubPackagesOAuthFailed": "ההרשמה ל-GitHub נכשלה. נסה שוב או הדבק PAT ידנית.",
                 "githubPackagesTokenTooBroad": "לאסימון הזה יש גם {scopes}, ולכן הפריסות כבר לא משתמשות בו. הרשה שוב עם GitHub כדי להחליף אותו באסימון לקריאה בלבד.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "githubConnectHint": "חברו חשבון GitHub מלוח הבקרה לפני הגדרת התוסף הזה.",
+                "personalAccount": "(אישי)",
+                "organizations": "ארגונים",
+                "pickOwnerFirst": "יש לבחור קודם בעלים.",
+                "loadingRepos": "טוען מאגרים…",
+                "selectRepo": "בחר מאגר"
             },
             "oauth": {
                 "title": "חיבור חשבון",
@@ -12732,7 +12749,7 @@
                 "saveFailed": "השמירה נכשלה.",
                 "removeLabel": "הסר {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "הפעלת התוסף נכשלה"
         },
         "templates": {
             "title": "תבניות",
@@ -13098,23 +13115,24 @@
                 "roleLead": "מוביל",
                 "roleMember": "חבר",
                 "emptyRoster": "אין חברים עדיין — הוסף סוכנים או עמיתים לצוות הזה.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "משאבים",
+                "resourcesSubtitle": "Works, סוכנים ועוד ששייכים לצוות הזה.",
+                "emptyResources": "עדיין לא צורפו משאבים. צרפו Works או סוכנים שבבעלות הצוות הזה.",
+                "addResourceCta": "צירוף משאב",
+                "addResourceTypeLabel": "סוג",
+                "addResourceSelectLabel": "משאב",
+                "addResourceSearchPlaceholder": "חיפוש…",
+                "addResourceSubmit": "צרף",
+                "attaching": "מצרפים…",
+                "removeResource": "הסר",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
+                "resourceTypeAgent": "סוכן",
                 "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupAgent": "סוכנים",
+                "resourceGroupMission": "יוזמות",
+                "resourceGroupIdea": "רעיונות",
+                "resourceGroupTask": "משימות",
+                "resourceGroupGoal": "יעדים"
             },
             "settings": {
                 "title": "הגדרות צוות",
@@ -13137,8 +13155,8 @@
                 "deleteFailed": "לא ניתן היה למחוק את הצוות",
                 "memberAddFailed": "לא ניתן היה להוסיף את החבר",
                 "memberRemoveFailed": "לא ניתן היה להסיר את החבר",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "לא ניתן היה לצרף את המשאב",
+                "resourceDetachFailed": "לא ניתן היה להסיר את המשאב"
             }
         },
         "orgChartPage": {
@@ -13560,41 +13578,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "רשימת סביבות ההרצה המותרות לדייר",
+            "subtitle": "התאמה לכל דייר, בניהול המפעיל, על גבי רשימת הספקים המותרים של סביבת הרצת העבודות. כשהיא ריקה, הדייר יורש את הרשימה הגלובלית. השינויים נכנסים לתוקף בפעם הבאה שמנגנון השיגור קובע סביבת הרצה, והם נרשמים ביומן הביקורת.",
+            "gatingDisabledBanner": "ההגבלה לפי דייר מושבתת. הרשימה שלמטה נשמרת, אבל המערכת מתעלמת ממנה עד שיוגדר EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "הדייר יורש את הרשימה הגלובלית של הספקים המותרים (אין הגבלה לפי דייר).",
+            "restrictedBanner": "הדייר מוגבל אל: {providers}.",
+            "pickerLabel": "ספקים מותרים",
+            "pickerHelper": "בחרו את כל הספקים של סביבת הרצת העבודות שהדייר הזה רשאי לבחור. שמירה מחליפה את כל הרשימה בבת אחת. ניקוי מרוקן את ההתאמה, והדייר חוזר לרשימה הגלובלית.",
+            "savedListLabel": "שמור כעת",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "שמור את הרשימה",
+                "clear": "נקה (ירושה מהרשימה הגלובלית)",
+                "removeProvider": "הסר את {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "רשימת סביבות ההרצה המותרות לדייר נשמרה",
+                "saveError": "שמירת רשימת סביבות ההרצה המותרות לדייר נכשלה",
+                "deleteSuccess": "הספק הוסר מרשימת הספקים המותרים לדייר",
+                "deleteError": "הסרת הספק מרשימת הספקים המותרים לדייר נכשלה",
+                "noProviders": "רשימת הספקים המותרים לדייר ריקה."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "מתחבר…",
+            "stateAttached": "פעיל",
+            "stateEnded": "ההפעלה הסתיימה ({reason})",
+            "stateCannotConnect": "לא ניתן להתחבר: הזרמת המסוף אינה זמינה להרצה הזו.",
+            "stateRefused": "אין לך גישה למסוף הזה.",
+            "readOnly": "לקריאה בלבד",
+            "reconnect": "התחבר מחדש",
+            "waitingForOutput": "ממתין לפלט…",
+            "noRuns": "אין עדיין הרצות. מסופים מתחברים להרצות של סוכנים.",
+            "runPickerLabel": "הרצה",
+            "startSession": "התחל הפעלה",
+            "startingSession": "מתחיל…",
+            "startFailed": "לא ניתן היה להתחיל הפעלת מסוף עבור ההרצה הזו."
         },
         "jobRuntimeBanner": {
             "title": "סביבת ההרצה של עבודות הרקע לא מוגדרת.",
@@ -13900,7 +13918,8 @@
                 "needsYou": "בהמתנה לך",
                 "workingNow": "בעבודה כעת",
                 "doneToday": "הושלם היום",
-                "failedToday": "נכשל היום"
+                "failedToday": "נכשל היום",
+                "title": "היום במבט מהיר"
             },
             "thisWeek": {
                 "title": "השבוע הזה",
@@ -13983,7 +14002,7 @@
             "controlTooltip": "Ever apps והאפליקציות שלך",
             "panelTitle": "אפליקציות",
             "sectionPinned": "מוצמדים",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "האפליקציות של Ever",
             "sectionWorks": "האפליקציות שלך",
             "chipCurrent": "אתה כאן",
             "chipBeta": "בטא",
@@ -14191,6 +14210,16 @@
                 "removeFilter": "הסר מסנן",
                 "close": "סגור"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "מספר החברים שלך: {used, number}. הרישיון שלך מכסה: {covered, number}.",
+            "overLicenceDetail": "הוסיפו {gap, plural, one {חבר אחד} two {שני חברים} other {# חברים}}: ${price, number} לכל חבר לחודש.",
+            "noLicence": "מספר החברים שלך: {used, number}. השימוש חינמי תחת רישיון AGPL.",
+            "noLicenceDetail": "מפעיל את זה עבור העסק שלך? רישיון מכסה {included, number} חברים, ועוד ${price, number} לכל חבר נוסף לחודש.",
+            "addMembers": "הוסף חברים",
+            "seeLicences": "הצג רישיונות",
+            "opensInNewTab": "(נפתח בכרטיסייה חדשה)",
+            "dismiss": "סגור"
         }
     },
     "layout": {

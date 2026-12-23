@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "อนุมัติแล้ว {approved} รายการ, {skipped} รายการมีการตัดสินแล้ว",
                 "bulkApprovedExcluded": "อนุมัติ {approved} รายการ; {excluded} ต้องตัดสินใจแยกรายการ",
                 "error": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
+            },
+            "seeAll": "ดูการตัดสินใจทั้งหมด",
+            "proposal": {
+                "fileEdit": "เนื้อหาใหม่ที่เสนอสำหรับ {file} ({bytes} ไบต์): จะเขียนตามที่แสดงทุกประการหากคุณอนุมัติ",
+                "escalation": "ปิดการยกระดับ {id} การอนุมัติไม่ได้เริ่มงานที่รอเรื่องนี้อยู่ขึ้นมาใหม่"
             }
         },
         "inbox": {
@@ -3407,12 +3412,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "ค่าใช้จ่ายปัจจุบัน",
+            "cap": "เพดานรายเดือน",
+            "noCap": "ยังไม่ได้ตั้งเพดาน",
+            "percentUsed": "ใช้ไป {percent}%",
+            "blocked": "เกินเพดาน: ถูกบล็อก",
+            "overCap": "เกินเพดาน",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3881,7 +3886,8 @@
                 "title": "การแจ้งเตือน",
                 "empty": "ไม่มีแจ้งเตือนใหม่",
                 "fetchFailed": "โหลดการแจ้งเตือนล้มเหลว",
-                "dismissFailed": "ล้มเหลวในการลบการแจ้งเตือน"
+                "dismissFailed": "ล้มเหลวในการลบการแจ้งเตือน",
+                "settingsLink": "การตั้งค่าการแจ้งเตือน →"
             },
             "help": {
                 "title": "ช่วยเหลือ & ทรัพยากร",
@@ -3909,7 +3915,11 @@
                     "search": "ค้นหางาน",
                     "newWork": "สร้างงานใหม่",
                     "help": "เปิดช่วยเหลือ",
-                    "hint": "ใช้ Cmd บน Mac หรือ Ctrl บน Windows/Linux"
+                    "hint": "ใช้ Cmd บน Mac หรือ Ctrl บน Windows/Linux",
+                    "palette": "เปิดการค้นหาและคำสั่ง",
+                    "paletteSlash": "เปิดการค้นหาและคำสั่ง (นอกช่องข้อความ)",
+                    "paletteNavigate": "เลื่อนไปตามผลการค้นหา",
+                    "paletteFilter": "จำกัดผลการค้นหาให้เหลือกลุ่มเดียว"
                 },
                 "links": {
                     "title": "ทรัพยากร",
@@ -4603,7 +4613,7 @@
                 "pinLimit": "จำกัดที่หกหมุด กรุณาถอนหมุดหนึ่งอันก่อน",
                 "moveUp": "ย้ายขึ้น",
                 "moveDown": "ย้ายลง",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "แอปของ Ever",
                 "sectionWorksShort": "แอปของคุณ",
                 "exposureOffAction": "ถูกซ่อนโดยงาน · เปิดในการตั้งค่าของงาน",
                 "showToggleLabel": "แสดง {name}",
@@ -6697,18 +6707,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "ภารกิจทั้งหมด",
+            "totalIdeas": "ไอเดียทั้งหมด",
             "totalWorks": "งานทั้งหมด",
             "totalItems": "รายการทั้งหมด",
             "activeWebsites": "เว็บไซต์ที่ใช้งานอยู่",
-            "monthSpend": "Month Spend",
+            "monthSpend": "ค่าใช้จ่ายเดือนนี้",
             "fromLastMonth": "จากเดือนที่แล้ว",
             "teams": "ทีม",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "เอเจนต์",
+            "agentsActive": "ใช้งานอยู่ {count} รายการ",
+            "tasksInFlight": "งานที่กำลังดำเนินการ",
+            "tasksBlocked": "ถูกบล็อก {count} รายการ",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6738,7 +6748,8 @@
                     "title": "เกินงบประมาณ",
                     "subtitle": "การใช้จ่ายของบัญชีถึงขีดจำกัดแล้ว"
                 }
-            }
+            },
+            "alsoBroken": "ปัญหาอื่นๆ"
         },
         "soon": {
             "title": "เร็ว ๆ นี้",
@@ -6766,28 +6777,28 @@
             "ranLabel": "รันแล้ววันนี้"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "การใช้งานแพลตฟอร์ม",
             "description": "ค่าใช้จ่ายของผู้ใช้ทุกคนและงานทั้งหมดในช่วงเวลาปัจจุบัน สำหรับผู้ดูแลระบบที่โฮสต์เองเท่านั้น",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
-            "columnWork": "งาน",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "totalSpend": "ค่าใช้จ่ายรวม: {amount}",
+            "empty": "ไม่มีการใช้งานที่บันทึกไว้ในช่วงนี้",
+            "columnUser": "ผู้ใช้",
+            "columnEmail": "อีเมล",
+            "columnWork": "Work",
+            "columnUnits": "หน่วย",
+            "columnCost": "ค่าใช้จ่าย",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "ค่าใช้จ่ายใน {period}",
+            "overviewProgressLabel": "{percent}% ของเพดาน {cap}",
+            "overviewOverageSuffix": " (อนุญาตให้ใช้เกินเพดาน)",
+            "overviewEmpty": "ยังไม่ได้ตั้งเพดานรายเดือน เพิ่มเพดานในงบประมาณและการใช้งานเพื่อเปิดใช้การแจ้งเตือน",
+            "topPluginsTitle": "ปลั๊กอินที่มีค่าใช้จ่ายสูงสุด",
+            "topPluginsEmpty": "ยังไม่มีการใช้งานที่บันทึกไว้ในช่วงนี้",
+            "trendTitle": "ค่าใช้จ่ายรายวัน: {period}",
+            "trendEmpty": "ยังไม่มีการใช้งานที่บันทึกไว้ในช่วงนี้",
+            "trendDayLabel": "วันที่ {day}"
         },
         "workCard": {
             "status": {
@@ -11504,7 +11515,7 @@
                 "connectError": "เชื่อมต่อล้มเหลว",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "รีโพซิทอรีของคุณถูกสร้างในองค์กร GitHub ที่ Ever Works ดูแล จึงไม่ต้องเชื่อมต่ออะไร เปลี่ยนได้ในขั้นตอนเริ่มต้นใช้งานที่หัวข้อพื้นที่จัดเก็บ"
                 }
             },
             "settings": {
@@ -12029,7 +12040,7 @@
             "create": "สร้าง",
             "createMore": "เพิ่มเติม…",
             "activityIndicator": "กำลังสร้างงาน",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "ข้อความที่ยังไม่ได้อ่าน {count} รายการ",
             "navigation": {
                 "dashboard": "แดชบอร์ด",
                 "inbox": "กล่องจดหมายเข้า",
@@ -12062,8 +12073,10 @@
                 "helpDocs": "ช่วยเหลือและเอกสาร",
                 "support": "สนับสนุน",
                 "keyboardShortcuts": "ทางลัดคีย์บอร์ด",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "การเรียกเก็บเงิน",
+                "usageCredits": "การใช้งานและเครดิต",
+                "docsSite": "เว็บไซต์เอกสาร",
+                "about": "เกี่ยวกับ Ever Works"
             },
             "signOut": "ออกจากระบบ",
             "signingOut": "กำลังออกจากระบบ..."
@@ -12092,13 +12105,17 @@
                 "confirmPlaceholder": "ป้อนอีเมลของคุณ",
                 "confirmButton": "ใช่ ลบบัญชีของฉัน",
                 "deleting": "กำลังลบ...",
-                "cancel": "ยกเลิก"
+                "cancel": "ยกเลิก",
+                "emailLinkHint": "ต้องการยืนยันทางอีเมล หรือเข้าสู่ระบบไม่ได้ใช่ไหม?",
+                "emailLinkAction": "รับลิงก์สำหรับลบทางอีเมล"
             },
             "messages": {
                 "confirmEmail": "กรุณาป้อนอีเมลให้ถูกต้องเพื่อยืนยัน",
                 "deleteSuccess": "ลบบัญชีสำเร็จ",
                 "deleteFailed": "ลบบัญชีล้มเหลว",
-                "unexpectedError": "เกิดข้อผิดพลาดที่ไม่คาดคิด"
+                "unexpectedError": "เกิดข้อผิดพลาดที่ไม่คาดคิด",
+                "previewFailed": "ไม่สามารถโหลดข้อมูลที่จะถูกลบได้ คุณยังลบบัญชีได้",
+                "billingCancelFailed": "เรายกเลิกการสมัครสมาชิกของคุณกับผู้ให้บริการชำระเงินไม่ได้ จึงไม่มีการลบสิ่งใด โปรดลองอีกครั้งในอีกไม่กี่นาที"
             }
         },
         "aiChat": {
@@ -12367,11 +12384,11 @@
             "disable": "ปิดใช้งาน",
             "settings": "การตั้งค่า",
             "saveSettings": "บันทึกการตั้งค่า",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "บันทึกและตรวจสอบ",
+            "verifiesOnSaveHint": "เมื่อบันทึกปลั๊กอินนี้ ระบบจะทดสอบการเชื่อมต่อและแสดงข้อมูลคลัสเตอร์/บัญชี",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "ตรวจสอบการเชื่อมต่อแล้ว",
+            "verifyNoIngressClasses": "ไม่พบ IngressClass บนคลัสเตอร์นี้ ติดตั้ง ingress-nginx หรือ Traefik แล้วบันทึกอีกครั้งเพื่อรีเฟรช",
             "settingsTitle": "การตั้งค่าส่วนเสริม",
             "settingsSaved": "บันทึกการตั้งค่าเรียบร้อยแล้ว",
             "noSettings": "ส่วนเสริมนี้ไม่มีตัวเลือกการตั้งค่า",
@@ -12432,21 +12449,21 @@
                 "modify": "แก้ไข",
                 "cancel": "ยกเลิก",
                 "enterNewValue": "ป้อนค่ากใหม่...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "เช่น nginx",
+                "clusterIngressClassUseDefault": "ค่าเริ่มต้นของคลัสเตอร์",
+                "clusterIngressClassDefault": "ค่าเริ่มต้น",
+                "clusterIngressClassUnknown": "คอนโทรลเลอร์ที่ไม่รู้จัก",
+                "clusterIngressClassPreVerify": "บันทึกและตรวจสอบเพื่อค้นหารายการ IngressClass ของคลัสเตอร์นี้ เว้นว่างไว้เพื่อใช้ค่าเริ่มต้นของคลัสเตอร์",
+                "clusterIngressClassEmpty": "ไม่พบคอนโทรลเลอร์ Ingress ติดตั้ง ingress-nginx, Traefik หรือคอนโทรลเลอร์อื่นในคลัสเตอร์ของคุณ แล้วบันทึกอีกครั้งเพื่อรีเฟรชรายการนี้",
+                "githubPackagesOAuthConnect": "ให้สิทธิ์ด้วย GitHub (read:packages)",
+                "githubPackagesOAuthFailed": "ไม่สามารถเริ่มการให้สิทธิ์ GitHub ได้ ลองอีกครั้งหรือวาง PAT ด้วยตนเอง",
+                "githubPackagesTokenTooBroad": "โทเค็นนี้มี {scopes} ด้วย การปรับใช้จึงไม่ใช้โทเค็นนี้อีกต่อไป ให้สิทธิ์ด้วย GitHub อีกครั้งเพื่อแทนที่ด้วยโทเค็นแบบอ่านอย่างเดียว",
+                "githubConnectHint": "เชื่อมต่อบัญชี GitHub จากแดชบอร์ดก่อนตั้งค่าปลั๊กอินนี้",
+                "personalAccount": "(ส่วนตัว)",
+                "organizations": "องค์กร",
+                "pickOwnerFirst": "เลือกเจ้าของก่อน",
+                "loadingRepos": "กำลังโหลดรีโพซิทอรี…",
+                "selectRepo": "เลือกรีโพซิทอรี"
             },
             "oauth": {
                 "title": "การเชื่อมต่อบัญชี",
@@ -12493,7 +12510,7 @@
                 "saveFailed": "บันทึกไม่สำเร็จ",
                 "removeLabel": "ลบ {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "ไม่สามารถเปิดใช้งานปลั๊กอินได้"
         },
         "templates": {
             "title": "เทมเพลต",
@@ -12863,23 +12880,24 @@
                 "roleLead": "หัวหน้าทีม",
                 "roleMember": "สมาชิก",
                 "emptyRoster": "ยังไม่มีสมาชิก — เพิ่มเอเจนต์หรือเพื่อนร่วมทีมในทีมนี้",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "ทรัพยากร",
+                "resourcesSubtitle": "Work เอเจนต์ และสิ่งอื่นๆ ที่เป็นของทีมนี้",
+                "emptyResources": "ยังไม่มีทรัพยากรที่แนบไว้ แนบ Work หรือเอเจนต์ที่ทีมนี้เป็นเจ้าของ",
+                "addResourceCta": "แนบทรัพยากร",
+                "addResourceTypeLabel": "ประเภท",
+                "addResourceSelectLabel": "ทรัพยากร",
+                "addResourceSearchPlaceholder": "ค้นหา…",
+                "addResourceSubmit": "แนบ",
+                "attaching": "กำลังแนบ…",
+                "removeResource": "นำออก",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
-                "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceTypeAgent": "เอเจนต์",
+                "resourceGroupWork": "Work",
+                "resourceGroupAgent": "เอเจนต์",
+                "resourceGroupMission": "ภารกิจ",
+                "resourceGroupIdea": "ไอเดีย",
+                "resourceGroupTask": "งาน",
+                "resourceGroupGoal": "เป้าหมาย"
             },
             "settings": {
                 "title": "การตั้งค่าทีม",
@@ -12902,8 +12920,8 @@
                 "deleteFailed": "ไม่สามารถลบทีมได้",
                 "memberAddFailed": "ไม่สามารถเพิ่มสมาชิกได้",
                 "memberRemoveFailed": "ไม่สามารถนำสมาชิกออกได้",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "ไม่สามารถแนบทรัพยากรได้",
+                "resourceDetachFailed": "ไม่สามารถนำทรัพยากรออกได้"
             }
         },
         "orgChartPage": {
@@ -13530,21 +13548,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "เอเจนต์",
+            "add": "เพิ่ม",
+            "viewAll": "ดูทั้งหมด ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "ยังไม่มีเอเจนต์",
+                "subtitleLink": "สร้างเอเจนต์แรกของคุณ",
+                "subtitleSuffix": "เพื่อมอบหมายงานที่ต้องทำซ้ำเป็นประจำ"
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "พื้นที่ทำงาน",
+                "mission": "ภารกิจ",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "ไอเดีย"
             },
-            "cadence": "every {cadence}"
+            "cadence": "ทุก {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13561,41 +13579,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "รายการรันไทม์ที่อนุญาตของผู้เช่า",
+            "subtitle": "รายการรายผู้เช่าสำหรับผู้ดูแลระบบ ซึ่งซ้อนทับบนรายการผู้ให้บริการระบบประมวลผลงานเบื้องหลังที่อนุญาต หากว่าง ผู้เช่าจะสืบทอดรายการที่อนุญาตส่วนกลาง การเปลี่ยนแปลงมีผลเมื่อตัวกระจายงานค้นหาครั้งถัดไป และจะถูกบันทึกในบันทึกการตรวจสอบ",
+            "gatingDisabledBanner": "การจำกัดรายผู้เช่าปิดอยู่ รายการด้านล่างจะยังเก็บไว้แต่ไม่ถูกใช้ จนกว่าจะตั้งค่า EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true",
+            "emptyInheritBanner": "ผู้เช่าสืบทอดรายการที่อนุญาตส่วนกลาง (ไม่มีข้อจำกัดรายผู้เช่า)",
+            "restrictedBanner": "ผู้เช่าใช้ได้เฉพาะ: {providers}",
+            "pickerLabel": "ผู้ให้บริการที่อนุญาต",
+            "pickerHelper": "เลือกผู้ให้บริการระบบประมวลผลงานเบื้องหลังทุกรายที่ผู้เช่านี้เลือกใช้ได้ การบันทึกจะแทนที่ทั้งรายการในคราวเดียว การล้างจะทำให้รายการซ้อนทับว่าง และผู้เช่าจะกลับไปใช้รายการที่อนุญาตส่วนกลาง",
+            "savedListLabel": "ที่บันทึกไว้ในปัจจุบัน",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "บันทึกรายการที่อนุญาต",
+                "clear": "ล้าง (สืบทอดจากส่วนกลาง)",
+                "removeProvider": "นำ {provider} ออก"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "บันทึกรายการรันไทม์ที่อนุญาตของผู้เช่าแล้ว",
+                "saveError": "ไม่สามารถบันทึกรายการรันไทม์ที่อนุญาตของผู้เช่าได้",
+                "deleteSuccess": "นำผู้ให้บริการออกจากรายการที่อนุญาตของผู้เช่าแล้ว",
+                "deleteError": "ไม่สามารถนำผู้ให้บริการออกจากรายการที่อนุญาตของผู้เช่าได้",
+                "noProviders": "ไม่มีผู้ให้บริการในรายการที่อนุญาตรายผู้เช่า"
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "กำลังเชื่อมต่อ…",
+            "stateAttached": "สด",
+            "stateEnded": "เซสชันสิ้นสุดแล้ว ({reason})",
+            "stateCannotConnect": "เชื่อมต่อไม่ได้ การรันนี้ไม่รองรับการสตรีมเทอร์มินัล",
+            "stateRefused": "คุณไม่มีสิทธิ์เข้าถึงเทอร์มินัลนี้",
+            "readOnly": "อ่านอย่างเดียว",
+            "reconnect": "เชื่อมต่อใหม่",
+            "waitingForOutput": "กำลังรอเอาต์พุต…",
+            "noRuns": "ยังไม่มีการรัน เทอร์มินัลจะเชื่อมต่อกับการรันของเอเจนต์",
+            "runPickerLabel": "การรัน",
+            "startSession": "เริ่มเซสชัน",
+            "startingSession": "กำลังเริ่ม…",
+            "startFailed": "ไม่สามารถเริ่มเซสชันเทอร์มินัลสำหรับการรันนี้ได้"
         },
         "jobRuntimeBanner": {
             "title": "ยังไม่ได้กำหนดค่าระบบประมวลผลงานเบื้องหลัง",
@@ -13901,7 +13919,8 @@
                 "needsYou": "รอคุณดำเนินการ",
                 "workingNow": "กำลังทำงานอยู่",
                 "doneToday": "เสร็จสิ้นวันนี้",
-                "failedToday": "ล้มเหลววันนี้"
+                "failedToday": "ล้มเหลววันนี้",
+                "title": "ภาพรวมวันนี้"
             },
             "thisWeek": {
                 "title": "สัปดาห์นี้",
@@ -13984,7 +14003,7 @@
             "controlTooltip": "Ever apps และแอปของคุณ",
             "panelTitle": "แอป",
             "sectionPinned": "ปักหมุด",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "แอปของ Ever",
             "sectionWorks": "แอปของคุณ",
             "chipCurrent": "คุณอยู่ที่นี่",
             "chipBeta": "เบต้า",
@@ -14192,6 +14211,16 @@
                 "removeFilter": "นำตัวกรองออก",
                 "close": "ปิด"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "คุณมีสมาชิก {used, number} คน ใบอนุญาตของคุณครอบคลุม {covered, number} คน",
+            "overLicenceDetail": "เพิ่ม{gap, plural, other {สมาชิก # คน}}: ${price, number} ต่อสมาชิกหนึ่งคนต่อเดือน",
+            "noLicence": "คุณมีสมาชิก {used, number} คน ใช้งานได้ฟรีภายใต้ AGPL",
+            "noLicenceDetail": "ใช้งานสำหรับธุรกิจของคุณใช่ไหม? ใบอนุญาตครอบคลุมสมาชิก {included, number} คน และคิด ${price, number} ต่อสมาชิกเพิ่มเติมหนึ่งคนต่อเดือน",
+            "addMembers": "เพิ่มสมาชิก",
+            "seeLicences": "ดูใบอนุญาต",
+            "opensInNewTab": "(เปิดในแท็บใหม่)",
+            "dismiss": "ปิด"
         }
     },
     "layout": {

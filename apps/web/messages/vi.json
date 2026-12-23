@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "Đã phê duyệt {approved} hành động, {skipped} đã được quyết định",
                 "bulkApprovedExcluded": "Đã phê duyệt {approved} hành động; {excluded} cần quyết định riêng",
                 "error": "Đã xảy ra lỗi. Vui lòng thử lại."
+            },
+            "seeAll": "Xem tất cả quyết định",
+            "proposal": {
+                "fileEdit": "Nội dung mới được đề xuất cho {file} ({bytes} byte): sẽ được ghi đúng như hiển thị nếu bạn phê duyệt",
+                "escalation": "Đóng yêu cầu chuyển cấp {id}. Việc phê duyệt không khởi động lại công việc đang chờ yêu cầu này."
             }
         },
         "inbox": {
@@ -3407,12 +3412,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Chi tiêu hiện tại",
+            "cap": "Hạn mức hằng tháng",
+            "noCap": "Chưa đặt hạn mức",
+            "percentUsed": "Đã dùng {percent}%",
+            "blocked": "Vượt hạn mức: đã bị chặn",
+            "overCap": "Vượt hạn mức",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3881,7 +3886,8 @@
                 "title": "Thông báo",
                 "empty": "Không có thông báo mới",
                 "fetchFailed": "Không tải được thông báo",
-                "dismissFailed": "Không thể xóa thông báo"
+                "dismissFailed": "Không thể xóa thông báo",
+                "settingsLink": "Cài đặt thông báo →"
             },
             "help": {
                 "title": "Trợ giúp & Tài nguyên",
@@ -3909,7 +3915,11 @@
                     "search": "Tìm kiếm công việc",
                     "newWork": "Tạo công việc mới",
                     "help": "Mở trợ giúp",
-                    "hint": "Sử dụng Cmd trên Mac hoặc Ctrl trên Windows/Linux"
+                    "hint": "Sử dụng Cmd trên Mac hoặc Ctrl trên Windows/Linux",
+                    "palette": "Mở tìm kiếm và lệnh",
+                    "paletteSlash": "Mở tìm kiếm và lệnh (ngoài các ô nhập văn bản)",
+                    "paletteNavigate": "Di chuyển qua các kết quả tìm kiếm",
+                    "paletteFilter": "Thu hẹp kết quả tìm kiếm về một nhóm"
                 },
                 "links": {
                     "title": "Tài nguyên",
@@ -4603,7 +4613,7 @@
                 "pinLimit": "Giới hạn là sáu ghim. Hãy bỏ ghim một mục trước.",
                 "moveUp": "Di chuyển lên",
                 "moveDown": "Di chuyển xuống",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ứng dụng Ever",
                 "sectionWorksShort": "Ứng dụng của bạn",
                 "exposureOffAction": "Bị ẩn bởi Công việc · Bật trong cài đặt của Công việc",
                 "showToggleLabel": "Hiển thị {name}",
@@ -6697,18 +6707,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Tổng số Sứ mệnh",
+            "totalIdeas": "Tổng số Ý tưởng",
             "totalWorks": "Tổng công việc",
             "totalItems": "Tổng mục",
             "activeWebsites": "Trang web hoạt động",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Chi tiêu tháng này",
             "fromLastMonth": "từ tháng trước",
             "teams": "Nhóm",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Agent",
+            "agentsActive": "Đang hoạt động: {count}",
+            "tasksInFlight": "Task đang thực hiện",
+            "tasksBlocked": "Bị chặn: {count}",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6738,7 +6748,8 @@
                     "title": "Vượt ngân sách",
                     "subtitle": "Chi tiêu tài khoản đã đạt giới hạn"
                 }
-            }
+            },
+            "alsoBroken": "Các sự cố khác"
         },
         "soon": {
             "title": "Sắp tới",
@@ -6766,28 +6777,28 @@
             "ranLabel": "Đã chạy hôm nay"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Mức sử dụng nền tảng",
             "description": "Chi tiêu của mọi người dùng và mọi công việc trong kỳ hiện tại. Chỉ dành cho nhà vận hành tự lưu trữ.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
+            "totalSpend": "Tổng chi tiêu: {amount}",
+            "empty": "Không có mức sử dụng nào được ghi nhận trong kỳ này.",
+            "columnUser": "Người dùng",
             "columnEmail": "Email",
-            "columnWork": "Công việc",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnWork": "Work",
+            "columnUnits": "Đơn vị",
+            "columnCost": "Chi phí",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "Chi tiêu trong {period}",
+            "overviewProgressLabel": "{percent}% của hạn mức {cap}",
+            "overviewOverageSuffix": " (cho phép vượt hạn mức)",
+            "overviewEmpty": "Chưa đặt hạn mức hằng tháng. Hãy thêm hạn mức trong Ngân sách và mức sử dụng để bật cảnh báo.",
+            "topPluginsTitle": "Các plugin chi tiêu nhiều nhất",
+            "topPluginsEmpty": "Chưa có mức sử dụng nào được ghi nhận trong kỳ này.",
+            "trendTitle": "Chi tiêu hằng ngày: {period}",
+            "trendEmpty": "Chưa có mức sử dụng nào được ghi nhận trong kỳ này.",
+            "trendDayLabel": "Ngày {day}"
         },
         "workCard": {
             "status": {
@@ -11504,7 +11515,7 @@
                 "connectError": "Kết nối thất bại",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Kho mã của bạn được tạo trong tổ chức GitHub do Ever Works quản lý, không cần kết nối gì. Bạn có thể thay đổi trong phần thiết lập ban đầu, mục Lưu trữ."
                 }
             },
             "settings": {
@@ -12029,7 +12040,7 @@
             "create": "Tạo",
             "createMore": "Thêm…",
             "activityIndicator": "Đang tạo công việc",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "{count} tin nhắn chưa đọc",
             "navigation": {
                 "dashboard": "Bảng điều khiển",
                 "inbox": "Hộp thư đến",
@@ -12062,8 +12073,10 @@
                 "helpDocs": "Trợ giúp & Tài liệu",
                 "support": "Hỗ trợ",
                 "keyboardShortcuts": "Phím tắt Bàn phím",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Thanh toán",
+                "usageCredits": "Mức sử dụng và tín dụng",
+                "docsSite": "Trang tài liệu",
+                "about": "Giới thiệu về Ever Works"
             },
             "signOut": "Đăng xuất",
             "signingOut": "Đang đăng xuất..."
@@ -12092,13 +12105,17 @@
                 "confirmPlaceholder": "Nhập email của bạn",
                 "confirmButton": "Có, Xóa Tài khoản Của Tôi",
                 "deleting": "Đang xóa...",
-                "cancel": "Hủy"
+                "cancel": "Hủy",
+                "emailLinkHint": "Bạn muốn xác nhận qua email, hoặc không đăng nhập được?",
+                "emailLinkAction": "Nhận liên kết xóa qua email"
             },
             "messages": {
                 "confirmEmail": "Vui lòng nhập email chính xác để xác nhận",
                 "deleteSuccess": "Đã xóa tài khoản thành công",
                 "deleteFailed": "Xóa tài khoản thất bại",
-                "unexpectedError": "Đã xảy ra lỗi không mong muốn"
+                "unexpectedError": "Đã xảy ra lỗi không mong muốn",
+                "previewFailed": "Không thể tải danh sách những gì sẽ bị xóa. Bạn vẫn có thể xóa tài khoản.",
+                "billingCancelFailed": "Chúng tôi không thể hủy gói đăng ký của bạn với nhà cung cấp dịch vụ thanh toán, nên chưa có gì bị xóa. Vui lòng thử lại sau vài phút."
             }
         },
         "aiChat": {
@@ -12367,11 +12384,11 @@
             "disable": "Tắt",
             "settings": "Cài đặt",
             "saveSettings": "Lưu cài đặt",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "Lưu và xác minh",
+            "verifiesOnSaveHint": "Khi lưu plugin này, kết nối sẽ được kiểm tra và thông tin cụm/tài khoản sẽ được trả về.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "Đã xác minh kết nối.",
+            "verifyNoIngressClasses": "Không tìm thấy IngressClass nào trên cụm này. Hãy cài đặt ingress-nginx hoặc Traefik, rồi lưu lại để làm mới.",
             "settingsTitle": "Cài đặt plugin",
             "settingsSaved": "Đã lưu cài đặt thành công",
             "noSettings": "Plugin này không có cài đặt có thể cấu hình",
@@ -12432,21 +12449,21 @@
                 "modify": "Sửa đổi",
                 "cancel": "Hủy",
                 "enterNewValue": "Nhập giá trị mới...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "vd. nginx",
+                "clusterIngressClassUseDefault": "Mặc định của cụm",
+                "clusterIngressClassDefault": "mặc định",
+                "clusterIngressClassUnknown": "controller không xác định",
+                "clusterIngressClassPreVerify": "Lưu và xác minh để phát hiện danh sách IngressClass của cụm này. Để trống để dùng mặc định của cụm.",
+                "clusterIngressClassEmpty": "Không phát hiện ingress controller nào. Hãy cài đặt ingress-nginx, Traefik hoặc một controller khác trong cụm của bạn, rồi lưu lại để làm mới danh sách này.",
+                "githubPackagesOAuthConnect": "Ủy quyền bằng GitHub (read:packages)",
+                "githubPackagesOAuthFailed": "Không thể bắt đầu ủy quyền GitHub. Hãy thử lại hoặc dán PAT thủ công.",
+                "githubPackagesTokenTooBroad": "Token này còn có {scopes}, nên các lần triển khai không dùng nó nữa. Hãy ủy quyền lại bằng GitHub để thay thế bằng token chỉ đọc.",
+                "githubConnectHint": "Hãy kết nối tài khoản GitHub từ bảng điều khiển trước khi cấu hình plugin này.",
+                "personalAccount": "(cá nhân)",
+                "organizations": "Tổ chức",
+                "pickOwnerFirst": "Hãy chọn chủ sở hữu trước.",
+                "loadingRepos": "Đang tải kho mã…",
+                "selectRepo": "Chọn một kho mã"
             },
             "oauth": {
                 "title": "Kết nối tài khoản",
@@ -12493,7 +12510,7 @@
                 "saveFailed": "Lưu thất bại.",
                 "removeLabel": "Xóa {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Không thể bật plugin"
         },
         "templates": {
             "title": "Mẫu",
@@ -12863,23 +12880,24 @@
                 "roleLead": "Trưởng nhóm",
                 "roleMember": "Thành viên",
                 "emptyRoster": "Chưa có thành viên nào — hãy thêm Agent hoặc đồng nghiệp vào nhóm này.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "Tài nguyên",
+                "resourcesSubtitle": "Các Work, Agent và những thứ khác thuộc về nhóm này.",
+                "emptyResources": "Chưa gắn tài nguyên nào. Hãy gắn các Work hoặc Agent mà nhóm này sở hữu.",
+                "addResourceCta": "Gắn tài nguyên",
+                "addResourceTypeLabel": "Loại",
+                "addResourceSelectLabel": "Tài nguyên",
+                "addResourceSearchPlaceholder": "Tìm kiếm…",
+                "addResourceSubmit": "Gắn",
+                "attaching": "Đang gắn…",
+                "removeResource": "Gỡ",
                 "resourceTypeWork": "Work",
                 "resourceTypeAgent": "Agent",
-                "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupWork": "Work",
+                "resourceGroupAgent": "Agent",
+                "resourceGroupMission": "Sứ mệnh",
+                "resourceGroupIdea": "Ý tưởng",
+                "resourceGroupTask": "Task",
+                "resourceGroupGoal": "Mục tiêu"
             },
             "settings": {
                 "title": "Cài đặt nhóm",
@@ -12902,8 +12920,8 @@
                 "deleteFailed": "Không thể xóa nhóm",
                 "memberAddFailed": "Không thể thêm thành viên",
                 "memberRemoveFailed": "Không thể xóa thành viên",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "Không thể gắn tài nguyên",
+                "resourceDetachFailed": "Không thể gỡ tài nguyên"
             }
         },
         "orgChartPage": {
@@ -13530,21 +13548,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Agent",
+            "add": "Thêm",
+            "viewAll": "Xem tất cả ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Chưa có Agent nào.",
+                "subtitleLink": "Tạo Agent đầu tiên của bạn",
+                "subtitleSuffix": "để giao những công việc lặp lại."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "Không gian làm việc",
+                "mission": "Sứ mệnh",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "Ý tưởng"
             },
-            "cadence": "every {cadence}"
+            "cadence": "mỗi {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13561,41 +13579,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Danh sách cho phép môi trường chạy của tenant",
+            "subtitle": "Lớp danh sách riêng cho từng tenant, do người vận hành quản lý, đặt trên danh sách cho phép nhà cung cấp môi trường chạy tác vụ nền. Để trống nghĩa là tenant kế thừa danh sách cho phép toàn cục. Thay đổi có hiệu lực ở lần phân giải tiếp theo của bộ điều phối và được ghi vào nhật ký kiểm tra.",
+            "gatingDisabledBanner": "Giới hạn theo từng tenant đang tắt. Danh sách bên dưới được giữ lại nhưng bị bỏ qua cho đến khi đặt EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Tenant kế thừa danh sách cho phép toàn cục (không có giới hạn riêng cho tenant).",
+            "restrictedBanner": "Tenant chỉ được dùng: {providers}.",
+            "pickerLabel": "Nhà cung cấp được phép",
+            "pickerHelper": "Chọn mọi nhà cung cấp môi trường chạy tác vụ nền mà tenant này được phép chọn. Lưu sẽ thay thế toàn bộ danh sách trong một lần. Xóa sẽ làm trống danh sách riêng để tenant quay về danh sách cho phép toàn cục.",
+            "savedListLabel": "Hiện đã lưu",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Lưu danh sách cho phép",
+                "clear": "Xóa (kế thừa toàn cục)",
+                "removeProvider": "Gỡ {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Đã lưu danh sách cho phép môi trường chạy của tenant",
+                "saveError": "Không thể lưu danh sách cho phép môi trường chạy của tenant",
+                "deleteSuccess": "Đã gỡ nhà cung cấp khỏi danh sách cho phép của tenant",
+                "deleteError": "Không thể gỡ nhà cung cấp khỏi danh sách cho phép của tenant",
+                "noProviders": "Không có nhà cung cấp nào trong danh sách cho phép riêng của tenant."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "Đang kết nối…",
+            "stateAttached": "Trực tiếp",
+            "stateEnded": "Phiên đã kết thúc ({reason})",
+            "stateCannotConnect": "Không thể kết nối: lượt chạy này không hỗ trợ truyền trực tiếp dòng lệnh.",
+            "stateRefused": "Bạn không có quyền truy cập dòng lệnh này.",
+            "readOnly": "chỉ đọc",
+            "reconnect": "Kết nối lại",
+            "waitingForOutput": "Đang chờ kết quả đầu ra…",
+            "noRuns": "Chưa có lượt chạy nào. Dòng lệnh được kết nối với các lượt chạy của Agent.",
+            "runPickerLabel": "Lượt chạy",
+            "startSession": "Bắt đầu phiên",
+            "startingSession": "Đang bắt đầu…",
+            "startFailed": "Không thể bắt đầu phiên dòng lệnh cho lượt chạy này."
         },
         "jobRuntimeBanner": {
             "title": "Chưa cấu hình môi trường chạy tác vụ nền.",
@@ -13901,7 +13919,8 @@
                 "needsYou": "cần bạn xử lý",
                 "workingNow": "đang làm việc",
                 "doneToday": "hoàn thành hôm nay",
-                "failedToday": "thất bại hôm nay"
+                "failedToday": "thất bại hôm nay",
+                "title": "Tổng quan hôm nay"
             },
             "thisWeek": {
                 "title": "Tuần này",
@@ -13984,7 +14003,7 @@
             "controlTooltip": "Ever apps và ứng dụng của bạn",
             "panelTitle": "Ứng dụng",
             "sectionPinned": "Đã ghim",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ứng dụng Ever",
             "sectionWorks": "Ứng dụng của bạn",
             "chipCurrent": "Bạn đang ở đây",
             "chipBeta": "Beta",
@@ -14192,6 +14211,16 @@
                 "removeFilter": "Bỏ bộ lọc",
                 "close": "Đóng"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "Bạn có {used, number} thành viên. Giấy phép của bạn bao gồm {covered, number}.",
+            "overLicenceDetail": "Thêm {gap, plural, other {# thành viên}}: ${price, number} cho mỗi thành viên mỗi tháng.",
+            "noLicence": "Bạn có {used, number} thành viên. Miễn phí theo giấy phép AGPL.",
+            "noLicenceDetail": "Bạn dùng cho doanh nghiệp? Một giấy phép bao gồm {included, number} thành viên, và ${price, number} cho mỗi thành viên thêm mỗi tháng.",
+            "addMembers": "Thêm thành viên",
+            "seeLicences": "Xem giấy phép",
+            "opensInNewTab": "(mở trong thẻ mới)",
+            "dismiss": "Đóng"
         }
     },
     "layout": {

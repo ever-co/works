@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "已批准 {approved} 项操作，{skipped} 项已有决定",
                 "bulkApprovedExcluded": "已批准 {approved} 项操作，{excluded} 项仍需逐一决定",
                 "error": "出现问题，请重试。"
+            },
+            "seeAll": "查看所有决策",
+            "proposal": {
+                "fileEdit": "提议的 {file} 新内容（{bytes} 字节）：如果您批准，将完全按所示内容写入",
+                "escalation": "关闭上报事项 {id}。批准不会重新启动等待它的工作。"
             }
         },
         "inbox": {
@@ -3407,12 +3412,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "当前支出",
+            "cap": "每月上限",
+            "noCap": "未设置上限",
+            "percentUsed": "已使用 {percent}%",
+            "blocked": "超出上限：已阻止",
+            "overCap": "超出上限",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3881,7 +3886,8 @@
                 "title": "通知",
                 "empty": "没有新通知",
                 "fetchFailed": "加载通知失败",
-                "dismissFailed": "关闭通知失败"
+                "dismissFailed": "关闭通知失败",
+                "settingsLink": "通知设置 →"
             },
             "help": {
                 "title": "帮助与资源",
@@ -3909,7 +3915,11 @@
                     "search": "搜索作品",
                     "newWork": "创建新作品",
                     "help": "打开帮助",
-                    "hint": "在 Mac 上使用 Cmd，在 Windows/Linux 上使用 Ctrl"
+                    "hint": "在 Mac 上使用 Cmd，在 Windows/Linux 上使用 Ctrl",
+                    "palette": "打开搜索和命令",
+                    "paletteSlash": "打开搜索和命令（在文本框之外）",
+                    "paletteNavigate": "在搜索结果中移动",
+                    "paletteFilter": "将搜索结果缩小到一个分组"
                 },
                 "links": {
                     "title": "资源",
@@ -4603,7 +4613,7 @@
                 "pinLimit": "最多固定六个。请先取消一个。",
                 "moveUp": "上移",
                 "moveDown": "下移",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ever 应用",
                 "sectionWorksShort": "你的应用",
                 "exposureOffAction": "已被作品隐藏 · 请在作品设置中开启",
                 "showToggleLabel": "显示 {name}",
@@ -6697,18 +6707,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "使命总数",
+            "totalIdeas": "想法总数",
             "totalWorks": "总作品数",
             "totalItems": "总项目数",
             "activeWebsites": "活动网站",
-            "monthSpend": "Month Spend",
+            "monthSpend": "本月支出",
             "fromLastMonth": "上月",
             "teams": "团队",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "代理",
+            "agentsActive": "{count} 个有效",
+            "tasksInFlight": "进行中的任务",
+            "tasksBlocked": "{count} 个受阻",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6738,7 +6748,8 @@
                     "title": "超出预算",
                     "subtitle": "账户支出已达上限"
                 }
-            }
+            },
+            "alsoBroken": "其他问题"
         },
         "soon": {
             "title": "即将进行",
@@ -6766,28 +6777,28 @@
             "ranLabel": "今天已运行"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "平台用量",
             "description": "当前周期内所有用户、所有作品的支出。仅限自托管运营者。",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
-            "columnWork": "作品",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "totalSpend": "总支出：{amount}",
+            "empty": "本周期内没有用量记录。",
+            "columnUser": "用户",
+            "columnEmail": "电子邮件",
+            "columnWork": "Work",
+            "columnUnits": "单位数",
+            "columnCost": "费用",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "{period} 的支出",
+            "overviewProgressLabel": "上限 {cap} 的 {percent}%",
+            "overviewOverageSuffix": " （允许超额）",
+            "overviewEmpty": "未设置每月上限。请在“预算与用量”中添加上限以启用提醒。",
+            "topPluginsTitle": "支出最高的插件",
+            "topPluginsEmpty": "本周期内尚无用量记录。",
+            "trendTitle": "每日支出：{period}",
+            "trendEmpty": "本周期内尚无用量记录。",
+            "trendDayLabel": "{day} 日"
         },
         "workCard": {
             "status": {
@@ -11504,7 +11515,7 @@
                 "connectError": "连接失败",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "您的仓库会创建在由 Ever Works 管理的 GitHub 组织中，无需连接任何内容。可在引导流程的“存储”中更改。"
                 }
             },
             "settings": {
@@ -12029,7 +12040,7 @@
             "create": "创建",
             "createMore": "更多…",
             "activityIndicator": "作品生成中",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "{count} 条未读消息",
             "navigation": {
                 "dashboard": "仪表板",
                 "inbox": "收件箱",
@@ -12062,8 +12073,10 @@
                 "helpDocs": "帮助与文档",
                 "support": "支持",
                 "keyboardShortcuts": "键盘快捷键",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "账单",
+                "usageCredits": "用量与积分",
+                "docsSite": "文档网站",
+                "about": "关于 Ever Works"
             },
             "signOut": "退出登录",
             "signingOut": "退出登录中..."
@@ -12092,13 +12105,17 @@
                 "confirmPlaceholder": "输入您的电子邮件",
                 "confirmButton": "是的，删除我的帐户",
                 "deleting": "删除中...",
-                "cancel": "取消"
+                "cancel": "取消",
+                "emailLinkHint": "想通过电子邮件确认，或者无法登录？",
+                "emailLinkAction": "通过电子邮件获取删除链接"
             },
             "messages": {
                 "confirmEmail": "请输入正确的电子邮件以确认",
                 "deleteSuccess": "帐户删除成功",
                 "deleteFailed": "删除帐户失败",
-                "unexpectedError": "发生意外错误"
+                "unexpectedError": "发生意外错误",
+                "previewFailed": "无法加载将被删除的内容。您仍然可以删除帐户。",
+                "billingCancelFailed": "我们无法在支付服务商处取消您的订阅，因此未删除任何内容。请在几分钟后重试。"
             }
         },
         "aiChat": {
@@ -12367,11 +12384,11 @@
             "disable": "禁用",
             "settings": "设置",
             "saveSettings": "保存设置",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "保存并验证",
+            "verifiesOnSaveHint": "保存此插件时会测试连接，并返回集群/账户信息。",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "连接已验证。",
+            "verifyNoIngressClasses": "在此集群上未找到 IngressClass。请安装 ingress-nginx 或 Traefik，然后重新保存以刷新。",
             "settingsTitle": "插件设置",
             "settingsSaved": "设置保存成功",
             "noSettings": "此插件没有可配置的设置",
@@ -12432,21 +12449,21 @@
                 "modify": "修改",
                 "cancel": "取消",
                 "enterNewValue": "输入新值...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "例如 nginx",
+                "clusterIngressClassUseDefault": "集群默认",
+                "clusterIngressClassDefault": "默认",
+                "clusterIngressClassUnknown": "未知控制器",
+                "clusterIngressClassPreVerify": "请使用“保存并验证”来检测此集群的 IngressClass 列表。留空则使用集群默认值。",
+                "clusterIngressClassEmpty": "未检测到 Ingress 控制器。请在集群中安装 ingress-nginx、Traefik 或其他控制器，然后重新保存以刷新此列表。",
+                "githubPackagesOAuthConnect": "使用 GitHub 授权 (read:packages)",
+                "githubPackagesOAuthFailed": "无法启动 GitHub 授权。请重试，或手动粘贴 PAT。",
+                "githubPackagesTokenTooBroad": "此令牌还带有 {scopes}，因此部署不再使用它。请再次使用 GitHub 授权，将其替换为只读令牌。",
+                "githubConnectHint": "配置此插件之前，请先在仪表板中连接 GitHub 账户。",
+                "personalAccount": "（个人）",
+                "organizations": "组织",
+                "pickOwnerFirst": "请先选择所有者。",
+                "loadingRepos": "正在加载仓库…",
+                "selectRepo": "选择仓库"
             },
             "oauth": {
                 "title": "账户连接",
@@ -12493,7 +12510,7 @@
                 "saveFailed": "保存失败。",
                 "removeLabel": "移除 {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "无法启用插件"
         },
         "templates": {
             "title": "模板",
@@ -12863,23 +12880,24 @@
                 "roleLead": "负责人",
                 "roleMember": "成员",
                 "emptyRoster": "暂无成员 — 请向该团队添加代理或同事。",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "资源",
+                "resourcesSubtitle": "属于此团队的 Work、代理等。",
+                "emptyResources": "尚未关联任何资源。请关联此团队拥有的 Work 或代理。",
+                "addResourceCta": "关联资源",
+                "addResourceTypeLabel": "类型",
+                "addResourceSelectLabel": "资源",
+                "addResourceSearchPlaceholder": "搜索…",
+                "addResourceSubmit": "关联",
+                "attaching": "正在关联…",
+                "removeResource": "移除",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
-                "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceTypeAgent": "代理",
+                "resourceGroupWork": "Work",
+                "resourceGroupAgent": "代理",
+                "resourceGroupMission": "使命",
+                "resourceGroupIdea": "想法",
+                "resourceGroupTask": "任务",
+                "resourceGroupGoal": "目标"
             },
             "settings": {
                 "title": "团队设置",
@@ -12902,8 +12920,8 @@
                 "deleteFailed": "无法删除团队",
                 "memberAddFailed": "无法添加成员",
                 "memberRemoveFailed": "无法移除成员",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "无法关联该资源",
+                "resourceDetachFailed": "无法移除该资源"
             }
         },
         "orgChartPage": {
@@ -13530,21 +13548,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "代理",
+            "add": "添加",
+            "viewAll": "查看全部 ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "还没有代理。",
+                "subtitleLink": "创建您的第一个代理",
+                "subtitleSuffix": "来处理重复性工作。"
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "工作区",
+                "mission": "使命",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "想法"
             },
-            "cadence": "every {cadence}"
+            "cadence": "每 {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13561,41 +13579,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "租户运行时允许列表",
+            "subtitle": "由运营人员管理的按租户叠加列表，作用于作业运行时提供商的允许列表之上。为空表示租户继承全局允许列表。更改会在调度器下次解析时生效，并会被记入审计日志。",
+            "gatingDisabledBanner": "按租户限制已禁用。下方列表会保留，但在设置 EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true 之前会被忽略。",
+            "emptyInheritBanner": "租户继承全局允许列表（没有按租户限制）。",
+            "restrictedBanner": "租户仅限使用：{providers}。",
+            "pickerLabel": "允许的提供商",
+            "pickerHelper": "选择此租户可以选用的所有作业运行时提供商。保存会一次性替换整个列表。清除会清空叠加列表，使租户回退到全局允许列表。",
+            "savedListLabel": "当前已保存",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "保存允许列表",
+                "clear": "清除（继承全局）",
+                "removeProvider": "移除 {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "租户运行时允许列表已保存",
+                "saveError": "无法保存租户运行时允许列表",
+                "deleteSuccess": "已从租户允许列表中移除提供商",
+                "deleteError": "无法从租户允许列表中移除提供商",
+                "noProviders": "按租户的允许列表中没有提供商。"
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "正在连接…",
+            "stateAttached": "实时",
+            "stateEnded": "会话已结束（{reason}）",
+            "stateCannotConnect": "无法连接：此运行不支持终端流式传输。",
+            "stateRefused": "您没有此终端的访问权限。",
+            "readOnly": "只读",
+            "reconnect": "重新连接",
+            "waitingForOutput": "正在等待输出…",
+            "noRuns": "还没有运行。终端会连接到代理的运行。",
+            "runPickerLabel": "运行",
+            "startSession": "启动会话",
+            "startingSession": "正在启动…",
+            "startFailed": "无法为此运行启动终端会话。"
         },
         "jobRuntimeBanner": {
             "title": "未配置后台作业运行时。",
@@ -13901,7 +13919,8 @@
                 "needsYou": "需要您处理",
                 "workingNow": "正在工作",
                 "doneToday": "今日完成",
-                "failedToday": "今日失败"
+                "failedToday": "今日失败",
+                "title": "今日概览"
             },
             "thisWeek": {
                 "title": "本周",
@@ -13984,7 +14003,7 @@
             "controlTooltip": "Ever apps 和你的应用",
             "panelTitle": "应用",
             "sectionPinned": "已固定",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ever 应用",
             "sectionWorks": "你的应用",
             "chipCurrent": "你在这里",
             "chipBeta": "测试版",
@@ -14192,6 +14211,16 @@
                 "removeFilter": "移除筛选",
                 "close": "关闭"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "您有 {used, number} 名成员。您的许可证涵盖 {covered, number} 名。",
+            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 ${price, number}。",
+            "noLicence": "您有 {used, number} 名成员。依据 AGPL 免费使用。",
+            "noLicenceDetail": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 ${price, number}。",
+            "addMembers": "添加成员",
+            "seeLicences": "查看许可证",
+            "opensInNewTab": "（在新标签页中打开）",
+            "dismiss": "关闭"
         }
     },
     "layout": {

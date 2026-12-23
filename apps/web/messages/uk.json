@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "Затверджено дій: {approved}, вже вирішено: {skipped}",
                 "bulkApprovedExcluded": "Схвалено дій: {approved}; {excluded} потребують окремого рішення",
                 "error": "Щось пішло не так. Будь ласка, спробуйте ще раз."
+            },
+            "seeAll": "Показати всі рішення",
+            "proposal": {
+                "fileEdit": "Запропонований новий вміст {file} ({bytes} Б): якщо ви схвалите, його буде записано точно в такому вигляді",
+                "escalation": "Закриває ескалацію {id}. Схвалення не перезапускає роботу, яка на неї чекала."
             }
         },
         "inbox": {
@@ -3407,12 +3412,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Поточні витрати",
+            "cap": "Місячний ліміт",
+            "noCap": "Ліміт не задано",
+            "percentUsed": "Використано {percent}%",
+            "blocked": "Ліміт перевищено: заблоковано",
+            "overCap": "Ліміт перевищено",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3881,7 +3886,8 @@
                 "title": "Сповіщення",
                 "empty": "Немає нових сповіщень",
                 "fetchFailed": "Не вдалося завантажити сповіщення",
-                "dismissFailed": "Не вдалося відхилити сповіщення"
+                "dismissFailed": "Не вдалося відхилити сповіщення",
+                "settingsLink": "Налаштування сповіщень →"
             },
             "help": {
                 "title": "Довідка та ресурси",
@@ -3909,7 +3915,11 @@
                     "search": "Пошук робіт",
                     "newWork": "Створити нову роботу",
                     "help": "Відкрити довідку",
-                    "hint": "Використовуйте Cmd на Mac або Ctrl на Windows/Linux"
+                    "hint": "Використовуйте Cmd на Mac або Ctrl на Windows/Linux",
+                    "palette": "Відкрити пошук і команди",
+                    "paletteSlash": "Відкрити пошук і команди (поза текстовими полями)",
+                    "paletteNavigate": "Переміщатися результатами пошуку",
+                    "paletteFilter": "Обмежити результати пошуку однією групою"
                 },
                 "links": {
                     "title": "Ресурси",
@@ -4603,7 +4613,7 @@
                 "pinLimit": "Межа — шість закріплень. Спершу відкріпіть одне.",
                 "moveUp": "Перемістити вгору",
                 "moveDown": "Перемістити вниз",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Застосунки Ever",
                 "sectionWorksShort": "Ваші застосунки",
                 "exposureOffAction": "Приховано роботою · Увімкніть у налаштуваннях роботи",
                 "showToggleLabel": "Показати {name}",
@@ -6697,18 +6707,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Усього місій",
+            "totalIdeas": "Усього ідей",
             "totalWorks": "Всього робіт",
             "totalItems": "Всього елементів",
             "activeWebsites": "Активні вебсайти",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Витрати за місяць",
             "fromLastMonth": "за останній місяць",
             "teams": "Команди",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Агенти",
+            "agentsActive": "Активних: {count}",
+            "tasksInFlight": "Завдання в роботі",
+            "tasksBlocked": "Заблоковано: {count}",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6738,7 +6748,8 @@
                     "title": "Бюджет перевищено",
                     "subtitle": "Витрати облікового запису досягли ліміту"
                 }
-            }
+            },
+            "alsoBroken": "Також не працює"
         },
         "soon": {
             "title": "Незабаром",
@@ -6766,28 +6777,28 @@
             "ranLabel": "Уже виконано сьогодні"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Використання платформи",
             "description": "Витрати всіх користувачів і всіх робіт за поточний період. Лише для операторів власних інсталяцій.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
-            "columnWork": "Робота",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "totalSpend": "Загальні витрати: {amount}",
+            "empty": "За цей період використання не зафіксовано.",
+            "columnUser": "Користувач",
+            "columnEmail": "Ел. пошта",
+            "columnWork": "Work",
+            "columnUnits": "Одиниці",
+            "columnCost": "Вартість",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "Витрати: {period}",
+            "overviewProgressLabel": "{percent}% від ліміту {cap}",
+            "overviewOverageSuffix": " (перевищення дозволено)",
+            "overviewEmpty": "Місячний ліміт не задано. Додайте його в розділі «Бюджети й використання», щоб увімкнути сповіщення.",
+            "topPluginsTitle": "Плагіни з найбільшими витратами",
+            "topPluginsEmpty": "За цей період використання ще не зафіксовано.",
+            "trendTitle": "Витрати за днями: {period}",
+            "trendEmpty": "За цей період використання ще не зафіксовано.",
+            "trendDayLabel": "День {day}"
         },
         "workCard": {
             "status": {
@@ -11504,7 +11515,7 @@
                 "connectError": "Не вдалося підключитися",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Ваші репозиторії створюються в керованій організації Ever Works на GitHub: підключати нічого не потрібно. Це можна змінити у вступному навчанні, на кроці сховища."
                 }
             },
             "settings": {
@@ -12029,7 +12040,7 @@
             "create": "Створити",
             "createMore": "Більше…",
             "activityIndicator": "Робота генерується",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "Непрочитані повідомлення: {count}",
             "navigation": {
                 "dashboard": "Панель приладів",
                 "inbox": "Вхідні",
@@ -12062,8 +12073,10 @@
                 "helpDocs": "Довідка та документація",
                 "support": "Підтримка",
                 "keyboardShortcuts": "Гарячі клавіші",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Оплата",
+                "usageCredits": "Використання та кредити",
+                "docsSite": "Сайт документації",
+                "about": "Про Ever Works"
             },
             "signOut": "Вийти",
             "signingOut": "Вихід..."
@@ -12092,13 +12105,17 @@
                 "confirmPlaceholder": "Введіть вашу електронну пошту",
                 "confirmButton": "Так, видалити мій обліковий запис",
                 "deleting": "Видалення...",
-                "cancel": "Скасувати"
+                "cancel": "Скасувати",
+                "emailLinkHint": "Хочете підтвердити електронною поштою або втратили доступ до облікового запису?",
+                "emailLinkAction": "Отримати посилання для видалення на пошту"
             },
             "messages": {
                 "confirmEmail": "Введіть свою електронну пошту правильно для підтвердження",
                 "deleteSuccess": "Обліковий запис успішно видалено",
                 "deleteFailed": "Не вдалося видалити обліковий запис",
-                "unexpectedError": "Сталася неочікувана помилка"
+                "unexpectedError": "Сталася неочікувана помилка",
+                "previewFailed": "Не вдалося завантажити відомості про те, що буде видалено. Обліковий запис усе одно можна видалити.",
+                "billingCancelFailed": "Не вдалося скасувати вашу підписку в постачальника платіжних послуг, тому нічого не було видалено. Спробуйте ще раз за кілька хвилин."
             }
         },
         "aiChat": {
@@ -12367,11 +12384,11 @@
             "disable": "Вимкнути",
             "settings": "Налаштування",
             "saveSettings": "Зберегти налаштування",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "Зберегти й перевірити",
+            "verifiesOnSaveHint": "Під час збереження цього плагіна перевіряється підключення та показуються відомості про кластер або обліковий запис.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "Підключення перевірено.",
+            "verifyNoIngressClasses": "У цьому кластері не знайдено IngressClass. Установіть ingress-nginx або Traefik, а потім збережіть ще раз, щоб оновити.",
             "settingsTitle": "Налаштування плагіна",
             "settingsSaved": "Налаштування успішно збережено",
             "noSettings": "Цей плагін не має налаштовуваних параметрів",
@@ -12432,21 +12449,21 @@
                 "modify": "Змінити",
                 "cancel": "Скасувати",
                 "enterNewValue": "Введіть нове значення...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "напр. nginx",
+                "clusterIngressClassUseDefault": "За замовчуванням для кластера",
+                "clusterIngressClassDefault": "за замовчуванням",
+                "clusterIngressClassUnknown": "невідомий контролер",
+                "clusterIngressClassPreVerify": "Збережіть і перевірте, щоб визначити список IngressClass цього кластера. Залиште порожнім, щоб використати значення кластера за замовчуванням.",
+                "clusterIngressClassEmpty": "Контролер ingress не виявлено. Установіть у кластері ingress-nginx, Traefik або інший контролер, а потім збережіть ще раз, щоб оновити цей список.",
+                "githubPackagesOAuthConnect": "Авторизувати через GitHub (read:packages)",
+                "githubPackagesOAuthFailed": "Не вдалося почати авторизацію GitHub. Спробуйте ще раз або вставте PAT вручну.",
+                "githubPackagesTokenTooBroad": "Цей токен також має {scopes}, тому розгортання більше його не використовують. Авторизуйтеся через GitHub ще раз, щоб замінити його токеном лише для читання.",
+                "githubConnectHint": "Підключіть обліковий запис GitHub на панелі керування, перш ніж налаштовувати цей плагін.",
+                "personalAccount": "(особистий)",
+                "organizations": "Організації",
+                "pickOwnerFirst": "Спершу виберіть власника.",
+                "loadingRepos": "Завантаження репозиторіїв…",
+                "selectRepo": "Виберіть репозиторій"
             },
             "oauth": {
                 "title": "Підключення облікового запису",
@@ -12493,7 +12510,7 @@
                 "saveFailed": "Збереження не вдалося.",
                 "removeLabel": "Видалити {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Не вдалося ввімкнути плагін"
         },
         "templates": {
             "title": "Шаблони",
@@ -12863,23 +12880,24 @@
                 "roleLead": "Лід",
                 "roleMember": "Учасник",
                 "emptyRoster": "Учасників поки немає — додайте до цієї команди Агентів або колег.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "Ресурси",
+                "resourcesSubtitle": "Works, агенти та інші ресурси, що належать цій команді.",
+                "emptyResources": "Ресурсів ще не прикріплено: прикріпіть Works або Агентів, що належать цій команді.",
+                "addResourceCta": "Прикріпити ресурс",
+                "addResourceTypeLabel": "Тип",
+                "addResourceSelectLabel": "Ресурс",
+                "addResourceSearchPlaceholder": "Пошук…",
+                "addResourceSubmit": "Прикріпити",
+                "attaching": "Прикріплюємо…",
+                "removeResource": "Видалити",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
+                "resourceTypeAgent": "Агент",
                 "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupAgent": "Агенти",
+                "resourceGroupMission": "Місії",
+                "resourceGroupIdea": "Ідеї",
+                "resourceGroupTask": "Завдання",
+                "resourceGroupGoal": "Цілі"
             },
             "settings": {
                 "title": "Налаштування команди",
@@ -12902,8 +12920,8 @@
                 "deleteFailed": "Не вдалося видалити команду",
                 "memberAddFailed": "Не вдалося додати учасника",
                 "memberRemoveFailed": "Не вдалося видалити учасника",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "Не вдалося прикріпити ресурс",
+                "resourceDetachFailed": "Не вдалося видалити ресурс"
             }
         },
         "orgChartPage": {
@@ -13530,21 +13548,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Агенти",
+            "add": "Додати",
+            "viewAll": "Переглянути всіх ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Ще немає агентів.",
+                "subtitleLink": "Створіть першого Агента",
+                "subtitleSuffix": "для делегування повторюваної роботи."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "Робочий простір",
+                "mission": "Місія",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "Ідея"
             },
-            "cadence": "every {cadence}"
+            "cadence": "інтервал: {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13561,41 +13579,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Список дозволених середовищ виконання орендаря",
+            "subtitle": "Власний список цього орендаря, яким керує оператор. Він накладається на глобальний список дозволених постачальників середовища виконання завдань. Якщо список порожній, орендар успадковує глобальний. Зміни набувають чинності під час наступного вибору середовища диспетчером і записуються в журнал аудиту.",
+            "gatingDisabledBanner": "Обмеження за орендарями вимкнено. Список нижче збережено, але він не застосовується, доки не задано EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Орендар успадковує глобальний список дозволених (без власних обмежень).",
+            "restrictedBanner": "Орендаря обмежено постачальниками: {providers}.",
+            "pickerLabel": "Дозволені постачальники",
+            "pickerHelper": "Виберіть усіх постачальників середовища виконання завдань, яких може використовувати цей орендар. Збереження замінює весь список за один крок. Очищення спорожнює власний список, і орендар повертається до глобального списку дозволених.",
+            "savedListLabel": "Зараз збережено",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Зберегти список дозволених",
+                "clear": "Очистити (успадкувати глобальний)",
+                "removeProvider": "Видалити {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Список дозволених середовищ виконання орендаря збережено",
+                "saveError": "Не вдалося зберегти список дозволених середовищ виконання орендаря",
+                "deleteSuccess": "Постачальника видалено зі списку дозволених для орендаря",
+                "deleteError": "Не вдалося видалити постачальника зі списку дозволених для орендаря",
+                "noProviders": "У списку дозволених для цього орендаря немає постачальників."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "Підключення…",
+            "stateAttached": "Підключено",
+            "stateEnded": "Сеанс завершено ({reason})",
+            "stateCannotConnect": "Не вдається підключитися: трансляція термінала недоступна для цього запуску.",
+            "stateRefused": "Ви не маєте доступу до цього термінала.",
+            "readOnly": "лише читання",
+            "reconnect": "Перепідключитися",
+            "waitingForOutput": "Очікування виводу…",
+            "noRuns": "Запусків ще немає: термінали підключаються до запусків агентів.",
+            "runPickerLabel": "Запуск",
+            "startSession": "Запустити сеанс",
+            "startingSession": "Запуск…",
+            "startFailed": "Не вдалося почати сеанс термінала для цього запуску."
         },
         "jobRuntimeBanner": {
             "title": "Середовище виконання фонових завдань не налаштовано.",
@@ -13901,7 +13919,8 @@
                 "needsYou": "потрібна ваша участь",
                 "workingNow": "зараз у роботі",
                 "doneToday": "завершено сьогодні",
-                "failedToday": "з помилкою сьогодні"
+                "failedToday": "з помилкою сьогодні",
+                "title": "Зведення за сьогодні"
             },
             "thisWeek": {
                 "title": "Цього тижня",
@@ -13984,7 +14003,7 @@
             "controlTooltip": "Ever apps і ваші застосунки",
             "panelTitle": "Застосунки",
             "sectionPinned": "Закріплені",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Застосунки Ever",
             "sectionWorks": "Ваші застосунки",
             "chipCurrent": "Ви тут",
             "chipBeta": "Бета",
@@ -14192,6 +14211,16 @@
                 "removeFilter": "Прибрати фільтр",
                 "close": "Закрити"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "Кількість учасників: {used, number}. Кількість учасників за вашою ліцензією: {covered, number}.",
+            "overLicenceDetail": "Додайте {gap, plural, one {# учасника} few {# учасників} many {# учасників} other {# учасника}}: ${price, number} за учасника на місяць.",
+            "noLicence": "Кількість учасників: {used, number}. Безкоштовно за ліцензією AGPL.",
+            "noLicenceDetail": "Використовуєте для бізнесу? Ліцензія охоплює {included, number} учасників, а кожен додатковий учасник коштує ${price, number} на місяць.",
+            "addMembers": "Додати учасників",
+            "seeLicences": "Переглянути ліцензії",
+            "opensInNewTab": "(відкриється в новій вкладці)",
+            "dismiss": "Закрити"
         }
     },
     "layout": {

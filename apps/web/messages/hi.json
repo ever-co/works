@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "{approved} कार्रवाइयाँ स्वीकृत हुईं, {skipped} पर पहले ही निर्णय हो चुका है",
                 "bulkApprovedExcluded": "{approved} कार्रवाइयाँ स्वीकृत; {excluded} के लिए अलग निर्णय आवश्यक है",
                 "error": "कुछ गलत हो गया। कृपया पुनः प्रयास करें।"
+            },
+            "seeAll": "सभी निर्णय देखें",
+            "proposal": {
+                "fileEdit": "{file} की प्रस्तावित नई सामग्री ({bytes} बाइट): आपके स्वीकृत करने पर ठीक वैसी ही लिखी जाएगी जैसी यहाँ दिख रही है",
+                "escalation": "एस्केलेशन {id} को बंद करता है। स्वीकृति देने से वह काम फिर से शुरू नहीं होता जो इसकी प्रतीक्षा में था।"
             }
         },
         "inbox": {
@@ -3407,12 +3412,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "वर्तमान खर्च",
+            "cap": "मासिक सीमा",
+            "noCap": "कोई सीमा तय नहीं है",
+            "percentUsed": "{percent}% उपयोग हुआ",
+            "blocked": "सीमा से अधिक: रोका गया",
+            "overCap": "सीमा से अधिक",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3881,7 +3886,8 @@
                 "title": "सूचनाएं",
                 "empty": "कोई नई सूचना नहीं",
                 "fetchFailed": "सूचनाएं लोड करने में विफल",
-                "dismissFailed": "सूचना हटाने में विफल"
+                "dismissFailed": "सूचना हटाने में विफल",
+                "settingsLink": "सूचना सेटिंग्स →"
             },
             "help": {
                 "title": "सहायता और संसाधन",
@@ -3909,7 +3915,11 @@
                     "search": "कार्य खोजें",
                     "newWork": "नया कार्य बनाएं",
                     "help": "सहायता खोलें",
-                    "hint": "Mac पर Cmd या Windows/Linux पर Ctrl का उपयोग करें"
+                    "hint": "Mac पर Cmd या Windows/Linux पर Ctrl का उपयोग करें",
+                    "palette": "खोज और कमांड खोलें",
+                    "paletteSlash": "खोज और कमांड खोलें (टेक्स्ट फ़ील्ड के बाहर)",
+                    "paletteNavigate": "खोज परिणामों में आगे-पीछे जाएँ",
+                    "paletteFilter": "खोज परिणामों को एक समूह तक सीमित करें"
                 },
                 "links": {
                     "title": "संसाधन",
@@ -4603,7 +4613,7 @@
                 "pinLimit": "छह पिन की सीमा है। पहले एक अनपिन करें।",
                 "moveUp": "ऊपर ले जाएँ",
                 "moveDown": "नीचे ले जाएँ",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ever के ऐप्स",
                 "sectionWorksShort": "आपके ऐप्स",
                 "exposureOffAction": "कार्य द्वारा छिपाया गया · कार्य की सेटिंग्स में चालू करें",
                 "showToggleLabel": "{name} दिखाएँ",
@@ -6697,18 +6707,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "कुल मिशन",
+            "totalIdeas": "कुल आइडिया",
             "totalWorks": "कुल कार्य",
             "totalItems": "कुल आइटम",
             "activeWebsites": "सक्रिय वेबसाइटें",
-            "monthSpend": "Month Spend",
+            "monthSpend": "इस माह का खर्च",
             "fromLastMonth": "पिछले महीने से",
             "teams": "टीमें",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "एजेंट",
+            "agentsActive": "{count} सक्रिय",
+            "tasksInFlight": "जारी टास्क",
+            "tasksBlocked": "{count} अवरुद्ध",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6738,7 +6748,8 @@
                     "title": "बजट पार हो गया",
                     "subtitle": "खाते का खर्च अपनी सीमा तक पहुँच गया"
                 }
-            }
+            },
+            "alsoBroken": "इनमें भी समस्या है"
         },
         "soon": {
             "title": "जल्द आ रहा है",
@@ -6766,28 +6777,28 @@
             "ranLabel": "आज पहले ही चल चुके"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "प्लेटफ़ॉर्म का उपयोग",
             "description": "वर्तमान अवधि के लिए सभी उपयोगकर्ताओं और सभी कार्यों का खर्च। केवल सेल्फ-होस्टेड ऑपरेटरों के लिए।",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
-            "columnWork": "कार्य",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "totalSpend": "कुल खर्च: {amount}",
+            "empty": "इस अवधि में कोई उपयोग दर्ज नहीं हुआ।",
+            "columnUser": "उपयोगकर्ता",
+            "columnEmail": "ईमेल",
+            "columnWork": "Work",
+            "columnUnits": "यूनिट",
+            "columnCost": "लागत",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "{period} में खर्च",
+            "overviewProgressLabel": "{cap} की सीमा का {percent}%",
+            "overviewOverageSuffix": " (सीमा से अधिक खर्च की अनुमति है)",
+            "overviewEmpty": "कोई मासिक सीमा तय नहीं है। अलर्ट चालू करने के लिए “बजट और उपयोग” में एक सीमा जोड़ें।",
+            "topPluginsTitle": "खर्च के अनुसार शीर्ष प्लगइन",
+            "topPluginsEmpty": "इस अवधि में अभी तक कोई उपयोग दर्ज नहीं हुआ।",
+            "trendTitle": "दैनिक खर्च: {period}",
+            "trendEmpty": "इस अवधि में अभी तक कोई उपयोग दर्ज नहीं हुआ।",
+            "trendDayLabel": "दिन {day}"
         },
         "workCard": {
             "status": {
@@ -11504,7 +11515,7 @@
                 "connectError": "कनेक्ट करने में विफल",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "आपकी रिपॉज़िटरी Ever Works द्वारा प्रबंधित GitHub संगठन में बनती हैं, कुछ भी कनेक्ट करने की ज़रूरत नहीं है। इसे ऑनबोर्डिंग में “स्टोरेज” के अंतर्गत बदलें।"
                 }
             },
             "settings": {
@@ -12029,7 +12040,7 @@
             "create": "बनाएँ",
             "createMore": "और…",
             "activityIndicator": "कार्य जेनरेट हो रहा है",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "{count} अपठित संदेश",
             "navigation": {
                 "dashboard": "डैशबोर्ड",
                 "inbox": "इनबॉक्स",
@@ -12062,8 +12073,10 @@
                 "helpDocs": "सहायता और दस्तावेज़",
                 "support": "समर्थन",
                 "keyboardShortcuts": "कीबोर्ड शॉर्टकट",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "बिलिंग",
+                "usageCredits": "उपयोग और क्रेडिट",
+                "docsSite": "दस्तावेज़ साइट",
+                "about": "Ever Works के बारे में"
             },
             "signOut": "साइन आउट",
             "signingOut": "साइन आउट हो रहा है..."
@@ -12092,13 +12105,17 @@
                 "confirmPlaceholder": "अपना ईमेल दर्ज करें",
                 "confirmButton": "हाँ, मेरा खाता हटाएँ",
                 "deleting": "हटाया जा रहा है...",
-                "cancel": "रद्द करें"
+                "cancel": "रद्द करें",
+                "emailLinkHint": "ईमेल से पुष्टि करना चाहते हैं, या खाते में साइन इन नहीं कर पा रहे हैं?",
+                "emailLinkAction": "ईमेल से खाता हटाने का लिंक पाएँ"
             },
             "messages": {
                 "confirmEmail": "पुष्टि करने के लिए कृपया अपना ईमेल सही ढंग से दर्ज करें",
                 "deleteSuccess": "खाता सफलतापूर्वक हटा दिया गया",
                 "deleteFailed": "खाता हटाने में विफल",
-                "unexpectedError": "एक अप्रत्याशित त्रुटि हुई"
+                "unexpectedError": "एक अप्रत्याशित त्रुटि हुई",
+                "previewFailed": "यह लोड नहीं हो सका कि क्या-क्या हटाया जाएगा। आप फिर भी खाता हटा सकते हैं।",
+                "billingCancelFailed": "हम भुगतान प्रदाता के पास आपकी सदस्यता रद्द नहीं कर सके, इसलिए कुछ भी नहीं हटाया गया। कृपया कुछ मिनट बाद पुनः प्रयास करें।"
             }
         },
         "aiChat": {
@@ -12367,11 +12384,11 @@
             "disable": "अक्षम करें",
             "settings": "सेटिंग्स",
             "saveSettings": "सेटिंग्स सहेजें",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "सहेजें और सत्यापित करें",
+            "verifiesOnSaveHint": "इस प्लगइन को सहेजने पर कनेक्शन की जाँच होती है और क्लस्टर/खाते की जानकारी दिखाई जाती है।",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "कनेक्शन सत्यापित हो गया।",
+            "verifyNoIngressClasses": "इस क्लस्टर पर कोई IngressClass नहीं मिला। ingress-nginx या Traefik इंस्टॉल करें, फिर रीफ़्रेश करने के लिए दोबारा सहेजें।",
             "settingsTitle": "प्लगइन सेटिंग्स",
             "settingsSaved": "सेटिंग्स सफलतापूर्वक सहेजी गईं",
             "noSettings": "इस प्लगइन की कोई कॉन्फ़िगर करने योग्य सेटिंग्स नहीं हैं",
@@ -12432,21 +12449,21 @@
                 "modify": "संशोधित करें",
                 "cancel": "रद्द करें",
                 "enterNewValue": "नया मान दर्ज करें...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "जैसे nginx",
+                "clusterIngressClassUseDefault": "क्लस्टर का डिफ़ॉल्ट",
+                "clusterIngressClassDefault": "डिफ़ॉल्ट",
+                "clusterIngressClassUnknown": "अज्ञात कंट्रोलर",
+                "clusterIngressClassPreVerify": "इस क्लस्टर की IngressClass सूची पता करने के लिए “सहेजें और सत्यापित करें” चुनें। क्लस्टर के डिफ़ॉल्ट के लिए खाली छोड़ें।",
+                "clusterIngressClassEmpty": "कोई ingress कंट्रोलर नहीं मिला। अपने क्लस्टर में ingress-nginx, Traefik या कोई दूसरा कंट्रोलर इंस्टॉल करें, फिर यह सूची रीफ़्रेश करने के लिए दोबारा सहेजें।",
+                "githubPackagesOAuthConnect": "GitHub से अधिकृत करें (read:packages)",
+                "githubPackagesOAuthFailed": "GitHub प्राधिकरण शुरू नहीं हो सका। फिर से प्रयास करें या PAT हाथ से पेस्ट करें।",
+                "githubPackagesTokenTooBroad": "इस टोकन में {scopes} भी है, इसलिए डिप्लॉय अब इसका उपयोग नहीं करते। इसकी जगह केवल पढ़ने वाला टोकन पाने के लिए GitHub से फिर अधिकृत करें।",
+                "githubConnectHint": "इस प्लगइन को कॉन्फ़िगर करने से पहले डैशबोर्ड से GitHub खाता कनेक्ट करें।",
+                "personalAccount": "(व्यक्तिगत)",
+                "organizations": "संगठन",
+                "pickOwnerFirst": "पहले मालिक चुनें।",
+                "loadingRepos": "रिपॉज़िटरी लोड हो रही हैं…",
+                "selectRepo": "रिपॉज़िटरी चुनें"
             },
             "oauth": {
                 "title": "खाता कनेक्शन",
@@ -12493,7 +12510,7 @@
                 "saveFailed": "सहेजने में विफल।",
                 "removeLabel": "{login} हटाएँ"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "प्लगइन सक्षम नहीं किया जा सका"
         },
         "templates": {
             "title": "टेम्प्लेट",
@@ -12863,23 +12880,24 @@
                 "roleLead": "लीड",
                 "roleMember": "सदस्य",
                 "emptyRoster": "अभी कोई सदस्य नहीं — इस टीम में एजेंट या सहकर्मी जोड़ें।",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "संसाधन",
+                "resourcesSubtitle": "Works, एजेंट और इस टीम की दूसरी चीज़ें।",
+                "emptyResources": "अभी तक कोई संसाधन नहीं जोड़ा गया है। इस टीम के Works या एजेंट जोड़ें।",
+                "addResourceCta": "संसाधन जोड़ें",
+                "addResourceTypeLabel": "प्रकार",
+                "addResourceSelectLabel": "संसाधन",
+                "addResourceSearchPlaceholder": "खोजें…",
+                "addResourceSubmit": "जोड़ें",
+                "attaching": "जोड़ा जा रहा है…",
+                "removeResource": "हटाएँ",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
+                "resourceTypeAgent": "एजेंट",
                 "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupAgent": "एजेंट",
+                "resourceGroupMission": "मिशन",
+                "resourceGroupIdea": "आइडिया",
+                "resourceGroupTask": "टास्क",
+                "resourceGroupGoal": "लक्ष्य"
             },
             "settings": {
                 "title": "टीम सेटिंग्स",
@@ -12902,8 +12920,8 @@
                 "deleteFailed": "टीम हटाई नहीं जा सकी",
                 "memberAddFailed": "सदस्य जोड़ा नहीं जा सका",
                 "memberRemoveFailed": "सदस्य हटाया नहीं जा सका",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "संसाधन जोड़ा नहीं जा सका",
+                "resourceDetachFailed": "संसाधन हटाया नहीं जा सका"
             }
         },
         "orgChartPage": {
@@ -13530,21 +13548,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "एजेंट",
+            "add": "जोड़ें",
+            "viewAll": "सभी देखें ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "अभी तक कोई एजेंट नहीं।",
+                "subtitleLink": "अपना पहला एजेंट बनाएँ",
+                "subtitleSuffix": "और बार-बार होने वाला काम उसे सौंपें।"
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "वर्कस्पेस",
+                "mission": "मिशन",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "आइडिया"
             },
-            "cadence": "every {cadence}"
+            "cadence": "हर {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13561,41 +13579,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "टेनेंट रनटाइम अनुमति-सूची",
+            "subtitle": "जॉब रनटाइम प्रदाताओं की अनुमति-सूची पर हर टेनेंट के लिए संचालक द्वारा प्रबंधित ओवरले। खाली होने पर टेनेंट को वैश्विक अनुमति-सूची विरासत में मिलती है। बदलाव तब लागू होते हैं जब डिस्पैचर अगली बार रनटाइम तय करता है, और उनका ऑडिट रिकॉर्ड रखा जाता है।",
+            "gatingDisabledBanner": "हर टेनेंट के लिए अलग प्रतिबंध अक्षम है। नीचे दी गई सूची सुरक्षित रहती है, लेकिन जब तक EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true सेट न हो, उसे अनदेखा किया जाता है।",
+            "emptyInheritBanner": "टेनेंट को वैश्विक अनुमति-सूची विरासत में मिलती है (टेनेंट के लिए अलग कोई प्रतिबंध नहीं)।",
+            "restrictedBanner": "टेनेंट इन तक सीमित है: {providers}।",
+            "pickerLabel": "अनुमत प्रदाता",
+            "pickerHelper": "वे सभी जॉब रनटाइम प्रदाता चुनें जिन्हें चुनने की इस टेनेंट को अनुमति है। सहेजने पर पूरी सूची एक साथ बदल जाती है। साफ़ करने पर ओवरले खाली हो जाता है और टेनेंट फिर वैश्विक अनुमति-सूची पर लौट आता है।",
+            "savedListLabel": "अभी सहेजी गई",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "अनुमति-सूची सहेजें",
+                "clear": "साफ़ करें (वैश्विक सूची विरासत में लें)",
+                "removeProvider": "{provider} हटाएँ"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "टेनेंट रनटाइम अनुमति-सूची सहेजी गई",
+                "saveError": "टेनेंट रनटाइम अनुमति-सूची सहेजी नहीं जा सकी",
+                "deleteSuccess": "प्रदाता को टेनेंट की अनुमति-सूची से हटाया गया",
+                "deleteError": "प्रदाता को टेनेंट की अनुमति-सूची से हटाया नहीं जा सका",
+                "noProviders": "टेनेंट की अनुमति-सूची में कोई प्रदाता नहीं है।"
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "कनेक्ट हो रहा है…",
+            "stateAttached": "लाइव",
+            "stateEnded": "सत्र समाप्त हुआ ({reason})",
+            "stateCannotConnect": "कनेक्ट नहीं हो सकता: इस रन के लिए टर्मिनल स्ट्रीमिंग उपलब्ध नहीं है।",
+            "stateRefused": "आपके पास इस टर्मिनल का एक्सेस नहीं है।",
+            "readOnly": "केवल पढ़ने के लिए",
+            "reconnect": "पुनः कनेक्ट करें",
+            "waitingForOutput": "आउटपुट की प्रतीक्षा है…",
+            "noRuns": "अभी तक कोई रन नहीं। टर्मिनल एजेंट के रन से जुड़ते हैं।",
+            "runPickerLabel": "रन",
+            "startSession": "सत्र शुरू करें",
+            "startingSession": "शुरू हो रहा है…",
+            "startFailed": "इस रन के लिए टर्मिनल सत्र शुरू नहीं किया जा सका।"
         },
         "jobRuntimeBanner": {
             "title": "बैकग्राउंड जॉब रनटाइम कॉन्फ़िगर नहीं है।",
@@ -13901,7 +13919,8 @@
                 "needsYou": "आपकी प्रतीक्षा में",
                 "workingNow": "अभी काम पर",
                 "doneToday": "आज पूर्ण",
-                "failedToday": "आज विफल"
+                "failedToday": "आज विफल",
+                "title": "आज एक नज़र में"
             },
             "thisWeek": {
                 "title": "इस सप्ताह",
@@ -13984,7 +14003,7 @@
             "controlTooltip": "Ever apps और आपके ऐप्स",
             "panelTitle": "ऐप्स",
             "sectionPinned": "पिन किए गए",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ever के ऐप्स",
             "sectionWorks": "आपके ऐप्स",
             "chipCurrent": "आप यहाँ हैं",
             "chipBeta": "बीटा",
@@ -14192,6 +14211,16 @@
                 "removeFilter": "फ़िल्टर हटाएँ",
                 "close": "बंद करें"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "आपके सदस्यों की संख्या {used, number} है। आपके लाइसेंस में {covered, number} सदस्य शामिल हैं।",
+            "overLicenceDetail": "{gap, plural, one {# सदस्य} other {# सदस्य}} जोड़ें: ${price, number} प्रति सदस्य प्रति माह।",
+            "noLicence": "आपके सदस्यों की संख्या {used, number} है। AGPL के तहत मुफ़्त।",
+            "noLicenceDetail": "क्या आप इसे अपने व्यवसाय के लिए चला रहे हैं? एक लाइसेंस में {included, number} सदस्य शामिल हैं, और हर अतिरिक्त सदस्य के लिए ${price, number} प्रति माह।",
+            "addMembers": "सदस्य जोड़ें",
+            "seeLicences": "लाइसेंस देखें",
+            "opensInNewTab": "(नए टैब में खुलता है)",
+            "dismiss": "बंद करें"
         }
     },
     "layout": {

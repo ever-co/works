@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "Zatwierdzono {approved} działań, {skipped} już rozstrzygnięto",
                 "bulkApprovedExcluded": "Zatwierdzono {approved} akcji; {excluded} wymaga osobnej decyzji",
                 "error": "Coś poszło nie tak. Spróbuj ponownie."
+            },
+            "seeAll": "Pokaż wszystkie decyzje",
+            "proposal": {
+                "fileEdit": "Proponowana nowa treść {file} ({bytes} B): po zatwierdzeniu zostanie zapisana dokładnie tak, jak widać",
+                "escalation": "Zamyka eskalację {id}. Zatwierdzenie nie wznawia pracy, która na nią czekała."
             }
         },
         "inbox": {
@@ -3407,12 +3412,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Bieżące wydatki",
+            "cap": "Limit miesięczny",
+            "noCap": "Nie ustawiono limitu",
+            "percentUsed": "Wykorzystano {percent}%",
+            "blocked": "Limit przekroczony: zablokowano",
+            "overCap": "Limit przekroczony",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3881,7 +3886,8 @@
                 "title": "Powiadomienia",
                 "empty": "Brak nowych powiadomień",
                 "fetchFailed": "Nie udało się załadować powiadomień",
-                "dismissFailed": "Nie udało się zamknąć powiadomienia"
+                "dismissFailed": "Nie udało się zamknąć powiadomienia",
+                "settingsLink": "Ustawienia powiadomień →"
             },
             "help": {
                 "title": "Pomoc i zasoby",
@@ -3909,7 +3915,11 @@
                     "search": "Wyszukaj prace",
                     "newWork": "Utwórz nową pracę",
                     "help": "Otwórz pomoc",
-                    "hint": "Użyj Cmd na Mac lub Ctrl na Windows/Linux"
+                    "hint": "Użyj Cmd na Mac lub Ctrl na Windows/Linux",
+                    "palette": "Otwórz wyszukiwanie i polecenia",
+                    "paletteSlash": "Otwórz wyszukiwanie i polecenia (poza polami tekstowymi)",
+                    "paletteNavigate": "Poruszaj się po wynikach wyszukiwania",
+                    "paletteFilter": "Zawęź wyniki wyszukiwania do jednej grupy"
                 },
                 "links": {
                     "title": "Zasoby",
@@ -4603,7 +4613,7 @@
                 "pinLimit": "Sześć przypięć to limit. Najpierw jedno odpnij.",
                 "moveUp": "Przenieś w górę",
                 "moveDown": "Przenieś w dół",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Aplikacje Ever",
                 "sectionWorksShort": "Twoje aplikacje",
                 "exposureOffAction": "Ukryte przez Pracę · Włącz to w ustawieniach Pracy",
                 "showToggleLabel": "Pokaż {name}",
@@ -6697,18 +6707,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Łączna liczba Misji",
+            "totalIdeas": "Łączna liczba Pomysłów",
             "totalWorks": "Łączna liczba prac",
             "totalItems": "Łączna liczba elementów",
             "activeWebsites": "Aktywne witryny",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Wydatki w miesiącu",
             "fromLastMonth": "z ostatniego miesiąca",
             "teams": "Zespoły",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Agenci",
+            "agentsActive": "Aktywni: {count}",
+            "tasksInFlight": "Zadania w toku",
+            "tasksBlocked": "Zablokowane: {count}",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6738,7 +6748,8 @@
                     "title": "Budżet przekroczony",
                     "subtitle": "Wydatki konta osiągnęły limit"
                 }
-            }
+            },
+            "alsoBroken": "To też nie działa"
         },
         "soon": {
             "title": "Wkrótce",
@@ -6766,28 +6777,28 @@
             "ranLabel": "Już wykonane dzisiaj"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Użycie platformy",
             "description": "Wydatki wszystkich użytkowników i wszystkich prac w bieżącym okresie. Tylko dla operatorów własnych instalacji.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
-            "columnWork": "Praca",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "totalSpend": "Łączne wydatki: {amount}",
+            "empty": "Brak zarejestrowanego użycia w tym okresie.",
+            "columnUser": "Użytkownik",
+            "columnEmail": "E-mail",
+            "columnWork": "Work",
+            "columnUnits": "Jednostki",
+            "columnCost": "Koszt",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "Wydatki: {period}",
+            "overviewProgressLabel": "{percent}% limitu {cap}",
+            "overviewOverageSuffix": " (przekroczenie dozwolone)",
+            "overviewEmpty": "Nie ustawiono limitu miesięcznego. Dodaj go w sekcji „Budżety i użycie”, aby włączyć alerty.",
+            "topPluginsTitle": "Wtyczki o najwyższych wydatkach",
+            "topPluginsEmpty": "W tym okresie nie zarejestrowano jeszcze użycia.",
+            "trendTitle": "Wydatki dzienne: {period}",
+            "trendEmpty": "W tym okresie nie zarejestrowano jeszcze użycia.",
+            "trendDayLabel": "Dzień {day}"
         },
         "workCard": {
             "status": {
@@ -11504,7 +11515,7 @@
                 "connectError": "Nie udało się podłączyć",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Twoje repozytoria są tworzone w zarządzanej organizacji Ever Works na GitHub: nie trzeba niczego łączyć. Zmienisz to we wprowadzeniu, w kroku dotyczącym przechowywania."
                 }
             },
             "settings": {
@@ -12029,7 +12040,7 @@
             "create": "Utwórz",
             "createMore": "Więcej…",
             "activityIndicator": "Generowanie pracy",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "Nieprzeczytane wiadomości: {count}",
             "navigation": {
                 "dashboard": "Panel główny",
                 "inbox": "Skrzynka odbiorcza",
@@ -12062,8 +12073,10 @@
                 "helpDocs": "Pomoc i dokumentacja",
                 "support": "Wsparcie",
                 "keyboardShortcuts": "Skróty klawiaturowe",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Rozliczenia",
+                "usageCredits": "Użycie i kredyty",
+                "docsSite": "Strona dokumentacji",
+                "about": "O Ever Works"
             },
             "signOut": "Wyloguj się",
             "signingOut": "Wylogowywanie..."
@@ -12092,13 +12105,17 @@
                 "confirmPlaceholder": "Wprowadź swój e-mail",
                 "confirmButton": "Tak, usuń moje konto",
                 "deleting": "Usuwanie...",
-                "cancel": "Anuluj"
+                "cancel": "Anuluj",
+                "emailLinkHint": "Wolisz potwierdzić e-mailem albo nie masz dostępu do konta?",
+                "emailLinkAction": "Uzyskaj link do usunięcia konta e-mailem"
             },
             "messages": {
                 "confirmEmail": "Wpisz poprawnie swój e-mail, aby potwierdzić",
                 "deleteSuccess": "Konto usunięte pomyślnie",
                 "deleteFailed": "Nie udało się usunąć konta",
-                "unexpectedError": "Wystąpił nieoczekiwany błąd"
+                "unexpectedError": "Wystąpił nieoczekiwany błąd",
+                "previewFailed": "Nie udało się wczytać informacji o tym, co zostanie usunięte. Nadal możesz usunąć konto.",
+                "billingCancelFailed": "Nie udało się anulować Twojej subskrypcji u dostawcy płatności, więc nic nie zostało usunięte. Spróbuj ponownie za kilka minut."
             }
         },
         "aiChat": {
@@ -12367,11 +12384,11 @@
             "disable": "Wyłącz",
             "settings": "Ustawienia",
             "saveSettings": "Zapisz ustawienia",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "Zapisz i sprawdź",
+            "verifiesOnSaveHint": "Zapisanie tej wtyczki testuje połączenie i zwraca informacje o klastrze lub koncie.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "Połączenie sprawdzone.",
+            "verifyNoIngressClasses": "W tym klastrze nie znaleziono żadnej IngressClass. Zainstaluj ingress-nginx lub Traefik, a następnie zapisz ponownie, aby odświeżyć.",
             "settingsTitle": "Ustawienia wtyczki",
             "settingsSaved": "Ustawienia zapisane pomyślnie",
             "noSettings": "Ta wtyczka nie ma konfigurowalnych ustawień",
@@ -12432,21 +12449,21 @@
                 "modify": "Modyfikuj",
                 "cancel": "Anuluj",
                 "enterNewValue": "Wprowadź nową wartość...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "np. nginx",
+                "clusterIngressClassUseDefault": "Domyślna klastra",
+                "clusterIngressClassDefault": "domyślny",
+                "clusterIngressClassUnknown": "nieznany kontroler",
+                "clusterIngressClassPreVerify": "Zapisz i sprawdź, aby wykryć listę IngressClass tego klastra. Pozostaw puste, aby użyć domyślnej klastra.",
+                "clusterIngressClassEmpty": "Nie wykryto kontrolera ingress. Zainstaluj w swoim klastrze ingress-nginx, Traefik lub inny kontroler, a następnie zapisz ponownie, aby odświeżyć tę listę.",
+                "githubPackagesOAuthConnect": "Autoryzuj przez GitHub (read:packages)",
+                "githubPackagesOAuthFailed": "Nie udało się rozpocząć autoryzacji GitHub. Spróbuj ponownie lub wklej PAT ręcznie.",
+                "githubPackagesTokenTooBroad": "Ten token ma też {scopes}, więc wdrożenia już go nie używają. Autoryzuj ponownie przez GitHub, aby zastąpić go tokenem tylko do odczytu.",
+                "githubConnectHint": "Połącz konto GitHub w panelu, zanim skonfigurujesz tę wtyczkę.",
+                "personalAccount": "(osobiste)",
+                "organizations": "Organizacje",
+                "pickOwnerFirst": "Najpierw wybierz właściciela.",
+                "loadingRepos": "Wczytywanie repozytoriów…",
+                "selectRepo": "Wybierz repozytorium"
             },
             "oauth": {
                 "title": "Połączenie konta",
@@ -12493,7 +12510,7 @@
                 "saveFailed": "Zapis nie powiódł się.",
                 "removeLabel": "Usuń {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Nie udało się włączyć wtyczki"
         },
         "templates": {
             "title": "Szablony",
@@ -12863,23 +12880,24 @@
                 "roleLead": "Lider",
                 "roleMember": "Członek",
                 "emptyRoster": "Brak członków — dodaj Agentów lub współpracowników do tego zespołu.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "Zasoby",
+                "resourcesSubtitle": "Works, agenci i inne zasoby należące do tego zespołu.",
+                "emptyResources": "Nie dołączono jeszcze żadnych zasobów: dołącz Works lub Agentów należących do tego zespołu.",
+                "addResourceCta": "Dołącz zasób",
+                "addResourceTypeLabel": "Typ",
+                "addResourceSelectLabel": "Zasób",
+                "addResourceSearchPlaceholder": "Szukaj…",
+                "addResourceSubmit": "Dołącz",
+                "attaching": "Dołączanie…",
+                "removeResource": "Usuń",
                 "resourceTypeWork": "Work",
                 "resourceTypeAgent": "Agent",
                 "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupAgent": "Agenci",
+                "resourceGroupMission": "Misje",
+                "resourceGroupIdea": "Pomysły",
+                "resourceGroupTask": "Zadania",
+                "resourceGroupGoal": "Cele"
             },
             "settings": {
                 "title": "Ustawienia zespołu",
@@ -12902,8 +12920,8 @@
                 "deleteFailed": "Nie udało się usunąć zespołu",
                 "memberAddFailed": "Nie udało się dodać członka",
                 "memberRemoveFailed": "Nie udało się usunąć członka",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "Nie udało się dołączyć zasobu",
+                "resourceDetachFailed": "Nie udało się usunąć zasobu"
             }
         },
         "orgChartPage": {
@@ -13530,21 +13548,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Agenci",
+            "add": "Dodaj",
+            "viewAll": "Zobacz wszystkich ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Brak Agentów.",
+                "subtitleLink": "Utwórz pierwszego Agenta",
+                "subtitleSuffix": "w celu delegowania powtarzającej się pracy."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "Obszar roboczy",
+                "mission": "Misja",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "Pomysł"
             },
-            "cadence": "every {cadence}"
+            "cadence": "co {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13561,41 +13579,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Lista dozwolonych środowisk wykonawczych dzierżawcy",
+            "subtitle": "Zarządzana przez operatora lista tego dzierżawcy, nakładana na globalną listę dozwolonych dostawców środowiska wykonawczego zadań. Pusta lista oznacza, że dzierżawca dziedziczy listę globalną. Zmiany zaczynają obowiązywać przy następnym rozstrzygnięciu dyspozytora i są zapisywane w dzienniku audytu.",
+            "gatingDisabledBanner": "Ograniczanie poszczególnych dzierżawców jest wyłączone. Poniższa lista jest zachowana, ale ignorowana, dopóki nie zostanie ustawione EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Dzierżawca dziedziczy globalną listę dozwolonych (bez własnych ograniczeń).",
+            "restrictedBanner": "Dzierżawca ograniczony do: {providers}.",
+            "pickerLabel": "Dozwoleni dostawcy",
+            "pickerHelper": "Wybierz wszystkich dostawców środowiska wykonawczego zadań, których ten dzierżawca może używać. Zapisanie zastępuje całą listę w jednym kroku. Wyczyszczenie opróżnia własną listę, więc dzierżawca wraca do globalnej listy dozwolonych.",
+            "savedListLabel": "Obecnie zapisane",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Zapisz listę dozwolonych",
+                "clear": "Wyczyść (dziedzicz globalną)",
+                "removeProvider": "Usuń {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Zapisano listę dozwolonych środowisk wykonawczych dzierżawcy",
+                "saveError": "Nie udało się zapisać listy dozwolonych środowisk wykonawczych dzierżawcy",
+                "deleteSuccess": "Usunięto dostawcę z listy dozwolonych dzierżawcy",
+                "deleteError": "Nie udało się usunąć dostawcy z listy dozwolonych dzierżawcy",
+                "noProviders": "Brak dostawców na liście dozwolonych tego dzierżawcy."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "Łączenie…",
+            "stateAttached": "Na żywo",
+            "stateEnded": "Sesja zakończona ({reason})",
+            "stateCannotConnect": "Nie można się połączyć: transmisja terminala nie jest dostępna dla tego uruchomienia.",
+            "stateRefused": "Nie masz dostępu do tego terminala.",
+            "readOnly": "tylko do odczytu",
+            "reconnect": "Połącz ponownie",
+            "waitingForOutput": "Oczekiwanie na dane wyjściowe…",
+            "noRuns": "Nie ma jeszcze uruchomień: terminale łączą się z uruchomieniami agentów.",
+            "runPickerLabel": "Uruchomienie",
+            "startSession": "Uruchom sesję",
+            "startingSession": "Uruchamianie…",
+            "startFailed": "Nie udało się uruchomić sesji terminala dla tego uruchomienia."
         },
         "jobRuntimeBanner": {
             "title": "Środowisko wykonawcze zadań w tle nie jest skonfigurowane.",
@@ -13901,7 +13919,8 @@
                 "needsYou": "w oczekiwaniu na Ciebie",
                 "workingNow": "teraz w pracy",
                 "doneToday": "ukończono dzisiaj",
-                "failedToday": "z błędem dzisiaj"
+                "failedToday": "z błędem dzisiaj",
+                "title": "Podsumowanie dzisiejszego dnia"
             },
             "thisWeek": {
                 "title": "W tym tygodniu",
@@ -13984,7 +14003,7 @@
             "controlTooltip": "Ever apps i Twoje aplikacje",
             "panelTitle": "Aplikacje",
             "sectionPinned": "Przypięte",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Aplikacje Ever",
             "sectionWorks": "Twoje aplikacje",
             "chipCurrent": "Jesteś tutaj",
             "chipBeta": "Beta",
@@ -14192,6 +14211,16 @@
                 "removeFilter": "Usuń filtr",
                 "close": "Zamknij"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "Liczba członków: {used, number}. Liczba członków objętych licencją: {covered, number}.",
+            "overLicenceDetail": "Dodaj {gap, plural, one {# członka} few {# członków} many {# członków} other {# członka}}: {price, number} USD za członka miesięcznie.",
+            "noLicence": "Liczba członków: {used, number}. Bezpłatnie na licencji AGPL.",
+            "noLicenceDetail": "Używasz go w firmie? Licencja obejmuje {included, number} członków, a każdy dodatkowy członek kosztuje {price, number} USD miesięcznie.",
+            "addMembers": "Dodaj członków",
+            "seeLicences": "Zobacz licencje",
+            "opensInNewTab": "(otwiera się w nowej karcie)",
+            "dismiss": "Zamknij"
         }
     },
     "layout": {

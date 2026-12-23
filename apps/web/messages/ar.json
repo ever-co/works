@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "تمت الموافقة على {approved} إجراءات، و{skipped} تم البت فيها مسبقًا",
                 "bulkApprovedExcluded": "تمت الموافقة على {approved} إجراءات؛ {excluded} بحاجة إلى قرار فردي",
                 "error": "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
+            },
+            "seeAll": "عرض كل القرارات",
+            "proposal": {
+                "fileEdit": "محتوى جديد مقترح للملف {file} (الحجم بالبايت: {bytes}): يُكتب كما هو معروض تمامًا إذا وافقت",
+                "escalation": "يُغلق التصعيد {id}. لا تؤدي الموافقة إلى استئناف العمل الذي كان ينتظره."
             }
         },
         "inbox": {
@@ -1140,7 +1145,7 @@
             "scope": {
                 "tenant": "مساحة العمل",
                 "mission": "المهمة",
-                "work": "العمل",
+                "work": "Work",
                 "idea": "الفكرة"
             },
             "cadence": "كل {cadence}"
@@ -3438,12 +3443,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "الإنفاق الحالي",
+            "cap": "الحد الشهري",
+            "noCap": "لم يُحدَّد حد",
+            "percentUsed": "استُخدم {percent}%",
+            "blocked": "تم تجاوز الحد: محظور",
+            "overCap": "تم تجاوز الحد",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3912,7 +3917,8 @@
                 "title": "الإشعارات",
                 "empty": "لا توجد إشعارات جديدة",
                 "fetchFailed": "فشل في تحميل الإشعارات",
-                "dismissFailed": "فشل في إلغاء الإشعار"
+                "dismissFailed": "فشل في إلغاء الإشعار",
+                "settingsLink": "إعدادات الإشعارات ←"
             },
             "help": {
                 "title": "المساعدة والموارد",
@@ -3940,7 +3946,11 @@
                     "search": "البحث في الأعمال",
                     "newWork": "إنشاء عمل جديد",
                     "help": "فتح المساعدة",
-                    "hint": "استخدم Cmd على Mac أو Ctrl على Windows/Linux"
+                    "hint": "استخدم Cmd على Mac أو Ctrl على Windows/Linux",
+                    "palette": "فتح البحث والأوامر",
+                    "paletteSlash": "فتح البحث والأوامر (خارج حقول النص)",
+                    "paletteNavigate": "التنقل بين نتائج البحث",
+                    "paletteFilter": "حصر نتائج البحث في مجموعة واحدة"
                 },
                 "links": {
                     "title": "الموارد",
@@ -4843,7 +4853,7 @@
                 "pinLimit": "الحد الأقصى ست تثبيتات. أزل تثبيت واحدة أولًا.",
                 "moveUp": "نقل لأعلى",
                 "moveDown": "نقل لأسفل",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "تطبيقات Ever",
                 "sectionWorksShort": "تطبيقاتك",
                 "exposureOffAction": "مخفي بواسطة العمل · شغّله من إعدادات العمل",
                 "showToggleLabel": "إظهار {name}",
@@ -6937,12 +6947,12 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "إجمالي المبادرات",
+            "totalIdeas": "إجمالي الأفكار",
             "totalWorks": "إجمالي الأعمال",
             "totalItems": "إجمالي العناصر",
             "activeWebsites": "المواقع النشطة",
-            "monthSpend": "Month Spend",
+            "monthSpend": "إنفاق الشهر",
             "agents": "الوكلاء",
             "agentsActive": "{count} نشط",
             "tasksInFlight": "المهام قيد التنفيذ",
@@ -6978,7 +6988,8 @@
                     "title": "تم تجاوز الميزانية",
                     "subtitle": "بلغ إنفاق الحساب الحد الأقصى"
                 }
-            }
+            },
+            "alsoBroken": "معطّل أيضًا"
         },
         "soon": {
             "title": "قادم قريبًا",
@@ -7013,7 +7024,7 @@
             "empty": "لم يتم تسجيل أي استخدام خلال هذه الفترة.",
             "columnUser": "المستخدم",
             "columnEmail": "البريد الإلكتروني",
-            "columnWork": "العمل",
+            "columnWork": "Work",
             "columnUnits": "الوحدات",
             "columnCost": "التكلفة",
             "loadFailed": "تعذر تحميل استخدام المشرف. قد لا يكون لديك صلاحية مشرف المنصة."
@@ -11743,7 +11754,7 @@
                 "connectError": "فشل في الربط",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "تُنشأ مستودعاتك في منظمة GitHub التي يديرها Ever Works، ولا حاجة إلى ربط أي شيء. يمكنك تغيير ذلك في الإعداد الأولي ضمن «التخزين»."
                 }
             },
             "settings": {
@@ -12268,7 +12279,7 @@
             "create": "إنشاء",
             "createMore": "المزيد…",
             "activityIndicator": "جاري إنشاء العمل",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "الرسائل غير المقروءة: {count}",
             "navigation": {
                 "dashboard": "لوحة التحكم",
                 "inbox": "صندوق الوارد",
@@ -12301,8 +12312,10 @@
                 "helpDocs": "المساعدة والوثائق",
                 "support": "الدعم",
                 "keyboardShortcuts": "اختصارات لوحة المفاتيح",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "الفوترة",
+                "usageCredits": "الاستخدام والأرصدة",
+                "docsSite": "موقع الوثائق",
+                "about": "حول Ever Works"
             },
             "signOut": "تسجيل الخروج",
             "signingOut": "جاري تسجيل الخروج..."
@@ -12331,13 +12344,17 @@
                 "confirmPlaceholder": "أدخل بريدك الإلكتروني",
                 "confirmButton": "نعم، حذف حسابي",
                 "deleting": "جاري الحذف...",
-                "cancel": "إلغاء"
+                "cancel": "إلغاء",
+                "emailLinkHint": "تفضّل التأكيد عبر البريد الإلكتروني، أو لا يمكنك الدخول إلى حسابك؟",
+                "emailLinkAction": "احصل على رابط الحذف عبر البريد الإلكتروني"
             },
             "messages": {
                 "confirmEmail": "يرجى إدخال بريدك الإلكتروني بشكل صحيح للتأكيد",
                 "deleteSuccess": "تم حذف الحساب بنجاح",
                 "deleteFailed": "فشل في حذف الحساب",
-                "unexpectedError": "حدث خطأ غير متوقع"
+                "unexpectedError": "حدث خطأ غير متوقع",
+                "previewFailed": "تعذّر تحميل ما سيُحذف. لا يزال بإمكانك حذف الحساب.",
+                "billingCancelFailed": "تعذّر علينا إلغاء اشتراكك لدى مزود الدفع، ولذلك لم يُحذف أي شيء. يرجى المحاولة مرة أخرى بعد بضع دقائق."
             }
         },
         "aiChat": {
@@ -12680,12 +12697,12 @@
                 "githubPackagesOAuthConnect": "التخويل عبر GitHub (read:packages)",
                 "githubPackagesOAuthFailed": "فشل بدء التخويل عبر GitHub. جرب مرة أخرى أو الصق PAT يدويًا.",
                 "githubPackagesTokenTooBroad": "يحمل هذا الرمز أيضًا {scopes}، لذا لم تعد عمليات النشر تستخدمه. خوّل مرة أخرى عبر GitHub لاستبداله برمز للقراءة فقط.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "githubConnectHint": "اربط حساب GitHub من لوحة التحكم قبل إعداد هذه الإضافة.",
+                "personalAccount": "(شخصي)",
+                "organizations": "المنظمات",
+                "pickOwnerFirst": "اختر المالك أولًا.",
+                "loadingRepos": "جارٍ تحميل المستودعات…",
+                "selectRepo": "اختر مستودعًا"
             },
             "oauth": {
                 "title": "ربط الحساب",
@@ -12732,7 +12749,7 @@
                 "saveFailed": "فشل في الحفظ.",
                 "removeLabel": "إزالة {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "تعذّر تفعيل الإضافة"
         },
         "templates": {
             "title": "القوالب",
@@ -13098,23 +13115,24 @@
                 "roleLead": "قائد",
                 "roleMember": "عضو",
                 "emptyRoster": "لا يوجد أعضاء بعد — أضف وكلاء أو زملاء إلى هذا الفريق.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "الموارد",
+                "resourcesSubtitle": "Works والوكلاء وغير ذلك مما يخص هذا الفريق.",
+                "emptyResources": "لا توجد موارد مرفقة بعد. أرفق Works أو الوكلاء الذين يملكهم هذا الفريق.",
+                "addResourceCta": "إرفاق مورد",
+                "addResourceTypeLabel": "النوع",
+                "addResourceSelectLabel": "المورد",
+                "addResourceSearchPlaceholder": "بحث…",
+                "addResourceSubmit": "إرفاق",
+                "attaching": "جارٍ الإرفاق…",
+                "removeResource": "إزالة",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
+                "resourceTypeAgent": "وكيل",
                 "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupAgent": "الوكلاء",
+                "resourceGroupMission": "المبادرات",
+                "resourceGroupIdea": "الأفكار",
+                "resourceGroupTask": "المهام",
+                "resourceGroupGoal": "الأهداف"
             },
             "settings": {
                 "title": "إعدادات الفريق",
@@ -13137,8 +13155,8 @@
                 "deleteFailed": "تعذّر حذف الفريق",
                 "memberAddFailed": "تعذّر إضافة العضو",
                 "memberRemoveFailed": "تعذّر إزالة العضو",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "تعذّر إرفاق المورد",
+                "resourceDetachFailed": "تعذّرت إزالة المورد"
             }
         },
         "orgChartPage": {
@@ -13560,41 +13578,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "قائمة السماح لبيئات تشغيل المستأجر",
+            "subtitle": "تخصيص لكل مستأجر، يديره مسؤول التشغيل، فوق قائمة السماح لمزوّدي بيئة تشغيل الوظائف. إذا كانت القائمة فارغة، يرث المستأجر قائمة السماح العامة. تسري التغييرات عندما يحدد المُوزِّع بيئة التشغيل في المرة التالية، وتُسجَّل في سجل التدقيق.",
+            "gatingDisabledBanner": "التقييد لكل مستأجر معطّل. تُحفظ القائمة أدناه لكن يتم تجاهلها إلى أن تُضبط القيمة EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "يرث المستأجر قائمة السماح العامة (لا يوجد تقييد خاص بالمستأجر).",
+            "restrictedBanner": "المستأجر مقيّد بما يلي: {providers}.",
+            "pickerLabel": "المزوّدون المسموح بهم",
+            "pickerHelper": "حدّد كل مزوّد لبيئة تشغيل الوظائف يُسمح لهذا المستأجر باختياره. يستبدل الحفظ القائمة كلها دفعة واحدة. يؤدي المسح إلى تفريغ القائمة الخاصة بالمستأجر فيعود إلى قائمة السماح العامة.",
+            "savedListLabel": "المحفوظ حاليًا",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "حفظ قائمة السماح",
+                "clear": "مسح (وراثة القائمة العامة)",
+                "removeProvider": "إزالة {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "تم حفظ قائمة السماح لبيئات تشغيل المستأجر",
+                "saveError": "تعذّر حفظ قائمة السماح لبيئات تشغيل المستأجر",
+                "deleteSuccess": "تمت إزالة المزوّد من قائمة السماح للمستأجر",
+                "deleteError": "تعذّرت إزالة المزوّد من قائمة السماح للمستأجر",
+                "noProviders": "لا يوجد مزوّدون في قائمة السماح الخاصة بالمستأجر."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "جارٍ الاتصال…",
+            "stateAttached": "مباشر",
+            "stateEnded": "انتهت الجلسة ({reason})",
+            "stateCannotConnect": "تعذّر الاتصال: بث الطرفية غير متاح لهذا التشغيل.",
+            "stateRefused": "ليس لديك صلاحية الوصول إلى هذه الطرفية.",
+            "readOnly": "للقراءة فقط",
+            "reconnect": "إعادة الاتصال",
+            "waitingForOutput": "بانتظار المخرجات…",
+            "noRuns": "لا توجد عمليات تشغيل بعد. تتصل الطرفيات بعمليات تشغيل الوكلاء.",
+            "runPickerLabel": "التشغيل",
+            "startSession": "بدء الجلسة",
+            "startingSession": "جارٍ البدء…",
+            "startFailed": "تعذّر بدء جلسة طرفية لهذا التشغيل."
         },
         "jobRuntimeBanner": {
             "title": "لم يتم إعداد بيئة تشغيل للوظائف في الخلفية.",
@@ -13900,7 +13918,8 @@
                 "needsYou": "بانتظار تدخّلك",
                 "workingNow": "قيد العمل الآن",
                 "doneToday": "اكتمل اليوم",
-                "failedToday": "فشل اليوم"
+                "failedToday": "فشل اليوم",
+                "title": "نظرة سريعة على اليوم"
             },
             "thisWeek": {
                 "title": "هذا الأسبوع",
@@ -13983,7 +14002,7 @@
             "controlTooltip": "Ever apps وتطبيقاتك",
             "panelTitle": "التطبيقات",
             "sectionPinned": "مثبتة",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "تطبيقات Ever",
             "sectionWorks": "تطبيقاتك",
             "chipCurrent": "أنت هنا",
             "chipBeta": "Beta",
@@ -14191,6 +14210,16 @@
                 "removeFilter": "إزالة الفلتر",
                 "close": "إغلاق"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "عدد الأعضاء لديك: {used, number}. عدد الأعضاء الذي يغطيه ترخيصك: {covered, number}.",
+            "overLicenceDetail": "أضف {gap, plural, zero {# عضو} one {عضوًا واحدًا} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}: ${price, number} لكل عضو شهريًا.",
+            "noLicence": "عدد الأعضاء لديك: {used, number}. الاستخدام مجاني بموجب رخصة AGPL.",
+            "noLicenceDetail": "هل تستخدمه لعملك التجاري؟ يغطي الترخيص {included, number} عضوًا، ثم ${price, number} لكل عضو إضافي شهريًا.",
+            "addMembers": "إضافة أعضاء",
+            "seeLicences": "عرض التراخيص",
+            "opensInNewTab": "(يُفتح في علامة تبويب جديدة)",
+            "dismiss": "إغلاق"
         }
     },
     "layout": {

@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "{approved} eylem onaylandı, {skipped} zaten karara bağlandı",
                 "bulkApprovedExcluded": "{approved} eylem onaylandı; {excluded} ayrı ayrı karar gerektiriyor",
                 "error": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+            },
+            "seeAll": "Tüm kararları gör",
+            "proposal": {
+                "fileEdit": "Önerilen yeni {file} ({bytes} bayt): onaylarsanız tam gösterildiği gibi yazılır",
+                "escalation": "{id} numaralı eskalasyonu kapatır. Onaylamak, onu bekleyen çalışmayı yeniden başlatmaz."
             }
         },
         "inbox": {
@@ -3407,12 +3412,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Mevcut harcama",
+            "cap": "Aylık limit",
+            "noCap": "Limit belirlenmedi",
+            "percentUsed": "%{percent} kullanıldı",
+            "blocked": "Limit aşıldı: engellendi",
+            "overCap": "Limit aşıldı",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3881,7 +3886,8 @@
                 "title": "Bildirimler",
                 "empty": "Yeni bildirim yok",
                 "fetchFailed": "Bildirimler yüklenemedi",
-                "dismissFailed": "Bildirim kapatılmadı"
+                "dismissFailed": "Bildirim kapatılmadı",
+                "settingsLink": "Bildirim ayarları →"
             },
             "help": {
                 "title": "Yardım & Kaynaklar",
@@ -3909,7 +3915,11 @@
                     "search": "İşleri ara",
                     "newWork": "Yeni iş oluştur",
                     "help": "Yardımı aç",
-                    "hint": "Mac'te Cmd veya Windows/Linux'ta Ctrl kullanın"
+                    "hint": "Mac'te Cmd veya Windows/Linux'ta Ctrl kullanın",
+                    "palette": "Arama ve komutları aç",
+                    "paletteSlash": "Arama ve komutları aç (metin alanlarının dışında)",
+                    "paletteNavigate": "Arama sonuçları arasında gezin",
+                    "paletteFilter": "Arama sonuçlarını tek bir gruba daralt"
                 },
                 "links": {
                     "title": "Kaynaklar",
@@ -4603,7 +4613,7 @@
                 "pinLimit": "Sınır altı sabitlemedir. Önce birini çözün.",
                 "moveUp": "Yukarı taşı",
                 "moveDown": "Aşağı taşı",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ever uygulamaları",
                 "sectionWorksShort": "Uygulamalarınız",
                 "exposureOffAction": "İş tarafından gizlendi · İş ayarlarından açın",
                 "showToggleLabel": "{name} uygulamasını göster",
@@ -6697,18 +6707,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Toplam Misyon",
+            "totalIdeas": "Toplam Fikir",
             "totalWorks": "Toplam İş",
             "totalItems": "Toplam Öğe",
             "activeWebsites": "Aktif Web Siteleri",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Bu Ayki Harcama",
             "fromLastMonth": "geçen aydan",
             "teams": "Takımlar",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Ajanlar",
+            "agentsActive": "{count} etkin",
+            "tasksInFlight": "Süren Görevler",
+            "tasksBlocked": "{count} engellendi",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6738,7 +6748,8 @@
                     "title": "Bütçe aşıldı",
                     "subtitle": "Hesap harcaması sınırına ulaştı"
                 }
-            }
+            },
+            "alsoBroken": "Bunlar da çalışmıyor"
         },
         "soon": {
             "title": "Yakında",
@@ -6766,28 +6777,28 @@
             "ranLabel": "Bugün çalışmış olanlar"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Platform kullanımı",
             "description": "Geçerli dönem için tüm kullanıcıların ve tüm işlerin harcaması. Yalnızca kendi sunucusunda barındıran operatörler için.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
-            "columnWork": "İş",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "totalSpend": "Toplam harcama: {amount}",
+            "empty": "Bu dönemde kayıtlı kullanım yok.",
+            "columnUser": "Kullanıcı",
+            "columnEmail": "E-posta",
+            "columnWork": "Work",
+            "columnUnits": "Birim",
+            "columnCost": "Maliyet",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "{period} harcaması",
+            "overviewProgressLabel": "{cap} limitinin %{percent} kadarı",
+            "overviewOverageSuffix": " (limit aşımına izin verildi)",
+            "overviewEmpty": "Aylık limit belirlenmedi. Uyarıları etkinleştirmek için “Bütçeler ve Kullanım” bölümünde bir limit ekleyin.",
+            "topPluginsTitle": "En çok harcama yapan eklentiler",
+            "topPluginsEmpty": "Bu dönemde henüz kayıtlı kullanım yok.",
+            "trendTitle": "Günlük harcama: {period}",
+            "trendEmpty": "Bu dönemde henüz kayıtlı kullanım yok.",
+            "trendDayLabel": "{day}. gün"
         },
         "workCard": {
             "status": {
@@ -11504,7 +11515,7 @@
                 "connectError": "Bağlanmada hata oluştu",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Depolarınız Ever Works tarafından yönetilen GitHub kuruluşunda oluşturulur, hiçbir şey bağlamanız gerekmez. Bunu ilk kurulumda “Depolama” altından değiştirebilirsiniz."
                 }
             },
             "settings": {
@@ -12029,7 +12040,7 @@
             "create": "Oluştur",
             "createMore": "Diğer…",
             "activityIndicator": "İş oluşturuluyor",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "{count} okunmamış mesaj",
             "navigation": {
                 "dashboard": "Pano",
                 "inbox": "Gelen kutusu",
@@ -12062,8 +12073,10 @@
                 "helpDocs": "Yardım & Belgeler",
                 "support": "Destek",
                 "keyboardShortcuts": "Klavye Kısayolları",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Faturalama",
+                "usageCredits": "Kullanım ve Krediler",
+                "docsSite": "Belge sitesi",
+                "about": "Ever Works hakkında"
             },
             "signOut": "Çıkış Yap",
             "signingOut": "Çıkış yapılıyor..."
@@ -12092,13 +12105,17 @@
                 "confirmPlaceholder": "E-postanızı girin",
                 "confirmButton": "Evet, Hesabımı Sil",
                 "deleting": "Siliniyor...",
-                "cancel": "İptal"
+                "cancel": "İptal",
+                "emailLinkHint": "E-postayla onaylamayı mı tercih edersiniz, yoksa hesabınıza giremiyor musunuz?",
+                "emailLinkAction": "E-postayla silme bağlantısı alın"
             },
             "messages": {
                 "confirmEmail": "Lütfen onaylamak için e-postanızı doğru girin",
                 "deleteSuccess": "Hesap başarıyla silindi",
                 "deleteFailed": "Hesap silinemedi",
-                "unexpectedError": "Beklenmeyen bir hata oluştu"
+                "unexpectedError": "Beklenmeyen bir hata oluştu",
+                "previewFailed": "Nelerin silineceği yüklenemedi. Hesabı yine de silebilirsiniz.",
+                "billingCancelFailed": "Aboneliğinizi ödeme sağlayıcısında iptal edemedik, bu nedenle hiçbir şey silinmedi. Lütfen birkaç dakika sonra tekrar deneyin."
             }
         },
         "aiChat": {
@@ -12367,11 +12384,11 @@
             "disable": "Devre dışı bırak",
             "settings": "Ayarlar",
             "saveSettings": "Ayarları Kaydet",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "Kaydet ve doğrula",
+            "verifiesOnSaveHint": "Bu eklentiyi kaydetmek bağlantıyı sınar ve küme/hesap bilgilerini gösterir.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "Bağlantı doğrulandı.",
+            "verifyNoIngressClasses": "Bu kümede IngressClass bulunamadı. ingress-nginx veya Traefik yükleyin, ardından yenilemek için tekrar kaydedin.",
             "settingsTitle": "Eklenti Ayarları",
             "settingsSaved": "Ayarlar başarıyla kaydedildi",
             "noSettings": "Bu eklentinin yapılandırılabilir ayarı yok",
@@ -12432,21 +12449,21 @@
                 "modify": "Değiştir",
                 "cancel": "İptal",
                 "enterNewValue": "Yeni değer girin...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "örn. nginx",
+                "clusterIngressClassUseDefault": "Kümenin varsayılanı",
+                "clusterIngressClassDefault": "varsayılan",
+                "clusterIngressClassUnknown": "bilinmeyen denetleyici",
+                "clusterIngressClassPreVerify": "Bu kümenin IngressClass listesini algılamak için “Kaydet ve doğrula” seçeneğini kullanın. Kümenin varsayılanı için boş bırakın.",
+                "clusterIngressClassEmpty": "Ingress denetleyicisi algılanmadı. Kümenize ingress-nginx, Traefik veya başka bir denetleyici yükleyin, ardından bu listeyi yenilemek için tekrar kaydedin.",
+                "githubPackagesOAuthConnect": "GitHub ile yetkilendir (read:packages)",
+                "githubPackagesOAuthFailed": "GitHub yetkilendirmesi başlatılamadı. Yeniden deneyin veya bir PAT’yi elle yapıştırın.",
+                "githubPackagesTokenTooBroad": "Bu jeton ayrıca {scopes} yetkisi taşıyor, bu yüzden dağıtımlar artık onu kullanmıyor. Salt okunur bir jetonla değiştirmek için GitHub ile yeniden yetkilendirin.",
+                "githubConnectHint": "Bu eklentiyi yapılandırmadan önce panodan bir GitHub hesabı bağlayın.",
+                "personalAccount": "(kişisel)",
+                "organizations": "Kuruluşlar",
+                "pickOwnerFirst": "Önce bir sahip seçin.",
+                "loadingRepos": "Depolar yükleniyor…",
+                "selectRepo": "Bir depo seçin"
             },
             "oauth": {
                 "title": "Hesap Bağlantısı",
@@ -12493,7 +12510,7 @@
                 "saveFailed": "Kaydetme başarısız.",
                 "removeLabel": "{login} öğesini kaldır"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Eklenti etkinleştirilemedi"
         },
         "templates": {
             "title": "Şablonlar",
@@ -12863,23 +12880,24 @@
                 "roleLead": "Lider",
                 "roleMember": "Üye",
                 "emptyRoster": "Henüz üye yok — bu ekibe Ajanlar veya ekip arkadaşları ekleyin.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "Kaynaklar",
+                "resourcesSubtitle": "Bu ekibe ait Work’ler, ajanlar ve diğerleri.",
+                "emptyResources": "Henüz eklenmiş kaynak yok. Bu ekibin sahip olduğu Work’leri veya Ajanları ekleyin.",
+                "addResourceCta": "Kaynak ekle",
+                "addResourceTypeLabel": "Tür",
+                "addResourceSelectLabel": "Kaynak",
+                "addResourceSearchPlaceholder": "Ara…",
+                "addResourceSubmit": "Ekle",
+                "attaching": "Ekleniyor…",
+                "removeResource": "Kaldır",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
+                "resourceTypeAgent": "Ajan",
                 "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupAgent": "Ajanlar",
+                "resourceGroupMission": "Misyonlar",
+                "resourceGroupIdea": "Fikirler",
+                "resourceGroupTask": "Görevler",
+                "resourceGroupGoal": "Hedefler"
             },
             "settings": {
                 "title": "Ekip Ayarları",
@@ -12902,8 +12920,8 @@
                 "deleteFailed": "Ekip silinemedi",
                 "memberAddFailed": "Üye eklenemedi",
                 "memberRemoveFailed": "Üye kaldırılamadı",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "Kaynak eklenemedi",
+                "resourceDetachFailed": "Kaynak kaldırılamadı"
             }
         },
         "orgChartPage": {
@@ -13530,21 +13548,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Ajanlar",
+            "add": "Ekle",
+            "viewAll": "Tümünü görüntüle ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Henüz hiç Ajan yok.",
+                "subtitleLink": "İlk Ajanınızı oluşturun",
+                "subtitleSuffix": "ve tekrarlayan işleri ona devredin."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "Çalışma alanı",
+                "mission": "Misyon",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "Fikir"
             },
-            "cadence": "every {cadence}"
+            "cadence": "her {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13561,41 +13579,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Kiracı çalıştırma ortamı izin listesi",
+            "subtitle": "İş çalıştırma ortamı sağlayıcılarının izin listesi üzerinde, operatörün yönettiği kiracıya özel katman. Boşsa kiracı genel izin listesini devralır. Değişiklikler, dağıtıcı çalıştırma ortamını bir sonraki belirleyişinde geçerli olur ve denetim kaydına yazılır.",
+            "gatingDisabledBanner": "Kiracıya özel kısıtlama devre dışı. Aşağıdaki liste korunur, ancak EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true ayarlanana kadar yok sayılır.",
+            "emptyInheritBanner": "Kiracı genel izin listesini devralır (kiracıya özel kısıtlama yok).",
+            "restrictedBanner": "Kiracı şunlarla sınırlı: {providers}.",
+            "pickerLabel": "İzin verilen sağlayıcılar",
+            "pickerHelper": "Bu kiracının seçmesine izin verilen tüm iş çalıştırma ortamı sağlayıcılarını seçin. Kaydetmek, listenin tamamını tek seferde değiştirir. Temizlemek, kiracıya özel katmanı boşaltır ve kiracı genel izin listesine döner.",
+            "savedListLabel": "Şu anda kayıtlı",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "İzin listesini kaydet",
+                "clear": "Temizle (genel listeyi devral)",
+                "removeProvider": "{provider} sağlayıcısını kaldır"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Kiracı çalıştırma ortamı izin listesi kaydedildi",
+                "saveError": "Kiracı çalıştırma ortamı izin listesi kaydedilemedi",
+                "deleteSuccess": "Sağlayıcı, kiracının izin listesinden kaldırıldı",
+                "deleteError": "Sağlayıcı, kiracının izin listesinden kaldırılamadı",
+                "noProviders": "Kiracıya özel izin listesinde sağlayıcı yok."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "Bağlanıyor…",
+            "stateAttached": "Canlı",
+            "stateEnded": "Oturum sona erdi ({reason})",
+            "stateCannotConnect": "Bağlanılamıyor: bu çalıştırma için terminal akışı kullanılamıyor.",
+            "stateRefused": "Bu terminale erişiminiz yok.",
+            "readOnly": "salt okunur",
+            "reconnect": "Yeniden bağlan",
+            "waitingForOutput": "Çıktı bekleniyor…",
+            "noRuns": "Henüz çalıştırma yok. Terminaller ajan çalıştırmalarına bağlanır.",
+            "runPickerLabel": "Çalıştırma",
+            "startSession": "Oturumu başlat",
+            "startingSession": "Başlatılıyor…",
+            "startFailed": "Bu çalıştırma için terminal oturumu başlatılamadı."
         },
         "jobRuntimeBanner": {
             "title": "Arka plan işleri için çalıştırma ortamı yapılandırılmamış.",
@@ -13901,7 +13919,8 @@
                 "needsYou": "sizi bekliyor",
                 "workingNow": "şu anda çalışıyor",
                 "doneToday": "bugün tamamlandı",
-                "failedToday": "bugün başarısız oldu"
+                "failedToday": "bugün başarısız oldu",
+                "title": "Bir bakışta bugün"
             },
             "thisWeek": {
                 "title": "Bu hafta",
@@ -13984,7 +14003,7 @@
             "controlTooltip": "Ever apps ve uygulamalarınız",
             "panelTitle": "Uygulamalar",
             "sectionPinned": "Sabitlenenler",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ever uygulamaları",
             "sectionWorks": "Uygulamalarınız",
             "chipCurrent": "Buradasınız",
             "chipBeta": "Beta",
@@ -14192,6 +14211,16 @@
                 "removeFilter": "Filtreyi kaldır",
                 "close": "Kapat"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "{used, number} üyeniz var. Lisansınız {covered, number} üyeyi kapsıyor.",
+            "overLicenceDetail": "{gap, plural, one {# üye} other {# üye}} ekleyin: üye başına aylık ${price, number}.",
+            "noLicence": "{used, number} üyeniz var. AGPL kapsamında ücretsiz.",
+            "noLicenceDetail": "İşletmeniz için mi kullanıyorsunuz? Bir lisans {included, number} üyeyi kapsar; her ek üye için aylık ${price, number} ödenir.",
+            "addMembers": "Üye ekle",
+            "seeLicences": "Lisansları görüntüle",
+            "opensInNewTab": "(yeni sekmede açılır)",
+            "dismiss": "Kapat"
         }
     },
     "layout": {

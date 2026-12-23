@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "{approved} acties goedgekeurd, {skipped} al beslist",
                 "bulkApprovedExcluded": "{approved} acties goedgekeurd; {excluded} vereisen een afzonderlijk besluit",
                 "error": "Er is iets misgegaan. Probeer het opnieuw."
+            },
+            "seeAll": "Alle beslissingen bekijken",
+            "proposal": {
+                "fileEdit": "Voorgestelde nieuwe versie van {file} ({bytes} bytes): wordt precies zo opgeslagen als hier getoond wanneer je goedkeurt",
+                "escalation": "Sluit escalatie {id}. Door goed te keuren start het werk dat erop wachtte niet opnieuw."
             }
         },
         "inbox": {
@@ -3407,12 +3412,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Huidige uitgaven",
+            "cap": "Maandlimiet",
+            "noCap": "Geen limiet ingesteld",
+            "percentUsed": "{percent}% gebruikt",
+            "blocked": "Boven de limiet: geblokkeerd",
+            "overCap": "Boven de limiet",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3881,7 +3886,8 @@
                 "title": "Meldingen",
                 "empty": "Geen nieuwe meldingen",
                 "fetchFailed": "Kon meldingen niet laden",
-                "dismissFailed": "Kon melding niet sluiten"
+                "dismissFailed": "Kon melding niet sluiten",
+                "settingsLink": "Meldingsinstellingen →"
             },
             "help": {
                 "title": "Help & bronnen",
@@ -3909,7 +3915,11 @@
                     "search": "Werken doorzoeken",
                     "newWork": "Nieuw werk maken",
                     "help": "Help openen",
-                    "hint": "Gebruik Cmd op Mac of Ctrl op Windows/Linux"
+                    "hint": "Gebruik Cmd op Mac of Ctrl op Windows/Linux",
+                    "palette": "Zoeken en opdrachten openen",
+                    "paletteSlash": "Zoeken en opdrachten openen (buiten tekstvelden)",
+                    "paletteNavigate": "Door de zoekresultaten bewegen",
+                    "paletteFilter": "Zoekresultaten beperken tot één groep"
                 },
                 "links": {
                     "title": "Bronnen",
@@ -4603,7 +4613,7 @@
                 "pinLimit": "Zes pins is het maximum. Zet er eerst een uit.",
                 "moveUp": "Omhoog",
                 "moveDown": "Omlaag",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ever-apps",
                 "sectionWorksShort": "Jouw apps",
                 "exposureOffAction": "Verborgen door het Werk · Zet dit aan in de instellingen van het Werk",
                 "showToggleLabel": "{name} weergeven",
@@ -6697,18 +6707,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Totaal missies",
+            "totalIdeas": "Totaal ideeën",
             "totalWorks": "Totaal werken",
             "totalItems": "Totaal items",
             "activeWebsites": "Actieve websites",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Uitgaven deze maand",
             "fromLastMonth": "van afgelopen maand",
             "teams": "Teams",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Agenten",
+            "agentsActive": "{count} actief",
+            "tasksInFlight": "Lopende taken",
+            "tasksBlocked": "{count} geblokkeerd",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6738,7 +6748,8 @@
                     "title": "Budget overschreden",
                     "subtitle": "De accountuitgaven hebben hun limiet bereikt"
                 }
-            }
+            },
+            "alsoBroken": "Ook met problemen"
         },
         "soon": {
             "title": "Binnenkort",
@@ -6766,28 +6777,28 @@
             "ranLabel": "Vandaag al uitgevoerd"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Platformgebruik",
             "description": "Uitgaven van alle gebruikers en alle werken voor de huidige periode. Alleen voor zelf-hostende beheerders.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
-            "columnWork": "Werk",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "totalSpend": "Totale uitgaven: {amount}",
+            "empty": "Geen gebruik geregistreerd in deze periode.",
+            "columnUser": "Gebruiker",
+            "columnEmail": "E-mail",
+            "columnWork": "Work",
+            "columnUnits": "Eenheden",
+            "columnCost": "Kosten",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "Uitgaven in {period}",
+            "overviewProgressLabel": "{percent}% van de limiet van {cap}",
+            "overviewOverageSuffix": " (overschrijding toegestaan)",
+            "overviewEmpty": "Geen maandlimiet ingesteld. Voeg er een toe in Budgetten en gebruik om waarschuwingen in te schakelen.",
+            "topPluginsTitle": "Plug-ins met de hoogste uitgaven",
+            "topPluginsEmpty": "Nog geen gebruik geregistreerd in deze periode.",
+            "trendTitle": "Dagelijkse uitgaven: {period}",
+            "trendEmpty": "Nog geen gebruik geregistreerd in deze periode.",
+            "trendDayLabel": "Dag {day}"
         },
         "workCard": {
             "status": {
@@ -11504,7 +11515,7 @@
                 "connectError": "Verbinding mislukt",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Je repository’s worden aangemaakt in de GitHub-organisatie die Ever Works beheert. Je hoeft niets te koppelen. Je kunt dit wijzigen in de onboarding onder Opslag."
                 }
             },
             "settings": {
@@ -12029,7 +12040,7 @@
             "create": "Maken",
             "createMore": "Meer…",
             "activityIndicator": "Werk genereren",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "Ongelezen berichten: {count}",
             "navigation": {
                 "dashboard": "Dashboard",
                 "inbox": "Inbox",
@@ -12062,8 +12073,10 @@
                 "helpDocs": "Hulp en documentatie",
                 "support": "Ondersteuning",
                 "keyboardShortcuts": "Toetsencombinaties",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Facturering",
+                "usageCredits": "Gebruik en credits",
+                "docsSite": "Documentatiesite",
+                "about": "Over Ever Works"
             },
             "signOut": "Afmelden",
             "signingOut": "Aan het afmelden..."
@@ -12092,13 +12105,17 @@
                 "confirmPlaceholder": "Voer je e-mail in",
                 "confirmButton": "Ja, verwijder mijn account",
                 "deleting": "Verwijderen...",
-                "cancel": "Annuleren"
+                "cancel": "Annuleren",
+                "emailLinkHint": "Liever bevestigen via e-mail, of kun je niet meer inloggen?",
+                "emailLinkAction": "Ontvang een verwijderlink via e-mail"
             },
             "messages": {
                 "confirmEmail": "Voer je e-mail correct in om te bevestigen",
                 "deleteSuccess": "Account succesvol verwijderd",
                 "deleteFailed": "Account verwijderen mislukt",
-                "unexpectedError": "Er is een onverwachte fout opgetreden"
+                "unexpectedError": "Er is een onverwachte fout opgetreden",
+                "previewFailed": "Er kon niet worden geladen wat er wordt verwijderd. Je kunt het account nog steeds verwijderen.",
+                "billingCancelFailed": "We konden je abonnement niet opzeggen bij de betaalprovider, dus er is niets verwijderd. Probeer het over een paar minuten opnieuw."
             }
         },
         "aiChat": {
@@ -12367,11 +12384,11 @@
             "disable": "Uitschakelen",
             "settings": "Instellingen",
             "saveSettings": "Instellingen opslaan",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "Opslaan en verifiëren",
+            "verifiesOnSaveHint": "Bij het opslaan van deze plug-in wordt de verbinding getest en zie je informatie over het cluster of het account.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "Verbinding geverifieerd.",
+            "verifyNoIngressClasses": "Geen IngressClass gevonden op dit cluster. Installeer ingress-nginx of Traefik en sla daarna opnieuw op om te vernieuwen.",
             "settingsTitle": "Plug-ininstellingen",
             "settingsSaved": "Instellingen succesvol opgeslagen",
             "noSettings": "Deze plug-in heeft geen configureerbare instellingen",
@@ -12432,21 +12449,21 @@
                 "modify": "Wijzigen",
                 "cancel": "Annuleren",
                 "enterNewValue": "Nieuwe waarde invoeren...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "bijv. nginx",
+                "clusterIngressClassUseDefault": "Standaard van het cluster",
+                "clusterIngressClassDefault": "standaard",
+                "clusterIngressClassUnknown": "onbekende controller",
+                "clusterIngressClassPreVerify": "Kies Opslaan en verifiëren om de IngressClass-lijst van dit cluster op te halen. Laat leeg voor de standaard van het cluster.",
+                "clusterIngressClassEmpty": "Geen ingress-controller gevonden. Installeer ingress-nginx, Traefik of een andere controller in je cluster en sla daarna opnieuw op om deze lijst te vernieuwen.",
+                "githubPackagesOAuthConnect": "Autoriseren met GitHub (read:packages)",
+                "githubPackagesOAuthFailed": "De GitHub-autorisatie kon niet worden gestart. Probeer het opnieuw of plak handmatig een PAT.",
+                "githubPackagesTokenTooBroad": "Dit token heeft ook {scopes}, dus deployments gebruiken het niet meer. Autoriseer opnieuw met GitHub om het te vervangen door een token met alleen leesrechten.",
+                "githubConnectHint": "Koppel een GitHub-account vanuit het dashboard voordat je deze plug-in configureert.",
+                "personalAccount": "(persoonlijk)",
+                "organizations": "Organisaties",
+                "pickOwnerFirst": "Kies eerst een eigenaar.",
+                "loadingRepos": "Repository’s laden…",
+                "selectRepo": "Selecteer een repository"
             },
             "oauth": {
                 "title": "Accountverbinding",
@@ -12493,7 +12510,7 @@
                 "saveFailed": "Opslaan mislukt.",
                 "removeLabel": "Verwijder {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "De plug-in kon niet worden ingeschakeld"
         },
         "templates": {
             "title": "Sjablonen",
@@ -12863,23 +12880,24 @@
                 "roleLead": "Lead",
                 "roleMember": "Lid",
                 "emptyRoster": "Nog geen leden — voeg Agenten of teamgenoten toe aan dit team.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
+                "resourcesTitle": "Bronnen",
+                "resourcesSubtitle": "Works, agents en meer die bij dit team horen.",
+                "emptyResources": "Nog geen bronnen gekoppeld. Koppel Works of agents die van dit team zijn.",
+                "addResourceCta": "Een bron koppelen",
                 "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "addResourceSelectLabel": "Bron",
+                "addResourceSearchPlaceholder": "Zoeken…",
+                "addResourceSubmit": "Koppelen",
+                "attaching": "Koppelen…",
+                "removeResource": "Verwijderen",
                 "resourceTypeWork": "Work",
                 "resourceTypeAgent": "Agent",
                 "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupAgent": "Agenten",
+                "resourceGroupMission": "Missies",
+                "resourceGroupIdea": "Ideeën",
+                "resourceGroupTask": "Taken",
+                "resourceGroupGoal": "Doelen"
             },
             "settings": {
                 "title": "Teaminstellingen",
@@ -12902,8 +12920,8 @@
                 "deleteFailed": "Kon het team niet verwijderen",
                 "memberAddFailed": "Kon het lid niet toevoegen",
                 "memberRemoveFailed": "Kon het lid niet verwijderen",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "De bron kon niet worden gekoppeld",
+                "resourceDetachFailed": "De bron kon niet worden verwijderd"
             }
         },
         "orgChartPage": {
@@ -13530,21 +13548,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Agenten",
+            "add": "Toevoegen",
+            "viewAll": "Alle bekijken ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Nog geen Agenten.",
+                "subtitleLink": "Maak je eerste Agent aan",
+                "subtitleSuffix": "om terugkerend werk te delegeren."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "Werkruimte",
+                "mission": "Missie",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "Idee"
             },
-            "cadence": "every {cadence}"
+            "cadence": "elke {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13561,41 +13579,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Lijst met toegestane runtimes van de tenant",
+            "subtitle": "Eigen lijst per tenant, beheerd door de operator, boven op de lijst met toegestane job-runtimeproviders. Leeg betekent dat de tenant de globale lijst overneemt. Wijzigingen gelten vanaf de volgende keer dat de dispatcher een runtime bepaalt en worden geaudit.",
+            "gatingDisabledBanner": "Beperking per tenant is uitgeschakeld. De lijst hieronder blijft bewaard, maar wordt genegeerd totdat EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true is ingesteld.",
+            "emptyInheritBanner": "De tenant neemt de globale lijst over (geen beperking voor deze tenant).",
+            "restrictedBanner": "Tenant beperkt tot: {providers}.",
+            "pickerLabel": "Toegestane providers",
+            "pickerHelper": "Selecteer alle job-runtimeproviders die deze tenant mag kiezen. Opslaan vervangt de hele lijst in één keer. Wissen maakt de eigen lijst leeg, zodat de tenant terugvalt op de globale lijst.",
+            "savedListLabel": "Nu opgeslagen",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Lijst opslaan",
+                "clear": "Wissen (globale lijst overnemen)",
+                "removeProvider": "{provider} verwijderen"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Lijst met toegestane runtimes van de tenant opgeslagen",
+                "saveError": "De lijst met toegestane runtimes van de tenant kon niet worden opgeslagen",
+                "deleteSuccess": "Provider verwijderd uit de lijst van de tenant",
+                "deleteError": "De provider kon niet uit de lijst van de tenant worden verwijderd",
+                "noProviders": "Geen providers in de lijst van deze tenant."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
+            "stateStarting": "Verbinden…",
             "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateEnded": "Sessie beëindigd ({reason})",
+            "stateCannotConnect": "Verbinden is niet mogelijk: voor deze uitvoering is geen live terminal beschikbaar.",
+            "stateRefused": "Je hebt geen toegang tot deze terminal.",
+            "readOnly": "alleen-lezen",
+            "reconnect": "Opnieuw verbinden",
+            "waitingForOutput": "Wachten op uitvoer…",
+            "noRuns": "Nog geen uitvoeringen. Terminals maken verbinding met de uitvoeringen van agents.",
+            "runPickerLabel": "Uitvoering",
+            "startSession": "Sessie starten",
+            "startingSession": "Starten…",
+            "startFailed": "Er kon geen terminalsessie worden gestart voor deze uitvoering."
         },
         "jobRuntimeBanner": {
             "title": "De job-runtime voor achtergrondjobs is niet geconfigureerd.",
@@ -13901,7 +13919,8 @@
                 "needsYou": "wachtend op jou",
                 "workingNow": "nu aan het werk",
                 "doneToday": "vandaag voltooid",
-                "failedToday": "vandaag mislukt"
+                "failedToday": "vandaag mislukt",
+                "title": "Vandaag in één oogopslag"
             },
             "thisWeek": {
                 "title": "Deze week",
@@ -13984,7 +14003,7 @@
             "controlTooltip": "Ever apps en je apps",
             "panelTitle": "Apps",
             "sectionPinned": "Vastgezet",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ever-apps",
             "sectionWorks": "Jouw apps",
             "chipCurrent": "Je bent hier",
             "chipBeta": "Bèta",
@@ -14192,6 +14211,16 @@
                 "removeFilter": "Filter verwijderen",
                 "close": "Sluiten"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "Je hebt {used, number} leden. Je licentie dekt er {covered, number}.",
+            "overLicenceDetail": "Voeg {gap, plural, one {# lid} other {# leden}} toe: ${price, number} per lid per maand.",
+            "noLicence": "Je hebt {used, number} leden. Gratis onder de AGPL.",
+            "noLicenceDetail": "Gebruik je het voor je bedrijf? Een licentie dekt {included, number} leden, en elk extra lid kost ${price, number} per maand.",
+            "addMembers": "Leden toevoegen",
+            "seeLicences": "Licenties bekijken",
+            "opensInNewTab": "(opent in een nieuw tabblad)",
+            "dismiss": "Sluiten"
         }
     },
     "layout": {

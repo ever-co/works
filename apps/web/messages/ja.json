@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "{approved} 件のアクションを承認、{skipped} 件は決定済み",
                 "bulkApprovedExcluded": "{approved} 件を承認しました。{excluded} 件は個別の判断が必要です",
                 "error": "問題が発生しました。もう一度お試しください。"
+            },
+            "seeAll": "すべての判断を見る",
+            "proposal": {
+                "fileEdit": "{file} の新しい内容の提案 ({bytes} バイト): 承認すると、表示どおりに書き込まれます",
+                "escalation": "エスカレーション {id} を終了します。承認しても、その回答を待っていた作業は再開されません。"
             }
         },
         "inbox": {
@@ -3407,12 +3412,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "現在の支出",
+            "cap": "月間上限",
+            "noCap": "上限は未設定",
+            "percentUsed": "{percent}% 使用済み",
+            "blocked": "上限超過: ブロック中",
+            "overCap": "上限超過",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3881,7 +3886,8 @@
                 "title": "通知",
                 "empty": "新しい通知はありません",
                 "fetchFailed": "通知の読み込みに失敗しました",
-                "dismissFailed": "通知の非表示に失敗しました"
+                "dismissFailed": "通知の非表示に失敗しました",
+                "settingsLink": "通知設定 →"
             },
             "help": {
                 "title": "ヘルプとリソース",
@@ -3909,7 +3915,11 @@
                     "search": "ワークを検索",
                     "newWork": "新しいワークを作成",
                     "help": "ヘルプを開く",
-                    "hint": "Mac では Cmd、Windows/Linux では Ctrl を使用"
+                    "hint": "Mac では Cmd、Windows/Linux では Ctrl を使用",
+                    "palette": "検索とコマンドを開く",
+                    "paletteSlash": "検索とコマンドを開く (テキスト入力欄以外)",
+                    "paletteNavigate": "検索結果を移動",
+                    "paletteFilter": "検索結果を 1 つのグループに絞り込む"
                 },
                 "links": {
                     "title": "リソース",
@@ -4603,7 +4613,7 @@
                 "pinLimit": "ピン留めは 6 件までです。先に 1 件を解除してください。",
                 "moveUp": "上へ移動",
                 "moveDown": "下へ移動",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ever のアプリ",
                 "sectionWorksShort": "あなたのアプリ",
                 "exposureOffAction": "ワークで非表示 · ワークの設定でオンにしてください",
                 "showToggleLabel": "{name} を表示",
@@ -6697,18 +6707,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "ミッションの合計",
+            "totalIdeas": "アイデアの合計",
             "totalWorks": "ワークの合計",
             "totalItems": "項目の合計",
             "activeWebsites": "アクティブなウェブサイト",
-            "monthSpend": "Month Spend",
+            "monthSpend": "今月の支出",
             "fromLastMonth": "先月から",
             "teams": "チーム",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "エージェント",
+            "agentsActive": "{count} 件が有効",
+            "tasksInFlight": "進行中のタスク",
+            "tasksBlocked": "{count} 件がブロック中",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6738,7 +6748,8 @@
                     "title": "予算を超過しました",
                     "subtitle": "アカウントの支出が上限に達しました"
                 }
-            }
+            },
+            "alsoBroken": "その他の問題"
         },
         "soon": {
             "title": "近日予定",
@@ -6766,28 +6777,28 @@
             "ranLabel": "今日すでに実行済み"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "プラットフォームの使用量",
             "description": "現在の期間における、全ユーザー・全ワークの支出です。セルフホストの運営者のみ。",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
-            "columnWork": "ワーク",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "totalSpend": "支出の合計: {amount}",
+            "empty": "この期間の使用記録はありません。",
+            "columnUser": "ユーザー",
+            "columnEmail": "メール",
+            "columnWork": "Work",
+            "columnUnits": "ユニット数",
+            "columnCost": "コスト",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "{period} の支出",
+            "overviewProgressLabel": "上限 {cap} の {percent}%",
+            "overviewOverageSuffix": " (超過を許可)",
+            "overviewEmpty": "月間上限が設定されていません。アラートを有効にするには、「予算と使用量」で追加してください。",
+            "topPluginsTitle": "支出の多いプラグイン",
+            "topPluginsEmpty": "この期間の使用記録はまだありません。",
+            "trendTitle": "日別の支出: {period}",
+            "trendEmpty": "この期間の使用記録はまだありません。",
+            "trendDayLabel": "{day} 日"
         },
         "workCard": {
             "status": {
@@ -11504,7 +11515,7 @@
                 "connectError": "接続に失敗しました",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "リポジトリは Ever Works が管理する GitHub 組織に作成されるため、接続は不要です。変更するには、オンボーディングの「ストレージ」を開いてください。"
                 }
             },
             "settings": {
@@ -12029,7 +12040,7 @@
             "create": "作成",
             "createMore": "その他…",
             "activityIndicator": "ワーク生成中",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "未読メッセージ {count} 件",
             "navigation": {
                 "dashboard": "ダッシュボード",
                 "inbox": "受信トレイ",
@@ -12062,8 +12073,10 @@
                 "helpDocs": "ヘルプとドキュメント",
                 "support": "サポート",
                 "keyboardShortcuts": "キーボードショートカット",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "請求",
+                "usageCredits": "使用量とクレジット",
+                "docsSite": "ドキュメントサイト",
+                "about": "Ever Works について"
             },
             "signOut": "サインアウト",
             "signingOut": "サインアウト中..."
@@ -12092,13 +12105,17 @@
                 "confirmPlaceholder": "メールアドレスを入力",
                 "confirmButton": "はい、アカウントを削除",
                 "deleting": "削除中...",
-                "cancel": "キャンセル"
+                "cancel": "キャンセル",
+                "emailLinkHint": "メールで確認したい場合や、サインインできない場合",
+                "emailLinkAction": "削除リンクをメールで受け取る"
             },
             "messages": {
                 "confirmEmail": "確認のため正しいメールアドレスを入力してください",
                 "deleteSuccess": "アカウントが正常に削除されました",
                 "deleteFailed": "アカウントの削除に失敗しました",
-                "unexpectedError": "予期しないエラーが発生しました"
+                "unexpectedError": "予期しないエラーが発生しました",
+                "previewFailed": "削除される内容を読み込めませんでした。アカウントの削除は引き続き可能です。",
+                "billingCancelFailed": "決済代行会社でサブスクリプションをキャンセルできなかったため、何も削除されていません。数分後にもう一度お試しください。"
             }
         },
         "aiChat": {
@@ -12367,11 +12384,11 @@
             "disable": "無効化",
             "settings": "設定",
             "saveSettings": "設定を保存",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "保存して確認",
+            "verifiesOnSaveHint": "このプラグインを保存すると、接続がテストされ、クラスターとアカウントの情報が表示されます。",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "接続を確認しました。",
+            "verifyNoIngressClasses": "このクラスターに IngressClass が見つかりません。ingress-nginx または Traefik をインストールしてから、もう一度保存して更新してください。",
             "settingsTitle": "プラグイン設定",
             "settingsSaved": "設定が正常に保存されました",
             "noSettings": "このプラグインには構成可能な設定がありません",
@@ -12432,21 +12449,21 @@
                 "modify": "変更",
                 "cancel": "キャンセル",
                 "enterNewValue": "新しい値を入力...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "例: nginx",
+                "clusterIngressClassUseDefault": "クラスターのデフォルト",
+                "clusterIngressClassDefault": "デフォルト",
+                "clusterIngressClassUnknown": "不明なコントローラー",
+                "clusterIngressClassPreVerify": "「保存して確認」を実行すると、このクラスターの IngressClass の一覧を検出します。クラスターのデフォルトを使用する場合は空欄にしてください。",
+                "clusterIngressClassEmpty": "Ingress コントローラーが検出されませんでした。ingress-nginx、Traefik、または別のコントローラーをクラスターにインストールしてから、もう一度保存してこの一覧を更新してください。",
+                "githubPackagesOAuthConnect": "GitHub で認可 (read:packages)",
+                "githubPackagesOAuthFailed": "GitHub の認可を開始できませんでした。もう一度試すか、PAT を手動で貼り付けてください。",
+                "githubPackagesTokenTooBroad": "このトークンには {scopes} の権限も含まれているため、デプロイでは使用されなくなりました。もう一度 GitHub で認可して、読み取り専用のトークンに置き換えてください。",
+                "githubConnectHint": "このプラグインを設定する前に、ダッシュボードから GitHub アカウントを接続してください。",
+                "personalAccount": "(個人)",
+                "organizations": "組織",
+                "pickOwnerFirst": "先に所有者を選択してください。",
+                "loadingRepos": "リポジトリを読み込み中…",
+                "selectRepo": "リポジトリを選択"
             },
             "oauth": {
                 "title": "アカウント接続",
@@ -12493,7 +12510,7 @@
                 "saveFailed": "保存に失敗しました。",
                 "removeLabel": "{login} を削除"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "プラグインを有効にできませんでした"
         },
         "templates": {
             "title": "テンプレート",
@@ -12863,23 +12880,24 @@
                 "roleLead": "リード",
                 "roleMember": "メンバー",
                 "emptyRoster": "メンバーはまだいません。このチームにエージェントや同僚を追加しましょう。",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "リソース",
+                "resourcesSubtitle": "このチームに属する Work やエージェントなどです。",
+                "emptyResources": "まだリソースがありません。このチームが所有する Work やエージェントを紐付けてください。",
+                "addResourceCta": "リソースを紐付ける",
+                "addResourceTypeLabel": "種類",
+                "addResourceSelectLabel": "リソース",
+                "addResourceSearchPlaceholder": "検索…",
+                "addResourceSubmit": "紐付ける",
+                "attaching": "紐付けています…",
+                "removeResource": "外す",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
-                "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceTypeAgent": "エージェント",
+                "resourceGroupWork": "Work",
+                "resourceGroupAgent": "エージェント",
+                "resourceGroupMission": "ミッション",
+                "resourceGroupIdea": "アイデア",
+                "resourceGroupTask": "タスク",
+                "resourceGroupGoal": "ゴール"
             },
             "settings": {
                 "title": "チーム設定",
@@ -12902,8 +12920,8 @@
                 "deleteFailed": "チームを削除できませんでした",
                 "memberAddFailed": "メンバーを追加できませんでした",
                 "memberRemoveFailed": "メンバーを削除できませんでした",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "リソースを紐付けられませんでした",
+                "resourceDetachFailed": "リソースを外せませんでした"
             }
         },
         "orgChartPage": {
@@ -13530,21 +13548,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "エージェント",
+            "add": "追加",
+            "viewAll": "すべて表示 ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "まだエージェントがありません。",
+                "subtitleLink": "最初のエージェントを作成して",
+                "subtitleSuffix": "繰り返し発生する作業を任せましょう。"
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "ワークスペース",
+                "mission": "ミッション",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "アイデア"
             },
-            "cadence": "every {cadence}"
+            "cadence": "{cadence} ごと"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13561,41 +13579,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "テナントのランタイム許可リスト",
+            "subtitle": "運用者が設定する、ジョブ実行環境プロバイダーの許可リストに重ねるテナントごとのリストです。空の場合、テナントはグローバルの許可リストを継承します。変更はディスパッチャーが次に解決するときに有効になり、監査ログに記録されます。",
+            "gatingDisabledBanner": "テナントごとの制限は無効です。以下のリストは保持されますが、EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true になるまで無視されます。",
+            "emptyInheritBanner": "テナントはグローバルの許可リストを継承します (テナントごとの制限なし)。",
+            "restrictedBanner": "テナントが使用できるのは次に限られます: {providers}。",
+            "pickerLabel": "許可するプロバイダー",
+            "pickerHelper": "このテナントが選択できるジョブ実行環境プロバイダーをすべて選択してください。保存すると、リスト全体が一度に置き換わります。クリアするとこのリストが空になり、テナントはグローバルの許可リストに戻ります。",
+            "savedListLabel": "現在保存されている内容",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "許可リストを保存",
+                "clear": "クリア (グローバルを継承)",
+                "removeProvider": "{provider} を削除"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "テナントのランタイム許可リストを保存しました",
+                "saveError": "テナントのランタイム許可リストを保存できませんでした",
+                "deleteSuccess": "プロバイダーをテナントの許可リストから削除しました",
+                "deleteError": "プロバイダーをテナントの許可リストから削除できませんでした",
+                "noProviders": "テナントごとの許可リストにプロバイダーはありません。"
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "接続中…",
+            "stateAttached": "ライブ",
+            "stateEnded": "セッションが終了しました ({reason})",
+            "stateCannotConnect": "接続できません。この実行ではターミナルのストリーミングを利用できません。",
+            "stateRefused": "このターミナルへのアクセス権がありません。",
+            "readOnly": "読み取り専用",
+            "reconnect": "再接続",
+            "waitingForOutput": "出力を待っています…",
+            "noRuns": "まだ実行がありません。ターミナルはエージェントの実行に接続します。",
+            "runPickerLabel": "実行",
+            "startSession": "セッションを開始",
+            "startingSession": "開始中…",
+            "startFailed": "この実行のターミナルセッションを開始できませんでした。"
         },
         "jobRuntimeBanner": {
             "title": "バックグラウンドのジョブ実行環境が設定されていません。",
@@ -13901,7 +13919,8 @@
                 "needsYou": "対応が必要",
                 "workingNow": "現在作業中",
                 "doneToday": "今日完了",
-                "failedToday": "今日失敗"
+                "failedToday": "今日失敗",
+                "title": "今日の概要"
             },
             "thisWeek": {
                 "title": "今週",
@@ -13984,7 +14003,7 @@
             "controlTooltip": "Ever apps とあなたのアプリ",
             "panelTitle": "アプリ",
             "sectionPinned": "ピン留め",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ever のアプリ",
             "sectionWorks": "あなたのアプリ",
             "chipCurrent": "現在表示中",
             "chipBeta": "ベータ",
@@ -14192,6 +14211,16 @@
                 "removeFilter": "フィルターを解除",
                 "close": "閉じる"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "メンバーは {used, number} 人です。ライセンスの対象は {covered, number} 人までです。",
+            "overLicenceDetail": "{gap, plural, other {メンバーを # 人}}追加してください。メンバー 1 人あたり月額 ${price, number} です。",
+            "noLicence": "メンバーは {used, number} 人です。AGPL のもとで無料です。",
+            "noLicenceDetail": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 ${price, number} です。",
+            "addMembers": "メンバーを追加",
+            "seeLicences": "ライセンスを確認",
+            "opensInNewTab": "（新しいタブで開きます）",
+            "dismiss": "閉じる"
         }
     },
     "layout": {

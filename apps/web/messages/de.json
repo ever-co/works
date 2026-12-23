@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "{approved} Aktionen genehmigt, {skipped} bereits entschieden",
                 "bulkApprovedExcluded": "{approved} Aktionen genehmigt; {excluded} benötigen eine einzelne Entscheidung",
                 "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+            },
+            "seeAll": "Alle Entscheidungen ansehen",
+            "proposal": {
+                "fileEdit": "Vorgeschlagene neue Fassung von {file} ({bytes} Byte): wird bei Ihrer Freigabe genau so gespeichert, wie sie hier steht",
+                "escalation": "Schließt die Eskalation {id}. Mit der Freigabe wird die Arbeit, die darauf gewartet hat, nicht neu gestartet."
             }
         },
         "inbox": {
@@ -1140,7 +1145,7 @@
             "scope": {
                 "tenant": "Arbeitsbereich",
                 "mission": "Mission",
-                "work": "Arbeit",
+                "work": "Work",
                 "idea": "Idee"
             },
             "cadence": "alle {cadence}"
@@ -3438,12 +3443,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Aktuelle Ausgaben",
+            "cap": "Monatliches Limit",
+            "noCap": "Kein Limit festgelegt",
+            "percentUsed": "{percent}% genutzt",
+            "blocked": "Über dem Limit: blockiert",
+            "overCap": "Über dem Limit",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3912,7 +3917,8 @@
                 "title": "Benachrichtigungen",
                 "empty": "Keine neuen Benachrichtigungen",
                 "fetchFailed": "Laden der Benachrichtigungen fehlgeschlagen",
-                "dismissFailed": "Ausblenden der Benachrichtigung fehlgeschlagen"
+                "dismissFailed": "Ausblenden der Benachrichtigung fehlgeschlagen",
+                "settingsLink": "Benachrichtigungseinstellungen →"
             },
             "help": {
                 "title": "Hilfe & Ressourcen",
@@ -3940,7 +3946,11 @@
                     "search": "Werke durchsuchen",
                     "newWork": "Neues Werk erstellen",
                     "help": "Hilfe öffnen",
-                    "hint": "Cmd auf Mac oder Ctrl unter Windows/Linux verwenden"
+                    "hint": "Cmd auf Mac oder Ctrl unter Windows/Linux verwenden",
+                    "palette": "Suche & Befehle öffnen",
+                    "paletteSlash": "Suche & Befehle öffnen (außerhalb von Textfeldern)",
+                    "paletteNavigate": "Durch die Suchergebnisse bewegen",
+                    "paletteFilter": "Suchergebnisse auf eine Gruppe eingrenzen"
                 },
                 "links": {
                     "title": "Ressourcen",
@@ -4843,7 +4853,7 @@
                 "pinLimit": "Sechs Fixierungen sind das Maximum. Heben Sie zuerst eine auf.",
                 "moveUp": "Nach oben",
                 "moveDown": "Nach unten",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ever-Apps",
                 "sectionWorksShort": "Ihre Apps",
                 "exposureOffAction": "Vom Werk ausgeblendet · In den Einstellungen des Werks aktivieren",
                 "showToggleLabel": "{name} anzeigen",
@@ -6937,12 +6947,12 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Missionen insgesamt",
+            "totalIdeas": "Ideen insgesamt",
             "totalWorks": "Insgesamt Werke",
             "totalItems": "Insgesamt Einträge",
             "activeWebsites": "Aktive Websites",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Ausgaben in diesem Monat",
             "agents": "Agenten",
             "agentsActive": "{count} aktiv",
             "tasksInFlight": "Laufende Aufgaben",
@@ -6978,7 +6988,8 @@
                     "title": "Budget überschritten",
                     "subtitle": "Die Kontoausgaben haben ihr Limit erreicht"
                 }
-            }
+            },
+            "alsoBroken": "Ebenfalls gestört"
         },
         "soon": {
             "title": "Demnächst",
@@ -7013,7 +7024,7 @@
             "empty": "Keine Nutzung für diesen Zeitraum erfasst.",
             "columnUser": "Benutzer",
             "columnEmail": "E-Mail",
-            "columnWork": "Werk",
+            "columnWork": "Work",
             "columnUnits": "Einheiten",
             "columnCost": "Kosten",
             "loadFailed": "Admin-Nutzung konnte nicht geladen werden. Möglicherweise haben Sie keine Administratorzugriffsberechtigungen für die Plattform."
@@ -11743,7 +11754,7 @@
                 "connectError": "Verbindung fehlgeschlagen",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Ihre Repositories werden in der von Ever Works verwalteten GitHub-Organisation erstellt. Sie müssen nichts verbinden. Ändern können Sie das beim Onboarding unter Speicher."
                 }
             },
             "settings": {
@@ -12268,7 +12279,7 @@
             "create": "Erstellen",
             "createMore": "Mehr…",
             "activityIndicator": "Werk wird generiert",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "Ungelesene Nachrichten: {count}",
             "navigation": {
                 "dashboard": "Dashboard",
                 "inbox": "Posteingang",
@@ -12301,8 +12312,10 @@
                 "helpDocs": "Hilfe & Dokumentation",
                 "support": "Support",
                 "keyboardShortcuts": "Tastaturkürzel",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Abrechnung",
+                "usageCredits": "Nutzung & Credits",
+                "docsSite": "Dokumentations-Website",
+                "about": "Über Ever Works"
             },
             "signOut": "Abmelden",
             "signingOut": "Melden ab..."
@@ -12331,13 +12344,17 @@
                 "confirmPlaceholder": "Geben Sie Ihre E-Mail ein",
                 "confirmButton": "Ja, mein Konto löschen",
                 "deleting": "Lösche...",
-                "cancel": "Abbrechen"
+                "cancel": "Abbrechen",
+                "emailLinkHint": "Möchten Sie lieber per E-Mail bestätigen, oder können Sie sich nicht mehr anmelden?",
+                "emailLinkAction": "Löschlink per E-Mail erhalten"
             },
             "messages": {
                 "confirmEmail": "Bitte geben Sie Ihre E-Mail korrekt ein, um zu bestätigen",
                 "deleteSuccess": "Konto erfolgreich gelöscht",
                 "deleteFailed": "Konto konnte nicht gelöscht werden",
-                "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten"
+                "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten",
+                "previewFailed": "Es konnte nicht geladen werden, was gelöscht wird. Sie können das Konto trotzdem löschen.",
+                "billingCancelFailed": "Wir konnten Ihr Abonnement beim Zahlungsdienstleister nicht kündigen, daher wurde nichts gelöscht. Bitte versuchen Sie es in einigen Minuten erneut."
             }
         },
         "aiChat": {
@@ -12680,12 +12697,12 @@
                 "githubPackagesOAuthConnect": "Mit GitHub autorisieren (read:packages)",
                 "githubPackagesOAuthFailed": "GitHub-Autorisierung konnte nicht gestartet werden. Versuchen Sie es erneut oder fügen Sie manuell einen PAT hinzu.",
                 "githubPackagesTokenTooBroad": "Dieses Token hat zusätzlich {scopes} und wird daher nicht mehr für Deployments verwendet. Autorisieren Sie erneut mit GitHub, um es durch ein Nur-Lese-Token zu ersetzen.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "githubConnectHint": "Verbinden Sie im Dashboard ein GitHub-Konto, bevor Sie dieses Plugin konfigurieren.",
+                "personalAccount": "(persönlich)",
+                "organizations": "Organisationen",
+                "pickOwnerFirst": "Wählen Sie zuerst einen Besitzer aus.",
+                "loadingRepos": "Repositories werden geladen…",
+                "selectRepo": "Repository auswählen"
             },
             "oauth": {
                 "title": "Kontoverbindung",
@@ -12732,7 +12749,7 @@
                 "saveFailed": "Speichern fehlgeschlagen.",
                 "removeLabel": "{login} entfernen"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Das Plugin konnte nicht aktiviert werden"
         },
         "templates": {
             "title": "Vorlagen",
@@ -13098,23 +13115,24 @@
                 "roleLead": "Leitung",
                 "roleMember": "Mitglied",
                 "emptyRoster": "Noch keine Mitglieder – fügen Sie diesem Team Agenten oder Teamkollegen hinzu.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "Ressourcen",
+                "resourcesSubtitle": "Works, Agenten und mehr, die zu diesem Team gehören.",
+                "emptyResources": "Noch keine Ressourcen zugeordnet. Ordnen Sie Works oder Agenten zu, die diesem Team gehören.",
+                "addResourceCta": "Ressource zuordnen",
+                "addResourceTypeLabel": "Typ",
+                "addResourceSelectLabel": "Ressource",
+                "addResourceSearchPlaceholder": "Suchen…",
+                "addResourceSubmit": "Zuordnen",
+                "attaching": "Wird zugeordnet…",
+                "removeResource": "Entfernen",
                 "resourceTypeWork": "Work",
                 "resourceTypeAgent": "Agent",
                 "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupAgent": "Agenten",
+                "resourceGroupMission": "Missionen",
+                "resourceGroupIdea": "Ideen",
+                "resourceGroupTask": "Aufgaben",
+                "resourceGroupGoal": "Ziele"
             },
             "settings": {
                 "title": "Team-Einstellungen",
@@ -13137,8 +13155,8 @@
                 "deleteFailed": "Team konnte nicht gelöscht werden",
                 "memberAddFailed": "Mitglied konnte nicht hinzugefügt werden",
                 "memberRemoveFailed": "Mitglied konnte nicht entfernt werden",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "Die Ressource konnte nicht zugeordnet werden",
+                "resourceDetachFailed": "Die Ressource konnte nicht entfernt werden"
             }
         },
         "orgChartPage": {
@@ -13560,41 +13578,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Zulassungsliste der Laufzeitumgebungen für den Mandanten",
+            "subtitle": "Vom Betreiber verwaltetes Overlay pro Mandant über der Zulassungsliste der Anbieter für die Job-Laufzeitumgebung. Leer bedeutet, dass der Mandant die globale Zulassungsliste erbt. Änderungen gelten ab der nächsten Auflösung durch den Dispatcher und werden im Audit-Protokoll festgehalten.",
+            "gatingDisabledBanner": "Die Beschränkung pro Mandant ist deaktiviert. Die Liste unten bleibt erhalten, wird aber ignoriert, bis EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true gesetzt ist.",
+            "emptyInheritBanner": "Der Mandant erbt die globale Zulassungsliste (keine Beschränkung pro Mandant).",
+            "restrictedBanner": "Mandant beschränkt auf: {providers}.",
+            "pickerLabel": "Zugelassene Anbieter",
+            "pickerHelper": "Wählen Sie alle Anbieter der Job-Laufzeitumgebung aus, die dieser Mandant verwenden darf. Speichern ersetzt die ganze Liste in einem Schritt. Leeren entfernt das Overlay, sodass für den Mandanten wieder die globale Zulassungsliste gilt.",
+            "savedListLabel": "Derzeit gespeichert",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Zulassungsliste speichern",
+                "clear": "Leeren (globale Liste erben)",
+                "removeProvider": "{provider} entfernen"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Zulassungsliste der Laufzeitumgebungen für den Mandanten gespeichert",
+                "saveError": "Die Zulassungsliste der Laufzeitumgebungen für den Mandanten konnte nicht gespeichert werden",
+                "deleteSuccess": "Anbieter aus der Zulassungsliste des Mandanten entfernt",
+                "deleteError": "Der Anbieter konnte nicht aus der Zulassungsliste des Mandanten entfernt werden",
+                "noProviders": "Keine Anbieter in der Zulassungsliste dieses Mandanten."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
+            "stateStarting": "Wird verbunden…",
             "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateEnded": "Sitzung beendet ({reason})",
+            "stateCannotConnect": "Verbindung nicht möglich: Für diese Ausführung ist keine Live-Übertragung des Terminals verfügbar.",
+            "stateRefused": "Sie haben keinen Zugriff auf dieses Terminal.",
+            "readOnly": "schreibgeschützt",
+            "reconnect": "Erneut verbinden",
+            "waitingForOutput": "Warten auf Ausgabe…",
+            "noRuns": "Noch keine Ausführungen. Terminals verbinden sich mit den Ausführungen von Agenten.",
+            "runPickerLabel": "Ausführung",
+            "startSession": "Sitzung starten",
+            "startingSession": "Wird gestartet…",
+            "startFailed": "Für diese Ausführung konnte keine Terminal-Sitzung gestartet werden."
         },
         "jobRuntimeBanner": {
             "title": "Die Job-Laufzeitumgebung für Hintergrundjobs ist nicht konfiguriert.",
@@ -13900,7 +13918,8 @@
                 "needsYou": "offen bei Ihnen",
                 "workingNow": "gerade bei der Arbeit",
                 "doneToday": "heute abgeschlossen",
-                "failedToday": "heute fehlgeschlagen"
+                "failedToday": "heute fehlgeschlagen",
+                "title": "Der heutige Tag im Überblick"
             },
             "thisWeek": {
                 "title": "Diese Woche",
@@ -13983,7 +14002,7 @@
             "controlTooltip": "Ever apps und Ihre Apps",
             "panelTitle": "Apps",
             "sectionPinned": "Fixiert",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ever-Apps",
             "sectionWorks": "Ihre Apps",
             "chipCurrent": "Sie sind hier",
             "chipBeta": "Beta",
@@ -14191,6 +14210,16 @@
                 "removeFilter": "Filter entfernen",
                 "close": "Schließen"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "Sie haben {used, number} Mitglieder. Ihre Lizenz umfasst {covered, number}.",
+            "overLicenceDetail": "{gap, plural, one {# Mitglied} other {# Mitglieder}} hinzufügen: {price, number} $ pro Mitglied und Monat.",
+            "noLicence": "Sie haben {used, number} Mitglieder. Kostenlos unter der AGPL.",
+            "noLicenceDetail": "Sie nutzen es für Ihr Unternehmen? Eine Lizenz umfasst {included, number} Mitglieder, dazu {price, number} $ pro zusätzlichem Mitglied und Monat.",
+            "addMembers": "Mitglieder hinzufügen",
+            "seeLicences": "Lizenzen ansehen",
+            "opensInNewTab": "(öffnet in einem neuen Tab)",
+            "dismiss": "Ausblenden"
         }
     },
     "layout": {

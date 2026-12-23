@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "{approved}개 작업 승인, {skipped}개는 이미 결정됨",
                 "bulkApprovedExcluded": "{approved}개 작업을 승인했습니다. {excluded}개는 개별 결정이 필요합니다",
                 "error": "문제가 발생했습니다. 다시 시도해 주세요."
+            },
+            "seeAll": "모든 결정 보기",
+            "proposal": {
+                "fileEdit": "{file}의 새 내용 제안({bytes}바이트): 승인하면 표시된 그대로 기록됩니다",
+                "escalation": "에스컬레이션 {id}을(를) 종료합니다. 승인해도 이를 기다리던 작업이 다시 시작되지는 않습니다."
             }
         },
         "inbox": {
@@ -3407,12 +3412,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "현재 지출",
+            "cap": "월간 한도",
+            "noCap": "한도 설정 안 됨",
+            "percentUsed": "{percent}% 사용됨",
+            "blocked": "한도 초과: 차단됨",
+            "overCap": "한도 초과",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3881,7 +3886,8 @@
                 "title": "알림",
                 "empty": "새 알림 없음",
                 "fetchFailed": "알림 로드 실패",
-                "dismissFailed": "알림 삭제 실패"
+                "dismissFailed": "알림 삭제 실패",
+                "settingsLink": "알림 설정 →"
             },
             "help": {
                 "title": "도움말 & 자료",
@@ -3909,7 +3915,11 @@
                     "search": "워크 검색",
                     "newWork": "새 워크 생성",
                     "help": "도움말 열기",
-                    "hint": "Mac에서는 Cmd, Windows/Linux에서는 Ctrl 사용"
+                    "hint": "Mac에서는 Cmd, Windows/Linux에서는 Ctrl 사용",
+                    "palette": "검색 및 명령 열기",
+                    "paletteSlash": "검색 및 명령 열기(텍스트 입력란 밖에서)",
+                    "paletteNavigate": "검색 결과 사이 이동",
+                    "paletteFilter": "검색 결과를 한 그룹으로 좁히기"
                 },
                 "links": {
                     "title": "자료",
@@ -4603,7 +4613,7 @@
                 "pinLimit": "고정은 6개까지입니다. 먼저 하나를 해제하세요.",
                 "moveUp": "위로 이동",
                 "moveDown": "아래로 이동",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ever 앱",
                 "sectionWorksShort": "내 앱",
                 "exposureOffAction": "워크에서 숨김 · 워크 설정에서 켜세요",
                 "showToggleLabel": "{name} 표시",
@@ -6697,18 +6707,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "전체 미션",
+            "totalIdeas": "전체 아이디어",
             "totalWorks": "총 워크",
             "totalItems": "총 항목",
             "activeWebsites": "활성 웹사이트",
-            "monthSpend": "Month Spend",
+            "monthSpend": "이번 달 지출",
             "fromLastMonth": "전월 대비",
             "teams": "팀",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "에이전트",
+            "agentsActive": "{count}개 활성",
+            "tasksInFlight": "진행 중인 작업",
+            "tasksBlocked": "{count}개 차단됨",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6738,7 +6748,8 @@
                     "title": "예산 초과",
                     "subtitle": "계정 지출이 한도에 도달했습니다"
                 }
-            }
+            },
+            "alsoBroken": "그 밖의 문제"
         },
         "soon": {
             "title": "예정됨",
@@ -6766,28 +6777,28 @@
             "ranLabel": "오늘 이미 실행됨"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "플랫폼 사용량",
             "description": "현재 기간의 전체 사용자 및 전체 워크 지출입니다. 자체 호스팅 운영자 전용입니다.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
-            "columnWork": "워크",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "totalSpend": "총지출: {amount}",
+            "empty": "이 기간에 기록된 사용량이 없습니다.",
+            "columnUser": "사용자",
+            "columnEmail": "이메일",
+            "columnWork": "Work",
+            "columnUnits": "단위",
+            "columnCost": "비용",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "{period} 지출",
+            "overviewProgressLabel": "한도 {cap}의 {percent}%",
+            "overviewOverageSuffix": " (초과 사용 허용됨)",
+            "overviewEmpty": "월간 한도가 설정되지 않았습니다. 알림을 사용하려면 예산 및 사용량에서 한도를 추가하세요.",
+            "topPluginsTitle": "지출이 많은 플러그인",
+            "topPluginsEmpty": "이 기간에 아직 기록된 사용량이 없습니다.",
+            "trendTitle": "일별 지출: {period}",
+            "trendEmpty": "이 기간에 아직 기록된 사용량이 없습니다.",
+            "trendDayLabel": "{day}일"
         },
         "workCard": {
             "status": {
@@ -11504,7 +11515,7 @@
                 "connectError": "연결 실패",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "저장소는 Ever Works가 관리하는 GitHub 조직에 생성되므로 연결할 것이 없습니다. 온보딩의 스토리지에서 변경할 수 있습니다."
                 }
             },
             "settings": {
@@ -12029,7 +12040,7 @@
             "create": "만들기",
             "createMore": "더 보기…",
             "activityIndicator": "워크 생성 중",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "읽지 않은 메시지 {count}개",
             "navigation": {
                 "dashboard": "대시보드",
                 "inbox": "받은편지함",
@@ -12062,8 +12073,10 @@
                 "helpDocs": "도움말 및 문서",
                 "support": "지원",
                 "keyboardShortcuts": "키보드 단축키",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "결제",
+                "usageCredits": "사용량 및 크레딧",
+                "docsSite": "문서 사이트",
+                "about": "Ever Works 정보"
             },
             "signOut": "로그아웃",
             "signingOut": "로그아웃 중..."
@@ -12092,13 +12105,17 @@
                 "confirmPlaceholder": "이메일 입력",
                 "confirmButton": "예, 내 계정 삭제",
                 "deleting": "삭제 중...",
-                "cancel": "취소"
+                "cancel": "취소",
+                "emailLinkHint": "이메일로 확인하고 싶거나 로그인할 수 없나요?",
+                "emailLinkAction": "이메일로 삭제 링크 받기"
             },
             "messages": {
                 "confirmEmail": "확인을 위해 이메일을 정확히 입력하세요",
                 "deleteSuccess": "계정이 성공적으로 삭제되었습니다",
                 "deleteFailed": "계정 삭제 실패",
-                "unexpectedError": "예상치 못한 오류가 발생했습니다"
+                "unexpectedError": "예상치 못한 오류가 발생했습니다",
+                "previewFailed": "삭제될 항목을 불러올 수 없습니다. 그래도 계정을 삭제할 수 있습니다.",
+                "billingCancelFailed": "결제 서비스 제공업체에서 구독을 취소하지 못했으므로 아무것도 삭제되지 않았습니다. 몇 분 후에 다시 시도하세요."
             }
         },
         "aiChat": {
@@ -12367,11 +12384,11 @@
             "disable": "비활성화",
             "settings": "설정",
             "saveSettings": "설정 저장",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "저장 및 확인",
+            "verifiesOnSaveHint": "이 플러그인을 저장하면 연결을 테스트하고 클러스터/계정 정보를 표시합니다.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "연결이 확인되었습니다.",
+            "verifyNoIngressClasses": "이 클러스터에서 IngressClass를 찾을 수 없습니다. ingress-nginx 또는 Traefik을 설치한 다음 다시 저장하여 새로 고치세요.",
             "settingsTitle": "플러그인 설정",
             "settingsSaved": "설정이 성공적으로 저장되었습니다",
             "noSettings": "이 플러그인은 구성할 수 있는 설정이 없습니다",
@@ -12432,21 +12449,21 @@
                 "modify": "수정",
                 "cancel": "취소",
                 "enterNewValue": "새 값 입력...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "예: nginx",
+                "clusterIngressClassUseDefault": "클러스터 기본값",
+                "clusterIngressClassDefault": "기본값",
+                "clusterIngressClassUnknown": "알 수 없는 컨트롤러",
+                "clusterIngressClassPreVerify": "저장 및 확인을 실행하면 이 클러스터의 IngressClass 목록을 감지합니다. 클러스터 기본값을 사용하려면 비워 두세요.",
+                "clusterIngressClassEmpty": "Ingress 컨트롤러가 감지되지 않았습니다. 클러스터에 ingress-nginx, Traefik 또는 다른 컨트롤러를 설치한 다음 다시 저장하여 이 목록을 새로 고치세요.",
+                "githubPackagesOAuthConnect": "GitHub로 승인(read:packages)",
+                "githubPackagesOAuthFailed": "GitHub 승인을 시작하지 못했습니다. 다시 시도하거나 PAT를 직접 붙여넣으세요.",
+                "githubPackagesTokenTooBroad": "이 토큰에는 {scopes} 권한도 포함되어 있어 배포에서 더 이상 사용하지 않습니다. GitHub로 다시 승인하여 읽기 전용 토큰으로 교체하세요.",
+                "githubConnectHint": "이 플러그인을 구성하기 전에 대시보드에서 GitHub 계정을 연결하세요.",
+                "personalAccount": "(개인)",
+                "organizations": "조직",
+                "pickOwnerFirst": "먼저 소유자를 선택하세요.",
+                "loadingRepos": "저장소 불러오는 중…",
+                "selectRepo": "저장소 선택"
             },
             "oauth": {
                 "title": "계정 연결",
@@ -12493,7 +12510,7 @@
                 "saveFailed": "저장 실패.",
                 "removeLabel": "{login} 제거"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "플러그인을 활성화하지 못했습니다"
         },
         "templates": {
             "title": "템플릿",
@@ -12863,23 +12880,24 @@
                 "roleLead": "리드",
                 "roleMember": "구성원",
                 "emptyRoster": "아직 구성원이 없습니다. 이 팀에 에이전트나 동료를 추가하세요.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "리소스",
+                "resourcesSubtitle": "이 팀에 속한 Work, 에이전트 등입니다.",
+                "emptyResources": "아직 연결된 리소스가 없습니다. 이 팀이 소유한 Work나 에이전트를 연결하세요.",
+                "addResourceCta": "리소스 연결",
+                "addResourceTypeLabel": "유형",
+                "addResourceSelectLabel": "리소스",
+                "addResourceSearchPlaceholder": "검색…",
+                "addResourceSubmit": "연결",
+                "attaching": "연결하는 중…",
+                "removeResource": "제거",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
-                "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceTypeAgent": "에이전트",
+                "resourceGroupWork": "Work",
+                "resourceGroupAgent": "에이전트",
+                "resourceGroupMission": "미션",
+                "resourceGroupIdea": "아이디어",
+                "resourceGroupTask": "작업",
+                "resourceGroupGoal": "목표"
             },
             "settings": {
                 "title": "팀 설정",
@@ -12902,8 +12920,8 @@
                 "deleteFailed": "팀을 삭제하지 못했습니다",
                 "memberAddFailed": "구성원을 추가하지 못했습니다",
                 "memberRemoveFailed": "구성원을 제거하지 못했습니다",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "리소스를 연결할 수 없습니다",
+                "resourceDetachFailed": "리소스를 제거할 수 없습니다"
             }
         },
         "orgChartPage": {
@@ -13530,21 +13548,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "에이전트",
+            "add": "추가",
+            "viewAll": "모두 보기 ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "아직 에이전트가 없습니다.",
+                "subtitleLink": "첫 번째 에이전트를 만들어",
+                "subtitleSuffix": "반복되는 업무를 맡겨 보세요."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "워크스페이스",
+                "mission": "미션",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "아이디어"
             },
-            "cadence": "every {cadence}"
+            "cadence": "{cadence}마다"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13561,41 +13579,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "테넌트 런타임 허용 목록",
+            "subtitle": "작업 런타임 제공자 허용 목록 위에 테넌트별로 적용되는 운영자용 오버레이입니다. 비어 있으면 테넌트가 전역 허용 목록을 상속합니다. 변경 사항은 디스패처가 다음에 확인할 때 적용되며 감사 기록에 남습니다.",
+            "gatingDisabledBanner": "테넌트별 제한이 비활성화되어 있습니다. 아래 목록은 유지되지만 EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true로 설정할 때까지 무시됩니다.",
+            "emptyInheritBanner": "테넌트가 전역 허용 목록을 상속합니다(테넌트별 제한 없음).",
+            "restrictedBanner": "테넌트가 사용할 수 있는 항목이 다음으로 제한됩니다: {providers}.",
+            "pickerLabel": "허용된 제공자",
+            "pickerHelper": "이 테넌트가 선택할 수 있는 작업 런타임 제공자를 모두 선택하세요. 저장하면 전체 목록이 한 번에 교체됩니다. 지우면 오버레이가 비워지고 테넌트가 전역 허용 목록으로 돌아갑니다.",
+            "savedListLabel": "현재 저장된 항목",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "허용 목록 저장",
+                "clear": "지우기(전역 상속)",
+                "removeProvider": "{provider} 제거"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "테넌트 런타임 허용 목록이 저장되었습니다",
+                "saveError": "테넌트 런타임 허용 목록을 저장하지 못했습니다",
+                "deleteSuccess": "테넌트 허용 목록에서 제공자를 제거했습니다",
+                "deleteError": "테넌트 허용 목록에서 제공자를 제거하지 못했습니다",
+                "noProviders": "테넌트별 허용 목록에 제공자가 없습니다."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "연결 중…",
+            "stateAttached": "실시간",
+            "stateEnded": "세션이 종료되었습니다({reason})",
+            "stateCannotConnect": "연결할 수 없습니다. 이 실행에서는 터미널 스트리밍을 사용할 수 없습니다.",
+            "stateRefused": "이 터미널에 접근할 권한이 없습니다.",
+            "readOnly": "읽기 전용",
+            "reconnect": "재연결",
+            "waitingForOutput": "출력을 기다리는 중…",
+            "noRuns": "아직 실행이 없습니다. 터미널은 에이전트 실행에 연결됩니다.",
+            "runPickerLabel": "실행",
+            "startSession": "세션 시작",
+            "startingSession": "시작 중…",
+            "startFailed": "이 실행의 터미널 세션을 시작할 수 없습니다."
         },
         "jobRuntimeBanner": {
             "title": "백그라운드 작업 런타임이 구성되지 않았습니다.",
@@ -13901,7 +13919,8 @@
                 "needsYou": "조치 필요",
                 "workingNow": "지금 작업 중",
                 "doneToday": "오늘 완료",
-                "failedToday": "오늘 실패"
+                "failedToday": "오늘 실패",
+                "title": "오늘 한눈에 보기"
             },
             "thisWeek": {
                 "title": "이번 주",
@@ -13984,7 +14003,7 @@
             "controlTooltip": "Ever apps 및 내 앱",
             "panelTitle": "앱",
             "sectionPinned": "고정됨",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ever 앱",
             "sectionWorks": "내 앱",
             "chipCurrent": "현재 위치",
             "chipBeta": "베타",
@@ -14192,6 +14211,16 @@
                 "removeFilter": "필터 제거",
                 "close": "닫기"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "멤버가 {used, number}명입니다. 라이선스는 {covered, number}명까지 적용됩니다.",
+            "overLicenceDetail": "{gap, plural, other {멤버 #명}} 추가: 멤버 1명당 월 ${price, number}입니다.",
+            "noLicence": "멤버가 {used, number}명입니다. AGPL에 따라 무료입니다.",
+            "noLicenceDetail": "업무용으로 운영하시나요? 라이선스에는 멤버 {included, number}명이 포함되며, 추가 멤버 1명당 월 ${price, number}입니다.",
+            "addMembers": "멤버 추가",
+            "seeLicences": "라이선스 보기",
+            "opensInNewTab": "(새 탭에서 열림)",
+            "dismiss": "닫기"
         }
     },
     "layout": {

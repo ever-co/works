@@ -860,6 +860,11 @@
                 "bulkApprovedSkipped": "Одобрени {approved} действия, {skipped} вече решени",
                 "bulkApprovedExcluded": "Одобрени са {approved} действия; {excluded} изискват отделно решение",
                 "error": "Нещо се обърка. Моля, опитайте отново."
+            },
+            "seeAll": "Виж всички решения",
+            "proposal": {
+                "fileEdit": "Предложено ново съдържание на {file} ({bytes} B): ако одобрите, ще бъде записано точно както е показано",
+                "escalation": "Затваря ескалация {id}. Одобрението не рестартира работата, която я е чакала."
             }
         },
         "inbox": {
@@ -1140,7 +1145,7 @@
             "scope": {
                 "tenant": "Работно пространство",
                 "mission": "Мисия",
-                "work": "Работа",
+                "work": "Work",
                 "idea": "Идея"
             },
             "cadence": "всяка {cadence}"
@@ -3438,12 +3443,12 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Текущи разходи",
+            "cap": "Месечен лимит",
+            "noCap": "Няма зададен лимит",
+            "percentUsed": "Използвани {percent}%",
+            "blocked": "Лимитът е превишен: блокирано",
+            "overCap": "Лимитът е превишен",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
@@ -3912,7 +3917,8 @@
                 "title": "Известия",
                 "empty": "Няма нови известия",
                 "fetchFailed": "Грешка при зареждане на известията",
-                "dismissFailed": "Грешка при затваряне на известие"
+                "dismissFailed": "Грешка при затваряне на известие",
+                "settingsLink": "Настройки за известия →"
             },
             "help": {
                 "title": "Помощ и ресурси",
@@ -3940,7 +3946,11 @@
                     "search": "Търси работи",
                     "newWork": "Създай нова работа",
                     "help": "Отвори помощ",
-                    "hint": "Използвайте Cmd на Mac или Ctrl на Windows/Linux"
+                    "hint": "Използвайте Cmd на Mac или Ctrl на Windows/Linux",
+                    "palette": "Отваряне на търсене и команди",
+                    "paletteSlash": "Отваряне на търсене и команди (извън текстовите полета)",
+                    "paletteNavigate": "Придвижване през резултатите от търсенето",
+                    "paletteFilter": "Ограничаване на резултатите от търсенето до една група"
                 },
                 "links": {
                     "title": "Ресурси",
@@ -4843,7 +4853,7 @@
                 "pinLimit": "Ограничението е шест закачания. Откачете едно първо.",
                 "moveUp": "Премести нагоре",
                 "moveDown": "Премести надолу",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Приложения на Ever",
                 "sectionWorksShort": "Вашите приложения",
                 "exposureOffAction": "Скрито от произведението · Включете го в настройките на произведението",
                 "showToggleLabel": "Показване на {name}",
@@ -6937,12 +6947,12 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Общо мисии",
+            "totalIdeas": "Общо идеи",
             "totalWorks": "Общо работи",
             "totalItems": "Общо елементи",
             "activeWebsites": "Активни уебсайтове",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Разходи за месеца",
             "agents": "Агенти",
             "agentsActive": "{count} активни",
             "tasksInFlight": "Задачи в процес",
@@ -6978,7 +6988,8 @@
                     "title": "Бюджетът е надвишен",
                     "subtitle": "Разходите по акаунта достигнаха лимита"
                 }
-            }
+            },
+            "alsoBroken": "Също не работи"
         },
         "soon": {
             "title": "Предстоящо",
@@ -7013,7 +7024,7 @@
             "empty": "Няма записано използване през този период.",
             "columnUser": "Потребител",
             "columnEmail": "Имейл",
-            "columnWork": "Работа",
+            "columnWork": "Work",
             "columnUnits": "Единици",
             "columnCost": "Цена",
             "loadFailed": "Неуспешно зареждане на административното използване. Може да нямате достъп като администратор на платформата."
@@ -11743,7 +11754,7 @@
                 "connectError": "Грешка при свързване",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "Хранилищата ви се създават в управляваната организация на Ever Works в GitHub: не е нужно да свързвате нищо. Можете да промените това във въвеждането, в стъпката за хранилище."
                 }
             },
             "settings": {
@@ -12268,7 +12279,7 @@
             "create": "Създаване",
             "createMore": "Още…",
             "activityIndicator": "Генериране на работа",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "Непрочетени съобщения: {count}",
             "navigation": {
                 "dashboard": "Табло",
                 "inbox": "Входящи",
@@ -12301,8 +12312,10 @@
                 "helpDocs": "Помощ & Документация",
                 "support": "Поддръжка",
                 "keyboardShortcuts": "Клавишни комбинации",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Фактуриране",
+                "usageCredits": "Използване и кредити",
+                "docsSite": "Сайт с документация",
+                "about": "За Ever Works"
             },
             "signOut": "Изход",
             "signingOut": "Излизане..."
@@ -12331,13 +12344,17 @@
                 "confirmPlaceholder": "Въведете имейла си",
                 "confirmButton": "Да, изтрий моя акаунт",
                 "deleting": "Изтриване...",
-                "cancel": "Откажи"
+                "cancel": "Откажи",
+                "emailLinkHint": "Предпочитате да потвърдите по имейл или сте загубили достъп до акаунта?",
+                "emailLinkAction": "Получете връзка за изтриване по имейл"
             },
             "messages": {
                 "confirmEmail": "Моля, въведете имейла си правилно за потвърждение",
                 "deleteSuccess": "Акаунтът е изтрит успешно",
                 "deleteFailed": "Грешка при изтриване на акаунт",
-                "unexpectedError": "Грешка възникна неочаквано"
+                "unexpectedError": "Грешка възникна неочаквано",
+                "previewFailed": "Информацията за това какво ще бъде изтрито не можа да бъде заредена. Все пак можете да изтриете акаунта.",
+                "billingCancelFailed": "Не успяхме да прекратим абонамента ви при доставчика на платежни услуги, затова нищо не беше изтрито. Опитайте отново след няколко минути."
             }
         },
         "aiChat": {
@@ -12680,12 +12697,12 @@
                 "githubPackagesOAuthConnect": "Упълномощаване с GitHub (read:packages)",
                 "githubPackagesOAuthFailed": "Неуспешно стартиране на упълномощаването с GitHub. Опитайте отново или поставете PAT ръчно.",
                 "githubPackagesTokenTooBroad": "Този токен има и {scopes}, затова внедряванията вече не го използват. Упълномощете отново с GitHub, за да го замените с токен само за четене.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "githubConnectHint": "Свържете GitHub акаунт от таблото, преди да конфигурирате този плъгин.",
+                "personalAccount": "(личен)",
+                "organizations": "Организации",
+                "pickOwnerFirst": "Първо изберете собственик.",
+                "loadingRepos": "Хранилищата се зареждат…",
+                "selectRepo": "Изберете хранилище"
             },
             "oauth": {
                 "title": "Свързване на акаунт",
@@ -12732,7 +12749,7 @@
                 "saveFailed": "Запазването неуспешно.",
                 "removeLabel": "Премахни {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Плъгинът не можа да бъде активиран"
         },
         "templates": {
             "title": "Шаблони",
@@ -13098,23 +13115,24 @@
                 "roleLead": "Ръководител",
                 "roleMember": "Член",
                 "emptyRoster": "Все още няма членове — добавете Агенти или колеги към този екип.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "Ресурси",
+                "resourcesSubtitle": "Works, агенти и други ресурси, които принадлежат на този екип.",
+                "emptyResources": "Все още няма прикачени ресурси: прикачете Works или Агенти, които принадлежат на този екип.",
+                "addResourceCta": "Прикачване на ресурс",
+                "addResourceTypeLabel": "Тип",
+                "addResourceSelectLabel": "Ресурс",
+                "addResourceSearchPlaceholder": "Търсене…",
+                "addResourceSubmit": "Прикачване",
+                "attaching": "Прикачване…",
+                "removeResource": "Премахване",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
+                "resourceTypeAgent": "Агент",
                 "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupAgent": "Агенти",
+                "resourceGroupMission": "Мисии",
+                "resourceGroupIdea": "Идеи",
+                "resourceGroupTask": "Задачи",
+                "resourceGroupGoal": "Цели"
             },
             "settings": {
                 "title": "Настройки на екипа",
@@ -13137,8 +13155,8 @@
                 "deleteFailed": "Екипът не можа да бъде изтрит",
                 "memberAddFailed": "Членът не можа да бъде добавен",
                 "memberRemoveFailed": "Членът не можа да бъде премахнат",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "Ресурсът не можа да бъде прикачен",
+                "resourceDetachFailed": "Ресурсът не можа да бъде премахнат"
             }
         },
         "orgChartPage": {
@@ -13560,41 +13578,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Списък с разрешени среди за изпълнение на клиента",
+            "subtitle": "Собствен списък на този клиент, управляван от оператора и прилаган върху глобалния списък с разрешени доставчици на средата за изпълнение на задачи. Ако е празен, клиентът наследява глобалния списък. Промените влизат в сила при следващия избор на среда от диспечера и се записват в одитния журнал.",
+            "gatingDisabledBanner": "Ограничаването по клиенти е изключено. Списъкът по-долу е запазен, но не се прилага, докато не бъде зададено EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Клиентът наследява глобалния списък с разрешени (без собствени ограничения).",
+            "restrictedBanner": "Клиентът е ограничен до: {providers}.",
+            "pickerLabel": "Разрешени доставчици",
+            "pickerHelper": "Изберете всички доставчици на средата за изпълнение на задачи, които този клиент може да използва. Запазването заменя целия списък наведнъж. Изчистването изпразва собствения списък и клиентът се връща към глобалния списък с разрешени.",
+            "savedListLabel": "Запазено в момента",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Запази списъка с разрешени",
+                "clear": "Изчисти (наследи глобалния)",
+                "removeProvider": "Премахни {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Списъкът с разрешени среди за изпълнение на клиента е запазен",
+                "saveError": "Списъкът с разрешени среди за изпълнение на клиента не можа да бъде запазен",
+                "deleteSuccess": "Доставчикът е премахнат от списъка с разрешени на клиента",
+                "deleteError": "Доставчикът не можа да бъде премахнат от списъка с разрешени на клиента",
+                "noProviders": "Няма доставчици в списъка с разрешени на този клиент."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "Свързване…",
+            "stateAttached": "На живо",
+            "stateEnded": "Сесията приключи ({reason})",
+            "stateCannotConnect": "Не може да се установи връзка: предаването на терминала не е налично за това изпълнение.",
+            "stateRefused": "Нямате достъп до този терминал.",
+            "readOnly": "само за четене",
+            "reconnect": "Свържи отново",
+            "waitingForOutput": "Изчакване на изход…",
+            "noRuns": "Все още няма изпълнения: терминалите се свързват с изпълнения на агенти.",
+            "runPickerLabel": "Изпълнение",
+            "startSession": "Стартирай сесия",
+            "startingSession": "Стартира се…",
+            "startFailed": "Терминалната сесия за това изпълнение не можа да бъде стартирана."
         },
         "jobRuntimeBanner": {
             "title": "Средата за изпълнение на фонови задачи не е настроена.",
@@ -13900,7 +13918,8 @@
                 "needsYou": "нужно е вашето участие",
                 "workingNow": "в действие сега",
                 "doneToday": "завършено днес",
-                "failedToday": "неуспешно днес"
+                "failedToday": "неуспешно днес",
+                "title": "Кратък преглед за днес"
             },
             "thisWeek": {
                 "title": "Тази седмица",
@@ -13983,7 +14002,7 @@
             "controlTooltip": "Ever apps и вашите приложения",
             "panelTitle": "Приложения",
             "sectionPinned": "Закрепени",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Приложения на Ever",
             "sectionWorks": "Вашите приложения",
             "chipCurrent": "Вие сте тук",
             "chipBeta": "Бета",
@@ -14191,6 +14210,16 @@
                 "removeFilter": "Премахни филтъра",
                 "close": "Затвори"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "Брой членове: {used, number}. Брой членове, покрити от лиценза ви: {covered, number}.",
+            "overLicenceDetail": "Добавете {gap, plural, one {# член} other {# членове}}: ${price, number} на член на месец.",
+            "noLicence": "Брой членове: {used, number}. Безплатно под лиценза AGPL.",
+            "noLicenceDetail": "Използвате го за бизнеса си? Един лиценз покрива {included, number} членове, а всеки допълнителен член струва ${price, number} на месец.",
+            "addMembers": "Добавяне на членове",
+            "seeLicences": "Преглед на лицензите",
+            "opensInNewTab": "(отваря се в нов раздел)",
+            "dismiss": "Затвори"
         }
     },
     "layout": {
