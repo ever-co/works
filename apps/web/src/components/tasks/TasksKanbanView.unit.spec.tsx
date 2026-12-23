@@ -477,6 +477,19 @@ describe('TasksKanbanView', () => {
         });
     });
 
+    it('gives the name of a column its room before the label of its run button', () => {
+        renderBoard({ tasks: [task()], totals: { todo: 1 }, loadColumn: vi.fn() });
+
+        const name = within(column('todo')).getByTestId('task-board-column-name');
+        const runAll = within(column('todo')).getByRole('button', { name: 'Run all' });
+
+        expect(name).toHaveTextContent('To do');
+        expect(name).toHaveClass('min-w-0', 'grow');
+        expect(name).not.toHaveClass('flex-1');
+        expect(runAll).toHaveClass('min-w-3', 'shrink-[9999]');
+        expect(within(runAll).getByText('Run all')).toHaveClass('truncate');
+    });
+
     it('offers only the legal moves, labelled from the status catalogue', () => {
         renderBoard({ tasks: [task({ status: 'backlog' })] });
         const card = cardsIn('backlog')[0];
