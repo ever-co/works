@@ -64,6 +64,7 @@ import { EverIdLinkingService } from '../services/ever-id-linking.service';
 import { EverIdSessionService } from '../services/ever-id-session.service';
 import { EverIdSignInService } from '../services/ever-id-sign-in.service';
 import { trustedClientIp } from '../../config/trust-proxy';
+import { readRequestLocale } from '../utils/request-locale';
 
 /**
  * Platform administrators only — and a non-administrator is told the route does
@@ -121,7 +122,11 @@ function requestContext(req: {
 }): EverIdRequestContext {
     const ipAddress = trustedClientIp(req);
     const userAgent = req.headers?.['user-agent'];
-    return { ipAddress, userAgent: typeof userAgent === 'string' ? userAgent : null };
+    return {
+        ipAddress,
+        userAgent: typeof userAgent === 'string' ? userAgent : null,
+        locale: readRequestLocale(req.headers),
+    };
 }
 
 function bearerOf(req: { headers?: Record<string, unknown> }): string | null {

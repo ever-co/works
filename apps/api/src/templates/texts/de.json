@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "Bestätigen Sie Ihr {appName}-Konto",
+        "byline": "von {companyOwner}",
+        "heading": "Willkommen bei {appName}, {firstName}",
+        "headingNoName": "Willkommen bei {appName}",
+        "intro": "Bitte bestätigen Sie Ihre E-Mail-Adresse, um loszulegen.",
+        "button": "E-Mail-Adresse bestätigen",
+        "linkHelp": "Probleme mit dem Button? Kopieren Sie diesen Link in Ihren Browser:",
+        "ignore": "Wenn Sie kein Konto erstellt haben, können Sie diese E-Mail einfach ignorieren.",
+        "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
+    },
+    "forgot-password": {
+        "subject": "Setzen Sie Ihr {appName}-Passwort zurück",
+        "byline": "von {companyOwner}",
+        "heading": "Passwort zurücksetzen",
+        "intro": "Hallo {firstName}, wir haben eine Anfrage erhalten, das Passwort für Ihr {appName}-Konto zurückzusetzen. Klicken Sie auf den Button unten, um ein neues Passwort festzulegen.",
+        "introNoName": "Wir haben eine Anfrage erhalten, das Passwort für Ihr {appName}-Konto zurückzusetzen. Klicken Sie auf den Button unten, um ein neues Passwort festzulegen.",
+        "button": "Passwort zurücksetzen",
+        "expiry": "Aus Sicherheitsgründen läuft dieser Link in {expiresIn} ab.",
+        "ignore": "Sie haben das nicht angefordert? Dann können Sie diese E-Mail einfach ignorieren.",
+        "unchanged": "Ihr Passwort ändert sich erst, wenn Sie auf den Button oben klicken.",
+        "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
+    },
+    "magic-link": {
+        "subject": "Bei {appName} anmelden",
+        "byline": "von {companyOwner}",
+        "heading": "Bei {appName} anmelden",
+        "intro": "Hallo {firstName}, klicken Sie auf den Button unten, um sich bei Ihrem {appName}-Konto anzumelden. Ein Passwort ist nicht nötig.",
+        "introNoName": "Klicken Sie auf den Button unten, um sich bei Ihrem {appName}-Konto anzumelden. Ein Passwort ist nicht nötig.",
+        "button": "Bei {appName} anmelden",
+        "expiry": "Dieser Link läuft in {expiresIn} ab und kann nur einmal verwendet werden.",
+        "ignore": "Sie haben das nicht angefordert? Dann können Sie diese E-Mail einfach ignorieren.",
+        "mistake": "Möglicherweise hat jemand Ihre E-Mail-Adresse versehentlich eingegeben.",
+        "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
+    },
+    "welcome": {
+        "subject": "Willkommen bei {appName}!",
+        "byline": "von {companyOwner}",
+        "heading": "Alles bereit, {firstName}!",
+        "headingNoName": "Alles bereit!",
+        "intro": "Ihr Konto ist eingerichtet. In wenigen Minuten können Sie mit KI loslegen.",
+        "stepsTitle": "In 3 einfachen Schritten loslegen:",
+        "step1Title": "1. Erstellen Sie Ihr erstes Work",
+        "step1Text": "Beschreiben Sie, was Sie bauen möchten: eine Website, eine App, ein Verzeichnis und mehr",
+        "step2Title": "2. Mit KI generieren",
+        "step2Text": "Lassen Sie den KI-Generator Inhalte automatisch erstellen und ordnen",
+        "step3Title": "3. Veröffentlichen Sie Ihr Work",
+        "step3Text": "Stellen Sie es online und lassen Sie die KI es aktuell halten",
+        "button": "Erstes Work erstellen",
+        "help": "Brauchen Sie Hilfe? Antworten Sie auf diese E-Mail oder besuchen Sie unser Hilfe-Center.",
+        "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
+    }
+}

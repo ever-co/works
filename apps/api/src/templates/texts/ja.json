@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "{appName} アカウントの確認",
+        "byline": "提供：{companyOwner}",
+        "heading": "{firstName} さん、{appName} へようこそ",
+        "headingNoName": "{appName} へようこそ",
+        "intro": "ご利用を始めるには、メールアドレスを確認してください。",
+        "button": "メールアドレスを確認",
+        "linkHelp": "うまくいかない場合は、このリンクをコピーしてブラウザに貼り付けてください：",
+        "ignore": "アカウントを作成した覚えがない場合は、このメールを無視してください。",
+        "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
+    },
+    "forgot-password": {
+        "subject": "{appName} のパスワードをリセット",
+        "byline": "提供：{companyOwner}",
+        "heading": "パスワードをリセット",
+        "intro": "{firstName} さん、{appName} アカウントのパスワードをリセットするリクエストを受け付けました。下のボタンをクリックして、新しいパスワードを設定してください。",
+        "introNoName": "{appName} アカウントのパスワードをリセットするリクエストを受け付けました。下のボタンをクリックして、新しいパスワードを設定してください。",
+        "button": "パスワードをリセット",
+        "expiry": "セキュリティのため、このリンクの有効期限は {expiresIn} です。",
+        "ignore": "お心当たりがない場合は、このメールを無視してください。",
+        "unchanged": "上のボタンをクリックしない限り、パスワードは変更されません。",
+        "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
+    },
+    "magic-link": {
+        "subject": "{appName} にサインイン",
+        "byline": "提供：{companyOwner}",
+        "heading": "{appName} にサインイン",
+        "intro": "{firstName} さん、下のボタンをクリックして {appName} アカウントにサインインしてください。パスワードは不要です。",
+        "introNoName": "下のボタンをクリックして {appName} アカウントにサインインしてください。パスワードは不要です。",
+        "button": "{appName} にサインイン",
+        "expiry": "このリンクの有効期限は {expiresIn} で、使用できるのは 1 回だけです。",
+        "ignore": "お心当たりがない場合は、このメールを無視してください。",
+        "mistake": "誰かが誤ってあなたのメールアドレスを入力した可能性があります。",
+        "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
+    },
+    "welcome": {
+        "subject": "{appName} へようこそ！",
+        "byline": "提供：{companyOwner}",
+        "heading": "{firstName} さん、準備が整いました！",
+        "headingNoName": "準備が整いました！",
+        "intro": "アカウントの準備ができました。AI を使って数分で作り始めましょう。",
+        "stepsTitle": "かんたん 3 ステップで始めましょう：",
+        "step1Title": "1. 最初の Work を作成",
+        "step1Text": "作りたいものを説明してください：Web サイト、アプリ、ディレクトリなど",
+        "step2Title": "2. AI で生成",
+        "step2Text": "AI ジェネレーターがコンテンツを自動で作成・整理します",
+        "step3Title": "3. Work を公開",
+        "step3Text": "公開すれば、AI が常に最新の状態に保ちます",
+        "button": "最初の Work を作成",
+        "help": "お困りですか？このメールに返信するか、ヘルプセンターをご覧ください。",
+        "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
+    }
+}
