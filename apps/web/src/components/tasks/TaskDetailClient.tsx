@@ -97,25 +97,6 @@ const NEXT_STATUS: Record<TaskStatus, TaskStatus[]> = {
     cancelled: ['backlog', 'todo'],
 };
 
-/** A title this long, in Latin letters, still fits on one line of 17rem. */
-const SHORT_TITLE_LENGTH = 24;
-
-/** Each of these letters is as wide as two Latin ones. */
-const WIDE_LETTERS = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/gu;
-
-/**
- * The room a title keeps before the buttons beside it move to the next line. A short one needs
- * less, so the long button names of German or French still fit next to it. A long one would
- * stand in a narrow column of four lines there.
- */
-function titleRoom(title: string): string {
-    const wideLetters = title.match(WIDE_LETTERS)?.length ?? 0;
-    if (title.length + wideLetters <= SHORT_TITLE_LENGTH) {
-        return 'flex-[999_1_17rem]';
-    }
-    return 'flex-[999_1_22rem]';
-}
-
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 13.3 client.
  *
@@ -426,18 +407,20 @@ export function TaskDetailClient({
                         <div className="text-[11px] font-mono text-text-muted mb-1.5">
                             {task.slug}
                         </div>
-                        {/* Buttons without room beside the title take the next line.
-                            They fill that line, but beside the title nearly all free room is the
-                            title's (999 to 1), so they stay at the end. */}
+                        {/* The title asks for the smaller of its own width and 22rem, so buttons
+                            without room beside it take the next line. Its width comes from the
+                            invisible copy: the heading itself would ask for the whole of a long
+                            title. Buttons fill that line, but beside the title nearly all free
+                            room is the title's (999 to 1), so they stay at the end. */}
                         <div className="flex flex-wrap items-start justify-between gap-3">
-                            <h1
-                                className={cn(
-                                    'min-w-0 text-2xl font-semibold leading-tight text-text dark:text-text-dark',
-                                    titleRoom(task.title),
-                                )}
+                            <div
+                                data-title={task.title}
+                                className="min-w-0 flex-[999_1_auto] text-2xl font-semibold leading-tight before:invisible before:block before:h-0 before:max-w-[22rem] before:overflow-hidden before:whitespace-nowrap before:content-[attr(data-title)]"
                             >
-                                {task.title}
-                            </h1>
+                                <h1 className="w-0 min-w-full text-text dark:text-text-dark">
+                                    {task.title}
+                                </h1>
+                            </div>
                             <div className="relative flex grow flex-wrap items-center gap-1.5">
                                 {/* Keyed on the assignment: the picker
                                     caches its candidate list on first open,

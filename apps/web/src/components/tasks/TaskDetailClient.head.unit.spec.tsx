@@ -77,22 +77,34 @@ describe('TaskDetailClient — the head on a narrow page', () => {
     it('moves the buttons below the title when both do not fit on one line', () => {
         renderTask('Compare three soil mixes for the balcony guides');
         const title = screen.getByRole('heading', { level: 1 });
+        const row = title.parentElement?.parentElement;
         const buttons = screen.getByRole('button', { name: 'Run' }).parentElement;
-        expect(title.parentElement).toHaveClass('flex-wrap');
-        expect(title).toHaveClass('min-w-0', 'flex-[999_1_22rem]');
+        expect(row).toHaveClass('flex-wrap');
+        expect(row).toContainElement(buttons);
         expect(buttons).toHaveClass('relative', 'grow', 'flex-wrap');
         expect(buttons).not.toHaveClass('shrink-0');
         expect(title.closest('.wrap-break-word')).not.toBeNull();
     });
 
-    it.each([
-        ['a short title', 'Compare three soil mixes', 'flex-[999_1_17rem]'],
-        ['a title one letter longer', 'Compare three paint mixes', 'flex-[999_1_22rem]'],
-        ['a short title in wide letters', '土の配合を三つ比べる', 'flex-[999_1_17rem]'],
-        ['a long title in wide letters', 'ベランダ用の土の配合を比べる', 'flex-[999_1_22rem]'],
-    ])('keeps the room %s needs beside the buttons', (_name, text, room) => {
-        renderTask(text);
+    it('asks for no more room than the title needs, up to 22rem', () => {
+        renderTask('Compare three soil mixes');
         const title = screen.getByRole('heading', { level: 1 });
-        expect(title).toHaveClass('min-w-0', room);
+        const room = title.parentElement;
+        expect(room).toHaveAttribute('data-title', 'Compare three soil mixes');
+        expect(room).toHaveClass(
+            'min-w-0',
+            'flex-[999_1_auto]',
+            'before:max-w-[22rem]',
+            'before:whitespace-nowrap',
+            'before:content-[attr(data-title)]',
+        );
+        expect(title).toHaveClass('w-0', 'min-w-full');
+    });
+
+    it('writes the title once for a reader and hides the copy that measures it', () => {
+        renderTask('Compare three soil mixes');
+        expect(screen.getAllByText('Compare three soil mixes')).toHaveLength(1);
+        const room = screen.getByRole('heading', { level: 1 }).parentElement;
+        expect(room).toHaveClass('before:invisible', 'before:h-0', 'before:overflow-hidden');
     });
 });
