@@ -5043,7 +5043,14 @@
                     "signedOutEverywhere": "Disconnesso da tutti i dispositivi",
                     "connected": "{provider} collegato",
                     "disconnected": "{provider} scollegato",
-                    "signedOutElsewhere": "Disconnesso da {provider} altrove"
+                    "signedOutElsewhere": "Disconnesso da {provider} altrove",
+                    "signedInWithEmail": "Accesso effettuato con email",
+                    "temporaryAccountCreated": "Account temporaneo creato",
+                    "accountSaved": "Account salvato",
+                    "accountSavedWith": "Account salvato con {provider}",
+                    "signInRefused": "Accesso con {provider} rifiutato",
+                    "appReadAppWorks": "{app} ha letto i tuoi App Works",
+                    "providerSettingsChanged": "Impostazioni di {provider} modificate"
                 }
             },
             "pagination": {

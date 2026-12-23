@@ -5615,7 +5615,14 @@
                     "signedOutEverywhere": "Signed out from all devices",
                     "connected": "Connected {provider}",
                     "disconnected": "Disconnected {provider}",
-                    "signedOutElsewhere": "Signed out of {provider} elsewhere"
+                    "signedOutElsewhere": "Signed out of {provider} elsewhere",
+                    "signedInWithEmail": "Signed in with email",
+                    "temporaryAccountCreated": "Temporary account created",
+                    "accountSaved": "Account saved",
+                    "accountSavedWith": "Account saved with {provider}",
+                    "signInRefused": "Sign-in with {provider} refused",
+                    "appReadAppWorks": "{app} read your App Works",
+                    "providerSettingsChanged": "{provider} settings changed"
                 }
             },
             "pagination": {

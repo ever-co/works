@@ -5284,7 +5284,14 @@
                     "signedOutEverywhere": "Auf allen Geräten abgemeldet",
                     "connected": "{provider} verbunden",
                     "disconnected": "Verbindung zu {provider} getrennt",
-                    "signedOutElsewhere": "An anderer Stelle von {provider} abgemeldet"
+                    "signedOutElsewhere": "An anderer Stelle von {provider} abgemeldet",
+                    "signedInWithEmail": "Mit E-Mail angemeldet",
+                    "temporaryAccountCreated": "Temporäres Konto erstellt",
+                    "accountSaved": "Konto gespeichert",
+                    "accountSavedWith": "Konto mit {provider} gespeichert",
+                    "signInRefused": "Anmeldung mit {provider} abgelehnt",
+                    "appReadAppWorks": "{app} hat Ihre App Works gelesen",
+                    "providerSettingsChanged": "Einstellungen von {provider} geändert"
                 }
             },
             "pagination": {

@@ -5284,7 +5284,14 @@
                     "signedOutEverywhere": "تم تسجيل الخروج من جميع الأجهزة",
                     "connected": "تم ربط {provider}",
                     "disconnected": "تم فصل {provider}",
-                    "signedOutElsewhere": "تم تسجيل الخروج من {provider} في مكان آخر"
+                    "signedOutElsewhere": "تم تسجيل الخروج من {provider} في مكان آخر",
+                    "signedInWithEmail": "تم تسجيل الدخول بالبريد الإلكتروني",
+                    "temporaryAccountCreated": "تم إنشاء حساب مؤقت",
+                    "accountSaved": "تم حفظ الحساب",
+                    "accountSavedWith": "تم حفظ الحساب باستخدام {provider}",
+                    "signInRefused": "تم رفض تسجيل الدخول باستخدام {provider}",
+                    "appReadAppWorks": "قرأ {app} الـ App Works الخاصة بك",
+                    "providerSettingsChanged": "تم تغيير إعدادات {provider}"
                 }
             },
             "pagination": {

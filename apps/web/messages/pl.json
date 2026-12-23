@@ -5043,7 +5043,14 @@
                     "signedOutEverywhere": "Wylogowano ze wszystkich urządzeń",
                     "connected": "Połączono {provider}",
                     "disconnected": "Odłączono {provider}",
-                    "signedOutElsewhere": "Wylogowano z {provider} w innym miejscu"
+                    "signedOutElsewhere": "Wylogowano z {provider} w innym miejscu",
+                    "signedInWithEmail": "Zalogowano przez e-mail",
+                    "temporaryAccountCreated": "Utworzono konto tymczasowe",
+                    "accountSaved": "Konto zapisane",
+                    "accountSavedWith": "Konto zapisane przez {provider}",
+                    "signInRefused": "Odmówiono logowania przez {provider}",
+                    "appReadAppWorks": "Aplikacja {app} odczytała twoje App Works",
+                    "providerSettingsChanged": "Zmieniono ustawienia {provider}"
                 }
             },
             "pagination": {

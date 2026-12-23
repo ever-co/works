@@ -5043,7 +5043,14 @@
                     "signedOutEverywhere": "Keluar dari semua perangkat",
                     "connected": "{provider} terhubung",
                     "disconnected": "{provider} diputus",
-                    "signedOutElsewhere": "Keluar dari {provider} di tempat lain"
+                    "signedOutElsewhere": "Keluar dari {provider} di tempat lain",
+                    "signedInWithEmail": "Masuk dengan email",
+                    "temporaryAccountCreated": "Akun sementara dibuat",
+                    "accountSaved": "Akun disimpan",
+                    "accountSavedWith": "Akun disimpan dengan {provider}",
+                    "signInRefused": "Masuk dengan {provider} ditolak",
+                    "appReadAppWorks": "{app} membaca App Works Anda",
+                    "providerSettingsChanged": "Pengaturan {provider} diubah"
                 }
             },
             "pagination": {

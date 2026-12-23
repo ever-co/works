@@ -5043,7 +5043,14 @@
                     "signedOutEverywhere": "Tüm cihazlarda oturum kapatıldı",
                     "connected": "{provider} bağlandı",
                     "disconnected": "{provider} bağlantısı kesildi",
-                    "signedOutElsewhere": "Başka bir yerde {provider} oturumu kapatıldı"
+                    "signedOutElsewhere": "Başka bir yerde {provider} oturumu kapatıldı",
+                    "signedInWithEmail": "E-posta ile oturum açıldı",
+                    "temporaryAccountCreated": "Geçici hesap oluşturuldu",
+                    "accountSaved": "Hesap kaydedildi",
+                    "accountSavedWith": "Hesap {provider} ile kaydedildi",
+                    "signInRefused": "{provider} ile oturum açma reddedildi",
+                    "appReadAppWorks": "{app}, App Works'ünüzü okudu",
+                    "providerSettingsChanged": "{provider} ayarları değiştirildi"
                 }
             },
             "pagination": {

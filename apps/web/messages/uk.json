@@ -5043,7 +5043,14 @@
                     "signedOutEverywhere": "Вихід на всіх пристроях",
                     "connected": "{provider} під'єднано",
                     "disconnected": "{provider} від'єднано",
-                    "signedOutElsewhere": "Вихід з {provider} в іншому місці"
+                    "signedOutElsewhere": "Вихід з {provider} в іншому місці",
+                    "signedInWithEmail": "Вхід через електронну пошту",
+                    "temporaryAccountCreated": "Створено тимчасовий обліковий запис",
+                    "accountSaved": "Обліковий запис збережено",
+                    "accountSavedWith": "Обліковий запис збережено через {provider}",
+                    "signInRefused": "Вхід через {provider} відхилено",
+                    "appReadAppWorks": "Застосунок {app} прочитав ваші App Works",
+                    "providerSettingsChanged": "Налаштування {provider} змінено"
                 }
             },
             "pagination": {

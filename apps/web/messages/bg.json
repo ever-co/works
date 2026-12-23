@@ -5284,7 +5284,14 @@
                     "signedOutEverywhere": "Излизане от всички устройства",
                     "connected": "{provider} е свързан",
                     "disconnected": "{provider} е изключен",
-                    "signedOutElsewhere": "Излизане от {provider} на друго място"
+                    "signedOutElsewhere": "Излизане от {provider} на друго място",
+                    "signedInWithEmail": "Влизане с имейл",
+                    "temporaryAccountCreated": "Създаден е временен акаунт",
+                    "accountSaved": "Акаунтът е запазен",
+                    "accountSavedWith": "Акаунтът е запазен с {provider}",
+                    "signInRefused": "Влизането с {provider} е отказано",
+                    "appReadAppWorks": "{app} прочете вашите App Works",
+                    "providerSettingsChanged": "Настройките на {provider} са променени"
                 }
             },
             "pagination": {

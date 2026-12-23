@@ -5043,7 +5043,14 @@
                     "signedOutEverywhere": "已从所有设备退出登录",
                     "connected": "已关联 {provider}",
                     "disconnected": "已取消关联 {provider}",
-                    "signedOutElsewhere": "已在其他位置退出 {provider}"
+                    "signedOutElsewhere": "已在其他位置退出 {provider}",
+                    "signedInWithEmail": "已使用电子邮件登录",
+                    "temporaryAccountCreated": "已创建临时账户",
+                    "accountSaved": "账户已保存",
+                    "accountSavedWith": "已使用 {provider} 保存账户",
+                    "signInRefused": "使用 {provider} 登录被拒绝",
+                    "appReadAppWorks": "{app} 读取了您的 App Works",
+                    "providerSettingsChanged": "已更改 {provider} 设置"
                 }
             },
             "pagination": {

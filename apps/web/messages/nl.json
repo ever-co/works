@@ -5043,7 +5043,14 @@
                     "signedOutEverywhere": "Uitgelogd op alle apparaten",
                     "connected": "{provider} gekoppeld",
                     "disconnected": "{provider} ontkoppeld",
-                    "signedOutElsewhere": "Elders uitgelogd bij {provider}"
+                    "signedOutElsewhere": "Elders uitgelogd bij {provider}",
+                    "signedInWithEmail": "Ingelogd met e-mail",
+                    "temporaryAccountCreated": "Tijdelijk account aangemaakt",
+                    "accountSaved": "Account opgeslagen",
+                    "accountSavedWith": "Account opgeslagen met {provider}",
+                    "signInRefused": "Inloggen met {provider} geweigerd",
+                    "appReadAppWorks": "{app} heeft je App Works gelezen",
+                    "providerSettingsChanged": "Instellingen van {provider} gewijzigd"
                 }
             },
             "pagination": {
