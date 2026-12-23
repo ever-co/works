@@ -2903,8 +2903,8 @@
                 "workPlaceholder": "Selecteer een Work…",
                 "workHint": "Optioneel. Bestanden kunnen alleen aan Work-gebonden taken worden toegevoegd.",
                 "workScopedTask": "Taak beperkt tot een Work",
-                "missionScopedTask": "Taak beperkt tot een Mission",
-                "ideaScopedTask": "Taak beperkt tot een Idea",
+                "missionScopedTask": "Taak beperkt tot een missie",
+                "ideaScopedTask": "Taak beperkt tot een idee",
                 "prefillPromptNotice": "Dit formulier is vooraf ingevuld vanuit een URL-link. Controleer de inhoud voordat je de taak aanmaakt.",
                 "prefillTemplateNotice": "Vooraf ingevuld vanuit sjabloon <name>{slug}</name>. Controleer de inhoud voordat je de taak aanmaakt.",
                 "priorityP0": "P0 — urgent",
@@ -4255,18 +4255,18 @@
             "newPage": {
                 "link": "Handmatig aanmaken",
                 "or": "Of",
-                "title": "Nieuwe Idea",
-                "subtitle": "Schrijf je eigen Idea. Beschrijf het Work dat je wilt maken — je kunt het daarna in de wachtrij zetten om te bouwen.",
+                "title": "Nieuw idee",
+                "subtitle": "Schrijf je eigen idee. Beschrijf het Work dat je wilt maken. Daarna kun je het in de wachtrij zetten om te bouwen.",
                 "nameLabel": "Titel",
                 "namePlaceholder": "Optioneel — laat leeg om het uit de beschrijving af te leiden",
                 "descriptionLabel": "Beschrijving",
-                "descriptionPlaceholder": "Beschrijf het Work dat deze Idea moet worden — bijv. “Een samengestelde directory van open-source AI-agentframeworks, geordend op frameworktype en licentie.”",
+                "descriptionPlaceholder": "Beschrijf het Work dat dit idee moet worden, bijv. “Een samengestelde directory van open-source AI-agentframeworks, geordend op frameworktype en licentie.”",
                 "descriptionHint": "Minstens 10 tekens.",
                 "cancel": "Annuleren",
-                "create": "Idea aanmaken",
+                "create": "Idee aanmaken",
                 "creating": "Aanmaken…",
                 "minLength": "De beschrijving moet minstens 10 tekens bevatten.",
-                "error": "Kan de Idea niet aanmaken. Probeer het opnieuw."
+                "error": "Kan het idee niet aanmaken. Probeer het opnieuw."
             },
             "linkedWorks": {
                 "title": "Gekoppelde Works",
@@ -4593,7 +4593,7 @@
             }
         },
         "activity": {
-            "title": "Activiteitenlogboek",
+            "title": "Activiteit",
             "subtitle": "Volg alle bewerkingen in je Works",
             "viewToggle": {
                 "log": "Logboek",
@@ -7381,11 +7381,11 @@
         "workDetail": {
             "pause": {
                 "badge": "Gepauzeerd",
-                "badgeTooltip": "Gepauzeerd: er start niets nieuws voor deze Work totdat die wordt hervat",
+                "badgeTooltip": "Gepauzeerd: er start niets nieuws voor dit Work totdat het wordt hervat",
                 "pause": "Pauzeren",
                 "resume": "Hervatten",
                 "dialogTitle": "{name} pauzeren",
-                "dialogDescription": "Alles wat al loopt, wordt afgemaakt. Er start niets nieuws voor deze Work (geplande updates, synchronisaties, controles, agentruns voor de taken ervan) totdat je die hervat.",
+                "dialogDescription": "Alles wat al loopt, wordt afgemaakt. Er start niets nieuws voor dit Work (geplande updates, synchronisaties, controles, agentruns voor de taken ervan) totdat je het hervat.",
                 "reasonLabel": "Notitie (optioneel)",
                 "reasonPlaceholder": "Waarom deze is gepauzeerd",
                 "cancel": "Annuleren",
@@ -7393,8 +7393,8 @@
                 "pausedToast": "{name} is gepauzeerd",
                 "resumedToast": "{name} loopt weer",
                 "resumedToastReleased": "{name} loopt weer, {count, plural, one {# vastgehouden run} other {# vastgehouden runs}} vrijgegeven",
-                "pauseError": "Kon de Work niet pauzeren",
-                "resumeError": "Kon de Work niet hervatten"
+                "pauseError": "Kon het Work niet pauzeren",
+                "resumeError": "Kon het Work niet hervatten"
             },
             "appCost": {
                 "title": "Uitgaven deze maand",
@@ -7403,7 +7403,7 @@
                 "spend": "Uitgegeven",
                 "cap": "Maandbudget",
                 "remaining": "Resterend",
-                "noBudget": "Er is geen maandbudget ingesteld voor deze Work.",
+                "noBudget": "Er is geen maandbudget ingesteld voor dit Work.",
                 "unknown": "Onbekend",
                 "tasksTitle": "De duurste wijzigingen van deze maand",
                 "tasksHint": "Wat elke wijziging heeft gekost, met de runs en bonnen, staat in de sectie Kosten van de taak.",
@@ -7422,8 +7422,8 @@
                 "headline": {
                     "notStarted": "Nog niet geprovisioned. Provisioning onderzoekt de repository en schrijft de App-spec ervan (.works/works.yml) via een pull request.",
                     "blueprintSpec": "Niet nodig: de App-spec van deze app komt uit de Blueprint.",
-                    "autoProvisionOff": "Niet gestart: automatische provisioning stond uit toen deze App Work werd aangemaakt.",
-                    "awaitingOwner": "Wacht tot de eigenaar van de Work de provisioning start.",
+                    "autoProvisionOff": "Niet gestart: automatische provisioning stond uit toen dit App Work werd aangemaakt.",
+                    "awaitingOwner": "Wacht tot de eigenaar van het Work de provisioning start.",
                     "queued": "In wachtrij: wacht tot de agent start.",
                     "running": "Provisioning is bezig.",
                     "inReview": "Een pull request met de App-spec staat klaar voor beoordeling.",
@@ -7432,7 +7432,7 @@
                     "cancelled": "De laatste provisioning is geannuleerd."
                 },
                 "trigger": {
-                    "autoCreate": "Gestart toen de App Work werd aangemaakt.",
+                    "autoCreate": "Gestart toen het App Work werd aangemaakt.",
                     "manual": "Gestart door een lid.",
                     "smokeFailed": "Gestart omdat de smoketests mislukten na een upstreamsynchronisatie.",
                     "targetUpdated": "Gestart omdat het deploydoel is gewijzigd.",
@@ -7463,7 +7463,7 @@
                 "dialog": {
                     "back": "Terug",
                     "start": {
-                        "title": "Deze App Work provisionen?",
+                        "title": "Dit App Work provisionen?",
                         "description": "Een agent onderzoekt de repository en opent een pull request die alleen .works/works.yml en .works/overlay/ schrijft. Verder verandert er niets in de repository, en er wordt niets samengevoegd zonder jou.",
                         "confirm": "Provisionen"
                     },
@@ -7488,13 +7488,13 @@
                     "nothingToCancel": "Er is geen provisioning bezig.",
                     "cancelRefused": "De provisioningtaak kon niet worden geannuleerd. Open de taak om te zien waarom.",
                     "notAppWork": "Alleen App Works kunnen worden geprovisioned.",
-                    "notFound": "Deze Work kon niet worden gevonden.",
+                    "notFound": "Dit Work kon niet worden gevonden.",
                     "failed": "Dat is niet gelukt. Probeer het zo opnieuw."
                 }
             },
             "missions": {
                 "title": "Missies",
-                "subtitle": "Jouw missies die met deze Work te maken hebben. Missies zijn nooit eigenaar van Works: dit zijn verwijzingen.",
+                "subtitle": "Jouw missies die met dit Work te maken hebben. Missies zijn nooit eigenaar van Works: dit zijn verwijzingen.",
                 "relations": {
                     "created": "Aanmaak",
                     "improves": "Verbetering",
@@ -7506,9 +7506,9 @@
             },
             "agentsDropdown": {
                 "trigger": "Agenten",
-                "heading": "Agenten voor deze Work",
+                "heading": "Agenten voor dit Work",
                 "emptyTitle": "Nog geen Agenten",
-                "emptySubtitle": "Maak een Agent om deze Work te automatiseren.",
+                "emptySubtitle": "Maak een Agent om dit Work te automatiseren.",
                 "pause": "Agent pauzeren",
                 "activate": "Agent activeren",
                 "pausedToast": "Agent gepauzeerd",
@@ -7517,20 +7517,20 @@
                 "newAgent": "Nieuwe Agent",
                 "moreAgents": "+{count} meer",
                 "assignExisting": "Bestaande toewijzen",
-                "assignTitle": "Een Agent aan deze Work toewijzen",
-                "assignSubtitle": "Zet een Agent die je al hebt op deze Work in plaats van een nieuwe te maken.",
+                "assignTitle": "Een Agent aan dit Work toewijzen",
+                "assignSubtitle": "Zet een Agent die je al hebt op dit Work in plaats van een nieuwe te maken.",
                 "assignSearchPlaceholder": "Agenten zoeken…",
                 "assignLoading": "Agenten laden…",
                 "assignNoneAvailable": "Geen andere Agenten meer om toe te wijzen.",
                 "assignNoMatches": "Geen Agenten gevonden voor die zoekopdracht.",
                 "assignLoadFailed": "Kon Agenten niet laden",
-                "assignedToast": "{name} toegewezen aan deze Work",
+                "assignedToast": "{name} toegewezen aan dit Work",
                 "assignFailed": "Kon Agent niet toewijzen",
                 "assignCancel": "Annuleren",
                 "assignedLabel": "Toegewezen",
-                "assignedHint": "Toegewezen aan deze Work — hier niet aangemaakt",
-                "unassign": "Verwijderen van deze Work",
-                "unassignedToast": "{name} verwijderd van deze Work",
+                "assignedHint": "Toegewezen aan dit Work — hier niet aangemaakt",
+                "unassign": "Verwijderen van dit Work",
+                "unassignedToast": "{name} verwijderd van dit Work",
                 "unassignFailed": "Kon Agent niet verwijderen"
             },
             "failedToGenerateItems": "Kon items niet genereren. Probeer het opnieuw.",
@@ -7571,8 +7571,8 @@
                     "kb": "Kennisbank",
                     "generator": "Work genereren — eenmalig of volgens planning",
                     "deploy": "Work uitrollen",
-                    "tasks": "Taken voor deze Work",
-                    "pullRequests": "Openstaande pull requests in de repositories van deze Work, met de review van de agent",
+                    "tasks": "Taken voor dit Work",
+                    "pullRequests": "Openstaande pull requests in de repositories van dit Work, met de review van de agent",
                     "builds": "Container-images gebouwd vanuit je repository"
                 },
                 "tasks": "Taken",
@@ -8044,7 +8044,7 @@
                     },
                     "work": {
                         "title": "Work-repository",
-                        "body": "De belangrijkste uitvoer van uw Work. Het platform neemt de Data-repository, past de door u gekozen Work-template toe en produceert deze repository — meestal een website of web-app die uitgerold kan worden, maar afhankelijk van de template kan het ook een mobiele app, een documentatiesite of een ander soort project zijn. Dit is de repository die wordt uitgerold."
+                        "body": "De belangrijkste uitvoer van uw Work. Het platform neemt de Data-repository, past het door jou gekozen Work-sjabloon toe en produceert deze repository — meestal een website of web-app die uitgerold kan worden, maar afhankelijk van het sjabloon kan het ook een mobiele app, een documentatiesite of een ander soort project zijn. Dit is de repository die wordt uitgerold."
                     },
                     "ariaLabel": "Wat is deze repository?"
                 }
@@ -8134,7 +8134,7 @@
                 "searchPlaceholder": "Zoek items…",
                 "allCategories": "Alle categorieën",
                 "showing": "Weergeven {current} van {total} items",
-                "loadingFromRepo": "Even geduld, je items worden geladen uit de data-repository van deze Work…",
+                "loadingFromRepo": "Even geduld, je items worden geladen uit de data-repository van dit Work…",
                 "noMatch": "Geen items die overeenkomen met je zoekcriteria",
                 "source": "Bron",
                 "viewOnWebsite": "Bekijk op website",
@@ -8525,7 +8525,7 @@
                 "unconfiguredProviders": "{providers} niet geconfigureerd. Ga naar Instellingen → Plugins om in te stellen voordat u genereert.",
                 "operationStartedSuccessfully": "Operatie succesvol gestart",
                 "failedToStartOperation": "Kon operatie niet starten",
-                "templateSwitched": "Template gewijzigd. Start de generatie opnieuw om verder te gaan met de nieuwe template.",
+                "templateSwitched": "Sjabloon gewijzigd. Start de generatie opnieuw om verder te gaan met het nieuwe sjabloon.",
                 "loadingFormSchema": "Laden formulierconfiguratie...",
                 "failedToLoadFormSchema": "Kon formulierconfiguratie niet laden",
                 "selectOption": "Selecteer een optie",
@@ -8535,8 +8535,8 @@
                 "modelOverridePlaceholder": "bijv. openai/gpt-6.1-sol of openrouter/openai/gpt-6.1-sol",
                 "modelOverrideHelperText": "Optioneel. Gebruikt standaard het geïmporteerde of vorige model, tenzij je het hier overschrijft.",
                 "modelOverrideUnavailable": "Selecteer eerst een geconfigureerde AI‑provider om een model te kiezen uit de beschikbare lijst.",
-                "websiteTemplateHelperText": "Kies de Work-template die wordt gebruikt wanneer de Work-repository voor het eerst wordt aangemaakt.",
-                "websiteTemplateLockedHelperText": "De template‑selectie is vergrendeld na de eerste website‑generatie.",
+                "websiteTemplateHelperText": "Kies het Work-sjabloon dat wordt gebruikt wanneer de Work-repository voor het eerst wordt aangemaakt.",
+                "websiteTemplateLockedHelperText": "De sjabloonselectie is vergrendeld na de eerste website‑generatie.",
                 "recommended": "Aanbevolen",
                 "promptPlaceholder": "Beschrijf welke items voor dit Work moeten worden gegenereerd...",
                 "promptHelperText": "Wees specifiek over het type content dat je wilt genereren",
@@ -8704,7 +8704,7 @@
                     "tooManyExtraFiles": "De voorbereide wijziging raakt meer bestanden dan de oorspronkelijke wijziging.",
                     "connectionScope": "Je GitHub-koppeling heeft de machtiging nodig om pull requests te openen. Koppel GitHub opnieuw.",
                     "notForkPusher": "Alleen iemand van wie het GitHub-account naar {fork} kan pushen, kan upstream voorstellen doen.",
-                    "notFork": "Alleen een fork kan wijzigingen upstream voorstellen. Deze App Work is gekoppeld aan {upstream} in plaats van er een fork van te zijn.",
+                    "notFork": "Alleen een fork kan wijzigingen upstream voorstellen. Dit App Work is gekoppeld aan {upstream} in plaats van er een fork van te zijn.",
                     "disabled": "Pull requests naar upstream staan uit voor deze workspace. Een beheerder kan ze inschakelen.",
                     "sourceNotMerged": "Deze wijziging moet in je fork zijn samengevoegd voordat je die upstream kunt voorstellen.",
                     "excludedPath": "Deze wijziging raakt {path}. Dit project vraagt bijdragers om dat niet te wijzigen: {upstream}.",
@@ -8724,7 +8724,7 @@
                 },
                 "pullRequests": {
                     "title": "Pull requests naar upstream",
-                    "description": "Wijzigingen uit deze App Work die aan het upstreamproject zijn aangeboden, met hun status daar.",
+                    "description": "Wijzigingen uit dit App Work die aan het upstreamproject zijn aangeboden, met hun status daar.",
                     "theUpstream": "het upstreamproject",
                     "empty": "Nog geen pull requests naar upstream.",
                     "loadFailed": "De pull requests naar upstream konden niet worden geladen. Laad de pagina opnieuw om het nog eens te proberen.",
@@ -8805,7 +8805,7 @@
                     "openOnGitHub": "Openen op GitHub",
                     "enableBuildWorkflow": "Build-workflow inschakelen"
                 },
-                "editAccessRequired": "Je hebt bewerkrechten voor deze App Work nodig om dat te doen.",
+                "editAccessRequired": "Je hebt bewerkrechten voor dit App Work nodig om dat te doen.",
                 "resultPullRequestMerged": "{count, plural, =1 {Synchronisatie-pull-request samengevoegd (1 commit)} one {Synchronisatie-pull-request samengevoegd (# commit)} other {Synchronisatie-pull-request samengevoegd (# commits)}}",
                 "workflowHold": {
                     "title": "Upstream heeft {count, plural, =1 {1 workflowbestand} one {# workflowbestand} other {# workflowbestanden}} gewijzigd. Er is niets gesynchroniseerd.",
@@ -8816,12 +8816,12 @@
                     "confirm": "Toch synchroniseren? Deze workflows kunnen draaien met de geheimen van deze repository.",
                     "confirmYes": "Ja, toch synchroniseren",
                     "cancel": "Annuleren",
-                    "ownerOnly": "Alleen de eigenaar van de Work of een eigenaar van de organisatie ervan kan workflowwijzigingen van upstream accepteren.",
+                    "ownerOnly": "Alleen de eigenaar van het Work of een eigenaar van de organisatie ervan kan workflowwijzigingen van upstream accepteren.",
                     "released": "Deze workflowwijzigingen van upstream zijn {ago} geaccepteerd.",
-                    "confirmationRequired": "Upstream heeft workflowbestanden gewijzigd. De eigenaar van de Work of een eigenaar van de organisatie ervan moet ze controleren voordat deze App Work kan synchroniseren.",
+                    "confirmationRequired": "Upstream heeft workflowbestanden gewijzigd. De eigenaar van het Work of een eigenaar van de organisatie ervan moet ze controleren voordat dit App Work kan synchroniseren.",
                     "changed": "Upstream is veranderd sinds je controle. Controleer eerst de nieuwe wijzigingen.",
                     "noHold": "Er wacht geen workflowwijziging van upstream op controle.",
-                    "ownerRequired": "Alleen de eigenaar van de Work of een eigenaar van de organisatie ervan kan workflowwijzigingen van upstream accepteren."
+                    "ownerRequired": "Alleen de eigenaar van het Work of een eigenaar van de organisatie ervan kan workflowwijzigingen van upstream accepteren."
                 }
             },
             "settings": {
@@ -8906,7 +8906,7 @@
                         "extensionUnavailable": "De Postgres-extensie `{extension}` is niet beschikbaar.",
                         "cronInvalid": "`{schedule}` is geen geldige cron-expressie met vijf velden.",
                         "referenceSyntax": "`{reference}` is geen referentie die dit formaat definieert.",
-                        "templateCycle": "Templatecyclus tussen `{entries}`.",
+                        "templateCycle": "Sjablooncyclus tussen `{entries}`.",
                         "templateTooDeep": "`{entry}` lost {depth} niveaus diep op; de limiet is {max}.",
                         "blueprintRepoOutsideOrg": "`blueprint.repo` is buiten de `ever-works/` organisatie.",
                         "webComponentNeedsPort": "Webcomponenten moeten de poort declareren waarop ze luisteren.",
@@ -9435,7 +9435,7 @@
                 },
                 "providerRepoTitle": "{provider}-repository",
                 "providerRepoEnableLabel": "De {provider}-repository genereren",
-                "providerRepoEnableDescription": "Een door AI gegenereerde, leesbare versie van deze Work, gepubliceerd op {provider}. Wordt nooit uitgerold — mensen lezen het direct op {provider}.",
+                "providerRepoEnableDescription": "Een door AI gegenereerde, leesbare versie van dit Work, gepubliceerd op {provider}. Wordt nooit uitgerold — mensen lezen het direct op {provider}.",
                 "providerRepoEnabled": "Genereren van de {provider}-repository ingeschakeld",
                 "providerRepoDisabled": "Genereren van de {provider}-repository uitgeschakeld",
                 "providerRepoUpdateFailed": "Kan de repository-instelling niet bijwerken",
@@ -9779,15 +9779,15 @@
                     "websiteTemplate": {
                         "title": "Automatische sjabloonupdates",
                         "description": "Houd uw Work automatisch gesynchroniseerd met de nieuwste sjabloonwijzigingen.",
-                        "selectorLabel": "Work-template",
-                        "currentTemplateLabel": "Huidige template",
+                        "selectorLabel": "Work-sjabloon",
+                        "currentTemplateLabel": "Huidig sjabloon",
                         "unknownTemplate": "Geërfde standaard",
-                        "currentHelperText": "De geselecteerde template bepaalt hoe de Work-repository wordt geïnitialiseerd en bijgewerkt.",
-                        "switchHelperText": "Het toepassen van een nieuwe template zet de bestaande Work-repository terug naar de geselecteerde template, als deze al bestaat.",
-                        "switchAction": "Pas template toe op Work-repository",
-                        "switchActionIdle": "Template is up‑to‑date",
-                        "switchConfirmTitle": "Work-template overschakelen?",
-                        "switchConfirmDescription": "Als de Work-repository al bestaat, wordt de inhoud vervangen door de geselecteerde template. Eventuele aangepaste code in die repository gaat verloren.",
+                        "currentHelperText": "Het geselecteerde sjabloon bepaalt hoe de Work-repository wordt geïnitialiseerd en bijgewerkt.",
+                        "switchHelperText": "Het toepassen van een nieuw sjabloon zet de bestaande Work-repository terug naar het geselecteerde sjabloon, als deze al bestaat.",
+                        "switchAction": "Pas sjabloon toe op Work-repository",
+                        "switchActionIdle": "Sjabloon is up‑to‑date",
+                        "switchConfirmTitle": "Work-sjabloon overschakelen?",
+                        "switchConfirmDescription": "Als de Work-repository al bestaat, wordt de inhoud vervangen door het geselecteerde sjabloon. Eventuele aangepaste code in die repository gaat verloren.",
                         "switchConfirmButton": "Sjabloon overschakelen",
                         "switchCancel": "Annuleren",
                         "autoUpdate": "Automatisch bijwerken",
@@ -9799,8 +9799,8 @@
                         "lastUpdated": "Laatst bijgewerkt",
                         "lastChecked": "Laatst gecontroleerd",
                         "lastError": "Laatste fout",
-                        "inheritedState": "Dit Work erft je huidige standaardtemplate.",
-                        "explicitState": "Dit Work is vastgezet op een expliciete template‑selectie.",
+                        "inheritedState": "Dit Work erft je huidige standaardsjabloon.",
+                        "explicitState": "Dit Work is vastgezet op een expliciete sjabloonselectie.",
                         "originStandard": "Standaard",
                         "originForked": "Geforkt",
                         "originCustomUrl": "Aangepaste URL",
@@ -9875,7 +9875,7 @@
                     "saveFailed": "Subdomein bijwerken mislukt",
                     "invalidFormat": "Gebruik 3 tot en met 63 kleine letters, cijfers of koppeltekens (geen koppelteken aan het begin of einde).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Het beheerde subdomein is alleen-lezen voor deze Work."
+                    "readonlyHint": "Het beheerde subdomein is alleen-lezen voor dit Work."
                 },
                 "runtimeEnvVars": {
                     "title": "Omgevingsvariabelen",
@@ -10150,7 +10150,7 @@
                     "docTooltip": "Document verwijderen",
                     "classTooltip": "Alle documenten in {class} verwijderen",
                     "docConfirmTitle": "Document verwijderen?",
-                    "docConfirmBody": "{title} wordt definitief uit deze Work verwijderd. Niet ongedaan te maken.",
+                    "docConfirmBody": "{title} wordt definitief uit dit Work verwijderd. Niet ongedaan te maken.",
                     "classConfirmTitle": "Alle {count} documenten in {class} verwijderen?",
                     "classConfirmBody": "Alle documenten in deze klasse worden definitief verwijderd. Niet ongedaan te maken.",
                     "confirm": "Verwijderen",
@@ -10432,14 +10432,14 @@
             },
             "pullRequests": {
                 "title": "Pull requests",
-                "subtitle": "Open in de repositories van deze Work: {count}",
+                "subtitle": "Open in de repositories van dit Work: {count}",
                 "loading": "Pull requests laden…",
                 "noOpen": "Geen openstaande pull requests in deze repository.",
                 "repoError": "Kon de pull requests niet ophalen: {message}",
                 "openExternal": "Pull request #{number} openen bij de Git-provider",
                 "empty": {
                     "title": "Geen openstaande pull requests",
-                    "body": "Pull requests die in de repositories van deze Work worden geopend, verschijnen hier, samen met de review van de agent."
+                    "body": "Pull requests die in de repositories van dit Work worden geopend, verschijnen hier, samen met de review van de agent."
                 },
                 "roles": {
                     "work": "hoofdrepository",
@@ -10476,10 +10476,10 @@
             },
             "externalEvents": {
                 "title": "Externe activiteit",
-                "subtitle": "Gebeurtenissen die via de koppelingen voor deze Work binnenkomen: repositories, trackers, documenten, chat en vergaderingen.",
+                "subtitle": "Gebeurtenissen die via de koppelingen voor dit Work binnenkomen: repositories, trackers, documenten, chat en vergaderingen.",
                 "loading": "Externe activiteit laden…",
-                "empty": "Nog geen externe gebeurtenissen voor deze Work. Verbind een koppeling en claim het kanaal, de repository of het project ervan voor deze Work.",
-                "emptyFiltered": "Geen externe gebeurtenissen van {source} voor deze Work.",
+                "empty": "Nog geen externe gebeurtenissen voor dit Work. Verbind een koppeling en claim het kanaal, de repository of het project ervan voor dit Work.",
+                "emptyFiltered": "Geen externe gebeurtenissen van {source} voor dit Work.",
                 "error": "Externe gebeurtenissen laden mislukt",
                 "untitled": "Naamloze gebeurtenis",
                 "openSource": "Het origineel in het bronsysteem openen",
@@ -10506,8 +10506,8 @@
                 },
                 "setupPrClosed": "De installatie-pull request is gesloten zonder te mergen.",
                 "timedOut": "Je fork duurt langer dan 15 minuten.",
-                "failedAccess": "Ever Works heeft de toegang tot GitHub verloren tijdens het voorbereiden van deze App Work.",
-                "failedOther": "Voorbereiden van deze App Work mislukt: {reason}",
+                "failedAccess": "Ever Works heeft de toegang tot GitHub verloren tijdens het voorbereiden van dit App Work.",
+                "failedOther": "Voorbereiden van dit App Work mislukt: {reason}",
                 "waitingForSetupPr": "Merge de installatie-pull request om af te ronden.",
                 "tryAgain": "Opnieuw proberen",
                 "openOnGitHub": "Openen op GitHub",
@@ -10518,7 +10518,7 @@
                 "retryFailed": "Kon geen nieuwe poging starten. Probeer het opnieuw.",
                 "failedReasons": {
                     "works_yml_unparseable": ".works/works.yml op de standaardbranch is geen geldige YAML. Corrigeer of verwijder het bestand en probeer het opnieuw.",
-                    "works_yml_not_writable": "Ever Works kon .works/works.yml niet bijwerken zonder het hele bestand opnieuw te schrijven en heeft het daarom ongewijzigd gelaten. De Activiteit van deze Work noemt de wijziging die u zelf moet aanbrengen: breng die aan in het bestand en probeer het opnieuw.",
+                    "works_yml_not_writable": "Ever Works kon .works/works.yml niet bijwerken zonder het hele bestand opnieuw te schrijven en heeft het daarom ongewijzigd gelaten. De Activiteit van dit Work noemt de wijziging die u zelf moet aanbrengen: breng die aan in het bestand en probeer het opnieuw.",
                     "works_yml_other_kind": ".works/works.yml declareert al een ander soort Work. Stel kind: app in of verwijder het bestand en probeer het opnieuw.",
                     "push_rejected": "GitHub bleef de commit weigeren die .works/works.yml toevoegt.",
                     "provider_unsupported": "De Git-provider van deze repository kan niet automatisch worden ingesteld.",
@@ -10566,10 +10566,10 @@
                 },
                 "chat": {
                     "title": "Ontwikkel hem verder met zijn agent",
-                    "body": "Vraag de agent van de Work om de app te wijzigen — een functie toevoegen, een bug oplossen, een dependency upgraden. Hij werkt in de Work-repository en opent pull requests.",
+                    "body": "Vraag de agent van het Work om de app te wijzigen — een functie toevoegen, een bug oplossen, een dependency upgraden. Hij werkt in de Work-repository en opent pull requests.",
                     "button": "Chatten over deze App"
                 },
-                "editAccessRequired": "Je hebt bewerkrechten voor deze App Work nodig om het opnieuw te proberen."
+                "editAccessRequired": "Je hebt bewerkrechten voor dit App Work nodig om het opnieuw te proberen."
             },
             "appChange": {
                 "button": "Wijziging aanvragen",
@@ -10583,14 +10583,14 @@
                 "close": "Sluiten",
                 "filed": "Wijziging aangemaakt als {slug}.",
                 "openTask": "Taak openen",
-                "awaitingOwner": "De wijziging is aangemaakt voor de eigenaar van de App Work, die beslist wanneer ze start.",
+                "awaitingOwner": "De wijziging is aangemaakt voor de eigenaar van het App Work, die beslist wanneer ze start.",
                 "cloudPushOff": "Alleen een run op een van je computers kan deze wijziging publiceren; bij een run in de cloud blijft ze alleen daar staan.",
                 "errors": {
-                    "agentRequired": "Er is nog geen agent ingesteld om deze App Work te wijzigen. Maak er een aan (bijvoorbeeld met de sjabloon \"App Engineer\") of wijs er een toe en probeer het opnieuw.",
+                    "agentRequired": "Er is nog geen agent ingesteld om dit App Work te wijzigen. Maak er een aan (bijvoorbeeld met de sjabloon \"App Engineer\") of wijs er een toe en probeer het opnieuw.",
                     "switchOff": "Wijzigingen aan apps zijn gepauzeerd door de beheerder. Je taken en geschiedenis blijven bewaard; probeer het later opnieuw.",
-                    "appSpecMissing": "Deze App Work heeft nog geen App-spec. Voeg de installatie-pull-request ervan samen en probeer het opnieuw.",
+                    "appSpecMissing": "Dit App Work heeft nog geen App-spec. Voeg de installatie-pull-request ervan samen en probeer het opnieuw.",
                     "agentNotEligible": "Die agent kan geen App Work wijzigen.",
-                    "notAppWork": "Deze Work is geen App Work.",
+                    "notAppWork": "Dit Work is geen App Work.",
                     "invalid": "Beschrijf de wijziging in 1 tot en met 4.000 tekens.",
                     "generic": "De wijziging kon niet worden aangevraagd. Probeer het opnieuw."
                 }
@@ -10599,7 +10599,7 @@
                 "title": "Builds",
                 "subtitle": "Gebouwd op door GitHub gehoste runners in {repository} · image {imageRepository}",
                 "subtitleNoImage": "Gebouwd op door GitHub gehoste runners in {repository}",
-                "subtitleGeneric": "Container-images gebouwd vanuit de repository van deze App Work.",
+                "subtitleGeneric": "Container-images gebouwd vanuit de repository van dit App Work.",
                 "startBuild": "Build starten",
                 "starting": "Starten…",
                 "refresh": "Vernieuwen",
@@ -10609,7 +10609,7 @@
                 "deployable": "Deploybaar",
                 "notDeployableLine": "Niet deploybaar — {reason}",
                 "pagination": "{start}–{end} van {total}",
-                "listLabel": "Builds van deze App Work",
+                "listLabel": "Builds van dit App Work",
                 "openDetails": "Build #{number} openen",
                 "status": {
                     "queued": "In wachtrij",
@@ -10779,7 +10779,7 @@
                     "loadFailed": "Builds konden niet worden geladen. Probeer de pagina te vernieuwen.",
                     "rebuildRateLimited": "Je hebt dit uur te veel builds gestart. Probeer het over {minutes, plural, =1 {1 minuut} other {# minuten}} opnieuw.",
                     "commitNotReachable": "Die commit staat niet op de gevolgde branch.",
-                    "nothingToBuild": "Deze App Work draait een gepubliceerde image, dus er valt niets te bouwen.",
+                    "nothingToBuild": "Dit App Work draait een gepubliceerde image, dus er valt niets te bouwen.",
                     "notCancellable": "Deze build is al voltooid en kan dus niet worden geannuleerd.",
                     "providerUnavailable": "Er is momenteel geen buildprovider beschikbaar. Probeer het later opnieuw.",
                     "startFailed": "Kon geen build starten. Probeer het opnieuw.",
@@ -10978,7 +10978,7 @@
                     "inProgress": "Er loopt al een andere deployment ({id}). Wacht tot die klaar is en deploy dan opnieuw.",
                     "preconditionsHeader": "Los dit op voordat je deployt:",
                     "workerNotIsolated": "Deployments kunnen nog niet starten: deze instantie heeft geen geïsoleerde App-clusterworker.",
-                    "notAppWork": "Deze Work is geen App Work en kan dus niet op deze manier worden gedeployed.",
+                    "notAppWork": "Dit Work is geen App Work en kan dus niet op deze manier worden gedeployed.",
                     "failed": "Kon de deployment niet aanvragen: {reason}",
                     "targetNone": "Kies eerst waar de app moet draaien — met Geen wordt niets gedeployed.",
                     "deploymentId": "Deployment {id}",
@@ -11007,7 +11007,7 @@
                     "quotaExceeded": "Je hebt het maximale aantal apps bereikt dat je op Ever Works Apps kunt draaien.",
                     "managedIneligible": "Deze app kan niet op Ever Works Apps draaien.",
                     "managedSandboxUnavailable": "Ever Works Apps kan momenteel geen nieuwe apps aannemen.",
-                    "appWorkDeleting": "Deze App Work wordt verwijderd.",
+                    "appWorkDeleting": "Dit App Work wordt verwijderd.",
                     "paused": "De app is gepauzeerd. Hervat hem om te deployen.",
                     "deployInProgress": "Er loopt al een andere deployment.",
                     "cronAuthEnvUnset": "Een geplande aanroep heeft een authenticatiewaarde nodig die niet is ingesteld.",
@@ -11058,7 +11058,7 @@
                     "cancel": "Annuleren",
                     "confirm": "Bevestigen",
                     "refusals": {
-                        "ownerOnly": "Alleen de eigenaar van de App Work kan dit bevestigen.",
+                        "ownerOnly": "Alleen de eigenaar van het App Work kan dit bevestigen.",
                         "licenseChanged": "De licentie is gewijzigd terwijl je hem aan het bekijken was. Bekijk de nieuwe voorwaarden en bevestig opnieuw.",
                         "attestationNotRequired": "Deze licentie hoeft niet meer te worden bevestigd.",
                         "licenseUnavailable": "Licentiebevestiging is nog niet beschikbaar op deze instantie.",
@@ -11442,7 +11442,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "Deployen",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -11519,7 +11519,7 @@
                     "confirmationMismatch": "De naam die je hebt getypt komt niet overeen.",
                     "deleteInProgress": "De gegevens van deze dependency worden al verwijderd.",
                     "notGenerated": "Die waarde wordt niet gegenereerd, dus er valt niets te roteren.",
-                    "notAppWork": "Deze Work is geen app.",
+                    "notAppWork": "Dit Work is geen app.",
                     "targetNone": "Deze app is nog nergens ingesteld om te deployen. Kies een deploydoel om zijn dependencies te provisionen.",
                     "targetNotChecked": "Je cluster heeft zijn controle nog niet doorstaan. Controleer de verbinding en probeer het daarna opnieuw."
                 }
@@ -13008,7 +13008,7 @@
                 "cancelled": "Geannuleerd",
                 "started": "{slug} gestart op {work}.",
                 "startedUnnamed": "{slug} gestart.",
-                "awaitingOwner": "Ingediend bij de eigenaar van de App Work, die beslist wanneer het start.",
+                "awaitingOwner": "Ingediend bij de eigenaar van het App Work, die beslist wanneer het start.",
                 "refused": "De wijziging kon niet worden gestart.",
                 "openTask": "Open de taak",
                 "stepRun": "Uitvoering",
@@ -14987,7 +14987,7 @@
             "resetPassword": "Wachtwoord resetten",
             "authError": "Authenticatiefout",
             "dashboard": "Dashboard",
-            "activity": "Activiteitenlogboek",
+            "activity": "Activiteit",
             "works": "Works",
             "newWork": "Nieuw Work",
             "work": "Work",
