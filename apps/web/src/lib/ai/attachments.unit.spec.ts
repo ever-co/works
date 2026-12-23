@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { attachmentUploadIds, formatAttachmentsBlock } from './attachments';
+import {
+    attachmentUploadIds,
+    formatAttachmentsBlock,
+    splitAttachmentsBlock,
+    type ChatAttachmentRef,
+} from './attachments';
 
 const SHA = 'a'.repeat(64);
 const FENCE = '```';
@@ -89,5 +94,50 @@ describe('attachmentUploadIds', () => {
         expect(attachmentUploadIds([{ name: 'y', url: '/api/uploads/u/not-a-sha.pdf' }])).toEqual(
             [],
         );
+    });
+});
+
+const PLAN: ChatAttachmentRef = {
+    name: 'garden-plan.png',
+    url: `/api/uploads/u1/${SHA}.png`,
+    mimeType: 'image/png',
+    kind: 'upload',
+};
+const REPOSITORY: ChatAttachmentRef = {
+    name: 'garden/shop',
+    url: 'https://github.com/garden/shop',
+    kind: 'github-repo',
+};
+
+describe('splitAttachmentsBlock', () => {
+    it('reads text and files back out of what the model gets', () => {
+        const message = `Plan my garden\n\nPlease.${formatAttachmentsBlock([PLAN, REPOSITORY])}`;
+        expect(splitAttachmentsBlock(message)).toEqual({
+            text: 'Plan my garden\n\nPlease.',
+            attachments: [PLAN, { ...REPOSITORY, mimeType: undefined }],
+        });
+    });
+
+    it('leaves no text when a file was sent alone', () => {
+        expect(splitAttachmentsBlock(formatAttachmentsBlock([PLAN])).text).toBe('');
+    });
+
+    it('reads the block of the first messages, which had no fence', () => {
+        const message = `Plan my garden\n\nAttached files:\n- plan.png (image/png) — ${PLAN.url}\n- garden/shop — ${REPOSITORY.url}`;
+        const { text, attachments } = splitAttachmentsBlock(message);
+        expect(text).toBe('Plan my garden');
+        expect(attachments.map((attachment) => attachment.name)).toEqual([
+            'plan.png',
+            'garden/shop',
+        ]);
+    });
+
+    it.each([
+        'Plan my garden',
+        'Attached files:\n- the plan — see below',
+        `What does this do?\n\n${FENCE}ts\nplant();\n${FENCE}`,
+        `${formatAttachmentsBlock([PLAN])}\n\nWhat is this block?`,
+    ])('leaves the words of a person alone: %j', (message) => {
+        expect(splitAttachmentsBlock(message)).toEqual({ text: message, attachments: [] });
     });
 });
