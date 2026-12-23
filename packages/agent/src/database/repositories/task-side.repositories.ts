@@ -405,7 +405,7 @@ export class TaskRelationRepository {
 }
 
 /** How many Task chat messages one insert writes, well under every engine's parameter limit. */
-const CHAT_INSERT_GROUP = 500;
+export const CHAT_INSERT_GROUP = 500;
 
 @Injectable()
 export class TaskChatMessageRepository {
