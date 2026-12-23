@@ -15365,7 +15365,7 @@
             "resetPasswordFailed": "Passwort konnte nicht zurückgesetzt werden",
             "magicLinkFailed": "Der Anmeldelink konnte nicht gesendet werden",
             "magicLinkInvalid": "Anmeldelink ungültig oder abgelaufen",
-            "resendVerificationFailed": "Die Bestätigungs-E-Mail konnte nicht gesendet werden"
+            "resendVerificationFailed": "Die Verifizierungs-E-Mail konnte nicht gesendet werden"
         }
     },
     "actions": {
@@ -15477,8 +15477,8 @@
             },
             "emailVerification": {
                 "notAuthenticated": "Nicht authentifiziert",
-                "sent": "Bestätigungs-E-Mail gesendet",
-                "sendFailed": "Bestätigungs-E-Mail konnte nicht gesendet werden"
+                "sent": "Verifizierungs-E-Mail gesendet",
+                "sendFailed": "Verifizierungs-E-Mail konnte nicht gesendet werden"
             }
         },
         "deploy": {
