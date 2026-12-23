@@ -1306,6 +1306,16 @@ describe('companion checks', () => {
         expect(findings[0].displayPath).toBe('upstreamSync › schedule');
     });
 
+    it('a schedule whose first fire is more than 31 days away stays accepted (R21)', () => {
+        const findings = evaluate(
+            fixture(
+                '    source: { relation: fork, upstream: { repo: calcom/cal.diy } }',
+                "    upstreamSync: { schedule: '*/5 * 1 1 *' }",
+            ),
+        );
+        expect(findings).toEqual([]);
+    });
+
     it('a five-field schedule that fires at most hourly is accepted (R21 boundary)', () => {
         const findings = evaluate(
             fixture(

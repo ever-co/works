@@ -1383,6 +1383,13 @@ export const APP_SPEC_SCHEDULE_REFERENCE_INSTANT = '2026-01-05T00:00:00.000Z';
 /** The shortest gap `upstreamSync.schedule` may have between fires — 60 minutes (§19:398). */
 export const APP_SPEC_SCHEDULE_MIN_GAP_MINUTES = 60;
 
+/**
+ * How far after the reference instant R21 measures a first fire: 31 days, the
+ * window the search had when the rule was written. A schedule whose first fire
+ * is later was never measured, and a spec that carries one stays accepted.
+ */
+const APP_SPEC_SCHEDULE_MEASURE_WINDOW_MS = 31 * 24 * 60 * 60_000;
+
 /** R21 — `upstreamSync.schedule` fires at most once per 60 minutes (§19:398). */
 export function rule21ScheduleTooFrequent(
     spec: AppSpec,
@@ -1395,6 +1402,8 @@ export function rule21ScheduleTooFrequent(
     const from = new Date(APP_SPEC_SCHEDULE_REFERENCE_INSTANT);
     const first = computeNextCronFire(schedule, from);
     if (first === null) return []; // fires too rarely to measure — never guessed
+    const firstWaitMs = Date.parse(first) - from.getTime();
+    if (firstWaitMs > APP_SPEC_SCHEDULE_MEASURE_WINDOW_MS) return [];
     const second = computeNextCronFire(schedule, new Date(first));
     if (second === null) return [];
 
