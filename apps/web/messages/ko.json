@@ -16264,24 +16264,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "알림 채널",
+            "subtitle": "여러 채널로 알림을 받으려면 Discord, Slack, Telegram, WhatsApp 또는 Novu를 연결하세요.",
+            "addChannel": "채널 추가",
+            "empty": "아직 채널이 없습니다. 앱 밖에서도 알림을 받으려면 Discord 웹훅, Slack 수신 웹훅, Telegram 봇 또는 Novu 워크플로를 추가하세요.",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "이름",
+                "provider": "공급자",
+                "verified": "확인됨"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "테스트",
+                "testing": "테스트 중…",
+                "edit": "편집",
+                "disable": "사용 안 함",
+                "remove": "제거",
+                "removing": "제거 중…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "테스트가 전달되었습니다 ✓",
+                "failed": "테스트 실패",
+                "sent": "전송됨",
+                "sentDelivered": "전송됨(전달 완료)",
+                "sentQueued": "전송됨(대기 중)"
+            },
+            "errors": {
+                "fieldRequired": "“{field}”을(를) 입력하세요.",
+                "createFailed": "채널을 만들지 못했습니다.",
+                "removeFailed": "채널을 제거하지 못했습니다"
+            },
+            "dialog": {
+                "label": "알림 채널 추가",
+                "description": "공급자를 선택하고 전달에 필요한 정보를 입력하세요. 저장한 뒤 테스트를 보낼 수 있습니다.",
+                "namePlaceholder": "내 {provider} 채널",
+                "cancel": "취소",
+                "create": "채널 만들기",
+                "creating": "만드는 중…"
+            },
+            "fields": {
+                "webhookUrl": "웹훅 URL",
+                "incomingWebhookUrl": "수신 웹훅 URL",
+                "botToken": "봇 토큰",
+                "chatId": "채팅 ID",
+                "chatIdPlaceholder": "@channel 또는 숫자 ID",
+                "accessToken": "액세스 토큰",
+                "phoneNumberId": "전화번호 ID",
+                "recipient": "받는 사람",
+                "apiKey": "API 키",
+                "workflowId": "워크플로 ID",
+                "subscriberId": "구독자 ID"
             }
         },
         "preferences": {

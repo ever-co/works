@@ -16264,24 +16264,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "通知チャンネル",
+            "subtitle": "Discord、Slack、Telegram、WhatsApp、Novu を接続すると、複数のチャンネルで通知を受け取れます。",
+            "addChannel": "チャンネルを追加",
+            "empty": "チャンネルはまだありません。Discord の Webhook、Slack の Incoming Webhook、Telegram ボット、Novu のワークフローを追加すると、アプリの外でも通知を受け取れます。",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "名前",
+                "provider": "プロバイダー",
+                "verified": "検証済み"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "テスト",
+                "testing": "テスト中…",
+                "edit": "編集",
+                "disable": "無効にする",
+                "remove": "削除",
+                "removing": "削除中…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "テストを配信しました ✓",
+                "failed": "テストに失敗しました",
+                "sent": "送信しました",
+                "sentDelivered": "送信しました（配信済み）",
+                "sentQueued": "送信しました（待機中）"
+            },
+            "errors": {
+                "fieldRequired": "「{field}」を入力してください。",
+                "createFailed": "チャンネルを作成できませんでした。",
+                "removeFailed": "チャンネルを削除できませんでした"
+            },
+            "dialog": {
+                "label": "通知チャンネルを追加",
+                "description": "プロバイダーを選び、配信に必要な情報を入力してください。保存後にテストを送信できます。",
+                "namePlaceholder": "自分の {provider} チャンネル",
+                "cancel": "キャンセル",
+                "create": "チャンネルを作成",
+                "creating": "作成中…"
+            },
+            "fields": {
+                "webhookUrl": "Webhook URL",
+                "incomingWebhookUrl": "Incoming Webhook の URL",
+                "botToken": "ボットトークン",
+                "chatId": "チャット ID",
+                "chatIdPlaceholder": "@channel または数字の ID",
+                "accessToken": "アクセストークン",
+                "phoneNumberId": "電話番号 ID",
+                "recipient": "宛先",
+                "apiKey": "API キー",
+                "workflowId": "ワークフロー ID",
+                "subscriberId": "購読者 ID"
             }
         },
         "preferences": {

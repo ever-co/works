@@ -16264,24 +16264,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "通知频道",
+            "subtitle": "连接 Discord、Slack、Telegram、WhatsApp 或 Novu，即可通过多个频道接收通知。",
+            "addChannel": "添加频道",
+            "empty": "还没有频道。添加 Discord Webhook、Slack 传入 Webhook、Telegram 机器人或 Novu 工作流，即可在应用之外也收到通知。",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "名称",
+                "provider": "提供商",
+                "verified": "已验证"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "测试",
+                "testing": "正在测试…",
+                "edit": "编辑",
+                "disable": "停用",
+                "remove": "移除",
+                "removing": "正在移除…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "测试已送达 ✓",
+                "failed": "测试失败",
+                "sent": "已发送",
+                "sentDelivered": "已发送（已送达）",
+                "sentQueued": "已发送（排队中）"
+            },
+            "errors": {
+                "fieldRequired": "请填写“{field}”。",
+                "createFailed": "无法创建频道。",
+                "removeFailed": "无法移除频道"
+            },
+            "dialog": {
+                "label": "添加通知频道",
+                "description": "选择提供商并填写其投递信息。保存后可以发送测试。",
+                "namePlaceholder": "我的 {provider} 频道",
+                "cancel": "取消",
+                "create": "创建频道",
+                "creating": "正在创建…"
+            },
+            "fields": {
+                "webhookUrl": "Webhook URL",
+                "incomingWebhookUrl": "传入 Webhook URL",
+                "botToken": "机器人令牌",
+                "chatId": "聊天 ID",
+                "chatIdPlaceholder": "@channel 或数字 ID",
+                "accessToken": "访问令牌",
+                "phoneNumberId": "电话号码 ID",
+                "recipient": "收件人",
+                "apiKey": "API 密钥",
+                "workflowId": "工作流 ID",
+                "subscriberId": "订阅者 ID"
             }
         },
         "preferences": {

@@ -16264,9 +16264,9 @@
         },
         "channels": {
             "title": "ערוצי התראות",
-            "subtitle": "התחבר ל-Discord, Slack, Telegram, WhatsApp או Novu למשלוח התראות רב-ערוצי.",
+            "subtitle": "אפשר לחבר את Discord, Slack, Telegram, WhatsApp או Novu כדי לקבל התראות בכמה ערוצים.",
             "addChannel": "הוסף ערוץ",
-            "empty": "אין עדיין ערוצים. הוסף webhook של Discord, webhook נכנס של Slack, בוט של Telegram, או workflow של Novu כדי להתחיל לשלוח התראות מעבר לאפליקציה.",
+            "empty": "אין עדיין ערוצים. אפשר להוסיף Webhook של Discord, ‏Webhook נכנס של Slack, בוט של Telegram או זרימת עבודה של Novu כדי לקבל התראות גם מחוץ לאפליקציה.",
             "columns": {
                 "name": "שם",
                 "provider": "ספק",
@@ -16274,13 +16274,44 @@
             },
             "actions": {
                 "test": "בדיקה",
+                "testing": "בודק…",
                 "edit": "ערוך",
                 "disable": "השבת",
-                "remove": "הסר"
+                "remove": "הסר",
+                "removing": "מסיר…"
             },
             "testResult": {
-                "delivered": "נשלחה בדיקה ✓",
-                "failed": "הבדיקה נכשלה"
+                "delivered": "הבדיקה נמסרה ✓",
+                "failed": "הבדיקה נכשלה",
+                "sent": "נשלח",
+                "sentDelivered": "נשלח (נמסר)",
+                "sentQueued": "נשלח (בתור)"
+            },
+            "errors": {
+                "fieldRequired": "יש למלא את השדה „{field}”.",
+                "createFailed": "לא ניתן היה ליצור את הערוץ.",
+                "removeFailed": "לא ניתן היה להסיר את הערוץ"
+            },
+            "dialog": {
+                "label": "הוספת ערוץ התראות",
+                "description": "יש לבחור ספק ולהזין את פרטי המסירה שלו. אחרי השמירה אפשר לשלוח בדיקה.",
+                "namePlaceholder": "ערוץ {provider} שלי",
+                "cancel": "ביטול",
+                "create": "יצירת ערוץ",
+                "creating": "יוצר…"
+            },
+            "fields": {
+                "webhookUrl": "כתובת Webhook",
+                "incomingWebhookUrl": "כתובת Webhook נכנס",
+                "botToken": "אסימון הבוט",
+                "chatId": "מזהה הצ׳אט",
+                "chatIdPlaceholder": "‎@channel‎ או מזהה מספרי",
+                "accessToken": "אסימון גישה",
+                "phoneNumberId": "מזהה מספר הטלפון",
+                "recipient": "נמען",
+                "apiKey": "מפתח API",
+                "workflowId": "מזהה זרימת העבודה",
+                "subscriberId": "מזהה המנוי"
             }
         },
         "preferences": {

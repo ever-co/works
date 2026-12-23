@@ -16264,24 +16264,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "Каналы уведомлений",
+            "subtitle": "Подключите Discord, Slack, Telegram, WhatsApp или Novu, чтобы получать уведомления по нескольким каналам.",
+            "addChannel": "Добавить канал",
+            "empty": "Каналов пока нет. Добавьте вебхук Discord, входящий вебхук Slack, бота Telegram или рабочий процесс Novu, чтобы получать уведомления и вне приложения.",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "Название",
+                "provider": "Провайдер",
+                "verified": "Проверен"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "Проверить",
+                "testing": "Проверяем…",
+                "edit": "Изменить",
+                "disable": "Отключить",
+                "remove": "Удалить",
+                "removing": "Удаление…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "Тест доставлен ✓",
+                "failed": "Тест не прошёл",
+                "sent": "Отправлено",
+                "sentDelivered": "Отправлено (доставлено)",
+                "sentQueued": "Отправлено (в очереди)"
+            },
+            "errors": {
+                "fieldRequired": "Заполните поле «{field}».",
+                "createFailed": "Не удалось создать канал.",
+                "removeFailed": "Не удалось удалить канал"
+            },
+            "dialog": {
+                "label": "Добавление канала уведомлений",
+                "description": "Выберите провайдера и введите его данные для доставки. После сохранения можно отправить тест.",
+                "namePlaceholder": "Мой канал {provider}",
+                "cancel": "Отмена",
+                "create": "Создать канал",
+                "creating": "Создание…"
+            },
+            "fields": {
+                "webhookUrl": "URL вебхука",
+                "incomingWebhookUrl": "URL входящего вебхука",
+                "botToken": "Токен бота",
+                "chatId": "ID чата",
+                "chatIdPlaceholder": "@канал или числовой ID",
+                "accessToken": "Токен доступа",
+                "phoneNumberId": "ID номера телефона",
+                "recipient": "Получатель",
+                "apiKey": "Ключ API",
+                "workflowId": "ID рабочего процесса",
+                "subscriberId": "ID подписчика"
             }
         },
         "preferences": {

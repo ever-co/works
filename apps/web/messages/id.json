@@ -16264,24 +16264,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "Saluran Notifikasi",
+            "subtitle": "Hubungkan Discord, Slack, Telegram, WhatsApp, atau Novu untuk menerima notifikasi melalui beberapa saluran.",
+            "addChannel": "Tambah saluran",
+            "empty": "Belum ada saluran. Tambahkan webhook Discord, webhook masuk Slack, bot Telegram, atau alur kerja Novu agar notifikasi juga sampai di luar aplikasi.",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "Nama",
+                "provider": "Penyedia",
+                "verified": "Terverifikasi"
             },
             "actions": {
-                "test": "Test",
+                "test": "Uji",
+                "testing": "Menguji…",
                 "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "disable": "Nonaktifkan",
+                "remove": "Hapus",
+                "removing": "Menghapus…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "Uji coba terkirim ✓",
+                "failed": "Uji coba gagal",
+                "sent": "Terkirim",
+                "sentDelivered": "Terkirim (diterima)",
+                "sentQueued": "Terkirim (dalam antrean)"
+            },
+            "errors": {
+                "fieldRequired": "Isi kolom “{field}”.",
+                "createFailed": "Gagal membuat saluran.",
+                "removeFailed": "Gagal menghapus saluran"
+            },
+            "dialog": {
+                "label": "Tambah saluran notifikasi",
+                "description": "Pilih penyedia dan masukkan detail pengirimannya. Setelah menyimpan, Anda dapat mengirim uji coba.",
+                "namePlaceholder": "Saluran {provider} saya",
+                "cancel": "Batal",
+                "create": "Buat saluran",
+                "creating": "Membuat…"
+            },
+            "fields": {
+                "webhookUrl": "URL webhook",
+                "incomingWebhookUrl": "URL webhook masuk",
+                "botToken": "Token bot",
+                "chatId": "ID chat",
+                "chatIdPlaceholder": "@saluran atau ID numerik",
+                "accessToken": "Token akses",
+                "phoneNumberId": "ID nomor telepon",
+                "recipient": "Penerima",
+                "apiKey": "Kunci API",
+                "workflowId": "ID alur kerja",
+                "subscriberId": "ID pelanggan"
             }
         },
         "preferences": {

@@ -16264,24 +16264,55 @@
             }
         },
         "channels": {
-            "title": "Notification Channels",
-            "subtitle": "Connect Discord, Slack, Telegram, WhatsApp or Novu for multi-channel notification delivery.",
-            "addChannel": "Add channel",
-            "empty": "No channels yet. Add a Discord webhook, Slack incoming webhook, Telegram bot, or Novu workflow to start fanning notifications out beyond in-app.",
+            "title": "सूचना चैनल",
+            "subtitle": "कई चैनलों पर सूचनाएँ पाने के लिए Discord, Slack, Telegram, WhatsApp या Novu कनेक्ट करें।",
+            "addChannel": "चैनल जोड़ें",
+            "empty": "अभी कोई चैनल नहीं है। ऐप के बाहर भी सूचनाएँ पाने के लिए Discord वेबहुक, Slack का इनकमिंग वेबहुक, Telegram बॉट या Novu वर्कफ़्लो जोड़ें।",
             "columns": {
-                "name": "Name",
-                "provider": "Provider",
-                "verified": "Verified"
+                "name": "नाम",
+                "provider": "प्रदाता",
+                "verified": "सत्यापित"
             },
             "actions": {
-                "test": "Test",
-                "edit": "Edit",
-                "disable": "Disable",
-                "remove": "Remove"
+                "test": "जाँचें",
+                "testing": "जाँच हो रही है…",
+                "edit": "संपादित करें",
+                "disable": "बंद करें",
+                "remove": "हटाएँ",
+                "removing": "हटाया जा रहा है…"
             },
             "testResult": {
-                "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "delivered": "टेस्ट पहुँच गया ✓",
+                "failed": "टेस्ट विफल रहा",
+                "sent": "भेजा गया",
+                "sentDelivered": "भेजा गया (पहुँच गया)",
+                "sentQueued": "भेजा गया (कतार में)"
+            },
+            "errors": {
+                "fieldRequired": "“{field}” भरें।",
+                "createFailed": "चैनल नहीं बनाया जा सका।",
+                "removeFailed": "चैनल नहीं हटाया जा सका"
+            },
+            "dialog": {
+                "label": "सूचना चैनल जोड़ें",
+                "description": "एक प्रदाता चुनें और उसकी डिलीवरी की जानकारी भरें। सहेजने के बाद आप टेस्ट भेज सकते हैं।",
+                "namePlaceholder": "मेरा {provider} चैनल",
+                "cancel": "रद्द करें",
+                "create": "चैनल बनाएँ",
+                "creating": "बनाया जा रहा है…"
+            },
+            "fields": {
+                "webhookUrl": "वेबहुक URL",
+                "incomingWebhookUrl": "इनकमिंग वेबहुक URL",
+                "botToken": "बॉट टोकन",
+                "chatId": "चैट ID",
+                "chatIdPlaceholder": "@channel या संख्या वाली ID",
+                "accessToken": "एक्सेस टोकन",
+                "phoneNumberId": "फ़ोन नंबर ID",
+                "recipient": "प्राप्तकर्ता",
+                "apiKey": "API कुंजी",
+                "workflowId": "वर्कफ़्लो ID",
+                "subscriberId": "सब्सक्राइबर ID"
             }
         },
         "preferences": {

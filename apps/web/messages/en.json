@@ -16453,13 +16453,44 @@
             },
             "actions": {
                 "test": "Test",
+                "testing": "Testing…",
                 "edit": "Edit",
                 "disable": "Disable",
-                "remove": "Remove"
+                "remove": "Remove",
+                "removing": "Removing…"
             },
             "testResult": {
                 "delivered": "Test delivered ✓",
-                "failed": "Test failed"
+                "failed": "Test failed",
+                "sent": "Sent",
+                "sentDelivered": "Sent (delivered)",
+                "sentQueued": "Sent (queued)"
+            },
+            "errors": {
+                "fieldRequired": "{field} is required.",
+                "createFailed": "Failed to create channel.",
+                "removeFailed": "Failed to remove channel"
+            },
+            "dialog": {
+                "label": "Add notification channel",
+                "description": "Pick a provider and enter its delivery details. You can send a test after saving.",
+                "namePlaceholder": "My {provider} channel",
+                "cancel": "Cancel",
+                "create": "Create channel",
+                "creating": "Creating…"
+            },
+            "fields": {
+                "webhookUrl": "Webhook URL",
+                "incomingWebhookUrl": "Incoming Webhook URL",
+                "botToken": "Bot Token",
+                "chatId": "Chat ID",
+                "chatIdPlaceholder": "@channel or numeric id",
+                "accessToken": "Access Token",
+                "phoneNumberId": "Phone Number ID",
+                "recipient": "Recipient (to)",
+                "apiKey": "API Key",
+                "workflowId": "Workflow ID",
+                "subscriberId": "Subscriber ID"
             }
         },
         "preferences": {
