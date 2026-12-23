@@ -8,6 +8,7 @@ import { oauthAPI, OAuthConnectionInfo } from '@/lib/api/plugins-capabilities/oa
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { getCategoryLabel } from '@/lib/utils/plugin-category-icons';
+import { pluginCategoryName } from '@/components/settings/plugin-category-name';
 import { isPluginCategory } from '@ever-works/plugin';
 import { PluginSettingsInline } from '@/components/settings/PluginSettingsInline';
 import { PipelineDefaultSelector } from '@/components/settings/PipelineDefaultSelector';
@@ -87,7 +88,7 @@ export default async function PluginCategoryPage({ params }: PageProps) {
         }
     }
 
-    const categoryLabel = getCategoryLabel(category);
+    const categoryLabel = pluginCategoryName(category, t, getCategoryLabel(category));
 
     const isSinglePlugin = pluginsWithConnections.length === 1;
 
@@ -98,7 +99,7 @@ export default async function PluginCategoryPage({ params }: PageProps) {
                     {categoryLabel}
                 </h2>
                 <p className="text-sm text-text-muted dark:text-text-muted-dark mt-1">
-                    {t('plugins.configure')} {categoryLabel.toLowerCase()}
+                    {t('plugins.configureCategory', { category: categoryLabel })}
                 </p>
             </div>
 

@@ -33,6 +33,7 @@ import { useMemo } from 'react';
 import type { SettingsMenuResponse, SettingsMenuCategory } from '@/lib/api/plugins';
 import { ROUTES } from '@/lib/constants';
 import { getCategoryIcon } from '@/lib/utils/plugin-category-icons';
+import { pluginCategoryName } from '@/components/settings/plugin-category-name';
 
 interface SettingsLayoutClientProps {
     children: React.ReactNode;
@@ -405,7 +406,9 @@ export function SettingsLayoutClient({
                 )}
             >
                 <Icon className="w-4 h-4" />
-                <span className="flex-1">{category.label}</span>
+                <span className="flex-1">
+                    {pluginCategoryName(category.category, t, category.label)}
+                </span>
                 {hasUnconfigured && (
                     <span
                         className="w-2 h-2 rounded-full bg-warning"
