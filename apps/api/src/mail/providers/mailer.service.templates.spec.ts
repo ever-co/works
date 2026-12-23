@@ -244,28 +244,32 @@ describe('MailerService template packaging (no mocks)', () => {
 
         it('leaves out the password-changed details it does not know, such as location and device', async () => {
             const service = buildService();
+            // The sentences come from the texts, as MailService hands them over: without
+            // them no label shows, and the checks below would pass for the wrong reason.
+            const written = writtenEmail('password-changed', 'en', {
+                appName: 'Ever Works',
+                companyOwner: 'Ever Co. LTD',
+                currentYear: 2026,
+                firstName: 'Ada',
+                changedAt: 'Dec 21, 2026, 7:30 AM',
+                ipAddress: '203.0.113.7',
+                location: '',
+                device: '',
+                browser: '',
+                secureAccountUrl: 'https://app.ever.works/forgot-password',
+            });
 
             await service.sendMail({
                 to: 'ada@test.example',
-                subject: 'Your Ever Works password has been changed',
+                subject: written.subject,
                 template: 'password-changed',
-                context: {
-                    appName: 'Ever Works',
-                    companyOwner: 'Ever Co. LTD',
-                    currentYear: 2026,
-                    firstName: 'Ada',
-                    changedAt: 'Dec 21, 2026, 7:30 AM',
-                    ipAddress: '203.0.113.7',
-                    location: '',
-                    device: '',
-                    browser: '',
-                    secureAccountUrl: 'https://app.ever.works/forgot-password',
-                },
+                context: written.context,
             });
 
             const sent = resend.emails.send.mock.calls[0][0];
             expect(sent.html).toContain('Dec 21, 2026, 7:30 AM');
             expect(sent.html).toContain('203.0.113.7');
+            expect(sent.html).toContain('IP Address:');
             expect(sent.html).toContain('https://app.ever.works/forgot-password');
             expect(sent.html).not.toContain('Location:');
             expect(sent.html).not.toContain('Device:');
