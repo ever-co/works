@@ -1,7 +1,7 @@
 import type { WorkAgentRun, WorkAgentRunLog } from '@/lib/api/work-agent';
 import { LogList } from './log-list';
 import { Metric } from './metric';
-import { StatusPill } from './status-pill';
+import { WorkAgentStatusPill } from './work-agent-status-pill';
 
 /**
  * Phase 4 PR K — extracted from WorkAgentSettings.tsx so the
@@ -42,7 +42,7 @@ export function LiveRun({
     return (
         <>
             <div className="flex items-center justify-between gap-3">
-                <StatusPill status={activeRun.status} />
+                <WorkAgentStatusPill status={activeRun.status} />
                 <span className="text-xs text-text-muted dark:text-text-muted-dark">
                     {activeRun.progressPercent}%
                 </span>

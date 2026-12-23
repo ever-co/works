@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AlertTriangle, ExternalLink } from 'lucide-react';
 import type { FleetActionsJobView } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
@@ -47,10 +47,11 @@ export function ActionsJobRow({
 }) {
     const t = useTranslations('fleet.runners.jobs');
     const tDiagnosis = useTranslations('fleet.runners.diagnosis');
+    const locale = useLocale();
     const ref = useRef<HTMLLIElement | null>(null);
     const diagnosis = jobDiagnosisLine(job);
     const running = job.status === 'in_progress';
-    const waited = formatWaited(running ? job.startedAt : job.queuedAt);
+    const waited = formatWaited(running ? job.startedAt : job.queuedAt, locale);
     const title = job.workflowName ? `${job.workflowName} · ${job.name}` : job.name;
 
     useEffect(() => {

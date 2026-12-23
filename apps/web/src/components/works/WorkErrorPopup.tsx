@@ -173,7 +173,7 @@ export function WorkErrorPopup({
                         className="inline-flex items-center gap-1 text-[11px] text-blue-600 dark:text-blue-400 hover:underline underline-offset-2"
                     >
                         {settingsLink.label}
-                        <ArrowRight className="w-3 h-3 shrink-0" />
+                        <ArrowRight className="w-3 h-3 shrink-0 rtl:rotate-180" />
                     </a>
                 )}
                 <a
@@ -182,7 +182,7 @@ export function WorkErrorPopup({
                     className="inline-flex items-center gap-1 text-[11px] text-text-muted dark:text-zinc-500 hover:underline underline-offset-2"
                 >
                     {t('statusPopup.viewDetails')}
-                    <ArrowRight className="w-3 h-3 shrink-0" />
+                    <ArrowRight className="w-3 h-3 shrink-0 rtl:rotate-180" />
                 </a>
             </div>
         </div>

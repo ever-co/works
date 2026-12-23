@@ -258,7 +258,7 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                 className={ROW_BUTTON}
             >
                 <ChevronRight
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-text-muted"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-text-muted rtl:rotate-180"
                     aria-hidden="true"
                 />
                 <span className="min-w-0">
@@ -460,7 +460,7 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                                     <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-3 py-2.5 md:min-h-0 [&::-webkit-details-marker]:hidden">
                                         <span className="flex items-center gap-2 text-sm font-medium text-text dark:text-text-dark">
                                             <ChevronRight
-                                                className="h-3.5 w-3.5 text-text-muted transition-transform group-open:rotate-90"
+                                                className="h-3.5 w-3.5 text-text-muted transition-transform group-open:rotate-90 rtl:rotate-180 rtl:group-open:rotate-90"
                                                 aria-hidden="true"
                                             />
                                             {t(helpSectionMessageKey(group.section))}

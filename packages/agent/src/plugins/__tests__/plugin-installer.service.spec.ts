@@ -43,6 +43,16 @@ describe('PluginInstallerService (EW-693)', () => {
         await fs.rm(installDir, { recursive: true, force: true }).catch(() => {});
     });
 
+    async function pluginIdsOfRepository(): Promise<string[]> {
+        const folder = path.resolve(__dirname, '../../../../plugins');
+        const entries = await fs.readdir(folder, { withFileTypes: true });
+        const names = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+        const files = names.map((name) => path.join(folder, name, 'package.json'));
+        const contents = await Promise.all(files.map((file) => fs.readFile(file, 'utf-8')));
+        const ids = contents.map((content) => JSON.parse(content).everworks?.plugin?.id);
+        return ids.filter(Boolean);
+    }
+
     function makePluginRepo(rows: Record<string, Partial<PluginEntity>> = {}) {
         const state: Record<string, Partial<PluginEntity>> = { ...rows };
         const repo: Partial<PluginRepository> = {
@@ -248,6 +258,105 @@ describe('PluginInstallerService (EW-693)', () => {
                     packageName: '@some-vendor/cool-plugin',
                 }),
             ).rejects.toMatchObject({ status: 409 });
+        });
+    });
+
+    describe('the requested package', () => {
+        const PACKAGE = '@ever-works/tavily-plugin';
+
+        it.each(['1.2.0', 'v1.2.0', '^1.2.0', '>=1.0.0 <2', '1.x || 2.x', 'latest', 'beta_1'])(
+            'install() asks the registry for %j',
+            async (version) => {
+                const manifest = { version: '1.2.0', _integrity: 'sha512-x' };
+                const pacote = makePacoteStub({ [PACKAGE]: manifest });
+                const installer = makeInstaller({ pacote });
+
+                await installer.install({ pluginId: 'tavily', version });
+
+                expect(pacote.manifestCalls).toEqual([`${PACKAGE}@${version}`]);
+            },
+        );
+
+        it('install() asks the registry for a range of 580 characters', async () => {
+            const range = `${'^1.0.0 || '.repeat(57)}^2.10.1000`;
+            const manifest = { version: '1.2.0', _integrity: 'sha512-x' };
+            const pacote = makePacoteStub({ [PACKAGE]: manifest });
+            const installer = makeInstaller({ pacote });
+
+            await installer.install({ pluginId: 'tavily', version: range });
+
+            expect(range).toHaveLength(580);
+            expect(pacote.manifestCalls).toEqual([`${PACKAGE}@${range}`]);
+        });
+
+        it.each([undefined, ''])('install() takes the latest version for %j', async (version) => {
+            const manifest = { version: '1.2.0', _integrity: 'sha512-x' };
+            const pacote = makePacoteStub({ [PACKAGE]: manifest });
+            const installer = makeInstaller({ pacote });
+
+            await installer.install({ pluginId: 'tavily', version });
+
+            expect(pacote.manifestCalls).toEqual([`${PACKAGE}@latest`]);
+        });
+
+        it.each([
+            ['the version', { pluginId: 'tavily', version: 'file:../demo' }],
+            ['the version', { pluginId: 'tavily', version: 'two words' }],
+            ['the plugin ID', { pluginId: 'tavily@file:../demo' }],
+            ['the plugin ID', { pluginId: 'two words' }],
+            ['the length of the package name', { pluginId: 'a'.repeat(196) }],
+            ['the package name', { pluginId: 'tavily', packageName: '@ever-works/demo@1.2.0' }],
+        ])('install() answers 400 when %s is not valid, and changes nothing', async (_, input) => {
+            const pluginRepo = makePluginRepo();
+            const pacote = makePacoteStub();
+            const installer = makeInstaller({ pluginRepo, pacote });
+
+            await expect(installer.install(input)).rejects.toMatchObject({ status: 400 });
+
+            expect(pacote.manifestCalls).toEqual([]);
+            expect(pluginRepo.updateInstallState).not.toHaveBeenCalled();
+        });
+
+        it('install() asks the registry for a package name of 214 characters', async () => {
+            const pluginId = 'a'.repeat(195);
+            const longestName = `@ever-works/${pluginId}-plugin`;
+            const manifest = { version: '1.2.0', _integrity: 'sha512-x' };
+            const pacote = makePacoteStub({ [longestName]: manifest });
+            const installer = makeInstaller({ pacote });
+
+            await installer.install({ pluginId });
+
+            expect(longestName).toHaveLength(214);
+            expect(pacote.manifestCalls).toEqual([`${longestName}@latest`]);
+        });
+
+        it('install() asks the registry for every plugin of this repository', async () => {
+            const pluginIds = await pluginIdsOfRepository();
+            const pacote = makePacoteStub();
+            const installer = makeInstaller({ pacote });
+
+            for (const pluginId of pluginIds) {
+                await installer.install({ pluginId }).catch(() => undefined);
+            }
+
+            const expected = pluginIds.map((id) => `@ever-works/${id}-plugin@latest`);
+            expect(pluginIds.length).toBeGreaterThan(100);
+            expect(pacote.manifestCalls).toEqual(expected);
+        });
+
+        it('warmupFromDb() goes on after a row with a version that is not valid', async () => {
+            const row = { installState: 'installed', source: 'registry' } as const;
+            const pluginRepo = makePluginRepo({
+                demo: { ...row, pluginId: 'demo', installedVersion: 'two words' },
+                tavily: { ...row, pluginId: 'tavily', installedVersion: '1.2.0' },
+            });
+            const manifest = { version: '1.2.0', _integrity: 'sha512-x' };
+            const pacote = makePacoteStub({ [PACKAGE]: manifest });
+            const installer = makeInstaller({ pluginRepo, pacote });
+
+            const result = await installer.warmupFromDb();
+
+            expect(result).toEqual({ attempted: 2, succeeded: 1, failed: 1 });
         });
     });
 

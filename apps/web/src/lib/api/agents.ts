@@ -58,6 +58,7 @@ import type {
     AgentStatus,
     AgentRunSession,
     AgentRunSessionDetail,
+    AgentRunSessionStatus,
     ListRunSessionsQuery,
     RunSteerResponse,
     RunInterruptResponse,
@@ -655,7 +656,7 @@ export const agentsAPI = {
     ): Promise<{
         data: Array<{
             id: string;
-            status: string;
+            status: AgentRunSessionStatus;
             triggerKind: string;
             startedAt: string | null;
             finishedAt: string | null;

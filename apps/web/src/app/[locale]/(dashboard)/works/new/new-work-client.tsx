@@ -38,7 +38,8 @@ import {
     type ComposerAttachment,
 } from '@/components/common/PromptComposer';
 import { PromptChipsRow, type PromptChip } from '@/components/common/PromptChipsRow';
-import { seedFromExample, usePromptSeed } from '@/components/common/composer/use-prompt-seed';
+import { usePromptExamples } from '@/components/common/composer/use-prompt-examples';
+import { usePromptSeed } from '@/components/common/composer/use-prompt-seed';
 import { PageHeader } from '@/components/common/PageHeader';
 import { useStartFromPrompt } from '@/lib/hooks/use-start-from-prompt';
 import {
@@ -87,65 +88,6 @@ const WORK_KIND_ICONS: Record<InitialWorkKind, LucideIcon> = {
     repo: GitBranch,
     app: AppWindow,
     store: ShoppingBag,
-};
-
-const PLACEHOLDERS_BY_KIND: Record<InitialWorkKind, ReadonlyArray<string>> = {
-    website: [
-        'e.g. "Modern website for a boutique design studio with case studies and a contact form"',
-        'e.g. "Marketing site for a B2B SaaS with pricing, integrations, and a documentation hub"',
-        'e.g. "Portfolio for a freelance photographer with galleries by genre and testimonials"',
-        'e.g. "Five-page site for my dentist practice with services, team, and online booking"',
-    ],
-    'landing-page': [
-        'e.g. "Waitlist landing page for an AI customer-support copilot with a hero demo and FAQ"',
-        'e.g. "Product launch page for noise-cancelling earbuds with specs, video, and pre-order CTA"',
-        'e.g. "Lead-magnet landing page for a free SaaS pricing benchmark report"',
-        'e.g. "Webinar registration page with speaker bios, agenda, and a countdown timer"',
-    ],
-    blog: [
-        'e.g. "Personal blog about indie game development with postmortems and tooling tags"',
-        'e.g. "Engineering blog with RSS, code-highlighting, author pages, and OG previews"',
-        'e.g. "AI research summaries blog — daily 200-word paper rundowns with citations"',
-        'e.g. "Founder journal — weekly progress logs tagged for revenue, hiring, product"',
-    ],
-    directory: [
-        'e.g. "Directory of AI coding assistants with reviews, pricing tiers, and editor compatibility"',
-        'e.g. "Directory of agent skills for Claude Code — categories, install instructions, demos"',
-        'e.g. "Directory of remote-first companies with timezone overlap, perks, and stack tags"',
-        'e.g. "Directory of climate-tech startups by sub-sector with funding stage and team size"',
-    ],
-    'awesome-repo': [
-        'e.g. "Awesome list of React state-management libraries with benchmarks and trade-offs"',
-        'e.g. "Awesome list of TypeScript ESLint rules with examples and when-to-disable guidance"',
-        'e.g. "Awesome list of self-hostable open-source SaaS alternatives — categorized + docker-ready"',
-        'e.g. "Awesome list of agent frameworks (LangChain, AutoGen, CrewAI…) with pros/cons"',
-    ],
-    'knowledge-base': [
-        'e.g. "Help centre for a project-management app — getting started, billing, integrations, troubleshooting"',
-        'e.g. "Knowledge base for our open-source SDK — installation, configuration, API reference, FAQ"',
-        'e.g. "Support articles for a smart thermostat — setup, Wi-Fi pairing, schedules, error codes"',
-        'e.g. "Handbook for a remote team — onboarding, tools, expenses, on-call"',
-    ],
-    repo: [
-        'e.g. "https://github.com/ever-co/works — the platform monorepo"',
-        'e.g. "https://github.com/ever-works/directory-web-template — the directory template"',
-        'e.g. "https://github.com/my-org/my-service — a service repo agents should work in"',
-        'e.g. "https://github.com/my-org/.github — any GitHub repository you can access"',
-    ],
-    // APW-01 §6.1 — the composer placeholder for the App chip.
-    app: [
-        'e.g. "https://github.com/owner/repo — an open-source app you want your own copy of"',
-        'e.g. "https://github.com/calcom/cal.com — scheduling I want to run on my own cluster"',
-        'e.g. "https://github.com/umami-software/umami — analytics I want to host and evolve"',
-    ],
-    // A store is a product catalog (no checkout): each product has a price
-    // and links to its own page.
-    store: [
-        'e.g. "Catalog of handmade ceramic mugs, bowls, and plates with prices and care notes"',
-        'e.g. "Specialty coffee beans by origin and roast, with tasting notes and prices"',
-        'e.g. "Refurbished laptops with specs, condition grades, and prices"',
-        'e.g. "Breads, pastries, and cakes from a neighbourhood bakery, with prices and allergens"',
-    ],
 };
 
 const PROMPT_INPUT_ID = 'new-work-prompt';
@@ -327,10 +269,7 @@ export default function NewWorkClient({
         return createWorkReturnPath(window.location.search, creationMode, effectiveKind);
     };
 
-    const placeholderExamples = useMemo(
-        () => PLACEHOLDERS_BY_KIND[effectiveKind] ?? PLACEHOLDERS_BY_KIND.website,
-        [effectiveKind],
-    );
+    const { placeholderExamples, promptFor } = usePromptExamples(effectiveKind);
 
     // Full work-kind chip catalog, in `WORK_KIND_ORDER`. `store` is the
     // last kind, flag-controlled via `works-store` like every other kind;
@@ -432,7 +371,7 @@ export default function NewWorkClient({
                                     // example into the input — the chip
                                     // hands over a real prompt to edit,
                                     // not just a hint.
-                                    seedPrompt(seedFromExample(PLACEHOLDERS_BY_KIND[next][0]));
+                                    seedPrompt(promptFor(next));
                                 }}
                                 ariaLabel={t('promptLabel')}
                                 testIdPrefix="new-work-kind"

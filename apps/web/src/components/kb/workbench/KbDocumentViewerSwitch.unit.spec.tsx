@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import type { KbDocumentDto } from '@ever-works/contracts';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string, args?: Record<string, string>) => {
         if (!args) return key;
         const interpolated = Object.entries(args)

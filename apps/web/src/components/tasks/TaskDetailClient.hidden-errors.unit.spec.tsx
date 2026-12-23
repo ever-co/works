@@ -7,8 +7,8 @@ import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
  * React's text in place of the message. The page shows its own text then, never React's.
  */
 
-const { transitionTaskAction, updateTaskAction, workSelect } = vi.hoisted(() => ({
-    transitionTaskAction: vi.fn(),
+const { transitionTaskBoardAction, updateTaskAction, workSelect } = vi.hoisted(() => ({
+    transitionTaskBoardAction: vi.fn(),
     updateTaskAction: vi.fn(),
     workSelect: { onValueChange: null as null | ((next: string) => void) },
 }));
@@ -25,7 +25,7 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('@/app/actions/tasks', () => ({
     postTaskChatAction: vi.fn(),
-    transitionTaskAction,
+    transitionTaskBoardAction,
     updateTaskAction,
 }));
 vi.mock('@/components/record-visibility', () => ({ RecordVisibilityPanel: () => null }));
@@ -87,7 +87,7 @@ function renderTask() {
 
 describe("TaskDetailClient: a refusal hidden by a production build shows the page's text", () => {
     it('for a status move', async () => {
-        transitionTaskAction.mockRejectedValueOnce(hiddenServerError());
+        transitionTaskBoardAction.mockRejectedValueOnce(hiddenServerError());
         renderTask();
         fireEvent.click(screen.getByRole('button', { name: 'in_progress' }));
         expect(await screen.findByText('Transition failed')).toBeInTheDocument();
@@ -100,5 +100,29 @@ describe("TaskDetailClient: a refusal hidden by a production build shows the pag
         act(() => workSelect.onValueChange?.('w-other'));
         await waitFor(() => expect(screen.getByText('workUpdateError')).toBeInTheDocument());
         expect(screen.queryByText(/Minified React error/)).not.toBeInTheDocument();
+    });
+});
+
+describe('TaskDetailClient: a refused status move', () => {
+    it("shows the translated text of the refusal's code", async () => {
+        transitionTaskBoardAction.mockResolvedValueOnce({
+            ok: false,
+            code: 'TASK_BLOCKERS_OPEN',
+            message: 'Task cannot transition to in_progress, has 1 open blocker(s).',
+        });
+        renderTask();
+        fireEvent.click(screen.getByRole('button', { name: 'in_progress' }));
+        expect(await screen.findByText('blockersOpen')).toBeInTheDocument();
+    });
+
+    it("keeps the server's reason for a refusal without a known code", async () => {
+        transitionTaskBoardAction.mockResolvedValueOnce({
+            ok: false,
+            code: 'TRANSITION_FAILED',
+            message: 'Waiting for every approver.',
+        });
+        renderTask();
+        fireEvent.click(screen.getByRole('button', { name: 'in_progress' }));
+        expect(await screen.findByText('Waiting for every approver.')).toBeInTheDocument();
     });
 });

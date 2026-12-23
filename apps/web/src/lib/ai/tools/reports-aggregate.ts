@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { CanvasArtifact } from '@/components/ai/canvas/types';
+import type { ReportSubject, ReportTexts } from './report-texts';
 
 /**
  * Pure aggregation helpers for the report engine (no I/O, no `server-only`) so
@@ -36,6 +37,35 @@ export function toArray(data: unknown): Record<string, unknown>[] {
     return [];
 }
 
+const RECORD_ID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+/** The id of a record. An id with a meaning, such as `openrouter`, is not one. */
+export function isRecordId(value: unknown): boolean {
+    return typeof value === 'string' && RECORD_ID.test(value);
+}
+
+const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+
+/** A point in time the way the API sends it: `2026-12-01T00:00:00.000Z`. */
+export function isInstant(value: unknown): value is string {
+    if (typeof value !== 'string' || !INSTANT.test(value)) return false;
+    return !Number.isNaN(Date.parse(value));
+}
+
+function timeOf(value: unknown): number {
+    return isInstant(value) ? Date.parse(value) : Number.MAX_SAFE_INTEGER;
+}
+
+/** Oldest first when the field holds times, so that the days of a chart follow each other. */
+export function inOrderOfTime(
+    rows: Record<string, unknown>[],
+    field: string,
+): Record<string, unknown>[] {
+    const holdsTimes = rows.some((row) => isInstant(row[field]));
+    if (!holdsTimes) return rows;
+    return [...rows].sort((a, b) => timeOf(a[field]) - timeOf(b[field]));
+}
+
 export function labelize(value: unknown): string {
     if (value === undefined || value === null || value === '') return 'Unknown';
     return String(value)
@@ -50,33 +80,35 @@ export function money(cents: unknown): number {
 }
 
 export function groupCountChart(
-    title: string,
+    texts: ReportTexts,
+    subject: ReportSubject,
     rows: Record<string, unknown>[],
     field: string,
     chartType: 'bar' | 'pie',
 ): CanvasArtifact {
     const counts = new Map<string, number>();
     for (const row of rows) {
-        const key = labelize(row[field]);
+        const key = texts.value(subject, field, row[field]);
         counts.set(key, (counts.get(key) ?? 0) + 1);
     }
     const data = [...counts.entries()].map(([label, count]) => ({ label, count }));
     return {
         id: randomUUID(),
         kind: 'chart',
-        title,
+        title: texts.titleBy(subject, field),
         chartType,
         xKey: 'label',
-        series: [{ key: 'count', label: 'Count' }],
+        series: [{ key: 'count', label: texts.label('count') }],
         data,
-        description: `${rows.length} item(s) grouped by ${field}.`,
+        description: texts.itemsBy(rows.length, field),
     };
 }
 
 export const STATUS_ORDER = ['draft', 'pending', 'in_progress', 'blocked', 'completed', 'archived'];
 
 export function boardArtifact(
-    title: string,
+    texts: ReportTexts,
+    subject: ReportSubject,
     rows: Record<string, unknown>[],
     statusField: string,
 ): CanvasArtifact {
@@ -93,28 +125,28 @@ export function boardArtifact(
     return {
         id: randomUUID(),
         kind: 'kanban',
-        title,
+        title: texts.title(subject, 'board'),
         columns: keys.map((key) => ({
             key,
-            label: labelize(key),
+            label: texts.value(subject, statusField, key),
             cards: (byStatus.get(key) ?? []).map((row) => ({
-                title: String(row.title ?? row.name ?? row.slug ?? 'Untitled'),
-                subtitle: row.priority ? `Priority: ${labelize(row.priority)}` : undefined,
+                title: String(row.title ?? row.name ?? row.slug ?? texts.untitled),
+                subtitle: row.priority ? texts.priority(row.priority) : undefined,
             })),
         })),
-        description: `${rows.length} item(s).`,
+        description: texts.items(rows.length),
     };
 }
 
 export function countStat(
-    title: string,
+    texts: ReportTexts,
+    subject: ReportSubject,
     rows: Record<string, unknown>[],
-    label: string,
 ): CanvasArtifact {
     return {
         id: randomUUID(),
         kind: 'stat',
-        title,
-        stats: [{ label, value: rows.length }],
+        title: texts.title(subject, 'total'),
+        stats: [{ label: texts.subject(subject), value: rows.length }],
     };
 }

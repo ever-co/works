@@ -102,11 +102,11 @@ describe('actions refused to a temporary account', () => {
         });
     });
 
-    it('an organization invitation refused for another reason stays unknown', async () => {
+    it('an organization invitation refused for another reason is not account_required', async () => {
         invite.mockRejectedValue(otherRefusal());
         await expect(inviteToOrganizationAction('o-1', 'a@example.test')).resolves.toEqual({
             status: 'error',
-            code: 'unknown',
+            code: 'forbidden',
         });
     });
 });

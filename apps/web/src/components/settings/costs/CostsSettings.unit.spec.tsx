@@ -2,10 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+const page = vi.hoisted(() => ({ locale: 'en' }));
+
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
-    useLocale: () => 'en',
+    useLocale: () => page.locale,
 }));
 
 // `@/i18n/navigation` pulls the next-intl routing config (and with it the
@@ -235,13 +237,35 @@ describe('CostsSettings', () => {
         const rows = screen.getAllByTestId('costs-by-model-row');
         expect(rows[0].textContent).toContain('claude-opus-5');
         expect(rows[0].textContent).toContain('81%');
-        expect(rows[0].textContent).toContain('byModel.units:{"units":900}');
+        expect(rows[0].textContent).toContain('byModel.units:{"units":"900"}');
         // A capability with no model is named, not rendered as `null`.
         expect(rows[1].textContent).toContain('series.noModel');
         // The window total the shares are computed against is stated.
         expect(screen.getByTestId('costs-by-model-total')).toHaveTextContent(
             'byModel.total:{"total":"$123.45"}',
         );
+    });
+
+    it('groups the counts the way the page language does it', () => {
+        page.locale = 'de';
+        const base = snapshot();
+        const { summary, byAgent, byModel } = base;
+        render(
+            <CostsSettings
+                initialWindowDays={30}
+                initialSnapshot={{
+                    ...base,
+                    summary: { ...summary!, runsCount: 12_120 },
+                    byAgent: { ...byAgent!, rows: [{ ...byAgent!.rows[0], runs: 11_300 }] },
+                    byModel: { ...byModel!, rows: [{ ...byModel!.rows[0], units: 900_000 }] },
+                }}
+            />,
+        );
+        page.locale = 'en';
+
+        expect(screen.getByTestId('costs-tile-runs')).toHaveTextContent('12.120');
+        expect(screen.getByTestId('costs-by-agent-row')).toHaveTextContent('11.300');
+        expect(screen.getByTestId('costs-by-model-row')).toHaveTextContent('900.000');
     });
 
     it('renders each run status, colouring only the failed one', () => {

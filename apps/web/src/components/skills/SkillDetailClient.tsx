@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     ArrowLeft,
     Bot,
@@ -45,6 +45,7 @@ import {
     loadBindingTargetOptionsAction,
     updateSkillAction,
 } from '@/app/actions/skills';
+import { sizeText } from '@/lib/utils/size-text';
 
 const AUTOSAVE_DELAY_MS = 800;
 
@@ -81,7 +82,7 @@ export function SkillDetailClient({
                 href={ROUTES.DASHBOARD_AGENTS_SKILLS}
                 className="inline-flex items-center gap-1.5 text-sm text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark transition-colors"
             >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
                 {t('backToSkills')}
             </Link>
             <header className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-6">
@@ -297,10 +298,10 @@ const FILE_KINDS: SkillFileKind[] = ['script', 'reference', 'config', 'asset'];
  */
 const MAX_SKILL_FILES = 20;
 
-function formatFileSize(sizeBytes: number): string {
-    if (sizeBytes >= 1024 * 1024) return `${(sizeBytes / (1024 * 1024)).toFixed(1)} MB`;
-    if (sizeBytes >= 1024) return `${(sizeBytes / 1024).toFixed(1)} KB`;
-    return `${sizeBytes} B`;
+function formatFileSize(sizeBytes: number, locale: string): string {
+    if (sizeBytes >= 1024 * 1024) return sizeText(sizeBytes / (1024 * 1024), 'MB', locale, 1);
+    if (sizeBytes >= 1024) return sizeText(sizeBytes / 1024, 'KB', locale, 1);
+    return sizeText(sizeBytes, 'B', locale);
 }
 
 function defaultKindForFilename(filename: string): SkillFileKind {
@@ -326,6 +327,7 @@ const KIND_BADGE_CLASS: Record<SkillFileKind, string> = {
  */
 function FilesSection({ skillId, initialFiles }: { skillId: string; initialFiles: SkillFile[] }) {
     const t = useTranslations('dashboard.skillsPage.detail.files');
+    const locale = useLocale();
     const [files, setFiles] = useState(initialFiles);
     const [kindOverride, setKindOverride] = useState<'' | SkillFileKind>('');
     const [uploading, setUploading] = useState(false);
@@ -446,7 +448,7 @@ function FilesSection({ skillId, initialFiles }: { skillId: string; initialFiles
                                     {t(`kind.${f.kind}`)}
                                 </span>
                                 <span className="text-[11px] text-text-muted">
-                                    {formatFileSize(f.sizeBytes)}
+                                    {formatFileSize(f.sizeBytes, locale)}
                                 </span>
                             </span>
                             <button

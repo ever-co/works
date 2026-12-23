@@ -71,7 +71,7 @@ describe('the dates on a German Agent', () => {
             triggerKind: 'manual',
             status: 'completed',
             summary: null,
-        };
+        } as const;
         renderInGerman(<AgentTerminalClient agentId="a-1" runs={[run]} initialRunId={null} />);
         const option = screen.getByRole('option', { name: GERMAN_DATE_AND_TIME });
         expect(option).toHaveValue('run-1');

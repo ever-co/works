@@ -1542,7 +1542,13 @@
                 "reset": "Atur ulang",
                 "status": "Status"
             },
-            "loadFailed": "Misi tidak dapat dimuat."
+            "loadFailed": "Misi tidak dapat dimuat.",
+            "statuses": {
+                "active": "Aktif",
+                "paused": "Dijeda",
+                "completed": "Selesai",
+                "failed": "Gagal"
+            }
         },
         "memoryPage": {
             "files": {
@@ -2060,7 +2066,7 @@
                 "noMissions": "Anda belum memiliki misi. Buat satu untuk membatasi cakupan agen pada misi itu.",
                 "noWorks": "Anda belum memiliki Work. Buat satu untuk membatasi cakupan agen pada Work itu.",
                 "noIdeas": "Anda belum memiliki ide. Tambahkan satu untuk membatasi cakupan agen pada ide itu.",
-                "templateStepTitle": "Mulai dari templat (opsional)",
+                "templateStepTitle": "Mulai dari template (opsional)",
                 "startFromScratch": "Mulai dari nol",
                 "pickParentHint": "Untuk melanjutkan, pilih di atas: {scope}. Atau pilih cakupan “Ruang kerja”.",
                 "nextDisabledReason": "Untuk melanjutkan, pilih misi, Work, atau ide yang menaungi agen ini, atau pilih cakupan “Ruang kerja”."
@@ -2242,14 +2248,14 @@
             },
             "chips": {
                 "viewAll": "Lihat semua",
-                "ariaLabel": "Pilih templat agen"
+                "ariaLabel": "Pilih template agen"
             },
             "catalog": {
-                "allTemplates": "Semua templat",
-                "yourTemplates": "Templat Anda",
-                "yourTemplatesEmpty": "Agen yang Anda buat akan muncul di sini sebagai templat yang dapat digunakan kembali.",
+                "allTemplates": "Semua template",
+                "yourTemplates": "Template Anda",
+                "yourTemplatesEmpty": "Agen yang Anda buat akan muncul di sini sebagai template yang dapat digunakan kembali.",
                 "openInWizard": "Buka di wizard",
-                "browsePage": "Buka penjelajah templat lengkap"
+                "browsePage": "Buka penjelajah template lengkap"
             },
             "pageTabs": {
                 "agents": "Agen",
@@ -2658,9 +2664,9 @@
                 "removeUnnamedMetric": "Hapus metrik"
             },
             "templatesPage": {
-                "title": "Templat agen",
+                "title": "Template agen",
                 "back": "Agen",
-                "description": "Agen siap pakai yang dapat Anda buat dengan sekali klik. Klik “Gunakan templat” untuk membuka alur pembuatan agen baru dengan isi yang sudah terisi."
+                "description": "Agen siap pakai yang dapat Anda buat dengan sekali klik. Klik “Gunakan template” untuk membuka alur pembuatan agen baru dengan isi yang sudah terisi."
             }
         },
         "runsPage": {
@@ -2896,7 +2902,7 @@
                     "previous": "Sebelumnya",
                     "next": "Berikutnya"
                 },
-                "browseTemplates": "Telusuri templat"
+                "browseTemplates": "Telusuri template"
             },
             "newDialog": {
                 "title": "Buat Tugas baru",
@@ -2908,7 +2914,7 @@
                 "labels": "Label",
                 "labelsPlaceholder": "dipisahkan koma",
                 "labelsTooLong": "Label yang lebih dari {max} karakter dipendekkan menjadi {max} karakter pertamanya.",
-                "descriptionTooLong": "Dengan templat alur kerja, deskripsi paling banyak {max} karakter (saat ini {count}). Persingkat deskripsinya.",
+                "descriptionTooLong": "Dengan template alur kerja, deskripsi paling banyak {max} karakter (saat ini {count}). Persingkat deskripsinya.",
                 "dueDate": "Tenggat",
                 "startDate": "Tanggal mulai",
                 "estimateMinutes": "Estimasi (menit)",
@@ -2922,10 +2928,10 @@
                 "workPlaceholder": "Pilih sebuah Work…",
                 "workHint": "Opsional. File hanya dapat dilampirkan pada tugas yang terkait dengan Work.",
                 "workScopedTask": "Tugas terbatas pada Work",
-                "missionScopedTask": "Tugas terbatas pada Mission",
-                "ideaScopedTask": "Tugas terbatas pada Idea",
+                "missionScopedTask": "Tugas terbatas pada misi",
+                "ideaScopedTask": "Tugas terbatas pada ide",
                 "prefillPromptNotice": "Formulir ini telah diisi sebelumnya dari tautan URL. Tinjau konten sebelum membuat tugas.",
-                "prefillTemplateNotice": "Diisi sebelumnya dari templat <name>{slug}</name>. Tinjau konten sebelum membuat tugas.",
+                "prefillTemplateNotice": "Diisi sebelumnya dari template <name>{slug}</name>. Tinjau konten sebelum membuat tugas.",
                 "priorityP0": "P0 — mendesak",
                 "priorityP1": "P1",
                 "priorityP2": "P2",
@@ -2940,12 +2946,12 @@
                 "maxGateAttemptsInherit": "Mewarisi dari Work",
                 "modeLabel": "Apa yang akan dibuat",
                 "modeBlank": "Tugas kosong",
-                "modeTemplate": "Dari templat",
-                "template": "Templat alur kerja",
+                "modeTemplate": "Dari template",
+                "template": "Template alur kerja",
                 "templateOption": "{name}: {steps} langkah",
-                "templatesEmpty": "Tidak ada templat alur kerja yang tersedia",
-                "templatesLoadError": "Gagal memuat templat alur kerja",
-                "templateRequired": "Pilih templat alur kerja terlebih dahulu.",
+                "templatesEmpty": "Tidak ada template alur kerja yang tersedia",
+                "templatesLoadError": "Gagal memuat template alur kerja",
+                "templateRequired": "Pilih template alur kerja terlebih dahulu.",
                 "branchName": "Nama cabang (opsional)",
                 "branchNamePlaceholder": "feat/my-feature",
                 "willCreate": "Akan membuat satu Tugas induk dan {steps} subtugas:",
@@ -3077,7 +3083,7 @@
                 "rulePreview": "Pratinjau aturan",
                 "ruleInvalid": "tidak valid",
                 "cancel": "Batal",
-                "inactiveHint": "Tugas ini tidak berulang. Naikkan menjadi templat berulang untuk membuat instance baru sesuai jadwal.",
+                "inactiveHint": "Tugas ini tidak berulang. Naikkan menjadi template berulang untuk membuat instance baru sesuai jadwal.",
                 "rule": "Aturan",
                 "nextAt": "Berikutnya pada",
                 "ends": "Berakhir",
@@ -3573,7 +3579,12 @@
                 "title": "Template tugas",
                 "description": "Bentuk Tugas siap pakai (triase bug, tinjauan mingguan, daftar periksa rilis) dengan status, label, dan subtugas yang sudah diatur."
             },
-            "taskTitle": "Tugas"
+            "taskTitle": "Tugas",
+            "refusal": {
+                "blockersOpen": "Tugas ini masih memiliki pemblokir yang terbuka. Selesaikan atau hapus pemblokir itu, lalu pindahkan lagi.",
+                "moveNotAllowed": "Tugas ini sudah berubah sejak halaman dimuat. Muat ulang halaman, lalu pindahkan lagi.",
+                "notPermitted": "Hanya pemilik, penerima tugas, pemberi persetujuan, dan peninjau Tugas ini yang dapat memindahkannya. Mintalah kepada salah satu dari mereka."
+            }
         },
         "skillsPage": {
             "title": "Keterampilan",
@@ -3588,7 +3599,7 @@
                     "scope": "Cakupan",
                     "all": "Semua"
                 },
-                "browseTemplates": "Telusuri templat"
+                "browseTemplates": "Telusuri template"
             },
             "detail": {
                 "instructions": "Petunjuk",
@@ -3722,7 +3733,7 @@
             },
             "newPage": {
                 "title": "Keterampilan Baru",
-                "templateStepTitle": "Mulai dari templat (opsional)",
+                "templateStepTitle": "Mulai dari template (opsional)",
                 "startFromScratch": "Mulai dari nol",
                 "scopeStepTitle": "Di mana Keterampilan ini ditempatkan?",
                 "scopeTenantLabel": "Ruang kerja",
@@ -3870,12 +3881,12 @@
             }
         },
         "templatesPage": {
-            "title": "Templat",
+            "title": "Template",
             "subtitle": "Titik awal yang telah dibangun sebelumnya untuk Agen, Keterampilan, dan Tugas.",
-            "empty": "Belum ada templat yang tersedia.",
+            "empty": "Belum ada template yang tersedia.",
             "all": "Semua ({count, number})",
-            "useTemplate": "Gunakan templat",
-            "browse": "Telusuri templat",
+            "useTemplate": "Gunakan template",
+            "browse": "Telusuri template",
             "entity": {
                 "agent": "Agen",
                 "skill": "Keterampilan",
@@ -4391,18 +4402,18 @@
             "newPage": {
                 "link": "Buat manual",
                 "or": "Atau",
-                "title": "Idea Baru",
-                "subtitle": "Tulis Idea Anda sendiri. Jelaskan Work yang ingin Anda buat — Anda bisa mengantrekannya untuk dibangun setelahnya.",
+                "title": "Ide Baru",
+                "subtitle": "Tulis ide Anda sendiri. Jelaskan Work yang ingin Anda buat. Setelah itu Anda bisa mengantrekannya untuk dibangun.",
                 "nameLabel": "Judul",
                 "namePlaceholder": "Opsional — biarkan kosong untuk menurunkannya dari deskripsi",
                 "descriptionLabel": "Deskripsi",
-                "descriptionPlaceholder": "Jelaskan Work yang akan menjadi Idea ini — mis. “Direktori terkurasi framework agen AI sumber terbuka, diatur menurut jenis framework dan lisensi.”",
+                "descriptionPlaceholder": "Jelaskan Work yang akan diwujudkan dari ide ini, mis. “Direktori terkurasi framework agen AI sumber terbuka, diatur menurut jenis framework dan lisensi.”",
                 "descriptionHint": "Minimal 10 karakter.",
                 "cancel": "Batal",
-                "create": "Buat Idea",
+                "create": "Buat Ide",
                 "creating": "Membuat…",
                 "minLength": "Deskripsi harus minimal 10 karakter.",
-                "error": "Tidak dapat membuat Idea. Silakan coba lagi."
+                "error": "Tidak dapat membuat ide. Silakan coba lagi."
             },
             "linkedWorks": {
                 "title": "Works Tertaut",
@@ -4730,7 +4741,7 @@
             }
         },
         "activity": {
-            "title": "Log Aktivitas",
+            "title": "Aktivitas",
             "subtitle": "Lacak semua operasi di seluruh Works Anda",
             "viewToggle": {
                 "log": "Log",
@@ -4984,7 +4995,7 @@
                 "statuses": {
                     "allStatuses": "Semua Status",
                     "pending": "Menunggu",
-                    "inProgress": "Sedang Berlangsung",
+                    "inProgress": "Sedang berlangsung",
                     "completed": "Selesai",
                     "failed": "Gagal",
                     "cancelled": "Dibatalkan"
@@ -5021,6 +5032,25 @@
                 "generation": {
                     "withChanges": "Ditambahkan {added}. Diubah {changed}. Total: {total}",
                     "noChanges": "Tidak ada perubahan item. Total: {total}"
+                },
+                "account": {
+                    "signedIn": "Masuk",
+                    "signedInWith": "Masuk dengan {provider}",
+                    "signedInFromTerminal": "Masuk dari terminal dengan {provider}",
+                    "accountCreated": "Akun dibuat",
+                    "accountCreatedWith": "Akun dibuat dengan {provider}",
+                    "passwordChanged": "Kata sandi diubah",
+                    "signedOutEverywhere": "Keluar dari semua perangkat",
+                    "connected": "{provider} terhubung",
+                    "disconnected": "{provider} diputus",
+                    "signedOutElsewhere": "Keluar dari {provider} di tempat lain",
+                    "signedInWithEmail": "Masuk dengan email",
+                    "temporaryAccountCreated": "Akun sementara dibuat",
+                    "accountSaved": "Akun disimpan",
+                    "accountSavedWith": "Akun disimpan dengan {provider}",
+                    "signInRefused": "Masuk dengan {provider} ditolak",
+                    "appReadAppWorks": "{app} membaca App Works Anda",
+                    "providerSettingsChanged": "Pengaturan {provider} diubah"
                 }
             },
             "pagination": {
@@ -5424,6 +5454,20 @@
                     "goalError": "Gagal mengantrekan permintaan build",
                     "goalCanceled": "Permintaan build agen Work dibatalkan",
                     "cancelError": "Gagal membatalkan permintaan build"
+                },
+                "statuses": {
+                    "pending": "Menunggu",
+                    "queued": "Dalam antrean",
+                    "planning": "Merencanakan",
+                    "researching": "Meriset",
+                    "generating": "Membuat",
+                    "writing": "Menulis",
+                    "running": "Berjalan",
+                    "waiting-for-approval": "Menunggu persetujuan",
+                    "completed": "Selesai",
+                    "canceled": "Dibatalkan",
+                    "rejected": "Ditolak",
+                    "failed": "Gagal"
                 }
             },
             "data": {
@@ -6107,8 +6151,8 @@
                     "agentRuns": "Eksekusi agen",
                     "periodNote": "Menampilkan periode {period}",
                     "expired": "Kredit kedaluwarsa",
-                    "pricingNote": "{perDollar} kredit = $1 penggunaan yang ditagih platform.",
-                    "pricingNoteWithMargin": "{perDollar} kredit = $1 penggunaan yang ditagih platform. Tarif platform sudah termasuk margin layanan {margin}% di atas harga daftar penyedia."
+                    "pricingNote": "{perDollar} kredit = {amount} penggunaan yang ditagih platform.",
+                    "pricingNoteWithMargin": "{perDollar} kredit = {amount} penggunaan yang ditagih platform. Tarif platform sudah termasuk margin layanan {margin}% di atas harga daftar penyedia."
                 },
                 "charts": {
                     "byDay": "Penggunaan per hari",
@@ -6377,12 +6421,13 @@
                     "trippedOn": "Terakhir terpicu",
                     "inputLabel": "Batas atas per hari untuk seluruh fleet (USD)",
                     "inputPlaceholder": "mis. 25.00, kosongkan jika tanpa batas atas",
-                    "hint": "Sen bulat, maksimal $100.000 per hari. Jika dikosongkan, nilai Anda dihapus dan default penerapan yang berlaku.",
+                    "hint": "Sen bulat, maksimal {max} per hari. Jika dikosongkan, nilai Anda dihapus dan default penerapan yang berlaku.",
                     "save": "Simpan",
                     "clear": "Hapus",
                     "saved": "Batas atas biaya fleet disimpan",
                     "cleared": "Batas atas biaya fleet dihapus",
                     "invalid": "Masukkan jumlah dolar positif hingga 100000, atau kosongkan kolom ini",
+                    "whichAmount": "Jumlah mana yang Anda maksud?",
                     "nodeTitle": "Batas atas biaya harian untuk node ini",
                     "nodeHint": "Pengeluaran model yang boleh dilaporkan node ini per hari UTC, dalam USD. Jika terlampaui, node ini dikosongkan selama sisa hari itu; setelah tengah malam UTC node kembali beroperasi dengan sendirinya kecuali Anda menonaktifkannya sendiri. Jika dikosongkan, default penerapan yang diwarisi. Batas atas pada node yang CLI-nya tidak melaporkan harga (Codex) bersifat gagal-tertutup: penyelesaian pertama langsung mengosongkannya.",
                     "nodeInherit": "Mewarisi default penerapan",
@@ -6495,7 +6540,7 @@
             },
             "jobRuntime": {
                 "title": "Runtime Job",
-                "subtitle": "Timpa penyedia runtime job bawaan platform dengan kredensial Anda sendiri. Warisi kembali ke bawaan platform; BYO mempertahankan penyedia yang sama dengan kredensial tenant; Timpa mengganti penyedia sekaligus kredensial.",
+                "subtitle": "Timpa penyedia runtime job bawaan platform dengan kredensial Anda sendiri. Warisi kembali ke bawaan platform; dengan kredensial Anda sendiri, penyedianya tetap sama; Timpa mengganti penyedia sekaligus kredensial.",
                 "mode": {
                     "inherit": "Warisi (bawaan platform)",
                     "byo": "Bawa kredensial Anda sendiri",
@@ -6545,15 +6590,15 @@
                     "banner": {
                         "inherit": "Menggunakan proyek Trigger.dev bersama milik platform. Kredensial tenant tidak diperlukan: job dikirim melalui proyek bawaan operator.",
                         "byo": "Bawa akun dan proyek Trigger.dev Anda sendiri. Tempelkan PAT, kunci rahasia proyek, dan ref proyek dari dasbor Trigger.dev Anda.",
-                        "override": "Timpa bawaan platform dengan proyek Trigger.dev Anda sendiri. Struktur kredensialnya sama dengan BYO: pilih ini jika Anda secara tegas memilih keluar dari bawaan platform, bukan melengkapinya."
+                        "override": "Timpa bawaan platform dengan proyek Trigger.dev Anda sendiri. Kredensialnya sama seperti saat Anda membawa kredensial sendiri: pilih ini jika Anda secara tegas memilih keluar dari bawaan platform, bukan melengkapinya."
                     },
                     "fields": {
                         "accessTokenLabel": "Token Akses Pribadi (PAT)",
-                        "accessTokenHelper": "PAT manajemen Trigger.dev (tr_pat_…) dari akun Trigger.dev Anda. Wajib untuk BYO / Timpa; tidak digunakan dalam mode Warisi.",
+                        "accessTokenHelper": "PAT manajemen Trigger.dev (tr_pat_…) dari akun Trigger.dev Anda. Wajib saat Anda membawa kredensial sendiri atau menimpa penyedia; tidak digunakan dalam mode Warisi.",
                         "secretKeyLabel": "Kunci Rahasia Proyek",
-                        "secretKeyHelper": "Rahasia server tingkat proyek (tr_dev_… atau tr_prod_…) yang digunakan SDK untuk mengautentikasi panggilan tasks.trigger. Wajib untuk BYO / Timpa.",
+                        "secretKeyHelper": "Rahasia server tingkat proyek (tr_dev_… atau tr_prod_…) yang digunakan SDK untuk mengautentikasi panggilan tasks.trigger. Wajib saat Anda membawa kredensial sendiri atau menimpa penyedia.",
                         "projectRefLabel": "Ref Proyek",
-                        "projectRefHelper": "Referensi proyek Trigger.dev (mis. proj_abc123). Wajib untuk BYO / Timpa.",
+                        "projectRefHelper": "Referensi proyek Trigger.dev (mis. proj_abc123). Wajib saat Anda membawa kredensial sendiri atau menimpa penyedia.",
                         "apiUrlLabel": "URL API (khusus self-hosted)",
                         "apiUrlHelper": "Timpa endpoint API Trigger.dev untuk instans self-hosted. Kosongkan untuk menggunakan https://api.trigger.dev."
                     }
@@ -6561,7 +6606,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "String koneksi Redis untuk BullMQ. Wajib untuk BYO / Timpa.",
+                        "redisUrlHelper": "String koneksi Redis untuk BullMQ. Wajib saat Anda membawa kredensial sendiri atau menimpa penyedia.",
                         "queuePrefixLabel": "Prefiks antrean",
                         "queuePrefixHelper": "Prefiks kunci Redis yang memisahkan antrean tenant ini. Biarkan kosong untuk memakai nilai bawaan yang diturunkan dari tenant."
                     }
@@ -6569,7 +6614,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "String koneksi Postgres",
-                        "connectionStringHelper": "String koneksi pg-boss. Wajib untuk BYO / Timpa.",
+                        "connectionStringHelper": "String koneksi pg-boss. Wajib saat Anda membawa kredensial sendiri atau menimpa penyedia.",
                         "schemaLabel": "Skema pg-boss",
                         "schemaHelper": "Skema Postgres yang memisahkan antrean tenant ini. Biarkan kosong untuk memakai skema bawaan instans."
                     }
@@ -7089,7 +7134,7 @@
                     "copyAddress": "Salin alamat {address}",
                     "addressCopied": "Alamat disalin",
                     "addressNotCopied": "Tidak dapat menyalin. Pilih alamatnya untuk menyalinnya.",
-                    "licenceHint": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan ${price, number} per anggota tambahan per bulan.",
+                    "licenceHint": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan {price} per anggota tambahan per bulan.",
                     "connect": "Hubungkan ke Ever Platform",
                     "enableModule": "Koneksi dinonaktifkan di instalasi ini. Operatornya menetapkan <code>EVER_CONNECT_ENABLED=true</code> untuk API lalu memulai ulang API. Setelah itu, formulir untuk kode koneksi muncul di halaman ini.",
                     "askAdmin": "Admin platform instalasi ini yang menghubungkannya ke Ever Platform, di halaman ini.",
@@ -7854,6 +7899,7 @@
                         "emailPlaceholder": "kosongkan untuk kirim manual"
                     },
                     "errors": {
+                        "notPermitted": "Peran Anda di Work ini tidak mengizinkan Anda membuat undangan ini. Minta pemilik Work untuk mengirimkannya.",
                         "emailRequired": "Alamat email wajib diisi.",
                         "providerUsernameRequired": "Nama pengguna penyedia wajib diisi untuk undangan klaim kepemilikan.",
                         "failed": "Gagal mengundang anggota. Silakan coba lagi."
@@ -7988,7 +8034,12 @@
                         "description": "Selesaikan satu pelaksanaan manual sukses untuk membuka penjadwalan otomatis. Setelah Work Anda memiliki data, kami dapat menjaganya tetap segar untuk Anda.",
                         "refresh": "Segarkan status"
                     },
-                    "requiresGeneration": "Jalankan setidaknya satu generasi item sebelum mengaktifkan jadwal."
+                    "requiresGeneration": "Jalankan setidaknya satu generasi item sebelum mengaktifkan jadwal.",
+                    "blocked": {
+                        "disabled": "Pembaruan terjadwal saat ini dinonaktifkan.",
+                        "setupRequired": "Selesaikan penyiapan awal Work sebelum mengaktifkan pembaruan terjadwal.",
+                        "checkFailed": "Kesiapan jadwal belum dapat diperiksa saat ini. Coba lagi sebentar lagi."
+                    }
                 },
                 "actions": {
                     "invalid": "Data tidak valid",
@@ -9091,7 +9142,7 @@
                     "defaultMarker": "default",
                     "envGenerated": "Dibuat sekali",
                     "envFrom": "Dari {reference}",
-                    "envTemplate": "Templat",
+                    "envTemplate": "Template",
                     "envPrompt": "Ditanyakan saat penyiapan",
                     "envValue": "Nilai tetap",
                     "envSecret": "Rahasia",
@@ -11673,7 +11724,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "Penerapan",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -11833,7 +11884,100 @@
                     "cta": "Impor sekarang"
                 }
             },
-            "submitTitle": "Buat"
+            "submitTitle": "Buat",
+            "exampleHint": "mis. \"{example}\"",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Pilih asisten coding AI terbaik dan perbarui daftarnya setiap minggu",
+                    "climateTech": "Kelola direktori perusahaan teknologi iklim yang mendukung kerja jarak jauh",
+                    "mcpServers": "Pantau server MCP baru yang rilis setiap minggu dan tandai yang paling menonjol",
+                    "observability": "Terbitkan perbandingan terbaru alat observabilitas open source untuk investor setiap bulan",
+                    "eslintRules": "Jaga awesome list aturan ESLint untuk TypeScript tetap sesuai dengan rilis terbaru"
+                },
+                "idea": {
+                    "aiCodingAgents": "Daftar pilihan agen coding AI terbaik yang dirilis tahun ini",
+                    "reactState": "Awesome list: pustaka manajemen state React terbaik beserta benchmark",
+                    "mcpDirectory": "Direktori server MCP: kemampuan, bahasa, perintah instalasi, repositori sumber",
+                    "sdkKnowledgeBase": "Basis pengetahuan untuk SDK open source kami dengan pencarian dan versi",
+                    "indieGameBlog": "Blog tentang pengembangan game indie dengan kategori untuk postmortem dan tooling"
+                },
+                "agent": {
+                    "safetyPapers": "Asisten riset yang mengambil makalah keamanan AI dan merangkumnya setiap minggu",
+                    "directoryEditor": "Editor yang menulis ulang deskripsi direktori kami dengan gaya yang seragam",
+                    "releaseNotes": "Penulis catatan rilis yang memantau repositori dan mengusulkan draf",
+                    "pullRequestTriage": "Agen yang memberi label pada pull request baru dari komunitas dan mengusulkan peninjau"
+                },
+                "task": {
+                    "missionBacklog": "Tinjau backlog Misi dan tandai item yang sudah usang",
+                    "weeklyRefresh": "Jalankan pembaruan data mingguan untuk direktori alat AI",
+                    "launchChecklist": "Susun daftar periksa peluncuran untuk template situs web yang baru",
+                    "pricingSync": "Sesuaikan teks situs web dengan perubahan harga terbaru"
+                },
+                "website": {
+                    "designStudio": "Situs web modern untuk studio desain kecil dengan studi kasus dan formulir kontak",
+                    "saasMarketing": "Situs pemasaran untuk SaaS B2B dengan harga, integrasi, dan dokumentasi",
+                    "photographer": "Portofolio fotografer lepas dengan galeri per genre dan testimoni",
+                    "dentist": "Situs lima halaman untuk klinik gigi saya: layanan, tim, dan janji temu online",
+                    "nonProfit": "Situs lembaga nirlaba dengan donasi, program, data dampak, dan pendaftaran relawan"
+                },
+                "landing-page": {
+                    "waitlist": "Halaman daftar tunggu untuk asisten AI layanan pelanggan, dengan demo dan FAQ",
+                    "earbuds": "Halaman peluncuran earbud peredam bising: spesifikasi, video, dan prapemesanan",
+                    "pricingBenchmark": "Halaman unduhan laporan gratis tentang harga SaaS",
+                    "webinar": "Halaman pendaftaran webinar dengan pembicara, agenda, dan hitung mundur",
+                    "comparison": "Halaman perbandingan: kami dan '<pesaing>', dengan tabel fitur dan panduan migrasi"
+                },
+                "blog": {
+                    "indieGames": "Blog pribadi tentang pengembangan game indie dengan evaluasi dan tag alat",
+                    "engineering": "Blog teknik dengan RSS, penyorotan kode, halaman penulis, dan pratinjau tautan",
+                    "aiResearch": "Blog riset AI: satu makalah per hari dalam 200 kata, dengan sumber",
+                    "founderJournal": "Jurnal pendiri: kemajuan mingguan dengan tag pendapatan, perekrutan, dan produk",
+                    "recipes": "Blog resep dengan data terstruktur, penghitung porsi, dan filter kategori"
+                },
+                "directory": {
+                    "codingAssistants": "Direktori asisten coding AI dengan ulasan, harga, dan editor yang didukung",
+                    "agentSkills": "Direktori keterampilan agen untuk Claude Code: kategori, instalasi, demo",
+                    "remoteCompanies": "Direktori perusahaan kerja jarak jauh dengan zona waktu, tunjangan, dan teknologi",
+                    "climateTech": "Direktori startup iklim per sektor, dengan tahap pendanaan dan ukuran tim",
+                    "mcpServers": "Direktori server MCP: kemampuan, bahasa, perintah instalasi, repositori sumber"
+                },
+                "awesome-repo": {
+                    "reactState": "Daftar awesome pustaka state management React dengan benchmark serta kelebihan dan kekurangan",
+                    "eslintRules": "Daftar awesome aturan ESLint untuk TypeScript dengan contoh dan kapan menonaktifkannya",
+                    "selfHostable": "Daftar awesome alternatif SaaS open source untuk dihosting sendiri, berkategori dan siap Docker",
+                    "agentFrameworks": "Daftar awesome framework agen (LangChain, AutoGen, CrewAI…) dengan kelebihan dan kekurangan",
+                    "designResources": "Daftar awesome sumber desain gratis untuk pendiri indie: ikon, ilustrasi, font"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Pusat bantuan untuk aplikasi manajemen proyek: memulai, penagihan, integrasi, pemecahan masalah",
+                    "sdk": "Basis pengetahuan untuk SDK open source kami: instalasi, konfigurasi, referensi API, FAQ",
+                    "smartThermostat": "Artikel bantuan untuk termostat pintar: penyiapan, Wi-Fi, jadwal, kode kesalahan",
+                    "remoteTeam": "Buku panduan untuk tim jarak jauh: orientasi, alat, pengeluaran, jadwal siaga"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — monorepo platform",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — template direktori",
+                    "service": "https://github.com/my-org/my-service — repositori layanan tempat agen akan bekerja",
+                    "anyRepository": "https://github.com/my-org/.github — repositori GitHub mana pun yang dapat Anda akses"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — aplikasi open source yang ingin Anda miliki salinannya",
+                    "scheduling": "https://github.com/calcom/cal.com — penjadwalan yang ingin saya jalankan di klaster sendiri",
+                    "analytics": "https://github.com/umami-software/umami — analitik yang ingin saya hosting dan kembangkan"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — organisasi untuk konsultan kami",
+                    "productLines": "Globex Holdings — entitas induk untuk lini produk kami",
+                    "research": "Soylent Labs — entitas riset untuk eksperimen AI",
+                    "billing": "Initech LLC — entitas penagihan untuk klien SaaS kami"
+                },
+                "store": {
+                    "ceramics": "Katalog cangkir, mangkuk, dan piring keramik buatan tangan, dengan harga dan cara perawatan",
+                    "coffee": "Kopi spesialti menurut asal dan sangrai, dengan catatan rasa dan harga",
+                    "refurbishedLaptops": "Laptop rekondisi dengan spesifikasi, kondisi, dan harga",
+                    "bakery": "Roti, kue kering, dan kue dari toko roti setempat, dengan harga dan alergen"
+                }
+            }
         },
         "workCreation": {
             "title": "Work Baru",
@@ -12639,7 +12783,7 @@
             },
             "fields": {
                 "title": "Judul",
-                "titlePlaceholder": "mis. Pendapatan Stripe bulanan sebesar $1,000",
+                "titlePlaceholder": "mis. Pendapatan Stripe bulanan sebesar {amount}",
                 "description": "Deskripsi",
                 "descriptionPlaceholder": "Konteks opsional untuk Sasaran ini",
                 "goalKind": "Jenis Sasaran",
@@ -13300,6 +13444,181 @@
                 "copied": "Disalin",
                 "copyNow": "Salin sekarang: hanya ditampilkan di sini, sekali. Tidak disimpan dalam percakapan ini, dan Ever SI tidak dapat melihatnya.",
                 "shownOnce": "Sebuah rahasia ditampilkan sekali saat ini dijalankan. Rahasia itu tidak disimpan dalam percakapan; buat yang baru di Pengaturan jika Anda tidak lagi memilikinya."
+            },
+            "canvas": {
+                "yes": "Ya",
+                "no": "Tidak",
+                "region": "Kanvas",
+                "close": "Tutup kanvas",
+                "image": "Gambar {number}",
+                "unreadable": "Kartu ini tidak dapat ditampilkan",
+                "empty": {
+                    "chart": "Tidak ada data untuk grafik",
+                    "rows": "Tidak ada baris",
+                    "columns": "Tidak ada kolom",
+                    "values": "Tidak ada nilai",
+                    "events": "Tidak ada peristiwa",
+                    "sides": "Perlu dua sisi untuk dibandingkan",
+                    "content": "Tidak ada konten",
+                    "images": "Tidak ada gambar",
+                    "stages": "Tidak ada tahap",
+                    "metrics": "Tidak ada metrik",
+                    "data": "Tidak ada data",
+                    "points": "Titik tidak cukup",
+                    "items": "Tidak ada item",
+                    "steps": "Tidak ada langkah",
+                    "badges": "Tidak ada lencana",
+                    "days": "Tidak ada hari"
+                },
+                "question": {
+                    "unreadable": "Pertanyaan ini tidak dapat ditampilkan",
+                    "freeText": "Jawaban bebas",
+                    "yesNo": "{prompt} (ya/tidak)",
+                    "pickAny": "{prompt} (boleh pilih beberapa: {options})",
+                    "inOwnWords": "{prompt} (teks bebas)",
+                    "approve": "{prompt} (untuk disetujui: {action})"
+                },
+                "answer": {
+                    "unreadable": "Jawaban ini tidak dapat ditampilkan",
+                    "confirmed": "Dikonfirmasi",
+                    "declined": "Tidak dikonfirmasi",
+                    "nothingSelected": "Tidak ada yang dipilih",
+                    "empty": "(kosong)",
+                    "approved": "Disetujui",
+                    "rejected": "Ditolak",
+                    "to": "Jawaban untuk {question}"
+                }
+            },
+            "reports": {
+                "what": {
+                    "tasks": "Tugas",
+                    "agents": "Agen",
+                    "missions": "Misi",
+                    "ideas": "Ide",
+                    "works": "Works",
+                    "skills": "Keterampilan",
+                    "notifications": "Pemberitahuan",
+                    "webhooks": "Webhook",
+                    "plugins": "Plugin",
+                    "organizations": "Organisasi",
+                    "templates": "Template",
+                    "comparisons": "Perbandingan",
+                    "members": "Anggota",
+                    "items": "Item",
+                    "activity": "Aktivitas",
+                    "channels": "Saluran notifikasi",
+                    "deliveries": "Pengiriman webhook",
+                    "conversations": "Percakapan",
+                    "emailAddresses": "Alamat email",
+                    "emailMessages": "Pesan email",
+                    "apiKeys": "Kunci API",
+                    "kbDocuments": "Dokumen basis pengetahuan",
+                    "kbTags": "Tag basis pengetahuan",
+                    "domains": "Domain kustom",
+                    "catalogSkills": "Keterampilan di katalog",
+                    "spend": "Pengeluaran",
+                    "deployments": "Penerapan"
+                },
+                "labels": {
+                    "totalSpend": "Total pengeluaran",
+                    "period": "Periode",
+                    "items": "Item",
+                    "categories": "Kategori",
+                    "tags": "Tag",
+                    "comparisons": "Perbandingan",
+                    "count": "Jumlah",
+                    "events": "Peristiwa",
+                    "newItems": "Item baru",
+                    "spend": "Pengeluaran ($)",
+                    "pluginsBilled": "Plugin yang ditagih",
+                    "budgetUsed": "Anggaran terpakai",
+                    "currentSpend": "Pengeluaran saat ini",
+                    "cap": "Batas bulanan",
+                    "percentUsed": "Persentase terpakai",
+                    "currency": "Mata uang",
+                    "periodStart": "Awal periode",
+                    "periodEnd": "Akhir periode"
+                },
+                "values": {
+                    "true": "Ya",
+                    "false": "Tidak",
+                    "pending": "Tertunda",
+                    "in_progress": "Sedang Berjalan",
+                    "completed": "Selesai",
+                    "failed": "Gagal",
+                    "cancelled": "Dibatalkan",
+                    "queued": "Antre",
+                    "building": "Membangun",
+                    "accepted": "Diterima",
+                    "dismissed": "Ditolak",
+                    "active": "Aktif",
+                    "paused": "Dijeda",
+                    "draft": "Draf",
+                    "archived": "Diarsipkan",
+                    "running": "Berjalan",
+                    "error": "Kesalahan",
+                    "ready": "Siap",
+                    "success": "Berhasil",
+                    "warning": "Peringatan",
+                    "info": "Info",
+                    "delivered": "Terkirim ke tujuan",
+                    "retrying": "Mencoba lagi",
+                    "sent": "Dikirim",
+                    "received": "Diterima",
+                    "scheduled": "Dijadwalkan",
+                    "initializing": "Menyiapkan",
+                    "deploying": "Sedang diterapkan",
+                    "verifying": "Memverifikasi",
+                    "timeout": "Waktu habis",
+                    "rolled_back": "Dikembalikan",
+                    "superseded": "Digantikan",
+                    "unknown": "Tidak diketahui"
+                },
+                "domainTypes": {
+                    "software": "Perangkat lunak",
+                    "ecommerce": "Perdagangan elektronik",
+                    "services": "Layanan",
+                    "general": "Umum"
+                },
+                "title": "{what} {how}",
+                "usageOverview": "Ringkasan penggunaan",
+                "accountSpend": "Pengeluaran akun",
+                "grouped": "{count, plural, other {# item}} {how}",
+                "items": "{count, plural, other {# item}}",
+                "runs": "{count, plural, other {# kali pembuatan}}",
+                "untitled": "Tanpa judul",
+                "priority": "Prioritas: {priority}",
+                "how": {
+                    "byStatus": "menurut status",
+                    "byPriority": "menurut prioritas",
+                    "byType": "menurut jenis",
+                    "byCategory": "menurut kategori",
+                    "byScope": "menurut cakupan",
+                    "byAiProvider": "menurut penyedia AI",
+                    "byModel": "menurut model",
+                    "byDirection": "menurut arah",
+                    "byRole": "menurut peran",
+                    "byClass": "menurut kelas",
+                    "byVerification": "menurut verifikasi",
+                    "byEnabled": "menurut status aktif",
+                    "byRead": "menurut status baca",
+                    "byDomainType": "menurut bidang",
+                    "byDeployProvider": "menurut penyedia penerapan",
+                    "byTemplate": "menurut template situs web",
+                    "byPlugin": "menurut plugin",
+                    "byField": "menurut {field}",
+                    "perDay": "per hari",
+                    "createdPerDay": "menurut hari dibuat",
+                    "generatedPerDay": "menurut hari pembuatan konten",
+                    "overTime": "dari waktu ke waktu",
+                    "total": "secara keseluruhan",
+                    "board": "dalam papan"
+                },
+                "errors": {
+                    "failed": "Permintaan gagal",
+                    "noData": "Belum ada data untuk laporan ini.",
+                    "needsWork": "Laporan ini untuk Work yang mana?"
+                }
             }
         },
         "plugins": {
@@ -14125,7 +14444,7 @@
                 "namePlaceholder": "Notifikasi deploy",
                 "description": "Deskripsi",
                 "descriptionPlaceholder": "Apa yang memicu ini?",
-                "taskTitle": "Templat judul tugas",
+                "taskTitle": "Template judul tugas",
                 "taskTitlePlaceholder": "Pemicu: {name}",
                 "taskTitleHint": "{name} diganti dengan nama pemicu."
             },
@@ -14184,7 +14503,7 @@
                 "fires": "Jumlah pemicuan"
             },
             "mode": {
-                "template": "Templat",
+                "template": "Template",
                 "task": "Tugas"
             },
             "target": {
@@ -14207,14 +14526,14 @@
                 "matcherKindPlaceholder": "Jenis, mis. github.push atau github.*",
                 "matcherWorkIdPlaceholder": "ID Work (opsional, harus sama persis)",
                 "matcherHint": "Sumber dan jenis boleh diakhiri dengan wildcard *. Semua kolom yang diisi harus cocok.",
-                "taskTitle": "Templat judul tugas",
+                "taskTitle": "Template judul tugas",
                 "taskTitlePlaceholder": "Pemicu: '{name}'",
                 "templateHint": "Placeholder: '{{trigger.name}}', '{{event.kind}}', '{{event.title}}', '{{event.payload.<key>}}' …",
-                "taskDescription": "Templat deskripsi tugas",
+                "taskDescription": "Template deskripsi tugas",
                 "taskDescriptionPlaceholder": "Opsional. Placeholder-nya sama dengan yang untuk judul. Jika dikosongkan, Tugas menampilkan seluruh isi peristiwa.",
-                "templateSlug": "Slug templat tugas",
+                "templateSlug": "Slug template tugas",
                 "templateSlugPlaceholder": "mis. bug-triage (opsional)",
-                "templateSlugHint": "Menautkan templat tugas melalui slug-nya setelah templat tersedia. Templat yang dipakai ditentukan pada saat pemicuan.",
+                "templateSlugHint": "Menautkan template tugas melalui slug-nya setelah template tersedia. Template yang dipakai ditentukan pada saat pemicuan.",
                 "agent": "Tetapkan agen",
                 "agentNone": "Tanpa agen",
                 "agentUnknown": "Agen ini tidak ada dalam daftar Anda saat ini. Mungkin sudah dihapus.",
@@ -15225,9 +15544,9 @@
         },
         "licenceNotice": {
             "overLicence": "Anda memiliki {used, number} anggota. Lisensi Anda mencakup {covered, number}.",
-            "overLicenceDetail": "Tambah {gap, plural, other {# anggota}}: ${price, number} per anggota per bulan.",
+            "overLicenceDetail": "Tambah {gap, plural, other {# anggota}}: {price} per anggota per bulan.",
             "noLicence": "Anda memiliki {used, number} anggota. Gratis di bawah AGPL.",
-            "noLicenceDetail": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan ${price, number} per anggota tambahan per bulan.",
+            "noLicenceDetail": "Menjalankannya untuk bisnis Anda? Satu lisensi mencakup {included, number} anggota, dan {price} per anggota tambahan per bulan.",
             "addMembers": "Tambah anggota",
             "seeLicences": "Lihat lisensi",
             "opensInNewTab": "(terbuka di tab baru)",
@@ -15318,7 +15637,7 @@
             "resetPassword": "Atur Ulang Kata Sandi",
             "authError": "Kesalahan Autentikasi",
             "dashboard": "Dasbor",
-            "activity": "Log Aktivitas",
+            "activity": "Aktivitas",
             "works": "Works",
             "newWork": "Work Baru",
             "work": "Work",
@@ -15588,6 +15907,7 @@
             },
             "uploadingPercent": "Mengunggah: {progress} persen",
             "uploadFailed": "Unggahan gagal",
+            "tooLarge": "File melebihi batas {size}",
             "attachButton": "Tambahkan lampiran",
             "attachTitle": "Tambahkan gambar, berkas, atau folder",
             "attachTitleWithRepo": "Tambahkan gambar, berkas, folder, atau repositori GitHub",
@@ -15801,6 +16121,8 @@
                     "user_already_a_member": "Orang tersebut sudah menjadi anggota organisasi ini.",
                     "invalid_email": "Sepertinya itu bukan alamat email yang valid.",
                     "organization_has_no_tenant": "Organisasi ini belum sepenuhnya disiapkan, jadi belum dapat menerima anggota.",
+                    "seat_limit_reached": "Semua kursi di paket Anda sedang dipakai. Tambahkan kursi di Penagihan, atau kosongkan satu dengan mengeluarkan anggota atau mengarsipkan agen, lalu kirim undangan lagi.",
+                    "forbidden": "Hanya admin organisasi ini yang dapat mengundang orang. Minta admin untuk mengirim undangan.",
                     "unknown": "Undangan tidak dapat dikirim. Harap coba lagi.",
                     "removeFailed": "Anggota tersebut tidak dapat dikeluarkan. Harap coba lagi.",
                     "revokeFailed": "Undangan tersebut tidak dapat dicabut. Harap coba lagi."
@@ -15846,8 +16168,8 @@
                 "blankTitle": "Organisasi kosong",
                 "blankDescription": "Mulai dari kosong — tambahkan tim dan agen nanti.",
                 "meta": "{agents, plural, other {# agen}} · {teams, plural, other {# tim}}",
-                "submitImport": "Buat dari templat",
-                "importError": "Tidak dapat membuat organisasi dari templat ini"
+                "submitImport": "Buat dari template",
+                "importError": "Tidak dapat membuat organisasi dari template ini"
             }
         },
         "upgrade": {

@@ -173,9 +173,9 @@ describe('handoffStartRequest (FR-6)', () => {
 describe('taskComputerAgo', () => {
     it('reads minutes, hours and days', () => {
         const now = Date.parse('2026-10-21T12:00:00Z');
-        expect(taskComputerAgo('2026-10-21T11:56:00Z', now)).toBe('4 min');
-        expect(taskComputerAgo('2026-10-21T10:00:00Z', now)).toBe('2 h');
-        expect(taskComputerAgo('2026-10-18T12:00:00Z', now)).toBe('3 d');
-        expect(taskComputerAgo('nope', now)).toBeNull();
+        expect(taskComputerAgo('2026-10-21T11:56:00Z', now, 'en')).toBe('4 min');
+        expect(taskComputerAgo('2026-10-21T10:00:00Z', now, 'en')).toBe('2 h');
+        expect(taskComputerAgo('2026-10-18T12:00:00Z', now, 'en')).toBe('3 d');
+        expect(taskComputerAgo('nope', now, 'en')).toBeNull();
     });
 });

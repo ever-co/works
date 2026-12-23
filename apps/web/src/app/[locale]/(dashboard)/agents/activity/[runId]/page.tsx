@@ -60,7 +60,7 @@ export default async function AgentSessionDetailPage({
                     className="inline-flex items-center gap-1 text-xs text-text-secondary dark:text-text-secondary-dark hover:text-text dark:hover:text-text-dark"
                     data-testid="session-detail-back"
                 >
-                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden />
+                    <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" aria-hidden />
                     {t('backToSessions')}
                 </Link>
                 <h1 className="mt-1 text-2xl font-semibold text-text dark:text-text-dark">

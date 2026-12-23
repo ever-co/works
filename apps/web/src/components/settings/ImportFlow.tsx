@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition, useCallback } from 'react';
+import { TextArrow } from '@/components/ui/text-arrow';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
@@ -219,7 +220,9 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                         </h3>
                         <ul className="list-disc list-inside text-sm space-y-1.5">
                             {preview.errors.map((err, i) => (
-                                <li key={i}>{err}</li>
+                                <li key={i}>
+                                    <span dir="auto">{err}</span>
+                                </li>
                             ))}
                         </ul>
                     </div>
@@ -300,8 +303,9 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                                             </code>
                                             <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 leading-relaxed">
                                                 {t('existingWork')}: &quot;
-                                                {conflict.existingName}&quot; &rarr; &quot;
-                                                {conflict.incomingName}&quot;
+                                                <bdi>{conflict.existingName}</bdi>&quot;{' '}
+                                                <TextArrow /> &quot;
+                                                <bdi>{conflict.incomingName}</bdi>&quot;
                                             </p>
                                         </div>
                                         <div className="px-4 py-3">
@@ -445,7 +449,7 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                                     className="flex items-start gap-2 text-text-muted dark:text-text-muted-dark"
                                 >
                                     <span className="mt-1.5 w-1 h-1 rounded-full bg-warning shrink-0" />
-                                    {w}
+                                    <span dir="auto">{w}</span>
                                 </li>
                             ))}
                         </ul>
@@ -466,7 +470,7 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                                     className="flex items-start gap-2 text-text-muted dark:text-text-muted-dark"
                                 >
                                     <span className="mt-1.5 w-1 h-1 rounded-full bg-destructive shrink-0" />
-                                    {e}
+                                    <span dir="auto">{e}</span>
                                 </li>
                             ))}
                         </ul>

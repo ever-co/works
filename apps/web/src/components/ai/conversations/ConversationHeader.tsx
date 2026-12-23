@@ -77,7 +77,7 @@ export function ConversationHeader({
                         data-testid="conversation-panel-back"
                         className={headerButtonClass}
                     >
-                        <ChevronLeft className="h-4 w-4" />
+                        <ChevronLeft className="h-4 w-4 rtl:rotate-180" />
                     </button>
                 )}
                 {onSwitch ? (

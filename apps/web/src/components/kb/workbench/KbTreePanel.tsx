@@ -457,7 +457,7 @@ function KbTreeGroup({
                     'dark:hover:bg-card-primary-dark/40',
                 )}
             >
-                <Chevron className="h-3 w-3" aria-hidden="true" />
+                <Chevron className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{label}</span>
                 <span className="ml-auto text-text-muted/60">({docs.length})</span>
@@ -490,7 +490,9 @@ function KbTreeGroup({
                                             className="h-3.5 w-3.5 shrink-0 text-text-muted dark:text-text-muted-dark/60"
                                             aria-hidden="true"
                                         />
-                                        <span className="truncate">{doc.title || doc.path}</span>
+                                        <span dir="auto" className="truncate">
+                                            {doc.title || doc.path}
+                                        </span>
                                         {/* Memory facets — provenance at a
                                             glance. Derived from the source
                                             column + ingest provenance, so a

@@ -29,6 +29,7 @@ function taskEntry(
         status: 'completed',
         summary: `Task ${TASK_ID} — ${actionType}`,
         details: { ...details, resourceType: 'task', resourceId: TASK_ID },
+        organizationId: null,
         createdAt: '2026-12-22T09:00:00.000Z',
         updatedAt: '2026-12-22T09:00:00.000Z',
     };

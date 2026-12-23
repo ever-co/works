@@ -97,6 +97,8 @@ export interface ChatToolsOptions extends GeneratedToolsOptions {
      * (every attempt spends demo AI quota); unset keeps the tool's own default of 1.
      */
     suggestMaxRetries?: number;
+    /** The language of the page, for the words on the report cards. Unset keeps them English. */
+    locale?: string;
 }
 
 export function buildChatTools(model: LanguageModel, options: ChatToolsOptions = {}) {
@@ -107,7 +109,7 @@ export function buildChatTools(model: LanguageModel, options: ChatToolsOptions =
         // ./generated/confirmation.ts).
         ...buildGeneratedTools(ALL_OPERATIONS, generatedOptions),
         ...buildCanvasTools(),
-        ...buildReportTools(),
+        ...buildReportTools(options.locale),
 
         // Read
         listWorks,

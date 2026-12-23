@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { AlertTriangle, MoreHorizontal, RefreshCw } from 'lucide-react';
 import type {
@@ -58,6 +58,7 @@ const REFRESH_MS = 30_000;
 export default function ServicesTab({ node }: FleetComputerTabProps) {
     const t = useTranslations('fleet.services');
     const tActions = useTranslations('fleet.actions');
+    const locale = useLocale();
     const [find, setFind] = useState('');
     const allowed = computerActionAllowed(node, 'services');
     const load = useCallback(() => listFleetServicesAction(node.id), [node.id]);
@@ -262,7 +263,7 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                                 const boot = atBootAction(service);
                                 const busy =
                                     machineAction.busyKey?.startsWith(`${service.id}:`) ?? false;
-                                const since = formatSince(service.since);
+                                const since = formatSince(service.since, locale);
                                 return (
                                     <tr
                                         key={service.id}
@@ -320,7 +321,7 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                                             {formatPercent(service.cpuPercent)}
                                         </td>
                                         <td className="px-3 py-2 text-end tabular-nums">
-                                            {formatBytes(service.memBytes)}
+                                            {formatBytes(service.memBytes, locale)}
                                         </td>
                                         <td className="px-3 py-2">
                                             <div className="flex min-w-[16rem] flex-wrap items-center justify-end gap-1 md:min-w-0">

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import type { FleetVirtualChildrenListView } from '@ever-works/contracts';
 import {
@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { ConfirmActionDialog } from '../machine/ConfirmActionDialog';
 import type { ConfirmDialogModel } from '../machine/machine-actions.shared';
 import { formatGiB, isVirtualBusy, VIRTUAL_STATE_KEYS, virtualStateGlyph } from './virtual.shared';
+import { sizeText } from '@/lib/utils/size-text';
 
 const REFRESH_MS = 30_000;
 const BUSY_REFRESH_MS = 5_000;
@@ -33,6 +34,7 @@ export function VirtualRunsHereRows({
     allowed: boolean;
 }) {
     const t = useTranslations('fleet.virtual');
+    const locale = useLocale();
     const [view, setView] = useState<FleetVirtualChildrenListView | null>(null);
     const [stopping, setStopping] = useState<{ id: string; model: ConfirmDialogModel } | null>(
         null,
@@ -135,8 +137,9 @@ export function VirtualRunsHereRows({
                 data-testid="fleet-virtual-free-memory"
             >
                 {t('runsHere.freeMemory', {
-                    free: formatGiB(view.freeMemoryMiB) ?? '—',
-                    reserved: formatGiB(view.reservedMemoryMiB) ?? '0 GB',
+                    free: formatGiB(view.freeMemoryMiB, locale) ?? '—',
+                    reserved:
+                        formatGiB(view.reservedMemoryMiB, locale) ?? sizeText(0, 'GB', locale),
                 })}
             </p>
             <ConfirmActionDialog

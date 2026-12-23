@@ -91,6 +91,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
         >
             <input
                 type="text"
+                dir="auto"
                 data-testid="kb-workbench-document-title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -103,7 +104,7 @@ export function KbDocumentHeader({ workId, document }: KbDocumentHeaderProps) {
                 }}
                 aria-label={t('panes.editor.title')}
                 className={cn(
-                    'min-w-0 flex-1 bg-transparent text-base font-semibold outline-none',
+                    'min-w-0 flex-1 bg-transparent text-base font-semibold outline-none rtl:text-right',
                     'text-text dark:text-text-dark',
                     'focus:ring-2 focus:ring-primary/40 focus:rounded',
                     'px-1 py-0.5',

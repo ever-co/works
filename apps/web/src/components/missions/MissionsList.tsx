@@ -218,7 +218,7 @@ export function MissionsList({
                         <option value="">{t('filterBar.anyStatus')}</option>
                         {MISSION_STATUSES.map((status) => (
                             <option key={status} value={status}>
-                                {status}
+                                {t(`statuses.${status}`)}
                             </option>
                         ))}
                     </Select>

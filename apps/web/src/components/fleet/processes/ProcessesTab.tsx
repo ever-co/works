@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { AlertTriangle, Cpu } from 'lucide-react';
 import type {
@@ -42,6 +42,7 @@ const REFRESH_MS = 5_000;
 export default function ProcessesTab({ node }: FleetComputerTabProps) {
     const t = useTranslations('fleet.processes');
     const tActions = useTranslations('fleet.actions');
+    const locale = useLocale();
     const [find, setFind] = useState('');
     const [sort, setSort] = useState<FleetProcessSort>('cpu');
     const [stopped, setStopped] = useState<Record<number, number>>({});
@@ -160,7 +161,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                     data-testid="fleet-processes-gpus"
                 >
                     {data.gpus.map((gpu, index) => {
-                        const parts = gpuParts(gpu);
+                        const parts = gpuParts(gpu, locale);
                         return (
                             <li
                                 key={`${gpu.model ?? gpu.vendor}-${index}`}
@@ -276,11 +277,11 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                         {formatPercent(process.cpuPercent)}
                                     </td>
                                     <td className="px-3 py-1.5 text-end tabular-nums">
-                                        {formatBytes(process.memBytes)}
+                                        {formatBytes(process.memBytes, locale)}
                                     </td>
                                     <td className="px-3 py-1.5">{process.owner ?? '—'}</td>
                                     <td className="px-3 py-1.5 tabular-nums">
-                                        {formatRuntime(process.runtimeSec)}
+                                        {formatRuntime(process.runtimeSec, locale)}
                                     </td>
                                     <td
                                         dir="ltr"

@@ -8,7 +8,7 @@ import {
     type KeyboardEvent as ReactKeyboardEvent,
     type PointerEvent as ReactPointerEvent,
 } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Monitor, RefreshCw, X } from 'lucide-react';
 import {
     COMPUTER_QUALITIES,
@@ -91,6 +91,7 @@ function readQuality(): ComputerQuality {
 
 export default function DesktopTab({ node }: FleetComputerTabProps) {
     const t = useTranslations('fleet.desktop');
+    const locale = useLocale();
     const [availability, setAvailability] = useState<FleetDesktopAvailabilityView | null>(null);
     const [phase, setPhase] = useState<Phase>('checking');
     const [errorHint, setErrorHint] = useState<string | null>(null);
@@ -688,7 +689,7 @@ export default function DesktopTab({ node }: FleetComputerTabProps) {
                             {t('end')}
                         </Button>
                         <span className="ms-auto text-xs text-muted-foreground">
-                            {t('bandwidth', { amount: formatFileBytes(bytes) })}
+                            {t('bandwidth', { amount: formatFileBytes(bytes, locale) })}
                         </span>
                     </div>
                 </footer>

@@ -358,7 +358,10 @@ function PlainTextFallback({ content }: { content: string }) {
             <p className="text-[11px] text-text-muted dark:text-text-muted-dark">
                 {t('plainTextFallback')}
             </p>
-            <pre className="m-0 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark">
+            <pre
+                dir="auto"
+                className="m-0 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark"
+            >
                 {content}
             </pre>
         </div>

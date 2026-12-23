@@ -71,6 +71,9 @@ const countOf = (status: TaskStatus) =>
 
 const cardsIn = (status: TaskStatus) => within(column(status)).queryAllByTestId('task-kanban-card');
 
+const openMoveMenu = (card: HTMLElement) =>
+    fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
+
 describe('TasksKanbanView', () => {
     beforeEach(() => {
         transitionTaskBoardAction.mockReset();
@@ -259,8 +262,8 @@ describe('TasksKanbanView', () => {
             renderBoard({ tasks: [movable], totals: { todo: 5, blocked: 2 }, loadColumn: vi.fn() });
 
             const card = cardsIn('todo')[0];
-            fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
-            fireEvent.click(within(card).getByRole('button', { name: 'Blocked' }));
+            openMoveMenu(card);
+            fireEvent.click(screen.getByRole('menuitem', { name: 'Blocked' }));
 
             await waitFor(() => expect(countOf('blocked')).toBe('3'));
             expect(countOf('todo')).toBe('4');
@@ -280,10 +283,30 @@ describe('TasksKanbanView', () => {
             );
         });
 
+        it('shows the translated text of a refusal the server gave a code', async () => {
+            transitionTaskBoardAction.mockResolvedValue({
+                ok: false,
+                code: 'TASK_BLOCKERS_OPEN',
+                message: 'Task cannot transition to in_progress — has 2 open blocker(s).',
+            });
+            renderBoard({ tasks: [task({ title: 'Blocked by two' })], loadColumn: vi.fn() });
+
+            const card = cardsIn('todo')[0];
+            openMoveMenu(card);
+            fireEvent.click(screen.getByRole('menuitem', { name: 'In progress' }));
+
+            await waitFor(() =>
+                expect(within(cardsIn('todo')[0]).getByRole('alert').textContent).toBe(
+                    'This Task still has open blockers. Finish or remove them, then move it again.',
+                ),
+            );
+            expect(screen.queryByRole('menu')).toBeNull();
+        });
+
         const moveCard = (status: TaskStatus, title: string, to: string) => {
             const card = cardsIn(status).find((element) => within(element).queryByText(title))!;
-            fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
-            fireEvent.click(within(card).getByRole('button', { name: to }));
+            openMoveMenu(card);
+            fireEvent.click(screen.getByRole('menuitem', { name: to }));
         };
 
         it('reads the next page from the server’s position, not from the cards shown, after a card is moved in', async () => {
@@ -494,23 +517,43 @@ describe('TasksKanbanView', () => {
     it('offers only the legal moves, labelled from the status catalogue', () => {
         renderBoard({ tasks: [task({ status: 'backlog' })] });
         const card = cardsIn('backlog')[0];
-        fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
-        const targets = within(card)
-            .getAllByRole('button')
-            .filter((button) => button.getAttribute('data-status'))
-            .map((button) => button.textContent);
+        openMoveMenu(card);
+        const targets = screen.getAllByRole('menuitem').map((target) => target.textContent);
         expect(targets).toEqual(['To do', 'Cancelled']);
+    });
+
+    it('opens the moves outside the scrolling column, on a solid background', () => {
+        renderBoard({ tasks: [task({ status: 'backlog' })] });
+        openMoveMenu(cardsIn('backlog')[0]);
+
+        const menu = screen.getByRole('menu');
+        expect(column('backlog')).not.toContainElement(menu);
+        expect(menu).toHaveClass('bg-surface', 'dark:bg-surface-dark');
+    });
+
+    it('does not start the Agent when a letter is typed in the open menu', async () => {
+        vi.mocked(runTaskAction).mockResolvedValue({
+            ok: false,
+            code: 'RUN_FAILED',
+            message: 'No Agent is free.',
+        });
+        renderBoard({ tasks: [task({ status: 'backlog' })] });
+        const card = cardsIn('backlog')[0];
+        openMoveMenu(card);
+
+        fireEvent.keyDown(screen.getByRole('menu'), { key: 'r' });
+        expect(runTaskAction).not.toHaveBeenCalled();
+
+        fireEvent.keyDown(card, { key: 'r' });
+        expect(await within(card).findByText('No Agent is free.')).toBeInTheDocument();
     });
 
     // EW-P1-6 — a cancelled Task re-opens into the backlog or todo, nowhere else.
     it('offers only the re-open moves on a cancelled card', () => {
         renderBoard({ tasks: [task({ status: 'cancelled' })] });
         const card = cardsIn('cancelled')[0];
-        fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
-        const targets = within(card)
-            .getAllByRole('button')
-            .filter((button) => button.getAttribute('data-status'))
-            .map((button) => button.textContent);
+        openMoveMenu(card);
+        const targets = screen.getAllByRole('menuitem').map((target) => target.textContent);
         expect(targets).toEqual(['Backlog', 'To do']);
     });
 
@@ -522,8 +565,8 @@ describe('TasksKanbanView', () => {
         });
         renderBoard({ tasks: [task({ status: 'todo' })] });
         const card = cardsIn('todo')[0];
-        fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
-        fireEvent.click(within(card).getByRole('button', { name: 'Cancelled' }));
+        openMoveMenu(card);
+        fireEvent.click(screen.getByRole('menuitem', { name: 'Cancelled' }));
 
         await waitFor(() => expect(cardsIn('todo')).toHaveLength(1));
         expect(within(cardsIn('todo')[0]).getByRole('alert').textContent).toBe(

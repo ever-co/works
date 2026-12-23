@@ -55,6 +55,10 @@ describeAreaStrings({
     ],
     sameAsEnglishIn: {
         'missions.title': ['fr'],
+        'activity.filters.deployment': ['nl'],
+        'comparisons.aiModel.provider': ['nl'],
+        'items.screenshot.providerLabel': ['nl'],
+        'deploy.form.deployment.unknownProvider': ['nl'],
         'agentsDropdown.trigger': ['fr'],
         'role.editor': ['es', 'id', 'pt'],
         'status.error': ['es'],
@@ -76,7 +80,7 @@ describeAreaStrings({
             'vi',
             'zh',
         ],
-        'tabs.plugins': ['de', 'pt'],
+        'tabs.plugins': ['de', 'fr', 'pt'],
         'tabs.kb': [
             'ar',
             'bg',
@@ -105,6 +109,7 @@ describeAreaStrings({
             'de',
             'es',
             'fr',
+            'he',
             'hi',
             'id',
             'it',
@@ -131,6 +136,7 @@ describeAreaStrings({
             'vi',
         ],
         'schedule.page.providerCategories.ai': [
+            'bg',
             'id',
             'it',
             'ja',

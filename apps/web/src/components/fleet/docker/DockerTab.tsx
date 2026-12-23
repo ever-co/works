@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import type {
     FleetContainerAction,
@@ -63,6 +63,7 @@ interface RunningOperation {
 export default function DockerTab({ node }: FleetComputerTabProps) {
     const t = useTranslations('fleet.docker');
     const tActions = useTranslations('fleet.actions');
+    const locale = useLocale();
     const internalPort = (port: number) => t('internalPort', { port });
     const [view, setView] = useState<View>('containers');
     const [runOpen, setRunOpen] = useState<{ image?: string } | null>(null);
@@ -176,7 +177,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
             dialog: {
                 class: 'confirm',
                 title: t('dialog.pruneTitle', { machine: node.name }),
-                body: t('dialog.pruneBody', { count, size: formatBytes(bytes) }),
+                body: t('dialog.pruneBody', { count, size: formatBytes(bytes, locale) }),
             },
             actionLabel: t('removeUnused'),
             run: (fields) => pruneFleetImagesAction(node.id, { fields }),
@@ -389,7 +390,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 {formatPercent(container.cpuPercent)}
                                             </td>
                                             <td className="px-3 py-1.5 text-end tabular-nums">
-                                                {formatBytes(container.memBytes)}
+                                                {formatBytes(container.memBytes, locale)}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
                                                 {container.composeProject ?? '—'}
@@ -482,7 +483,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                             >
                                 {t('removeUnusedCount', {
                                     count: images.data.unusedCount,
-                                    size: formatBytes(images.data.unusedBytes),
+                                    size: formatBytes(images.data.unusedBytes, locale),
                                 })}
                             </Button>
                         ) : null}
@@ -528,10 +529,10 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 {image.id}
                                             </td>
                                             <td className="px-3 py-1.5 text-end tabular-nums">
-                                                {formatBytes(image.sizeBytes)}
+                                                {formatBytes(image.sizeBytes, locale)}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
-                                                {formatSince(image.createdAt) ?? '—'}
+                                                {formatSince(image.createdAt, locale) ?? '—'}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
                                                 {image.inUseBy > 0

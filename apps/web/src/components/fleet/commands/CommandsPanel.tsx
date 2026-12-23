@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import {
     FLEET_COMMAND_DEFAULT_TIMEOUT_SEC,
@@ -19,6 +19,7 @@ import { typedTextDirection } from '../typed-text-direction';
 import type { FleetHubTabProps } from '../registry';
 import { CommandConfirmDialog } from './CommandConfirmDialog';
 import { CommandRunCard } from './CommandRunCard';
+import { fleetDuration } from '../fleet-duration.shared';
 import { commandsClient } from './commands.client';
 import {
     commandIsLive,
@@ -44,17 +45,17 @@ function snapTimeout(seconds: number): number {
 /** Most computers whose checkouts the folder picker reads at once (P3). */
 const FOLDER_PICKER_MAX_COMPUTERS = 5;
 
-function agoLabel(iso: string | null, now: number): string | null {
+function agoLabel(iso: string | null, now: number, locale: string): string | null {
     if (!iso) return null;
     const at = Date.parse(iso);
     if (!Number.isFinite(at)) return null;
     const seconds = Math.max(0, Math.round((now - at) / 1000));
-    if (seconds < 90) return `${seconds} s`;
+    if (seconds < 90) return fleetDuration(seconds, 'second', locale);
     const minutes = Math.round(seconds / 60);
-    if (minutes < 90) return `${minutes} min`;
+    if (minutes < 90) return fleetDuration(minutes, 'minute', locale);
     const hours = Math.round(minutes / 60);
-    if (hours < 36) return `${hours} h`;
-    return `${Math.round(hours / 24)} d`;
+    if (hours < 36) return fleetDuration(hours, 'hour', locale);
+    return fleetDuration(Math.round(hours / 24), 'day', locale);
 }
 
 /**
@@ -71,6 +72,7 @@ function agoLabel(iso: string | null, now: number): string | null {
  */
 export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
     const t = useTranslations('fleet.commands');
+    const locale = useLocale();
     const searchParams = useSearchParams();
     const onlyNode = searchParams?.get('node') ?? null;
     const rows = useMemo(() => commandPickRows(nodes), [nodes]);
@@ -303,7 +305,7 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
         );
     }
 
-    const summary = current ? commandSummaryLine(current.summary) : null;
+    const summary = current ? commandSummaryLine(current.summary, locale) : null;
 
     return (
         <div className="space-y-4" data-testid="fleet-commands-panel">
@@ -345,9 +347,10 @@ export default function CommandsPanel({ nodes, flags }: FleetHubTabProps) {
                         {rows.map((row) => {
                             const reason = row.reason
                                 ? row.reason === 'offline'
-                                    ? agoLabel(row.lastHeartbeatAt, now)
+                                    ? agoLabel(row.lastHeartbeatAt, now, locale)
                                         ? t('picker.reasons.offline', {
-                                              time: agoLabel(row.lastHeartbeatAt, now) ?? '',
+                                              time:
+                                                  agoLabel(row.lastHeartbeatAt, now, locale) ?? '',
                                           })
                                         : t('picker.reasons.offlineNever')
                                     : t(`picker.reasons.${row.reason}`, { name: row.name })

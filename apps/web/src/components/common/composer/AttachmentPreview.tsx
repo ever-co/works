@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
 import { withUploadServeScope } from '@/lib/api/upload-serve-url';
 import { ChevronLeft, ChevronRight, Download, X } from 'lucide-react';
@@ -90,6 +90,7 @@ export function AttachmentPreview({
     testId,
 }: AttachmentPreviewProps) {
     const t = useTranslations('common.promptComposer');
+    const locale = useLocale();
     const closeButtonRef = useRef<HTMLButtonElement | null>(null);
     const restoreFocusRef = useRef<Element | null>(null);
 
@@ -170,7 +171,7 @@ export function AttachmentPreview({
                     </p>
                     <p className="text-[11px] text-white/60">
                         {fileTypeLabel(current.displayName, current.file.type)} ·{' '}
-                        {formatBytes(current.file.size)}
+                        {formatBytes(current.file.size, locale)}
                         {hasSeveral && ` · ${t('preview.position', { index: index + 1, count })}`}
                     </p>
                 </div>
@@ -240,13 +241,18 @@ export function AttachmentPreview({
                                 {t('preview.reading')}
                             </p>
                         ) : (
-                            <pre className="min-h-0 flex-1 overflow-auto p-4 text-xs leading-relaxed text-text dark:text-text-dark">
+                            <pre
+                                dir="auto"
+                                className="min-h-0 flex-1 overflow-auto p-4 text-xs leading-relaxed text-text dark:text-text-dark"
+                            >
                                 {shownText}
                             </pre>
                         )}
                         {preview.truncated ? (
                             <p className="border-t border-border/60 px-4 py-2 text-[11px] text-text-muted dark:border-white/10 dark:text-text-muted-dark">
-                                {t('preview.truncated', { size: formatBytes(TEXT_PREVIEW_BYTES) })}
+                                {t('preview.truncated', {
+                                    size: formatBytes(TEXT_PREVIEW_BYTES, locale),
+                                })}
                             </p>
                         ) : null}
                     </div>

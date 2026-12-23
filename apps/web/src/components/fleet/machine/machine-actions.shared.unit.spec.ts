@@ -101,11 +101,12 @@ describe('confirm dialogs (CONTRACTS §2.2)', () => {
 
 describe('formatting', () => {
     it('formats bytes and run times like the spec', () => {
-        expect(formatBytes(41 * 1024 * 1024)).toBe('41 MB');
-        expect(formatBytes(1.2 * 1024 ** 3)).toBe('1.2 GB');
-        expect(formatBytes(null)).toBe('—');
-        expect(formatRuntime(724)).toBe('12:04');
-        expect(formatRuntime(3 * 86400)).toBe('3 d');
+        expect(formatBytes(41 * 1024 * 1024, 'en')).toBe('41 MB');
+        expect(formatBytes(1.2 * 1024 ** 3, 'en')).toBe('1.2 GB');
+        expect(formatBytes(null, 'en')).toBe('—');
+        expect(formatBytes(1.2 * 1024 ** 3, 'fr')).toBe('1,2 Go');
+        expect(formatRuntime(724, 'en')).toBe('12:04');
+        expect(formatRuntime(3 * 86400, 'en')).toBe('3 d');
     });
 });
 
@@ -167,14 +168,17 @@ describe('Services rows (spec §5.1)', () => {
 describe('Processes tab', () => {
     it('says utilisation unavailable rather than a dash on Apple', () => {
         expect(
-            gpuParts({
-                vendor: 'apple',
-                model: 'Apple M2 Max',
-                utilizationPercent: null,
-                memUsedBytes: null,
-                memTotalBytes: 38 * 1024 ** 3,
-                sharedMemory: true,
-            }),
+            gpuParts(
+                {
+                    vendor: 'apple',
+                    model: 'Apple M2 Max',
+                    utilizationPercent: null,
+                    memUsedBytes: null,
+                    memTotalBytes: 38 * 1024 ** 3,
+                    sharedMemory: true,
+                },
+                'en',
+            ),
         ).toEqual({ model: 'Apple M2 Max', utilization: null, memory: '38 GB', shared: true });
     });
 

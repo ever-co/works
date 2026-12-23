@@ -1573,7 +1573,13 @@
             "menu": {
                 "chat": "En discuter"
             },
-            "loadFailed": "Impossible de charger les Missions."
+            "loadFailed": "Impossible de charger les Missions.",
+            "statuses": {
+                "active": "Active",
+                "paused": "En pause",
+                "completed": "Terminée",
+                "failed": "Échouée"
+            }
         },
         "memoryPage": {
             "files": {
@@ -2954,7 +2960,7 @@
                 "workHint": "Facultatif. Les fichiers ne peuvent être joints qu’aux tâches liées à un Work.",
                 "workScopedTask": "Tâche limitée à un Work",
                 "missionScopedTask": "Tâche limitée à une Mission",
-                "ideaScopedTask": "Tâche limitée à une Idea",
+                "ideaScopedTask": "Tâche limitée à une idée",
                 "prefillPromptNotice": "Ce formulaire a été pré-rempli à partir d'un lien URL. Vérifiez le contenu avant de créer la tâche.",
                 "prefillTemplateNotice": "Pré-rempli à partir du modèle <name>{slug}</name>. Vérifiez le contenu avant de créer la tâche.",
                 "priorityP0": "P0 — urgent",
@@ -3604,7 +3610,12 @@
                 "title": "Modèles de tâches",
                 "description": "Des modèles de Tâches prêts à l'emploi (tri des bugs, revue hebdomadaire, liste de contrôle de version) dont le statut, les étiquettes et les sous-tâches sont déjà configurés."
             },
-            "taskTitle": "Tâche"
+            "taskTitle": "Tâche",
+            "refusal": {
+                "blockersOpen": "Cette Tâche a encore des blocages ouverts. Terminez-les ou retirez-les, puis déplacez-la de nouveau.",
+                "moveNotAllowed": "Cette Tâche a changé depuis le chargement de la page. Rechargez la page, puis déplacez-la de nouveau.",
+                "notPermitted": "Seuls le propriétaire, les assignés, les approbateurs et les relecteurs de cette Tâche peuvent la déplacer. Demandez à l'un d'eux."
+            }
         },
         "skillsPage": {
             "title": "Compétences",
@@ -4422,18 +4433,18 @@
             "newPage": {
                 "link": "Créer manuellement",
                 "or": "Ou",
-                "title": "Nouvelle Idea",
-                "subtitle": "Rédigez votre propre Idea. Décrivez le Work que vous voulez créer — vous pourrez ensuite le mettre en file d'attente pour la génération.",
+                "title": "Nouvelle idée",
+                "subtitle": "Rédigez votre propre idée. Décrivez le Work que vous voulez créer. Vous pourrez ensuite le mettre en file d'attente pour la génération.",
                 "nameLabel": "Titre",
                 "namePlaceholder": "Facultatif — laissez vide pour le déduire de la description",
                 "descriptionLabel": "Description",
-                "descriptionPlaceholder": "Décrivez le Work que cette Idea doit devenir — par ex. « Un répertoire organisé de frameworks d'agents IA open source, classés par type de framework et par licence. »",
+                "descriptionPlaceholder": "Décrivez le Work que cette idée doit devenir, par ex. « Un répertoire organisé de frameworks d'agents IA open source, classés par type de framework et par licence. »",
                 "descriptionHint": "Au moins 10 caractères.",
                 "cancel": "Annuler",
-                "create": "Créer l'Idea",
+                "create": "Créer l'idée",
                 "creating": "Création…",
                 "minLength": "La description doit comporter au moins 10 caractères.",
-                "error": "Impossible de créer l'Idea. Veuillez réessayer."
+                "error": "Impossible de créer l'idée. Veuillez réessayer."
             },
             "linkedWorks": {
                 "title": "Works liés",
@@ -5262,6 +5273,25 @@
                 "generation": {
                     "withChanges": "Ajouté {added}. Modifié {changed}. Total : {total}",
                     "noChanges": "Aucun changement d'élément. Total : {total}"
+                },
+                "account": {
+                    "signedIn": "Connecté",
+                    "signedInWith": "Connecté avec {provider}",
+                    "signedInFromTerminal": "Connecté depuis un terminal avec {provider}",
+                    "accountCreated": "Compte créé",
+                    "accountCreatedWith": "Compte créé avec {provider}",
+                    "passwordChanged": "Mot de passe modifié",
+                    "signedOutEverywhere": "Déconnecté de tous les appareils",
+                    "connected": "{provider} connecté",
+                    "disconnected": "{provider} déconnecté",
+                    "signedOutElsewhere": "Déconnecté de {provider} ailleurs",
+                    "signedInWithEmail": "Connecté par e-mail",
+                    "temporaryAccountCreated": "Compte temporaire créé",
+                    "accountSaved": "Compte enregistré",
+                    "accountSavedWith": "Compte enregistré avec {provider}",
+                    "signInRefused": "Connexion avec {provider} refusée",
+                    "appReadAppWorks": "{app} a lu vos App Works",
+                    "providerSettingsChanged": "Paramètres de {provider} modifiés"
                 }
             },
             "pagination": {
@@ -5665,6 +5695,20 @@
                     "goalError": "Échec de la mise en file d'attente de la demande de build",
                     "goalCanceled": "Demande de build de l'agent Work annulée",
                     "cancelError": "Échec de l'annulation de la demande de build"
+                },
+                "statuses": {
+                    "pending": "En attente",
+                    "queued": "En file d’attente",
+                    "planning": "Planification en cours",
+                    "researching": "Recherche en cours",
+                    "generating": "Génération en cours",
+                    "writing": "Rédaction en cours",
+                    "running": "En cours",
+                    "waiting-for-approval": "En attente d’approbation",
+                    "completed": "Terminée",
+                    "canceled": "Annulée",
+                    "rejected": "Rejetée",
+                    "failed": "Échouée"
                 }
             },
             "data": {
@@ -6348,8 +6392,8 @@
                     "agentRuns": "Exécutions d’agents",
                     "periodNote": "Période affichée : {period}",
                     "expired": "Crédits expirés",
-                    "pricingNote": "{perDollar} crédits = 1 USD d’utilisation facturée par la plateforme.",
-                    "pricingNoteWithMargin": "{perDollar} crédits = 1 USD d’utilisation facturée par la plateforme. Le tarif de la plateforme inclut une marge de service de {margin} % sur les prix catalogue des fournisseurs."
+                    "pricingNote": "{perDollar} crédits = {amount} d’utilisation facturée par la plateforme.",
+                    "pricingNoteWithMargin": "{perDollar} crédits = {amount} d’utilisation facturée par la plateforme. Le tarif de la plateforme inclut une marge de service de {margin} % sur les prix catalogue des fournisseurs."
                 },
                 "charts": {
                     "byDay": "Utilisation par jour",
@@ -6618,12 +6662,13 @@
                     "trippedOn": "Dernier déclenchement",
                     "inputLabel": "Plafond quotidien pour toute la Fleet (USD)",
                     "inputPlaceholder": "ex. 25.00, laisser vide pour aucun plafond",
-                    "hint": "Centimes entiers, 100 000 $ par jour au maximum. Un champ vide efface votre valeur et rétablit la valeur par défaut du déploiement.",
+                    "hint": "Centimes entiers, {max} par jour au maximum. Un champ vide efface votre valeur et rétablit la valeur par défaut du déploiement.",
                     "save": "Enregistrer",
                     "clear": "Effacer",
                     "saved": "Plafond de coûts de la Fleet enregistré",
                     "cleared": "Plafond de coûts de la Fleet effacé",
                     "invalid": "Saisissez un montant positif en dollars jusqu’à 100000, ou laissez le champ vide",
+                    "whichAmount": "Quel montant voulez-vous dire ?",
                     "nodeTitle": "Plafond de coûts quotidien pour ce nœud",
                     "nodeHint": "Dépenses de modèles que ce nœud peut déclarer par jour UTC, en USD. Si le plafond est dépassé, ce nœud est vidé pour le reste de la journée ; après minuit UTC, il reprend du service de lui-même, sauf si vous l’avez désactivé vous-même. Un champ vide hérite de la valeur par défaut du déploiement. Un plafond sur un nœud dont la CLI ne déclare aucun prix (Codex) s’applique par précaution : la première exécution terminée le vide.",
                     "nodeInherit": "Hérite de la valeur par défaut du déploiement",
@@ -6725,7 +6770,7 @@
                     "fields": {
                         "maxConcurrentJobs": "Jobs simultanés max. (1–16)",
                         "maxCpuPercent": "Plafond CPU, % (5–100)",
-                        "maxMemoryMb": "Plafond mémoire, MB (256–1048576)"
+                        "maxMemoryMb": "Plafond mémoire, Mo (256–1048576)"
                     },
                     "save": "Enregistrer le plafond",
                     "clear": "Effacer le plafond",
@@ -6736,7 +6781,7 @@
             },
             "jobRuntime": {
                 "title": "Environnement d’exécution des jobs",
-                "subtitle": "Utilisez vos propres identifiants à la place du fournisseur d’exécution des jobs par défaut de la plateforme. Avec Hériter, la valeur par défaut de la plateforme s’applique ; avec BYO, le même fournisseur est conservé avec les identifiants du client ; avec Remplacer, le fournisseur et les identifiants changent tous les deux.",
+                "subtitle": "Utilisez vos propres identifiants à la place du fournisseur d’exécution des jobs par défaut de la plateforme. Avec Hériter, la valeur par défaut de la plateforme s’applique ; en apportant vos propres identifiants, le même fournisseur est conservé ; avec Remplacer, le fournisseur et les identifiants changent tous les deux.",
                 "mode": {
                     "inherit": "Hériter (valeur par défaut de la plateforme)",
                     "byo": "Apporter vos propres identifiants",
@@ -6786,15 +6831,15 @@
                     "banner": {
                         "inherit": "Utilisation du projet Trigger.dev partagé de la plateforme. Aucun identifiant client n’est requis : les jobs passent par le projet par défaut de l’opérateur.",
                         "byo": "Apportez votre propre compte et projet Trigger.dev. Collez le PAT, la clé secrète du projet et la référence du projet depuis votre tableau de bord Trigger.dev.",
-                        "override": "Remplacez la valeur par défaut de la plateforme par votre propre projet Trigger.dev. Mêmes identifiants qu’avec BYO : choisissez cette option si vous renoncez explicitement à la valeur par défaut de la plateforme au lieu de la compléter."
+                        "override": "Remplacez la valeur par défaut de la plateforme par votre propre projet Trigger.dev. Mêmes identifiants que lorsque vous apportez les vôtres : choisissez cette option si vous renoncez explicitement à la valeur par défaut de la plateforme au lieu de la compléter."
                     },
                     "fields": {
                         "accessTokenLabel": "Jeton d’accès personnel (PAT)",
-                        "accessTokenHelper": "PAT de gestion Trigger.dev (tr_pat_…) issu de votre compte Trigger.dev. Requis pour BYO / Remplacer ; inutilisé en mode Hériter.",
+                        "accessTokenHelper": "PAT de gestion Trigger.dev (tr_pat_…) issu de votre compte Trigger.dev. Requis si vous apportez vos propres identifiants ou remplacez le fournisseur ; inutilisé en mode Hériter.",
                         "secretKeyLabel": "Clé secrète du projet",
-                        "secretKeyHelper": "Secret serveur propre au projet (tr_dev_… ou tr_prod_…) utilisé par le SDK pour authentifier les appels tasks.trigger. Requis pour BYO / Remplacer.",
+                        "secretKeyHelper": "Secret serveur propre au projet (tr_dev_… ou tr_prod_…) utilisé par le SDK pour authentifier les appels tasks.trigger. Requis si vous apportez vos propres identifiants ou remplacez le fournisseur.",
                         "projectRefLabel": "Référence du projet",
-                        "projectRefHelper": "Référence du projet Trigger.dev (par ex. proj_abc123). Requise pour BYO / Remplacer.",
+                        "projectRefHelper": "Référence du projet Trigger.dev (par ex. proj_abc123). Requise si vous apportez vos propres identifiants ou remplacez le fournisseur.",
                         "apiUrlLabel": "URL de l’API (auto-hébergé uniquement)",
                         "apiUrlHelper": "Remplace le point de terminaison de l’API Trigger.dev pour une instance auto-hébergée. Laissez vide pour utiliser https://api.trigger.dev."
                     }
@@ -6802,7 +6847,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Chaîne de connexion Redis pour BullMQ. Requise pour BYO / Remplacer.",
+                        "redisUrlHelper": "Chaîne de connexion Redis pour BullMQ. Requise si vous apportez vos propres identifiants ou remplacez le fournisseur.",
                         "queuePrefixLabel": "Préfixe des files",
                         "queuePrefixHelper": "Préfixe des clés Redis qui sépare les files de ce client. Laissez vide pour utiliser une valeur par défaut tirée du client."
                     }
@@ -6810,7 +6855,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Chaîne de connexion Postgres",
-                        "connectionStringHelper": "Chaîne de connexion pg-boss. Requise pour BYO / Remplacer.",
+                        "connectionStringHelper": "Chaîne de connexion pg-boss. Requise si vous apportez vos propres identifiants ou remplacez le fournisseur.",
                         "schemaLabel": "Schéma pg-boss",
                         "schemaHelper": "Schéma Postgres qui sépare les files de ce client. Laissez vide pour utiliser le schéma par défaut de l’instance."
                     }
@@ -7330,7 +7375,7 @@
                     "copyAddress": "Copier l'adresse {address}",
                     "addressCopied": "Adresse copiée",
                     "addressNotCopied": "Copie impossible. Sélectionnez l'adresse pour la copier.",
-                    "licenceHint": "Vous l'utilisez pour votre entreprise ? Une licence couvre {included, number} membres, plus {price, number} $ par membre supplémentaire et par mois.",
+                    "licenceHint": "Vous l'utilisez pour votre entreprise ? Une licence couvre {included, number} membres, plus {price} par membre supplémentaire et par mois.",
                     "connect": "Connecter à Ever Platform",
                     "enableModule": "La connexion est désactivée sur cette installation. Son opérateur définit <code>EVER_CONNECT_ENABLED=true</code> pour l'API et la redémarre. Le formulaire de saisie d'un code de connexion apparaît alors sur cette page.",
                     "askAdmin": "Un administrateur de la plateforme de cette installation la connecte à Ever Platform, sur cette page.",
@@ -8021,7 +8066,7 @@
                 "schedule": "Programmation",
                 "history": "Historique",
                 "comparisons": "Comparaisons",
-                "plugins": "Extensions",
+                "plugins": "Plugins",
                 "deploy": "Déploiement",
                 "members": "Membres",
                 "settings": "Paramètres",
@@ -8095,6 +8140,7 @@
                         "emailPlaceholder": "laisser vide pour remise manuelle"
                     },
                     "errors": {
+                        "notPermitted": "Votre rôle dans ce Work ne vous permet pas de créer cette invitation. Demandez à un propriétaire du Work de l'envoyer.",
                         "emailRequired": "L'adresse e-mail est requise.",
                         "providerUsernameRequired": "Le nom d'utilisateur chez le fournisseur est requis pour les invitations de réclamation de propriété.",
                         "failed": "Échec de l'invitation du membre. Veuillez réessayer."
@@ -8229,7 +8275,12 @@
                         "description": "Terminez une exécution manuelle réussie pour débloquer la programmation automatisée. Une fois que votre Work a des données, nous pouvons le maintenir à jour pour vous.",
                         "refresh": "Actualiser le statut"
                     },
-                    "requiresGeneration": "Exécutez au moins une génération d'élément avant d'activer les programmations."
+                    "requiresGeneration": "Exécutez au moins une génération d'élément avant d'activer les programmations.",
+                    "blocked": {
+                        "disabled": "Les mises à jour programmées sont actuellement désactivées.",
+                        "setupRequired": "Terminez la configuration initiale du Work avant d’activer les mises à jour programmées.",
+                        "checkFailed": "Impossible de vérifier pour le moment si la programmation est disponible. Réessayez dans un instant."
+                    }
                 },
                 "actions": {
                     "invalid": "Données invalides",
@@ -9655,7 +9706,7 @@
                 "deleteAppPreviewDestroysWithData": "Également supprimé, avec ses données",
                 "deleteAppPreviewComponent": "Charge de travail {name}",
                 "deleteAppPreviewManagedDns": "L'enregistrement de son sous-domaine géré",
-                "deleteAppPreviewSize": "{size} GiB",
+                "deleteAppPreviewSize": "{size} Gio",
                 "deleteConfirm": "Êtes-vous absolument sûr ?",
                 "deleteConfirmDetail": "Cette action ne peut pas être annulée. Le Work et les dépôts sélectionnés seront définitivement supprimés.",
                 "confirmWorkName": "Saisir le nom du Work pour confirmer",
@@ -11914,7 +11965,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "Déploiement",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -12072,6 +12123,99 @@
                     "title": "Importer un Work existant",
                     "subtitle": "Importez un Work que vous avez déjà : dépôt, éléments et paramètres du fournisseur.",
                     "cta": "Importer maintenant"
+                }
+            },
+            "exampleHint": "ex. « {example} »",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Sélectionner les meilleurs assistants de code IA et mettre la liste à jour chaque semaine",
+                    "climateTech": "Tenir un annuaire des entreprises de la climate tech ouvertes au télétravail",
+                    "mcpServers": "Suivre les nouveaux serveurs MCP publiés chaque semaine et signaler les plus marquants",
+                    "observability": "Publier chaque mois un comparatif à jour des outils d'observabilité open source, destiné aux investisseurs",
+                    "eslintRules": "Garder une liste awesome de règles ESLint pour TypeScript à jour avec les dernières versions"
+                },
+                "idea": {
+                    "aiCodingAgents": "Une sélection des meilleurs agents de code IA sortis cette année",
+                    "reactState": "Liste awesome : les meilleures bibliothèques de gestion d'état pour React, avec benchmarks",
+                    "mcpDirectory": "Annuaire de serveurs MCP : fonctionnalités, langage, commande d'installation, dépôt source",
+                    "sdkKnowledgeBase": "Base de connaissances pour notre SDK open source, avec recherche et gestion des versions",
+                    "indieGameBlog": "Blog sur le développement de jeux indépendants, avec des catégories pour les post-mortems et les outils"
+                },
+                "agent": {
+                    "safetyPapers": "Assistant de recherche qui récupère des articles sur la sûreté de l’IA et les résume chaque semaine",
+                    "directoryEditor": "Rédacteur qui réécrit les descriptions de notre annuaire sur un ton homogène",
+                    "releaseNotes": "Rédacteur de notes de version qui suit un dépôt et propose des brouillons",
+                    "pullRequestTriage": "Agent qui étiquette les nouvelles pull requests de la communauté et suggère des relecteurs"
+                },
+                "task": {
+                    "missionBacklog": "Passer en revue le backlog de la Mission et marquer les éléments périmés à vérifier",
+                    "weeklyRefresh": "Lancer la mise à jour hebdomadaire des données de l’annuaire d’outils IA",
+                    "launchChecklist": "Rédiger la liste de vérification pour le lancement du nouveau modèle de site",
+                    "pricingSync": "Aligner les textes du site sur les derniers changements de prix"
+                },
+                "website": {
+                    "designStudio": "Site moderne pour un petit studio de design, avec études de cas et formulaire de contact",
+                    "saasMarketing": "Site marketing pour un SaaS B2B, avec tarifs, intégrations et documentation",
+                    "photographer": "Portfolio d’une photographe indépendante, avec galeries par genre et témoignages",
+                    "dentist": "Site de cinq pages pour mon cabinet dentaire : soins, équipe et rendez-vous en ligne",
+                    "nonProfit": "Site d’une association avec dons, programmes, chiffres d’impact et inscription des bénévoles"
+                },
+                "landing-page": {
+                    "waitlist": "Page d’attente pour un copilote IA de support client, avec démo et FAQ",
+                    "earbuds": "Page de lancement d’écouteurs à réduction de bruit, avec caractéristiques, vidéo et précommande",
+                    "pricingBenchmark": "Page pour télécharger un rapport gratuit sur les prix des SaaS",
+                    "webinar": "Page d’inscription à un webinaire, avec intervenants, programme et compte à rebours",
+                    "comparison": "Page de comparaison : nous et '<concurrent>', avec tableau des fonctions et guide de migration"
+                },
+                "blog": {
+                    "indieGames": "Blog personnel sur le développement de jeux indépendants, avec bilans et tags d’outils",
+                    "engineering": "Blog technique avec RSS, coloration du code, pages d’auteur et aperçus de liens",
+                    "aiResearch": "Blog de résumés de recherche en IA : un article en 200 mots par jour, avec les sources",
+                    "founderJournal": "Journal de fondateur : progrès de la semaine, avec tags revenus, recrutement et produit",
+                    "recipes": "Blog de recettes avec données structurées, calcul des quantités et filtres par catégorie"
+                },
+                "directory": {
+                    "codingAssistants": "Annuaire d’assistants de code IA avec avis, tarifs et éditeurs compatibles",
+                    "agentSkills": "Annuaire de compétences d’agents pour Claude Code : catégories, installation, démos",
+                    "remoteCompanies": "Annuaire d’entreprises en télétravail, avec fuseaux horaires, avantages et technologies",
+                    "climateTech": "Annuaire de start-up du climat par secteur, avec stade de financement et taille d’équipe",
+                    "mcpServers": "Annuaire de serveurs MCP : fonctions, langage, commande d’installation, dépôt source"
+                },
+                "awesome-repo": {
+                    "reactState": "Liste awesome de bibliothèques React de gestion d’état, avec benchmarks et compromis",
+                    "eslintRules": "Liste awesome de règles ESLint pour TypeScript, avec exemples et cas où les désactiver",
+                    "selfHostable": "Liste awesome d’alternatives open source aux SaaS à héberger soi-même, classées et prêtes pour Docker",
+                    "agentFrameworks": "Liste awesome de frameworks d’agents (LangChain, AutoGen, CrewAI…) avec avantages et inconvénients",
+                    "designResources": "Liste awesome de ressources de design gratuites pour fondateurs indépendants : icônes, illustrations, polices"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Centre d’aide pour une app de gestion de projet : premiers pas, facturation, intégrations, dépannage",
+                    "sdk": "Base de connaissances pour notre SDK open source : installation, configuration, référence API, FAQ",
+                    "smartThermostat": "Articles d’aide pour un thermostat connecté : mise en route, Wi-Fi, horaires, codes d’erreur",
+                    "remoteTeam": "Guide pour une équipe à distance : arrivée, outils, frais, astreintes"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — le monorepo de la plateforme",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — le modèle d’annuaire",
+                    "service": "https://github.com/my-org/my-service — un dépôt de service où les agents doivent travailler",
+                    "anyRepository": "https://github.com/my-org/.github — n’importe quel dépôt GitHub auquel vous avez accès"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — une app open source dont vous voulez votre propre copie",
+                    "scheduling": "https://github.com/calcom/cal.com — la prise de rendez-vous que je veux exécuter sur mon propre cluster",
+                    "analytics": "https://github.com/umami-software/umami — des statistiques que je veux héberger et faire évoluer"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — une organisation pour notre cabinet de conseil",
+                    "productLines": "Globex Holdings — l’entité mère de nos gammes de produits",
+                    "research": "Soylent Labs — entité de recherche pour des expériences en IA",
+                    "billing": "Initech LLC — entité de facturation pour nos clients SaaS"
+                },
+                "store": {
+                    "ceramics": "Catalogue de tasses, bols et assiettes en céramique faits main, avec prix et conseils d’entretien",
+                    "coffee": "Cafés de spécialité par origine et torréfaction, avec notes de dégustation et prix",
+                    "refurbishedLaptops": "Ordinateurs portables reconditionnés avec caractéristiques, état et prix",
+                    "bakery": "Pains, viennoiseries et gâteaux d’une boulangerie de quartier, avec prix et allergènes"
                 }
             }
         },
@@ -12879,7 +13023,7 @@
             },
             "fields": {
                 "title": "Titre",
-                "titlePlaceholder": "ex. Revenu Stripe mensuel de 1 000 $",
+                "titlePlaceholder": "ex. Revenu Stripe mensuel de {amount}",
                 "description": "Description",
                 "descriptionPlaceholder": "Contexte facultatif pour cet objectif",
                 "goalKind": "Type d’objectif",
@@ -13540,17 +13684,192 @@
                 "copied": "Copié",
                 "copyNow": "Copiez-le maintenant : il n'est affiché qu'ici, une seule fois. Il n'est pas enregistré dans cette conversation et Ever SI ne peut pas le voir.",
                 "shownOnce": "Un secret a été affiché une fois lors de l'exécution. Il n'est pas conservé dans la conversation ; créez-en un nouveau dans les paramètres si vous ne l'avez plus."
+            },
+            "canvas": {
+                "yes": "Oui",
+                "no": "Non",
+                "region": "Canevas",
+                "close": "Fermer le canevas",
+                "image": "Image {number}",
+                "unreadable": "Impossible d’afficher cette carte",
+                "empty": {
+                    "chart": "Aucune donnée pour le graphique",
+                    "rows": "Aucune ligne",
+                    "columns": "Aucune colonne",
+                    "values": "Aucune valeur",
+                    "events": "Aucun événement",
+                    "sides": "Il faut deux éléments à comparer",
+                    "content": "Aucun contenu",
+                    "images": "Aucune image",
+                    "stages": "Aucune étape",
+                    "metrics": "Aucun indicateur",
+                    "data": "Aucune donnée",
+                    "points": "Pas assez de points",
+                    "items": "Aucun élément",
+                    "steps": "Aucune étape",
+                    "badges": "Aucun badge",
+                    "days": "Aucun jour"
+                },
+                "question": {
+                    "unreadable": "Impossible d’afficher cette question",
+                    "freeText": "Réponse libre",
+                    "yesNo": "{prompt} (oui/non)",
+                    "pickAny": "{prompt} (plusieurs choix possibles : {options})",
+                    "inOwnWords": "{prompt} (texte libre)",
+                    "approve": "{prompt} (à approuver : {action})"
+                },
+                "answer": {
+                    "unreadable": "Impossible d’afficher cette réponse",
+                    "confirmed": "Confirmé",
+                    "declined": "Refusé",
+                    "nothingSelected": "Rien de sélectionné",
+                    "empty": "(vide)",
+                    "approved": "Approuvé",
+                    "rejected": "Rejeté",
+                    "to": "Réponse à {question}"
+                }
+            },
+            "reports": {
+                "what": {
+                    "tasks": "Tâches",
+                    "agents": "Agents",
+                    "missions": "Missions",
+                    "ideas": "Idées",
+                    "works": "Works",
+                    "skills": "Compétences",
+                    "notifications": "Notifications",
+                    "webhooks": "Webhooks",
+                    "plugins": "Plugins",
+                    "organizations": "Organisations",
+                    "templates": "Modèles",
+                    "comparisons": "Comparaisons",
+                    "members": "Membres",
+                    "items": "Éléments",
+                    "activity": "Activité",
+                    "channels": "Canaux de notification",
+                    "deliveries": "Livraisons de webhooks",
+                    "conversations": "Conversations",
+                    "emailAddresses": "Adresses e-mail",
+                    "emailMessages": "Messages e-mail",
+                    "apiKeys": "Clés API",
+                    "kbDocuments": "Documents de la base de connaissances",
+                    "kbTags": "Tags de la base de connaissances",
+                    "domains": "Domaines personnalisés",
+                    "catalogSkills": "Compétences du catalogue",
+                    "spend": "Dépenses",
+                    "deployments": "Déploiements"
+                },
+                "labels": {
+                    "totalSpend": "Dépenses totales",
+                    "period": "Période",
+                    "items": "Éléments",
+                    "categories": "Catégories",
+                    "tags": "Étiquettes",
+                    "comparisons": "Comparaisons",
+                    "count": "Nombre",
+                    "events": "Événements",
+                    "newItems": "Nouveaux éléments",
+                    "spend": "Dépenses ($)",
+                    "pluginsBilled": "Plugins facturés",
+                    "budgetUsed": "Budget utilisé",
+                    "currentSpend": "Dépenses actuelles",
+                    "cap": "Plafond mensuel",
+                    "percentUsed": "Pourcentage utilisé",
+                    "currency": "Devise",
+                    "periodStart": "Début de la période",
+                    "periodEnd": "Fin de la période"
+                },
+                "values": {
+                    "true": "Oui",
+                    "false": "Non",
+                    "pending": "En attente",
+                    "in_progress": "En cours",
+                    "completed": "Terminé",
+                    "failed": "Échoué",
+                    "cancelled": "Annulé",
+                    "queued": "En file d'attente",
+                    "building": "Construction",
+                    "accepted": "Acceptées",
+                    "dismissed": "Écartées",
+                    "active": "Actif",
+                    "paused": "En pause",
+                    "draft": "Brouillon",
+                    "archived": "Archivé",
+                    "running": "En cours",
+                    "error": "Erreur",
+                    "ready": "Prêt",
+                    "success": "Réussi",
+                    "warning": "Avertissement",
+                    "info": "Info",
+                    "delivered": "Livré",
+                    "retrying": "Nouvelle tentative en cours",
+                    "sent": "Envoyé",
+                    "received": "Reçu",
+                    "scheduled": "Planifié",
+                    "initializing": "Initialisation",
+                    "deploying": "Déploiement en cours",
+                    "verifying": "Vérification",
+                    "timeout": "Délai dépassé",
+                    "rolled_back": "Retour arrière effectué",
+                    "superseded": "Remplacé",
+                    "unknown": "Inconnu"
+                },
+                "domainTypes": {
+                    "software": "Logiciel",
+                    "ecommerce": "E-commerce",
+                    "services": "Services",
+                    "general": "Général"
+                },
+                "title": "{what} {how}",
+                "usageOverview": "Aperçu de l’utilisation",
+                "accountSpend": "Dépenses du compte",
+                "grouped": "{count, plural, one {# élément} other {# éléments}} {how}",
+                "items": "{count, plural, one {# élément} other {# éléments}}",
+                "runs": "{count, plural, one {# exécution de génération} other {# exécutions de génération}}",
+                "untitled": "Sans titre",
+                "priority": "Priorité : {priority}",
+                "how": {
+                    "byStatus": "par statut",
+                    "byPriority": "par priorité",
+                    "byType": "par type",
+                    "byCategory": "par catégorie",
+                    "byScope": "par portée",
+                    "byAiProvider": "par fournisseur d’IA",
+                    "byModel": "par modèle",
+                    "byDirection": "par sens",
+                    "byRole": "par rôle",
+                    "byClass": "par classe",
+                    "byVerification": "par vérification",
+                    "byEnabled": "par état d’activation",
+                    "byRead": "par état de lecture",
+                    "byDomainType": "par secteur",
+                    "byDeployProvider": "par fournisseur de déploiement",
+                    "byTemplate": "par modèle de site web",
+                    "byPlugin": "par plugin",
+                    "byField": "par {field}",
+                    "perDay": "par jour",
+                    "createdPerDay": "par jour de création",
+                    "generatedPerDay": "par jour de génération",
+                    "overTime": "au fil du temps",
+                    "total": "au total",
+                    "board": "en tableau"
+                },
+                "errors": {
+                    "failed": "La requête a échoué",
+                    "noData": "Il n’y a pas encore de données pour ce rapport.",
+                    "needsWork": "Sur quel Work ce rapport doit-il porter ?"
+                }
             }
         },
         "plugins": {
-            "title": "Greffons",
-            "subtitle": "Gérez vos greffons et intégrations installés",
-            "empty": "Aucun greffon disponible",
+            "title": "Plugins",
+            "subtitle": "Gérez vos plugins et intégrations installés",
+            "empty": "Aucun plugin disponible",
             "noDescription": "Aucune description fournie",
             "enabled": "Activé",
             "disabled": "Désactivé",
             "enable": "Activer",
-            "enableDescription": "Configurez la manière dont ce greffon est activé dans vos Works.",
+            "enableDescription": "Configurez la manière dont ce plugin est activé dans vos Works.",
             "disable": "Désactiver",
             "settings": "Paramètres",
             "saveSettings": "Enregistrer les paramètres",
@@ -13559,23 +13878,23 @@
             "verifyClusterHeader": "Connecté au cluster « {name} » ({version}).",
             "verifySuccessHeader": "Connexion vérifiée.",
             "verifyNoIngressClasses": "Aucune IngressClass trouvée sur ce cluster. Installez ingress-nginx ou Traefik, puis enregistrez à nouveau pour actualiser.",
-            "settingsTitle": "Paramètres du greffon",
+            "settingsTitle": "Paramètres du plugin",
             "settingsSaved": "Paramètres enregistrés avec succès",
-            "noSettings": "Ce greffon n'a pas de paramètres configurables",
+            "noSettings": "Ce plugin n'a pas de paramètres configurables",
             "builtIn": "Intégré",
             "system": "Système",
             "docs": "Docs",
             "author": "Auteur",
             "documentation": "Documentation",
             "about": "À propos",
-            "backToPlugins": "Retour aux greffons",
+            "backToPlugins": "Retour aux plugins",
             "filters": {
                 "all": "Tous",
                 "enabledOnly": "Activés uniquement",
-                "search": "Rechercher des greffons...",
+                "search": "Rechercher des plugins...",
                 "clearSearch": "Effacer la recherche"
             },
-            "searchEmpty": "Aucun greffon ne correspond à \"{query}\"",
+            "searchEmpty": "Aucun plugin ne correspond à \"{query}\"",
             "categories": {
                 "git": "Git",
                 "deployment": "Déploiement",
@@ -13587,17 +13906,17 @@
                 "pipeline": "Pipeline"
             },
             "alwaysEnabled": "Toujours activé",
-            "disableWarning": "Désactiver ce greffon le désactivera également dans tous vos Works",
-            "cannotDisableSystem": "Les greffons système ne peuvent pas être désactivés",
-            "disableFailed": "Échec de la désactivation du greffon",
+            "disableWarning": "Désactiver ce plugin le désactivera également dans tous vos Works",
+            "cannotDisableSystem": "Les plugins système ne peuvent pas être désactivés",
+            "disableFailed": "Échec de la désactivation du plugin",
             "autoEnableForWorks": "Activer également pour tous les Works",
-            "autoEnableForWorksDescription": "Ce greffon sera automatiquement actif dans tous vos Works. Vous pouvez toujours le désactiver par Work.",
+            "autoEnableForWorksDescription": "Ce plugin sera automatiquement actif dans tous vos Works. Vous pouvez toujours le désactiver par Work.",
             "confirmDisable": "Confirmer la désactivation",
             "cancel": "Annuler",
             "missingRequiredFields": "Champs obligatoires manquants : {fields}",
             "saveError": "Échec de l'enregistrement des paramètres. Veuillez réessayer.",
-            "enableFirstToSave": "Activez d'abord ce greffon, puis enregistrez ses paramètres.",
-            "goToPluginSettings": "Aller aux paramètres du greffon",
+            "enableFirstToSave": "Activez d'abord ce plugin, puis enregistrez ses paramètres.",
+            "goToPluginSettings": "Aller aux paramètres du plugin",
             "userLevelRequiredError": "Les paramètres obligatoires au niveau utilisateur doivent être configurés en premier",
             "modelSelect": {
                 "placeholder": "Sélectionnez un modèle...",
@@ -13972,27 +14291,27 @@
             "noBlueprintsForKind": "Il n'existe pas encore de blueprints pour ce type de Work."
         },
         "workPlugins": {
-            "title": "Greffons du Work",
-            "subtitle": "Configurez les greffons pour ce Work",
+            "title": "Plugins du Work",
+            "subtitle": "Configurez les plugins pour ce Work",
             "active": "Actif",
             "enable": "Activer",
             "disable": "Désactiver",
             "enableForWork": "Activer pour ce Work",
             "disableForWork": "Désactiver pour ce Work",
-            "enableAtUserLevelFirst": "Activez d'abord ce greffon dans vos paramètres",
+            "enableAtUserLevelFirst": "Activez d'abord ce plugin dans vos paramètres",
             "disabledByUser": "Désactivé au niveau utilisateur",
-            "systemAlwaysEnabled": "Greffon système - toujours activé",
+            "systemAlwaysEnabled": "Plugin système - toujours activé",
             "showSettings": "Afficher les paramètres",
             "hideSettings": "Masquer les paramètres",
             "workSettingsInfo": "Configurez ici les paramètres spécifiques au Work",
             "save": "Enregistrer",
             "saved": "Enregistré",
             "showInstalledOnly": "Afficher uniquement les installés",
-            "noInstalledPlugins": "Aucun greffon n'est installé. Visitez les paramètres des greffons pour installer des greffons.",
-            "noPlugins": "Aucun greffon disponible",
-            "showAllPlugins": "Afficher tous les greffons",
+            "noInstalledPlugins": "Aucun plugin n'est installé. Visitez les paramètres des plugins pour installer des plugins.",
+            "noPlugins": "Aucun plugin disponible",
+            "showAllPlugins": "Afficher tous les plugins",
             "capabilityProviders": "Fournisseurs de capacités",
-            "capabilityProvidersDescription": "Sélectionnez quel greffon fournit chaque capacité pour ce Work",
+            "capabilityProvidersDescription": "Sélectionnez quel plugin fournit chaque capacité pour ce Work",
             "noProvidersAvailable": "Aucun fournisseur disponible",
             "categories": {
                 "git": "Git",
@@ -14021,9 +14340,9 @@
             "clickToConfigure": "Cliquez pour configurer",
             "changeModels": "Changer",
             "autoEnabledByUser": "Auto-activé via les paramètres utilisateur",
-            "toggleError": "Échec de la bascule du greffon",
+            "toggleError": "Échec de la bascule du plugin",
             "system": "Système",
-            "goToPluginSettings": "Aller aux paramètres du greffon"
+            "goToPluginSettings": "Aller aux paramètres du plugin"
         },
         "teamsPage": {
             "title": "Équipes",
@@ -15224,9 +15543,9 @@
         },
         "licenceNotice": {
             "overLicence": "Vous avez {used, number} membres. Votre licence en couvre {covered, number}.",
-            "overLicenceDetail": "Ajouter {gap, plural, one {# membre} other {# membres}} : {price, number} $ par membre et par mois.",
+            "overLicenceDetail": "Ajouter {gap, plural, one {# membre} other {# membres}} : {price} par membre et par mois.",
             "noLicence": "Vous avez {used, number} membres. Gratuit sous AGPL.",
-            "noLicenceDetail": "Vous l’utilisez pour votre entreprise ? Une licence couvre {included, number} membres, plus {price, number} $ par membre supplémentaire et par mois.",
+            "noLicenceDetail": "Vous l’utilisez pour votre entreprise ? Une licence couvre {included, number} membres, plus {price} par membre supplémentaire et par mois.",
             "addMembers": "Ajouter des membres",
             "seeLicences": "Voir les licences",
             "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
@@ -15587,6 +15906,7 @@
             },
             "uploadingPercent": "Envoi : {progress} pour cent",
             "uploadFailed": "Échec de l'envoi",
+            "tooLarge": "Le fichier dépasse la limite de {size}",
             "attachButton": "Ajouter une pièce jointe",
             "attachTitle": "Ajouter des images, des fichiers ou des dossiers",
             "attachTitleWithRepo": "Ajouter des images, des fichiers, des dossiers ou un dépôt GitHub",
@@ -15800,6 +16120,8 @@
                     "user_already_a_member": "Cette personne est déjà membre de cette organisation.",
                     "invalid_email": "Cette adresse e-mail ne semble pas valide.",
                     "organization_has_no_tenant": "Cette organisation n'est pas encore entièrement configurée ; elle ne peut donc pas accueillir de membres.",
+                    "seat_limit_reached": "Tous les sièges de votre plan sont utilisés. Ajoutez des sièges dans Facturation, ou libérez-en un en retirant un membre ou en archivant un agent, puis renvoyez l'invitation.",
+                    "forbidden": "Seul un administrateur de cette organisation peut inviter des personnes. Demandez à un administrateur d'envoyer l'invitation.",
                     "unknown": "Impossible d'envoyer l'invitation. Veuillez réessayer.",
                     "removeFailed": "Impossible de retirer ce membre. Veuillez réessayer.",
                     "revokeFailed": "Impossible de révoquer cette invitation. Veuillez réessayer."
@@ -18485,8 +18807,8 @@
                 "destroying": "destruction en cours"
             },
             "row": {
-                "size": "{cpus} CPU · {memory} GB",
-                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "size": "{cpus} CPU · {memory} Go",
+                "sizeWithDisk": "{cpus} CPU · {memory} Go · {disk} Go",
                 "notActivated": "non activé",
                 "failed": "Échec : {reason}",
                 "gone": "Hors ligne : son conteneur n’existe plus sur {host}",
@@ -18922,7 +19244,7 @@
                 "nameHint": "2–39 lettres minuscules, chiffres et traits d’union, commençant par une lettre ou un chiffre.",
                 "region": "Région",
                 "size": "Taille",
-                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} Go",
                 "sizePrice": "{month}/mois ({hour}/h)",
                 "software": "Logiciels",
                 "softwareNames": {
@@ -18960,7 +19282,7 @@
             },
             "block": {
                 "title": "Cloud",
-                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} Go",
                 "running": "en cours d’exécution depuis {duration}",
                 "off": "éteint depuis {duration}",
                 "offBills": "éteint depuis {duration} · toujours facturé pour cette taille même éteint",

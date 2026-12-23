@@ -1,7 +1,7 @@
 'use client';
 
 import { DragEvent, FormEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { AlertTriangle, Info, Mic, Paperclip, SendHorizonal, Square } from 'lucide-react';
 import { MAX_MENTIONS_PER_MESSAGE, conversationBodyBytes } from '@ever-works/contracts';
@@ -52,6 +52,7 @@ export function ChatInput({
     showModelSelector = true,
 }: ChatInputProps) {
     const t = useTranslations('dashboard.aiChat');
+    const locale = useLocale();
     // Read straight from context rather than threading four more props through
     // ChatInterface: the model picker lives here because choosing a model is
     // part of writing the message, not part of the panel's chrome.
@@ -472,7 +473,7 @@ export function ChatInput({
                                         'disabled:cursor-not-allowed disabled:opacity-40',
                                     )}
                                 >
-                                    <SendHorizonal className="w-3.5 h-3.5" />
+                                    <SendHorizonal className="w-3.5 h-3.5 rtl:rotate-180" />
                                 </button>
                             )}
                         </div>
@@ -497,8 +498,8 @@ export function ChatInput({
                         <span className="flex items-center gap-1.5">
                             <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
                             {t('sendFailure.tooLong', {
-                                size: formatKilobytes(oversize),
-                                max: formatKilobytes(maxBodyBytes),
+                                size: formatKilobytes(oversize, locale),
+                                max: formatKilobytes(maxBodyBytes, locale),
                             })}
                         </span>
                         <button
