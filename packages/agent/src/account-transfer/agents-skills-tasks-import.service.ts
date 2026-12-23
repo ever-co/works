@@ -430,6 +430,7 @@ export class AgentsSkillsTasksImportService {
                     ...NOTHING_RESTORED,
                     status: keptStatus !== undefined,
                     chatMessages,
+                    extraRepos: extraRepos?.length ?? 0,
                 };
                 createdTasks.push({
                     imported: { task, importedSlug: created?.slug, restored },

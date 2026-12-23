@@ -1,12 +1,22 @@
 import { TaskStatus } from '../entities/task.entity';
 import type { ExportedTask } from './agents-skills-tasks-types';
 
+/** A part a Task can have several of, in the singular and the plural. */
+interface Noun {
+    one: string;
+    many: string;
+}
+
+function regularNoun(one: string): Noun {
+    return { one, many: `${one}s` };
+}
+
 /** `its assignee` for one, `its 3 assignees` for more. */
-function countedPart(count: number, noun: string): string {
+function countedPart(count: number, noun: Noun): string {
     if (count === 1) {
-        return `its ${noun}`;
+        return `its ${noun.one}`;
     }
-    return `its ${count} ${noun}s`;
+    return `its ${count} ${noun.many}`;
 }
 
 function rowCount(value: unknown): number {
@@ -39,6 +49,8 @@ function keepsDefaultStatus(status: unknown): boolean {
     return status === TaskStatus.BACKLOG;
 }
 
+const EXTRA_REPOSITORY: Noun = { one: 'extra repository', many: 'extra repositories' };
+
 /** What an import gave back of a Task, beyond what it creates for every Task. */
 export interface RestoredParts {
     /** It kept its status. */
@@ -49,6 +61,8 @@ export interface RestoredParts {
     assignees: number;
     /** It is under its parent Task again. */
     parent: boolean;
+    /** How many of its extra repositories it kept: only those the account has a connection for. */
+    extraRepos: number;
 }
 
 export const NOTHING_RESTORED: RestoredParts = {
@@ -56,14 +70,15 @@ export const NOTHING_RESTORED: RestoredParts = {
     chatMessages: 0,
     assignees: 0,
     parent: false,
+    extraRepos: 0,
 };
 
 /** `its 3 chat messages` when none came back, `2 of its 3 chat messages` when some did. */
-function partLeftOut(total: number, restored: number, noun: string): string {
+function partLeftOut(total: number, restored: number, noun: Noun): string {
     if (restored === 0) {
         return countedPart(total, noun);
     }
-    return `${total - restored} of its ${total} ${noun}s`;
+    return `${total - restored} of its ${total} ${noun.many}`;
 }
 
 function losesItsStatus(task: ExportedTask, restored: RestoredParts): boolean {
@@ -75,8 +90,8 @@ function losesItsStatus(task: ExportedTask, restored: RestoredParts): boolean {
 
 /**
  * What a Task of the file carries that the import did not give back: its status when it
- * starts in the backlog, the chat messages and people it did not write, the links it did
- * not make, and its repeat schedule.
+ * starts in the backlog, the chat messages, people and extra repositories it did not write,
+ * the links it did not make, and its repeat schedule.
  */
 export function taskPartsLeftBehind(
     task: ExportedTask,
@@ -87,11 +102,12 @@ export function taskPartsLeftBehind(
         parts.push(`its status "${task.status}"`);
     }
     const chatMessages = rowCount(task.chat) + chatLeftOutByExport(task);
-    const counted: Array<[number, number, string]> = [
-        [chatMessages, restored.chatMessages, 'chat message'],
-        [rowCount(task.assignees), restored.assignees, 'assignee'],
-        [rowCount(task.reviewers), 0, 'reviewer'],
-        [rowCount(task.approvers), 0, 'approver'],
+    const counted: Array<[number, number, Noun]> = [
+        [chatMessages, restored.chatMessages, regularNoun('chat message')],
+        [rowCount(task.assignees), restored.assignees, regularNoun('assignee')],
+        [rowCount(task.reviewers), 0, regularNoun('reviewer')],
+        [rowCount(task.approvers), 0, regularNoun('approver')],
+        [rowCount(task.extraRepos), restored.extraRepos, EXTRA_REPOSITORY],
     ];
     for (const [count, restoredCount, noun] of counted) {
         if (count > restoredCount) {
