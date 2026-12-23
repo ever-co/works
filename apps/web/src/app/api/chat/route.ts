@@ -91,6 +91,8 @@ const chatBodySchema = z.object({
     workId: z.string().min(1).max(128).optional(),
     conversationId: z.string().min(1).max(128).optional(),
     currentPageUrl: z.string().max(2048).optional(),
+    /** The language of the page, for the words on the report cards. A chat never fails over it. */
+    locale: z.string().max(16).optional().catch(undefined),
     /**
      * Upload ids for files attached in the composer.
      *
@@ -143,6 +145,7 @@ export async function POST(request: Request) {
         workId,
         conversationId,
         currentPageUrl,
+        locale,
         attachmentIds,
     } = parsed.data as {
         messages: UIMessage[];
@@ -151,6 +154,7 @@ export async function POST(request: Request) {
         workId?: string;
         conversationId?: string;
         currentPageUrl?: string;
+        locale?: string;
         attachmentIds?: string[];
     };
     // Files attached in chat also land in global Memory, so the org keeps
@@ -218,6 +222,7 @@ export async function POST(request: Request) {
         workId,
         conversationId,
         currentPageUrl,
+        locale,
         onFinish: ({ usage, response }) => {
             resolvedModel = response.modelId;
             resolvedUsage = {
