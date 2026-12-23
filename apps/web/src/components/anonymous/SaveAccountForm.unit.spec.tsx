@@ -28,7 +28,7 @@ const TERMS = [
 ];
 
 function renderForm() {
-    return render(
+    render(
         <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
             <SaveAccountForm
                 expiresAt={null}
@@ -102,22 +102,16 @@ describe('SaveAccountForm', () => {
         expect(
             await screen.findByText('This username is taken. Try jane-doe-2, or leave it empty.'),
         ).toBeInTheDocument();
+        expect(mocks.toastError).not.toHaveBeenCalled();
     });
 
-    it('says so on the next page when the person has left before the answer', async () => {
-        let answer: (result: { success: false; error: string }) => void = () => {};
-        mocks.save.mockReturnValue(new Promise((resolve) => (answer = resolve)));
-        const page = renderForm();
+    it('says it in a notice, which stays on the next page, when the person has left', async () => {
+        const error = 'The account could not be saved. Try again.';
+        mocks.save.mockResolvedValue({ success: false, error, reason: 'left_page' });
+        renderForm();
         await fillAndSubmit();
 
-        page.unmount();
-        answer({ success: false, error: 'The account could not be saved. Try again.' });
-
-        await waitFor(() =>
-            expect(mocks.toastError).toHaveBeenCalledWith(
-                'The account could not be saved. Try again.',
-            ),
-        );
+        await waitFor(() => expect(mocks.toastError).toHaveBeenCalledWith(error));
     });
 
     it('swaps the form for "start again / sign in" once the temporary session has ended', async () => {

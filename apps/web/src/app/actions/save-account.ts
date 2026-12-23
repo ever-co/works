@@ -38,8 +38,9 @@ export interface SaveAccountFailure {
     /**
      * `session_ended`: the temporary session is gone (expired or swept), so there is nothing
      * left to save here; the form offers "start again" and "sign in" instead of "try again".
+     * `left_page`: the person has gone to another page, where the form cannot show the error.
      */
-    reason?: 'session_ended';
+    reason?: 'session_ended' | 'left_page';
 }
 
 /** The legal documents as the form displayed them; the same shape `register` accepts. */
@@ -112,7 +113,7 @@ export async function saveAnonymousAccount(input: SaveAccountInput): Promise<Sav
     // old session over, and the person signed out without a word.
     const wouldLoseNewSession = isForwardedAction(await headers());
     if (wouldLoseNewSession) {
-        return { success: false, error: tSave('generic') };
+        return { success: false, error: tSave('generic'), reason: 'left_page' };
     }
 
     let claimed: ClaimAccountResponse;

@@ -150,7 +150,7 @@ describe('saveAnonymousAccount', () => {
         const result = await saveAnonymousAccount(input());
         mocks.requestHeaders.delete('x-action-forwarded');
 
-        expect(result).toEqual({ success: false, error: 'generic' });
+        expect(result).toEqual({ success: false, error: 'generic', reason: 'left_page' });
         expect(mocks.claimAccount).not.toHaveBeenCalled();
     });
 
