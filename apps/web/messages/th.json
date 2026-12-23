@@ -6823,23 +6823,129 @@
             "createButton": "สร้างงาน"
         },
         "workDetail": {
+            "pause": {
+                "badge": "หยุดชั่วคราวอยู่",
+                "badgeTooltip": "หยุดชั่วคราวอยู่: จะไม่มีสิ่งใหม่เริ่มทำงานสำหรับ Work นี้จนกว่าจะดำเนินการต่อ",
+                "pause": "หยุดชั่วคราว",
+                "resume": "ดำเนินการต่อ",
+                "dialogTitle": "หยุด {name} ชั่วคราว",
+                "dialogDescription": "สิ่งที่กำลังทำงานอยู่แล้วจะทำงานจนเสร็จ แต่จะไม่มีสิ่งใหม่เริ่มทำงานสำหรับ Work นี้ (การอัปเดตตามกำหนดการ การซิงค์ การตรวจสอบ การรันเอเจนต์สำหรับงานของ Work นี้) จนกว่าคุณจะสั่งดำเนินการต่อ",
+                "reasonLabel": "หมายเหตุ (ไม่บังคับ)",
+                "reasonPlaceholder": "เหตุผลที่หยุดชั่วคราว",
+                "cancel": "ยกเลิก",
+                "confirm": "หยุด Work ชั่วคราว",
+                "pausedToast": "หยุด {name} ชั่วคราวแล้ว",
+                "resumedToast": "{name} กลับมาทำงานอีกครั้งแล้ว",
+                "resumedToastReleased": "{name} กลับมาทำงานอีกครั้งแล้ว และปล่อย{count, plural, other {การรันที่ถูกพักไว้ # รายการ}}แล้ว",
+                "pauseError": "ไม่สามารถหยุด Work ชั่วคราวได้",
+                "resumeError": "ไม่สามารถให้ Work ดำเนินการต่อได้"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "ค่าใช้จ่ายเดือนนี้",
+                "loading": "กำลังโหลดค่าใช้จ่าย…",
+                "unavailable": "อ่านค่าใช้จ่ายไม่ได้",
+                "spend": "ใช้ไป",
+                "cap": "งบประมาณรายเดือน",
+                "remaining": "คงเหลือ",
+                "noBudget": "ไม่ได้ตั้งงบประมาณรายเดือนสำหรับ Work นี้",
+                "unknown": "ไม่ทราบ",
+                "tasksTitle": "การเปลี่ยนแปลงที่มีค่าใช้จ่ายสูงสุดในเดือนนี้",
+                "tasksHint": "ค่าใช้จ่ายของการเปลี่ยนแปลงแต่ละรายการ พร้อมการรันและใบสรุป อยู่ในส่วนค่าใช้จ่ายของงานนั้น",
+                "untitledTask": "งานไม่มีชื่อ",
+                "openTaskCost": "เปิดส่วนค่าใช้จ่ายของ {title}",
+                "alert": {
+                    "75": "ใช้งบประมาณไปแล้ว 75%",
+                    "90": "ใช้งบประมาณไปแล้ว 90%",
+                    "100": "ใช้ครบงบประมาณแล้ว",
+                    "none": "อยู่ในงบประมาณ",
+                    "overage": "เกินงบประมาณ (อนุญาตให้ใช้เกินได้)"
+                }
+            },
+            "appProvisioning": {
+                "title": "การจัดเตรียม",
+                "headline": {
+                    "notStarted": "ยังไม่ได้จัดเตรียม การจัดเตรียมจะตรวจสอบรีโพซิทอรีและเขียนสเปกแอป (.works/works.yml) ผ่านพูลรีเควสต์",
+                    "blueprintSpec": "ไม่จำเป็น: สเปกของแอปนี้มาจาก Blueprint ของแอป",
+                    "autoProvisionOff": "ยังไม่ได้เริ่ม: การจัดเตรียมอัตโนมัติถูกปิดไว้ตอนสร้าง App Work นี้",
+                    "awaitingOwner": "กำลังรอให้เจ้าของ Work เริ่ม",
+                    "queued": "อยู่ในคิว: กำลังรอให้เอเจนต์เริ่มทำงาน",
+                    "running": "กำลังดำเนินการจัดเตรียม",
+                    "inReview": "พูลรีเควสต์ที่มีสเปกแอปพร้อมให้ตรวจสอบแล้ว",
+                    "blocked": "การจัดเตรียมถูกบล็อกและต้องการข้อมูลจากคุณในงาน",
+                    "succeeded": "จัดเตรียมแล้ว",
+                    "cancelled": "การจัดเตรียมครั้งล่าสุดถูกยกเลิก"
+                },
+                "trigger": {
+                    "autoCreate": "เริ่มเมื่อสร้าง App Work",
+                    "manual": "เริ่มโดยสมาชิก",
+                    "smokeFailed": "เริ่มเพราะการทดสอบ Smoke ล้มเหลวหลังจากการซิงค์จากต้นทาง",
+                    "targetUpdated": "เริ่มเพราะเป้าหมายการปรับใช้เปลี่ยนไป",
+                    "buildFailed": "เริ่มเพราะสเปกแอปที่ผสานแล้วบิลด์หรือเริ่มทำงานไม่สำเร็จ"
+                },
+                "status": {
+                    "backlog": "งานที่รอดำเนินการ",
+                    "todo": "ทำต่อ",
+                    "inProgress": "กำลังดำเนินการ",
+                    "inReview": "รอการตรวจสอบ",
+                    "blocked": "ถูกบล็อก",
+                    "done": "เสร็จสิ้น",
+                    "cancelled": "ถูกยกเลิก",
+                    "unknown": "ไม่ทราบ"
+                },
+                "banner": {
+                    "upstreamBroke": "การซิงค์จากต้นทางครั้งล่าสุดทำให้การทดสอบ Smoke ของแอปนี้ล้มเหลว งานจัดเตรียมใหม่กำลังตรวจดูว่ามีอะไรเปลี่ยนแปลงที่ต้นทาง"
+                },
+                "awaitingOwnerNote": "การเริ่มจะรันเอเจนต์ของเจ้าของด้วยข้อมูลรับรองของเจ้าของ ดังนั้นเฉพาะเจ้าของเท่านั้นที่กด “รัน” ในงานได้",
+                "openTask": "เปิดงาน {slug}",
+                "openPullRequest": "เปิดพูลรีเควสต์",
+                "actions": {
+                    "provision": "จัดเตรียม",
+                    "reprovision": "จัดเตรียมใหม่",
+                    "restart": "เริ่มใหม่ตั้งแต่ต้น",
+                    "cancel": "ยกเลิก"
+                },
+                "dialog": {
+                    "back": "กลับ",
+                    "start": {
+                        "title": "จัดเตรียม App Work นี้หรือไม่?",
+                        "description": "เอเจนต์จะตรวจสอบรีโพซิทอรีและเปิดพูลรีเควสต์ที่เขียนเฉพาะ .works/works.yml และ .works/overlay/ เท่านั้น ส่วนอื่นในรีโพซิทอรีจะไม่เปลี่ยนแปลง และจะไม่มีการผสานสิ่งใดโดยไม่มีคุณ",
+                        "confirm": "จัดเตรียม"
+                    },
+                    "restart": {
+                        "title": "เริ่มการจัดเตรียมใหม่ตั้งแต่ต้นหรือไม่?",
+                        "description": "มีงานจัดเตรียมที่เปิดอยู่แล้ว การเริ่มใหม่ตั้งแต่ต้นจะสร้างงานจัดเตรียมใหม่ ส่วนงานที่เปิดอยู่จะคงไว้ตามเดิม ดังนั้นให้ยกเลิกหากไม่ต้องการแล้ว",
+                        "confirm": "เริ่มใหม่ตั้งแต่ต้น"
+                    },
+                    "cancel": {
+                        "title": "ยกเลิกการจัดเตรียมหรือไม่?",
+                        "description": "การจัดเตรียมที่กำลังทำงานจะถูกหยุด และงานของการจัดเตรียมนั้นจะถูกยกเลิก สิ่งที่พุชไปแล้วจะยังอยู่บนแบรนช์ และจะไม่มีการผสานพูลรีเควสต์ใด",
+                        "confirm": "ยกเลิกการจัดเตรียม"
+                    }
+                },
+                "toasts": {
+                    "start": "เริ่มการจัดเตรียมแล้ว",
+                    "restart": "เริ่มการจัดเตรียมใหม่ตั้งแต่ต้นแล้ว",
+                    "cancel": "ยกเลิกการจัดเตรียมแล้ว"
+                },
+                "errors": {
+                    "alreadyProvisioning": "มีงานจัดเตรียมที่เปิดอยู่แล้ว",
+                    "nothingToCancel": "ไม่มีการจัดเตรียมที่กำลังทำงาน",
+                    "cancelRefused": "ไม่สามารถยกเลิกงานจัดเตรียมได้ เปิดงานเพื่อดูสาเหตุ",
+                    "notAppWork": "จัดเตรียมได้เฉพาะ App Work เท่านั้น",
+                    "notFound": "ไม่พบ Work นี้",
+                    "failed": "ดำเนินการไม่สำเร็จ ลองอีกครั้งในอีกสักครู่"
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "ภารกิจ",
+                "subtitle": "ภารกิจของคุณที่เกี่ยวข้องกับ Work นี้ ภารกิจไม่เคยเป็นเจ้าของ Work: รายการเหล่านี้เป็นเพียงการอ้างอิง",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "สร้าง",
+                    "improves": "ปรับปรุง",
+                    "operates": "ดูแล",
+                    "markets": "ทำการตลาด",
+                    "researches": "ค้นคว้า",
+                    "retires": "เลิกใช้งาน"
                 }
             },
             "agentsDropdown": {
@@ -6903,7 +7009,7 @@
                 "deploy": "เผยแพร่",
                 "members": "สมาชิก",
                 "settings": "การตั้งค่า",
-                "kb": "Memory",
+                "kb": "หน่วยความจำ",
                 "tooltips": {
                     "activity": "ฟีดกิจกรรม",
                     "kb": "ฐานความรู้",
@@ -7305,7 +7411,7 @@
                     "category_change": "เปลี่ยนหมวดหมู่",
                     "tag_change": "เปลี่ยนแท็ก",
                     "collection_change": "เปลี่ยนคอลเลกชัน",
-                    "community_pr_merged": "Community PR"
+                    "community_pr_merged": "PR จากชุมชน"
                 },
                 "generationInfo": {
                     "label": "รายละเอียดการสร้าง",
@@ -7337,7 +7443,7 @@
                     "items": "รายการ",
                     "comparisons": "การเปรียบเทียบ",
                     "taxonomy": "ระบบ分類",
-                    "community_pr": "Community PR"
+                    "community_pr": "PR จากชุมชน"
                 },
                 "pagination": {
                     "showing": "แสดง {from}-{to} จาก {total}"
@@ -7407,56 +7513,56 @@
                 "dataRepository": "คลังข้อมูล"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "ฟีดกิจกรรม",
                 "subtitle": "ทุกอย่างที่เกิดขึ้นในงานนี้",
                 "noActivity": "ยังไม่มีกิจกรรม",
                 "created": "สร้างงาน",
                 "workCreated": "สร้างงานเรียบร้อยแล้ว",
                 "justNow": "เมื่อครู่นี้",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "ยังไม่มีกิจกรรม",
+                    "body": "รันการสร้าง เพิ่มรายการ หรือรอให้มีผู้เยี่ยมชม เพื่อดูเหตุการณ์ที่นี่"
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "รีเฟรช",
                     "viewAll": "View all",
                     "loadMore": "Load More",
                     "loadingMore": "Loading…"
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "กรองตามหมวดหมู่",
+                    "all": "ทั้งหมด",
+                    "generation": "การสร้าง",
+                    "items": "รายการ",
+                    "deployment": "การปรับใช้",
+                    "settings": "การตั้งค่า",
+                    "comparisons": "การเปรียบเทียบ",
+                    "communityPr": "PR จากชุมชน",
+                    "users": "ผู้ใช้",
+                    "submissions": "การส่งรายการ",
+                    "reports": "รายงาน",
+                    "sync": "การซิงค์"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "เหตุการณ์จากเว็บไซต์ที่ปรับใช้ยังไม่พร้อมใช้งาน",
+                        "disabled": "การซิงค์กับเว็บไซต์ที่ปรับใช้ถูกปิดอยู่ในการตั้งค่า",
+                        "timeout": "เหตุการณ์จากเว็บไซต์ที่ปรับใช้ไม่พร้อมใช้งานชั่วคราว",
+                        "unauthorized": "เว็บไซต์ที่ปรับใช้ปฏิเสธคำขอ",
+                        "upstream_5xx": "ขณะนี้ไม่สามารถเข้าถึงเว็บไซต์ที่ปรับใช้ได้",
+                        "network": "เกิดข้อผิดพลาดของเครือข่ายขณะเข้าถึงเว็บไซต์ที่ปรับใช้",
+                        "parse_error": "ได้รับการตอบกลับที่ไม่คาดคิดจากเว็บไซต์ที่ปรับใช้"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "ซิงค์สำเร็จครั้งล่าสุด: {time}",
+                    "lastSuccessNever": "ยังไม่เคยซิงค์ จะลองอีกครั้งในการปรับใช้ครั้งถัดไป",
                     "action": {
-                        "not_provisioned": "Redeploy the directory site with the latest activity feed endpoint.",
-                        "disabled": "Turn on activity sync in Settings to collect website events.",
-                        "timeout": "Retry refresh or check the deployed site if this keeps happening.",
-                        "unauthorized": "Rotate the activity sync secret, then redeploy the directory site.",
-                        "upstream_5xx": "Check the deployed site logs and retry after it recovers.",
-                        "network": "Check the deployed site URL and network reachability.",
-                        "parse_error": "Redeploy the directory site so it returns the expected activity payload."
+                        "not_provisioned": "ปรับใช้เว็บไซต์ไดเรกทอรีใหม่พร้อมเอนด์พอยต์ฟีดกิจกรรมเวอร์ชันล่าสุด",
+                        "disabled": "เปิดการซิงค์กิจกรรมในการตั้งค่าเพื่อรวบรวมเหตุการณ์ของเว็บไซต์",
+                        "timeout": "ลองรีเฟรชอีกครั้ง หรือตรวจสอบเว็บไซต์ที่ปรับใช้หากยังเกิดขึ้นเรื่อยๆ",
+                        "unauthorized": "หมุนเวียนซีเคร็ตการซิงค์กิจกรรม แล้วปรับใช้เว็บไซต์ไดเรกทอรีใหม่",
+                        "upstream_5xx": "ตรวจสอบบันทึกของเว็บไซต์ที่ปรับใช้ แล้วลองอีกครั้งหลังจากเว็บไซต์กลับมาทำงาน",
+                        "network": "ตรวจสอบ URL ของเว็บไซต์ที่ปรับใช้และการเข้าถึงผ่านเครือข่าย",
+                        "parse_error": "ปรับใช้เว็บไซต์ไดเรกทอรีใหม่เพื่อให้ส่งคืนข้อมูลกิจกรรมตามที่คาดไว้"
                     }
                 },
                 "entry": {
@@ -7472,7 +7578,7 @@
                 "searchPlaceholder": "ค้นหารายการ...",
                 "allCategories": "ทุกหมวดหมู่",
                 "showing": "แสดง {current} จาก {total} รายการ",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "โปรดรอสักครู่ เรากำลังโหลดรายการของคุณจากรีโพซิทอรีข้อมูลของ Work นี้…",
                 "noMatch": "ไม่มีรายการที่ตรงกับเกณฑ์ค้นหา",
                 "source": "แหล่งที่มา",
                 "viewOnWebsite": "ดูในเว็บไซต์",
@@ -7531,9 +7637,9 @@
                     "screenshotError": "เกิดข้อผิดพลาดขณะจับภาพหน้าจอ",
                     "featured": "รายการเด่น",
                     "featuredHelp": "ทำเครื่องหมายรายการนี้เป็นรายการเด่นในงาน",
-                    "markdown": "Content (Markdown, optional)",
-                    "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
-                    "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
+                    "markdown": "เนื้อหา (Markdown, ไม่บังคับ)",
+                    "markdownPlaceholder": "# หัวข้อ\n\nคำอธิบายแบบยาว รองรับ GitHub Flavored Markdown",
+                    "markdownHelp": "เนื้อหาแบบยาวสำหรับหน้ารายละเอียดของรายการ หากเว้นว่างไว้ ระบบจะใช้เนื้อหาย่อที่สร้างจากชื่อ + คำอธิบาย + URL แหล่งที่มา รองรับ GitHub Flavored Markdown",
                     "updateWithPR": "สร้าง Pull Request",
                     "updateWithPRHelp": "ส่งการเปลี่ยนแปลงเป็น pull request แทนการ commit โดยตรง",
                     "cancel": "ยกเลิก",
@@ -7552,11 +7658,11 @@
                 },
                 "editDisplay": "แก้ไขการแสดงผล",
                 "editDisplayDescription": "สลับสถานะเด่นและตั้งลำดับการแสดงผล",
-                "editContent": "Edit content",
+                "editContent": "แก้ไขเนื้อหา",
                 "editContentDescription": "แก้ไขเนื้อหา Markdown แบบยาวของรายการนี้ โดยจะเขียนลงใน '<slug>'.md ในรีโพซิทอรีข้อมูล",
-                "editContentSuccess": "Item content updated.",
-                "editContentFailed": "Failed to update item content.",
-                "editContentError": "An error occurred while updating item content.",
+                "editContentSuccess": "อัปเดตเนื้อหาของรายการแล้ว",
+                "editContentFailed": "อัปเดตเนื้อหาของรายการไม่สำเร็จ",
+                "editContentError": "เกิดข้อผิดพลาดขณะอัปเดตเนื้อหาของรายการ",
                 "orderLabel": "ลำดับการแสดงผล (ไม่บังคับ)",
                 "orderHelp": "ตัวเลขต่ำกว่าจะแสดงก่อนในกลุ่มเด่น/ไม่เด่น",
                 "orderInvalid": "ลำดับการแสดงผลต้องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป",
@@ -7571,7 +7677,7 @@
                     "failed": "จับภาพหน้าจอไม่สำเร็จ",
                     "error": "เกิดข้อผิดพลาดขณะจับภาพหน้าจอ",
                     "notConfigured": "ไม่ได้ตั้งค่าบริการจับภาพหน้าจอ",
-                    "providerLabel": "Provider",
+                    "providerLabel": "ผู้ให้บริการ",
                     "providerRequired": "กรุณาเลือกผู้ให้บริการจับภาพหน้าจอ",
                     "selectProviderTitle": "เลือกผู้ให้บริการจับภาพหน้าจอ",
                     "selectProviderDescription": "เลือกระบุผู้ให้บริการจับภาพหน้าจอสำหรับรายการนี้",
@@ -7938,60 +8044,60 @@
             "upstream": {
                 "tabName": "ที่เก็บต้นทาง",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "คุณเปิดพูลรีเควสต์บน {upstream} ได้ {count, plural, other {# รายการ}}ต่อวัน รายการถัดไปเปิดได้เมื่อ {time}",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "{upstream} ถูกเก็บถาวรแล้ว และไม่รับพูลรีเควสต์อีกต่อไป",
+                    "collaboratorsOnly": "ขณะนี้ {upstream} รับพูลรีเควสต์จากผู้ร่วมงานเท่านั้น",
+                    "blocked": "GitHub ปฏิเสธ: บัญชีของคุณไม่สามารถเปิดพูลรีเควสต์ใน {upstream} ได้",
+                    "networkMismatch": "ฟอร์กนี้ไม่ได้เชื่อมโยงกับ {upstream} บน GitHub อีกต่อไป",
+                    "aiNotAccepted": "{upstream} ขอให้ผู้มีส่วนร่วมไม่ส่งการเปลี่ยนแปลงที่สร้างโดย AI",
+                    "dcoRequired": "{upstream} กำหนดให้คุณต้องลงนามรับรอง (Signed-off-by) ในแต่ละคอมมิตด้วยตัวเอง Ever Works จะไม่เพิ่มการลงนามรับรองแทนคุณ",
+                    "tooLarge": "การเปลี่ยนแปลงนี้ใหญ่เกินกว่าจะเสนอไปยังต้นทาง (เปลี่ยนแปลง {lines} บรรทัด; ขีดจำกัด {limit}) แบ่งออกเป็นงานย่อยที่เล็กลงก่อน",
+                    "rateLimited": "คุณเปิดพูลรีเควสต์ใน {upstream} ได้{count, plural, other { # รายการ}}ต่อวัน รายการถัดไปเปิดได้เวลา {time}",
+                    "doesNotPort": "การเปลี่ยนแปลงนี้ต้องอาศัยการปรับแต่งในฟอร์กของคุณ ซึ่ง {upstream} ไม่มี",
+                    "checksRed": "การตรวจสอบที่ {upstream} ระบุไว้ในเอกสารไม่ผ่าน: {command}",
+                    "tooManyExtraFiles": "การเปลี่ยนแปลงที่เตรียมไว้แก้ไขไฟล์มากกว่าการเปลี่ยนแปลงเดิม",
+                    "connectionScope": "การเชื่อมต่อ GitHub ของคุณต้องมีสิทธิ์เปิดพูลรีเควสต์ เชื่อมต่อ GitHub ใหม่",
+                    "notForkPusher": "เฉพาะผู้ที่บัญชี GitHub ของตนพุชไปยัง {fork} ได้เท่านั้นที่เสนอไปยังต้นทางได้",
+                    "notFork": "เฉพาะฟอร์กเท่านั้นที่เสนอการเปลี่ยนแปลงไปยังต้นทางได้ App Work นี้ลิงก์ไปยัง {upstream} แทนการฟอร์ก",
                     "disabled": "พูลรีเควสต์ไปยังที่เก็บต้นทางถูกปิดสำหรับเวิร์กสเปซนี้ ผู้ดูแลระบบสามารถเปิดได้",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "การเสนอไปยังที่เก็บต้นทางต้องมีเพียงคอมมิตเดียว แต่การเปลี่ยนแปลงนี้มี {count, plural, other {# คอมมิต}}",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works เปิดพูลรีเควสต์บน {upstream} ครบขีดจำกัดรายวัน {count, plural, other {# รายการ}}แล้ว รายการถัดไปเปิดได้เมื่อ {time}",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "ต้องผสานการเปลี่ยนแปลงนี้เข้าฟอร์กของคุณก่อน จึงจะเสนอไปยังต้นทางได้",
+                    "excludedPath": "การเปลี่ยนแปลงนี้แก้ไข {path} ซึ่ง {upstream} ขอให้ผู้มีส่วนร่วมไม่เปลี่ยนแปลง",
+                    "secretDetected": "มีบางอย่างในการเปลี่ยนแปลงนี้ที่ดูเหมือนข้อมูลลับ นำออกก่อนเสนอไปยังต้นทาง",
+                    "notSingleCommit": "การเสนอไปยังต้นทางต้องมีคอมมิตเดียว แต่การเปลี่ยนแปลงนี้มี{count, plural, other { # คอมมิต}}",
+                    "fingerprintMismatch": "การเปลี่ยนแปลงนี้ไม่ใช่ฉบับที่ได้รับอนุมัติแล้วอีกต่อไป ตรวจสอบและอนุมัติอีกครั้ง",
+                    "approvalExpired": "การอนุมัติหมดอายุก่อนที่จะเปิดพูลรีเควสต์ อนุมัติอีกครั้ง",
+                    "timedOut": "การเตรียมใช้เวลานานเกินไป",
+                    "providerUnsupported": "โฮสต์ของ {upstream} ยังไม่รองรับการเปิดพูลรีเควสต์จาก Ever Works",
+                    "publishingOff": "การเผยแพร่ถูกปิดอยู่ในการตั้งค่าความเป็นอิสระของคุณ Ever Works จึงไม่ได้เปิดพูลรีเควสต์นี้ เปิดการเผยแพร่ แล้วเสนออีกครั้ง",
+                    "pullRequestsDisabled": "{upstream} ปิดพูลรีเควสต์ไว้ ขณะนี้จึงเปิดอะไรที่นั่นไม่ได้",
+                    "outsideContributorCap": "{upstream} จำกัดจำนวนพูลรีเควสต์ที่บุคคลภายนอกโปรเจกต์เปิดไว้พร้อมกันได้ และคุณถึงขีดจำกัดนั้นแล้ว ปิดหรือผสานพูลรีเควสต์ของคุณหนึ่งรายการที่นั่น แล้วลองอีกครั้ง",
+                    "platformCapReached": "Ever Works เปิดพูลรีเควสต์ใน {upstream} ครบขีดจำกัดรายวัน{count, plural, other { # รายการ}}แล้ว รายการถัดไปเปิดได้เวลา {time}",
+                    "maintainerOptOut": "{upstream} ขอไม่รับการมีส่วนร่วมแบบอัตโนมัติ Ever Works จึงจะไม่เปิดพูลรีเควสต์ที่นั่น",
+                    "deniedUpstream": "Ever Works ได้รับการร้องขอไม่ให้เปิดพูลรีเควสต์ใน {upstream}",
+                    "reportInvalid": "การรันเพื่อเตรียมไม่ได้รายงานสิ่งที่พบ จึงไม่มีการเสนออะไร ลองอีกครั้ง"
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "พูลรีเควสต์ไปยังต้นทาง",
+                    "description": "การเปลี่ยนแปลงจาก App Work นี้ที่เสนอไปยังโปรเจกต์ต้นทาง พร้อมสถานะที่นั่น",
+                    "theUpstream": "โปรเจกต์ต้นทาง",
+                    "empty": "ยังไม่มีพูลรีเควสต์ไปยังต้นทาง",
+                    "loadFailed": "ไม่สามารถโหลดพูลรีเควสต์ไปยังต้นทางได้ โหลดหน้านี้ใหม่เพื่อลองอีกครั้ง",
+                    "privateCopy": "สำเนาส่วนตัวไม่ได้เชื่อมโยงกับ {upstream} บน GitHub จึงเสนอพูลรีเควสต์ที่นั่นไม่ได้ ใช้ฟอร์กเพื่อมีส่วนร่วม",
+                    "draft": "ฉบับร่าง",
+                    "openedDirectly": "เปิดโดยตรง",
+                    "opensInNewTab": "(เปิดในแท็บใหม่)",
+                    "head": "จาก {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "กำลังเตรียม",
+                        "needs_signature": "ต้องมีการลงนามจากคุณ",
+                        "awaiting_approval": "รอการอนุมัติจากคุณ",
+                        "opening": "กำลังเปิด",
+                        "open": "เปิดอยู่",
+                        "merged": "ผสานแล้ว",
+                        "closed": "ปิดแล้ว",
+                        "refused": "ถูกปฏิเสธ",
+                        "failed": "ล้มเหลว",
+                        "expired": "หมดอายุแล้ว",
+                        "withdrawn": "ถอนแล้ว"
                     }
                 }
             },
@@ -8053,22 +8159,22 @@
                     "enableBuildWorkflow": "เปิดใช้งานเวิร์กโฟลว์การสร้าง"
                 },
                 "editAccessRequired": "คุณต้องมีสิทธิ์แก้ไข App Work นี้จึงจะทำสิ่งนั้นได้",
-                "resultPullRequestMerged": "ผสานพูลรีเควสต์การซิงค์แล้ว ({count, plural, other {# คอมมิต}})",
+                "resultPullRequestMerged": "{count, plural, =1 {ผสานพูลรีเควสต์สำหรับการซิงค์แล้ว (1 คอมมิต)} other {ผสานพูลรีเควสต์สำหรับการซิงค์แล้ว (# คอมมิต)}}",
                 "workflowHold": {
-                    "title": "ที่เก็บต้นทางเปลี่ยนไฟล์เวิร์กโฟลว์ {count, plural, other {# ไฟล์}} ยังไม่มีการซิงค์ใดๆ",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "title": "ที่เก็บต้นทางเปลี่ยนแปลง{count, plural, =1 {ไฟล์เวิร์กโฟลว์ 1 ไฟล์} other {ไฟล์เวิร์กโฟลว์ # ไฟล์}} ไม่มีการซิงค์ใดๆ",
+                    "incomplete": "การเปลี่ยนแปลงของที่เก็บต้นทางใหญ่เกินกว่าจะตรวจสอบทุกไฟล์ว่ามีการเปลี่ยนแปลงเวิร์กโฟลว์หรือไม่ ไม่มีการซิงค์ใดๆ",
+                    "explain": "การซิงค์จะทำให้เวิร์กโฟลว์เหล่านี้รันในรีโพซิทอรีนี้พร้อมซีเคร็ตของรีโพซิทอรีได้ ตรวจสอบการเปลี่ยนแปลงก่อน",
+                    "review": "ตรวจสอบการเปลี่ยนแปลง",
+                    "syncAnyway": "ซิงค์ต่อไป",
+                    "confirm": "ซิงค์ต่อไปหรือไม่? เวิร์กโฟลว์เหล่านี้รันพร้อมซีเคร็ตของรีโพซิทอรีนี้ได้",
+                    "confirmYes": "ใช่ ซิงค์ต่อไป",
+                    "cancel": "ยกเลิก",
+                    "ownerOnly": "เฉพาะเจ้าของ Work หรือเจ้าขององค์กรของ Work นั้นเท่านั้นที่ยอมรับการเปลี่ยนแปลงเวิร์กโฟลว์จากต้นทางได้",
+                    "released": "การเปลี่ยนแปลงเวิร์กโฟลว์จากต้นทางเหล่านี้ได้รับการยอมรับแล้วเมื่อ {ago}",
+                    "confirmationRequired": "ที่เก็บต้นทางเปลี่ยนแปลงไฟล์เวิร์กโฟลว์ เจ้าของ Work หรือเจ้าขององค์กรของ Work นั้นต้องตรวจสอบไฟล์เหล่านี้ก่อน App Work นี้จึงจะซิงค์ได้",
+                    "changed": "ที่เก็บต้นทางมีการเปลี่ยนแปลงหลังจากที่คุณตรวจสอบแล้ว ตรวจสอบการเปลี่ยนแปลงใหม่ก่อน",
+                    "noHold": "ไม่มีการเปลี่ยนแปลงเวิร์กโฟลว์จากต้นทางที่รอการตรวจสอบ",
+                    "ownerRequired": "เฉพาะเจ้าของ Work หรือเจ้าขององค์กรของ Work นั้นเท่านั้นที่ยอมรับการเปลี่ยนแปลงเวิร์กโฟลว์จากต้นทางได้"
                 }
             },
             "settings": {
@@ -8916,8 +9022,8 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "loadingStatus": "กำลังโหลดสถานะการปรับใช้...",
+                    "openWebsite": "เปิดเว็บไซต์"
                 },
                 "noProviderAlert": {
                     "title": "ไม่มีผู้ให้บริการการปรับใช้",
@@ -9066,42 +9172,42 @@
                     "copyButton": "คัดลอก"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "URL ของเว็บไซต์ / โดเมนย่อย",
+                    "description": "ที่อยู่เริ่มต้นของคุณบน ever.works ซึ่งระบบจัดการให้ เพิ่มโดเมนที่กำหนดเองได้ด้านล่าง",
+                    "loading": "กำลังโหลดโดเมนย่อย…",
+                    "loadFailed": "โหลดโดเมนย่อยไม่สำเร็จ",
+                    "loadFailedHint": "ไม่สามารถแสดงโดเมนย่อยปัจจุบันได้ ลองอีกครั้งเพื่อดูหรือเปลี่ยน",
+                    "notAllocated": "ยังไม่มีโดเมนย่อยที่ระบบจัดการ จะจัดสรรให้ในการปรับใช้ครั้งถัดไป",
+                    "currentLabel": "ที่อยู่ปัจจุบัน",
+                    "openLink": "เปิด {url}",
+                    "pendingDnsBadge": "DNS กำลังเผยแพร่",
+                    "liveBadge": "ใช้งานจริง",
+                    "editLabel": "เปลี่ยนโดเมนย่อย",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "บันทึก",
+                    "saveSuccess": "อัปเดตโดเมนย่อยแล้ว",
+                    "saveFailed": "อัปเดตโดเมนย่อยไม่สำเร็จ",
+                    "invalidFormat": "ใช้ตัวพิมพ์เล็ก ตัวเลข หรือยัติภังค์ 3-63 ตัว (ห้ามขึ้นต้นหรือลงท้ายด้วยยัติภังค์)",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "โดเมนย่อยที่ระบบจัดการของ Work นี้เป็นแบบอ่านอย่างเดียว"
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "ตัวแปรสภาพแวดล้อม",
+                    "description": "การตั้งค่าเฉพาะเว็บไซต์ที่ไดเรกทอรีซึ่งปรับใช้แล้วจะอ่านขณะทำงาน (เช่น คีย์การชำระเงินของ Stripe) ตั้งค่าได้เฉพาะคีย์ที่แสดงอยู่ที่นี่เท่านั้น",
+                    "placeholderSet": "ป้อนค่าใหม่เพื่อแทนที่ค่าปัจจุบัน",
+                    "placeholderUnset": "ป้อนค่า",
+                    "saveButton": "บันทึก",
+                    "removeButton": "ลบ",
+                    "saveAria": "บันทึก {key}",
+                    "removeAria": "ลบ {key}",
+                    "saveSuccess": "บันทึกตัวแปรสภาพแวดล้อมแล้ว ปรับใช้ใหม่เพื่อให้มีผลกับเว็บไซต์ที่ใช้งานจริง",
+                    "saveFailed": "บันทึกตัวแปรสภาพแวดล้อมไม่สำเร็จ",
+                    "removeSuccess": "ลบตัวแปรสภาพแวดล้อมแล้ว ปรับใช้ใหม่เพื่อให้มีผลกับเว็บไซต์ที่ใช้งานจริง",
+                    "removeFailed": "ลบตัวแปรสภาพแวดล้อมไม่สำเร็จ",
+                    "currentSecret": "ตั้งค่าแล้ว (ซ่อนค่าไว้)",
+                    "currentValue": "ตั้งค่าแล้ว: {masked}",
+                    "notSet": "ยังไม่ได้ตั้งค่า",
+                    "hint": "มีผลในการปรับใช้ครั้งถัดไป จัดเก็บแบบเข้ารหัส และจะไม่แสดงค่าแบบเต็มอีก"
                 }
             },
             "kb": {
@@ -9609,66 +9715,66 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "กำลังทำงาน",
+                "queued": "อยู่ในคิว",
+                "awaiting": "รอข้อมูลจากคุณ",
+                "failedLast24h": "ล้มเหลว (24 ชม.)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "พูลรีเควสต์",
+                "subtitle": "เปิดอยู่ {count} รายการในรีโพซิทอรีทั้งหมดของ Work นี้",
+                "loading": "กำลังโหลดพูลรีเควสต์…",
+                "noOpen": "ไม่มีพูลรีเควสต์ที่เปิดอยู่ในรีโพซิทอรีนี้",
+                "repoError": "ไม่สามารถแสดงรายการพูลรีเควสต์ได้: {message}",
+                "openExternal": "เปิดพูลรีเควสต์ #{number} ที่ผู้ให้บริการ Git",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "ไม่มีพูลรีเควสต์ที่เปิดอยู่",
+                    "body": "พูลรีเควสต์ที่เปิดในรีโพซิทอรีของ Work นี้จะแสดงที่นี่ พร้อมการรีวิวของเอเจนต์"
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "รีโพซิทอรีหลัก",
+                    "website": "รีโพซิทอรีเว็บไซต์",
+                    "data": "รีโพซิทอรีข้อมูล"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "เปิดอยู่",
+                    "merged": "ผสานแล้ว",
+                    "closed": "ปิดแล้ว"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "รีวิวแล้ว ({count})",
+                    "notReviewed": "ยังไม่ได้รีวิว"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "กำลังโหลดส่วนต่าง…",
+                    "refresh": "รีเฟรช",
+                    "requestReview": "ขอการรีวิวจากเอเจนต์",
+                    "reviews": "การรีวิวของเอเจนต์",
+                    "noReviews": "ยังไม่มีการบันทึกการรีวิวของเอเจนต์สำหรับพูลรีเควสต์นี้",
+                    "fileNotes": "บันทึกในไฟล์ {count} รายการ",
+                    "notPosted": "ไม่ได้โพสต์ไปยังพูลรีเควสต์",
+                    "diff": "ส่วนต่าง",
+                    "noDiff": "ไม่มีการเปลี่ยนแปลงไฟล์ที่จะแสดง",
+                    "truncated": "ส่วนต่างถูกตัดให้สั้นลง",
+                    "fileTruncated": "ถูกตัดให้สั้นลง"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "โหลดพูลรีเควสต์ไม่สำเร็จ",
+                    "diff": "โหลดส่วนต่างไม่สำเร็จ",
+                    "review": "รันการรีวิวของเอเจนต์ไม่สำเร็จ"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "กิจกรรมภายนอก",
+                "subtitle": "เหตุการณ์ที่นำเข้าจากตัวเชื่อมต่อสำหรับ Work นี้: รีโพซิทอรี ระบบติดตามงาน เอกสาร แชต และการประชุม",
+                "loading": "กำลังโหลดกิจกรรมภายนอก…",
+                "empty": "ยังไม่มีเหตุการณ์ภายนอกสำหรับ Work นี้ เชื่อมต่อตัวเชื่อมต่อ แล้วระบุช่อง รีโพซิทอรี หรือโปรเจกต์ของตัวเชื่อมต่อนั้นให้กับ Work นี้",
+                "emptyFiltered": "ไม่มีเหตุการณ์ภายนอกจาก {source} สำหรับ Work นี้",
+                "error": "โหลดเหตุการณ์ภายนอกไม่สำเร็จ",
+                "untitled": "เหตุการณ์ไม่มีชื่อ",
+                "openSource": "เปิดต้นฉบับในระบบต้นทาง",
                 "filters": {
-                    "all": "All sources"
+                    "all": "แหล่งที่มาทั้งหมด"
                 }
             },
             "appSource": {
@@ -9755,6 +9861,30 @@
                 },
                 "editAccessRequired": "คุณต้องมีสิทธิ์แก้ไข App Work นี้จึงจะลองอีกครั้งได้"
             },
+            "appChange": {
+                "button": "ขอให้เปลี่ยนแปลง",
+                "title": "ขอให้เปลี่ยนแปลงแอปนี้",
+                "description": "อธิบายการเปลี่ยนแปลงด้วยคำพูดของคุณเอง เอเจนต์จะทำการเปลี่ยนแปลงบนแบรนช์และเปิดพูลรีเควสต์ให้คุณตรวจสอบ โดยจะไม่มีอะไรไปถึงแอปที่กำลังทำงานจนกว่าจะผสานพูลรีเควสต์นั้น",
+                "label": "ต้องการเปลี่ยนอะไร?",
+                "placeholder": "ตัวอย่างเช่น: เพิ่มปุ่มสลับโหมดมืดในหน้าการตั้งค่า",
+                "counter": "{count} / {max} อักขระ",
+                "cancel": "ยกเลิก",
+                "submit": "ส่งคำขอเปลี่ยนแปลง",
+                "close": "ปิด",
+                "filed": "บันทึกการเปลี่ยนแปลงเป็น {slug} แล้ว",
+                "openTask": "เปิดงาน",
+                "awaitingOwner": "บันทึกไว้ให้เจ้าของ App Work แล้ว ซึ่งเป็นผู้ตัดสินใจว่าจะเริ่มเมื่อใด",
+                "cloudPushOff": "เฉพาะการรันบนคอมพิวเตอร์เครื่องใดเครื่องหนึ่งของคุณเท่านั้นที่เผยแพร่การเปลี่ยนแปลงนี้ได้ ส่วนการรันบนคลาวด์จะเก็บการเปลี่ยนแปลงไว้ในสภาพแวดล้อมของการรันนั้นเท่านั้น",
+                "errors": {
+                    "agentRequired": "ยังไม่มีเอเจนต์ที่ตั้งค่าไว้ให้เปลี่ยนแปลง App Work นี้ สร้างเอเจนต์ (เช่น จากเทมเพลต App Engineer) หรือมอบหมายเอเจนต์ แล้วลองอีกครั้ง",
+                    "switchOff": "ผู้ดูแลระบบหยุดการเปลี่ยนแปลงแอปไว้ชั่วคราว งานและประวัติของคุณยังคงอยู่ ลองอีกครั้งภายหลัง",
+                    "appSpecMissing": "App Work นี้ยังไม่มีสเปกแอป ผสานพูลรีเควสต์สำหรับตั้งค่า แล้วลองอีกครั้ง",
+                    "agentNotEligible": "เอเจนต์นั้นเปลี่ยนแปลง App Work ไม่ได้",
+                    "notAppWork": "Work นี้ไม่ใช่ App Work",
+                    "invalid": "อธิบายการเปลี่ยนแปลงโดยใช้ 1 ถึง 4,000 อักขระ",
+                    "generic": "ไม่สามารถขอการเปลี่ยนแปลงได้ ลองอีกครั้ง"
+                }
+            },
             "builds": {
                 "title": "บิลด์",
                 "subtitle": "บิลด์บนรันเนอร์ที่ GitHub โฮสต์ใน {repository} · อิมเมจ {imageRepository}",
@@ -9814,7 +9944,7 @@
                     "buildValueNameReserved": "{name} ถูกสงวนไว้โดย Ever Works และส่งให้บิลด์ไม่ได้ เปลี่ยนชื่อรายการสภาพแวดล้อม",
                     "buildServicePortRequired": "บริการบิลด์ {service} ต้องมีพอร์ต: Ever Works ไม่ทราบว่า “{image}” รอรับที่พอร์ตใด",
                     "verificationDependencyUnsupported": "การตรวจสอบยังเริ่ม {kind} ไม่ได้ การตรวจสอบจึงรันบนคลัสเตอร์แทน",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "การเชื่อมต่อ GitHub ของคุณเขียนไฟล์เวิร์กโฟลว์ไม่ได้ Ever Works จึงเพิ่มเวิร์กโฟลว์บิลด์ไม่ได้ เชื่อมต่อ GitHub อีกครั้งและอนุญาตสิทธิ์ “workflow”"
                 },
                 "blockedAction": {
                     "reviewPullRequest": "ตรวจทานพูลรีเควสต์",
@@ -9833,7 +9963,7 @@
                     },
                     "diskFull": {
                         "title": "พื้นที่ดิสก์ไม่พอ",
-                        "suggestion": "เปิด “Reclaim runner disk” ในการตั้งค่าบิลด์ หรือลดขนาด build context ด้วยไฟล์ .dockerignore"
+                        "suggestion": "เปิด “คืนพื้นที่ดิสก์ของรันเนอร์ก่อนบิลด์” ในการตั้งค่าบิลด์ หรือลดขนาด build context ด้วยไฟล์ .dockerignore"
                     },
                     "dockerfileError": {
                         "title": "Dockerfile ล้มเหลวที่ขั้นตอน {step} จาก {total}",
@@ -9980,48 +10110,51 @@
                     "open": "เปิดบิลด์"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "การตั้งค่าบิลด์",
+                    "title": "การตั้งค่าบิลด์",
+                    "description": "วิธีบิลด์แอปนี้ การเปลี่ยนแปลงจะมีผลกับบิลด์ครั้งถัดไป",
+                    "loading": "กำลังโหลดการตั้งค่าบิลด์…",
+                    "loadFailed": "ไม่สามารถโหลดการตั้งค่าบิลด์ได้ ปิดกล่องโต้ตอบนี้แล้วลองอีกครั้ง",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "รันเนอร์ที่ใหญ่ขึ้น",
+                        "help": "สำหรับรีโพซิทอรีส่วนตัวเท่านั้น ใช้รันเนอร์ที่ใหญ่ขึ้นเมื่อบิลด์ต้องการหน่วยความจำมากกว่ารันเนอร์มาตรฐาน เว้นป้ายกำกับว่างไว้เพื่อใช้รันเนอร์มาตรฐาน",
+                        "label": "ป้ายกำกับรันเนอร์",
+                        "memory": "หน่วยความจำ (GiB)",
+                        "vcpu": "vCPU (ไม่บังคับ)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "คืนพื้นที่ดิสก์ของรันเนอร์ก่อนบิลด์",
+                    "reclaimDiskHelp": "ลบเครื่องมือที่ติดตั้งไว้ล่วงหน้าซึ่งบิลด์ไม่จำเป็นต้องใช้ เพื่อให้อิมเมจขนาดใหญ่ใส่ลงในรันเนอร์ได้",
+                    "attestations": "เผยแพร่หลักฐานรับรองแหล่งที่มาของบิลด์ (attestation)",
+                    "attestationsHelp": "สำหรับรีโพซิทอรีสาธารณะเท่านั้น ทุกคนตรวจสอบได้ว่าอิมเมจถูกบิลด์ที่ใด",
+                    "allowBuildValuesOnPullRequests": "ส่งค่าบิลด์ที่จัดเก็บไว้ไปยังพูลรีเควสต์",
+                    "allowBuildValuesOnPullRequestsHelp": "ปิดไว้เป็นค่าเริ่มต้น เมื่อปิดอยู่ พูลรีเควสต์จากรีโพซิทอรีนี้จะบิลด์โดยไม่มีค่าที่จัดเก็บไว้",
+                    "allowBuildValuesOnPullRequestsWarning": "โค้ดใดๆ ในพูลรีเควสต์อ่านค่าเหล่านี้ได้ขณะบิลด์ เปิดตัวเลือกนี้เฉพาะเมื่อบิลด์ของพูลรีเควสต์ทำงานไม่ได้หากไม่มีค่าที่จัดเก็บไว้",
+                    "verificationPromptedValuesRequireApproval": "ต้องได้รับการอนุมัติก่อนที่การตรวจสอบจะใช้ค่าที่ผู้ใช้กรอก",
+                    "verificationPromptedValuesRequireApprovalHelp": "การตรวจสอบจะได้รับค่าที่คุณกรอกเฉพาะเมื่อการเปลี่ยนแปลงไม่แตะต้องไฟล์บิลด์ใดเลย หรือหลังจากที่คุณอนุมัติแล้วเท่านั้น",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "ใช้ตัวอักษร ตัวเลข จุด ขีดล่าง หรือยัติภังค์ 1 ถึง 64 ตัว",
+                        "memoryRequired": "ป้อนหน่วยความจำของรันเนอร์ การตรวจสอบหน่วยความจำจำเป็นต้องใช้ค่านี้เมื่อตั้งป้ายกำกับไว้",
+                        "memoryRange": "ป้อนจำนวนเต็มตั้งแต่ {min} ถึง {max}",
+                        "vcpuRange": "ป้อนจำนวนเต็มตั้งแต่ {min} ถึง {max} หรือเว้นว่างไว้"
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "บันทึก",
+                    "cancel": "ยกเลิก",
+                    "saved": "บันทึกการตั้งค่าบิลด์แล้ว จะมีผลกับบิลด์ครั้งถัดไป",
+                    "saveFailed": "ไม่สามารถบันทึกการตั้งค่าบิลด์ได้ ลองอีกครั้ง",
+                    "viewerDisabled": "เฉพาะสมาชิกที่แก้ไขแอปนี้ได้เท่านั้นที่เปลี่ยนการตั้งค่าบิลด์ของแอปได้"
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "ยืนยันที่อยู่อีเมลของบัญชีของคุณก่อน",
+                    "planRequired": "Ever Works Apps ต้องใช้แพ็กเกจแบบชำระเงิน",
+                    "ownerQuarantined": "แอปหนึ่งของบัญชีนี้ถูกกักกัน",
+                    "capReached": "บัญชีนี้รันแอปบน Ever Works Apps ครบจำนวนที่อนุญาตแล้ว",
+                    "eligibilityUnavailable": "ขณะนี้ตรวจสอบสิทธิ์ไม่ได้ ลองอีกครั้งในอีกไม่กี่นาที",
+                    "unknown": "ไม่มีสิทธิ์ ({reason})"
+                },
+                "hints": {
+                    "capReachedPaidPlan": "แพ็กเกจแบบชำระเงินอนุญาตให้มีแอปบน Ever Works Apps ได้มากขึ้น อัปเกรดแพ็กเกจของคุณเพื่อเพิ่มขีดจำกัดนี้"
                 }
             },
             "appDeploy": {

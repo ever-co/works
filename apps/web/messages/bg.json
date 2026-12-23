@@ -7063,23 +7063,129 @@
             "createButton": "Създай работа"
         },
         "workDetail": {
+            "pause": {
+                "badge": "На пауза",
+                "badgeTooltip": "На пауза: за този Work не започва нищо ново, докато не бъде възобновен",
+                "pause": "Пауза",
+                "resume": "Възобнови",
+                "dialogTitle": "Поставяне на {name} на пауза",
+                "dialogDescription": "Всичко, което вече се изпълнява, ще завърши. За този Work няма да започне нищо ново (планирани обновявания, синхронизации, проверки, изпълнения на агенти за неговите задачи), докато не го възобновите.",
+                "reasonLabel": "Бележка (по избор)",
+                "reasonPlaceholder": "Защо е на пауза",
+                "cancel": "Отказ",
+                "confirm": "Постави Work на пауза",
+                "pausedToast": "{name} е на пауза",
+                "resumedToast": "{name} отново работи",
+                "resumedToastReleased": "{name} отново работи, {count, plural, one {освободено е # задържано изпълнение} other {освободени са # задържани изпълнения}}",
+                "pauseError": "Този Work не можа да бъде поставен на пауза",
+                "resumeError": "Този Work не можа да бъде възобновен"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "Разходи за този месец",
+                "loading": "Зареждане на разходите…",
+                "unavailable": "Разходите не можаха да бъдат прочетени.",
+                "spend": "Изразходвано",
+                "cap": "Месечен бюджет",
+                "remaining": "Остава",
+                "noBudget": "За този Work не е зададен месечен бюджет.",
+                "unknown": "Неизвестно",
+                "tasksTitle": "Най-скъпите промени за този месец",
+                "tasksHint": "Колко е струвала всяка промяна, с нейните изпълнения и разписки, е посочено в раздела „Разходи“ на нейната задача.",
+                "untitledTask": "Задача без заглавие",
+                "openTaskCost": "Отвори раздела „Разходи“ на {title}",
+                "alert": {
+                    "75": "Изразходвани са 75% от бюджета",
+                    "90": "Изразходвани са 90% от бюджета",
+                    "100": "Бюджетът е достигнат",
+                    "none": "В рамките на бюджета",
+                    "overage": "Над бюджета (превишението е разрешено)"
+                }
+            },
+            "appProvisioning": {
+                "title": "Подготовка",
+                "headline": {
+                    "notStarted": "Все още не е подготвен. Подготовката преглежда хранилището и записва спецификацията на приложението (.works/works.yml) чрез pull request.",
+                    "blueprintSpec": "Не е нужна: спецификацията на това приложение идва от неговия Blueprint.",
+                    "autoProvisionOff": "Не е започната: автоматичната подготовка е била изключена при създаването на този App Work.",
+                    "awaitingOwner": "Изчаква се собственикът на Work да я стартира.",
+                    "queued": "На опашка: изчаква се агентът да стартира.",
+                    "running": "Подготовката се изпълнява.",
+                    "inReview": "Pull request със спецификацията на приложението е готов за преглед.",
+                    "blocked": "Подготовката е блокирана и е нужен вашият отговор в задачата.",
+                    "succeeded": "Подготовката е завършена.",
+                    "cancelled": "Последната подготовка беше отменена."
+                },
+                "trigger": {
+                    "autoCreate": "Стартирана при създаването на App Work.",
+                    "manual": "Стартирана от член.",
+                    "smokeFailed": "Стартирана, защото smoke тестовете бяха неуспешни след синхронизиране с изходното хранилище.",
+                    "targetUpdated": "Стартирана, защото целта за разгръщане се промени.",
+                    "buildFailed": "Стартирана, защото със слятата спецификация приложението не можа да се изгради или да стартира."
+                },
+                "status": {
+                    "backlog": "Беклог",
+                    "todo": "За правене",
+                    "inProgress": "В процес",
+                    "inReview": "В преглед",
+                    "blocked": "Блокиран",
+                    "done": "Готово",
+                    "cancelled": "Отменен",
+                    "unknown": "Неизвестно"
+                },
+                "banner": {
+                    "upstreamBroke": "Последното синхронизиране с изходното хранилище наруши smoke тестовете на това приложение. Задача за повторна подготовка проверява какво се е променило в изходното хранилище."
+                },
+                "awaitingOwnerNote": "Стартирането изпълнява агента на собственика с идентификационните данни на собственика, затова само собственикът може да натисне „Изпълни“ в задачата.",
+                "openTask": "Отвори задача {slug}",
+                "openPullRequest": "Отвори pull request-а",
+                "actions": {
+                    "provision": "Подготви",
+                    "reprovision": "Подготви отново",
+                    "restart": "Започни отначало",
+                    "cancel": "Отмени"
+                },
+                "dialog": {
+                    "back": "Назад",
+                    "start": {
+                        "title": "Да се подготви ли този App Work?",
+                        "description": "Агент преглежда хранилището и отваря pull request, който записва само .works/works.yml и .works/overlay/. Нищо друго в хранилището не се променя и нищо не се слива без вас.",
+                        "confirm": "Подготви"
+                    },
+                    "restart": {
+                        "title": "Да започне ли подготовката отначало?",
+                        "description": "Вече има отворена задача за подготовка. Започването отначало завежда нова задача за подготовка; отворената остава както е, затова я отменете, ако вече не ви трябва.",
+                        "confirm": "Започни отначало"
+                    },
+                    "cancel": {
+                        "title": "Да се отмени ли подготовката?",
+                        "description": "Изпълняващата се подготовка се спира и нейната задача се отменя. Всичко, което вече е изпратено, остава в нейния клон; никой pull request не се слива.",
+                        "confirm": "Отмени подготовката"
+                    }
+                },
+                "toasts": {
+                    "start": "Подготовката е стартирана.",
+                    "restart": "Подготовката е започната отначало.",
+                    "cancel": "Подготовката е отменена."
+                },
+                "errors": {
+                    "alreadyProvisioning": "Вече има отворена задача за подготовка.",
+                    "nothingToCancel": "Не се изпълнява никаква подготовка.",
+                    "cancelRefused": "Задачата за подготовка не можа да бъде отменена. Отворете задачата, за да видите защо.",
+                    "notAppWork": "Може да се подготвя само App Work.",
+                    "notFound": "Този Work не можа да бъде намерен.",
+                    "failed": "Не се получи. Опитайте отново след малко."
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "Мисии",
+                "subtitle": "Вашите мисии, свързани с този Work. Мисиите никога не притежават Works: това са само препратки.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Създаване",
+                    "improves": "Подобряване",
+                    "operates": "Експлоатация",
+                    "markets": "Рекламиране",
+                    "researches": "Проучване",
+                    "retires": "Извеждане от експлоатация"
                 }
             },
             "agentsDropdown": {
@@ -7135,7 +7241,7 @@
                 "overview": "Преглед",
                 "activity": "Активност",
                 "items": "Елементи",
-                "generator": "Worker",
+                "generator": "Изпълнител",
                 "schedule": "График",
                 "history": "История",
                 "comparisons": "Сравнения",
@@ -7647,48 +7753,48 @@
                 "dataRepository": "Репозиторий за данни"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "Поток на активността",
                 "subtitle": "Всичко, което се случва с тази работа",
                 "noActivity": "Още няма активност",
                 "created": "Работа създадена",
                 "workCreated": "Работата беше създадена успешно",
                 "justNow": "Преди миг",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "Още няма активност",
+                    "body": "Стартирайте генериране, добавете елемент или изчакайте посетители, за да видите събития тук."
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "Опресни",
                     "viewAll": "View all",
                     "loadMore": "Зареди още",
                     "loadingMore": "Зареждане..."
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "Филтриране по категория",
+                    "all": "Всички",
+                    "generation": "Генериране",
+                    "items": "Елементи",
+                    "deployment": "Разполагане",
+                    "settings": "Настройки",
+                    "comparisons": "Сравнения",
+                    "communityPr": "Общностен PR",
+                    "users": "Потребители",
+                    "submissions": "Подадени елементи",
+                    "reports": "Сигнали",
+                    "sync": "Синхронизация"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "Събитията от разположения сайт още не са налични",
+                        "disabled": "Синхронизацията с разположения сайт е изключена в Настройки",
+                        "timeout": "Събитията от разположения сайт временно не са налични",
+                        "unauthorized": "Разположеният сайт отхвърли заявката",
+                        "upstream_5xx": "Разположеният сайт в момента не е достъпен",
+                        "network": "Мрежова грешка при достъп до разположения сайт",
+                        "parse_error": "Неочакван отговор от разположения сайт"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "Последна успешна синхронизация: {time}",
+                    "lastSuccessNever": "Никога не е синхронизирано. Ще има нов опит при следващото разполагане.",
                     "action": {
                         "not_provisioned": "Преизградете директорията на сайта с последния крайна точка на активност.",
                         "disabled": "Включете синхронизацията на активност в Настройки, за да събирате събития от сайта.",
@@ -7712,7 +7818,7 @@
                 "searchPlaceholder": "Търсене на елементи...",
                 "allCategories": "Всички категории",
                 "showing": "Показани са {current} от {total} елемента",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "Моля, изчакайте: зареждаме вашите елементи от хранилището с данни на този Work…",
                 "noMatch": "Няма елементи, които да съответстват на критериите за търсене",
                 "source": "Източник",
                 "viewOnWebsite": "Вижте на сайта",
@@ -8178,60 +8284,60 @@
             "upstream": {
                 "tabName": "Изходно хранилище",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "Можете да отваряте по {count, plural, one {# заявка} other {# заявки}} на ден към {upstream}. Следваща възможна заявка: {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "{upstream}: хранилището е архивирано и вече не приема заявки за сливане.",
+                    "collaboratorsOnly": "{upstream} в момента приема заявки за сливане само от сътрудници.",
+                    "blocked": "{upstream}: GitHub отказа, вашият акаунт не може да отваря заявки за сливане в този проект.",
+                    "networkMismatch": "{upstream}: този форк вече не е свързан с този проект в GitHub.",
+                    "aiNotAccepted": "{upstream} моли сътрудниците да не изпращат промени, генерирани от AI.",
+                    "dcoRequired": "{upstream} изисква сами да подписвате всеки комит (ред Signed-off-by). Ever Works никога не добавя този подпис вместо вас.",
+                    "tooLarge": "Тази промяна е твърде голяма, за да бъде предложена към изходното хранилище (променени редове: {lines}; лимит: {limit}). Първо я разделете на по-малки задачи.",
+                    "rateLimited": "{upstream}: в този проект можете да отворите {count, plural, one {# заявка за сливане} other {# заявки за сливане}} на ден. Следващата ще е възможна: {time}.",
+                    "doesNotPort": "{upstream} няма персонализациите от вашия форк, от които зависи тази промяна.",
+                    "checksRed": "Неуспешна проверка, която {upstream} описва в документацията си: {command}.",
+                    "tooManyExtraFiles": "Подготвената промяна засяга повече файлове от първоначалната промяна.",
+                    "connectionScope": "Връзката ви с GitHub се нуждае от разрешение за отваряне на заявки за сливане. Свържете GitHub отново.",
+                    "notForkPusher": "Само човек, чийто акаунт в GitHub може да изпраща промени (push) в {fork}, може да предлага промени към изходното хранилище.",
+                    "notFork": "Само форк може да предлага промени към изходното хранилище. Този App Work не е форк, а само сочи към {upstream}.",
                     "disabled": "Заявките към изходното хранилище са изключени за това работно пространство. Администратор може да ги включи.",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Предложението към изходното хранилище трябва да е от един комит, а тази промяна има {count, plural, one {# комит} other {# комита}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works достигна дневния си лимит от {count, plural, one {# заявка} other {# заявки}} към {upstream}. Следваща възможна заявка: {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "Тази промяна трябва да бъде слята във вашия форк, преди да може да бъде предложена към изходното хранилище.",
+                    "excludedPath": "Тази промяна засяга {path}, а {upstream} моли сътрудниците да не го променят.",
+                    "secretDetected": "Нещо в тази промяна прилича на тайна. Премахнете го, преди да предложите промяната към изходното хранилище.",
+                    "notSingleCommit": "За предложение към изходното хранилище е нужен един-единствен комит; тази промяна има {count, plural, one {# комит} other {# комита}}.",
+                    "fingerprintMismatch": "Това вече не е промяната, която беше одобрена. Прегледайте я и я одобрете отново.",
+                    "approvalExpired": "Одобрението изтече, преди заявката за сливане да бъде отворена. Одобрете я отново.",
+                    "timedOut": "Подготовката отне твърде много време.",
+                    "providerUnsupported": "{upstream}: хостингът на този проект все още не поддържа отваряне на заявки за сливане от Ever Works.",
+                    "publishingOff": "Публикуването е изключено в настройките ви за автономност, затова Ever Works не отвори тази заявка за сливане. Включете публикуването и я предложете отново.",
+                    "pullRequestsDisabled": "{upstream}: заявките за сливане там са изключени, затова в момента там не може да се отвори нищо.",
+                    "outsideContributorCap": "{upstream} ограничава колко заявки за сливане могат да имат отворени едновременно хора извън проекта, и вие достигнахте този лимит. Затворете или слейте една от своите там и опитайте отново.",
+                    "platformCapReached": "{upstream}: Ever Works изчерпа дневния си лимит в този проект: {count, plural, one {# заявка за сливане} other {# заявки за сливане}}. Следващата ще е възможна: {time}.",
+                    "maintainerOptOut": "{upstream} моли да не получава автоматизирани промени, затова Ever Works няма да отвори заявка за сливане там.",
+                    "deniedUpstream": "{upstream}: Ever Works беше помолен да не отваря заявки за сливане в този проект.",
+                    "reportInvalid": "Подготвителното изпълнение не съобщи какво е открило, затова нищо не беше предложено. Опитайте отново."
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "Заявки за сливане към изходното хранилище",
+                    "description": "Промени от този App Work, предложени на изходното хранилище, и състоянието им там.",
+                    "theUpstream": "изходното хранилище",
+                    "empty": "Още няма заявки за сливане към изходното хранилище.",
+                    "loadFailed": "Заявките за сливане към изходното хранилище не можаха да бъдат заредени. Презаредете страницата, за да опитате отново.",
+                    "privateCopy": "{upstream}: частното копие не е свързано с този проект в GitHub, затова не може да предлага заявки за сливане там. Използвайте форк, за да допринесете.",
+                    "draft": "Чернова",
+                    "openedDirectly": "Отворена директно",
+                    "opensInNewTab": "(отваря се в нов раздел)",
+                    "head": "От {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "Подготовка",
+                        "needs_signature": "Нужен е вашият подпис",
+                        "awaiting_approval": "Чака вашето одобрение",
+                        "opening": "Отваряне",
+                        "open": "Отворена",
+                        "merged": "Слята",
+                        "closed": "Затворена",
+                        "refused": "Отказана",
+                        "failed": "Неуспешна",
+                        "expired": "Изтекла",
+                        "withdrawn": "Оттеглена"
                     }
                 }
             },
@@ -8293,22 +8399,22 @@
                     "enableBuildWorkflow": "Включи работния поток за компилация"
                 },
                 "editAccessRequired": "Нужен ви е достъп за редактиране на тази App Работа, за да направите това.",
-                "resultPullRequestMerged": "Заявката за синхронизиране е слята ({count, plural, one {# комит} other {# комита}})",
+                "resultPullRequestMerged": "{count, plural, =1 {Заявката за сливане за синхронизация е слята (1 комит)} other {Заявката за сливане за синхронизация е слята (# комита)}}",
                 "workflowHold": {
-                    "title": "Изходното хранилище промени {count, plural, one {# файл с работен поток} other {# файла с работни потоци}}. Нищо не е синхронизирано.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "title": "Изходното хранилище промени {count, plural, =1 {1 файл с работен поток} other {# файла с работни потоци}}. Нищо не беше синхронизирано.",
+                    "incomplete": "Промените в изходното хранилище са твърде големи, за да се провери всеки файл за промени в работните потоци. Нищо не беше синхронизирано.",
+                    "explain": "Синхронизацията позволява на тези работни потоци да се изпълняват в това хранилище с неговите тайни. Първо прегледайте промените.",
+                    "review": "Прегледай промените",
+                    "syncAnyway": "Синхронизирай въпреки това",
+                    "confirm": "Да се синхронизира ли въпреки това? Тези работни потоци могат да се изпълняват с тайните на това хранилище.",
+                    "confirmYes": "Да, синхронизирай въпреки това",
+                    "cancel": "Отказ",
+                    "ownerOnly": "Само собственикът на Work или собственик на неговата организация може да приеме промени в работните потоци от изходното хранилище.",
+                    "released": "Тези промени в работните потоци от изходното хранилище бяха приети {ago}.",
+                    "confirmationRequired": "Изходното хранилище промени файлове с работни потоци. Собственикът на Work или собственик на неговата организация трябва да ги прегледа, преди този App Work да може да се синхронизира.",
+                    "changed": "Изходното хранилище се промени, след като го прегледахте. Първо прегледайте новите промени.",
+                    "noHold": "Няма промяна на работен поток от изходното хранилище, която да чака преглед.",
+                    "ownerRequired": "Само собственикът на Work или собственик на неговата организация може да приеме промени в работните потоци от изходното хранилище."
                 }
             },
             "settings": {
@@ -9306,42 +9412,42 @@
                     "copyButton": "Копирай"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "URL адрес на сайта / Поддомейн",
+                    "description": "Вашият стандартен управляван адрес в ever.works. Персонализирани домейни можете да добавите по-долу.",
+                    "loading": "Зареждане на поддомейна…",
+                    "loadFailed": "Неуспешно зареждане на поддомейна",
+                    "loadFailedHint": "Текущият поддомейн не е достъпен: опитайте отново, за да го видите или промените.",
+                    "notAllocated": "Все още няма управляван поддомейн: ще бъде зададен при следващото разполагане.",
+                    "currentLabel": "Текущ адрес",
+                    "openLink": "Отвори {url}",
+                    "pendingDnsBadge": "DNS се разпространява",
+                    "liveBadge": "Активно",
+                    "editLabel": "Промени поддомейна",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "Запази",
+                    "saveSuccess": "Поддомейнът е обновен.",
+                    "saveFailed": "Неуспешно обновяване на поддомейна",
+                    "invalidFormat": "Използвайте от 3 до 63 малки букви, цифри или тирета (не може да започва или да завършва с тире).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "Управляваният поддомейн на този Work е само за четене."
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "Променливи на средата",
+                    "description": "Настройки за конкретния сайт, които разположеният каталог чете по време на работа (например ключове за плащания на Stripe). Могат да се задават само изброените тук ключове.",
+                    "placeholderSet": "Въведете нова стойност, за да замените текущата",
+                    "placeholderUnset": "Въведете стойност",
+                    "saveButton": "Запази",
+                    "removeButton": "Премахни",
+                    "saveAria": "Запази {key}",
+                    "removeAria": "Премахни {key}",
+                    "saveSuccess": "Променливата на средата е запазена: разположете отново, за да се приложи към активния сайт.",
+                    "saveFailed": "Неуспешно запазване на променливата на средата",
+                    "removeSuccess": "Променливата на средата е премахната: разположете отново, за да се приложи това към активния сайт.",
+                    "removeFailed": "Неуспешно премахване на променливата на средата",
+                    "currentSecret": "Зададено (стойността е скрита)",
+                    "currentValue": "Зададено: {masked}",
+                    "notSet": "Не е зададено",
+                    "hint": "Прилагат се при следващото разполагане. Съхраняват се криптирани; стойностите никога повече не се показват изцяло."
                 }
             },
             "kb": {
@@ -9849,71 +9955,71 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "в ход",
+                "queued": "в опашката",
+                "awaiting": "в очакване на отговор",
+                "failedLast24h": "с грешка (24 ч)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "Заявки за сливане",
+                "subtitle": "Отворени в хранилищата на този Work: {count}",
+                "loading": "Зареждане на заявките за сливане…",
+                "noOpen": "Няма отворени заявки за сливане в това хранилище.",
+                "repoError": "Списъкът със заявки за сливане не можа да бъде зареден: {message}",
+                "openExternal": "Отвори заявка за сливане #{number} при Git доставчика",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "Няма отворени заявки за сливане",
+                    "body": "Тук се показват заявките за сливане, отворени в хранилищата на този Work, заедно с прегледа на агента."
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "основно хранилище",
+                    "website": "хранилище на сайта",
+                    "data": "хранилище с данни"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "Отворена",
+                    "merged": "Слята",
+                    "closed": "Затворена"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "Прегледана ({count})",
+                    "notReviewed": "Непрегледана"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "Зареждане на промените…",
+                    "refresh": "Опресни",
+                    "requestReview": "Поискай преглед от агента",
+                    "reviews": "Прегледи от агента",
+                    "noReviews": "За тази заявка за сливане още няма записан преглед от агента.",
+                    "fileNotes": "Бележки по файлове: {count}",
+                    "notPosted": "не е публикуван в заявката за сливане",
+                    "diff": "Промени",
+                    "noDiff": "Няма промени във файлове за показване.",
+                    "truncated": "Промените са съкратени",
+                    "fileTruncated": "съкратено"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "Заявките за сливане не можаха да бъдат заредени",
+                    "diff": "Промените не можаха да бъдат заредени",
+                    "review": "Прегледът от агента не можа да бъде извършен"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "Външна активност",
+                "subtitle": "Събития, получени от конекторите за този Work: хранилища, тракери за задачи, документи, чат и срещи.",
+                "loading": "Зареждане на външната активност…",
+                "empty": "Все още няма външни събития за този Work. Свържете конектор и присвоете неговия канал, хранилище или проект на този Work.",
+                "emptyFiltered": "Няма външни събития от {source} за този Work.",
+                "error": "Неуспешно зареждане на външните събития",
+                "untitled": "Събитие без заглавие",
+                "openSource": "Отвори оригинала в системата източник",
                 "filters": {
-                    "all": "All sources"
+                    "all": "Всички източници"
                 }
             },
             "appSource": {
                 "relation": {
-                    "upstream": "Upstream: {fullName}",
+                    "upstream": "Изходно хранилище: {fullName}",
                     "fork": "Форк: {fullName}",
                     "private-copy": "Частно копие: {fullName}",
                     "link": "Свързано: {fullName}"
@@ -9954,7 +10060,7 @@
                     "changesPaused": "Операторът временно спря промените в приложенията.",
                     "title": "Приложение",
                     "repository": "Хранилище на Работата",
-                    "upstream": "Upstream",
+                    "upstream": "Изходно хранилище",
                     "relationLabel": "Връзка",
                     "readinessLabel": "Готовност",
                     "readiness": {
@@ -9985,7 +10091,7 @@
                     "unavailable": "Данните за приложението не можаха да се заредят в момента.",
                     "builds": "Билдове",
                     "deploy": "Разполагане",
-                    "upstreamTab": "Upstream",
+                    "upstreamTab": "Изходно хранилище",
                     "blueprintLabel": "Blueprint"
                 },
                 "chat": {
@@ -9994,6 +10100,30 @@
                     "button": "Чат за това приложение"
                 },
                 "editAccessRequired": "Нужен ви е достъп за редактиране на тази App Работа, за да опитате отново."
+            },
+            "appChange": {
+                "button": "Поискай промяна",
+                "title": "Поискайте промяна в това приложение",
+                "description": "Опишете промяната със свои думи. Агент я прави в клон и отваря pull request, който да прегледате; нищо не достига до работещото приложение, докато този pull request не бъде слят.",
+                "label": "Какво трябва да се промени?",
+                "placeholder": "Например: добавете превключвател за тъмен режим на страницата с настройки.",
+                "counter": "{count} / {max} знака",
+                "cancel": "Отказ",
+                "submit": "Поискай промяната",
+                "close": "Затвори",
+                "filed": "Промяната е заведена като {slug}.",
+                "openTask": "Отвори задачата",
+                "awaitingOwner": "Тя е заведена за собственика на този App Work, който решава кога да започне.",
+                "cloudPushOff": "Само изпълнение на някой от вашите компютри може да публикува тази промяна; изпълнение в облака я запазва само при себе си, без да я публикува.",
+                "errors": {
+                    "agentRequired": "Все още няма настроен агент, който да променя този App Work. Създайте агент (например от шаблона App Engineer) или задайте някой и опитайте отново.",
+                    "switchOff": "Операторът временно спря промените в приложенията. Вашите задачи и историята са запазени; опитайте отново по-късно.",
+                    "appSpecMissing": "Този App Work все още няма спецификация на приложението. Слейте неговия pull request за настройка и опитайте отново.",
+                    "agentNotEligible": "Този агент не може да променя App Work.",
+                    "notAppWork": "Този Work не е App Work.",
+                    "invalid": "Опишете промяната с 1 до 4000 знака.",
+                    "generic": "Промяната не можа да бъде поискана. Опитайте отново."
+                }
             },
             "builds": {
                 "title": "Билдове",
@@ -10054,7 +10184,7 @@
                     "buildValueNameReserved": "{name} е запазено от Ever Works и не може да бъде подадено на билд. Преименувайте записа в средата.",
                     "buildServicePortRequired": "Услугата за билд {service} се нуждае от порт: Ever Works не знае на кой порт слуша „{image}“.",
                     "verificationDependencyUnsupported": "Проверката все още не може да стартира {kind}. Вместо това проверката се изпълнява в клъстера.",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "Връзката ви с GitHub не може да записва workflow файлове, затова Ever Works не може да добави своя workflow за билд. Свържете GitHub отново и дайте разрешението „workflow“."
                 },
                 "blockedAction": {
                     "reviewPullRequest": "Преглед на pull request",
@@ -10073,7 +10203,7 @@
                     },
                     "diskFull": {
                         "title": "Дисковото пространство свърши",
-                        "suggestion": "Включете „Освобождаване на диска на runner-а“ в настройките на билда или намалете контекста на билда с файл .dockerignore."
+                        "suggestion": "Включете „Освобождаване на диска на runner-а преди билда“ в настройките на билда или намалете контекста на билда с файл .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "Dockerfile се провали на стъпка {step} от {total}",
@@ -10136,7 +10266,7 @@
                     "close": "Затваряне",
                     "trigger": "Задействане",
                     "triggeredBy": "{trigger} — от {name}",
-                    "commit": "Commit",
+                    "commit": "Комит",
                     "commitValue": "{sha} ({branch})",
                     "runner": "Runner",
                     "duration": "Продължителност",
@@ -10220,48 +10350,51 @@
                     "open": "Отваряне на Билдове"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "Настройки на билда",
+                    "title": "Настройки на билда",
+                    "description": "Как се изгражда това приложение. Промените важат за следващия билд.",
+                    "loading": "Зареждане на настройките на билда…",
+                    "loadFailed": "Настройките на билда не можаха да се заредят. Затворете този прозорец и опитайте отново.",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "По-голям runner",
+                        "help": "Само за частни хранилища. Използвайте по-голям runner, когато билдът има нужда от повече памет, отколкото има стандартният. Оставете етикета празен, за да се използва стандартният runner.",
+                        "label": "Етикет на runner-а",
+                        "memory": "Памет (GiB)",
+                        "vcpu": "vCPU (по избор)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "Освобождаване на диска на runner-а преди билда",
+                    "reclaimDiskHelp": "Премахва предварително инсталирани инструменти, които не са нужни на билда, за да се побере голям образ на runner-а.",
+                    "attestations": "Публикуване на подписани удостоверения за произхода на билда",
+                    "attestationsHelp": "Само за публични хранилища. Всеки може да провери къде е изграден образът.",
+                    "allowBuildValuesOnPullRequests": "Изпращане на съхранените стойности за билда към pull request-и",
+                    "allowBuildValuesOnPullRequestsHelp": "По подразбиране е изключено. Тогава pull request-ите от това хранилище се изграждат без съхранените стойности.",
+                    "allowBuildValuesOnPullRequestsWarning": "Всеки код в pull request може да прочете тези стойности, докато се изгражда. Включете това само ако билдът на pull request не може да работи без съхранена стойност.",
+                    "verificationPromptedValuesRequireApproval": "Изискване на одобрение, преди проверка да използва въведените от вас стойности",
+                    "verificationPromptedValuesRequireApprovalHelp": "Проверката получава въведените от вас стойности само когато промяната не засяга нито един файл за билда или след като я одобрите.",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "Използвайте от 1 до 64 букви, цифри, точки, долни черти или тирета.",
+                        "memoryRequired": "Въведете паметта на runner-а. Проверката на паметта има нужда от нея, когато е зададен етикет.",
+                        "memoryRange": "Въведете цяло число от {min} до {max}.",
+                        "vcpuRange": "Въведете цяло число от {min} до {max} или оставете полето празно."
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "Запази",
+                    "cancel": "Отказ",
+                    "saved": "Настройките на билда са запазени. Те важат за следващия билд.",
+                    "saveFailed": "Настройките на билда не можаха да се запазят. Опитайте отново.",
+                    "viewerDisabled": "Само членове, които могат да редактират това приложение, могат да променят настройките на билда му."
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "Първо потвърдете имейл адреса на акаунта си.",
+                    "planRequired": "За Ever Works Apps е нужен платен план.",
+                    "ownerQuarantined": "Приложение на този акаунт е под карантина.",
+                    "capReached": "Този акаунт вече изпълнява толкова приложения в Ever Works Apps, колкото му е позволено.",
+                    "eligibilityUnavailable": "В момента не можа да се провери дали условията са изпълнени; опитайте отново след няколко минути.",
+                    "unknown": "Условията не са изпълнени ({reason})."
+                },
+                "hints": {
+                    "capReachedPaidPlan": "Платеният план позволява повече приложения в Ever Works Apps. Надградете плана си, за да увеличите този лимит."
                 }
             },
             "appDeploy": {

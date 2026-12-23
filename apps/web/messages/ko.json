@@ -6823,23 +6823,129 @@
             "createButton": "워크 생성"
         },
         "workDetail": {
+            "pause": {
+                "badge": "일시 중지됨",
+                "badgeTooltip": "일시 중지됨: 재개할 때까지 이 Work에서 새로운 작업이 시작되지 않습니다",
+                "pause": "일시 중지",
+                "resume": "재개",
+                "dialogTitle": "{name} 일시 중지",
+                "dialogDescription": "이미 실행 중인 것은 끝까지 진행됩니다. 재개할 때까지 이 Work에서는 새로운 것이 시작되지 않습니다(예약된 업데이트, 동기화, 검사, 작업에 대한 에이전트 실행).",
+                "reasonLabel": "메모 (선택 사항)",
+                "reasonPlaceholder": "일시 중지하는 이유",
+                "cancel": "취소",
+                "confirm": "Work 일시 중지",
+                "pausedToast": "{name}이(가) 일시 중지되었습니다",
+                "resumedToast": "{name}이(가) 다시 실행됩니다",
+                "resumedToastReleased": "{name}이(가) 다시 실행되며, {count, plural, other {보류된 실행 #개}}의 보류가 해제되었습니다",
+                "pauseError": "Work를 일시 중지할 수 없습니다",
+                "resumeError": "Work를 재개할 수 없습니다"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "이번 달 지출",
+                "loading": "지출을 불러오는 중…",
+                "unavailable": "지출을 읽을 수 없습니다.",
+                "spend": "지출",
+                "cap": "월간 예산",
+                "remaining": "남은 금액",
+                "noBudget": "이 Work에 설정된 월간 예산이 없습니다.",
+                "unknown": "알 수 없음",
+                "tasksTitle": "이번 달 비용이 가장 많이 든 변경",
+                "tasksHint": "각 변경에 든 비용은 실행 및 영수증과 함께 해당 작업의 비용 섹션에서 확인할 수 있습니다.",
+                "untitledTask": "제목 없는 작업",
+                "openTaskCost": "{title}의 비용 섹션 열기",
+                "alert": {
+                    "75": "예산의 75% 사용됨",
+                    "90": "예산의 90% 사용됨",
+                    "100": "예산에 도달함",
+                    "none": "예산 이내",
+                    "overage": "예산 초과(초과 사용이 허용됨)"
+                }
+            },
+            "appProvisioning": {
+                "title": "프로비저닝",
+                "headline": {
+                    "notStarted": "아직 프로비저닝되지 않았습니다. 프로비저닝은 리포지토리를 검사하고 풀 리퀘스트를 통해 앱 스펙(.works/works.yml)을 작성합니다.",
+                    "blueprintSpec": "필요 없음: 이 앱의 스펙은 Blueprint에서 가져옵니다.",
+                    "autoProvisionOff": "시작되지 않음: 이 App Work를 만들 때 자동 프로비저닝이 꺼졌습니다.",
+                    "awaitingOwner": "Work 소유자가 시작하기를 기다리는 중입니다.",
+                    "queued": "대기 중: 에이전트가 시작되기를 기다리고 있습니다.",
+                    "running": "프로비저닝이 실행 중입니다.",
+                    "inReview": "앱 스펙이 포함된 풀 리퀘스트를 검토할 수 있습니다.",
+                    "blocked": "프로비저닝이 차단되어 작업에서 입력이 필요합니다.",
+                    "succeeded": "프로비저닝되었습니다.",
+                    "cancelled": "마지막 프로비저닝이 취소되었습니다."
+                },
+                "trigger": {
+                    "autoCreate": "App Work가 생성될 때 시작되었습니다.",
+                    "manual": "멤버가 시작했습니다.",
+                    "smokeFailed": "업스트림 동기화 후 스모크 테스트가 실패하여 시작되었습니다.",
+                    "targetUpdated": "배포 대상이 변경되어 시작되었습니다.",
+                    "buildFailed": "병합된 앱 스펙이 빌드 또는 부팅에 실패하여 시작되었습니다."
+                },
+                "status": {
+                    "backlog": "대기열",
+                    "todo": "할 일",
+                    "inProgress": "진행 중",
+                    "inReview": "검토 중",
+                    "blocked": "차단됨",
+                    "done": "완료됨",
+                    "cancelled": "취소됨",
+                    "unknown": "알 수 없음"
+                },
+                "banner": {
+                    "upstreamBroke": "마지막 업스트림 동기화로 인해 이 앱의 스모크 테스트가 실패하게 되었습니다. 다시 프로비저닝하는 작업이 업스트림에서 무엇이 변경되었는지 살펴보고 있습니다."
+                },
+                "awaitingOwnerNote": "시작하면 소유자의 에이전트가 소유자의 자격 증명으로 실행되므로, 소유자만 작업에서 실행을 누를 수 있습니다.",
+                "openTask": "작업 {slug} 열기",
+                "openPullRequest": "풀 리퀘스트 열기",
+                "actions": {
+                    "provision": "프로비저닝",
+                    "reprovision": "다시 프로비저닝",
+                    "restart": "처음부터 다시 시작",
+                    "cancel": "취소"
+                },
+                "dialog": {
+                    "back": "뒤로",
+                    "start": {
+                        "title": "이 App Work를 프로비저닝할까요?",
+                        "description": "에이전트가 리포지토리를 검사하고 .works/works.yml과 .works/overlay/만 작성하는 풀 리퀘스트를 엽니다. 리포지토리의 다른 부분은 변경되지 않으며, 사용자 없이는 아무것도 병합되지 않습니다.",
+                        "confirm": "프로비저닝"
+                    },
+                    "restart": {
+                        "title": "프로비저닝을 처음부터 다시 시작할까요?",
+                        "description": "프로비저닝 작업이 이미 열려 있습니다. 처음부터 다시 시작하면 새 프로비저닝 작업이 등록됩니다. 열려 있는 작업은 그대로 유지되므로 더 이상 필요하지 않으면 취소하세요.",
+                        "confirm": "처음부터 다시 시작"
+                    },
+                    "cancel": {
+                        "title": "프로비저닝을 취소할까요?",
+                        "description": "실행 중인 프로비저닝이 중지되고 해당 작업이 취소됩니다. 이미 푸시된 내용은 브랜치에 남아 있으며, 풀 리퀘스트는 병합되지 않습니다.",
+                        "confirm": "프로비저닝 취소"
+                    }
+                },
+                "toasts": {
+                    "start": "프로비저닝이 시작되었습니다.",
+                    "restart": "프로비저닝이 처음부터 다시 시작되었습니다.",
+                    "cancel": "프로비저닝이 취소되었습니다."
+                },
+                "errors": {
+                    "alreadyProvisioning": "프로비저닝 작업이 이미 열려 있습니다.",
+                    "nothingToCancel": "실행 중인 프로비저닝이 없습니다.",
+                    "cancelRefused": "프로비저닝 작업을 취소할 수 없습니다. 이유를 확인하려면 작업을 여세요.",
+                    "notAppWork": "App Work만 프로비저닝할 수 있습니다.",
+                    "notFound": "이 Work를 찾을 수 없습니다.",
+                    "failed": "작업이 완료되지 않았습니다. 잠시 후 다시 시도하세요."
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "미션",
+                "subtitle": "이 Work와 관련된 내 미션입니다. 미션은 Work를 소유하지 않으며, 여기에는 참조로 표시됩니다.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "생성",
+                    "improves": "개선",
+                    "operates": "운영",
+                    "markets": "홍보",
+                    "researches": "조사",
+                    "retires": "종료"
                 }
             },
             "agentsDropdown": {
@@ -6903,7 +7009,7 @@
                 "deploy": "배포",
                 "members": "멤버",
                 "settings": "설정",
-                "kb": "Memory",
+                "kb": "메모리",
                 "tooltips": {
                     "activity": "활동 피드",
                     "kb": "지식 베이스",
@@ -7407,56 +7513,56 @@
                 "dataRepository": "데이터 리포지토리"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "활동 피드",
                 "subtitle": "이 워크에서 일어나는 모든 일",
                 "noActivity": "아직 활동 없음",
                 "created": "워크 생성",
                 "workCreated": "워크가 성공적으로 생성되었습니다",
                 "justNow": "방금",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "아직 활동이 없습니다",
+                    "body": "생성을 실행하거나, 항목을 추가하거나, 방문자가 올 때까지 기다리면 여기에 이벤트가 표시됩니다."
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "새로 고침",
                     "viewAll": "View all",
                     "loadMore": "Load More",
                     "loadingMore": "Loading…"
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "카테고리로 필터링",
+                    "all": "전체",
+                    "generation": "생성",
+                    "items": "항목",
+                    "deployment": "배포",
+                    "settings": "설정",
+                    "comparisons": "비교",
+                    "communityPr": "커뮤니티 PR",
+                    "users": "사용자",
+                    "submissions": "제출",
+                    "reports": "신고",
+                    "sync": "동기화"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "배포된 사이트의 이벤트를 아직 사용할 수 없습니다",
+                        "disabled": "설정에서 배포된 사이트 동기화가 꺼져 있습니다",
+                        "timeout": "배포된 사이트의 이벤트를 일시적으로 사용할 수 없습니다",
+                        "unauthorized": "배포된 사이트에서 요청을 거부했습니다",
+                        "upstream_5xx": "현재 배포된 사이트에 연결할 수 없습니다",
+                        "network": "배포된 사이트에 연결하는 중 네트워크 오류가 발생했습니다",
+                        "parse_error": "배포된 사이트에서 예기치 않은 응답을 받았습니다"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "마지막으로 성공한 동기화: {time}",
+                    "lastSuccessNever": "동기화된 적이 없습니다. 다음 배포 시 다시 시도합니다.",
                     "action": {
-                        "not_provisioned": "Redeploy the directory site with the latest activity feed endpoint.",
-                        "disabled": "Turn on activity sync in Settings to collect website events.",
-                        "timeout": "Retry refresh or check the deployed site if this keeps happening.",
-                        "unauthorized": "Rotate the activity sync secret, then redeploy the directory site.",
-                        "upstream_5xx": "Check the deployed site logs and retry after it recovers.",
-                        "network": "Check the deployed site URL and network reachability.",
-                        "parse_error": "Redeploy the directory site so it returns the expected activity payload."
+                        "not_provisioned": "최신 활동 피드 엔드포인트가 포함되도록 디렉터리 사이트를 다시 배포하세요.",
+                        "disabled": "웹사이트 이벤트를 수집하려면 설정에서 활동 동기화를 켜세요.",
+                        "timeout": "새로 고침을 다시 시도하거나, 문제가 계속되면 배포된 사이트를 확인하세요.",
+                        "unauthorized": "활동 동기화 시크릿을 교체한 다음 디렉터리 사이트를 다시 배포하세요.",
+                        "upstream_5xx": "배포된 사이트의 로그를 확인하고, 복구된 후 다시 시도하세요.",
+                        "network": "배포된 사이트의 URL과 네트워크 연결 가능 여부를 확인하세요.",
+                        "parse_error": "예상된 활동 페이로드를 반환하도록 디렉터리 사이트를 다시 배포하세요."
                     }
                 },
                 "entry": {
@@ -7472,7 +7578,7 @@
                 "searchPlaceholder": "항목 검색...",
                 "allCategories": "모든 카테고리",
                 "showing": "{total}개 항목 중 {current}개 표시 중",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "잠시만 기다려 주세요. 이 Work의 데이터 리포지토리에서 항목을 불러오는 중입니다…",
                 "noMatch": "검색 조건에 맞는 항목이 없습니다",
                 "source": "소스",
                 "viewOnWebsite": "웹사이트에서 보기",
@@ -7531,9 +7637,9 @@
                     "screenshotError": "스크린샷 캡처 중 오류가 발생했습니다",
                     "featured": "추천 항목",
                     "featuredHelp": "워크에서 이 항목을 추천 항목으로 표시",
-                    "markdown": "Content (Markdown, optional)",
-                    "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
-                    "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
+                    "markdown": "콘텐츠 (Markdown, 선택 사항)",
+                    "markdownPlaceholder": "# 제목\n\n자세한 설명. GitHub Flavored Markdown을 지원합니다.",
+                    "markdownHelp": "항목 상세 페이지에 표시되는 긴 본문입니다. 비워 두면 이름 + 설명 + 소스 URL로 만든 간단한 본문이 사용됩니다. GitHub Flavored Markdown을 지원합니다.",
                     "updateWithPR": "풀 리퀘스트 생성",
                     "updateWithPRHelp": "직접 커밋 대신 풀 리퀘스트로 변경 사항 제출",
                     "cancel": "취소",
@@ -7552,11 +7658,11 @@
                 },
                 "editDisplay": "표시 편집",
                 "editDisplayDescription": "추천 상태를 토글하고 표시 순서를 설정하세요.",
-                "editContent": "Edit content",
+                "editContent": "콘텐츠 편집",
                 "editContentDescription": "이 항목의 긴 본문을 Markdown으로 편집합니다. 데이터 리포지토리의 '<slug>'.md에 기록됩니다.",
-                "editContentSuccess": "Item content updated.",
-                "editContentFailed": "Failed to update item content.",
-                "editContentError": "An error occurred while updating item content.",
+                "editContentSuccess": "항목 콘텐츠가 업데이트되었습니다.",
+                "editContentFailed": "항목 콘텐츠를 업데이트하지 못했습니다.",
+                "editContentError": "항목 콘텐츠를 업데이트하는 중 오류가 발생했습니다.",
                 "orderLabel": "표시 순서 (선택)",
                 "orderHelp": "숫자가 낮을수록 추천/비추천 그룹 내에서 먼저 표시됩니다.",
                 "orderInvalid": "표시 순서는 0 이상의 정수여야 합니다.",
@@ -7938,60 +8044,60 @@
             "upstream": {
                 "tabName": "업스트림 저장소",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "{upstream}에는 하루에 풀 리퀘스트를 {count, plural, other {#개}}까지 열 수 있습니다. 다음 가능 시간: {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "{upstream}에서는 더 이상 풀 리퀘스트를 받지 않습니다. 보관된 상태입니다.",
+                    "collaboratorsOnly": "{upstream}에서는 현재 협업자의 풀 리퀘스트만 받습니다.",
+                    "blocked": "GitHub에서 거부함: 내 계정으로는 {upstream}에 풀 리퀘스트를 열 수 없습니다.",
+                    "networkMismatch": "이 포크는 GitHub에서 더 이상 {upstream}에 연결되어 있지 않습니다.",
+                    "aiNotAccepted": "{upstream}에서는 기여자에게 AI가 생성한 변경 사항을 제출하지 말 것을 요청합니다.",
+                    "dcoRequired": "{upstream}에서는 각 커밋에 본인이 직접 서명(Signed-off-by)해야 합니다. Ever Works는 절대로 대신 서명을 추가하지 않습니다.",
+                    "tooLarge": "이 변경은 너무 커서 업스트림에 제안할 수 없습니다(변경된 줄 {lines}개, 한도 {limit}개). 먼저 더 작은 작업으로 나누세요.",
+                    "rateLimited": "{upstream}에는 하루에 {count, plural, other {풀 리퀘스트 #개}}를 열 수 있습니다. 다음 풀 리퀘스트는 {time}에 열 수 있습니다.",
+                    "doesNotPort": "이 변경은 {upstream}에는 없는 내 포크의 사용자 지정 내용에 의존합니다.",
+                    "checksRed": "{upstream}에서 문서로 안내하는 검사에 실패했습니다: {command}.",
+                    "tooManyExtraFiles": "준비된 변경이 원래 변경보다 더 많은 파일을 수정합니다.",
+                    "connectionScope": "GitHub 연결에 풀 리퀘스트를 열 권한이 필요합니다. GitHub를 다시 연결하세요.",
+                    "notForkPusher": "자신의 GitHub 계정으로 {fork}에 푸시할 수 있는 사람만 업스트림에 제안할 수 있습니다.",
+                    "notFork": "포크만 업스트림에 변경을 제안할 수 있습니다. 이 App Work는 {upstream}에 포크가 아닌 링크로 연결되어 있습니다.",
                     "disabled": "이 워크스페이스에서는 업스트림 풀 리퀘스트가 꺼져 있습니다. 관리자가 켤 수 있습니다.",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "업스트림에 제안하려면 커밋이 하나여야 합니다. 이 변경에는 커밋이 {count, plural, other {#개}} 있습니다.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works가 {upstream}에 하루에 열 수 있는 풀 리퀘스트 한도({count, plural, other {#개}})에 도달했습니다. 다음 가능 시간: {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "이 변경을 업스트림에 제안하려면 먼저 내 포크에 병합되어야 합니다.",
+                    "excludedPath": "이 변경은 {path}을(를) 수정하는데, {upstream}에서는 기여자에게 이를 변경하지 말 것을 요청합니다.",
+                    "secretDetected": "이 변경에 시크릿으로 보이는 내용이 있습니다. 업스트림에 제안하기 전에 제거하세요.",
+                    "notSingleCommit": "업스트림에 제안하려면 커밋이 하나여야 하지만, 이 변경에는 {count, plural, other {커밋 #개}}가 있습니다.",
+                    "fingerprintMismatch": "이 변경은 더 이상 승인된 변경과 같지 않습니다. 검토한 후 다시 승인하세요.",
+                    "approvalExpired": "풀 리퀘스트가 열리기 전에 승인이 만료되었습니다. 다시 승인하세요.",
+                    "timedOut": "준비하는 데 시간이 너무 오래 걸렸습니다.",
+                    "providerUnsupported": "{upstream}의 호스트는 아직 Ever Works에서 풀 리퀘스트를 여는 것을 지원하지 않습니다.",
+                    "publishingOff": "자율성 설정에서 게시가 꺼져 있어 Ever Works가 이 풀 리퀘스트를 열지 않았습니다. 게시를 켠 다음 다시 제안하세요.",
+                    "pullRequestsDisabled": "{upstream}에서 풀 리퀘스트를 꺼 두어 지금은 그곳에 아무것도 열 수 없습니다.",
+                    "outsideContributorCap": "{upstream}에서는 프로젝트 외부 사람이 동시에 열어 둘 수 있는 풀 리퀘스트 수를 제한하며, 이미 그 한도에 도달했습니다. 그곳에 있는 내 풀 리퀘스트 하나를 닫거나 병합한 후 다시 시도하세요.",
+                    "platformCapReached": "Ever Works가 {upstream}에 하루 한도인 {count, plural, other {풀 리퀘스트 #개}}를 모두 열었습니다. 다음 풀 리퀘스트는 {time}에 열 수 있습니다.",
+                    "maintainerOptOut": "{upstream}에서 자동화된 기여를 받지 않겠다고 요청하므로 Ever Works는 그곳에 풀 리퀘스트를 열지 않습니다.",
+                    "deniedUpstream": "Ever Works는 {upstream}에 풀 리퀘스트를 열지 말아 달라는 요청을 받았습니다.",
+                    "reportInvalid": "준비 실행이 결과를 보고하지 않아 아무것도 제안되지 않았습니다. 다시 시도하세요."
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "업스트림 풀 리퀘스트",
+                    "description": "이 App Work에서 업스트림 프로젝트에 제안한 변경 사항과 그곳에서의 상태입니다.",
+                    "theUpstream": "업스트림 프로젝트",
+                    "empty": "아직 업스트림 풀 리퀘스트가 없습니다.",
+                    "loadFailed": "업스트림 풀 리퀘스트를 불러올 수 없습니다. 페이지를 새로 고쳐 다시 시도하세요.",
+                    "privateCopy": "비공개 복사본은 GitHub에서 {upstream}에 연결되어 있지 않으므로 그곳에 풀 리퀘스트를 제안할 수 없습니다. 기여하려면 포크를 사용하세요.",
+                    "draft": "초안",
+                    "openedDirectly": "직접 열림",
+                    "opensInNewTab": "(새 탭에서 열림)",
+                    "head": "{head}에서",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "준비 중",
+                        "needs_signature": "내 서명 필요",
+                        "awaiting_approval": "내 승인 대기 중",
+                        "opening": "여는 중",
+                        "open": "열림",
+                        "merged": "병합됨",
+                        "closed": "닫힘",
+                        "refused": "거부됨",
+                        "failed": "실패",
+                        "expired": "만료됨",
+                        "withdrawn": "철회됨"
                     }
                 }
             },
@@ -8053,22 +8159,22 @@
                     "enableBuildWorkflow": "빌드 워크플로 사용 설정"
                 },
                 "editAccessRequired": "이 작업을 하려면 이 App Work에 대한 편집 권한이 필요합니다.",
-                "resultPullRequestMerged": "동기화 풀 리퀘스트를 병합했습니다({count, plural, other {커밋 #개}})",
+                "resultPullRequestMerged": "{count, plural, =1 {동기화 풀 리퀘스트가 병합되었습니다(커밋 1개)} other {동기화 풀 리퀘스트가 병합되었습니다(커밋 #개)}}",
                 "workflowHold": {
-                    "title": "업스트림에서 워크플로 파일 {count, plural, other {#개}}가 변경되었습니다. 아무것도 동기화하지 않았습니다.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "title": "업스트림 저장소에서 {count, plural, =1 {워크플로 파일 1개} other {워크플로 파일 #개}}를 변경했습니다. 아무것도 동기화되지 않았습니다.",
+                    "incomplete": "업스트림 저장소의 변경 사항이 너무 커서 모든 파일에 워크플로 변경이 있는지 확인할 수 없습니다. 아무것도 동기화되지 않았습니다.",
+                    "explain": "동기화하면 이 워크플로가 이 리포지토리에서 리포지토리의 시크릿을 사용해 실행될 수 있습니다. 먼저 변경 사항을 검토하세요.",
+                    "review": "변경 사항 검토",
+                    "syncAnyway": "그래도 동기화",
+                    "confirm": "그래도 동기화할까요? 이 워크플로는 이 리포지토리의 시크릿을 사용해 실행될 수 있습니다.",
+                    "confirmYes": "예, 그래도 동기화",
+                    "cancel": "취소",
+                    "ownerOnly": "Work 소유자 또는 해당 조직의 소유자만 업스트림 워크플로 변경을 수락할 수 있습니다.",
+                    "released": "이 업스트림 워크플로 변경은 수락되었습니다({ago}).",
+                    "confirmationRequired": "업스트림 저장소에서 워크플로 파일을 변경했습니다. 이 App Work를 동기화하려면 먼저 Work 소유자 또는 해당 조직의 소유자가 변경된 파일을 검토해야 합니다.",
+                    "changed": "검토한 이후 업스트림 저장소가 변경되었습니다. 먼저 새 변경 사항을 검토하세요.",
+                    "noHold": "검토를 기다리는 업스트림 워크플로 변경이 없습니다.",
+                    "ownerRequired": "Work 소유자 또는 해당 조직의 소유자만 업스트림 워크플로 변경을 수락할 수 있습니다."
                 }
             },
             "settings": {
@@ -8916,8 +9022,8 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "loadingStatus": "배포 상태를 불러오는 중...",
+                    "openWebsite": "웹사이트 열기"
                 },
                 "noProviderAlert": {
                     "title": "배포 제공자 없음",
@@ -9066,42 +9172,42 @@
                     "copyButton": "복사"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "사이트 URL / 하위 도메인",
+                    "description": "ever.works에서 관리되는 기본 주소입니다. 커스텀 도메인은 아래에서 추가할 수 있습니다.",
+                    "loading": "하위 도메인을 불러오는 중…",
+                    "loadFailed": "하위 도메인을 불러오지 못했습니다",
+                    "loadFailedHint": "현재 하위 도메인을 사용할 수 없습니다. 보거나 변경하려면 다시 시도하세요.",
+                    "notAllocated": "아직 관리되는 하위 도메인이 없습니다. 다음 배포 시 할당됩니다.",
+                    "currentLabel": "현재 주소",
+                    "openLink": "{url} 열기",
+                    "pendingDnsBadge": "DNS 전파 중",
+                    "liveBadge": "라이브",
+                    "editLabel": "하위 도메인 변경",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "저장",
+                    "saveSuccess": "하위 도메인이 업데이트되었습니다.",
+                    "saveFailed": "하위 도메인을 업데이트하지 못했습니다",
+                    "invalidFormat": "소문자, 숫자, 하이픈을 3~63자로 사용하세요(하이픈으로 시작하거나 끝날 수 없음).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "이 Work의 관리되는 하위 도메인은 읽기 전용입니다."
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "환경 변수",
+                    "description": "배포된 디렉터리가 런타임에 읽는 사이트별 설정입니다(예: Stripe 결제 키). 여기에 나열된 키만 설정할 수 있습니다.",
+                    "placeholderSet": "현재 값을 바꾸려면 새 값을 입력하세요",
+                    "placeholderUnset": "값을 입력하세요",
+                    "saveButton": "저장",
+                    "removeButton": "제거",
+                    "saveAria": "{key} 저장",
+                    "removeAria": "{key} 제거",
+                    "saveSuccess": "환경 변수가 저장되었습니다. 라이브 사이트에 적용하려면 다시 배포하세요.",
+                    "saveFailed": "환경 변수를 저장하지 못했습니다",
+                    "removeSuccess": "환경 변수가 제거되었습니다. 라이브 사이트에 적용하려면 다시 배포하세요.",
+                    "removeFailed": "환경 변수를 제거하지 못했습니다",
+                    "currentSecret": "설정됨 (값 숨김)",
+                    "currentValue": "설정됨: {masked}",
+                    "notSet": "설정 안 됨",
+                    "hint": "다음 배포 시 적용됩니다. 암호화되어 저장되며, 값 전체가 다시 표시되는 일은 없습니다."
                 }
             },
             "kb": {
@@ -9609,66 +9715,66 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "실행 중",
+                "queued": "대기 중",
+                "awaiting": "입력 필요",
+                "failedLast24h": "실패(24시간)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "풀 리퀘스트",
+                "subtitle": "이 Work의 리포지토리 전체에서 {count}개 열려 있음",
+                "loading": "풀 리퀘스트를 불러오는 중…",
+                "noOpen": "이 리포지토리에 열려 있는 풀 리퀘스트가 없습니다.",
+                "repoError": "풀 리퀘스트 목록을 가져올 수 없습니다: {message}",
+                "openExternal": "Git 제공자에서 풀 리퀘스트 #{number} 열기",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "열려 있는 풀 리퀘스트 없음",
+                    "body": "이 Work의 리포지토리에 열린 풀 리퀘스트가 에이전트의 리뷰와 함께 여기에 표시됩니다."
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "기본 리포지토리",
+                    "website": "웹사이트 리포지토리",
+                    "data": "데이터 리포지토리"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "열림",
+                    "merged": "병합됨",
+                    "closed": "닫힘"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "리뷰됨 ({count})",
+                    "notReviewed": "리뷰 안 됨"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "변경 내용을 불러오는 중…",
+                    "refresh": "새로 고침",
+                    "requestReview": "에이전트 리뷰 요청",
+                    "reviews": "에이전트 리뷰",
+                    "noReviews": "이 풀 리퀘스트에 대해 기록된 에이전트 리뷰가 아직 없습니다.",
+                    "fileNotes": "파일 메모 {count}개",
+                    "notPosted": "풀 리퀘스트에 게시되지 않음",
+                    "diff": "변경 내용",
+                    "noDiff": "표시할 파일 변경 내용이 없습니다.",
+                    "truncated": "변경 내용이 잘렸습니다",
+                    "fileTruncated": "잘림"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "풀 리퀘스트를 불러오지 못했습니다",
+                    "diff": "변경 내용을 불러오지 못했습니다",
+                    "review": "에이전트 리뷰를 실행하지 못했습니다"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "외부 활동",
+                "subtitle": "이 Work의 커넥터에서 수집된 이벤트입니다(리포지토리, 트래커, 문서, 채팅, 회의).",
+                "loading": "외부 활동을 불러오는 중…",
+                "empty": "이 Work에 대한 외부 이벤트가 아직 없습니다. 커넥터를 연결하고 이 Work에 커넥터의 채널, 리포지토리 또는 프로젝트를 지정하세요.",
+                "emptyFiltered": "이 Work에 대한 {source}의 외부 이벤트가 없습니다.",
+                "error": "외부 이벤트를 불러오지 못했습니다",
+                "untitled": "제목 없는 이벤트",
+                "openSource": "원본 시스템에서 원본 열기",
                 "filters": {
-                    "all": "All sources"
+                    "all": "모든 소스"
                 }
             },
             "appSource": {
@@ -9712,7 +9818,7 @@
                 },
                 "overview": {
                     "changesPaused": "운영자가 앱 변경을 일시 중지했습니다.",
-                    "title": "App",
+                    "title": "앱",
                     "repository": "Work 리포지토리",
                     "upstream": "업스트림",
                     "relationLabel": "관계",
@@ -9754,6 +9860,30 @@
                     "button": "이 App에 대해 채팅"
                 },
                 "editAccessRequired": "다시 시도하려면 이 App Work에 대한 편집 권한이 필요합니다."
+            },
+            "appChange": {
+                "button": "변경 요청",
+                "title": "이 앱의 변경 요청",
+                "description": "원하는 변경을 자유롭게 설명하세요. 에이전트가 브랜치에서 변경한 다음 검토할 수 있도록 풀 리퀘스트를 엽니다. 해당 풀 리퀘스트가 병합될 때까지 실행 중인 앱에는 아무것도 반영되지 않습니다.",
+                "label": "무엇을 변경할까요?",
+                "placeholder": "예: 설정 페이지에 다크 모드 전환을 추가해 주세요.",
+                "counter": "{count} / {max}자",
+                "cancel": "취소",
+                "submit": "변경 요청하기",
+                "close": "닫기",
+                "filed": "변경이 {slug}(으)로 등록되었습니다.",
+                "openTask": "작업 열기",
+                "awaitingOwner": "이 변경은 App Work 소유자에게 등록되었으며, 언제 시작할지는 소유자가 결정합니다.",
+                "cloudPushOff": "내 컴퓨터 중 하나에서 실행해야만 이 변경을 게시할 수 있습니다. 클라우드 실행은 변경을 해당 환경에만 보관합니다.",
+                "errors": {
+                    "agentRequired": "이 App Work를 변경하도록 설정된 에이전트가 아직 없습니다. 에이전트를 만들거나(예: App Engineer 템플릿 사용) 할당한 다음 다시 시도하세요.",
+                    "switchOff": "운영자가 앱 변경을 일시 중지했습니다. 작업과 기록은 유지됩니다. 나중에 다시 시도하세요.",
+                    "appSpecMissing": "이 App Work에는 아직 앱 스펙이 없습니다. 설정 풀 리퀘스트를 병합한 다음 다시 시도하세요.",
+                    "agentNotEligible": "해당 에이전트는 App Work를 변경할 수 없습니다.",
+                    "notAppWork": "이 Work는 App Work가 아닙니다.",
+                    "invalid": "변경 내용을 1~4,000자로 설명하세요.",
+                    "generic": "변경을 요청할 수 없습니다. 다시 시도하세요."
+                }
             },
             "builds": {
                 "title": "빌드",
@@ -9814,7 +9944,7 @@
                     "buildValueNameReserved": "{name}은(는) Ever Works에서 예약한 이름이므로 빌드에 전달할 수 없습니다. 환경 항목의 이름을 바꾸세요.",
                     "buildServicePortRequired": "빌드 서비스 {service}에 포트가 필요합니다. Ever Works는 \"{image}\"이(가) 어떤 포트에서 수신 대기하는지 알 수 없습니다.",
                     "verificationDependencyUnsupported": "검증에서는 아직 {kind}을(를) 시작할 수 없습니다. 대신 클러스터에서 검사가 실행됩니다.",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "GitHub 연결로 워크플로 파일을 쓸 수 없어 Ever Works가 빌드 워크플로를 추가할 수 없습니다. GitHub를 다시 연결하고 \"workflow\" 권한을 허용하세요."
                 },
                 "blockedAction": {
                     "reviewPullRequest": "풀 리퀘스트 검토",
@@ -9833,7 +9963,7 @@
                     },
                     "diskFull": {
                         "title": "디스크 공간 부족",
-                        "suggestion": "빌드 설정에서 \"러너 디스크 회수\"를 켜거나 .dockerignore 파일로 빌드 컨텍스트를 줄이세요."
+                        "suggestion": "빌드 설정에서 \"빌드 전에 러너 디스크 회수\"를 켜거나 .dockerignore 파일로 빌드 컨텍스트를 줄이세요."
                     },
                     "dockerfileError": {
                         "title": "Dockerfile이 {total}단계 중 {step}단계에서 실패했습니다",
@@ -9980,48 +10110,51 @@
                     "open": "빌드 열기"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "빌드 설정",
+                    "title": "빌드 설정",
+                    "description": "이 앱을 빌드하는 방법입니다. 변경 사항은 다음 빌드부터 적용됩니다.",
+                    "loading": "빌드 설정을 불러오는 중…",
+                    "loadFailed": "빌드 설정을 불러올 수 없습니다. 이 대화 상자를 닫고 다시 시도하세요.",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "더 큰 러너",
+                        "help": "비공개 리포지토리 전용입니다. 빌드에 표준 러너보다 많은 메모리가 필요하면 더 큰 러너를 사용하세요. 표준 러너를 사용하려면 레이블을 비워 두세요.",
+                        "label": "러너 레이블",
+                        "memory": "메모리(GiB)",
+                        "vcpu": "vCPU (선택 사항)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "빌드 전에 러너 디스크 회수",
+                    "reclaimDiskHelp": "빌드에 필요하지 않은 사전 설치된 도구를 제거하여 큰 이미지가 러너에 들어갈 수 있게 합니다.",
+                    "attestations": "빌드 출처 증명(attestation) 게시",
+                    "attestationsHelp": "공개 리포지토리 전용입니다. 누구나 이미지가 어디에서 빌드되었는지 확인할 수 있습니다.",
+                    "allowBuildValuesOnPullRequests": "저장된 빌드 값을 풀 리퀘스트에 전송",
+                    "allowBuildValuesOnPullRequestsHelp": "기본적으로 꺼져 있습니다. 꺼져 있으면 이 리포지토리의 풀 리퀘스트는 저장된 값 없이 빌드됩니다.",
+                    "allowBuildValuesOnPullRequestsWarning": "풀 리퀘스트에 있는 모든 코드는 빌드되는 동안 이 값을 읽을 수 있습니다. 저장된 값 없이는 풀 리퀘스트 빌드가 작동할 수 없는 경우에만 켜세요.",
+                    "verificationPromptedValuesRequireApproval": "검증에서 사용자가 입력한 값을 사용하기 전에 승인 필요",
+                    "verificationPromptedValuesRequireApprovalHelp": "변경이 빌드 파일을 전혀 건드리지 않거나 사용자가 승인한 후에만 검증에 사용자가 입력한 값이 전달됩니다.",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "영문자, 숫자, 마침표, 밑줄 또는 하이픈을 1~64자로 사용하세요.",
+                        "memoryRequired": "러너 메모리를 입력하세요. 레이블이 설정된 경우 메모리 검사에 필요합니다.",
+                        "memoryRange": "{min}에서 {max} 사이의 정수를 입력하세요.",
+                        "vcpuRange": "{min}에서 {max} 사이의 정수를 입력하거나 비워 두세요."
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "저장",
+                    "cancel": "취소",
+                    "saved": "빌드 설정이 저장되었습니다. 다음 빌드부터 적용됩니다.",
+                    "saveFailed": "빌드 설정을 저장할 수 없습니다. 다시 시도하세요.",
+                    "viewerDisabled": "이 앱을 편집할 수 있는 멤버만 빌드 설정을 변경할 수 있습니다."
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "먼저 계정의 이메일 주소를 인증하세요.",
+                    "planRequired": "Ever Works Apps를 사용하려면 유료 플랜이 필요합니다.",
+                    "ownerQuarantined": "이 계정의 앱이 격리되어 있습니다.",
+                    "capReached": "이 계정은 이미 Ever Works Apps에서 허용된 최대 개수의 앱을 실행 중입니다.",
+                    "eligibilityUnavailable": "지금은 자격을 확인할 수 없습니다. 몇 분 후에 다시 시도하세요.",
+                    "unknown": "자격 없음({reason})."
+                },
+                "hints": {
+                    "capReachedPaidPlan": "유료 플랜에서는 Ever Works Apps에서 더 많은 앱을 실행할 수 있습니다. 이 한도를 늘리려면 플랜을 업그레이드하세요."
                 }
             },
             "appDeploy": {

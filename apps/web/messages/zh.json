@@ -6823,23 +6823,129 @@
             "createButton": "创建作品"
         },
         "workDetail": {
+            "pause": {
+                "badge": "已暂停",
+                "badgeTooltip": "已暂停：在恢复之前，此 Work 不会启动任何新内容",
+                "pause": "暂停",
+                "resume": "恢复",
+                "dialogTitle": "暂停 {name}",
+                "dialogDescription": "已在运行的内容会继续完成。在您恢复之前，此 Work 不会启动任何新内容（计划更新、同步、检查、其任务的代理运行）。",
+                "reasonLabel": "备注（可选）",
+                "reasonPlaceholder": "暂停的原因",
+                "cancel": "取消",
+                "confirm": "暂停 Work",
+                "pausedToast": "{name} 已暂停",
+                "resumedToast": "{name} 已恢复运行",
+                "resumedToastReleased": "{name} 已恢复运行，{count, plural, other {# 个暂缓的运行}}已放行",
+                "pauseError": "无法暂停此 Work",
+                "resumeError": "无法恢复此 Work"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "本月支出",
+                "loading": "正在加载支出…",
+                "unavailable": "无法读取支出。",
+                "spend": "已支出",
+                "cap": "每月预算",
+                "remaining": "剩余",
+                "noBudget": "此 Work 未设置每月预算。",
+                "unknown": "未知",
+                "tasksTitle": "本月费用最高的更改",
+                "tasksHint": "每项更改的费用及其运行和明细，可在其任务的“费用”部分查看。",
+                "untitledTask": "未命名任务",
+                "openTaskCost": "打开 {title} 的“费用”部分",
+                "alert": {
+                    "75": "已使用预算的 75%",
+                    "90": "已使用预算的 90%",
+                    "100": "已达到预算",
+                    "none": "在预算范围内",
+                    "overage": "超出预算（允许超额）"
+                }
+            },
+            "appProvisioning": {
+                "title": "预配",
+                "headline": {
+                    "notStarted": "尚未预配。预配会检查仓库，并通过拉取请求写入其应用规范（.works/works.yml）。",
+                    "blueprintSpec": "无需预配：此应用的规范来自其 Blueprint。",
+                    "autoProvisionOff": "未开始：创建此 App Work 时关闭了自动预配。",
+                    "awaitingOwner": "正在等待 Work 所有者启动。",
+                    "queued": "排队中：正在等待其代理启动。",
+                    "running": "预配正在运行。",
+                    "inReview": "包含应用规范的拉取请求已可供审查。",
+                    "blocked": "预配受阻，需要您在任务中提供输入。",
+                    "succeeded": "已预配。",
+                    "cancelled": "上一次预配已取消。"
+                },
+                "trigger": {
+                    "autoCreate": "在创建 App Work 时启动。",
+                    "manual": "由成员启动。",
+                    "smokeFailed": "因上游同步后冒烟测试失败而启动。",
+                    "targetUpdated": "因部署目标发生变化而启动。",
+                    "buildFailed": "因合并后的应用规范构建或启动失败而启动。"
+                },
+                "status": {
+                    "backlog": "待办",
+                    "todo": "待办",
+                    "inProgress": "进行中",
+                    "inReview": "审核中",
+                    "blocked": "受阻",
+                    "done": "完成",
+                    "cancelled": "已取消",
+                    "unknown": "未知"
+                },
+                "banner": {
+                    "upstreamBroke": "上一次上游同步导致此应用的冒烟测试失败。一个重新预配任务正在查看上游发生了哪些变化。"
+                },
+                "awaitingOwnerNote": "启动后会使用所有者的凭据运行所有者的代理，因此只有所有者可以在任务上点击“运行”。",
+                "openTask": "打开任务 {slug}",
+                "openPullRequest": "打开拉取请求",
+                "actions": {
+                    "provision": "预配",
+                    "reprovision": "重新预配",
+                    "restart": "重新开始",
+                    "cancel": "取消"
+                },
+                "dialog": {
+                    "back": "返回",
+                    "start": {
+                        "title": "要预配此 App Work 吗？",
+                        "description": "代理会检查仓库，并创建一个只写入 .works/works.yml 和 .works/overlay/ 的拉取请求。仓库中的其他内容不会更改，没有您的参与，也不会合并任何内容。",
+                        "confirm": "预配"
+                    },
+                    "restart": {
+                        "title": "要重新开始预配吗？",
+                        "description": "已有一个打开的预配任务。重新开始会登记一个新的预配任务；已打开的任务会保持原样，如果不再需要，请将其取消。",
+                        "confirm": "重新开始"
+                    },
+                    "cancel": {
+                        "title": "要取消预配吗？",
+                        "description": "正在运行的预配将停止，其任务将被取消。已推送的内容会保留在其分支上；不会合并任何拉取请求。",
+                        "confirm": "取消预配"
+                    }
+                },
+                "toasts": {
+                    "start": "预配已启动。",
+                    "restart": "预配已重新开始。",
+                    "cancel": "预配已取消。"
+                },
+                "errors": {
+                    "alreadyProvisioning": "已有一个打开的预配任务。",
+                    "nothingToCancel": "没有正在运行的预配。",
+                    "cancelRefused": "无法取消预配任务。请打开该任务查看原因。",
+                    "notAppWork": "只有 App Work 可以预配。",
+                    "notFound": "找不到此 Work。",
+                    "failed": "操作未成功。请稍后重试。"
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "使命",
+                "subtitle": "与此 Work 相关的您的使命。使命从不拥有 Work：这些只是引用。",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "创建",
+                    "improves": "改进",
+                    "operates": "运营",
+                    "markets": "推广",
+                    "researches": "调研",
+                    "retires": "停用"
                 }
             },
             "agentsDropdown": {
@@ -6903,7 +7009,7 @@
                 "deploy": "部署",
                 "members": "成员",
                 "settings": "设置",
-                "kb": "Memory",
+                "kb": "记忆",
                 "tooltips": {
                     "activity": "活动动态",
                     "kb": "知识库",
@@ -7072,7 +7178,7 @@
                         "free": "免费",
                         "pro": "专业版",
                         "standard": "专业版",
-                        "premium": "Unlimited",
+                        "premium": "无限版",
                         "unmetered": "无限"
                     },
                     "usageRequired": "切换到按使用付费以使用此节奏。",
@@ -7407,60 +7513,60 @@
                 "dataRepository": "数据仓库"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "活动动态",
                 "subtitle": "此作品中发生的一切",
                 "noActivity": "尚未有活动",
                 "created": "作品已创建",
                 "workCreated": "作品创建成功",
                 "justNow": "刚刚",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "暂无活动",
+                    "body": "运行一次生成、添加一个项目，或等待访客到来，即可在此处看到事件。"
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "刷新",
                     "viewAll": "View all",
                     "loadMore": "Load More",
                     "loadingMore": "Loading…"
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "按类别筛选",
+                    "all": "全部",
+                    "generation": "生成",
+                    "items": "项目",
+                    "deployment": "部署",
+                    "settings": "设置",
+                    "comparisons": "比较",
+                    "communityPr": "社区 PR",
+                    "users": "用户",
+                    "submissions": "提交",
+                    "reports": "报告",
+                    "sync": "同步"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "已部署站点的事件尚不可用",
+                        "disabled": "已在设置中关闭已部署站点的同步",
+                        "timeout": "已部署站点的事件暂时不可用",
+                        "unauthorized": "已部署站点拒绝了请求",
+                        "upstream_5xx": "当前无法访问已部署站点",
+                        "network": "访问已部署站点时发生网络错误",
+                        "parse_error": "已部署站点返回了意外的响应"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "上次成功同步：{time}",
+                    "lastSuccessNever": "从未同步。将在下次部署时重试。",
                     "action": {
-                        "not_provisioned": "Redeploy the directory site with the latest activity feed endpoint.",
-                        "disabled": "Turn on activity sync in Settings to collect website events.",
-                        "timeout": "Retry refresh or check the deployed site if this keeps happening.",
-                        "unauthorized": "Rotate the activity sync secret, then redeploy the directory site.",
-                        "upstream_5xx": "Check the deployed site logs and retry after it recovers.",
-                        "network": "Check the deployed site URL and network reachability.",
-                        "parse_error": "Redeploy the directory site so it returns the expected activity payload."
+                        "not_provisioned": "请使用最新的活动动态端点重新部署目录站点。",
+                        "disabled": "请在设置中开启活动同步，以收集网站事件。",
+                        "timeout": "请重试刷新；如果问题持续出现，请检查已部署站点。",
+                        "unauthorized": "请轮换活动同步密钥，然后重新部署目录站点。",
+                        "upstream_5xx": "请检查已部署站点的日志，并在其恢复后重试。",
+                        "network": "请检查已部署站点的 URL 和网络可达性。",
+                        "parse_error": "请重新部署目录站点，使其返回预期的活动数据。"
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {已添加 # 项}} {updated, plural, =0 {} other {已更新 # 项}}"
+                    "itemsSummary": "{added, plural, =0 {} other {新增 # 个}} {updated, plural, =0 {} other {更新 # 个}}"
                 }
             },
             "items": {
@@ -7531,9 +7637,9 @@
                     "screenshotError": "捕获截图时发生错误",
                     "featured": "精选项目",
                     "featuredHelp": "在作品中标记此项目为精选",
-                    "markdown": "Content (Markdown, optional)",
-                    "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
-                    "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
+                    "markdown": "内容（Markdown，可选）",
+                    "markdownPlaceholder": "# 标题\n\n详细描述。支持 GitHub Flavored Markdown。",
+                    "markdownHelp": "项目详情页的长篇正文。留空时，将使用由名称 + 描述 + 来源 URL 生成的简短占位内容。支持 GitHub Flavored Markdown。",
                     "updateWithPR": "创建拉取请求",
                     "updateWithPRHelp": "以拉取请求形式提交更改，而不是直接提交",
                     "cancel": "取消",
@@ -7552,11 +7658,11 @@
                 },
                 "editDisplay": "编辑显示",
                 "editDisplayDescription": "切换精选状态并设置显示顺序。",
-                "editContent": "Edit content",
+                "editContent": "编辑内容",
                 "editContentDescription": "编辑此项目的长篇 Markdown 正文。内容会写入数据仓库中的 '<slug>'.md。",
-                "editContentSuccess": "Item content updated.",
-                "editContentFailed": "Failed to update item content.",
-                "editContentError": "An error occurred while updating item content.",
+                "editContentSuccess": "项目内容已更新。",
+                "editContentFailed": "更新项目内容失败。",
+                "editContentError": "更新项目内容时发生错误。",
                 "orderLabel": "显示顺序（可选）",
                 "orderHelp": "较低数字在精选/非精选组中显示更早。",
                 "orderInvalid": "显示顺序必须是大于或等于 0 的整数。",
@@ -7938,60 +8044,60 @@
             "upstream": {
                 "tabName": "上游仓库",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "您每天可在 {upstream} 上创建 {count, plural, other {# 个拉取请求}}。下一个可创建的时间：{time}。",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "{upstream} 已归档，不再接受拉取请求。",
+                    "collaboratorsOnly": "{upstream} 目前只接受协作者的拉取请求。",
+                    "blocked": "GitHub 已拒绝：您的账户无法在 {upstream} 上创建拉取请求。",
+                    "networkMismatch": "此复刻在 GitHub 上已不再与 {upstream} 关联。",
+                    "aiNotAccepted": "{upstream} 要求贡献者不要提交 AI 生成的更改。",
+                    "dcoRequired": "{upstream} 要求您亲自为每个提交签署（Signed-off-by）。Ever Works 绝不会代您添加签署。",
+                    "tooLarge": "此更改过大，无法向上游提议（更改了 {lines} 行；上限为 {limit} 行）。请先将其拆分为更小的任务。",
+                    "rateLimited": "您每天可以在 {upstream} 上创建 {count, plural, other {# 个拉取请求}}。下一个可在 {time} 创建。",
+                    "doesNotPort": "此更改依赖于您的复刻中的自定义内容，而 {upstream} 没有这些内容。",
+                    "checksRed": "{upstream} 在文档中列出的一项检查未通过：{command}。",
+                    "tooManyExtraFiles": "准备好的更改涉及的文件比原始更改更多。",
+                    "connectionScope": "您的 GitHub 连接需要创建拉取请求的权限。请重新连接 GitHub。",
+                    "notForkPusher": "只有其 GitHub 账户能够推送到 {fork} 的人才能向上游提议。",
+                    "notFork": "只有复刻才能向上游提议更改。此 App Work 只是链接到 {upstream}，而不是其复刻。",
                     "disabled": "此工作区已关闭上游拉取请求。管理员可以开启。",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "向上游提议只能包含一个提交，而此更改有 {count, plural, other {# 个提交}}。",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works 已达到在 {upstream} 上每天 {count, plural, other {# 个拉取请求}}的上限。下一个可创建的时间：{time}。",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "此更改必须先合并到您的复刻中，才能向上游提议。",
+                    "excludedPath": "此更改涉及 {path}，而 {upstream} 要求贡献者不要更改它。",
+                    "secretDetected": "此更改中有内容疑似机密。请先将其移除，再向上游提议。",
+                    "notSingleCommit": "向上游提议需要单个提交；此更改有 {count, plural, other {# 个提交}}。",
+                    "fingerprintMismatch": "此更改已不再是获得批准时的更改。请重新查看并再次批准。",
+                    "approvalExpired": "批准在拉取请求创建之前已过期。请再次批准。",
+                    "timedOut": "准备时间过长。",
+                    "providerUnsupported": "{upstream} 的托管平台尚不支持从 Ever Works 创建拉取请求。",
+                    "publishingOff": "您的自主性设置中已关闭发布，因此 Ever Works 没有创建此拉取请求。请开启发布，然后再次提议。",
+                    "pullRequestsDisabled": "{upstream} 已关闭拉取请求，因此目前无法在那里创建任何内容。",
+                    "outsideContributorCap": "{upstream} 限制了项目外部人员可同时打开的拉取请求数量，而您已达到该上限。请在那里关闭或合并您的一个拉取请求，然后重试。",
+                    "platformCapReached": "Ever Works 在 {upstream} 上已达到每日 {count, plural, other {# 个拉取请求}}的上限。下一个可在 {time} 创建。",
+                    "maintainerOptOut": "{upstream} 要求不接收自动化贡献，因此 Ever Works 不会在那里创建拉取请求。",
+                    "deniedUpstream": "Ever Works 已被要求不要在 {upstream} 上创建拉取请求。",
+                    "reportInvalid": "准备运行没有报告其发现，因此未提议任何内容。请重试。"
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "上游拉取请求",
+                    "description": "此 App Work 向上游项目提供的更改，以及它们在那里的状态。",
+                    "theUpstream": "上游项目",
+                    "empty": "尚无上游拉取请求。",
+                    "loadFailed": "无法加载上游拉取请求。请重新加载页面后重试。",
+                    "privateCopy": "私有副本在 GitHub 上未与 {upstream} 关联，因此无法在那里提议拉取请求。如需贡献，请使用复刻。",
+                    "draft": "草稿",
+                    "openedDirectly": "直接创建",
+                    "opensInNewTab": "（在新标签页中打开）",
+                    "head": "来自 {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "准备中",
+                        "needs_signature": "需要您签署",
+                        "awaiting_approval": "等待您批准",
+                        "opening": "正在创建",
+                        "open": "已打开",
+                        "merged": "已合并",
+                        "closed": "已关闭",
+                        "refused": "已拒绝",
+                        "failed": "失败",
+                        "expired": "已过期",
+                        "withdrawn": "已撤回"
                     }
                 }
             },
@@ -8053,22 +8159,22 @@
                     "enableBuildWorkflow": "启用构建工作流"
                 },
                 "editAccessRequired": "您需要此 App Work 的编辑权限才能执行此操作。",
-                "resultPullRequestMerged": "同步拉取请求已合并（{count, plural, other {# 个提交}}）",
+                "resultPullRequestMerged": "{count, plural, =1 {同步拉取请求已合并（1 个提交）} other {同步拉取请求已合并（# 个提交）}}",
                 "workflowHold": {
-                    "title": "上游更改了 {count, plural, other {# 个工作流文件}}。未同步任何内容。",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "title": "上游仓库更改了 {count, plural, =1 {1 个工作流文件} other {# 个工作流文件}}。未同步任何内容。",
+                    "incomplete": "上游仓库的更改过大，无法逐一检查每个文件是否包含工作流更改。未同步任何内容。",
+                    "explain": "同步后，这些工作流可以在此仓库中运行，并可使用此仓库的机密。请先查看更改。",
+                    "review": "查看更改",
+                    "syncAnyway": "仍然同步",
+                    "confirm": "仍要同步吗？这些工作流可以使用此仓库的机密运行。",
+                    "confirmYes": "是，仍然同步",
+                    "cancel": "取消",
+                    "ownerOnly": "只有 Work 所有者或其组织的所有者才能接受上游工作流更改。",
+                    "released": "这些上游工作流更改已被接受（{ago}）。",
+                    "confirmationRequired": "上游仓库更改了工作流文件。必须先由 Work 所有者或其组织的所有者查看这些文件，此 App Work 才能同步。",
+                    "changed": "自您查看之后，上游仓库又有变动。请先查看新的更改。",
+                    "noHold": "没有等待查看的上游工作流更改。",
+                    "ownerRequired": "只有 Work 所有者或其组织的所有者才能接受上游工作流更改。"
                 }
             },
             "settings": {
@@ -8916,8 +9022,8 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "loadingStatus": "正在加载部署状态...",
+                    "openWebsite": "打开网站"
                 },
                 "noProviderAlert": {
                     "title": "无部署提供商",
@@ -9066,42 +9172,42 @@
                     "copyButton": "复制"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "站点 URL / 子域名",
+                    "description": "您在 ever.works 上的默认托管地址。可在下方添加自定义域名。",
+                    "loading": "正在加载子域名…",
+                    "loadFailed": "加载子域名失败",
+                    "loadFailedHint": "当前子域名不可用。请重试以查看或更改。",
+                    "notAllocated": "尚无托管子域名。将在下次部署时分配。",
+                    "currentLabel": "当前地址",
+                    "openLink": "打开 {url}",
+                    "pendingDnsBadge": "DNS 传播中",
+                    "liveBadge": "已上线",
+                    "editLabel": "更改子域名",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "保存",
+                    "saveSuccess": "子域名已更新。",
+                    "saveFailed": "更新子域名失败",
+                    "invalidFormat": "请使用 3-63 个小写字母、数字或连字符（不能以连字符开头或结尾）。",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "此 Work 的托管子域名为只读。"
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "环境变量",
+                    "description": "已部署目录在运行时读取的站点级设置（例如 Stripe 支付密钥）。只能设置此处列出的键。",
+                    "placeholderSet": "输入新值以替换当前值",
+                    "placeholderUnset": "输入值",
+                    "saveButton": "保存",
+                    "removeButton": "移除",
+                    "saveAria": "保存 {key}",
+                    "removeAria": "移除 {key}",
+                    "saveSuccess": "环境变量已保存。请重新部署以将其应用到线上站点。",
+                    "saveFailed": "保存环境变量失败",
+                    "removeSuccess": "环境变量已移除。请重新部署以将其应用到线上站点。",
+                    "removeFailed": "移除环境变量失败",
+                    "currentSecret": "已设置（值已隐藏）",
+                    "currentValue": "已设置：{masked}",
+                    "notSet": "未设置",
+                    "hint": "将在下次部署时应用。以加密方式存储；绝不会再次完整显示值。"
                 }
             },
             "kb": {
@@ -9609,66 +9715,66 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "运行中",
+                "queued": "排队中",
+                "awaiting": "等待输入",
+                "failedLast24h": "失败（24 小时）"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "拉取请求",
+                "subtitle": "此 Work 的各仓库中共有 {count} 个已打开",
+                "loading": "正在加载拉取请求…",
+                "noOpen": "此仓库中没有打开的拉取请求。",
+                "repoError": "无法列出拉取请求：{message}",
+                "openExternal": "在 Git 提供商处打开拉取请求 #{number}",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "没有打开的拉取请求",
+                    "body": "在此 Work 的仓库中创建的拉取请求会显示在这里，并附带代理的审查。"
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "主仓库",
+                    "website": "网站仓库",
+                    "data": "数据仓库"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "已打开",
+                    "merged": "已合并",
+                    "closed": "已关闭"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "已审查 ({count})",
+                    "notReviewed": "未审查"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "正在加载差异…",
+                    "refresh": "刷新",
+                    "requestReview": "请求代理审查",
+                    "reviews": "代理审查",
+                    "noReviews": "此拉取请求尚无代理审查记录。",
+                    "fileNotes": "{count} 条文件备注",
+                    "notPosted": "未发布到拉取请求",
+                    "diff": "差异",
+                    "noDiff": "没有可显示的文件更改。",
+                    "truncated": "差异已截断",
+                    "fileTruncated": "已截断"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "加载拉取请求失败",
+                    "diff": "加载差异失败",
+                    "review": "运行代理审查失败"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "外部活动",
+                "subtitle": "从此 Work 的连接器导入的事件：仓库、跟踪器、文档、聊天和会议。",
+                "loading": "正在加载外部活动…",
+                "empty": "此 Work 尚无外部事件。请连接一个连接器，并在此 Work 上认领其频道、仓库或项目。",
+                "emptyFiltered": "此 Work 没有来自 {source} 的外部事件。",
+                "error": "加载外部事件失败",
+                "untitled": "未命名事件",
+                "openSource": "在来源系统中打开原始内容",
                 "filters": {
-                    "all": "All sources"
+                    "all": "所有来源"
                 }
             },
             "appSource": {
@@ -9712,7 +9818,7 @@
                 },
                 "overview": {
                     "changesPaused": "运营方已暂停对应用的更改。",
-                    "title": "App",
+                    "title": "应用",
                     "repository": "Work 仓库",
                     "upstream": "上游仓库",
                     "relationLabel": "关系",
@@ -9754,6 +9860,30 @@
                     "button": "就此 App 进行对话"
                 },
                 "editAccessRequired": "您需要此 App Work 的编辑权限才能重试。"
+            },
+            "appChange": {
+                "button": "请求更改",
+                "title": "请求更改此应用",
+                "description": "请用您自己的话描述更改。代理会在分支上进行更改，并创建一个拉取请求供您审查；在该拉取请求合并之前，任何内容都不会影响正在运行的应用。",
+                "label": "需要更改什么？",
+                "placeholder": "例如：在设置页面添加深色模式开关。",
+                "counter": "{count} / {max} 个字符",
+                "cancel": "取消",
+                "submit": "提交更改请求",
+                "close": "关闭",
+                "filed": "更改已登记为 {slug}。",
+                "openTask": "打开任务",
+                "awaitingOwner": "它已提交给此 App Work 的所有者，由其决定何时开始。",
+                "cloudPushOff": "只有在您的某台计算机上的运行才能发布此更改；云端运行只会将其保留在自身环境中。",
+                "errors": {
+                    "agentRequired": "尚未设置可更改此 App Work 的代理。请创建一个（例如使用 App Engineer 模板）或分配一个，然后重试。",
+                    "switchOff": "运营方已暂停对应用的更改。您的任务和历史记录均已保留；请稍后重试。",
+                    "appSpecMissing": "此 App Work 尚无应用规范。请合并其设置拉取请求，然后重试。",
+                    "agentNotEligible": "该代理无法更改 App Work。",
+                    "notAppWork": "此 Work 不是 App Work。",
+                    "invalid": "请用 1 到 4,000 个字符描述更改。",
+                    "generic": "无法请求该更改。请重试。"
+                }
             },
             "builds": {
                 "title": "构建",
@@ -9814,7 +9944,7 @@
                     "buildValueNameReserved": "{name} 是 Ever Works 的保留名称，无法传递给构建。请重命名该环境条目。",
                     "buildServicePortRequired": "构建服务 {service} 需要一个端口：Ever Works 不知道“{image}”监听哪个端口。",
                     "verificationDependencyUnsupported": "验证暂时无法启动 {kind}。此检查将改为在集群上运行。",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "您的 GitHub 连接无法写入工作流文件，因此 Ever Works 无法添加其构建工作流。请重新连接 GitHub，并允许“workflow”权限。"
                 },
                 "blockedAction": {
                     "reviewPullRequest": "审查拉取请求",
@@ -9833,7 +9963,7 @@
                     },
                     "diskFull": {
                         "title": "磁盘空间不足",
-                        "suggestion": "在构建设置中开启“回收运行器磁盘”，或使用 .dockerignore 文件缩小构建上下文。"
+                        "suggestion": "在构建设置中开启“构建前回收运行器磁盘”，或使用 .dockerignore 文件缩小构建上下文。"
                     },
                     "dockerfileError": {
                         "title": "Dockerfile 在第 {step} 步（共 {total} 步）失败",
@@ -9980,48 +10110,51 @@
                     "open": "打开构建"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "构建设置",
+                    "title": "构建设置",
+                    "description": "此应用的构建方式。更改将应用于下一次构建。",
+                    "loading": "正在加载构建设置…",
+                    "loadFailed": "无法加载构建设置。请关闭此对话框后重试。",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "更大的运行器",
+                        "help": "仅限私有仓库。当构建需要的内存超过标准运行器时，请使用更大的运行器。将标签留空即可使用标准运行器。",
+                        "label": "运行器标签",
+                        "memory": "内存 (GiB)",
+                        "vcpu": "vCPU（可选）"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "构建前回收运行器磁盘",
+                    "reclaimDiskHelp": "移除构建不需要的预装工具，以便大型镜像能够放入运行器。",
+                    "attestations": "发布构建来源证明（attestation）",
+                    "attestationsHelp": "仅限公开仓库。任何人都可以查看镜像是在哪里构建的。",
+                    "allowBuildValuesOnPullRequests": "将存储的构建值发送给拉取请求",
+                    "allowBuildValuesOnPullRequestsHelp": "默认关闭。关闭时，来自此仓库的拉取请求在构建时不使用存储的值。",
+                    "allowBuildValuesOnPullRequestsWarning": "拉取请求中的任何代码在构建时都可以读取这些值。仅当拉取请求的构建在没有存储值的情况下无法运行时，才开启此项。",
+                    "verificationPromptedValuesRequireApproval": "验证使用按提示输入的值之前需要批准",
+                    "verificationPromptedValuesRequireApprovalHelp": "只有当更改未涉及任何构建文件，或在您批准之后，验证才会获得您按提示输入的值。",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "请使用 1 到 64 个字母、数字、点、下划线或连字符。",
+                        "memoryRequired": "请输入运行器内存。设置标签后，内存检查需要此值。",
+                        "memoryRange": "请输入 {min} 到 {max} 之间的整数。",
+                        "vcpuRange": "请输入 {min} 到 {max} 之间的整数，或留空。"
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "保存",
+                    "cancel": "取消",
+                    "saved": "构建设置已保存。将应用于下一次构建。",
+                    "saveFailed": "无法保存构建设置。请重试。",
+                    "viewerDisabled": "只有可以编辑此应用的成员才能更改其构建设置。"
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "请先验证您账户的电子邮件地址。",
+                    "planRequired": "Ever Works Apps 需要付费套餐。",
+                    "ownerQuarantined": "此账户的一个应用已被隔离。",
+                    "capReached": "此账户在 Ever Works Apps 上运行的应用数量已达到允许的上限。",
+                    "eligibilityUnavailable": "目前无法检查资格；请几分钟后重试。",
+                    "unknown": "不符合条件（{reason}）。"
+                },
+                "hints": {
+                    "capReachedPaidPlan": "付费套餐允许在 Ever Works Apps 上运行更多应用。请升级您的套餐以提高此上限。"
                 }
             },
             "appDeploy": {
