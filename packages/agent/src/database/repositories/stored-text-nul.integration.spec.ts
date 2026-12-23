@@ -1,11 +1,14 @@
 import { DataSource } from 'typeorm';
 import { agentTestDatabaseEngines } from '../__tests__/agent-database-engines.test-helpers';
+import { ActivityLog } from '../../entities/activity-log.entity';
+import { ActivityActionType, ActivityStatus } from '../../entities/activity-log.types';
 import { AgentRunLog } from '../../entities/agent-run-log.entity';
 import { Conversation } from '../../entities/conversation.entity';
 import { ConversationMessage } from '../../entities/conversation-message.entity';
 import { Task } from '../../entities/task.entity';
 import { TaskChatMessage } from '../../entities/task-chat-message.entity';
 import { User } from '../../entities/user.entity';
+import { ActivityLogRepository } from './activity-log.repository';
 import { AgentRunLogRepository } from './agent-run-log.repository';
 import { ConversationRepository } from './conversation.repository';
 import { TaskChatMessageRepository } from './task-side.repositories';
@@ -126,6 +129,30 @@ describe.each(agentTestDatabaseEngines())(
                 'One more fix.',
                 'Done.',
             ]);
+        });
+
+        it('stores an activity summary and its update without it', async () => {
+            const rows = dataSource.getRepository(ActivityLog);
+            const activity = new ActivityLogRepository(rows);
+
+            const entry = await activity.create({
+                userId,
+                actionType: ActivityActionType.GENERATION,
+                action: 'item_submitted',
+                status: ActivityStatus.COMPLETED,
+                summary: 'New item:\u0000 Weekly planner',
+            });
+            expect((await rows.findOneByOrFail({ id: entry.id })).summary).toBe(
+                'New item: Weekly planner',
+            );
+
+            await activity.update(entry.id, { summary: 'Item\u0000 approved' });
+            expect((await rows.findOneByOrFail({ id: entry.id })).summary).toBe('Item approved');
+
+            await activity.update(entry.id, { status: ActivityStatus.FAILED });
+            const kept = await rows.findOneByOrFail({ id: entry.id });
+            expect(kept.summary).toBe('Item approved');
+            expect(kept.status).toBe(ActivityStatus.FAILED);
         });
     },
 );

@@ -4,6 +4,7 @@ import { Brackets, Repository, type SelectQueryBuilder } from 'typeorm';
 import { ActivityLog } from '../../entities/activity-log.entity';
 import { buildCaseInsensitiveLikeClause, prepareCaseInsensitiveContainsPattern } from '../utils';
 import { ownershipSqlPredicate, type OwnershipScope } from '../ownership-scope';
+import { withoutNulCharacters } from '../../utils/sanitize.util';
 import type {
     ActivityLogQueryOptions,
     ActivityActionType,
@@ -88,6 +89,17 @@ function toSqliteStoredTimestamp(key: string): string {
 /** The shape `encodeFeedCursor` mints and `decodeFeedCursor` accepts. */
 const FEED_SORT_KEY = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?$/;
 
+/**
+ * The row as it is stored. A summary can carry a website's or a tool's text,
+ * and PostgreSQL refuses a NUL character in it.
+ */
+function withStorableSummary<T extends { summary?: string }>(data: T): T {
+    if (typeof data.summary !== 'string') {
+        return data;
+    }
+    return { ...data, summary: withoutNulCharacters(data.summary) };
+}
+
 @Injectable()
 export class ActivityLogRepository {
     constructor(
@@ -100,14 +112,14 @@ export class ActivityLogRepository {
         overrides?: { createdAt?: Date },
     ): Promise<ActivityLog> {
         const entry = this.repository.create({
-            ...data,
+            ...withStorableSummary(data),
             ...(overrides?.createdAt ? { createdAt: overrides.createdAt } : {}),
         });
         return this.repository.save(entry);
     }
 
     async update(id: string, data: Partial<ActivityLog>): Promise<ActivityLog | null> {
-        await this.repository.update(id, data);
+        await this.repository.update(id, withStorableSummary(data));
         return this.findById(id);
     }
 
