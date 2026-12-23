@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { Sparkles } from 'lucide-react';
+import { TextArrow } from '@/components/ui/text-arrow';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { listAstTemplates } from '@/lib/api/agent-templates';
@@ -29,8 +30,8 @@ export default async function SkillTemplatesPage() {
                 href={ROUTES.DASHBOARD_AGENTS_SKILLS}
                 className="text-xs text-text-muted hover:text-text"
             >
-                <span aria-hidden className="inline-block rtl:-scale-x-100">
-                    ←
+                <span aria-hidden>
+                    <TextArrow to="back" />
                 </span>{' '}
                 {t('title')}
             </Link>
