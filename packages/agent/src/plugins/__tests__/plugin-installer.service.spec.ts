@@ -43,6 +43,16 @@ describe('PluginInstallerService (EW-693)', () => {
         await fs.rm(installDir, { recursive: true, force: true }).catch(() => {});
     });
 
+    async function pluginIdsOfRepository(): Promise<string[]> {
+        const folder = path.resolve(__dirname, '../../../../plugins');
+        const entries = await fs.readdir(folder, { withFileTypes: true });
+        const names = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+        const files = names.map((name) => path.join(folder, name, 'package.json'));
+        const contents = await Promise.all(files.map((file) => fs.readFile(file, 'utf-8')));
+        const ids = contents.map((content) => JSON.parse(content).everworks?.plugin?.id);
+        return ids.filter(Boolean);
+    }
+
     function makePluginRepo(rows: Record<string, Partial<PluginEntity>> = {}) {
         const state: Record<string, Partial<PluginEntity>> = { ...rows };
         const repo: Partial<PluginRepository> = {
@@ -292,6 +302,20 @@ describe('PluginInstallerService (EW-693)', () => {
 
             expect(pacote.manifestCalls).toEqual([]);
             expect(pluginRepo.updateInstallState).not.toHaveBeenCalled();
+        });
+
+        it('install() asks the registry for every plugin of this repository', async () => {
+            const pluginIds = await pluginIdsOfRepository();
+            const pacote = makePacoteStub();
+            const installer = makeInstaller({ pacote });
+
+            for (const pluginId of pluginIds) {
+                await installer.install({ pluginId }).catch(() => undefined);
+            }
+
+            const expected = pluginIds.map((id) => `@ever-works/${id}-plugin@latest`);
+            expect(pluginIds.length).toBeGreaterThan(100);
+            expect(pacote.manifestCalls).toEqual(expected);
         });
 
         it('warmupFromDb() goes on after a row with a version that is not valid', async () => {
