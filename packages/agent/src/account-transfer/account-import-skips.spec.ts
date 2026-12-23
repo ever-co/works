@@ -12,11 +12,11 @@ function skill(slug: string, ownerType: ExportedSkill['ownerType'] = 'tenant'): 
 }
 
 function counterWith(takenAgents: string[], takenSkills: string[]) {
-    const isImportSlugTaken = jest.fn(async (_userId: string, envelope: ExportedAgent) =>
-        takenAgents.includes(envelope.identity.slug),
+    const isImportSlugTaken = jest.fn((_userId: string, envelope: ExportedAgent) =>
+        Promise.resolve(takenAgents.includes(envelope.identity.slug)),
     );
-    const isAccountSlugTaken = jest.fn(async (_userId: string, input: { slug?: string }) =>
-        takenSkills.includes(input.slug ?? ''),
+    const isAccountSlugTaken = jest.fn((_userId: string, input: { slug?: string }) =>
+        Promise.resolve(takenSkills.includes(input.slug ?? '')),
     );
     const agentExport = { isImportSlugTaken } as unknown as AgentExportService;
     const skills = { isAccountSlugTaken } as unknown as SkillsService;
