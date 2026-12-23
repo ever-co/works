@@ -4361,7 +4361,8 @@
                 "weekday": "{day, select, sun {Todos los domingos} mon {Todos los lunes} tue {Todos los martes} wed {Todos los miércoles} thu {Todos los jueves} fri {Todos los viernes} other {Todos los sábados}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "El día {day} de cada mes",
-                "whenAt": "{when} a las {time}"
+                "whenAt": "{when} a las {time}",
+                "whenAtMinute": "{when}, en el minuto {minute}"
             },
             "statuses": {
                 "active": "Activo",

@@ -13213,7 +13213,8 @@
                 "weekday": "{day, select, sun {毎週日曜日} mon {毎週月曜日} tue {毎週火曜日} wed {毎週水曜日} thu {毎週木曜日} fri {毎週金曜日} other {毎週土曜日}}",
                 "weeksOn": "{weeks}（{days}）",
                 "monthDay": "毎月{day}日",
-                "whenAt": "{when} {time}"
+                "whenAt": "{when} {time}",
+                "whenAtMinute": "{when}、{minute}分に実行"
             },
             "statuses": {
                 "active": "アクティブ",

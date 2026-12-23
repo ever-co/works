@@ -13213,7 +13213,8 @@
                 "weekday": "{day, select, sun {Her pazar} mon {Her pazartesi} tue {Her salı} wed {Her çarşamba} thu {Her perşembe} fri {Her cuma} other {Her cumartesi}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "Her ayın {day}. günü",
-                "whenAt": "{when} saat {time}"
+                "whenAt": "{when} saat {time}",
+                "whenAtMinute": "{when}, {minute}. dakikada"
             },
             "statuses": {
                 "active": "Aktif",

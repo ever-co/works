@@ -4,7 +4,8 @@ export type CadenceUnit = 'minutes' | 'hours' | 'days' | 'weeks' | 'months';
 export type Cadence =
     | { kind: 'manual' }
     | { kind: 'event' }
-    | { kind: 'every'; unit: CadenceUnit; count: number; at: string | null }
+    /** `minute` is set for hours that do not start on the full hour. */
+    | { kind: 'every'; unit: CadenceUnit; count: number; at: string | null; minute?: number }
     /** `days` counts from Sunday = 0. */
     | { kind: 'weekdays'; weeks: number; days: number[]; at: string | null }
     | { kind: 'monthDay'; day: number; at: string | null };
@@ -32,6 +33,12 @@ const MONDAY_TO_FRIDAY = [1, 2, 3, 4, 5];
 
 function every(count: number, unit: CadenceUnit, at: string | null = null): Cadence {
     return { kind: 'every', unit, count, at };
+}
+
+/** Every so many hours, at this minute of the hour. */
+function everyHours(count: number, minute: number): Cadence {
+    const hours = every(count, 'hours');
+    return minute === 0 ? hours : { ...hours, minute };
 }
 
 /** The number a field holds, or `null` when it is anything else or out of range. */
@@ -88,7 +95,7 @@ function parseCronStep(minuteField: string, hourField: string): Cadence | null {
     const minute = numberIn(minuteField, 0, 59);
     if (minute !== null) {
         const hours = cronStep(hourField, 23);
-        return hours === null ? null : every(hours, 'hours');
+        return hours === null ? null : everyHours(hours, minute);
     }
     const minutes = cronStep(minuteField, 59);
     const isEveryHour = hourField === '*';
@@ -192,8 +199,22 @@ function plainRule({ unit, count, at }: RuleBase): Cadence | null {
     return isWithinTheDay && at !== null ? null : every(count, unit, at);
 }
 
+/** `FREQ=HOURLY;BYMINUTE=17`: the only rule that names a minute without an hour. */
+function hourlyRule(parts: Map<string, string>): Cadence | null {
+    const count = numberIn(parts.get('INTERVAL') ?? '1', 1, 999);
+    const minute = numberIn(parts.get('BYMINUTE'), 0, 59);
+    const hasOtherParts = ['BYHOUR', 'BYDAY', 'BYMONTHDAY'].some((name) => parts.has(name));
+    if (count === null || minute === null || hasOtherParts) {
+        return null;
+    }
+    return everyHours(count, minute);
+}
+
 function parseRule(rule: string): Cadence | null {
     const parts = ruleParts(rule);
+    if (parts?.get('FREQ') === 'HOURLY' && parts.has('BYMINUTE')) {
+        return hourlyRule(parts);
+    }
     const base = parts && ruleBase(parts);
     if (!base) {
         return null;

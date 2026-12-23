@@ -4361,7 +4361,8 @@
                 "weekday": "{day, select, sun {Всяка неделя} mon {Всеки понеделник} tue {Всеки вторник} wed {Всяка сряда} thu {Всеки четвъртък} fri {Всеки петък} other {Всяка събота}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "Всеки месец, ден {day}",
-                "whenAt": "{when} в {time}"
+                "whenAt": "{when} в {time}",
+                "whenAtMinute": "{when}, в минута {minute}"
             },
             "statuses": {
                 "active": "Активен",

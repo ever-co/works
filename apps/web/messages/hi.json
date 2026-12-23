@@ -13213,7 +13213,8 @@
                 "weekday": "{day, select, sun {हर रविवार} mon {हर सोमवार} tue {हर मंगलवार} wed {हर बुधवार} thu {हर गुरुवार} fri {हर शुक्रवार} other {हर शनिवार}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "हर महीने की {day} तारीख को",
-                "whenAt": "{when} {time} बजे"
+                "whenAt": "{when} {time} बजे",
+                "whenAtMinute": "{when}, मिनट {minute} पर"
             },
             "statuses": {
                 "active": "सक्रिय",

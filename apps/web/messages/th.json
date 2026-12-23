@@ -13213,7 +13213,8 @@
                 "weekday": "{day, select, sun {ทุกวันอาทิตย์} mon {ทุกวันจันทร์} tue {ทุกวันอังคาร} wed {ทุกวันพุธ} thu {ทุกวันพฤหัสบดี} fri {ทุกวันศุกร์} other {ทุกวันเสาร์}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "ทุกเดือน วันที่ {day}",
-                "whenAt": "{when} เวลา {time}"
+                "whenAt": "{when} เวลา {time}",
+                "whenAtMinute": "{when} ในนาทีที่ {minute}"
             },
             "statuses": {
                 "active": "ใช้งานอยู่",

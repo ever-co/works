@@ -13213,7 +13213,8 @@
                 "weekday": "{day, select, sun {매주 일요일} mon {매주 월요일} tue {매주 화요일} wed {매주 수요일} thu {매주 목요일} fri {매주 금요일} other {매주 토요일}}",
                 "weeksOn": "{weeks}({days})",
                 "monthDay": "매월 {day}일",
-                "whenAt": "{when} {time}"
+                "whenAt": "{when} {time}",
+                "whenAtMinute": "{when} {minute}분에"
             },
             "statuses": {
                 "active": "활성",

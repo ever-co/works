@@ -4687,7 +4687,8 @@
                 "weekday": "{day, select, sun {Every Sunday} mon {Every Monday} tue {Every Tuesday} wed {Every Wednesday} thu {Every Thursday} fri {Every Friday} other {Every Saturday}}",
                 "weeksOn": "{weeks} on {days}",
                 "monthDay": "Monthly on day {day}",
-                "whenAt": "{when} at {time}"
+                "whenAt": "{when} at {time}",
+                "whenAtMinute": "{when} at minute {minute}"
             },
             "statuses": {
                 "active": "Active",

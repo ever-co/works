@@ -13213,7 +13213,8 @@
                 "weekday": "{day, select, sun {Щонеділі} mon {Щопонеділка} tue {Щовівторка} wed {Щосереди} thu {Щочетверга} fri {Щоп’ятниці} other {Щосуботи}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "Щомісяця {day}-го числа",
-                "whenAt": "{when} о {time}"
+                "whenAt": "{when} о {time}",
+                "whenAtMinute": "{when}, на {minute}-й хвилині"
             },
             "statuses": {
                 "active": "Активний",
