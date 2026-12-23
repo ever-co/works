@@ -31,6 +31,9 @@ vi.mock('next-intl/server', async () => {
             ),
     };
 });
+vi.mock('@/i18n/navigation', () => ({
+    Link: ({ children }: { children?: React.ReactNode }) => <a>{children}</a>,
+}));
 vi.mock('@/lib/api/budgets', () => ({
     budgetsAPI: {
         getSummary: () => Promise.resolve(SUMMARY),
