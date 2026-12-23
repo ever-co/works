@@ -1100,6 +1100,14 @@
                     "not-found": "This Work can no longer be found — it may have been deleted.",
                     "unreachable": "Stopped following: the server has not answered for a while. The generation keeps running on the server."
                 },
+                "providers": {
+                    "pipeline": "Pipeline",
+                    "ai": "AI provider",
+                    "search": "Search",
+                    "contentExtractor": "Content extractor",
+                    "screenshot": "Screenshot",
+                    "line": "{provider}: {message}"
+                },
                 "errors": {
                     "start": "Generation failed to start. Please try again.",
                     "generation": "The generation stopped with an error."

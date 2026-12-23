@@ -1091,6 +1091,14 @@
                     "not-found": "Work ini tidak dapat ditemukan lagi. Mungkin sudah dihapus.",
                     "unreachable": "Pemantauan berhenti: server sudah beberapa waktu tidak merespons. Pembuatan konten tetap berjalan di server."
                 },
+                "providers": {
+                    "pipeline": "Pipeline",
+                    "ai": "Penyedia AI",
+                    "search": "Pencarian",
+                    "contentExtractor": "Ekstraktor konten",
+                    "screenshot": "Tangkapan layar",
+                    "line": "{provider}: {message}"
+                },
                 "errors": {
                     "start": "Pembuatan konten gagal dimulai. Harap coba lagi.",
                     "generation": "Pembuatan konten terhenti karena kesalahan."

@@ -1091,6 +1091,14 @@
                     "not-found": "この Work は見つからなくなりました。削除された可能性があります。",
                     "unreachable": "追跡を停止しました。サーバーからしばらく応答がありません。生成はサーバー上で続いています。"
                 },
+                "providers": {
+                    "pipeline": "パイプライン",
+                    "ai": "AI プロバイダー",
+                    "search": "検索",
+                    "contentExtractor": "コンテンツ エクストラクター",
+                    "screenshot": "スクリーンショット",
+                    "line": "{provider}: {message}"
+                },
                 "errors": {
                     "start": "生成を開始できませんでした。もう一度お試しください。",
                     "generation": "エラーが発生し、生成が停止しました。"

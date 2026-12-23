@@ -1091,6 +1091,14 @@
                     "not-found": "Dieses Work ist nicht mehr auffindbar. Möglicherweise wurde es gelöscht.",
                     "unreachable": "Wird nicht mehr verfolgt: Der Server antwortet seit einiger Zeit nicht. Die Generierung läuft auf dem Server weiter."
                 },
+                "providers": {
+                    "pipeline": "Pipeline",
+                    "ai": "KI-Anbieter",
+                    "search": "Suche",
+                    "contentExtractor": "Inhalts-Extraktor",
+                    "screenshot": "Screenshot",
+                    "line": "{provider}: {message}"
+                },
                 "errors": {
                     "start": "Die Generierung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.",
                     "generation": "Die Generierung wurde wegen eines Fehlers gestoppt."

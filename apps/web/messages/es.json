@@ -1091,6 +1091,14 @@
                     "not-found": "Ya no se encuentra este Work. Es posible que se haya eliminado.",
                     "unreachable": "Seguimiento interrumpido: el servidor lleva un rato sin responder. La generación continúa en el servidor."
                 },
+                "providers": {
+                    "pipeline": "Pipeline",
+                    "ai": "Proveedor de IA",
+                    "search": "Búsqueda",
+                    "contentExtractor": "Extractor de contenido",
+                    "screenshot": "Captura de pantalla",
+                    "line": "{provider}: {message}"
+                },
                 "errors": {
                     "start": "No se pudo iniciar la generación. Inténtalo de nuevo.",
                     "generation": "La generación se detuvo por un error."

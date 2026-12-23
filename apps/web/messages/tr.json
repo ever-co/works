@@ -1091,6 +1091,14 @@
                     "not-found": "Bu Work artık bulunamıyor. Silinmiş olabilir.",
                     "unreachable": "İzleme durdu: sunucu bir süredir yanıt vermiyor. Üretim sunucuda devam ediyor."
                 },
+                "providers": {
+                    "pipeline": "İş akışı",
+                    "ai": "AI sağlayıcısı",
+                    "search": "Arama",
+                    "contentExtractor": "İçerik çıkarıcı",
+                    "screenshot": "Ekran görüntüsü",
+                    "line": "{provider}: {message}"
+                },
                 "errors": {
                     "start": "İçerik üretimi başlatılamadı. Lütfen tekrar deneyin.",
                     "generation": "İçerik üretimi bir hata nedeniyle durdu."

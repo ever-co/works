@@ -1091,6 +1091,14 @@
                     "not-found": "Không còn tìm thấy Work này nữa. Có thể Work đã bị xóa.",
                     "unreachable": "Đã ngừng theo dõi: máy chủ đã không phản hồi trong một lúc. Quá trình tạo nội dung vẫn tiếp tục trên máy chủ."
                 },
+                "providers": {
+                    "pipeline": "Đường ống",
+                    "ai": "Nhà cung cấp AI",
+                    "search": "Tìm kiếm",
+                    "contentExtractor": "Trình trích xuất nội dung",
+                    "screenshot": "Chụp màn hình",
+                    "line": "{provider}: {message}"
+                },
                 "errors": {
                     "start": "Không thể bắt đầu tạo nội dung. Vui lòng thử lại.",
                     "generation": "Quá trình tạo nội dung đã dừng do lỗi."

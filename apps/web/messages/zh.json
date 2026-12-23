@@ -1091,6 +1091,14 @@
                     "not-found": "已找不到此 Work，它可能已被删除。",
                     "unreachable": "已停止跟踪：服务器已有一段时间没有响应。生成仍在服务器上继续。"
                 },
+                "providers": {
+                    "pipeline": "管道",
+                    "ai": "AI 提供商",
+                    "search": "搜索",
+                    "contentExtractor": "内容提取器",
+                    "screenshot": "截图",
+                    "line": "{provider}：{message}"
+                },
                 "errors": {
                     "start": "生成未能启动。请重试。",
                     "generation": "生成因错误而停止。"

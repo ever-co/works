@@ -1091,6 +1091,14 @@
                     "not-found": "Questo Work non si trova più. Potrebbe essere stato eliminato.",
                     "unreachable": "Generazione non più seguita: il server non risponde da un po’ di tempo. La generazione continua sul server."
                 },
+                "providers": {
+                    "pipeline": "Pipeline",
+                    "ai": "Fornitore AI",
+                    "search": "Ricerca",
+                    "contentExtractor": "Estrattore di contenuto",
+                    "screenshot": "Screenshot",
+                    "line": "{provider}: {message}"
+                },
                 "errors": {
                     "start": "Non è stato possibile avviare la generazione. Riprova.",
                     "generation": "La generazione si è interrotta a causa di un errore."

@@ -1091,6 +1091,14 @@
                     "not-found": "Dit Work is niet meer te vinden. Mogelijk is het verwijderd.",
                     "unreachable": "Wordt niet meer gevolgd: de server reageert al een tijdje niet. De generatie loopt door op de server."
                 },
+                "providers": {
+                    "pipeline": "Pipeline",
+                    "ai": "AI-provider",
+                    "search": "Zoeken",
+                    "contentExtractor": "Content-extractor",
+                    "screenshot": "Screenshot",
+                    "line": "{provider}: {message}"
+                },
                 "errors": {
                     "start": "De generatie kon niet worden gestart. Probeer het opnieuw.",
                     "generation": "De generatie is gestopt door een fout."

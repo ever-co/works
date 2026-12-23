@@ -6,7 +6,7 @@ import { localeMessages } from './locale-messages';
 describeAreaStrings({
     name: 'Setup wizard',
     root: 'onboarding.setup',
-    sameInEveryLocale: ['badges.byok'],
+    sameInEveryLocale: ['badges.byok', 'console.providers.line'],
     sameAsEnglishIn: {
         'steps.communication': ['fr'],
         'connect.optional': ['de'],
@@ -17,8 +17,10 @@ describeAreaStrings({
         'kinds.blog': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr', 'vi'],
         'create.prompt': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'vi'],
         'create.kind': ['nl'],
+        'console.providers.pipeline': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pt', 'th'],
+        'console.providers.screenshot': ['de', 'it', 'nl'],
     },
-    leafCount: 200,
+    leafCount: 206,
     numericValues: { limit: 3, count: 3 },
     requirePluralForms: true,
 });
@@ -30,5 +32,6 @@ it.each(['ar', 'he'])('keeps a name and a server message in one piece in %s', (l
     expect(texts.step).toContain('\u2068{name}\u2069');
     expect(texts.lines.created).toContain('\u2068{name}\u2069');
     expect(texts.lines.failed).toContain('\u2068{error}\u2069');
+    expect(texts.providers.line).toContain('\u2068{message}\u2069');
     expect(leaving.workTitle).toContain('\u2068{name}\u2069');
 });

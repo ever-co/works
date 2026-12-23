@@ -1091,6 +1091,14 @@
                     "not-found": "Nie można już znaleźć tego Work: być może został usunięty.",
                     "unreachable": "Śledzenie przerwane: serwer od dłuższej chwili nie odpowiada. Generowanie na serwerze trwa nadal."
                 },
+                "providers": {
+                    "pipeline": "Potok",
+                    "ai": "Dostawca AI",
+                    "search": "Wyszukiwanie",
+                    "contentExtractor": "Ekstraktor treści",
+                    "screenshot": "Zrzut ekranu",
+                    "line": "{provider}: {message}"
+                },
                 "errors": {
                     "start": "Nie udało się uruchomić generowania. Spróbuj ponownie.",
                     "generation": "Generowanie zatrzymało się z powodu błędu."
