@@ -48,7 +48,7 @@ export function LinkLine({ node }: { node: FleetNodeView }) {
     const messageKey = linkStateMessageKey(state, consents);
     const since = node.link.since ?? null;
     const ago = state === 'reconnecting' ? relativeTime(since, new Date(), locale) : null;
-    const bytes = linkBytesLabel(node.link);
+    const bytes = linkBytesLabel(node.link, locale);
     const nameMissing = shouldNameMissingConsent(state, consents);
     const command = nameMissing ? consentStartCommand(consents, missing) : null;
 

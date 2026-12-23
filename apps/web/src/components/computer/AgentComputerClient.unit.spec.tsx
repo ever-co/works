@@ -4,6 +4,7 @@ import type { ComputerNodeOption } from '@ever-works/contracts';
 import { AgentComputerClient, type AgentComputerClientProps } from './AgentComputerClient';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (namespace: string) => (key: string, values?: Record<string, unknown>) =>
         `${namespace.replace('dashboard.', '')}.${key}${values ? `:${Object.values(values).join(',')}` : ''}`,
 }));

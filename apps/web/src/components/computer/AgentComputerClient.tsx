@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ArrowLeft, Monitor } from 'lucide-react';
 import type {
     ComputerChannel,
@@ -118,6 +118,7 @@ export function AgentComputerClient({
     stageSeams,
 }: AgentComputerClientProps) {
     const t = useTranslations('dashboard.computer');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
     const router = useRouter();
     const [selectedNodeId, setSelectedNodeId] = useState<string | null>(
@@ -763,7 +764,7 @@ export function AgentComputerClient({
                         channel={currentChannel}
                         servableChannels={current.servableChannels}
                         quality={quality}
-                        bandwidth={formatBandwidth(attach.stats?.bytesOut)}
+                        bandwidth={formatBandwidth(attach.stats?.bytesOut, locale)}
                         canRefresh={attach.state === 'live' && currentChannel === 'screen'}
                         onChannel={switchChannel}
                         onQuality={changeQuality}

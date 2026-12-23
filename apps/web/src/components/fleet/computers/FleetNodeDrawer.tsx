@@ -52,6 +52,7 @@ import {
     hasFleetNodeHousekeeping,
     type FleetJobFilter,
 } from './fleet-node-drawer.shared';
+import { sizeText } from '@/lib/utils/size-text';
 
 interface FleetNodeDrawerProps {
     node: FleetNodeView | null;
@@ -200,7 +201,7 @@ export function FleetNodeDrawer({
     const formatCpu = (value: number | null | undefined) =>
         typeof value === 'number' ? `${value}%` : t('limits.noCeilingValue');
     const formatMemory = (value: number | null | undefined) =>
-        typeof value === 'number' ? `${value} MB` : t('limits.noCeilingValue');
+        typeof value === 'number' ? sizeText(value, 'MB', locale) : t('limits.noCeilingValue');
     const limitCeiling = node.limitCeiling ?? null;
     const effectiveLimits = node.effectiveLimits ?? null;
 
@@ -439,11 +440,11 @@ export function FleetNodeDrawer({
                                 <span data-testid="fleet-node-drawer-disk-figures">
                                     {t('housekeeping.diskFigures', {
                                         free:
-                                            formatBytes(node.diskFreeBytes) ??
+                                            formatBytes(node.diskFreeBytes, locale) ??
                                             t('housekeeping.unknownValue'),
                                         floor:
                                             typeof node.minFreeDiskBytes === 'number'
-                                                ? (formatBytes(node.minFreeDiskBytes) ??
+                                                ? (formatBytes(node.minFreeDiskBytes, locale) ??
                                                   t('housekeeping.unknownValue'))
                                                 : t('housekeeping.noFloor'),
                                     })}
@@ -459,7 +460,7 @@ export function FleetNodeDrawer({
                                                     ? node.workspaceCount
                                                     : t('housekeeping.unknownValue'),
                                             size:
-                                                formatBytes(node.workspaceBytes) ??
+                                                formatBytes(node.workspaceBytes, locale) ??
                                                 t('housekeeping.unknownValue'),
                                         })}
                                     </span>
@@ -482,7 +483,7 @@ export function FleetNodeDrawer({
                                         {t('housekeeping.lastReclaim', {
                                             time: formatMoment(node.lastReclaimAt),
                                             freed:
-                                                formatBytes(node.lastReclaimFreedBytes) ??
+                                                formatBytes(node.lastReclaimFreedBytes, locale) ??
                                                 t('housekeeping.unknownValue'),
                                         })}
                                     </span>

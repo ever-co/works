@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Activity, Info, Laptop, Pause, Pencil, Play, Server, Trash2 } from 'lucide-react';
 import { describeFleetModelProvider } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
@@ -69,6 +69,7 @@ export function FleetComputersTable({
     favorites,
 }: FleetComputersTableProps) {
     const t = useTranslations('dashboard.settings.fleet');
+    const locale = useLocale();
     // Cloud computers (FL-17, CONTRACTS R-36): why Remove is disabled for one.
     const tCloud = useTranslations('fleet.cloud');
     // Fleet agent readiness: the Agents column.
@@ -223,7 +224,7 @@ export function FleetComputersTable({
                                 className="px-4 py-3 text-text-muted dark:text-text-muted-dark whitespace-nowrap"
                                 data-testid={`fleet-node-disk-${node.id}`}
                             >
-                                {formatBytes(node.diskFreeBytes) ?? '-'}
+                                {formatBytes(node.diskFreeBytes, locale) ?? '-'}
                             </td>
                             <td className="px-4 py-3">
                                 {(() => {
