@@ -20,6 +20,15 @@ function knownLocale(value: string | null | undefined): string | null {
     return value;
 }
 
+function decoded(value: string): string | null {
+    try {
+        return decodeURIComponent(value);
+    } catch {
+        // A cookie that is not valid percent-encoding names no language.
+        return null;
+    }
+}
+
 function cookieValue(cookieHeader: string | null, name: string): string | null {
     if (!cookieHeader) {
         return null;
@@ -27,7 +36,7 @@ function cookieValue(cookieHeader: string | null, name: string): string | null {
     for (const pair of cookieHeader.split(';')) {
         const [key, ...rest] = pair.trim().split('=');
         if (key === name) {
-            return decodeURIComponent(rest.join('='));
+            return decoded(rest.join('='));
         }
     }
     return null;

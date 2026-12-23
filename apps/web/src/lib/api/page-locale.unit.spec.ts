@@ -26,4 +26,10 @@ describe('pageLocaleOf', () => {
 
         expect(pageLocaleOf(headers)).toBe('he');
     });
+
+    it('sends none for a language cookie that cannot be decoded, instead of failing the request', () => {
+        const headers = new Headers({ cookie: 'NEXT_LOCALE=%' });
+
+        expect(pageLocaleOf(headers)).toBeNull();
+    });
 });
