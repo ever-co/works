@@ -5,6 +5,7 @@ import { WorkRepository } from '../database/repositories/work.repository';
 import { AgentRepository } from '../database/repositories/agent.repository';
 import { formatGenerationCountsSummary, formatStoredActivitySummary } from './activity-log-summary';
 import { isUuid, storableActorLabel, withDerivedActor } from './feed-actor';
+import { analyticsActivityOf } from './analytics-activity';
 import {
     ActivityActionType,
     ActivityStatus,
@@ -95,7 +96,8 @@ export class ActivityLogService {
             return;
         }
 
-        this.analyticsDispatcher.track(activity).catch((error) => {
+        const event = analyticsActivityOf(activity);
+        this.analyticsDispatcher.track(event).catch((error) => {
             const message = error instanceof Error ? error.message : String(error);
             this.logger.warn(`Activity analytics dispatch failed: ${message}`);
         });

@@ -254,6 +254,44 @@ describe('ActivityLogService', () => {
             ).toBe('Added 2. Changed 3. Total: 5');
         });
     });
+    describe('log — analytics event', () => {
+        it('keeps the title on the stored row of a moved Task and sends the event without it', async () => {
+            const repo = {
+                create: jest
+                    .fn()
+                    .mockImplementation((entry) => Promise.resolve({ id: 'al-1', ...entry })),
+            };
+            const dispatcher = { track: jest.fn().mockResolvedValue(undefined) };
+            const svc = new ActivityLogService(repo as never, {} as never, {} as never, dispatcher);
+
+            const stored = await svc.log({
+                userId: 'user-1',
+                actionType: ActivityActionType.TASK_TRANSITIONED,
+                action: ActivityActionType.TASK_TRANSITIONED,
+                status: ActivityStatus.COMPLETED,
+                summary: 'Task t-1 — task_transitioned',
+                details: {
+                    from: 'todo',
+                    to: 'done',
+                    title: 'Write the launch notes',
+                    resourceType: 'task',
+                    resourceId: 't-1',
+                },
+            });
+
+            expect(stored.details?.title).toBe('Write the launch notes');
+            expect(dispatcher.track).toHaveBeenCalledTimes(1);
+            const event = dispatcher.track.mock.calls[0][0];
+            expect(event.details).toEqual({
+                from: 'todo',
+                to: 'done',
+                resourceType: 'task',
+                resourceId: 't-1',
+            });
+            expect(event.summary).toBe('Task t-1 — task_transitioned');
+        });
+    });
+
     describe('log — Live Feed actor', () => {
         const AGENT_ID = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
         const buildLogService = () => {
