@@ -1,6 +1,7 @@
 'use server';
 
 import { refresh } from 'next/cache';
+import { headers } from 'next/headers';
 import { z } from 'zod';
 import { ZOD3_ERROR_MESSAGES } from '@ever-works/plugin/helpers';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -16,6 +17,7 @@ import { ROUTES, withAppUrl } from '@/lib/constants';
 import { isEmailUnconfirmed, withUnverifiedEmailNotice } from '@/lib/auth/unverified-email';
 import { ACCOUNT_SAVED_PARAM } from '@/lib/anonymous/account-saved';
 import { isUsableUsername, normalizeUsername, USERNAME_MIN_LENGTH } from '@/lib/anonymous/username';
+import { isForwardedAction } from '@/lib/forwarded-action';
 import { PASSWORD_RULES } from './validation';
 
 export type SaveAccountField = 'email' | 'password' | 'username' | 'terms';
@@ -104,6 +106,13 @@ export async function saveAnonymousAccount(input: SaveAccountInput): Promise<Sav
                     ? field
                     : undefined,
         };
+    }
+
+    // Next drops the cookies of a call it hands to another page. The account would be saved and its
+    // old session over, and the person signed out without a word.
+    const wouldLoseNewSession = isForwardedAction(await headers());
+    if (wouldLoseNewSession) {
+        return { success: false, error: tSave('generic') };
     }
 
     let claimed: ClaimAccountResponse;

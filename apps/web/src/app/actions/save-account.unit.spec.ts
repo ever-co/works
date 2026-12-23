@@ -20,8 +20,10 @@ const mocks = vi.hoisted(() => ({
     getOAuthAuthUrl: vi.fn(),
     setOAuthStateCookie: vi.fn(),
     setOAuthSaveAccountCookie: vi.fn(),
+    requestHeaders: new Headers(),
 }));
 
+vi.mock('next/headers', () => ({ headers: async () => mocks.requestHeaders }));
 vi.mock('next/cache', () => ({ refresh: mocks.refresh, revalidatePath: mocks.revalidatePath }));
 vi.mock('@/lib/api', () => ({
     authAPI: {
@@ -141,6 +143,15 @@ describe('saveAnonymousAccount', () => {
 
         expect(order).toEqual(['refresh', 'redirect']);
         expect(mocks.revalidatePath).not.toHaveBeenCalled();
+    });
+
+    it('saves nothing when Next hands the call to another page, which loses the new session', async () => {
+        mocks.requestHeaders.set('x-action-forwarded', '1');
+        const result = await saveAnonymousAccount(input());
+        mocks.requestHeaders.delete('x-action-forwarded');
+
+        expect(result).toEqual({ success: false, error: 'generic' });
+        expect(mocks.claimAccount).not.toHaveBeenCalled();
     });
 
     it('refreshes nothing and stores nothing when the save fails', async () => {
