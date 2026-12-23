@@ -8,39 +8,22 @@ import {
 } from '@/lib/api/works';
 import { ApiResponseError } from '@/lib/api/server-api';
 import type { ActionResult } from '@/app/actions/plugins';
-
-/** The provider categories of a refusal the wizard has a name for. */
-const NAMED_PROVIDERS = ['pipeline', 'ai', 'search', 'contentExtractor', 'screenshot'] as const;
+import { providerRefusalText } from '@/lib/works/provider-refusal.server';
 
 /**
- * The message the wizard shows for a failed quick-create. A provider refusal (the API's
- * `{ message, providerErrors }` envelope, the same one the Generate form gets) names each
- * missing provider on its own line, so a visitor sees what to set up rather than only
- * "One or more selected providers are not available."
+ * The message the wizard shows for a failed quick-create. A provider refusal names each missing
+ * provider on its own line.
  */
 async function quickCreateErrorMessage(error: unknown): Promise<string> {
     const t = await getTranslations('onboarding.setup.console');
     if (!(error instanceof Error)) {
         return t('errors.start');
     }
-    const providerErrors =
-        error instanceof ApiResponseError ? error.details?.providerErrors : undefined;
-    if (!providerErrors || typeof providerErrors !== 'object' || Array.isArray(providerErrors)) {
-        return error.message || t('errors.start');
+    const refusal = await providerRefusalText(error);
+    if (refusal !== undefined) {
+        return refusal;
     }
-    const providerName = (category: string) => {
-        const named = NAMED_PROVIDERS.find((name) => name === category);
-        if (named === undefined) {
-            return category;
-        }
-        return t(`providers.${named}`);
-    };
-    const lines = Object.entries(providerErrors as Record<string, unknown>)
-        .filter(([, message]) => typeof message === 'string' && message.length > 0)
-        .map(([category, message]) =>
-            t('providers.line', { provider: providerName(category), message: message as string }),
-        );
-    return [error.message, ...lines].filter(Boolean).join('\n');
+    return error.message || t('errors.start');
 }
 
 /**
