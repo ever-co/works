@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { describe, expect, it, vi } from 'vitest';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
+import { HealthMetrics } from '../health/overview/HealthMetrics';
 import { OperationCard } from '../machine/OperationCard';
 import { ComputerCards } from '../overview/ComputerCards';
 
@@ -14,6 +15,7 @@ vi.mock('@/i18n/navigation', () => ({
         <a href={href}>{children}</a>
     ),
 }));
+vi.mock('@/app/actions/settings/fleet', () => ({ clearFleetNodeModelThrottleAction: vi.fn() }));
 vi.mock('@/app/actions/fleet/machine', () => ({
     cancelFleetOperationAction: vi.fn(),
     getFleetOperationAction: actions.getFleetOperationAction,
@@ -37,6 +39,8 @@ const COMPUTER = {
         cpuPercent: 31.2,
         memPercent: 58,
         diskPercent: 40,
+        loadAvg1: 1.93,
+        cpuCores: 4,
     },
 } as unknown as FleetNodeView;
 
@@ -60,6 +64,16 @@ describe('the numbers of a computer', () => {
         for (const share of shares) {
             expect(health).toContain(share);
         }
+    });
+
+    it.each([
+        ['en', '1.93'],
+        ['de', '1,93'],
+    ])('are written the way %s does for its load', (locale, load) => {
+        showIn(locale, <HealthMetrics node={COMPUTER} now={Date.parse(CHECKED_AT)} />);
+
+        const cards = screen.getAllByTestId('fleet-health-card').map((card) => card.textContent);
+        expect(cards.some((card) => card?.includes(load))).toBe(true);
     });
 
     it.each([
