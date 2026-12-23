@@ -11336,6 +11336,7 @@
                     "tooShort": "Debe tener al menos {min} caracteres.",
                     "tooLong": "Debe tener como máximo {max} caracteres.",
                     "patternMismatch": "No coincide con el patrón que pide esta app.",
+                    "patternUnsupported": "El patrón que pide esta app no se puede usar para comprobar el valor. Simplifícalo en la especificación de la app.",
                     "generatedValueUseRotate": "Este valor se genera. Rótalo para sustituirlo.",
                     "neverRotateNotAcknowledged": "Esta app indica que este valor no debe cambiar nunca. Confirma que lo entiendes antes de rotarlo.",
                     "rotateConfirmationMismatch": "El nombre que escribiste no coincide con el nombre de este valor.",

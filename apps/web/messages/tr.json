@@ -11095,6 +11095,7 @@
                     "tooShort": "En az {min} karakter olmalı.",
                     "tooLong": "En fazla {max} karakter olmalı.",
                     "patternMismatch": "Bu, uygulamanın istediği kalıpla eşleşmiyor.",
+                    "patternUnsupported": "Bu uygulamanın istediği kalıp, değeri denetlemek için kullanılamıyor. Kalıbı uygulama belirtiminde sadeleştirin.",
                     "generatedValueUseRotate": "Bu değer otomatik üretilir. Değiştirmek için yenileyin (rotate).",
                     "neverRotateNotAcknowledged": "Bu uygulama, bu değerin asla değişmemesi gerektiğini belirtiyor. Yenilemeden önce bunu anladığınızı onaylayın.",
                     "rotateConfirmationMismatch": "Yazdığınız ad bu değerin adıyla eşleşmiyor.",

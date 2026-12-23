@@ -11336,6 +11336,7 @@
                     "tooShort": "Muss mindestens {min} Zeichen lang sein.",
                     "tooLong": "Darf höchstens {max} Zeichen lang sein.",
                     "patternMismatch": "Das entspricht nicht dem Muster, das diese App verlangt.",
+                    "patternUnsupported": "Mit dem Muster, das diese App verlangt, lässt sich der Wert nicht prüfen. Vereinfachen Sie das Muster in der App-Spec.",
                     "generatedValueUseRotate": "Dieser Wert wird generiert. Rotieren Sie ihn, um ihn zu ersetzen.",
                     "neverRotateNotAcknowledged": "Laut dieser App darf sich dieser Wert nie ändern. Bestätigen Sie vor dem Rotieren, dass Sie das verstanden haben.",
                     "rotateConfirmationMismatch": "Der eingegebene Name stimmt nicht mit dem Namen dieses Werts überein.",

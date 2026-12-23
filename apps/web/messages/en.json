@@ -8938,6 +8938,7 @@
                     "tooShort": "Must be at least {min} characters.",
                     "tooLong": "Must be at most {max} characters.",
                     "patternMismatch": "That doesn't match the pattern this app asks for.",
+                    "patternUnsupported": "The pattern this app asks for can't be used to check the value. Simplify the pattern in the App spec.",
                     "generatedValueUseRotate": "This value is generated. Rotate it to replace it.",
                     "neverRotateNotAcknowledged": "This app says this value must never change. Confirm that you understand before rotating.",
                     "rotateConfirmationMismatch": "The name you typed doesn't match this value's name.",

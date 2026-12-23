@@ -11095,6 +11095,7 @@
                     "tooShort": "Moet minstens {min} tekens lang zijn.",
                     "tooLong": "Mag maximaal {max} tekens lang zijn.",
                     "patternMismatch": "Dat komt niet overeen met het patroon dat deze app vraagt.",
+                    "patternUnsupported": "Het patroon dat deze app vraagt, kan niet worden gebruikt om de waarde te controleren. Vereenvoudig het patroon in de App-spec.",
                     "generatedValueUseRotate": "Deze waarde wordt gegenereerd. Roteer hem om hem te vervangen.",
                     "neverRotateNotAcknowledged": "Volgens deze app mag deze waarde nooit veranderen. Bevestig dat je dit begrijpt voordat je roteert.",
                     "rotateConfirmationMismatch": "De naam die je hebt getypt komt niet overeen met de naam van deze waarde.",
