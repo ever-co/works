@@ -155,6 +155,30 @@ describe('InviteMemberDialog', () => {
         );
     });
 
+    it('says in the language of the page when the role does not allow the link', async () => {
+        mocks.createInvitation.mockResolvedValue({
+            ok: false,
+            error: 'Failed to send invitation. Please try again.',
+            code: 'forbidden',
+        });
+        renderDialog('fr');
+        fireEvent.click(screen.getByRole('button', { name: 'Lien de réclamation' }));
+        fireEvent.change(screen.getByLabelText('Adresse e-mail'), {
+            target: { value: 'colleague@example.com' },
+        });
+
+        fireEvent.click(screen.getByRole('button', { name: 'Créer le lien' }));
+
+        await waitFor(() =>
+            expect(
+                screen.getByText(
+                    "Votre rôle dans ce Work ne vous permet pas de créer cette invitation. Demandez à un propriétaire du Work de l'envoyer.",
+                ),
+            ).toBeInTheDocument(),
+        );
+        expect(screen.queryByText('Failed to send invitation. Please try again.')).toBeNull();
+    });
+
     it('asks for the email of a direct invite in the language of the page', () => {
         renderDialog('fr');
 
