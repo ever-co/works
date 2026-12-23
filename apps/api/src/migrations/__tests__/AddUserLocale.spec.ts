@@ -49,6 +49,30 @@ describe('AddUserLocale1798530000000', () => {
         ]);
     });
 
+    it('keeps every row that points at a person when the runner reverts it inside a transaction', async () => {
+        await dataSource.query(
+            `CREATE TABLE "sessions" ("id" varchar PRIMARY KEY NOT NULL, "userId" varchar NOT NULL REFERENCES "users" ("id") ON DELETE CASCADE)`,
+        );
+        await dataSource.query(`INSERT INTO "sessions" ("id", "userId") VALUES ('s1', 'u1')`);
+        // As TypeORM's `migration:revert` does it: the transaction first, so the
+        // runner's `PRAGMA foreign_keys = OFF` comes too late to have any effect.
+        const asTheRunnerDoes = async (step: 'up' | 'down') => {
+            const queryRunner = dataSource.createQueryRunner();
+            await queryRunner.startTransaction();
+            await queryRunner.beforeMigration();
+            await migration[step](queryRunner);
+            await queryRunner.afterMigration();
+            await queryRunner.commitTransaction();
+            await queryRunner.release();
+        };
+
+        await asTheRunnerDoes('up');
+        await asTheRunnerDoes('down');
+        await asTheRunnerDoes('up');
+
+        expect(await dataSource.query(`SELECT * FROM "sessions"`)).toEqual([{ id: 's1', userId: 'u1' }]);
+    });
+
     it('does nothing when the table does not exist yet', async () => {
         await dataSource.query(`DROP TABLE "users"`);
         await expect(up()).resolves.toBeUndefined();
