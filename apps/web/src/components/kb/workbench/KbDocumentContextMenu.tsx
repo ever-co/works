@@ -4,6 +4,7 @@ import {
     useCallback,
     useEffect,
     useId,
+    useLayoutEffect,
     useMemo,
     useRef,
     useState,
@@ -38,6 +39,7 @@ import { DocumentFilePicker } from '@/components/knowledge/DocumentFilePicker';
 import { knowledgeLibraryClient } from '@/components/knowledge/library-client';
 import { shelfBlockReason } from '@/components/knowledge/shelf-block-reason';
 import { useLibraryDocument } from '@/components/knowledge/use-library-document';
+import { menuStart } from './menu-position';
 import type {
     KbDocumentDto,
     KbDocumentMoveResult,
@@ -174,6 +176,26 @@ export function KbDocumentContextMenu({
         },
         [openAt],
     );
+
+    // The menu grows after it opened, when the library entries arrive.
+    useLayoutEffect(() => {
+        const menu = menuRef.current;
+        if (!menu || !position) return;
+        const keepInWindow = () => {
+            const top = menuStart(position.y, menu.offsetHeight, window.innerHeight);
+            const left = menuStart(position.x, menu.offsetWidth, window.innerWidth);
+            menu.style.top = `${top}px`;
+            menu.style.left = `${left}px`;
+        };
+        keepInWindow();
+        const observer = new ResizeObserver(keepInWindow);
+        observer.observe(menu);
+        window.addEventListener('resize', keepInWindow);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener('resize', keepInWindow);
+        };
+    }, [position]);
 
     // Close on outside click + ESC while menu is open.
     useEffect(() => {

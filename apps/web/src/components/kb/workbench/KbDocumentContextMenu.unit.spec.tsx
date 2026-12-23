@@ -148,6 +148,42 @@ describe('KbDocumentContextMenu', () => {
         expect(screen.getByTestId('kb-workbench-context-delete')).toBeTruthy();
     });
 
+    it('stays inside the window, also when it grows after it opened', () => {
+        let onResize: () => void = () => undefined;
+        vi.stubGlobal(
+            'ResizeObserver',
+            class {
+                constructor(callback: () => void) {
+                    onResize = callback;
+                }
+                observe() {}
+                disconnect() {}
+            },
+        );
+        const height = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(200);
+        vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(224);
+        const x = window.innerWidth - 100;
+        const y = window.innerHeight - 100;
+
+        render(
+            <KbDocumentContextMenu workId="work-1" document={doc()}>
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        fireEvent.contextMenu(screen.getByTestId('row'), { clientX: x, clientY: y });
+
+        const menu = screen.getByTestId('kb-workbench-context-menu-doc-1');
+        expect(menu).toHaveStyle({
+            left: `${window.innerWidth - 232}px`,
+            top: `${window.innerHeight - 208}px`,
+        });
+
+        height.mockReturnValue(300);
+        onResize();
+        expect(menu).toHaveStyle({ top: `${window.innerHeight - 308}px` });
+        vi.unstubAllGlobals();
+    });
+
     it('opens the lock submenu and locks with the selected mode', async () => {
         lockActionMock.mockResolvedValueOnce({
             success: true,
