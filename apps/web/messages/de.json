@@ -15173,6 +15173,13 @@
             "previous": "Vorherige",
             "next": "Nächste",
             "showing": "{from}–{to} werden angezeigt"
+        },
+        "comingSoon": "Bald verfügbar",
+        "soon": "Demnächst",
+        "promptChips": {
+            "pick": "Art auswählen",
+            "previous": "Vorherige Vorschläge anzeigen",
+            "next": "Nächste Vorschläge anzeigen"
         }
     },
     "organizations": {

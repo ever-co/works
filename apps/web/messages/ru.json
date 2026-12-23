@@ -15174,6 +15174,13 @@
             "previous": "Назад",
             "next": "Вперёд",
             "showing": "Показано {from}-{to}"
+        },
+        "comingSoon": "Скоро",
+        "soon": "Скоро",
+        "promptChips": {
+            "pick": "Выберите вид",
+            "previous": "Показать предыдущие варианты",
+            "next": "Показать следующие варианты"
         }
     },
     "organizations": {

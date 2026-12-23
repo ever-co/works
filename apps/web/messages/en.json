@@ -15378,6 +15378,13 @@
             "previous": "Previous",
             "next": "Next",
             "showing": "Showing {from}-{to}"
+        },
+        "comingSoon": "Coming soon",
+        "soon": "Soon",
+        "promptChips": {
+            "pick": "Pick a kind",
+            "previous": "Show previous chips",
+            "next": "Show next chips"
         }
     },
     "organizations": {

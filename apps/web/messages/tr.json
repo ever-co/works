@@ -15174,6 +15174,13 @@
             "previous": "Önceki",
             "next": "Sonraki",
             "showing": "{from}-{to} gösteriliyor"
+        },
+        "comingSoon": "Yakında",
+        "soon": "Yakında",
+        "promptChips": {
+            "pick": "Bir tür seçin",
+            "previous": "Önceki seçenekleri göster",
+            "next": "Sonraki seçenekleri göster"
         }
     },
     "organizations": {

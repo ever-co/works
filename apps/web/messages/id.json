@@ -15174,6 +15174,13 @@
             "previous": "Sebelumnya",
             "next": "Berikutnya",
             "showing": "Menampilkan {from}-{to}"
+        },
+        "comingSoon": "Segera hadir",
+        "soon": "Segera hadir",
+        "promptChips": {
+            "pick": "Pilih jenis",
+            "previous": "Tampilkan pilihan sebelumnya",
+            "next": "Tampilkan pilihan berikutnya"
         }
     },
     "organizations": {

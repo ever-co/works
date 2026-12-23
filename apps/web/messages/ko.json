@@ -15174,6 +15174,13 @@
             "previous": "이전",
             "next": "다음",
             "showing": "{from}-{to} 표시 중"
+        },
+        "comingSoon": "곧 출시",
+        "soon": "출시 예정",
+        "promptChips": {
+            "pick": "종류 선택",
+            "previous": "이전 항목 보기",
+            "next": "다음 항목 보기"
         }
     },
     "organizations": {

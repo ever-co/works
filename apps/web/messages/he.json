@@ -15173,6 +15173,13 @@
             "previous": "קודם",
             "next": "הבא",
             "showing": "מוצגים {from}-{to}"
+        },
+        "comingSoon": "בקרוב",
+        "soon": "בקרוב",
+        "promptChips": {
+            "pick": "בחירת סוג",
+            "previous": "הצגת האפשרויות הקודמות",
+            "next": "הצגת האפשרויות הבאות"
         }
     },
     "organizations": {

@@ -15174,6 +15174,13 @@
             "previous": "Trước",
             "next": "Tiếp theo",
             "showing": "Đang hiển thị {from}-{to}"
+        },
+        "comingSoon": "Sắp ra mắt",
+        "soon": "Sắp ra mắt",
+        "promptChips": {
+            "pick": "Chọn loại",
+            "previous": "Hiện các lựa chọn trước",
+            "next": "Hiện các lựa chọn tiếp theo"
         }
     },
     "organizations": {

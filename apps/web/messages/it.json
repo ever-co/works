@@ -15174,6 +15174,13 @@
             "previous": "Precedente",
             "next": "Successiva",
             "showing": "Risultati {from}-{to}"
+        },
+        "comingSoon": "Prossimamente",
+        "soon": "Prossimamente",
+        "promptChips": {
+            "pick": "Scegli un tipo",
+            "previous": "Mostra le opzioni precedenti",
+            "next": "Mostra le opzioni successive"
         }
     },
     "organizations": {

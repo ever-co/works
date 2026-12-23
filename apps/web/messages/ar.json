@@ -15173,6 +15173,13 @@
             "previous": "السابق",
             "next": "التالي",
             "showing": "عرض {from}-{to}"
+        },
+        "comingSoon": "قريباً",
+        "soon": "قريبًا",
+        "promptChips": {
+            "pick": "اختر نوعًا",
+            "previous": "عرض الخيارات السابقة",
+            "next": "عرض الخيارات التالية"
         }
     },
     "organizations": {

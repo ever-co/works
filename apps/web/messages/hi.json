@@ -15174,6 +15174,13 @@
             "previous": "पिछला",
             "next": "अगला",
             "showing": "{from}-{to} दिखाए जा रहे हैं"
+        },
+        "comingSoon": "जल्द आ रहा है",
+        "soon": "जल्द ही",
+        "promptChips": {
+            "pick": "प्रकार चुनें",
+            "previous": "पिछले विकल्प दिखाएँ",
+            "next": "अगले विकल्प दिखाएँ"
         }
     },
     "organizations": {

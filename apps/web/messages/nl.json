@@ -15174,6 +15174,13 @@
             "previous": "Vorige",
             "next": "Volgende",
             "showing": "{from}-{to} weergegeven"
+        },
+        "comingSoon": "Binnenkort beschikbaar",
+        "soon": "Binnenkort",
+        "promptChips": {
+            "pick": "Kies een soort",
+            "previous": "Vorige opties tonen",
+            "next": "Volgende opties tonen"
         }
     },
     "organizations": {

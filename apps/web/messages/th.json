@@ -15174,6 +15174,13 @@
             "previous": "ก่อนหน้า",
             "next": "ถัดไป",
             "showing": "กำลังแสดง {from}-{to}"
+        },
+        "comingSoon": "เร็วๆ นี้",
+        "soon": "เร็ว ๆ นี้",
+        "promptChips": {
+            "pick": "เลือกประเภท",
+            "previous": "แสดงตัวเลือกก่อนหน้า",
+            "next": "แสดงตัวเลือกถัดไป"
         }
     },
     "organizations": {

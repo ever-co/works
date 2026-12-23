@@ -15174,6 +15174,13 @@
             "previous": "前へ",
             "next": "次へ",
             "showing": "{from}-{to} を表示中"
+        },
+        "comingSoon": "近日公開",
+        "soon": "近日公開",
+        "promptChips": {
+            "pick": "種類を選択",
+            "previous": "前の候補を表示",
+            "next": "次の候補を表示"
         }
     },
     "organizations": {
