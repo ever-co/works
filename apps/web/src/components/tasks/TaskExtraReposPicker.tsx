@@ -8,6 +8,7 @@ import { listRepoConnections } from '@/app/actions/repo-connections';
 import type { RepoConnectionDto } from '@/lib/api/repo-connections';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 interface Props {
     /** The Task's current extra repositories (connection ids + options). */
@@ -48,7 +49,7 @@ export function TaskExtraReposPicker({ value, onChange, disabled, connections, t
                 if (!cancelled) setLoaded(rows);
             } catch (err) {
                 // Empty string = "use the translated generic message" at render.
-                if (!cancelled) setError(err instanceof Error && err.message ? err.message : '');
+                if (!cancelled) setError(readableErrorMessage(err, ''));
             }
         })();
         return () => {

@@ -7,6 +7,7 @@ import { Select } from '@/components/ui/select';
 import { listMissionsAction } from '@/app/actions/dashboard/missions';
 import { cn } from '@/lib/utils/cn';
 import type { MissionStatus } from '@/lib/api/missions';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * How a Mission's status is PRESENTED in the picker — icon + badge tone,
@@ -118,7 +119,7 @@ export function MissionSelect({
                 );
             } catch (err) {
                 if (!cancelled) {
-                    setLoadError(err instanceof Error ? err.message : 'Failed to load Missions.');
+                    setLoadError(readableErrorMessage(err, 'Failed to load Missions.'));
                 }
             } finally {
                 if (!cancelled) setLoading(false);
