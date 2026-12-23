@@ -5,12 +5,15 @@ import { ActivityActionType, ActivityStatus } from '../../entities/activity-log.
 import { AgentRunLog } from '../../entities/agent-run-log.entity';
 import { Conversation } from '../../entities/conversation.entity';
 import { ConversationMessage } from '../../entities/conversation-message.entity';
+import { EmailMessage } from '../../entities/email-message.entity';
 import { Task } from '../../entities/task.entity';
 import { TaskChatMessage } from '../../entities/task-chat-message.entity';
+import { TenantEmailAddress } from '../../entities/tenant-email-address.entity';
 import { User } from '../../entities/user.entity';
 import { ActivityLogRepository } from './activity-log.repository';
 import { AgentRunLogRepository } from './agent-run-log.repository';
 import { ConversationRepository } from './conversation.repository';
+import { EmailMessageRepository } from './email-message.repository';
 import { TaskChatMessageRepository } from './task-side.repositories';
 
 /**
@@ -153,6 +156,42 @@ describe.each(agentTestDatabaseEngines())(
             const kept = await rows.findOneByOrFail({ id: entry.id });
             expect(kept.summary).toBe('Item approved');
             expect(kept.status).toBe(ActivityStatus.FAILED);
+        });
+
+        it('stores an email subject and body without it', async () => {
+            const addresses = dataSource.getRepository(TenantEmailAddress);
+            const address = await addresses.save(
+                addresses.create({
+                    userId,
+                    address: 'nova@agents.example.com',
+                    direction: 'both',
+                    pluginId: 'postmark',
+                    providerSettings: {},
+                } as Partial<TenantEmailAddress>),
+            );
+            const rows = dataSource.getRepository(EmailMessage);
+            const emails = new EmailMessageRepository(rows);
+
+            const entry = emails.create({
+                userId,
+                emailAddressId: address.id,
+                direction: 'inbound',
+                pluginId: 'postmark',
+                from: 'ada@example.com',
+                toAddresses: ['nova@agents.example.com'],
+                subject: 'Invoice\u0000 attached',
+                bodyText: 'See the\u0000 file.',
+                bodyHtml: '<p>See the\u0000 file.</p>',
+                status: 'received',
+            } as Partial<EmailMessage>);
+            await emails.save(entry);
+
+            const stored = await rows.findOneByOrFail({ id: entry.id });
+            expect([stored.subject, stored.bodyText, stored.bodyHtml]).toEqual([
+                'Invoice attached',
+                'See the file.',
+                '<p>See the file.</p>',
+            ]);
         });
     },
 );

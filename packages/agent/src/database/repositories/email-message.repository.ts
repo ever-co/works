@@ -13,6 +13,7 @@ import type { EmailMessageStatus } from '@ever-works/contracts';
 import { AgentActionProposal } from '../../entities/agent-action-proposal.entity';
 import { EmailMessage, EmailMessageDirection } from '../../entities/email-message.entity';
 import { advisoryLockObjectId } from './agent-run.repository';
+import { optionalTextWithoutNul } from '../../utils/sanitize.util';
 
 /** AW-05 — rows per page when a recipient window is read in full. */
 export const EMAIL_RECIPIENT_WINDOW_PAGE_SIZE = 500;
@@ -191,6 +192,7 @@ export class EmailMessageRepository {
     async save(entry: EmailMessage): Promise<EmailMessage> {
         // EW-P4-2 — a re-save of an existing row reports what it really
         // changed (read before the write, only while someone listens).
+        dropNulFromTexts(entry);
         const tracking = !!this.changeListener || !!this.deferredChanges;
         const before =
             tracking && entry.id
@@ -555,6 +557,17 @@ export function emailMessageDtoFields(columns: readonly string[]): string[] {
         .map((column) => EMAIL_MESSAGE_DTO_FIELDS[column])
         .filter((field): field is string => !!field);
     return [...new Set(fields)];
+}
+
+/**
+ * The subject and body come from the sender or the model, and PostgreSQL
+ * refuses a NUL character in a text column. Cleaned in place: callers read
+ * the id back from the entry they saved.
+ */
+function dropNulFromTexts(entry: EmailMessage): void {
+    entry.subject = optionalTextWithoutNul(entry.subject);
+    entry.bodyText = optionalTextWithoutNul(entry.bodyText);
+    entry.bodyHtml = optionalTextWithoutNul(entry.bodyHtml);
 }
 
 function withoutRecorderColumns(entry: EmailMessage): EmailMessage {
