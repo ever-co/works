@@ -28,6 +28,9 @@ export const DEFAULT_WARMUP_TIMEOUT_MS = 60_000;
  */
 const NPM_PACKAGE_NAME = /^(?:@[a-z0-9~-][a-z0-9._~-]*\/)?[a-z0-9~-][a-z0-9._~-]*$/i;
 
+/** npm takes no longer name, scope included. */
+const NPM_PACKAGE_NAME_MAX_LENGTH = 214;
+
 /**
  * An exact semver version (`1.2.3`, `1.2.3-rc.1`, `1.2.3+build.7`) — never a
  * range, a tag, or a path: identifiers are non-empty, so `..` cannot occur.
@@ -942,7 +945,8 @@ export class PluginInstallerService {
 
     /** `pacote` reads name and version as one text, so each of them must be nothing else. */
     private assertRegistryPackage(pluginId: string, packageName: string, version?: string): void {
-        const isValidName = NPM_PACKAGE_NAME.test(packageName);
+        const isTooLong = packageName.length > NPM_PACKAGE_NAME_MAX_LENGTH;
+        const isValidName = !isTooLong && NPM_PACKAGE_NAME.test(packageName);
         if (!isValidName) {
             this.refuseRequest(pluginId, `"${packageName}" is not a valid npm package name.`);
         }
