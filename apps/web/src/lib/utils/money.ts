@@ -23,12 +23,17 @@ export function formatMoney(
     const code = currency.toUpperCase();
     const currencyDisplay = code === 'USD' ? 'narrowSymbol' : 'symbol';
     try {
-        return new Intl.NumberFormat(locale, {
+        const text = new Intl.NumberFormat(locale, {
             style: 'currency',
             currency: code,
             currencyDisplay,
             ...digits,
         }).format(amount);
+        if (code !== 'USD') {
+            return text;
+        }
+        // Arabic has no narrow sign for US dollars and answers "US$".
+        return text.replace('US$', '$');
     } catch {
         return `${amount.toFixed(2)} ${code}`;
     }

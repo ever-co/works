@@ -4,7 +4,8 @@ import { render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { localeMessages } from './locale-messages';
+import { formatMoneyCents } from '@/lib/utils/money';
+import { localeMessages, localeNames } from './locale-messages';
 
 const { axis } = vi.hoisted(() => ({
     axis: { label: (_cents: number): string => '' },
@@ -78,6 +79,12 @@ describe('money in the language of the page', () => {
             .flatMap(moneyByHand);
         expect(findings).toEqual([]);
     }, 120_000);
+
+    it.each(localeNames())('has the plain dollar sign in %s', (locale) => {
+        const amount = formatMoneyCents(123_450, 'usd', locale);
+        const letters = amount.replace(/[^A-Z$]/g, '');
+        expect(letters).toBe('$');
+    });
 
     it.each([
         ['en', '$1,234.50', '$5,000.00'],
