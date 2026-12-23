@@ -47,7 +47,16 @@ export function classifyOrgInviteError(error: unknown): OrgInviteError {
     // Substring rather than equality: the API wraps these in an exception
     // whose message may carry a prefix, and a stricter match would silently
     // collapse every distinct case into `unknown`.
-    return known.find((code) => message.includes(code)) ?? 'unknown';
+    const code = known.find((candidate) => message.includes(candidate));
+    if (code) {
+        return code;
+    }
+    // A link cut short fails the API's token length check before any lookup.
+    // For its reader it is a link that leads to no invitation.
+    if (message.includes('invalid_token')) {
+        return 'invitation_not_found';
+    }
+    return 'unknown';
 }
 
 export const orgInviteAPI = {
