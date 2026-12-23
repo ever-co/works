@@ -8974,7 +8974,7 @@
                         "extensionUnavailable": "A extensão Postgres `{extension}` não está disponível.",
                         "cronInvalid": "`{schedule}` não é uma expressão cron válida de cinco campos.",
                         "referenceSyntax": "`{reference}` não é uma referência que este formato define.",
-                        "templateCycle": "Ciclo de template entre `{entries}`.",
+                        "templateCycle": "Ciclo de modelos entre `{entries}`.",
                         "templateTooDeep": "`{entry}` resolve {depth} níveis de profundidade; o limite é {max}.",
                         "blueprintRepoOutsideOrg": "`blueprint.repo` está fora da organização `ever-works/`.",
                         "webComponentNeedsPort": "Componentes web devem declarar a porta em que escutam.",
@@ -9475,11 +9475,11 @@
                     "modes": {
                         "pull": {
                             "label": "Busca",
-                            "description": "A plataforma busca os dados no site implantado sob demanda, usando um segredo HMAC por Work. Exige que o template exponha um endpoint `/_platform/events`."
+                            "description": "A plataforma busca os dados no site implantado sob demanda, usando um segredo HMAC por Work. Exige que o modelo de site exponha um endpoint `/_platform/events`."
                         },
                         "push": {
                             "label": "Envio",
-                            "description": "O site implantado envia cada evento à plataforma via POST com um token bearer compartilhado. Acoplamento mais leve: o template só precisa disparar quatro chamadas fetch."
+                            "description": "O site implantado envia cada evento à plataforma via POST com um token bearer compartilhado. Acoplamento mais leve: o modelo de site só precisa disparar quatro chamadas fetch."
                         },
                         "disabled": {
                             "label": "Desativado",
@@ -9657,16 +9657,16 @@
                     "visibility": "Mostrar o chat aos visitantes",
                     "on": "Ativado",
                     "off": "Desativado",
-                    "inherit": "Este site segue o padrão do template. Escolha Ativado ou Desativado para substituí-lo.",
+                    "inherit": "Este site segue o padrão do modelo de site. Escolha Ativado ou Desativado para substituí-lo.",
                     "offHelp": "Os visitantes ainda podem pesquisar no diretório. O layout do chat fica salvo para depois.",
                     "connection": "Serviço de chat",
                     "work-si": "Work SI deste Work",
                     "custom": "Work SI auto-hospedado ou endpoint personalizado",
-                    "template": "Provedor do template Classic",
+                    "template": "Provedor do modelo de site Classic",
                     "available": "Este Work tem um endpoint público do Work SI.",
                     "unavailable": "Nenhum endpoint público do Work SI foi atribuído a este Work. Peça ao administrador que atribua um ou escolha um serviço auto-hospedado.",
                     "changed": "O endpoint do Work SI atribuído mudou. Salve para atualizar o diretório.",
-                    "nativeHelp": "O template Classic precisa de uma chave própria de provedor de IA no servidor do site.",
+                    "nativeHelp": "O modelo de site Classic precisa de uma chave própria de provedor de IA no servidor do site.",
                     "endpoint": "Endpoint público do chat",
                     "required": "Informe um endpoint público do chat para ativá-lo. Nunca inclua uma chave ou um token.",
                     "endpointHelp": "Os visitantes enviam perguntas diretamente para este endereço. Use HTTPS ou um caminho neste site. Nunca inclua uma chave ou um token.",
@@ -9683,7 +9683,7 @@
                     "sidebar": "Barra lateral",
                     "hero-takeover": "Chat na seção hero",
                     "loadFailed": "Não foi possível ler as configurações de chat deste Work.",
-                    "unsupported": "O template de site selecionado não oferece suporte ao chat do diretório.",
+                    "unsupported": "O modelo de site selecionado não oferece suporte ao chat do diretório.",
                     "retry": "Tentar novamente",
                     "save": "Salvar configurações de chat",
                     "saved": "Configurações de chat salvas. A alteração aparece quando o diretório for atualizado ou reimplantado.",
@@ -9824,7 +9824,7 @@
                     },
                     "updateRepository": {
                         "title": "Atualizar Repositório do Work",
-                        "description": "Sincronizar as últimas alterações do template com o",
+                        "description": "Sincronizar as últimas alterações do modelo com o",
                         "websiteRepository": "repositório do Work",
                         "updateButton": "Atualizar Repositório",
                         "updatingButton": "Atualizando..."
@@ -9845,8 +9845,8 @@
                         "updateInfo": "As atualizações sincronizam o conteúdo do seu Work com o repositório do Work para a próxima implantação."
                     },
                     "websiteTemplate": {
-                        "title": "Atualizações Automáticas de Template",
-                        "description": "Mantenha seu Work automaticamente sincronizado com as últimas alterações do template.",
+                        "title": "Atualizações Automáticas de Modelo",
+                        "description": "Mantenha seu Work automaticamente sincronizado com as últimas alterações do modelo.",
                         "selectorLabel": "Modelo de Work",
                         "currentTemplateLabel": "Modelo atual",
                         "unknownTemplate": "Padrão herdado",
@@ -9859,11 +9859,11 @@
                         "switchConfirmButton": "Alternar modelo",
                         "switchCancel": "Cancelar",
                         "autoUpdate": "Atualizar automaticamente",
-                        "autoUpdateDescription": "Verificar atualizações de template a cada hora e aplicar automaticamente.",
-                        "useBeta": "Usar versão beta do template",
+                        "autoUpdateDescription": "Verificar atualizações de modelo a cada hora e aplicar automaticamente.",
+                        "useBeta": "Usar versão beta do modelo",
                         "useBetaDescription": "Usar a branch stage em vez da branch principal estável.",
-                        "redeploy": "Reimplantar após atualizações do template",
-                        "redeployDescription": "Enquanto estiver ativado, cada atualização do template reimplanta este site. Uma reimplantação faz chamadas ao GitHub, que contam para o limite por hora da conta do GitHub do proprietário do Work. Enquanto estiver desativado, o site recebe o novo template na próxima implantação.",
+                        "redeploy": "Reimplantar após atualizações do modelo",
+                        "redeployDescription": "Enquanto estiver ativado, cada atualização do modelo reimplanta este site. Uma reimplantação faz chamadas ao GitHub, que contam para o limite por hora da conta do GitHub do proprietário do Work. Enquanto estiver desativado, o site recebe o novo modelo na próxima implantação.",
                         "lastUpdated": "Última atualização",
                         "lastChecked": "Última verificação",
                         "lastError": "Último erro",
