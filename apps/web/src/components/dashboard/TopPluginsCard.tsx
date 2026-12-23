@@ -68,9 +68,10 @@ export function TopPluginsCard({ perPlugin, currency }: TopPluginsCardProps) {
                                 <div className="flex items-center space-x-2 min-w-0">
                                     <span
                                         className={cn(
-                                            'inline-flex items-center px-1.5 py-0.5 rounded text-[10px] uppercase font-medium tracking-wide',
+                                            'inline-block max-w-[60%] shrink-0 truncate px-1.5 py-0.5 rounded text-[10px] uppercase font-medium tracking-wide',
                                             capabilityBadge(p.capability),
                                         )}
+                                        title={usageName(p.capability)}
                                     >
                                         {usageName(p.capability)}
                                     </span>
