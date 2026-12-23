@@ -20,6 +20,7 @@ const FILES = [
     'ideas/IdeaDetailClient.tsx',
     'inbox/InboxClient.tsx',
     'missions/MissionCard.tsx',
+    'settings/PipelineDefaultSelector.tsx',
     'tasks/TasksList.tsx',
     'works/WorkErrorPopup.tsx',
     'works/detail/WorkAgentsDropdown.tsx',
