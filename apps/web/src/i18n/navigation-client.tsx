@@ -1,12 +1,19 @@
 'use client';
 
-import { forwardRef, useMemo, type ComponentProps, type ComponentRef } from 'react';
+import {
+    forwardRef,
+    useMemo,
+    type ComponentProps,
+    type ComponentRef,
+    type MouseEvent,
+} from 'react';
 import {
     buildWorkspaceHref,
     isWorkspaceExitPath,
     parseWorkspacePath,
     serializeWorkspaceScope,
 } from '@/lib/workspace-scope';
+import { openDocument } from '@/lib/leave-page';
 import { navigationBase } from './navigation-base';
 
 type LinkProps = ComponentProps<typeof navigationBase.Link>;
@@ -79,18 +86,32 @@ function anchorProps(props: Omit<LinkProps, 'href'>): ComponentProps<'a'> {
     return Object.fromEntries(own);
 }
 
+function opensInThisTab(event: MouseEvent<HTMLAnchorElement>): boolean {
+    const withModifier = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+    const target = event.currentTarget.target;
+    const inThisTab = target === '' || target === '_self';
+    return inThisTab && !withModifier;
+}
+
 /**
  * Workspace-aware drop-in replacement for next-intl's Link.
  *
  * A link into another workspace loads a new document, as the workspace switcher does. Otherwise a
- * save still waiting on this page would be sent to the new address and run in that workspace.
+ * save still waiting on this page would be sent to the new address and run in that workspace. The
+ * saves of this page finish first.
  */
 export const Link = forwardRef<ComponentRef<typeof navigationBase.Link>, LinkProps>(
     function WorkspaceLink({ href, ...props }, ref) {
         const pathname = navigationBase.usePathname();
         const scopedHref = withWorkspaceHref(href as WorkspaceNavigableHref, pathname) as LinkHref;
         if (leadsIntoAnotherOrganization(scopedHref, pathname)) {
-            return <a ref={ref} {...anchorProps(props)} href={scopedHref} />;
+            const openAnew = (event: MouseEvent<HTMLAnchorElement>) => {
+                props.onClick?.(event);
+                if (event.defaultPrevented || !opensInThisTab(event)) return;
+                event.preventDefault();
+                void openDocument(scopedHref);
+            };
+            return <a ref={ref} {...anchorProps(props)} href={scopedHref} onClick={openAnew} />;
         }
         return <navigationBase.Link ref={ref} href={scopedHref} {...props} />;
     },

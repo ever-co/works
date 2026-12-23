@@ -37,6 +37,9 @@ vi.mock('next-intl/navigation', () => ({
     }),
 }));
 
+const { openDocument } = vi.hoisted(() => ({ openDocument: vi.fn() }));
+vi.mock('@/lib/leave-page', () => ({ openDocument }));
+
 vi.mock('next-intl/routing', () => ({
     defineRouting: (value: unknown) => value,
 }));
@@ -106,7 +109,7 @@ describe('workspace-aware navigation', () => {
         ['/org/yo/activity', '/org/ever/tasks/1'],
     ])('loads a new document for a link from %s into another workspace', (page, href) => {
         navigationMocks.pathname = page;
-        const onClick = vi.fn((event: React.MouseEvent) => event.preventDefault());
+        const onClick = vi.fn();
         render(
             <Link href={href} className="font-medium" prefetch={false} onClick={onClick}>
                 Order the seeds
@@ -120,6 +123,25 @@ describe('workspace-aware navigation', () => {
         expect(link).toHaveClass('font-medium');
         fireEvent.click(link);
         expect(onClick).toHaveBeenCalledTimes(1);
+        expect(openDocument).toHaveBeenCalledWith(href);
+    });
+
+    it('leaves a click for a new tab, or one the page handles itself, to the browser', () => {
+        navigationMocks.pathname = '/activity';
+        const { rerender } = render(<Link href="/org/ever/tasks/1">Order the seeds</Link>);
+        const link = screen.getByRole('link', { name: 'Order the seeds' });
+        expect(fireEvent.click(link, { ctrlKey: true })).toBe(true);
+        expect(fireEvent.click(link, { metaKey: true })).toBe(true);
+
+        const handled = (event: React.MouseEvent) => event.preventDefault();
+        rerender(
+            <Link href="/org/ever/tasks/1" onClick={handled}>
+                Order the seeds
+            </Link>,
+        );
+        fireEvent.click(link);
+
+        expect(openDocument).not.toHaveBeenCalled();
     });
 
     it.each([
