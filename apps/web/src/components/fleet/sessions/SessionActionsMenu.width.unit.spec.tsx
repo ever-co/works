@@ -21,6 +21,17 @@ const session = {
 } as unknown as FleetSessionView;
 
 /** The row of buttons starts at 0; the Actions button is 90px wide. */
+function placeButton({ rowWidth, buttonLeft }: { rowWidth: number; buttonLeft: number }) {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+        this: HTMLElement,
+    ) {
+        const isRow = this.dataset.testid === 'row';
+        const left = isRow ? 0 : buttonLeft;
+        const right = isRow ? rowWidth : buttonLeft + 90;
+        return { left, right } as DOMRect;
+    });
+}
+
 function openMenu({
     rowWidth,
     buttonLeft,
@@ -30,14 +41,7 @@ function openMenu({
     buttonLeft: number;
     dir?: 'ltr' | 'rtl';
 }) {
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
-        this: HTMLElement,
-    ) {
-        const isRow = this.dataset.testid === 'row';
-        const left = isRow ? 0 : buttonLeft;
-        const right = isRow ? rowWidth : buttonLeft + 90;
-        return { left, right } as DOMRect;
-    });
+    placeButton({ rowWidth, buttonLeft });
     render(
         <div data-testid="row" style={{ direction: dir }}>
             <SessionActionsMenu
@@ -76,3 +80,14 @@ it.each([
         expect(menu.parentElement).not.toHaveClass('sm:relative');
     },
 );
+
+it('finds its place again when the window changes its size while the menu is open', () => {
+    const menu = openMenu({ rowWidth: 700, buttonLeft: 200 });
+    expect(menu).toHaveClass('sm:w-80');
+
+    placeButton({ rowWidth: 380, buttonLeft: 110 });
+    fireEvent(window, new Event('resize'));
+
+    expect(menu).not.toHaveClass('sm:w-80');
+    expect(menu.parentElement).not.toHaveClass('sm:relative');
+});

@@ -85,7 +85,13 @@ export function SessionActionsMenu({
     }, [session.id, tErrors]);
 
     useLayoutEffect(() => {
-        if (open && containerRef.current) setOpensAtButton(hasRoomForMenu(containerRef.current));
+        if (!open) return;
+        const placeMenu = () => {
+            if (containerRef.current) setOpensAtButton(hasRoomForMenu(containerRef.current));
+        };
+        placeMenu();
+        window.addEventListener('resize', placeMenu);
+        return () => window.removeEventListener('resize', placeMenu);
     }, [open]);
 
     useEffect(() => {
