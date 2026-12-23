@@ -3031,7 +3031,7 @@
             },
             "custom": {
                 "summary": "{count, plural, =0 {Nog geen zelfgeschreven vaardigheden.} one {# zelfgeschreven vaardigheid.} other {# zelfgeschreven vaardigheden.}}",
-                "new": "New Skill",
+                "new": "Nieuwe Vaardigheid",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",

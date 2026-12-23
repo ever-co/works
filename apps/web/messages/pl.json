@@ -3031,7 +3031,7 @@
             },
             "custom": {
                 "summary": "{count, plural, =0 {Nie ma jeszcze ręcznie napisanych umiejętności.} one {# ręcznie napisana umiejętność.} few {# ręcznie napisane umiejętności.} many {# ręcznie napisanych umiejętności.} other {# ręcznie napisanej umiejętności.}}",
-                "new": "New Skill",
+                "new": "Nowa Umiejętność",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",

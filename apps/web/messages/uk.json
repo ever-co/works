@@ -3031,7 +3031,7 @@
             },
             "custom": {
                 "summary": "{count, plural, =0 {Поки немає навичок, написаних вручну.} one {# навичка, написана вручну.} few {# навички, написані вручну.} many {# навичок, написаних вручну.} other {# навички, написаної вручну.}}",
-                "new": "New Skill",
+                "new": "Нова Навичка",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",

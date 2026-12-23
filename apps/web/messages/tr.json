@@ -3031,7 +3031,7 @@
             },
             "custom": {
                 "summary": "{count, plural, =0 {Henüz elle yazılmış yetenek yok.} one {# elle yazılmış yetenek.} other {# elle yazılmış yetenek.}}",
-                "new": "New Skill",
+                "new": "Yeni Yetenek",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
