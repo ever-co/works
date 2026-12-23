@@ -602,7 +602,7 @@ export function WorkAICreator({
             )}
 
             {/* Action Buttons */}
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
                 <Button
                     onClick={handleGenerate}
                     disabled={
@@ -611,7 +611,7 @@ export function WorkAICreator({
                     loading={isPending}
                     variant="primary"
                     size="lg"
-                    fullWidth
+                    className="flex-1"
                 >
                     {isPending ? (
                         t('generatingButton')

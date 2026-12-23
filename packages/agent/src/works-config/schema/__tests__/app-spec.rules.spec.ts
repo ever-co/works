@@ -935,9 +935,15 @@ describe('R9 — generated samples against `validate.pattern`', () => {
     it.each([
         ['has a repeat the engine does not take', '^.{0,2000}[!]$'],
         ['an editor may read in another way', '^[^\\p{L}]+$'],
-        ['is far larger than a sample', `^${'\\w{0,1000}'.repeat(40)}[!]$`],
     ])('leaves out a pattern that %s', (_, pattern) => {
         expect(evaluatePattern(pattern)).toEqual([]);
+    });
+
+    it('only warns about a pattern that is too large to check a value with', () => {
+        const findings = evaluatePattern(`^${'\\w{0,1000}'.repeat(40)}[!]$`);
+        expect(findings.map(({ code, severity }) => [code, severity])).toEqual([
+            ['pattern_unsupported', 'warning'],
+        ]);
     });
 });
 
@@ -1375,6 +1381,18 @@ describe('companion checks', () => {
         );
         expect(codesOf(unsupported)).toEqual(['pattern_unsupported']);
         expect(unsupported[0].displayPath).toBe('env › APP_SECRET › validate › pattern');
+    });
+
+    it('a pattern that is too large for the value check is a pattern_unsupported warning', () => {
+        const findings = evaluate(
+            fixture(
+                '    env:',
+                `        - { name: APP_LABEL, prompt: { description: Label }, validate: { pattern: '^${'\\w{0,1000}'.repeat(6)}$' } }`,
+            ),
+        );
+        expect(codesOf(findings)).toEqual(['pattern_unsupported']);
+        expect(findings[0].severity).toBe('warning');
+        expect(findings[0].params).toEqual({ entry: 'APP_LABEL', maxSize: 10_000 });
     });
 
     it('isRe2Pattern separates RE2 syntax from ECMAScript extensions', () => {

@@ -108,6 +108,12 @@ export function SchedulesPanel({
     const computerZone = node.timeZone ?? null;
     const managed = node.consents?.manage === true;
     const supported = node.kind === 'node';
+
+    /** A reason this app does not know yet keeps the sentence of the API. */
+    const neverRunsText = ({ reason, hint }: NonNullable<FleetScheduleView['neverRuns']>) => {
+        const known = t.has(`neverRuns.${reason}`);
+        return known ? t(`neverRuns.${reason}`, { computer: node.name }) : hint;
+    };
     const candidates = useMemo(() => {
         const list = nodes.some((candidate) => candidate.id === node.id) ? nodes : [node, ...nodes];
         return list.filter((candidate) => candidate.kind === 'node');
@@ -405,7 +411,7 @@ export function SchedulesPanel({
                                     </span>
                                     <span className="text-xs text-text-muted dark:text-text-muted-dark">
                                         {schedule.neverRuns
-                                            ? schedule.neverRuns.hint
+                                            ? neverRunsText(schedule.neverRuns)
                                             : !schedule.enabled
                                               ? schedule.pausedReason === 'failures'
                                                   ? t('row.pausedFailures')

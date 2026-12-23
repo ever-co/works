@@ -216,3 +216,15 @@ describe('SettingsLayoutClient — groups (shared Ever shell, A9)', () => {
         expect(groups[1].tabs.map((tab) => tab.id)).toEqual(['something-new']);
     });
 });
+
+describe('SettingsLayoutClient: the page beside the menu', () => {
+    it('may shrink, so a wide table scrolls in its own box and cuts no button', () => {
+        render(
+            <SettingsLayoutClient settingsMenu={null}>
+                <div data-testid="page-body" />
+            </SettingsLayoutClient>,
+        );
+        const page = screen.getByTestId('page-body').parentElement?.parentElement;
+        expect(page).toHaveClass('min-w-0', 'flex-1');
+    });
+});

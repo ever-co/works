@@ -32,6 +32,12 @@ const PATHS = [
     'dashboard.workDetail.items.addModal.categoriesRequired',
     'dashboard.workDetail.items.addModal.errors.requiredFields',
     'dashboard.settings.data.sections',
+    'dashboard.settings.data.import.agentsImported',
+    'dashboard.settings.data.import.agentsSkipped',
+    'dashboard.settings.data.import.skillsImported',
+    'dashboard.settings.data.import.skillsSkipped',
+    'dashboard.settings.data.import.tasksImported',
+    'dashboard.settings.data.import.tasksSkipped',
     'dashboard.settings.apiKeys.integration.ownerOnly',
     'dashboard.agentsPage.settings.identity.runRefused',
 ] as const;

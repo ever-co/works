@@ -238,6 +238,7 @@ export function RunContainerDialog({
                                     className={FIELD}
                                     aria-label={t('volumeSource')}
                                     placeholder="pgdata"
+                                    dir="ltr"
                                     value={volume.source}
                                     spellCheck={false}
                                     onChange={(event) =>
@@ -257,6 +258,7 @@ export function RunContainerDialog({
                                     className={FIELD}
                                     aria-label={t('volumeTarget')}
                                     placeholder="/data"
+                                    dir="ltr"
                                     value={volume.target}
                                     spellCheck={false}
                                     onChange={(event) =>

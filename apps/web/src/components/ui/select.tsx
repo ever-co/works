@@ -125,6 +125,17 @@ function flatOptions(items: FlatItem[]): OptionData[] {
 
 // ---- component ---------------------------------------------------- //
 
+const DROPDOWN_MAX_H = 240; // matches max-h-60
+const DROPDOWN_MIN_H = 96;
+const DROPDOWN_GAP = 4;
+const SCREEN_MARGIN = 8;
+
+/** As tall as the free side of the field allows: a phone held sideways has less than 240px on both. */
+function listHeight(space: number): number {
+    const room = space - DROPDOWN_GAP - SCREEN_MARGIN;
+    return Math.max(DROPDOWN_MIN_H, Math.min(DROPDOWN_MAX_H, room));
+}
+
 const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
     (
         {
@@ -152,23 +163,28 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
             bottom?: number;
             left: number;
             width: number;
+            maxHeight?: number;
         }>({ left: 0, width: 0 });
-
-        const DROPDOWN_MAX_H = 240; // matches max-h-60
 
         const updatePos = React.useCallback(() => {
             if (!containerRef.current) return;
             const rect = containerRef.current.getBoundingClientRect();
             const spaceBelow = window.innerHeight - rect.bottom;
             const spaceAbove = rect.top;
-            if (spaceBelow < DROPDOWN_MAX_H && spaceAbove > spaceBelow) {
+            const opensAbove = spaceBelow < DROPDOWN_MAX_H && spaceAbove > spaceBelow;
+            const place = { left: rect.left, width: rect.width };
+            if (opensAbove) {
                 setDropdownPos({
-                    bottom: window.innerHeight - rect.top + 4,
-                    left: rect.left,
-                    width: rect.width,
+                    ...place,
+                    bottom: window.innerHeight - rect.top + DROPDOWN_GAP,
+                    maxHeight: listHeight(spaceAbove),
                 });
             } else {
-                setDropdownPos({ top: rect.bottom + 4, left: rect.left, width: rect.width });
+                setDropdownPos({
+                    ...place,
+                    top: rect.bottom + DROPDOWN_GAP,
+                    maxHeight: listHeight(spaceBelow),
+                });
             }
         }, []);
 
@@ -310,6 +326,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                                 bottom: dropdownPos.bottom,
                                 left: dropdownPos.left,
                                 width: dropdownPos.width,
+                                maxHeight: dropdownPos.maxHeight,
                             }}
                             className={cn(
                                 'fixed z-[9999] min-w-[8rem]',
