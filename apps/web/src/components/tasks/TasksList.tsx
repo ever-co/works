@@ -582,7 +582,7 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
                 taskTitle={task.title}
                 scopeKey={scope.key}
                 scopeId={scope.id}
-                className="absolute bottom-3 right-3"
+                className="absolute bottom-3 end-3"
             />
         </div>
     );
@@ -648,7 +648,7 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
                                     {tStatus(t.status)}
                                 </span>
                                 {t.delivery && (
-                                    <TaskDeliveryChips delivery={t.delivery} className="ml-1.5" />
+                                    <TaskDeliveryChips delivery={t.delivery} className="ms-1.5" />
                                 )}
                             </td>
                             <td className="px-4 py-2.5">

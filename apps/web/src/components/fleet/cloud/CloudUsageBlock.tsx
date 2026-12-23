@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Cloud } from 'lucide-react';
 import type { FleetCloudUsageView } from '@ever-works/contracts';
 import { fleetCloudUsageAction } from '@/app/actions/fleet/cloud';
 import type { FleetOverviewBlockProps } from '../registry';
 import { cloudUsageRows, hourly, money } from './cloud.shared';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 /**
  * Cloud computers (FL-17 P2, spec S8, FR-22 – FR-24, §5.7) — the **Cloud
@@ -24,6 +25,7 @@ import { cloudUsageRows, hourly, money } from './cloud.shared';
  */
 export default function CloudUsageBlock(_props: Partial<FleetOverviewBlockProps>) {
     const t = useTranslations('fleet.cloud.usage');
+    const locale = useLocale();
     const [usage, setUsage] = useState<FleetCloudUsageView | null>(null);
     const [failed, setFailed] = useState(false);
 
@@ -66,9 +68,9 @@ export default function CloudUsageBlock(_props: Partial<FleetOverviewBlockProps>
             </h3>
             <p className="tabular-nums" data-testid="fleet-cloud-usage-totals">
                 {t('totals', {
-                    hour: hourly(usage.hourlyCents, currency),
-                    month: money(usage.monthToDateCents, currency),
-                    projected: money(usage.projectedMonthCents, currency),
+                    hour: hourly(usage.hourlyCents, currency, locale),
+                    month: money(usage.monthToDateCents, currency, locale),
+                    projected: money(usage.projectedMonthCents, currency, locale),
                 })}
             </p>
             {(usage.providerMonthToDate ?? []).map((figure) => (
@@ -79,7 +81,7 @@ export default function CloudUsageBlock(_props: Partial<FleetOverviewBlockProps>
                 >
                     {t('providerMtd', {
                         provider: figure.providerName,
-                        amount: money(figure.monthToDateCents, currency),
+                        amount: money(figure.monthToDateCents, currency, locale),
                     })}
                 </p>
             ))}
@@ -114,7 +116,7 @@ export default function CloudUsageBlock(_props: Partial<FleetOverviewBlockProps>
                                 {row.destroyedAt
                                     ? t('destroyedName', {
                                           name: row.name,
-                                          date: row.destroyedAt.slice(0, 10),
+                                          date: isolateLeftToRight(row.destroyedAt.slice(0, 10)),
                                       })
                                     : row.name}
                             </td>
@@ -123,8 +125,12 @@ export default function CloudUsageBlock(_props: Partial<FleetOverviewBlockProps>
                                     .filter(Boolean)
                                     .join(' · ')}
                             </td>
-                            <td className="py-1 pe-3">{hourly(row.hourlyCents, currency)}</td>
-                            <td className="py-1 pe-3">{money(row.monthToDateCents, currency)}</td>
+                            <td className="py-1 pe-3">
+                                {hourly(row.hourlyCents, currency, locale)}
+                            </td>
+                            <td className="py-1 pe-3">
+                                {money(row.monthToDateCents, currency, locale)}
+                            </td>
                             <td className="py-1">
                                 {row.destroyedAt
                                     ? t('states.destroyed')

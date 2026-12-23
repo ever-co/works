@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "Erstellen Sie Ihr Konto",
-            "subtitle": "Beginnen Sie heute mit dem Erstellen toller Werke",
+            "subtitle": "Beginnen Sie heute mit dem Erstellen toller Works",
             "form": {
                 "name": {
                     "label": "Vollständiger Name",
@@ -1701,7 +1701,8 @@
                 "open": "Offen",
                 "subtitle": "Woran sich Ihre Agenten aus ihren Ausführungen erinnern, getrennt von hochgeladenen Dokumenten.",
                 "title": "Agenten-Speicher",
-                "unavailable": "Kein Agenten-Speicher-Anbieter aktiviert."
+                "unavailable": "Kein Agenten-Speicher-Anbieter aktiviert.",
+                "unavailableHint": "Aktivieren Sie dafür auf der Seite {plugins} ein Plugin für den Agenten-Speicher."
             },
             "review": {
                 "accept": "Annehmen",
@@ -2863,6 +2864,15 @@
             "scopedSection": {
                 "addExisting": "Vorhandene hinzufügen",
                 "newTask": "Neue Aufgabe",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> erledigt",
+                "openCount": "{count, plural, one {# offene Aufgabe} other {# offene Aufgaben}}",
+                "noneYet": "Noch keine Aufgaben",
+                "allComplete": "Alle Aufgaben abgeschlossen",
+                "scopes": {
+                    "workId": "in diesem Work",
+                    "missionId": "in dieser Mission",
+                    "ideaId": "in dieser Idee"
+                },
                 "assignTitle": "Vorhandene Aufgabe hinzufügen",
                 "assignSubtitle": "Wählen Sie eine Aufgabe aus Ihrem Backlog, statt eine neue zu erstellen.",
                 "assignSearchPlaceholder": "Aufgaben suchen…",
@@ -3035,7 +3045,7 @@
                     "parkedHint": "Diese Ausführung ist angehalten. Setzen Sie sie fort, um dieselbe Sitzung weiterzuführen, optional mit einer neuen Anweisung.",
                     "waitingForAnswer": "Der Agent hat diese Ausführung mit einer Frage an Sie angehalten.",
                     "answerInInbox": "Im Posteingang beantworten",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Beantworten Sie die Frage hier im Gespräch der Aufgabe oder im Posteingang, um auf demselben Branch weiterzumachen. Wenn Sie diese Ausführung verwerfen möchten, archivieren Sie die Frage im Posteingang.",
                     "steerPlaceholder": "Nachricht an den laufenden Agenten…",
                     "resumePlaceholder": "Optionale Anweisung für die Fortsetzung…",
                     "steer": "Steuern",
@@ -3314,7 +3324,38 @@
                 "section": "Aktivität",
                 "empty": "Für diese Aufgabe wurde noch keine Aktivität erfasst.",
                 "viewRuns": "Ausführungen anzeigen",
-                "truncated": "{shown} von {total} Einträgen angezeigt"
+                "truncated": "{shown} von {total} Einträgen angezeigt",
+                "rows": {
+                    "created": "Erstellt",
+                    "deleted": "Gelöscht",
+                    "edited": "Bearbeitet",
+                    "changed": "Geändert: {fields}",
+                    "fields": {
+                        "title": "Titel",
+                        "description": "Beschreibung",
+                        "priority": "Priorität",
+                        "labels": "Labels",
+                        "parentTaskId": "übergeordnete Aufgabe",
+                        "requireAllApprovers": "Freigaberegel",
+                        "estimateMinutes": "Schätzung",
+                        "dueAt": "Fälligkeitsdatum",
+                        "startAt": "Startdatum"
+                    },
+                    "scheduled": "Lauf geplant für {time}",
+                    "unscheduled": "Geplanter Lauf entfernt",
+                    "moved": "Verschoben von {from} nach {to}",
+                    "runStarted": "Lauf mit einem Agenten gestartet",
+                    "runWaiting": "Lauf mit einem Agenten wartet auf den Start",
+                    "runNotStarted": "Lauf mit einem Agenten nicht gestartet",
+                    "assigneeAdded": "Bearbeiter hinzugefügt",
+                    "assigneeRemoved": "Bearbeiter entfernt",
+                    "blockerAdded": "Durch eine andere Aufgabe blockiert",
+                    "blockerRemoved": "Nicht mehr durch eine andere Aufgabe blockiert",
+                    "instanceCreated": "Wiederholung jetzt gestartet",
+                    "commented": "Kommentar hinzugefügt",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Eine Aufgabe"
+                }
             },
             "templates": {
                 "workflowsSection": "Meine Workflows",
@@ -3475,7 +3516,20 @@
                 "pickAgent": "Wählen Sie, welcher Agent diese Aufgabe ausführen soll.",
                 "alreadyInFlight": "Für diesen Agenten läuft bereits eine Ausführung.",
                 "runFailed": "Ausführung fehlgeschlagen.",
-                "refusedFallback": "Die Ausführung wurde nicht gestartet."
+                "refusedFallback": "Die Ausführung wurde nicht gestartet.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "Die Ausführung wurde nicht gestartet: Auf dieser Installation ist keine Laufzeitumgebung für Hintergrundjobs konfiguriert. Richten Sie eine ein und führen Sie die Aufgabe dann erneut aus.",
+                    "agentNotFound": "Die Ausführung wurde nicht gestartet: Dieser Agent wurde nicht gefunden. Wählen Sie einen anderen.",
+                    "appChangesPaused": "Änderungen an Apps sind vom Betreiber angehalten. Ihre Aufgaben und der Verlauf bleiben erhalten; versuchen Sie es erneut, sobald Änderungen wieder möglich sind.",
+                    "noCommitPermission": "Dieser Agent darf nicht committen, und Änderungen an einer App laufen immer über einen Branch.",
+                    "noIsolatedRuntime": "Der Code dieser App kann nur auf einem Ihrer Geräte oder in einer isolierten Sandbox laufen, und nichts davon ist eingerichtet.",
+                    "noEligibleMachine": "Keines Ihrer Geräte kann diese App-Änderung gerade übernehmen: Keinem steht alles Nötige zur Verfügung. Richten Sie eines ein, oder führen Sie diese Aufgabe in einer isolierten Sandbox aus.",
+                    "missionAgentCannotOpenPullRequests": "Diese Aufgabe gehört zu einer Mission, und ihr Work ist ein Repository. Sie läuft nur mit einem Agenten, der committen und Pull Requests öffnen darf.",
+                    "missionTaskIsolationOff": "Diese Aufgabe gehört zu einer Mission, und ihr Work ist ein Repository. Sie läuft nur, solange die Aufgabenisolierung des Work eingeschaltet ist.",
+                    "missionAgentsMayMerge": "Nach der Merge-Richtlinie dieses Work dürfen Agenten ihre eigenen Pull Requests mergen, und die Mission erlaubt das nicht. Ihre Aufgaben werden nicht gestartet.",
+                    "missionWorkUnreadable": "Das Work dieser Aufgabe konnte nicht gelesen werden, deshalb wurde nichts gestartet. Versuchen Sie es erneut.",
+                    "containmentDowngrade": "Dieses Gerät führt App-Änderungen ohne isoliertes Home-Verzeichnis aus. Erlauben Sie dies einmal, oder führen Sie diese Aufgabe in einer isolierten Sandbox aus."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Ausführung gestartet.",
@@ -4524,7 +4578,7 @@
         },
         "header": {
             "welcome": "Willkommen zurück, {username}!",
-            "subtitle": "Verwalten Sie Ihre KI-gestützten Werke und verfolgen Sie deren Leistung",
+            "subtitle": "Verwalten Sie Ihre KI-gestützten Works und verfolgen Sie deren Leistung",
             "onboarding": {
                 "badge": "Einführung {currentStep}/{totalSteps}",
                 "dismiss": "Einführungsverknüpfung ausblenden"
@@ -4560,12 +4614,12 @@
                     "title": "Schnelle Tipps",
                     "tip1": "Erstellen Sie Ihr erstes Work, indem Sie die Schaltfläche „Work erstellen“ auf der Übersicht klicken.",
                     "tip2": "Verwenden Sie den KI-Generator, um Ihr Work automatisch mit relevanten Elementen zu füllen.",
-                    "tip3": "Verbinden Sie Ihr GitHub-Konto, um Ihre Werke als Repositories zu synchronisieren und bereitzustellen.",
+                    "tip3": "Verbinden Sie Ihr GitHub-Konto, um Ihre Works als Repositories zu synchronisieren und bereitzustellen.",
                     "tip4": "Drücken Sie jederzeit ?, um dieses Hilfe- & Ressourcen-Panel erneut zu öffnen."
                 },
                 "shortcuts": {
                     "title": "Tastaturkürzel",
-                    "search": "Werke durchsuchen",
+                    "search": "Works durchsuchen",
                     "newWork": "Neues Work erstellen",
                     "help": "Hilfe öffnen",
                     "hint": "Cmd auf Mac oder Ctrl unter Windows/Linux verwenden",
@@ -4596,7 +4650,7 @@
                     "a1s2": "Die KI recherchiert Quellen und erstellt Einträge, Kategorien und Tags.",
                     "a1s3": "Prüfe und bearbeite oder regeneriere alles vor dem Veröffentlichen.",
                     "q2": "Wie verbinde ich GitHub?",
-                    "a2": "Verbinde ihn, um deine works als Repositorys zu synchronisieren und bereitzustellen:",
+                    "a2": "Verbinde ihn, um deine Works als Repositorys zu synchronisieren und bereitzustellen:",
                     "a2s1": "Öffne Einstellungen → Integrationen und klicke bei GitHub auf Verbinden.",
                     "a2s2": "Autorisiere Ever Works und wähle ein Konto oder eine Organisation.",
                     "a2s3": "Wähle das Repository zum Synchronisieren oder Bereitstellen aus deinem Work.",
@@ -4918,7 +4972,7 @@
         },
         "activity": {
             "title": "Aktivität",
-            "subtitle": "Verfolgen Sie alle Vorgänge in Ihren Werken",
+            "subtitle": "Verfolgen Sie alle Vorgänge in Ihren Works",
             "viewToggle": {
                 "log": "Protokoll",
                 "schedules": "Zeitpläne",
@@ -5221,7 +5275,7 @@
             },
             "kanban": {
                 "empty": "Keine Aktivitäten hier",
-                "noWork": "Keine Arbeit",
+                "noWork": "Kein Work",
                 "loadMore": "{count} weitere laden",
                 "columns": {
                     "pending": "Ausstehend",
@@ -5378,7 +5432,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "Verwalten und organisieren Sie Ihre KI-gestützten Werke",
+            "subtitle": "Verwalten und organisieren Sie Ihre KI-gestützten Works",
             "summary": {
                 "totalWorks": "Works gesamt",
                 "generating": "Wird generiert",
@@ -5387,20 +5441,20 @@
             "recent": "Works",
             "add": "Hinzufügen",
             "viewAll": "Alle anzeigen ({count})",
-            "search": "Werke durchsuchen…",
+            "search": "Works durchsuchen…",
             "create": "Work erstellen",
-            "showing": "{current} von {total} Werken anzeigen",
-            "searchFailed": "Suche nach Werken fehlgeschlagen. Bitte versuchen Sie es erneut.",
+            "showing": "{current} von {total} Works anzeigen",
+            "searchFailed": "Suche nach Works fehlgeschlagen. Bitte versuchen Sie es erneut.",
             "pagination": {
                 "previous": "Vorherige",
                 "next": "Nächste"
             },
             "empty": {
-                "title": "Noch keine Werke",
+                "title": "Noch keine Works",
                 "description": "Erstellen Sie Ihr erstes KI-gestütztes Work, um mit der Organisation und Präsentation Ihres Inhalts zu beginnen.",
                 "action": "Erstes Work erstellen",
                 "notFound": {
-                    "title": "Keine Werke gefunden",
+                    "title": "Keine Works gefunden",
                     "withSearch": "Versuchen Sie, Ihre Suchbegriffe anzupassen",
                     "withoutSearch": "Erstellen Sie Ihr erstes KI-gestütztes Work, um loszulegen"
                 }
@@ -5412,7 +5466,7 @@
             "kanban": {
                 "items": "{count} Elemente",
                 "noDescription": "Keine Beschreibung",
-                "empty": "Keine Arbeiten hier",
+                "empty": "Keine Works hier",
                 "loadMore": "{count} weitere laden",
                 "columns": {
                     "not_started": "Nicht begonnen",
@@ -5615,7 +5669,7 @@
             },
             "data": {
                 "exportTitle": "Daten exportieren",
-                "exportDescription": "Laden Sie Ihre Kontodaten inklusive Werke, Plugin-Einstellungen und Profilinformationen als JSON-Datei herunter.",
+                "exportDescription": "Laden Sie Ihre Kontodaten inklusive Works, Plugin-Einstellungen und Profilinformationen als JSON-Datei herunter.",
                 "includeSecrets": "Geheime Einstellungen (API-Schlüssel, Tokens) einbeziehen — als maskierte Werte exportiert",
                 "secretsWarning": "Geheime Einstellungen werden als maskierte Werte exportiert. Sie müssen sie manuell vor dem Importieren durch echte Anmeldeinformationen ersetzen.",
                 "sections": {
@@ -5632,7 +5686,7 @@
                 "exportSuccess": "Daten erfolgreich exportiert",
                 "exportError": "Fehler beim Exportieren der Daten",
                 "importTitle": "Daten importieren",
-                "importDescription": "Importieren Sie Daten aus einer zuvor exportierten JSON-Datei. Sie können Konflikte für Werke mit übereinstimmenden Slugs auflösen.",
+                "importDescription": "Importieren Sie Daten aus einer zuvor exportierten JSON-Datei. Sie können Konflikte für Works mit übereinstimmenden Slugs auflösen.",
                 "importButton": "Daten importieren",
                 "syncTitle": "GitHub-Synchronisation",
                 "syncDescription": "Synchronisieren Sie Ihre Konto-Konfiguration mit einem privaten GitHub-Repository für Backup und Migration zwischen Instanzen.",
@@ -5671,6 +5725,12 @@
                     "worksUpdated": "Works aktualisiert",
                     "worksSkipped": "Works übersprungen",
                     "pluginsImported": "Plugins importiert",
+                    "agentsImported": "Agenten importiert",
+                    "agentsSkipped": "Agenten übersprungen",
+                    "skillsImported": "Fähigkeiten importiert",
+                    "skillsSkipped": "Fähigkeiten übersprungen",
+                    "tasksImported": "Aufgaben importiert",
+                    "tasksSkipped": "Aufgaben übersprungen",
                     "warnings": "Warnungen",
                     "errors": "Fehler"
                 },
@@ -5709,10 +5769,31 @@
                 "content-extractor": "Inhalts-Extraktoren",
                 "data-source": "Datenquellen",
                 "git-provider": "Git-Anbieter",
-                "pipeline": "Pipeline"
+                "pipeline": "Pipeline",
+                "form": "Formulare",
+                "integration": "Integrationen",
+                "utility": "Hilfsprogramme",
+                "theme": "Designs",
+                "storage": "Speicher",
+                "database": "Datenbanken",
+                "email-provider": "E-Mail-Anbieter",
+                "notification-channel": "Benachrichtigungskanäle",
+                "connector": "Konnektoren",
+                "vector-store": "Vektorspeicher",
+                "dns": "DNS-Anbieter",
+                "secret-store-resolver": "Geheimnisspeicher",
+                "job-runtime": "Job-Laufzeitumgebungen",
+                "memory": "Memory-Frameworks",
+                "rag": "RAG-Pipelines",
+                "metrics": "Metriken",
+                "app-dependency": "App-Abhängigkeiten",
+                "build": "Builds",
+                "identity": "Identitätsanbieter",
+                "machine-provider": "Maschinenanbieter"
             },
             "plugins": {
                 "configure": "Konfigurieren",
+                "configureCategory": "{category} konfigurieren",
                 "noPluginsInCategory": "Keine Plugins in dieser Kategorie",
                 "requiredSettingsMissing": "Erforderliche Einstellungen nicht konfiguriert",
                 "backToCategory": "Zurück zu {category}",
@@ -5858,8 +5939,8 @@
                 "subtitle": "Verbinden Sie Ihre externen Konten für erweiterte Funktionalität",
                 "github": {
                     "name": "GitHub",
-                    "connected": "Werke mit GitHub-Repositories erstellen und verwalten",
-                    "disconnected": "Verbinden, um Werke aus Repositories zu erstellen",
+                    "connected": "Works mit GitHub-Repositories erstellen und verwalten",
+                    "disconnected": "Verbinden, um Works aus Repositories zu erstellen",
                     "scopes": "Berechtigungen",
                     "organizations": "Verbundene Organisationen",
                     "organizationsHint": "Verwenden Sie „Erneut verbinden“, um Zugriff auf zusätzliche Organisationen zu gewähren",
@@ -5964,6 +6045,7 @@
                     },
                     "rotate": {
                         "action": "Rotieren",
+                        "actionFor": "{name} rotieren",
                         "title": "Integrationsschlüssel rotieren",
                         "description": "Ein neues Geheimnis ersetzt das aktuelle von „{name}“. Das aktuelle Geheimnis funktioniert während der Übergangsfrist weiter, sodass Sie das andere System ohne Ausfallzeit aktualisieren können.",
                         "graceLabel": "Übergangsfrist",
@@ -5983,7 +6065,8 @@
                         "title": "Integrationsschlüssel widerrufen",
                         "description": "Möchten Sie „{name}“ widerrufen? Alle Systeme, die diesen Schlüssel verwenden, werden sofort getrennt. Dies kann nicht rückgängig gemacht werden.",
                         "cancel": "Abbrechen",
-                        "confirm": "Widerrufen"
+                        "confirm": "Widerrufen",
+                        "confirmFor": "{name} widerrufen"
                     },
                     "messages": {
                         "nameRequired": "Bitte geben Sie einen Namen für den Schlüssel ein",
@@ -6071,7 +6154,7 @@
                     "maxWorks": "Bis zu {count} Works",
                     "cadences": "{count} Zeitplan-Intervalle",
                     "dailyFreeCredits": "{amount} kostenlose Credits pro Tag",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "Die Nutzung wird über Ihr Credit-Guthaben abgerechnet",
                     "seatsIncluded": "{count} Mitglieder (Mitarbeitende und KI-Agenten) inklusive",
                     "trial": "{days} Tage kostenlos testen – bei Ihrem ersten Abonnement (Credits des Free-Tarifs während der Testphase)",
                     "current": "Aktueller Plan",
@@ -6691,7 +6774,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "Anmeldedaten-JSON (nur zur Information)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Schemabasierte Formulare pro Anbieter folgen in einer späteren Teil-Story. Fügen Sie bis dahin die JSON-Struktur aus providers.md als formlose Vorlage ein."
+                    "jsonHelper": "Schemabasierte Formulare pro Anbieter folgen in einer späteren Teil-Story. Fügen Sie bis dahin die JSON-Struktur aus providers.md als formlose Vorlage ein.",
+                    "noTenantCredentialsTitle": "Keine Anmeldedaten vom Mandanten",
+                    "noTenantCredentialsDescription": "Nur der Betreiber richtet diesen Anbieter ein: Er nimmt keine Anmeldedaten von einem Mandanten an.",
+                    "noSchema": "Für den Anbieter <code>{provider}</code> sind keine Anmeldefelder bekannt. Möglicherweise kann nur der Betreiber ihn einrichten.",
+                    "required": "erforderlich",
+                    "revealSecret": "Geheimnis anzeigen",
+                    "hideSecret": "Geheimnis ausblenden"
                 },
                 "trigger": {
                     "banner": {
@@ -6708,6 +6797,53 @@
                         "projectRefHelper": "Referenz des Trigger.dev-Projekts (z. B. proj_abc123). Erforderlich für BYO / Überschreiben.",
                         "apiUrlLabel": "API-URL (nur selbst gehostet)",
                         "apiUrlHelper": "Überschreibt den API-Endpunkt von Trigger.dev für eine selbst gehostete Instanz. Leer lassen, um https://api.trigger.dev zu verwenden."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Redis-Verbindungszeichenfolge für BullMQ. Erforderlich für BYO / Überschreiben.",
+                        "queuePrefixLabel": "Präfix der Warteschlangen",
+                        "queuePrefixHelper": "Präfix der Redis-Schlüssel, das die Warteschlangen dieses Mandanten trennt. Leer lassen, um einen aus dem Mandanten abgeleiteten Standard zu verwenden."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres-Verbindungszeichenfolge",
+                        "connectionStringHelper": "Verbindungszeichenfolge für pg-boss. Erforderlich für BYO / Überschreiben.",
+                        "schemaLabel": "pg-boss-Schema",
+                        "schemaHelper": "Postgres-Schema, das die Warteschlangen dieses Mandanten trennt. Leer lassen, um das Standardschema der Instanz zu verwenden."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Temporal-Namespace dieses Mandanten: Jeder Mandant hat einen eigenen.",
+                        "addressLabel": "Temporal-Adresse",
+                        "addressHelper": "gRPC-Endpunkt des Temporal-Clusters des Mandanten.",
+                        "tlsCertLabel": "TLS-Clientzertifikat (PEM)",
+                        "tlsCertHelper": "mTLS-Clientzertifikat für die Verbindung zum Cluster des Mandanten. Fügen Sie den ganzen PEM-Block ein.",
+                        "tlsKeyLabel": "TLS-Clientschlüssel (PEM)",
+                        "tlsKeyHelper": "mTLS-Clientschlüssel, der zum Zertifikat oben gehört."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Veröffentlicht Ereignisse im Inngest-Projekt des Mandanten. Nur für das gehostete Inngest.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Prüft die Webhook-Anfragen, die Inngest sendet. Nur für das gehostete Inngest."
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet-Nodes",
+                    "fields": {
+                        "apiUrlLabel": "API-URL der Plattform",
+                        "apiUrlHelper": "Adresse, bei der die Nodes Arbeit abfragen, zum Beispiel https://api.ever.works. Nodes verbinden sich nur nach außen: Auf dem Rechner wird kein Port geöffnet.",
+                        "leaseTtlSecondsLabel": "Reservierungsdauer (Sekunden)",
+                        "leaseTtlSecondsHelper": "Wie lange ein Node einen Job hält, bevor er seine Reservierung erneuern muss. Hält ein Node mitten in einem Job an, wird der Job nach dieser Zeit erneut angeboten.",
+                        "requiredCapabilitiesLabel": "Erforderliche Funktions-Tags",
+                        "requiredCapabilitiesHelper": "Durch Kommas getrennte Tags, die ein Node haben muss, um diese Arbeit zu übernehmen, zum Beispiel workspace,git. Leer lassen, um jeden registrierten Node zuzulassen."
                     }
                 },
                 "actions": {
@@ -7688,8 +7824,8 @@
             "views": "{count} Ansichten",
             "updated": "Aktualisiert {date}",
             "viewAction": "Ansehen →",
-            "openingTitle": "Werk wird geöffnet",
-            "openingMessage": "Ihre Arbeit wird vorbereitet. Details werden in Kürze geöffnet. Bleiben Sie auf dieser Seite.",
+            "openingTitle": "Work wird geöffnet",
+            "openingMessage": "Ihr Work wird vorbereitet. Details werden in Kürze geöffnet. Bleiben Sie auf dieser Seite.",
             "statusPopup": {
                 "errorTitle": "Generierung fehlgeschlagen",
                 "warningsTitle": "Mit Warnungen abgeschlossen",
@@ -7952,7 +8088,7 @@
                     },
                     "ownerClaim": {
                         "label": "Eigentümer (Übernahme)",
-                        "description": "Überträgt die Eigentümerschaft des Werks bei Annahme.",
+                        "description": "Überträgt die Eigentümerschaft des Works bei Annahme.",
                         "usernameLabel": "Benutzername beim Anbieter (z. B. GitHub-Login)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "E-Mail-Adresse (optional)",
@@ -8444,6 +8580,18 @@
                         "network": "Die URL der bereitgestellten Site und die Netzwerkverfügbarkeit prüfen.",
                         "parse_error": "Die Verzeichnis-Website erneut bereitstellen, damit sie die erwarteten Aktivitätsdaten zurückgibt."
                     }
+                },
+                "sync": {
+                    "success": "Synchronisierung abgeschlossen",
+                    "skipped": "Synchronisierung übersprungen",
+                    "failed": "Synchronisierung fehlgeschlagen",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Regelmäßige Prüfung",
+                        "manual": "Manuell"
+                    },
+                    "files": "{count, plural, one {# Datei} other {# Dateien}}",
+                    "reason": "Grund: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# hinzugefügt} other {# hinzugefügt}} {updated, plural, =0 {} one {# aktualisiert} other {# aktualisiert}}"
@@ -10123,8 +10271,8 @@
                         "lastUpdated": "Zuletzt aktualisiert",
                         "lastChecked": "Zuletzt geprüft",
                         "lastError": "Letzter Fehler",
-                        "inheritedState": "Diese Arbeit erbt Ihre aktuelle Standardvorlage.",
-                        "explicitState": "Diese Arbeit ist an eine explizite Vorlagenauswahl gebunden.",
+                        "inheritedState": "Dieses Work erbt Ihre aktuelle Standardvorlage.",
+                        "explicitState": "Dieses Work ist an eine explizite Vorlagenauswahl gebunden.",
                         "originStandard": "Standard",
                         "originForked": "Geforkt",
                         "originCustomUrl": "Benutzerdefinierte URL",
@@ -11787,6 +11935,7 @@
                     "tooShort": "Muss mindestens {min} Zeichen lang sein.",
                     "tooLong": "Darf höchstens {max} Zeichen lang sein.",
                     "patternMismatch": "Das entspricht nicht dem Muster, das diese App verlangt.",
+                    "patternUnsupported": "Mit dem Muster, das diese App verlangt, lässt sich der Wert nicht prüfen. Vereinfachen Sie das Muster in der App-Spec.",
                     "generatedValueUseRotate": "Dieser Wert wird generiert. Rotieren Sie ihn, um ihn zu ersetzen.",
                     "neverRotateNotAcknowledged": "Laut dieser App darf sich dieser Wert nie ändern. Bestätigen Sie vor dem Rotieren, dass Sie das verstanden haben.",
                     "rotateConfirmationMismatch": "Der eingegebene Name stimmt nicht mit dem Namen dieses Werts überein.",
@@ -12520,7 +12669,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} nicht verbunden",
-                    "subtitle": "Verbinden Sie Ihr {provider}-Konto, um Werke zu erstellen",
+                    "subtitle": "Verbinden Sie Ihr {provider}-Konto, um Works zu erstellen",
                     "connectButton": "{provider} verbinden",
                     "connectingButton": "Verbinde..."
                 }
@@ -12532,6 +12681,7 @@
                 "connected": "Verbunden",
                 "connecting": "Verbinde...",
                 "connect": "Verbinden",
+                "connectProvider": "{provider} verbinden",
                 "connectError": "Verbindung fehlgeschlagen",
                 "managed": {
                     "title": "Ever Works Git",
@@ -12540,7 +12690,7 @@
             },
             "settings": {
                 "title": "Git-Provider-Verbindungen",
-                "subtitle": "Verbinden Sie Ihre Git-Provider-Konten, um Repositories zu importieren, Werke zu erstellen und Ihre Projekte zu verwalten.",
+                "subtitle": "Verbinden Sie Ihre Git-Provider-Konten, um Repositories zu importieren, Works zu erstellen und Ihre Projekte zu verwalten.",
                 "connectedCount": "{count, plural, =0 {Keine Provider verbunden} =1 {1 Provider verbunden} other {# Provider verbunden}}",
                 "noProvidersConnected": "Keine Provider verbunden",
                 "canImport": "Sie können Repositories importieren und verwalten",
@@ -12571,7 +12721,7 @@
                 "subtitle": "Konfigurieren Sie Deployment-Provider in den Plugin-Einstellungen",
                 "connected": "Verbunden",
                 "notConnected": "Nicht verbunden",
-                "connectedMessage": "Ihr Deployment-Provider ist konfiguriert. Sie können jetzt Werke bereitstellen.",
+                "connectedMessage": "Ihr Deployment-Provider ist konfiguriert. Sie können jetzt Works bereitstellen.",
                 "disconnect": "Trennen",
                 "disconnecting": "Entferne...",
                 "apiTokenLabel": "API-Token",
@@ -12609,15 +12759,15 @@
                 "title": "E-Mail-Benachrichtigungen",
                 "workUpdates": {
                     "label": "Work-Updates",
-                    "description": "Erhalten Sie Benachrichtigungen über wichtige Updates Ihrer Werke"
+                    "description": "Erhalten Sie Benachrichtigungen über wichtige Updates Ihrer Works"
                 },
                 "newItems": {
                     "label": "Neue Elemente",
-                    "description": "Erhalten Sie Benachrichtigungen, wenn neue Elemente zu Ihren Werken hinzugefügt werden"
+                    "description": "Erhalten Sie Benachrichtigungen, wenn neue Elemente zu Ihren Works hinzugefügt werden"
                 },
                 "weeklyDigest": {
                     "label": "Wöchentliche Übersicht",
-                    "description": "Erhalten Sie eine wöchentliche Zusammenfassung Ihrer Werk-Aktivitäten"
+                    "description": "Erhalten Sie eine wöchentliche Zusammenfassung der Aktivitäten Ihrer Works"
                 },
                 "marketing": {
                     "label": "Marketing & Promotionen",
@@ -12632,7 +12782,7 @@
                 },
                 "comments": {
                     "label": "Kommentare",
-                    "description": "Erhalten Sie Benachrichtigungen über Kommentare zu Ihren Werken"
+                    "description": "Erhalten Sie Benachrichtigungen über Kommentare zu Ihren Works"
                 },
                 "mentions": {
                     "label": "Erwähnungen",
@@ -13106,7 +13256,7 @@
             "subtitle": "Unwiderrufliche und destruktive Aktionen",
             "export": {
                 "title": "Ihre Daten exportieren",
-                "subtitle": "Laden Sie all Ihre Werke, Elemente und Einstellungen herunter",
+                "subtitle": "Laden Sie all Ihre Works, Elemente und Einstellungen herunter",
                 "action": "Daten exportieren (Bald verfügbar)"
             },
             "delete": {
@@ -13116,7 +13266,7 @@
                 "confirmTitle": "⚠️ Dies löscht dauerhaft:",
                 "confirmItems": [
                     "Ihr Konto und Profil",
-                    "Alle Ihre Werke",
+                    "Alle Ihre Works",
                     "Alle Work-Elemente und Daten",
                     "API-Schlüssel und Integrationen",
                     "Alle zugehörigen Websites"
@@ -13141,7 +13291,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "Werke mit natürlicher Sprache erstellen",
+            "subtitle": "Works mit natürlicher Sprache erstellen",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "Fragen Sie nach dem Erstellen von Works, dem Erzeugen von Inhalten oder dem Ordnen Ihrer Daten.",
             "disclosure": "Sie chatten mit dem SI-Assistenten von Ever. Er kann Fehler machen. Wir bewahren diese Unterhaltung auf, bis Sie sie löschen.",
@@ -13149,7 +13299,7 @@
             "welcomeMessage": "Hallo! Ich kann Ihnen helfen, Works mit natürlicher Sprache zu erstellen. Fragen Sie z. B. „Erstelle ein Work für AI-Tools“ oder beschreiben Sie, was Sie brauchen.",
             "capabilities": {
                 "workCreation": "Work-Erstellung",
-                "workCreationDesc": "Werke aus natürlichen Sprachbeschreibungen erstellen",
+                "workCreationDesc": "Works aus natürlichen Sprachbeschreibungen erstellen",
                 "webResearch": "Web-Recherche",
                 "webResearchDesc": "Suchen und Sammeln von Daten aus dem gesamten Web",
                 "contentGeneration": "Inhaltsgenerierung",
@@ -13184,34 +13334,34 @@
             "selectProvider": "Provider",
             "notConfigured": "Nicht konfiguriert",
             "gitNotConnected": "Git-Provider nicht verbunden",
-            "gitNotConnectedDesc": "Verbinden Sie Ihren Git-Provider, um Werke zu erstellen und zu verwalten.",
+            "gitNotConnectedDesc": "Verbinden Sie Ihren Git-Provider, um Works zu erstellen und zu verwalten.",
             "connectGithub": "GitHub verbinden",
             "gitConnectedAs": "Verbunden als {username} über {provider}",
             "deployNotConfigured": "Deploy-Provider nicht konfiguriert",
-            "deployNotConfiguredDesc": "Konfigurieren Sie einen Deployment-Provider, um Ihre Werk-Websites zu veröffentlichen.",
+            "deployNotConfiguredDesc": "Konfigurieren Sie einen Deployment-Provider, um die Websites Ihrer Works zu veröffentlichen.",
             "configureDeployProvider": "Deploy-Provider konfigurieren",
             "deployConfigured": "Deploy-Provider konfiguriert ({provider})",
             "opened": "Geöffnet",
             "toolLabels": {
-                "listWorks": "Werke werden abgerufen",
-                "getWorkDetails": "Werk wird geladen",
+                "listWorks": "Works werden abgerufen",
+                "getWorkDetails": "Work wird geladen",
                 "getStats": "Statistiken werden geladen",
                 "getWorkItemsSummary": "Übersicht der Elemente wird geladen",
                 "getWorkConfig": "Konfiguration wird geladen",
                 "getGenerationHistory": "Verlauf wird geladen",
                 "getScheduleStatus": "Zeitplan wird geprüft",
-                "syncWork": "Werk wird synchronisiert",
+                "syncWork": "Work wird synchronisiert",
                 "checkGitConnection": "Git wird geprüft",
                 "checkDeployConnection": "Deploy-Verbindung wird geprüft",
                 "listGitProviders": "Anbieter werden geprüft",
                 "listAvailablePipelines": "Pipelines werden geladen",
-                "createWorkManual": "Werk wird erstellt",
-                "createWorkWithAI": "Werk wird mit KI erstellt",
-                "importWork": "Werk wird importiert",
+                "createWorkManual": "Work wird erstellt",
+                "createWorkWithAI": "Work wird mit KI erstellt",
+                "importWork": "Work wird importiert",
                 "analyzeImportSource": "Repository wird analysiert",
                 "inspectAppSource": "Repository wird geprüft",
-                "updateWork": "Werk wird aktualisiert",
-                "deleteWork": "Werk wird gelöscht",
+                "updateWork": "Work wird aktualisiert",
+                "deleteWork": "Work wird gelöscht",
                 "addItem": "Element wird hinzugefügt",
                 "removeItem": "Element wird entfernt",
                 "updateItem": "Element wird aktualisiert",
@@ -13226,7 +13376,7 @@
                 "cancelSchedule": "Zeitplan wird abgebrochen",
                 "webSearch": "Im Web wird gesucht",
                 "getUserInfo": "Benutzerprofil wird geladen",
-                "suggestWorks": "Ideen für neue Werke werden recherchiert",
+                "suggestWorks": "Ideen für neue Works werden recherchiert",
                 "navigate": "Seite wird geöffnet",
                 "reloadPage": "Wird aktualisiert"
             },
@@ -13260,7 +13410,7 @@
             "historyYesterday": "Gestern",
             "historyDaysAgo": "{days}T vor",
             "suggestions": {
-                "s1": "Zeige meine Werke",
+                "s1": "Zeige meine Works",
                 "s2": "Erstelle ein Work für AI-Tools",
                 "s3": "Überprüfe meine Git-Verbindung",
                 "s4": "Zeige meine Statistiken"
@@ -13575,7 +13725,7 @@
             "enabled": "Aktiviert",
             "disabled": "Deaktiviert",
             "enable": "Aktivieren",
-            "enableDescription": "Konfigurieren Sie, wie dieses Plugin in Ihren Werken aktiviert wird.",
+            "enableDescription": "Konfigurieren Sie, wie dieses Plugin in Ihren Works aktiviert wird.",
             "disable": "Deaktivieren",
             "settings": "Einstellungen",
             "saveSettings": "Einstellungen speichern",
@@ -13612,10 +13762,10 @@
                 "pipeline": "Pipeline"
             },
             "alwaysEnabled": "Immer aktiviert",
-            "disableWarning": "Das Deaktivieren dieses Plugins deaktiviert es auch in allen Ihren Werken",
+            "disableWarning": "Das Deaktivieren dieses Plugins deaktiviert es auch in allen Ihren Works",
             "cannotDisableSystem": "System-Plugins können nicht deaktiviert werden",
             "disableFailed": "Plugin konnte nicht deaktiviert werden",
-            "autoEnableForWorks": "Auch für alle Werke aktivieren",
+            "autoEnableForWorks": "Auch für alle Works aktivieren",
             "autoEnableForWorksDescription": "Dieses Plugin wird automatisch in allen Ihren Works aktiv sein. Sie können es weiterhin pro Work deaktivieren.",
             "confirmDisable": "Deaktivierung bestätigen",
             "cancel": "Abbrechen",
@@ -14382,6 +14532,55 @@
             "campaign": "Kampagne",
             "project": "Projekt",
             "default": "Work"
+        },
+        "mergePolicyCard": {
+            "workTitle": "Merge-Richtlinie",
+            "workSubtitle": "Legt fest, ob Agenten die Pull Requests, die sie für dieses Work öffnen, zusammenführen dürfen und unter welchen Bedingungen. Jedes Feld übernimmt den Wert der Organisation, solange dieses Work keinen eigenen festlegt.",
+            "origin": {
+                "here": "Hier festgelegt",
+                "default": "Plattformstandard",
+                "tenant": "Vom Mandanten geerbt",
+                "organization": "Von der Organisation geerbt",
+                "work": "Vom Work geerbt",
+                "agent": "Vom Agenten geerbt"
+            },
+            "reset": "Auf geerbten Wert zurücksetzen",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agenten dürfen Pull Requests zusammenführen",
+                    "hint": "Das Öffnen eines Pull Requests ist eine eigene Berechtigung des Agenten. Diese Einstellung regelt das Zusammenführen."
+                },
+                "requireGreenGate": {
+                    "label": "Grünes Qualitäts-Gate verlangen",
+                    "hint": "Alle Abnahmeprüfungen der Ausführung müssen bestanden sein, bevor ein Agent zusammenführen darf."
+                },
+                "requireHumanApproval": {
+                    "label": "Freigabe durch einen Menschen verlangen",
+                    "hint": "Dass ein Agent seine eigene Arbeit abschließt, ist keine Freigabe. Lassen Sie dies eingeschaltet, damit ein Mensch beteiligt bleibt."
+                },
+                "allowedMergeMethods": {
+                    "label": "Erlaubte Merge-Methoden",
+                    "hint": "Ist keine ausgewählt, wird jedes Zusammenführen durch Agenten abgelehnt."
+                },
+                "protectedBranches": {
+                    "label": "Geschützte Branches",
+                    "hint": "Einer pro Zeile. In diese Branches dürfen Agenten niemals zusammenführen (Groß- und Kleinschreibung spielt keine Rolle)."
+                }
+            },
+            "summary": {
+                "loading": "Die geltende Richtlinie wird geladen…",
+                "notAllowed": "Agenten dürfen hier Pull Requests öffnen, aber nicht zusammenführen.",
+                "noMethod": "Es ist keine Merge-Methode erlaubt, daher können Agenten hier nichts zusammenführen.",
+                "always": "Agenten dürfen mit {methods} zusammenführen.",
+                "afterGate": "Agenten dürfen mit {methods} zusammenführen, wenn das Qualitäts-Gate grün ist.",
+                "afterApproval": "Agenten dürfen mit {methods} zusammenführen, wenn ein Mensch die Freigabe erteilt hat.",
+                "afterGateAndApproval": "Agenten dürfen mit {methods} zusammenführen, wenn das Qualitäts-Gate grün ist und ein Mensch die Freigabe erteilt hat."
+            },
+            "saveBranches": "Branches speichern",
+            "errors": {
+                "loadFailed": "Die geltende Merge-Richtlinie konnte nicht geladen werden.",
+                "saveFailed": "Die Merge-Richtlinie konnte nicht gespeichert werden."
+            }
         },
         "meetingsPage": {
             "title": "Meetings",
@@ -15232,7 +15431,7 @@
             "backToHome": "Zurück zur Startseite",
             "feature": {
                 "title": "Works mit KI erstellen",
-                "subtitle": "Erstellen Sie wunderschöne, durchsuchbare Werke in Minuten mit natürlicher Sprache. Kein Coding erforderlich.",
+                "subtitle": "Erstellen Sie wunderschöne, durchsuchbare Works in Minuten mit natürlicher Sprache. Kein Coding erforderlich.",
                 "badge": "KI-gestützt",
                 "benefits": {
                     "ai": {
@@ -15376,7 +15575,7 @@
             "deleteSuccess": "Work erfolgreich gelöscht",
             "deletePending": "Wird gelöscht… Die App wird dort entfernt, wo sie läuft. Das Work verschwindet, sobald das abgeschlossen ist.",
             "deleteFailed": "Work konnte nicht gelöscht werden",
-            "fetchFailed": "Werke konnten nicht abgerufen werden",
+            "fetchFailed": "Works konnten nicht abgerufen werden",
             "organization": {
                 "requiredWhenOwnerProvided": "Organisation muss aktiviert sein, wenn Eigentümer angegeben ist"
             },
@@ -16803,7 +17002,21 @@
                     "warn": "Warnung",
                     "info": "Hinweis"
                 },
-                "since": "begann {time}"
+                "since": "begann {time}",
+                "actions": {
+                    "open": "Öffnen",
+                    "answer": "Antworten",
+                    "showCommand": "Befehl anzeigen",
+                    "changeLimits": "Limits ändern",
+                    "clearLimit": "Limit jetzt aufheben",
+                    "clearLimits": "Limits jetzt aufheben",
+                    "start": "Starten",
+                    "cancelRun": "Workflow-Ausführung abbrechen…",
+                    "powerOn": "Einschalten…",
+                    "powerOff": "Ausschalten…",
+                    "destroy": "Vernichten…",
+                    "remove": "Entfernen…"
+                }
             },
             "computers": {
                 "heading": "Computer",
@@ -17444,6 +17657,11 @@
                 "output": "Ausgabe",
                 "fullOutput": "Vollständige Ausgabe öffnen",
                 "truncated": "der mittlere Teil liegt auf dem Computer"
+            },
+            "neverRuns": {
+                "consent-missing": "WIRD NIE AUSGEFÜHRT · Geräteverwaltung nicht aktiviert: Führen Sie `ever-works-node start --manage` auf {computer} aus",
+                "node-removed": "WIRD NIE AUSGEFÜHRT · Computer entfernt: Verschieben Sie den Zeitplan auf einen anderen Computer",
+                "node-unsupported": "WIRD NIE AUSGEFÜHRT · Node auf {computer} aktualisieren"
             }
         },
         "commands": {

@@ -20,6 +20,8 @@ export * from './optional-provider.util';
 // A working copy of its own for a caller that commits in it, removed afterwards (the api's
 // onboarding state marker commits into the repository a Work was registered from).
 export { withOwnCheckouts } from './own-checkout.utils';
+// For the api's own texts that PostgreSQL stores: it refuses the NUL character.
+export { withoutNulCharacters } from './sanitize.util';
 // The ONE shared untrusted-content fence (nonce'd markers + data preamble)
 // and the canonical chat-template marker pattern. Prefer these over a new
 // local neutralizer.

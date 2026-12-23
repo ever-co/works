@@ -19,6 +19,7 @@ const b64 = (s: string) => Buffer.from(s, 'utf8').toString('base64');
 
 type Chunks = {
     appendMany: jest.Mock;
+    appendSessionMany: jest.Mock;
     listByRun: jest.Mock;
     countByRun: jest.Mock;
     findRunIdsWithChunksOlderThan: jest.Mock;
@@ -29,6 +30,7 @@ type Chunks = {
 function makeChunks(): Chunks {
     return {
         appendMany: jest.fn().mockResolvedValue(0),
+        appendSessionMany: jest.fn().mockResolvedValue(0),
         listByRun: jest.fn().mockResolvedValue([]),
         countByRun: jest.fn().mockResolvedValue(0),
         findRunIdsWithChunksOlderThan: jest.fn().mockResolvedValue([]),
@@ -112,6 +114,39 @@ describe('TerminalTranscriptService', () => {
             expect(all).not.toContain(token);
             expect(all).not.toContain('opaquevalue123');
             expect(all).toContain('[redacted secret]');
+        });
+
+        it('stores output that carries a NUL character without it', async () => {
+            const { service, chunks } = makeService();
+
+            await service.persistFrames(RUN, [
+                { kind: 'stdout', seq: 0, data: b64('tar: archive\u0000 ended') },
+            ] as never);
+
+            expect(chunks.appendMany.mock.calls[0][0][0].text).toBe('tar: archive ended');
+        });
+
+        it('still redacts a secret that a NUL character splits', async () => {
+            const { service, chunks } = makeService();
+            const half = 'a'.repeat(20);
+
+            await service.persistFrames(RUN, [
+                { kind: 'stdout', seq: 0, data: b64(`token ghp_${half}\u0000${half}\n`) },
+            ] as never);
+
+            const stored = chunks.appendMany.mock.calls[0][0][0].text as string;
+            expect(stored).not.toContain(`ghp_${half}${half}`);
+            expect(stored).toContain('[redacted secret]');
+        });
+
+        it("stores a session's output without the NUL character", async () => {
+            const { service, chunks } = makeService();
+
+            await service.persistSessionFrames('5c2e8a17-3f4b-4d9e-a061-7b8c9d0e1f23', [
+                { seq: 0, data: new Uint8Array(Buffer.from('make:\u0000 done', 'utf8')) },
+            ]);
+
+            expect(chunks.appendSessionMany.mock.calls[0][0][0].text).toBe('make: done');
         });
 
         it('stores the PRE-redaction byte length for retention accounting', async () => {

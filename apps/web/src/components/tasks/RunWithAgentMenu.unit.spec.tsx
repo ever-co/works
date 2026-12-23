@@ -3,6 +3,7 @@ import { act, fireEvent, render as renderPlain, screen, waitFor } from '@testing
 import type { ReactElement } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/en.json';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { RunWithAgentMenu } from './RunWithAgentMenu';
 import { isRunRefused, runRefusalText } from './run-refusal';
 
@@ -274,6 +275,56 @@ describe('RunWithAgentMenu — every user-facing string comes from the catalogue
         runTaskAction.mockResolvedValueOnce({ ok: false, code: 'RUN_FAILED', message: '' });
         fireEvent.click(screen.getByTestId('task-run-button'));
         expect(await screen.findByText(copy.runFailed)).toBeTruthy();
+    });
+
+    const refused = (error: string) => ({
+        ok: true,
+        run: {
+            taskId: 't1',
+            agentId: 'a1',
+            runId: null,
+            dispatched: false,
+            parked: false,
+            error,
+        },
+    });
+
+    const german = localeMessages('de');
+
+    it.each([
+        [
+            'job-runtime-not-configured: Background job runtime is not configured',
+            'jobRuntimeNotConfigured',
+        ],
+        ['no-dispatcher', 'jobRuntimeNotConfigured'],
+        ['agent-not-found', 'agentNotFound'],
+        ['switch_off: APP_WORK_CHANGES is off', 'appChangesPaused'],
+        ['no_commit_permission: This agent cannot commit', 'noCommitPermission'],
+        ['noEligibleNode: None of your machines', 'noEligibleMachine'],
+        ['dispatch-failed: containmentDowngrade: This machine', 'containmentDowngrade'],
+        ['mission_repo_isolation_off: A Mission Task', 'missionTaskIsolationOff'],
+    ] as const)(
+        'a start refused with "%s" is explained in the page language',
+        async (error, key) => {
+            const sentence = german.dashboard.tasksPage.runMenu.refusals[key];
+            expect(sentence).not.toBe(copy.refusals[key]);
+            runTaskAction.mockResolvedValue(refused(error));
+            render(<RunWithAgentMenu taskId="t1" />, german);
+            fireEvent.click(screen.getByTestId('task-run-button'));
+            await waitFor(() =>
+                expect(screen.getByTestId('task-run-message').textContent).toBe(sentence),
+            );
+        },
+    );
+
+    it('a refusal the page does not know keeps the words of the API', async () => {
+        const sentence = "Ever Works can't push to acme/shop from your machines.";
+        runTaskAction.mockResolvedValue(refused(`noPushCredential: ${sentence}`));
+        render(<RunWithAgentMenu taskId="t1" />, german);
+        fireEvent.click(screen.getByTestId('task-run-button'));
+        await waitFor(() =>
+            expect(screen.getByTestId('task-run-message').textContent).toBe(sentence),
+        );
     });
 
     it('renders a translated catalogue, not the English literals', async () => {

@@ -16,6 +16,7 @@ import { TaskAttachment } from '../../entities/task-attachment.entity';
 import { TaskWatcher } from '../../entities/task-watcher.entity';
 import { TaskKbMention } from '../../entities/task-kb-mention.entity';
 import { UserTaskCounter } from '../../entities/user-task-counter.entity';
+import { optionalTextWithoutNul, withoutNulCharacters } from '../../utils/sanitize.util';
 
 /**
  * Tasks feature — Phase 11.5. Side-table repositories for the Task
@@ -425,11 +426,11 @@ export class TaskChatMessageRepository {
         manager?: EntityManager,
     ): Promise<TaskChatMessage> {
         const repo = manager ? manager.getRepository(TaskChatMessage) : this.repo;
-        const entity = repo.create(data);
+        const entity = repo.create({ ...data, body: optionalTextWithoutNul(data.body) });
         return repo.save(entity);
     }
     async updateBody(id: string, body: string): Promise<void> {
-        await this.repo.update(id, { body, editedAt: new Date() });
+        await this.repo.update(id, { body: withoutNulCharacters(body), editedAt: new Date() });
     }
     /**
      * Review-fix I3: persist re-parsed mentions on chat edit so the
@@ -444,7 +445,7 @@ export class TaskChatMessageRepository {
     ): Promise<void> {
         const repo = manager ? manager.getRepository(TaskChatMessage) : this.repo;
         await repo.update(id, {
-            body,
+            body: withoutNulCharacters(body),
             mentions: mentions && mentions.length > 0 ? mentions : null,
             editedAt: new Date(),
         });

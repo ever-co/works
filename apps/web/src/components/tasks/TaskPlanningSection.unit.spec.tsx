@@ -36,4 +36,14 @@ describe('TaskPlanningSection', () => {
         expect(updateTaskPlanningAction).toHaveBeenCalledWith('t-1', { estimateMinutes: 30 });
         expect(screen.getByText('Task t-1 not found.')).toBeTruthy();
     });
+
+    it('gives each field the width a date needs, and wraps when there is no room', () => {
+        render(
+            <TaskPlanningSection
+                task={{ id: 't-1', dueAt: null, startAt: null, estimateMinutes: null } as Task}
+            />,
+        );
+        const fields = screen.getByTestId('task-planning-due').parentElement?.parentElement;
+        expect(fields).toHaveClass('grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))]');
+    });
 });

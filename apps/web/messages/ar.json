@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "إنشاء حسابك",
-            "subtitle": "ابدأ في بناء أعمال رائعة اليوم",
+            "subtitle": "ابدأ في بناء Works رائعة اليوم",
             "form": {
                 "name": {
                     "label": "الاسم الكامل",
@@ -804,9 +804,9 @@
             },
             "teamSizes": {
                 "solo": "بمفردي",
-                "small-2-10": "صغير (2–10)",
-                "mid-11-50": "متوسط (11–50)",
-                "large-51-200": "كبير (51–200)",
+                "small-2-10": "صغير (2 إلى 10)",
+                "mid-11-50": "متوسط (11 إلى 50)",
+                "large-51-200": "كبير (51 إلى 200)",
                 "enterprise-200-plus": "شركة كبرى (200+)"
             },
             "suggestions": {
@@ -1435,7 +1435,7 @@
         },
         "missionsPreview": {
             "title": "المبادرات",
-            "viewAll": "عرض الكل ({n}) →",
+            "viewAll": "عرض الكل ({n}) ←",
             "empty": {
                 "title": "لا توجد مبادرات بعد.",
                 "subtitleRich": "<link>ابدأ مبادرة</link> لتمنح الوكيل هدفًا دائمًا يواصل توليد الأفكار من أجلك."
@@ -1453,7 +1453,7 @@
         "agentsPreview": {
             "title": "الوكلاء",
             "add": "إضافة",
-            "viewAll": "عرض الكل ({n}) →",
+            "viewAll": "عرض الكل ({n}) ←",
             "empty": {
                 "title": "لا يوجد وكلاء بعد.",
                 "subtitleLink": "أنشئ أول وكيل لك",
@@ -1470,7 +1470,7 @@
         "recentTasks": {
             "title": "المهام",
             "add": "إضافة",
-            "viewAll": "عرض الكل ({n}) →",
+            "viewAll": "عرض الكل ({n}) ←",
             "empty": {
                 "title": "لا توجد مهام بعد.",
                 "subtitle": "أنشئ واحدة لبدء تتبع العمل."
@@ -1701,7 +1701,8 @@
                 "open": "مفتوحة",
                 "subtitle": "ما يتذكره وكلاؤك من عمليات التشغيل — منفصل عن المستندات المرفوعة.",
                 "title": "ذاكرة الوكلاء",
-                "unavailable": "لا يوجد مزوّد لذاكرة الوكلاء مُفعّل."
+                "unavailable": "لا يوجد مزوّد لذاكرة الوكلاء مُفعّل.",
+                "unavailableHint": "لاستخدام مزوّد، فعّل إضافة لذاكرة الوكلاء في صفحة {plugins}."
             },
             "review": {
                 "accept": "قبول",
@@ -2863,6 +2864,15 @@
             "scopedSection": {
                 "addExisting": "إضافة مهمة موجودة",
                 "newTask": "مهمة جديدة",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> مكتملة",
+                "openCount": "{count, plural, zero {لا مهام مفتوحة} one {مهمة مفتوحة واحدة} two {مهمتان مفتوحتان} few {# مهام مفتوحة} many {# مهمة مفتوحة} other {# مهمة مفتوحة}}",
+                "noneYet": "لا توجد مهام بعد",
+                "allComplete": "اكتملت كل المهام",
+                "scopes": {
+                    "workId": "في هذا الـ Work",
+                    "missionId": "في هذه المبادرة",
+                    "ideaId": "في هذه الفكرة"
+                },
                 "assignTitle": "إضافة مهمة موجودة",
                 "assignSubtitle": "اختر مهمة من قائمة الانتظار بدلاً من إنشاء مهمة جديدة.",
                 "assignSearchPlaceholder": "البحث في المهام…",
@@ -3035,7 +3045,7 @@
                     "parkedHint": "هذا التشغيل مُعلّق. استأنفه لمتابعة الجلسة نفسها، مع تعليمات جديدة إن أردت.",
                     "waitingForAnswer": "أوقف الوكيل هذا التشغيل مؤقتًا بسؤال موجّه إليك.",
                     "answerInInbox": "أجب عنه في صندوق الوارد",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "أجب عن السؤال هنا في محادثة المهمة أو في صندوق الوارد للمتابعة على الفرع نفسه. وإذا أردت التخلي عن هذا التشغيل، فأرشِف السؤال في صندوق الوارد.",
                     "steerPlaceholder": "أرسل رسالة إلى الوكيل قيد التشغيل…",
                     "resumePlaceholder": "تعليمات اختيارية للاستئناف بها…",
                     "steer": "توجيه",
@@ -3136,7 +3146,7 @@
                 "terminalWindowAll": "كل الأوقات",
                 "doneWindowLabel": "المكتملة",
                 "doneWindowDays": "{days, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
-                "moveTo": "نقل →",
+                "moveTo": "نقل ←",
                 "runAll": "تشغيل الكل",
                 "runAllTitle": "تشغيل {count, plural, zero {# مهمة} one {مهمة واحدة} two {مهمتين} few {# مهام} many {# مهمة} other {# مهمة}} في عمود {column}",
                 "runAllSummary": "بدأ تشغيل {started}/{total}",
@@ -3314,7 +3324,38 @@
                 "section": "النشاط",
                 "empty": "لم يُسجَّل أي نشاط لهذه المهمة بعد.",
                 "viewRuns": "عرض التشغيلات",
-                "truncated": "عرض {shown} من أصل {total} من الإدخالات"
+                "truncated": "عرض {shown} من أصل {total} من الإدخالات",
+                "rows": {
+                    "created": "تم الإنشاء",
+                    "deleted": "تم الحذف",
+                    "edited": "تم التعديل",
+                    "changed": "تم تغيير: {fields}",
+                    "fields": {
+                        "title": "العنوان",
+                        "description": "الوصف",
+                        "priority": "الأولوية",
+                        "labels": "العلامات",
+                        "parentTaskId": "المهمة الأم",
+                        "requireAllApprovers": "قاعدة الموافقة",
+                        "estimateMinutes": "التقدير",
+                        "dueAt": "تاريخ الاستحقاق",
+                        "startAt": "تاريخ البدء"
+                    },
+                    "scheduled": "تمت جدولة تشغيل في {time}",
+                    "unscheduled": "أُزيل التشغيل المجدول",
+                    "moved": "نُقلت من {from} إلى {to}",
+                    "runStarted": "بدأ تشغيل مع وكيل",
+                    "runWaiting": "تشغيل مع وكيل بانتظار البدء",
+                    "runNotStarted": "لم يبدأ تشغيل مع وكيل",
+                    "assigneeAdded": "تمت إضافة مكلَّف",
+                    "assigneeRemoved": "تمت إزالة مكلَّف",
+                    "blockerAdded": "معطَّلة بسبب مهمة أخرى",
+                    "blockerRemoved": "لم تعد معطَّلة بسبب مهمة أخرى",
+                    "instanceCreated": "بدأ تكرار الآن",
+                    "commented": "تمت إضافة تعليق",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "مهمة"
+                }
             },
             "templates": {
                 "workflowsSection": "سير العمل الخاص بي",
@@ -3475,7 +3516,20 @@
                 "pickAgent": "اختر الوكيل الذي سيشغّل هذه المهمة.",
                 "alreadyInFlight": "يوجد تشغيل جارٍ بالفعل لهذا الوكيل.",
                 "runFailed": "فشل التشغيل.",
-                "refusedFallback": "لم يبدأ التشغيل."
+                "refusedFallback": "لم يبدأ التشغيل.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "لم يبدأ التشغيل: لم يتم إعداد بيئة تشغيل للوظائف في الخلفية على هذا التثبيت. أعدّ واحدة، ثم شغّل المهمة مرة أخرى.",
+                    "agentNotFound": "لم يبدأ التشغيل: تعذّر العثور على هذا الوكيل. اختر وكيلًا آخر.",
+                    "appChangesPaused": "أوقف المشغّل تغييرات التطبيقات مؤقتًا. مهامك وسجلّك محفوظة؛ حاول مرة أخرى عند استئناف التغييرات.",
+                    "noCommitPermission": "لا يستطيع هذا الوكيل تنفيذ عمليات commit، وتغييرات التطبيق تمر دائمًا عبر فرع.",
+                    "noIsolatedRuntime": "لا يمكن تشغيل كود هذا التطبيق إلا على إحدى آلاتك أو في بيئة معزولة، ولم يتم إعداد أي منهما.",
+                    "noEligibleMachine": "لا يمكن لأي من آلاتك تنفيذ تغيير التطبيق هذا الآن: لا تتوفر لأي منها المتطلبات اللازمة. أعدّ آلة، أو شغّل هذه المهمة في بيئة معزولة.",
+                    "missionAgentCannotOpenPullRequests": "تنتمي هذه المهمة إلى مبادرة، والـ Work الخاص بها مستودع. لا تعمل إلا مع وكيل يُسمح له بتنفيذ عمليات commit وفتح طلبات السحب.",
+                    "missionTaskIsolationOff": "تنتمي هذه المهمة إلى مبادرة، والـ Work الخاص بها مستودع. لا تعمل إلا عندما يكون عزل المهام مفعّلًا في هذا الـ Work.",
+                    "missionAgentsMayMerge": "تسمح سياسة الدمج لهذا الـ Work للوكلاء بدمج طلبات السحب الخاصة بهم، والمبادرة لا تسمح بذلك. لذلك لا تبدأ مهامها.",
+                    "missionWorkUnreadable": "تعذّرت قراءة الـ Work الخاص بهذه المهمة، لذلك لم يبدأ أي شيء. حاول مرة أخرى.",
+                    "containmentDowngrade": "تُجري هذه الآلة تغييرات التطبيق من دون مجلد رئيسي معزول. اسمح بذلك مرة واحدة، أو شغّل هذه المهمة في بيئة معزولة."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "بدأ التشغيل.",
@@ -4356,7 +4410,7 @@
                 "title": "لا توجد أفكار تطابق عوامل التصفية هذه.",
                 "subtitle": "بدّل عرض المقبولة / المرفوضة، أو أضف فكرة من الحقل أعلاه."
             },
-            "viewAll": "عرض الكل ({n}) →",
+            "viewAll": "عرض الكل ({n}) ←",
             "filterBar": {
                 "search": "بحث",
                 "searchPlaceholder": "العنوان أو الوصف",
@@ -4524,7 +4578,7 @@
         },
         "header": {
             "welcome": "مرحباً بعودتك، {username}!",
-            "subtitle": "إدارة أعمالك المدعومة بالذكاء الاصطناعي وتتبع أدائها",
+            "subtitle": "إدارة الـ Works الخاصة بك المدعومة بالذكاء الاصطناعي وتتبع أدائها",
             "onboarding": {
                 "badge": "الإرشاد {currentStep}/{totalSteps}",
                 "dismiss": "إخفاء اختصار الإرشاد"
@@ -4560,12 +4614,12 @@
                     "title": "نصائح سريعة",
                     "tip1": "أنشئ أول Work لك بالنقر على زر 'إنشاء Work' في لوحة التحكم.",
                     "tip2": "استخدم مولّد الذكاء الاصطناعي لملء الـ Work الخاص بك تلقائيًا بالعناصر ذات الصلة.",
-                    "tip3": "ربط حساب GitHub الخاص بك لمزامنة ونشر أعمالك كمستودعات.",
+                    "tip3": "اربط حساب GitHub الخاص بك لمزامنة الـ Works الخاصة بك ونشرها كمستودعات.",
                     "tip4": "اضغط على ? في أي وقت لإعادة فتح لوحة المساعدة والموارد هذه."
                 },
                 "shortcuts": {
                     "title": "اختصارات لوحة المفاتيح",
-                    "search": "البحث في الأعمال",
+                    "search": "البحث في الـ Works",
                     "newWork": "إنشاء Work جديد",
                     "help": "فتح المساعدة",
                     "hint": "استخدم Cmd على Mac أو Ctrl على Windows/Linux",
@@ -4596,7 +4650,7 @@
                     "a1s2": "يبحث الذكاء الاصطناعي في المصادر ويصيغ العناصر والفئات والوسوم.",
                     "a1s3": "راجِع، ثم عدِّل أو أعِد التوليد لأي شيء قبل النشر.",
                     "q2": "كيف أربط GitHub؟",
-                    "a2": "اربطه لمزامنة أعمالك (works) ونشرها كمستودعات:",
+                    "a2": "اربطه لمزامنة الـ Works الخاصة بك ونشرها كمستودعات:",
                     "a2s1": "افتح الإعدادات ← التكاملات وانقر على ربط في GitHub.",
                     "a2s2": "امنح الإذن لـ Ever Works واختر حسابًا أو مؤسسة.",
                     "a2s3": "اختر المستودع للمزامنة أو النشر من عملك (Work).",
@@ -4817,7 +4871,7 @@
                 "noAuthoredForm": "ليس لهذا الجدول الزمني تعريف يمكن نسخه أو نقله",
                 "notAvailableYet": "غير متاح لهذا الجدول الزمني بعد",
                 "nodeOffline": "الحاسوب غير متصل",
-                "consentMissing": "لم يبدأ تشغيل الحاسوب باستخدام --manage"
+                "consentMissing": "لم يبدأ تشغيل الحاسوب باستخدام ‎--manage‎"
             },
             "nextReasons": {
                 "paused": "موقوف مؤقتًا: التكرار محفوظ",
@@ -4858,7 +4912,7 @@
                     "unparseable": "تعذّرت قراءة تكراره",
                     "noAgent": "لا يوجد وكيل مُسند لتشغيله",
                     "ownerArchived": "الوكيل الذي يشغّله مؤرشف أو لم يعد موجودًا",
-                    "consentMissing": "لم يبدأ تشغيل حاسوبه باستخدام --manage",
+                    "consentMissing": "لم يبدأ تشغيل حاسوبه باستخدام ‎--manage‎",
                     "nodeRemoved": "أُزيل حاسوبه، انقله إلى حاسوب آخر",
                     "nodeUnsupported": "العقدة على حاسوبه قديمة جدًا، حدّثها"
                 },
@@ -4918,7 +4972,7 @@
         },
         "activity": {
             "title": "النشاط",
-            "subtitle": "تتبع جميع العمليات عبر أعمالك",
+            "subtitle": "تتبع جميع العمليات عبر الـ Works الخاصة بك",
             "viewToggle": {
                 "log": "السجل",
                 "schedules": "الجداول الزمنية",
@@ -5221,7 +5275,7 @@
             },
             "kanban": {
                 "empty": "لا توجد أنشطة هنا",
-                "noWork": "لا يوجد عمل",
+                "noWork": "لا يوجد Work",
                 "loadMore": "تحميل {count} المزيد",
                 "columns": {
                     "pending": "قيد الانتظار",
@@ -5378,7 +5432,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "إدارة وتنظيم أعمالك المدعومة بالذكاء الاصطناعي",
+            "subtitle": "إدارة وتنظيم الـ Works الخاصة بك المدعومة بالذكاء الاصطناعي",
             "summary": {
                 "totalWorks": "إجمالي الـ Works",
                 "generating": "جار التوليد",
@@ -5387,20 +5441,20 @@
             "recent": "Works",
             "add": "إضافة",
             "viewAll": "عرض الكل ({count})",
-            "search": "البحث في الأعمال...",
+            "search": "البحث في الـ Works...",
             "create": "إنشاء Work",
-            "showing": "عرض {current} من {total} عمل",
-            "searchFailed": "فشل في البحث في الأعمال. يرجى المحاولة مرة أخرى.",
+            "showing": "عرض {current} من {total} Works",
+            "searchFailed": "فشل البحث في الـ Works. يرجى المحاولة مرة أخرى.",
             "pagination": {
                 "previous": "السابق",
                 "next": "التالي"
             },
             "empty": {
-                "title": "لا توجد أعمال بعد",
+                "title": "لا توجد Works بعد",
                 "description": "أنشئ أول Work لك مدعوم بالذكاء الاصطناعي لبدء تنظيم وعرض محتواك.",
                 "action": "إنشاء أول Work لك",
                 "notFound": {
-                    "title": "لم يتم العثور على أعمال",
+                    "title": "لم يتم العثور على Works",
                     "withSearch": "جرب تعديل مصطلحات البحث",
                     "withoutSearch": "أنشئ أول Work لك مدعوم بالذكاء الاصطناعي لبدء العمل"
                 }
@@ -5412,7 +5466,7 @@
             "kanban": {
                 "items": "{count} عناصر",
                 "noDescription": "لا يوجد وصف",
-                "empty": "لا توجد أعمال هنا",
+                "empty": "لا توجد Works هنا",
                 "loadMore": "تحميل {count} المزيد",
                 "columns": {
                     "not_started": "لم يبدأ",
@@ -5573,9 +5627,9 @@
                     "autoGenerateBatchSize": "عدد الأفكار في كل دورة",
                     "autoBuildThrottlePerDay": "الحد اليومي للبناء التلقائي",
                     "missionDefaultOutstandingCap": "الحد الافتراضي للأفكار المعلّقة لكل مبادرة (-1 = بلا حد)",
-                    "maxAutoRetries": "الحد الأقصى لإعادة المحاولة (0–5)",
-                    "backoffSeconds": "مهلة الانتظار الأولية (بالثواني، 10–3600)",
-                    "exponentialBackoffFactor": "معامل مضاعفة مهلة الانتظار (1.0–4.0)",
+                    "maxAutoRetries": "الحد الأقصى لإعادة المحاولة (0 إلى 5)",
+                    "backoffSeconds": "مهلة الانتظار الأولية (بالثواني، 10 إلى 3600)",
+                    "exponentialBackoffFactor": "معامل مضاعفة مهلة الانتظار (1.0 إلى 4.0)",
                     "accountWideCapEnabled": "تعيين حد شهري",
                     "accountWideMonthlyCap": "حد الإنفاق الشهري (USD)",
                     "accountWideAllowOverage": "السماح بتجاوز الحد (مع تحذير)"
@@ -5615,7 +5669,7 @@
             },
             "data": {
                 "exportTitle": "تصدير البيانات",
-                "exportDescription": "تحميل بيانات حسابك بما في ذلك الأعمال، إعدادات الإضافات، ومعلومات الملف الشخصي كملف JSON.",
+                "exportDescription": "تنزيل بيانات حسابك، بما في ذلك الـ Works وإعدادات الإضافات ومعلومات الملف الشخصي، كملف JSON.",
                 "includeSecrets": "تضمين الإعدادات السرية (مفاتيح API، الرموز) — يتم تصديرها كقيم مقنعة",
                 "secretsWarning": "ستُصدر الإعدادات السرية كقيم مقنعة. ستحتاج إلى استبدالها يدويًا بالبيانات الاعتمادية الحقيقية قبل الاستيراد.",
                 "sections": {
@@ -5632,7 +5686,7 @@
                 "exportSuccess": "تم تصدير البيانات بنجاح",
                 "exportError": "فشل في تصدير البيانات",
                 "importTitle": "استيراد البيانات",
-                "importDescription": "استيراد بيانات من ملف JSON تم تصديره سابقًا. يمكنك حل التعارضات للأعمال ذات الـ slugs المطابقة.",
+                "importDescription": "استيراد بيانات من ملف JSON تم تصديره سابقًا. يمكنك حل التعارضات للـ Works ذات المعرّفات (slugs) المتطابقة.",
                 "importButton": "استيراد البيانات",
                 "syncTitle": "مزامنة GitHub",
                 "syncDescription": "مزامنة تكوين حسابك مع مستودع GitHub خاص للنسخ الاحتياطي والانتقال بين النسخ.",
@@ -5671,6 +5725,12 @@
                     "worksUpdated": "الـ Works المُحدثة",
                     "worksSkipped": "الـ Works المُتجاهلة",
                     "pluginsImported": "الإضافات المستوردة",
+                    "agentsImported": "الوكلاء المستوردون",
+                    "agentsSkipped": "الوكلاء المُتجاهَلون",
+                    "skillsImported": "المهارات المستوردة",
+                    "skillsSkipped": "المهارات المُتجاهلة",
+                    "tasksImported": "المهام المستوردة",
+                    "tasksSkipped": "المهام المُتجاهلة",
                     "warnings": "التحذيرات",
                     "errors": "الأخطاء"
                 },
@@ -5709,10 +5769,31 @@
                 "content-extractor": "مستخرجات المحتوى",
                 "data-source": "مصادر البيانات",
                 "git-provider": "مزودو Git",
-                "pipeline": "الأنبوب"
+                "pipeline": "خط الأنابيب",
+                "form": "النماذج",
+                "integration": "التكاملات",
+                "utility": "الأدوات المساعدة",
+                "theme": "السمات",
+                "storage": "التخزين",
+                "database": "قواعد البيانات",
+                "email-provider": "مزودو البريد الإلكتروني",
+                "notification-channel": "قنوات الإشعارات",
+                "connector": "الموصلات",
+                "vector-store": "مخازن المتجهات",
+                "dns": "مزودو DNS",
+                "secret-store-resolver": "مخازن الأسرار",
+                "job-runtime": "بيئات تشغيل الوظائف",
+                "memory": "أطر الذاكرة",
+                "rag": "خطوط RAG",
+                "metrics": "المقاييس",
+                "app-dependency": "اعتماديات التطبيق",
+                "build": "عمليات البناء",
+                "identity": "مزودو الهوية",
+                "machine-provider": "مزودو الأجهزة"
             },
             "plugins": {
                 "configure": "تكوين",
+                "configureCategory": "إعداد {category}",
                 "noPluginsInCategory": "لا توجد إضافات في هذه الفئة",
                 "requiredSettingsMissing": "الإعدادات المطلوبة غير مكونة",
                 "backToCategory": "العودة إلى {category}",
@@ -5858,8 +5939,8 @@
                 "subtitle": "ربط حساباتك الخارجية لتحسين الوظائف",
                 "github": {
                     "name": "GitHub",
-                    "connected": "إنشاء وإدارة الأعمال بمستودعات GitHub",
-                    "disconnected": "ربط لإنشاء أعمال من المستودعات",
+                    "connected": "إنشاء وإدارة الـ Works بمستودعات GitHub",
+                    "disconnected": "اربط حسابك لإنشاء Works من المستودعات",
                     "scopes": "النطاقات",
                     "organizations": "المنظمات المتصلة",
                     "organizationsHint": "استخدم إعادة الربط لمنح الوصول إلى منظمات إضافية",
@@ -5964,6 +6045,7 @@
                     },
                     "rotate": {
                         "action": "تدوير",
+                        "actionFor": "تدوير {name}",
                         "title": "تدوير مفتاح التكامل",
                         "description": "يحل سرّ جديد محل السرّ الحالي للمفتاح \"{name}\". يظل السرّ الحالي يعمل طوال فترة السماح، حتى تتمكن من تحديث النظام الآخر دون انقطاع.",
                         "graceLabel": "فترة السماح",
@@ -5983,7 +6065,8 @@
                         "title": "إبطال مفتاح التكامل",
                         "description": "هل تريد إبطال \"{name}\"؟ سيُفصل فورًا كل نظام يستخدمه. لا يمكن التراجع عن هذا الإجراء.",
                         "cancel": "إلغاء",
-                        "confirm": "إبطال"
+                        "confirm": "إبطال",
+                        "confirmFor": "إبطال {name}"
                     },
                     "messages": {
                         "nameRequired": "يرجى إدخال اسم للمفتاح",
@@ -6071,7 +6154,7 @@
                     "maxWorks": "حتى {count} Works",
                     "cadences": "تكرارات الجدولة: {count}",
                     "dailyFreeCredits": "أرصدة مجانية يومية بقيمة {amount}",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "يُخصم الاستخدام من رصيدك من الأرصدة",
                     "seatsIncluded": "{count} أعضاء (موظفون ووكلاء ذكاء اصطناعي) مشمولون",
                     "trial": "تجربة مجانية لمدة {days} يومًا على اشتراكك الأول (أرصدة الخطة المجانية Free خلال الفترة التجريبية)",
                     "current": "الخطة الحالية",
@@ -6633,16 +6716,16 @@
                 },
                 "limits": {
                     "title": "حدود الموارد",
-                    "hint": "تفرض العقدة القيمة الأدنى بين خيارات بدء تشغيلها (--concurrency و--max-cpu و--max-memory) وهذا السقف، بدءًا من نبضتها التالية. لا يمكن للسقف إلا أن يخفّض ما تفعله الآلة، ولا تستطيع إعادة التثبيت على تلك الآلة إلغاءه. اترك الحقل فارغًا لعدم وضع سقف عليه.",
+                    "hint": "تفرض العقدة القيمة الأدنى بين خيارات بدء تشغيلها (‎--concurrency‎ و‎--max-cpu‎ و‎--max-memory‎) وهذا السقف، بدءًا من نبضتها التالية. لا يمكن للسقف إلا أن يخفّض ما تفعله الآلة، ولا تستطيع إعادة التثبيت على تلك الآلة إلغاءه. اترك الحقل فارغًا لعدم وضع سقف عليه.",
                     "enforcing": "المطبَّق: وظائف متزامنة {jobs} · المعالج {cpu} · الذاكرة {memory}",
-                    "notReported": "لم تُبلغ هذه العقدة عن حدودها (خدمة خلفية أقدم، أو لم تُشغَّل بالخيار --work).",
+                    "notReported": "لم تُبلغ هذه العقدة عن حدودها (خدمة خلفية أقدم، أو لم تُشغَّل بالخيار ‎--work‎).",
                     "noCeilingValue": "بلا سقف",
                     "ceilingSummary": "سقف المنصة: وظائف متزامنة {jobs} · المعالج {cpu} · الذاكرة {memory}",
                     "noCeiling": "لا يوجد سقف للمنصة: تعمل العقدة وفق حدودها الخاصة.",
                     "fields": {
-                        "maxConcurrentJobs": "الحد الأقصى للوظائف المتزامنة (1–16)",
-                        "maxCpuPercent": "سقف المعالج، % (5–100)",
-                        "maxMemoryMb": "سقف الذاكرة، MB (256–1048576)"
+                        "maxConcurrentJobs": "الحد الأقصى للوظائف المتزامنة (1 إلى 16)",
+                        "maxCpuPercent": "سقف المعالج، % (5 إلى 100)",
+                        "maxMemoryMb": "سقف الذاكرة، MB (256 إلى 1048576)"
                     },
                     "save": "حفظ السقف",
                     "clear": "مسح السقف",
@@ -6691,7 +6774,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "بيانات الاعتماد بصيغة JSON (للمرجع فقط)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "ستصل نماذج مبنية على المخطط لكل مزوّد في مرحلة فرعية لاحقة. حاليًا، الصق بنية JSON من providers.md كمرجع حر."
+                    "jsonHelper": "ستصل نماذج مبنية على المخطط لكل مزوّد في مرحلة فرعية لاحقة. حاليًا، الصق بنية JSON من providers.md كمرجع حر.",
+                    "noTenantCredentialsTitle": "لا توجد بيانات اعتماد من المستأجر",
+                    "noTenantCredentialsDescription": "يضبط مسؤول التشغيل وحده هذا المزوّد: لا يقبل بيانات اعتماد من مستأجر.",
+                    "noSchema": "لا توجد حقول بيانات اعتماد معروفة للمزوّد <code>{provider}</code>. قد لا يتمكن من ضبطه إلا مسؤول التشغيل.",
+                    "required": "مطلوب",
+                    "revealSecret": "إظهار السرّ",
+                    "hideSecret": "إخفاء السرّ"
                 },
                 "trigger": {
                     "banner": {
@@ -6708,6 +6797,53 @@
                         "projectRefHelper": "مرجع مشروع Trigger.dev (مثل proj_abc123). مطلوب في BYO / التجاوز.",
                         "apiUrlLabel": "رابط API (للاستضافة الذاتية فقط)",
                         "apiUrlHelper": "تجاوز نقطة نهاية API الخاصة بـ Trigger.dev لنسخة مستضافة ذاتيًا. اتركه فارغًا لاستخدام https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "سلسلة اتصال Redis الخاصة بـ BullMQ. مطلوبة في BYO / التجاوز.",
+                        "queuePrefixLabel": "بادئة قوائم الانتظار",
+                        "queuePrefixHelper": "بادئة مفاتيح Redis التي تفصل قوائم انتظار هذا المستأجر عن غيرها. اتركها فارغة لاستخدام قيمة افتراضية مشتقة من المستأجر."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "سلسلة اتصال Postgres",
+                        "connectionStringHelper": "سلسلة اتصال pg-boss. مطلوبة في BYO / التجاوز.",
+                        "schemaLabel": "مخطط pg-boss",
+                        "schemaHelper": "مخطط Postgres الذي يفصل قوائم انتظار هذا المستأجر عن غيرها. اتركه فارغًا لاستخدام المخطط الافتراضي للخادم."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "مساحة أسماء Temporal الخاصة بهذا المستأجر: لكل مستأجر مساحته.",
+                        "addressLabel": "عنوان Temporal",
+                        "addressHelper": "نقطة نهاية gRPC لعنقود Temporal الخاص بالمستأجر.",
+                        "tlsCertLabel": "شهادة عميل TLS (PEM)",
+                        "tlsCertHelper": "شهادة عميل mTLS المستخدمة للاتصال بعنقود المستأجر. الصق كتلة PEM كاملة.",
+                        "tlsKeyLabel": "مفتاح عميل TLS (PEM)",
+                        "tlsKeyHelper": "مفتاح عميل mTLS المرافق للشهادة أعلاه."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "ينشر الأحداث في مشروع Inngest الخاص بالمستأجر. لخدمة Inngest المستضافة فقط.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "يتحقق من طلبات webhook التي يرسلها Inngest. لخدمة Inngest المستضافة فقط."
+                    }
+                },
+                "node": {
+                    "providerName": "عُقد Fleet",
+                    "fields": {
+                        "apiUrlLabel": "رابط API للمنصة",
+                        "apiUrlHelper": "العنوان الذي تطلب منه العُقد العمل، مثل https://api.ever.works. تتصل العُقد إلى الخارج فقط: لا يُفتح أي منفذ على الجهاز.",
+                        "leaseTtlSecondsLabel": "مدة الحجز (بالثواني)",
+                        "leaseTtlSecondsHelper": "المدة التي تحتفظ فيها العقدة بالوظيفة قبل أن تجدد حجزها. إذا توقفت عقدة في منتصف وظيفة، تُعرض الوظيفة من جديد بعد هذه المدة.",
+                        "requiredCapabilitiesLabel": "وسوم القدرات المطلوبة",
+                        "requiredCapabilitiesHelper": "وسوم مفصولة بفواصل يجب أن تملكها العقدة لتتولى هذا العمل، مثل workspace,git. اتركها فارغة للسماح لأي عقدة مسجلة."
                     }
                 },
                 "actions": {
@@ -6925,7 +7061,7 @@
                     "url": "رابط المستودع",
                     "name": "الاسم",
                     "mountPath": "مسار التركيب",
-                    "mountPathHint": "يُركَّب في /workspace/{path}",
+                    "mountPathHint": "يُركَّب في ‎/workspace/{path}‎",
                     "defaultBranch": "الفرع الافتراضي",
                     "credentialKey": "مفتاح بيانات الاعتماد",
                     "credentialInstallation": "اختر التثبيت",
@@ -6951,7 +7087,7 @@
                     "masked": "ملفات env المخزّنة: {count}. يبقى المحتوى مخفيًا حتى تكشفه.",
                     "reveal": "كشف",
                     "revealError": "فشل تحميل ملفات env",
-                    "add": "إضافة ملف .env",
+                    "add": "إضافة ملف ‎.env‎",
                     "remove": "إزالة الملف",
                     "saveAll": "حفظ الكل",
                     "saved": "تم حفظ ملفات env",
@@ -7687,9 +7823,9 @@
             "items": "{count} عناصر",
             "views": "{count} مشاهدات",
             "updated": "تم التحديث {date}",
-            "viewAction": "عرض →",
-            "openingTitle": "فتح العمل",
-            "openingMessage": "جارٍ تحضير عملك. ستُفتح التفاصيل قريبًا. ابقَ في هذه الصفحة.",
+            "viewAction": "عرض ←",
+            "openingTitle": "جارٍ فتح الـ Work",
+            "openingMessage": "جارٍ تحضير الـ Work الخاص بك. ستُفتح التفاصيل قريبًا. ابقَ في هذه الصفحة.",
             "statusPopup": {
                 "errorTitle": "فشل الإنشاء",
                 "warningsTitle": "اكتمل مع تحذيرات",
@@ -7952,7 +8088,7 @@
                     },
                     "ownerClaim": {
                         "label": "مالك (مطالبة)",
-                        "description": "نقل ملكية العمل عند القبول.",
+                        "description": "نقل ملكية الـ Work عند القبول.",
                         "usernameLabel": "اسم المستخدم لدى المزود (مثل اسم الدخول في GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "عنوان البريد الإلكتروني (اختياري)",
@@ -8445,6 +8581,18 @@
                         "parse_error": "أعد نشر موقع الدليل ليعيد الحمولة النشوية المتوقعة."
                     }
                 },
+                "sync": {
+                    "success": "اكتملت المزامنة",
+                    "skipped": "تم تخطي المزامنة",
+                    "failed": "فشلت المزامنة",
+                    "source": {
+                        "webhook": "خطّاف ويب",
+                        "poll": "فحص دوري",
+                        "manual": "يدوي"
+                    },
+                    "files": "{count, plural, zero {لا ملفات} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+                    "reason": "السبب: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {أُضيف عنصر واحد} two {أُضيف عنصران} few {أُضيفت # عناصر} many {أُضيف # عنصرًا} other {أُضيف # عنصر}} {updated, plural, =0 {} one {حُدّث عنصر واحد} two {حُدّث عنصران} few {حُدّثت # عناصر} many {حُدّث # عنصرًا} other {حُدّث # عنصر}}"
                 }
@@ -8846,7 +8994,7 @@
                 "requiredInfo": "معلومات مطلوبة",
                 "updateConfiguration": "تحديث الإعدادات",
                 "promptRequired": "الموجه مطلوب",
-                "unconfiguredProviders": "{providers} غير مُهيأ. قم بزيارة الإعدادات → الإضافات لإعدادها قبل التوليد.",
+                "unconfiguredProviders": "{providers} غير مُهيأ. قم بزيارة الإعدادات ← الإضافات لإعدادها قبل التوليد.",
                 "operationStartedSuccessfully": "تم بدء العملية بنجاح",
                 "failedToStartOperation": "فشل في بدء العملية",
                 "templateSwitched": "تم تغيير القالب. ابدأ التوليد مرة أخرى للمتابعة بالقالب الجديد.",
@@ -8935,10 +9083,10 @@
                 "sourceUrlsFieldDescription": "روابط محددة لاستخراج المحتوى منها. إذا كانت فارغة، سيبحث المولد على الويب تلقائيًا.",
                 "generationMethodDescription": "اختر ما إذا كنت تريد تحديث العناصر الموجودة أو إعادة إنشاء كل شيء من جديد.",
                 "websiteRepositoryCreationMethodDescription": "كيفية إنشاء مستودع الـ Work. القالب موصى به في معظم الحالات.",
-                "maxSearchQueriesDescription": "عدد استعلامات البحث التي سينشئها الذكاء الاصطناعي للعثور على محتوى ذي صلة (1-50).",
-                "resultsPerQueryDescription": "الحد الأقصى للنتائج لكل استعلام بحث (1-20).",
-                "maxPagesToProcessDescription": "الحد الأقصى لصفحات الويب لمعالجة استخراج المحتوى (1-100).",
-                "relevanceThresholdDescription": "الدرجة الدنيا للصلة (0-1) لإدراج المحتوى. القيم الأعلى تعني تصفية أكثر صرامة.",
+                "maxSearchQueriesDescription": "عدد استعلامات البحث التي سينشئها الذكاء الاصطناعي للعثور على محتوى ذي صلة (1 إلى 50).",
+                "resultsPerQueryDescription": "الحد الأقصى للنتائج لكل استعلام بحث (1 إلى 20).",
+                "maxPagesToProcessDescription": "الحد الأقصى لصفحات الويب لمعالجة استخراج المحتوى (1 إلى 100).",
+                "relevanceThresholdDescription": "الدرجة الدنيا للصلة (0 إلى 1) لإدراج المحتوى. القيم الأعلى تعني تصفية أكثر صرامة.",
                 "dataGeneration": "خيارات توليد البيانات",
                 "dataGenerationDescription": "ضبط حجم البيانات وتوليد الكيانات",
                 "dataVolumeMode": "وضع حجم البيانات",
@@ -8969,7 +9117,7 @@
                 "useWorkDefault": "استخدام الإعداد الافتراضي للـ Work",
                 "default": "افتراضي",
                 "notConfigured": "غير مُهيأ",
-                "notConfiguredTooltip": "هذا المزود يتطلب الإعداد. قم بزيارة الإعدادات → الإضافات لإعداده.",
+                "notConfiguredTooltip": "هذا المزود يتطلب الإعداد. قم بزيارة الإعدادات ← الإضافات لإعداده.",
                 "changeModels": "تغيير",
                 "jsonObjectError": "يجب أن تكون القيمة كائن JSON",
                 "invalidJsonError": "تنسيق JSON غير صالح"
@@ -9960,7 +10108,7 @@
                     "policyWarn": "تحذير: التشغيل والإبلاغ فقط",
                     "policyRequired": "إلزامي: الأحمر يمنع",
                     "maxAttemptsLabel": "الحد الأقصى لمحاولات البوابة",
-                    "maxAttemptsDescription": "عدد المرات التي يمكن فيها للتشغيل إعادة المحاولة بعد بوابة حمراء قبل أن يتوقف ويطلب المساعدة (1–5).",
+                    "maxAttemptsDescription": "عدد المرات التي يمكن فيها للتشغيل إعادة المحاولة بعد بوابة حمراء قبل أن يتوقف ويطلب المساعدة (1 إلى 5).",
                     "defaultsLabel": "الفحوصات الافتراضية",
                     "defaultsDescription": "ترثها كل مهمة ضمن هذا الـ Work. فحص المهمة الذي يحمل المعرّف نفسه يتجاوز الفحص الافتراضي.",
                     "defaultsSave": "حفظ الفحوصات الافتراضية",
@@ -10097,7 +10245,7 @@
                         "updateError": "حدث خطأ أثناء تحديث المستودع"
                     },
                     "info": {
-                        "deployInfo": "يستغرق النشر عادةً 1-3 دقائق. ستتلقى رابطًا بمجرد الانتهاء.",
+                        "deployInfo": "يستغرق النشر عادةً 1 إلى 3 دقائق. ستتلقى رابطًا بمجرد الانتهاء.",
                         "updateInfo": "تقوم التحديثات بمزامنة محتوى الـ Work الخاص بك إلى مستودع الـ Work استعدادًا للنشر التالي."
                     },
                     "websiteTemplate": {
@@ -10123,8 +10271,8 @@
                         "lastUpdated": "آخر تحديث",
                         "lastChecked": "آخر فحص",
                         "lastError": "آخر خطأ",
-                        "inheritedState": "هذا العمل يرث القالب الافتراضي الحالي الخاص بك.",
-                        "explicitState": "هذا العمل مثبت على اختيار قالب صريح.",
+                        "inheritedState": "هذا الـ Work يرث القالب الافتراضي الحالي الخاص بك.",
+                        "explicitState": "هذا الـ Work مثبّت على قالب تم اختياره صراحةً.",
                         "originStandard": "قياسي",
                         "originForked": "مُشَتّت",
                         "originCustomUrl": "عنوان URL مخصص",
@@ -11779,7 +11927,7 @@
             },
             "appEnv": {
                 "errors": {
-                    "invalidName": "تبدأ الأسماء بحرف أو شرطة سفلية ولا تستخدم إلا A–Z و0–9 و_.",
+                    "invalidName": "تبدأ الأسماء بحرف أو شرطة سفلية ولا تستخدم إلا الحروف من A إلى Z والأرقام من 0 إلى 9 و_.",
                     "reservedName": "الأسماء التي تبدأ بـEVER_WORKS_ محجوزة للمنصة.",
                     "valueTooLarge": "يمكن أن تبلغ القيمة 65,536 بايت كحد أقصى.",
                     "controlCharacter": "لا يمكن أن تحتوي القيم على الحرف NUL.",
@@ -11787,6 +11935,7 @@
                     "tooShort": "يجب ألا تقل عن {min} حرفًا.",
                     "tooLong": "يجب ألا تزيد على {max} حرفًا.",
                     "patternMismatch": "لا تطابق هذه القيمة النمط الذي يطلبه هذا التطبيق.",
+                    "patternUnsupported": "لا يمكن استخدام النمط الذي يطلبه هذا التطبيق للتحقق من القيمة. بسّط النمط في مواصفات التطبيق.",
                     "generatedValueUseRotate": "هذه القيمة مولّدة. دوّرها لاستبدالها.",
                     "neverRotateNotAcknowledged": "يشير هذا التطبيق إلى أن هذه القيمة يجب ألا تتغير أبدًا. أكّد أنك تفهم ذلك قبل التدوير.",
                     "rotateConfirmationMismatch": "الاسم الذي كتبته لا يطابق اسم هذه القيمة.",
@@ -12000,7 +12149,7 @@
                 "slugHelp": "معرّف صديق لـ URL. يتم إنشاؤه تلقائيًا من الاسم — عدّل لتجاوزه.",
                 "slugChecking": "جارٍ التحقق من التوفر…",
                 "slugAvailable": "{slug} متاح",
-                "slugTakenName": "{slug} موجود بالفعل في أعمالك",
+                "slugTakenName": "{slug} موجود بالفعل في الـ Works الخاصة بك",
                 "slugUseSuggestion": "استخدم {suggestion}",
                 "slugCheckError": "تعذّر التحقق من التوفر — لا يزال بإمكانك المتابعة",
                 "githubRequired": "يرجى ربط حساب GitHub الخاص بك أولاً.",
@@ -12054,10 +12203,10 @@
                 "noteText": "يستغرق التوليد بالذكاء الاصطناعي عادةً من دقيقتين إلى 5 دقائق حسب تعقيد طلبك. سيتم إخطارك عندما يكون الـ Work الخاص بك جاهزًا.",
                 "errors": {
                     "promptRequired": "يرجى وصف نوع الـ Work الذي تريد إنشاءه",
-                    "unconfiguredProviders": "{providers} غير مُهيأ. قم بزيارة الإعدادات → الإضافات للتهيئة قبل التوليد.",
+                    "unconfiguredProviders": "{providers} غير مُهيأ. قم بزيارة الإعدادات ← الإضافات للتهيئة قبل التوليد.",
                     "nameRequired": "اسم الـ Work مطلوب",
                     "slugRequired": "معرف الـ Work مطلوب",
-                    "slugTaken": "هذا المُعرّف موجود بالفعل في أعمالك. اختر غيره.",
+                    "slugTaken": "هذا المُعرّف موجود بالفعل في الـ Works الخاصة بك. اختر غيره.",
                     "slugTooLong": "يمكن أن يصل طول المُعرّف إلى {max} حرفًا كحد أقصى. اختصره.",
                     "descriptionRequired": "وصف الـ Work مطلوب",
                     "githubRequired": "يرجى ربط حساب GitHub الخاص بك أولاً.",
@@ -12214,7 +12363,7 @@
                     "expansionFactor": "هدف التوسع",
                     "expansionDescription": "كم مرة يجب أن تكون المجموعة النهائية أكبر من المصدر؟",
                     "recommendedMultiplier": "{value} (موصى به)",
-                    "preview": "~{seedCount} عنصر بذرة → هدف ~{targetCount} عنصر نهائي (~{newItems} عناصر جديدة للاكتشاف)",
+                    "preview": "~{seedCount} عنصر بذرة ← هدف ~{targetCount} عنصر نهائي (~{newItems} عناصر جديدة للاكتشاف)",
                     "enrichmentOptions": "خيارات الإثراء",
                     "enrichDescriptions": "إعادة كتابة الأوصاف",
                     "enrichDescriptionsHint": "سيعيد الذكاء الاصطناعي كتابة جميع الأوصاف المستوردة وتوسيعها",
@@ -12319,7 +12468,7 @@
                     "providerRequired": "يرجى اختيار مزود Git أولاً",
                     "importFailed": "فشل في استيراد الـ Work",
                     "linkFailed": "فشل في ربط الـ Work",
-                    "providerNotConfigured": "{provider} غير مُهيأ. قم بزيارة الإعدادات → الإضافات للتهيئة قبل الاستيراد."
+                    "providerNotConfigured": "{provider} غير مُهيأ. قم بزيارة الإعدادات ← الإضافات للتهيئة قبل الاستيراد."
                 },
                 "success": {
                     "started": "بدأ الاستيراد! ستتم إعادة توجيهك الآن إلى الـ Work الخاص بك...",
@@ -12520,7 +12669,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} غير متصل",
-                    "subtitle": "ربط حساب {provider} الخاص بك لإنشاء الأعمال",
+                    "subtitle": "اربط حساب {provider} الخاص بك لإنشاء Works",
                     "connectButton": "ربط {provider}",
                     "connectingButton": "جاري الربط..."
                 }
@@ -12532,6 +12681,7 @@
                 "connected": "متصل",
                 "connecting": "جاري الاتصال...",
                 "connect": "ربط",
+                "connectProvider": "ربط {provider}",
                 "connectError": "فشل في الربط",
                 "managed": {
                     "title": "Ever Works Git",
@@ -12540,7 +12690,7 @@
             },
             "settings": {
                 "title": "اتصالات مزود Git",
-                "subtitle": "ربط حسابات مزودي git الخاصة بك لاستيراد المستودعات، وإنشاء الأعمال، وإدارة مشاريعك.",
+                "subtitle": "اربط حسابات مزودي Git الخاصة بك لاستيراد المستودعات وإنشاء Works وإدارة مشاريعك.",
                 "connectedCount": "{count, plural, =0 {لا توجد مزودات متصلة} one {مزود واحد متصل} two {مزودان متصلان} few {# مزودات متصلة} many {# مزودًا متصلًا} other {# مزود متصل}}",
                 "noProvidersConnected": "لا توجد مزودات متصلة",
                 "canImport": "يمكنك استيراد وإدارة المستودعات",
@@ -12571,7 +12721,7 @@
                 "subtitle": "تكوين مزودي النشر في إعدادات الإضافات",
                 "connected": "متصل",
                 "notConnected": "غير متصل",
-                "connectedMessage": "تم تكوين مزود النشر الخاص بك. يمكنك الآن نشر الأعمال.",
+                "connectedMessage": "تم تكوين مزود النشر الخاص بك. يمكنك الآن نشر الـ Works.",
                 "disconnect": "فصل الاتصال",
                 "disconnecting": "جاري الإزالة...",
                 "apiTokenLabel": "رمز واجهة برمجة التطبيقات",
@@ -12609,15 +12759,15 @@
                 "title": "إشعارات البريد الإلكتروني",
                 "workUpdates": {
                     "label": "تحديثات الـ Work",
-                    "description": "احصل على إشعارات حول التحديثات المهمة لأعمالك"
+                    "description": "احصل على إشعارات حول التحديثات المهمة للـ Works الخاصة بك"
                 },
                 "newItems": {
                     "label": "عناصر جديدة",
-                    "description": "احصل على إشعارات عند إضافة عناصر جديدة إلى أعمالك"
+                    "description": "احصل على إشعارات عند إضافة عناصر جديدة إلى الـ Works الخاصة بك"
                 },
                 "weeklyDigest": {
                     "label": "ملخص أسبوعي",
-                    "description": "تلقي ملخص أسبوعي لنشاط عملك"
+                    "description": "تلقَّ ملخصًا أسبوعيًا لنشاط الـ Works الخاصة بك"
                 },
                 "marketing": {
                     "label": "التسويق والعروض الترويجية",
@@ -12632,7 +12782,7 @@
                 },
                 "comments": {
                     "label": "التعليقات",
-                    "description": "احصل على إشعارات حول التعليقات على أعمالك"
+                    "description": "احصل على إشعارات حول التعليقات على الـ Works الخاصة بك"
                 },
                 "mentions": {
                     "label": "الإشارات",
@@ -13106,7 +13256,7 @@
             "subtitle": "إجراءات غير قابلة للعكس ومدمرة",
             "export": {
                 "title": "تصدير بياناتك",
-                "subtitle": "تنزيل جميع أعمالك وعناصرك وإعداداتك",
+                "subtitle": "تنزيل جميع الـ Works والعناصر والإعدادات الخاصة بك",
                 "action": "تصدير البيانات (قريبًا)"
             },
             "delete": {
@@ -13116,7 +13266,7 @@
                 "confirmTitle": "⚠️ سيتم حذف هذا نهائيًا:",
                 "confirmItems": [
                     "حسابك وملفك الشخصي",
-                    "جميع أعمالك",
+                    "جميع الـ Works الخاصة بك",
                     "جميع عناصر الـ Works وبياناتها",
                     "مفاتيح واجهات برمجة التطبيقات والتكاملات",
                     "جميع المواقع المرتبطة"
@@ -13141,7 +13291,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "إنشاء الأعمال بلغة طبيعية",
+            "subtitle": "إنشاء Works بلغة طبيعية",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "اسأل عن إنشاء الـ Works وتوليد المحتوى وتنظيم بياناتك.",
             "disclosure": "أنت تتحدث مع مساعد SI من Ever. قد يخطئ. نحتفظ بهذه المحادثة إلى أن تحذفها.",
@@ -13149,7 +13299,7 @@
             "welcomeMessage": "مرحبًا! يمكنني مساعدتك في إنشاء الـ Works بلغة طبيعية. اطلب شيئًا مثل \"إنشاء Work لأدوات الذكاء الاصطناعي\" أو صف ما تحتاجه.",
             "capabilities": {
                 "workCreation": "إنشاء الـ Works",
-                "workCreationDesc": "بناء الأعمال من وصفات بلغة طبيعية",
+                "workCreationDesc": "بناء Works من أوصاف مكتوبة بلغة طبيعية",
                 "webResearch": "البحث على الويب",
                 "webResearchDesc": "البحث وجمع البيانات من جميع أنحاء الويب",
                 "contentGeneration": "توليد المحتوى",
@@ -13184,34 +13334,34 @@
             "selectProvider": "المزود",
             "notConfigured": "غير مكوّن",
             "gitNotConnected": "مزود Git غير متصل",
-            "gitNotConnectedDesc": "ربط مزود Git الخاص بك لإنشاء وإدارة الأعمال.",
+            "gitNotConnectedDesc": "اربط مزود Git الخاص بك لإنشاء الـ Works وإدارتها.",
             "connectGithub": "ربط GitHub",
             "gitConnectedAs": "متصل كـ {username} عبر {provider}",
             "deployNotConfigured": "مزود النشر غير مكوّن",
-            "deployNotConfiguredDesc": "تكوين مزود نشر لنشر مواقع أعمالك.",
+            "deployNotConfiguredDesc": "كوّن مزود نشر لنشر مواقع الـ Works الخاصة بك.",
             "configureDeployProvider": "تكوين مزود النشر",
             "deployConfigured": "مزود النشر مكوّن ({provider})",
             "opened": "مفتوح",
             "toolLabels": {
-                "listWorks": "جارٍ جلب الأعمال",
-                "getWorkDetails": "جارٍ تحميل العمل",
+                "listWorks": "جارٍ جلب الـ Works",
+                "getWorkDetails": "جارٍ تحميل الـ Work",
                 "getStats": "جارٍ تحميل الإحصاءات",
                 "getWorkItemsSummary": "جارٍ تحميل ملخص العناصر",
                 "getWorkConfig": "جارٍ تحميل الإعدادات",
                 "getGenerationHistory": "جارٍ تحميل السجل",
                 "getScheduleStatus": "جارٍ التحقق من الجدولة",
-                "syncWork": "جارٍ مزامنة العمل",
+                "syncWork": "جارٍ مزامنة الـ Work",
                 "checkGitConnection": "جارٍ التحقق من Git",
                 "checkDeployConnection": "جارٍ التحقق من اتصال النشر",
                 "listGitProviders": "جارٍ التحقق من المزودين",
                 "listAvailablePipelines": "جارٍ تحميل خطوط المعالجة",
-                "createWorkManual": "جارٍ إنشاء العمل",
-                "createWorkWithAI": "جارٍ إنشاء العمل بالذكاء الاصطناعي",
-                "importWork": "جارٍ استيراد العمل",
+                "createWorkManual": "جارٍ إنشاء الـ Work",
+                "createWorkWithAI": "جارٍ إنشاء الـ Work بالذكاء الاصطناعي",
+                "importWork": "جارٍ استيراد الـ Work",
                 "analyzeImportSource": "جارٍ تحليل المستودع",
                 "inspectAppSource": "جارٍ فحص المستودع",
-                "updateWork": "جارٍ تحديث العمل",
-                "deleteWork": "جارٍ حذف العمل",
+                "updateWork": "جارٍ تحديث الـ Work",
+                "deleteWork": "جارٍ حذف الـ Work",
                 "addItem": "جارٍ إضافة العنصر",
                 "removeItem": "جارٍ إزالة العنصر",
                 "updateItem": "جارٍ تحديث العنصر",
@@ -13226,7 +13376,7 @@
                 "cancelSchedule": "جارٍ إلغاء الجدولة",
                 "webSearch": "جارٍ البحث على الويب",
                 "getUserInfo": "جارٍ تحميل الملف الشخصي",
-                "suggestWorks": "جارٍ البحث عن أفكار لأعمال جديدة",
+                "suggestWorks": "جارٍ البحث عن أفكار لـ Works جديدة",
                 "navigate": "جارٍ الانتقال",
                 "reloadPage": "جارٍ تحديث الصفحة"
             },
@@ -13260,7 +13410,7 @@
             "historyYesterday": "أمس",
             "historyDaysAgo": "منذ {days} أيام",
             "suggestions": {
-                "s1": "عرض أعمالي",
+                "s1": "عرض الـ Works الخاصة بي",
                 "s2": "إنشاء Work لأدوات الذكاء الاصطناعي",
                 "s3": "التحقق من اتصال git الخاص بي",
                 "s4": "عرض إحصائياتي"
@@ -13575,7 +13725,7 @@
             "enabled": "مُفعّل",
             "disabled": "مُعَطَّل",
             "enable": "تفعيل",
-            "enableDescription": "قم بتكوين كيفية تفعيل هذه الملحقة عبر أعمالك.",
+            "enableDescription": "قم بتكوين كيفية تفعيل هذه الملحقة عبر الـ Works الخاصة بك.",
             "disable": "إلغاء التفعيل",
             "settings": "الإعدادات",
             "saveSettings": "حفظ الإعدادات",
@@ -13612,10 +13762,10 @@
                 "pipeline": "خط الأنابيب"
             },
             "alwaysEnabled": "مُفعّل دائمًا",
-            "disableWarning": "إلغاء تفعيل هذه الملحقة سيؤدي أيضًا إلى إلغاء تفعيلها في جميع أعمالك",
+            "disableWarning": "إلغاء تفعيل هذه الملحقة سيؤدي أيضًا إلى إلغاء تفعيلها في جميع الـ Works الخاصة بك",
             "cannotDisableSystem": "لا يمكن إلغاء تفعيل الملحقات النظامية",
             "disableFailed": "فشل في إلغاء تفعيل الملحقة",
-            "autoEnableForWorks": "تفعيل أيضًا لجميع الأعمال",
+            "autoEnableForWorks": "التفعيل أيضًا لجميع الـ Works",
             "autoEnableForWorksDescription": "ستكون هذه الملحقة نشطة تلقائيًا في جميع الـ Works الخاصة بك. لا يزال بإمكانك إلغاء تفعيلها في كل Work على حدة.",
             "confirmDisable": "تأكيد إلغاء التفعيل",
             "cancel": "إلغاء",
@@ -13757,7 +13907,7 @@
             },
             "stats": {
                 "defaultLabel": "الافتراضي النشط",
-                "defaultHint": "تبدأ الأعمال الجديدة من هذا القالب ما لم تقم بتجاوزه لكل عمل.",
+                "defaultHint": "تبدأ الـ Works الجديدة من هذا القالب ما لم تحدّد قالبًا آخر لـ Work معيّن.",
                 "builtInLabel": "جاهز",
                 "builtInHint": "قوالب Ever Works المُحافظة عليها.",
                 "customLabel": "مخصص",
@@ -13853,7 +14003,7 @@
             },
             "archiveDialog": {
                 "title": "أرشفة قالب مخصص",
-                "description": "أَرْشِفْ هذا القالب من كتالوجك. يمكنك أرشفة القوالب فقط التي لا تُعيّن حاليًا لأي أعمال.",
+                "description": "أرشف هذا القالب من كتالوجك. لا يمكنك أرشفة إلا القوالب غير المعيّنة حاليًا لأي Work.",
                 "templateLabel": "القالب",
                 "cancel": "إلغاء",
                 "submit": "أرشفة القالب"
@@ -13990,9 +14140,9 @@
             "state": {
                 "defaultBadge": "الافتراضي الموروث",
                 "inheritedTitle": "استخدام القالب الافتراضي",
-                "inheritedDescription": "سيتبع هذا العمل القالب الافتراضي الحالي الخاص بك حتى تقوم بتثبيت قالب معين.",
+                "inheritedDescription": "سيتبع هذا الـ Work القالب الافتراضي الحالي الخاص بك حتى تقوم بتثبيت قالب معين.",
                 "pinnedTitle": "قالب مثبت",
-                "pinnedDescription": "سيستمر هذا العمل في استخدام هذا القالب حتى إذا تغير الافتراضي لاحقًا."
+                "pinnedDescription": "سيستمر هذا الـ Work في استخدام هذا القالب حتى لو تغيّر القالب الافتراضي لاحقًا."
             },
             "noBlueprintsForKind": "لا توجد Blueprints لهذا النوع من الـ Works بعد."
         },
@@ -14382,6 +14532,55 @@
             "campaign": "حملة",
             "project": "مشروع",
             "default": "Work"
+        },
+        "mergePolicyCard": {
+            "workTitle": "سياسة الدمج",
+            "workSubtitle": "تحدد ما إذا كان يجوز للوكلاء دمج طلبات السحب التي يفتحونها لهذا الـ Work، وبأي شروط. يرث كل حقل قيمته من المؤسسة ما لم يحدد لها هذا الـ Work قيمة خاصة به.",
+            "origin": {
+                "here": "محدد هنا",
+                "default": "الإعداد الافتراضي للمنصة",
+                "tenant": "موروث من المستأجر",
+                "organization": "موروث من المؤسسة",
+                "work": "موروث من الـ Work",
+                "agent": "موروث من الوكيل"
+            },
+            "reset": "إعادة التعيين إلى القيمة الموروثة",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "يجوز للوكلاء دمج طلبات السحب",
+                    "hint": "فتح طلب سحب صلاحية منفصلة للوكيل. أما هذا الإعداد فيتحكم في دمجه."
+                },
+                "requireGreenGate": {
+                    "label": "اشتراط اجتياز بوابة الجودة",
+                    "hint": "يجب أن تنجح كل فحوصات القبول الخاصة بالتشغيل قبل أن يُسمح للوكيل بالدمج."
+                },
+                "requireHumanApproval": {
+                    "label": "اشتراط موافقة شخص",
+                    "hint": "إنهاء الوكيل لعمله لا يُعد موافقة. اترك هذا الخيار مفعّلًا ليبقى شخص مشاركًا في القرار."
+                },
+                "allowedMergeMethods": {
+                    "label": "طرق الدمج المسموح بها",
+                    "hint": "إذا لم تُحدَّد أي طريقة، يُرفض كل دمج يجريه الوكلاء."
+                },
+                "protectedBranches": {
+                    "label": "الفروع المحمية",
+                    "hint": "فرع واحد في كل سطر. لا يجوز للوكلاء أبدًا الدمج في هذه الفروع (دون تمييز بين الأحرف الكبيرة والصغيرة)."
+                }
+            },
+            "summary": {
+                "loading": "جارٍ تحميل السياسة السارية…",
+                "notAllowed": "يجوز للوكلاء فتح طلبات السحب هنا، لكن لا يجوز لهم دمجها.",
+                "noMethod": "لا توجد طريقة دمج مسموح بها، لذلك لا يمكن للوكلاء الدمج هنا.",
+                "always": "يجوز للوكلاء الدمج باستخدام {methods}.",
+                "afterGate": "يجوز للوكلاء الدمج باستخدام {methods} عند اجتياز بوابة الجودة.",
+                "afterApproval": "يجوز للوكلاء الدمج باستخدام {methods} بعد موافقة شخص.",
+                "afterGateAndApproval": "يجوز للوكلاء الدمج باستخدام {methods} عند اجتياز بوابة الجودة وبعد موافقة شخص."
+            },
+            "saveBranches": "حفظ الفروع",
+            "errors": {
+                "loadFailed": "تعذر تحميل سياسة الدمج السارية.",
+                "saveFailed": "تعذر حفظ سياسة الدمج."
+            }
         },
         "meetingsPage": {
             "title": "الاجتماعات",
@@ -15232,7 +15431,7 @@
             "backToHome": "العودة إلى الصفحة الرئيسية",
             "feature": {
                 "title": "بناء Works باستخدام الذكاء الاصطناعي",
-                "subtitle": "أنشئ أعمالًا جميلة وقابلة للبحث في دقائق باستخدام اللغة الطبيعية. لا يلزم البرمجة.",
+                "subtitle": "أنشئ Works جميلة وقابلة للبحث في دقائق باستخدام اللغة الطبيعية. لا حاجة إلى البرمجة.",
                 "badge": "مدعوم بالذكاء الاصطناعي",
                 "benefits": {
                     "ai": {
@@ -15376,7 +15575,7 @@
             "deleteSuccess": "تم حذف الـ Work بنجاح",
             "deletePending": "جارٍ الحذف… تتم إزالة التطبيق من المكان الذي يعمل فيه. سيختفي الـ Work بمجرد اكتمال ذلك.",
             "deleteFailed": "فشل في حذف الـ Work",
-            "fetchFailed": "فشل في جلب الأعمال",
+            "fetchFailed": "فشل في جلب الـ Works",
             "organization": {
                 "requiredWhenOwnerProvided": "يجب تفعيل المنظمة عند تقديم المالك"
             },
@@ -16007,7 +16206,7 @@
             },
             "intro": "لا نقاطعك إلا من أجل الأمور المتوقفة عليك وحدك. وكل ما عدا ذلك يبقى ظاهرًا في التحديثات المباشرة وفي ملخصك.",
             "retry": "إعادة المحاولة",
-            "switchLabel": "{event} → {column}",
+            "switchLabel": "⁨{event}⁩ ← ⁨{column}⁩",
             "groups": {
                 "needsYou": "يتطلب تدخّلك",
                 "needsYouHint": "نقاطعك من أجل هذه الأحداث",
@@ -16065,7 +16264,7 @@
             "title": "صندوق الوارد",
             "subtitleCount": "بريد إلكتروني وارد + صادر لهذا الوكيل. {count} رسائل.",
             "compose": "إنشاء",
-            "empty": "لا توجد رسائل بعد. ربط عنوان بريد إلكتروني وارد بهذا الوكيل ضمن الإعدادات → التكاملات → البريد الإلكتروني لبدء استقبال البريد.",
+            "empty": "لا توجد رسائل بعد. ربط عنوان بريد إلكتروني وارد بهذا الوكيل ضمن الإعدادات ← التكاملات ← البريد الإلكتروني لبدء استقبال البريد.",
             "columns": {
                 "direction": "الاتجاه",
                 "from": "من",
@@ -16075,7 +16274,7 @@
             },
             "directionIn": "وارد",
             "directionOut": "صادر",
-            "back": "← العودة إلى صندوق الوارد"
+            "back": "→ العودة إلى صندوق الوارد"
         },
         "detail": {
             "from": "من",
@@ -16269,11 +16468,11 @@
             "errors": {
                 "failed": "تعذّر ضبط هوية git.",
                 "readFailed": "تعذّرت قراءة إعدادات git.",
-                "needsManage": "شغّل العقدة مع --manage على {node} لقراءة إعدادات git الخاصة به."
+                "needsManage": "شغّل العقدة مع ‎--manage‎ على {node} لقراءة إعدادات git الخاصة به."
             },
             "line": {
                 "loading": "جارٍ قراءة git على {node}…",
-                "needsManage": "Git على {node}: يتطلب التحقق منه --manage",
+                "needsManage": "Git على {node}: يتطلب التحقق منه ‎--manage‎",
                 "unknown": "Git على {node}: تعذّر التحقق منه",
                 "summary": "Git على {node}   الاسم {name} · البريد الإلكتروني {email} · يمكن لـ Ever Works الدفع نيابةً عن الوكلاء {push}"
             }
@@ -16320,7 +16519,7 @@
             },
             "reasons": {
                 "offline": "غير متصل",
-                "needsWork": "يتطلب --work على {node}",
+                "needsWork": "يتطلب ‎--work‎ على {node}",
                 "missingCli": "يحتاج {agent} إلى {cli}",
                 "noSlot": "لا توجد خانة شاغرة لوكيل",
                 "notPinned": "ليس الحاسوب المثبّت عليه {agent}",
@@ -16599,7 +16798,7 @@
                 "internal": "حدث خطأ ما"
             },
             "states": {
-                "consentMissing": "تتطلب إدارة نسخ العمل الخيار --manage على {name}. شغّل هذا الأمر على {name}:",
+                "consentMissing": "تتطلب إدارة نسخ العمل الخيار ‎--manage‎ على {name}. شغّل هذا الأمر على {name}:",
                 "offline": "{name} غير متصل: {count, plural, zero {لا نسخ عمل} one {نسخة عمل واحدة} two {نسختا عمل} few {# نسخ عمل} many {# نسخة عمل} other {# نسخة عمل}} بحسب آخر حالة معروفة ({age}).",
                 "lastKnown": "معروضة بحسب آخر حالة معروفة: {hint}",
                 "empty": "لا توجد نسخ عمل بعد. أضف مجلد شيفرة على أحد الحواسيب ثم افحصه.",
@@ -16644,11 +16843,11 @@
                 "credentialStripped": "كان عنوان المستودع البعيد يتضمن بيانات اعتماد، وقد أُزيلت",
                 "reaperNote": "{note}"
             },
-            "confirmArchive": "هل تريد نقل {name} إلى السلة؟ لن يُمسّ المجلد.",
+            "confirmArchive": "هل تريد نقل ‎{name}‎ إلى السلة؟ لن يُمسّ المجلد.",
             "disabled": {
-                "scan": "يتطلب الفحص أن يكون الحاسوب متصلًا ويعمل مع --manage",
+                "scan": "يتطلب الفحص أن يكون الحاسوب متصلًا ويعمل مع ‎--manage‎",
                 "offline": "{name} غير متصل",
-                "consentMissing": "يتطلب --manage على {name}",
+                "consentMissing": "يتطلب ‎--manage‎ على {name}",
                 "notAllowed": "وحده مالك {name} يمكنه إدارة نسخ العمل عليه",
                 "killSwitch": "كل الحواسيب متوقفة",
                 "missing": "المجلد لم يعد موجودًا",
@@ -16687,7 +16886,7 @@
                 "title": "نسخة عمل جديدة",
                 "where": "الحاسوب",
                 "offline": "غير متصل",
-                "needsManage": "يتطلب --manage",
+                "needsManage": "يتطلب ‎--manage‎",
                 "how": "الطريقة",
                 "clone": "نسخة مستنسخة جديدة",
                 "worktree": "worktree من نسخة عمل موجودة هنا",
@@ -16700,7 +16899,7 @@
                 "branchNote": "إذا كان الاسم مستخدمًا في المستودع البعيد أو في نسخة عمل أخرى، يُضاف إليه -2 أو -3 …",
                 "branchPlaceholderClone": "الفرع الافتراضي للمستودع",
                 "branchNoteClone": "اتركه فارغًا للبقاء على الفرع الافتراضي للمستودع.",
-                "container": "تشغيل الجلسات في حاوية (يُركَّب المجلد في /workspace)",
+                "container": "تشغيل الجلسات في حاوية (يُركَّب المجلد في ‎/workspace‎)",
                 "containerWindows": "غير متاح على حواسيب Windows",
                 "containerNoDocker": "يتطلب Docker على {name}",
                 "sharedFolders": "المجلدات المشتركة (تُربط ولا تُنسخ)",
@@ -16803,7 +17002,21 @@
                     "warn": "تحذير",
                     "info": "ملاحظة"
                 },
-                "since": "بدأ {time}"
+                "since": "بدأ {time}",
+                "actions": {
+                    "open": "فتح",
+                    "answer": "الرد",
+                    "showCommand": "عرض الأمر",
+                    "changeLimits": "تغيير الحدود",
+                    "clearLimit": "إزالة الحد الآن",
+                    "clearLimits": "إزالة الحدود الآن",
+                    "start": "بدء",
+                    "cancelRun": "إلغاء تشغيل سير العمل…",
+                    "powerOn": "تشغيل…",
+                    "powerOff": "إطفاء…",
+                    "destroy": "إتلاف…",
+                    "remove": "إزالة…"
+                }
             },
             "computers": {
                 "heading": "الحواسيب",
@@ -17444,6 +17657,11 @@
                 "output": "الناتج",
                 "fullOutput": "فتح الناتج الكامل",
                 "truncated": "الجزء الأوسط محفوظ على الحاسوب"
+            },
+            "neverRuns": {
+                "consent-missing": "لا تعمل أبدًا · الإدارة غير مفعّلة: شغّل `ever-works-node start --manage` على {computer}",
+                "node-removed": "لا تعمل أبدًا · أُزيل الحاسوب: انقلها إلى حاسوب آخر",
+                "node-unsupported": "لا تعمل أبدًا · حدّث العقدة على {computer}"
             }
         },
         "commands": {
@@ -17468,7 +17686,7 @@
                 "reasons": {
                     "offline": "غير متصل · آخر ظهور منذ {time}",
                     "offlineNever": "غير متصل",
-                    "manageOff": "الإدارة غير مفعّلة: شغّل العقدة مع --manage",
+                    "manageOff": "الإدارة غير مفعّلة: شغّل العقدة مع ‎--manage‎",
                     "notAllowed": "لم يسمح لك مالك {name} بتشغيل الأوامر عليه",
                     "paused": "متوقف مؤقتًا",
                     "disabled": "معطّل",
@@ -17576,7 +17794,7 @@
                 "consentWork": "يحتاج الوكلاء إلى تفعيل العمل على هذا الحاسوب: ever-works-node start --work",
                 "daemonDown": "خدمة الجلسات الخلفية لا تعمل على {node}: {reason}",
                 "daemonDownNoReason": "خدمة الجلسات الخلفية لا تعمل على {node}.",
-                "daemonDownBody": "تبدأ الخدمة تلقائيًا ما دامت العقدة تعمل مع --manage أو --work. إذا تكرر الفشل، فشغّل ever-works-node doctor على {node} لمعرفة السبب.",
+                "daemonDownBody": "تبدأ الخدمة تلقائيًا ما دامت العقدة تعمل مع ‎--manage‎ أو ‎--work‎. إذا تكرر الفشل، فشغّل ever-works-node doctor على {node} لمعرفة السبب.",
                 "offline": "{node} غير متصل، آخر ظهور {relative}. جلساته مدرجة أدناه مع آخر شاشة لكل منها.",
                 "offlineNever": "{node} غير متصل. جلساته مدرجة أدناه مع آخر شاشة لكل منها.",
                 "retry": "إعادة المحاولة",
@@ -17614,7 +17832,7 @@
                 "what": "ماذا",
                 "where": "أين",
                 "folderLabel": "المجلد على {node}",
-                "folderPlaceholder": "~/code/app",
+                "folderPlaceholder": "‎~/code/app‎",
                 "recent": "الأخيرة",
                 "inFolder": "في هذا المجلد",
                 "worktreeLater": "ستتوفر الـ worktrees الجديدة مع ميزة نسخ العمل",
@@ -17631,7 +17849,7 @@
                 "costOwner": "تستخدم هذه الجلسة تسجيل دخولك الخاص إلى {provider} على {node}. لا تحتسب Ever Works أي رموز مقابلها.",
                 "costShell": "جلسة shell على {node} ضمن تسجيل دخولك الخاص. لا تُحتسب عليها أي رسوم.",
                 "costAgent": "يعمل {agent} معزولًا على {node}: بإعداداته الخاصة، لا بإعداداتك أبدًا. يظهر التشغيل في النشاط ← التشغيلات مع تكلفته.",
-                "noConsent": "تتطلب جلسات المالك الخيار --manage على {node}.",
+                "noConsent": "تتطلب جلسات المالك الخيار ‎--manage‎ على {node}.",
                 "failed": "تعذّر بدء الجلسة.",
                 "agentPick": "الوكيل",
                 "noAgents": "ليس لديك وكلاء بعد. أنشئ وكيلًا أولًا من صفحة الوكلاء.",
@@ -18127,7 +18345,7 @@
                 "gone": "لم يعد موجودًا",
                 "failed": "فشل",
                 "openFile": "فتح ملف…",
-                "openFilePlaceholder": "فتح ملف… مثل /var/log/nginx/error.log",
+                "openFilePlaceholder": "فتح ملف… مثل ‎/var/log/nginx/error.log‎",
                 "openFileNotAbsolute": "اكتب مسارًا كاملًا يبدأ بـ / أو بحرف محرك الأقراص."
             },
             "viewer": {
@@ -18179,7 +18397,7 @@
                 "listError": "تعذّر سرد السجلات على {node}.",
                 "tryAgain": "إعادة المحاولة",
                 "empty": "لا يوجد ما يُقرأ على {node} بعد",
-                "emptyBody": "لا توجد ملفات سجلات في المجلدات المشتركة لهذا الحاسوب ولا حاويات، ولا يستطيع مستخدم العقدة قراءة سجل النظام. شارك مجلدًا باستخدام --files-root أو ثبّت Docker، ثم عُد إلى هنا.",
+                "emptyBody": "لا توجد ملفات سجلات في المجلدات المشتركة لهذا الحاسوب ولا حاويات، ولا يستطيع مستخدم العقدة قراءة سجل النظام. شارك مجلدًا باستخدام ‎--files-root‎ أو ثبّت Docker، ثم عُد إلى هنا.",
                 "offline": "{node} غير متصل، آخر ظهور {relative}.",
                 "offlineNever": "{node} غير متصل.",
                 "unreachable": "لا يوجد اتصال بـ {node} حاليًا.",
@@ -18375,7 +18593,7 @@
             "menu": {
                 "addItem": "حاسوب افتراضي جديد…",
                 "newOnHost": "حاسوب افتراضي جديد…",
-                "noHost": "لا يمكن بعد لأي حاسوب في Fleet لديك استضافة حواسيب افتراضية: يلزم حاسوب يعمل بنظام Linux أو macOS وعليه Docker، وتكون العقدة مشغّلة عليه مع --manage"
+                "noHost": "لا يمكن بعد لأي حاسوب في Fleet لديك استضافة حواسيب افتراضية: يلزم حاسوب يعمل بنظام Linux أو macOS وعليه Docker، وتكون العقدة مشغّلة عليه مع ‎--manage‎"
             },
             "create": {
                 "title": "حاسوب افتراضي جديد",
@@ -18404,9 +18622,9 @@
             },
             "reasons": {
                 "offline": "{name} غير متصل",
-                "consentMissing": "إذن الإدارة غير مفعّل: شغّل العقدة مع --manage على {name}",
+                "consentMissing": "إذن الإدارة غير مفعّل: شغّل العقدة مع ‎--manage‎ على {name}",
                 "noDocker": "لم يُعثر على Docker على {name}",
-                "noKvm": "تتطلب آلات Windows الافتراضية وجود /dev/kvm على مضيف Linux x86-64",
+                "noKvm": "تتطلب آلات Windows الافتراضية وجود ‎/dev/kvm‎ على مضيف Linux x86-64",
                 "windowsHost": "لا يمكن لـ {name} استضافة حواسيب افتراضية",
                 "isVirtual": "لا يمكن لـ {name} الاستضافة: فهو نفسه حاسوب افتراضي",
                 "limit": "يستضيف {name} بالفعل {limit} من الحواسيب الافتراضية",
@@ -19600,13 +19818,13 @@
         "form": {
             "accepted": "تم قبول الدعوة",
             "transferPending": "نقل المستودع معلّق. اقبله لدى مزود Git لإكمال التسليم.",
-            "openTransferPage": "فتح صفحة النقل →",
+            "openTransferPage": "فتح صفحة النقل ←",
             "transferCompleted": "اكتمل نقل المستودع.",
             "transferFailed": "فشلت محاولة نقل المستودع. الدعوة مسجّلة: تواصل مع الشخص الذي دعاك لإعادة المحاولة.",
             "accessGranted": "أصبح لديك الآن وصول إلى <link>{workName}</link>.",
             "keptRepositories": "{count, plural, zero {لم تُنقل هذه المستودعات وستبقى في أماكنها:} one {لم يُنقل هذا المستودع وسيبقى في مكانه:} two {لم يُنقل هذان المستودعان وسيبقيان في مكانهما:} few {لم تُنقل هذه المستودعات وستبقى في أماكنها:} many {لم تُنقل هذه المستودعات وستبقى في أماكنها:} other {لم تُنقل هذه المستودعات وستبقى في أماكنها:}}",
             "noReason": "لم يُذكر أي سبب.",
-            "goToWork": "الانتقال إلى {workName} →",
+            "goToWork": "الانتقال إلى {workName} ←",
             "accepting": "جارٍ القبول…",
             "acceptAndTransfer": "قبول وبدء النقل",
             "accept": "قبول الدعوة",
@@ -19681,6 +19899,6 @@
         "confirm": "تأكيد هذا العنوان",
         "confirming": "جارٍ التأكيد…",
         "confirmed": "تم تأكيد العنوان. يمكن للوكلاء الآن إرسال رسائل البريد منه.",
-        "invalid": "هذا الرابط غير صالح أو انتهت صلاحيته (تعمل الروابط لمدة 24 ساعة). أرسل رابطًا جديدًا من {settings} ← {integrations} ← {emails}."
+        "invalid": "هذا الرابط غير صالح أو انتهت صلاحيته (تعمل الروابط لمدة 24 ساعة). أرسل رابطًا جديدًا من ⁨{settings}⁩ ← ⁨{integrations}⁩ ← ⁨{emails}⁩."
     }
 }

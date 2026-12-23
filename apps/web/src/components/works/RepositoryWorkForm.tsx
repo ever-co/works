@@ -263,14 +263,14 @@ export function RepositoryWorkForm({
                 />
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
                 <Button
                     onClick={submit}
                     disabled={!canSubmit}
                     loading={isPending}
                     variant="primary"
                     size="lg"
-                    fullWidth
+                    className="flex-1"
                     data-testid="repository-work-submit"
                 >
                     {isPending ? (

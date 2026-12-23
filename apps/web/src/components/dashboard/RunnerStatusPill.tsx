@@ -138,13 +138,13 @@ export function RunnerStatusPill({
                     />
                     <span
                         className={cn(
-                            'absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full',
+                            'absolute -top-0.5 -end-0.5 w-1.5 h-1.5 rounded-full',
                             summaryDotClass,
                         )}
                     />
                 </span>
                 {!isCollapsed && (
-                    <span className="flex-1 min-w-0 text-left">
+                    <span className="flex-1 min-w-0 text-start">
                         <span className="block text-xs font-medium text-text dark:text-text-dark truncate">
                             {t('label')}
                             <span className="text-text-muted dark:text-text-muted-dark">
@@ -238,23 +238,23 @@ export function RunnerStatusPill({
                                             {t(`nodeState.${state}` as never)}
                                         </span>
                                     </div>
-                                    <dl className="pl-5 grid grid-cols-2 gap-x-2 gap-y-0.5 text-[11px] text-text-muted dark:text-text-muted-dark">
+                                    <dl className="ps-5 grid grid-cols-2 gap-x-2 gap-y-0.5 text-[11px] text-text-muted dark:text-text-muted-dark">
                                         <dt className="truncate">{t('fields.lastSeen')}</dt>
-                                        <dd className="text-right truncate">
+                                        <dd className="text-end truncate">
                                             {seen
                                                 ? t(RELATIVE_KEYS[seen.unit], { value: seen.value })
                                                 : '-'}
                                         </dd>
                                         <dt className="truncate">{t('fields.daemonVersion')}</dt>
-                                        <dd className="text-right truncate">
+                                        <dd className="text-end truncate">
                                             {node.daemonVersion ?? '-'}
                                         </dd>
                                         <dt className="truncate">{t('fields.cliVersion')}</dt>
-                                        <dd className="text-right truncate">
+                                        <dd className="text-end truncate">
                                             {node.cliVersion ?? t('fields.notInstalled')}
                                         </dd>
                                         <dt className="truncate">{t('fields.diskFree')}</dt>
-                                        <dd className="text-right truncate">{disk ?? '-'}</dd>
+                                        <dd className="text-end truncate">{disk ?? '-'}</dd>
                                     </dl>
                                     {/* Fleet agent readiness: "Online" and an
                                         installed CLI never said whether any
@@ -262,7 +262,7 @@ export function RunnerStatusPill({
                                         status, usage when known, the last
                                         successful run — and one clear line when
                                         the machine is online and none can. */}
-                                    <AgentReadinessList node={node} compact className="pl-5" />
+                                    <AgentReadinessList node={node} compact className="ps-5" />
                                 </li>
                             );
                         })}

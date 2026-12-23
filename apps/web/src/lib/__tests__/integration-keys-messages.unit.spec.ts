@@ -19,7 +19,7 @@ describeAreaStrings({
         'dialog.nameLabel': ['de'],
         'kinds.generic': ['de'],
     },
-    leafCount: 63,
+    leafCount: 65,
     /** Placeholders that select a plural form. */
     numericValues: { count: 3 },
 });

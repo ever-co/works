@@ -12,6 +12,7 @@ import { ROUTES } from '@/lib/constants';
 import { getCategoryLabel } from '@/lib/utils/plugin-category-icons';
 import { PlaybookIcon } from './PlaybookCard';
 import { ReadinessChip } from './ReadinessChip';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 const ARTEFACT_KEYS = {
     kb_document: 'kbDocument',
@@ -91,7 +92,7 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                 href={ROUTES.DASHBOARD_CATALOG}
                 className="text-xs text-text-muted hover:text-text"
             >
-                ← {t('detail.back')}
+                <TextArrow to="back" /> {t('detail.back')}
             </Link>
 
             <header className="flex items-start gap-4">
@@ -196,7 +197,7 @@ export function PlaybookDetail({ detail }: { detail: PlaybookDetailResponse }) {
                                         {t('detail.connectAction', {
                                             capability: getCategoryLabel(status.capability),
                                         })}{' '}
-                                        →
+                                        <TextArrow />
                                     </Link>
                                 )}
                             </li>

@@ -93,7 +93,7 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
                     <BarChart data={data}>
                         <CartesianGrid strokeDasharray="3 3" stroke="currentColor" opacity={0.1} />
                         <XAxis dataKey={xKey} fontSize={11} />
-                        <YAxis fontSize={11} />
+                        <YAxis fontSize={11} width="auto" />
                         <Tooltip />
                         <Legend />
                         {series.map((s, i) => (
@@ -109,7 +109,7 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
                     <AreaChart data={data}>
                         <CartesianGrid strokeDasharray="3 3" stroke="currentColor" opacity={0.1} />
                         <XAxis dataKey={xKey} fontSize={11} />
-                        <YAxis fontSize={11} />
+                        <YAxis fontSize={11} width="auto" />
                         <Tooltip />
                         <Legend />
                         {series.map((s, i) => (
@@ -128,7 +128,7 @@ function ChartView({ artifact }: { artifact: ChartArtifact }) {
                     <LineChart data={data}>
                         <CartesianGrid strokeDasharray="3 3" stroke="currentColor" opacity={0.1} />
                         <XAxis dataKey={xKey} fontSize={11} />
-                        <YAxis fontSize={11} />
+                        <YAxis fontSize={11} width="auto" />
                         <Tooltip />
                         <Legend />
                         {series.map((s, i) => (

@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "Crea il tuo account",
-            "subtitle": "Inizia a creare lavori incredibili oggi",
+            "subtitle": "Inizia a creare Works incredibili oggi",
             "form": {
                 "name": {
                     "label": "Nome completo",
@@ -1670,7 +1670,8 @@
                 "open": "Aperta",
                 "subtitle": "Ciò che i tuoi agenti ricordano dalle loro esecuzioni, distinto dai documenti caricati.",
                 "title": "Memoria degli agenti",
-                "unavailable": "Nessun provider di memoria agenti abilitato."
+                "unavailable": "Nessun provider di memoria agenti abilitato.",
+                "unavailableHint": "Per usarne uno, abilita un plugin di memoria agenti nella pagina {plugins}."
             },
             "review": {
                 "accept": "Accetta",
@@ -2832,6 +2833,15 @@
             "scopedSection": {
                 "addExisting": "Aggiungi esistente",
                 "newTask": "Nuovo Task",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> completati",
+                "openCount": "{count, plural, one {# Task aperto} other {# Task aperti}}",
+                "noneYet": "Ancora nessun Task",
+                "allComplete": "Tutti i Task completati",
+                "scopes": {
+                    "workId": "in questo Work",
+                    "missionId": "in questa Missione",
+                    "ideaId": "in questa Idea"
+                },
                 "assignTitle": "Aggiungi un Task esistente",
                 "assignSubtitle": "Scegli un Task dal tuo backlog invece di crearne un altro.",
                 "assignSearchPlaceholder": "Cerca Task…",
@@ -3004,7 +3014,7 @@
                     "parkedHint": "Questa esecuzione è sospesa. Riprendila per continuare la stessa sessione, eventualmente con una nuova istruzione.",
                     "waitingForAnswer": "L’agente ha messo in pausa questa esecuzione con una domanda per te.",
                     "answerInInbox": "Rispondi nella Inbox",
-                    "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
+                    "parkedHintQuestion": "Rispondi alla domanda qui, nella conversazione del task, o nella Inbox per continuare sullo stesso branch. Se vuoi abbandonare questa esecuzione, archivia la domanda nella Inbox.",
                     "steerPlaceholder": "Scrivi all’agente in esecuzione…",
                     "resumePlaceholder": "Istruzione facoltativa per la ripresa…",
                     "steer": "Indirizza",
@@ -3283,7 +3293,38 @@
                 "section": "Attività",
                 "empty": "Nessuna attività registrata per questo Task finora.",
                 "viewRuns": "Vedi esecuzioni",
-                "truncated": "Visualizzazione di {shown} voci su {total}"
+                "truncated": "Visualizzazione di {shown} voci su {total}",
+                "rows": {
+                    "created": "Creato",
+                    "deleted": "Eliminato",
+                    "edited": "Modificato",
+                    "changed": "Modificato: {fields}",
+                    "fields": {
+                        "title": "titolo",
+                        "description": "descrizione",
+                        "priority": "priorità",
+                        "labels": "etichette",
+                        "parentTaskId": "task principale",
+                        "requireAllApprovers": "regola di approvazione",
+                        "estimateMinutes": "stima",
+                        "dueAt": "scadenza",
+                        "startAt": "data di inizio"
+                    },
+                    "scheduled": "Esecuzione pianificata per {time}",
+                    "unscheduled": "Esecuzione pianificata rimossa",
+                    "moved": "Spostato da {from} a {to}",
+                    "runStarted": "Esecuzione avviata con un agente",
+                    "runWaiting": "Esecuzione con un agente in attesa di avvio",
+                    "runNotStarted": "Esecuzione con un agente non avviata",
+                    "assigneeAdded": "Assegnatario aggiunto",
+                    "assigneeRemoved": "Assegnatario rimosso",
+                    "blockerAdded": "Bloccato da un altro task",
+                    "blockerRemoved": "Non più bloccato da un altro task",
+                    "instanceCreated": "Ricorrenza avviata ora",
+                    "commented": "Commento aggiunto",
+                    "line": "<task>{name}</task>: {what}",
+                    "unnamedTask": "Un task"
+                }
             },
             "templates": {
                 "workflowsSection": "I miei workflow",
@@ -3444,7 +3485,20 @@
                 "pickAgent": "Scegli quale Agente deve eseguire questo Task.",
                 "alreadyInFlight": "È già in corso un’esecuzione per questo Agente.",
                 "runFailed": "Esecuzione non riuscita.",
-                "refusedFallback": "L’esecuzione non è stata avviata."
+                "refusedFallback": "L’esecuzione non è stata avviata.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "L’esecuzione non è stata avviata: su questa installazione non è configurato nessun runtime per i job in background. Configurane uno, poi esegui di nuovo il Task.",
+                    "agentNotFound": "L’esecuzione non è stata avviata: questo Agente non è stato trovato. Scegline un altro.",
+                    "appChangesPaused": "Le modifiche alle app sono sospese dall’operatore. I tuoi Task e la cronologia restano; riprova quando le modifiche saranno riprese.",
+                    "noCommitPermission": "Questo Agente non può fare commit, e le modifiche a un’app passano sempre da un branch.",
+                    "noIsolatedRuntime": "Il codice di questa app può essere eseguito solo su una delle tue macchine o in una sandbox isolata, e non ne è configurata nessuna.",
+                    "noEligibleMachine": "Nessuna delle tue macchine può prendere questa modifica dell’app in questo momento: nessuna ha ciò che serve. Configurane una, oppure esegui questo Task in una sandbox isolata.",
+                    "missionAgentCannotOpenPullRequests": "Questo Task appartiene a una Missione e il suo Work è un repository. Viene eseguito solo con un Agente che può fare commit e aprire pull request.",
+                    "missionTaskIsolationOff": "Questo Task appartiene a una Missione e il suo Work è un repository. Viene eseguito solo se l’isolamento dei Task del Work è attivo.",
+                    "missionAgentsMayMerge": "I criteri di unione di questo Work permettono agli Agenti di unire le proprie pull request, e la Missione non lo consente. I suoi Task non vengono avviati.",
+                    "missionWorkUnreadable": "Non è stato possibile leggere il Work di questo Task, quindi non è stato avviato nulla. Riprova.",
+                    "containmentDowngrade": "Questa macchina esegue le modifiche dell’app senza una directory home isolata. Consentilo una volta, oppure esegui questo Task in una sandbox isolata."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Esecuzione avviata.",
@@ -4493,7 +4547,7 @@
         },
         "header": {
             "welcome": "Bentornato, {username}!",
-            "subtitle": "Gestisci i tuoi lavori con IA e monitora le loro performance",
+            "subtitle": "Gestisci i tuoi Works con IA e monitora le loro performance",
             "onboarding": {
                 "badge": "Procedura guidata {currentStep}/{totalSteps}",
                 "dismiss": "Nascondi collegamento procedura guidata"
@@ -4529,12 +4583,12 @@
                     "title": "Suggerimenti Rapidi",
                     "tip1": "Crea il tuo primo Work cliccando sul pulsante 'Crea Work' nel cruscotto.",
                     "tip2": "Usa il generatore IA per popolare automaticamente il tuo Work con elementi rilevanti.",
-                    "tip3": "Collega il tuo account GitHub per sincronizzare e distribuire i tuoi lavori come repository.",
+                    "tip3": "Collega il tuo account GitHub per sincronizzare e distribuire i tuoi Works come repository.",
                     "tip4": "Premi ? in qualsiasi momento per riaprire questo pannello Aiuto e Risorse."
                 },
                 "shortcuts": {
                     "title": "Scorciatoie da Tastiera",
-                    "search": "Cerca lavori",
+                    "search": "Cerca Works",
                     "newWork": "Crea nuovo Work",
                     "help": "Apri aiuto",
                     "hint": "Usa Cmd su Mac o Ctrl su Windows/Linux",
@@ -4565,7 +4619,7 @@
                     "a1s2": "L’IA cerca fonti e redige elementi, categorie e tag.",
                     "a1s3": "Rivedi, poi modifica o rigenera ciò che vuoi prima di pubblicare.",
                     "q2": "Come collego GitHub?",
-                    "a2": "Collegalo per sincronizzare e distribuire i tuoi works come repository:",
+                    "a2": "Collegalo per sincronizzare e distribuire i tuoi Works come repository:",
                     "a2s1": "Apri Impostazioni → Integrazioni e fai clic su Connetti per GitHub.",
                     "a2s2": "Autorizza Ever Works e scegli un account o un’organizzazione.",
                     "a2s3": "Scegli il repository da sincronizzare o distribuire dal tuo Work.",
@@ -4677,7 +4731,7 @@
         },
         "activity": {
             "title": "Registro Attività",
-            "subtitle": "Monitora tutte le operazioni nei tuoi lavori",
+            "subtitle": "Monitora tutte le operazioni nei tuoi Works",
             "viewToggle": {
                 "log": "Registro",
                 "schedules": "Pianificazioni",
@@ -4980,7 +5034,7 @@
             },
             "kanban": {
                 "empty": "Nessuna attività qui",
-                "noWork": "Nessun lavoro",
+                "noWork": "Nessun Work",
                 "loadMore": "Carica altri {count}",
                 "columns": {
                     "pending": "In attesa",
@@ -5137,7 +5191,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "Gestisci e organizza i tuoi lavori con IA",
+            "subtitle": "Gestisci e organizza i tuoi Works con IA",
             "summary": {
                 "totalWorks": "Totale Works",
                 "generating": "In Generazione",
@@ -5145,20 +5199,20 @@
             },
             "recent": "Works",
             "viewAll": "Visualizza tutte ({count})",
-            "search": "Cerca lavori...",
+            "search": "Cerca Works...",
             "create": "Crea Work",
-            "showing": "Visualizzazione di {current} su {total} lavori",
-            "searchFailed": "Impossibile cercare lavori. Riprova.",
+            "showing": "Visualizzazione di {current} su {total} Works",
+            "searchFailed": "Impossibile cercare Works. Riprova.",
             "pagination": {
                 "previous": "Precedente",
                 "next": "Successivo"
             },
             "empty": {
-                "title": "Nessun lavoro ancora",
+                "title": "Nessun Work ancora",
                 "description": "Crea il tuo primo Work con IA per iniziare a organizzare e mostrare i tuoi contenuti.",
                 "action": "Crea il Tuo Primo Work",
                 "notFound": {
-                    "title": "Nessun lavoro trovato",
+                    "title": "Nessun Work trovato",
                     "withSearch": "Prova a modificare i termini di ricerca",
                     "withoutSearch": "Crea il tuo primo Work con IA per iniziare"
                 }
@@ -5170,7 +5224,7 @@
             "kanban": {
                 "items": "{count} elementi",
                 "noDescription": "Nessuna descrizione",
-                "empty": "Nessun lavoro qui",
+                "empty": "Nessun Work qui",
                 "loadMore": "Carica altri {count}",
                 "columns": {
                     "not_started": "Non avviato",
@@ -5374,7 +5428,7 @@
             },
             "data": {
                 "exportTitle": "Esporta dati",
-                "exportDescription": "Scarica i dati del tuo account inclusi lavori, impostazioni dei plugin e informazioni del profilo come file JSON.",
+                "exportDescription": "Scarica i dati del tuo account inclusi Works, impostazioni dei plugin e informazioni del profilo come file JSON.",
                 "includeSecrets": "Includi impostazioni segrete (chiavi API, token) — esportate come valori mascherati",
                 "secretsWarning": "Le impostazioni segrete verranno esportate come valori mascherati. Dovrai sostituirle manualmente con credenziali reali prima dell'importazione.",
                 "sections": {
@@ -5391,7 +5445,7 @@
                 "exportSuccess": "Dati esportati con successo",
                 "exportError": "Errore nell'esportazione dei dati",
                 "importTitle": "Importa dati",
-                "importDescription": "Importa dati da un file JSON esportato precedentemente. Puoi risolvere i conflitti per i lavori con slug corrispondenti.",
+                "importDescription": "Importa dati da un file JSON esportato precedentemente. Puoi risolvere i conflitti per i Works con slug corrispondenti.",
                 "importButton": "Importa dati",
                 "syncTitle": "Sincronizzazione GitHub",
                 "syncDescription": "Sincronizza la configurazione del tuo account con un repository GitHub privato per backup e migrazione tra istanze.",
@@ -5430,6 +5484,12 @@
                     "worksUpdated": "Works aggiornati",
                     "worksSkipped": "Works ignorati",
                     "pluginsImported": "Plugin importati",
+                    "agentsImported": "Agenti importati",
+                    "agentsSkipped": "Agenti ignorati",
+                    "skillsImported": "Competenze importate",
+                    "skillsSkipped": "Competenze ignorate",
+                    "tasksImported": "Task importati",
+                    "tasksSkipped": "Task ignorati",
                     "warnings": "Avvisi",
                     "errors": "Errori"
                 },
@@ -5468,10 +5528,31 @@
                 "content-extractor": "Estrattori di contenuto",
                 "data-source": "Fonti dati",
                 "git-provider": "Fornitori Git",
-                "pipeline": "Pipeline"
+                "pipeline": "Pipeline",
+                "form": "Moduli",
+                "integration": "Integrazioni",
+                "utility": "Utilità",
+                "theme": "Temi",
+                "storage": "Archiviazione",
+                "database": "Database",
+                "email-provider": "Fornitori email",
+                "notification-channel": "Canali di notifica",
+                "connector": "Connettori",
+                "vector-store": "Archivi vettoriali",
+                "dns": "Fornitori DNS",
+                "secret-store-resolver": "Archivi dei segreti",
+                "job-runtime": "Runtime dei job",
+                "memory": "Framework di memoria",
+                "rag": "Pipeline RAG",
+                "metrics": "Metriche",
+                "app-dependency": "Dipendenze dell’app",
+                "build": "Build",
+                "identity": "Fornitori di identità",
+                "machine-provider": "Fornitori di macchine"
             },
             "plugins": {
                 "configure": "Configura",
+                "configureCategory": "Configura {category}",
                 "noPluginsInCategory": "Nessun plugin in questa categoria",
                 "requiredSettingsMissing": "Impostazioni richieste non configurate",
                 "backToCategory": "Torna a {category}",
@@ -5617,8 +5698,8 @@
                 "subtitle": "Collega i tuoi account esterni per funzionalità avanzate",
                 "github": {
                     "name": "GitHub",
-                    "connected": "Crea e gestisci lavori con repository GitHub",
-                    "disconnected": "Connettiti per creare lavori da repository",
+                    "connected": "Crea e gestisci Works con repository GitHub",
+                    "disconnected": "Connettiti per creare Works da repository",
                     "scopes": "Ambiti",
                     "organizations": "Organizzazioni collegate",
                     "organizationsHint": "Usa Riconnetti per concedere accesso a organizzazioni aggiuntive",
@@ -5723,6 +5804,7 @@
                     },
                     "rotate": {
                         "action": "Ruota",
+                        "actionFor": "Ruota {name}",
                         "title": "Ruota chiave di integrazione",
                         "description": "Un nuovo segreto sostituisce quello attuale per \"{name}\". Il segreto attuale continua a funzionare durante il periodo di tolleranza, così puoi aggiornare l'altro sistema senza interruzioni.",
                         "graceLabel": "Periodo di tolleranza",
@@ -5742,7 +5824,8 @@
                         "title": "Revoca chiave di integrazione",
                         "description": "Revocare \"{name}\"? Tutti i sistemi che la usano vengono scollegati immediatamente. Questa azione non è reversibile.",
                         "cancel": "Annulla",
-                        "confirm": "Revoca"
+                        "confirm": "Revoca",
+                        "confirmFor": "Revoca {name}"
                     },
                     "messages": {
                         "nameRequired": "Inserisci un nome per la chiave",
@@ -5830,7 +5913,7 @@
                     "maxWorks": "Fino a {count} Works",
                     "cadences": "{count} cadenze di pianificazione",
                     "dailyFreeCredits": "{amount} di crediti gratuiti al giorno",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "L'utilizzo viene addebitato sul tuo saldo crediti",
                     "seatsIncluded": "{count} membri (dipendenti e agenti IA) inclusi",
                     "trial": "Prova gratuita di {days} giorni sul tuo primo abbonamento (crediti del piano Free durante la prova)",
                     "current": "Piano attuale",
@@ -6450,7 +6533,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON delle credenziali (solo informativo)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "I moduli per provider basati su schema arriveranno in una sotto-story successiva. Per ora incolla la struttura JSON da providers.md come indicazione in formato libero."
+                    "jsonHelper": "I moduli per provider basati su schema arriveranno in una sotto-story successiva. Per ora incolla la struttura JSON da providers.md come indicazione in formato libero.",
+                    "noTenantCredentialsTitle": "Nessuna credenziale dal tenant",
+                    "noTenantCredentialsDescription": "Solo l’operatore configura questo provider: non accetta credenziali da un tenant.",
+                    "noSchema": "Non sono noti campi di credenziali per il provider <code>{provider}</code>. Forse solo l’operatore può configurarlo.",
+                    "required": "obbligatorio",
+                    "revealSecret": "Mostra il segreto",
+                    "hideSecret": "Nascondi il segreto"
                 },
                 "trigger": {
                     "banner": {
@@ -6467,6 +6556,53 @@
                         "projectRefHelper": "Riferimento del progetto Trigger.dev (ad es. proj_abc123). Obbligatorio per BYO / Sostituisci.",
                         "apiUrlLabel": "URL dell’API (solo self-hosted)",
                         "apiUrlHelper": "Sostituisce l’endpoint dell’API di Trigger.dev per un’istanza self-hosted. Lascia vuoto per usare https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Stringa di connessione Redis per BullMQ. Obbligatoria per BYO / Sostituisci.",
+                        "queuePrefixLabel": "Prefisso delle code",
+                        "queuePrefixHelper": "Prefisso delle chiavi Redis che separa le code di questo tenant. Lascia vuoto per usare un valore predefinito ricavato dal tenant."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Stringa di connessione Postgres",
+                        "connectionStringHelper": "Stringa di connessione di pg-boss. Obbligatoria per BYO / Sostituisci.",
+                        "schemaLabel": "Schema pg-boss",
+                        "schemaHelper": "Schema Postgres che separa le code di questo tenant. Lascia vuoto per usare lo schema predefinito dell’istanza."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace Temporal di questo tenant: ogni tenant ha il suo.",
+                        "addressLabel": "Indirizzo Temporal",
+                        "addressHelper": "Endpoint gRPC del cluster Temporal del tenant.",
+                        "tlsCertLabel": "Certificato client TLS (PEM)",
+                        "tlsCertHelper": "Certificato client mTLS per connettersi al cluster del tenant. Incolla l’intero blocco PEM.",
+                        "tlsKeyLabel": "Chiave client TLS (PEM)",
+                        "tlsKeyHelper": "Chiave client mTLS abbinata al certificato qui sopra."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Pubblica eventi nel progetto Inngest del tenant. Solo per Inngest ospitato.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Verifica le richieste webhook inviate da Inngest. Solo per Inngest ospitato."
+                    }
+                },
+                "node": {
+                    "providerName": "Nodi Fleet",
+                    "fields": {
+                        "apiUrlLabel": "URL dell’API della piattaforma",
+                        "apiUrlHelper": "Indirizzo a cui i nodi chiedono lavoro, ad esempio https://api.ever.works. I nodi si connettono solo verso l’esterno: sulla macchina non si apre nessuna porta.",
+                        "leaseTtlSecondsLabel": "Durata della prenotazione (secondi)",
+                        "leaseTtlSecondsHelper": "Per quanto tempo un nodo tiene un job prima di dover rinnovare la prenotazione. Se un nodo si ferma a metà di un job, il job viene offerto di nuovo dopo questo tempo.",
+                        "requiredCapabilitiesLabel": "Tag di capacità richiesti",
+                        "requiredCapabilitiesHelper": "Tag separati da virgole che un nodo deve avere per prendere questo lavoro, ad esempio workspace,git. Lascia vuoto per consentire qualsiasi nodo registrato."
                     }
                 },
                 "actions": {
@@ -7447,8 +7583,8 @@
             "views": "{count} visualizzazioni",
             "updated": "Aggiornato {date}",
             "viewAction": "Visualizza →",
-            "openingTitle": "Apertura lavori",
-            "openingMessage": "Preparazione del tuo lavoro. I dettagli si apriranno a breve. Rimani su questa pagina.",
+            "openingTitle": "Apertura del Work",
+            "openingMessage": "Preparazione del tuo Work. I dettagli si apriranno a breve. Rimani su questa pagina.",
             "statusPopup": {
                 "errorTitle": "Generazione non riuscita",
                 "warningsTitle": "Completato con avvisi",
@@ -7711,7 +7847,7 @@
                     },
                     "ownerClaim": {
                         "label": "Proprietario (rivendicazione)",
-                        "description": "Trasferisce la proprietà del lavoro all'accettazione.",
+                        "description": "Trasferisce la proprietà del Work all'accettazione.",
                         "usernameLabel": "Nome utente presso il fornitore (ad es. login GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Indirizzo email (facoltativo)",
@@ -8203,6 +8339,18 @@
                         "network": "Controlla l'URL del sito distribuito e la raggiungibilità in rete.",
                         "parse_error": "Ridistribuisci il sito della directory in modo che restituisca i dati di attività previsti."
                     }
+                },
+                "sync": {
+                    "success": "Sincronizzazione completata",
+                    "skipped": "Sincronizzazione saltata",
+                    "failed": "Sincronizzazione non riuscita",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Controllo periodico",
+                        "manual": "Manuale"
+                    },
+                    "files": "{count, plural, one {# file} other {# file}}",
+                    "reason": "Motivo: <code>{reason}</code>"
                 },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# aggiunto} other {# aggiunti}} {updated, plural, =0 {} one {# aggiornato} other {# aggiornati}}"
@@ -9882,8 +10030,8 @@
                         "lastUpdated": "Ultimo aggiornamento",
                         "lastChecked": "Ultimo controllo",
                         "lastError": "Ultimo errore",
-                        "inheritedState": "Questo lavoro sta ereditando il tuo modello predefinito corrente.",
-                        "explicitState": "Questo lavoro è fissato su una selezione esplicita di modello.",
+                        "inheritedState": "Questo Work sta ereditando il tuo modello predefinito corrente.",
+                        "explicitState": "Questo Work è fissato su una selezione esplicita di modello.",
                         "originStandard": "Standard",
                         "originForked": "Forkato",
                         "originCustomUrl": "URL personalizzato",
@@ -11546,6 +11694,7 @@
                     "tooShort": "Deve contenere almeno {min} caratteri.",
                     "tooLong": "Deve contenere al massimo {max} caratteri.",
                     "patternMismatch": "Non corrisponde al formato richiesto da questa app.",
+                    "patternUnsupported": "Il formato richiesto da questa app non può essere usato per controllare il valore. Semplificalo nell'App spec.",
                     "generatedValueUseRotate": "Questo valore è generato. Ruotalo per sostituirlo.",
                     "neverRotateNotAcknowledged": "Questa app indica che questo valore non deve mai cambiare. Conferma di averlo compreso prima di ruotarlo.",
                     "rotateConfirmationMismatch": "Il nome digitato non corrisponde al nome di questo valore.",
@@ -12280,7 +12429,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} non connesso",
-                    "subtitle": "Collega il tuo account {provider} per creare lavori",
+                    "subtitle": "Collega il tuo account {provider} per creare Works",
                     "connectButton": "Collega {provider}",
                     "connectingButton": "Connessione in corso..."
                 }
@@ -12292,6 +12441,7 @@
                 "connected": "Connesso",
                 "connecting": "Connessione in corso...",
                 "connect": "Collega",
+                "connectProvider": "Collega {provider}",
                 "connectError": "Connessione fallita",
                 "managed": {
                     "title": "Ever Works Git",
@@ -12300,7 +12450,7 @@
             },
             "settings": {
                 "title": "Connessioni Provider Git",
-                "subtitle": "Collega i tuoi account provider git per importare repository, creare lavori e gestire i tuoi progetti.",
+                "subtitle": "Collega i tuoi account provider git per importare repository, creare Works e gestire i tuoi progetti.",
                 "connectedCount": "{count, plural, =0 {Nessun provider connesso} =1 {1 provider connesso} other {# provider connessi}}",
                 "noProvidersConnected": "Nessun provider connesso",
                 "canImport": "Puoi importare e gestire repository",
@@ -12331,7 +12481,7 @@
                 "subtitle": "Configura i provider di deployment nelle Impostazioni Plugin",
                 "connected": "Connesso",
                 "notConnected": "Non Connesso",
-                "connectedMessage": "Il tuo provider di deployment è configurato. Ora puoi distribuire i lavori.",
+                "connectedMessage": "Il tuo provider di deployment è configurato. Ora puoi distribuire i Works.",
                 "disconnect": "Disconnetti",
                 "disconnecting": "Rimozione in corso...",
                 "apiTokenLabel": "Token API",
@@ -12369,15 +12519,15 @@
                 "title": "Notifiche Email",
                 "workUpdates": {
                     "label": "Aggiornamenti dei Works",
-                    "description": "Ricevi notifiche sugli aggiornamenti importanti dei tuoi lavori"
+                    "description": "Ricevi notifiche sugli aggiornamenti importanti dei tuoi Works"
                 },
                 "newItems": {
                     "label": "Nuovi Elementi",
-                    "description": "Ricevi notifiche quando nuovi elementi vengono aggiunti ai tuoi lavori"
+                    "description": "Ricevi notifiche quando nuovi elementi vengono aggiunti ai tuoi Works"
                 },
                 "weeklyDigest": {
                     "label": "Riepilogo Settimanale",
-                    "description": "Ricevi un riepilogo settimanale dell'attività dei tuoi lavori"
+                    "description": "Ricevi un riepilogo settimanale dell'attività dei tuoi Works"
                 },
                 "marketing": {
                     "label": "Marketing & Promozioni",
@@ -12392,7 +12542,7 @@
                 },
                 "comments": {
                     "label": "Commenti",
-                    "description": "Ricevi notifiche sui commenti ai tuoi lavori"
+                    "description": "Ricevi notifiche sui commenti ai tuoi Works"
                 },
                 "mentions": {
                     "label": "Menzioni",
@@ -12866,7 +13016,7 @@
             "subtitle": "Azioni irreversibili e distruttive",
             "export": {
                 "title": "Esporta i Tuoi Dati",
-                "subtitle": "Scarica tutti i tuoi lavori, elementi e impostazioni",
+                "subtitle": "Scarica tutti i tuoi Works, elementi e impostazioni",
                 "action": "Esporta Dati (Prossimamente)"
             },
             "delete": {
@@ -12876,7 +13026,7 @@
                 "confirmTitle": "⚠️ Questo eliminerà permanentemente:",
                 "confirmItems": [
                     "Il tuo account e profilo",
-                    "Tutti i tuoi lavori",
+                    "Tutti i tuoi Works",
                     "Tutti gli elementi e dati dei Works",
                     "Chiavi API e integrazioni",
                     "Tutti i siti web associati"
@@ -12901,7 +13051,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "Crea lavori con linguaggio naturale",
+            "subtitle": "Crea Works con linguaggio naturale",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "Chiedi come creare Works, generare contenuti o organizzare i tuoi dati.",
             "disclosure": "Stai chattando con l'assistente SI di Ever. Può commettere errori. Conserviamo questa conversazione finché non la elimini.",
@@ -12909,7 +13059,7 @@
             "welcomeMessage": "Ciao! Posso aiutarti a creare Works usando linguaggio naturale. Chiedi qualcosa come \"Crea un Work per tool AI\" o descrivi ciò di cui hai bisogno.",
             "capabilities": {
                 "workCreation": "Creazione di Work",
-                "workCreationDesc": "Costruisci lavori da descrizioni in linguaggio naturale",
+                "workCreationDesc": "Costruisci Works da descrizioni in linguaggio naturale",
                 "webResearch": "Ricerca Web",
                 "webResearchDesc": "Cerca e raccogli dati da tutto il web",
                 "contentGeneration": "Generazione Contenuti",
@@ -12944,34 +13094,34 @@
             "selectProvider": "Provider",
             "notConfigured": "Non configurato",
             "gitNotConnected": "Provider Git non connesso",
-            "gitNotConnectedDesc": "Collega il tuo provider git per creare e gestire lavori.",
+            "gitNotConnectedDesc": "Collega il tuo provider git per creare e gestire Works.",
             "connectGithub": "Collega GitHub",
             "gitConnectedAs": "Connesso come {username} tramite {provider}",
             "deployNotConfigured": "Provider Deploy non configurato",
-            "deployNotConfiguredDesc": "Configura un provider di deployment per pubblicare i siti web dei tuoi lavori.",
+            "deployNotConfiguredDesc": "Configura un provider di deployment per pubblicare i siti web dei tuoi Works.",
             "configureDeployProvider": "Configura Provider Deploy",
             "deployConfigured": "Provider Deploy configurato ({provider})",
             "opened": "Aperto",
             "toolLabels": {
-                "listWorks": "Recupero dei lavori",
-                "getWorkDetails": "Caricamento del lavoro",
+                "listWorks": "Recupero dei Works",
+                "getWorkDetails": "Caricamento del Work",
                 "getStats": "Caricamento delle statistiche",
                 "getWorkItemsSummary": "Caricamento del riepilogo degli elementi",
                 "getWorkConfig": "Caricamento della configurazione",
                 "getGenerationHistory": "Caricamento della cronologia",
                 "getScheduleStatus": "Verifica della pianificazione",
-                "syncWork": "Sincronizzazione del lavoro",
+                "syncWork": "Sincronizzazione del Work",
                 "checkGitConnection": "Verifica di Git",
                 "checkDeployConnection": "Verifica della connessione di deploy",
                 "listGitProviders": "Verifica dei provider",
                 "listAvailablePipelines": "Caricamento delle pipeline",
-                "createWorkManual": "Creazione del lavoro",
-                "createWorkWithAI": "Creazione del lavoro con IA",
-                "importWork": "Importazione del lavoro",
+                "createWorkManual": "Creazione del Work",
+                "createWorkWithAI": "Creazione del Work con IA",
+                "importWork": "Importazione del Work",
                 "analyzeImportSource": "Analisi del repository",
                 "inspectAppSource": "Verifica del repository",
-                "updateWork": "Aggiornamento del lavoro",
-                "deleteWork": "Eliminazione del lavoro",
+                "updateWork": "Aggiornamento del Work",
+                "deleteWork": "Eliminazione del Work",
                 "addItem": "Aggiunta dell'elemento",
                 "removeItem": "Rimozione dell'elemento",
                 "updateItem": "Aggiornamento dell'elemento",
@@ -12986,7 +13136,7 @@
                 "cancelSchedule": "Annullamento della pianificazione",
                 "webSearch": "Ricerca sul web",
                 "getUserInfo": "Caricamento del profilo utente",
-                "suggestWorks": "Ricerca di idee per nuovi lavori",
+                "suggestWorks": "Ricerca di idee per nuovi Works",
                 "navigate": "Apertura della pagina",
                 "reloadPage": "Aggiornamento della pagina"
             },
@@ -13020,7 +13170,7 @@
             "historyYesterday": "Ieri",
             "historyDaysAgo": "{days}g fa",
             "suggestions": {
-                "s1": "Mostra i miei lavori",
+                "s1": "Mostra i miei Works",
                 "s2": "Crea un Work per tool AI",
                 "s3": "Controlla la mia connessione git",
                 "s4": "Mostra le mie statistiche"
@@ -13335,7 +13485,7 @@
             "enabled": "Abilitato",
             "disabled": "Disabilitato",
             "enable": "Abilita",
-            "enableDescription": "Configura come questo plugin è abilitato nei tuoi lavori.",
+            "enableDescription": "Configura come questo plugin è abilitato nei tuoi Works.",
             "disable": "Disabilita",
             "settings": "Impostazioni",
             "saveSettings": "Salva impostazioni",
@@ -13372,10 +13522,10 @@
                 "pipeline": "Pipeline"
             },
             "alwaysEnabled": "Sempre abilitato",
-            "disableWarning": "Disabilitare questo plugin lo disabiliterà anche in tutti i tuoi lavori",
+            "disableWarning": "Disabilitare questo plugin lo disabiliterà anche in tutti i tuoi Works",
             "cannotDisableSystem": "I plugin di sistema non possono essere disabilitati",
             "disableFailed": "Impossibile disabilitare il plugin",
-            "autoEnableForWorks": "Abilita anche per tutti i lavori",
+            "autoEnableForWorks": "Abilita anche per tutti i Works",
             "autoEnableForWorksDescription": "Questo plugin sarà automaticamente attivo in tutti i tuoi Works. Puoi comunque disabilitarlo per singolo Work.",
             "confirmDisable": "Conferma disabilitazione",
             "cancel": "Annulla",
@@ -14353,6 +14503,55 @@
             "project": "Progetto",
             "default": "Work"
         },
+        "mergePolicyCard": {
+            "workTitle": "Criteri di unione",
+            "workSubtitle": "Stabilisce se gli agenti possono unire le pull request che aprono per questo Work e a quali condizioni. Ogni campo eredita il valore dell'organizzazione, a meno che questo Work non lo imposti.",
+            "origin": {
+                "here": "Impostato qui",
+                "default": "Predefinito della piattaforma",
+                "tenant": "Ereditato dal tenant",
+                "organization": "Ereditato dall'organizzazione",
+                "work": "Ereditato dal Work",
+                "agent": "Ereditato dall'agente"
+            },
+            "reset": "Ripristina al valore ereditato",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Gli agenti possono unire le pull request",
+                    "hint": "Aprire una pull request è un'autorizzazione separata dell'agente. Questa impostazione ne regola l'unione."
+                },
+                "requireGreenGate": {
+                    "label": "Richiedi il superamento del gate di qualità",
+                    "hint": "Tutti i controlli di accettazione dell'esecuzione devono essere superati prima che un agente possa unire."
+                },
+                "requireHumanApproval": {
+                    "label": "Richiedi l'approvazione di una persona",
+                    "hint": "Il fatto che un agente concluda il proprio lavoro non è un'approvazione. Lascia attiva questa opzione perché una persona resti coinvolta."
+                },
+                "allowedMergeMethods": {
+                    "label": "Metodi di unione consentiti",
+                    "hint": "Se non ne selezioni nessuno, ogni unione da parte degli agenti viene rifiutata."
+                },
+                "protectedBranches": {
+                    "label": "Branch protetti",
+                    "hint": "Uno per riga. Gli agenti non possono mai unire in questi branch (senza distinzione tra maiuscole e minuscole)."
+                }
+            },
+            "summary": {
+                "loading": "Caricamento dei criteri in vigore…",
+                "notAllowed": "Qui gli agenti possono aprire pull request, ma non unirle.",
+                "noMethod": "Nessun metodo di unione è consentito, quindi qui gli agenti non possono unire.",
+                "always": "Gli agenti possono unire con {methods}.",
+                "afterGate": "Gli agenti possono unire con {methods} quando il gate di qualità è superato.",
+                "afterApproval": "Gli agenti possono unire con {methods} quando una persona ha dato l'approvazione.",
+                "afterGateAndApproval": "Gli agenti possono unire con {methods} quando il gate di qualità è superato e una persona ha dato l'approvazione."
+            },
+            "saveBranches": "Salva i branch",
+            "errors": {
+                "loadFailed": "Impossibile caricare i criteri di unione in vigore.",
+                "saveFailed": "Impossibile salvare i criteri di unione."
+            }
+        },
         "meetingsPage": {
             "title": "Riunioni",
             "subtitle": "Tutte le riunioni acquisite dalla piattaforma, dalla più recente. Allega una trascrizione: verrà riepilogata, memorizzata e pubblicata nel tuo feed delle attività.",
@@ -15233,7 +15432,7 @@
             "backToHome": "Torna alla home",
             "feature": {
                 "title": "Crea Works con l'IA",
-                "subtitle": "Crea lavori belli e ricercabili in pochi minuti usando linguaggio naturale. Nessuna programmazione richiesta.",
+                "subtitle": "Crea Works belli e ricercabili in pochi minuti usando linguaggio naturale. Nessuna programmazione richiesta.",
                 "badge": "Potenziato dall'IA",
                 "benefits": {
                     "ai": {
@@ -15377,7 +15576,7 @@
             "deleteSuccess": "Work eliminato con successo",
             "deletePending": "Eliminazione in corso… L'App viene rimossa da dove è in esecuzione. Il Work scomparirà al termine.",
             "deleteFailed": "Impossibile eliminare il Work",
-            "fetchFailed": "Impossibile recuperare lavori",
+            "fetchFailed": "Impossibile recuperare Works",
             "organization": {
                 "requiredWhenOwnerProvided": "L'organizzazione deve essere abilitata quando è fornito il proprietario"
             },
@@ -16804,7 +17003,21 @@
                     "warn": "Avviso",
                     "info": "Nota"
                 },
-                "since": "iniziato {time}"
+                "since": "iniziato {time}",
+                "actions": {
+                    "open": "Apri",
+                    "answer": "Rispondi",
+                    "showCommand": "Mostra comando",
+                    "changeLimits": "Modifica i limiti",
+                    "clearLimit": "Rimuovi il limite ora",
+                    "clearLimits": "Rimuovi i limiti ora",
+                    "start": "Avvia",
+                    "cancelRun": "Annulla l’esecuzione del workflow…",
+                    "powerOn": "Accendi…",
+                    "powerOff": "Spegni…",
+                    "destroy": "Distruggi…",
+                    "remove": "Rimuovi…"
+                }
             },
             "computers": {
                 "heading": "Computer",
@@ -17445,6 +17658,11 @@
                 "output": "output",
                 "fullOutput": "Apri l’output completo",
                 "truncated": "la parte centrale è conservata sul computer"
+            },
+            "neverRuns": {
+                "consent-missing": "NON VIENE MAI ESEGUITA · la gestione della macchina non è attivata: esegui `ever-works-node start --manage` su {computer}",
+                "node-removed": "NON VIENE MAI ESEGUITA · computer rimosso: sposta la programmazione su un altro computer",
+                "node-unsupported": "NON VIENE MAI ESEGUITA · aggiorna il nodo su {computer}"
             }
         },
         "commands": {

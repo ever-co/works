@@ -40,7 +40,7 @@ import { loadSeededTestUser } from './helpers/seeded-test-user';
  *                                                 (after passing DTO validation: name, source_url(URL), category, categories[])
  *
  * UI selectors verified against real source:
- *   /works list search input -> input[placeholder="Search works..."]
+ *   /works list search input -> input[placeholder="Search Works..."]
  *   list card                -> <a href=".../works/<id>"> containing <h3>{work.name}</h3>  (WorkCard.tsx)
  *   /works/<id> detail       -> <h1>{work.name}</h1>, <p>{work.description}</p>, <code>{work.slug}</code> (WorkHeader.tsx)
  *
@@ -239,7 +239,7 @@ test.describe('Work full lifecycle — create, sub-resources, update, delete, vi
         // (request shares the seeded session, so the API work belongs to the
         // browser's logged-in account.) Filter the list by the unique suffix.
         await page.goto('/en/works', { waitUntil: 'domcontentloaded' });
-        const searchInput = page.locator('input[placeholder="Search works..."]').first();
+        const searchInput = page.locator('input[placeholder="Search Works..."]').first();
         await expect(searchInput, 'works list search input is present').toBeVisible({
             timeout: 30_000,
         });
