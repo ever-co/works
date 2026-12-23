@@ -16090,6 +16090,8 @@
                     "user_already_a_member": "Essa pessoa já é membro desta organização.",
                     "invalid_email": "Isso não parece ser um endereço de e-mail válido.",
                     "organization_has_no_tenant": "Esta organização ainda não está totalmente configurada, por isso não pode receber membros.",
+                    "seat_limit_reached": "Todos os assentos do seu plano estão em uso. Adicione assentos em Cobrança ou libere um removendo um membro ou arquivando um agente e envie o convite novamente.",
+                    "forbidden": "Somente um administrador desta organização pode convidar pessoas. Peça a um administrador para enviar o convite.",
                     "unknown": "Não foi possível enviar o convite. Tente novamente.",
                     "removeFailed": "Não foi possível remover esse membro. Tente novamente.",
                     "revokeFailed": "Não foi possível revogar esse convite. Tente novamente."

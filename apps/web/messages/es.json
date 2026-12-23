@@ -16089,6 +16089,8 @@
                     "user_already_a_member": "Esa persona ya es miembro de esta organización.",
                     "invalid_email": "Esa dirección de email no parece válida.",
                     "organization_has_no_tenant": "Esta organización aún no está configurada del todo, por lo que no puede aceptar miembros.",
+                    "seat_limit_reached": "Todos los asientos de tu plan están en uso. Añade asientos en Facturación o libera uno quitando a un miembro o archivando un agente, y vuelve a enviar la invitación.",
+                    "forbidden": "Solo un administrador de esta organización puede invitar a personas. Pide a un administrador que envíe la invitación.",
                     "unknown": "No se pudo enviar la invitación. Inténtalo de nuevo.",
                     "removeFailed": "No se pudo eliminar a ese miembro. Inténtalo de nuevo.",
                     "revokeFailed": "No se pudo revocar esa invitación. Inténtalo de nuevo."

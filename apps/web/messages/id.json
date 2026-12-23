@@ -16090,6 +16090,8 @@
                     "user_already_a_member": "Orang tersebut sudah menjadi anggota organisasi ini.",
                     "invalid_email": "Sepertinya itu bukan alamat email yang valid.",
                     "organization_has_no_tenant": "Organisasi ini belum sepenuhnya disiapkan, jadi belum dapat menerima anggota.",
+                    "seat_limit_reached": "Semua kursi di paket Anda sedang dipakai. Tambahkan kursi di Penagihan, atau kosongkan satu dengan mengeluarkan anggota atau mengarsipkan agen, lalu kirim undangan lagi.",
+                    "forbidden": "Hanya admin organisasi ini yang dapat mengundang orang. Minta admin untuk mengirim undangan.",
                     "unknown": "Undangan tidak dapat dikirim. Harap coba lagi.",
                     "removeFailed": "Anggota tersebut tidak dapat dikeluarkan. Harap coba lagi.",
                     "revokeFailed": "Undangan tersebut tidak dapat dicabut. Harap coba lagi."

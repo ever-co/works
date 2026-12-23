@@ -16090,6 +16090,8 @@
                     "user_already_a_member": "Bu kişi zaten bu kuruluşun üyesi.",
                     "invalid_email": "Bu, geçerli bir e-posta adresine benzemiyor.",
                     "organization_has_no_tenant": "Bu kuruluşun kurulumu henüz tamamlanmadı, bu nedenle üye kabul edemez.",
+                    "seat_limit_reached": "Planınızdaki tüm koltuklar kullanımda. Faturalama bölümünden koltuk ekleyin ya da bir üyeyi kaldırarak veya bir ajanı arşivleyerek bir koltuk boşaltın, sonra daveti yeniden gönderin.",
+                    "forbidden": "Bu kuruluşa yalnızca bir yönetici kişi davet edebilir. Daveti göndermesi için bir yöneticiden rica edin.",
                     "unknown": "Davet gönderilemedi. Lütfen tekrar deneyin.",
                     "removeFailed": "Bu üye kaldırılamadı. Lütfen tekrar deneyin.",
                     "revokeFailed": "Bu davet iptal edilemedi. Lütfen tekrar deneyin."

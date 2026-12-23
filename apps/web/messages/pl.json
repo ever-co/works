@@ -16090,6 +16090,8 @@
                     "user_already_a_member": "Ta osoba już należy do tej organizacji.",
                     "invalid_email": "To nie wygląda na prawidłowy adres e-mail.",
                     "organization_has_no_tenant": "Ta organizacja nie jest jeszcze w pełni skonfigurowana, więc nie może przyjmować członków.",
+                    "seat_limit_reached": "Wszystkie miejsca w Twoim planie są zajęte. Dodaj miejsca w Rozliczeniach albo zwolnij jedno, usuwając członka lub archiwizując agenta, a potem wyślij zaproszenie ponownie.",
+                    "forbidden": "Tylko administrator tej organizacji może zapraszać osoby. Poproś administratora o wysłanie zaproszenia.",
                     "unknown": "Nie udało się wysłać zaproszenia. Spróbuj ponownie.",
                     "removeFailed": "Nie udało się usunąć tego członka. Spróbuj ponownie.",
                     "revokeFailed": "Nie udało się cofnąć tego zaproszenia. Spróbuj ponownie."

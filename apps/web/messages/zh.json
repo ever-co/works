@@ -16090,6 +16090,8 @@
                     "user_already_a_member": "此人已是该组织的成员。",
                     "invalid_email": "这看起来不是有效的电子邮件地址。",
                     "organization_has_no_tenant": "此组织尚未完成设置，因此还不能接受成员。",
+                    "seat_limit_reached": "您套餐中的所有席位都已占用。请在账单中添加席位，或移除一名成员、归档一个代理以空出席位，然后重新发送邀请。",
+                    "forbidden": "只有此组织的管理员可以邀请他人。请联系管理员发送邀请。",
                     "unknown": "无法发送邀请。请重试。",
                     "removeFailed": "无法移除该成员。请重试。",
                     "revokeFailed": "无法撤销该邀请。请重试。"

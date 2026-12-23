@@ -16090,6 +16090,8 @@
                     "user_already_a_member": "Questa persona è già membro di questa organizzazione.",
                     "invalid_email": "Non sembra un indirizzo email valido.",
                     "organization_has_no_tenant": "Questa organizzazione non è ancora configurata del tutto, quindi non può accettare membri.",
+                    "seat_limit_reached": "Tutti i posti del tuo piano sono occupati. Aggiungi posti in Fatturazione, oppure liberane uno rimuovendo un membro o archiviando un agente, poi invia di nuovo l'invito.",
+                    "forbidden": "Solo un amministratore di questa organizzazione può invitare persone. Chiedi a un amministratore di inviare l'invito.",
                     "unknown": "Impossibile inviare l'invito. Riprova.",
                     "removeFailed": "Impossibile rimuovere il membro. Riprova.",
                     "revokeFailed": "Impossibile revocare l'invito. Riprova."
