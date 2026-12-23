@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { ActivityTable } from './ActivityTable';
+import { ActivityKanbanView } from './ActivityKanbanView';
 
 vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
 vi.mock('@/components/works/detail/shared/TerminalLogViewer', () => ({
@@ -35,5 +36,16 @@ describe('Account rows of the Activity table', () => {
         const row = screen.getByRole('button', { expanded: false });
         expect(row).toHaveTextContent('Angemeldet');
         expect(row).not.toHaveTextContent('Signed in');
+    });
+
+    it('reads the same on a board card', () => {
+        render(
+            <NextIntlClientProvider locale="de" messages={localeMessages('de')} timeZone="UTC">
+                <ActivityKanbanView activities={[signedIn]} />
+            </NextIntlClientProvider>,
+        );
+
+        expect(screen.getByText('Angemeldet')).toBeInTheDocument();
+        expect(screen.queryByText('Signed in')).toBeNull();
     });
 });
