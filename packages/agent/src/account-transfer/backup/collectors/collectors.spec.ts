@@ -210,7 +210,7 @@ const TABLES_WITHOUT_COLLECTOR: Readonly<
 };
 
 describe('every table is exported or accounted for', () => {
-    const registered = ENTITIES.map((entity) => (entity as { name: string }).name);
+    const registered = ENTITIES.map((entity) => entity.name);
     const withoutCollector = Object.values(TABLES_WITHOUT_COLLECTOR).flat();
 
     // A failure here means a new table is in no archive and nobody says so. Give
