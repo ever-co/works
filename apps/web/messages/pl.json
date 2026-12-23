@@ -12799,7 +12799,7 @@
             },
             "fields": {
                 "title": "Tytuł",
-                "titlePlaceholder": "np. Miesięczny przychód w Stripe: {amount}",
+                "titlePlaceholder": "np. Stripe: {amount}/mies.",
                 "description": "Opis",
                 "descriptionPlaceholder": "Opcjonalny kontekst tego celu",
                 "goalKind": "Rodzaj celu",

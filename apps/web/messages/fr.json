@@ -13039,7 +13039,7 @@
             },
             "fields": {
                 "title": "Titre",
-                "titlePlaceholder": "ex. Revenu Stripe mensuel de {amount}",
+                "titlePlaceholder": "ex. Stripe : {amount} par mois",
                 "description": "Description",
                 "descriptionPlaceholder": "Contexte facultatif pour cet objectif",
                 "goalKind": "Type d’objectif",

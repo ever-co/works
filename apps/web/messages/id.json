@@ -12799,7 +12799,7 @@
             },
             "fields": {
                 "title": "Judul",
-                "titlePlaceholder": "mis. Pendapatan Stripe bulanan sebesar {amount}",
+                "titlePlaceholder": "mis. Stripe: {amount}/bulan",
                 "description": "Deskripsi",
                 "descriptionPlaceholder": "Konteks opsional untuk Sasaran ini",
                 "goalKind": "Jenis Sasaran",

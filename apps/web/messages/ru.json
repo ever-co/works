@@ -12799,7 +12799,7 @@
             },
             "fields": {
                 "title": "Название",
-                "titlePlaceholder": "например, Ежемесячный доход в Stripe: {amount}",
+                "titlePlaceholder": "напр. Stripe: {amount}/мес.",
                 "description": "Описание",
                 "descriptionPlaceholder": "Необязательный контекст для этой цели",
                 "goalKind": "Тип цели",
