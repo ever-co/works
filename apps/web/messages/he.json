@@ -1119,7 +1119,7 @@
         },
         "missionsPreview": {
             "title": "יוזמות",
-            "viewAll": "הצג הכל ({n}) →",
+            "viewAll": "הצג הכל ({n}) ←",
             "empty": {
                 "title": "אין עדיין יוזמות.",
                 "subtitleRich": "<link>התחל יוזמה</link> כדי לתת לסוכן יעד קבוע שממשיך לייצר עבורך רעיונות."
@@ -1136,7 +1136,7 @@
         "agentsPreview": {
             "title": "סוכנים",
             "add": "הוסף",
-            "viewAll": "הצג הכל ({n}) →",
+            "viewAll": "הצג הכל ({n}) ←",
             "empty": {
                 "title": "עדיין אין סוכנים.",
                 "subtitleLink": "צור את הסוכן הראשון שלך",
@@ -1153,7 +1153,7 @@
         "recentTasks": {
             "title": "משימות",
             "add": "הוסף",
-            "viewAll": "הצג הכל ({n}) →",
+            "viewAll": "הצג הכל ({n}) ←",
             "empty": {
                 "title": "עדיין אין משימות.",
                 "subtitle": "צור אחת כדי להתחיל לעקוב אחר עבודה."
@@ -1510,7 +1510,7 @@
                 "documentCount": "{count, plural, =0 {אין מסמכים} one {מסמך אחד} two {שני מסמכים} other {# מסמכים}}",
                 "sortLabel": "מיון",
                 "sortRecent": "שונו לאחרונה",
-                "sortTitle": "כותרת א→ת",
+                "sortTitle": "כותרת א←ת",
                 "filterClass": "מחלקה",
                 "filterClassAll": "כל המחלקות",
                 "filterWork": "Work",
@@ -2811,7 +2811,7 @@
                 "terminalWindowAll": "כל הזמנים",
                 "doneWindowLabel": "הושלמו",
                 "doneWindowDays": "{days, plural, one {יום אחד} two {יומיים} other {# ימים}}",
-                "moveTo": "העבר →",
+                "moveTo": "העבר ←",
                 "runAll": "הרץ הכל",
                 "runAllTitle": "הרץ {count, plural, one {משימה אחת} two {שתי משימות} other {# משימות}} בעמודה {column}",
                 "runAllSummary": "הופעלו {started}/{total}",
@@ -3958,7 +3958,7 @@
                 "title": "אין רעיונות שתואמים למסננים האלה.",
                 "subtitle": "הצג או הסתר רעיונות שהתקבלו / נדחו, או הוסף רעיון בשדה שלמעלה."
             },
-            "viewAll": "הצג הכל ({n}) →",
+            "viewAll": "הצג הכל ({n}) ←",
             "filterBar": {
                 "search": "חיפוש",
                 "searchPlaceholder": "כותרת או תיאור",
@@ -7286,7 +7286,7 @@
             "items": "{count} פריטים",
             "views": "{count} צפיות",
             "updated": "עודכן {date}",
-            "viewAction": "צפה →",
+            "viewAction": "צפה ←",
             "openingTitle": "פותח עבודה",
             "openingMessage": "מכין את העבודה שלך. הפרטים ייפתחו בקרוב. הישאר בדף זה.",
             "statusPopup": {
@@ -8445,7 +8445,7 @@
                 "requiredInfo": "מידע נדרש",
                 "updateConfiguration": "עדכון הגדרות",
                 "promptRequired": "הנחיה נדרשת",
-                "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות → תוספים כדי להגדיר לפני היצירה.",
+                "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות ← תוספים כדי להגדיר לפני היצירה.",
                 "operationStartedSuccessfully": "הפעולה התחילה בהצלחה",
                 "failedToStartOperation": "נכשל בהתחלת הפעולה",
                 "templateSwitched": "התבנית שונתה. הפעל שוב את היצירה כדי להמשיך עם התבנית החדשה.",
@@ -8568,7 +8568,7 @@
                 "useWorkDefault": "השתמש בברירת המחדל של ה-Work",
                 "default": "ברירת מחדל",
                 "notConfigured": "לא מוגדר",
-                "notConfiguredTooltip": "ספק זה דורש הגדרה. בקר בהגדרות → תוספים כדי להגדיר אותו.",
+                "notConfiguredTooltip": "ספק זה דורש הגדרה. בקר בהגדרות ← תוספים כדי להגדיר אותו.",
                 "changeModels": "שינוי",
                 "jsonObjectError": "הערך חייב להיות אובייקט JSON",
                 "invalidJsonError": "פורמט JSON לא תקין"
@@ -11603,7 +11603,7 @@
                 "noteText": "יצירה עם AI לוקחת בדרך כלל 2 עד 5 דקות בהתאם למורכבות הבקשה. תקבל הודעה כשהעבודה מוכנה.",
                 "errors": {
                     "promptRequired": "נא תאר איזו עבודה ברצונך ליצור",
-                    "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות → תוספים כדי להגדיר לפני יצירה.",
+                    "unconfiguredProviders": "{providers} לא מוגדרים. בקר בהגדרות ← תוספים כדי להגדיר לפני יצירה.",
                     "nameRequired": "שם ה-Work נדרש",
                     "slugRequired": "Slug של ה-Work נדרש",
                     "slugTaken": "ה-slug הזה כבר קיים בעבודות שלך. בחר אחר.",
@@ -11763,7 +11763,7 @@
                     "expansionFactor": "מטרת הרחבה",
                     "expansionDescription": "פי כמה האוסף הסופי צריך להיות גדול יותר מהמקור?",
                     "recommendedMultiplier": "{value} (מומלץ)",
-                    "preview": "~{seedCount} פריטי זרע → מטרה ~{targetCount} פריטים סופיים (~{newItems} פריטים חדשים לגילוי)",
+                    "preview": "~{seedCount} פריטי זרע ← מטרה ~{targetCount} פריטים סופיים (~{newItems} פריטים חדשים לגילוי)",
                     "enrichmentOptions": "אפשרויות העשרה",
                     "enrichDescriptions": "שכתב תיאורים",
                     "enrichDescriptionsHint": "AI ישכתב וירחיב את כל התיאורים המיובאים",
@@ -11868,7 +11868,7 @@
                     "providerRequired": "אנא בחר ספק Git קודם",
                     "importFailed": "נכשל בייבוא ה-Work",
                     "linkFailed": "נכשל בקישור ה-Work",
-                    "providerNotConfigured": "{provider} לא מוגדר. בקר בהגדרות → תוספים כדי להגדיר לפני ייבוא."
+                    "providerNotConfigured": "{provider} לא מוגדר. בקר בהגדרות ← תוספים כדי להגדיר לפני ייבוא."
                 },
                 "success": {
                     "started": "ייבוא התחיל! מפנה לעבודה שלך...",
@@ -14165,7 +14165,7 @@
                 "title": "מקלדת",
                 "open": "קיצורי מקלדת",
                 "refresh": "רענן את התמונה",
-                "quality": "החלף איכות: חדות → רציפות → יציבות",
+                "quality": "החלף איכות: חדות ← רציפות ← יציבות",
                 "channel": "החלף ערוץ: מסך ↔ מסוף",
                 "node": "בחר מחשב",
                 "sheet": "הרשימה הזו",
@@ -15316,7 +15316,7 @@
             },
             "intro": "נפריע לך רק כשמשהו תקוע ורק בידיך לשחרר אותו. כל השאר נשאר גלוי בפיד החי ובסיכום שלך.",
             "retry": "נסה שוב",
-            "switchLabel": "{event} → {column}",
+            "switchLabel": "⁨{event}⁩ ← ⁨{column}⁩",
             "groups": {
                 "needsYou": "דורש את תשומת ליבך",
                 "needsYouHint": "בשביל אלה נפריע לך",
@@ -15374,7 +15374,7 @@
             "title": "תיבת דואר נכנס",
             "subtitleCount": "דואר נכנס + יוצא עבור סוכן זה. {count} הודעות.",
             "compose": "כתוב",
-            "empty": "אין הודעות עדיין. הקצה כתובת דואר נכנס לסוכן זה תחת הגדרות → אינטגרציות → דואר אלקטרוני כדי להתחיל לקבל דואר.",
+            "empty": "אין הודעות עדיין. הקצה כתובת דואר נכנס לסוכן זה תחת הגדרות ← אינטגרציות ← דואר אלקטרוני כדי להתחיל לקבל דואר.",
             "columns": {
                 "direction": "כיוון",
                 "from": "מאת",
@@ -15384,7 +15384,7 @@
             },
             "directionIn": "נכנס",
             "directionOut": "יוצא",
-            "back": "← חזור לתיבת הדואר"
+            "back": "→ חזור לתיבת הדואר"
         },
         "detail": {
             "from": "מאת",
@@ -15472,7 +15472,7 @@
                 "retry": "נסה שוב",
                 "empty": "אין לכם עדיין מחשבים.",
                 "addComputer": "הוסף מחשב",
-                "stopped": "כל המחשבים נעצרו: כל פעולה נדחית עד לביטול העצירה תחת הגדרות → Fleet. הקריאה ממשיכה לעבוד.",
+                "stopped": "כל המחשבים נעצרו: כל פעולה נדחית עד לביטול העצירה תחת הגדרות ← Fleet. הקריאה ממשיכה לעבוד.",
                 "comingSoon": "בקרוב",
                 "change": "שנה",
                 "computerRefuses": "המחשב הזה מסרב",
@@ -15592,7 +15592,7 @@
             "dialog": {
                 "title": "תיקון עם סוכן במחשב הזה",
                 "subtitle": "{slug} · {title}",
-                "killSwitch": "כל המחשבים נעצרו. בטלו את העצירה תחת הגדרות → Fleet כדי להתחיל הפעלות.",
+                "killSwitch": "כל המחשבים נעצרו. בטלו את העצירה תחת הגדרות ← Fleet כדי להתחיל הפעלות.",
                 "loadFailed": "לא ניתן היה לקרוא את רשימת המחשבים שלכם.",
                 "computer": "מחשב",
                 "agent": "סוכן",
@@ -16503,7 +16503,7 @@
             },
             "settings": {
                 "moreSettings": "תגיות היכולות, המגבלות, תקרת העלות והחלפת פרטי הגישה נמצאות תחת",
-                "moreSettingsLink": "מחשבים → פרטים",
+                "moreSettingsLink": "מחשבים ← פרטים",
                 "machine": {
                     "title": "הגדרות המכונה",
                     "body": "תגיות היכולות, מגבלות המשאבים, תקרת העלות היומית, מחזור החיים של הצומת ופרטי הגישה שלו: אותה חלונית כמו \"פרטים\" בלשונית \"מחשבים\".",
@@ -16939,7 +16939,7 @@
                 "cancel": "ביטול",
                 "costOwner": "ההפעלה הזו משתמשת בהתחברות שלכם ל-{provider} ב-{node}. Ever Works לא מחייבת עליה אסימונים.",
                 "costShell": "shell ב-{node}, עם ההתחברות שלכם. אין עליו שום חיוב.",
-                "costAgent": "{agent} רץ מבודד ב-{node}: עם הגדרות משלו, אף פעם לא שלכם. ההרצה מופיעה תחת פעילות → הרצות עם העלות שלה.",
+                "costAgent": "{agent} רץ מבודד ב-{node}: עם הגדרות משלו, אף פעם לא שלכם. ההרצה מופיעה תחת פעילות ← הרצות עם העלות שלה.",
                 "noConsent": "הפעלות הבעלים דורשות --manage ב-{node}.",
                 "failed": "לא ניתן היה להתחיל את ההפעלה.",
                 "agentPick": "סוכן",
@@ -17169,7 +17169,7 @@
                 "sessions": "{count, plural, one {הפעלה אחת} two {שתי הפעלות} other {# הפעלות}}",
                 "manageOnly": "סוכנים צריכים שקבלת עבודה תופעל כאן",
                 "newSession": "הפעלה חדשה",
-                "noComputers": "עדיין אין מחשבים: הוסיפו מחשב תחת Fleet → מחשבים."
+                "noComputers": "עדיין אין מחשבים: הוסיפו מחשב תחת Fleet ← מחשבים."
             },
             "palette": {
                 "needsYou": "צריכות אתכם",
@@ -17196,7 +17196,7 @@
                 "offline": "{name} מנותק. נסו שוב כשיחזור.",
                 "consentMissing": "ניהול המכונה כבוי ב-{name}, ולכן אי אפשר להציג {family}. הריצו שם את זה:",
                 "permissionDenied": "רק הבעלים של {name} יכולים לראות או לשנות בו {family}.",
-                "killSwitch": "כל המחשבים נעצרו. פעולות חיות מושהות עד לביטול העצירה תחת הגדרות → Fleet.",
+                "killSwitch": "כל המחשבים נעצרו. פעולות חיות מושהות עד לביטול העצירה תחת הגדרות ← Fleet.",
                 "killSwitchLastKnown": "כל המחשבים נעצרו: מוצגת התשובה האחרונה. הפעולות מושהות.",
                 "lastKnown": "{name} לא ענה לרענון האחרון: מוצגת התשובה האחרונה.",
                 "unsupported": "{name} עוד לא יכול לעשות את זה.",
@@ -17591,7 +17591,7 @@
                 "pullsNote": "האימג׳ יימשך אם הוא עדיין לא נמצא ב-{name}.",
                 "image": "אימג׳",
                 "name": "שם",
-                "ports": "פורטים (מארח → קונטיינר)",
+                "ports": "פורטים (מארח ← קונטיינר)",
                 "hostPort": "פורט במארח",
                 "containerPort": "פורט בקונטיינר",
                 "addPort": "הוסף פורט",
@@ -17912,9 +17912,9 @@
             },
             "operations": {
                 "title": "פעולות",
-                "download": "⬇ {label} → הדפדפן שלכם",
-                "upload": "⬆ {label} → {node}",
-                "copy": "⇄ {label} · {from} → {to}",
+                "download": "⬇ {label} ← הדפדפן שלכם",
+                "upload": "⬆ ⁨{label}⁩ ← ⁨{node}⁩",
+                "copy": "⇄ ⁨{label}⁩ · ⁨{from}⁩ ← ⁨{to}⁩",
                 "running": "{percent}% · {speed}/s",
                 "runningNoTotal": "{moved} · {speed}/s",
                 "cancel": "ביטול",
@@ -18045,7 +18045,7 @@
             "unavailable": {
                 "killSwitch": {
                     "title": "כל המחשבים נעצרו",
-                    "body": "עצירת ה-Fleet מופעלת. בטלו אותה תחת הגדרות → Fleet כדי להציג שוב שולחנות עבודה."
+                    "body": "עצירת ה-Fleet מופעלת. בטלו אותה תחת הגדרות ← Fleet כדי להציג שוב שולחנות עבודה."
                 },
                 "kindUnsupported": {
                     "title": "עוד לא זמין לסוג הזה של מחשב",
@@ -18091,7 +18091,7 @@
                     "title": "{name} אינו מחובר כרגע",
                     "body": "הוא מתחבר מחדש בעצמו; נסו שוב בעוד רגע."
                 },
-                "settingsOn": "ב-{name}: {path} → אשרו את ever-works-screen.",
+                "settingsOn": "ב-{name}: {path} ← אשרו את ever-works-screen.",
                 "browserStill": "עדיין אפשר לצפות בדפדפן של הסוכן במחשב הזה.",
                 "copy": "העתק",
                 "copied": "הועתק",
@@ -18477,7 +18477,7 @@
                     "docker": "מבודד בקונטיינר"
                 },
                 "sourceGithub": "לפי הדיווח של GitHub",
-                "acceptPermission": "לאפליקציית GitHub של Ever Works חסרה כאן ההרשאה “{permission}”. אשרו את ההרשאות המעודכנות של האפליקציה ב-GitHub (הגדרות ההתקנה → “Review request” → “Accept new permissions”), ואז לחצו על “התקן מחדש”.",
+                "acceptPermission": "לאפליקציית GitHub של Ever Works חסרה כאן ההרשאה “{permission}”. אשרו את ההרשאות המעודכנות של האפליקציה ב-GitHub (הגדרות ההתקנה ← “Review request” ← “Accept new permissions”), ואז לחצו על “התקן מחדש”.",
                 "sourceNode": "לפי הדיווח של {name}",
                 "job": "“{job}”",
                 "jobRun": "“{job}” הרצה #{run}",
@@ -18550,7 +18550,7 @@
                 "failed": "לא ניתן היה להתקין את ה-runners.",
                 "choose": "בחרו מאגר או ארגון",
                 "checkingPermission": "בודק את ההרשאה של אפליקציית GitHub ב-{target}…",
-                "repoPermissionHint": "כדי להשתמש ב-runners של מאגר, לאפליקציית GitHub של Ever Works צריכה להיות ההרשאה “Administration: Read and write” במאגר. אם ההתקנה שלה קדמה להרשאה הזו, אשרו תחילה את ההרשאות המעודכנות של האפליקציה ב-GitHub: הגדרות ההתקנה → “Review request” → “Accept new permissions”.",
+                "repoPermissionHint": "כדי להשתמש ב-runners של מאגר, לאפליקציית GitHub של Ever Works צריכה להיות ההרשאה “Administration: Read and write” במאגר. אם ההתקנה שלה קדמה להרשאה הזו, אשרו תחילה את ההרשאות המעודכנות של האפליקציה ב-GitHub: הגדרות ההתקנה ← “Review request” ← “Accept new permissions”.",
                 "shareWarning": "אם האפשרות מסומנת, ה-runners האלה יכולים לשלוט בכל קונטיינר ב-{name} ולהריץ שם כל דבר כ-root. השאירו אותה לא מסומנת, אלא אם ה-Jobs שלכם זקוקים לה."
             },
             "palette": {
@@ -18908,13 +18908,13 @@
         "form": {
             "accepted": "ההזמנה אושרה",
             "transferPending": "העברת המאגר ממתינה. אשר אותה אצל ספק ה-Git כדי להשלים את המסירה.",
-            "openTransferPage": "פתח את דף ההעברה →",
+            "openTransferPage": "פתח את דף ההעברה ←",
             "transferCompleted": "העברת המאגר הושלמה.",
             "transferFailed": "ניסיון העברת המאגר נכשל. ההזמנה נרשמה: פנה לאדם שהזמין אותך כדי לנסות שוב.",
             "accessGranted": "כעת יש לך גישה אל <link>{workName}</link>.",
             "keptRepositories": "{count, plural, one {המאגר הזה לא הועבר ונשאר במקומו:} two {המאגרים האלה לא הועברו ונשארים במקומם:} other {המאגרים האלה לא הועברו ונשארים במקומם:}}",
             "noReason": "לא צוינה סיבה.",
-            "goToWork": "עבור אל {workName} →",
+            "goToWork": "עבור אל {workName} ←",
             "accepting": "מאשר…",
             "acceptAndTransfer": "אשר והתחל בהעברה",
             "accept": "אשר את ההזמנה",
