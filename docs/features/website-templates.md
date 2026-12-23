@@ -230,7 +230,7 @@ yourself, and it wins over the [kind-aware defaults](#kind-aware-defaults).
 1. Open **Templates** in the dashboard sidebar and select the **Website
    Templates** pill (`/templates?kind=website`).
 2. The **Active default** stat at the top of the page names the current one
-   — "New works start from this template unless you override it per work."
+   — "New Works start from this template unless you override it per Work."
 3. Find the template you want. Every card carries a **Built-in** or
    **Custom** badge, an origin badge (**Standard**, **Forked**, **Custom
    URL**), and the branch, sync-branch count, and beta branch it is wired to.

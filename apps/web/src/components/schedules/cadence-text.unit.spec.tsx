@@ -133,3 +133,20 @@ describe('the interval on a German Schedules page', () => {
         expect(await screen.findByText('Täglich um 09:00')).toBeInTheDocument();
     });
 });
+
+describe('the name of a schedule', () => {
+    const entry = schedule('0 9 * * *', { ownerName: 'Greenhouse sensors' });
+
+    it('is cut at its end, not at its start, in the workspace on an Arabic page', () => {
+        render(<ScheduleWorkspaceRow schedule={entry} serverOffsetMs={0} />, {
+            wrapper: pageIn('ar'),
+        });
+        expect(screen.getByText('Greenhouse sensors')).toHaveAttribute('dir', 'auto');
+    });
+
+    it('is cut at its end, not at its start, in the list on an Arabic page', async () => {
+        getSchedules.mockResolvedValue({ success: true, schedules: [entry] });
+        render(<SchedulesList />, { wrapper: pageIn('ar') });
+        expect(await screen.findByText('Greenhouse sensors')).toHaveAttribute('dir', 'auto');
+    });
+});

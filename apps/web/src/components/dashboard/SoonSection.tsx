@@ -7,6 +7,7 @@ import { HomeBlockShell } from '@/components/home/HomeBlockShell';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import type { SoonRunItem } from './dashboard-signals.types';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 /**
  * Dashboard blocks (spec §4.4, change 4) — the Soon block. The next 3
@@ -210,7 +211,7 @@ function SoonToday({
                         className="font-medium text-primary hover:underline"
                         data-testid="dashboard-soon-today-more"
                     >
-                        {t('more', { n: remaining })} →
+                        {t('more', { n: remaining })} <TextArrow />
                     </Link>
                 ) : null
             }
@@ -221,7 +222,7 @@ function SoonToday({
                         href={SCHEDULES_ACTIVITY_HREF}
                         className="font-medium text-primary hover:underline"
                     >
-                        {t('emptyAction')} →
+                        {t('emptyAction')} <TextArrow />
                     </Link>
                 </p>
             }

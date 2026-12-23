@@ -4,6 +4,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import type { ActivityLogEntry } from '@/lib/api/activity-log';
 import { formatActivitySummary } from './activity-summary';
+import { ActivitySummaryText } from './ActivitySummaryText';
 import { ActivityStatusBadge } from './ActivityStatusBadge';
 import { ActivityTimestamp } from './ActivityTimestamp';
 import { ActivityTypeBadge } from './ActivityTypeBadge';
@@ -64,7 +65,7 @@ function DetailPanel({ details }: { details: Record<string, unknown> }) {
                     key={key}
                     className="grid grid-cols-[180px_1fr] items-start bg-card dark:bg-transparent hover:bg-muted/20 dark:hover:bg-muted/10 transition-colors"
                 >
-                    <div className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark border-r border-border dark:border-border-dark bg-muted/30 dark:bg-muted/10 self-stretch flex items-start">
+                    <div className="px-3 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark border-e border-border dark:border-border-dark bg-muted/30 dark:bg-muted/10 self-stretch flex items-start">
                         {key.replace(/_/g, ' ')}
                     </div>
                     <div className="px-3 py-2.5 text-xs text-text dark:text-text-dark min-w-0">
@@ -199,7 +200,7 @@ export function ActivityTable({ activities, loading, onStopRequested }: Activity
     return (
         <div className="relative overflow-hidden rounded-lg border border-border dark:border-border-dark">
             {loading && activities.length > 0 && (
-                <div className="pointer-events-none absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-border dark:border-border-dark bg-card/95 dark:bg-card-primary-dark/95 px-2.5 py-1 text-xs text-text-muted dark:text-text-muted-dark shadow-sm backdrop-blur-sm">
+                <div className="pointer-events-none absolute end-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-border dark:border-border-dark bg-card/95 dark:bg-card-primary-dark/95 px-2.5 py-1 text-xs text-text-muted dark:text-text-muted-dark shadow-sm backdrop-blur-sm">
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     {t('loading')}
                 </div>
@@ -223,31 +224,31 @@ export function ActivityTable({ activities, loading, onStopRequested }: Activity
                             </th>
                             <th
                                 scope="col"
-                                className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark"
+                                className="px-4 py-3 text-start text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark"
                             >
                                 {t('columns.dateTime')}
                             </th>
                             <th
                                 scope="col"
-                                className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark"
+                                className="px-4 py-3 text-start text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark"
                             >
                                 {t('columns.work')}
                             </th>
                             <th
                                 scope="col"
-                                className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark"
+                                className="px-4 py-3 text-start text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark"
                             >
                                 {t('columns.type')}
                             </th>
                             <th
                                 scope="col"
-                                className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark"
+                                className="px-4 py-3 text-start text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark"
                             >
                                 {t('columns.summary')}
                             </th>
                             <th
                                 scope="col"
-                                className="w-[9rem] whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark"
+                                className="w-[9rem] whitespace-nowrap px-4 py-3 text-start text-xs font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark"
                             >
                                 {t('columns.status')}
                             </th>
@@ -347,7 +348,11 @@ export function ActivityTable({ activities, loading, onStopRequested }: Activity
                                         <td className="px-4 py-3 text-xs text-text dark:text-text-dark max-w-md">
                                             <div className="flex items-start justify-between gap-3">
                                                 <div className="min-w-0 flex-1 line-clamp-3 break-words">
-                                                    {resolvedSummary}
+                                                    <ActivitySummaryText
+                                                        activity={hydratedActivity}
+                                                        fallback={resolvedSummary}
+                                                        linkTask
+                                                    />
                                                 </div>
                                                 {activity.actionType === 'generation' &&
                                                 activity.status === 'in_progress' &&

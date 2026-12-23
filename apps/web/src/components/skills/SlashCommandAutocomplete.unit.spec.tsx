@@ -6,14 +6,28 @@
  * `GET /api/skills/invocable` fetch fails — an unknown or unfetched
  * command must still submit as plain text.
  */
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render as renderBare, screen, waitFor } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { useRef, useState } from 'react';
+import { type ReactElement, type ReactNode, useRef, useState } from 'react';
 import {
     SlashCommandPopup,
     useSlashCommands,
     __resetInvocableSkillsCache,
 } from './SlashCommandAutocomplete';
+import messages from '../../../messages/en.json';
+
+function English({ children }: { children: ReactNode }) {
+    return (
+        <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
+            {children}
+        </NextIntlClientProvider>
+    );
+}
+
+function render(ui: ReactElement) {
+    return renderBare(ui, { wrapper: English });
+}
 
 const OPTIONS = [
     { id: 's1', title: 'Planning Guide', invocationSlug: 'plan', description: 'plan things' },

@@ -7,9 +7,10 @@ import { TenantRuntimeAllowlistManager } from '@/components/admin/TenantRuntimeA
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-    title: 'Tenant runtime allow-list',
-};
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('dashboard.adminTenantRuntimeAllowlist');
+    return { title: t('title') };
+}
 
 interface PageProps {
     params: Promise<{ tenantId: string }>;

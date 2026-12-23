@@ -414,7 +414,7 @@ function useActivitySocket(userId: string) {
 	"dashboard": {
 		"activity": {
 			"title": "Activity Log",
-			"subtitle": "Track all operations across your works",
+			"subtitle": "Track all operations across your Works",
 			"filters": {
 				"allTypes": "All Types",
 				"allWorks": "All Works",

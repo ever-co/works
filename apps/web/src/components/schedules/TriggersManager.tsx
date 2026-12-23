@@ -26,6 +26,9 @@ import type { InboundTriggerView, InboundTriggerWithSecret } from '@/lib/api/inb
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 
+/** What a person writes in the title of the Task. The help text names it, so it stays as it is. */
+const NAME_PLACEHOLDER = '{name}';
+
 /**
  * Inbound Triggers management — the write surface for the signed
  * webhook/API triggers that also appear read-only in the Schedules list.
@@ -191,7 +194,10 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                             >
                                 <div className="min-w-0">
                                     <div className="flex items-center gap-2">
-                                        <span className="truncate text-sm font-medium text-text dark:text-text-dark">
+                                        <span
+                                            dir="auto"
+                                            className="truncate text-sm font-medium text-text dark:text-text-dark"
+                                        >
                                             {row.name}
                                         </span>
                                         <span
@@ -307,10 +313,12 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                                 value={taskTitleTemplate}
                                 onChange={(e) => setTaskTitleTemplate(e.target.value)}
                                 maxLength={200}
-                                placeholder={t('form.taskTitlePlaceholder')}
+                                placeholder={t('form.taskTitlePlaceholder', {
+                                    name: NAME_PLACEHOLDER,
+                                })}
                             />
                             <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
-                                {t('form.taskTitleHint')}
+                                {t('form.taskTitleHint', { name: NAME_PLACEHOLDER })}
                             </p>
                         </div>
                     </div>
@@ -391,7 +399,10 @@ function SecretReveal({ reveal, origin, onClose }: SecretRevealProps) {
                             {t('reveal.url')}
                         </label>
                         <div className="flex items-center gap-2">
-                            <code className="flex-1 truncate rounded bg-surface-secondary px-2 py-1.5 text-xs dark:bg-surface-secondary-dark">
+                            <code
+                                dir="ltr"
+                                className="flex-1 truncate rounded bg-surface-secondary px-2 py-1.5 text-xs dark:bg-surface-secondary-dark"
+                            >
                                 {url}
                             </code>
                             <Button
@@ -413,7 +424,10 @@ function SecretReveal({ reveal, origin, onClose }: SecretRevealProps) {
                             {t('reveal.secret')}
                         </label>
                         <div className="flex items-center gap-2">
-                            <code className="flex-1 truncate rounded bg-surface-secondary px-2 py-1.5 text-xs dark:bg-surface-secondary-dark">
+                            <code
+                                dir="ltr"
+                                className="flex-1 truncate rounded bg-surface-secondary px-2 py-1.5 text-xs dark:bg-surface-secondary-dark"
+                            >
                                 {reveal.secret}
                             </code>
                             <Button
@@ -434,7 +448,7 @@ function SecretReveal({ reveal, origin, onClose }: SecretRevealProps) {
                         <label className="mb-1 block text-xs font-medium uppercase text-text-muted dark:text-text-muted-dark">
                             {t('reveal.curl')}
                         </label>
-                        <div className="relative">
+                        <div className="relative" dir="ltr">
                             <pre className="overflow-x-auto rounded bg-surface-secondary p-3 text-xs dark:bg-surface-secondary-dark">
                                 {curl}
                             </pre>

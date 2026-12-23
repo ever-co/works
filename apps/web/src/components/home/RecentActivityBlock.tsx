@@ -8,6 +8,7 @@ import { feedTargetHref } from '@/components/feed/feed-href';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { HomeBlockShell } from './HomeBlockShell';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 /** The Live Feed view of the Activity page. */
 export const HOME_FEED_HREF = `${ROUTES.DASHBOARD_ACTIVITY}?view=feed`;
@@ -46,7 +47,7 @@ export function RecentActivityBlock({ block, now, onRetry }: RecentActivityBlock
             skeletonRows={4}
             headerAction={
                 <Link href={HOME_FEED_HREF} className="font-medium text-primary hover:underline">
-                    {t('recentActivity.openFeed')} →
+                    {t('recentActivity.openFeed')} <TextArrow />
                 </Link>
             }
             empty={

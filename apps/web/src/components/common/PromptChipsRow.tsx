@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 
@@ -75,10 +76,11 @@ export function PromptChipsRow<TValue extends string = string>({
     chips,
     value,
     onChange,
-    ariaLabel = 'Pick a kind',
+    ariaLabel,
     testIdPrefix,
     className,
 }: PromptChipsRowProps<TValue>) {
+    const t = useTranslations('common');
     const containerRef = useRef<HTMLDivElement | null>(null);
     const trackRef = useRef<HTMLDivElement | null>(null);
 
@@ -188,7 +190,7 @@ export function PromptChipsRow<TValue extends string = string>({
                     <button
                         type="button"
                         onClick={() => panBy(-STEP)}
-                        aria-label="Show previous chips"
+                        aria-label={t('promptChips.previous')}
                         className="absolute left-0 top-1/2 z-20 grid size-8 -translate-y-1/2 place-items-center rounded-full border border-border/60 bg-background/90 text-text-secondary shadow-md transition-colors hover:bg-foreground/5 hover:text-text dark:border-white/10 dark:bg-surface-dark/90 dark:text-text-secondary-dark dark:hover:bg-white/6 dark:hover:text-text-dark"
                         data-testid={testIdPrefix ? `${testIdPrefix}-scroll-left` : undefined}
                     >
@@ -213,7 +215,7 @@ export function PromptChipsRow<TValue extends string = string>({
                 <div
                     ref={trackRef}
                     role="listbox"
-                    aria-label={ariaLabel}
+                    aria-label={ariaLabel ?? t('promptChips.pick')}
                     data-testid={testIdPrefix ? `${testIdPrefix}-chips` : undefined}
                     style={trackStyle}
                     className="flex w-max gap-2 transition-transform duration-200 ease-out will-change-transform"
@@ -227,7 +229,7 @@ export function PromptChipsRow<TValue extends string = string>({
                                     role="option"
                                     aria-disabled="true"
                                     aria-selected="false"
-                                    title="Coming soon"
+                                    title={t('comingSoon')}
                                     className="inline-flex shrink-0 cursor-not-allowed select-none items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs border-border/40 dark:border-white/5 bg-foreground/[0.03] text-text-muted dark:text-text-muted-dark"
                                     data-testid={
                                         testIdPrefix ? `${testIdPrefix}-${c.value}` : undefined
@@ -236,10 +238,10 @@ export function PromptChipsRow<TValue extends string = string>({
                                     <Icon className="size-3.5 opacity-70" aria-hidden="true" />
                                     <span className="whitespace-nowrap">{c.label}</span>
                                     <span
-                                        aria-label="Coming soon"
+                                        aria-label={t('comingSoon')}
                                         className="ml-1 rounded-full bg-foreground/10 px-1.5 text-[11px] leading-4 font-medium text-text-muted dark:bg-white/10 dark:text-text-muted-dark"
                                     >
-                                        Soon
+                                        {t('soon')}
                                     </span>
                                 </span>
                             );
@@ -289,7 +291,7 @@ export function PromptChipsRow<TValue extends string = string>({
                     <button
                         type="button"
                         onClick={() => panBy(STEP)}
-                        aria-label="Show next chips"
+                        aria-label={t('promptChips.next')}
                         className="absolute right-0 top-1/2 z-20 grid size-8 -translate-y-1/2 place-items-center rounded-full border border-border/60 bg-background/90 text-text-secondary shadow-md transition-colors hover:bg-foreground/5 hover:text-text dark:border-white/10 dark:bg-surface-dark/90 dark:text-text-secondary-dark dark:hover:bg-white/6 dark:hover:text-text-dark"
                         data-testid={testIdPrefix ? `${testIdPrefix}-scroll-right` : undefined}
                     >

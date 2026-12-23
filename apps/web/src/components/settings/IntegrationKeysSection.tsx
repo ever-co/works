@@ -272,7 +272,7 @@ export function IntegrationKeysSection({
                     <p className="mt-1 text-xs">{t('ownerOnly')}</p>
                 </div>
             ) : (
-                <div className="border border-border dark:border-border-dark rounded-lg overflow-hidden">
+                <div className="border border-border dark:border-border-dark rounded-lg overflow-x-auto">
                     <table className="w-full" data-testid="integration-keys-table">
                         <thead>
                             <tr className="bg-surface-secondary dark:bg-surface-secondary-dark border-b border-border dark:border-border-dark">
@@ -347,7 +347,7 @@ export function IntegrationKeysSection({
                                             variant="ghost"
                                             size="sm"
                                             onClick={() => setRotateTarget(key)}
-                                            aria-label={`${t('rotate.action')} ${key.name}`}
+                                            aria-label={t('rotate.actionFor', { name: key.name })}
                                         >
                                             <RefreshCw className="w-4 h-4" />
                                         </Button>
@@ -356,7 +356,7 @@ export function IntegrationKeysSection({
                                             size="sm"
                                             onClick={() => setRevokeTarget(key)}
                                             className="text-danger hover:text-danger"
-                                            aria-label={`${t('revoke.confirm')} ${key.name}`}
+                                            aria-label={t('revoke.confirmFor', { name: key.name })}
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </Button>

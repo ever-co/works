@@ -25,7 +25,7 @@ The rail is mounted once in the dashboard layout, so it follows you across pages
 | Composer                 | Bottom                               | Placeholder _Ask me anything…_ — **Enter** sends, **Shift+Enter** adds a line, **Stop generating** aborts a streaming reply.                                                                                                       |
 | **Attach files**         | Composer                             | Upload files (25 MB per file) as context; chips show upload progress and a message may consist of attachments alone.                                                                                                               |
 | **Dictate**              | Composer                             | Push-to-talk. Live speech recognition where the browser supports it, otherwise the clip is recorded and transcribed by your AI-provider plugin. Dictated text is appended to the draft — it is never sent on its own.              |
-| Welcome suggestions      | Empty conversation                   | One-click prompts: _Show my works_, _Build a Work for AI tools_, _Check my git connection_, _Show my stats_, and _Suggest a Work to build_.                                                                                        |
+| Welcome suggestions      | Empty conversation                   | One-click prompts: _Show my Works_, _Build a Work for AI tools_, _Check my git connection_, _Show my stats_, and _Suggest a Work to build_.                                                                                        |
 
 :::note On small screens
 Below 768px the rail stops being a side panel and opens as a full-screen overlay titled **Chat**, with a **Close chat** button in its header.

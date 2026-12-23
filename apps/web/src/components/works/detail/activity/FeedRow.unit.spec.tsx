@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
     useLocale: () => 'en',
-    useFormatter: () => ({ relativeTime: () => '2 hours ago' }),
+    useFormatter: () => ({ relativeTime: () => '2 hours ago', number: String }),
 }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ href, children, ...rest }: any) => (

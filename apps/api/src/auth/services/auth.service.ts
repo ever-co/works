@@ -21,6 +21,10 @@ import { createHash, randomBytes } from 'crypto';
 function hashToken(token: string): string {
     return createHash('sha256').update(token, 'utf8').digest('hex');
 }
+
+/** How long a password reset link and a sign-in link stay valid; the e-mails say it too. */
+const PASSWORD_RESET_MINUTES = 60;
+const MAGIC_LINK_MINUTES = 15;
 import { AuthProvider, config } from '../../config/constants';
 import { getBcryptCost } from '../providers/bcrypt-cost';
 import { User } from '@ever-works/agent/entities';
@@ -39,6 +43,7 @@ import { ForgotPasswordDto, ResendVerificationDto } from '../dto/email-verificat
 import { RequestMagicLinkDto } from '../dto/magic-link.dto';
 import { UpdateProfileDto } from '../dto/update-profile.dto';
 import type { SocialAuthUser } from '../types/social-auth.types';
+import type { EmailLocale } from '../../mail/email-locale';
 import { existingAccountEmailUnverified, socialEmailAmbiguous } from './social-link-errors';
 
 @Injectable()
@@ -204,7 +209,12 @@ export class AuthService {
         }
     }
 
-    async validateSocialUser(socialUser: SocialAuthUser) {
+    /**
+     * `locale`: the language of the web page the sign-in came from (null for other
+     * clients). A new account starts with it, so its welcome e-mail is written in it,
+     * and an existing account takes it again, as at every sign-in from the web.
+     */
+    async validateSocialUser(socialUser: SocialAuthUser, locale: EmailLocale | null = null) {
         const isTrustedEmail = socialUser.emailVerified === true;
         const displayName = socialUser.displayName || socialUser.email.split('@')[0];
 
@@ -259,7 +269,7 @@ export class AuthService {
         if (!user) {
             const hashedPassword = await this.randomHashedPassword();
 
-            user = await this.userRepository.create({
+            const newUser: Partial<User> = {
                 username: socialUser.username || displayName,
                 email: socialUser.email,
                 password: hashedPassword,
@@ -268,7 +278,11 @@ export class AuthService {
                 emailVerified: isTrustedEmail,
                 isActive: true,
                 lastLoginAt: new Date(),
-            });
+            };
+            if (locale) {
+                newUser.locale = locale;
+            }
+            user = await this.userRepository.create(newUser);
 
             if (isTrustedEmail) {
                 this.eventEmitter.emit(
@@ -308,13 +322,17 @@ export class AuthService {
             // Reached through the link, the provider may now report another one.
             const sameEmail =
                 (user.email ?? '').trim().toLowerCase() === socialUser.email.trim().toLowerCase();
-            user = await this.userRepository.updateForSocialAuth(user.id, {
+            const changes: Partial<User> = {
                 username: socialUser.username || user.username || displayName,
                 avatar: socialUser.avatar || user.avatar,
                 registrationProvider: socialUser.provider,
                 emailVerified: user.emailVerified || (isTrustedEmail && sameEmail),
                 lastLoginAt: new Date(),
-            });
+            };
+            if (locale) {
+                changes.locale = locale;
+            }
+            user = await this.userRepository.updateForSocialAuth(user.id, changes);
         }
 
         await this.authAccountRepository.upsertProviderAccount({
@@ -337,6 +355,27 @@ export class AuthService {
         });
 
         return user;
+    }
+
+    /**
+     * Keeps the language the person uses the web app in, so the e-mails sent to them are
+     * written in it. Called when an account is created and at each sign-in from the web;
+     * a client that sends no language (`locale` null) changes nothing. Never fails the
+     * sign-in it belongs to.
+     */
+    async rememberLocale(userId: string, locale: EmailLocale | null): Promise<void> {
+        if (!locale) {
+            return;
+        }
+        try {
+            await this.userRepository.update(userId, { locale });
+        } catch (error) {
+            this.logger.warn(
+                `Could not store the language of user ${userId}: ${
+                    error instanceof Error ? error.message : String(error)
+                }`,
+            );
+        }
     }
 
     async sendVerificationEmail(userId: string, callbackUrl?: string) {
@@ -506,7 +545,14 @@ export class AuthService {
         return { message: AuthService.RESEND_VERIFICATION_MESSAGE };
     }
 
-    async forgotPassword(forgotPasswordDto: ForgotPasswordDto) {
+    /**
+     * `requestLocale`: the language of the page the request came from. It only chooses
+     * the language of the e-mail when the person has none stored; nothing is written.
+     */
+    async forgotPassword(
+        forgotPasswordDto: ForgotPasswordDto,
+        requestLocale: EmailLocale | null = null,
+    ) {
         // H-03: do the same expensive work on BOTH branches before any
         // branch-specific behaviour so wall-clock time can't distinguish
         // a registered user from an unknown email. We need the bcrypt on
@@ -523,7 +569,7 @@ export class AuthService {
 
         const resetToken = randomBytes(32).toString('hex');
         const expires = new Date();
-        expires.setHours(expires.getHours() + 1); // 1 hour expiry
+        expires.setMinutes(expires.getMinutes() + PASSWORD_RESET_MINUTES);
 
         // H-01: persist sha256(token), email the raw token. See sendVerificationEmail above.
         await this.userRepository.update(user.id, {
@@ -552,7 +598,14 @@ export class AuthService {
         // Emit event to send reset email — the token travels via the email link only.
         this.eventEmitter.emit(
             UserForgotPasswordEvent.EVENT_NAME,
-            new UserForgotPasswordEvent(user, resetToken, callbackUrl, '1 hour'),
+            new UserForgotPasswordEvent(
+                user,
+                resetToken,
+                callbackUrl,
+                '1 hour',
+                PASSWORD_RESET_MINUTES,
+                requestLocale,
+            ),
         );
 
         return {
@@ -613,7 +666,10 @@ export class AuthService {
      *  - The DB stores sha256(token), not the token itself.
      *  - 15-minute TTL matches industry norms for magic-link auth.
      */
-    async requestMagicLink(dto: RequestMagicLinkDto): Promise<{ message: string }> {
+    async requestMagicLink(
+        dto: RequestMagicLinkDto,
+        requestLocale: EmailLocale | null = null,
+    ): Promise<{ message: string }> {
         // Run the same expensive hash on both branches so wall-clock
         // doesn't distinguish "user exists" from "user doesn't exist".
         await this.randomHashedPassword().catch(() => undefined);
@@ -627,7 +683,7 @@ export class AuthService {
 
         const rawToken = randomBytes(32).toString('hex');
         const expires = new Date();
-        expires.setMinutes(expires.getMinutes() + 15); // 15-minute TTL
+        expires.setMinutes(expires.getMinutes() + MAGIC_LINK_MINUTES);
 
         await this.userRepository.update(user.id, {
             magicLinkToken: hashToken(rawToken),
@@ -651,7 +707,14 @@ export class AuthService {
 
         this.eventEmitter.emit(
             UserMagicLinkRequestedEvent.EVENT_NAME,
-            new UserMagicLinkRequestedEvent(user, rawToken, magicLinkUrl, '15 minutes'),
+            new UserMagicLinkRequestedEvent(
+                user,
+                rawToken,
+                magicLinkUrl,
+                '15 minutes',
+                MAGIC_LINK_MINUTES,
+                requestLocale,
+            ),
         );
 
         return {

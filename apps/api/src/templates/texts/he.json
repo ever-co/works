@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "אשרו את החשבון שלכם ב-{appName}",
+        "byline": "מאת {companyOwner}",
+        "heading": "ברוכים הבאים ל-{appName}, {firstName}",
+        "headingNoName": "ברוכים הבאים ל-{appName}",
+        "intro": "כדי להתחיל, אשרו את כתובת האימייל שלכם.",
+        "button": "אישור כתובת האימייל",
+        "linkHelp": "נתקלתם בבעיה? העתיקו את הקישור הזה והדביקו אותו בדפדפן:",
+        "ignore": "אם לא יצרתם חשבון, אפשר פשוט להתעלם מהאימייל הזה.",
+        "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
+    },
+    "forgot-password": {
+        "subject": "איפוס הסיסמה שלכם ב-{appName}",
+        "byline": "מאת {companyOwner}",
+        "heading": "איפוס הסיסמה",
+        "intro": "שלום {firstName}, קיבלנו בקשה לאפס את הסיסמה של החשבון שלכם ב-{appName}. לחצו על הכפתור למטה כדי ליצור סיסמה חדשה.",
+        "introNoName": "קיבלנו בקשה לאפס את הסיסמה של החשבון שלכם ב-{appName}. לחצו על הכפתור למטה כדי ליצור סיסמה חדשה.",
+        "button": "איפוס הסיסמה",
+        "expiry": "מטעמי אבטחה, תוקף הקישור יפוג בעוד {expiresIn}.",
+        "ignore": "לא ביקשתם את זה? אפשר פשוט להתעלם מהאימייל הזה.",
+        "unchanged": "הסיסמה שלכם לא תשתנה אלא אם תלחצו על הכפתור שלמעלה.",
+        "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
+    },
+    "magic-link": {
+        "subject": "כניסה ל-{appName}",
+        "byline": "מאת {companyOwner}",
+        "heading": "כניסה ל-{appName}",
+        "intro": "שלום {firstName}, לחצו על הכפתור למטה כדי להיכנס לחשבון שלכם ב-{appName}. אין צורך בסיסמה.",
+        "introNoName": "לחצו על הכפתור למטה כדי להיכנס לחשבון שלכם ב-{appName}. אין צורך בסיסמה.",
+        "button": "כניסה ל-{appName}",
+        "expiry": "תוקף הקישור יפוג בעוד {expiresIn}, ואפשר להשתמש בו פעם אחת בלבד.",
+        "ignore": "לא ביקשתם את זה? אפשר פשוט להתעלם מהאימייל הזה.",
+        "mistake": "ייתכן שמישהו הקליד את כתובת האימייל שלכם בטעות.",
+        "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
+    },
+    "welcome": {
+        "subject": "ברוכים הבאים ל-{appName}!",
+        "byline": "מאת {companyOwner}",
+        "heading": "הכול מוכן, {firstName}!",
+        "headingNoName": "הכול מוכן!",
+        "intro": "החשבון שלכם מוכן. התחילו לבנות עם AI תוך דקות.",
+        "stepsTitle": "מתחילים ב-3 צעדים פשוטים:",
+        "step1Title": "1. צרו את ה-Work הראשון שלכם",
+        "step1Text": "תארו מה אתם רוצים לבנות: אתר, אפליקציה, מדריך ועוד",
+        "step2Title": "2. הפיקו תוכן בעזרת AI",
+        "step2Text": "השתמשו במחולל ה-AI כדי ליצור ולארגן תוכן באופן אוטומטי",
+        "step3Title": "3. פרסמו את ה-Work שלכם",
+        "step3Text": "העלו אותו לאוויר, ותנו ל-AI לשמור אותו מעודכן",
+        "button": "יצירת ה-Work הראשון שלכם",
+        "help": "צריכים עזרה? השיבו לאימייל הזה או בקרו במרכז העזרה שלנו.",
+        "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
+    }
+}

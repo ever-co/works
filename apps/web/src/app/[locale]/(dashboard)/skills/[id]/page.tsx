@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { skillsAPI, type SkillBinding, type SkillFile } from '@/lib/api/skills';
 import { SkillDetailClient } from '@/components/skills/SkillDetailClient';
@@ -10,7 +11,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { id } = await params;
     const skill = await skillsAPI.get(id);
-    return { title: skill?.title ?? 'Skill' };
+    if (skill) return { title: skill.title };
+
+    const t = await getTranslations('dashboard.skillsPage');
+    return { title: t('skillTitle') };
 }
 
 /**

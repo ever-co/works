@@ -9,7 +9,10 @@ import { TasksFilterSelects } from '@/components/tasks/TasksFilterSelects';
 import { parseTaskDeliveryFilter } from '@/lib/task-delivery-filter';
 import { RequestChangeDialog } from '@/components/works/app/RequestChangeDialog';
 
-export const metadata: Metadata = { title: 'Tasks' };
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('dashboard.tasksPage');
+    return { title: t('title') };
+}
 
 /**
  * Tasks feature — Phase 14.3. Tasks tab under /works/[id]/tasks.

@@ -25,6 +25,7 @@ import {
 } from '@/lib/api/credits.shared';
 import type { AccountWideUsage } from '@/lib/api/usage';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 /** Everything the page renders for ONE period. */
 interface UsageSnapshot {
@@ -276,23 +277,27 @@ export function UsageCreditsSettings({
                 >
                     <StatTile
                         label={t('tiles.balance')}
-                        value={formatCreditsAsDollars(totals.balanceCredits)}
+                        value={formatCreditsAsDollars(totals.balanceCredits, 'usd', locale)}
                         testId="usage-tile-balance"
                     />
                     <StatTile
                         label={t('tiles.consumed')}
-                        value={formatCreditsAsDollars(totals.creditsConsumed)}
+                        value={formatCreditsAsDollars(totals.creditsConsumed, 'usd', locale)}
                         testId="usage-tile-consumed"
                     />
                     <StatTile
                         label={t('tiles.added')}
-                        value={formatCreditsAsDollars(totals.creditsAdded)}
+                        value={formatCreditsAsDollars(totals.creditsAdded, 'usd', locale)}
                         testId="usage-tile-added"
                     />
                     {(totals.creditsExpired ?? 0) > 0 ? (
                         <StatTile
                             label={t('tiles.expired')}
-                            value={formatCreditsAsDollars(totals.creditsExpired ?? 0)}
+                            value={formatCreditsAsDollars(
+                                totals.creditsExpired ?? 0,
+                                'usd',
+                                locale,
+                            )}
                             testId="usage-tile-expired"
                         />
                     ) : null}
@@ -302,6 +307,8 @@ export function UsageCreditsSettings({
                             showsCurrentMonth
                                 ? (accountWide?.currentSpendCents ?? totals.spendCents)
                                 : totals.spendCents,
+                            'usd',
+                            locale,
                         )}
                         testId="usage-tile-spend"
                     />
@@ -324,7 +331,7 @@ export function UsageCreditsSettings({
             ) : null}
             {totals ? (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark -mt-4">
-                    {t('tiles.periodNote', { period: totals.period })}
+                    {t('tiles.periodNote', { period: isolateLeftToRight(totals.period) })}
                 </p>
             ) : null}
             {pricing ? (

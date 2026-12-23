@@ -131,12 +131,12 @@ export function WorkErrorPopup({
             {/* Message / warnings + copy button */}
             <div className="px-3 py-2 group relative">
                 {message && !isWarn && (
-                    <p className="text-[11px] leading-relaxed text-text-secondary dark:text-zinc-400 wrap-break-word pr-6">
+                    <p className="text-[11px] leading-relaxed text-text-secondary dark:text-zinc-400 wrap-break-word pe-6">
                         {message}
                     </p>
                 )}
                 {isWarn && warnings && (
-                    <ul className="flex flex-col gap-0.5 pr-6">
+                    <ul className="flex flex-col gap-0.5 pe-6">
                         {warnings.map((w, i) => (
                             <li
                                 key={i}
@@ -154,7 +154,7 @@ export function WorkErrorPopup({
                     type="button"
                     onClick={handleCopy}
                     title={copied ? 'Copied!' : 'Copy error'}
-                    className="absolute top-2 right-0 p-1 rounded opacity-0 group-hover:opacity-100 transition-opacity text-text-muted dark:text-zinc-500 hover:text-text dark:hover:text-zinc-200"
+                    className="absolute top-2 end-0 p-1 rounded opacity-0 group-hover:opacity-100 transition-opacity text-text-muted dark:text-zinc-500 hover:text-text dark:hover:text-zinc-200"
                 >
                     {copied ? (
                         <Check className="w-3 h-3 text-green-500" />

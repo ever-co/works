@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import type { MergePolicyOverride } from '@ever-works/contracts';
 import { MergePolicyCard } from '@/components/policy/MergePolicyCard';
 import { updateWorkMergePolicy } from '@/app/actions/dashboard/works';
@@ -15,6 +16,7 @@ import { useSettings } from './SettingsContext';
  * someone here opts in.
  */
 export function MergePolicySettings() {
+    const t = useTranslations('dashboard.mergePolicyCard');
     const { context } = useSettings();
     const { work } = context;
 
@@ -26,8 +28,8 @@ export function MergePolicySettings() {
             workId={work.id}
             storedOverride={work.mergePolicy ?? null}
             onSave={save}
-            title="Merge policy"
-            subtitle="Whether agents may land the pull requests they open for this Work, and under what conditions. Every field inherits from the organization unless this Work sets it."
+            title={t('workTitle')}
+            subtitle={t('workSubtitle')}
             testIdPrefix="work-merge-policy"
         />
     );

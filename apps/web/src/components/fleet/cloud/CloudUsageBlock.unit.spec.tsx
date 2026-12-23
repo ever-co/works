@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import type { FleetCloudUsageView } from '@ever-works/contracts';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 /**
  * Cloud computers (FL-17 P2, T-26, spec S8, FR-23, §5.7) — the Cloud
@@ -13,6 +14,7 @@ import type { FleetCloudUsageView } from '@ever-works/contracts';
 const actions = vi.hoisted(() => ({ fleetCloudUsageAction: vi.fn() }));
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${Object.values(values).join(',')}` : key,
 }));
@@ -81,7 +83,9 @@ describe('CloudUsageBlock (FL-17 P2)', () => {
                     row.textContent?.startsWith('destroyedName'),
             ),
         ).toEqual([true, true]);
-        expect(rows[1].textContent).toContain('destroyedName:build-tmp,2026-10-12');
+        expect(rows[1].textContent).toContain(
+            `destroyedName:build-tmp,${isolateLeftToRight('2026-10-12')}`,
+        );
         expect(rows[1].textContent).toContain('states.destroyed');
         expect(screen.getByTestId('fleet-cloud-usage-provider-mtd').textContent).toBe(
             'providerMtd:Provider,$50',

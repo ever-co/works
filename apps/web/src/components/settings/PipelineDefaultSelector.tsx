@@ -150,7 +150,7 @@ export function PipelineDefaultSelector({ plugins }: PipelineDefaultSelectorProp
                                 className="peer sr-only"
                             />
                             <div className="w-9 h-5 bg-border dark:bg-border-dark rounded-full peer-checked:bg-primary dark:peer-checked:bg-primary/70 transition-colors" />
-                            <div className="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4" />
+                            <div className="absolute top-0.5 start-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform peer-checked:translate-x-4 rtl:peer-checked:-translate-x-4" />
                         </div>
                         <div>
                             <div className="flex items-center gap-1.5">

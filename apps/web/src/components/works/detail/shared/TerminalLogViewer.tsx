@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils/cn';
 import { useEffect, useRef } from 'react';
 import { useLocale } from 'next-intl';
 import type { GenerationStepLog } from '@/lib/api/types-only';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { useMounted } from '@/lib/hooks/use-mounted';
 
 interface TerminalLogViewerProps {
@@ -75,6 +76,7 @@ function formatTime(timestamp: string, locale: string): string {
 function LogLine({ log }: { log: GenerationStepLog }) {
     const locale = useLocale();
     const mounted = useMounted();
+    const unitText = useDurationUnitText();
     const time = mounted && log.timestamp ? formatTime(log.timestamp, locale) : '';
     const levelColor = LEVEL_COLORS[log.level] ?? LEVEL_COLORS.info;
     const sourceColor = SOURCE_COLORS[log.source] ?? SOURCE_COLORS.system;
@@ -90,7 +92,9 @@ function LogLine({ log }: { log: GenerationStepLog }) {
             <span className={cn('shrink-0 w-22.5 truncate', sourceColor)}>[{log.source}]</span>
             <span className={cn('flex-1 break-all', levelColor)}>{log.message}</span>
             {log.durationMs != null && (
-                <span className="shrink-0 ml-2 text-slate-600">{log.durationMs}ms</span>
+                <span className="shrink-0 ml-2 text-slate-600">
+                    {unitText(log.durationMs, 'millisecond')}
+                </span>
             )}
         </div>
     );

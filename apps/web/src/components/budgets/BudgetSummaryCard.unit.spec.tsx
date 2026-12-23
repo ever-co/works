@@ -117,7 +117,7 @@ describe('BudgetSummaryCard (Phase 7 PR V)', () => {
         expect((bar as HTMLElement | null)?.style.width).toBe('100%');
     });
 
-    it('falls back to plain dollars for unrecognized currency codes', () => {
+    it('shows an unrecognized currency code instead of a dollar sign', () => {
         render(
             <BudgetSummaryCard
                 summary={mkSummary({
@@ -126,8 +126,8 @@ describe('BudgetSummaryCard (Phase 7 PR V)', () => {
                 })}
             />,
         );
-        // Intl.NumberFormat throws on a bad currency code; the
-        // helper falls back to the plain `$X.YY` shape.
-        expect(screen.getByText('$25.00')).toBeTruthy();
+        // Intl.NumberFormat throws on a bad currency code. An amount that is not in dollars
+        // must not read as one.
+        expect(screen.getByText('25.00 !!NOT-A-CURRENCY!!')).toBeTruthy();
     });
 });
