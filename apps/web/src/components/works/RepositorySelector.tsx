@@ -143,6 +143,7 @@ function RepoItem({
     onSelect: () => void;
     formatDate: (dateStr: string) => string;
 }) {
+    const t = useTranslations('dashboard.workCreation.import.repositorySelector');
     const slash = repo.full_name.indexOf('/');
     const ownerDisplay = slash >= 0 ? repo.full_name.slice(0, slash + 1) : '';
     const nameDisplay = slash >= 0 ? repo.full_name.slice(slash + 1) : repo.full_name;
@@ -183,7 +184,7 @@ function RepoItem({
                                 : 'italic text-text-muted/50 dark:text-text-muted-dark/40',
                         )}
                     >
-                        {repo.description ?? 'No description'}
+                        {repo.description ?? t('noDescription')}
                     </p>
                 </div>
                 <time className="text-[11px] text-text-muted dark:text-text-muted-dark shrink-0 tabular-nums mt-0.5">
