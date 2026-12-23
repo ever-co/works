@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Check, ChevronDown, Search } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 
@@ -68,6 +69,7 @@ export function SearchableSelect({
     emptyOptionLabel,
     testId,
 }: SearchableSelectProps) {
+    const t = useTranslations('common.ui');
     const [isOpen, setIsOpen] = useState(false);
     const [search, setSearch] = useState('');
     const [custom, setCustom] = useState('');
@@ -231,7 +233,9 @@ export function SearchableSelect({
 
                             {filtered.length === 0 && !allowCustom && (
                                 <p className="px-3 py-3 text-xs text-text-muted dark:text-text-muted-dark">
-                                    {search ? `No match for "${search}"` : 'Nothing to choose from'}
+                                    {search
+                                        ? t('noMatches', { query: search })
+                                        : t('nothingToChoose')}
                                 </p>
                             )}
                         </div>
@@ -259,7 +263,7 @@ export function SearchableSelect({
                                             onClick={commitCustom}
                                             className="shrink-0 px-2 py-1.5 text-xs rounded-md bg-primary text-white"
                                         >
-                                            Set
+                                            {t('setValue')}
                                         </button>
                                     </div>
                                 ) : (
@@ -268,7 +272,7 @@ export function SearchableSelect({
                                         onClick={() => setShowCustom(true)}
                                         className="w-full px-2 py-1.5 text-xs text-left text-primary hover:underline"
                                     >
-                                        {customLabel ?? 'Enter a custom value…'}
+                                        {customLabel ?? t('customValue')}
                                     </button>
                                 )}
                             </div>
