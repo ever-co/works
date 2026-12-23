@@ -3439,14 +3439,14 @@
                 "refusedFallback": "运行未启动。",
                 "refusals": {
                     "jobRuntimeNotConfigured": "运行未启动：此安装未配置后台作业运行时。请先完成配置，然后重新运行此任务。",
-                    "agentNotFound": "运行未启动：此代理已不存在。请选择其他代理。",
+                    "agentNotFound": "运行未启动：此智能体已不存在。请选择其他智能体。",
                     "appChangesPaused": "运营方已暂停对应用的更改。您的任务和历史记录会保留；更改恢复后请重试。",
-                    "noCommitPermission": "此代理无法提交代码，而对应用的更改始终通过分支进行。",
+                    "noCommitPermission": "此智能体无法提交代码，而对应用的更改始终通过分支进行。",
                     "noIsolatedRuntime": "此应用的代码只能在您的某台机器上或隔离的沙盒中运行，而目前两者都未设置。",
                     "noEligibleMachine": "您的机器目前都无法处理此应用更改：没有一台具备所需条件。请设置一台机器，或在隔离的沙盒中运行此任务。",
-                    "missionAgentCannotOpenPullRequests": "此任务属于一个使命，其 Work 是一个代码仓库。只有能够提交代码并创建拉取请求的代理才能运行它。",
+                    "missionAgentCannotOpenPullRequests": "此任务属于一个使命，其 Work 是一个代码仓库。只有能够提交代码并创建拉取请求的智能体才能运行它。",
                     "missionTaskIsolationOff": "此任务属于一个使命，其 Work 是一个代码仓库。只有在该 Work 的任务隔离开启时才会运行。",
-                    "missionAgentsMayMerge": "此 Work 的合并策略允许代理合并自己的拉取请求，而该使命不允许这样做，因此不会启动其任务。",
+                    "missionAgentsMayMerge": "此 Work 的合并策略允许智能体合并自己的拉取请求，而该使命不允许这样做，因此不会启动其任务。",
                     "missionWorkUnreadable": "无法读取此任务的 Work，因此未启动任何内容。请重试。",
                     "containmentDowngrade": "此机器在没有隔离主目录的情况下运行应用更改。请允许一次，或在隔离的沙盒中运行此任务。"
                 }
