@@ -116,6 +116,22 @@ describe('what an imported Task leaves behind', () => {
         ).toEqual(['2 of its 5 chat messages', '1 of its 2 assignees', 'its Work']);
     });
 
+    it('counts the older chat messages the export left out of the file', () => {
+        const task = exportedTask({ chat: chatOf(500), chatMessagesLeftOut: 242 });
+        const restored = { status: false, chatMessages: 500, assignees: 0, parent: false };
+
+        expect(taskPartsLeftBehind(task, restored)).toEqual(['242 of its 742 chat messages']);
+        expect(taskPartsLeftBehind(exportedTask({ chatMessagesLeftOut: 3 }))).toEqual([
+            'its 3 chat messages',
+        ]);
+    });
+
+    it('reads a left-out count that is not a whole number above zero as none', () => {
+        for (const chatMessagesLeftOut of [-4, 2.5, Number.NaN, '7' as unknown as number]) {
+            expect(taskPartsLeftBehind(exportedTask({ chatMessagesLeftOut }))).toEqual([]);
+        }
+    });
+
     it('names nothing for a Task the import gave back whole', () => {
         const task = exportedTask({ status: 'cancelled', chat: chatOf(2), parentTaskSlug: 'T-4' });
         const restored = { status: true, chatMessages: 2, assignees: 0, parent: true };

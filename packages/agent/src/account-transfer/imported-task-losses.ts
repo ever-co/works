@@ -16,6 +16,18 @@ function rowCount(value: unknown): number {
     return value.length;
 }
 
+/** The older chat messages the export itself left out of the file, as the file says. */
+function chatLeftOutByExport(task: ExportedTask): number {
+    const leftOut = task.chatMessagesLeftOut;
+    if (typeof leftOut !== 'number') {
+        return 0;
+    }
+    if (!Number.isSafeInteger(leftOut) || leftOut < 0) {
+        return 0;
+    }
+    return leftOut;
+}
+
 function isLinked(value: unknown): boolean {
     return typeof value === 'string' && value.length > 0;
 }
@@ -74,14 +86,14 @@ export function taskPartsLeftBehind(
     if (losesItsStatus(task, restored)) {
         parts.push(`its status "${task.status}"`);
     }
-    const counted: Array<[unknown, number, string]> = [
-        [task.chat, restored.chatMessages, 'chat message'],
-        [task.assignees, restored.assignees, 'assignee'],
-        [task.reviewers, 0, 'reviewer'],
-        [task.approvers, 0, 'approver'],
+    const chatMessages = rowCount(task.chat) + chatLeftOutByExport(task);
+    const counted: Array<[number, number, string]> = [
+        [chatMessages, restored.chatMessages, 'chat message'],
+        [rowCount(task.assignees), restored.assignees, 'assignee'],
+        [rowCount(task.reviewers), 0, 'reviewer'],
+        [rowCount(task.approvers), 0, 'approver'],
     ];
-    for (const [rows, restoredCount, noun] of counted) {
-        const count = rowCount(rows);
+    for (const [count, restoredCount, noun] of counted) {
         if (count > restoredCount) {
             parts.push(partLeftOut(count, restoredCount, noun));
         }
