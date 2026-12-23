@@ -50,13 +50,16 @@ describe('openDocument', () => {
     };
     let answer = () => {};
 
+    // The clock stands still, so that no answer can come from the five seconds running out.
     beforeEach(() => {
+        vi.useFakeTimers();
         location.pathname = '/activity';
         location.assign.mockClear();
         vi.stubGlobal('window', { location });
         reachQueueEnd.mockReturnValue(new Promise<void>((resolve) => (answer = resolve)));
     });
     afterEach(() => {
+        vi.useRealTimers();
         vi.unstubAllGlobals();
         document.body.replaceChildren();
     });
