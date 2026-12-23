@@ -3435,7 +3435,20 @@
                 "pickAgent": "Kies welke Agent deze Taak moet uitvoeren.",
                 "alreadyInFlight": "Er loopt al een uitvoering voor deze Agent.",
                 "runFailed": "Uitvoering mislukt.",
-                "refusedFallback": "De uitvoering is niet gestart."
+                "refusedFallback": "De uitvoering is niet gestart.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "De uitvoering is niet gestart: op deze installatie is geen job-runtime voor achtergrondjobs geconfigureerd. Stel er een in en voer de Taak daarna opnieuw uit.",
+                    "agentNotFound": "De uitvoering is niet gestart: deze Agent bestaat niet meer. Kies een andere.",
+                    "appChangesPaused": "Wijzigingen aan apps zijn door de beheerder gepauzeerd. Je Taken en geschiedenis blijven bewaard; probeer het opnieuw zodra wijzigingen weer mogelijk zijn.",
+                    "noCommitPermission": "Deze Agent mag niet committen, en wijzigingen aan een app lopen altijd via een branch.",
+                    "noIsolatedRuntime": "De code van deze app kan alleen op een van je machines of in een geïsoleerde sandbox draaien, en er is niets ingesteld.",
+                    "noEligibleMachine": "Geen van je machines kan deze app-wijziging nu uitvoeren: geen enkele heeft wat ervoor nodig is. Stel er een in, of voer deze Taak uit in een geïsoleerde sandbox.",
+                    "missionAgentCannotOpenPullRequests": "Deze Taak hoort bij een Missie en het Work ervan is een repository. Hij draait alleen met een Agent die mag committen en pull requests mag openen.",
+                    "missionTaskIsolationOff": "Deze Taak hoort bij een Missie en het Work ervan is een repository. Hij draait alleen zolang de Taakisolatie van het Work aanstaat.",
+                    "missionAgentsMayMerge": "Volgens het Mergebeleid van dit Work mogen Agents hun eigen pull requests mergen, en de Missie staat dat niet toe. De Taken ervan worden niet gestart.",
+                    "missionWorkUnreadable": "Het Work van deze Taak kon niet worden gelezen, dus er is niets gestart. Probeer het opnieuw.",
+                    "containmentDowngrade": "Deze machine voert app-wijzigingen uit zonder geïsoleerde homemap. Sta het één keer toe, of voer deze taak uit in een geïsoleerde sandbox."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Uitvoering gestart.",

@@ -1,3 +1,4 @@
+import type { Messages } from 'next-intl';
 import type { RunTaskResult } from '@/lib/api/tasks';
 
 /**
@@ -9,6 +10,34 @@ import type { RunTaskResult } from '@/lib/api/tasks';
  */
 export function isRunRefused(run: Pick<RunTaskResult, 'dispatched' | 'parked'>): boolean {
     return !run.dispatched && !run.parked;
+}
+
+type RunRefusalKey = keyof Messages['dashboard']['tasksPage']['runMenu']['refusals'];
+
+/** The codes the API refuses a start with whose sentence never varies. */
+const TRANSLATED_REFUSALS: ReadonlyMap<string, RunRefusalKey> = new Map([
+    ['job-runtime-not-configured', 'jobRuntimeNotConfigured'],
+    ['no-dispatcher', 'jobRuntimeNotConfigured'],
+    ['agent-not-found', 'agentNotFound'],
+    ['switch_off', 'appChangesPaused'],
+    ['no_commit_permission', 'noCommitPermission'],
+    ['noIsolatedRuntime', 'noIsolatedRuntime'],
+    ['noEligibleNode', 'noEligibleMachine'],
+    ['containmentDowngrade', 'containmentDowngrade'],
+    ['mission_repo_agent_cannot_open_pull_requests', 'missionAgentCannotOpenPullRequests'],
+    ['mission_repo_isolation_off', 'missionTaskIsolationOff'],
+    ['mission_repo_agent_merge_allowed', 'missionAgentsMayMerge'],
+    ['mission_repo_work_unreadable', 'missionWorkUnreadable'],
+]);
+
+/** A refusal thrown while the run was handed over carries its own code behind this one. */
+const DISPATCH_FAILED_PREFIX = /^dispatch-failed:\s*/;
+
+/** The key of the refusal's sentence, or null when only the API's own words are known. */
+export function runRefusalKey(error: string | null | undefined): RunRefusalKey | null {
+    const reason = (error ?? '').trim().replace(DISPATCH_FAILED_PREFIX, '');
+    const [code] = reason.split(':');
+    return TRANSLATED_REFUSALS.get(code) ?? null;
 }
 
 const REFUSAL_PATTERN = /^[A-Za-z][\w-]*:\s+([\s\S]+)$/;

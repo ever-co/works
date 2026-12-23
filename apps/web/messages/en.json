@@ -3681,7 +3681,20 @@
                 "pickAgent": "Pick which Agent should run this Task.",
                 "alreadyInFlight": "A run is already in flight for this Agent.",
                 "runFailed": "Run failed.",
-                "refusedFallback": "The run did not start."
+                "refusedFallback": "The run did not start.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "The run did not start: no background job runtime is configured on this installation. Set one up, then run the Task again.",
+                    "agentNotFound": "The run did not start: this Agent no longer exists. Choose another one.",
+                    "appChangesPaused": "Changes to apps are paused by the operator. Your Tasks and history are kept; try again once changes are resumed.",
+                    "noCommitPermission": "This Agent can't commit, and changes to an app always go through a branch.",
+                    "noIsolatedRuntime": "This app's code can only run on one of your machines or in an isolated sandbox, and none is set up.",
+                    "noEligibleMachine": "None of your machines can take this app change right now: none has what it needs. Set one up, or run this Task in an isolated sandbox.",
+                    "missionAgentCannotOpenPullRequests": "This Task belongs to a Mission and its Work is a repository. It runs only with an Agent that may commit and open pull requests.",
+                    "missionTaskIsolationOff": "This Task belongs to a Mission and its Work is a repository. It runs only while the Work's Task isolation is on.",
+                    "missionAgentsMayMerge": "The merge policy of this Work lets Agents merge their own pull requests, and the Mission does not allow that. Its Tasks are not started.",
+                    "missionWorkUnreadable": "The Work of this Task could not be read, so nothing was started. Try again.",
+                    "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Run started.",

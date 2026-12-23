@@ -3466,7 +3466,20 @@
                 "pickAgent": "Elige qué Agente debe ejecutar esta Tarea.",
                 "alreadyInFlight": "Ya hay una ejecución en curso para este Agente.",
                 "runFailed": "La ejecución falló.",
-                "refusedFallback": "La ejecución no se inició."
+                "refusedFallback": "La ejecución no se inició.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "La ejecución no se inició: no hay ningún entorno de ejecución de jobs en segundo plano configurado en esta instalación. Configura uno y vuelve a ejecutar la Tarea.",
+                    "agentNotFound": "La ejecución no se inició: este Agente ya no existe. Elige otro.",
+                    "appChangesPaused": "El operador ha pausado los cambios en las apps. Tus Tareas y el historial se conservan; inténtalo de nuevo cuando se reanuden los cambios.",
+                    "noCommitPermission": "Este Agente no puede hacer commits, y los cambios en una app siempre pasan por una rama.",
+                    "noIsolatedRuntime": "El código de esta app solo puede ejecutarse en una de tus máquinas o en un entorno de pruebas aislado, y no hay ninguno configurado.",
+                    "noEligibleMachine": "Ninguna de tus máquinas puede asumir este cambio de la app ahora mismo: ninguna tiene lo necesario. Configura una o ejecuta esta Tarea en un entorno de pruebas aislado.",
+                    "missionAgentCannotOpenPullRequests": "Esta Tarea pertenece a una Misión y su Work es un repositorio. Solo se ejecuta con un Agente que pueda hacer commits y abrir pull requests.",
+                    "missionTaskIsolationOff": "Esta Tarea pertenece a una Misión y su Work es un repositorio. Solo se ejecuta mientras el aislamiento de Tareas del Work esté activado.",
+                    "missionAgentsMayMerge": "La política de fusión de este Work permite que los Agentes fusionen sus propios pull requests, y la Misión no lo permite. Sus Tareas no se inician.",
+                    "missionWorkUnreadable": "No se pudo leer el Work de esta Tarea, así que no se inició nada. Inténtalo de nuevo.",
+                    "containmentDowngrade": "Esta máquina ejecuta los cambios de la app sin un directorio personal aislado. Permítelo una vez o ejecuta esta tarea en un entorno de pruebas aislado."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Ejecución iniciada.",

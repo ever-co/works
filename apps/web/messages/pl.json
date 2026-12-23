@@ -3435,7 +3435,20 @@
                 "pickAgent": "Wybierz, który agent ma wykonać to zadanie.",
                 "alreadyInFlight": "Dla tego agenta trwa już inne uruchomienie.",
                 "runFailed": "Uruchomienie nie powiodło się.",
-                "refusedFallback": "Uruchomienie się nie rozpoczęło."
+                "refusedFallback": "Uruchomienie się nie rozpoczęło.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "Uruchomienie się nie rozpoczęło: w tej instalacji nie skonfigurowano środowiska wykonawczego zadań w tle. Skonfiguruj je, a potem uruchom zadanie ponownie.",
+                    "agentNotFound": "Uruchomienie się nie rozpoczęło: ten agent już nie istnieje. Wybierz innego.",
+                    "appChangesPaused": "Operator wstrzymał zmiany w aplikacjach. Twoje zadania i historia są zachowane; spróbuj ponownie, gdy zmiany zostaną wznowione.",
+                    "noCommitPermission": "Ten agent nie może tworzyć commitów, a zmiany w aplikacji zawsze przechodzą przez gałąź.",
+                    "noIsolatedRuntime": "Kod tej aplikacji może działać tylko na jednej z Twoich maszyn albo w izolowanej piaskownicy, a żadna nie jest skonfigurowana.",
+                    "noEligibleMachine": "Żadna z Twoich maszyn nie może teraz przyjąć tej zmiany w aplikacji: żadna nie ma tego, co jest potrzebne. Skonfiguruj maszynę albo uruchom to zadanie w izolowanej piaskownicy.",
+                    "missionAgentCannotOpenPullRequests": "To zadanie należy do misji, a jego Work jest repozytorium. Działa tylko z agentem, który może tworzyć commity i otwierać pull requesty.",
+                    "missionTaskIsolationOff": "To zadanie należy do misji, a jego Work jest repozytorium. Działa tylko wtedy, gdy izolacja zadań tego Work jest włączona.",
+                    "missionAgentsMayMerge": "Zasady scalania tego Work pozwalają agentom scalać własne pull requesty, a misja na to nie zezwala. Jej zadania nie są uruchamiane.",
+                    "missionWorkUnreadable": "Nie udało się odczytać Work tego zadania, więc nic nie zostało uruchomione. Spróbuj ponownie.",
+                    "containmentDowngrade": "Ta maszyna wykonuje zmiany w aplikacji bez izolowanego katalogu domowego. Zezwól na to jeden raz albo uruchom to zadanie w izolowanej piaskownicy."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Rozpoczęto uruchomienie.",

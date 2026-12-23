@@ -3435,7 +3435,20 @@
                 "pickAgent": "Bu Görevi hangi Ajanın çalıştıracağını seçin.",
                 "alreadyInFlight": "Bu Ajanın zaten süren bir çalıştırması var.",
                 "runFailed": "Çalıştırma başarısız oldu.",
-                "refusedFallback": "Çalıştırma başlamadı."
+                "refusedFallback": "Çalıştırma başlamadı.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "Çalıştırma başlamadı: bu kurulumda arka plan işleri için bir çalıştırma ortamı yapılandırılmamış. Bir tane kurun, ardından Görevi yeniden çalıştırın.",
+                    "agentNotFound": "Çalıştırma başlamadı: bu Ajan artık yok. Başka bir Ajan seçin.",
+                    "appChangesPaused": "Uygulama değişiklikleri operatör tarafından duraklatıldı. Görevleriniz ve geçmişiniz korunuyor; değişiklikler devam ettiğinde yeniden deneyin.",
+                    "noCommitPermission": "Bu Ajan commit yapamıyor ve bir uygulamadaki değişiklikler her zaman bir daldan geçer.",
+                    "noIsolatedRuntime": "Bu uygulamanın kodu yalnızca makinelerinizden birinde veya yalıtılmış bir ortamda çalışabilir ve hiçbiri kurulu değil.",
+                    "noEligibleMachine": "Makinelerinizden hiçbiri bu uygulama değişikliğini şu anda alamıyor: hiçbirinde gerekenler yok. Bir makine kurun veya bu Görevi yalıtılmış bir ortamda çalıştırın.",
+                    "missionAgentCannotOpenPullRequests": "Bu Görev bir Misyona ait ve Work’ü bir depo. Yalnızca commit yapabilen ve pull request açabilen bir Ajanla çalışır.",
+                    "missionTaskIsolationOff": "Bu Görev bir Misyona ait ve Work’ü bir depo. Yalnızca bu Work’ün görev yalıtımı açıkken çalışır.",
+                    "missionAgentsMayMerge": "Bu Work’ün birleştirme politikası Ajanların kendi pull request’lerini birleştirmesine izin veriyor, Misyon ise buna izin vermiyor. Görevleri başlatılmaz.",
+                    "missionWorkUnreadable": "Bu Görevin Work’ü okunamadı, bu yüzden hiçbir şey başlatılmadı. Yeniden deneyin.",
+                    "containmentDowngrade": "Bu makine, uygulama değişikliklerini yalıtılmış bir ana dizin olmadan çalıştırıyor. Buna bir kez izin verin veya bu Görevi yalıtılmış bir ortamda çalıştırın."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Çalıştırma başladı.",

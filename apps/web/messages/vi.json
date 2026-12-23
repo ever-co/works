@@ -3435,7 +3435,20 @@
                 "pickAgent": "Hãy chọn Agent sẽ chạy Task này.",
                 "alreadyInFlight": "Agent này đang có một lượt chạy diễn ra.",
                 "runFailed": "Lượt chạy thất bại.",
-                "refusedFallback": "Lượt chạy chưa bắt đầu."
+                "refusedFallback": "Lượt chạy chưa bắt đầu.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "Lượt chạy chưa bắt đầu: bản cài đặt này chưa được cấu hình môi trường chạy tác vụ nền. Hãy thiết lập một môi trường, rồi chạy lại Task.",
+                    "agentNotFound": "Lượt chạy chưa bắt đầu: Agent này không còn tồn tại. Hãy chọn Agent khác.",
+                    "appChangesPaused": "Người vận hành đã tạm dừng các thay đổi đối với ứng dụng. Các Task và lịch sử của bạn vẫn được giữ; hãy thử lại khi các thay đổi được tiếp tục.",
+                    "noCommitPermission": "Agent này không thể commit, và các thay đổi của ứng dụng luôn đi qua một nhánh.",
+                    "noIsolatedRuntime": "Mã của ứng dụng này chỉ có thể chạy trên một máy của bạn hoặc trong sandbox cô lập, và chưa có gì được thiết lập.",
+                    "noEligibleMachine": "Hiện không máy nào của bạn nhận được thay đổi ứng dụng này: không máy nào có đủ thứ cần thiết. Hãy thiết lập một máy, hoặc chạy Task này trong sandbox cô lập.",
+                    "missionAgentCannotOpenPullRequests": "Task này thuộc một Sứ mệnh và Work của nó là một kho mã. Nó chỉ chạy với Agent được phép commit và mở pull request.",
+                    "missionTaskIsolationOff": "Task này thuộc một Sứ mệnh và Work của nó là một kho mã. Nó chỉ chạy khi tính năng cô lập tác vụ của Work đang bật.",
+                    "missionAgentsMayMerge": "Chính sách hợp nhất của Work này cho phép Agent tự hợp nhất pull request của mình, còn Sứ mệnh không cho phép điều đó. Các Task của Sứ mệnh không được bắt đầu.",
+                    "missionWorkUnreadable": "Không đọc được Work của Task này nên chưa có gì được bắt đầu. Hãy thử lại.",
+                    "containmentDowngrade": "Máy này chạy các thay đổi của ứng dụng mà không có thư mục home cô lập. Hãy cho phép một lần, hoặc chạy Task này trong sandbox cô lập."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Đã bắt đầu lượt chạy.",

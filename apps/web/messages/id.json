@@ -3435,7 +3435,20 @@
                 "pickAgent": "Pilih Agen mana yang akan menjalankan Tugas ini.",
                 "alreadyInFlight": "Agen ini masih memiliki eksekusi yang sedang berjalan.",
                 "runFailed": "Eksekusi gagal.",
-                "refusedFallback": "Eksekusi tidak dimulai."
+                "refusedFallback": "Eksekusi tidak dimulai.",
+                "refusals": {
+                    "jobRuntimeNotConfigured": "Eksekusi tidak dimulai: runtime job latar belakang belum dikonfigurasi pada instalasi ini. Siapkan runtime, lalu jalankan Tugas ini lagi.",
+                    "agentNotFound": "Eksekusi tidak dimulai: Agen ini sudah tidak ada. Pilih Agen lain.",
+                    "appChangesPaused": "Perubahan pada aplikasi dijeda oleh operator. Tugas dan riwayat Anda tetap tersimpan; coba lagi setelah perubahan dilanjutkan.",
+                    "noCommitPermission": "Agen ini tidak dapat melakukan commit, dan perubahan pada aplikasi selalu melalui branch.",
+                    "noIsolatedRuntime": "Kode aplikasi ini hanya dapat berjalan di salah satu mesin Anda atau di sandbox terisolasi, dan belum ada yang disiapkan.",
+                    "noEligibleMachine": "Saat ini tidak ada mesin Anda yang dapat mengambil perubahan aplikasi ini: tidak ada yang memiliki hal yang diperlukan. Siapkan mesin, atau jalankan Tugas ini di sandbox terisolasi.",
+                    "missionAgentCannotOpenPullRequests": "Tugas ini milik sebuah Misi dan Work-nya adalah repositori. Tugas ini hanya berjalan dengan Agen yang boleh melakukan commit dan membuka pull request.",
+                    "missionTaskIsolationOff": "Tugas ini milik sebuah Misi dan Work-nya adalah repositori. Tugas ini hanya berjalan selama isolasi tugas pada Work tersebut aktif.",
+                    "missionAgentsMayMerge": "Kebijakan merge Work ini mengizinkan Agen melakukan merge atas pull request mereka sendiri, sedangkan Misi tidak mengizinkannya. Tugas-tugasnya tidak dimulai.",
+                    "missionWorkUnreadable": "Work dari Tugas ini tidak dapat dibaca, jadi tidak ada yang dimulai. Coba lagi.",
+                    "containmentDowngrade": "Mesin ini menjalankan perubahan aplikasi tanpa direktori home terisolasi. Izinkan sekali, atau jalankan Tugas ini di sandbox terisolasi."
+                }
             },
             "deliveryPosts": {
                 "runStarted": "Eksekusi dimulai.",
