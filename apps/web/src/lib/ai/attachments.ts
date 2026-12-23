@@ -34,7 +34,7 @@ const BLOCK_END = '\n```';
 /** How messages of May 2026 listed their files, without a fence. */
 const FIRST_BLOCK_LABEL = 'Attached files:';
 const FIRST_BLOCK =
-    /(?:^|\n\n)Attached files:\n((?:- .+ — (?:\/api\/uploads\/|https:\/\/github\.com\/)\S+\n?)+)$/;
+    /(?:^|\n\n)Attached files:\n((?:- .+ — (?:\/api\/uploads\/|https:\/\/github\.com\/)\S+(?:\n|$))+)$/;
 
 const ATTACHMENT_LINE = /^- (.*?)(?: \(([\w.+-]+\/[^()]+)\))? — (\S+)$/;
 

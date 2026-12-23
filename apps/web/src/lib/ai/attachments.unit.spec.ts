@@ -158,6 +158,13 @@ describe('splitAttachmentsBlock', () => {
         });
     });
 
+    it('reads a long list without line breaks at once', () => {
+        const message = `Attached files:\n${'- plan — /api/uploads/x'.repeat(400)} end`;
+        const start = performance.now();
+        expect(splitAttachmentsBlock(message)).toEqual({ text: message, attachments: [] });
+        expect(performance.now() - start).toBeLessThan(1000);
+    });
+
     it('leaves no text when a file was sent alone', () => {
         expect(splitAttachmentsBlock(formatAttachmentsBlock([PLAN])).text).toBe('');
     });
