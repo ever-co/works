@@ -1787,7 +1787,13 @@
             "menu": {
                 "chat": "Chat about it"
             },
-            "loadFailed": "Could not load Missions."
+            "loadFailed": "Could not load Missions.",
+            "statuses": {
+                "active": "Active",
+                "paused": "Paused",
+                "completed": "Completed",
+                "failed": "Failed"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5996,6 +6002,20 @@
                     "goalError": "Failed to queue build request",
                     "goalCanceled": "Work agent build request canceled",
                     "cancelError": "Failed to cancel build request"
+                },
+                "statuses": {
+                    "pending": "Pending",
+                    "queued": "Queued",
+                    "planning": "Planning",
+                    "researching": "Researching",
+                    "generating": "Generating",
+                    "writing": "Writing",
+                    "running": "Running",
+                    "waiting-for-approval": "Waiting for approval",
+                    "completed": "Completed",
+                    "canceled": "Canceled",
+                    "rejected": "Rejected",
+                    "failed": "Failed"
                 }
             },
             "data": {

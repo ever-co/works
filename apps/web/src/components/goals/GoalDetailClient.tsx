@@ -22,7 +22,7 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
-import { StatusPill } from '@/components/work-agent';
+import { GoalStatusPill } from './GoalStatusPill';
 import { Select } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
@@ -311,7 +311,7 @@ export function GoalDetailClient({
                                 {goal.title}
                             </h1>
                             <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                                <StatusPill status={goal.status} />
+                                <GoalStatusPill status={goal.status} />
                                 <GoalKindBadge kind={goal.goalKind} />
                                 {goal.outcome ? <OutcomeBadge outcome={goal.outcome} /> : null}
                                 {goal.loopStatus ? (

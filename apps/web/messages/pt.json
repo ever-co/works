@@ -1542,7 +1542,13 @@
                 "reset": "Redefinir",
                 "status": "Status"
             },
-            "loadFailed": "Não foi possível carregar as Missões."
+            "loadFailed": "Não foi possível carregar as Missões.",
+            "statuses": {
+                "active": "Ativa",
+                "paused": "Pausada",
+                "completed": "Concluída",
+                "failed": "Malsucedida"
+            }
         },
         "memoryPage": {
             "files": {
@@ -4984,7 +4990,7 @@
                 "statuses": {
                     "allStatuses": "Todos os Status",
                     "pending": "Pendente",
-                    "inProgress": "Em Andamento",
+                    "inProgress": "Em andamento",
                     "completed": "Concluído",
                     "failed": "Falhou",
                     "cancelled": "Cancelado"
@@ -5424,6 +5430,20 @@
                     "goalError": "Falha ao colocar a solicitação de build na fila",
                     "goalCanceled": "Solicitação de build do Agente Work cancelada",
                     "cancelError": "Falha ao cancelar a solicitação de build"
+                },
+                "statuses": {
+                    "pending": "Pendente",
+                    "queued": "Na fila",
+                    "planning": "Planejando",
+                    "researching": "Pesquisando",
+                    "generating": "Gerando",
+                    "writing": "Escrevendo",
+                    "running": "Em execução",
+                    "waiting-for-approval": "Aguardando aprovação",
+                    "completed": "Concluída",
+                    "canceled": "Cancelada",
+                    "rejected": "Rejeitada",
+                    "failed": "Malsucedida"
                 }
             },
             "data": {

@@ -18,7 +18,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Select } from '@/components/ui/select';
-import { StatusPill } from '@/components/work-agent';
+import { GoalStatusPill } from '@/components/goals/GoalStatusPill';
 // Direct module path (not the `@/components/goals` barrel) so this
 // client panel pulls in only the presentational helpers.
 import { COMPARATOR_GLYPH, formatMetricValue } from '@/components/goals/goal-ui';
@@ -258,7 +258,7 @@ export function MissionGoalsPanel({
                                     {t('primaryBadge')}
                                 </span>
                             )}
-                            {l.goal && <StatusPill status={l.goal.status} />}
+                            {l.goal && <GoalStatusPill status={l.goal.status} />}
                             <button
                                 type="button"
                                 onClick={() => {

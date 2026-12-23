@@ -1,5 +1,6 @@
 'use client';
 
+import { AGENT_STATUS_KEYS } from '@/components/agents/agent-status-keys';
 import { RecordVisibilityPanel } from '@/components/record-visibility';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
@@ -349,6 +350,7 @@ export function IdeaDetailClient({
     const t = useTranslations('dashboard.proposals');
     const tPage = useTranslations('dashboard.ideasPage');
     const tDetail = useTranslations('dashboard.ideasPage.detail');
+    const tAgent = useTranslations('dashboard.agentsPage.card');
     const locale = useLocale();
     const router = useRouter();
 
@@ -918,7 +920,7 @@ export function IdeaDetailClient({
                                                     {agent.name}
                                                 </span>
                                                 <span className="shrink-0 rounded-full border border-border dark:border-border-dark px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
-                                                    {agent.status}
+                                                    {tAgent(AGENT_STATUS_KEYS[agent.status])}
                                                 </span>
                                             </Link>
                                             {/* Only ASSIGNED Agents can be taken off the

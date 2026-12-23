@@ -1542,7 +1542,13 @@
                 "created": "Missie aangemaakt",
                 "error": "Kon de Missie niet aanmaken. Probeer het opnieuw."
             },
-            "loadFailed": "De Missies konden niet worden geladen."
+            "loadFailed": "De Missies konden niet worden geladen.",
+            "statuses": {
+                "active": "Actief",
+                "paused": "Gepauzeerd",
+                "completed": "Voltooid",
+                "failed": "Mislukt"
+            }
         },
         "memoryPage": {
             "files": {
@@ -4984,7 +4990,7 @@
                 "statuses": {
                     "allStatuses": "Alle statussen",
                     "pending": "In afwachting",
-                    "inProgress": "Uitvoeren",
+                    "inProgress": "Bezig",
                     "completed": "Voltooid",
                     "failed": "Mislukt",
                     "cancelled": "Geannuleerd"
@@ -5424,6 +5430,20 @@
                     "goalError": "Kon bouwverzoek niet in de wachtrij zetten",
                     "goalCanceled": "Bouwverzoek van Work Agent geannuleerd",
                     "cancelError": "Kon bouwverzoek niet annuleren"
+                },
+                "statuses": {
+                    "pending": "In afwachting",
+                    "queued": "In wachtrij",
+                    "planning": "Bezig met plannen",
+                    "researching": "Bezig met onderzoek",
+                    "generating": "Bezig met genereren",
+                    "writing": "Bezig met schrijven",
+                    "running": "Bezig",
+                    "waiting-for-approval": "Wacht op goedkeuring",
+                    "completed": "Voltooid",
+                    "canceled": "Geannuleerd",
+                    "rejected": "Geweigerd",
+                    "failed": "Mislukt"
                 }
             },
             "data": {

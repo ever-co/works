@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
-import { StatusPill } from '@/components/work-agent';
+import { GoalStatusPill } from './GoalStatusPill';
 import type { Goal } from '@/lib/api/goals';
 import { COMPARATOR_GLYPH, GoalKindBadge, OutcomeBadge, formatMetricValue } from './goal-ui';
 import { DodProgressBar, DodRollup } from './goal-loop-ui';
@@ -86,7 +86,7 @@ export function GoalCard({ goal }: { goal: Goal }) {
             )}
 
             <div className="mb-3 flex flex-wrap items-center gap-2">
-                <StatusPill status={goal.status} />
+                <GoalStatusPill status={goal.status} />
                 <GoalKindBadge kind={goal.goalKind} />
                 {goal.outcome ? <OutcomeBadge outcome={goal.outcome} /> : null}
             </div>

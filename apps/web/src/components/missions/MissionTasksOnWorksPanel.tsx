@@ -22,6 +22,7 @@ type Load =
  */
 export function MissionTasksOnWorksPanel({ missionId }: { missionId: string }) {
     const t = useTranslations('dashboard.missionDetail.output');
+    const tTask = useTranslations('dashboard.tasksPage');
     const [offset, setOffset] = useState(0);
     const [load, setLoad] = useState<Load>({ kind: 'loading' });
 
@@ -82,7 +83,7 @@ export function MissionTasksOnWorksPanel({ missionId }: { missionId: string }) {
                                 {task.title}
                             </Link>
                             <span className="shrink-0 text-text-muted dark:text-text-muted-dark">
-                                {task.status}
+                                {tTask(`status.${task.status}`)}
                             </span>
                         </li>
                     ))}

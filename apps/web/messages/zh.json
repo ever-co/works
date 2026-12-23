@@ -1542,7 +1542,13 @@
                 "reset": "重置",
                 "status": "状态"
             },
-            "loadFailed": "无法加载使命。"
+            "loadFailed": "无法加载使命。",
+            "statuses": {
+                "active": "活跃",
+                "paused": "已暂停",
+                "completed": "已完成",
+                "failed": "失败"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5424,6 +5430,20 @@
                     "goalError": "将构建请求加入队列失败",
                     "goalCanceled": "Work 智能体构建请求已取消",
                     "cancelError": "取消构建请求失败"
+                },
+                "statuses": {
+                    "pending": "待处理",
+                    "queued": "排队中",
+                    "planning": "规划中",
+                    "researching": "研究中",
+                    "generating": "生成中",
+                    "writing": "撰写中",
+                    "running": "运行中",
+                    "waiting-for-approval": "待批准",
+                    "completed": "已完成",
+                    "canceled": "已取消",
+                    "rejected": "已拒绝",
+                    "failed": "失败"
                 }
             },
             "data": {

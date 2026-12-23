@@ -1542,7 +1542,13 @@
                 "reset": "รีเซ็ต",
                 "status": "สถานะ"
             },
-            "loadFailed": "โหลดภารกิจไม่สำเร็จ"
+            "loadFailed": "โหลดภารกิจไม่สำเร็จ",
+            "statuses": {
+                "active": "ใช้งานอยู่",
+                "paused": "หยุดชั่วคราว",
+                "completed": "เสร็จสิ้น",
+                "failed": "ล้มเหลว"
+            }
         },
         "memoryPage": {
             "files": {
@@ -4987,7 +4993,7 @@
                     "inProgress": "กำลังดำเนินการ",
                     "completed": "เสร็จสิ้น",
                     "failed": "ล้มเหลว",
-                    "cancelled": "ยกเลิก"
+                    "cancelled": "ยกเลิกแล้ว"
                 }
             },
             "actions": {
@@ -5424,6 +5430,20 @@
                     "goalError": "เพิ่มคำขอสร้างเข้าคิวไม่สำเร็จ",
                     "goalCanceled": "ยกเลิกคำขอสร้างของ Work Agent แล้ว",
                     "cancelError": "ยกเลิกคำขอสร้างไม่สำเร็จ"
+                },
+                "statuses": {
+                    "pending": "รอดำเนินการ",
+                    "queued": "อยู่ในคิว",
+                    "planning": "กำลังวางแผน",
+                    "researching": "กำลังค้นคว้า",
+                    "generating": "กำลังสร้าง",
+                    "writing": "กำลังเขียน",
+                    "running": "กำลังทำงาน",
+                    "waiting-for-approval": "รออนุมัติ",
+                    "completed": "เสร็จสิ้น",
+                    "canceled": "ยกเลิกแล้ว",
+                    "rejected": "ถูกปฏิเสธ",
+                    "failed": "ล้มเหลว"
                 }
             },
             "data": {

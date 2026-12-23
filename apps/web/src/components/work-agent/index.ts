@@ -10,6 +10,7 @@ export { MoneyField } from './money-field';
 export { NumberField } from './number-field';
 export { StatusPill, STATUS_STYLES } from './status-pill';
 export { ToggleRow } from './toggle-row';
+export { WorkAgentStatusPill } from './work-agent-status-pill';
 // Phase 4 PR L — cadence string ⇄ minutes helpers + display defaults.
 export {
     DEFAULT_AUTOBUILD_THROTTLE,
