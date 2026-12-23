@@ -30,13 +30,15 @@ Entries are ordered newest first and paginated **25 to a page**. In the Log view
 
 ### Columns
 
-| Column          | What it holds                                                                                                                                     |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Date / Time** | When the entry was recorded.                                                                                                                      |
-| **Work**        | The Work it belongs to, as a link. Account-level events (login, signup) show `—`.                                                                 |
-| **Type**        | The kind of event.                                                                                                                                |
-| **Summary**     | A one-line description. A completed generation summarises what it added and changed, or reports no item changes — with the item total either way. |
-| **Status**      | Pending, In Progress, Completed, Failed, or Cancelled.                                                                                            |
+| Column          | What it holds                                                                                                                                                                                                                                   |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Date / Time** | When the entry was recorded.                                                                                                                                                                                                                    |
+| **Work**        | The Work it belongs to, as a link. Account-level events (login, signup) show `—`.                                                                                                                                                               |
+| **Type**        | The kind of event.                                                                                                                                                                                                                              |
+| **Summary**     | A one-line description. A completed generation summarises what it added and changed, or reports no item changes — with the item total either way. Sign-ins, account changes and what happens to a Task are written in the language of the page. |
+| **Status**      | Pending, In Progress, Completed, Failed, or Cancelled.                                                                                                                                                                                          |
+
+A Task row starts with the title of its Task, or with "A Task" on an older entry that stored no title. Click it to open the Task in its own workspace. It is plain text when the entry records the deletion of the Task, and when the Task cannot be opened from where you are, for example a personal Task seen from an organization's Activity page.
 
 Click any row to expand it. The panel shows the exact **Action**, the status, the creation time, and — when the entry carries them — **Details**, **Metadata**, and a **Raw JSON** dump. While an expanded row is still **In Progress**, the platform re-fetches that one entry every 3 seconds (paused when the tab is hidden); for a running generation that is where **Live Logs** stream in.
 
@@ -72,18 +74,20 @@ The "Showing 1 to 25 of …" line below the list _does_ give you the filtered to
 
 ## Filters
 
-| Filter     | What it matches                                                                               |
-| ---------- | --------------------------------------------------------------------------------------------- |
-| **Search** | The entry's summary **or** the Work's name. Case-insensitive, matches anywhere in the text.   |
-| **Type**   | One event type, chosen from the dropdown.                                                     |
-| **Status** | Pending, In Progress, Completed, Failed, or Cancelled — the same values as the summary cards. |
+| Filter     | What it matches                                                                                    |
+| ---------- | -------------------------------------------------------------------------------------------------- |
+| **Search** | The entry's stored summary **or** the Work's name. Case-insensitive, matches anywhere in the text. |
+| **Type**   | One event type, chosen from the dropdown.                                                          |
+| **Status** | Pending, In Progress, Completed, Failed, or Cancelled — the same values as the summary cards.      |
 
 The three combine with AND: a search of `deploy` with Type **Deployment** and Status **Failed** returns only failed deployments whose summary or Work name contains "deploy". Search is applied after a short pause in typing, so results settle a moment after you stop. A **Clear filters** button appears next to the filters whenever any of them is set.
+
+Search reads the summary as it was stored, which is English. Where the list shows a sentence in another language, search for the English words, such as `signed in`, or for the name of the Work.
 
 The Type dropdown offers: Generation, Comparison, Deployment, Work Created, Work Updated, Work Deleted, Plugin Enabled, Plugin Disabled, Plugin Configured, Member Invited, Schedule Executed, Import, Login, Signup, Logout, Identity Connected, Identity Disconnected, Delegated Access, and Identity Provider Configured.
 
 :::caution The Type dropdown lists fewer types than the log records
-The platform records many more event kinds than the dropdown offers — item changes, settings updates, data-sync outcomes, template and knowledge-base events, member role changes, and schedule create/update/delete among them. Those entries appear normally in the list and in the export, but you cannot select them in the Type filter. Use **Search** to find them by their summary text.
+The platform records many more event kinds than the dropdown offers — item changes, settings updates, data-sync outcomes, template and knowledge-base events, member role changes, and schedule create/update/delete among them. Those entries appear normally in the list and in the export, but you cannot select them in the Type filter. Use **Search** to find them by their stored summary.
 
 Each of these entries still carries a readable badge in the language of the page: a member role change reads **Role Changed**, and a signup on a deployed site reads **Website User Registered**.
 :::
@@ -100,14 +104,14 @@ The underlying API accepts a date range, but the Activity page never sends one a
 
 It exports **every matching row, not just the current page**, with these six columns:
 
-| Column          | Contents                                                         |
-| --------------- | ---------------------------------------------------------------- |
-| **Date**        | Full ISO 8601 timestamp in UTC, e.g. `2026-08-14T09:31:07.482Z`. |
-| **Action Type** | The event type as a raw value (`generation`, `work_created`, …). |
-| **Action**      | The specific action recorded for the entry.                      |
-| **Status**      | `pending`, `in_progress`, `completed`, `failed`, or `cancelled`. |
-| **Work**        | The Work's name, or empty for account-level events.              |
-| **Summary**     | The same one-line summary shown in the list.                     |
+| Column          | Contents                                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| **Date**        | Full ISO 8601 timestamp in UTC, e.g. `2026-08-14T09:31:07.482Z`.                            |
+| **Action Type** | The event type as a raw value (`generation`, `work_created`, …).                            |
+| **Action**      | The specific action recorded for the entry.                                                 |
+| **Status**      | `pending`, `in_progress`, `completed`, `failed`, or `cancelled`.                            |
+| **Work**        | The Work's name, or empty for account-level events.                                         |
+| **Summary**     | The summary as it was stored, in English. The list can show it in the language of the page. |
 
 Two things about the file are worth knowing before you open it:
 
