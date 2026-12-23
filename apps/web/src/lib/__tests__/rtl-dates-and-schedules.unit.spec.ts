@@ -23,8 +23,10 @@ const VALUES_IN_A_SENTENCE = [
 /** What a person or an Agent wrote starts where its own language starts. */
 const TEXTS_SOMEBODY_WROTE = [
     'components/agents/MessageDetail.tsx',
+    'components/ai/ChatToolResult.tsx',
     'components/ai/canvas/components.tsx',
     'components/approvals/ApprovalsQueue.tsx',
+    'components/catalog/WorkflowRunTrace.tsx',
     'components/common/composer/AttachmentPreview.tsx',
     'components/goals/GoalResultsPanel.tsx',
     'components/markdown/MarkdownContent.tsx',
