@@ -251,7 +251,7 @@ export function TaskDetailClient({
                     setMessages((prev) => [...prev, message]);
                     setDraft('');
                 } catch (err) {
-                    setPostError(readableErrorMessage(err, 'Failed to post'));
+                    setPostError(readableErrorMessage(err, t('postFailed')));
                 }
             })();
         });
@@ -259,18 +259,19 @@ export function TaskDetailClient({
 
     const handleTransition = (to: TaskStatus) => {
         if (to === currentStatus) return;
+        const transitionFailed = tTasks('board.transitionFailed');
         setTransitionError(null);
         startTransition(() => {
             void (async () => {
                 try {
                     const result = await transitionTaskBoardAction(task.id, to);
                     if (!result.ok) {
-                        setTransitionError(taskRefusalText(result, tRefusal, 'Transition failed'));
+                        setTransitionError(taskRefusalText(result, tRefusal, transitionFailed));
                         return;
                     }
                     setCurrentStatus(result.task.status);
                 } catch (err) {
-                    setTransitionError(readableErrorMessage(err, 'Transition failed'));
+                    setTransitionError(readableErrorMessage(err, transitionFailed));
                 }
             })();
         });

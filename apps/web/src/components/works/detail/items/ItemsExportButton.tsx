@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { Download, FileText, FileSpreadsheet, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -10,6 +11,7 @@ import {
     DropdownMenuContent,
     DropdownMenuItem,
 } from '@/components/ui/dropdown-menu';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 import { cn } from '@/lib/utils/cn';
 import { downloadFromUrl } from './downloadFromUrl';
 
@@ -29,6 +31,7 @@ type DownloadFormat = 'csv' | 'xlsx';
  * menu items while a download is in flight, and surface a toast on error.
  */
 export function ItemsExportButton({ workId }: ItemsExportButtonProps) {
+    const t = useTranslations('dashboard.workDetail.items.export');
     const [enabled, setEnabled] = useState<boolean | null>(null);
     const [downloading, setDownloading] = useState<DownloadFormat | null>(null);
 
@@ -56,6 +59,12 @@ export function ItemsExportButton({ workId }: ItemsExportButtonProps) {
         return null;
     }
 
+    function exportFailure(error: unknown): string {
+        const reason = readableErrorMessage(error, '');
+        if (!reason) return t('failed');
+        return t('failedWith', { reason });
+    }
+
     const handleDownload = async (format: DownloadFormat) => {
         if (downloading) {
             return;
@@ -64,9 +73,7 @@ export function ItemsExportButton({ workId }: ItemsExportButtonProps) {
         try {
             await downloadFromUrl(`/api/works/${workId}/export-items?format=${format}`);
         } catch (error) {
-            toast.error(
-                error instanceof Error ? `Export failed: ${error.message}` : 'Export failed',
-            );
+            toast.error(exportFailure(error));
         } finally {
             setDownloading(null);
         }
@@ -95,7 +102,7 @@ export function ItemsExportButton({ workId }: ItemsExportButtonProps) {
                         ) : (
                             <Download className="w-4 h-4" />
                         )}
-                        {isBusy ? 'Exporting…' : 'Export'}
+                        {isBusy ? t('exporting') : t('label')}
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
@@ -105,7 +112,7 @@ export function ItemsExportButton({ workId }: ItemsExportButtonProps) {
                         ) : (
                             <FileText className="w-4 h-4 mr-2" />
                         )}
-                        {downloading === 'csv' ? 'Downloading CSV…' : 'CSV'}
+                        {downloading === 'csv' ? t('downloadingCsv') : 'CSV'}
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => handleDownload('xlsx')} disabled={isBusy}>
                         {downloading === 'xlsx' ? (
@@ -113,7 +120,7 @@ export function ItemsExportButton({ workId }: ItemsExportButtonProps) {
                         ) : (
                             <FileSpreadsheet className="w-4 h-4 mr-2" />
                         )}
-                        {downloading === 'xlsx' ? 'Downloading Excel…' : 'Excel (.xlsx)'}
+                        {downloading === 'xlsx' ? t('downloadingExcel') : 'Excel (.xlsx)'}
                     </DropdownMenuItem>
                 </DropdownMenuContent>
             </DropdownMenu>

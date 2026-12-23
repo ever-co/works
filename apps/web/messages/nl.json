@@ -3053,7 +3053,8 @@
                 "openAgent": "Deze Agent openen",
                 "extraRepos": "Ook in",
                 "extraReposUpdateError": "Bijwerken van de extra repositories mislukt",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Het bericht kon niet worden verzonden. Probeer het opnieuw."
             },
             "recurring": {
                 "section": "Terugkerend schema",
@@ -7639,7 +7640,16 @@
                 "warningsTitle": "Voltooid met waarschuwingen",
                 "viewDetails": "Generatiedetails bekijken",
                 "syncErrorLabel": "Synchronisatiefout",
-                "syncErrorTitle": "Configuratiesynchronisatie mislukt"
+                "syncErrorTitle": "Configuratiesynchronisatie mislukt",
+                "actions": {
+                    "configureAi": "AI-provider instellen",
+                    "connectGithub": "GitHub verbinden",
+                    "updateGit": "Git-instellingen wijzigen",
+                    "viewBudgets": "Gebruik en budgetten bekijken",
+                    "openPlugins": "Naar plug-ins"
+                },
+                "copy": "Fout kopiëren",
+                "copied": "Gekopieerd!"
             }
         },
         "workList": {
@@ -8793,6 +8803,14 @@
                         "rowErrors": "Fouten per rij",
                         "rowError": "<strong>Rij {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Exporteren",
+                    "exporting": "Wordt geëxporteerd…",
+                    "downloadingCsv": "CSV wordt gedownload…",
+                    "downloadingExcel": "Excel wordt gedownload…",
+                    "failed": "Exporteren mislukt",
+                    "failedWith": "Exporteren mislukt: {reason}"
                 }
             },
             "generator": {
@@ -9995,7 +10013,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Deployment-status laden...",
-                    "openWebsite": "Website openen"
+                    "openWebsite": "Website openen",
+                    "states": {
+                        "initializing": {
+                            "title": "Deployment wordt voorbereid",
+                            "message": "De omgeving voor de deployment wordt klaargezet."
+                        },
+                        "queued": {
+                            "title": "In wachtrij",
+                            "message": "Er wordt gewacht tot de workflow voor de deployment start."
+                        },
+                        "building": {
+                            "title": "Wordt gebouwd",
+                            "message": "De containerimage wordt gebouwd en naar het register geüpload."
+                        },
+                        "ready": {
+                            "title": "Deployment geslaagd",
+                            "message": "Je website staat online."
+                        },
+                        "error": {
+                            "title": "Deployment mislukt",
+                            "message": "De workflow voor de deployment is met een fout geëindigd. Bekijk de details in de logs van GitHub Actions in de repository van de website."
+                        },
+                        "canceled": {
+                            "title": "Deployment geannuleerd",
+                            "message": "De deployment is geannuleerd."
+                        },
+                        "timeout": {
+                            "title": "Deployment duurde te lang",
+                            "message": "De deployment duurde te lang. Mogelijk is het cluster nog bezig met uitrollen."
+                        },
+                        "unknown": {
+                            "title": "Status onbekend",
+                            "message": "Nog geen recente deployments."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Geen deploy-provider",
@@ -10611,7 +10663,9 @@
                         "deleteConfirmInstruction": "Typ \"{name}\" om te bevestigen. Dit kan niet ongedaan worden gemaakt.",
                         "deleteConfirmInput": "Documentnaam",
                         "deleteCancel": "Annuleren",
-                        "deleteConfirm": "Verwijderen"
+                        "deleteConfirm": "Verwijderen",
+                        "duplicateFailed": "Het document kon niet worden gedupliceerd. Probeer het opnieuw.",
+                        "copyFailed": "Kon niet naar klembord kopiëren"
                     },
                     "search": {
                         "placeholder": "Kennisbankdocumenten doorzoeken…",
@@ -12295,7 +12349,8 @@
                     "showingOrgRepos": "Repositories tonen voor {org}",
                     "errors": {
                         "fetchFailed": "Fout bij laden repositories"
-                    }
+                    },
+                    "noDescription": "Geen beschrijving"
                 },
                 "chooseMode": {
                     "title": "Importmethode kiezen",
@@ -15919,7 +15974,12 @@
             "increment": "Verhogen",
             "decrement": "Verlagen",
             "yes": "Ja",
-            "no": "Nee"
+            "no": "Nee",
+            "listLoadFailed": "Deze lijst kon niet worden geladen. Probeer het opnieuw.",
+            "noMatches": "Geen resultaten voor “{query}”",
+            "nothingToChoose": "Er is niets om uit te kiezen",
+            "customValue": "Eigen waarde invoeren…",
+            "setValue": "Toepassen"
         },
         "theme": {
             "toggle": "Thema wisselen",
@@ -16045,7 +16105,8 @@
                 "reading": "Bestand lezen…",
                 "truncated": "De eerste {size} van dit bestand worden getoond.",
                 "unreadable": "Dit bestand kan niet worden gelezen."
-            }
+            },
+            "dropHint": "Zet hier bestanden of een map neer om ze bij te voegen"
         },
         "uploadErrors": {
             "aborted": "Upload afgebroken",

@@ -28,7 +28,7 @@ type FetchState =
     | { status: 'idle' }
     | { status: 'loading' }
     | { status: 'ready'; items: KbDocumentCommitDto[] }
-    | { status: 'error'; error: string };
+    | { status: 'error'; error: string | undefined };
 
 /**
  * EW-641 Phase 1B/d row 18c — restore-from-history dialog.
@@ -50,6 +50,8 @@ type FetchState =
  */
 export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistoryDialogProps) {
     const t = useTranslations('dashboard.workDetail.kb.history');
+    const tKb = useTranslations('dashboard.workDetail.kb');
+    const tUi = useTranslations('common.ui');
     const relativeTimeText = useRelativeTimeText();
     const router = useRouter();
     const [state, setState] = useState<FetchState>({ status: 'idle' });
@@ -73,7 +75,7 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
             if (!result.success || !result.data) {
                 setState({
                     status: 'error',
-                    error: result.error ?? 'Failed to load history',
+                    error: result.error,
                 });
                 return;
             }
@@ -95,13 +97,13 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                 commitSha: activeSha,
             });
             if (!result.success) {
-                setRestoreError(result.error ?? 'Restore failed');
+                setRestoreError(result.error ?? tKb('workbench.history.failed'));
                 return;
             }
             router.refresh();
             onClose();
         });
-    }, [activeSha, workId, docId, path, router, onClose]);
+    }, [activeSha, workId, docId, path, router, onClose, tKb]);
 
     if (!open) return null;
 
@@ -160,7 +162,9 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                             data-testid="kb-history-error"
                             className="px-3 py-6 text-center text-xs text-red-600 dark:text-red-400"
                         >
-                            {t('error', { error: state.error })}
+                            {state.error
+                                ? t('error', { error: state.error })
+                                : tUi('listLoadFailed')}
                         </p>
                     ) : null}
                     {state.status === 'ready' && state.items.length === 0 ? (

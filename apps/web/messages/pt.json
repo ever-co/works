@@ -3053,7 +3053,8 @@
                 "openAgent": "Abrir este Agente",
                 "extraRepos": "Também em",
                 "extraReposUpdateError": "Falha ao atualizar os repositórios adicionais",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Não foi possível enviar a mensagem. Tente novamente."
             },
             "recurring": {
                 "section": "Agenda recorrente",
@@ -7639,7 +7640,16 @@
                 "warningsTitle": "Concluído com avisos",
                 "viewDetails": "Ver detalhes de geração",
                 "syncErrorLabel": "Erro de sincronização",
-                "syncErrorTitle": "Falha na sincronização de configuração"
+                "syncErrorTitle": "Falha na sincronização de configuração",
+                "actions": {
+                    "configureAi": "Configurar o provedor de IA",
+                    "connectGithub": "Conectar GitHub",
+                    "updateGit": "Alterar as configurações do Git",
+                    "viewBudgets": "Ver uso e orçamentos",
+                    "openPlugins": "Ir para os plugins"
+                },
+                "copy": "Copiar o erro",
+                "copied": "Copiado!"
             }
         },
         "workList": {
@@ -8793,6 +8803,14 @@
                         "rowErrors": "Erros por linha",
                         "rowError": "<strong>Linha {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "Exportar",
+                    "exporting": "Exportando…",
+                    "downloadingCsv": "Baixando CSV…",
+                    "downloadingExcel": "Baixando Excel…",
+                    "failed": "Falha na exportação",
+                    "failedWith": "Falha na exportação: {reason}"
                 }
             },
             "generator": {
@@ -9995,7 +10013,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "Carregando o status da implantação...",
-                    "openWebsite": "Abrir site"
+                    "openWebsite": "Abrir site",
+                    "states": {
+                        "initializing": {
+                            "title": "Preparando a implantação",
+                            "message": "Preparando o ambiente de implantação."
+                        },
+                        "queued": {
+                            "title": "Na fila",
+                            "message": "Aguardando o início do fluxo de trabalho de implantação."
+                        },
+                        "building": {
+                            "title": "Compilando",
+                            "message": "Criando a imagem do contêiner e enviando-a para o registro."
+                        },
+                        "ready": {
+                            "title": "Implantado com sucesso",
+                            "message": "Seu site está no ar."
+                        },
+                        "error": {
+                            "title": "Falha na implantação",
+                            "message": "O fluxo de trabalho de implantação terminou com um erro. Consulte os logs do GitHub Actions no repositório do site para ver os detalhes."
+                        },
+                        "canceled": {
+                            "title": "Implantação cancelada",
+                            "message": "A implantação foi cancelada."
+                        },
+                        "timeout": {
+                            "title": "Tempo de implantação esgotado",
+                            "message": "A implantação demorou demais para terminar. O cluster ainda pode estar aplicando as mudanças."
+                        },
+                        "unknown": {
+                            "title": "Status desconhecido",
+                            "message": "Ainda não há implantações recentes."
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "Nenhum Provedor de Implantação",
@@ -10611,7 +10663,9 @@
                         "deleteConfirmInstruction": "Digite \"{name}\" para confirmar. Esta ação não pode ser desfeita.",
                         "deleteConfirmInput": "Nome do documento",
                         "deleteCancel": "Cancelar",
-                        "deleteConfirm": "Excluir"
+                        "deleteConfirm": "Excluir",
+                        "duplicateFailed": "Não foi possível duplicar o documento. Tente novamente.",
+                        "copyFailed": "Não foi possível copiar para a área de transferência"
                     },
                     "search": {
                         "placeholder": "Pesquisar documentos da base de conhecimento…",
@@ -12295,7 +12349,8 @@
                     "showingOrgRepos": "Mostrando repositórios para {org}",
                     "errors": {
                         "fetchFailed": "Falha ao carregar repositórios"
-                    }
+                    },
+                    "noDescription": "Sem descrição"
                 },
                 "chooseMode": {
                     "title": "Escolher Método de Importação",
@@ -15919,7 +15974,12 @@
             "increment": "Incrementar",
             "decrement": "Decrementar",
             "yes": "Sim",
-            "no": "Não"
+            "no": "Não",
+            "listLoadFailed": "Não foi possível carregar esta lista. Tente novamente.",
+            "noMatches": "Nenhum resultado para “{query}”",
+            "nothingToChoose": "Nenhuma opção disponível",
+            "customValue": "Inserir um valor personalizado…",
+            "setValue": "Aplicar"
         },
         "theme": {
             "toggle": "Alternar tema",
@@ -16045,7 +16105,8 @@
                 "reading": "Lendo arquivo…",
                 "truncated": "Mostrando os primeiros {size} deste arquivo.",
                 "unreadable": "Não foi possível ler este arquivo."
-            }
+            },
+            "dropHint": "Solte arquivos ou uma pasta para anexar"
         },
         "uploadErrors": {
             "aborted": "Envio cancelado",

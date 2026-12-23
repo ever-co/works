@@ -3053,7 +3053,8 @@
                 "openAgent": "เปิดเอเจนต์นี้",
                 "extraRepos": "คลังข้อมูลเพิ่มเติม",
                 "extraReposUpdateError": "อัปเดตคลังข้อมูลเพิ่มเติมไม่สำเร็จ",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "ส่งข้อความไม่สำเร็จ ลองอีกครั้ง"
             },
             "recurring": {
                 "section": "กำหนดการทำซ้ำ",
@@ -7639,7 +7640,16 @@
                 "warningsTitle": "เสร็จสิ้นพร้อมคำเตือน",
                 "viewDetails": "ดูรายละเอียดการสร้าง",
                 "syncErrorLabel": "ข้อผิดพลาดการซิงค์",
-                "syncErrorTitle": "การซิงค์การกำหนดค่าล้มเหลว"
+                "syncErrorTitle": "การซิงค์การกำหนดค่าล้มเหลว",
+                "actions": {
+                    "configureAi": "ตั้งค่าผู้ให้บริการ AI",
+                    "connectGithub": "เชื่อมต่อ GitHub",
+                    "updateGit": "เปลี่ยนการตั้งค่า Git",
+                    "viewBudgets": "ดูการใช้งานและงบประมาณ",
+                    "openPlugins": "ไปที่ปลั๊กอิน"
+                },
+                "copy": "คัดลอกข้อผิดพลาด",
+                "copied": "คัดลอกแล้ว!"
             }
         },
         "workList": {
@@ -8793,6 +8803,14 @@
                         "rowErrors": "ข้อผิดพลาดรายแถว",
                         "rowError": "<strong>แถว {row}:</strong> {message}"
                     }
+                },
+                "export": {
+                    "label": "ส่งออก",
+                    "exporting": "กำลังส่งออก…",
+                    "downloadingCsv": "กำลังดาวน์โหลด CSV…",
+                    "downloadingExcel": "กำลังดาวน์โหลด Excel…",
+                    "failed": "ส่งออกไม่สำเร็จ",
+                    "failedWith": "ส่งออกไม่สำเร็จ: {reason}"
                 }
             },
             "generator": {
@@ -9995,7 +10013,41 @@
             "deploy": {
                 "progress": {
                     "loadingStatus": "กำลังโหลดสถานะการปรับใช้...",
-                    "openWebsite": "เปิดเว็บไซต์"
+                    "openWebsite": "เปิดเว็บไซต์",
+                    "states": {
+                        "initializing": {
+                            "title": "กำลังเตรียมการปรับใช้",
+                            "message": "กำลังตั้งค่าสภาพแวดล้อมสำหรับการปรับใช้"
+                        },
+                        "queued": {
+                            "title": "อยู่ในคิว",
+                            "message": "กำลังรอให้เวิร์กโฟลว์การปรับใช้เริ่มทำงาน"
+                        },
+                        "building": {
+                            "title": "กำลังสร้าง",
+                            "message": "กำลังสร้างอิมเมจคอนเทนเนอร์และส่งไปยังรีจิสทรี"
+                        },
+                        "ready": {
+                            "title": "ปรับใช้สำเร็จ",
+                            "message": "เว็บไซต์ของคุณออนไลน์แล้ว"
+                        },
+                        "error": {
+                            "title": "การปรับใช้ล้มเหลว",
+                            "message": "เวิร์กโฟลว์การปรับใช้สิ้นสุดลงด้วยข้อผิดพลาด ดูรายละเอียดได้ในบันทึกของ GitHub Actions ในที่เก็บของเว็บไซต์"
+                        },
+                        "canceled": {
+                            "title": "ยกเลิกการปรับใช้แล้ว",
+                            "message": "การปรับใช้ถูกยกเลิกแล้ว"
+                        },
+                        "timeout": {
+                            "title": "การปรับใช้หมดเวลา",
+                            "message": "การปรับใช้ใช้เวลานานเกินไป คลัสเตอร์อาจยังดำเนินการอยู่"
+                        },
+                        "unknown": {
+                            "title": "ไม่ทราบสถานะ",
+                            "message": "ยังไม่มีการปรับใช้ล่าสุด"
+                        }
+                    }
                 },
                 "noProviderAlert": {
                     "title": "ไม่มีผู้ให้บริการการปรับใช้",
@@ -10611,7 +10663,9 @@
                         "deleteConfirmInstruction": "พิมพ์ \"{name}\" เพื่อยืนยัน การดำเนินการนี้ย้อนกลับไม่ได้",
                         "deleteConfirmInput": "ชื่อเอกสาร",
                         "deleteCancel": "ยกเลิก",
-                        "deleteConfirm": "ลบ"
+                        "deleteConfirm": "ลบ",
+                        "duplicateFailed": "ทำสำเนาเอกสารไม่สำเร็จ ลองอีกครั้ง",
+                        "copyFailed": "ไม่สามารถคัดลอกไปยังคลิปบอร์ด"
                     },
                     "search": {
                         "placeholder": "ค้นหาเอกสารในฐานความรู้…",
@@ -12295,7 +12349,8 @@
                     "showingOrgRepos": "แสดงรีโพซิทอรีของ {org}",
                     "errors": {
                         "fetchFailed": "ไม่สามารถโหลดรีโพซิทอรีได้"
-                    }
+                    },
+                    "noDescription": "ไม่มีคำอธิบาย"
                 },
                 "chooseMode": {
                     "title": "เลือกวิธีนำเข้า",
@@ -15919,7 +15974,12 @@
             "increment": "เพิ่ม",
             "decrement": "ลด",
             "yes": "ใช่",
-            "no": "ไม่"
+            "no": "ไม่",
+            "listLoadFailed": "โหลดรายการนี้ไม่สำเร็จ ลองอีกครั้ง",
+            "noMatches": "ไม่พบรายการที่ตรงกับ “{query}”",
+            "nothingToChoose": "ไม่มีตัวเลือก",
+            "customValue": "ป้อนค่าที่กำหนดเอง…",
+            "setValue": "ตั้งค่า"
         },
         "theme": {
             "toggle": "สลับธีม",
@@ -16045,7 +16105,8 @@
                 "reading": "กำลังอ่านไฟล์…",
                 "truncated": "แสดง {size} แรกของไฟล์นี้",
                 "unreadable": "อ่านไฟล์นี้ไม่ได้"
-            }
+            },
+            "dropHint": "วางไฟล์หรือโฟลเดอร์เพื่อแนบ"
         },
         "uploadErrors": {
             "aborted": "ยกเลิกการอัปโหลดแล้ว",

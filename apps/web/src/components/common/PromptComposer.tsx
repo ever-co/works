@@ -1385,7 +1385,7 @@ export function PromptComposer({
                                 aria-hidden="true"
                             />
                             <p className="text-sm font-medium text-text dark:text-text-dark">
-                                Drop files or a folder to attach
+                                {tComposer('dropHint')}
                             </p>
                         </div>
                     </div>
