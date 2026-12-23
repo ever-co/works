@@ -227,6 +227,44 @@ describe('AgentsSkillsTasksImportService: restoring Tasks', () => {
         ]);
     });
 
+    it('writes the chat of many Tasks together, and a message that fails loses only itself', async () => {
+        const { svc, taskChat } = makeSvc();
+        taskChat.insertMany.mockImplementation(async (rows: unknown[]) => {
+            const bodies = (rows as Array<{ body: string }>).map((row) => row.body);
+            if (bodies.includes('Lost on the way.')) {
+                throw new Error('value too long');
+            }
+            return rows.length;
+        });
+
+        const summary = await svc.importTail(
+            'u1',
+            tailOf([
+                makeTask({
+                    slug: 'T-1',
+                    chat: [chatMessage('Booked the room.'), chatMessage('Thanks!')],
+                }),
+                makeTask({
+                    slug: 'T-2',
+                    chat: [chatMessage('Lost on the way.'), chatMessage('Sent.')],
+                }),
+            ]),
+            { importTasks: true },
+        );
+
+        const firstWrite = taskChat.insertMany.mock.calls[0][0] as Array<{ taskId: string }>;
+        expect(firstWrite.map((row) => row.taskId)).toEqual([
+            't-new-1',
+            't-new-1',
+            't-new-2',
+            't-new-2',
+        ]);
+        expect(taskChat.insertMany).toHaveBeenCalledTimes(5);
+        expect(summary.tasks.leftBehind).toEqual([
+            'Task T-2: imported without 1 of its 2 chat messages',
+        ]);
+    });
+
     it('puts a Task under its parent from the same file, whatever their order', async () => {
         const { svc, tasksService } = makeSvc();
 

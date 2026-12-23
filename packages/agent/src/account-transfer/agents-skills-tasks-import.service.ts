@@ -25,6 +25,7 @@ import {
     type RestoredParts,
 } from './imported-task-losses';
 import { inOldNumberOrder, restoredChatRows, restoredStatus, restoredTime } from './restored-task';
+import { ImportedChatWriter } from './imported-chat-writer';
 import type { TaskStatus } from '../entities/task.entity';
 
 /** Per-Task isolation override values (drop-if-unrecognized on import). */
@@ -380,6 +381,7 @@ export class AgentsSkillsTasksImportService {
         // are resolved once every Task of the file exists (linkParents).
         const createdTasks: CreatedTask[] = [];
         const now = new Date();
+        const chat = this.chatWriter();
         for (const task of inOldNumberOrder(tasks)) {
             try {
                 // User-authored Task settings round-trip with the same
@@ -425,11 +427,11 @@ export class AgentsSkillsTasksImportService {
                     this.finishTimeOptions(keptStatus, finishedAt),
                 );
                 summary.tasks.imported += 1;
-                const chatMessages = await this.restoreChat(userId, created.id, task, now);
+                const chatRows = restoredChatRows(created.id, userId, task.chat, now);
+                await chat?.add(created.id, chatRows);
                 const restored: RestoredParts = {
                     ...NOTHING_RESTORED,
                     status: keptStatus !== undefined,
-                    chatMessages,
                     extraRepos: extraRepos?.length ?? 0,
                 };
                 createdTasks.push({
@@ -444,6 +446,7 @@ export class AgentsSkillsTasksImportService {
                 summary.tasks.errors.push(`${task.slug}: ${msg}`);
             }
         }
+        await this.finishChat(chat, createdTasks);
         await this.linkParents(userId, createdTasks);
         await this.assignImportedAgents(userId, createdTasks, agentIdsBySource);
         await this.keepFinishTimes(createdTasks);
@@ -529,30 +532,34 @@ export class AgentsSkillsTasksImportService {
         }
     }
 
+    /** The writer of the imported Tasks' chat, when this runtime can write chat messages. */
+    private chatWriter(): ImportedChatWriter | undefined {
+        if (!this.taskChatMessages) {
+            return undefined;
+        }
+        return new ImportedChatWriter(this.taskChatMessages);
+    }
+
     /**
-     * Writes an imported Task's chat in groups and returns how many messages went in. A
-     * failure keeps the Task and leaves its chat listed as left behind.
+     * Writes the rest of the chat and counts, for each Task, the messages it got back. A
+     * message that cannot be written keeps its Task and is listed as left behind.
      */
-    private async restoreChat(
-        userId: string,
-        taskId: string,
-        task: ExportedTask,
-        now: Date,
-    ): Promise<number> {
-        const repository = this.taskChatMessages;
-        if (!repository) {
-            return 0;
+    private async finishChat(
+        chat: ImportedChatWriter | undefined,
+        createdTasks: CreatedTask[],
+    ): Promise<void> {
+        if (!chat) {
+            return;
         }
-        const rows = restoredChatRows(taskId, userId, task.chat, now);
-        if (rows.length === 0) {
-            return 0;
+        await chat.flush();
+        for (const created of createdTasks) {
+            created.restored.chatMessages = chat.writtenFor(created.id);
         }
-        try {
-            return await repository.insertMany(rows);
-        } catch (err) {
-            const msg = err instanceof Error ? err.message : String(err);
-            this.logger.warn(`The chat of imported Task ${taskId} was not written: ${msg}`);
-            return 0;
+        const { count, reason } = chat.notWritten;
+        if (count > 0) {
+            this.logger.warn(
+                `${count} chat message(s) of imported Tasks were not written: ${reason}`,
+            );
         }
     }
 
