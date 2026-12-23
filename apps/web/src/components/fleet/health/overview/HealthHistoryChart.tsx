@@ -161,10 +161,7 @@ export function HealthHistoryChart({
             <>
                 <div className="h-48 w-full" aria-hidden="true" data-testid="fleet-history-plot">
                     <ResponsiveContainer width="100%" height="100%">
-                        <LineChart
-                            data={points}
-                            margin={{ top: 4, right: 8, left: -16, bottom: 0 }}
-                        >
+                        <LineChart data={points} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
                             <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
                             <XAxis
                                 dataKey="at"
@@ -176,8 +173,9 @@ export function HealthHistoryChart({
                             />
                             <YAxis
                                 domain={[0, 100]}
-                                tick={{ fontSize: 10 }}
-                                width={36}
+                                // The chart measures a label by its style: without it "100 %" breaks in two lines.
+                                tick={{ style: { fontSize: 10 } }}
+                                width={40}
                                 axisLine={false}
                                 tickLine={false}
                                 tickFormatter={(value: number) => t('valuePercent', { value })}

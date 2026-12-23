@@ -16,6 +16,7 @@
                 "invalidState": "Stato di autorizzazione non valido. Prova ad accedere di nuovo.",
                 "unsupportedProvider": "Questo provider di autenticazione non è supportato.",
                 "providerConflict": "Questo account del provider è già collegato a un altro utente. Usa un account diverso o contatta il supporto se questo è inaspettato.",
+                "existingAccountUnverified": "Esiste già un account con questa email, ma l’indirizzo non è mai stato verificato, quindi non possiamo collegarvi questo accesso. Se lo hai creato tu, accedi nel modo che avevi usato allora. In caso contrario, contatta il supporto.",
                 "callbackFailed": "Impossibile completare l'autenticazione. Riprova."
             },
             "resetPassword": {
@@ -102,39 +103,44 @@
             },
             "tabs": {
                 "password": "Password",
-                "magicLink": "Email me a link"
+                "magicLink": "Ricevi un link via email"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "Ti invieremo via email un link monouso per accedere. Non serve la password.",
+                "worksWhenUnverified": "Aprire il link dimostra che l’indirizzo è tuo, quindi funziona anche se non hai ancora confermato la tua email.",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "Invia link di accesso",
+                    "submitting": "Invio in corso..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "Controlla la tua posta in arrivo",
+                    "message": "Se esiste un account per {email}, abbiamo appena inviato un link di accesso. Scade tra 15 minuti.",
+                    "resend": "Invia un altro link"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "Non siamo riusciti a inviare il link di accesso. Riprova."
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "Accesso in corso",
+                    "loading": "Verifica del link di accesso in corso...",
+                    "errorTitle": "Questo link non può essere usato",
+                    "errorSubtitle": "Non siamo riusciti a farti accedere con questo link.",
+                    "errorBody": "Il tuo link di accesso non è valido o è scaduto. I link di accesso si possono usare una sola volta e restano validi per 15 minuti.",
+                    "requestNewLink": "Invia un nuovo link",
+                    "missingToken": "In questo link di accesso manca il token. Richiedine uno nuovo per continuare."
                 }
+            },
+            "accountDeleted": "Il tuo account è stato eliminato. Abbiamo inviato una conferma al tuo indirizzo email.",
+            "deleteAccount": {
+                "text": "Vuoi eliminare il tuo account?",
+                "link": "Richiedi un link di eliminazione"
             }
         },
         "forgotPassword": {
             "title": "Hai dimenticato la password?",
             "subtitle": "Nessun problema, ti invieremo le istruzioni per il reset",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "Controlla la tua email",
+            "successSubtitle": "Se esiste un account per quell’indirizzo, le istruzioni per resettare la password sono in arrivo",
             "form": {
                 "email": {
                     "label": "Indirizzo email",
@@ -144,8 +150,8 @@
                 "submitting": "Invio in corso..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "Istruzioni per il reset inviate, se l’account esiste",
+                "message": "Se esiste un account per {email}, abbiamo inviato lì le istruzioni per resettare la password. Se l’indirizzo non è registrato non arriverà nulla, quindi controlla che non contenga errori di battitura.",
                 "checkSpam": "Se non vedi l'email, controlla la cartella spam."
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "Link di Reset Non Valido",
                 "missingTokenMessage": "Il link di reset password non è valido o incompleto. Richiedi un nuovo reset password.",
                 "requestNewLink": "Richiedi Nuovo Link di Reset",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "Questo link di reset password è scaduto. I link di reset sono validi per un’ora. Richiedine uno nuovo per continuare.",
+                "invalidToken": "Questo link di reset password non è più valido. Potrebbe essere già stato usato, oppure un link più recente potrebbe averlo sostituito. Richiedine uno nuovo per continuare.",
+                "rateLimited": "Troppi tentativi in poco tempo. Attendi circa un minuto e riprova. Il tuo link di reset non è stato consumato e funziona ancora.",
+                "upstream": "Qualcosa è andato storto da parte nostra, non con il tuo link. Attendi un momento e riprova. Se la tua nuova password funziona già, accedi con quella."
             },
             "backToLogin": "Torna al login"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "Nome completo",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "Mario Rossi",
+                    "hint": "Deve contenere almeno {length} caratteri"
                 },
                 "email": {
                     "label": "Indirizzo email",
@@ -229,7 +235,7 @@
                     "termsLink": "Termini di Servizio",
                     "and": "e",
                     "privacyLink": "Informativa sulla privacy",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "Accetta prima i Termini di Servizio e l’Informativa sulla privacy"
                 },
                 "submit": "Crea account",
                 "submitting": "Creazione account in corso..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "Le password non corrispondono",
                 "passwordTooShort": "La password deve essere di almeno 8 caratteri",
                 "generic": "Si è verificato un errore. Riprova.",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "Accetta i Termini di Servizio e l’Informativa sulla privacy per continuare.",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "Impossibile caricare i termini",
+                    "message": "Non siamo riusciti a caricare i Termini di Servizio e l’Informativa sulla privacy che devi accettare, quindi la creazione di account è in pausa. Riprova tra poco.",
+                    "retry": "Riprova"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "Rinvia email di verifica",
+            "subtitle": "Inserisci il tuo indirizzo email e ti invieremo un nuovo link di verifica",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "Indirizzo email",
+                    "placeholder": "Inserisci la tua email"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "Invia email di verifica",
+                "submitting": "Invio in corso..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "Controlla la tua email",
+            "successSubtitle": "Se quell’indirizzo deve ancora essere verificato, un nuovo link è in arrivo",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "Link di verifica inviato, se l’account ne ha bisogno",
+                "message": "Se esiste un account per {email} e non è ancora verificato, abbiamo inviato lì un nuovo link di verifica. Se l’indirizzo non è registrato o è già verificato non arriverà nulla, quindi controlla che non contenga errori di battitura.",
+                "checkSpam": "Se non vedi l’email, controlla la cartella spam.",
+                "linkExpiry": "I link di verifica sono validi per 24 ore."
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "Non siamo riusciti a inviare l’email di verifica. Riprova."
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "Già verificato?",
+            "backToLogin": "Torna al login",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "Non hai un account?",
+                "link": "Iscriviti"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "Accesso a Ever ID effettuato come {email}",
                 "submit": "Crea account",
                 "cancel": "Annulla",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "Questo account verrà collegato a ever.co/{handle}"
             },
             "accountExists": {
                 "title": "Hai già un account Ever Works",
@@ -854,6 +860,11 @@
                 "bulkApprovedSkipped": "{approved} azioni approvate, {skipped} già decise",
                 "bulkApprovedExcluded": "Approvate {approved} azioni; {excluded} richiedono una decisione singola",
                 "error": "Qualcosa è andato storto. Riprova."
+            },
+            "seeAll": "Vedi tutte le decisioni",
+            "proposal": {
+                "fileEdit": "Nuova versione proposta di {file} ({bytes} byte): se approvi, viene scritta esattamente come mostrato",
+                "escalation": "Chiude la richiesta di intervento {id}. L’approvazione non riavvia il lavoro che era in attesa."
             }
         },
         "inbox": {
@@ -1048,7 +1059,7 @@
             "emailVerification": {
                 "title": "Verifica la tua email",
                 "description": "Abbiamo inviato un link di verifica al tuo indirizzo email. Controlla la cartella in arrivo e la spam.",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "Puoi continuare a usare il tuo account adesso, ma dovrai confermare questo indirizzo prima di poter accedere di nuovo. Ti abbiamo inviato un link via email: controlla la posta in arrivo e la cartella spam, oppure invialo di nuovo dalle Impostazioni profilo.",
                 "action": "Invia nuovamente l'email"
             },
             "verified": {
@@ -2550,7 +2561,7 @@
                     "previous": "Precedente",
                     "next": "Successivo"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "Sfoglia modelli"
             },
             "newDialog": {
                 "title": "Crea un nuovo Task",
@@ -2563,6 +2574,11 @@
                 "labelsPlaceholder": "separate da virgola",
                 "labelsTooLong": "Le etichette più lunghe di {max} caratteri vengono accorciate ai primi {max}.",
                 "descriptionTooLong": "Con un modello di workflow la descrizione può avere al massimo {max} caratteri (ora {count}). Accorciala.",
+                "dueDate": "Data di scadenza",
+                "startDate": "Data di inizio",
+                "estimateMinutes": "Stima (minuti)",
+                "errorStartAfterDue": "La data di inizio non può essere successiva alla data di scadenza.",
+                "errorEstimate": "La stima deve essere un numero intero di minuti compreso tra 0 e 525600.",
                 "labelsHint": "Separa più etichette con delle virgole.",
                 "labelsAutoHint": "Derivate dal titolo finché non le modifichi. Separa più etichette con delle virgole.",
                 "organize": "Organizza",
@@ -2583,27 +2599,27 @@
                 "createError": "Creazione dell'attività non riuscita",
                 "cancel": "Annulla",
                 "create": "Crea",
-                "acceptanceChecks": "Acceptance checks",
-                "acceptanceChecksHint": "Commands that must exit 0 before this Task's agent work can open a pull request. Leave empty to inherit the Work's default checks.",
-                "maxGateAttempts": "Max gate attempts",
-                "maxGateAttemptsInherit": "Inherit from Work",
-                "modeLabel": "What to create",
-                "modeBlank": "Blank task",
-                "modeTemplate": "From template",
-                "template": "Workflow template",
-                "templateOption": "{name} — {steps} steps",
-                "templatesEmpty": "No workflow templates available",
-                "templatesLoadError": "Failed to load workflow templates",
-                "templateRequired": "Pick a workflow template first.",
-                "branchName": "Branch name (optional)",
+                "acceptanceChecks": "Controlli di accettazione",
+                "acceptanceChecksHint": "Comandi che devono terminare con codice 0 prima che il lavoro dell’agente su questo Task possa aprire una pull request. Lascia vuoto per ereditare i controlli predefiniti del Work.",
+                "maxGateAttempts": "Tentativi massimi per gate",
+                "maxGateAttemptsInherit": "Eredita dal Work",
+                "modeLabel": "Cosa creare",
+                "modeBlank": "Task vuoto",
+                "modeTemplate": "Da modello",
+                "template": "Modello di workflow",
+                "templateOption": "{name}: {steps} passaggi",
+                "templatesEmpty": "Nessun modello di workflow disponibile",
+                "templatesLoadError": "Impossibile caricare i modelli di workflow",
+                "templateRequired": "Scegli prima un modello di workflow.",
+                "branchName": "Nome del branch (facoltativo)",
                 "branchNamePlaceholder": "feat/my-feature",
-                "willCreate": "Will create a parent Task plus {steps} sub-tasks:",
-                "stepApproval": "approval",
-                "featureName": "Feature name",
-                "featureDescription": "Feature description",
-                "createFromTemplate": "Create workflow",
-                "extraRepos": "Also work in",
-                "extraReposHint": "Optional. Repositories checked here are checked out next to the Work's repository when the task runs on one of your machines; each one that changes gets its own pull request. The agent's attached repositories are included automatically."
+                "willCreate": "Verrà creato un Task principale più {steps} sotto-task:",
+                "stepApproval": "approvazione",
+                "featureName": "Nome della funzionalità",
+                "featureDescription": "Descrizione della funzionalità",
+                "createFromTemplate": "Crea workflow",
+                "extraRepos": "Lavora anche in",
+                "extraReposHint": "Facoltativo. I repository selezionati qui vengono estratti accanto al repository del Work quando il task viene eseguito su una delle tue macchine; ogni repository modificato riceve la propria pull request. I repository allegati all’agente sono inclusi automaticamente."
             },
             "detail": {
                 "moveTo": "Sposta in",
@@ -2657,32 +2673,33 @@
                     "error": "Impossibile eliminare l'attività"
                 },
                 "runControls": {
-                    "title": "Run controls",
-                    "liveHint": "This run is live. Send a message to steer it — the agent picks it up between steps.",
-                    "fleetLiveHint": "This run is executing on a fleet node, which cannot take messages mid-run. If the agent needs you it pauses with a question in your Inbox; otherwise let it finish.",
-                    "parkedHint": "This run is parked. Resume it to continue the same session, optionally with a new instruction.",
-                    "waitingForAnswer": "The agent paused this run with a question for you.",
-                    "answerInInbox": "Answer it in the Inbox",
+                    "title": "Controlli dell’esecuzione",
+                    "liveHint": "Questa esecuzione è in corso. Invia un messaggio per indirizzarla: l’agente lo riceve tra un passaggio e l’altro.",
+                    "fleetLiveHint": "Questa esecuzione è in corso su un nodo Fleet, che non può ricevere messaggi durante l’esecuzione. Se l’agente ha bisogno di te, si mette in pausa con una domanda nella tua Inbox; altrimenti lasciala terminare.",
+                    "parkedHint": "Questa esecuzione è sospesa. Riprendila per continuare la stessa sessione, eventualmente con una nuova istruzione.",
+                    "waitingForAnswer": "L’agente ha messo in pausa questa esecuzione con una domanda per te.",
+                    "answerInInbox": "Rispondi nella Inbox",
                     "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
-                    "steerPlaceholder": "Message the running agent…",
-                    "resumePlaceholder": "Optional instruction to resume with…",
-                    "steer": "Steer",
-                    "interrupt": "Interrupt",
-                    "resume": "Resume",
-                    "attach": "Attach",
-                    "attachHint": "Open this run's live terminal session",
-                    "awaitingInput": "Awaiting input",
-                    "confirmInterrupt": "Ask this agent to stop after its current step? It will finish with a summary of the work done so far.",
-                    "steerInjected": "Message delivered to the running agent.",
-                    "steerNeedsNewRun": "That run already finished, so the message was not delivered. Mention the agent in the conversation to start a new run.",
-                    "interruptRequested": "Interrupt requested — the agent will stop after its current step.",
-                    "resumeDispatched": "Resumed — a new run is picking up the same session.",
-                    "resumeQueued": "Resume queued — it starts as soon as a concurrency slot frees up.",
-                    "genericError": "That run control could not be applied."
+                    "steerPlaceholder": "Scrivi all’agente in esecuzione…",
+                    "resumePlaceholder": "Istruzione facoltativa per la ripresa…",
+                    "steer": "Indirizza",
+                    "interrupt": "Interrompi",
+                    "resume": "Riprendi",
+                    "attach": "Collegati",
+                    "attachHint": "Apri la sessione di terminale in tempo reale di questa esecuzione",
+                    "awaitingInput": "In attesa di risposta",
+                    "confirmInterrupt": "Chiedere a questo agente di fermarsi dopo il passaggio corrente? Terminerà con un riepilogo del lavoro svolto finora.",
+                    "steerInjected": "Messaggio consegnato all’agente in esecuzione.",
+                    "steerNeedsNewRun": "Quell’esecuzione è già terminata, quindi il messaggio non è stato consegnato. Menziona l’agente nella conversazione per avviare una nuova esecuzione.",
+                    "interruptRequested": "Interruzione richiesta: l’agente si fermerà dopo il passaggio corrente.",
+                    "resumeDispatched": "Ripresa avviata: una nuova esecuzione riprende la stessa sessione.",
+                    "resumeQueued": "Ripresa in coda: parte non appena si libera uno slot di esecuzione simultanea.",
+                    "genericError": "Impossibile applicare questo controllo dell’esecuzione.",
+                    "allDecisions": "Vedi tutte le decisioni di questo Task"
                 },
-                "attachmentAttachAs": "Attach as",
+                "attachmentAttachAs": "Allega come",
                 "attachmentRoleInitial": "Input",
-                "attachmentRoleResult": "Result",
+                "attachmentRoleResult": "Risultato",
                 "missionNone": "Nessuna Missione",
                 "missionPlaceholder": "Seleziona una Missione…",
                 "missionUpdateError": "Impossibile aggiornare la Missione",
@@ -2693,8 +2710,8 @@
                 "openMission": "Apri questa Missione",
                 "openIdea": "Apri questa Idea",
                 "openAgent": "Apri questo Agente",
-                "extraRepos": "Also in",
-                "extraReposUpdateError": "Failed to update the extra repositories",
+                "extraRepos": "Anche in",
+                "extraReposUpdateError": "Impossibile aggiornare i repository aggiuntivi",
                 "systemAuthor": "Ever Works"
             },
             "recurring": {
@@ -2833,10 +2850,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "Gate superato",
+                "red": "Gate non superato",
+                "skipped": "Gate saltato",
+                "none": "Nessun controllo"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",
@@ -2938,10 +2955,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "Attività",
+                "empty": "Nessuna attività registrata per questo Task finora.",
+                "viewRuns": "Vedi esecuzioni",
+                "truncated": "Visualizzazione di {shown} voci su {total}"
             },
             "templates": {
                 "workflowsSection": "My workflows",
@@ -2954,10 +2971,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "Caricamento dei repository…",
+                "loadError": "Impossibile caricare i tuoi repository.",
+                "empty": "Ancora nessun repository nel tuo registro.",
+                "emptyLink": "Aggiungine uno in Impostazioni → Repository"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",
@@ -2968,7 +2985,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "Hai già {count, plural, one {# pull request aperta} other {# pull request aperte}} su {upstream}.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -3244,8 +3261,8 @@
                 "installFailed": "Installazione non riuscita"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
-                "new": "New Skill",
+                "summary": "{count, plural, =0 {Ancora nessuna competenza scritta a mano.} one {# competenza scritta a mano.} other {# competenze scritte a mano.}}",
+                "new": "Nuova Competenza",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
@@ -3616,26 +3633,26 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "Spesa attuale",
+            "cap": "Limite mensile",
+            "noCap": "Nessun limite impostato",
+            "percentUsed": "{percent}% utilizzato",
+            "blocked": "Limite superato: bloccato",
+            "overCap": "Limite superato",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "Vengono mostrati i tuoi 100 Works più recenti: apri la pagina Works per l’elenco completo.",
+                "title": "Works allegati",
+                "empty": "Nessun Work è ancora allegato a questa Missione. Allegane uno qui sotto.",
+                "attachTitle": "Allega un Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "Seleziona un Work",
+                "relationLabel": "Relazione",
+                "attach": "Allega",
+                "detach": "Scollega",
                 "detachDialog": {
                     "title": "Scollegare questo Lavoro?",
                     "body": "{title} verrà rimosso da questa Missione. Il Lavoro stesso non viene mai modificato — questa azione rimuove solo il riferimento.",
@@ -3644,59 +3661,59 @@
                     "detaching": "Scollegamento…",
                     "error": "Impossibile scollegare il Lavoro"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "Non hai ancora Works da allegare.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Ha creato",
+                    "improves": "Migliora",
+                    "operates": "Gestisce",
+                    "markets": "Commercializza",
+                    "researches": "Studia",
+                    "retires": "Dismette"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "Work allegato",
+                    "attachError": "Impossibile allegare il Work",
+                    "detached": "Work scollegato",
+                    "detachError": "Impossibile scollegare il Work"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "Torna alle Missioni",
             "tabs": {
                 "overview": "Panoramica",
                 "tasks": "Attività",
                 "agents": "Agenti"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "Programmata",
+                "oneShot": "Singola",
+                "cloned": "Clonata",
+                "clonedTooltip": "Questa Missione è un fork completo di un’altra"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "Impostazioni della Missione",
+                "guardrails": "Sostituzione dei guardrail",
+                "liveRuns": "Esecuzioni in corso",
+                "ideas": "Idee",
+                "relatedWorks": "Works correlati",
+                "inheritedWorks": "Works correlati (ereditati)",
+                "activity": "Attività",
+                "spend": "Spesa nel tempo"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "Programmazione (cron, UTC)",
+                "autoBuildWorks": "Costruisci automaticamente i Works dalle Idee generate",
+                "capInherit": "Eredita il limite predefinito dell’utente",
+                "outstandingCap": "Limite di Idee in sospeso (-1 = illimitato)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "Modifica",
+                "saveSettings": "Salva impostazioni",
+                "pause": "Metti in pausa",
+                "resume": "Riprendi",
+                "complete": "Completa",
+                "delete": "Elimina",
+                "runNow": "Esegui ora",
+                "clone": "Clona"
             },
             "deleteDialog": {
                 "title": "Eliminare questa Missione?",
@@ -3707,79 +3724,79 @@
                 "error": "Impossibile eliminare la Missione"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "Modifica Missione",
                 "description": "Modifica il titolo e la descrizione. La descrizione viene salvata come Markdown: usa l'interruttore Testo formattato / Markdown per scegliere l'editor e trascina il riquadro per ridimensionarlo.",
-                "saved": "Mission updated"
+                "saved": "Missione aggiornata"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "Su questa Missione sono attive sostituzioni personalizzate dei guardrail.",
+                "inheriting": "Nessuna sostituzione impostata: si usano i tuoi guardrail globali del Work Agent."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "Nessuna esecuzione in corso."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "Questa Missione non ha ancora generato Idee."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "Nessun Work è ancora stato costruito dalle Idee di questa Missione."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "Ereditati da",
+                "empty": "La Missione di origine non ha Works da ereditare."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "La cronologia delle attività apparirà qui non appena i cicli della Missione inizieranno a essere eseguiti."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "Il grafico della spesa apparirà qui non appena i budget saranno configurati."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "Clona questa Missione",
+                "description": "Fork completo: copia i metadati + le Idee non scartate (come In sospeso). I Works NON vengono clonati: restano allegati all’origine.",
+                "titleLabel": "Titolo della nuova Missione (facoltativo)",
+                "cancel": "Annulla",
+                "confirm": "Clona Missione"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "Completa questa Missione",
+                "description": "Se vuoi, registra un verdetto conclusivo per questa Missione. «Nessun verdetto» la completa senza registrare un esito.",
+                "outcomeLabel": "Esito (facoltativo)",
+                "noVerdict": "Nessun verdetto",
+                "cancel": "Annulla",
+                "confirm": "Completa Missione"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "Riuscita",
+                "partially_succeeded": "Parzialmente riuscita",
+                "failed": "Non riuscita",
+                "cancelled": "Annullata",
+                "superseded": "Sostituita"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "Esito registrato al completamento di questa Missione",
+            "completedAtLabel": "Completata il",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "Impostazioni della Missione salvate",
+                "settingsError": "Impossibile salvare le impostazioni",
+                "paused": "Missione messa in pausa",
+                "pauseError": "Impossibile mettere in pausa",
+                "resumed": "Missione ripresa",
+                "resumeError": "Impossibile riprendere",
+                "completed": "Missione contrassegnata come completata",
+                "completeError": "Impossibile completare",
+                "deleted": "Missione eliminata",
+                "deleteError": "Impossibile eliminare",
+                "runNowError": "Impossibile eseguire ora",
+                "cloned": "Clonata. Idee riportate: {ideasCloned}; scartate e saltate: {ideasSkipped}.",
+                "cloneError": "Impossibile clonare la Missione",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "Esecuzione immediata in coda (segnaposto)",
+                    "queued": "Ciclo in coda",
+                    "spawned": "Nuove Idee generate",
+                    "cap-hit": "Limite di Idee in sospeso raggiunto; nulla è stato generato",
+                    "no-ideas": "Il ciclo è stato eseguito ma non ha generato Idee",
+                    "failed": "Esecuzione immediata non riuscita",
+                    "cron-no-match": "Ciclo eseguito (cron saltato)",
                     "tasks-filed": "Task registrati sugli App Works o Repository Works della Missione.",
                     "no-tasks": "Niente di nuovo da registrare sugli App Works o Repository Works della Missione.",
                     "spawned-and-tasks-filed": "Nuove Idee generate e Task registrati sugli App Works o Repository Works della Missione."
@@ -3839,19 +3856,19 @@
                 "next": "Successivo"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "Team e agenti",
+                "loading": "Caricamento…",
+                "unavailable": "Impossibile caricare chi lavora a questa Missione.",
+                "empty": "Nessun Team detiene ancora questa Missione e nessun Agente è limitato a essa o ai suoi Works allegati.",
+                "teamNoAgents": "In questo Team non ci sono agenti che puoi vedere.",
+                "otherAgents": "Altri agenti",
+                "agents": "Agenti",
+                "viaMission": "Limitato a questa Missione",
+                "viaWork": "Lavora su {name}",
+                "viaWorkUnnamed": "Lavora su un Work allegato",
+                "neverRan": "Mai eseguito",
+                "viaStandingTasks": "Task permanenti su {name}",
+                "viaStandingTasksUnnamed": "Task permanenti su un Work allegato"
             }
         },
         "ideasPage": {
@@ -4090,7 +4107,8 @@
                 "title": "Notifiche",
                 "empty": "Nessuna nuova notifica",
                 "fetchFailed": "Impossibile caricare le notifiche",
-                "dismissFailed": "Impossibile eliminare la notifica"
+                "dismissFailed": "Impossibile eliminare la notifica",
+                "settingsLink": "Impostazioni delle notifiche →"
             },
             "help": {
                 "title": "Aiuto e Risorse",
@@ -4118,7 +4136,11 @@
                     "search": "Cerca lavori",
                     "newWork": "Crea nuovo lavoro",
                     "help": "Apri aiuto",
-                    "hint": "Usa Cmd su Mac o Ctrl su Windows/Linux"
+                    "hint": "Usa Cmd su Mac o Ctrl su Windows/Linux",
+                    "palette": "Apri ricerca e comandi",
+                    "paletteSlash": "Apri ricerca e comandi (fuori dai campi di testo)",
+                    "paletteNavigate": "Scorri i risultati di ricerca",
+                    "paletteFilter": "Limita i risultati di ricerca a un solo gruppo"
                 },
                 "links": {
                     "title": "Risorse",
@@ -4158,6 +4180,98 @@
                     "operational": "Tutti i sistemi operativi",
                     "environment": "Ambiente"
                 }
+            }
+        },
+        "whatsNew": {
+            "title": "Novità",
+            "controlLabel": "Novità",
+            "controlLabelUnread": "Novità non lette: {count}",
+            "close": "Chiudi le novità",
+            "subtitleUnread": "{count} novità non lette",
+            "subtitleUnreadOne": "1 novità non letta",
+            "subtitleCaughtUp": "Tutto letto",
+            "markAllRead": "Segna tutto come letto",
+            "markedAllRead": "Tutto letto",
+            "unread": "Non letto",
+            "pinned": "Fissato",
+            "filters": {
+                "label": "Filtra le novità per area",
+                "all": "Tutte",
+                "agents": "Agenti e missioni",
+                "decisions": "Decisioni e sicurezza",
+                "knowledge": "Conoscenza e Memory",
+                "connections": "Connessioni e computer",
+                "costs": "Esecuzioni e costi",
+                "platform": "Piattaforma",
+                "emptyTooltip": "Ancora nessuna novità in quest'area"
+            },
+            "kinds": {
+                "new": "Nuovo",
+                "improved": "Migliorato",
+                "fixed": "Corretto",
+                "security": "Sicurezza"
+            },
+            "empty": {
+                "title": "Ancora nessuna novità",
+                "description": "Le nuove release appariranno qui."
+            },
+            "emptyFiltered": {
+                "title": "Qui non c'è ancora nulla",
+                "description": "Nessuna novità in «{category}».",
+                "action": "Mostra tutte le novità"
+            },
+            "error": {
+                "title": "Impossibile caricare le novità.",
+                "retry": "Riprova"
+            }
+        },
+        "helpCenter": {
+            "title": "Aiuto",
+            "tabLabel": "Manuale",
+            "openTooltip": "Aiuto: premi ?",
+            "close": "Chiudi aiuto",
+            "searchLabel": "Cerca nel manuale",
+            "searchPlaceholder": "Cerca nel manuale…",
+            "clearSearch": "Cancella ricerca",
+            "onThisScreen": "In questa schermata",
+            "browse": "Sfoglia",
+            "articleCount": "{count, plural, one {1 articolo} other {# articoli}}",
+            "resultCount": "{count, plural, one {1 risultato} other {# risultati}}",
+            "noResults": "Nessun risultato per «{query}».",
+            "back": "Torna all'aiuto",
+            "reviewedOn": "Revisione del {date}",
+            "onThisPage": "In questa pagina",
+            "related": "Correlati",
+            "openScreen": "Apri «{screen}»",
+            "buildStamp": "Manuale della build {version} · {commit}",
+            "openFullPage": "Apri la pagina intera",
+            "pageSubtitle": "Il manuale della build che stai usando.",
+            "englishOnly": "Questo articolo è disponibile solo in inglese.",
+            "headingMoved": "Quella sezione è stata spostata. Ecco l'articolo intero.",
+            "dismiss": "Chiudi",
+            "externalLink": "Si apre fuori dall'app",
+            "loadingArticle": "Caricamento dell'articolo…",
+            "bodyUnavailable": "Il testo completo di questo articolo non è disponibile al momento.",
+            "readOnDocsSite": "Leggilo sul sito della documentazione",
+            "retry": "Riprova",
+            "sections": {
+                "startHere": "Inizia da qui",
+                "runningTheLoop": "Gestire il ciclo quotidiano",
+                "yourAgents": "I tuoi agenti",
+                "setupAndConnections": "Configurazione e connessioni",
+                "moneyAndLimits": "Denaro e limiti",
+                "whenSomethingGoesWrong": "Quando qualcosa va storto"
+            },
+            "notInBuild": {
+                "title": "Quell'articolo non è in questa build.",
+                "body": "Questa distribuzione esegue {version}. L'articolo che volevi aprire potrebbe essere stato aggiunto in seguito o rimosso.",
+                "bodyUnknownVersion": "L'articolo che volevi aprire potrebbe essere stato aggiunto in seguito o rimosso.",
+                "suggestions": "Forse cercavi?",
+                "browseAll": "Sfoglia tutti gli articoli"
+            },
+            "link": {
+                "howThisWorks": "Come funziona",
+                "whyAmISeeingThis": "Perché vedo questo?"
             }
         },
         "activity": {
@@ -4720,7 +4834,7 @@
                 "pinLimit": "Sei fissaggi sono il limite. Togline uno prima.",
                 "moveUp": "Sposta su",
                 "moveDown": "Sposta giù",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "App di Ever",
                 "sectionWorksShort": "Le tue app",
                 "exposureOffAction": "Nascosto dal Lavoro · Attivalo nelle impostazioni del Lavoro",
                 "showToggleLabel": "Mostra {name}",
@@ -5642,7 +5756,7 @@
                     "expiresAt": "Scade",
                     "expired": "Scaduto",
                     "revoke": "Revoca",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "Ruotato",
                     "revoked": "Token di registrazione revocato.",
                     "revokeTitle": "Revocare questo token di registrazione?",
                     "revokeDescription": "Il token smette subito di funzionare. La macchina per cui è stato creato non potrà registrarsi finché non ne emetti uno nuovo.",
@@ -6814,18 +6928,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "Totale missioni",
+            "totalIdeas": "Totale idee",
             "totalWorks": "Totale lavori",
             "totalItems": "Totale elementi",
             "activeWebsites": "Siti web attivi",
-            "monthSpend": "Month Spend",
+            "monthSpend": "Spesa del mese",
             "fromLastMonth": "rispetto al mese scorso",
             "teams": "Team",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "Agenti",
+            "agentsActive": "Attivi: {count}",
+            "tasksInFlight": "Task in corso",
+            "tasksBlocked": "Bloccati: {count}",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6855,40 +6969,57 @@
                     "title": "Budget superato",
                     "subtitle": "La spesa dell’account ha raggiunto il limite"
                 }
-            }
+            },
+            "alsoBroken": "Anche questi con problemi"
         },
         "soon": {
             "title": "Prossimamente",
             "more": "+{n} altri",
             "source": {
-                "work": "Lavoro",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "work": "Work",
+                "mission": "Missione",
+                "recurringTask": "task ricorrente",
+                "agentHeartbeat": "heartbeat",
+                "workSchedule": "pianificazione del Work",
+                "missionTick": "ciclo della missione",
+                "sourceValidation": "controllo delle fonti",
+                "dataSync": "sincronizzazione dati",
+                "inboundTrigger": "trigger",
+                "nodeSchedule": "pianificazione del computer",
+                "appUpstreamSync": "sincronizzazione con l'upstream"
+            },
+            "todayTitle": "Oggi",
+            "ranAt": "eseguito alle {time}",
+            "emptyTitle": "Niente in programma per oggi.",
+            "emptyAction": "Configura qualcosa",
+            "nothingElse": "Nient'altro in programma per oggi.",
+            "statusPaused": "in pausa",
+            "statusError": "errore",
+            "ranLabel": "Già eseguito oggi"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "Utilizzo della piattaforma",
             "description": "Spesa di tutti gli utenti e di tutti i lavori per il periodo corrente. Solo per gli operatori self-hosted.",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
+            "totalSpend": "Spesa totale: {amount}",
+            "empty": "Nessun utilizzo registrato in questo periodo.",
+            "columnUser": "Utente",
             "columnEmail": "Email",
-            "columnWork": "Lavoro",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "columnWork": "Work",
+            "columnUnits": "Unità",
+            "columnCost": "Costo",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "Spesa di {period}",
+            "overviewProgressLabel": "{percent}% del limite di {cap}",
+            "overviewOverageSuffix": " (sforamento consentito)",
+            "overviewEmpty": "Nessun limite mensile impostato. Aggiungine uno in Budget e utilizzo per attivare gli avvisi.",
+            "topPluginsTitle": "Plugin con la spesa più alta",
+            "topPluginsEmpty": "Ancora nessun utilizzo registrato in questo periodo.",
+            "trendTitle": "Spesa giornaliera: {period}",
+            "trendEmpty": "Ancora nessun utilizzo registrato in questo periodo.",
+            "trendDayLabel": "Giorno {day}"
         },
         "workCard": {
             "status": {
@@ -6930,23 +7061,129 @@
             "createButton": "Crea lavoro"
         },
         "workDetail": {
+            "pause": {
+                "badge": "In pausa",
+                "badgeTooltip": "In pausa: per questo Work non parte nulla di nuovo finché non viene ripreso",
+                "pause": "Metti in pausa",
+                "resume": "Riprendi",
+                "dialogTitle": "Metti in pausa {name}",
+                "dialogDescription": "Tutto ciò che è già in corso arriva alla fine. Per questo Work non parte nulla di nuovo (aggiornamenti programmati, sincronizzazioni, controlli, esecuzioni degli agenti per i suoi task) finché non lo riprendi.",
+                "reasonLabel": "Nota (facoltativa)",
+                "reasonPlaceholder": "Perché è in pausa",
+                "cancel": "Annulla",
+                "confirm": "Metti in pausa il Work",
+                "pausedToast": "{name} è in pausa",
+                "resumedToast": "{name} è di nuovo in esecuzione",
+                "resumedToastReleased": "{name} è di nuovo in esecuzione, {count, plural, one {# esecuzione trattenuta sbloccata} other {# esecuzioni trattenute sbloccate}}",
+                "pauseError": "Impossibile mettere in pausa il Work",
+                "resumeError": "Impossibile riprendere il Work"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "Spesa di questo mese",
+                "loading": "Caricamento della spesa…",
+                "unavailable": "Impossibile leggere la spesa.",
+                "spend": "Speso",
+                "cap": "Budget mensile",
+                "remaining": "Rimanente",
+                "noBudget": "Per questo Work non è impostato un budget mensile.",
+                "unknown": "Sconosciuto",
+                "tasksTitle": "Le modifiche più costose di questo mese",
+                "tasksHint": "Quanto è costata ogni modifica, con le sue esecuzioni e ricevute, è indicato nella sezione Costo del suo task.",
+                "untitledTask": "Task senza titolo",
+                "openTaskCost": "Apri la sezione Costo di {title}",
+                "alert": {
+                    "75": "75% del budget utilizzato",
+                    "90": "90% del budget utilizzato",
+                    "100": "Budget raggiunto",
+                    "none": "Entro il budget",
+                    "overage": "Oltre il budget (lo sforamento è consentito)"
+                }
+            },
+            "appProvisioning": {
+                "title": "Provisioning",
+                "headline": {
+                    "notStarted": "Provisioning non ancora eseguito. Il provisioning esamina il repository e scrive la sua App spec (.works/works.yml) tramite una pull request.",
+                    "blueprintSpec": "Non necessario: l'App spec di questa app proviene dal suo Blueprint.",
+                    "autoProvisionOff": "Non avviato: il provisioning automatico era disattivato quando questo App Work è stato creato.",
+                    "awaitingOwner": "In attesa che il proprietario del Work lo avvii.",
+                    "queued": "In coda: in attesa che il suo agente inizi.",
+                    "running": "Il provisioning è in corso.",
+                    "inReview": "Una pull request con l'App spec è pronta per la revisione.",
+                    "blocked": "Il provisioning è bloccato e richiede il tuo intervento nel task.",
+                    "succeeded": "Provisioning completato.",
+                    "cancelled": "L'ultimo provisioning è stato annullato."
+                },
+                "trigger": {
+                    "autoCreate": "Avviato alla creazione dell'App Work.",
+                    "manual": "Avviato da un membro.",
+                    "smokeFailed": "Avviato perché gli smoke test non sono riusciti dopo una sincronizzazione con il repository di origine.",
+                    "targetUpdated": "Avviato perché la destinazione di distribuzione è cambiata.",
+                    "buildFailed": "Avviato perché con l'App spec unita l'app non è stata compilata o non si è avviata."
+                },
+                "status": {
+                    "backlog": "Backlog",
+                    "todo": "Da fare",
+                    "inProgress": "In corso",
+                    "inReview": "In revisione",
+                    "blocked": "Bloccato",
+                    "done": "Completato",
+                    "cancelled": "Annullato",
+                    "unknown": "Sconosciuto"
+                },
+                "banner": {
+                    "upstreamBroke": "Dall'ultima sincronizzazione con il repository di origine gli smoke test di questa app non riescono. Un task di nuovo provisioning sta esaminando che cosa è cambiato nel repository di origine."
+                },
+                "awaitingOwnerNote": "L'avvio esegue l'agente del proprietario con le credenziali del proprietario, quindi solo il proprietario può premere Esegui nel task.",
+                "openTask": "Apri il task {slug}",
+                "openPullRequest": "Apri la pull request",
+                "actions": {
+                    "provision": "Esegui il provisioning",
+                    "reprovision": "Esegui di nuovo il provisioning",
+                    "restart": "Ricomincia da capo",
+                    "cancel": "Annulla"
+                },
+                "dialog": {
+                    "back": "Indietro",
+                    "start": {
+                        "title": "Eseguire il provisioning di questo App Work?",
+                        "description": "Un agente esamina il repository e apre una pull request che scrive solo .works/works.yml e .works/overlay/. Nient'altro cambia nel repository e nulla viene unito senza di te.",
+                        "confirm": "Esegui il provisioning"
+                    },
+                    "restart": {
+                        "title": "Ricominciare il provisioning da capo?",
+                        "description": "È già aperto un task di provisioning. Ricominciando da capo viene creato un nuovo task di provisioning; quello aperto resta com'è, quindi annullalo se non ti serve più.",
+                        "confirm": "Ricomincia da capo"
+                    },
+                    "cancel": {
+                        "title": "Annullare il provisioning?",
+                        "description": "Il provisioning in corso viene interrotto e il suo task viene annullato. Ciò che è già stato inviato resta sul suo branch; nessuna pull request viene unita.",
+                        "confirm": "Annulla il provisioning"
+                    }
+                },
+                "toasts": {
+                    "start": "Provisioning avviato.",
+                    "restart": "Provisioning ricominciato da capo.",
+                    "cancel": "Provisioning annullato."
+                },
+                "errors": {
+                    "alreadyProvisioning": "È già aperto un task di provisioning.",
+                    "nothingToCancel": "Nessun provisioning in corso.",
+                    "cancelRefused": "Non è stato possibile annullare il task di provisioning. Apri il task per vedere il motivo.",
+                    "notAppWork": "Il provisioning è possibile solo per gli App Work.",
+                    "notFound": "Impossibile trovare questo Work.",
+                    "failed": "Non ha funzionato. Riprova tra un momento."
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "Missioni",
+                "subtitle": "Le tue missioni che riguardano questo Work. Le missioni non possiedono mai i Works: sono riferimenti.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Creazione",
+                    "improves": "Miglioramento",
+                    "operates": "Gestione",
+                    "markets": "Promozione",
+                    "researches": "Ricerca",
+                    "retires": "Dismissione"
                 }
             },
             "agentsDropdown": {
@@ -7412,7 +7649,7 @@
                     "category_change": "Modifica categoria",
                     "tag_change": "Modifica tag",
                     "collection_change": "Modifica collezione",
-                    "community_pr_merged": "Community PR"
+                    "community_pr_merged": "PR della community"
                 },
                 "generationInfo": {
                     "label": "Dettagli di generazione",
@@ -7444,7 +7681,7 @@
                     "items": "Elementi",
                     "comparisons": "Confronti",
                     "taxonomy": "Tassonomia",
-                    "community_pr": "Community PR"
+                    "community_pr": "PR della community"
                 },
                 "pagination": {
                     "showing": "Visualizzazione {from}-{to} di {total}"
@@ -7514,60 +7751,60 @@
                 "dataRepository": "Repository dati"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "Feed attività",
                 "subtitle": "Tutto ciò che accade in questo lavoro",
                 "noActivity": "Nessuna attività ancora",
                 "created": "Lavoro creato",
                 "workCreated": "Lavoro creato con successo",
                 "justNow": "Proprio ora",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "Nessuna attività ancora",
+                    "body": "Esegui una generazione, aggiungi un elemento o attendi dei visitatori per vedere gli eventi qui."
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "Aggiorna",
                     "viewAll": "View all",
                     "loadMore": "Load More",
                     "loadingMore": "Loading…"
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "Filtra per categoria",
+                    "all": "Tutti",
+                    "generation": "Generazione",
+                    "items": "Elementi",
+                    "deployment": "Distribuzione",
+                    "settings": "Impostazioni",
+                    "comparisons": "Confronti",
+                    "communityPr": "PR della community",
+                    "users": "Utenti",
+                    "submissions": "Invii",
+                    "reports": "Segnalazioni",
+                    "sync": "Sincronizzazione"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "Eventi del sito distribuito non ancora disponibili",
+                        "disabled": "La sincronizzazione con il sito distribuito è disattivata nelle Impostazioni",
+                        "timeout": "Eventi del sito distribuito temporaneamente non disponibili",
+                        "unauthorized": "Il sito distribuito ha rifiutato la richiesta",
+                        "upstream_5xx": "Il sito distribuito al momento non è raggiungibile",
+                        "network": "Errore di rete durante l'accesso al sito distribuito",
+                        "parse_error": "Risposta imprevista dal sito distribuito"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "Ultima sincronizzazione riuscita: {time}",
+                    "lastSuccessNever": "Mai sincronizzato. Nuovo tentativo alla prossima distribuzione.",
                     "action": {
-                        "not_provisioned": "Redeploy the directory site with the latest activity feed endpoint.",
-                        "disabled": "Turn on activity sync in Settings to collect website events.",
-                        "timeout": "Retry refresh or check the deployed site if this keeps happening.",
-                        "unauthorized": "Rotate the activity sync secret, then redeploy the directory site.",
-                        "upstream_5xx": "Check the deployed site logs and retry after it recovers.",
-                        "network": "Check the deployed site URL and network reachability.",
-                        "parse_error": "Redeploy the directory site so it returns the expected activity payload."
+                        "not_provisioned": "Ridistribuisci il sito della directory con l'endpoint più recente del feed attività.",
+                        "disabled": "Attiva la sincronizzazione delle attività nelle Impostazioni per raccogliere gli eventi del sito web.",
+                        "timeout": "Riprova ad aggiornare o controlla il sito distribuito se il problema persiste.",
+                        "unauthorized": "Ruota il segreto di sincronizzazione delle attività, poi ridistribuisci il sito della directory.",
+                        "upstream_5xx": "Controlla i log del sito distribuito e riprova quando torna a funzionare.",
+                        "network": "Controlla l'URL del sito distribuito e la raggiungibilità in rete.",
+                        "parse_error": "Ridistribuisci il sito della directory in modo che restituisca i dati di attività previsti."
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# aggiunto} other {# aggiunti}} {updated, plural, =0 {} one {# aggiornato} other {# aggiornati}}"
                 }
             },
             "items": {
@@ -7579,7 +7816,7 @@
                 "searchPlaceholder": "Cerca elementi...",
                 "allCategories": "Tutte le Categorie",
                 "showing": "Visualizzazione di {current} su {total} elementi",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "Attendi, stiamo caricando i tuoi elementi dal repository dati di questo Work…",
                 "noMatch": "Nessun elemento corrisponde ai criteri di ricerca",
                 "source": "Sorgente",
                 "viewOnWebsite": "Visualizza sul sito web",
@@ -7638,9 +7875,9 @@
                     "screenshotError": "Si è verificato un errore durante la cattura dello screenshot",
                     "featured": "Elemento in Evidenza",
                     "featuredHelp": "Contrassegna questo elemento come in evidenza nel lavoro",
-                    "markdown": "Content (Markdown, optional)",
-                    "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
-                    "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
+                    "markdown": "Contenuto (Markdown, facoltativo)",
+                    "markdownPlaceholder": "# Titolo\n\nDescrizione estesa. Supporta GitHub-Flavored Markdown.",
+                    "markdownHelp": "Testo esteso per la pagina di dettaglio dell'elemento. Se è vuoto, viene usato un breve testo di base creato da nome, descrizione e URL sorgente. Supporta GitHub-Flavored Markdown.",
                     "updateWithPR": "Crea Pull Request",
                     "updateWithPRHelp": "Invia modifiche come pull request invece di commit diretto",
                     "cancel": "Annulla",
@@ -7659,11 +7896,11 @@
                 },
                 "editDisplay": "Modifica visualizzazione",
                 "editDisplayDescription": "Attiva/disattiva stato in evidenza e imposta ordine di visualizzazione.",
-                "editContent": "Edit content",
+                "editContent": "Modifica contenuto",
                 "editContentDescription": "Modifica il testo Markdown esteso di questo elemento. Viene scritto in '<slug>'.md nel repository dati.",
-                "editContentSuccess": "Item content updated.",
-                "editContentFailed": "Failed to update item content.",
-                "editContentError": "An error occurred while updating item content.",
+                "editContentSuccess": "Contenuto dell'elemento aggiornato.",
+                "editContentFailed": "Impossibile aggiornare il contenuto dell'elemento.",
+                "editContentError": "Si è verificato un errore durante l'aggiornamento del contenuto dell'elemento.",
                 "orderLabel": "Ordine di visualizzazione (opzionale)",
                 "orderHelp": "Numeri più bassi appaiono prima nei gruppi in evidenza/non in evidenza.",
                 "orderInvalid": "L’ordine di visualizzazione deve essere un numero intero maggiore o uguale a 0.",
@@ -8045,60 +8282,60 @@
             "upstream": {
                 "tabName": "Repository di origine",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "Questo progetto è archiviato e non accetta più pull request: {upstream}.",
+                    "collaboratorsOnly": "Al momento questo progetto accetta pull request solo dai collaboratori: {upstream}.",
+                    "blocked": "GitHub ha rifiutato: il tuo account non può aprire pull request su questo progetto ({upstream}).",
+                    "networkMismatch": "Questo fork non è più collegato al suo originale su GitHub: {upstream}.",
+                    "aiNotAccepted": "Questo progetto chiede a chi contribuisce di non inviare modifiche generate dall'AI: {upstream}.",
+                    "dcoRequired": "Questo progetto ({upstream}) richiede che tu firmi personalmente ogni commit con una riga Signed-off-by. Ever Works non aggiunge mai quella riga al posto tuo.",
+                    "tooLarge": "Questa modifica è troppo grande per essere proposta al progetto di origine ({lines} righe modificate; limite: {limit}). Prima dividila in task più piccoli.",
+                    "rateLimited": "Su questo progetto ({upstream}) puoi aprire {count, plural, one {# pull request} other {# pull request}} al giorno. Prossima disponibile: {time}.",
+                    "doesNotPort": "Questa modifica dipende da personalizzazioni del tuo fork che non esistono nell'originale: {upstream}.",
+                    "checksRed": "Un controllo documentato dal progetto ({upstream}) non è riuscito: {command}.",
+                    "tooManyExtraFiles": "La modifica preparata tocca più file della modifica originale.",
+                    "connectionScope": "La tua connessione GitHub deve avere il permesso di aprire pull request. Ricollega GitHub.",
+                    "notForkPusher": "Solo chi ha un account GitHub che può eseguire il push sul fork ({fork}) può proporre modifiche al progetto di origine.",
+                    "notFork": "Solo un fork può proporre modifiche al progetto di origine. Questo App Work è collegato all'originale invece di esserne un fork: {upstream}.",
                     "disabled": "Le pull request verso l'origine sono disattivate per questo spazio di lavoro. Un amministratore può attivarle.",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "Questa modifica deve essere unita nel tuo fork prima di poter essere proposta al progetto di origine.",
+                    "excludedPath": "Questa modifica tocca {path}, che questo progetto chiede a chi contribuisce di non modificare: {upstream}.",
+                    "secretDetected": "Qualcosa in questa modifica sembra un segreto. Rimuovilo prima di proporla al progetto di origine.",
+                    "notSingleCommit": "Per una proposta al progetto di origine serve un solo commit; questa modifica ha {count, plural, one {# commit} other {# commit}}.",
+                    "fingerprintMismatch": "La modifica non è più quella che è stata approvata. Esaminala e approvala di nuovo.",
+                    "approvalExpired": "L'approvazione è scaduta prima che la pull request venisse aperta. Approvala di nuovo.",
+                    "timedOut": "La preparazione ha richiesto troppo tempo.",
+                    "providerUnsupported": "L'host di questo progetto non permette ancora di aprire pull request da Ever Works: {upstream}.",
+                    "publishingOff": "La pubblicazione è disattivata nelle tue impostazioni di autonomia, quindi Ever Works non ha aperto questa pull request. Attiva la pubblicazione, poi proponila di nuovo.",
+                    "pullRequestsDisabled": "Questo progetto ha disattivato le pull request, quindi al momento lì non si può aprire nulla: {upstream}.",
+                    "outsideContributorCap": "Questo progetto limita quante pull request possono avere aperte contemporaneamente le persone esterne, e hai raggiunto quel limite: {upstream}. Chiudi o unisci lì una delle tue, poi riprova.",
+                    "platformCapReached": "Ever Works ha raggiunto il suo limite giornaliero di {count, plural, one {# pull request} other {# pull request}} su questo progetto ({upstream}). Prossima disponibile: {time}.",
+                    "maintainerOptOut": "Questo progetto chiede di non ricevere contributi automatizzati, quindi Ever Works non aprirà lì alcuna pull request: {upstream}.",
+                    "deniedUpstream": "A Ever Works è stato chiesto di non aprire pull request su questo progetto: {upstream}.",
+                    "reportInvalid": "L'esecuzione di preparazione non ha comunicato che cosa ha trovato, quindi non è stato proposto nulla. Riprova."
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "Pull request verso il repository di origine",
+                    "description": "Modifiche di questo App Work offerte al progetto di origine, con il loro stato lì.",
+                    "theUpstream": "il progetto di origine",
+                    "empty": "Ancora nessuna pull request verso il repository di origine.",
+                    "loadFailed": "Impossibile caricare le pull request verso il repository di origine. Ricarica la pagina per riprovare.",
+                    "privateCopy": "Una copia privata non è collegata al suo originale su GitHub ({upstream}), quindi non può proporre pull request lì. Usa un fork per contribuire.",
+                    "draft": "Bozza",
+                    "openedDirectly": "Aperta direttamente",
+                    "opensInNewTab": "(si apre in una nuova scheda)",
+                    "head": "Da {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "In preparazione",
+                        "needs_signature": "Richiede la tua firma",
+                        "awaiting_approval": "In attesa della tua approvazione",
+                        "opening": "In apertura",
+                        "open": "Aperta",
+                        "merged": "Unita",
+                        "closed": "Chiusa",
+                        "refused": "Rifiutata",
+                        "failed": "Non riuscita",
+                        "expired": "Scaduta",
+                        "withdrawn": "Ritirata"
                     }
                 }
             },
@@ -8160,22 +8397,22 @@
                     "enableBuildWorkflow": "Attiva il workflow di build"
                 },
                 "editAccessRequired": "Ti serve l'accesso in modifica a questa App Work per farlo.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, =1 {Pull request di sincronizzazione unita (1 commit)} one {Pull request di sincronizzazione unita (# commit)} other {Pull request di sincronizzazione unita (# commit)}}",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "title": "Il repository di origine ha modificato {count, plural, =1 {1 file di workflow} one {# file di workflow} other {# file di workflow}}. Non è stato sincronizzato nulla.",
+                    "incomplete": "Le modifiche del repository di origine sono troppo grandi per controllare in ogni file se cambia un workflow. Non è stato sincronizzato nulla.",
+                    "explain": "Con la sincronizzazione questi workflow possono essere eseguiti in questo repository con i suoi segreti. Esamina prima le modifiche.",
+                    "review": "Esamina le modifiche",
+                    "syncAnyway": "Sincronizza comunque",
+                    "confirm": "Sincronizzare comunque? Questi workflow possono essere eseguiti con i segreti di questo repository.",
+                    "confirmYes": "Sì, sincronizza comunque",
+                    "cancel": "Annulla",
+                    "ownerOnly": "Solo il proprietario del Work o un proprietario della sua organizzazione può accettare le modifiche ai workflow del repository di origine.",
+                    "released": "Queste modifiche ai workflow del repository di origine sono state accettate {ago}.",
+                    "confirmationRequired": "Il repository di origine ha modificato alcuni file di workflow. Il proprietario del Work o un proprietario della sua organizzazione deve esaminarli prima che questo App Work possa essere sincronizzato.",
+                    "changed": "Il repository di origine è cambiato da quando lo hai esaminato. Esamina prima le nuove modifiche.",
+                    "noHold": "Nessuna modifica ai workflow del repository di origine è in attesa di essere esaminata.",
+                    "ownerRequired": "Solo il proprietario del Work o un proprietario della sua organizzazione può accettare le modifiche ai workflow del repository di origine."
                 }
             },
             "settings": {
@@ -8340,7 +8577,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, one {# conflitto: il tuo valore è stato mantenuto.} other {# conflitti: i tuoi valori sono stati mantenuti.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -9023,8 +9260,8 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "loadingStatus": "Caricamento dello stato di distribuzione...",
+                    "openWebsite": "Apri il sito web"
                 },
                 "noProviderAlert": {
                     "title": "Nessun Provider di Distribuzione",
@@ -9173,42 +9410,42 @@
                     "copyButton": "Copia"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "URL del sito / sottodominio",
+                    "description": "Il tuo indirizzo gestito predefinito su ever.works. Puoi aggiungere domini personalizzati qui sotto.",
+                    "loading": "Caricamento del sottodominio…",
+                    "loadFailed": "Impossibile caricare il sottodominio",
+                    "loadFailedHint": "Il sottodominio attuale non è disponibile. Riprova per visualizzarlo o cambiarlo.",
+                    "notAllocated": "Ancora nessun sottodominio gestito: verrà assegnato alla prossima distribuzione.",
+                    "currentLabel": "Indirizzo attuale",
+                    "openLink": "Apri {url}",
+                    "pendingDnsBadge": "Propagazione DNS in corso",
+                    "liveBadge": "Online",
+                    "editLabel": "Cambia sottodominio",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "Salva",
+                    "saveSuccess": "Sottodominio aggiornato.",
+                    "saveFailed": "Impossibile aggiornare il sottodominio",
+                    "invalidFormat": "Usa da 3 a 63 lettere minuscole, cifre o trattini (non può iniziare o finire con un trattino).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "Il sottodominio gestito è di sola lettura per questo Work."
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "Variabili d'ambiente",
+                    "description": "Impostazioni del singolo sito che la directory distribuita legge durante l'esecuzione (ad es. le chiavi di pagamento Stripe). Si possono impostare solo le chiavi elencate qui.",
+                    "placeholderSet": "Inserisci un nuovo valore per sostituire quello attuale",
+                    "placeholderUnset": "Inserisci un valore",
+                    "saveButton": "Salva",
+                    "removeButton": "Rimuovi",
+                    "saveAria": "Salva {key}",
+                    "removeAria": "Rimuovi {key}",
+                    "saveSuccess": "Variabile d'ambiente salvata: ridistribuisci per applicare la modifica al sito online.",
+                    "saveFailed": "Impossibile salvare la variabile d'ambiente",
+                    "removeSuccess": "Variabile d'ambiente rimossa: ridistribuisci per applicare la modifica al sito online.",
+                    "removeFailed": "Impossibile rimuovere la variabile d'ambiente",
+                    "currentSecret": "Impostata (valore nascosto)",
+                    "currentValue": "Impostata: {masked}",
+                    "notSet": "Non impostata",
+                    "hint": "Applicate alla prossima distribuzione. Archiviate in forma crittografata; i valori non vengono mai più mostrati per intero."
                 }
             },
             "kb": {
@@ -9716,71 +9953,71 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "in esecuzione",
+                "queued": "in coda",
+                "awaiting": "in attesa di risposta",
+                "failedLast24h": "con errore (24 h)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "Pull Request",
+                "subtitle": "Aperte nei repository di questo Work: {count}",
+                "loading": "Caricamento delle pull request…",
+                "noOpen": "Nessuna pull request aperta in questo repository.",
+                "repoError": "Impossibile elencare le pull request: {message}",
+                "openExternal": "Apri la pull request #{number} sul fornitore Git",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "Nessuna pull request aperta",
+                    "body": "Le pull request aperte nei repository di questo Work compaiono qui, insieme alla revisione dell'agente."
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "repository principale",
+                    "website": "repository del sito web",
+                    "data": "repository dati"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "Aperta",
+                    "merged": "Unita",
+                    "closed": "Chiusa"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "Revisionata ({count})",
+                    "notReviewed": "Non revisionata"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
+                    "loading": "Caricamento del diff…",
+                    "refresh": "Aggiorna",
+                    "requestReview": "Richiedi la revisione dell'agente",
+                    "reviews": "Revisioni dell'agente",
+                    "noReviews": "Nessuna revisione dell'agente ancora registrata per questa pull request.",
+                    "fileNotes": "Note sui file: {count}",
+                    "notPosted": "non pubblicata nella pull request",
                     "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "noDiff": "Nessuna modifica ai file da mostrare.",
+                    "truncated": "Diff troncato",
+                    "fileTruncated": "troncato"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "Impossibile caricare le pull request",
+                    "diff": "Impossibile caricare il diff",
+                    "review": "Impossibile eseguire la revisione dell'agente"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "Attività esterna",
+                "subtitle": "Eventi acquisiti dai connettori per questo Work: repository, tracker, documenti, chat e riunioni.",
+                "loading": "Caricamento dell'attività esterna…",
+                "empty": "Ancora nessun evento esterno per questo Work. Collega un connettore e rivendica il suo canale, repository o progetto per questo Work.",
+                "emptyFiltered": "Nessun evento esterno da {source} per questo Work.",
+                "error": "Impossibile caricare gli eventi esterni",
+                "untitled": "Evento senza titolo",
+                "openSource": "Apri l'originale nel sistema di origine",
                 "filters": {
-                    "all": "All sources"
+                    "all": "Tutte le fonti"
                 }
             },
             "appSource": {
                 "relation": {
-                    "upstream": "Upstream: {fullName}",
+                    "upstream": "Repository di origine: {fullName}",
                     "fork": "Fork: {fullName}",
                     "private-copy": "Copia privata: {fullName}",
                     "link": "Collegato: {fullName}"
@@ -9821,7 +10058,7 @@
                     "changesPaused": "Le modifiche alle app sono sospese dall’operatore.",
                     "title": "App",
                     "repository": "Repository del Work",
-                    "upstream": "Upstream",
+                    "upstream": "Repository di origine",
                     "relationLabel": "Relazione",
                     "readinessLabel": "Stato di preparazione",
                     "readiness": {
@@ -9852,7 +10089,7 @@
                     "unavailable": "Impossibile caricare i dettagli dell'App al momento.",
                     "builds": "Build",
                     "deploy": "Distribuzione",
-                    "upstreamTab": "Upstream",
+                    "upstreamTab": "Repository di origine",
                     "blueprintLabel": "Blueprint"
                 },
                 "chat": {
@@ -9861,6 +10098,30 @@
                     "button": "Chatta su questa App"
                 },
                 "editAccessRequired": "Ti serve l'accesso in modifica a questa App Work per riprovare."
+            },
+            "appChange": {
+                "button": "Richiedi una modifica",
+                "title": "Richiedi una modifica a questa app",
+                "description": "Descrivi la modifica con parole tue. Un agente la esegue su un branch e apre una pull request che puoi esaminare; nulla raggiunge l'app in esecuzione finché quella pull request non viene unita.",
+                "label": "Che cosa deve cambiare?",
+                "placeholder": "Per esempio: aggiungi un interruttore per la modalità scura alla pagina delle impostazioni.",
+                "counter": "{count} / {max} caratteri",
+                "cancel": "Annulla",
+                "submit": "Richiedi la modifica",
+                "close": "Chiudi",
+                "filed": "Modifica registrata come {slug}.",
+                "openTask": "Apri il task",
+                "awaitingOwner": "È stata registrata per il proprietario dell'App Work, che decide quando inizia.",
+                "cloudPushOff": "Solo un'esecuzione su uno dei tuoi computer può pubblicare questa modifica; un'esecuzione nel cloud la lascia soltanto lì.",
+                "errors": {
+                    "agentRequired": "Nessun agente è ancora configurato per modificare questo App Work. Creane uno (per esempio dal template \"App Engineer\") o assegnane uno, poi riprova.",
+                    "switchOff": "Le modifiche alle app sono sospese dall'operatore. I tuoi task e la cronologia sono conservati; riprova più tardi.",
+                    "appSpecMissing": "Questo App Work non ha ancora un'App spec. Unisci la sua pull request di configurazione, poi riprova.",
+                    "agentNotEligible": "Quell'agente non può modificare un App Work.",
+                    "notAppWork": "Questo Work non è un App Work.",
+                    "invalid": "Descrivi la modifica in 1-4.000 caratteri.",
+                    "generic": "Non è stato possibile richiedere la modifica. Riprova."
+                }
             },
             "builds": {
                 "title": "Build",
@@ -9921,7 +10182,7 @@
                     "buildValueNameReserved": "{name} è riservato da Ever Works e non può essere passato a una build. Rinomina la voce dell'ambiente.",
                     "buildServicePortRequired": "Il servizio di build {service} richiede una porta: Ever Works non sa su quale porta resta in ascolto \"{image}\".",
                     "verificationDependencyUnsupported": "Una verifica non può ancora avviare {kind}. Il controllo viene invece eseguito sul cluster.",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "La tua connessione GitHub non può scrivere file di workflow, quindi Ever Works non può aggiungere il suo workflow di build. Ricollega GitHub e consenti il permesso \"workflow\"."
                 },
                 "blockedAction": {
                     "reviewPullRequest": "Rivedi la pull request",
@@ -9940,7 +10201,7 @@
                     },
                     "diskFull": {
                         "title": "Spazio su disco esaurito",
-                        "suggestion": "Attiva \"Recupera spazio su disco del runner\" nelle impostazioni di build, oppure riduci il contesto di build con un file .dockerignore."
+                        "suggestion": "Attiva \"Recupera spazio su disco del runner prima della build\" nelle impostazioni di build, oppure riduci il contesto di build con un file .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "Il Dockerfile non è riuscito al passaggio {step} di {total}",
@@ -10087,48 +10348,51 @@
                     "open": "Apri le Build"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "Impostazioni di build",
+                    "title": "Impostazioni di build",
+                    "description": "Come viene compilata questa app. Le modifiche si applicano alla prossima build.",
+                    "loading": "Caricamento delle impostazioni di build…",
+                    "loadFailed": "Non è stato possibile caricare le impostazioni di build. Chiudi questa finestra e riprova.",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "Runner più grande",
+                        "help": "Solo per repository privati. Usa un runner più grande quando la build richiede più memoria di quella del runner standard. Lascia vuota l'etichetta per usare il runner standard.",
+                        "label": "Etichetta del runner",
+                        "memory": "Memoria (GiB)",
+                        "vcpu": "vCPU (facoltativo)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "Recupera spazio su disco del runner prima della build",
+                    "reclaimDiskHelp": "Rimuove gli strumenti preinstallati di cui la build non ha bisogno, così un'immagine grande entra nel runner.",
+                    "attestations": "Pubblica attestazioni di provenienza delle build",
+                    "attestationsHelp": "Solo per repository pubblici. Chiunque può verificare dove è stata compilata l'immagine.",
+                    "allowBuildValuesOnPullRequests": "Invia alle pull request i valori di build salvati",
+                    "allowBuildValuesOnPullRequestsHelp": "Disattivato per impostazione predefinita. Le pull request di questo repository vengono allora compilate senza i valori salvati.",
+                    "allowBuildValuesOnPullRequestsWarning": "Qualsiasi codice in una pull request può leggere questi valori durante la build. Attiva questa opzione solo se la build di una pull request non può funzionare senza un valore salvato.",
+                    "verificationPromptedValuesRequireApproval": "Richiedi l'approvazione prima che una verifica usi i valori inseriti",
+                    "verificationPromptedValuesRequireApprovalHelp": "Una verifica riceve i valori che hai inserito solo quando la modifica non tocca alcun file di build, oppure dopo la tua approvazione.",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "Usa da 1 a 64 lettere, cifre, punti, trattini bassi o trattini.",
+                        "memoryRequired": "Inserisci la memoria del runner. Il controllo della memoria ne ha bisogno quando è impostata un'etichetta.",
+                        "memoryRange": "Inserisci un numero intero da {min} a {max}.",
+                        "vcpuRange": "Inserisci un numero intero da {min} a {max}, oppure lascia vuoto il campo."
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "Salva",
+                    "cancel": "Annulla",
+                    "saved": "Impostazioni di build salvate. Si applicano alla prossima build.",
+                    "saveFailed": "Non è stato possibile salvare le impostazioni di build. Riprova.",
+                    "viewerDisabled": "Solo i membri che possono modificare questa app possono cambiarne le impostazioni di build."
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "Verifica prima l'indirizzo email del tuo account.",
+                    "planRequired": "Ever Works Apps richiede un piano a pagamento.",
+                    "ownerQuarantined": "Un'app di questo account è in quarantena.",
+                    "capReached": "Questo account esegue già su Ever Works Apps tutte le app che gli sono consentite.",
+                    "eligibilityUnavailable": "Al momento non è stato possibile verificare l'idoneità; riprova tra qualche minuto.",
+                    "unknown": "Non idoneo ({reason})."
+                },
+                "hints": {
+                    "capReachedPaidPlan": "Un piano a pagamento consente più app su Ever Works Apps. Passa a un piano superiore per aumentare questo limite."
                 }
             },
             "appDeploy": {
@@ -10428,9 +10692,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {Nulla da importare} one {Importa # modifica} other {Importa # modifiche}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {Nessuna modifica} one {# valore importato} other {# valori importati}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -11472,7 +11736,7 @@
                 "connectError": "Connessione fallita",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "I tuoi repository vengono creati nell’organizzazione GitHub gestita da Ever Works: non devi collegare nulla. Puoi cambiare questa scelta nella configurazione iniziale, in Archiviazione."
                 }
             },
             "settings": {
@@ -11591,134 +11855,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "Obiettivi",
+            "subtitle": "Obiettivi misurabili, valutati automaticamente con i dati dei tuoi fornitori di metriche. Ogni obiettivo segue una metrica in tempo reale fino a un traguardo. Aprine uno per vederne i progressi, eseguire un controllo o impostare un esito.",
+            "newGoal": "Nuovo obiettivo",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "Bozza",
+                "active": "Attivo",
+                "paused": "In pausa",
+                "completed": "Completato"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Raggiunto",
+                "missed": "Mancato",
+                "abandoned": "Abbandonato"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "Metrica",
+                "delivery": "Realizzazione"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "Stato",
+                "anyStatus": "Qualsiasi stato",
+                "apply": "Applica",
+                "reset": "Reimposta"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "Impossibile caricare gli obiettivi."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "Ancora nessun obiettivo.",
+                "subtitle": "Crea un obiettivo per seguire una metrica aziendale fino a un traguardo: ricavi, iscrizioni, abbandoni, tasso di errore. Viene valutato automaticamente a intervalli programmati."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "Visualizzazione di {from}-{to}",
+                "noResults": "Nessun risultato in questa pagina",
+                "previous": "Precedente",
+                "next": "Successivo"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "Almeno",
+                    "lte": "Al massimo"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "Prossimo controllo:",
+                "windowPrefix": "Periodo:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "Quotidiano",
+                    "week": "Settimanale",
+                    "month": "Mensile",
+                    "total": "Totale",
+                    "point": "Valore puntuale"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "Vista del catalogo degli obiettivi",
+                "live": "Attivi",
+                "archived": "Archiviati"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "Nessun obiettivo archiviato",
+                "subtitle": "Gli obiettivi che archivi non compaiono nel catalogo, ma conservano la loro cronologia e possono essere ripristinati in qualsiasi momento."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "Nuovo obiettivo",
+            "subtitle": "Definisci quando l’obiettivo è raggiunto: con un traguardo misurabile per una metrica oppure con un elenco di risultati da realizzare, senza alcuna metrica. I nuovi obiettivi iniziano come bozza. Attiva l’obiettivo dalla sua pagina di dettaglio per avviare la valutazione programmata.",
+            "backToGoals": "Torna agli obiettivi",
+            "created": "Obiettivo creato",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "Origine della metrica",
+                "target": "Traguardo",
+                "definitionOfDone": "Criteri di completamento",
+                "cadence": "Cadenza di valutazione"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "Titolo",
+                "titlePlaceholder": "es. ricavi mensili Stripe di 1.000 $",
+                "description": "Descrizione",
+                "descriptionPlaceholder": "Contesto facoltativo per questo obiettivo",
+                "goalKind": "Tipo di obiettivo",
+                "pluginId": "ID del plugin del fornitore",
+                "metricId": "ID della metrica",
+                "params": "Parametri (JSON)",
+                "paramsHint": "Parametri facoltativi specifici del fornitore, come oggetto JSON (es. un filtro per valuta).",
+                "paramsInvalid": "I parametri devono essere JSON valido.",
+                "paramsNotObject": "I parametri devono essere un oggetto JSON.",
+                "comparator": "Direzione",
+                "targetValue": "Valore del traguardo",
+                "unit": "Unità",
+                "window": "Periodo",
+                "dodCriteria": "Criteri (uno per riga)",
+                "dodCriteriaPlaceholder": "Endpoint API unito\nModulo web unito\nDocumentazione aggiornata",
+                "dodCriteriaHint": "Ogni riga diventa un criterio approvato. Ne serve almeno uno. Dopo la creazione puoi perfezionare l’elenco nella pagina dell’obiettivo.",
+                "deadline": "Scadenza (facoltativa)",
+                "checkFrequency": "Frequenza dei controlli (minuti)",
+                "checkFrequencyHint": "Minimo {min} minuti. I valori inferiori vengono portati a questo minimo."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "Traguardo per una metrica",
+                "delivery": "Realizzazione"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "Legge un numero da un fornitore di metriche a intervalli programmati e si completa quando il traguardo è raggiunto.",
+                "delivery": "Nessuna metrica. Si completa quando ogni criterio di completamento approvato è soddisfatto o non più richiesto. Per risultati come «rilasciare la funzione X in tre repository»."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "Almeno (crescere fino al traguardo)",
+                "lte": "Al massimo (scendere fino al traguardo)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "Quotidiano",
+                "week": "Settimanale",
+                "month": "Mensile",
+                "total": "Totale",
+                "point": "Valore puntuale"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "Il titolo è obbligatorio.",
+                "metricSourceRequired": "L’ID del plugin del fornitore e l’ID della metrica sono obbligatori.",
+                "targetInvalid": "Il valore del traguardo deve essere un numero.",
+                "unitRequired": "L’unità è obbligatoria.",
+                "dodRequired": "Un obiettivo di realizzazione richiede almeno un criterio di completamento.",
                 "dodTooLong": "Al massimo 50 criteri, ciascuno fino a 500 caratteri.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "La scadenza non è una data valida.",
+                "createFailed": "Impossibile creare l’obiettivo. Riprova."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "Crea obiettivo",
+                "cancel": "Annulla"
             },
             "work": {
                 "label": "Work",
@@ -11727,256 +11991,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "Torna agli obiettivi",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "Modifica",
+                "evaluateNow": "Valuta ora",
+                "activate": "Attiva",
+                "pause": "Metti in pausa",
+                "delete": "Elimina",
+                "archive": "Archivia",
+                "unarchive": "Rimuovi dall’archivio"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "Modifica obiettivo",
                 "description": "Modifica il titolo e la descrizione. La descrizione viene salvata come Markdown: usa l'interruttore Testo formattato / Markdown per scegliere l'editor e trascina il riquadro per ridimensionarlo.",
-                "saved": "Goal updated"
+                "saved": "Obiettivo aggiornato"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "Progresso",
+                "details": "Dettagli",
+                "outcome": "Esito",
+                "limits": "Budget e limiti"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "Attuale",
+                "target": "Traguardo",
+                "noSamples": "Ancora nessuna misurazione. Attiva l’obiettivo o esegui una valutazione per iniziare a raccoglierne.",
+                "deliveryHint": "Questo è un obiettivo di realizzazione: non c’è alcuna metrica da rappresentare. Il progresso è dato dai criteri di completamento: l’obiettivo si completa quando ogni criterio approvato è soddisfatto o non più richiesto.",
+                "sampleCount": "Misurazioni: {count}"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "Almeno",
+                "lte": "Al massimo"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "Quotidiano",
+                "week": "Settimanale",
+                "month": "Mensile",
+                "total": "Totale",
+                "point": "Valore puntuale"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
+                "kind": "Tipo",
+                "plugin": "Fornitore",
+                "metric": "Metrica",
+                "window": "Periodo",
+                "baseline": "Valore iniziale",
+                "checkFrequency": "Frequenza dei controlli",
                 "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "nextCheck": "Prossimo controllo",
+                "deadline": "Scadenza",
+                "noDeadline": "Senza scadenza",
+                "lastObserved": "Ultima misurazione"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "Come si è concluso questo obiettivo. L’esito viene impostato automaticamente dalla valutazione e puoi sempre modificarlo.",
+                "overrideLabel": "Modifica l’esito",
+                "overrideNote": "Impostare un esito completa l’obiettivo. Se lo cancelli, l’esito torna aperto.",
+                "none": "Nessuno"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "Raggiunto",
+                "missed": "Mancato",
+                "abandoned": "Abbandonato"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "Obiettivo attivato",
+                "paused": "Obiettivo messo in pausa",
+                "lifecycleError": "Impossibile aggiornare l’obiettivo.",
+                "evaluated": "Valutazione completata",
+                "evaluateError": "Impossibile valutare l’obiettivo.",
+                "outcomeSaved": "Esito aggiornato",
+                "outcomeError": "Impossibile aggiornare l’esito.",
+                "deleted": "Obiettivo eliminato",
+                "deleteError": "Impossibile eliminare l’obiettivo.",
+                "loopStarted": "Ciclo avviato",
+                "loopPaused": "Ciclo messo in pausa",
+                "loopCancelled": "Ciclo annullato",
+                "advanced": "Orchestratore eseguito",
+                "restarted": "Sessione riavviata",
+                "nudged": "Indicazione consegnata",
+                "archived": "Obiettivo archiviato",
+                "unarchived": "Obiettivo ripristinato",
+                "loopError": "Impossibile eseguire questa azione sul ciclo."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "Eliminare questo obiettivo? La cronologia delle misurazioni e i collegamenti alle missioni verranno rimossi. L’operazione è irreversibile.",
+                "cancelLoop": "Annullare il ciclo di questo obiettivo? Viene annullata anche la sessione in corso. L’obiettivo e la sua cronologia vengono conservati."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "Sezioni del dettaglio dell’obiettivo",
+                "dod": "Criteri di completamento",
+                "progress": "Registro dei progressi",
+                "sessions": "Sessioni",
+                "orchestrator": "Orchestratore",
+                "results": "Risultati"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "Archiviato",
+                "iteration": "Iterazione {n}",
+                "spent": "Speso: {spent} / {cap}",
+                "uncapped": "Nessun limite",
+                "nudgeLabel": "Orienta la sessione in corso",
+                "nudgePlaceholder": "Concentrati prima sul testo della pagina dei prezzi…",
+                "sendNudge": "Invia indicazione",
+                "cancelNudge": "Annulla",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "Ciclo in esecuzione",
+                    "paused": "Ciclo in pausa",
+                    "done": "Ciclo terminato",
+                    "cancelled": "Ciclo annullato",
+                    "stuck": "Ciclo bloccato"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "Avvia ciclo",
+                    "advance": "Avvia ora il passo successivo",
+                    "nudge": "Dai un’indicazione",
+                    "pause": "Metti in pausa il ciclo",
+                    "restart": "Riavvia sessione",
+                    "cancel": "Annulla ciclo",
+                    "adjustLimits": "Regola i limiti"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "Criteri di completamento",
+                "hint": "L’elenco che decide quando questo obiettivo è terminato. L’orchestratore ferma il ciclo non appena ogni criterio è soddisfatto o non più richiesto.",
+                "rollup": "Soddisfatti: {done} · Non richiesti: {waived} · Aperti: {open}",
+                "rollupProposed": "In attesa di approvazione: {count}",
+                "empty": "Ancora nessun criterio. Aggiungi il primo per indicare all’orchestratore quando l’obiettivo è terminato.",
+                "add": "Aggiungi",
+                "addLabel": "Nuovo criterio",
+                "addPlaceholder": "La pagina dei prezzi è online con tre piani",
+                "atCap": "Questo obiettivo ha raggiunto il massimo di {max} criteri.",
+                "approve": "Approva",
+                "approveAll": "Approva tutti",
+                "proposalBanner": "Criteri proposti da un’esecuzione di pianificazione: {count}. Non contano per il completamento finché non li approvi.",
+                "markDone": "Segna come soddisfatto",
+                "waive": "Non richiedere più",
+                "reopen": "Riapri",
+                "remove": "Rimuovi",
+                "edit": "Modifica",
+                "editLabel": "Testo del criterio",
+                "save": "Salva",
+                "confirmRemove": "Rimuovere questo criterio dai criteri di completamento?",
+                "confirmWaive": "Non richiedere più questo criterio",
+                "cancel": "Annulla",
+                "waiveNotePlaceholder": "Perché non vale più?",
+                "awaitingApproval": "in attesa di approvazione",
+                "evidenceLabel": "Prova",
+                "noteLabel": "Nota",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "Aperto",
+                    "done": "Soddisfatto",
+                    "waived": "Non richiesto"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "proposto da un’esecuzione di pianificazione"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "Criterio aggiunto",
+                    "removed": "Criterio rimosso",
+                    "statusSaved": "Criterio aggiornato",
+                    "waived": "Criterio non più richiesto",
+                    "approved": "Criteri approvati",
+                    "error": "Impossibile aggiornare i criteri di completamento."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "Regola i limiti",
+                "description": "Budget e indicazioni di instradamento per questo obiettivo. Lascia vuoto un campo per eliminare del tutto quel limite.",
+                "save": "Salva limiti",
+                "cancel": "Annulla",
+                "clearHint": "Un campo vuoto significa «nessun limite». Le modifiche valgono dalla prossima iterazione.",
+                "spentToDate": "Speso finora",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "Limite di spesa (USD)",
+                    "spendCapHelp": "Spesa totale di tutte le iterazioni di questo obiettivo.",
+                    "wallClock": "Limite di tempo dall’avvio (ore)",
+                    "wallClockHelp": "Misurato dal primo avvio del ciclo.",
+                    "stuckThreshold": "Bloccato dopo (iterazioni)",
+                    "stuckThresholdHelp": "Iterazioni senza progressi nei criteri di completamento prima che il ciclo si fermi.",
+                    "maxConcurrentIterations": "Iterazioni simultanee",
+                    "maxConcurrentIterationsHelp": "Quante iterazioni vengono eseguite contemporaneamente (1-10). Lascia vuoto per eseguirne una alla volta. Aumenta il valore solo per un obiettivo le cui iterazioni non condividono un branch.",
+                    "sessionBudget": "Budget di sessione (minuti)",
+                    "sessionBudgetHelp": "Durata indicativa comunicata all’agente scelto.",
+                    "gracePeriod": "Periodo di tolleranza (minuti)",
+                    "gracePeriodHelp": "Tempo aggiuntivo concesso a una sessione in corso dopo il limite di tempo, perché possa concludersi correttamente.",
+                    "executionTarget": "Luogo di esecuzione",
+                    "executionTargetDefault": "Predefinito della piattaforma",
+                    "executionTargetHelp": "Indicazione non vincolante registrata a ogni consegna del lavoro.",
+                    "plannerModel": "Modello suggerito per la pianificazione",
+                    "plannerModelHelp": "Testo libero, trasmesso alle esecuzioni di pianificazione.",
+                    "workerModel": "Modello suggerito per le iterazioni",
+                    "workerModelHelp": "Testo libero, trasmesso alle esecuzioni delle iterazioni.",
+                    "assignedAgent": "Agente fissato",
+                    "assignedAgentNone": "Nessun agente fissato (a turno)",
+                    "assignedAgentHelp": "L’instradamento sceglie sempre questo agente. Senza un agente fissato sceglie a turno tra gli agenti che hanno già lavorato a questo obiettivo e, per un obiettivo appena creato, tra gli agenti idonei nel suo ambito. Il ciclo può quindi partire anche senza un agente fissato.",
                     "assignedAgentDeleted": "Agente eliminato",
                     "assignedAgentDeletedHelp": "L’agente fissato è stato eliminato o non è più disponibile, quindi nessun agente si occupa di questo lavoro. Scegli un altro agente o rimuovi il fissaggio."
                 },
                 "executionTargets": {
                     "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "local-runner": "Runner locale"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "Il limite di spesa non può essere negativo."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "Limiti salvati",
+                    "error": "Impossibile salvare i limiti."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "Ancora nessuna decisione di instradamento",
+                "emptyHint": "Quando il ciclo è in esecuzione, qui compaiono ogni decisione di instradamento, consegna del lavoro, indicazione e limite, con la relativa motivazione.",
+                "iteration": "iterazione {n}",
+                "openTask": "Apri il task della sessione",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "Scelta",
+                    "dispatch": "Consegna del lavoro",
+                    "complete": "Completamento",
+                    "limit": "Limite",
+                    "nudge": "Indicazione",
+                    "control": "Controllo",
+                    "dod": "Criteri"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "Ancora nessuna sessione",
+                "emptyHint": "Ogni iterazione del ciclo crea un task di sessione assegnato all’agente scelto. I task compaiono qui.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "Iterazione",
+                    "task": "Task della sessione",
+                    "runStatus": "Esecuzione",
+                    "started": "Avviata",
+                    "duration": "Durata",
+                    "cost": "Costo"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "In coda",
+                    "running": "In esecuzione",
+                    "completed": "Completata",
+                    "failed": "Non riuscita",
+                    "cancelled": "Annullata"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "Riepilogo dell’ultima sessione",
+                "titleWithIteration": "Riepilogo dell’ultima sessione: iterazione {n}",
+                "empty": "Ancora nessun riepilogo di sessione",
+                "emptyHint": "Il riepilogo dell’ultima sessione conclusa compare qui.",
+                "cost": "Costo"
             },
             "work": {
                 "title": "Work",
@@ -11997,7 +12261,7 @@
             "create": "Crea",
             "createMore": "Altro…",
             "activityIndicator": "Generazione lavori",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "Messaggi non letti: {count}",
             "navigation": {
                 "dashboard": "Dashboard",
                 "inbox": "Inbox",
@@ -12030,8 +12294,10 @@
                 "helpDocs": "Aiuto & Documentazione",
                 "support": "Supporto",
                 "keyboardShortcuts": "Scorciatoie Tastiera",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "Fatturazione",
+                "usageCredits": "Utilizzo e crediti",
+                "docsSite": "Sito della documentazione",
+                "about": "Informazioni su Ever Works"
             },
             "signOut": "Esci",
             "signingOut": "Uscita in corso..."
@@ -12060,13 +12326,17 @@
                 "confirmPlaceholder": "Inserisci la tua email",
                 "confirmButton": "Sì, Elimina il Mio Account",
                 "deleting": "Eliminazione in corso...",
-                "cancel": "Annulla"
+                "cancel": "Annulla",
+                "emailLinkHint": "Preferisci confermare via email o non riesci più ad accedere?",
+                "emailLinkAction": "Ricevi un link di eliminazione via email"
             },
             "messages": {
                 "confirmEmail": "Inserisci correttamente la tua email per confermare",
                 "deleteSuccess": "Account eliminato con successo",
                 "deleteFailed": "Eliminazione account fallita",
-                "unexpectedError": "Si è verificato un errore imprevisto"
+                "unexpectedError": "Si è verificato un errore imprevisto",
+                "previewFailed": "Impossibile caricare ciò che verrà eliminato. Puoi comunque eliminare l’account.",
+                "billingCancelFailed": "Non siamo riusciti ad annullare il tuo abbonamento presso il fornitore di servizi di pagamento, quindi non è stato eliminato nulla. Riprova tra qualche minuto."
             }
         },
         "aiChat": {
@@ -12335,11 +12605,11 @@
             "disable": "Disabilita",
             "settings": "Impostazioni",
             "saveSettings": "Salva impostazioni",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "Salva e verifica",
+            "verifiesOnSaveHint": "Il salvataggio di questo plugin verifica la connessione e mostra le informazioni sul cluster o sull’account.",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "Connessione verificata.",
+            "verifyNoIngressClasses": "Nessuna IngressClass trovata in questo cluster. Installa ingress-nginx o Traefik, poi salva di nuovo per aggiornare.",
             "settingsTitle": "Impostazioni plugin",
             "settingsSaved": "Impostazioni salvate con successo",
             "noSettings": "Questo plugin non ha impostazioni configurabili",
@@ -12400,21 +12670,21 @@
                 "modify": "Modifica",
                 "cancel": "Annulla",
                 "enterNewValue": "Inserisci nuovo valore...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "es. nginx",
+                "clusterIngressClassUseDefault": "Predefinita del cluster",
+                "clusterIngressClassDefault": "predefinita",
+                "clusterIngressClassUnknown": "controller sconosciuto",
+                "clusterIngressClassPreVerify": "Usa Salva e verifica per rilevare l’elenco delle IngressClass di questo cluster. Lascia vuoto per usare quella predefinita del cluster.",
+                "clusterIngressClassEmpty": "Nessun ingress controller rilevato. Installa ingress-nginx, Traefik o un altro controller nel tuo cluster, poi salva di nuovo per aggiornare questo elenco.",
+                "githubPackagesOAuthConnect": "Autorizza con GitHub (read:packages)",
+                "githubPackagesOAuthFailed": "Impossibile avviare l’autorizzazione GitHub. Riprova o incolla manualmente un PAT.",
+                "githubPackagesTokenTooBroad": "Questo token include anche {scopes}, quindi le distribuzioni non lo usano più. Autorizza di nuovo con GitHub per sostituirlo con un token di sola lettura.",
+                "githubConnectHint": "Collega un account GitHub dalla dashboard prima di configurare questo plugin.",
+                "personalAccount": "(personale)",
+                "organizations": "Organizzazioni",
+                "pickOwnerFirst": "Scegli prima un proprietario.",
+                "loadingRepos": "Caricamento dei repository…",
+                "selectRepo": "Seleziona un repository"
             },
             "oauth": {
                 "title": "Connessione account",
@@ -12461,7 +12731,7 @@
                 "saveFailed": "Salvataggio fallito.",
                 "removeLabel": "Rimuovi {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "Impossibile abilitare il plugin"
         },
         "templates": {
             "title": "Modelli",
@@ -12831,23 +13101,24 @@
                 "roleLead": "Responsabile",
                 "roleMember": "Membro",
                 "emptyRoster": "Ancora nessun membro: aggiungi Agenti o colleghi a questo team.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "Risorse",
+                "resourcesSubtitle": "Works, agenti e altro che appartengono a questo team.",
+                "emptyResources": "Ancora nessuna risorsa collegata. Collega Works o agenti che appartengono a questo team.",
+                "addResourceCta": "Collega una risorsa",
+                "addResourceTypeLabel": "Tipo",
+                "addResourceSelectLabel": "Risorsa",
+                "addResourceSearchPlaceholder": "Cerca…",
+                "addResourceSubmit": "Collega",
+                "attaching": "Collegamento in corso…",
+                "removeResource": "Rimuovi",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
+                "resourceTypeAgent": "Agente",
                 "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupAgent": "Agenti",
+                "resourceGroupMission": "Missioni",
+                "resourceGroupIdea": "Idee",
+                "resourceGroupTask": "Task",
+                "resourceGroupGoal": "Obiettivi"
             },
             "settings": {
                 "title": "Impostazioni del team",
@@ -12870,8 +13141,8 @@
                 "deleteFailed": "Impossibile eliminare il team",
                 "memberAddFailed": "Impossibile aggiungere il membro",
                 "memberRemoveFailed": "Impossibile rimuovere il membro",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "Impossibile collegare la risorsa",
+                "resourceDetachFailed": "Impossibile rimuovere la risorsa"
             }
         },
         "orgChartPage": {
@@ -13498,21 +13769,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Agenti",
+            "add": "Aggiungi",
+            "viewAll": "Visualizza tutti ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "Nessun Agente ancora.",
+                "subtitleLink": "Crea il tuo primo Agente",
+                "subtitleSuffix": "per delegare il lavoro ricorrente."
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "Spazio di lavoro",
+                "mission": "Missione",
                 "work": "Work",
                 "idea": "Idea"
             },
-            "cadence": "every {cadence}"
+            "cadence": "ogni {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13529,41 +13800,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "Elenco dei runtime consentiti del tenant",
+            "subtitle": "Overlay per singolo tenant, gestito dall’operatore, sull’elenco dei provider di runtime dei job consentiti. Se è vuoto, il tenant eredita l’elenco globale. Le modifiche hanno effetto alla successiva risoluzione del dispatcher e vengono registrate nell’audit.",
+            "gatingDisabledBanner": "La restrizione per singolo tenant è disattivata. L’elenco qui sotto viene conservato ma ignorato finché non si imposta EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "Il tenant eredita l’elenco globale (nessuna restrizione specifica).",
+            "restrictedBanner": "Tenant limitato a: {providers}.",
+            "pickerLabel": "Provider consentiti",
+            "pickerHelper": "Seleziona tutti i provider di runtime dei job che questo tenant può scegliere. Salva sostituisce l’intero elenco in una sola volta. Svuota elimina l’overlay, così per il tenant torna a valere l’elenco globale.",
+            "savedListLabel": "Attualmente salvati",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "Salva l’elenco",
+                "clear": "Svuota (eredita quello globale)",
+                "removeProvider": "Rimuovi {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "Elenco dei runtime consentiti del tenant salvato",
+                "saveError": "Impossibile salvare l’elenco dei runtime consentiti del tenant",
+                "deleteSuccess": "Provider rimosso dall’elenco consentito del tenant",
+                "deleteError": "Impossibile rimuovere il provider dall’elenco consentito del tenant",
+                "noProviders": "Nessun provider nell’elenco consentito di questo tenant."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "Connessione…",
+            "stateAttached": "In diretta",
+            "stateEnded": "Sessione terminata ({reason})",
+            "stateCannotConnect": "Impossibile connettersi: lo streaming del terminale non è disponibile per questa esecuzione.",
+            "stateRefused": "Non hai accesso a questo terminale.",
+            "readOnly": "sola lettura",
+            "reconnect": "Riconnetti",
+            "waitingForOutput": "In attesa dell’output…",
+            "noRuns": "Ancora nessuna esecuzione. I terminali si collegano alle esecuzioni degli agenti.",
+            "runPickerLabel": "Esecuzione",
+            "startSession": "Avvia sessione",
+            "startingSession": "Avvio in corso…",
+            "startFailed": "Impossibile avviare una sessione di terminale per questa esecuzione."
         },
         "jobRuntimeBanner": {
             "title": "Il runtime per i job in background non è configurato.",
@@ -13869,7 +14140,8 @@
                 "needsYou": "In attesa del tuo intervento",
                 "workingNow": "Al lavoro adesso",
                 "doneToday": "Completato oggi",
-                "failedToday": "Non riuscito oggi"
+                "failedToday": "Non riuscito oggi",
+                "title": "La giornata in sintesi"
             },
             "thisWeek": {
                 "title": "Questa settimana",
@@ -13952,7 +14224,7 @@
             "controlTooltip": "Ever apps e le tue app",
             "panelTitle": "App",
             "sectionPinned": "Fissato",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "App di Ever",
             "sectionWorks": "Le tue app",
             "chipCurrent": "Sei qui",
             "chipBeta": "Beta",
@@ -13997,6 +14269,61 @@
             "alsoSignOutEverId": "Esci anche da Ever ID",
             "cancel": "Annulla",
             "confirm": "Esci"
+        },
+        "about": {
+            "title": "Informazioni",
+            "product": {
+                "description": "L'officina per l'IA: un runtime agentico, estensibile e open source che studia, lancia e mantiene intere aziende, 24/7.",
+                "license": "Open source, rilasciato con licenza <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "Dettagli della versione",
+                "web": "App web",
+                "api": "API",
+                "inSync": "Stessa build",
+                "different": "Build diverse",
+                "apiUnavailable": "L'API non ha comunicato la propria versione.",
+                "viewCommit": "Visualizza il commit {sha} su GitHub",
+                "ref": "Da {ref}",
+                "builtAt": "Data della build: {time}"
+            },
+            "environment": {
+                "title": "Ambiente",
+                "build": "Build",
+                "name": "Ambiente",
+                "apiAddress": "Indirizzo API",
+                "copyApiAddress": "Copia l'indirizzo API",
+                "copied": "Copiato",
+                "copyFailed": "Impossibile copiare. Seleziona l'indirizzo per copiarlo.",
+                "notAvailable": "Non disponibile",
+                "builds": {
+                    "development": "Sviluppo",
+                    "production": "Produzione"
+                },
+                "names": {
+                    "local": "Locale",
+                    "dev": "Sviluppo (dev)",
+                    "stage": "Preproduzione (stage)",
+                    "prod": "Produzione (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "Scopri di più",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "Su GitHub",
+                "description": "Ever Works è sviluppato in modo aperto: segui le release, segnala un problema o contribuisci.",
+                "repository": "Repository",
+                "releases": "Release",
+                "issues": "Issue",
+                "pullRequests": "Pull request",
+                "contributors": "Contributori",
+                "contributingGuide": "Guida per contribuire"
+            },
+            "opensInNewTab": "(si apre in una nuova scheda)"
         },
         "commandPalette": {
             "trigger": "Cerca…",
@@ -14105,6 +14432,16 @@
                 "removeFilter": "Rimuovi filtro",
                 "close": "Chiudi"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "Hai {used, number} membri. La tua licenza ne copre {covered, number}.",
+            "overLicenceDetail": "Aggiungi {gap, plural, one {# membro} other {# membri}}: {price, number} $ al mese per membro.",
+            "noLicence": "Hai {used, number} membri. Gratis con licenza AGPL.",
+            "noLicenceDetail": "Lo usi per la tua azienda? Una licenza copre {included, number} membri, più {price, number} $ al mese per ogni membro aggiuntivo.",
+            "addMembers": "Aggiungi membri",
+            "seeLicences": "Vedi le licenze",
+            "opensInNewTab": "(si apre in una nuova scheda)",
+            "dismiss": "Ignora"
         }
     },
     "layout": {
@@ -14218,9 +14555,9 @@
             "providerConnectFailed": "Connessione provider fallita",
             "forgotPasswordFailed": "Impossibile inviare email di reset password",
             "resetPasswordFailed": "Impossibile resettare la password",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "Impossibile inviare il link di accesso",
+            "magicLinkInvalid": "Link di accesso non valido o scaduto",
+            "resendVerificationFailed": "Impossibile inviare l’email di verifica"
         }
     },
     "actions": {
@@ -14365,13 +14702,13 @@
                 "minLength": "Il nome utente deve contenere almeno {length} caratteri"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "Il token non può essere vuoto"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "Devi accettare i Termini di Servizio e l’Informativa sulla privacy per creare un account."
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "Il nome completo deve contenere almeno {length} caratteri"
             }
         }
     },

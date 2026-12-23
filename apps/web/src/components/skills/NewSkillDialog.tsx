@@ -78,6 +78,7 @@ export function NewSkillDialog({
     templates = [],
 }: NewSkillDialogProps) {
     const t = useTranslations('dashboard.skillsPage.newPage');
+    const tScope = useTranslations('dashboard.skillsPage.detail');
     const router = useRouter();
     const searchParams = useSearchParams();
     const [step, setStep] = useState<WizardStep>(templates.length > 0 ? 'template' : 'scope');
@@ -117,6 +118,13 @@ export function NewSkillDialog({
         })();
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [searchParams]);
+
+    const scopeName = (value: SkillOwnerType): string => {
+        if (value === 'tenant') {
+            return t('scopeTenantLabel');
+        }
+        return tScope(value);
+    };
 
     const scopeChoices: Array<{
         value: SkillOwnerType;
@@ -307,10 +315,8 @@ export function NewSkillDialog({
                                             aria-hidden="true"
                                         />
                                         <div className="min-w-0">
-                                            <div className="text-xs font-medium text-text dark:text-text-dark capitalize">
-                                                {c.value === 'tenant'
-                                                    ? t('scopeTenantLabel')
-                                                    : c.value}
+                                            <div className="text-xs font-medium text-text dark:text-text-dark">
+                                                {scopeName(c.value)}
                                             </div>
                                             <div className="text-[11px] text-text-muted dark:text-text-muted-dark">
                                                 {c.desc}
@@ -333,7 +339,7 @@ export function NewSkillDialog({
                                 htmlFor="skill-scope-parent"
                                 className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1"
                             >
-                                {t('parentLabel', { scope })}
+                                {t('parentLabel', { scope: scopeName(scope) })}
                             </label>
                             <Select
                                 id="skill-scope-parent"
@@ -374,7 +380,7 @@ export function NewSkillDialog({
                         <div className="flex flex-col items-end gap-1">
                             {!canAdvance && (
                                 <p className="text-[11px] text-text-muted dark:text-text-muted-dark text-right">
-                                    {t('pickParentHint', { scope })}
+                                    {t('pickParentHint', { scope: scopeName(scope) })}
                                 </p>
                             )}
                             <Button
@@ -396,8 +402,8 @@ export function NewSkillDialog({
                 <section>
                     {scope !== 'tenant' && parentId && (
                         <div className="mb-4 rounded-md border border-border/60 dark:border-border-dark/60 bg-surface-secondary dark:bg-surface-secondary-dark px-3 py-2 text-[11px] text-text-secondary dark:text-text-secondary-dark">
-                            <span className="font-medium text-text dark:text-text-dark capitalize">
-                                {scope}
+                            <span className="font-medium text-text dark:text-text-dark">
+                                {scopeName(scope)}
                             </span>{' '}
                             {t('scopeSuffix')}{' '}
                             <span className="font-medium text-text dark:text-text-dark">

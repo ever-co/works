@@ -234,8 +234,8 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                     {t('ownerOnly', { name: node.name })}
                 </p>
             ) : null}
-            <div className="overflow-x-auto rounded-xl border border-border dark:border-border-dark">
-                <table className="w-full text-sm" data-testid="fleet-processes-table">
+            <div className="relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
+                <table className="w-full text-sm break-keep" data-testid="fleet-processes-table">
                     <thead className="text-left text-xs uppercase text-text-muted dark:text-text-muted-dark">
                         <tr>
                             <th className="px-3 py-2">{t('columns.pid')}</th>
@@ -267,7 +267,9 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                     data-pid={process.pid}
                                 >
                                     <td className="px-3 py-1.5 tabular-nums">{process.pid}</td>
-                                    <td className="px-3 py-1.5 font-medium">{process.name}</td>
+                                    <td className="px-3 py-1.5 font-medium whitespace-nowrap">
+                                        {process.name}
+                                    </td>
                                     <td className="px-3 py-1.5 text-right tabular-nums">
                                         {formatPercent(process.cpuPercent)}
                                     </td>
@@ -279,7 +281,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                         {formatRuntime(process.runtimeSec)}
                                     </td>
                                     <td
-                                        className="px-3 py-1.5 max-w-md truncate font-mono text-xs"
+                                        className="px-3 py-1.5 w-full min-w-[9rem] max-w-0 truncate font-mono text-xs"
                                         title={process.command}
                                     >
                                         {process.command}

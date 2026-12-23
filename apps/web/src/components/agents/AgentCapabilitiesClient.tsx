@@ -966,7 +966,7 @@ export function AgentCapabilitiesClient({
                         placeholder={t('initScript.placeholder')}
                         rows={10}
                         spellCheck={false}
-                        className="w-full rounded-lg border border-border/60 dark:border-border-dark/60 bg-background dark:bg-background-dark p-3 font-mono text-xs text-text dark:text-text-dark focus:outline-none focus:ring-2 focus:ring-ring dark:focus:ring-ring-dark resize-y"
+                        className="w-full rounded-lg border border-border/60 dark:border-border-dark/60 bg-background dark:bg-background-dark p-3 font-mono text-xs text-text dark:text-text-dark focus:outline-none focus:ring-2 focus:ring-ring resize-y"
                         data-testid="capabilities-init-script"
                     />
                     <div className="flex items-center justify-between gap-3">

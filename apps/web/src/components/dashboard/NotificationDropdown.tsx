@@ -119,7 +119,7 @@ function NotificationItem({
                             {relativeTimeText(notification.createdAt)}
                         </span>
                         {notification.actionUrl && notification.actionLabel && (
-                            <span className="text-xs font-medium text-primary dark:text-primary-light">
+                            <span className="text-xs font-medium text-primary dark:text-primary-dark">
                                 {notification.actionLabel} &rarr;
                             </span>
                         )}
@@ -324,8 +324,10 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
 
             {isOpen && (
                 <div
+                    data-testid="notification-panel"
                     className={cn(
-                        'absolute right-0 mt-2 w-96 max-w-[calc(100vw-2rem)] rounded-lg shadow-lg z-50',
+                        'fixed inset-x-4 mt-2 rounded-lg shadow-lg z-50',
+                        'sm:absolute sm:inset-x-auto sm:end-0 sm:w-96',
                         'bg-white dark:bg-surface-dark',
                         'border border-border dark:border-border-dark',
                     )}
@@ -342,7 +344,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                         {unreadCount > 0 && (
                             <button
                                 onClick={handleMarkAllAsRead}
-                                className="text-xs text-primary dark:text-primary-light hover:underline"
+                                className="text-xs text-primary dark:text-primary-dark hover:underline"
                             >
                                 Mark all as read
                             </button>
@@ -388,7 +390,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                                 e.preventDefault();
                                 handleNavigate(ROUTES.DASHBOARD_SETTINGS_NOTIFICATIONS);
                             }}
-                            className="text-xs text-primary dark:text-primary-light hover:underline"
+                            className="text-xs text-primary dark:text-primary-dark hover:underline"
                         >
                             {t('notifications.settingsLink')}
                         </a>

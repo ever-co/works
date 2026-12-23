@@ -16,6 +16,7 @@
                 "invalidState": "无效的授权状态。请再次尝试登录。",
                 "unsupportedProvider": "不支持此身份验证提供程序。",
                 "providerConflict": "此提供程序帐户已链接到另一个用户。如果这是意外情况，请使用其他帐户或联系支持。",
+                "existingAccountUnverified": "使用此电子邮件地址的帐户已存在，但该邮箱从未经过验证，因此我们无法将此次登录与该帐户关联。如果该帐户是您创建的，请使用当时的方式登录。如果不是，请联系支持。",
                 "callbackFailed": "无法完成身份验证。请重试。"
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "您现在可以使用新密码登录。"
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "密码",
+                "magicLink": "通过邮件获取登录链接"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "我们会通过电子邮件向您发送一次性登录链接。无需密码。",
+                "worksWhenUnverified": "打开链接即可证明该地址属于您，因此即使您尚未验证电子邮件，也可以使用此方式登录。",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "发送登录链接",
+                    "submitting": "正在发送..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "请查看您的收件箱",
+                    "message": "如果存在与 {email} 对应的帐户，我们刚刚已向该地址发送了登录链接。链接将在 15 分钟后失效。",
+                    "resend": "再发送一个链接"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "无法发送登录链接。请重试。"
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "正在为您登录",
+                    "loading": "正在验证您的登录链接...",
+                    "errorTitle": "此链接无法使用",
+                    "errorSubtitle": "我们无法使用该链接为您登录。",
+                    "errorBody": "您的登录链接无效或已过期。登录链接只能使用一次，有效期为 15 分钟。",
+                    "requestNewLink": "发送新链接",
+                    "missingToken": "此登录链接缺少令牌。请请求新的链接以继续。"
                 }
+            },
+            "accountDeleted": "您的帐户已删除。我们已向您的电子邮件地址发送了确认邮件。",
+            "deleteAccount": {
+                "text": "想要删除您的帐户？",
+                "link": "请求删除链接"
             }
         },
         "forgotPassword": {
             "title": "忘记密码？",
             "subtitle": "别担心，我们会发送重置说明",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "请查看您的邮件",
+            "successSubtitle": "如果存在与该地址对应的帐户，密码重置说明很快就会送达",
             "form": {
                 "email": {
                     "label": "电子邮件地址",
@@ -144,8 +150,8 @@
                 "submitting": "正在发送..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "如果帐户存在，重置说明已发送",
+                "message": "如果存在与 {email} 对应的帐户，我们已向该地址发送了密码重置说明。如果该地址未注册，则不会收到任何邮件，请仔细检查是否有拼写错误。",
                 "checkSpam": "如果您没有看到邮件，请检查垃圾邮件文件夹。"
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "无效的重置链接",
                 "missingTokenMessage": "密码重置链接无效或不完整。请请求新的密码重置。",
                 "requestNewLink": "请求新的重置链接",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "此密码重置链接已过期。重置链接的有效期为一小时。请请求新的链接以继续。",
+                "invalidToken": "此密码重置链接已失效。它可能已被使用，或已被更新的链接取代。请请求新的链接以继续。",
+                "rateLimited": "短时间内尝试次数过多。请等待约一分钟后重试。您的重置链接仍然可用。",
+                "upstream": "问题出在我们这边，与您的链接无关。请稍候片刻再重试；如果新密码已经生效，请直接用它登录。"
             },
             "backToLogin": "返回登录"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "全名",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "张三",
+                    "hint": "至少需要 {length} 个字符"
                 },
                 "email": {
                     "label": "电子邮件地址",
@@ -229,7 +235,7 @@
                     "termsLink": "服务条款",
                     "and": "和",
                     "privacyLink": "隐私政策",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "请先接受服务条款和隐私政策"
                 },
                 "submit": "创建帐户",
                 "submitting": "正在创建帐户..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "密码不匹配",
                 "passwordTooShort": "密码至少 8 个字符",
                 "generic": "发生错误。请重试。",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "请接受服务条款和隐私政策以继续。",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "无法加载条款",
+                    "message": "我们无法加载您需要接受的服务条款和隐私政策，因此帐户创建已暂停。请稍后重试。",
+                    "retry": "重试"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "重新发送验证邮件",
+            "subtitle": "输入您的电子邮件地址，我们会发送新的验证链接",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "电子邮件地址",
+                    "placeholder": "输入您的电子邮件"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "发送验证邮件",
+                "submitting": "正在发送..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "请查看您的邮件",
+            "successSubtitle": "如果该地址仍需验证，新的链接很快就会送达",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "如果帐户需要验证，验证链接已发送",
+                "message": "如果存在与 {email} 对应且尚未验证的帐户，我们已向该地址发送了新的验证链接。如果该地址未注册或已通过验证，则不会收到任何邮件，请仔细检查是否有拼写错误。",
+                "checkSpam": "如果您没有看到邮件，请检查垃圾邮件文件夹。",
+                "linkExpiry": "验证链接的有效期为 24 小时。"
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "发送验证电子邮件失败。请重试。"
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "已经验证过了？",
+            "backToLogin": "返回登录",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "没有帐户？",
+                "link": "注册"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "已以 {email} 身份登录 Ever ID",
                 "submit": "创建帐户",
                 "cancel": "取消",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "此帐户将关联到 ever.co/{handle}"
             },
             "accountExists": {
                 "title": "您已有 Ever Works 帐户",
@@ -854,6 +860,11 @@
                 "bulkApprovedSkipped": "已批准 {approved} 项操作，{skipped} 项已有决定",
                 "bulkApprovedExcluded": "已批准 {approved} 项操作，{excluded} 项仍需逐一决定",
                 "error": "出现问题，请重试。"
+            },
+            "seeAll": "查看所有决策",
+            "proposal": {
+                "fileEdit": "提议的 {file} 新内容（{bytes} 字节）：如果您批准，将完全按所示内容写入",
+                "escalation": "关闭上报事项 {id}。批准不会重新启动等待它的工作。"
             }
         },
         "inbox": {
@@ -1048,7 +1059,7 @@
             "emailVerification": {
                 "title": "验证您的电子邮件",
                 "description": "我们已向您的电子邮件地址发送验证链接。请检查您的收件箱和垃圾邮件文件夹。",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "您现在可以继续使用帐户，但在下次登录之前需要确认此地址。我们已通过电子邮件向您发送链接。请检查收件箱和垃圾邮件文件夹，或在个人资料设置中重新发送。",
                 "action": "重新发送电子邮件"
             },
             "verified": {
@@ -2550,7 +2561,7 @@
                     "previous": "上一页",
                     "next": "下一页"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "浏览模板"
             },
             "newDialog": {
                 "title": "创建新任务",
@@ -2563,6 +2574,11 @@
                 "labelsPlaceholder": "用逗号分隔",
                 "labelsTooLong": "超过 {max} 个字符的标签将截短为前 {max} 个字符。",
                 "descriptionTooLong": "使用工作流模板时，描述最多 {max} 个字符（当前 {count} 个），请缩短。",
+                "dueDate": "截止日期",
+                "startDate": "开始日期",
+                "estimateMinutes": "预计耗时（分钟）",
+                "errorStartAfterDue": "开始日期不得晚于截止日期。",
+                "errorEstimate": "预计耗时必须是 0 到 525600 之间的整数分钟。",
                 "labelsHint": "多个标签请用逗号分隔。",
                 "labelsAutoHint": "在你手动编辑前将根据标题自动生成。多个标签请用逗号分隔。",
                 "organize": "整理",
@@ -2583,27 +2599,27 @@
                 "createError": "创建任务失败",
                 "cancel": "取消",
                 "create": "创建",
-                "acceptanceChecks": "Acceptance checks",
-                "acceptanceChecksHint": "Commands that must exit 0 before this Task's agent work can open a pull request. Leave empty to inherit the Work's default checks.",
-                "maxGateAttempts": "Max gate attempts",
-                "maxGateAttemptsInherit": "Inherit from Work",
-                "modeLabel": "What to create",
-                "modeBlank": "Blank task",
-                "modeTemplate": "From template",
-                "template": "Workflow template",
-                "templateOption": "{name} — {steps} steps",
-                "templatesEmpty": "No workflow templates available",
-                "templatesLoadError": "Failed to load workflow templates",
-                "templateRequired": "Pick a workflow template first.",
-                "branchName": "Branch name (optional)",
+                "acceptanceChecks": "验收检查",
+                "acceptanceChecksHint": "在此任务中，代理创建拉取请求之前必须以退出码 0 结束的命令。留空则继承该 Work 的默认检查。",
+                "maxGateAttempts": "门禁最大尝试次数",
+                "maxGateAttemptsInherit": "继承自 Work",
+                "modeLabel": "创建内容",
+                "modeBlank": "空白任务",
+                "modeTemplate": "基于模板",
+                "template": "工作流模板",
+                "templateOption": "{name}（{steps} 个步骤）",
+                "templatesEmpty": "没有可用的工作流模板",
+                "templatesLoadError": "加载工作流模板失败",
+                "templateRequired": "请先选择一个工作流模板。",
+                "branchName": "分支名称（可选）",
                 "branchNamePlaceholder": "feat/my-feature",
-                "willCreate": "Will create a parent Task plus {steps} sub-tasks:",
-                "stepApproval": "approval",
-                "featureName": "Feature name",
-                "featureDescription": "Feature description",
-                "createFromTemplate": "Create workflow",
-                "extraRepos": "Also work in",
-                "extraReposHint": "Optional. Repositories checked here are checked out next to the Work's repository when the task runs on one of your machines; each one that changes gets its own pull request. The agent's attached repositories are included automatically."
+                "willCreate": "将创建 1 个父任务和 {steps} 个子任务：",
+                "stepApproval": "批准",
+                "featureName": "功能名称",
+                "featureDescription": "功能描述",
+                "createFromTemplate": "创建工作流",
+                "extraRepos": "同时在以下仓库中工作",
+                "extraReposHint": "可选。任务在您的某台机器上运行时，此处勾选的仓库会被检出到 Work 仓库旁边；每个有变更的仓库都会有各自的拉取请求。代理已关联的仓库会自动包含在内。"
             },
             "detail": {
                 "moveTo": "移动到",
@@ -2645,7 +2661,7 @@
                 "created": "创建时间",
                 "updated": "更新时间",
                 "scopeWork": "工作",
-                "scopeMission": "Mission",
+                "scopeMission": "使命",
                 "scopeIdea": "想法",
                 "delete": {
                     "action": "删除",
@@ -2657,32 +2673,33 @@
                     "error": "删除任务失败"
                 },
                 "runControls": {
-                    "title": "Run controls",
-                    "liveHint": "This run is live. Send a message to steer it — the agent picks it up between steps.",
-                    "fleetLiveHint": "This run is executing on a fleet node, which cannot take messages mid-run. If the agent needs you it pauses with a question in your Inbox; otherwise let it finish.",
-                    "parkedHint": "This run is parked. Resume it to continue the same session, optionally with a new instruction.",
-                    "waitingForAnswer": "The agent paused this run with a question for you.",
-                    "answerInInbox": "Answer it in the Inbox",
+                    "title": "运行控制",
+                    "liveHint": "此运行正在进行中。发送消息即可引导它，代理会在步骤之间读取消息。",
+                    "fleetLiveHint": "此运行正在 Fleet 节点上执行，运行期间无法接收消息。如果代理需要您，它会暂停并在收件箱中向您提问；否则请等待它完成。",
+                    "parkedHint": "此运行已挂起。恢复后将继续同一会话，也可以附带一条新指令。",
+                    "waitingForAnswer": "代理暂停了此运行，并向您提出了一个问题。",
+                    "answerInInbox": "在收件箱中回答",
                     "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
-                    "steerPlaceholder": "Message the running agent…",
-                    "resumePlaceholder": "Optional instruction to resume with…",
-                    "steer": "Steer",
-                    "interrupt": "Interrupt",
-                    "resume": "Resume",
-                    "attach": "Attach",
-                    "attachHint": "Open this run's live terminal session",
-                    "awaitingInput": "Awaiting input",
-                    "confirmInterrupt": "Ask this agent to stop after its current step? It will finish with a summary of the work done so far.",
-                    "steerInjected": "Message delivered to the running agent.",
-                    "steerNeedsNewRun": "That run already finished, so the message was not delivered. Mention the agent in the conversation to start a new run.",
-                    "interruptRequested": "Interrupt requested — the agent will stop after its current step.",
-                    "resumeDispatched": "Resumed — a new run is picking up the same session.",
-                    "resumeQueued": "Resume queued — it starts as soon as a concurrency slot frees up.",
-                    "genericError": "That run control could not be applied."
+                    "steerPlaceholder": "向正在运行的代理发送消息…",
+                    "resumePlaceholder": "恢复时附带的指令（可选）…",
+                    "steer": "引导",
+                    "interrupt": "中断",
+                    "resume": "恢复",
+                    "attach": "接入",
+                    "attachHint": "打开此运行的实时终端会话",
+                    "awaitingInput": "等待输入",
+                    "confirmInterrupt": "要让此代理在当前步骤完成后停止吗？它会在结束时总结目前已完成的工作。",
+                    "steerInjected": "消息已送达正在运行的代理。",
+                    "steerNeedsNewRun": "该运行已经结束，因此消息未送达。在对话中提及该代理即可开始新的运行。",
+                    "interruptRequested": "已请求中断，代理将在当前步骤完成后停止。",
+                    "resumeDispatched": "已恢复，新的运行正在接续同一会话。",
+                    "resumeQueued": "恢复已排队，一旦有空闲的并发槽位就会开始。",
+                    "genericError": "无法应用该运行控制。",
+                    "allDecisions": "查看此任务的所有决策"
                 },
-                "attachmentAttachAs": "Attach as",
-                "attachmentRoleInitial": "Input",
-                "attachmentRoleResult": "Result",
+                "attachmentAttachAs": "附加为",
+                "attachmentRoleInitial": "输入",
+                "attachmentRoleResult": "结果",
                 "missionNone": "无 Mission",
                 "missionPlaceholder": "选择一个 Mission…",
                 "missionUpdateError": "更新 Mission 失败",
@@ -2693,8 +2710,8 @@
                 "openMission": "打开此 Mission",
                 "openIdea": "打开此想法",
                 "openAgent": "打开此代理",
-                "extraRepos": "Also in",
-                "extraReposUpdateError": "Failed to update the extra repositories",
+                "extraRepos": "附加仓库",
+                "extraReposUpdateError": "更新附加仓库失败",
                 "systemAuthor": "Ever Works"
             },
             "recurring": {
@@ -2833,10 +2850,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "门禁通过",
+                "red": "门禁未通过",
+                "skipped": "门禁已跳过",
+                "none": "无检查"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",
@@ -2938,10 +2955,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "活动",
+                "empty": "此任务尚无活动记录。",
+                "viewRuns": "查看运行记录",
+                "truncated": "显示 {shown} 条，共 {total} 条"
             },
             "templates": {
                 "workflowsSection": "My workflows",
@@ -2954,10 +2971,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "正在加载仓库…",
+                "loadError": "无法加载您的仓库。",
+                "empty": "您的注册表中还没有仓库。",
+                "emptyLink": "在“设置 → 仓库”中添加"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",
@@ -2968,7 +2985,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "您在 {upstream} 上已有 {count, plural, other {# 个未关闭的拉取请求}}。",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -3244,8 +3261,8 @@
                 "installFailed": "安装失败"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
-                "new": "New Skill",
+                "summary": "{count, plural, =0 {还没有手动编写的技能。} other {# 个手动编写的技能。}}",
+                "new": "新技能",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
@@ -3616,26 +3633,26 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "当前支出",
+            "cap": "每月上限",
+            "noCap": "未设置上限",
+            "percentUsed": "已使用 {percent}%",
+            "blocked": "超出上限：已阻止",
+            "overCap": "超出上限",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "正在显示最近的 100 个 Works。打开 Works 页面查看完整列表。",
+                "title": "已关联的 Works",
+                "empty": "此使命尚未关联任何 Work。请在下方关联一个。",
+                "attachTitle": "关联 Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "选择一个 Work",
+                "relationLabel": "关系",
+                "attach": "关联",
+                "detach": "解除关联",
                 "detachDialog": {
                     "title": "解除关联此作品？",
                     "body": "{title} 将从此任务中移除。作品本身不会受到任何影响 — 此操作仅移除关联引用。",
@@ -3644,59 +3661,59 @@
                     "detaching": "正在解除关联…",
                     "error": "解除作品关联失败"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "您还没有可关联的 Work。",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "创建",
+                    "improves": "改进",
+                    "operates": "运营",
+                    "markets": "营销",
+                    "researches": "研究",
+                    "retires": "停用"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "已关联 Work",
+                    "attachError": "无法关联 Work",
+                    "detached": "已解除 Work 关联",
+                    "detachError": "无法解除 Work 关联"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "返回使命",
             "tabs": {
                 "overview": "概览",
                 "tasks": "任务",
                 "agents": "代理"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "定时",
+                "oneShot": "一次性",
+                "cloned": "已复制",
+                "clonedTooltip": "此使命是另一个使命的完整复刻"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "使命设置",
+                "guardrails": "护栏覆盖",
+                "liveRuns": "进行中的运行",
+                "ideas": "想法",
+                "relatedWorks": "相关 Works",
+                "inheritedWorks": "相关 Works（继承）",
+                "activity": "活动",
+                "spend": "支出趋势"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "计划（cron，UTC）",
+                "autoBuildWorks": "根据生成的想法自动构建 Works",
+                "capInherit": "继承用户级默认上限",
+                "outstandingCap": "未处理想法上限（-1 = 无限制）"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "编辑",
+                "saveSettings": "保存设置",
+                "pause": "暂停",
+                "resume": "恢复",
+                "complete": "完成",
+                "delete": "删除",
+                "runNow": "立即运行",
+                "clone": "复制"
             },
             "deleteDialog": {
                 "title": "删除此任务？",
@@ -3707,79 +3724,79 @@
                 "error": "删除任务失败"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "编辑使命",
                 "description": "修改标题和描述。描述以 Markdown 保存：用“富文本 / Markdown”开关选择编辑器，拖动文本框即可调整大小。",
-                "saved": "Mission updated"
+                "saved": "使命已更新"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "此使命已启用自定义护栏覆盖。",
+                "inheriting": "未设置覆盖，正在使用您的全局 Work 智能体护栏。"
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "没有进行中的运行。"
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "此使命尚未生成任何想法。"
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "尚未根据此使命的想法构建任何 Works。"
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "继承自",
+                "empty": "源使命没有可继承的 Works。"
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "使命的各轮运行开始后，活动时间线将显示在这里。"
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "设置预算后，支出图表将显示在这里。"
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "复制此使命",
+                "description": "完整复刻：复制元数据和未忽略的想法（设为待定）。Works 不会被复制，仍关联在源使命上。",
+                "titleLabel": "新使命的标题（可选）",
+                "cancel": "取消",
+                "confirm": "复制使命"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "完成此使命",
+                "description": "可以为此使命记录一个结论性裁决。选择“无裁决”则完成使命而不记录结果。",
+                "outcomeLabel": "结果（可选）",
+                "noVerdict": "无裁决",
+                "cancel": "取消",
+                "confirm": "完成使命"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "成功",
+                "partially_succeeded": "部分成功",
+                "failed": "失败",
+                "cancelled": "已取消",
+                "superseded": "已被取代"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "此使命完成时记录的结果",
+            "completedAtLabel": "完成于",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "使命设置已保存",
+                "settingsError": "无法保存设置",
+                "paused": "使命已暂停",
+                "pauseError": "无法暂停",
+                "resumed": "使命已恢复",
+                "resumeError": "无法恢复",
+                "completed": "使命已标记为完成",
+                "completeError": "无法完成",
+                "deleted": "使命已删除",
+                "deleteError": "无法删除",
+                "runNowError": "无法立即运行",
+                "cloned": "已复制：带入 {ideasCloned} 个想法，跳过 {ideasSkipped} 个已忽略的想法。",
+                "cloneError": "无法复制使命",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "立即运行已加入队列（占位）",
+                    "queued": "本轮运行已加入队列",
+                    "spawned": "已生成新的想法",
+                    "cap-hit": "已达到未处理想法上限，未生成任何内容",
+                    "no-ideas": "本轮已运行，但未生成任何想法",
+                    "failed": "立即运行失败",
+                    "cron-no-match": "本轮已运行（cron 已跳过）",
                     "tasks-filed": "已在该任务的 App Works 或 Repository Works 上录入任务。",
                     "no-tasks": "该任务的 App Works 或 Repository Works 上没有可录入的新内容。",
                     "spawned-and-tasks-filed": "已生成新的创意，并在该任务的 App Works 或 Repository Works 上录入任务。"
@@ -3839,19 +3856,19 @@
                 "next": "下一页"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "团队和代理",
+                "loading": "加载中…",
+                "unavailable": "无法加载负责此使命的成员。",
+                "empty": "尚无团队负责此使命，也没有限定于此使命或其关联 Works 的代理。",
+                "teamNoAgents": "此团队中没有您可以查看的代理。",
+                "otherAgents": "其他代理",
+                "agents": "代理",
+                "viaMission": "限定于此使命",
+                "viaWork": "负责 {name}",
+                "viaWorkUnnamed": "负责一个已关联的 Work",
+                "neverRan": "从未运行",
+                "viaStandingTasks": "{name} 上的定期任务",
+                "viaStandingTasksUnnamed": "已关联 Work 上的定期任务"
             }
         },
         "ideasPage": {
@@ -4090,7 +4107,8 @@
                 "title": "通知",
                 "empty": "没有新通知",
                 "fetchFailed": "加载通知失败",
-                "dismissFailed": "关闭通知失败"
+                "dismissFailed": "关闭通知失败",
+                "settingsLink": "通知设置 →"
             },
             "help": {
                 "title": "帮助与资源",
@@ -4118,7 +4136,11 @@
                     "search": "搜索作品",
                     "newWork": "创建新作品",
                     "help": "打开帮助",
-                    "hint": "在 Mac 上使用 Cmd，在 Windows/Linux 上使用 Ctrl"
+                    "hint": "在 Mac 上使用 Cmd，在 Windows/Linux 上使用 Ctrl",
+                    "palette": "打开搜索和命令",
+                    "paletteSlash": "打开搜索和命令（在文本框之外）",
+                    "paletteNavigate": "在搜索结果中移动",
+                    "paletteFilter": "将搜索结果缩小到一个分组"
                 },
                 "links": {
                     "title": "资源",
@@ -4158,6 +4180,98 @@
                     "operational": "所有系统运行正常",
                     "environment": "环境"
                 }
+            }
+        },
+        "whatsNew": {
+            "title": "最新更新",
+            "controlLabel": "最新更新",
+            "controlLabelUnread": "最新更新：{count} 条未读",
+            "close": "关闭最新更新",
+            "subtitleUnread": "您有 {count} 条未读更新",
+            "subtitleUnreadOne": "您有 1 条未读更新",
+            "subtitleCaughtUp": "已全部读完",
+            "markAllRead": "全部标为已读",
+            "markedAllRead": "已全部读完",
+            "unread": "未读",
+            "pinned": "已固定",
+            "filters": {
+                "label": "按领域筛选更新",
+                "all": "全部",
+                "agents": "代理与使命",
+                "decisions": "决策与安全",
+                "knowledge": "知识与 Memory",
+                "connections": "连接与计算机",
+                "costs": "运行与费用",
+                "platform": "平台",
+                "emptyTooltip": "此领域暂无更新"
+            },
+            "kinds": {
+                "new": "新增",
+                "improved": "改进",
+                "fixed": "修复",
+                "security": "安全"
+            },
+            "empty": {
+                "title": "暂无更新",
+                "description": "新版本发布后会显示在这里。"
+            },
+            "emptyFiltered": {
+                "title": "这里还没有内容",
+                "description": "“{category}”中没有更新。",
+                "action": "显示所有更新"
+            },
+            "error": {
+                "title": "无法加载更新。",
+                "retry": "重试"
+            }
+        },
+        "helpCenter": {
+            "title": "帮助",
+            "tabLabel": "使用手册",
+            "openTooltip": "帮助：按 ? 键",
+            "close": "关闭帮助",
+            "searchLabel": "搜索使用手册",
+            "searchPlaceholder": "搜索使用手册…",
+            "clearSearch": "清除搜索",
+            "onThisScreen": "与此页面相关",
+            "browse": "浏览",
+            "articleCount": "{count, plural, other {# 篇文章}}",
+            "resultCount": "{count, plural, other {# 个结果}}",
+            "noResults": "没有与“{query}”匹配的结果。",
+            "back": "返回帮助",
+            "reviewedOn": "审阅日期：{date}",
+            "onThisPage": "本页内容",
+            "related": "相关文章",
+            "openScreen": "打开“{screen}”",
+            "buildStamp": "构建 {version} · {commit} 的使用手册",
+            "openFullPage": "以整页打开",
+            "pageSubtitle": "适用于您当前运行的构建的使用手册。",
+            "englishOnly": "本文仅提供英文版。",
+            "headingMoved": "该章节已移动。以下是整篇文章。",
+            "dismiss": "关闭",
+            "externalLink": "在应用外打开",
+            "loadingArticle": "正在加载文章…",
+            "bodyUnavailable": "本文的完整内容目前不可用。",
+            "readOnDocsSite": "在文档网站上阅读",
+            "retry": "重试",
+            "sections": {
+                "startHere": "从这里开始",
+                "runningTheLoop": "运转工作循环",
+                "yourAgents": "您的代理",
+                "setupAndConnections": "设置与连接",
+                "moneyAndLimits": "费用与限额",
+                "whenSomethingGoesWrong": "出现问题时"
+            },
+            "notInBuild": {
+                "title": "该文章不在此构建中。",
+                "body": "此部署正在运行 {version}。您所打开链接指向的文章可能是后来才添加的，也可能已被移除。",
+                "bodyUnknownVersion": "您所打开链接指向的文章可能是后来才添加的，也可能已被移除。",
+                "suggestions": "您要找的是不是这些？",
+                "browseAll": "浏览所有文章"
+            },
+            "link": {
+                "howThisWorks": "了解工作原理",
+                "whyAmISeeingThis": "为什么会看到此内容？"
             }
         },
         "activity": {
@@ -4720,7 +4834,7 @@
                 "pinLimit": "最多固定六个。请先取消一个。",
                 "moveUp": "上移",
                 "moveDown": "下移",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "Ever 应用",
                 "sectionWorksShort": "你的应用",
                 "exposureOffAction": "已被作品隐藏 · 请在作品设置中开启",
                 "showToggleLabel": "显示 {name}",
@@ -5642,7 +5756,7 @@
                     "expiresAt": "过期时间",
                     "expired": "已过期",
                     "revoke": "撤销",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "已轮换",
                     "revoked": "注册令牌已撤销。",
                     "revokeTitle": "要撤销此注册令牌吗？",
                     "revokeDescription": "该令牌会立即失效。在您签发新令牌之前，它所对应的机器将无法注册。",
@@ -6814,18 +6928,18 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "使命总数",
+            "totalIdeas": "想法总数",
             "totalWorks": "总作品数",
             "totalItems": "总项目数",
             "activeWebsites": "活动网站",
-            "monthSpend": "Month Spend",
+            "monthSpend": "本月支出",
             "fromLastMonth": "上月",
             "teams": "团队",
-            "agents": "Agents",
-            "agentsActive": "{count} active",
-            "tasksInFlight": "Tasks in flight",
-            "tasksBlocked": "{count} blocked",
+            "agents": "代理",
+            "agentsActive": "{count} 个有效",
+            "tasksInFlight": "进行中的任务",
+            "tasksBlocked": "{count} 个受阻",
             "tasksNoBlockers": "no blockers"
         },
         "attention": {
@@ -6855,40 +6969,57 @@
                     "title": "超出预算",
                     "subtitle": "账户支出已达上限"
                 }
-            }
+            },
+            "alsoBroken": "其他问题"
         },
         "soon": {
             "title": "即将进行",
             "more": "还有 {n} 个",
             "source": {
-                "work": "作品",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "work": "Work",
+                "mission": "使命",
+                "recurringTask": "定期任务",
+                "agentHeartbeat": "心跳",
+                "workSchedule": "Work 计划",
+                "missionTick": "使命轮次",
+                "sourceValidation": "来源检查",
+                "dataSync": "数据同步",
+                "inboundTrigger": "触发器",
+                "nodeSchedule": "计算机计划",
+                "appUpstreamSync": "上游同步"
+            },
+            "todayTitle": "今天",
+            "ranAt": "已于 {time} 运行",
+            "emptyTitle": "今天没有计划任务。",
+            "emptyAction": "设置计划任务",
+            "nothingElse": "今天没有其他计划任务。",
+            "statusPaused": "已暂停",
+            "statusError": "错误",
+            "ranLabel": "今天已运行"
         },
         "adminUsage": {
-            "title": "Platform usage",
+            "title": "平台用量",
             "description": "当前周期内所有用户、所有作品的支出。仅限自托管运营者。",
             "periodLabel": "{period}",
-            "totalSpend": "Total spend: {amount}",
-            "empty": "No usage recorded this period.",
-            "columnUser": "User",
-            "columnEmail": "Email",
-            "columnWork": "作品",
-            "columnUnits": "Units",
-            "columnCost": "Cost",
+            "totalSpend": "总支出：{amount}",
+            "empty": "本周期内没有用量记录。",
+            "columnUser": "用户",
+            "columnEmail": "电子邮件",
+            "columnWork": "Work",
+            "columnUnits": "单位数",
+            "columnCost": "费用",
             "loadFailed": "Could not load admin usage. You may not have platform-admin access."
         },
         "budgets": {
-            "overviewTitle": "Spend in {period}",
-            "overviewProgressLabel": "{percent}% of {cap} cap",
-            "overviewOverageSuffix": " (overage allowed)",
-            "overviewEmpty": "No monthly cap set. Add one in Budgets & Usage to enable alerts.",
-            "topPluginsTitle": "Top plugins by spend",
-            "topPluginsEmpty": "No usage recorded yet this period.",
-            "trendTitle": "Daily spend — {period}",
-            "trendEmpty": "No usage recorded yet this period.",
-            "trendDayLabel": "Day {day}"
+            "overviewTitle": "{period} 的支出",
+            "overviewProgressLabel": "上限 {cap} 的 {percent}%",
+            "overviewOverageSuffix": " （允许超额）",
+            "overviewEmpty": "未设置每月上限。请在“预算与用量”中添加上限以启用提醒。",
+            "topPluginsTitle": "支出最高的插件",
+            "topPluginsEmpty": "本周期内尚无用量记录。",
+            "trendTitle": "每日支出：{period}",
+            "trendEmpty": "本周期内尚无用量记录。",
+            "trendDayLabel": "{day} 日"
         },
         "workCard": {
             "status": {
@@ -6930,23 +7061,129 @@
             "createButton": "创建作品"
         },
         "workDetail": {
+            "pause": {
+                "badge": "已暂停",
+                "badgeTooltip": "已暂停：在恢复之前，此 Work 不会启动任何新内容",
+                "pause": "暂停",
+                "resume": "恢复",
+                "dialogTitle": "暂停 {name}",
+                "dialogDescription": "已在运行的内容会继续完成。在您恢复之前，此 Work 不会启动任何新内容（计划更新、同步、检查、其任务的代理运行）。",
+                "reasonLabel": "备注（可选）",
+                "reasonPlaceholder": "暂停的原因",
+                "cancel": "取消",
+                "confirm": "暂停 Work",
+                "pausedToast": "{name} 已暂停",
+                "resumedToast": "{name} 已恢复运行",
+                "resumedToastReleased": "{name} 已恢复运行，{count, plural, other {# 个暂缓的运行}}已放行",
+                "pauseError": "无法暂停此 Work",
+                "resumeError": "无法恢复此 Work"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "本月支出",
+                "loading": "正在加载支出…",
+                "unavailable": "无法读取支出。",
+                "spend": "已支出",
+                "cap": "每月预算",
+                "remaining": "剩余",
+                "noBudget": "此 Work 未设置每月预算。",
+                "unknown": "未知",
+                "tasksTitle": "本月费用最高的更改",
+                "tasksHint": "每项更改的费用及其运行和明细，可在其任务的“费用”部分查看。",
+                "untitledTask": "未命名任务",
+                "openTaskCost": "打开 {title} 的“费用”部分",
+                "alert": {
+                    "75": "已使用预算的 75%",
+                    "90": "已使用预算的 90%",
+                    "100": "已达到预算",
+                    "none": "在预算范围内",
+                    "overage": "超出预算（允许超额）"
+                }
+            },
+            "appProvisioning": {
+                "title": "预配",
+                "headline": {
+                    "notStarted": "尚未预配。预配会检查仓库，并通过拉取请求写入其应用规范（.works/works.yml）。",
+                    "blueprintSpec": "无需预配：此应用的规范来自其 Blueprint。",
+                    "autoProvisionOff": "未开始：创建此 App Work 时关闭了自动预配。",
+                    "awaitingOwner": "正在等待 Work 所有者启动。",
+                    "queued": "排队中：正在等待其代理启动。",
+                    "running": "预配正在运行。",
+                    "inReview": "包含应用规范的拉取请求已可供审查。",
+                    "blocked": "预配受阻，需要您在任务中提供输入。",
+                    "succeeded": "已预配。",
+                    "cancelled": "上一次预配已取消。"
+                },
+                "trigger": {
+                    "autoCreate": "在创建 App Work 时启动。",
+                    "manual": "由成员启动。",
+                    "smokeFailed": "因上游同步后冒烟测试失败而启动。",
+                    "targetUpdated": "因部署目标发生变化而启动。",
+                    "buildFailed": "因合并后的应用规范构建或启动失败而启动。"
+                },
+                "status": {
+                    "backlog": "待办",
+                    "todo": "待办",
+                    "inProgress": "进行中",
+                    "inReview": "审核中",
+                    "blocked": "受阻",
+                    "done": "完成",
+                    "cancelled": "已取消",
+                    "unknown": "未知"
+                },
+                "banner": {
+                    "upstreamBroke": "上一次上游同步导致此应用的冒烟测试失败。一个重新预配任务正在查看上游发生了哪些变化。"
+                },
+                "awaitingOwnerNote": "启动后会使用所有者的凭据运行所有者的代理，因此只有所有者可以在任务上点击“运行”。",
+                "openTask": "打开任务 {slug}",
+                "openPullRequest": "打开拉取请求",
+                "actions": {
+                    "provision": "预配",
+                    "reprovision": "重新预配",
+                    "restart": "重新开始",
+                    "cancel": "取消"
+                },
+                "dialog": {
+                    "back": "返回",
+                    "start": {
+                        "title": "要预配此 App Work 吗？",
+                        "description": "代理会检查仓库，并创建一个只写入 .works/works.yml 和 .works/overlay/ 的拉取请求。仓库中的其他内容不会更改，没有您的参与，也不会合并任何内容。",
+                        "confirm": "预配"
+                    },
+                    "restart": {
+                        "title": "要重新开始预配吗？",
+                        "description": "已有一个打开的预配任务。重新开始会登记一个新的预配任务；已打开的任务会保持原样，如果不再需要，请将其取消。",
+                        "confirm": "重新开始"
+                    },
+                    "cancel": {
+                        "title": "要取消预配吗？",
+                        "description": "正在运行的预配将停止，其任务将被取消。已推送的内容会保留在其分支上；不会合并任何拉取请求。",
+                        "confirm": "取消预配"
+                    }
+                },
+                "toasts": {
+                    "start": "预配已启动。",
+                    "restart": "预配已重新开始。",
+                    "cancel": "预配已取消。"
+                },
+                "errors": {
+                    "alreadyProvisioning": "已有一个打开的预配任务。",
+                    "nothingToCancel": "没有正在运行的预配。",
+                    "cancelRefused": "无法取消预配任务。请打开该任务查看原因。",
+                    "notAppWork": "只有 App Work 可以预配。",
+                    "notFound": "找不到此 Work。",
+                    "failed": "操作未成功。请稍后重试。"
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "使命",
+                "subtitle": "与此 Work 相关的您的使命。使命从不拥有 Work：这些只是引用。",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "创建",
+                    "improves": "改进",
+                    "operates": "运营",
+                    "markets": "推广",
+                    "researches": "调研",
+                    "retires": "停用"
                 }
             },
             "agentsDropdown": {
@@ -7010,7 +7247,7 @@
                 "deploy": "部署",
                 "members": "成员",
                 "settings": "设置",
-                "kb": "Memory",
+                "kb": "记忆",
                 "tooltips": {
                     "activity": "活动动态",
                     "kb": "知识库",
@@ -7179,7 +7416,7 @@
                         "free": "免费",
                         "pro": "专业版",
                         "standard": "专业版",
-                        "premium": "Unlimited",
+                        "premium": "无限版",
                         "unmetered": "无限"
                     },
                     "usageRequired": "切换到按使用付费以使用此节奏。",
@@ -7514,60 +7751,60 @@
                 "dataRepository": "数据仓库"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "活动动态",
                 "subtitle": "此作品中发生的一切",
                 "noActivity": "尚未有活动",
                 "created": "作品已创建",
                 "workCreated": "作品创建成功",
                 "justNow": "刚刚",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "暂无活动",
+                    "body": "运行一次生成、添加一个项目，或等待访客到来，即可在此处看到事件。"
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "刷新",
                     "viewAll": "View all",
                     "loadMore": "Load More",
                     "loadingMore": "Loading…"
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "按类别筛选",
+                    "all": "全部",
+                    "generation": "生成",
+                    "items": "项目",
+                    "deployment": "部署",
+                    "settings": "设置",
+                    "comparisons": "比较",
+                    "communityPr": "社区 PR",
+                    "users": "用户",
+                    "submissions": "提交",
+                    "reports": "报告",
+                    "sync": "同步"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "已部署站点的事件尚不可用",
+                        "disabled": "已在设置中关闭已部署站点的同步",
+                        "timeout": "已部署站点的事件暂时不可用",
+                        "unauthorized": "已部署站点拒绝了请求",
+                        "upstream_5xx": "当前无法访问已部署站点",
+                        "network": "访问已部署站点时发生网络错误",
+                        "parse_error": "已部署站点返回了意外的响应"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "上次成功同步：{time}",
+                    "lastSuccessNever": "从未同步。将在下次部署时重试。",
                     "action": {
-                        "not_provisioned": "Redeploy the directory site with the latest activity feed endpoint.",
-                        "disabled": "Turn on activity sync in Settings to collect website events.",
-                        "timeout": "Retry refresh or check the deployed site if this keeps happening.",
-                        "unauthorized": "Rotate the activity sync secret, then redeploy the directory site.",
-                        "upstream_5xx": "Check the deployed site logs and retry after it recovers.",
-                        "network": "Check the deployed site URL and network reachability.",
-                        "parse_error": "Redeploy the directory site so it returns the expected activity payload."
+                        "not_provisioned": "请使用最新的活动动态端点重新部署目录站点。",
+                        "disabled": "请在设置中开启活动同步，以收集网站事件。",
+                        "timeout": "请重试刷新；如果问题持续出现，请检查已部署站点。",
+                        "unauthorized": "请轮换活动同步密钥，然后重新部署目录站点。",
+                        "upstream_5xx": "请检查已部署站点的日志，并在其恢复后重试。",
+                        "network": "请检查已部署站点的 URL 和网络可达性。",
+                        "parse_error": "请重新部署目录站点，使其返回预期的活动数据。"
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} other {新增 # 个}} {updated, plural, =0 {} other {更新 # 个}}"
                 }
             },
             "items": {
@@ -7638,9 +7875,9 @@
                     "screenshotError": "捕获截图时发生错误",
                     "featured": "精选项目",
                     "featuredHelp": "在作品中标记此项目为精选",
-                    "markdown": "Content (Markdown, optional)",
-                    "markdownPlaceholder": "# Heading\n\nLong-form description. Supports GitHub-Flavoured Markdown.",
-                    "markdownHelp": "Long-form body for the item detail page. When empty, a stub built from name + description + source URL is used. Supports GitHub-Flavoured Markdown.",
+                    "markdown": "内容（Markdown，可选）",
+                    "markdownPlaceholder": "# 标题\n\n详细描述。支持 GitHub Flavored Markdown。",
+                    "markdownHelp": "项目详情页的长篇正文。留空时，将使用由名称 + 描述 + 来源 URL 生成的简短占位内容。支持 GitHub Flavored Markdown。",
                     "updateWithPR": "创建拉取请求",
                     "updateWithPRHelp": "以拉取请求形式提交更改，而不是直接提交",
                     "cancel": "取消",
@@ -7659,11 +7896,11 @@
                 },
                 "editDisplay": "编辑显示",
                 "editDisplayDescription": "切换精选状态并设置显示顺序。",
-                "editContent": "Edit content",
+                "editContent": "编辑内容",
                 "editContentDescription": "编辑此项目的长篇 Markdown 正文。内容会写入数据仓库中的 '<slug>'.md。",
-                "editContentSuccess": "Item content updated.",
-                "editContentFailed": "Failed to update item content.",
-                "editContentError": "An error occurred while updating item content.",
+                "editContentSuccess": "项目内容已更新。",
+                "editContentFailed": "更新项目内容失败。",
+                "editContentError": "更新项目内容时发生错误。",
                 "orderLabel": "显示顺序（可选）",
                 "orderHelp": "较低数字在精选/非精选组中显示更早。",
                 "orderInvalid": "显示顺序必须是大于或等于 0 的整数。",
@@ -8045,60 +8282,60 @@
             "upstream": {
                 "tabName": "上游仓库",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "{upstream} 已归档，不再接受拉取请求。",
+                    "collaboratorsOnly": "{upstream} 目前只接受协作者的拉取请求。",
+                    "blocked": "GitHub 已拒绝：您的账户无法在 {upstream} 上创建拉取请求。",
+                    "networkMismatch": "此复刻在 GitHub 上已不再与 {upstream} 关联。",
+                    "aiNotAccepted": "{upstream} 要求贡献者不要提交 AI 生成的更改。",
+                    "dcoRequired": "{upstream} 要求您亲自为每个提交签署（Signed-off-by）。Ever Works 绝不会代您添加签署。",
+                    "tooLarge": "此更改过大，无法向上游提议（更改了 {lines} 行；上限为 {limit} 行）。请先将其拆分为更小的任务。",
+                    "rateLimited": "您每天可以在 {upstream} 上创建 {count, plural, other {# 个拉取请求}}。下一个可在 {time} 创建。",
+                    "doesNotPort": "此更改依赖于您的复刻中的自定义内容，而 {upstream} 没有这些内容。",
+                    "checksRed": "{upstream} 在文档中列出的一项检查未通过：{command}。",
+                    "tooManyExtraFiles": "准备好的更改涉及的文件比原始更改更多。",
+                    "connectionScope": "您的 GitHub 连接需要创建拉取请求的权限。请重新连接 GitHub。",
+                    "notForkPusher": "只有其 GitHub 账户能够推送到 {fork} 的人才能向上游提议。",
+                    "notFork": "只有复刻才能向上游提议更改。此 App Work 只是链接到 {upstream}，而不是其复刻。",
                     "disabled": "此工作区已关闭上游拉取请求。管理员可以开启。",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "此更改必须先合并到您的复刻中，才能向上游提议。",
+                    "excludedPath": "此更改涉及 {path}，而 {upstream} 要求贡献者不要更改它。",
+                    "secretDetected": "此更改中有内容疑似机密。请先将其移除，再向上游提议。",
+                    "notSingleCommit": "向上游提议需要单个提交；此更改有 {count, plural, other {# 个提交}}。",
+                    "fingerprintMismatch": "此更改已不再是获得批准时的更改。请重新查看并再次批准。",
+                    "approvalExpired": "批准在拉取请求创建之前已过期。请再次批准。",
+                    "timedOut": "准备时间过长。",
+                    "providerUnsupported": "{upstream} 的托管平台尚不支持从 Ever Works 创建拉取请求。",
+                    "publishingOff": "您的自主性设置中已关闭发布，因此 Ever Works 没有创建此拉取请求。请开启发布，然后再次提议。",
+                    "pullRequestsDisabled": "{upstream} 已关闭拉取请求，因此目前无法在那里创建任何内容。",
+                    "outsideContributorCap": "{upstream} 限制了项目外部人员可同时打开的拉取请求数量，而您已达到该上限。请在那里关闭或合并您的一个拉取请求，然后重试。",
+                    "platformCapReached": "Ever Works 在 {upstream} 上已达到每日 {count, plural, other {# 个拉取请求}}的上限。下一个可在 {time} 创建。",
+                    "maintainerOptOut": "{upstream} 要求不接收自动化贡献，因此 Ever Works 不会在那里创建拉取请求。",
+                    "deniedUpstream": "Ever Works 已被要求不要在 {upstream} 上创建拉取请求。",
+                    "reportInvalid": "准备运行没有报告其发现，因此未提议任何内容。请重试。"
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "上游拉取请求",
+                    "description": "此 App Work 向上游项目提供的更改，以及它们在那里的状态。",
+                    "theUpstream": "上游项目",
+                    "empty": "尚无上游拉取请求。",
+                    "loadFailed": "无法加载上游拉取请求。请重新加载页面后重试。",
+                    "privateCopy": "私有副本在 GitHub 上未与 {upstream} 关联，因此无法在那里提议拉取请求。如需贡献，请使用复刻。",
+                    "draft": "草稿",
+                    "openedDirectly": "直接创建",
+                    "opensInNewTab": "（在新标签页中打开）",
+                    "head": "来自 {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "准备中",
+                        "needs_signature": "需要您签署",
+                        "awaiting_approval": "等待您批准",
+                        "opening": "正在创建",
+                        "open": "已打开",
+                        "merged": "已合并",
+                        "closed": "已关闭",
+                        "refused": "已拒绝",
+                        "failed": "失败",
+                        "expired": "已过期",
+                        "withdrawn": "已撤回"
                     }
                 }
             },
@@ -8160,22 +8397,22 @@
                     "enableBuildWorkflow": "启用构建工作流"
                 },
                 "editAccessRequired": "您需要此 App Work 的编辑权限才能执行此操作。",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, =1 {同步拉取请求已合并（1 个提交）} other {同步拉取请求已合并（# 个提交）}}",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "title": "上游仓库更改了 {count, plural, =1 {1 个工作流文件} other {# 个工作流文件}}。未同步任何内容。",
+                    "incomplete": "上游仓库的更改过大，无法逐一检查每个文件是否包含工作流更改。未同步任何内容。",
+                    "explain": "同步后，这些工作流可以在此仓库中运行，并可使用此仓库的机密。请先查看更改。",
+                    "review": "查看更改",
+                    "syncAnyway": "仍然同步",
+                    "confirm": "仍要同步吗？这些工作流可以使用此仓库的机密运行。",
+                    "confirmYes": "是，仍然同步",
+                    "cancel": "取消",
+                    "ownerOnly": "只有 Work 所有者或其组织的所有者才能接受上游工作流更改。",
+                    "released": "这些上游工作流更改已被接受（{ago}）。",
+                    "confirmationRequired": "上游仓库更改了工作流文件。必须先由 Work 所有者或其组织的所有者查看这些文件，此 App Work 才能同步。",
+                    "changed": "自您查看之后，上游仓库又有变动。请先查看新的更改。",
+                    "noHold": "没有等待查看的上游工作流更改。",
+                    "ownerRequired": "只有 Work 所有者或其组织的所有者才能接受上游工作流更改。"
                 }
             },
             "settings": {
@@ -8340,7 +8577,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, other {# 个冲突：已保留您的值。}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -9023,8 +9260,8 @@
             },
             "deploy": {
                 "progress": {
-                    "loadingStatus": "Loading deploy status...",
-                    "openWebsite": "Open website"
+                    "loadingStatus": "正在加载部署状态...",
+                    "openWebsite": "打开网站"
                 },
                 "noProviderAlert": {
                     "title": "无部署提供商",
@@ -9173,42 +9410,42 @@
                     "copyButton": "复制"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "站点 URL / 子域名",
+                    "description": "您在 ever.works 上的默认托管地址。可在下方添加自定义域名。",
+                    "loading": "正在加载子域名…",
+                    "loadFailed": "加载子域名失败",
+                    "loadFailedHint": "当前子域名不可用。请重试以查看或更改。",
+                    "notAllocated": "尚无托管子域名。将在下次部署时分配。",
+                    "currentLabel": "当前地址",
+                    "openLink": "打开 {url}",
+                    "pendingDnsBadge": "DNS 传播中",
+                    "liveBadge": "已上线",
+                    "editLabel": "更改子域名",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "保存",
+                    "saveSuccess": "子域名已更新。",
+                    "saveFailed": "更新子域名失败",
+                    "invalidFormat": "请使用 3-63 个小写字母、数字或连字符（不能以连字符开头或结尾）。",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "此 Work 的托管子域名为只读。"
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "环境变量",
+                    "description": "已部署目录在运行时读取的站点级设置（例如 Stripe 支付密钥）。只能设置此处列出的键。",
+                    "placeholderSet": "输入新值以替换当前值",
+                    "placeholderUnset": "输入值",
+                    "saveButton": "保存",
+                    "removeButton": "移除",
+                    "saveAria": "保存 {key}",
+                    "removeAria": "移除 {key}",
+                    "saveSuccess": "环境变量已保存。请重新部署以将其应用到线上站点。",
+                    "saveFailed": "保存环境变量失败",
+                    "removeSuccess": "环境变量已移除。请重新部署以将其应用到线上站点。",
+                    "removeFailed": "移除环境变量失败",
+                    "currentSecret": "已设置（值已隐藏）",
+                    "currentValue": "已设置：{masked}",
+                    "notSet": "未设置",
+                    "hint": "将在下次部署时应用。以加密方式存储；绝不会再次完整显示值。"
                 }
             },
             "kb": {
@@ -9716,66 +9953,66 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "运行中",
+                "queued": "排队中",
+                "awaiting": "等待输入",
+                "failedLast24h": "失败（24 小时）"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "拉取请求",
+                "subtitle": "此 Work 的各仓库中共有 {count} 个已打开",
+                "loading": "正在加载拉取请求…",
+                "noOpen": "此仓库中没有打开的拉取请求。",
+                "repoError": "无法列出拉取请求：{message}",
+                "openExternal": "在 Git 提供商处打开拉取请求 #{number}",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "没有打开的拉取请求",
+                    "body": "在此 Work 的仓库中创建的拉取请求会显示在这里，并附带代理的审查。"
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "主仓库",
+                    "website": "网站仓库",
+                    "data": "数据仓库"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "已打开",
+                    "merged": "已合并",
+                    "closed": "已关闭"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "已审查 ({count})",
+                    "notReviewed": "未审查"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "正在加载差异…",
+                    "refresh": "刷新",
+                    "requestReview": "请求代理审查",
+                    "reviews": "代理审查",
+                    "noReviews": "此拉取请求尚无代理审查记录。",
+                    "fileNotes": "{count} 条文件备注",
+                    "notPosted": "未发布到拉取请求",
+                    "diff": "差异",
+                    "noDiff": "没有可显示的文件更改。",
+                    "truncated": "差异已截断",
+                    "fileTruncated": "已截断"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "加载拉取请求失败",
+                    "diff": "加载差异失败",
+                    "review": "运行代理审查失败"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "外部活动",
+                "subtitle": "从此 Work 的连接器导入的事件：仓库、跟踪器、文档、聊天和会议。",
+                "loading": "正在加载外部活动…",
+                "empty": "此 Work 尚无外部事件。请连接一个连接器，并在此 Work 上认领其频道、仓库或项目。",
+                "emptyFiltered": "此 Work 没有来自 {source} 的外部事件。",
+                "error": "加载外部事件失败",
+                "untitled": "未命名事件",
+                "openSource": "在来源系统中打开原始内容",
                 "filters": {
-                    "all": "All sources"
+                    "all": "所有来源"
                 }
             },
             "appSource": {
@@ -9819,7 +10056,7 @@
                 },
                 "overview": {
                     "changesPaused": "运营方已暂停对应用的更改。",
-                    "title": "App",
+                    "title": "应用",
                     "repository": "Work 仓库",
                     "upstream": "上游仓库",
                     "relationLabel": "关系",
@@ -9861,6 +10098,30 @@
                     "button": "就此 App 进行对话"
                 },
                 "editAccessRequired": "您需要此 App Work 的编辑权限才能重试。"
+            },
+            "appChange": {
+                "button": "请求更改",
+                "title": "请求更改此应用",
+                "description": "请用您自己的话描述更改。代理会在分支上进行更改，并创建一个拉取请求供您审查；在该拉取请求合并之前，任何内容都不会影响正在运行的应用。",
+                "label": "需要更改什么？",
+                "placeholder": "例如：在设置页面添加深色模式开关。",
+                "counter": "{count} / {max} 个字符",
+                "cancel": "取消",
+                "submit": "提交更改请求",
+                "close": "关闭",
+                "filed": "更改已登记为 {slug}。",
+                "openTask": "打开任务",
+                "awaitingOwner": "它已提交给此 App Work 的所有者，由其决定何时开始。",
+                "cloudPushOff": "只有在您的某台计算机上的运行才能发布此更改；云端运行只会将其保留在自身环境中。",
+                "errors": {
+                    "agentRequired": "尚未设置可更改此 App Work 的代理。请创建一个（例如使用 App Engineer 模板）或分配一个，然后重试。",
+                    "switchOff": "运营方已暂停对应用的更改。您的任务和历史记录均已保留；请稍后重试。",
+                    "appSpecMissing": "此 App Work 尚无应用规范。请合并其设置拉取请求，然后重试。",
+                    "agentNotEligible": "该代理无法更改 App Work。",
+                    "notAppWork": "此 Work 不是 App Work。",
+                    "invalid": "请用 1 到 4,000 个字符描述更改。",
+                    "generic": "无法请求该更改。请重试。"
+                }
             },
             "builds": {
                 "title": "构建",
@@ -9921,7 +10182,7 @@
                     "buildValueNameReserved": "{name} 是 Ever Works 的保留名称，无法传递给构建。请重命名该环境条目。",
                     "buildServicePortRequired": "构建服务 {service} 需要一个端口：Ever Works 不知道“{image}”监听哪个端口。",
                     "verificationDependencyUnsupported": "验证暂时无法启动 {kind}。此检查将改为在集群上运行。",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "您的 GitHub 连接无法写入工作流文件，因此 Ever Works 无法添加其构建工作流。请重新连接 GitHub，并允许“workflow”权限。"
                 },
                 "blockedAction": {
                     "reviewPullRequest": "审查拉取请求",
@@ -9940,7 +10201,7 @@
                     },
                     "diskFull": {
                         "title": "磁盘空间不足",
-                        "suggestion": "在构建设置中开启“回收运行器磁盘”，或使用 .dockerignore 文件缩小构建上下文。"
+                        "suggestion": "在构建设置中开启“构建前回收运行器磁盘”，或使用 .dockerignore 文件缩小构建上下文。"
                     },
                     "dockerfileError": {
                         "title": "Dockerfile 在第 {step} 步（共 {total} 步）失败",
@@ -10087,48 +10348,51 @@
                     "open": "打开构建"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "构建设置",
+                    "title": "构建设置",
+                    "description": "此应用的构建方式。更改将应用于下一次构建。",
+                    "loading": "正在加载构建设置…",
+                    "loadFailed": "无法加载构建设置。请关闭此对话框后重试。",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "更大的运行器",
+                        "help": "仅限私有仓库。当构建需要的内存超过标准运行器时，请使用更大的运行器。将标签留空即可使用标准运行器。",
+                        "label": "运行器标签",
+                        "memory": "内存 (GiB)",
+                        "vcpu": "vCPU（可选）"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "构建前回收运行器磁盘",
+                    "reclaimDiskHelp": "移除构建不需要的预装工具，以便大型镜像能够放入运行器。",
+                    "attestations": "发布构建来源证明（attestation）",
+                    "attestationsHelp": "仅限公开仓库。任何人都可以查看镜像是在哪里构建的。",
+                    "allowBuildValuesOnPullRequests": "将存储的构建值发送给拉取请求",
+                    "allowBuildValuesOnPullRequestsHelp": "默认关闭。关闭时，来自此仓库的拉取请求在构建时不使用存储的值。",
+                    "allowBuildValuesOnPullRequestsWarning": "拉取请求中的任何代码在构建时都可以读取这些值。仅当拉取请求的构建在没有存储值的情况下无法运行时，才开启此项。",
+                    "verificationPromptedValuesRequireApproval": "验证使用按提示输入的值之前需要批准",
+                    "verificationPromptedValuesRequireApprovalHelp": "只有当更改未涉及任何构建文件，或在您批准之后，验证才会获得您按提示输入的值。",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "请使用 1 到 64 个字母、数字、点、下划线或连字符。",
+                        "memoryRequired": "请输入运行器内存。设置标签后，内存检查需要此值。",
+                        "memoryRange": "请输入 {min} 到 {max} 之间的整数。",
+                        "vcpuRange": "请输入 {min} 到 {max} 之间的整数，或留空。"
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "保存",
+                    "cancel": "取消",
+                    "saved": "构建设置已保存。将应用于下一次构建。",
+                    "saveFailed": "无法保存构建设置。请重试。",
+                    "viewerDisabled": "只有可以编辑此应用的成员才能更改其构建设置。"
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "请先验证您账户的电子邮件地址。",
+                    "planRequired": "Ever Works Apps 需要付费套餐。",
+                    "ownerQuarantined": "此账户的一个应用已被隔离。",
+                    "capReached": "此账户在 Ever Works Apps 上运行的应用数量已达到允许的上限。",
+                    "eligibilityUnavailable": "目前无法检查资格；请几分钟后重试。",
+                    "unknown": "不符合条件（{reason}）。"
+                },
+                "hints": {
+                    "capReachedPaidPlan": "付费套餐允许在 Ever Works Apps 上运行更多应用。请升级您的套餐以提高此上限。"
                 }
             },
             "appDeploy": {
@@ -10428,9 +10692,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {没有可导入的内容} other {导入 # 项更改}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {没有更改} other {已导入 # 个值}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -11472,7 +11736,7 @@
                 "connectError": "连接失败",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "您的仓库会创建在由 Ever Works 管理的 GitHub 组织中，无需连接任何内容。可在引导流程的“存储”中更改。"
                 }
             },
             "settings": {
@@ -11591,134 +11855,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "目标",
+            "subtitle": "可衡量的目标，系统会根据您的指标提供商自动评估。每个目标都会跟踪一项实时指标，直至达到目标值。打开目标即可查看进度、运行检查或设置结果。",
+            "newGoal": "新建目标",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "草稿",
+                "active": "活跃",
+                "paused": "已暂停",
+                "completed": "已完成"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "已达成",
+                "missed": "未达成",
+                "abandoned": "已放弃"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "指标",
+                "delivery": "交付"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "状态",
+                "anyStatus": "任意状态",
+                "apply": "应用",
+                "reset": "重置"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "无法加载目标。"
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "还没有目标。",
+                "subtitle": "创建一个目标，跟踪收入、注册量、流失率、错误率等业务指标，直至达到目标值。系统会按计划自动评估。"
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "显示第 {from}-{to} 条",
+                "noResults": "此页面没有结果",
+                "previous": "上一页",
+                "next": "下一页"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "至少",
+                    "lte": "至多"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "下次检查：",
+                "windowPrefix": "统计周期：",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "每日",
+                    "week": "每周",
+                    "month": "每月",
+                    "total": "累计",
+                    "point": "时点值"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "目标列表视图",
+                "live": "活跃",
+                "archived": "已归档"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "没有已归档的目标",
+                "subtitle": "归档的目标会从列表中隐藏，但会保留历史记录，并可随时恢复。"
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "新建目标",
+            "subtitle": "定义怎样才算完成：可以是一个可衡量的指标目标值，也可以是完全不含指标的交付清单。新目标以草稿状态开始，在详情页面激活后，系统才会按计划评估。",
+            "backToGoals": "返回目标",
+            "created": "目标已创建",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "指标来源",
+                "target": "目标值",
+                "definitionOfDone": "完成定义",
+                "cadence": "评估频率"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "标题",
+                "titlePlaceholder": "例如：Stripe 月收入达到 $1,000",
+                "description": "描述",
+                "descriptionPlaceholder": "此目标的补充说明（可选）",
+                "goalKind": "目标类型",
+                "pluginId": "提供商插件 ID",
+                "metricId": "指标 ID",
+                "params": "参数（JSON）",
+                "paramsHint": "提供商专用的可选参数，以 JSON 对象形式填写（例如货币筛选条件）。",
+                "paramsInvalid": "参数必须是有效的 JSON。",
+                "paramsNotObject": "参数必须是 JSON 对象。",
+                "comparator": "方向",
+                "targetValue": "目标值",
+                "unit": "单位",
+                "window": "统计周期",
+                "dodCriteria": "标准（每行一条）",
+                "dodCriteriaPlaceholder": "API 端点已合并\n网页表单已合并\n文档已更新",
+                "dodCriteriaHint": "每一行成为一条已批准的标准。至少需要一条；创建后可在目标页面完善列表。",
+                "deadline": "截止日期（可选）",
+                "checkFrequency": "检查频率（分钟）",
+                "checkFrequencyHint": "最少 {min} 分钟；更小的值会自动调整为最小值。"
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "指标目标值",
+                "delivery": "交付"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "按计划从指标提供商读取数值，达到目标值时即完成。",
+                "delivery": "没有指标。当每条已批准的“完成定义”标准都已完成或豁免时，目标即完成。适用于“在三个仓库中发布功能 X”这样的成果。"
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "至少（增长至目标值）",
+                "lte": "至多（降低至目标值）"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "每日",
+                "week": "每周",
+                "month": "每月",
+                "total": "累计",
+                "point": "时点值"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "标题为必填项。",
+                "metricSourceRequired": "提供商插件 ID 和指标 ID 为必填项。",
+                "targetInvalid": "目标值必须是数字。",
+                "unitRequired": "单位为必填项。",
+                "dodRequired": "交付型目标至少需要一条“完成定义”标准。",
                 "dodTooLong": "最多 50 条标准，每条不超过 500 个字符。",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "截止日期不是有效的日期。",
+                "createFailed": "无法创建目标。请重试。"
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "创建目标",
+                "cancel": "取消"
             },
             "work": {
                 "label": "Work",
@@ -11727,256 +11991,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "返回目标",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "编辑",
+                "evaluateNow": "立即评估",
+                "activate": "激活",
+                "pause": "暂停",
+                "delete": "删除",
+                "archive": "归档",
+                "unarchive": "取消归档"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "编辑目标",
                 "description": "修改标题和描述。描述以 Markdown 保存：用“富文本 / Markdown”开关选择编辑器，拖动文本框即可调整大小。",
-                "saved": "Goal updated"
+                "saved": "目标已更新"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "进度",
+                "details": "详细信息",
+                "outcome": "结果",
+                "limits": "预算与限制"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "当前",
+                "target": "目标值",
+                "noSamples": "还没有观测值。激活目标或运行一次评估，即可开始收集数据。",
+                "deliveryHint": "这是交付型目标，没有可绘制图表的指标。进度以“完成定义”为准：当每条已批准的标准都已完成或豁免时，目标即完成。",
+                "sampleCount": "观测值：{count}"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "至少",
+                "lte": "至多"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "每日",
+                "week": "每周",
+                "month": "每月",
+                "total": "累计",
+                "point": "时点值"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "类型",
+                "plugin": "提供商",
+                "metric": "指标",
+                "window": "统计周期",
+                "baseline": "基线值",
+                "checkFrequency": "检查频率",
+                "minutes": "{count} 分钟",
+                "nextCheck": "下次检查",
+                "deadline": "截止日期",
+                "noDeadline": "无截止日期",
+                "lastObserved": "上次观测"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "此目标的最终结果。由评估自动设置，您也可以随时手动更改。",
+                "overrideLabel": "手动更改结果",
+                "overrideNote": "设置结果会使目标完成；清除结果后，结果将恢复为未定。",
+                "none": "无"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "已达成",
+                "missed": "未达成",
+                "abandoned": "已放弃"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "目标已激活",
+                "paused": "目标已暂停",
+                "lifecycleError": "无法更新目标。",
+                "evaluated": "评估已完成",
+                "evaluateError": "无法评估目标。",
+                "outcomeSaved": "结果已更新",
+                "outcomeError": "无法更新结果。",
+                "deleted": "目标已删除",
+                "deleteError": "无法删除目标。",
+                "loopStarted": "循环已启动",
+                "loopPaused": "循环已暂停",
+                "loopCancelled": "循环已取消",
+                "advanced": "编排器已运行",
+                "restarted": "会话已重新启动",
+                "nudged": "引导消息已送达",
+                "archived": "目标已归档",
+                "unarchived": "目标已恢复",
+                "loopError": "无法执行该循环操作。"
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "要删除此目标吗？其观测历史和与使命的关联也会一并移除。此操作无法撤销。",
+                "cancelLoop": "要取消此目标的循环吗？正在进行的会话也会被取消。目标本身及其历史记录会保留。"
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "目标详情分区",
+                "dod": "完成定义",
+                "progress": "进度日志",
+                "sessions": "会话",
+                "orchestrator": "编排器",
+                "results": "成果"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "已归档",
+                "iteration": "第 {n} 次迭代",
+                "spent": "已支出 {spent}，上限 {cap}",
+                "uncapped": "无限制",
+                "nudgeLabel": "引导正在运行的会话",
+                "nudgePlaceholder": "请先专注于定价页面的文案…",
+                "sendNudge": "发送引导消息",
+                "cancelNudge": "取消",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "循环运行中",
+                    "paused": "循环已暂停",
+                    "done": "循环已完成",
+                    "cancelled": "循环已取消",
+                    "stuck": "循环停滞"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "启动循环",
+                    "advance": "立即推进",
+                    "nudge": "引导",
+                    "pause": "暂停循环",
+                    "restart": "重新启动会话",
+                    "cancel": "取消循环",
+                    "adjustLimits": "调整限制"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "完成定义",
+                "hint": "用于判断此目标何时完成的清单。当每条标准都已完成或豁免时，编排器会停止循环。",
+                "rollup": "已完成 {done} · 已豁免 {waived} · 未完成 {open}",
+                "rollupProposed": "{count} 条待批准",
+                "empty": "还没有标准。添加第一条，告诉编排器怎样才算完成。",
+                "add": "添加",
+                "addLabel": "新标准",
+                "addPlaceholder": "定价页面上线并包含三个套餐",
+                "atCap": "此目标的标准数量已达到上限 {max} 条。",
+                "approve": "批准",
+                "approveAll": "全部批准",
+                "proposalBanner": "规划运行提出了 {count} 条标准。在您批准之前，它们不计入完成情况。",
+                "markDone": "标记为已完成",
+                "waive": "豁免",
+                "reopen": "重新打开",
+                "remove": "移除",
+                "edit": "编辑",
+                "editLabel": "标准内容",
+                "save": "保存",
+                "confirmRemove": "要从“完成定义”中移除这条标准吗？",
+                "confirmWaive": "确认豁免",
+                "cancel": "取消",
+                "waiveNotePlaceholder": "为什么不再需要满足这条标准？",
+                "awaitingApproval": "待批准",
+                "evidenceLabel": "证据",
+                "noteLabel": "备注",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "未完成",
+                    "done": "已完成",
+                    "waived": "已豁免"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "由规划运行提出"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "标准已添加",
+                    "removed": "标准已移除",
+                    "statusSaved": "标准已更新",
+                    "waived": "标准已豁免",
+                    "approved": "标准已批准",
+                    "error": "无法更新“完成定义”。"
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "调整限制",
+                "description": "此目标的预算和路由建议。将某个字段留空，即可完全取消该项上限。",
+                "save": "保存限制",
+                "cancel": "取消",
+                "clearHint": "字段留空表示“无限制”。更改将从下一次迭代开始生效。",
+                "spentToDate": "迄今支出",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "支出上限（USD）",
+                    "spendCapHelp": "此目标所有迭代的总支出。",
+                    "wallClock": "实际时长限制（小时）",
+                    "wallClockHelp": "从循环首次启动时开始计算。",
+                    "stuckThreshold": "判定停滞的迭代次数",
+                    "stuckThresholdHelp": "“完成定义”连续多少次迭代没有进展后，循环停止。",
+                    "maxConcurrentIterations": "并发迭代数",
+                    "maxConcurrentIterationsHelp": "同时运行的迭代数量（1-10）。留空则每次运行一个。仅当目标的各次迭代不共用分支时才调高。",
+                    "sessionBudget": "会话预算（分钟）",
+                    "sessionBudgetHelp": "交给所选代理的参考运行时长，不会强制执行。",
+                    "gracePeriod": "宽限期（分钟）",
+                    "gracePeriodHelp": "达到实际时长限制后，留给正在运行的会话的额外时间，使其能够妥善收尾。",
+                    "executionTarget": "执行位置",
+                    "executionTargetDefault": "平台默认",
+                    "executionTargetHelp": "仅供参考，每次派发时都会记录。",
+                    "plannerModel": "规划模型建议",
+                    "plannerModelHelp": "自由文本，会原样传给规划运行。",
+                    "workerModel": "执行模型建议",
+                    "workerModelHelp": "自由文本，会原样传给迭代运行。",
+                    "assignedAgent": "固定的代理",
+                    "assignedAgentNone": "不固定（轮流）",
+                    "assignedAgentHelp": "路由始终选择此代理。如果不固定，路由会在已处理过此目标的代理之间轮流选择；对于全新的目标，则在其范围内符合条件的代理之间轮流选择。因此，不固定代理也可以启动循环。",
                     "assignedAgentDeleted": "已删除的代理",
                     "assignedAgentDeletedHelp": "固定的代理已被删除或不再可用，因此没有代理承接这项工作。请选择其他代理，或取消固定。"
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "云端",
+                    "local-runner": "本地运行器"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "支出上限不能是负数。"
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "限制已保存",
+                    "error": "无法保存限制。"
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "还没有路由决策",
+                "emptyHint": "循环运行后，每一次路由决策、派发、引导和触及限制都会连同理由记录在这里。",
+                "iteration": "第 {n} 次迭代",
+                "openTask": "打开会话任务",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "路由",
+                    "dispatch": "派发",
+                    "complete": "完成",
+                    "limit": "限制",
+                    "nudge": "引导",
+                    "control": "控制",
+                    "dod": "完成定义"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "还没有会话",
+                "emptyHint": "循环的每次迭代都会创建一个会话任务，并分配给所选代理。这些任务会显示在这里。",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "迭代",
+                    "task": "会话任务",
+                    "runStatus": "运行",
+                    "started": "开始时间",
+                    "duration": "时长",
+                    "cost": "费用"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "排队中",
+                    "running": "运行中",
+                    "completed": "已完成",
+                    "failed": "失败",
+                    "cancelled": "已取消"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "最新会话摘要",
+                "titleWithIteration": "最新会话摘要：第 {n} 次迭代",
+                "empty": "还没有会话摘要",
+                "emptyHint": "最近一次结束的会话的摘要会显示在这里。",
+                "cost": "费用"
             },
             "work": {
                 "title": "Work",
@@ -11997,7 +12261,7 @@
             "create": "创建",
             "createMore": "更多…",
             "activityIndicator": "作品生成中",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "{count} 条未读消息",
             "navigation": {
                 "dashboard": "仪表板",
                 "inbox": "收件箱",
@@ -12030,8 +12294,10 @@
                 "helpDocs": "帮助与文档",
                 "support": "支持",
                 "keyboardShortcuts": "键盘快捷键",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "账单",
+                "usageCredits": "用量与积分",
+                "docsSite": "文档网站",
+                "about": "关于 Ever Works"
             },
             "signOut": "退出登录",
             "signingOut": "退出登录中..."
@@ -12060,13 +12326,17 @@
                 "confirmPlaceholder": "输入您的电子邮件",
                 "confirmButton": "是的，删除我的帐户",
                 "deleting": "删除中...",
-                "cancel": "取消"
+                "cancel": "取消",
+                "emailLinkHint": "想通过电子邮件确认，或者无法登录？",
+                "emailLinkAction": "通过电子邮件获取删除链接"
             },
             "messages": {
                 "confirmEmail": "请输入正确的电子邮件以确认",
                 "deleteSuccess": "帐户删除成功",
                 "deleteFailed": "删除帐户失败",
-                "unexpectedError": "发生意外错误"
+                "unexpectedError": "发生意外错误",
+                "previewFailed": "无法加载将被删除的内容。您仍然可以删除帐户。",
+                "billingCancelFailed": "我们无法在支付服务商处取消您的订阅，因此未删除任何内容。请在几分钟后重试。"
             }
         },
         "aiChat": {
@@ -12335,11 +12605,11 @@
             "disable": "禁用",
             "settings": "设置",
             "saveSettings": "保存设置",
-            "saveAndVerify": "Save & verify",
-            "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
+            "saveAndVerify": "保存并验证",
+            "verifiesOnSaveHint": "保存此插件时会测试连接，并返回集群/账户信息。",
             "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
-            "verifySuccessHeader": "Connection verified.",
-            "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
+            "verifySuccessHeader": "连接已验证。",
+            "verifyNoIngressClasses": "在此集群上未找到 IngressClass。请安装 ingress-nginx 或 Traefik，然后重新保存以刷新。",
             "settingsTitle": "插件设置",
             "settingsSaved": "设置保存成功",
             "noSettings": "此插件没有可配置的设置",
@@ -12400,21 +12670,21 @@
                 "modify": "修改",
                 "cancel": "取消",
                 "enterNewValue": "输入新值...",
-                "clusterIngressClassPlaceholder": "e.g. nginx",
-                "clusterIngressClassUseDefault": "Cluster default",
-                "clusterIngressClassDefault": "default",
-                "clusterIngressClassUnknown": "unknown controller",
-                "clusterIngressClassPreVerify": "Save & verify to detect this cluster's IngressClass list. Leave blank for the cluster default.",
-                "clusterIngressClassEmpty": "No ingress controller detected. Install ingress-nginx, Traefik, or another controller in your cluster, then re-save to refresh this list.",
-                "githubPackagesOAuthConnect": "Authorize with GitHub (read:packages)",
-                "githubPackagesOAuthFailed": "Failed to start GitHub authorization. Try again or paste a PAT manually.",
-                "githubPackagesTokenTooBroad": "This token also carries {scopes}, so deploys no longer use it. Authorize with GitHub again to replace it with a read-only token.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "clusterIngressClassPlaceholder": "例如 nginx",
+                "clusterIngressClassUseDefault": "集群默认",
+                "clusterIngressClassDefault": "默认",
+                "clusterIngressClassUnknown": "未知控制器",
+                "clusterIngressClassPreVerify": "请使用“保存并验证”来检测此集群的 IngressClass 列表。留空则使用集群默认值。",
+                "clusterIngressClassEmpty": "未检测到 Ingress 控制器。请在集群中安装 ingress-nginx、Traefik 或其他控制器，然后重新保存以刷新此列表。",
+                "githubPackagesOAuthConnect": "使用 GitHub 授权 (read:packages)",
+                "githubPackagesOAuthFailed": "无法启动 GitHub 授权。请重试，或手动粘贴 PAT。",
+                "githubPackagesTokenTooBroad": "此令牌还带有 {scopes}，因此部署不再使用它。请再次使用 GitHub 授权，将其替换为只读令牌。",
+                "githubConnectHint": "配置此插件之前，请先在仪表板中连接 GitHub 账户。",
+                "personalAccount": "（个人）",
+                "organizations": "组织",
+                "pickOwnerFirst": "请先选择所有者。",
+                "loadingRepos": "正在加载仓库…",
+                "selectRepo": "选择仓库"
             },
             "oauth": {
                 "title": "账户连接",
@@ -12461,7 +12731,7 @@
                 "saveFailed": "保存失败。",
                 "removeLabel": "移除 {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "无法启用插件"
         },
         "templates": {
             "title": "模板",
@@ -12831,23 +13101,24 @@
                 "roleLead": "负责人",
                 "roleMember": "成员",
                 "emptyRoster": "暂无成员 — 请向该团队添加代理或同事。",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "资源",
+                "resourcesSubtitle": "属于此团队的 Work、代理等。",
+                "emptyResources": "尚未关联任何资源。请关联此团队拥有的 Work 或代理。",
+                "addResourceCta": "关联资源",
+                "addResourceTypeLabel": "类型",
+                "addResourceSelectLabel": "资源",
+                "addResourceSearchPlaceholder": "搜索…",
+                "addResourceSubmit": "关联",
+                "attaching": "正在关联…",
+                "removeResource": "移除",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
-                "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceTypeAgent": "代理",
+                "resourceGroupWork": "Work",
+                "resourceGroupAgent": "代理",
+                "resourceGroupMission": "使命",
+                "resourceGroupIdea": "想法",
+                "resourceGroupTask": "任务",
+                "resourceGroupGoal": "目标"
             },
             "settings": {
                 "title": "团队设置",
@@ -12870,8 +13141,8 @@
                 "deleteFailed": "无法删除团队",
                 "memberAddFailed": "无法添加成员",
                 "memberRemoveFailed": "无法移除成员",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "无法关联该资源",
+                "resourceDetachFailed": "无法移除该资源"
             }
         },
         "orgChartPage": {
@@ -13498,21 +13769,21 @@
             }
         },
         "agentsPreview": {
-            "title": "Agents",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "代理",
+            "add": "添加",
+            "viewAll": "查看全部 ({n}) →",
             "empty": {
-                "title": "No Agents yet.",
-                "subtitleLink": "Create your first Agent",
-                "subtitleSuffix": "to delegate recurring work."
+                "title": "还没有代理。",
+                "subtitleLink": "创建您的第一个代理",
+                "subtitleSuffix": "来处理重复性工作。"
             },
             "scope": {
-                "tenant": "Workspace",
-                "mission": "Mission",
+                "tenant": "工作区",
+                "mission": "使命",
                 "work": "Work",
-                "idea": "Idea"
+                "idea": "想法"
             },
-            "cadence": "every {cadence}"
+            "cadence": "每 {cadence}"
         },
         "recentTasks": {
             "title": "Tasks",
@@ -13529,41 +13800,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "租户运行时允许列表",
+            "subtitle": "由运营人员管理的按租户叠加列表，作用于作业运行时提供商的允许列表之上。为空表示租户继承全局允许列表。更改会在调度器下次解析时生效，并会被记入审计日志。",
+            "gatingDisabledBanner": "按租户限制已禁用。下方列表会保留，但在设置 EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true 之前会被忽略。",
+            "emptyInheritBanner": "租户继承全局允许列表（没有按租户限制）。",
+            "restrictedBanner": "租户仅限使用：{providers}。",
+            "pickerLabel": "允许的提供商",
+            "pickerHelper": "选择此租户可以选用的所有作业运行时提供商。保存会一次性替换整个列表。清除会清空叠加列表，使租户回退到全局允许列表。",
+            "savedListLabel": "当前已保存",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "保存允许列表",
+                "clear": "清除（继承全局）",
+                "removeProvider": "移除 {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "租户运行时允许列表已保存",
+                "saveError": "无法保存租户运行时允许列表",
+                "deleteSuccess": "已从租户允许列表中移除提供商",
+                "deleteError": "无法从租户允许列表中移除提供商",
+                "noProviders": "按租户的允许列表中没有提供商。"
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "正在连接…",
+            "stateAttached": "实时",
+            "stateEnded": "会话已结束（{reason}）",
+            "stateCannotConnect": "无法连接：此运行不支持终端流式传输。",
+            "stateRefused": "您没有此终端的访问权限。",
+            "readOnly": "只读",
+            "reconnect": "重新连接",
+            "waitingForOutput": "正在等待输出…",
+            "noRuns": "还没有运行。终端会连接到代理的运行。",
+            "runPickerLabel": "运行",
+            "startSession": "启动会话",
+            "startingSession": "正在启动…",
+            "startFailed": "无法为此运行启动终端会话。"
         },
         "jobRuntimeBanner": {
             "title": "未配置后台作业运行时。",
@@ -13869,7 +14140,8 @@
                 "needsYou": "需要您处理",
                 "workingNow": "正在工作",
                 "doneToday": "今日完成",
-                "failedToday": "今日失败"
+                "failedToday": "今日失败",
+                "title": "今日概览"
             },
             "thisWeek": {
                 "title": "本周",
@@ -13952,7 +14224,7 @@
             "controlTooltip": "Ever apps 和你的应用",
             "panelTitle": "应用",
             "sectionPinned": "已固定",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "Ever 应用",
             "sectionWorks": "你的应用",
             "chipCurrent": "你在这里",
             "chipBeta": "测试版",
@@ -13997,6 +14269,61 @@
             "alsoSignOutEverId": "同时退出 Ever ID",
             "cancel": "取消",
             "confirm": "退出登录"
+        },
+        "about": {
+            "title": "关于",
+            "product": {
+                "description": "AI 工坊：一个开源、可扩展的代理式运行时，24/7 研究、交付并维护整个企业。",
+                "license": "开源，依据 <license>AGPL-3.0</license> 发布"
+            },
+            "version": {
+                "title": "版本详情",
+                "web": "Web 应用",
+                "api": "API",
+                "inSync": "构建一致",
+                "different": "构建不同",
+                "apiUnavailable": "API 未报告其版本。",
+                "viewCommit": "在 GitHub 上查看提交 {sha}",
+                "ref": "来自 {ref}",
+                "builtAt": "构建于 {time}"
+            },
+            "environment": {
+                "title": "环境",
+                "build": "构建",
+                "name": "环境",
+                "apiAddress": "API 地址",
+                "copyApiAddress": "复制 API 地址",
+                "copied": "已复制",
+                "copyFailed": "无法复制。请选中该地址进行复制。",
+                "notAvailable": "暂无信息",
+                "builds": {
+                    "development": "开发",
+                    "production": "生产"
+                },
+                "names": {
+                    "local": "本地",
+                    "dev": "开发 (dev)",
+                    "stage": "预发布 (stage)",
+                    "prod": "生产 (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "了解更多",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "在 GitHub 上",
+                "description": "Ever Works 以公开方式开发：您可以关注版本发布、报告问题或参与贡献。",
+                "repository": "代码仓库",
+                "releases": "版本发布",
+                "issues": "问题",
+                "pullRequests": "拉取请求",
+                "contributors": "贡献者",
+                "contributingGuide": "贡献指南"
+            },
+            "opensInNewTab": "（在新标签页中打开）"
         },
         "commandPalette": {
             "trigger": "搜索…",
@@ -14105,6 +14432,16 @@
                 "removeFilter": "移除筛选",
                 "close": "关闭"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "您有 {used, number} 名成员。您的许可证涵盖 {covered, number} 名。",
+            "overLicenceDetail": "添加 {gap, plural, other {# 名成员}}：每名成员每月 ${price, number}。",
+            "noLicence": "您有 {used, number} 名成员。依据 AGPL 免费使用。",
+            "noLicenceDetail": "用于企业运营？一个许可证包含 {included, number} 名成员，每增加一名成员每月 ${price, number}。",
+            "addMembers": "添加成员",
+            "seeLicences": "查看许可证",
+            "opensInNewTab": "（在新标签页中打开）",
+            "dismiss": "关闭"
         }
     },
     "layout": {
@@ -14218,9 +14555,9 @@
             "providerConnectFailed": "连接提供商失败",
             "forgotPasswordFailed": "发送密码重置邮件失败",
             "resetPasswordFailed": "重置密码失败",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "无法发送登录链接",
+            "magicLinkInvalid": "登录链接无效或已过期",
+            "resendVerificationFailed": "发送验证邮件失败"
         }
     },
     "actions": {
@@ -14365,13 +14702,13 @@
                 "minLength": "用户名必须包含至少 {length} 个字符"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "令牌不能为空"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "您必须接受服务条款和隐私政策才能创建帐户。"
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "全名至少需要 {length} 个字符"
             }
         }
     },

@@ -334,7 +334,7 @@ function GitProviderCard({
                                     disabled={isPending}
                                     variant="ghost"
                                     size="sm"
-                                    className="gap-2 text-error hover:text-error hover:bg-error/10"
+                                    className="gap-2 text-danger hover:text-danger hover:bg-danger/10"
                                 >
                                     <Unlink className="w-4 h-4" />
                                     {t('disconnect')}

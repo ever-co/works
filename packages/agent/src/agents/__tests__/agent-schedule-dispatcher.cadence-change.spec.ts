@@ -38,7 +38,7 @@ describe('AgentScheduleDispatcherService: a cadence saved while a refused claim 
         findStuckRunning: jest.Mock;
         tryClaimForRun: jest.Mock;
         tryClaimForManualRun: jest.Mock;
-        releaseAfterRun: jest.Mock;
+        releaseAfterUncountedRun: jest.Mock;
         releaseAfterManualRunFailure: jest.Mock;
     };
     let runRepo: { createQueued: jest.Mock; markDispatchFailed: jest.Mock };
@@ -52,7 +52,7 @@ describe('AgentScheduleDispatcherService: a cadence saved while a refused claim 
             findStuckRunning: jest.fn().mockResolvedValue([]),
             tryClaimForRun: jest.fn().mockResolvedValue(DUE_AT),
             tryClaimForManualRun: jest.fn(),
-            releaseAfterRun: jest.fn().mockResolvedValue(undefined),
+            releaseAfterUncountedRun: jest.fn().mockResolvedValue(undefined),
             releaseAfterManualRunFailure: jest.fn().mockResolvedValue(undefined),
         };
         runRepo = {
@@ -76,7 +76,11 @@ describe('AgentScheduleDispatcherService: a cadence saved while a refused claim 
 
             await svc.dispatchDue(trigger);
 
-            expect(agentRepo.releaseAfterRun).toHaveBeenCalledWith('a1', DUE_AT, 'dispatch-failed');
+            expect(agentRepo.releaseAfterUncountedRun).toHaveBeenCalledWith(
+                'a1',
+                DUE_AT,
+                'dispatch-failed',
+            );
         });
 
         it('takes the slot from a cadence saved during the claim', async () => {
@@ -84,7 +88,7 @@ describe('AgentScheduleDispatcherService: a cadence saved while a refused claim 
 
             await svc.dispatchDue(trigger);
 
-            const [, slot] = agentRepo.releaseAfterRun.mock.calls[0];
+            const [, slot] = agentRepo.releaseAfterUncountedRun.mock.calls[0];
             expect(isNineOClock(slot)).toBe(true);
         });
 
@@ -93,7 +97,11 @@ describe('AgentScheduleDispatcherService: a cadence saved while a refused claim 
 
             await svc.dispatchDue(trigger);
 
-            expect(agentRepo.releaseAfterRun).toHaveBeenCalledWith('a1', null, 'dispatch-failed');
+            expect(agentRepo.releaseAfterUncountedRun).toHaveBeenCalledWith(
+                'a1',
+                null,
+                'dispatch-failed',
+            );
         });
 
         it('keeps the due slot when the Agent cannot be read again', async () => {
@@ -101,7 +109,11 @@ describe('AgentScheduleDispatcherService: a cadence saved while a refused claim 
 
             await svc.dispatchDue(trigger);
 
-            expect(agentRepo.releaseAfterRun).toHaveBeenCalledWith('a1', DUE_AT, 'dispatch-failed');
+            expect(agentRepo.releaseAfterUncountedRun).toHaveBeenCalledWith(
+                'a1',
+                DUE_AT,
+                'dispatch-failed',
+            );
         });
     });
 

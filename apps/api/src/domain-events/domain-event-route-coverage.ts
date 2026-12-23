@@ -417,6 +417,7 @@ export const DOMAIN_EVENT_ROUTE_COVERAGE: Readonly<Record<string, RouteCoverage>
     'POST /api/works/:id/collections': { exempt: WORK_CONTENT },
     'PUT /api/works/:id/collections/:collectionId': { exempt: WORK_CONTENT },
     'DELETE /api/works/:id/collections/:collectionId': { exempt: WORK_CONTENT },
+    'POST /api/works/:id/fill-relations': { exempt: WORK_CONTENT },
     'POST /api/works/:id/process-community-prs': { exempt: WORK_CONTENT },
     'POST /api/works/:id/comparisons/generate': { exempt: WORK_CONTENT },
     'POST /api/works/:id/comparisons/generate-manual': { exempt: WORK_CONTENT },

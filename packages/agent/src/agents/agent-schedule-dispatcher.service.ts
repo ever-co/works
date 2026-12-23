@@ -72,6 +72,19 @@ function emptyDispatchSummary(limit: number): AgentDispatchSummary {
     };
 }
 
+const LOST_SCHEDULE_DELAY_MS = 60 * 60_000;
+
+/**
+ * The slot a lost schedule gets back: the first upcoming time at least an
+ * hour from now, so the Agents the first sweep after a release finds do not
+ * start the moment it runs.
+ */
+function slotAnHourAway(cadence: string, now: Date): Date | null {
+    // One millisecond back so a time that falls exactly an hour from now counts.
+    const from = new Date(now.getTime() + LOST_SCHEDULE_DELAY_MS - 1);
+    return computeNextHeartbeat(cadence, from);
+}
+
 function canEnqueue(
     trigger: AgentHeartbeatTrigger | null | undefined,
 ): trigger is AgentHeartbeatTrigger {
@@ -314,6 +327,7 @@ export class AgentScheduleDispatcherService {
         }
 
         const recoveredStuck = await this.recoverStuckRunning();
+        await this.restoreLostSchedules(limit);
 
         const heartbeatTrigger = this.resolveTrigger(trigger);
         if (!heartbeatTrigger) {
@@ -447,7 +461,8 @@ export class AgentScheduleDispatcherService {
                 // Review-fix C11: release the CAS claim so the Agent
                 // returns to ACTIVE immediately. Without this the row
                 // stays in RUNNING with no worker until the next
-                // stuck-recovery sweep.
+                // stuck-recovery sweep. The heartbeat never ran, so the
+                // failures counted before it are kept.
                 if (originalNext && !enqueueSucceeded) {
                     try {
                         const releasedSlot = await this.slotAfterRefusedClaim(
@@ -455,7 +470,7 @@ export class AgentScheduleDispatcherService {
                             AgentStatus.ACTIVE,
                             originalNext,
                         );
-                        await this.agentRepository.releaseAfterRun(
+                        await this.agentRepository.releaseAfterUncountedRun(
                             agent.id,
                             releasedSlot,
                             'dispatch-failed',
@@ -650,6 +665,63 @@ export class AgentScheduleDispatcherService {
             this.logger.warn(`Recovered ${count} stuck-running Agent(s)`);
         }
         return count;
+    }
+
+    /**
+     * Give a slot back to active, scheduled Agents that have none (see
+     * `AgentRepository.findScheduledWithoutSlot`), at least an hour from now.
+     * An Agent whose cadence has no upcoming time is paused with that reason,
+     * as the stuck sweep and the release do, so it leaves the list. Never
+     * throws: a failure here must not stop the dispatch.
+     */
+    private async restoreLostSchedules(limit: number): Promise<number> {
+        let lost: Agent[];
+        try {
+            lost = await this.agentRepository.findScheduledWithoutSlot(limit);
+        } catch (err) {
+            this.logger.warn(`Could not list scheduled Agents without a next heartbeat: ${err}`);
+            return 0;
+        }
+        const now = new Date();
+        let count = 0;
+        for (const agent of lost) {
+            const restored = await this.restoreLostSchedule(agent, now);
+            if (restored) count += 1;
+        }
+        if (count > 0) {
+            this.logger.warn(
+                `Gave a next heartbeat back to ${count} scheduled Agent(s) that had none`,
+            );
+        }
+        return count;
+    }
+
+    private async restoreLostSchedule(agent: Agent, now: Date): Promise<boolean> {
+        const cadence = agent.heartbeatCadence ?? null;
+        if (!isScheduledCadence(cadence)) return false;
+        const slot = slotAnHourAway(cadence, now);
+        if (!slot) {
+            await this.pauseLostSchedule(agent, cadence);
+            return false;
+        }
+        try {
+            return await this.agentRepository.restoreLostSlot(agent.id, cadence, slot);
+        } catch (err) {
+            this.logger.warn(`Could not give Agent ${agent.id} its next heartbeat back: ${err}`);
+            return false;
+        }
+    }
+
+    private async pauseLostSchedule(agent: Agent, cadence: string): Promise<void> {
+        try {
+            await this.pauseForUnschedulableCadence({
+                agentId: agent.id,
+                userId: agent.userId,
+                cadence,
+            });
+        } catch (err) {
+            this.logger.warn(`Could not pause Agent ${agent.id} for its schedule: ${err}`);
+        }
     }
 
     private entry(

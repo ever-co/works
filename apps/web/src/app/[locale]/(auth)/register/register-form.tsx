@@ -204,7 +204,7 @@ export default function RegisterForm({
             subtitle={t('subtitle')}
             formWidth="lg:w-3/5"
             innerMaxWidth="max-w-xl"
-            mLeft="lg:-ml-10"
+            mLeft="lg:-ms-10"
         >
             <ThemeToggle variant="fixed" />
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -345,7 +345,7 @@ export default function RegisterForm({
 
                     <label
                         htmlFor="terms"
-                        className="ml-2 text-xs text-text-secondary dark:text-text-secondary-dark"
+                        className="ms-2 text-xs text-text-secondary dark:text-text-secondary-dark"
                     >
                         {t('form.terms.text')}{' '}
                         {/*

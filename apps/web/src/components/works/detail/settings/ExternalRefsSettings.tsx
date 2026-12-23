@@ -164,7 +164,7 @@ export function ExternalRefsSettings() {
                                                 onClick={() => removeRow(kind, index)}
                                                 disabled={pending}
                                                 aria-label={t('remove', { id: entry })}
-                                                className="shrink-0 rounded p-1 text-text-muted hover:text-error disabled:opacity-50"
+                                                className="shrink-0 rounded p-1 text-text-muted hover:text-danger disabled:opacity-50"
                                             >
                                                 <X className="h-3.5 w-3.5" />
                                             </button>

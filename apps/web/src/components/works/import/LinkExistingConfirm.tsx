@@ -44,11 +44,9 @@ function RepoStatusRow({ label, icon, status, foundText, notFoundText }: RepoSta
             )}
         >
             <div className="flex items-center gap-3">
-                <div className="text-muted dark:text-text-muted-dark">{icon}</div>
+                <div className="text-text-muted dark:text-text-muted-dark">{icon}</div>
                 <div>
-                    <p className="font-medium text-foreground dark:text-text-foreground-dark">
-                        {label}
-                    </p>
+                    <p className="font-medium text-foreground">{label}</p>
                     {status.name && (
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                             {status.name}
@@ -95,7 +93,7 @@ export function LinkExistingConfirm({
                 </DialogHeader>
 
                 <div className="space-y-4 py-4">
-                    <p className="text-sm text-muted dark:text-muted-dark">
+                    <p className="text-sm text-text-muted dark:text-text-muted-dark">
                         {hasMissingRepos ? t('descriptionMissing') : t('descriptionReady')}
                     </p>
 

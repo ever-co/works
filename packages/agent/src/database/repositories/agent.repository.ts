@@ -705,6 +705,31 @@ export class AgentRepository {
     }
 
     /**
+     * Bring an Agent whose last heartbeat its budget refused back to its next
+     * normal slot, once its cap was saved. A refused heartbeat waits about an
+     * hour before the next try (`nextHeartbeatAfterBudgetRefusal`); a raised
+     * or removed cap should not wait that long.
+     *
+     * Only an active Agent with a live heartbeat whose next slot lies later
+     * than `nextHeartbeatAt` moves: a paused heartbeat, an Agent that is
+     * paused, archived, in error or running, and one whose last heartbeat was
+     * not refused all stay as they are. `false` when nothing moved.
+     */
+    async resumeBudgetRefusedHeartbeat(agentId: string, nextHeartbeatAt: Date): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Agent)
+            .set({ nextHeartbeatAt, updatedAt: new Date() })
+            .where('id = :id', { id: agentId })
+            .andWhere('status = :active', { active: AgentStatus.ACTIVE })
+            .andWhere('lastRunStatus = :refused', { refused: 'budget-blocked' })
+            .andWhere('nextHeartbeatAt > :nextHeartbeatAt', { nextHeartbeatAt })
+            .andWhere('heartbeatPausedAt IS NULL')
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
      * FU-2 (post-review) — manual run-now variant. Permissive about
      * `nextHeartbeatAt` (manual agents may have no scheduled heartbeat)
      * and accepts ACTIVE *or* ERROR (operator hitting "Run now" on a
@@ -1079,6 +1104,52 @@ export class AgentRepository {
                 lastRunAt: LessThanOrEqual(olderThan),
             },
         });
+    }
+
+    /**
+     * Active Agents with a scheduled heartbeat and no next slot. Only an
+     * active Agent gets a slot when its cadence is saved, so a schedule saved
+     * while the Agent ran, and missed by its release, left it scheduled with
+     * nothing due: the due scan needs a slot, and the Agent never ran again.
+     * A halted Agent, a paused heartbeat and a manual cadence are not listed.
+     */
+    async findScheduledWithoutSlot(limit: number): Promise<Agent[]> {
+        return this.repository
+            .createQueryBuilder('agent')
+            .where('agent.status = :active', { active: AgentStatus.ACTIVE })
+            .andWhere('agent.heartbeatPausedAt IS NULL')
+            .andWhere('agent.haltReason IS NULL')
+            .andWhere('agent.heartbeatCadence IS NOT NULL')
+            .andWhere("agent.heartbeatCadence != 'manual'")
+            .andWhere('agent.nextHeartbeatAt IS NULL')
+            .orderBy('agent.id', 'ASC')
+            .take(limit)
+            .getMany();
+    }
+
+    /**
+     * Give an Agent listed by {@link findScheduledWithoutSlot} its slot back.
+     * The same guards, plus the cadence it was listed with, so it loses
+     * cleanly to a claim, a pause, a halt, a saved cadence or a sweep that
+     * got there first. `false` when it lost.
+     */
+    async restoreLostSlot(
+        agentId: string,
+        cadence: string,
+        nextHeartbeatAt: Date,
+    ): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Agent)
+            .set({ nextHeartbeatAt, updatedAt: new Date() })
+            .where('id = :id', { id: agentId })
+            .andWhere('status = :active', { active: AgentStatus.ACTIVE })
+            .andWhere('nextHeartbeatAt IS NULL')
+            .andWhere('heartbeatPausedAt IS NULL')
+            .andWhere('haltReason IS NULL')
+            .andWhere('heartbeatCadence = :cadence', { cadence })
+            .execute();
+        return (result.affected ?? 0) > 0;
     }
 
     /**

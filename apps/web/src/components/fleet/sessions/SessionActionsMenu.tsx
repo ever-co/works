@@ -154,7 +154,8 @@ export function SessionActionsMenu({
             : t(`labels.${actionLabelKey(id, null)}` as Parameters<typeof t>[0]);
 
     return (
-        <div className="relative" ref={containerRef}>
+        // Not `relative` on a phone: the menu then takes the width of the whole row of buttons.
+        <div className="sm:relative" ref={containerRef}>
             <Button
                 size="sm"
                 variant="secondary"
@@ -169,7 +170,7 @@ export function SessionActionsMenu({
             {open ? (
                 <div
                     role="menu"
-                    className="absolute right-0 z-40 mt-1 w-80 rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark p-1 shadow-lg"
+                    className="absolute inset-x-0 sm:end-auto sm:w-80 z-40 mt-1 rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark p-1 shadow-lg"
                     data-testid="fleet-session-actions-menu"
                 >
                     {loadError ? (
@@ -234,7 +235,7 @@ export function SessionActionsMenu({
             ) : null}
             {hiddenNote ? (
                 <p
-                    className="absolute right-0 mt-1 w-80 text-xs text-text-muted dark:text-text-muted-dark"
+                    className="absolute inset-x-0 sm:end-auto sm:w-80 mt-1 text-xs text-text-muted dark:text-text-muted-dark"
                     role="status"
                 >
                     {hiddenNote}

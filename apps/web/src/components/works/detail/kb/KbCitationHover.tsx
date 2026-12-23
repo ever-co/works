@@ -221,7 +221,7 @@ export function KbCitationHover({
             <span
                 className={cn(
                     'cursor-help underline decoration-dotted underline-offset-2',
-                    'text-text-primary dark:text-text-primary-dark',
+                    'text-text dark:text-text-dark',
                     'hover:bg-card-hover/40 dark:hover:bg-card-primary-dark/30 rounded-sm px-0.5',
                 )}
             >
@@ -236,7 +236,7 @@ export function KbCitationHover({
                     className={cn(
                         'absolute left-0 top-full z-50 mt-1 w-72 rounded-md border p-3 text-xs shadow-md',
                         'border-border bg-card dark:border-border-dark dark:bg-card-primary-dark',
-                        'text-text-primary dark:text-text-primary-dark',
+                        'text-text dark:text-text-dark',
                     )}
                     onPointerEnter={armOpen}
                     onPointerLeave={disarmOpen}
@@ -257,7 +257,7 @@ export function KbCitationHover({
                     {state.status === 'resolved' && resolvedDoc && (
                         <>
                             <div
-                                className="text-text-primary dark:text-text-primary-dark text-sm font-semibold"
+                                className="text-text dark:text-text-dark text-sm font-semibold"
                                 data-testid="kb-citation-popover-title"
                             >
                                 {resolvedDoc.title}
@@ -289,7 +289,7 @@ export function KbCitationHover({
                                 <a
                                     href={docHref}
                                     data-testid="kb-citation-popover-link"
-                                    className="text-link dark:text-link-dark mt-2 inline-block text-[11px] hover:underline"
+                                    className="text-primary dark:text-primary-dark mt-2 inline-block text-[11px] hover:underline"
                                 >
                                     {t('open')}
                                 </a>

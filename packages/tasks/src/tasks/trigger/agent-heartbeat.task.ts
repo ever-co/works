@@ -1,5 +1,5 @@
 import { task } from '@trigger.dev/sdk';
-import type { INestApplicationContext } from '@nestjs/common';
+import { Logger, type INestApplicationContext } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { config } from '@ever-works/agent/config';
 import { AgentRepository, AgentRunRepository } from '@ever-works/agent/database';
@@ -8,6 +8,7 @@ import {
     AgentScheduleDispatcherService,
     computeNextHeartbeat,
     isScheduledCadence,
+    nextHeartbeatAfterBudgetRefusal,
     type AgentRunExecuteResult,
 } from '@ever-works/agent/agents';
 import { TriggerInternalModule } from '../../trigger/worker/modules/trigger-internal.module';
@@ -34,6 +35,11 @@ const UNCOUNTED_HEARTBEAT_RESULTS: ReadonlySet<AgentRunExecuteResult['status']> 
     'budget-blocked',
     'interrupted',
 ]);
+
+const LATER_CLAIM_SKIP_MESSAGE =
+    'superseded: a later heartbeat or "Run now" of this Agent claimed it after this run, so this run did not start';
+
+const heartbeatLogger = new Logger('AgentHeartbeat');
 
 interface HeartbeatAgent {
     id: string;
@@ -75,6 +81,61 @@ async function currentHeartbeatAgent(
 }
 
 /**
+ * Release after an attempt that found its run already finished: a retry of
+ * a run whose first attempt ended it. A failed run, refused by its budget or
+ * not, keeps the failure count. Resetting it, as a completed run does, took
+ * an Agent its failures had stopped from three failures back to none.
+ */
+async function releaseFinishedRun(
+    agents: AgentRepository,
+    agentId: string,
+    nextSlot: Date | null,
+    runStatus: string,
+): Promise<void> {
+    if (runStatus === 'failed') {
+        await agents.releaseAfterUncountedRun(agentId, nextSlot, runStatus);
+        return;
+    }
+    await agents.releaseAfterRun(agentId, nextSlot, runStatus);
+}
+
+/**
+ * The slot a run that reached its end releases the Agent to. A scheduled
+ * heartbeat its budget refused is tried again about an hour later, see
+ * `nextHeartbeatAfterBudgetRefusal`; a "Run now" the budget refused, and
+ * every other result, take the next slot.
+ */
+function slotAfterRun(
+    cadence: string | null | undefined,
+    result: AgentRunExecuteResult,
+    triggerKind: string | undefined,
+    scheduledFor: string,
+): Date | null {
+    const refusedByBudget = result.status === 'budget-blocked';
+    const refusedHeartbeat = refusedByBudget && triggerKind === 'heartbeat';
+    if (!refusedHeartbeat) return computeNextHeartbeat(cadence ?? null);
+    return nextHeartbeatAfterBudgetRefusal(
+        cadence ?? null,
+        refusedSlotOf(scheduledFor),
+        budgetPeriodEnd(result),
+    );
+}
+
+function refusedSlotOf(scheduledFor: string): Date {
+    const slot = new Date(scheduledFor);
+    if (Number.isNaN(slot.getTime())) return new Date();
+    return slot;
+}
+
+function budgetPeriodEnd(result: AgentRunExecuteResult): Date | null {
+    const periodEnd = result.budgetCheck?.periodEnd;
+    if (!periodEnd) return null;
+    const end = new Date(periodEnd);
+    if (Number.isNaN(end.getTime())) return null;
+    return end;
+}
+
+/**
  * True when a scheduled cadence produced no next slot. A manual cadence
  * answers null by design and is released as before.
  */
@@ -102,6 +163,42 @@ async function pauseForLostSchedule(
         cadence,
         runId,
     });
+}
+
+/**
+ * True when a later heartbeat or "Run now" claimed the Agent of this run and
+ * is still queued or running. That happens once the dispatcher's stuck sweep
+ * gave up on this run and it still reached its end. Releasing the Agent then
+ * ended the later claim early: the Agent read `active` while that run worked,
+ * and its next slot started another run beside it. An API older than this
+ * worker cannot answer the question; the release then goes ahead as it
+ * always did.
+ */
+async function claimedAgain(runs: AgentRunRepository, runId: string | undefined): Promise<boolean> {
+    if (!runId) return false;
+    return laterClaimAnswer(runId, () => runs.hasLaterClaimInFlight(runId));
+}
+
+/**
+ * True when a later heartbeat or "Run now" claimed the Agent of this run,
+ * however that claim ended. Asked when the run starts: the run no longer
+ * holds its Agent then, and calling a model would pay for a second heartbeat
+ * beside, or after, the later one. An API older than this worker cannot
+ * answer; the run then starts as it always did.
+ */
+async function claimedSince(runs: AgentRunRepository, runId: string): Promise<boolean> {
+    return laterClaimAnswer(runId, () => runs.hasLaterClaim(runId));
+}
+
+async function laterClaimAnswer(runId: string, question: () => Promise<boolean>): Promise<boolean> {
+    try {
+        return await question();
+    } catch (err) {
+        heartbeatLogger.warn(
+            `Could not tell whether the Agent of run ${runId} was claimed again; going on as before: ${err}`,
+        );
+        return false;
+    }
 }
 
 /**
@@ -145,15 +242,20 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 // natural next fire — not "right now".
                 const agent = await agents.findById(payload.agentId);
                 const next = agent ? computeNextHeartbeat(agent.heartbeatCadence) : null;
-                const failure = await agents.incrementErrorCount(payload.agentId, next);
-
                 const run = payload.runId
                     ? await runs.findById(payload.runId)
                     : await runs.findInFlightForAgent(payload.agentId);
+                const reclaimed = await claimedAgain(runs, run?.id);
+                let failure = { paused: false };
+                if (!reclaimed) {
+                    failure = await agents.incrementErrorCount(payload.agentId, next);
+                }
+
                 if (run && (run.status === 'queued' || run.status === 'running')) {
                     await runs.markFailed(run.id, message);
                 }
 
+                if (reclaimed) return;
                 if (agent && !failure.paused) {
                     if (scheduleLost(agent.heartbeatCadence, next)) {
                         await pauseForLostSchedule(appContext, agent, run?.id ?? null);
@@ -208,9 +310,12 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
             if (run && run.status === 'cancelled') {
                 const schedule = await scheduleAtRelease(agents, agent);
                 const nextSlot = schedule.nextSlot;
-                await agents.releaseAfterRun(agent.id, nextSlot, 'cancelled');
-                if (scheduleLost(schedule.agent.heartbeatCadence, nextSlot)) {
-                    await pauseForLostSchedule(appContext, schedule.agent, run.id);
+                const reclaimed = await claimedAgain(runs, run.id);
+                if (!reclaimed) {
+                    await agents.releaseAfterRun(agent.id, nextSlot, 'cancelled');
+                    if (scheduleLost(schedule.agent.heartbeatCadence, nextSlot)) {
+                        await pauseForLostSchedule(appContext, schedule.agent, run.id);
+                    }
                 }
                 return {
                     status: 'skipped',
@@ -223,9 +328,12 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
             if (run && run.status !== 'queued' && run.status !== 'running') {
                 const schedule = await scheduleAtRelease(agents, agent);
                 const nextSlot = schedule.nextSlot;
-                await agents.releaseAfterRun(agent.id, nextSlot, run.status);
-                if (scheduleLost(schedule.agent.heartbeatCadence, nextSlot)) {
-                    await pauseForLostSchedule(appContext, schedule.agent, run.id);
+                const reclaimed = await claimedAgain(runs, run.id);
+                if (!reclaimed) {
+                    await releaseFinishedRun(agents, agent.id, nextSlot, run.status);
+                    if (scheduleLost(schedule.agent.heartbeatCadence, nextSlot)) {
+                        await pauseForLostSchedule(appContext, schedule.agent, run.id);
+                    }
                 }
                 return {
                     status: 'skipped',
@@ -254,6 +362,20 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                     tenantId: agent.tenantId ?? null,
                     organizationId: agent.organizationId ?? null,
                 });
+            }
+
+            // A run that starts after its Agent was claimed again would run a
+            // second heartbeat beside, or after, the later one: it ends here
+            // instead, before any model call, and leaves the Agent to that claim.
+            const startedLate = await claimedSince(runs, run.id);
+            if (startedLate) {
+                await runs.markFailed(run.id, LATER_CLAIM_SKIP_MESSAGE);
+                return {
+                    status: 'skipped',
+                    reason: 'later-claim',
+                    agentId: agent.id,
+                    runId: run.id,
+                };
             }
 
             const claimed = await runs.markStarted(run.id, ctx?.run?.id ?? null);
@@ -295,28 +417,36 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
             }
 
             const schedule = await scheduleAtRelease(agents, agent);
-            const nextSlot = schedule.nextSlot;
+            const nextSlot = slotAfterRun(
+                schedule.agent.heartbeatCadence,
+                result,
+                run.triggerKind,
+                payload.scheduledFor,
+            );
             const completed = result.status === 'assembled' || result.status === 'dispatched';
             const cancelled = result.status === 'cancelled';
             const uncounted = UNCOUNTED_HEARTBEAT_RESULTS.has(result.status);
-            let pausedByFailures = false;
-            if (cancelled) {
-                // A user cancel is not an agent failure. Without this arm the
-                // widened status union still compiles and silently falls into
-                // incrementErrorCount below, counting every cancel toward
-                // `pauseAfterFailures` until the agent auto-pauses. Mirrors the
-                // pre-execute cancelled path above.
-                await agents.releaseAfterRun(agent.id, nextSlot, 'cancelled');
-            } else if (completed) {
-                await agents.releaseAfterRun(agent.id, nextSlot, 'completed');
-            } else if (uncounted) {
-                await agents.releaseAfterUncountedRun(agent.id, nextSlot, result.status);
-            } else {
-                const failure = await agents.incrementErrorCount(agent.id, nextSlot);
-                pausedByFailures = failure.paused;
-            }
-            if (!pausedByFailures && scheduleLost(schedule.agent.heartbeatCadence, nextSlot)) {
-                await pauseForLostSchedule(appContext, schedule.agent, run.id);
+            const reclaimed = await claimedAgain(runs, run.id);
+            if (!reclaimed) {
+                let pausedByFailures = false;
+                if (cancelled) {
+                    // A user cancel is not an agent failure. Without this arm the
+                    // widened status union still compiles and silently falls into
+                    // incrementErrorCount below, counting every cancel toward
+                    // `pauseAfterFailures` until the agent auto-pauses. Mirrors the
+                    // pre-execute cancelled path above.
+                    await agents.releaseAfterRun(agent.id, nextSlot, 'cancelled');
+                } else if (completed) {
+                    await agents.releaseAfterRun(agent.id, nextSlot, 'completed');
+                } else if (uncounted) {
+                    await agents.releaseAfterUncountedRun(agent.id, nextSlot, result.status);
+                } else {
+                    const failure = await agents.incrementErrorCount(agent.id, nextSlot);
+                    pausedByFailures = failure.paused;
+                }
+                if (!pausedByFailures && scheduleLost(schedule.agent.heartbeatCadence, nextSlot)) {
+                    await pauseForLostSchedule(appContext, schedule.agent, run.id);
+                }
             }
 
             return {

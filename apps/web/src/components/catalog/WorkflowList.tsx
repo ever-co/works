@@ -1,8 +1,9 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { GitFork, Play, RotateCcw } from 'lucide-react';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
@@ -25,7 +26,7 @@ const STATUS_TONE: Record<CatalogWorkflowCard['status'], string> = {
  */
 export function WorkflowList({ workflows }: { workflows: readonly CatalogWorkflowCard[] }) {
     const t = useTranslations('dashboard.catalogPage.workflows');
-    const format = useFormatter();
+    const relativeTimeText = useRelativeTimeText();
     const router = useRouter();
     const [pendingId, setPendingId] = useState<string | null>(null);
     const [feedback, setFeedback] = useState<Record<string, RowFeedback>>({});
@@ -106,7 +107,7 @@ export function WorkflowList({ workflows }: { workflows: readonly CatalogWorkflo
                                 {t('runs', { count: workflow.runCount })} ·{' '}
                                 {workflow.lastRunAt
                                     ? t('lastRun', {
-                                          when: format.relativeTime(new Date(workflow.lastRunAt)),
+                                          when: relativeTimeText(workflow.lastRunAt),
                                       })
                                     : t('neverRun')}
                             </p>

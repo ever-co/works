@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AlertCircle, Download } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
@@ -108,6 +108,7 @@ export function UsageCreditsSettings({
     pricing = null,
 }: UsageCreditsSettingsProps) {
     const t = useTranslations('dashboard.settings.usage');
+    const locale = useLocale();
     // The export is a navigation, so the tab's workspace rides on the href.
     const scope = useWorkspaceScope();
 
@@ -185,7 +186,7 @@ export function UsageCreditsSettings({
 
     const selectedMonth = isUsageMonthPeriod(period) ? period : '';
     const exportHref = `/api/credits/usage/export${buildUsageExportQuery({ period, scope })}`;
-    const periodLabel = isUsageMonthPeriod(period) ? formatUsageMonthLabel(period) : period;
+    const periodLabel = isUsageMonthPeriod(period) ? formatUsageMonthLabel(period, locale) : period;
 
     // `accountWide` is the CURRENT month's account-wide spend; it must not
     // stand in for the tile once the user selects another period.
@@ -240,7 +241,7 @@ export function UsageCreditsSettings({
                         <option value="">{t('period.monthPlaceholder')}</option>
                         {monthOptions.map((month) => (
                             <option key={month} value={month}>
-                                {formatUsageMonthLabel(month)}
+                                {formatUsageMonthLabel(month, locale)}
                             </option>
                         ))}
                     </select>

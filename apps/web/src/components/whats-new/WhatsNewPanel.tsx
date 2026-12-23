@@ -312,7 +312,7 @@ function WhatsNewPanelBody({ onClose, unreadCount, onUnreadCountChange }: WhatsN
                             onClick={() => void handleMarkAllRead()}
                             disabled={markingAll}
                             data-testid="whats-new-mark-all"
-                            className="text-xs font-medium text-primary hover:underline disabled:opacity-60 dark:text-primary-light"
+                            className="text-xs font-medium text-primary hover:underline disabled:opacity-60 dark:text-primary-dark"
                         >
                             {t('markAllRead')}
                         </button>

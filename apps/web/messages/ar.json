@@ -16,6 +16,7 @@
                 "invalidState": "حالة تفويض غير صالحة. يرجى المحاولة مرة أخرى.",
                 "unsupportedProvider": "مزود المصادقة هذا غير مدعوم.",
                 "providerConflict": "حساب هذا المزود مرتبط بالفعل بحساب مستخدم آخر. يرجى استخدام حساب مختلف أو الاتصال بالدعم إذا كان هذا غير متوقع.",
+                "existingAccountUnverified": "يوجد بالفعل حساب بهذا البريد الإلكتروني، لكن هذا البريد لم يتم التحقق منه قط، لذا لا يمكننا ربط تسجيل الدخول هذا بالحساب. إذا كنت أنت من أنشأه، فسجّل الدخول بالطريقة التي استخدمتها حينها. وإن لم تكن أنت، فتواصل مع الدعم.",
                 "callbackFailed": "فشل في إكمال المصادقة. يرجى المحاولة مرة أخرى."
             },
             "resetPassword": {
@@ -101,40 +102,45 @@
                 "canLogin": "يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة."
             },
             "tabs": {
-                "password": "Password",
-                "magicLink": "Email me a link"
+                "password": "كلمة المرور",
+                "magicLink": "إرسال رابط إلى بريدي"
             },
             "magicLink": {
-                "subtitle": "We'll email you a one-time link to sign in. No password needed.",
-                "worksWhenUnverified": "Opening the link proves you own the address, so this works even if you haven't confirmed your email yet.",
+                "subtitle": "سنرسل إليك عبر البريد الإلكتروني رابطًا لتسجيل الدخول يُستخدم مرة واحدة. لا حاجة إلى كلمة مرور.",
+                "worksWhenUnverified": "فتح الرابط يثبت أن العنوان لك، لذا تنجح هذه الطريقة حتى لو لم تؤكّد بريدك الإلكتروني بعد.",
                 "form": {
-                    "submit": "Send magic link",
-                    "submitting": "Sending..."
+                    "submit": "إرسال رابط تسجيل الدخول",
+                    "submitting": "جاري الإرسال..."
                 },
                 "success": {
-                    "title": "Check your inbox",
-                    "message": "If an account exists for {email}, we just sent a sign-in link. It expires in 15 minutes.",
-                    "resend": "Send another link"
+                    "title": "تحقق من صندوق الوارد",
+                    "message": "إذا كان هناك حساب مرتبط بالعنوان {email}، فقد أرسلنا إليه للتو رابط تسجيل الدخول. تنتهي صلاحيته خلال 15 دقيقة.",
+                    "resend": "إرسال رابط آخر"
                 },
                 "errors": {
-                    "failed": "We couldn't send the magic link. Please try again."
+                    "failed": "تعذّر علينا إرسال رابط تسجيل الدخول. يرجى المحاولة مرة أخرى."
                 },
                 "redeem": {
-                    "title": "Signing you in",
-                    "loading": "Verifying your magic link...",
-                    "errorTitle": "This link can't be used",
-                    "errorSubtitle": "We couldn't sign you in with that link.",
-                    "errorBody": "Your magic link is invalid or has expired. Magic links can only be used once and stay valid for 15 minutes.",
-                    "requestNewLink": "Send a new link",
-                    "missingToken": "This magic link is missing a token. Request a new one to continue."
+                    "title": "جاري تسجيل دخولك",
+                    "loading": "جاري التحقق من رابط تسجيل الدخول...",
+                    "errorTitle": "لا يمكن استخدام هذا الرابط",
+                    "errorSubtitle": "تعذّر علينا تسجيل دخولك بهذا الرابط.",
+                    "errorBody": "رابط تسجيل الدخول غير صالح أو انتهت صلاحيته. لا يمكن استخدام رابط تسجيل الدخول إلا مرة واحدة، ويبقى صالحًا لمدة 15 دقيقة.",
+                    "requestNewLink": "إرسال رابط جديد",
+                    "missingToken": "رابط تسجيل الدخول هذا ينقصه الرمز. اطلب رابطًا جديدًا للمتابعة."
                 }
+            },
+            "accountDeleted": "تم حذف حسابك. أرسلنا تأكيدًا إلى عنوان بريدك الإلكتروني.",
+            "deleteAccount": {
+                "text": "هل تريد حذف حسابك؟",
+                "link": "اطلب رابط الحذف"
             }
         },
         "forgotPassword": {
             "title": "نسيت كلمة مرورك؟",
             "subtitle": "لا تقلق، سنرسل لك تعليمات إعادة التعيين",
-            "successTitle": "Check your email",
-            "successSubtitle": "If an account exists for that address, password reset instructions are on their way",
+            "successTitle": "تحقق من بريدك الإلكتروني",
+            "successSubtitle": "إذا كان هناك حساب بهذا العنوان، فتعليمات إعادة تعيين كلمة المرور في طريقها إليه",
             "form": {
                 "email": {
                     "label": "عنوان البريد الإلكتروني",
@@ -144,8 +150,8 @@
                 "submitting": "جاري الإرسال..."
             },
             "success": {
-                "title": "Reset instructions sent — if the account exists",
-                "message": "If an account exists for {email}, we have sent password reset instructions there. Nothing arrives if the address is not registered, so double-check it for typos.",
+                "title": "تم إرسال تعليمات إعادة التعيين، إن كان الحساب موجودًا",
+                "message": "إذا كان هناك حساب مرتبط بالعنوان {email}، فقد أرسلنا إليه تعليمات إعادة تعيين كلمة المرور. لن يصل شيء إذا كان العنوان غير مسجّل، لذا تأكد من خلوّه من الأخطاء الإملائية.",
                 "checkSpam": "إذا لم ترَ البريد، تحقق من مجلد البريد غير المرغوب فيه."
             },
             "errors": {
@@ -195,10 +201,10 @@
                 "invalidLink": "رابط إعادة تعيين غير صالح",
                 "missingTokenMessage": "رابط إعادة تعيين كلمة المرور غير صالح أو غير كامل. يرجى طلب إعادة تعيين جديدة.",
                 "requestNewLink": "طلب رابط إعادة تعيين جديد",
-                "expiredToken": "This password reset link has expired. Reset links are valid for one hour — request a new one to continue.",
-                "invalidToken": "This password reset link is no longer valid. It may have already been used, or a newer link may have replaced it. Request a new one to continue.",
-                "rateLimited": "Too many attempts in a short time. Wait about a minute and try again — your reset link has not been used up.",
-                "upstream": "Something went wrong on our end, not with your link. Wait a moment and try again; if your new password already works, sign in with it instead."
+                "expiredToken": "انتهت صلاحية رابط إعادة تعيين كلمة المرور هذا. روابط إعادة التعيين صالحة لمدة ساعة واحدة. اطلب رابطًا جديدًا للمتابعة.",
+                "invalidToken": "لم يعد رابط إعادة تعيين كلمة المرور هذا صالحًا. ربما سبق استخدامه، أو حلّ محله رابط أحدث. اطلب رابطًا جديدًا للمتابعة.",
+                "rateLimited": "محاولات كثيرة جدًا خلال وقت قصير. انتظر نحو دقيقة ثم حاول مرة أخرى. رابط إعادة التعيين لم يُستهلك وما زال صالحًا للاستخدام.",
+                "upstream": "حدث خطأ من جانبنا، وليس في رابطك. انتظر لحظة ثم حاول مرة أخرى. وإذا كانت كلمة مرورك الجديدة تعمل بالفعل، فسجّل الدخول بها."
             },
             "backToLogin": "العودة إلى تسجيل الدخول"
         },
@@ -208,8 +214,8 @@
             "form": {
                 "name": {
                     "label": "الاسم الكامل",
-                    "placeholder": "John Doe",
-                    "hint": "Must be at least {length} characters"
+                    "placeholder": "أحمد محمد",
+                    "hint": "يجب ألا يقل عدد الأحرف عن {length}"
                 },
                 "email": {
                     "label": "عنوان البريد الإلكتروني",
@@ -229,7 +235,7 @@
                     "termsLink": "شروط الخدمة",
                     "and": "و",
                     "privacyLink": "سياسة الخصوصية",
-                    "required": "Please accept the Terms of Service and Privacy Policy first"
+                    "required": "يرجى الموافقة أولًا على شروط الخدمة وسياسة الخصوصية"
                 },
                 "submit": "إنشاء الحساب",
                 "submitting": "جاري إنشاء الحساب..."
@@ -247,41 +253,41 @@
                 "passwordsDoNotMatch": "كلمات المرور غير متطابقة",
                 "passwordTooShort": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
                 "generic": "حدث خطأ. يرجى المحاولة مرة أخرى.",
-                "termsNotAccepted": "Please accept the Terms of Service and Privacy Policy to continue.",
+                "termsNotAccepted": "يرجى الموافقة على شروط الخدمة وسياسة الخصوصية للمتابعة.",
                 "termsUnavailable": {
-                    "title": "Terms could not be loaded",
-                    "message": "We could not load the Terms of Service and Privacy Policy you need to accept, so account creation is paused. Please try again in a moment.",
-                    "retry": "Try again"
+                    "title": "تعذّر تحميل الشروط",
+                    "message": "تعذّر علينا تحميل شروط الخدمة وسياسة الخصوصية اللتين يجب عليك قبولهما، لذا تم إيقاف إنشاء الحسابات مؤقتًا. يرجى المحاولة مرة أخرى بعد قليل.",
+                    "retry": "حاول مرة أخرى"
                 }
             }
         },
         "resendVerification": {
-            "title": "Resend verification email",
-            "subtitle": "Enter your email address and we'll send a fresh verification link",
+            "title": "إعادة إرسال بريد التحقق",
+            "subtitle": "أدخل عنوان بريدك الإلكتروني وسنرسل إليك رابط تحقق جديدًا",
             "form": {
                 "email": {
-                    "label": "Email address",
-                    "placeholder": "Enter your email"
+                    "label": "عنوان البريد الإلكتروني",
+                    "placeholder": "أدخل بريدك الإلكتروني"
                 },
-                "submit": "Send verification email",
-                "submitting": "Sending..."
+                "submit": "إرسال بريد التحقق",
+                "submitting": "جاري الإرسال..."
             },
-            "successTitle": "Check your email",
-            "successSubtitle": "If that address still needs verifying, a new link is on its way",
+            "successTitle": "تحقق من بريدك الإلكتروني",
+            "successSubtitle": "إذا كان هذا العنوان لا يزال بحاجة إلى التحقق، فهناك رابط جديد في طريقه إليه",
             "success": {
-                "title": "Verification link sent — if the account needs one",
-                "message": "If an account exists for {email} and is not yet verified, we have sent a new verification link there. Nothing arrives if the address is not registered or is already verified, so double-check it for typos.",
-                "checkSpam": "If you don't see the email, check your spam folder.",
-                "linkExpiry": "Verification links are valid for 24 hours."
+                "title": "تم إرسال رابط التحقق، إن كان الحساب بحاجة إليه",
+                "message": "إذا كان هناك حساب مرتبط بالعنوان {email} ولم يتم التحقق منه بعد، فقد أرسلنا إليه رابط تحقق جديدًا. لن يصل شيء إذا كان العنوان غير مسجّل أو سبق التحقق منه، لذا تأكد من خلوّه من الأخطاء الإملائية.",
+                "checkSpam": "إذا لم ترَ البريد، تحقق من مجلد البريد غير المرغوب فيه.",
+                "linkExpiry": "روابط التحقق صالحة لمدة 24 ساعة."
             },
             "errors": {
-                "failed": "Failed to send verification email. Please try again."
+                "failed": "فشل في إرسال بريد التحقق. يرجى المحاولة مرة أخرى."
             },
-            "alreadyVerified": "Already verified?",
-            "backToLogin": "Back to login",
+            "alreadyVerified": "هل تم التحقق بالفعل؟",
+            "backToLogin": "العودة إلى تسجيل الدخول",
             "noAccount": {
-                "text": "Don't have an account?",
-                "link": "Sign up"
+                "text": "ليس لديك حساب؟",
+                "link": "إنشاء حساب"
             }
         },
         "everId": {
@@ -297,7 +303,7 @@
                 "signedInAsEmail": "تم تسجيل الدخول إلى Ever ID باسم {email}",
                 "submit": "إنشاء الحساب",
                 "cancel": "إلغاء",
-                "linkedTo": "This account will be linked to ever.co/{handle}"
+                "linkedTo": "سيتم ربط هذا الحساب بالعنوان ever.co/{handle}"
             },
             "accountExists": {
                 "title": "لديك حساب Ever Works بالفعل",
@@ -389,11 +395,11 @@
                 "organizations": "المؤسسات: {names}",
                 "outcome": {
                     "workspaceDeleted": "أنت العضو الوحيد فيها: تُحذف مساحة العمل ومؤسساتها وكل محتوياتها.",
-                    "workspaceTransferred": "{count, plural, one {يعمل هنا شخص آخر واحد} two {يعمل هنا شخصان آخران} few {يعمل هنا # أشخاص آخرين} many {يعمل هنا # شخصًا آخر} other {يعمل هنا # شخص آخر}}. تبقى مساحة العمل ومحتواها، وتنتقل ملكيتها إلى {newOwner}. لا يُحذف سوى حسابك أنت وبياناتك الشخصية.",
+                    "workspaceTransferred": "{count, plural, zero {يعمل هنا # شخص آخر} one {يعمل هنا شخص آخر واحد} two {يعمل هنا شخصان آخران} few {يعمل هنا # أشخاص آخرين} many {يعمل هنا # شخصًا آخر} other {يعمل هنا # شخص آخر}}. تبقى مساحة العمل ومحتواها، وتنتقل ملكيتها إلى {newOwner}. لا يُحذف سوى حسابك أنت وبياناتك الشخصية.",
                     "accountRemoved": "ستغادر مساحة العمل هذه. ما أنشأته فيها يبقى معها ويُسلَّم إلى مالكها، وتُحذف عضويتك وبياناتك الشخصية."
                 },
                 "soleOwnerWarning": "أنت المالك الوحيد. تنتقل الملكية، ومعها التحكم في الفوترة والأعضاء، إلى {newOwner}. إذا كنت تفضّل اختيار شخص آخر، فافعل ذلك أولًا.",
-                "worksKept": "يبقى في مساحة عمل لن تُحذف {count, plural, one {Work واحد أنشأته} two {اثنان من الـ Works التي أنشأتها} few {# من الـ Works التي أنشأتها} many {# من الـ Works التي أنشأتها} other {# من الـ Works التي أنشأتها}}.",
+                "worksKept": "يبقى في مساحة عمل لن تُحذف {count, plural, zero {# من الـ Works التي أنشأتها} one {Work واحد أنشأته} two {اثنان من الـ Works التي أنشأتها} few {# من الـ Works التي أنشأتها} many {# من الـ Works التي أنشأتها} other {# من الـ Works التي أنشأتها}}.",
                 "keptTitle": "يُحتفظ به",
                 "kept": {
                     "invoices": "الفواتير وسجلات الدفع، ويحتفظ بها مزود الدفع الذي نتعامل معه وفقًا لما يقتضيه القانون",
@@ -854,6 +860,11 @@
                 "bulkApprovedSkipped": "تمت الموافقة على {approved} إجراءات، و{skipped} تم البت فيها مسبقًا",
                 "bulkApprovedExcluded": "تمت الموافقة على {approved} إجراءات؛ {excluded} بحاجة إلى قرار فردي",
                 "error": "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
+            },
+            "seeAll": "عرض كل القرارات",
+            "proposal": {
+                "fileEdit": "محتوى جديد مقترح للملف {file} (الحجم بالبايت: {bytes}): يُكتب كما هو معروض تمامًا إذا وافقت",
+                "escalation": "يُغلق التصعيد {id}. لا تؤدي الموافقة إلى استئناف العمل الذي كان ينتظره."
             }
         },
         "inbox": {
@@ -985,7 +996,7 @@
                     "whatHappened": "ما الذي حدث",
                     "whatItTried": "ما الذي جرّبه",
                     "risks": "المخاطر",
-                    "positionWalker": "{index} / {total}",
+                    "positionWalker": "{index}/{total}",
                     "nextDecision": "القرار التالي",
                     "previousDecision": "القرار السابق",
                     "openTask": "فتح المهمة",
@@ -1048,7 +1059,7 @@
             "emailVerification": {
                 "title": "تحقق من بريدك الإلكتروني",
                 "description": "لقد أرسلنا رابط التحقق إلى عنوان بريدك الإلكتروني. يرجى التحقق من صندوق الوارد ومجلد البريد غير المرغوب فيه.",
-                "pendingDescription": "You can keep using your account now, but you'll need to confirm this address before you can sign in again. We've emailed you a link — check your inbox and spam folder, or resend it from Profile settings.",
+                "pendingDescription": "يمكنك متابعة استخدام حسابك الآن، لكن عليك تأكيد هذا العنوان قبل أن تتمكن من تسجيل الدخول مرة أخرى. أرسلنا إليك رابطًا عبر البريد الإلكتروني: تحقق من صندوق الوارد ومجلد البريد غير المرغوب فيه، أو أعد إرساله من إعدادات الملف الشخصي.",
                 "action": "إعادة إرسال البريد الإلكتروني"
             },
             "verified": {
@@ -1134,7 +1145,7 @@
             "scope": {
                 "tenant": "مساحة العمل",
                 "mission": "المهمة",
-                "work": "العمل",
+                "work": "Work",
                 "idea": "الفكرة"
             },
             "cadence": "كل {cadence}"
@@ -1451,7 +1462,7 @@
                 "literalMatch": "تحتوي على كلماتك",
                 "bodyLabel": "المعلومة",
                 "composerPlaceholder": "اكتب معلومة واحدة، مثلًا: لا نَعِد أبدًا بموعد تسليم يقل عن عشرة أيام عمل.",
-                "bodyCounter": "{count} / {max}",
+                "bodyCounter": "{count}/{max}",
                 "bodyTooLong": "عدد الأحرف: {count}. الحد الأقصى للمعلومة الواحدة هو {max}.",
                 "save": "حفظ",
                 "saving": "جارٍ الحفظ…",
@@ -2136,7 +2147,7 @@
                     "placeholder": "#!/bin/sh\n# الأوامر التي تُنفَّذ عند بدء الجلسة…",
                     "save": "حفظ",
                     "saved": "تم حفظ برنامج التهيئة",
-                    "bytes": "{used} / {max} كيلوبايت",
+                    "bytes": "{used}/{max} كيلوبايت",
                     "tooLong": "برنامج التهيئة يتجاوز 16 كيلوبايت."
                 },
                 "fleet": {
@@ -2577,11 +2588,11 @@
                     "reset": "إعادة تعيين"
                 },
                 "pagination": {
-                    "showing": "عرض {from}-{to} من {total}",
+                    "showing": "عرض {from} إلى {to} من {total}",
                     "previous": "السابق",
                     "next": "التالي"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "تصفح القوالب"
             },
             "newDialog": {
                 "title": "إنشاء مهمة جديدة",
@@ -2594,6 +2605,11 @@
                 "labelsPlaceholder": "مفصولة بفواصل",
                 "labelsTooLong": "تُختصر العلامات التي تزيد على {max} حرفًا إلى أول {max} حرفًا منها.",
                 "descriptionTooLong": "مع قالب سير العمل، يمكن أن يصل الوصف إلى {max} حرف كحد أقصى (حاليًا {count}). اختصره.",
+                "dueDate": "تاريخ الاستحقاق",
+                "startDate": "تاريخ البدء",
+                "estimateMinutes": "التقدير (بالدقائق)",
+                "errorStartAfterDue": "يجب ألا يكون تاريخ البدء بعد تاريخ الاستحقاق.",
+                "errorEstimate": "يجب أن يكون التقدير عددًا صحيحًا من الدقائق بين 0 و525600.",
                 "labelsHint": "افصل بين العلامات المتعددة بفواصل.",
                 "labelsAutoHint": "مشتقة من العنوان إلى أن تقوم بتعديلها. افصل بين العلامات المتعددة بفواصل.",
                 "organize": "التنظيم",
@@ -2614,27 +2630,27 @@
                 "createError": "فشل إنشاء المهمة",
                 "cancel": "إلغاء",
                 "create": "إنشاء",
-                "acceptanceChecks": "Acceptance checks",
-                "acceptanceChecksHint": "Commands that must exit 0 before this Task's agent work can open a pull request. Leave empty to inherit the Work's default checks.",
-                "maxGateAttempts": "Max gate attempts",
-                "maxGateAttemptsInherit": "Inherit from Work",
-                "modeLabel": "What to create",
-                "modeBlank": "Blank task",
-                "modeTemplate": "From template",
-                "template": "Workflow template",
-                "templateOption": "{name} — {steps} steps",
-                "templatesEmpty": "No workflow templates available",
-                "templatesLoadError": "Failed to load workflow templates",
-                "templateRequired": "Pick a workflow template first.",
-                "branchName": "Branch name (optional)",
+                "acceptanceChecks": "فحوصات القبول",
+                "acceptanceChecksHint": "أوامر يجب أن تنتهي برمز الخروج 0 قبل أن يتمكن عمل الوكيل على هذه المهمة من فتح طلب سحب. اتركها فارغة لوراثة الفحوصات الافتراضية للـ Work.",
+                "maxGateAttempts": "الحد الأقصى لمحاولات البوابة",
+                "maxGateAttemptsInherit": "موروث من الـ Work",
+                "modeLabel": "ما الذي تريد إنشاءه",
+                "modeBlank": "مهمة فارغة",
+                "modeTemplate": "من قالب",
+                "template": "قالب سير العمل",
+                "templateOption": "{name} (الخطوات: {steps})",
+                "templatesEmpty": "لا تتوفر قوالب سير عمل",
+                "templatesLoadError": "فشل تحميل قوالب سير العمل",
+                "templateRequired": "اختر قالب سير عمل أولًا.",
+                "branchName": "اسم الفرع (اختياري)",
                 "branchNamePlaceholder": "feat/my-feature",
-                "willCreate": "Will create a parent Task plus {steps} sub-tasks:",
-                "stepApproval": "approval",
-                "featureName": "Feature name",
-                "featureDescription": "Feature description",
-                "createFromTemplate": "Create workflow",
-                "extraRepos": "Also work in",
-                "extraReposHint": "Optional. Repositories checked here are checked out next to the Work's repository when the task runs on one of your machines; each one that changes gets its own pull request. The agent's attached repositories are included automatically."
+                "willCreate": "سيتم إنشاء مهمة رئيسية و{steps} من المهام الفرعية:",
+                "stepApproval": "موافقة",
+                "featureName": "اسم الميزة",
+                "featureDescription": "وصف الميزة",
+                "createFromTemplate": "إنشاء سير العمل",
+                "extraRepos": "العمل أيضًا في",
+                "extraReposHint": "اختياري. تُجلب المستودعات التي تحددها هنا بجوار مستودع الـ Work عندما تعمل المهمة على إحدى آلاتك، وكل مستودع يتغيّر يحصل على طلب سحب خاص به. تُضمَّن المستودعات المرفقة بالوكيل تلقائيًا."
             },
             "detail": {
                 "moveTo": "نقل إلى",
@@ -2644,7 +2660,7 @@
                 "post": "نشر",
                 "draftPlaceholder": "اكتب رسالة. استخدم @agent-slug لإخطار وكيل.",
                 "attachments": "المرفقات",
-                "fileCount": "{count, plural, one {1 ملف} other {# ملفات}}",
+                "fileCount": "{count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
                 "dropFiles": "اسحب وأفلت ملفًا هنا أو",
                 "browse": "تصفح",
                 "uploading": "جاري الرفع...",
@@ -2688,32 +2704,33 @@
                     "error": "تعذّر حذف المهمة"
                 },
                 "runControls": {
-                    "title": "Run controls",
-                    "liveHint": "This run is live. Send a message to steer it — the agent picks it up between steps.",
-                    "fleetLiveHint": "This run is executing on a fleet node, which cannot take messages mid-run. If the agent needs you it pauses with a question in your Inbox; otherwise let it finish.",
-                    "parkedHint": "This run is parked. Resume it to continue the same session, optionally with a new instruction.",
-                    "waitingForAnswer": "The agent paused this run with a question for you.",
-                    "answerInInbox": "Answer it in the Inbox",
+                    "title": "عناصر التحكم في التشغيل",
+                    "liveHint": "هذا التشغيل جارٍ الآن. أرسل رسالة لتوجيهه: يلتقطها الوكيل بين الخطوات.",
+                    "fleetLiveHint": "يُنفَّذ هذا التشغيل على عقدة Fleet لا يمكنها استقبال الرسائل أثناء التشغيل. إذا احتاج الوكيل إليك فسيتوقف مؤقتًا ويترك سؤالًا في صندوق الوارد، وإلا فدعه يكتمل.",
+                    "parkedHint": "هذا التشغيل مُعلّق. استأنفه لمتابعة الجلسة نفسها، مع تعليمات جديدة إن أردت.",
+                    "waitingForAnswer": "أوقف الوكيل هذا التشغيل مؤقتًا بسؤال موجّه إليك.",
+                    "answerInInbox": "أجب عنه في صندوق الوارد",
                     "parkedHintQuestion": "Answer the question in the Inbox to continue on the same branch. Archive the question there if you want to drop this run.",
-                    "steerPlaceholder": "Message the running agent…",
-                    "resumePlaceholder": "Optional instruction to resume with…",
-                    "steer": "Steer",
-                    "interrupt": "Interrupt",
-                    "resume": "Resume",
-                    "attach": "Attach",
-                    "attachHint": "Open this run's live terminal session",
-                    "awaitingInput": "Awaiting input",
-                    "confirmInterrupt": "Ask this agent to stop after its current step? It will finish with a summary of the work done so far.",
-                    "steerInjected": "Message delivered to the running agent.",
-                    "steerNeedsNewRun": "That run already finished, so the message was not delivered. Mention the agent in the conversation to start a new run.",
-                    "interruptRequested": "Interrupt requested — the agent will stop after its current step.",
-                    "resumeDispatched": "Resumed — a new run is picking up the same session.",
-                    "resumeQueued": "Resume queued — it starts as soon as a concurrency slot frees up.",
-                    "genericError": "That run control could not be applied."
+                    "steerPlaceholder": "أرسل رسالة إلى الوكيل قيد التشغيل…",
+                    "resumePlaceholder": "تعليمات اختيارية للاستئناف بها…",
+                    "steer": "توجيه",
+                    "interrupt": "مقاطعة",
+                    "resume": "استئناف",
+                    "attach": "اتصال",
+                    "attachHint": "افتح جلسة الطرفية المباشرة لهذا التشغيل",
+                    "awaitingInput": "بانتظار إدخال",
+                    "confirmInterrupt": "هل تطلب من هذا الوكيل التوقف بعد خطوته الحالية؟ سينهي عمله بملخص لما أُنجز حتى الآن.",
+                    "steerInjected": "تم تسليم الرسالة إلى الوكيل قيد التشغيل.",
+                    "steerNeedsNewRun": "انتهى ذلك التشغيل بالفعل، لذا لم تُسلَّم الرسالة. اذكر الوكيل في المحادثة لبدء تشغيل جديد.",
+                    "interruptRequested": "تم طلب المقاطعة: سيتوقف الوكيل بعد خطوته الحالية.",
+                    "resumeDispatched": "تم الاستئناف: يتابع تشغيل جديد الجلسة نفسها.",
+                    "resumeQueued": "أُضيف الاستئناف إلى قائمة الانتظار: سيبدأ فور توفّر مكان شاغر للتشغيل المتزامن.",
+                    "genericError": "تعذّر تطبيق عنصر التحكم هذا على التشغيل.",
+                    "allDecisions": "عرض كل القرارات الخاصة بهذه المهمة"
                 },
-                "attachmentAttachAs": "Attach as",
-                "attachmentRoleInitial": "Input",
-                "attachmentRoleResult": "Result",
+                "attachmentAttachAs": "إرفاق كـ",
+                "attachmentRoleInitial": "مُدخَل",
+                "attachmentRoleResult": "نتيجة",
                 "missionNone": "بدون مهمة",
                 "missionPlaceholder": "اختر مهمة…",
                 "missionUpdateError": "تعذّر تحديث المهمة",
@@ -2724,8 +2741,8 @@
                 "openMission": "فتح هذه المهمة",
                 "openIdea": "فتح هذه الفكرة",
                 "openAgent": "فتح هذا الوكيل",
-                "extraRepos": "Also in",
-                "extraReposUpdateError": "Failed to update the extra repositories",
+                "extraRepos": "أيضًا في",
+                "extraReposUpdateError": "فشل تحديث المستودعات الإضافية",
                 "systemAuthor": "Ever Works"
             },
             "recurring": {
@@ -2864,10 +2881,10 @@
                 "guardRefusalTitle": "An App Work's change guard blocked this branch"
             },
             "gateChip": {
-                "green": "Gate passed",
-                "red": "Gate failed",
-                "skipped": "Gate skipped",
-                "none": "No checks"
+                "green": "نجحت البوابة",
+                "red": "فشلت البوابة",
+                "skipped": "تم تخطي البوابة",
+                "none": "لا توجد فحوصات"
             },
             "decisionConflicts": {
                 "title": "This may re-open {count} settled decision(s)",
@@ -2969,10 +2986,10 @@
                 "approvalCount": "{approved} of {total} approvers signed off"
             },
             "activity": {
-                "section": "Activity",
-                "empty": "No activity recorded for this Task yet.",
-                "viewRuns": "View runs",
-                "truncated": "Showing {shown} of {total} entries"
+                "section": "النشاط",
+                "empty": "لم يُسجَّل أي نشاط لهذه المهمة بعد.",
+                "viewRuns": "عرض التشغيلات",
+                "truncated": "عرض {shown} من أصل {total} من الإدخالات"
             },
             "templates": {
                 "workflowsSection": "My workflows",
@@ -2985,10 +3002,10 @@
                 "requiresApproval": "Requires approval"
             },
             "extraRepos": {
-                "loading": "Loading repositories…",
-                "loadError": "Could not load your repositories.",
-                "empty": "No repositories in your registry yet.",
-                "emptyLink": "Add one in Settings → Repositories"
+                "loading": "جارٍ تحميل المستودعات…",
+                "loadError": "تعذّر تحميل مستودعاتك.",
+                "empty": "لا توجد مستودعات في سجلّك بعد.",
+                "emptyLink": "أضف واحدًا من الإعدادات ← المستودعات"
             },
             "proposeUpstream": {
                 "action": "Propose upstream",
@@ -2999,7 +3016,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "لديك بالفعل {count, plural, zero {# طلب سحب مفتوح} one {طلب سحب مفتوح واحد} two {طلبا سحب مفتوحان} few {# طلبات سحب مفتوحة} many {# طلب سحب مفتوحًا} other {# طلب سحب مفتوح}} على {upstream}.",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -3196,7 +3213,7 @@
                 "installFailed": "فشل التثبيت"
             },
             "custom": {
-                "summary": "{count, plural, =0 {لا توجد مهارات مكتوبة بخط اليد بعد.} =1 {1 مهارة مكتوبة بخط اليد.} other {# مهارات مكتوبة بخط اليد.}}",
+                "summary": "{count, plural, =0 {لا توجد مهارات مكتوبة يدويًا بعد.} one {مهارة واحدة مكتوبة يدويًا.} two {مهارتان مكتوبتان يدويًا.} few {# مهارات مكتوبة يدويًا.} many {# مهارة مكتوبة يدويًا.} other {# مهارة مكتوبة يدويًا.}}",
                 "new": "مهارة جديدة",
                 "formTitle": "مهارة مخصصة جديدة",
                 "title": "العنوان",
@@ -3213,7 +3230,7 @@
                 "fromCatalog": "من الكتالوج"
             },
             "pagination": {
-                "showing": "عرض {start}-{end} من {total}",
+                "showing": "عرض {start} إلى {end} من {total}",
                 "emptyPage": "لا توجد نتائج في هذه الصفحة",
                 "previous": "السابق",
                 "next": "التالي"
@@ -3647,26 +3664,26 @@
         },
         "budgetSummary": {
             "period": "{period}",
-            "currentSpend": "Current spend",
-            "cap": "Monthly cap",
-            "noCap": "No cap set",
-            "percentUsed": "{percent}% used",
-            "blocked": "Over cap — blocked",
-            "overCap": "Over cap",
+            "currentSpend": "الإنفاق الحالي",
+            "cap": "الحد الشهري",
+            "noCap": "لم يُحدَّد حد",
+            "percentUsed": "استُخدم {percent}%",
+            "blocked": "تم تجاوز الحد: محظور",
+            "overCap": "تم تجاوز الحد",
             "loading": "Loading budget…",
             "empty": "No budget data yet."
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "يتم عرض أحدث 100 من الـ Works لديك. افتح صفحة Works للاطلاع على القائمة الكاملة.",
+                "title": "الـ Works المرفقة",
+                "empty": "لا توجد Works مرفقة بهذه المبادرة بعد. أرفق واحدًا أدناه.",
+                "attachTitle": "إرفاق Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "اختر Work",
+                "relationLabel": "العلاقة",
+                "attach": "إرفاق",
+                "detach": "فصل",
                 "detachDialog": {
                     "title": "فصل هذا العمل؟",
                     "body": "ستتم إزالة {title} من هذه المهمة. لن يتأثر العمل نفسه إطلاقًا — هذا يزيل المرجع فقط.",
@@ -3675,59 +3692,59 @@
                     "detaching": "جارٍ الفصل…",
                     "error": "فشل فصل العمل"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "ليس لديك Works لإرفاقها بعد.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "أنشأ",
+                    "improves": "يحسّن",
+                    "operates": "يشغّل",
+                    "markets": "يسوّق",
+                    "researches": "يبحث",
+                    "retires": "يُنهي"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "تم إرفاق الـ Work",
+                    "attachError": "تعذّر إرفاق الـ Work",
+                    "detached": "تم فصل الـ Work",
+                    "detachError": "تعذّر فصل الـ Work"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "العودة إلى المبادرات",
             "tabs": {
                 "overview": "نظرة عامة",
                 "tasks": "المهام",
                 "agents": "الوكلاء"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "مجدولة",
+                "oneShot": "لمرة واحدة",
+                "cloned": "مستنسخة",
+                "clonedTooltip": "هذه المبادرة تفرّع كامل من مبادرة أخرى"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "إعدادات المبادرة",
+                "guardrails": "تجاوز الضوابط الوقائية",
+                "liveRuns": "التشغيلات المباشرة",
+                "ideas": "الأفكار",
+                "relatedWorks": "الـ Works ذات الصلة",
+                "inheritedWorks": "الـ Works ذات الصلة (موروثة)",
+                "activity": "النشاط",
+                "spend": "الإنفاق عبر الزمن"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "الجدولة (cron، UTC)",
+                "autoBuildWorks": "بناء الـ Works تلقائيًا من الأفكار المُنشأة",
+                "capInherit": "وراثة الحد الافتراضي على مستوى المستخدم",
+                "outstandingCap": "حدّ الأفكار المعلّقة (-1 = غير محدود)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "تعديل",
+                "saveSettings": "حفظ الإعدادات",
+                "pause": "إيقاف مؤقت",
+                "resume": "استئناف",
+                "complete": "إكمال",
+                "delete": "حذف",
+                "runNow": "تشغيل الآن",
+                "clone": "استنساخ"
             },
             "deleteDialog": {
                 "title": "حذف هذه المهمة؟",
@@ -3738,79 +3755,79 @@
                 "error": "فشل حذف المهمة"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "تعديل المبادرة",
                 "description": "غيّر العنوان والوصف. يُحفظ الوصف بتنسيق Markdown: استخدم مفتاح التبديل نص منسّق / Markdown لاختيار المحرر، واسحب المربع لتغيير حجمه.",
-                "saved": "Mission updated"
+                "saved": "تم تحديث المبادرة"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "تجاوزات مخصّصة للضوابط الوقائية مفعّلة على هذه المبادرة.",
+                "inheriting": "لا توجد تجاوزات: تُستخدم الضوابط الوقائية العامة لوكلاء الـ Work لديك."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "لا توجد تشغيلات نشطة."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "لم تُنشئ هذه المبادرة أي أفكار بعد."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "لم تُبنَ أي Works من أفكار هذه المبادرة بعد."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "موروثة من",
+                "empty": "لا تحتوي المبادرة المصدر على Works لوراثتها."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "سيظهر المخطط الزمني للنشاط هنا بمجرد بدء تشغيل نبضات المبادرة."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "سيظهر مخطط الإنفاق هنا بمجرد إعداد الميزانيات."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "استنساخ هذه المبادرة",
+                "description": "تفرّع كامل: ينسخ البيانات الوصفية والأفكار غير المرفوضة (بحالة معلّقة). لا يتم استنساخ الـ Works: تبقى مرفقة بالمبادرة المصدر.",
+                "titleLabel": "عنوان المبادرة الجديدة (اختياري)",
+                "cancel": "إلغاء",
+                "confirm": "استنساخ المبادرة"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "إكمال هذه المبادرة",
+                "description": "يمكنك تسجيل حكم ختامي لهذه المبادرة إن أردت. يؤدي خيار «بلا حكم» إلى إكمالها دون تسجيل نتيجة.",
+                "outcomeLabel": "النتيجة (اختياري)",
+                "noVerdict": "بلا حكم",
+                "cancel": "إلغاء",
+                "confirm": "إكمال المبادرة"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "ناجحة",
+                "partially_succeeded": "ناجحة جزئيًا",
+                "failed": "فاشلة",
+                "cancelled": "ملغاة",
+                "superseded": "مُستبدَلة"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "النتيجة المسجّلة عند إكمال هذه المبادرة",
+            "completedAtLabel": "اكتملت في",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "تم حفظ إعدادات المبادرة",
+                "settingsError": "تعذّر حفظ الإعدادات",
+                "paused": "تم إيقاف المبادرة مؤقتًا",
+                "pauseError": "تعذّر الإيقاف المؤقت",
+                "resumed": "تم استئناف المبادرة",
+                "resumeError": "تعذّر الاستئناف",
+                "completed": "تم وضع علامة مكتملة على المبادرة",
+                "completeError": "تعذّر الإكمال",
+                "deleted": "تم حذف المبادرة",
+                "deleteError": "تعذّر الحذف",
+                "runNowError": "تعذّر التشغيل الآن",
+                "cloned": "تم الاستنساخ: نُقل {ideasCloned} من الأفكار، وتم تخطي {ideasSkipped} من الأفكار المرفوضة.",
+                "cloneError": "تعذّر استنساخ المبادرة",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "أُضيف التشغيل الفوري إلى قائمة الانتظار (عنصر نائب)",
+                    "queued": "أُضيفت النبضة إلى قائمة الانتظار",
+                    "spawned": "تم إنشاء أفكار جديدة",
+                    "cap-hit": "تم بلوغ حدّ الأفكار المعلّقة، ولم يُنشأ شيء",
+                    "no-ideas": "نُفّذت النبضة لكنها لم تُنشئ أي أفكار",
+                    "failed": "فشل التشغيل الفوري",
+                    "cron-no-match": "نُفّذت النبضة (تم تخطي cron)",
                     "tasks-filed": "تم تسجيل مهام على أعمال التطبيقات أو المستودعات الخاصة بالمهمة.",
                     "no-tasks": "لا جديد لتسجيله على أعمال التطبيقات أو المستودعات الخاصة بالمهمة.",
                     "spawned-and-tasks-filed": "تم إنشاء أفكار جديدة وتسجيل مهام على أعمال التطبيقات أو المستودعات الخاصة بالمهمة."
@@ -3870,19 +3887,19 @@
                 "next": "التالي"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "الفريق والوكلاء",
+                "loading": "جارٍ التحميل…",
+                "unavailable": "تعذّر تحميل من يعمل على هذه المبادرة.",
+                "empty": "لا يتولى أي فريق هذه المبادرة بعد، ولا يرتبط أي وكيل بها أو بالـ Works المرفقة بها.",
+                "teamNoAgents": "لا يوجد في هذا الفريق وكلاء يمكنك رؤيتهم.",
+                "otherAgents": "وكلاء آخرون",
+                "agents": "الوكلاء",
+                "viaMission": "مرتبط بهذه المبادرة",
+                "viaWork": "يعمل على {name}",
+                "viaWorkUnnamed": "يعمل على Work مرفق",
+                "neverRan": "لم يُشغَّل قط",
+                "viaStandingTasks": "مهام دائمة على {name}",
+                "viaStandingTasksUnnamed": "مهام دائمة على Work مرفق"
             }
         },
         "ideasPage": {
@@ -4093,7 +4110,7 @@
                         "build-in-flight": "لا يمكن الحذف أثناء البناء. انتظر حتى ينتهي.",
                         "unknown": "لا يمكن حذف هذه الفكرة الآن."
                     },
-                    "unlinksWorks": "{count, plural, one {هذه الفكرة مرتبطة بـ Work واحد. سيتم الاحتفاظ به — تتم إزالة الرابط فقط.} two {هذه الفكرة مرتبطة بـ Work اثنين. سيتم الاحتفاظ بهما — تتم إزالة الرابط فقط.} few {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.} many {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.} other {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.}}"
+                    "unlinksWorks": "{count, plural, zero {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.} one {هذه الفكرة مرتبطة بـ Work واحد. سيتم الاحتفاظ به — تتم إزالة الرابط فقط.} two {هذه الفكرة مرتبطة بـ Work اثنين. سيتم الاحتفاظ بهما — تتم إزالة الرابط فقط.} few {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.} many {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.} other {هذه الفكرة مرتبطة بـ # من Works. سيتم الاحتفاظ بها — تتم إزالة الرابط فقط.}}"
                 },
                 "toasts": {
                     "built": "تم بناء Work من هذه الفكرة",
@@ -4121,7 +4138,8 @@
                 "title": "الإشعارات",
                 "empty": "لا توجد إشعارات جديدة",
                 "fetchFailed": "فشل في تحميل الإشعارات",
-                "dismissFailed": "فشل في إلغاء الإشعار"
+                "dismissFailed": "فشل في إلغاء الإشعار",
+                "settingsLink": "إعدادات الإشعارات ←"
             },
             "help": {
                 "title": "المساعدة والموارد",
@@ -4149,7 +4167,11 @@
                     "search": "البحث في الأعمال",
                     "newWork": "إنشاء عمل جديد",
                     "help": "فتح المساعدة",
-                    "hint": "استخدم Cmd على Mac أو Ctrl على Windows/Linux"
+                    "hint": "استخدم Cmd على Mac أو Ctrl على Windows/Linux",
+                    "palette": "فتح البحث والأوامر",
+                    "paletteSlash": "فتح البحث والأوامر (خارج حقول النص)",
+                    "paletteNavigate": "التنقل بين نتائج البحث",
+                    "paletteFilter": "حصر نتائج البحث في مجموعة واحدة"
                 },
                 "links": {
                     "title": "الموارد",
@@ -4189,6 +4211,98 @@
                     "operational": "جميع الأنظمة تعمل",
                     "environment": "البيئة"
                 }
+            }
+        },
+        "whatsNew": {
+            "title": "ما الجديد",
+            "controlLabel": "ما الجديد",
+            "controlLabelUnread": "ما الجديد، غير المقروء: {count}",
+            "close": "إغلاق «ما الجديد»",
+            "subtitleUnread": "التحديثات التي لم تقرأها: {count}",
+            "subtitleUnreadOne": "تحديث واحد لم تقرأه",
+            "subtitleCaughtUp": "لا يوجد جديد لم تقرأه",
+            "markAllRead": "تحديد الكل كمقروء",
+            "markedAllRead": "لا يوجد جديد لم تقرأه",
+            "unread": "غير مقروء",
+            "pinned": "مثبّت",
+            "filters": {
+                "label": "تصفية التحديثات حسب المجال",
+                "all": "الكل",
+                "agents": "الوكلاء والمبادرات",
+                "decisions": "القرارات والسلامة",
+                "knowledge": "المعرفة وMemory",
+                "connections": "الاتصالات والحواسيب",
+                "costs": "التشغيلات والتكاليف",
+                "platform": "المنصة",
+                "emptyTooltip": "لا توجد تحديثات في هذا المجال بعد"
+            },
+            "kinds": {
+                "new": "جديد",
+                "improved": "تحسين",
+                "fixed": "إصلاح",
+                "security": "الأمان"
+            },
+            "empty": {
+                "title": "لا توجد تحديثات بعد",
+                "description": "ستظهر الإصدارات الجديدة هنا."
+            },
+            "emptyFiltered": {
+                "title": "لا شيء هنا بعد",
+                "description": "لا توجد تحديثات في «{category}».",
+                "action": "عرض كل التحديثات"
+            },
+            "error": {
+                "title": "تعذّر تحميل التحديثات.",
+                "retry": "حاول مرة أخرى"
+            }
+        },
+        "helpCenter": {
+            "title": "المساعدة",
+            "tabLabel": "دليل الاستخدام",
+            "openTooltip": "المساعدة: اضغط ?",
+            "close": "إغلاق المساعدة",
+            "searchLabel": "البحث في دليل الاستخدام",
+            "searchPlaceholder": "ابحث في دليل الاستخدام…",
+            "clearSearch": "مسح البحث",
+            "onThisScreen": "في هذه الشاشة",
+            "browse": "تصفح",
+            "articleCount": "{count, plural, zero {لا مقالات} one {مقالة واحدة} two {مقالتان} few {# مقالات} many {# مقالة} other {# مقالة}}",
+            "resultCount": "{count, plural, zero {لا نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}",
+            "noResults": "لا توجد نتائج لـ «{query}».",
+            "back": "العودة إلى المساعدة",
+            "reviewedOn": "تاريخ المراجعة: {date}",
+            "onThisPage": "في هذه الصفحة",
+            "related": "مقالات ذات صلة",
+            "openScreen": "فتح «{screen}»",
+            "buildStamp": "دليل الاستخدام لعملية البناء {version} · {commit}",
+            "openFullPage": "فتح الصفحة الكاملة",
+            "pageSubtitle": "دليل الاستخدام الخاص بعملية البناء التي تستخدمها.",
+            "englishOnly": "هذه المقالة متاحة بالإنجليزية فقط.",
+            "headingMoved": "نُقل ذلك القسم. إليك المقالة كاملة.",
+            "dismiss": "إغلاق",
+            "externalLink": "يُفتح خارج التطبيق",
+            "loadingArticle": "جارٍ تحميل المقالة…",
+            "bodyUnavailable": "النص الكامل لهذه المقالة غير متاح حاليًا.",
+            "readOnDocsSite": "قراءتها على موقع الوثائق",
+            "retry": "حاول مرة أخرى",
+            "sections": {
+                "startHere": "ابدأ من هنا",
+                "runningTheLoop": "إدارة الدورة اليومية",
+                "yourAgents": "وكلاؤك",
+                "setupAndConnections": "الإعداد والاتصالات",
+                "moneyAndLimits": "المال والحدود",
+                "whenSomethingGoesWrong": "عندما يحدث خطأ ما"
+            },
+            "notInBuild": {
+                "title": "هذه المقالة غير موجودة في عملية البناء هذه.",
+                "body": "يعمل هذا النشر بالإصدار {version}. ربما أُضيفت المقالة التي اتبعت رابطها لاحقًا، أو أُزيلت.",
+                "bodyUnknownVersion": "ربما أُضيفت المقالة التي اتبعت رابطها لاحقًا، أو أُزيلت.",
+                "suggestions": "هل كنت تقصد؟",
+                "browseAll": "تصفح كل المقالات"
+            },
+            "link": {
+                "howThisWorks": "كيف يعمل هذا",
+                "whyAmISeeingThis": "لماذا أرى هذا؟"
             }
         },
         "schedules": {
@@ -4960,7 +5074,7 @@
                 "pinLimit": "الحد الأقصى ست تثبيتات. أزل تثبيت واحدة أولًا.",
                 "moveUp": "نقل لأعلى",
                 "moveDown": "نقل لأسفل",
-                "sectionPlatforms": "Ever apps",
+                "sectionPlatforms": "تطبيقات Ever",
                 "sectionWorksShort": "تطبيقاتك",
                 "exposureOffAction": "مخفي بواسطة العمل · شغّله من إعدادات العمل",
                 "showToggleLabel": "إظهار {name}",
@@ -5882,7 +5996,7 @@
                     "expiresAt": "تاريخ الانتهاء",
                     "expired": "منتهي الصلاحية",
                     "revoke": "إبطال",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "تم التدوير",
                     "revoked": "تم إبطال رمز التسجيل.",
                     "revokeTitle": "هل تريد إبطال رمز التسجيل هذا؟",
                     "revokeDescription": "يتوقف الرمز عن العمل فورًا. لن تتمكن الآلة التي أُنشئ لها من التسجيل حتى تصدر رمزًا جديدًا.",
@@ -6524,7 +6638,7 @@
                 "none": "لا شيء",
                 "rejected": "مرفوضة",
                 "rejectedHelp": "تعذّر تحميل هذه الحزمة، لذا فهي لا تضيف شيئاً. وهي مدرجة لأن أحدهم أضافها عمداً.",
-                "rejectedHeading": "{count, plural, one {حزمة مرفوضة واحدة} two {حزمتان مرفوضتان} few {# حزم مرفوضة} many {# حزمة مرفوضة} other {# حزمة مرفوضة}}",
+                "rejectedHeading": "{count, plural, zero {# حزمة مرفوضة} one {حزمة مرفوضة واحدة} two {حزمتان مرفوضتان} few {# حزم مرفوضة} many {# حزمة مرفوضة} other {# حزمة مرفوضة}}",
                 "shadowedHeading": "حزم محجوبة",
                 "shadowedHelp": "تعلن هذه الحزم اسماً وفّره دليل سابق بالفعل، لذا يُستخدم الأول فقط.",
                 "severity": {
@@ -7054,12 +7168,12 @@
             }
         },
         "stats": {
-            "totalMissions": "Total Missions",
-            "totalIdeas": "Total Ideas",
+            "totalMissions": "إجمالي المبادرات",
+            "totalIdeas": "إجمالي الأفكار",
             "totalWorks": "إجمالي الأعمال",
             "totalItems": "إجمالي العناصر",
             "activeWebsites": "المواقع النشطة",
-            "monthSpend": "Month Spend",
+            "monthSpend": "إنفاق الشهر",
             "agents": "الوكلاء",
             "agentsActive": "{count} نشط",
             "tasksInFlight": "المهام قيد التنفيذ",
@@ -7095,16 +7209,33 @@
                     "title": "تم تجاوز الميزانية",
                     "subtitle": "بلغ إنفاق الحساب الحد الأقصى"
                 }
-            }
+            },
+            "alsoBroken": "معطّل أيضًا"
         },
         "soon": {
             "title": "قادم قريبًا",
             "more": "+{n} إضافية",
             "source": {
-                "work": "عمل",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "work": "Work",
+                "mission": "مبادرة",
+                "recurringTask": "مهمة متكررة",
+                "agentHeartbeat": "نبض",
+                "workSchedule": "جدولة Work",
+                "missionTick": "نبضة مبادرة",
+                "sourceValidation": "فحص المصادر",
+                "dataSync": "مزامنة البيانات",
+                "inboundTrigger": "مشغّل",
+                "nodeSchedule": "جدولة حاسوب",
+                "appUpstreamSync": "المزامنة مع المصدر الأصلي"
+            },
+            "todayTitle": "اليوم",
+            "ranAt": "وقت التشغيل: {time}",
+            "emptyTitle": "لا شيء مجدول اليوم.",
+            "emptyAction": "جدولة شيء ما",
+            "nothingElse": "لا شيء آخر مجدول اليوم.",
+            "statusPaused": "متوقّف مؤقتًا",
+            "statusError": "خطأ",
+            "ranLabel": "ما تم تشغيله اليوم بالفعل"
         },
         "adminUsage": {
             "title": "استخدام المنصة",
@@ -7114,7 +7245,7 @@
             "empty": "لم يتم تسجيل أي استخدام خلال هذه الفترة.",
             "columnUser": "المستخدم",
             "columnEmail": "البريد الإلكتروني",
-            "columnWork": "العمل",
+            "columnWork": "Work",
             "columnUnits": "الوحدات",
             "columnCost": "التكلفة",
             "loadFailed": "تعذر تحميل استخدام المشرف. قد لا يكون لديك صلاحية مشرف المنصة."
@@ -7170,23 +7301,129 @@
             "createButton": "إنشاء عمل"
         },
         "workDetail": {
+            "pause": {
+                "badge": "متوقف مؤقتًا",
+                "badgeTooltip": "متوقف مؤقتًا: لن يبدأ أي شيء جديد لهذا الـ Work حتى يُستأنف",
+                "pause": "إيقاف مؤقت",
+                "resume": "استئناف",
+                "dialogTitle": "إيقاف {name} مؤقتًا",
+                "dialogDescription": "كل ما هو قيد التشغيل بالفعل سيكتمل. ولن يبدأ أي شيء جديد لهذا الـ Work (التحديثات المجدولة وعمليات المزامنة والفحوصات وتشغيلات الوكلاء لمهامه) حتى تستأنفه.",
+                "reasonLabel": "ملاحظة (اختياري)",
+                "reasonPlaceholder": "سبب الإيقاف المؤقت",
+                "cancel": "إلغاء",
+                "confirm": "إيقاف الـ Work مؤقتًا",
+                "pausedToast": "تم إيقاف {name} مؤقتًا",
+                "resumedToast": "عاد {name} إلى العمل",
+                "resumedToastReleased": "عاد {name} إلى العمل، {count, plural, zero {ولم يكن هناك أي تشغيل معلّق} one {وأُطلق تشغيل معلّق واحد} two {وأُطلق تشغيلان معلّقان} few {وأُطلقت # تشغيلات معلّقة} many {وأُطلق # تشغيلًا معلّقًا} other {وأُطلق # تشغيل معلّق}}",
+                "pauseError": "تعذّر إيقاف الـ Work مؤقتًا",
+                "resumeError": "تعذّر استئناف الـ Work"
+            },
             "appCost": {
-                "unknown": "Unknown",
-                "tasksTitle": "This month's costliest changes",
-                "tasksHint": "What each change cost, with its runs and receipts, is on its Task's Cost section.",
-                "untitledTask": "Untitled Task",
-                "openTaskCost": "Open the Cost section of {title}"
+                "title": "الإنفاق هذا الشهر",
+                "loading": "جارٍ تحميل الإنفاق…",
+                "unavailable": "تعذّرت قراءة الإنفاق.",
+                "spend": "المُنفَق",
+                "cap": "الميزانية الشهرية",
+                "remaining": "المتبقي",
+                "noBudget": "لم تُحدَّد ميزانية شهرية لهذا الـ Work.",
+                "unknown": "غير معروف",
+                "tasksTitle": "أعلى التغييرات تكلفةً هذا الشهر",
+                "tasksHint": "تجد تكلفة كل تغيير، مع عمليات تشغيله وإيصالاته، في قسم التكلفة في مهمته.",
+                "untitledTask": "مهمة بدون عنوان",
+                "openTaskCost": "فتح قسم التكلفة في {title}",
+                "alert": {
+                    "75": "تم استخدام 75% من الميزانية",
+                    "90": "تم استخدام 90% من الميزانية",
+                    "100": "تم بلوغ الميزانية",
+                    "none": "ضمن الميزانية",
+                    "overage": "تم تجاوز الميزانية (التجاوز مسموح به)"
+                }
+            },
+            "appProvisioning": {
+                "title": "التجهيز",
+                "headline": {
+                    "notStarted": "لم يُجهَّز بعد. يفحص التجهيز المستودع ويكتب مواصفات التطبيق الخاصة به (.works/works.yml) عبر طلب سحب.",
+                    "blueprintSpec": "غير مطلوب: تأتي مواصفات هذا التطبيق من الـ Blueprint الخاص به.",
+                    "autoProvisionOff": "لم يبدأ: كان التجهيز التلقائي متوقفًا عند إنشاء هذا الـ App Work.",
+                    "awaitingOwner": "بانتظار أن يبدأه مالك الـ Work.",
+                    "queued": "في قائمة الانتظار: بانتظار أن يبدأ وكيله.",
+                    "running": "التجهيز قيد التشغيل.",
+                    "inReview": "طلب سحب يتضمن مواصفات التطبيق جاهز للمراجعة.",
+                    "blocked": "التجهيز مُعطَّل ويحتاج إلى ردّك في المهمة.",
+                    "succeeded": "تم التجهيز.",
+                    "cancelled": "أُلغي آخر تجهيز."
+                },
+                "trigger": {
+                    "autoCreate": "بدأ عند إنشاء الـ App Work.",
+                    "manual": "بدأه أحد الأعضاء.",
+                    "smokeFailed": "بدأ لأن اختبارات الدخان (smoke tests) فشلت بعد المزامنة مع المصدر الأصلي.",
+                    "targetUpdated": "بدأ لأن وجهة النشر تغيّرت.",
+                    "buildFailed": "بدأ لأن بناء مواصفات التطبيق المدمجة أو إقلاعها فشل."
+                },
+                "status": {
+                    "backlog": "قائمة الانتظار",
+                    "todo": "المهام",
+                    "inProgress": "قيد التنفيذ",
+                    "inReview": "قيد المراجعة",
+                    "blocked": "مُعطَّل",
+                    "done": "مكتمل",
+                    "cancelled": "ملغى",
+                    "unknown": "غير معروف"
+                },
+                "banner": {
+                    "upstreamBroke": "تسببت آخر مزامنة مع المصدر الأصلي في فشل اختبارات الدخان (smoke tests) لهذا التطبيق. تفحص مهمة إعادة تجهيز ما تغيّر في المصدر الأصلي."
+                },
+                "awaitingOwnerNote": "يؤدي البدء إلى تشغيل وكيل المالك ببيانات اعتماد المالك، ولذلك لا يمكن إلا للمالك الضغط على «تشغيل» في المهمة.",
+                "openTask": "فتح المهمة {slug}",
+                "openPullRequest": "فتح طلب السحب",
+                "actions": {
+                    "provision": "تجهيز",
+                    "reprovision": "إعادة التجهيز",
+                    "restart": "البدء من جديد",
+                    "cancel": "إلغاء"
+                },
+                "dialog": {
+                    "back": "رجوع",
+                    "start": {
+                        "title": "هل تريد تجهيز هذا الـ App Work؟",
+                        "description": "يفحص وكيل المستودع ويفتح طلب سحب لا يكتب سوى .works/works.yml و.works/overlay/. لا يتغير أي شيء آخر في المستودع، ولا يُدمج أي شيء من دونك.",
+                        "confirm": "تجهيز"
+                    },
+                    "restart": {
+                        "title": "هل تريد بدء التجهيز من جديد؟",
+                        "description": "توجد مهمة تجهيز مفتوحة بالفعل. يؤدي البدء من جديد إلى إنشاء مهمة تجهيز جديدة؛ وتبقى المهمة المفتوحة كما هي، لذا ألغها إن لم تعد بحاجة إليها.",
+                        "confirm": "البدء من جديد"
+                    },
+                    "cancel": {
+                        "title": "هل تريد إلغاء التجهيز؟",
+                        "description": "يتوقف التجهيز الجاري وتُلغى مهمته. يبقى كل ما دفعه بالفعل على فرعه؛ ولا يُدمج أي طلب سحب.",
+                        "confirm": "إلغاء التجهيز"
+                    }
+                },
+                "toasts": {
+                    "start": "بدأ التجهيز.",
+                    "restart": "بدأ التجهيز من جديد.",
+                    "cancel": "أُلغي التجهيز."
+                },
+                "errors": {
+                    "alreadyProvisioning": "توجد مهمة تجهيز مفتوحة بالفعل.",
+                    "nothingToCancel": "لا يوجد تجهيز قيد التشغيل.",
+                    "cancelRefused": "تعذّر إلغاء مهمة التجهيز. افتح المهمة لمعرفة السبب.",
+                    "notAppWork": "لا يمكن تجهيز إلا الـ App Works.",
+                    "notFound": "تعذّر العثور على هذا الـ Work.",
+                    "failed": "لم ينجح ذلك. أعد المحاولة بعد لحظات."
+                }
             },
             "missions": {
-                "title": "Missions",
-                "subtitle": "Your Missions that relate to this Work. Missions never own Works — these are references.",
+                "title": "المبادرات",
+                "subtitle": "مبادراتك المرتبطة بهذا الـ Work. المبادرات لا تملك Works أبدًا: هذه مجرد إشارات إليها.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "إنشاء",
+                    "improves": "تحسين",
+                    "operates": "تشغيل",
+                    "markets": "تسويق",
+                    "researches": "دراسة",
+                    "retires": "إخراج من الخدمة"
                 }
             },
             "agentsDropdown": {
@@ -7565,10 +7802,10 @@
                     "noItems": "لم يتم العثور على عناصر"
                 },
                 "progress": {
-                    "generating": "جاري توليد المقارنات: {completed} / {total} مكتمل",
-                    "error": "{count, plural, one {# خطأ} other {# أخطاء}}",
-                    "stopped": "تم الإيقاف. تم توليد {count, plural, one {# comparison} other {# comparisons}} مع {errors, plural, one {# خطأ} other {# أخطاء}}.",
-                    "done": "انتهى! تم توليد {count, plural, one {# comparison} other {# comparisons}}.",
+                    "generating": "جاري توليد المقارنات: {completed}/{total} مكتمل",
+                    "error": "{count, plural, zero {# خطأ} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}}",
+                    "stopped": "تم الإيقاف. تم توليد {count, plural, zero {# مقارنة} one {مقارنة واحدة} two {مقارنتين} few {# مقارنات} many {# مقارنة} other {# مقارنة}} مع {errors, plural, zero {# خطأ} one {خطأ واحد} two {خطأين} few {# أخطاء} many {# خطأً} other {# خطأ}}.",
+                    "done": "انتهى! تم توليد {count, plural, zero {# مقارنة} one {مقارنة واحدة} two {مقارنتين} few {# مقارنات} many {# مقارنة} other {# مقارنة}}.",
                     "stages": {
                         "researching": "البحث في {itemA} مقابل {itemB}...",
                         "analyzing": "تحليل بيانات المقارنة...",
@@ -7578,7 +7815,7 @@
                     }
                 },
                 "pagination": {
-                    "showing": "عرض {from}–{to} من {total}"
+                    "showing": "عرض {from} إلى {to} من {total}"
                 },
                 "empty": {
                     "title": "لا توجد مقارنات بعد",
@@ -7590,7 +7827,7 @@
                 },
                 "generateAllDialog": {
                     "title": "توليد جميع المقارنات",
-                    "confirmation": "توليد {count} متبقي {count, plural, one {comparison} other {comparisons}}؟ قد يستغرق هذا عدة دقائق. يمكنك التوقف في أي وقت."
+                    "confirmation": "هل تريد توليد {count, plural, zero {# مقارنة متبقية} one {المقارنة المتبقية} two {المقارنتين المتبقيتين} few {# مقارنات متبقية} many {# مقارنة متبقية} other {# مقارنة متبقية}}؟ قد يستغرق هذا عدة دقائق. يمكنك التوقف في أي وقت."
                 },
                 "toast": {
                     "selectTwo": "يرجى اختيار عنصرين للمقارنة",
@@ -7687,7 +7924,7 @@
                     "community_pr": "طلب سحب مجتمعي"
                 },
                 "pagination": {
-                    "showing": "عرض {from}-{to} من {total}"
+                    "showing": "عرض {from} إلى {to} من {total}"
                 }
             },
             "info": {
@@ -7754,48 +7991,48 @@
                 "dataRepository": "مستودع البيانات"
             },
             "activity": {
-                "title": "Activity Feed",
+                "title": "موجز النشاط",
                 "subtitle": "كل ما يحدث في هذا العمل",
                 "noActivity": "لا يوجد نشاط بعد",
                 "created": "تم إنشاء العمل",
                 "workCreated": "تم إنشاء العمل بنجاح",
                 "justNow": "الآن",
                 "empty": {
-                    "title": "No activity yet",
-                    "body": "Run a generation, add an item, or wait for visitors to see events here."
+                    "title": "لا يوجد نشاط بعد",
+                    "body": "شغّل عملية توليد، أو أضف عنصرًا، أو انتظر الزوار حتى تظهر الأحداث هنا."
                 },
                 "actions": {
-                    "refresh": "Refresh",
+                    "refresh": "تحديث",
                     "viewAll": "View all",
                     "loadMore": "تحميل المزيد",
                     "loadingMore": "جاري التحميل..."
                 },
                 "filters": {
-                    "label": "Filter by category",
-                    "all": "All",
-                    "generation": "Generation",
-                    "items": "Items",
-                    "deployment": "Deployment",
-                    "settings": "Settings",
-                    "comparisons": "Comparisons",
-                    "communityPr": "Community PR",
-                    "users": "Users",
-                    "submissions": "Submissions",
-                    "reports": "Reports",
-                    "sync": "Sync"
+                    "label": "تصفية حسب الفئة",
+                    "all": "الكل",
+                    "generation": "التوليد",
+                    "items": "العناصر",
+                    "deployment": "النشر",
+                    "settings": "الإعدادات",
+                    "comparisons": "المقارنات",
+                    "communityPr": "طلب سحب مجتمعي",
+                    "users": "المستخدمون",
+                    "submissions": "العناصر المُرسلة",
+                    "reports": "البلاغات",
+                    "sync": "المزامنة"
                 },
                 "degraded": {
                     "title": {
-                        "not_provisioned": "Deployed-site events not yet available",
-                        "disabled": "Deployed-site sync is turned off in Settings",
-                        "timeout": "Deployed-site events temporarily unavailable",
-                        "unauthorized": "Deployed-site rejected the request",
-                        "upstream_5xx": "Deployed-site is currently unreachable",
-                        "network": "Network error reaching the deployed site",
-                        "parse_error": "Unexpected response from the deployed site"
+                        "not_provisioned": "أحداث الموقع المنشور غير متاحة بعد",
+                        "disabled": "مزامنة الموقع المنشور متوقفة في الإعدادات",
+                        "timeout": "أحداث الموقع المنشور غير متاحة مؤقتًا",
+                        "unauthorized": "رفض الموقع المنشور الطلب",
+                        "upstream_5xx": "لا يمكن الوصول إلى الموقع المنشور حاليًا",
+                        "network": "خطأ في الشبكة عند الوصول إلى الموقع المنشور",
+                        "parse_error": "استجابة غير متوقعة من الموقع المنشور"
                     },
-                    "lastSuccess": "Last successful sync: {time}",
-                    "lastSuccessNever": "Never synced. Will retry on next deploy.",
+                    "lastSuccess": "آخر مزامنة ناجحة: {time}",
+                    "lastSuccessNever": "لم تتم المزامنة قط. ستُعاد المحاولة عند النشر التالي.",
                     "action": {
                         "not_provisioned": "أعد نشر موقع الدليل باستخدام نقطة نهاية موجز النشاط الأحدث.",
                         "disabled": "قم بتشغيل مزامنة النشاط في الإعدادات لجمع أحداث الموقع.",
@@ -7807,7 +8044,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {أُضيف عنصر واحد} two {أُضيف عنصران} few {أُضيفت # عناصر} many {أُضيف # عنصرًا} other {أُضيف # عنصر}} {updated, plural, =0 {} one {حُدّث عنصر واحد} two {حُدّث عنصران} few {حُدّثت # عناصر} many {حُدّث # عنصرًا} other {حُدّث # عنصر}}"
                 }
             },
             "items": {
@@ -7819,7 +8056,7 @@
                 "searchPlaceholder": "البحث عن عناصر...",
                 "allCategories": "جميع الفئات",
                 "showing": "عرض {current} من {total} عنصر",
-                "loadingFromRepo": "Please wait, we are loading your items from the data repository of this Work…",
+                "loadingFromRepo": "يُرجى الانتظار، جارٍ تحميل عناصرك من مستودع البيانات الخاص بهذا الـ Work…",
                 "noMatch": "لا توجد عناصر تطابق معايير البحث الخاصة بك",
                 "source": "المصدر",
                 "viewOnWebsite": "عرض على الموقع",
@@ -8272,7 +8509,7 @@
                     "processing": "معالجة..."
                 },
                 "progress": "التقدم",
-                "itemsGenerated": "{count, plural, one {تم إنشاء عنصر واحد} two {تم إنشاء عنصرين} few {تم إنشاء # عناصر} many {تم إنشاء # عنصرًا} other {تم إنشاء # عنصر}}",
+                "itemsGenerated": "{count, plural, zero {تم إنشاء # عنصر} one {تم إنشاء عنصر واحد} two {تم إنشاء عنصرين} few {تم إنشاء # عناصر} many {تم إنشاء # عنصرًا} other {تم إنشاء # عنصر}}",
                 "closeNote": "قد يستغرق هذا بضع دقائق. يمكنك إغلاق هذه الصفحة والعودة لاحقًا.",
                 "showLogs": "إظهار سجلات الخطوات",
                 "hideLogs": "إخفاء سجلات الخطوات",
@@ -8285,60 +8522,60 @@
             "upstream": {
                 "tabName": "المصدر الأصلي",
                 "refusals": {
-                    "archived": "{upstream} is archived and no longer accepts pull requests.",
-                    "collaboratorsOnly": "{upstream} only accepts pull requests from collaborators right now.",
-                    "blocked": "GitHub refused: your account can't open pull requests on {upstream}.",
-                    "networkMismatch": "This fork is no longer connected to {upstream} on GitHub.",
-                    "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
-                    "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
-                    "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
-                    "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
-                    "checksRed": "A check {upstream} documents failed: {command}.",
-                    "tooManyExtraFiles": "The prepared change touches more files than the original change.",
-                    "connectionScope": "Your GitHub connection needs permission to open pull requests. Reconnect GitHub.",
-                    "notForkPusher": "Only someone whose GitHub account can push to {fork} can propose upstream.",
-                    "notFork": "Only a fork can propose changes upstream. This App Work links to {upstream} instead of forking it.",
+                    "archived": "{upstream} مؤرشف ولم يعد يقبل طلبات السحب.",
+                    "collaboratorsOnly": "{upstream} لا يقبل حاليًا طلبات السحب إلا من المتعاونين.",
+                    "blocked": "رفض GitHub: لا يمكن لحسابك فتح طلبات سحب على {upstream}.",
+                    "networkMismatch": "لم تعد هذه النسخة المتفرعة متصلة على GitHub مع {upstream}.",
+                    "aiNotAccepted": "{upstream} يطلب من المساهمين عدم إرسال تغييرات مولّدة بالذكاء الاصطناعي.",
+                    "dcoRequired": "{upstream} يشترط أن توقّع بنفسك (sign-off) كل commit. لا يضيف Ever Works هذا التوقيع نيابةً عنك أبدًا.",
+                    "tooLarge": "هذا التغيير أكبر من أن يُقترح على المصدر الأصلي (الأسطر المتغيّرة: {lines}، الحد: {limit}). قسّمه أولًا إلى مهام أصغر.",
+                    "rateLimited": "يمكنك فتح {count, plural, zero {# طلب سحب} one {طلب سحب واحد} two {طلبَي سحب} few {# طلبات سحب} many {# طلب سحب} other {# طلب سحب}} يوميًا على {upstream}. الطلب التالي متاح في {time}.",
+                    "doesNotPort": "يعتمد هذا التغيير على تخصيصات في نسختك المتفرعة لا توجد في {upstream}.",
+                    "checksRed": "فشل أحد الفحوصات التي يوثّقها {upstream}: {command}.",
+                    "tooManyExtraFiles": "يمسّ التغيير المُحضَّر ملفات أكثر مما يمسّه التغيير الأصلي.",
+                    "connectionScope": "يحتاج اتصالك مع GitHub إلى إذن لفتح طلبات السحب. أعد ربط GitHub.",
+                    "notForkPusher": "لا يمكن الاقتراح على المصدر الأصلي إلا لمن يستطيع حسابه على GitHub الدفع (push) إلى {fork}.",
+                    "notFork": "لا يمكن اقتراح التغييرات على المصدر الأصلي إلا من نسخة متفرعة. هذا الـ App Work مرتبط مع {upstream} وليس نسخة متفرعة منه.",
                     "disabled": "طلبات السحب إلى المصدر الأصلي معطّلة في مساحة العمل هذه. يمكن للمسؤول تفعيلها.",
-                    "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
-                    "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
-                    "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
-                    "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
-                    "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
-                    "timedOut": "Preparation took too long.",
-                    "providerUnsupported": "{upstream}'s host does not support opening pull requests from Ever Works yet.",
-                    "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
-                    "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
-                    "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
-                    "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
-                    "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
-                    "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
+                    "sourceNotMerged": "يجب دمج هذا التغيير في نسختك المتفرعة قبل أن يمكن اقتراحه على المصدر الأصلي.",
+                    "excludedPath": "يمسّ هذا التغيير {path}، وهو ما يطلب {upstream} من المساهمين عدم تغييره.",
+                    "secretDetected": "يبدو أن في هذا التغيير سرًّا. أزِله قبل اقتراح التغيير على المصدر الأصلي.",
+                    "notSingleCommit": "يتطلب الاقتراح على المصدر الأصلي commit واحدًا فقط، وفي هذا التغيير: {count, plural, zero {# commit} one {# commit} two {# commits} few {# commits} many {# commit} other {# commit}}.",
+                    "fingerprintMismatch": "لم يعد هذا هو التغيير الذي تمت الموافقة عليه. راجعه ووافق عليه من جديد.",
+                    "approvalExpired": "انتهت صلاحية الموافقة قبل فتح طلب السحب. وافق عليه من جديد.",
+                    "timedOut": "استغرق التحضير وقتًا أطول مما ينبغي.",
+                    "providerUnsupported": "المنصة التي تستضيف {upstream} لا تدعم بعد فتح طلبات السحب من Ever Works.",
+                    "publishingOff": "النشر متوقف في إعدادات الاستقلالية لديك، لذا لم يفتح Ever Works طلب السحب هذا. فعّل النشر ثم اقترحه من جديد.",
+                    "pullRequestsDisabled": "أوقف {upstream} طلبات السحب، لذا لا يمكن فتح أي شيء هناك حاليًا.",
+                    "outsideContributorCap": "يحدّ {upstream} من عدد طلبات السحب التي يمكن أن تكون مفتوحة في الوقت نفسه لمن هم خارج المشروع، وقد بلغت هذا الحد. أغلق أحد طلباتك هناك أو ادمجه، ثم حاول مرة أخرى.",
+                    "platformCapReached": "بلغ Ever Works حدّه اليومي على {upstream}، وهو {count, plural, zero {# طلب سحب} one {طلب سحب واحد} two {طلبا سحب} few {# طلبات سحب} many {# طلب سحب} other {# طلب سحب}}. الطلب التالي متاح في {time}.",
+                    "maintainerOptOut": "{upstream} يطلب عدم تلقي مساهمات آلية، لذا لن يفتح Ever Works طلب سحب هناك.",
+                    "deniedUpstream": "طُلب من Ever Works عدم فتح طلبات سحب على {upstream}.",
+                    "reportInvalid": "لم يُبلغ تشغيل التحضير عمّا وجده، لذا لم يُقترح أي شيء. حاول مرة أخرى."
                 },
                 "pullRequests": {
-                    "title": "Upstream pull requests",
-                    "description": "Changes from this App Work offered to the upstream project, with their state there.",
-                    "theUpstream": "the upstream project",
-                    "empty": "No upstream pull requests yet.",
-                    "loadFailed": "Upstream pull requests couldn't be loaded. Reload the page to try again.",
-                    "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                    "draft": "Draft",
-                    "openedDirectly": "Opened directly",
-                    "opensInNewTab": "(opens in a new tab)",
-                    "head": "From {head}",
+                    "title": "طلبات السحب إلى المصدر الأصلي",
+                    "description": "تغييرات من هذا الـ App Work عُرضت على المصدر الأصلي، مع حالتها هناك.",
+                    "theUpstream": "المصدر الأصلي",
+                    "empty": "لا توجد طلبات سحب إلى المصدر الأصلي بعد.",
+                    "loadFailed": "تعذّر تحميل طلبات السحب إلى المصدر الأصلي. أعد تحميل الصفحة للمحاولة مرة أخرى.",
+                    "privateCopy": "النسخة الخاصة غير متصلة على GitHub مع {upstream}، لذا لا يمكنها اقتراح طلبات سحب هناك. استخدم نسخة متفرعة للمساهمة.",
+                    "draft": "مسودة",
+                    "openedDirectly": "فُتح مباشرةً",
+                    "opensInNewTab": "(يُفتح في علامة تبويب جديدة)",
+                    "head": "من {head}",
                     "states": {
-                        "preparing": "Preparing",
-                        "needs_signature": "Needs your signature",
-                        "awaiting_approval": "Awaiting your approval",
-                        "opening": "Opening",
-                        "open": "Open",
-                        "merged": "Merged",
-                        "closed": "Closed",
-                        "refused": "Refused",
-                        "failed": "Failed",
-                        "expired": "Expired",
-                        "withdrawn": "Withdrawn"
+                        "preparing": "قيد التحضير",
+                        "needs_signature": "يحتاج إلى توقيعك",
+                        "awaiting_approval": "بانتظار موافقتك",
+                        "opening": "جارٍ الفتح",
+                        "open": "مفتوح",
+                        "merged": "مدموج",
+                        "closed": "مغلق",
+                        "refused": "مرفوض",
+                        "failed": "فشل",
+                        "expired": "منتهي الصلاحية",
+                        "withdrawn": "تم سحبه"
                     }
                 }
             },
@@ -8351,16 +8588,16 @@
                 "syncLimitReached": "لقد زامنت 6 مرات هذه الساعة. حاول مرة أخرى في {time}.",
                 "alreadyRunning": "هناك مزامنة قيد التشغيل بالفعل.",
                 "upToDate": "محدَّث مع المصدر الأصلي",
-                "behind": "{count, plural, =1 {تغيير واحد متأخر عن المصدر الأصلي} other {# تغيير متأخر عن المصدر الأصلي}}",
+                "behind": "{count, plural, zero {# تغيير متأخر عن المصدر الأصلي} one {تغيير واحد متأخر عن المصدر الأصلي} two {تغييران متأخران عن المصدر الأصلي} few {# تغييرات متأخرة عن المصدر الأصلي} many {# تغييرًا متأخرًا عن المصدر الأصلي} other {# تغيير متأخر عن المصدر الأصلي}}",
                 "aheadAndBehind": "{ahead} متقدم، {behind} متأخر عن المصدر الأصلي",
-                "ahead": "{count, plural, =1 {تغيير واحد متقدم على المصدر الأصلي} other {# تغيير متقدم على المصدر الأصلي}}",
+                "ahead": "{count, plural, zero {# تغيير متقدم على المصدر الأصلي} one {تغيير واحد متقدم على المصدر الأصلي} two {تغييران متقدمان على المصدر الأصلي} few {# تغييرات متقدمة على المصدر الأصلي} many {# تغييرًا متقدمًا على المصدر الأصلي} other {# تغيير متقدم على المصدر الأصلي}}",
                 "unknown": "التباعد غير معروف",
                 "checkedAgo": "فُحص {ago}",
                 "lastSynced": "آخر مزامنة {ago}",
                 "notSyncedYet": "لم تتم المزامنة بعد",
                 "nextSync": "المزامنة التالية {when}",
                 "resultUpToDate": "محدَّث بالفعل",
-                "resultFastForwarded": "{count, plural, =1 {تمت مزامنة تغيير واحد من المصدر الأصلي} other {تمت مزامنة # تغيير من المصدر الأصلي}}",
+                "resultFastForwarded": "{count, plural, zero {تمت مزامنة # تغيير من المصدر الأصلي} one {تمت مزامنة تغيير واحد من المصدر الأصلي} two {تمت مزامنة تغييرين من المصدر الأصلي} few {تمت مزامنة # تغييرات من المصدر الأصلي} many {تمت مزامنة # تغييرًا من المصدر الأصلي} other {تمت مزامنة # تغيير من المصدر الأصلي}}",
                 "resultPullRequestOpened": "تم فتح طلب سحب لمزامنة {count} تغيير",
                 "resultPullRequestUpdated": "تم تحديث طلب السحب الخاص بالمزامنة ({count} تغيير)",
                 "resultLicenseChanged": "غيّر المصدر الأصلي رخصته إلى {spdx}. راجع طلب السحب قبل الدمج.",
@@ -8369,7 +8606,7 @@
                 "openTheTask": "افتح المهمة",
                 "resultFailed": "فشلت المزامنة: {reason}",
                 "openPullRequest": "افتح طلب السحب",
-                "workflowsDisabled": "{count, plural, =1 {تم تعطيل سير عمل موروث واحد} other {تم تعطيل # سير عمل موروث}}",
+                "workflowsDisabled": "{count, plural, zero {تم تعطيل # من سير العمل الموروثة} one {تم تعطيل سير عمل موروث واحد} two {تم تعطيل اثنين من سير العمل الموروثة} few {تم تعطيل # من سير العمل الموروثة} many {تم تعطيل # من سير العمل الموروثة} other {تم تعطيل # من سير العمل الموروثة}}",
                 "workflowsShow": "عرض",
                 "workflowsHide": "إخفاء",
                 "workflowsNote": "سير العمل المضاف لاحقًا — عبر مزامنة من المصدر الأصلي أو طلب سحب — يُوقف بعد كل مزامنة. لا تفعّل أيًّا منها في GitHub إلا إذا كنت تثق به.",
@@ -8400,22 +8637,22 @@
                     "enableBuildWorkflow": "فعّل سير عمل البناء"
                 },
                 "editAccessRequired": "تحتاج إلى صلاحية التعديل على عمل App هذا للقيام بذلك.",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "{count, plural, zero {تم دمج طلب السحب الخاص بالمزامنة (# تغيير)} one {تم دمج طلب السحب الخاص بالمزامنة (تغيير واحد)} two {تم دمج طلب السحب الخاص بالمزامنة (تغييران)} few {تم دمج طلب السحب الخاص بالمزامنة (# تغييرات)} many {تم دمج طلب السحب الخاص بالمزامنة (# تغييرًا)} other {تم دمج طلب السحب الخاص بالمزامنة (# تغيير)}}",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
-                    "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
-                    "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
-                    "review": "Review the changes",
-                    "syncAnyway": "Sync anyway",
-                    "confirm": "Sync anyway? These workflows can run with this repository's secrets.",
-                    "confirmYes": "Yes, sync anyway",
-                    "cancel": "Cancel",
-                    "ownerOnly": "Only the Work owner can accept upstream workflow changes.",
-                    "released": "The Work owner accepted these upstream workflow changes {ago}.",
-                    "confirmationRequired": "Upstream changed workflow files. The Work owner must review them before this App Work can sync.",
-                    "changed": "Upstream moved since you reviewed it. Review the new changes first.",
-                    "noHold": "No upstream workflow change is waiting for review.",
-                    "ownerRequired": "Only the Work owner can accept upstream workflow changes."
+                    "title": "غيّر المصدر الأصلي {count, plural, zero {# ملف سير عمل} one {ملف سير عمل واحدًا} two {ملفَّي سير عمل} few {# ملفات سير عمل} many {# ملف سير عمل} other {# ملف سير عمل}}. لم تتم مزامنة أي شيء.",
+                    "incomplete": "تغييرات المصدر الأصلي أكبر من أن يُفحص كل ملف فيها بحثًا عن تغييرات في سير العمل. لم تتم مزامنة أي شيء.",
+                    "explain": "تتيح المزامنة تشغيل ملفات سير العمل هذه في هذا المستودع باستخدام أسراره. راجع التغييرات أولًا.",
+                    "review": "مراجعة التغييرات",
+                    "syncAnyway": "المزامنة على أي حال",
+                    "confirm": "هل تريد المزامنة على أي حال؟ يمكن تشغيل ملفات سير العمل هذه باستخدام أسرار هذا المستودع.",
+                    "confirmYes": "نعم، المزامنة على أي حال",
+                    "cancel": "إلغاء",
+                    "ownerOnly": "لا يمكن قبول تغييرات سير العمل من المصدر الأصلي إلا لمالك الـ Work أو لأحد مالكي منظمته.",
+                    "released": "تم قبول تغييرات سير العمل هذه من المصدر الأصلي {ago}.",
+                    "confirmationRequired": "غيّر المصدر الأصلي ملفات سير عمل. يجب أن يراجعها مالك الـ Work أو أحد مالكي منظمته قبل أن تصبح مزامنة هذا الـ App Work ممكنة.",
+                    "changed": "تغيّر المصدر الأصلي منذ أن راجعته. راجع التغييرات الجديدة أولًا.",
+                    "noHold": "لا يوجد تغيير في سير العمل من المصدر الأصلي بانتظار المراجعة.",
+                    "ownerRequired": "لا يمكن قبول تغييرات سير العمل من المصدر الأصلي إلا لمالك الـ Work أو لأحد مالكي منظمته."
                 }
             },
             "settings": {
@@ -8429,8 +8666,8 @@
                 "appSpec": {
                     "statusValid": "مواصفات التطبيق صالحة.",
                     "statusMeta": "التزام {sha} · تم التحقق {ago}",
-                    "statusWarnings": "مواصفات التطبيق صالحة، مع {count, plural, =1 {تحذير واحد} other {# تحذيرات}}.",
-                    "statusInvalid": "تحتوي مواصفات التطبيق على {branch} على {count, plural, =1 {خطأ واحد} other {# أخطاء}}.",
+                    "statusWarnings": "مواصفات التطبيق صالحة، مع {count, plural, zero {# تحذير} one {تحذير واحد} two {تحذيرين} few {# تحذيرات} many {# تحذيرًا} other {# تحذير}}.",
+                    "statusInvalid": "تحتوي مواصفات التطبيق على {branch} على {count, plural, zero {# خطأ} one {خطأ واحد} two {خطأين} few {# أخطاء} many {# خطأً} other {# خطأ}}.",
                     "statusInvalidRunning": "لا يزال يتم تشغيل آخر مواصفات صالحة من التزام {sha}. لن يتم بناء أو نشر أي شيء جديد حتى يتم إصلاح الأخطاء.",
                     "statusInvalidNothing": "لا يمكن بناء أو نشر أي شيء حتى يتم إصلاح الأخطاء.",
                     "statusMissing": "لا توجد مواصفات تطبيق بعد.",
@@ -8580,7 +8817,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, zero {# تعارض: تم الاحتفاظ بقيمك.} one {تعارض واحد: تم الاحتفاظ بقيمتك.} two {تعارضان: تم الاحتفاظ بقيمتيك.} few {# تعارضات: تم الاحتفاظ بقيمك.} many {# تعارضًا: تم الاحتفاظ بقيمك.} other {# تعارض: تم الاحتفاظ بقيمك.}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -9413,42 +9650,42 @@
                     "copyButton": "نسخ"
                 },
                 "subdomain": {
-                    "title": "Site URL / Subdomain",
-                    "description": "Your default, managed address on ever.works. Custom domains can be added below.",
-                    "loading": "Loading subdomain…",
-                    "loadFailed": "Failed to load subdomain",
-                    "loadFailedHint": "Current subdomain unavailable — retry to view or change it.",
-                    "notAllocated": "No managed subdomain yet — it will be allocated on the next deploy.",
-                    "currentLabel": "Current address",
-                    "openLink": "Open {url}",
-                    "pendingDnsBadge": "DNS propagating",
-                    "liveBadge": "Live",
-                    "editLabel": "Change subdomain",
+                    "title": "عنوان URL للموقع / النطاق الفرعي",
+                    "description": "عنوانك الافتراضي المُدار على ever.works. يمكن إضافة النطاقات المخصصة أدناه.",
+                    "loading": "جارٍ تحميل النطاق الفرعي…",
+                    "loadFailed": "فشل تحميل النطاق الفرعي",
+                    "loadFailedHint": "النطاق الفرعي الحالي غير متاح: أعد المحاولة لعرضه أو تغييره.",
+                    "notAllocated": "لا يوجد نطاق فرعي مُدار بعد: سيُخصَّص عند النشر التالي.",
+                    "currentLabel": "العنوان الحالي",
+                    "openLink": "فتح {url}",
+                    "pendingDnsBadge": "سجلات DNS قيد الانتشار",
+                    "liveBadge": "مباشر",
+                    "editLabel": "تغيير النطاق الفرعي",
                     "placeholder": "my-site",
-                    "saveButton": "Save",
-                    "saveSuccess": "Subdomain updated.",
-                    "saveFailed": "Failed to update subdomain",
-                    "invalidFormat": "Use 3-63 lowercase letters, digits, or hyphens (cannot start or end with a hyphen).",
+                    "saveButton": "حفظ",
+                    "saveSuccess": "تم تحديث النطاق الفرعي.",
+                    "saveFailed": "فشل تحديث النطاق الفرعي",
+                    "invalidFormat": "استخدم من 3 إلى 63 من الأحرف الصغيرة أو الأرقام أو الواصلات (لا يمكن البدء أو الانتهاء بواصلة).",
                     "helperSuffix": ".ever.works",
-                    "readonlyHint": "Managed subdomain is read-only for this Work."
+                    "readonlyHint": "النطاق الفرعي المُدار للقراءة فقط لهذا الـ Work."
                 },
                 "runtimeEnvVars": {
-                    "title": "Environment variables",
-                    "description": "Per-site settings the deployed directory reads at runtime (e.g. Stripe payment keys). Only the keys listed here can be set.",
-                    "placeholderSet": "Enter a new value to replace the current one",
-                    "placeholderUnset": "Enter a value",
-                    "saveButton": "Save",
-                    "removeButton": "Remove",
-                    "saveAria": "Save {key}",
-                    "removeAria": "Remove {key}",
-                    "saveSuccess": "Environment variable saved — redeploy to apply it to the live site.",
-                    "saveFailed": "Failed to save environment variable",
-                    "removeSuccess": "Environment variable removed — redeploy to apply it to the live site.",
-                    "removeFailed": "Failed to remove environment variable",
-                    "currentSecret": "Set (value hidden)",
-                    "currentValue": "Set: {masked}",
-                    "notSet": "Not set",
-                    "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                    "title": "متغيرات البيئة",
+                    "description": "إعدادات خاصة بكل موقع يقرؤها الدليل المنشور أثناء التشغيل (مثل مفاتيح الدفع الخاصة بـ Stripe). لا يمكن تعيين سوى المفاتيح المدرجة هنا.",
+                    "placeholderSet": "أدخل قيمة جديدة لاستبدال القيمة الحالية",
+                    "placeholderUnset": "أدخل قيمة",
+                    "saveButton": "حفظ",
+                    "removeButton": "إزالة",
+                    "saveAria": "حفظ {key}",
+                    "removeAria": "إزالة {key}",
+                    "saveSuccess": "تم حفظ متغير البيئة: أعد النشر لتطبيقه على الموقع المباشر.",
+                    "saveFailed": "فشل حفظ متغير البيئة",
+                    "removeSuccess": "تمت إزالة متغير البيئة: أعد النشر لتطبيق ذلك على الموقع المباشر.",
+                    "removeFailed": "فشلت إزالة متغير البيئة",
+                    "currentSecret": "مُعيّن (القيمة مخفية)",
+                    "currentValue": "مُعيّن: {masked}",
+                    "notSet": "غير مُعيّن",
+                    "hint": "يُطبَّق عند النشر التالي. تُخزَّن القيم مشفّرة، ولا تُعرض كاملةً مرة أخرى أبدًا."
                 }
             },
             "kb": {
@@ -9834,7 +10071,7 @@
                         "renameLinkedFromLocked": "توجد مستندات مقفلة ترتبط بهذا المستند. ألغِ قفلها أولًا حتى يمكن تحديث روابطها.",
                         "renameOrgDocumentPath": "هذا المسار يخص مستندًا يرثه هذا الـ Work من منظمته. إعادة التسمية إليه أو منه غير مدعومة.",
                         "renamePathNesting": "لا يمكن تخزين مستند داخل مسار مستند آخر (ولا أن يحتوي مستندات أخرى تحت مساره).",
-                        "renameLinksSkipped": "تمت إعادة التسمية. {count, plural, one {مستند واحد ما زال يرتبط} two {مستندان ما زالا يرتبطان} few {# مستندات ما زالت ترتبط} many {# مستندًا ما زال يرتبط} other {# مستند ما زال يرتبط}} بالمسار القديم: {paths}",
+                        "renameLinksSkipped": "تمت إعادة التسمية. {count, plural, zero {# مستند ما زال يرتبط} one {مستند واحد ما زال يرتبط} two {مستندان ما زالا يرتبطان} few {# مستندات ما زالت ترتبط} many {# مستندًا ما زال يرتبط} other {# مستند ما زال يرتبط}} بالمسار القديم: {paths}",
                         "renameForbidden": "لا يمكنك إعادة تسمية هذا المستند: إما أنه مقفل، أو أنه لا يمكنك تحرير هذا الـ Work.",
                         "renameNotFound": "لم يعد هذا المستند موجودًا. أعد تحميل الصفحة.",
                         "renameFailed": "تعذّرت إعادة تسمية المستند. حاول مرة أخرى.",
@@ -9956,66 +10193,66 @@
                 }
             },
             "runsSummary": {
-                "running": "running",
-                "queued": "queued",
-                "awaiting": "awaiting input",
-                "failedLast24h": "failed (24h)"
+                "running": "قيد التشغيل",
+                "queued": "في قائمة الانتظار",
+                "awaiting": "بانتظار مدخلات",
+                "failedLast24h": "فشل (24 ساعة)"
             },
             "pullRequests": {
-                "title": "Pull requests",
-                "subtitle": "{count} open across this Work’s repositories",
-                "loading": "Loading pull requests…",
-                "noOpen": "No open pull requests in this repository.",
-                "repoError": "Could not list pull requests: {message}",
-                "openExternal": "Open pull request #{number} on the git provider",
+                "title": "طلبات السحب",
+                "subtitle": "المفتوحة في مستودعات هذا الـ Work: {count}",
+                "loading": "جارٍ تحميل طلبات السحب…",
+                "noOpen": "لا توجد طلبات سحب مفتوحة في هذا المستودع.",
+                "repoError": "تعذّر سرد طلبات السحب: {message}",
+                "openExternal": "فتح طلب السحب #{number} لدى مزود Git",
                 "empty": {
-                    "title": "No open pull requests",
-                    "body": "Pull requests opened on this Work’s repositories show up here, together with the agent’s review."
+                    "title": "لا توجد طلبات سحب مفتوحة",
+                    "body": "تظهر هنا طلبات السحب المفتوحة على مستودعات هذا الـ Work، مع مراجعة الوكيل."
                 },
                 "roles": {
-                    "work": "main repo",
-                    "website": "website repo",
-                    "data": "data repo"
+                    "work": "المستودع الرئيسي",
+                    "website": "مستودع الموقع",
+                    "data": "مستودع البيانات"
                 },
                 "states": {
-                    "open": "Open",
-                    "merged": "Merged",
-                    "closed": "Closed"
+                    "open": "مفتوح",
+                    "merged": "مدموج",
+                    "closed": "مغلق"
                 },
                 "pills": {
-                    "reviewed": "Reviewed ({count})",
-                    "notReviewed": "Not reviewed"
+                    "reviewed": "تمت المراجعة ({count})",
+                    "notReviewed": "لم تتم المراجعة"
                 },
                 "detail": {
-                    "loading": "Loading the diff…",
-                    "refresh": "Refresh",
-                    "requestReview": "Request agent review",
-                    "reviews": "Agent reviews",
-                    "noReviews": "No agent review recorded for this pull request yet.",
-                    "fileNotes": "{count} file notes",
-                    "notPosted": "not posted to the pull request",
-                    "diff": "Diff",
-                    "noDiff": "No file changes to show.",
-                    "truncated": "Diff truncated",
-                    "fileTruncated": "truncated"
+                    "loading": "جارٍ تحميل الفروقات…",
+                    "refresh": "تحديث",
+                    "requestReview": "طلب مراجعة من الوكيل",
+                    "reviews": "مراجعات الوكيل",
+                    "noReviews": "لم تُسجَّل بعد أي مراجعة من الوكيل لطلب السحب هذا.",
+                    "fileNotes": "الملاحظات على الملفات: {count}",
+                    "notPosted": "لم تُنشر في طلب السحب",
+                    "diff": "الفروقات",
+                    "noDiff": "لا توجد تغييرات في الملفات لعرضها.",
+                    "truncated": "الفروقات مقتطعة",
+                    "fileTruncated": "مقتطع"
                 },
                 "errors": {
-                    "list": "Failed to load pull requests",
-                    "diff": "Failed to load the diff",
-                    "review": "Failed to run the agent review"
+                    "list": "فشل تحميل طلبات السحب",
+                    "diff": "فشل تحميل الفروقات",
+                    "review": "فشل تشغيل مراجعة الوكيل"
                 }
             },
             "externalEvents": {
-                "title": "External activity",
-                "subtitle": "Events ingested from the connectors for this Work — repos, trackers, docs, chat and meetings.",
-                "loading": "Loading external activity…",
-                "empty": "No external events for this Work yet. Connect a connector and claim its channel, repository or project on this Work.",
-                "emptyFiltered": "No external events from {source} for this Work.",
-                "error": "Failed to load external events",
-                "untitled": "Untitled event",
-                "openSource": "Open the original in the source system",
+                "title": "النشاط الخارجي",
+                "subtitle": "الأحداث الواردة من الموصلات لهذا الـ Work: المستودعات وأدوات التتبع والمستندات والمحادثات والاجتماعات.",
+                "loading": "جارٍ تحميل النشاط الخارجي…",
+                "empty": "لا توجد أحداث خارجية لهذا الـ Work بعد. اربط موصلًا وخصّص قناته أو مستودعه أو مشروعه لهذا الـ Work.",
+                "emptyFiltered": "لا توجد أحداث خارجية من {source} لهذا الـ Work.",
+                "error": "فشل تحميل الأحداث الخارجية",
+                "untitled": "حدث بدون عنوان",
+                "openSource": "فتح الأصل في النظام المصدر",
                 "filters": {
-                    "all": "All sources"
+                    "all": "كل المصادر"
                 }
             },
             "appSource": {
@@ -10102,6 +10339,30 @@
                 },
                 "editAccessRequired": "تحتاج إلى صلاحية التعديل على عمل App هذا لإعادة المحاولة."
             },
+            "appChange": {
+                "button": "طلب تغيير",
+                "title": "طلب تغيير على هذا التطبيق",
+                "description": "صِف التغيير بكلماتك الخاصة. ينفّذه وكيل على فرع ويفتح طلب سحب لتراجعه؛ ولا يصل أي شيء إلى التطبيق قيد التشغيل حتى يُدمج طلب السحب هذا.",
+                "label": "ما الذي ينبغي تغييره؟",
+                "placeholder": "على سبيل المثال: أضف مفتاح تبديل للوضع الداكن إلى صفحة الإعدادات.",
+                "counter": "الأحرف: {count}/{max}",
+                "cancel": "إلغاء",
+                "submit": "طلب التغيير",
+                "close": "إغلاق",
+                "filed": "سُجّل التغيير بالرمز {slug}.",
+                "openTask": "فتح المهمة",
+                "awaitingOwner": "سُجّل لمالك الـ App Work، وهو من يقرر متى يبدأ.",
+                "cloudPushOff": "لا يمكن نشر هذا التغيير إلا بتشغيل على أحد حواسيبك؛ أما التشغيل السحابي فيبقيه محليًا.",
+                "errors": {
+                    "agentRequired": "لم يُضبط أي وكيل لتغيير هذا الـ App Work بعد. أنشئ وكيلًا (من قالب App Engineer مثلًا) أو عيّن واحدًا، ثم أعد المحاولة.",
+                    "switchOff": "أوقف المشغّل التغييرات على التطبيقات مؤقتًا. مهامك وسجلّك محفوظة؛ أعد المحاولة لاحقًا.",
+                    "appSpecMissing": "لا توجد مواصفات تطبيق لهذا الـ App Work بعد. ادمج طلب سحب الإعداد الخاص به، ثم أعد المحاولة.",
+                    "agentNotEligible": "لا يمكن لهذا الوكيل تغيير App Work.",
+                    "notAppWork": "هذا الـ Work ليس App Work.",
+                    "invalid": "صِف التغيير بما يتراوح بين 1 و4,000 حرف.",
+                    "generic": "تعذّر طلب التغيير. أعد المحاولة."
+                }
+            },
             "builds": {
                 "title": "عمليات البناء",
                 "subtitle": "يُبنى على مشغّلات مستضافة لدى GitHub في {repository} · الصورة {imageRepository}",
@@ -10115,7 +10376,7 @@
                 "viewerDisabled": "تحتاج إلى صلاحية التعديل للقيام بذلك.",
                 "deployable": "قابل للنشر",
                 "notDeployableLine": "غير قابل للنشر — {reason}",
-                "pagination": "عرض {start}–{end} من {total}",
+                "pagination": "عرض {start} إلى {end} من {total}",
                 "listLabel": "عمليات بناء عمل App هذا",
                 "openDetails": "فتح البناء رقم {number}",
                 "status": {
@@ -10148,7 +10409,7 @@
                     "workflowEditedByHand": "عُدّل سير عمل البناء يدويًا.",
                     "workflowWriteFailed": "تعذّر على Ever Works كتابة سير عمل البناء في المستودع. توجد قاعدة في هذا المستودع ترفض التغيير.",
                     "actionsDisabled": "GitHub Actions متوقف لهذا المستودع.",
-                    "missingBuildValues": "بانتظار {count, plural, =1 {قيمة بناء واحدة} two {قيمتي بناء} few {# قيم بناء} many {# قيمة بناء} other {# قيمة بناء}}: {names}",
+                    "missingBuildValues": "بانتظار {count, plural, zero {# قيمة بناء} =1 {قيمة بناء واحدة} two {قيمتي بناء} few {# قيم بناء} many {# قيمة بناء} other {# قيمة بناء}}: {names}",
                     "runnerTooSmall": "يحتاج هذا البناء إلى {needed} لكن المشغّل الخاص بالمستودعات {visibility} يسمح بـ{max}.",
                     "tooManyBuildValues": "يستخدم هذا البناء {count} من قيم البناء؛ والحد الأقصى المسموح به 50.",
                     "buildValueTooLarge": "{name} كبير جدًا لتمريره إلى عملية بناء (الحد الأقصى 48 KB).",
@@ -10161,7 +10422,7 @@
                     "buildValueNameReserved": "{name} محجوز من قِبل Ever Works ولا يمكن تمريره إلى عملية بناء. أعد تسمية إدخال البيئة.",
                     "buildServicePortRequired": "تحتاج خدمة البناء {service} إلى منفذ: لا يعرف Ever Works المنفذ الذي تستمع عليه «{image}».",
                     "verificationDependencyUnsupported": "لا يمكن لعملية التحقق تشغيل {kind} بعد. يُجرى الفحص على المجموعة (cluster) بدلًا من ذلك.",
-                    "workflowPermissionMissing": "Your GitHub connection can't write workflow files, so Ever Works can't add its build workflow. Reconnect GitHub and allow the \"workflow\" permission."
+                    "workflowPermissionMissing": "لا يستطيع اتصال GitHub الخاص بك كتابة ملفات سير العمل، لذلك لا يستطيع Ever Works إضافة سير عمل البناء الخاص به. أعد ربط GitHub واسمح بإذن «workflow»."
                 },
                 "blockedAction": {
                     "reviewPullRequest": "مراجعة طلب السحب",
@@ -10180,7 +10441,7 @@
                     },
                     "diskFull": {
                         "title": "نفدت مساحة القرص",
-                        "suggestion": "فعّل «استعادة قرص المشغّل» في إعدادات البناء، أو صغّر سياق البناء باستخدام ملف .dockerignore."
+                        "suggestion": "فعّل «استعادة قرص المشغّل قبل البناء» في إعدادات البناء، أو صغّر سياق البناء باستخدام ملف .dockerignore."
                     },
                     "dockerfileError": {
                         "title": "فشل ملف Dockerfile في الخطوة {step} من {total}",
@@ -10253,7 +10514,7 @@
                     "deployable": "قابل للنشر",
                     "yes": "نعم",
                     "buildValues": "قيم البناء",
-                    "buildValuesValue": "{count, plural, =1 {قيمة واحدة متزامنة} two {قيمتان متزامنتان} few {# قيم متزامنة} many {# قيمة متزامنة} other {# قيمة متزامنة}}: {names}",
+                    "buildValuesValue": "{count, plural, zero {# قيمة متزامنة} =1 {قيمة واحدة متزامنة} two {قيمتان متزامنتان} few {# قيم متزامنة} many {# قيمة متزامنة} other {# قيمة متزامنة}}: {names}",
                     "noBuildValues": "لا شيء",
                     "receipt": "الإيصال",
                     "verification": "التحقق",
@@ -10284,7 +10545,7 @@
                 },
                 "errors": {
                     "loadFailed": "تعذّر تحميل عمليات البناء. جرّب تحديث الصفحة.",
-                    "rebuildRateLimited": "بدأت عددًا كبيرًا جدًا من عمليات البناء خلال هذه الساعة. حاول مرة أخرى بعد {minutes, plural, =1 {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}.",
+                    "rebuildRateLimited": "بدأت عددًا كبيرًا جدًا من عمليات البناء خلال هذه الساعة. حاول مرة أخرى بعد {minutes, plural, zero {# دقيقة} =1 {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}.",
                     "commitNotReachable": "هذا الـcommit غير موجود في الفرع المتتبَّع.",
                     "nothingToBuild": "يشغّل عمل App هذا صورة منشورة، لذا لا يوجد ما يُبنى.",
                     "notCancellable": "انتهى هذا البناء بالفعل، لذا لا يمكن إلغاؤه.",
@@ -10327,48 +10588,51 @@
                     "open": "فتح عمليات البناء"
                 },
                 "settings": {
-                    "open": "Build settings",
-                    "title": "Build settings",
-                    "description": "How this App is built. Changes apply to the next Build.",
-                    "loading": "Loading the Build settings…",
-                    "loadFailed": "The Build settings could not be loaded. Close this dialog and try again.",
+                    "open": "إعدادات البناء",
+                    "title": "إعدادات البناء",
+                    "description": "كيفية بناء هذا التطبيق. تسري التغييرات على عملية البناء التالية.",
+                    "loading": "جارٍ تحميل إعدادات البناء…",
+                    "loadFailed": "تعذّر تحميل إعدادات البناء. أغلق مربع الحوار هذا وأعد المحاولة.",
                     "largerRunner": {
-                        "title": "Larger runner",
-                        "help": "Private repositories only. Use a larger runner when the build needs more memory than the standard one. Leave the label blank to use the standard runner.",
-                        "label": "Runner label",
-                        "memory": "Memory (GiB)",
-                        "vcpu": "vCPU (optional)"
+                        "title": "مشغّل أكبر",
+                        "help": "للمستودعات الخاصة فقط. استخدم مشغّلًا أكبر عندما يحتاج البناء إلى ذاكرة أكثر مما يوفره المشغّل القياسي. اترك التسمية فارغة لاستخدام المشغّل القياسي.",
+                        "label": "تسمية المشغّل",
+                        "memory": "الذاكرة (GiB)",
+                        "vcpu": "vCPU (اختياري)"
                     },
-                    "reclaimDisk": "Reclaim runner disk before building",
-                    "reclaimDiskHelp": "Removes preinstalled tools the build does not need, so a large image fits on the runner.",
-                    "attestations": "Publish build provenance attestations",
-                    "attestationsHelp": "Public repositories only. Anyone can check where the image was built.",
-                    "allowBuildValuesOnPullRequests": "Send stored build values to pull requests",
-                    "allowBuildValuesOnPullRequestsHelp": "Off by default. Pull requests from this repository then build without the stored values.",
-                    "allowBuildValuesOnPullRequestsWarning": "Any code in a pull request can read these values while it builds. Turn this on only if a pull request build cannot work without a stored value.",
-                    "verificationPromptedValuesRequireApproval": "Require approval before a verification uses prompted values",
-                    "verificationPromptedValuesRequireApprovalHelp": "A verification gets your prompted values only when the change touches no build file, or after you approve it.",
+                    "reclaimDisk": "استعادة قرص المشغّل قبل البناء",
+                    "reclaimDiskHelp": "يزيل الأدوات المثبّتة مسبقًا التي لا يحتاجها البناء، لكي تتسع مساحة المشغّل لصورة كبيرة.",
+                    "attestations": "نشر إثباتات موقّعة لمصدر البناء (attestations)",
+                    "attestationsHelp": "للمستودعات العامة فقط. يمكن لأي شخص التحقق من مكان بناء الصورة.",
+                    "allowBuildValuesOnPullRequests": "إرسال قيم البناء المخزّنة إلى طلبات السحب",
+                    "allowBuildValuesOnPullRequestsHelp": "متوقف افتراضيًا. عندئذٍ تُبنى طلبات السحب من هذا المستودع بدون القيم المخزّنة.",
+                    "allowBuildValuesOnPullRequestsWarning": "يمكن لأي كود في طلب سحب قراءة هذه القيم أثناء بنائه. لا تفعّل هذا إلا إذا كان بناء طلب السحب لا يمكن أن يعمل بدون قيمة مخزّنة.",
+                    "verificationPromptedValuesRequireApproval": "طلب الموافقة قبل أن يستخدم التحقق القيم المُدخلة عند الطلب",
+                    "verificationPromptedValuesRequireApprovalHelp": "لا يحصل التحقق على القيم التي أدخلتها عند الطلب إلا عندما لا يمسّ التغيير أي ملف بناء، أو بعد موافقتك عليه.",
                     "errors": {
-                        "labelInvalid": "Use 1 to 64 letters, digits, dots, underscores or hyphens.",
-                        "memoryRequired": "Enter the runner memory. The memory check needs it when a label is set.",
-                        "memoryRange": "Enter a whole number from {min} to {max}.",
-                        "vcpuRange": "Enter a whole number from {min} to {max}, or leave it blank."
+                        "labelInvalid": "استخدم من 1 إلى 64 من الأحرف أو الأرقام أو النقاط أو الشرطات السفلية أو الواصلات.",
+                        "memoryRequired": "أدخل ذاكرة المشغّل. يحتاج إليها فحص الذاكرة عند تعيين تسمية.",
+                        "memoryRange": "أدخل عددًا صحيحًا من {min} إلى {max}.",
+                        "vcpuRange": "أدخل عددًا صحيحًا من {min} إلى {max}، أو اتركه فارغًا."
                     },
-                    "save": "Save",
-                    "cancel": "Cancel",
-                    "saved": "Build settings saved. They apply to the next Build.",
-                    "saveFailed": "The Build settings could not be saved. Try again.",
-                    "viewerDisabled": "Only members who can edit this App can change its Build settings."
+                    "save": "حفظ",
+                    "cancel": "إلغاء",
+                    "saved": "تم حفظ إعدادات البناء. تسري على عملية البناء التالية.",
+                    "saveFailed": "تعذّر حفظ إعدادات البناء. أعد المحاولة.",
+                    "viewerDisabled": "لا يمكن تغيير إعدادات البناء لهذا التطبيق إلا للأعضاء الذين يمكنهم تعديله."
                 }
             },
             "appsTierEligibility": {
                 "reasons": {
-                    "emailUnverified": "Verify the email address of your account first.",
-                    "planRequired": "Ever Works Apps needs a paid plan.",
-                    "ownerQuarantined": "An App of this account is quarantined.",
-                    "capReached": "This account already runs as many Apps on Ever Works Apps as it may.",
-                    "eligibilityUnavailable": "Eligibility could not be checked right now; try again in a few minutes.",
-                    "unknown": "Not eligible ({reason})."
+                    "emailUnverified": "تحقق أولًا من عنوان البريد الإلكتروني لحسابك.",
+                    "planRequired": "يتطلب Ever Works Apps خطة مدفوعة.",
+                    "ownerQuarantined": "أحد تطبيقات هذا الحساب معزول.",
+                    "capReached": "يشغّل هذا الحساب بالفعل أكبر عدد مسموح له به من التطبيقات على Ever Works Apps.",
+                    "eligibilityUnavailable": "تعذّر التحقق من الأهلية الآن؛ أعد المحاولة بعد بضع دقائق.",
+                    "unknown": "غير مؤهل ({reason})."
+                },
+                "hints": {
+                    "capReachedPaidPlan": "تتيح الخطة المدفوعة عددًا أكبر من التطبيقات على Ever Works Apps. رقِّ خطتك لرفع هذا الحد."
                 }
             },
             "appDeploy": {
@@ -10379,7 +10643,7 @@
                 "source": "المصدر",
                 "buildsLink": "عرض عمليات البناء",
                 "buildsHint": "تستمر عمليات البناء أيًّا كانت الوجهة.",
-                "stale": "آخر فحص قبل {minutes, plural, =1 {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
+                "stale": "آخر فحص قبل {minutes, plural, zero {# دقيقة} =1 {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
                 "status": {
                     "notDeployed": "غير منشور",
                     "live": "يعمل",
@@ -10609,7 +10873,7 @@
                     "title": "البيئة",
                     "description": "القيم التي يعمل بها هذا التطبيق. لا تُعرض القيم السرية أبدًا — فقط ما إذا كانت معيّنة.",
                     "summary": "تم تعيين {set} من {total}",
-                    "missingRequired": "{count, plural, one {قيمة مطلوبة واحدة مفقودة} two {قيمتان مطلوبتان مفقودتان} few {# قيم مطلوبة مفقودة} many {# قيمة مطلوبة مفقودة} other {# قيمة مطلوبة مفقودة}}",
+                    "missingRequired": "{count, plural, zero {# قيمة مطلوبة مفقودة} one {قيمة مطلوبة واحدة مفقودة} two {قيمتان مطلوبتان مفقودتان} few {# قيم مطلوبة مفقودة} many {# قيمة مطلوبة مفقودة} other {# قيمة مطلوبة مفقودة}}",
                     "loading": "جارٍ قراءة البيئة…",
                     "unavailable": "لا يمكن تعديل قيم البيئة على هذا المثيل بعد.",
                     "error": "تعذّرت قراءة البيئة. أعد تحميل الصفحة للمحاولة مجددًا.",
@@ -10668,9 +10932,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {لا شيء للاستيراد} one {استيراد تغيير واحد} two {استيراد تغييرين} few {استيراد # تغييرات} many {استيراد # تغييرًا} other {استيراد # تغيير}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {لم يتغير شيء} one {تم استيراد قيمة واحدة} two {تم استيراد قيمتين} few {تم استيراد # قيم} many {تم استيراد # قيمة} other {تم استيراد # قيمة}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -10723,7 +10987,7 @@
                     "empty": "لا تُعلن مواصفات هذا التطبيق عن أي تبعيات.",
                     "provider": "المزوّد: {label}",
                     "size": "{size} GiB",
-                    "attempts": "{count, plural, one {محاولة واحدة} two {محاولتان} few {# محاولات} many {# محاولة} other {# محاولة}}",
+                    "attempts": "{count, plural, zero {# محاولة} one {محاولة واحدة} two {محاولتان} few {# محاولات} many {# محاولة} other {# محاولة}}",
                     "noReason": "لم يُسجَّل أي سبب.",
                     "deployRetries": "يعيد النشر من جديد المحاولة تلقائيًا — أو اضغط «إعادة المحاولة» الآن.",
                     "retry": "إعادة المحاولة",
@@ -11711,13 +11975,13 @@
                 "connectError": "فشل في الربط",
                 "managed": {
                     "title": "Ever Works Git",
-                    "description": "Your repositories are created in the managed Ever Works GitHub org — nothing to connect. Change this in onboarding under Storage."
+                    "description": "تُنشأ مستودعاتك في منظمة GitHub التي يديرها Ever Works، ولا حاجة إلى ربط أي شيء. يمكنك تغيير ذلك في الإعداد الأولي ضمن «التخزين»."
                 }
             },
             "settings": {
                 "title": "اتصالات مزود Git",
                 "subtitle": "ربط حسابات مزودي git الخاصة بك لاستيراد المستودعات، وإنشاء الأعمال، وإدارة مشاريعك.",
-                "connectedCount": "{count, plural, =0 {لا توجد مزودات متصلة} =1 {مزود واحد متصل} other {# مزودات متصلة}}",
+                "connectedCount": "{count, plural, =0 {لا توجد مزودات متصلة} one {مزود واحد متصل} two {مزودان متصلان} few {# مزودات متصلة} many {# مزودًا متصلًا} other {# مزود متصل}}",
                 "noProvidersConnected": "لا توجد مزودات متصلة",
                 "canImport": "يمكنك استيراد وإدارة المستودعات",
                 "connectToStart": "ربط مزود لبدء العمل",
@@ -11830,134 +12094,134 @@
             }
         },
         "goalsPage": {
-            "title": "Goals",
-            "subtitle": "Measurable targets evaluated automatically against your metrics providers. Each Goal tracks a live metric toward a target — open one to see its progress, run a check, or set an outcome.",
-            "newGoal": "New Goal",
+            "title": "الأهداف",
+            "subtitle": "أهداف قابلة للقياس تُقيَّم تلقائيًا بالاعتماد على مزودي المقاييس لديك. يتتبّع كل هدف مقياسًا حيًا حتى بلوغ قيمة مستهدفة. افتح هدفًا لرؤية تقدمه أو تشغيل فحص أو تحديد نتيجة.",
+            "newGoal": "هدف جديد",
             "statuses": {
-                "draft": "Draft",
-                "active": "Active",
-                "paused": "Paused",
-                "completed": "Completed"
+                "draft": "مسودة",
+                "active": "نشط",
+                "paused": "متوقف مؤقتًا",
+                "completed": "مكتمل"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "تحقق",
+                "missed": "لم يتحقق",
+                "abandoned": "تم التخلي عنه"
             },
             "kinds": {
-                "metric": "Metric",
-                "delivery": "Delivery"
+                "metric": "مقياس",
+                "delivery": "تسليم"
             },
             "filterBar": {
-                "status": "Status",
-                "anyStatus": "Any status",
-                "apply": "Apply",
-                "reset": "Reset"
+                "status": "الحالة",
+                "anyStatus": "أي حالة",
+                "apply": "تطبيق",
+                "reset": "إعادة تعيين"
             },
             "loadError": {
-                "title": "Could not load Goals."
+                "title": "تعذّر تحميل الأهداف."
             },
             "empty": {
-                "title": "No Goals yet.",
-                "subtitle": "Create a Goal to track a business metric toward a target — income, signups, churn, error rate — evaluated automatically on a schedule."
+                "title": "لا توجد أهداف بعد.",
+                "subtitle": "أنشئ هدفًا لتتبّع مقياس من مقاييس عملك حتى بلوغ قيمة مستهدفة، مثل الدخل أو التسجيلات الجديدة أو معدل فقدان العملاء أو معدل الأخطاء، مع تقييم تلقائي وفق جدول زمني."
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "عرض من {from} إلى {to}",
+                "noResults": "لا توجد نتائج في هذه الصفحة",
+                "previous": "السابق",
+                "next": "التالي"
             },
             "card": {
                 "comparator": {
-                    "gte": "At least",
-                    "lte": "At most"
+                    "gte": "لا يقل عن",
+                    "lte": "لا يزيد على"
                 },
-                "nextCheckPrefix": "Next check:",
-                "windowPrefix": "Window:",
+                "nextCheckPrefix": "الفحص التالي:",
+                "windowPrefix": "الفترة:",
                 "window": {
-                    "day": "Daily",
-                    "week": "Weekly",
-                    "month": "Monthly",
-                    "total": "Total",
-                    "point": "Point-in-time"
+                    "day": "يومية",
+                    "week": "أسبوعية",
+                    "month": "شهرية",
+                    "total": "الإجمالي",
+                    "point": "لحظة محددة"
                 }
             },
             "viewToggle": {
-                "label": "Goal catalog view",
-                "live": "Active",
-                "archived": "Archived"
+                "label": "عرض قائمة الأهداف",
+                "live": "النشطة",
+                "archived": "المؤرشفة"
             },
             "emptyArchived": {
-                "title": "No archived Goals",
-                "subtitle": "Goals you archive are hidden from the catalog but keep their history, and can be restored anytime."
+                "title": "لا توجد أهداف مؤرشفة",
+                "subtitle": "الأهداف التي تؤرشفها تُخفى من القائمة لكنها تحتفظ بسجلّها، ويمكن استعادتها في أي وقت."
             }
         },
         "goalNew": {
-            "title": "New Goal",
-            "subtitle": "Define what done looks like: a measurable metric target, or a delivery checklist with no metric at all. New Goals start as a draft — activate from the detail page to begin scheduled evaluation.",
-            "backToGoals": "Back to Goals",
-            "created": "Goal created",
+            "title": "هدف جديد",
+            "subtitle": "حدّد شكل الإنجاز: قيمة مستهدفة لمقياس قابل للقياس، أو قائمة تحقق للتسليم بلا أي مقياس. تبدأ الأهداف الجديدة كمسودات. فعّل الهدف من صفحة تفاصيله لبدء التقييم المجدول.",
+            "backToGoals": "العودة إلى الأهداف",
+            "created": "تم إنشاء الهدف",
             "sections": {
-                "metricSource": "Metric source",
-                "target": "Target",
-                "definitionOfDone": "Definition of Done",
-                "cadence": "Evaluation cadence"
+                "metricSource": "مصدر المقياس",
+                "target": "المستهدف",
+                "definitionOfDone": "معايير الإنجاز",
+                "cadence": "وتيرة التقييم"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Monthly Stripe income of $1,000",
-                "description": "Description",
-                "descriptionPlaceholder": "Optional context for this Goal",
-                "goalKind": "Goal kind",
-                "pluginId": "Provider plugin ID",
-                "metricId": "Metric ID",
-                "params": "Parameters (JSON)",
-                "paramsHint": "Optional provider-specific parameters as a JSON object (e.g. a currency filter).",
-                "paramsInvalid": "Parameters must be valid JSON.",
-                "paramsNotObject": "Parameters must be a JSON object.",
-                "comparator": "Direction",
-                "targetValue": "Target value",
-                "unit": "Unit",
-                "window": "Window",
-                "dodCriteria": "Criteria (one per line)",
-                "dodCriteriaPlaceholder": "API endpoint merged\nWeb form merged\nDocs updated",
-                "dodCriteriaHint": "Each line becomes one approved criterion. At least one is required; refine the list on the Goal page after creation.",
-                "deadline": "Deadline (optional)",
-                "checkFrequency": "Check frequency (minutes)",
-                "checkFrequencyHint": "Minimum {min} minutes; lower values are clamped."
+                "title": "العنوان",
+                "titlePlaceholder": "مثال: دخل شهري من Stripe بقيمة $1,000",
+                "description": "الوصف",
+                "descriptionPlaceholder": "سياق اختياري لهذا الهدف",
+                "goalKind": "نوع الهدف",
+                "pluginId": "معرّف إضافة المزود",
+                "metricId": "معرّف المقياس",
+                "params": "المعلمات (JSON)",
+                "paramsHint": "معلمات اختيارية خاصة بالمزود في صورة كائن JSON (مثل تصفية حسب العملة).",
+                "paramsInvalid": "يجب أن تكون المعلمات بصيغة JSON صالحة.",
+                "paramsNotObject": "يجب أن تكون المعلمات كائن JSON.",
+                "comparator": "الاتجاه",
+                "targetValue": "القيمة المستهدفة",
+                "unit": "الوحدة",
+                "window": "الفترة",
+                "dodCriteria": "المعايير (معيار واحد في كل سطر)",
+                "dodCriteriaPlaceholder": "تم دمج نقطة نهاية API\nتم دمج نموذج الويب\nتم تحديث التوثيق",
+                "dodCriteriaHint": "يصبح كل سطر معيارًا معتمدًا. يلزم معيار واحد على الأقل، ويمكنك تنقيح القائمة في صفحة الهدف بعد إنشائه.",
+                "deadline": "الموعد النهائي (اختياري)",
+                "checkFrequency": "تكرار الفحص (بالدقائق)",
+                "checkFrequencyHint": "الحد الأدنى بالدقائق: {min}. تُرفع القيم الأقل إلى هذا الحد."
             },
             "kinds": {
-                "metric": "Metric target",
-                "delivery": "Delivery"
+                "metric": "قيمة مستهدفة لمقياس",
+                "delivery": "تسليم"
             },
             "kindHints": {
-                "metric": "Reads a number from a metrics provider on a schedule and completes when the target is reached.",
-                "delivery": "No metric. Completes when every approved Definition-of-Done criterion is done or waived — for outcomes like \"ship feature X across three repos\"."
+                "metric": "يقرأ رقمًا من مزود مقاييس وفق جدول زمني ويكتمل عند بلوغ القيمة المستهدفة.",
+                "delivery": "بلا مقياس. يكتمل عندما يُنجَز كل معيار معتمد من معايير الإنجاز أو يُعفى منه. مناسب لنتائج مثل «إطلاق الميزة X في ثلاثة مستودعات»."
             },
             "comparators": {
-                "gte": "At least (grow to target)",
-                "lte": "At most (shrink to target)"
+                "gte": "لا يقل عن (زيادة حتى المستهدف)",
+                "lte": "لا يزيد على (خفض حتى المستهدف)"
             },
             "windows": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "يومية",
+                "week": "أسبوعية",
+                "month": "شهرية",
+                "total": "الإجمالي",
+                "point": "لحظة محددة"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "metricSourceRequired": "Provider plugin ID and metric ID are required.",
-                "targetInvalid": "Target value must be a number.",
-                "unitRequired": "Unit is required.",
-                "dodRequired": "A delivery Goal needs at least one Definition-of-Done criterion.",
+                "titleRequired": "العنوان مطلوب.",
+                "metricSourceRequired": "معرّف إضافة المزود ومعرّف المقياس مطلوبان.",
+                "targetInvalid": "يجب أن تكون القيمة المستهدفة رقمًا.",
+                "unitRequired": "الوحدة مطلوبة.",
+                "dodRequired": "يحتاج هدف التسليم إلى معيار واحد على الأقل ضمن معايير الإنجاز.",
                 "dodTooLong": "بحد أقصى 50 معيارًا، ولا يتجاوز كل منها 500 حرف.",
-                "deadlineInvalid": "Deadline is not a valid date.",
-                "createFailed": "Couldn't create the Goal. Please try again."
+                "deadlineInvalid": "الموعد النهائي ليس تاريخًا صالحًا.",
+                "createFailed": "تعذّر إنشاء الهدف. يرجى المحاولة مرة أخرى."
             },
             "actions": {
-                "create": "Create Goal",
-                "cancel": "Cancel"
+                "create": "إنشاء هدف",
+                "cancel": "إلغاء"
             },
             "work": {
                 "label": "العمل",
@@ -11966,256 +12230,256 @@
             }
         },
         "goalDetail": {
-            "backToGoals": "Back to Goals",
+            "backToGoals": "العودة إلى الأهداف",
             "actions": {
-                "edit": "Edit",
-                "evaluateNow": "Evaluate now",
-                "activate": "Activate",
-                "pause": "Pause",
-                "delete": "Delete",
-                "archive": "Archive",
-                "unarchive": "Unarchive"
+                "edit": "تعديل",
+                "evaluateNow": "التقييم الآن",
+                "activate": "تفعيل",
+                "pause": "إيقاف مؤقت",
+                "delete": "حذف",
+                "archive": "أرشفة",
+                "unarchive": "إلغاء الأرشفة"
             },
             "editDialog": {
-                "title": "Edit Goal",
+                "title": "تعديل الهدف",
                 "description": "غيّر العنوان والوصف. يُحفظ الوصف بتنسيق Markdown: استخدم مفتاح التبديل نص منسّق / Markdown لاختيار المحرر، واسحب المربع لتغيير حجمه.",
-                "saved": "Goal updated"
+                "saved": "تم تحديث الهدف"
             },
             "sections": {
-                "progress": "Progress",
-                "details": "Details",
-                "outcome": "Outcome",
-                "limits": "Budget & limits"
+                "progress": "التقدم",
+                "details": "التفاصيل",
+                "outcome": "النتيجة",
+                "limits": "الميزانية والحدود"
             },
             "progress": {
-                "current": "Current",
-                "target": "Target",
-                "noSamples": "No observations yet. Activate the Goal or run an evaluation to start collecting samples.",
-                "deliveryHint": "This is a delivery Goal — there is no metric to chart. Progress is the Definition of Done: the Goal completes when every approved criterion is done or waived.",
-                "sampleCount": "{count} observations"
+                "current": "الحالي",
+                "target": "المستهدف",
+                "noSamples": "لا توجد قراءات بعد. فعّل الهدف أو شغّل تقييمًا لبدء جمع القراءات.",
+                "deliveryHint": "هذا هدف تسليم، ولا يوجد مقياس لرسمه. يُقاس التقدم بمعايير الإنجاز: يكتمل الهدف عندما يُنجَز كل معيار معتمد أو يُعفى منه.",
+                "sampleCount": "عدد القراءات: {count}"
             },
             "comparator": {
-                "gte": "At least",
-                "lte": "At most"
+                "gte": "لا يقل عن",
+                "lte": "لا يزيد على"
             },
             "window": {
-                "day": "Daily",
-                "week": "Weekly",
-                "month": "Monthly",
-                "total": "Total",
-                "point": "Point-in-time"
+                "day": "يومية",
+                "week": "أسبوعية",
+                "month": "شهرية",
+                "total": "الإجمالي",
+                "point": "لحظة محددة"
             },
             "details": {
-                "kind": "Kind",
-                "plugin": "Provider",
-                "metric": "Metric",
-                "window": "Window",
-                "baseline": "Baseline",
-                "checkFrequency": "Check frequency",
-                "minutes": "{count} min",
-                "nextCheck": "Next check",
-                "deadline": "Deadline",
-                "noDeadline": "Open-ended",
-                "lastObserved": "Last observed"
+                "kind": "النوع",
+                "plugin": "المزود",
+                "metric": "المقياس",
+                "window": "الفترة",
+                "baseline": "قيمة البداية",
+                "checkFrequency": "تكرار الفحص",
+                "minutes": "{count} د",
+                "nextCheck": "الفحص التالي",
+                "deadline": "الموعد النهائي",
+                "noDeadline": "بلا موعد نهائي",
+                "lastObserved": "آخر قراءة"
             },
             "outcome": {
-                "hint": "How this Goal ended. Auto-set by evaluation, and always overridable by you.",
-                "overrideLabel": "Override outcome",
-                "overrideNote": "Setting an outcome completes the Goal; clearing it re-opens the outcome.",
-                "none": "None"
+                "hint": "كيف انتهى هذا الهدف. تُحدَّد النتيجة تلقائيًا عبر التقييم، ويمكنك دائمًا تغييرها.",
+                "overrideLabel": "تغيير النتيجة",
+                "overrideNote": "تحديد نتيجة يُكمل الهدف، ومسحها يعيد فتح النتيجة.",
+                "none": "لا شيء"
             },
             "outcomes": {
-                "achieved": "Achieved",
-                "missed": "Missed",
-                "abandoned": "Abandoned"
+                "achieved": "تحقق",
+                "missed": "لم يتحقق",
+                "abandoned": "تم التخلي عنه"
             },
             "toasts": {
-                "activated": "Goal activated",
-                "paused": "Goal paused",
-                "lifecycleError": "Couldn't update the Goal.",
-                "evaluated": "Evaluation complete",
-                "evaluateError": "Couldn't evaluate the Goal.",
-                "outcomeSaved": "Outcome updated",
-                "outcomeError": "Couldn't update the outcome.",
-                "deleted": "Goal deleted",
-                "deleteError": "Couldn't delete the Goal.",
-                "loopStarted": "Loop started",
-                "loopPaused": "Loop paused",
-                "loopCancelled": "Loop cancelled",
-                "advanced": "Orchestrator ran",
-                "restarted": "Session restarted",
-                "nudged": "Nudge delivered",
-                "archived": "Goal archived",
-                "unarchived": "Goal restored",
-                "loopError": "Couldn't run that loop action."
+                "activated": "تم تفعيل الهدف",
+                "paused": "تم إيقاف الهدف مؤقتًا",
+                "lifecycleError": "تعذّر تحديث الهدف.",
+                "evaluated": "اكتمل التقييم",
+                "evaluateError": "تعذّر تقييم الهدف.",
+                "outcomeSaved": "تم تحديث النتيجة",
+                "outcomeError": "تعذّر تحديث النتيجة.",
+                "deleted": "تم حذف الهدف",
+                "deleteError": "تعذّر حذف الهدف.",
+                "loopStarted": "بدأت الحلقة",
+                "loopPaused": "تم إيقاف الحلقة مؤقتًا",
+                "loopCancelled": "تم إلغاء الحلقة",
+                "advanced": "تم تشغيل المنسّق",
+                "restarted": "تمت إعادة تشغيل الجلسة",
+                "nudged": "تم تسليم التنبيه",
+                "archived": "تمت أرشفة الهدف",
+                "unarchived": "تمت استعادة الهدف",
+                "loopError": "تعذّر تنفيذ هذا الإجراء على الحلقة."
             },
             "confirm": {
-                "delete": "Delete this Goal? Its observation history and Mission links will be removed. This cannot be undone.",
-                "cancelLoop": "Cancel this Goal loop? The in-flight session is cancelled too. The Goal itself and its history are kept."
+                "delete": "هل تريد حذف هذا الهدف؟ سيُزال سجل قراءاته وروابطه بالمبادرات. لا يمكن التراجع عن ذلك.",
+                "cancelLoop": "هل تريد إلغاء حلقة هذا الهدف؟ ستُلغى الجلسة الجارية أيضًا. يبقى الهدف نفسه وسجلّه محفوظين."
             },
             "tabs": {
-                "label": "Goal detail sections",
-                "dod": "Definition of Done",
-                "progress": "Progress log",
-                "sessions": "Sessions",
-                "orchestrator": "Orchestrator",
-                "results": "Results"
+                "label": "أقسام تفاصيل الهدف",
+                "dod": "معايير الإنجاز",
+                "progress": "سجل التقدم",
+                "sessions": "الجلسات",
+                "orchestrator": "المنسّق",
+                "results": "النتائج"
             },
             "loop": {
-                "archived": "Archived",
-                "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
-                "uncapped": "No limit",
-                "nudgeLabel": "Steer the running session",
-                "nudgePlaceholder": "Focus on the pricing page copy first…",
-                "sendNudge": "Send nudge",
-                "cancelNudge": "Cancel",
+                "archived": "مؤرشف",
+                "iteration": "التكرار {n}",
+                "spent": "المُنفَق: {spent}، الحد: {cap}",
+                "uncapped": "بلا حد",
+                "nudgeLabel": "توجيه الجلسة الجارية",
+                "nudgePlaceholder": "ركّز أولًا على نص صفحة الأسعار…",
+                "sendNudge": "إرسال تنبيه",
+                "cancelNudge": "إلغاء",
                 "statuses": {
-                    "running": "Loop running",
-                    "paused": "Loop paused",
-                    "done": "Loop done",
-                    "cancelled": "Loop cancelled",
-                    "stuck": "Loop stuck"
+                    "running": "الحلقة قيد التشغيل",
+                    "paused": "الحلقة متوقفة مؤقتًا",
+                    "done": "الحلقة مكتملة",
+                    "cancelled": "الحلقة ملغاة",
+                    "stuck": "الحلقة عالقة"
                 },
                 "actions": {
-                    "start": "Start loop",
-                    "advance": "Advance now",
-                    "nudge": "Nudge",
-                    "pause": "Pause loop",
-                    "restart": "Restart session",
-                    "cancel": "Cancel loop",
-                    "adjustLimits": "Adjust limits"
+                    "start": "بدء الحلقة",
+                    "advance": "المتابعة الآن",
+                    "nudge": "تنبيه",
+                    "pause": "إيقاف الحلقة مؤقتًا",
+                    "restart": "إعادة تشغيل الجلسة",
+                    "cancel": "إلغاء الحلقة",
+                    "adjustLimits": "ضبط الحدود"
                 }
             },
             "dod": {
-                "title": "Definition of Done",
-                "hint": "The checklist that decides when this Goal is finished. The orchestrator stops the loop once every criterion is done or waived.",
-                "rollup": "{done} done · {waived} waived · {open} open",
-                "rollupProposed": "{count} awaiting approval",
-                "empty": "No criteria yet. Add the first one to tell the orchestrator what finished looks like.",
-                "add": "Add",
-                "addLabel": "New criterion",
-                "addPlaceholder": "Pricing page ships with three tiers",
-                "atCap": "This Goal has reached the maximum of {max} criteria.",
-                "approve": "Approve",
-                "approveAll": "Approve all",
-                "proposalBanner": "A planning run proposed {count} criteria. They do not count toward completion until you approve them.",
-                "markDone": "Mark done",
-                "waive": "Waive",
-                "reopen": "Reopen",
-                "remove": "Remove",
-                "edit": "Edit",
-                "editLabel": "Criterion text",
-                "save": "Save",
-                "confirmRemove": "Remove this criterion from the Definition of Done?",
-                "confirmWaive": "Waive it",
-                "cancel": "Cancel",
-                "waiveNotePlaceholder": "Why does this no longer apply?",
-                "awaitingApproval": "awaiting approval",
-                "evidenceLabel": "Evidence",
-                "noteLabel": "Note",
+                "title": "معايير الإنجاز",
+                "hint": "قائمة التحقق التي تحدد متى ينتهي هذا الهدف. يوقف المنسّق الحلقة بمجرد إنجاز كل المعايير أو الإعفاء منها.",
+                "rollup": "مكتمل: {done} · مُعفى منه: {waived} · مفتوح: {open}",
+                "rollupProposed": "بانتظار الموافقة: {count}",
+                "empty": "لا توجد معايير بعد. أضف المعيار الأول ليعرف المنسّق كيف يبدو الإنجاز.",
+                "add": "إضافة",
+                "addLabel": "معيار جديد",
+                "addPlaceholder": "إطلاق صفحة الأسعار بثلاث باقات",
+                "atCap": "بلغ هذا الهدف الحد الأقصى لعدد المعايير: {max}.",
+                "approve": "موافقة",
+                "approveAll": "الموافقة على الكل",
+                "proposalBanner": "اقترح أحد تشغيلات التخطيط معايير جديدة (العدد: {count}). لا تُحتسب ضمن الإنجاز حتى توافق عليها.",
+                "markDone": "وضع علامة مكتمل",
+                "waive": "إعفاء",
+                "reopen": "إعادة الفتح",
+                "remove": "إزالة",
+                "edit": "تعديل",
+                "editLabel": "نص المعيار",
+                "save": "حفظ",
+                "confirmRemove": "هل تريد إزالة هذا المعيار من معايير الإنجاز؟",
+                "confirmWaive": "الإعفاء منه",
+                "cancel": "إلغاء",
+                "waiveNotePlaceholder": "لماذا لم يعد هذا المعيار ينطبق؟",
+                "awaitingApproval": "بانتظار الموافقة",
+                "evidenceLabel": "الدليل",
+                "noteLabel": "ملاحظة",
                 "statuses": {
-                    "open": "Open",
-                    "done": "Done",
-                    "waived": "Waived"
+                    "open": "مفتوح",
+                    "done": "مكتمل",
+                    "waived": "مُعفى منه"
                 },
                 "bySource": {
-                    "planner": "proposed by a planning run"
+                    "planner": "اقترحه تشغيل تخطيط"
                 },
                 "toasts": {
-                    "added": "Criterion added",
-                    "removed": "Criterion removed",
-                    "statusSaved": "Criterion updated",
-                    "waived": "Criterion waived",
-                    "approved": "Criteria approved",
-                    "error": "Couldn't update the Definition of Done."
+                    "added": "تمت إضافة المعيار",
+                    "removed": "تمت إزالة المعيار",
+                    "statusSaved": "تم تحديث المعيار",
+                    "waived": "تم الإعفاء من المعيار",
+                    "approved": "تمت الموافقة على المعايير",
+                    "error": "تعذّر تحديث معايير الإنجاز."
                 }
             },
             "limits": {
-                "title": "Adjust limits",
-                "description": "Budgets and routing hints for this Goal. Leave a field empty to remove that ceiling entirely.",
-                "save": "Save limits",
-                "cancel": "Cancel",
-                "clearHint": "An empty field means \"no limit\". Changes apply to the next iteration.",
-                "spentToDate": "Spent to date",
+                "title": "ضبط الحدود",
+                "description": "ميزانيات هذا الهدف وإرشادات توجيهه. اترك الحقل فارغًا لإزالة ذلك الحد تمامًا.",
+                "save": "حفظ الحدود",
+                "cancel": "إلغاء",
+                "clearHint": "الحقل الفارغ يعني «بلا حد». تسري التغييرات على التكرار التالي.",
+                "spentToDate": "المُنفَق حتى الآن",
                 "fields": {
-                    "spendCap": "Spend cap (USD)",
-                    "spendCapHelp": "Total spend across every iteration of this Goal.",
-                    "wallClock": "Wall-clock limit (hours)",
-                    "wallClockHelp": "Measured from when the loop first started.",
-                    "stuckThreshold": "Stuck after (iterations)",
-                    "stuckThresholdHelp": "Iterations with no Definition-of-Done progress before the loop stops.",
-                    "maxConcurrentIterations": "Concurrent iterations",
-                    "maxConcurrentIterationsHelp": "How many iterations run at once (1-10). Leave empty for one at a time. Raise it only for a Goal whose iterations do not share a branch.",
-                    "sessionBudget": "Session budget (minutes)",
-                    "sessionBudgetHelp": "Advisory runtime budget handed to the routed agent.",
-                    "gracePeriod": "Grace period (minutes)",
-                    "gracePeriodHelp": "Extra time a running session gets after the wall-clock limit, so it can land.",
-                    "executionTarget": "Execution target",
-                    "executionTargetDefault": "Platform default",
-                    "executionTargetHelp": "Advisory hint recorded on every dispatch.",
-                    "plannerModel": "Planner model hint",
-                    "plannerModelHelp": "Free text; passed through to planning runs.",
-                    "workerModel": "Worker model hint",
-                    "workerModelHelp": "Free text; passed through to iteration runs.",
-                    "assignedAgent": "Pinned agent",
-                    "assignedAgentNone": "No pin (round-robin)",
-                    "assignedAgentHelp": "Routing always picks this agent. Without a pin the router round-robins over the agents that have already worked this Goal — and, for a brand-new Goal, over the eligible agents in its scope — so the loop can start without one.",
+                    "spendCap": "حد الإنفاق (USD)",
+                    "spendCapHelp": "إجمالي الإنفاق عبر جميع تكرارات هذا الهدف.",
+                    "wallClock": "حد الوقت الفعلي (بالساعات)",
+                    "wallClockHelp": "يُحسب من لحظة بدء الحلقة لأول مرة.",
+                    "stuckThreshold": "تُعدّ عالقة بعد (بالتكرارات)",
+                    "stuckThresholdHelp": "عدد التكرارات دون أي تقدم في معايير الإنجاز قبل أن تتوقف الحلقة.",
+                    "maxConcurrentIterations": "التكرارات المتزامنة",
+                    "maxConcurrentIterationsHelp": "عدد التكرارات التي تعمل في الوقت نفسه (من 1 إلى 10). اتركه فارغًا لتشغيل تكرار واحد في كل مرة. لا ترفعه إلا لهدف لا تتشارك تكراراته فرعًا واحدًا.",
+                    "sessionBudget": "ميزانية الجلسة (بالدقائق)",
+                    "sessionBudgetHelp": "ميزانية زمنية استرشادية تُسلَّم إلى الوكيل الذي وقع عليه الاختيار.",
+                    "gracePeriod": "فترة السماح (بالدقائق)",
+                    "gracePeriodHelp": "وقت إضافي تحصل عليه الجلسة الجارية بعد حد الوقت الفعلي حتى تُنهي عملها بشكل سليم.",
+                    "executionTarget": "مكان التنفيذ",
+                    "executionTargetDefault": "الإعداد الافتراضي للمنصة",
+                    "executionTargetHelp": "إرشاد غير ملزم يُسجَّل مع كل إرسال.",
+                    "plannerModel": "النموذج المقترح للمخطِّط",
+                    "plannerModelHelp": "نص حر يُمرَّر إلى تشغيلات التخطيط.",
+                    "workerModel": "النموذج المقترح للعامل",
+                    "workerModelHelp": "نص حر يُمرَّر إلى تشغيلات التكرارات.",
+                    "assignedAgent": "الوكيل المثبَّت",
+                    "assignedAgentNone": "بلا تثبيت (بالتناوب)",
+                    "assignedAgentHelp": "يختار التوجيه هذا الوكيل دائمًا. بلا تثبيت، يتناوب الموجّه بين الوكلاء الذين عملوا على هذا الهدف من قبل، أو بين الوكلاء المؤهلين في نطاقه إذا كان الهدف جديدًا تمامًا. لذلك يمكن للحلقة أن تبدأ من دون وكيل مثبَّت.",
                     "assignedAgentDeleted": "وكيل محذوف",
                     "assignedAgentDeletedHelp": "الوكيل المثبَّت حُذف أو لم يعد متاحًا، لذا لا يتولى أي وكيل هذا العمل. اختر وكيلًا آخر أو أزل التثبيت."
                 },
                 "executionTargets": {
-                    "cloud": "Cloud",
-                    "local-runner": "Local runner"
+                    "cloud": "السحابة",
+                    "local-runner": "مشغّل محلي"
                 },
                 "errors": {
-                    "spendCap": "Spend cap must be a non-negative amount."
+                    "spendCap": "يجب ألا يكون حد الإنفاق مبلغًا سالبًا."
                 },
                 "toasts": {
-                    "saved": "Limits saved",
-                    "error": "Couldn't save the limits."
+                    "saved": "تم حفظ الحدود",
+                    "error": "تعذّر حفظ الحدود."
                 }
             },
             "orchestrator": {
-                "empty": "No routing decisions yet",
-                "emptyHint": "Once the loop runs, every routing decision, dispatch, nudge and limit lands here with the reasoning behind it.",
-                "iteration": "iteration {n}",
-                "openTask": "Open session task",
+                "empty": "لا توجد قرارات توجيه بعد",
+                "emptyHint": "بعد أن تعمل الحلقة، يظهر هنا كل قرار توجيه وكل إرسال وتنبيه وحد، مع السبب وراءه.",
+                "iteration": "التكرار {n}",
+                "openTask": "فتح مهمة الجلسة",
                 "kinds": {
-                    "route": "Route",
-                    "dispatch": "Dispatch",
-                    "complete": "Complete",
-                    "limit": "Limit",
-                    "nudge": "Nudge",
-                    "control": "Control",
-                    "dod": "DoD"
+                    "route": "توجيه",
+                    "dispatch": "إرسال",
+                    "complete": "اكتمال",
+                    "limit": "حد",
+                    "nudge": "تنبيه",
+                    "control": "تحكم",
+                    "dod": "المعايير"
                 }
             },
             "sessions": {
-                "empty": "No sessions yet",
-                "emptyHint": "Each loop iteration creates a session task assigned to the routed agent. They appear here.",
+                "empty": "لا توجد جلسات بعد",
+                "emptyHint": "ينشئ كل تكرار للحلقة مهمة جلسة مسندة إلى الوكيل الذي وقع عليه الاختيار. تظهر هذه المهام هنا.",
                 "columns": {
-                    "iteration": "Iteration",
-                    "task": "Session task",
-                    "runStatus": "Run",
-                    "started": "Started",
-                    "duration": "Duration",
-                    "cost": "Cost"
+                    "iteration": "التكرار",
+                    "task": "مهمة الجلسة",
+                    "runStatus": "التشغيل",
+                    "started": "البدء",
+                    "duration": "المدة",
+                    "cost": "التكلفة"
                 },
                 "runStatuses": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "في قائمة الانتظار",
+                    "running": "قيد التشغيل",
+                    "completed": "مكتمل",
+                    "failed": "فشل",
+                    "cancelled": "ملغى"
                 }
             },
             "results": {
-                "title": "Latest session summary",
-                "titleWithIteration": "Latest session summary — iteration {n}",
-                "empty": "No session summary yet",
-                "emptyHint": "The summary of the most recent finished session appears here.",
-                "cost": "Cost"
+                "title": "ملخص أحدث جلسة",
+                "titleWithIteration": "ملخص أحدث جلسة: التكرار {n}",
+                "empty": "لا يوجد ملخص جلسة بعد",
+                "emptyHint": "يظهر هنا ملخص آخر جلسة انتهت.",
+                "cost": "التكلفة"
             },
             "work": {
                 "title": "العمل",
@@ -12236,7 +12500,7 @@
             "create": "إنشاء",
             "createMore": "المزيد…",
             "activityIndicator": "جاري إنشاء العمل",
-            "inboxUnread": "{count} unread messages",
+            "inboxUnread": "الرسائل غير المقروءة: {count}",
             "navigation": {
                 "dashboard": "لوحة التحكم",
                 "inbox": "صندوق الوارد",
@@ -12269,8 +12533,10 @@
                 "helpDocs": "المساعدة والوثائق",
                 "support": "الدعم",
                 "keyboardShortcuts": "اختصارات لوحة المفاتيح",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits"
+                "billing": "الفوترة",
+                "usageCredits": "الاستخدام والأرصدة",
+                "docsSite": "موقع الوثائق",
+                "about": "حول Ever Works"
             },
             "signOut": "تسجيل الخروج",
             "signingOut": "جاري تسجيل الخروج..."
@@ -12299,13 +12565,17 @@
                 "confirmPlaceholder": "أدخل بريدك الإلكتروني",
                 "confirmButton": "نعم، حذف حسابي",
                 "deleting": "جاري الحذف...",
-                "cancel": "إلغاء"
+                "cancel": "إلغاء",
+                "emailLinkHint": "تفضّل التأكيد عبر البريد الإلكتروني، أو لا يمكنك الدخول إلى حسابك؟",
+                "emailLinkAction": "احصل على رابط الحذف عبر البريد الإلكتروني"
             },
             "messages": {
                 "confirmEmail": "يرجى إدخال بريدك الإلكتروني بشكل صحيح للتأكيد",
                 "deleteSuccess": "تم حذف الحساب بنجاح",
                 "deleteFailed": "فشل في حذف الحساب",
-                "unexpectedError": "حدث خطأ غير متوقع"
+                "unexpectedError": "حدث خطأ غير متوقع",
+                "previewFailed": "تعذّر تحميل ما سيُحذف. لا يزال بإمكانك حذف الحساب.",
+                "billingCancelFailed": "تعذّر علينا إلغاء اشتراكك لدى مزود الدفع، ولذلك لم يُحذف أي شيء. يرجى المحاولة مرة أخرى بعد بضع دقائق."
             }
         },
         "aiChat": {
@@ -12416,7 +12686,7 @@
                 "unavailable": "البحث غير متاح",
                 "configure": "تكوين مزود البحث",
                 "noResults": "لم يتم العثور على نتائج",
-                "moreResults": "{count, plural, one {+# نتيجة أخرى} two {+# نتيجتان أخريان} few {+# نتائج أخرى} many {+# نتيجة أخرى} other {+# نتيجة أخرى}}"
+                "moreResults": "{count, plural, zero {+# نتيجة أخرى} one {+# نتيجة أخرى} two {+# نتيجتان أخريان} few {+# نتائج أخرى} many {+# نتيجة أخرى} other {+# نتيجة أخرى}}"
             },
             "inCanvas": "في اللوحة",
             "stats": {
@@ -12471,7 +12741,7 @@
                 "nameHint": "عند مسح الاسم تظهر الرسالة الأولى بدلًا منه.",
                 "nameTooLong": "لا يتجاوز الاسم {max} حرفًا. هذا الاسم {count}.",
                 "nameLabel": "اسم المحادثة",
-                "nameCount": "{count} / {max}",
+                "nameCount": "{count}/{max}",
                 "nameFailed": "تعذّر حفظ الاسم. حاول مرة أخرى.",
                 "save": "حفظ",
                 "cancel": "إلغاء",
@@ -12648,12 +12918,12 @@
                 "githubPackagesOAuthConnect": "التخويل عبر GitHub (read:packages)",
                 "githubPackagesOAuthFailed": "فشل بدء التخويل عبر GitHub. جرب مرة أخرى أو الصق PAT يدويًا.",
                 "githubPackagesTokenTooBroad": "يحمل هذا الرمز أيضًا {scopes}، لذا لم تعد عمليات النشر تستخدمه. خوّل مرة أخرى عبر GitHub لاستبداله برمز للقراءة فقط.",
-                "githubConnectHint": "Connect a GitHub account from the dashboard before configuring this plugin.",
-                "personalAccount": "(personal)",
-                "organizations": "Organizations",
-                "pickOwnerFirst": "Pick an owner first.",
-                "loadingRepos": "Loading repositories…",
-                "selectRepo": "Select a repository"
+                "githubConnectHint": "اربط حساب GitHub من لوحة التحكم قبل إعداد هذه الإضافة.",
+                "personalAccount": "(شخصي)",
+                "organizations": "المنظمات",
+                "pickOwnerFirst": "اختر المالك أولًا.",
+                "loadingRepos": "جارٍ تحميل المستودعات…",
+                "selectRepo": "اختر مستودعًا"
             },
             "oauth": {
                 "title": "ربط الحساب",
@@ -12700,7 +12970,7 @@
                 "saveFailed": "فشل في الحفظ.",
                 "removeLabel": "إزالة {login}"
             },
-            "enableFailed": "Failed to enable plugin"
+            "enableFailed": "تعذّر تفعيل الإضافة"
         },
         "templates": {
             "title": "القوالب",
@@ -13066,23 +13336,24 @@
                 "roleLead": "قائد",
                 "roleMember": "عضو",
                 "emptyRoster": "لا يوجد أعضاء بعد — أضف وكلاء أو زملاء إلى هذا الفريق.",
-                "resourcesTitle": "Resources",
-                "resourcesSubtitle": "Works, agents and more that belong to this team.",
-                "emptyResources": "No resources attached yet — attach Works or Agents this team owns.",
-                "addResourceCta": "Attach a resource",
-                "addResourceTypeLabel": "Type",
-                "addResourceSelectLabel": "Resource",
-                "addResourceSearchPlaceholder": "Search…",
-                "addResourceSubmit": "Attach",
-                "attaching": "Attaching…",
-                "removeResource": "Remove",
+                "resourcesTitle": "الموارد",
+                "resourcesSubtitle": "Works والوكلاء وغير ذلك مما يخص هذا الفريق.",
+                "emptyResources": "لا توجد موارد مرفقة بعد. أرفق Works أو الوكلاء الذين يملكهم هذا الفريق.",
+                "addResourceCta": "إرفاق مورد",
+                "addResourceTypeLabel": "النوع",
+                "addResourceSelectLabel": "المورد",
+                "addResourceSearchPlaceholder": "بحث…",
+                "addResourceSubmit": "إرفاق",
+                "attaching": "جارٍ الإرفاق…",
+                "removeResource": "إزالة",
                 "resourceTypeWork": "Work",
-                "resourceTypeAgent": "Agent",
+                "resourceTypeAgent": "وكيل",
                 "resourceGroupWork": "Works",
-                "resourceGroupAgent": "Agents",
-                "resourceGroupMission": "Missions",
-                "resourceGroupIdea": "Ideas",
-                "resourceGroupTask": "Tasks"
+                "resourceGroupAgent": "الوكلاء",
+                "resourceGroupMission": "المبادرات",
+                "resourceGroupIdea": "الأفكار",
+                "resourceGroupTask": "المهام",
+                "resourceGroupGoal": "الأهداف"
             },
             "settings": {
                 "title": "إعدادات الفريق",
@@ -13105,8 +13376,8 @@
                 "deleteFailed": "تعذّر حذف الفريق",
                 "memberAddFailed": "تعذّر إضافة العضو",
                 "memberRemoveFailed": "تعذّر إزالة العضو",
-                "resourceAttachFailed": "Could not attach the resource",
-                "resourceDetachFailed": "Could not remove the resource"
+                "resourceAttachFailed": "تعذّر إرفاق المورد",
+                "resourceDetachFailed": "تعذّرت إزالة المورد"
             }
         },
         "orgChartPage": {
@@ -13378,7 +13649,7 @@
                 "subtitle": "التقط اجتماعًا يدويًا والصق نصه المدوّن، أو فعّل موصل اجتماعات لتتم مزامنة التسجيلات تلقائيًا."
             },
             "pagination": {
-                "showing": "عرض {from}-{to}",
+                "showing": "عرض {from} إلى {to}",
                 "noResults": "لا توجد نتائج في هذه الصفحة",
                 "previous": "السابق",
                 "next": "التالي"
@@ -13528,41 +13799,41 @@
             }
         },
         "adminTenantRuntimeAllowlist": {
-            "title": "Tenant runtime allow-list",
-            "subtitle": "Operator-scoped per-tenant overlay on the job-runtime provider allow-list. Empty means the tenant inherits the global allow-list. Changes take effect on the next dispatcher resolution and are audited.",
-            "gatingDisabledBanner": "Per-tenant gating is disabled. The list below is preserved but ignored until EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
-            "emptyInheritBanner": "Tenant inherits the global allow-list (no per-tenant restriction).",
-            "restrictedBanner": "Tenant restricted to: {providers}.",
-            "pickerLabel": "Allowed providers",
-            "pickerHelper": "Select every job-runtime provider this tenant is allowed to choose. Save replaces the whole list atomically. Clear empties the overlay so the tenant falls back to the global allow-list.",
-            "savedListLabel": "Currently saved",
+            "title": "قائمة السماح لبيئات تشغيل المستأجر",
+            "subtitle": "تخصيص لكل مستأجر، يديره مسؤول التشغيل، فوق قائمة السماح لمزوّدي بيئة تشغيل الوظائف. إذا كانت القائمة فارغة، يرث المستأجر قائمة السماح العامة. تسري التغييرات عندما يحدد المُوزِّع بيئة التشغيل في المرة التالية، وتُسجَّل في سجل التدقيق.",
+            "gatingDisabledBanner": "التقييد لكل مستأجر معطّل. تُحفظ القائمة أدناه لكن يتم تجاهلها إلى أن تُضبط القيمة EVER_WORKS_TENANT_RUNTIME_PER_TENANT_GATING=true.",
+            "emptyInheritBanner": "يرث المستأجر قائمة السماح العامة (لا يوجد تقييد خاص بالمستأجر).",
+            "restrictedBanner": "المستأجر مقيّد بما يلي: {providers}.",
+            "pickerLabel": "المزوّدون المسموح بهم",
+            "pickerHelper": "حدّد كل مزوّد لبيئة تشغيل الوظائف يُسمح لهذا المستأجر باختياره. يستبدل الحفظ القائمة كلها دفعة واحدة. يؤدي المسح إلى تفريغ القائمة الخاصة بالمستأجر فيعود إلى قائمة السماح العامة.",
+            "savedListLabel": "المحفوظ حاليًا",
             "actions": {
-                "save": "Save allow-list",
-                "clear": "Clear (inherit global)",
-                "removeProvider": "Remove {provider}"
+                "save": "حفظ قائمة السماح",
+                "clear": "مسح (وراثة القائمة العامة)",
+                "removeProvider": "إزالة {provider}"
             },
             "messages": {
-                "saveSuccess": "Tenant runtime allow-list saved",
-                "saveError": "Failed to save tenant runtime allow-list",
-                "deleteSuccess": "Provider removed from tenant allow-list",
-                "deleteError": "Failed to remove provider from tenant allow-list",
-                "noProviders": "No providers in the per-tenant allow-list."
+                "saveSuccess": "تم حفظ قائمة السماح لبيئات تشغيل المستأجر",
+                "saveError": "تعذّر حفظ قائمة السماح لبيئات تشغيل المستأجر",
+                "deleteSuccess": "تمت إزالة المزوّد من قائمة السماح للمستأجر",
+                "deleteError": "تعذّرت إزالة المزوّد من قائمة السماح للمستأجر",
+                "noProviders": "لا يوجد مزوّدون في قائمة السماح الخاصة بالمستأجر."
             }
         },
         "terminal": {
-            "stateStarting": "Connecting…",
-            "stateAttached": "Live",
-            "stateEnded": "Session ended ({reason})",
-            "stateCannotConnect": "Cannot connect — terminal streaming is not available for this run.",
-            "stateRefused": "You do not have access to this terminal.",
-            "readOnly": "read-only",
-            "reconnect": "Reconnect",
-            "waitingForOutput": "Waiting for output…",
-            "noRuns": "No runs yet — terminals attach to agent runs.",
-            "runPickerLabel": "Run",
-            "startSession": "Start session",
-            "startingSession": "Starting…",
-            "startFailed": "Could not start a terminal session for this run."
+            "stateStarting": "جارٍ الاتصال…",
+            "stateAttached": "مباشر",
+            "stateEnded": "انتهت الجلسة ({reason})",
+            "stateCannotConnect": "تعذّر الاتصال: بث الطرفية غير متاح لهذا التشغيل.",
+            "stateRefused": "ليس لديك صلاحية الوصول إلى هذه الطرفية.",
+            "readOnly": "للقراءة فقط",
+            "reconnect": "إعادة الاتصال",
+            "waitingForOutput": "بانتظار المخرجات…",
+            "noRuns": "لا توجد عمليات تشغيل بعد. تتصل الطرفيات بعمليات تشغيل الوكلاء.",
+            "runPickerLabel": "التشغيل",
+            "startSession": "بدء الجلسة",
+            "startingSession": "جارٍ البدء…",
+            "startFailed": "تعذّر بدء جلسة طرفية لهذا التشغيل."
         },
         "jobRuntimeBanner": {
             "title": "لم يتم إعداد بيئة تشغيل للوظائف في الخلفية.",
@@ -13868,7 +14139,8 @@
                 "needsYou": "بانتظار تدخّلك",
                 "workingNow": "قيد العمل الآن",
                 "doneToday": "اكتمل اليوم",
-                "failedToday": "فشل اليوم"
+                "failedToday": "فشل اليوم",
+                "title": "نظرة سريعة على اليوم"
             },
             "thisWeek": {
                 "title": "هذا الأسبوع",
@@ -13951,7 +14223,7 @@
             "controlTooltip": "Ever apps وتطبيقاتك",
             "panelTitle": "التطبيقات",
             "sectionPinned": "مثبتة",
-            "sectionPlatforms": "Ever apps",
+            "sectionPlatforms": "تطبيقات Ever",
             "sectionWorks": "تطبيقاتك",
             "chipCurrent": "أنت هنا",
             "chipBeta": "Beta",
@@ -13996,6 +14268,61 @@
             "alsoSignOutEverId": "تسجيل الخروج من Ever ID أيضاً",
             "cancel": "إلغاء",
             "confirm": "تسجيل الخروج"
+        },
+        "about": {
+            "title": "حول",
+            "product": {
+                "description": "ورشة الذكاء الاصطناعي: بيئة تشغيل للوكلاء، مفتوحة المصدر وقابلة للتوسيع، تُجري الأبحاث لأعمال تجارية كاملة وتُطلقها وتتولى صيانتها، 24/7.",
+                "license": "مفتوح المصدر، صادر بموجب ترخيص <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "تفاصيل الإصدار",
+                "web": "تطبيق الويب",
+                "api": "API",
+                "inSync": "متزامنان",
+                "different": "عمليتا بناء مختلفتان",
+                "apiUnavailable": "لم تُبلغ واجهة API عن إصدارها.",
+                "viewCommit": "عرض الإيداع {sha} على GitHub",
+                "ref": "من {ref}",
+                "builtAt": "وقت البناء: {time}"
+            },
+            "environment": {
+                "title": "البيئة",
+                "build": "البناء",
+                "name": "البيئة",
+                "apiAddress": "عنوان API",
+                "copyApiAddress": "نسخ عنوان API",
+                "copied": "تم النسخ",
+                "copyFailed": "تعذّر النسخ. حدّد العنوان لنسخه.",
+                "notAvailable": "غير متاح",
+                "builds": {
+                    "development": "تطوير",
+                    "production": "إنتاج"
+                },
+                "names": {
+                    "local": "محلية",
+                    "dev": "التطوير (dev)",
+                    "stage": "ما قبل الإنتاج (stage)",
+                    "prod": "الإنتاج (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "اعرف المزيد",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "على GitHub",
+                "description": "يُطوَّر Ever Works بشكل مفتوح للجميع: تابع الإصدارات أو أبلغ عن مشكلة أو ساهم.",
+                "repository": "المستودع",
+                "releases": "الإصدارات",
+                "issues": "المشكلات",
+                "pullRequests": "طلبات السحب",
+                "contributors": "المساهمون",
+                "contributingGuide": "دليل المساهمة"
+            },
+            "opensInNewTab": "(يُفتح في علامة تبويب جديدة)"
         },
         "commandPalette": {
             "trigger": "بحث…",
@@ -14104,6 +14431,16 @@
                 "removeFilter": "إزالة الفلتر",
                 "close": "إغلاق"
             }
+        },
+        "licenceNotice": {
+            "overLicence": "عدد الأعضاء لديك: {used, number}. عدد الأعضاء الذي يغطيه ترخيصك: {covered, number}.",
+            "overLicenceDetail": "أضف {gap, plural, zero {# عضو} one {عضوًا واحدًا} two {عضوين} few {# أعضاء} many {# عضوًا} other {# عضو}}: ${price, number} لكل عضو شهريًا.",
+            "noLicence": "عدد الأعضاء لديك: {used, number}. الاستخدام مجاني بموجب رخصة AGPL.",
+            "noLicenceDetail": "هل تستخدمه لعملك التجاري؟ يغطي الترخيص {included, number} عضوًا، ثم ${price, number} لكل عضو إضافي شهريًا.",
+            "addMembers": "إضافة أعضاء",
+            "seeLicences": "عرض التراخيص",
+            "opensInNewTab": "(يُفتح في علامة تبويب جديدة)",
+            "dismiss": "إغلاق"
         }
     },
     "layout": {
@@ -14217,9 +14554,9 @@
             "providerConnectFailed": "فشل في ربط المزود",
             "forgotPasswordFailed": "فشل في إرسال بريد إعادة تعيين كلمة المرور",
             "resetPasswordFailed": "فشل في إعادة تعيين كلمة المرور",
-            "magicLinkFailed": "Failed to send magic link",
-            "magicLinkInvalid": "Invalid or expired magic link",
-            "resendVerificationFailed": "Failed to send verification email"
+            "magicLinkFailed": "تعذّر إرسال رابط تسجيل الدخول",
+            "magicLinkInvalid": "رابط تسجيل الدخول غير صالح أو انتهت صلاحيته",
+            "resendVerificationFailed": "تعذّر إرسال بريد التحقق"
         }
     },
     "actions": {
@@ -14364,13 +14701,13 @@
                 "minLength": "يجب أن يحتوي اسم المستخدم على {length} حرفًا على الأقل"
             },
             "token": {
-                "required": "Token cannot be empty"
+                "required": "لا يمكن أن يكون الرمز فارغًا"
             },
             "terms": {
-                "required": "You must accept the Terms of Service and Privacy Policy to create an account."
+                "required": "يجب عليك قبول شروط الخدمة وسياسة الخصوصية لإنشاء حساب."
             },
             "name": {
-                "minLength": "Full name must be at least {length} characters"
+                "minLength": "يجب ألا يقل عدد أحرف الاسم الكامل عن {length}"
             }
         }
     },
@@ -14403,7 +14740,7 @@
             "showMore": "عرض المزيد",
             "showLess": "عرض أقل",
             "hint": "Markdown: **غامق**، _مائل_، قوائم، `كود`، جداول وروابط.",
-            "counter": "{count} / {max}",
+            "counter": "{count}/{max}",
             "modeLabel": "{field}: المحرر",
             "modeRich": "نص منسّق",
             "modeMarkdown": "Markdown",
@@ -14433,9 +14770,9 @@
         },
         "promptComposer": {
             "status": {
-                "uploading": "{count, plural, one {جارٍ رفع ملف واحد} two {جارٍ رفع ملفين} few {جارٍ رفع # ملفات} many {جارٍ رفع # ملفًا} other {جارٍ رفع # ملف}}",
-                "failed": "{count, plural, one {فشل رفع ملف واحد} two {فشل رفع ملفين} few {فشل رفع # ملفات} many {فشل رفع # ملفًا} other {فشل رفع # ملف}}",
-                "attached": "{count, plural, one {تم إرفاق ملف واحد} two {تم إرفاق ملفين} few {تم إرفاق # ملفات} many {تم إرفاق # ملفًا} other {تم إرفاق # ملف}}"
+                "uploading": "{count, plural, zero {جارٍ رفع # ملف} one {جارٍ رفع ملف واحد} two {جارٍ رفع ملفين} few {جارٍ رفع # ملفات} many {جارٍ رفع # ملفًا} other {جارٍ رفع # ملف}}",
+                "failed": "{count, plural, zero {فشل رفع # ملف} one {فشل رفع ملف واحد} two {فشل رفع ملفين} few {فشل رفع # ملفات} many {فشل رفع # ملفًا} other {فشل رفع # ملف}}",
+                "attached": "{count, plural, zero {تم إرفاق # ملف} one {تم إرفاق ملف واحد} two {تم إرفاق ملفين} few {تم إرفاق # ملفات} many {تم إرفاق # ملفًا} other {تم إرفاق # ملف}}"
             },
             "uploadingPercent": "جارٍ الرفع: {progress} بالمئة",
             "uploadFailed": "فشل الرفع",
@@ -14492,8 +14829,8 @@
                 "collapseTitle": "{name} — انقر للطي",
                 "remove": "إزالة المجلد {name}",
                 "failed": "فشل {failed} من {count}",
-                "uploading": "{progress}% · {count, plural, one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
-                "ready": "{count, plural, one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}} · {size}"
+                "uploading": "{progress}% · {count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+                "ready": "{count, plural, zero {# ملف} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}} · {size}"
             },
             "preview": {
                 "dialog": "معاينة المرفق: {name}",
@@ -14853,8 +15190,8 @@
                 "end": "النهاية",
                 "timezone": "المنطقة الزمنية",
                 "empty": "ساعات الهدوء: غير محددة",
-                "preset": "تعيين 22:00 – 07:00",
-                "set": "ساعات الهدوء: {start} – {end} ({timezone})",
+                "preset": "تعيين 22:00 إلى 07:00",
+                "set": "ساعات الهدوء: {start} إلى {end} ({timezone})",
                 "change": "تغيير",
                 "clear": "مسح",
                 "save": "حفظ",
@@ -18466,7 +18803,7 @@
             "transferCompleted": "اكتمل نقل المستودع.",
             "transferFailed": "فشلت محاولة نقل المستودع. الدعوة مسجّلة: تواصل مع الشخص الذي دعاك لإعادة المحاولة.",
             "accessGranted": "أصبح لديك الآن وصول إلى <link>{workName}</link>.",
-            "keptRepositories": "{count, plural, one {لم يُنقل هذا المستودع وسيبقى في مكانه:} two {لم يُنقل هذان المستودعان وسيبقيان في مكانهما:} few {لم تُنقل هذه المستودعات وستبقى في أماكنها:} many {لم تُنقل هذه المستودعات وستبقى في أماكنها:} other {لم تُنقل هذه المستودعات وستبقى في أماكنها:}}",
+            "keptRepositories": "{count, plural, zero {لم تُنقل هذه المستودعات وستبقى في أماكنها:} one {لم يُنقل هذا المستودع وسيبقى في مكانه:} two {لم يُنقل هذان المستودعان وسيبقيان في مكانهما:} few {لم تُنقل هذه المستودعات وستبقى في أماكنها:} many {لم تُنقل هذه المستودعات وستبقى في أماكنها:} other {لم تُنقل هذه المستودعات وستبقى في أماكنها:}}",
             "noReason": "لم يُذكر أي سبب.",
             "goToWork": "الانتقال إلى {workName} →",
             "accepting": "جارٍ القبول…",

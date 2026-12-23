@@ -17,6 +17,9 @@ import {
 import type { FleetNodeView } from '@/lib/api/fleet';
 import { cancelFleetInFlightAction, drainAllFleetNodesAction } from '@/app/actions/settings/fleet';
 
+/** Lets a long label take a second line instead of leaving its card. */
+const WRAPPING_BUTTON = 'h-auto min-h-9 max-w-full whitespace-normal py-1.5';
+
 interface FleetPanicControlsProps {
     /** The current node list, so the drain button can say how many it will touch. */
     nodes: FleetNodeView[];
@@ -115,7 +118,7 @@ export function FleetPanicControls({ nodes, onNodesDrained }: FleetPanicControls
                 {t('description')}
             </p>
 
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 <div className="p-4 rounded-lg border border-border dark:border-border-dark space-y-3">
                     <p className="text-sm font-medium text-text dark:text-text-dark">
                         {t('drainAll.button')}
@@ -127,6 +130,7 @@ export function FleetPanicControls({ nodes, onNodesDrained }: FleetPanicControls
                         variant="secondary"
                         onClick={() => setDrainOpen(true)}
                         disabled={isPending || drainable === 0}
+                        className={WRAPPING_BUTTON}
                         data-testid="fleet-drain-all"
                     >
                         {t('drainAll.button')}
@@ -152,6 +156,7 @@ export function FleetPanicControls({ nodes, onNodesDrained }: FleetPanicControls
                         variant="danger"
                         onClick={() => setCancelOpen(true)}
                         disabled={isPending}
+                        className={WRAPPING_BUTTON}
                         data-testid="fleet-cancel-in-flight"
                     >
                         <Ban className="w-4 h-4" />

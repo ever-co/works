@@ -199,7 +199,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                             {t('loading')}
                         </div>
                     ) : loadError ? (
-                        <p className="text-sm text-error dark:text-error-dark py-2">{loadError}</p>
+                        <p className="text-sm text-danger py-2">{loadError}</p>
                     ) : visibleDomains.length === 0 ? (
                         <p className="text-sm text-text-secondary dark:text-text-secondary-dark py-2">
                             {t('noDomains')}
@@ -221,12 +221,12 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                     {t('autoAssigned')}
                                                 </span>
                                             ) : domain.verified ? (
-                                                <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-success/10 dark:bg-success-dark/10 text-success dark:text-success-dark">
+                                                <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-success/10 text-success">
                                                     <CheckCircle2 className="w-3 h-3" />
                                                     {t('verifiedBadge')}
                                                 </span>
                                             ) : (
-                                                <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-warning/10 dark:bg-warning-dark/10 text-warning dark:text-warning-dark">
+                                                <span className="shrink-0 inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-warning/10 text-warning">
                                                     <Clock className="w-3 h-3" />
                                                     {t('pendingBadge')}
                                                 </span>
@@ -274,7 +274,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                 <button
                                                     onClick={() => handleRemoveDomain(domain.name)}
                                                     disabled={isPending}
-                                                    className="p-1.5 rounded-md text-text-secondary dark:text-text-secondary-dark hover:text-error dark:hover:text-error-dark hover:bg-error/10 dark:hover:bg-error-dark/10 transition-colors"
+                                                    className="p-1.5 rounded-md text-text-secondary dark:text-text-secondary-dark hover:text-danger hover:bg-danger/10 transition-colors"
                                                     title={t('removeButton')}
                                                 >
                                                     <Trash2 className="w-4 h-4" />

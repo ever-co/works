@@ -52,6 +52,8 @@ import { ZeroFrictionFunnelService } from './zero-friction-funnel.service';
 import { DeployReadyPollerService } from './deploy-ready-poller.service';
 import { ItemHealthService } from './item-health.service';
 import { ItemSourceValidationSchedulerService } from './item-source-validation-scheduler.service';
+import { ItemRelationsFillService } from './item-relations-fill.service';
+import { DistributedTaskLockService } from '../cache/distributed-task-lock.service';
 import { PluginOperationsService } from '../plugins/services/plugin-operations.service';
 import { SettingsSchemaValidatorService } from '../plugins/services/settings-schema-validator.service';
 import { SubscriptionsModule } from '@src/subscriptions';
@@ -136,6 +138,10 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         WorkTaxonomyService,
         ItemHealthService,
         ItemSourceValidationSchedulerService,
+        ItemRelationsFillService,
+        // One relations fill per Work at a time, across API replicas (a row in
+        // `cache_entries`). Internal: not exported.
+        DistributedTaskLockService,
         RepositoryManagementService,
         GeneratorFormSchemaService,
         WorksConfigImportPlannerService,
@@ -207,6 +213,7 @@ import { AgentRepository } from '@src/database/repositories/agent.repository';
         WorkTaxonomyService,
         ItemHealthService,
         ItemSourceValidationSchedulerService,
+        ItemRelationsFillService,
         RepositoryManagementService,
         GeneratorFormSchemaService,
         WorksConfigImportPlannerService,
