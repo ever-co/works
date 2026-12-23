@@ -7,6 +7,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
  */
 
 const replaceMock = vi.hoisted(() => vi.fn());
+const rememberLanguageMock = vi.hoisted(() => vi.fn());
 
 vi.mock('next-intl', () => ({
     useTranslations: (namespace: string) => (key: string) => `${namespace}.${key}`,
@@ -20,12 +21,16 @@ vi.mock('@/i18n/navigation', () => ({
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn() } }));
 
+vi.mock('@/app/actions/language', () => ({ rememberLanguage: rememberLanguageMock }));
+
 import { PreferencesSettings } from './PreferencesSettings';
 import { endonym } from './LanguagePreference';
 
 beforeEach(() => {
     window.localStorage.clear();
     replaceMock.mockReset();
+    rememberLanguageMock.mockReset();
+    rememberLanguageMock.mockResolvedValue(undefined);
     window.history.replaceState({}, '', '/settings/preferences');
     vi.stubGlobal(
         'matchMedia',
@@ -86,6 +91,20 @@ describe('PreferencesSettings', () => {
         ).toBe(endonym('de'));
         fireEvent.change(select, { target: { value: 'fr' } });
         expect(replaceMock).toHaveBeenCalledWith('/settings/preferences', { locale: 'fr' });
+    });
+
+    it('keeps the new language on the account, so the e-mails follow it', () => {
+        render(<PreferencesSettings appLauncherEnabled={false} />);
+        fireEvent.change(screen.getByTestId('language-preference'), { target: { value: 'de' } });
+        expect(rememberLanguageMock).toHaveBeenCalledWith('de');
+    });
+
+    it('switches the page even when keeping the language fails', async () => {
+        rememberLanguageMock.mockRejectedValue(new Error('offline'));
+        render(<PreferencesSettings appLauncherEnabled={false} />);
+        fireEvent.change(screen.getByTestId('language-preference'), { target: { value: 'ja' } });
+        expect(replaceMock).toHaveBeenCalledWith('/settings/preferences', { locale: 'ja' });
+        await Promise.resolve();
     });
 
     it('keeps the query string when the language changes', () => {

@@ -109,6 +109,8 @@ export interface UpdateProfileDto {
     committerEmail?: string | null;
     /** EW-602: opt-in/out for budget threshold alert emails. */
     emailBudgetAlerts?: boolean;
+    /** The language the e-mails to this account are written in, one of the web app's. */
+    locale?: string;
 }
 
 // DTOs - Email Verification
