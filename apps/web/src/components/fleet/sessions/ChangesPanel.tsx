@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { FileDiff, Loader2, RefreshCw, X } from 'lucide-react';
 import {
     FLEET_CHANGES_REFRESH_MS,
@@ -121,6 +121,7 @@ export function ChangesPanel({
 }) {
     const t = useTranslations('fleet.sessionGit.changes');
     const tErrors = useTranslations('fleet.sessionGit.errorTitles');
+    const locale = useLocale();
     const [data, setData] = useState<FleetCheckoutChangesReply | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<{ code: string | null; hint: string | null } | null>(null);
@@ -174,7 +175,10 @@ export function ChangesPanel({
     );
     if (data && (data.omittedFiles > 0 || data.omittedBytes > 0)) {
         footerParts.push(
-            t('omitted', { files: data.omittedFiles, size: formatBytes(data.omittedBytes) }),
+            t('omitted', {
+                files: data.omittedFiles,
+                size: formatBytes(data.omittedBytes, locale),
+            }),
         );
     }
 

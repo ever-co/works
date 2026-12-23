@@ -7,6 +7,7 @@ import {
     type FleetLinkError,
     type FleetRootShell,
 } from '@ever-works/contracts';
+import { sizeText, type SizeUnit } from '@/lib/utils/size-text';
 import { fleetDuration } from '../fleet-duration.shared';
 
 /**
@@ -128,9 +129,9 @@ export function rootRequiredFrom(
 // ─── Formatting ─────────────────────────────────────────────────────────────
 
 /** `41 MB`, `1.2 GB`, `512 KB` — or an em dash when unknown. */
-export function formatBytes(bytes: number | null | undefined): string {
+export function formatBytes(bytes: number | null | undefined, locale: string): string {
     if (bytes === null || bytes === undefined || !Number.isFinite(bytes) || bytes < 0) return '—';
-    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    const units: SizeUnit[] = ['B', 'KB', 'MB', 'GB', 'TB'];
     let value = bytes;
     let unit = 0;
     while (value >= 1024 && unit < units.length - 1) {
@@ -138,7 +139,7 @@ export function formatBytes(bytes: number | null | undefined): string {
         unit += 1;
     }
     const digits = value >= 100 || unit === 0 ? 0 : value >= 10 ? 0 : 1;
-    return `${value.toFixed(digits)} ${units[unit]}`;
+    return sizeText(value, units[unit], locale, digits);
 }
 
 /** `97.0%`, `0.3%` — or an em dash when unknown. */

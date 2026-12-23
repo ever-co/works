@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { DEFAULT_TEMPLATE_SLUG, TaskTemplatesService } from '../task-templates.service';
+import { ActivityActionType } from '../../entities/activity-log.types';
 import { Task, TaskStatus } from '../../entities/task.entity';
 import { TaskAssignee } from '../../entities/task-assignee.entity';
 import { TaskApprover } from '../../entities/task-approver.entity';
@@ -291,6 +292,32 @@ describe('TaskTemplatesService', () => {
             expect(result.subtasks).toHaveLength(2);
         });
 
+        it('names the new Task on the activity row of its creation', async () => {
+            arm();
+            const activityLog = { log: jest.fn().mockResolvedValue(undefined) };
+            const logged = new TaskTemplatesService(
+                templates as never,
+                counter,
+                agents,
+                works,
+                activityLog as never,
+                missions,
+                ideas,
+            );
+
+            await logged.instantiateTemplate('u1', 'tpl-1', { title: 'Ship feature X' });
+
+            expect(activityLog.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.TASK_CREATED,
+                    details: expect.objectContaining({
+                        templateSlug: 'flow',
+                        title: 'Ship feature X',
+                    }),
+                }),
+            );
+        });
+
         it('appends the per-step prompt under a "## Agent prompt" heading', async () => {
             const { saved } = arm();
             await svc.instantiateTemplate('u1', 'tpl-1', {
@@ -301,6 +328,21 @@ describe('TaskTemplatesService', () => {
             expect(tasks[1].description).toContain('Feature X does Y.');
             expect(tasks[1].description).toContain('## Agent prompt');
             expect(tasks[1].description).toContain('Write the spec.');
+        });
+
+        it('writes every Task title and description without the NUL character', async () => {
+            const { saved } = arm();
+            await svc.instantiateTemplate('u1', 'tpl-1', {
+                title: 'Ship feature X \u0000',
+                description: 'Feature\u0000 X does Y.',
+            });
+            const tasks = saved.filter((s) => s.entity === Task).map((s) => s.row);
+            expect(tasks[0].title).toBe('Ship feature X');
+            for (const task of tasks) {
+                expect(task.title).not.toContain('\u0000');
+                expect(task.description).not.toContain('\u0000');
+                expect(task.description).toContain('Feature X does Y.');
+            }
         });
 
         it('skips the assignee for an agent that is no longer reachable', async () => {

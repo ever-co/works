@@ -4,10 +4,12 @@ import { render, screen, within } from '@testing-library/react';
 import type { RunReceipt } from '@ever-works/contracts';
 import { RunReceiptView } from './RunReceiptView';
 
+const page = vi.hoisted(() => ({ locale: 'en-US' }));
+
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
-    useLocale: () => 'en-US',
+    useLocale: () => page.locale,
 }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, href, ...rest }: { children: React.ReactNode; href: string }) => (
@@ -245,26 +247,28 @@ describe('RunReceiptView', () => {
     });
 
     it('lists cited Knowledge Base documents only when the run cited some', () => {
+        const cited = receipt({
+            knowledge: [
+                {
+                    documentId: 'doc-1',
+                    workId: 'work-1',
+                    relevanceScore: 0.82,
+                    citedAt: '2026-09-08T09:05:00.000Z',
+                },
+            ],
+        });
         const { rerender } = render(<RunReceiptView receipt={receipt()} />);
         expect(screen.queryByTestId('run-receipt-knowledge')).toBeNull();
 
-        rerender(
-            <RunReceiptView
-                receipt={receipt({
-                    knowledge: [
-                        {
-                            documentId: 'doc-1',
-                            workId: 'work-1',
-                            relevanceScore: 0.82,
-                            citedAt: '2026-09-08T09:05:00.000Z',
-                        },
-                    ],
-                })}
-            />,
-        );
+        rerender(<RunReceiptView receipt={cited} />);
         const knowledge = screen.getByTestId('run-receipt-knowledge');
         expect(within(knowledge).getByRole('link').getAttribute('href')).toBe('/works/work-1/kb');
         expect(within(knowledge).getByText('knowledgeRelevance:{"score":"0.82"}')).toBeDefined();
+
+        page.locale = 'de';
+        rerender(<RunReceiptView receipt={cited} />);
+        page.locale = 'en-US';
+        expect(within(knowledge).getByText('knowledgeRelevance:{"score":"0,82"}')).toBeDefined();
     });
 
     it('falls back to the changed-file count when paths were not recorded', () => {

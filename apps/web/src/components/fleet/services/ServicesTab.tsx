@@ -321,7 +321,7 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                                             {formatPercent(service.cpuPercent)}
                                         </td>
                                         <td className="px-3 py-2 text-end tabular-nums">
-                                            {formatBytes(service.memBytes)}
+                                            {formatBytes(service.memBytes, locale)}
                                         </td>
                                         <td className="px-3 py-2">
                                             <div className="flex min-w-[16rem] flex-wrap items-center justify-end gap-1 md:min-w-0">

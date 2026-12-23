@@ -177,7 +177,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
             dialog: {
                 class: 'confirm',
                 title: t('dialog.pruneTitle', { machine: node.name }),
-                body: t('dialog.pruneBody', { count, size: formatBytes(bytes) }),
+                body: t('dialog.pruneBody', { count, size: formatBytes(bytes, locale) }),
             },
             actionLabel: t('removeUnused'),
             run: (fields) => pruneFleetImagesAction(node.id, { fields }),
@@ -390,7 +390,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 {formatPercent(container.cpuPercent)}
                                             </td>
                                             <td className="px-3 py-1.5 text-end tabular-nums">
-                                                {formatBytes(container.memBytes)}
+                                                {formatBytes(container.memBytes, locale)}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
                                                 {container.composeProject ?? '—'}
@@ -483,7 +483,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                             >
                                 {t('removeUnusedCount', {
                                     count: images.data.unusedCount,
-                                    size: formatBytes(images.data.unusedBytes),
+                                    size: formatBytes(images.data.unusedBytes, locale),
                                 })}
                             </Button>
                         ) : null}
@@ -529,7 +529,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 {image.id}
                                             </td>
                                             <td className="px-3 py-1.5 text-end tabular-nums">
-                                                {formatBytes(image.sizeBytes)}
+                                                {formatBytes(image.sizeBytes, locale)}
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
                                                 {formatSince(image.createdAt, locale) ?? '—'}

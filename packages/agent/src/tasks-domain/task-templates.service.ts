@@ -24,9 +24,11 @@ import { RepoConnectionRepository } from '../database/repositories/repo-connecti
 import { DomainEventPublisher } from '../domain-events/domain-event-publisher.service';
 import { WorkProposalRepository } from '../user-research/work-proposal.repository';
 import { normalizeTaskExtraRepos } from './task-extra-repos';
+import { withTaskTitle } from './task-activity-details';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { invalidGitBranchNameReason, protectedTaskBranchReason } from './task-isolation';
+import { withoutNulCharacters } from '../utils/sanitize.util';
 
 export interface TaskTemplateStepInput {
     title: string;
@@ -360,13 +362,17 @@ export class TaskTemplatesService {
             );
         }
 
+        const parentTitle = withoutNulCharacters(input.title).trim();
+        const parentDescription = withoutNulCharacters(
+            this.buildParentDescription(template, input),
+        );
         const result = await this.templates.withTransaction(async (manager: EntityManager) => {
             const parent = await manager.save(
                 manager.create(Task, {
                     userId,
                     slug: `T-${slugNumbers[0]}`,
-                    title: input.title.trim(),
-                    description: this.buildParentDescription(template, input),
+                    title: parentTitle,
+                    description: parentDescription,
                     status: TaskStatus.TODO,
                     priority: input.priority ?? TaskPriority.P2,
                     labels: template.labels ?? null,
@@ -386,8 +392,8 @@ export class TaskTemplatesService {
                     manager.create(Task, {
                         userId,
                         slug: `T-${slugNumbers[i + 1]}`,
-                        title: step.title,
-                        description: this.buildStepDescription(step, input),
+                        title: withoutNulCharacters(step.title),
+                        description: withoutNulCharacters(this.buildStepDescription(step, input)),
                         status: TaskStatus.TODO,
                         priority: input.priority ?? TaskPriority.P2,
                         labels: template.labels ?? null,
@@ -763,13 +769,16 @@ export class TaskTemplatesService {
                 actionType: ActivityActionType.TASK_CREATED,
                 status: ActivityStatus.COMPLETED,
                 summary: `Task ${result.parentTask.id} — instantiated from template ${template.slug} (${result.subtasks.length} steps)`,
-                details: {
-                    resourceType: 'task',
-                    resourceId: result.parentTask.id,
-                    templateId: template.id,
-                    templateSlug: template.slug,
-                    subtaskCount: result.subtasks.length,
-                },
+                details: withTaskTitle(
+                    {
+                        resourceType: 'task',
+                        resourceId: result.parentTask.id,
+                        templateId: template.id,
+                        templateSlug: template.slug,
+                        subtaskCount: result.subtasks.length,
+                    },
+                    result.parentTask.title,
+                ),
             });
         } catch (err) {
             this.logger.warn(`Failed to log template instantiation: ${err}`);

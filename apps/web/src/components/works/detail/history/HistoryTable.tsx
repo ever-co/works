@@ -5,6 +5,7 @@ import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
 import { cn } from '@/lib/utils/cn';
+import { compactCount } from '@/lib/utils/number-text';
 import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { ChevronDown, ChevronRight, ExternalLink, Info } from 'lucide-react';
@@ -49,9 +50,13 @@ function formatDuration(seconds: number | null | undefined, unitText: DurationUn
     return unitText(secs, 'second');
 }
 
-function formatTokens(tokens?: number | null) {
+function formatTokens(tokens: number | null | undefined, locale: string) {
     if (!tokens || tokens <= 0) {
         return '—';
+    }
+
+    if (locale !== 'en') {
+        return compactCount(tokens, locale);
     }
 
     if (tokens >= 1_000_000) {
@@ -195,7 +200,7 @@ function GenerationInfoButton({
         },
         {
             label: t('generationInfo.tokensUsed'),
-            value: formatTokens(entry.metrics?.total_tokens_used),
+            value: formatTokens(entry.metrics?.total_tokens_used, locale),
         },
         existingReferencesUsed !== null
             ? {
@@ -439,7 +444,7 @@ export function HistoryTable({ entries, locale }: HistoryTableProps) {
                                             )}
                                         </td>
                                         <td className={tdClass}>
-                                            {formatTokens(entry.metrics?.total_tokens_used)}
+                                            {formatTokens(entry.metrics?.total_tokens_used, locale)}
                                         </td>
                                         {/* <td className={tdClass}>{formatCost(entry.metrics?.total_cost)}</td> */}
                                     </tr>

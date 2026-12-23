@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { ExternalLink } from 'lucide-react';
 import type { FleetListeningPort, FleetPortTunnelView } from '@ever-works/contracts';
@@ -33,6 +33,7 @@ export function TunnelRowState({
     onChange: () => void;
 }) {
     const t = useTranslations('fleet.ports.tunnel');
+    const locale = useLocale();
     const nowMs = useNow(1_000);
     const [busy, setBusy] = useState(false);
 
@@ -119,7 +120,7 @@ export function TunnelRowState({
             <span className="font-medium text-info">{t('previewing')}</span>
             <span>{t('timeLeft', { time: timeLeft(tunnel.endsAt, nowMs) })}</span>
             <span>{t('requests', { count: tunnel.requestCount })}</span>
-            <span>{formatBytes(tunnel.bytesIn + tunnel.bytesOut)}</span>
+            <span>{formatBytes(tunnel.bytesIn + tunnel.bytesOut, locale)}</span>
             {tunnel.requestedBy?.startsWith('agent:') && <span>{t('openedByAgent')}</span>}
             <Button size="sm" variant="ghost" disabled={busy} onClick={() => void open()}>
                 <ExternalLink className="me-1 h-3.5 w-3.5" aria-hidden />

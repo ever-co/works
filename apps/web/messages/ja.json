@@ -3579,7 +3579,12 @@
                 "title": "タスクテンプレート",
                 "description": "ステータス、ラベル、サブタスクが設定済みの、すぐに使えるタスクのひな形です（バグの仕分け、週次レビュー、リリースのチェックリスト）。"
             },
-            "taskTitle": "タスク"
+            "taskTitle": "タスク",
+            "refusal": {
+                "blockersOpen": "このタスクにはまだ未解決のブロッカーがあります。完了するか削除してから、もう一度移動してください。",
+                "moveNotAllowed": "ページを読み込んだ後にこのタスクが変更されました。ページを再読み込みしてから、もう一度移動してください。",
+                "notPermitted": "このタスクを移動できるのは、オーナー、担当者、承認者、レビュアーだけです。いずれかの人に依頼してください。"
+            }
         },
         "skillsPage": {
             "title": "スキル",
@@ -5027,6 +5032,25 @@
                 "generation": {
                     "withChanges": "追加 {added}。変更 {changed}。合計: {total}",
                     "noChanges": "アイテムの変更なし。合計: {total}"
+                },
+                "account": {
+                    "signedIn": "サインインしました",
+                    "signedInWith": "{provider} でサインインしました",
+                    "signedInFromTerminal": "ターミナルから {provider} でサインインしました",
+                    "accountCreated": "アカウントを作成しました",
+                    "accountCreatedWith": "{provider} でアカウントを作成しました",
+                    "passwordChanged": "パスワードを変更しました",
+                    "signedOutEverywhere": "すべてのデバイスからサインアウトしました",
+                    "connected": "{provider} を接続しました",
+                    "disconnected": "{provider} の接続を解除しました",
+                    "signedOutElsewhere": "別の場所で {provider} からサインアウトしました",
+                    "signedInWithEmail": "メールでサインインしました",
+                    "temporaryAccountCreated": "一時アカウントを作成しました",
+                    "accountSaved": "アカウントを保存しました",
+                    "accountSavedWith": "{provider} でアカウントを保存しました",
+                    "signInRefused": "{provider} でのサインインが拒否されました",
+                    "appReadAppWorks": "{app} があなたの App Works を読み取りました",
+                    "providerSettingsChanged": "{provider} の設定を変更しました"
                 }
             },
             "pagination": {
@@ -6127,8 +6151,8 @@
                     "agentRuns": "エージェントの実行数",
                     "periodNote": "表示期間: {period}",
                     "expired": "期限切れのクレジット",
-                    "pricingNote": "{perDollar} クレジット = プラットフォーム請求の使用量 $1 分。",
-                    "pricingNoteWithMargin": "{perDollar} クレジット = プラットフォーム請求の使用量 $1 分。プラットフォームの料金には、プロバイダーの定価に対する {margin}% のサービスマージンが含まれます。"
+                    "pricingNote": "{perDollar} クレジット = プラットフォーム請求の使用量 {amount} 分。",
+                    "pricingNoteWithMargin": "{perDollar} クレジット = プラットフォーム請求の使用量 {amount} 分。プラットフォームの料金には、プロバイダーの定価に対する {margin}% のサービスマージンが含まれます。"
                 },
                 "charts": {
                     "byDay": "日別の使用量",
@@ -6397,7 +6421,7 @@
                     "trippedOn": "最後に発動した日",
                     "inputLabel": "Fleet 全体の 1 日あたりの上限（USD）",
                     "inputPlaceholder": "例: 25.00（上限なしの場合は空欄）",
-                    "hint": "セント単位まで入力でき、1 日あたり最大 $100,000 です。空欄にすると設定値が消去され、デプロイのデフォルトに戻ります。",
+                    "hint": "セント単位まで入力でき、1 日あたり最大 {max} です。空欄にすると設定値が消去され、デプロイのデフォルトに戻ります。",
                     "save": "保存",
                     "clear": "クリア",
                     "saved": "Fleet のコスト上限を保存しました",
@@ -6516,7 +6540,7 @@
             },
             "jobRuntime": {
                 "title": "ジョブ実行環境",
-                "subtitle": "プラットフォームのデフォルトのジョブ実行環境プロバイダーを、独自の認証情報で上書きします。継承モードではプラットフォームのデフォルトを使い、BYO モードでは同じプロバイダーのままテナントの認証情報を使い、上書きモードではプロバイダーと認証情報の両方を切り替えます。",
+                "subtitle": "プラットフォームのデフォルトのジョブ実行環境プロバイダーを、独自の認証情報で上書きします。継承モードではプラットフォームのデフォルトを使い、自分の認証情報を使う場合はプロバイダーは変わらず、上書きモードではプロバイダーと認証情報の両方を切り替えます。",
                 "mode": {
                     "inherit": "継承 (プラットフォームのデフォルト)",
                     "byo": "自分の認証情報を使う",
@@ -6566,15 +6590,15 @@
                     "banner": {
                         "inherit": "プラットフォームで共有の Trigger.dev プロジェクトを使用します。テナントの認証情報は不要です。ジョブは運用者のデフォルトのプロジェクトを通じてディスパッチされます。",
                         "byo": "自分の Trigger.dev アカウントとプロジェクトを使用します。Trigger.dev ダッシュボードから PAT、プロジェクトのシークレットキー、プロジェクト参照を貼り付けてください。",
-                        "override": "プラットフォームのデフォルトを自分の Trigger.dev プロジェクトで上書きします。認証情報の形式は BYO と同じです。プラットフォームのデフォルトを補うのではなく、明示的に使わないことにする場合に選択してください。"
+                        "override": "プラットフォームのデフォルトを自分の Trigger.dev プロジェクトで上書きします。必要な認証情報は、自分の認証情報を使う場合と同じです。プラットフォームのデフォルトを補うのではなく、明示的に使わないことにする場合に選択してください。"
                     },
                     "fields": {
                         "accessTokenLabel": "個人アクセストークン (PAT)",
-                        "accessTokenHelper": "Trigger.dev アカウントで発行した管理用 PAT (tr_pat_…)。BYO / 上書きでは必須で、継承モードでは使用しません。",
+                        "accessTokenHelper": "Trigger.dev アカウントで発行した管理用 PAT (tr_pat_…)。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須で、継承モードでは使用しません。",
                         "secretKeyLabel": "プロジェクトのシークレットキー",
-                        "secretKeyHelper": "SDK が tasks.trigger 呼び出しの認証に使う、プロジェクト単位のサーバーシークレット (tr_dev_… または tr_prod_…)。BYO / 上書きでは必須です。",
+                        "secretKeyHelper": "SDK が tasks.trigger 呼び出しの認証に使う、プロジェクト単位のサーバーシークレット (tr_dev_… または tr_prod_…)。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須です。",
                         "projectRefLabel": "プロジェクト参照",
-                        "projectRefHelper": "Trigger.dev のプロジェクト参照 (例: proj_abc123)。BYO / 上書きでは必須です。",
+                        "projectRefHelper": "Trigger.dev のプロジェクト参照 (例: proj_abc123)。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須です。",
                         "apiUrlLabel": "API URL (セルフホストのみ)",
                         "apiUrlHelper": "セルフホストインスタンス用に Trigger.dev の API エンドポイントを上書きします。https://api.trigger.dev を使う場合は空欄のままにしてください。"
                     }
@@ -6582,7 +6606,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "BullMQ の Redis 接続文字列です。BYO / 上書きでは必須です。",
+                        "redisUrlHelper": "BullMQ の Redis 接続文字列です。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須です。",
                         "queuePrefixLabel": "キューのプレフィックス",
                         "queuePrefixHelper": "このテナントのキューを分ける Redis キーのプレフィックスです。空欄にすると、テナントから導いた既定値を使います。"
                     }
@@ -6590,7 +6614,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres 接続文字列",
-                        "connectionStringHelper": "pg-boss の接続文字列です。BYO / 上書きでは必須です。",
+                        "connectionStringHelper": "pg-boss の接続文字列です。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須です。",
                         "schemaLabel": "pg-boss スキーマ",
                         "schemaHelper": "このテナントのキューを分ける Postgres スキーマです。空欄にすると、インスタンスの既定のスキーマを使います。"
                     }
@@ -7110,7 +7134,7 @@
                     "copyAddress": "アドレス {address} をコピー",
                     "addressCopied": "アドレスをコピーしました",
                     "addressNotCopied": "コピーできませんでした。アドレスを選択してコピーしてください。",
-                    "licenceHint": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 ${price, number} です。",
+                    "licenceHint": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 {price} です。",
                     "connect": "Ever Platform に接続",
                     "enableModule": "このインストールでは接続がオフになっています。運用者が API に <code>EVER_CONNECT_ENABLED=true</code> を設定して API を再起動します。その後、接続コードの入力フォームがこのページに表示されます。",
                     "askAdmin": "このインストールのプラットフォーム管理者が、このページから Ever Platform に接続します。",
@@ -7875,6 +7899,7 @@
                         "emailPlaceholder": "空欄にすると手動で届けます"
                     },
                     "errors": {
+                        "notPermitted": "この Work でのあなたの役割では、この招待を作成できません。Work のオーナーに送信を依頼してください。",
                         "emailRequired": "メールアドレスが必要です。",
                         "providerUsernameRequired": "オーナー請求の招待にはプロバイダーのユーザー名が必要です。",
                         "failed": "メンバーの招待に失敗しました。もう一度お試しください。"
@@ -8009,7 +8034,12 @@
                         "description": "自動スケジュールを解除するために1回成功した手動実行を完了してください。Work にデータがあると新鮮に保てます。",
                         "refresh": "状態を更新"
                     },
-                    "requiresGeneration": "スケジュールを有効にする前に少なくとも1回のアイテム生成を実行してください。"
+                    "requiresGeneration": "スケジュールを有効にする前に少なくとも1回のアイテム生成を実行してください。",
+                    "blocked": {
+                        "disabled": "スケジュールされた更新は現在無効です。",
+                        "setupRequired": "スケジュールされた更新を有効にする前に、Work の初期設定を完了してください。",
+                        "checkFailed": "スケジュールを設定できるかどうかを確認できませんでした。しばらくしてからもう一度お試しください。"
+                    }
                 },
                 "actions": {
                     "invalid": "無効なデータ",
@@ -12753,7 +12783,7 @@
             },
             "fields": {
                 "title": "タイトル",
-                "titlePlaceholder": "例: Stripe の月間収入 $1,000",
+                "titlePlaceholder": "例: Stripe の月間収入 {amount}",
                 "description": "説明",
                 "descriptionPlaceholder": "このゴールの補足情報（任意）",
                 "goalKind": "ゴールの種類",
@@ -15514,9 +15544,9 @@
         },
         "licenceNotice": {
             "overLicence": "メンバーは {used, number} 人です。ライセンスの対象は {covered, number} 人までです。",
-            "overLicenceDetail": "{gap, plural, other {メンバーを # 人}}追加してください。メンバー 1 人あたり月額 ${price, number} です。",
+            "overLicenceDetail": "{gap, plural, other {メンバーを # 人}}追加してください。メンバー 1 人あたり月額 {price} です。",
             "noLicence": "メンバーは {used, number} 人です。AGPL のもとで無料です。",
-            "noLicenceDetail": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 ${price, number} です。",
+            "noLicenceDetail": "業務で運用していますか？ライセンスにはメンバー {included, number} 人分が含まれ、追加メンバー 1 人あたり月額 {price} です。",
             "addMembers": "メンバーを追加",
             "seeLicences": "ライセンスを確認",
             "opensInNewTab": "（新しいタブで開きます）",
@@ -15877,6 +15907,7 @@
             },
             "uploadingPercent": "アップロード中: {progress} パーセント",
             "uploadFailed": "アップロードに失敗しました",
+            "tooLarge": "ファイルが {size} の上限を超えています",
             "attachButton": "添付ファイルを追加",
             "attachTitle": "画像、ファイル、フォルダーを追加",
             "attachTitleWithRepo": "画像、ファイル、フォルダー、GitHubリポジトリを追加",
@@ -16090,6 +16121,8 @@
                     "user_already_a_member": "その人はすでにこの組織のメンバーです。",
                     "invalid_email": "有効なメールアドレスではないようです。",
                     "organization_has_no_tenant": "この組織はまだ設定が完了していないため、メンバーを受け入れられません。",
+                    "seat_limit_reached": "プランのシートはすべて使用中です。請求でシートを追加するか、メンバーを削除するかエージェントをアーカイブしてシートを空けてから、もう一度招待を送信してください。",
+                    "forbidden": "この組織にユーザーを招待できるのは管理者だけです。管理者に招待の送信を依頼してください。",
                     "unknown": "招待を送信できませんでした。もう一度お試しください。",
                     "removeFailed": "そのメンバーを削除できませんでした。もう一度お試しください。",
                     "revokeFailed": "その招待を取り消せませんでした。もう一度お試しください。"

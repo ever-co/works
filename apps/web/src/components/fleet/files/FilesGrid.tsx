@@ -258,7 +258,7 @@ export function FilesGrid({
                             role="gridcell"
                             className="text-end tabular-nums text-text-muted dark:text-text-muted-dark"
                         >
-                            {entry.kind === 'file' ? formatFileBytes(entry.size) : ''}
+                            {entry.kind === 'file' ? formatFileBytes(entry.size, locale) : ''}
                         </div>
                         <div
                             role="gridcell"
