@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "{appName} hesabınızı onaylayın",
+        "byline": "{companyOwner} tarafından",
+        "heading": "{appName} uygulamasına hoş geldiniz, {firstName}",
+        "headingNoName": "{appName} uygulamasına hoş geldiniz",
+        "intro": "Başlamak için lütfen e-posta adresinizi onaylayın.",
+        "button": "E-posta adresini onayla",
+        "linkHelp": "Sorun mu yaşıyorsunuz? Bu bağlantıyı kopyalayıp tarayıcınıza yapıştırın:",
+        "ignore": "Hesap oluşturmadıysanız bu e-postayı yok sayabilirsiniz.",
+        "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
+    },
+    "forgot-password": {
+        "subject": "{appName} şifrenizi sıfırlayın",
+        "byline": "{companyOwner} tarafından",
+        "heading": "Şifrenizi sıfırlayın",
+        "intro": "Merhaba {firstName}, {appName} hesabınızın şifresini sıfırlamak için bir istek aldık. Yeni bir şifre oluşturmak için aşağıdaki düğmeye tıklayın.",
+        "introNoName": "{appName} hesabınızın şifresini sıfırlamak için bir istek aldık. Yeni bir şifre oluşturmak için aşağıdaki düğmeye tıklayın.",
+        "button": "Şifreyi sıfırla",
+        "expiry": "Güvenlik nedeniyle bu bağlantının süresi {expiresIn} içinde dolar.",
+        "ignore": "Bu isteği siz mi yapmadınız? Bu e-postayı yok sayabilirsiniz.",
+        "unchanged": "Yukarıdaki düğmeye tıklamadığınız sürece şifreniz değişmez.",
+        "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
+    },
+    "magic-link": {
+        "subject": "{appName} hesabınıza giriş yapın",
+        "byline": "{companyOwner} tarafından",
+        "heading": "{appName} hesabınıza giriş yapın",
+        "intro": "Merhaba {firstName}, {appName} hesabınıza giriş yapmak için aşağıdaki düğmeye tıklayın. Şifreye gerek yok.",
+        "introNoName": "{appName} hesabınıza giriş yapmak için aşağıdaki düğmeye tıklayın. Şifreye gerek yok.",
+        "button": "{appName} hesabına giriş yap",
+        "expiry": "Bu bağlantının süresi {expiresIn} içinde dolar ve yalnızca bir kez kullanılabilir.",
+        "ignore": "Bu isteği siz mi yapmadınız? Bu e-postayı yok sayabilirsiniz.",
+        "mistake": "Biri e-posta adresinizi yanlışlıkla yazmış olabilir.",
+        "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
+    },
+    "welcome": {
+        "subject": "{appName} uygulamasına hoş geldiniz!",
+        "byline": "{companyOwner} tarafından",
+        "heading": "Her şey hazır, {firstName}!",
+        "headingNoName": "Her şey hazır!",
+        "intro": "Hesabınız hazır. Birkaç dakika içinde AI ile oluşturmaya başlayın.",
+        "stepsTitle": "3 kolay adımda başlayın:",
+        "step1Title": "1. İlk Work'ünüzü oluşturun",
+        "step1Text": "Ne oluşturmak istediğinizi anlatın: bir web sitesi, bir uygulama, bir dizin ve daha fazlası",
+        "step2Title": "2. AI ile üretin",
+        "step2Text": "İçeriği otomatik olarak oluşturmak ve düzenlemek için AI üreticisini kullanın",
+        "step3Title": "3. Work'ünüzü yayınlayın",
+        "step3Text": "Yayına alın ve AI onu güncel tutsun",
+        "button": "İlk Work'ünüzü oluşturun",
+        "help": "Yardım mı gerekiyor? Bu e-postayı yanıtlayın veya yardım merkezimizi ziyaret edin.",
+        "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
+    }
+}
