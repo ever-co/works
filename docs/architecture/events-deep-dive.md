@@ -106,7 +106,7 @@ Examples:
 | Event Class                | `EVENT_NAME`            | Payload Properties                                                                                                |
 | -------------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `UserCreatedEvent`         | `user.created`          | `user`, `confirmationToken`, `confirmationUrl`                                                                    |
-| `UserForgotPasswordEvent`  | `user.forgot_password`  | `user`, `resetToken`, `resetUrl`, `expiresIn`                                                                     |
+| `UserForgotPasswordEvent`  | `user.forgot_password`  | `user`, `resetToken`, `resetUrl`, `expiresIn`, `expiresInMinutes`, `requestLocale`                                |
 | `UserPasswordChangedEvent` | `user.password_changed` | `user`, `changedAt`, `ipAddress`, `location`, `device`, `browser`, `secureAccountUrl`                             |
 | `UserConfirmedEvent`       | `user.confirmed`        | `user`, `dashboardUrl`                                                                                            |
 | `UserNewDeviceLoginEvent`  | `user.new_device_login` | `user`, `loginTime`, `device`, `browser`, `location`, `ipAddress`, `verifyToken`, `verifyUrl`, `secureAccountUrl` |

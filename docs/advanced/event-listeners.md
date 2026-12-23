@@ -137,15 +137,15 @@ export class MemberInvitedEvent {
 
 Full list of API user events:
 
-| Event Class                | EVENT_NAME              | Payload                                               |
-| -------------------------- | ----------------------- | ----------------------------------------------------- |
-| `UserCreatedEvent`         | `user.created`          | user, confirmationToken, confirmationUrl              |
-| `UserForgotPasswordEvent`  | `user.forgot_password`  | user, resetToken, resetUrl, expiresIn                 |
-| `UserPasswordChangedEvent` | `user.password_changed` | user, changedAt, ipAddress, location, device          |
-| `UserConfirmedEvent`       | `user.confirmed`        | user, dashboardUrl                                    |
-| `UserNewDeviceLoginEvent`  | `user.new_device_login` | user, loginTime, device, browser, location, ipAddress |
-| `UserAccountDeletionEvent` | `user.delete_account`   | user, deleteToken, deleteUrl, expiresIn               |
-| `MemberInvitedEvent`       | `work.member_invited`   | invitee, inviter, work, role, workUrl                 |
+| Event Class                | EVENT_NAME              | Payload                                                                |
+| -------------------------- | ----------------------- | ---------------------------------------------------------------------- |
+| `UserCreatedEvent`         | `user.created`          | user, confirmationToken, confirmationUrl                               |
+| `UserForgotPasswordEvent`  | `user.forgot_password`  | user, resetToken, resetUrl, expiresIn, expiresInMinutes, requestLocale |
+| `UserPasswordChangedEvent` | `user.password_changed` | user, changedAt, ipAddress, location, device                           |
+| `UserConfirmedEvent`       | `user.confirmed`        | user, dashboardUrl                                                     |
+| `UserNewDeviceLoginEvent`  | `user.new_device_login` | user, loginTime, device, browser, location, ipAddress                  |
+| `UserAccountDeletionEvent` | `user.delete_account`   | user, deleteToken, deleteUrl, expiresIn                                |
+| `MemberInvitedEvent`       | `work.member_invited`   | invitee, inviter, work, role, workUrl                                  |
 
 ### Plugin Event Type System
 
