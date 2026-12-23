@@ -87,6 +87,29 @@ describe('MailService: the account e-mails in the language of the person', () =>
         expect(html).toContain('Geändert am:');
     });
 
+    it('keeps an IP address whole after a right-to-left label', async () => {
+        const changedAt = new Date('2026-12-23T09:30:00.000Z');
+        await service.sendPasswordChanged(
+            new UserPasswordChangedEvent(person('ar'), changedAt, '2001:db8::7'),
+        );
+        expect(render(sent())).toContain('<bdi>2001:db8::7</bdi>');
+
+        sendMail.mockClear();
+        const event = new UserNewDeviceLoginEvent(
+            person('he'),
+            changedAt,
+            'Mac',
+            'Firefox',
+            'Lisbon',
+            '2001:db8::7',
+            'abc123',
+            LINK,
+            LINK,
+        );
+        await service.sendNewDeviceAlert(event);
+        expect(render(sent())).toContain('<bdi>2001:db8::7</bdi>');
+    });
+
     it('writes the password change in English for an account with no language', async () => {
         await service.sendPasswordChanged(new UserPasswordChangedEvent(person(null), new Date()));
 
@@ -258,7 +281,11 @@ describe('MailService: the account e-mails in the language of the person', () =>
     });
 
     it('keeps the provider login whole in a right-to-left ownership offer', async () => {
-        const work = { id: 'work-1', name: 'Harbor Notes', slug: 'harbor-notes' } as unknown as Work;
+        const work = {
+            id: 'work-1',
+            name: 'Harbor Notes',
+            slug: 'harbor-notes',
+        } as unknown as Work;
         const event = new WorkInvitationIssuedEvent(
             person('en', 'Lio Park'),
             work,

@@ -141,7 +141,7 @@
                     <strong>{{{text.locationLabel}}}</strong>
                     {{location}}<br>
                     <strong>{{{text.ipAddressLabel}}}</strong>
-                    {{ipAddress}}
+                    {{#if rtl}}<bdi>{{ipAddress}}</bdi>{{else}}{{ipAddress}}{{/if}}
                 </p>
             </div>
 
