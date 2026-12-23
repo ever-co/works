@@ -76,8 +76,6 @@ const KNOWN_PLACES: Record<string, number> = {
     'components/tasks/AssignScopeTaskDialog.tsx': 2,
     'components/tasks/IdeaSelect.tsx': 1,
     'components/tasks/MissionSelect.tsx': 1,
-    'components/tasks/TaskBranchSection.tsx': 3,
-    'components/tasks/TaskChecksSection.tsx': 1,
     'components/tasks/TaskDeleteButton.tsx': 1,
     'components/tasks/TaskExtraReposPicker.tsx': 2,
     'components/tasks/TaskRecurringOverlapControl.tsx': 1,
