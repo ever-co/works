@@ -1542,7 +1542,13 @@
                 "reset": "Resetuj",
                 "status": "Status"
             },
-            "loadFailed": "Nie udało się wczytać Misji."
+            "loadFailed": "Nie udało się wczytać Misji.",
+            "statuses": {
+                "active": "Aktywna",
+                "paused": "Wstrzymana",
+                "completed": "Ukończona",
+                "failed": "Nieudana"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5379,6 +5385,20 @@
                     "goalError": "Nie udało się dodać zlecenia budowy do kolejki",
                     "goalCanceled": "Anulowano zlecenie budowy Work Agent",
                     "cancelError": "Nie udało się anulować zlecenia budowy"
+                },
+                "statuses": {
+                    "pending": "Oczekujące",
+                    "queued": "W kolejce",
+                    "planning": "Planowanie",
+                    "researching": "Zbieranie informacji",
+                    "generating": "Generowanie",
+                    "writing": "Pisanie",
+                    "running": "W toku",
+                    "waiting-for-approval": "Czeka na zatwierdzenie",
+                    "completed": "Ukończone",
+                    "canceled": "Anulowane",
+                    "rejected": "Odrzucone",
+                    "failed": "Nieudane"
                 }
             },
             "data": {

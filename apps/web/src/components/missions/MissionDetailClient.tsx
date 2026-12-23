@@ -28,7 +28,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
-import { StatusPill } from '@/components/work-agent';
+import { MissionStatusPill } from './MissionStatusPill';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
     attachUploadToMissionAction,
@@ -529,7 +529,7 @@ export function MissionDetailClient({
                             {mission.title}
                         </h1>
                         <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                            <StatusPill status={mission.status} />
+                            <MissionStatusPill status={mission.status} />
                             {mission.outcome && (
                                 <span
                                     title={t('outcomeTooltip')}

@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
-import { StatusPill } from '@/components/work-agent';
+import { MissionStatusPill } from './MissionStatusPill';
 import type { Mission } from '@/lib/api/missions';
 import { ChatAboutButton } from '@/components/ai/conversations/ConversationEntryButtons';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
@@ -65,7 +65,7 @@ export function MissionCard({ mission }: { mission: Mission }) {
                 </div>
 
                 <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <StatusPill status={mission.status} />
+                    <MissionStatusPill status={mission.status} />
                     {isScheduled ? (
                         <span className="inline-flex items-center gap-1 rounded-full border border-info/30 bg-info/5 dark:bg-info/10 px-2 py-0.5 text-[11px] font-medium text-info">
                             <CalendarClock className="w-3 h-3" />

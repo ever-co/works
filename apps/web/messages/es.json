@@ -1573,7 +1573,13 @@
             "menu": {
                 "chat": "Chatear sobre esto"
             },
-            "loadFailed": "No se pudieron cargar las Misiones."
+            "loadFailed": "No se pudieron cargar las Misiones.",
+            "statuses": {
+                "active": "Activa",
+                "paused": "En pausa",
+                "completed": "Completada",
+                "failed": "Fallida"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5620,6 +5626,20 @@
                     "goalError": "Error al encolar la solicitud de build",
                     "goalCanceled": "Solicitud de build del agente de Work cancelada",
                     "cancelError": "Error al cancelar la solicitud de build"
+                },
+                "statuses": {
+                    "pending": "Pendiente",
+                    "queued": "En cola",
+                    "planning": "Planificando",
+                    "researching": "Investigando",
+                    "generating": "Generando",
+                    "writing": "Escribiendo",
+                    "running": "En ejecución",
+                    "waiting-for-approval": "Pendiente de aprobación",
+                    "completed": "Completada",
+                    "canceled": "Cancelada",
+                    "rejected": "Rechazada",
+                    "failed": "Fallida"
                 }
             },
             "data": {

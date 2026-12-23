@@ -1542,7 +1542,13 @@
                 "created": "ミッションを作成しました",
                 "error": "ミッションを作成できませんでした。もう一度お試しください。"
             },
-            "loadFailed": "ミッションを読み込めませんでした。"
+            "loadFailed": "ミッションを読み込めませんでした。",
+            "statuses": {
+                "active": "アクティブ",
+                "paused": "一時停止中",
+                "completed": "完了",
+                "failed": "失敗"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5379,6 +5385,20 @@
                     "goalError": "ビルドリクエストをキューに追加できませんでした",
                     "goalCanceled": "Work エージェントのビルドリクエストをキャンセルしました",
                     "cancelError": "ビルドリクエストをキャンセルできませんでした"
+                },
+                "statuses": {
+                    "pending": "保留中",
+                    "queued": "待機中",
+                    "planning": "計画中",
+                    "researching": "調査中",
+                    "generating": "生成中",
+                    "writing": "執筆中",
+                    "running": "実行中",
+                    "waiting-for-approval": "承認待ち",
+                    "completed": "完了",
+                    "canceled": "キャンセル済み",
+                    "rejected": "拒否",
+                    "failed": "失敗"
                 }
             },
             "data": {

@@ -1542,7 +1542,13 @@
                 "reset": "रीसेट करें",
                 "status": "स्थिति"
             },
-            "loadFailed": "मिशन लोड नहीं हो सके।"
+            "loadFailed": "मिशन लोड नहीं हो सके।",
+            "statuses": {
+                "active": "सक्रिय",
+                "paused": "रुका हुआ",
+                "completed": "पूर्ण",
+                "failed": "विफल"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5379,6 +5385,20 @@
                     "goalError": "बिल्ड अनुरोध कतार में डालने में विफल",
                     "goalCanceled": "Work एजेंट बिल्ड अनुरोध रद्द किया गया",
                     "cancelError": "बिल्ड अनुरोध रद्द करने में विफल"
+                },
+                "statuses": {
+                    "pending": "लंबित",
+                    "queued": "कतार में",
+                    "planning": "योजना बन रही है",
+                    "researching": "शोध हो रहा है",
+                    "generating": "जनरेट हो रहा है",
+                    "writing": "लिखा जा रहा है",
+                    "running": "चल रहा है",
+                    "waiting-for-approval": "स्वीकृति की प्रतीक्षा में",
+                    "completed": "पूर्ण",
+                    "canceled": "रद्द किया गया",
+                    "rejected": "अस्वीकृत",
+                    "failed": "विफल"
                 }
             },
             "data": {

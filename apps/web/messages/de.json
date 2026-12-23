@@ -1573,7 +1573,13 @@
             "menu": {
                 "chat": "Darüber chatten"
             },
-            "loadFailed": "Die Missionen konnten nicht geladen werden."
+            "loadFailed": "Die Missionen konnten nicht geladen werden.",
+            "statuses": {
+                "active": "Aktiv",
+                "paused": "Pausiert",
+                "completed": "Abgeschlossen",
+                "failed": "Fehlgeschlagen"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5620,6 +5626,20 @@
                     "goalError": "Build-Anfrage konnte nicht in die Warteschlange eingereiht werden",
                     "goalCanceled": "Build-Anfrage des Work-Agenten abgebrochen",
                     "cancelError": "Build-Anfrage konnte nicht abgebrochen werden"
+                },
+                "statuses": {
+                    "pending": "Ausstehend",
+                    "queued": "In Warteschlange",
+                    "planning": "Wird geplant",
+                    "researching": "Wird recherchiert",
+                    "generating": "Wird generiert",
+                    "writing": "Wird geschrieben",
+                    "running": "Läuft",
+                    "waiting-for-approval": "Wartet auf Genehmigung",
+                    "completed": "Abgeschlossen",
+                    "canceled": "Abgebrochen",
+                    "rejected": "Abgelehnt",
+                    "failed": "Fehlgeschlagen"
                 }
             },
             "data": {

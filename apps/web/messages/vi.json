@@ -1542,7 +1542,13 @@
                 "reset": "Đặt lại",
                 "status": "Trạng thái"
             },
-            "loadFailed": "Không tải được các Sứ mệnh."
+            "loadFailed": "Không tải được các Sứ mệnh.",
+            "statuses": {
+                "active": "Đang hoạt động",
+                "paused": "Đã tạm dừng",
+                "completed": "Hoàn thành",
+                "failed": "Thất bại"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5379,6 +5385,20 @@
                     "goalError": "Không thể đưa yêu cầu dựng vào hàng đợi",
                     "goalCanceled": "Đã hủy yêu cầu dựng của Work Agent",
                     "cancelError": "Không thể hủy yêu cầu dựng"
+                },
+                "statuses": {
+                    "pending": "Đang chờ",
+                    "queued": "Trong hàng đợi",
+                    "planning": "Đang lập kế hoạch",
+                    "researching": "Đang nghiên cứu",
+                    "generating": "Đang tạo",
+                    "writing": "Đang viết",
+                    "running": "Đang chạy",
+                    "waiting-for-approval": "Đang chờ phê duyệt",
+                    "completed": "Hoàn thành",
+                    "canceled": "Đã hủy",
+                    "rejected": "Bị từ chối",
+                    "failed": "Thất bại"
                 }
             },
             "data": {
