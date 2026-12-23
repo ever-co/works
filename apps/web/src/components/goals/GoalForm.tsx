@@ -6,12 +6,15 @@ import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Input } from '@/components/ui/input';
+import { NumberChoice } from '@/components/ui/number-choice';
 import { Textarea } from '@/components/ui/textarea';
 import { MarkdownField, isOverMarkdownLimit } from '@/components/markdown/MarkdownField';
 import { Select } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
+import { useNumberDraft } from '@/lib/hooks/use-number-draft';
 import { cn } from '@/lib/utils/cn';
 import { formatMoney, WHOLE_AMOUNT } from '@/lib/utils/money';
+import type { TypedNumber } from '@/lib/utils/typed-number';
 import {
     MIN_CHECK_FREQUENCY_MINUTES,
     MAX_CHECK_FREQUENCY_MINUTES,
@@ -46,6 +49,13 @@ const dateInput = cn(
     'focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20',
 );
 
+/** The target the way the payload takes it. An unclear one passes the checks with its first reading. */
+function plainTargetText(typed: TypedNumber): string {
+    if (typed.kind === 'number') return String(typed.value);
+    if (typed.kind === 'unclear') return String(typed.choices[0]);
+    return '';
+}
+
 /**
  * Goals & Metrics — PR-8. Create-Goal form backing `/goals/new`.
  *
@@ -79,7 +89,7 @@ export function GoalForm() {
     const [paramsText, setParamsText] = useState('');
     const [paramsError, setParamsError] = useState<string | null>(null);
     const [comparator, setComparator] = useState<GoalComparator>('gte');
-    const [targetValue, setTargetValue] = useState('');
+    const target = useNumberDraft();
     const [unit, setUnit] = useState('');
     const [metricWindow, setMetricWindow] = useState<GoalWindow>('month');
     const [dodText, setDodText] = useState('');
@@ -112,14 +122,20 @@ export function GoalForm() {
         }
     };
 
-    const submit = () => {
+    const readTarget = (chosen?: number): TypedNumber => {
+        if (chosen !== undefined) return { kind: 'number', value: chosen };
+        return target.readDraft();
+    };
+
+    const submit = (chosenTarget?: number) => {
+        const typedTarget = readTarget(chosenTarget);
         const fields = {
             title,
             description,
             pluginId,
             metricId,
             comparator,
-            targetValue,
+            targetValue: plainTargetText(typedTarget),
             unit,
             window: metricWindow,
             dodText,
@@ -136,6 +152,8 @@ export function GoalForm() {
             toast.error(t(problem));
             return;
         }
+        const hasTwoReadings = isMetric && typedTarget.kind === 'unclear';
+        if (hasTwoReadings) return;
         // The description field shows its own "too long" message.
         if (isOverMarkdownLimit(description.trim(), GOAL_DESCRIPTION_MAX_LENGTH)) return;
 
@@ -186,6 +204,11 @@ export function GoalForm() {
                 toast.error(err instanceof Error ? err.message : t('errors.createFailed'));
             }
         });
+    };
+
+    const chooseTarget = (value: number) => {
+        target.changeValue(value);
+        submit(value);
     };
 
     return (
@@ -327,14 +350,20 @@ export function GoalForm() {
                                 ))}
                             </Select>
                         </div>
-                        <Input
-                            type="number"
-                            label={t('fields.targetValue')}
-                            value={targetValue}
-                            onChange={(e) => setTargetValue(e.target.value)}
-                            step="any"
-                            placeholder="1000"
-                        />
+                        <div className="space-y-2">
+                            <Input
+                                label={t('fields.targetValue')}
+                                {...target.field}
+                                onStep={target.step}
+                                className="rtl:pr-4 rtl:pl-8 rtl:text-right"
+                                placeholder="1000"
+                            />
+                            <NumberChoice
+                                choices={target.choices}
+                                disabled={pending}
+                                onChoose={chooseTarget}
+                            />
+                        </div>
                         <Input
                             label={t('fields.unit')}
                             value={unit}
@@ -412,7 +441,7 @@ export function GoalForm() {
             </section>
 
             <div className="flex items-center gap-2">
-                <Button onClick={submit} loading={pending} disabled={pending} size="md">
+                <Button onClick={() => submit()} loading={pending} disabled={pending} size="md">
                     {t('actions.create')}
                 </Button>
                 <Button href="/goals" variant="ghost" size="md">
