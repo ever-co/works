@@ -19,6 +19,7 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     deploymentUnnumbered: ['nl'],
     filterLive: ['de', 'nl'],
     openBuilds: ['de', 'fr', 'nl', 'pt'],
+    openDeployments: ['nl'],
 };
 
 /** Placeholders formatted as numbers or that select a plural form. */

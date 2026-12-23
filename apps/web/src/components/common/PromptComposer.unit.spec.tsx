@@ -109,6 +109,18 @@ describe('PromptComposer upload announcements', () => {
         });
     });
 
+    it('says in the page language that a file is over the limit', async () => {
+        const file = pdfFile();
+        Object.defineProperty(file, 'size', { value: 26 * 1024 * 1024 });
+        render(<Harness locale="ru" />);
+        fireEvent.change(screen.getByTestId(`${TEST_ID}-file-input`), {
+            target: { files: [file] },
+        });
+
+        expect(await screen.findByText('Файл больше лимита в 25 МБ')).toBeInTheDocument();
+        expect(uploadFile).not.toHaveBeenCalled();
+    });
+
     it("words the API's refusal of a file in the page language", async () => {
         vi.mocked(uploadFile).mockRejectedValueOnce(
             new UploadError('File exceeds 26214400 byte cap', 413, 'server', 'FileTooLarge'),

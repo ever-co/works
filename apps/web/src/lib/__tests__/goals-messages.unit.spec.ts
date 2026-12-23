@@ -1,4 +1,6 @@
+import { expect, it } from 'vitest';
 import { describeAreaStrings } from './area-strings';
+import { rawText } from './locale-messages';
 
 /** Goals: the list, the form of a new Goal and the page of one Goal. */
 describeAreaStrings({
@@ -50,6 +52,7 @@ describeAreaStrings({
         'window.total': ['es', 'fr', 'id'],
         'details.minutes': ['de', 'es', 'fr', 'it', 'nl', 'pl', 'pt'],
         'details.deadline': ['nl'],
+        'details.plugin': ['nl'],
         'tabs.sessions': ['fr'],
         'tabs.orchestrator': ['de', 'nl'],
         'loop.iteration': ['de'],
@@ -78,4 +81,9 @@ describeAreaStrings({
         ],
     },
     leafCount: 199,
+});
+
+/** A Goal without a limit shows "No limit" in place of the amount: "$3.20 out of no limit". */
+it.each(['ko', 'th', 'vi'])('reads right for a Goal without a limit in %s', (locale) => {
+    expect(rawText(locale, 'dashboard.goalDetail.loop.spent')).toContain('{spent} / {cap}');
 });

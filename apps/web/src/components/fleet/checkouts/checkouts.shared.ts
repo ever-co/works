@@ -1,4 +1,5 @@
 import type { FleetCheckoutView, FleetNodeView } from '@ever-works/contracts';
+import { sizeText, type SizeUnit } from '@/lib/utils/size-text';
 
 /**
  * Checkouts on computers (FL-14, spec §5) — the pure rules of the Checkouts
@@ -182,9 +183,12 @@ export function checkoutRowActions(
 }
 
 /** `1.2 GB`, `420 MB`, `12 KB` — sizes on disk (spec FR-14). Null for unknown. */
-export function formatCheckoutSize(bytes: number | null | undefined): string | null {
+export function formatCheckoutSize(
+    bytes: number | null | undefined,
+    locale: string,
+): string | null {
     if (bytes === null || bytes === undefined || !Number.isFinite(bytes) || bytes < 0) return null;
-    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    const units: SizeUnit[] = ['B', 'KB', 'MB', 'GB', 'TB'];
     let value = bytes;
     let unit = 0;
     while (value >= 1024 && unit < units.length - 1) {
@@ -192,7 +196,7 @@ export function formatCheckoutSize(bytes: number | null | undefined): string | n
         unit += 1;
     }
     const rounded = value >= 10 || unit === 0 ? Math.round(value) : Math.round(value * 10) / 10;
-    return `${rounded} ${units[unit]}`;
+    return sizeText(rounded, units[unit], locale);
 }
 
 /** `~/code/api` for a path under a home folder (POSIX `/home/<u>`, macOS `/Users/<u>`, Windows `C:\Users\<u>`). */

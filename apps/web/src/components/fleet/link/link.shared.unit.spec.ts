@@ -145,15 +145,16 @@ describe('linkStateMessageKey', () => {
 
 describe('linkBytesLabel', () => {
     it('counts both directions while connected (FR-41)', () => {
-        expect(linkBytesLabel(link())).toBe('12 MB');
-        expect(linkBytesLabel(link({ bytesIn: 1_000, bytesOut: 0 }))).toBe('1.0 KB');
+        expect(linkBytesLabel(link(), 'en')).toBe('12 MB');
+        expect(linkBytesLabel(link({ bytesIn: 1_000, bytesOut: 0 }), 'en')).toBe('1.0 KB');
+        expect(linkBytesLabel(link({ bytesIn: 1_000, bytesOut: 0 }), 'de')).toBe('1,0 KB');
     });
 
     it('is null when not connected, and reads junk counters as zero', () => {
-        expect(linkBytesLabel(link({ state: 'reconnecting' }))).toBeNull();
-        expect(linkBytesLabel(undefined)).toBeNull();
+        expect(linkBytesLabel(link({ state: 'reconnecting' }), 'en')).toBeNull();
+        expect(linkBytesLabel(undefined, 'en')).toBeNull();
         expect(
-            linkBytesLabel(link({ bytesIn: Number.NaN, bytesOut: -5 as unknown as number })),
+            linkBytesLabel(link({ bytesIn: Number.NaN, bytesOut: -5 as unknown as number }), 'en'),
         ).toBe('0 B');
     });
 });

@@ -472,7 +472,7 @@ export function SessionDetailClient({
                         className="inline-flex items-center gap-1 rounded border border-border/60 dark:border-border-dark/60 px-2 py-0.5 font-mono"
                         title={t('tokens', { count: run.totalTokens })}
                     >
-                        {formatCompactTokens(run.totalTokens)}
+                        {formatCompactTokens(run.totalTokens, locale)}
                     </span>
                 )}
                 {run.costCents != null && (

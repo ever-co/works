@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
 import { formatBytes } from './KbPdfViewer';
@@ -65,6 +65,7 @@ export function KbXlsxViewer({
     maxInlineBytes = KB_XLSX_INLINE_MAX_BYTES,
 }: KbXlsxViewerProps) {
     const t = useTranslations('dashboard.workDetail.kb.xlsx');
+    const locale = useLocale();
     const overCap = sizeBytes > maxInlineBytes;
 
     return (
@@ -79,12 +80,12 @@ export function KbXlsxViewer({
                 <KbXlsxDownloadFallback
                     url={url}
                     filename={filename}
-                    sizeLabel={formatBytes(sizeBytes)}
-                    capLabel={formatBytes(maxInlineBytes)}
+                    sizeLabel={formatBytes(sizeBytes, locale)}
+                    capLabel={formatBytes(maxInlineBytes, locale)}
                     title={t('tooLargeTitle')}
                     body={t('tooLargeBody', {
-                        size: formatBytes(sizeBytes),
-                        cap: formatBytes(maxInlineBytes),
+                        size: formatBytes(sizeBytes, locale),
+                        cap: formatBytes(maxInlineBytes, locale),
                     })}
                     download={t('download')}
                 />

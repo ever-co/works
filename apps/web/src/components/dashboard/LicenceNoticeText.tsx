@@ -1,7 +1,8 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { EverLicenceNotice } from '@ever-works/contracts';
+import { formatMoney, WITHOUT_EMPTY_CENTS } from '@/lib/utils/money';
 
 /**
  * The words of the members notice, the same in the notice and in the Licence
@@ -20,6 +21,8 @@ export function LicenceNoticeText({
     detailClassName?: string;
 }) {
     const t = useTranslations('dashboard.licenceNotice');
+    const locale = useLocale();
+    const price = formatMoney(notice.pricePerMemberUsd, 'USD', locale, WITHOUT_EMPTY_CENTS);
     if (notice.kind === 'over_licence') {
         return (
             <>
@@ -29,7 +32,7 @@ export function LicenceNoticeText({
                 <span className={detailClassName}>
                     {t('overLicenceDetail', {
                         gap: notice.gap,
-                        price: notice.pricePerMemberUsd,
+                        price,
                     })}
                 </span>
             </>
@@ -41,7 +44,7 @@ export function LicenceNoticeText({
             <span className={detailClassName}>
                 {t('noLicenceDetail', {
                     included: notice.included,
-                    price: notice.pricePerMemberUsd,
+                    price,
                 })}
             </span>
         </>

@@ -26,7 +26,7 @@
                 "failed": "비밀번호 재설정을 실패했습니다. 다시 시도하거나 새 재설정 링크를 요청해 주세요."
             },
             "verifyEmail": {
-                "missingToken": "이메일 확인 링크가 유효하지 않습니다. 검증 토큰이 누락되었습니다.",
+                "missingToken": "이메일 확인 링크가 유효하지 않습니다. 확인 토큰이 누락되었습니다.",
                 "invalidToken": "이메일 확인 링크가 유효하지 않거나 이미 사용되었습니다.",
                 "expiredToken": "이메일 확인 링크가 만료되었습니다. 새로 요청해 주세요.",
                 "failed": "이메일 확인에 실패했습니다. 다시 시도하거나 새 확인 링크를 요청해 주세요."
@@ -3579,7 +3579,12 @@
                 "title": "작업 템플릿",
                 "description": "상태, 라벨, 하위 작업이 이미 설정된 작업 틀입니다(버그 분류, 주간 검토, 릴리스 체크리스트)."
             },
-            "taskTitle": "작업"
+            "taskTitle": "작업",
+            "refusal": {
+                "blockersOpen": "이 작업에 아직 열린 차단 항목이 있습니다. 완료하거나 제거한 뒤 다시 이동하세요.",
+                "moveNotAllowed": "페이지를 불러온 뒤 이 작업이 변경되었습니다. 페이지를 새로 고친 다음 다시 이동하세요.",
+                "notPermitted": "이 작업의 소유자, 담당자, 승인자, 검토자만 이동할 수 있습니다. 그중 한 명에게 요청하세요."
+            }
         },
         "skillsPage": {
             "title": "기술",
@@ -5027,6 +5032,25 @@
                 "generation": {
                     "withChanges": "{added}개 추가. {changed}개 변경. 총계: {total}",
                     "noChanges": "항목 변경 없음. 총계: {total}"
+                },
+                "account": {
+                    "signedIn": "로그인함",
+                    "signedInWith": "{provider}(으)로 로그인함",
+                    "signedInFromTerminal": "터미널에서 {provider}(으)로 로그인함",
+                    "accountCreated": "계정 생성됨",
+                    "accountCreatedWith": "{provider}(으)로 계정 생성됨",
+                    "passwordChanged": "비밀번호 변경됨",
+                    "signedOutEverywhere": "모든 기기에서 로그아웃함",
+                    "connected": "{provider} 연결됨",
+                    "disconnected": "{provider} 연결 해제됨",
+                    "signedOutElsewhere": "다른 곳에서 {provider} 로그아웃됨",
+                    "signedInWithEmail": "이메일로 로그인함",
+                    "temporaryAccountCreated": "임시 계정 생성됨",
+                    "accountSaved": "계정 저장됨",
+                    "accountSavedWith": "{provider}(으)로 계정 저장됨",
+                    "signInRefused": "{provider} 로그인이 거부됨",
+                    "appReadAppWorks": "{app}이(가) 내 App Works를 읽음",
+                    "providerSettingsChanged": "{provider} 설정 변경됨"
                 }
             },
             "pagination": {
@@ -6127,8 +6151,8 @@
                     "agentRuns": "에이전트 실행",
                     "periodNote": "표시 기간: {period}",
                     "expired": "만료된 크레딧",
-                    "pricingNote": "{perDollar}크레딧 = 플랫폼 청구 사용량 $1.",
-                    "pricingNoteWithMargin": "{perDollar}크레딧 = 플랫폼 청구 사용량 $1. 플랫폼 요금에는 제공자 정가 대비 {margin}%의 서비스 마진이 포함됩니다."
+                    "pricingNote": "{perDollar}크레딧 = 플랫폼 청구 사용량 {amount}.",
+                    "pricingNoteWithMargin": "{perDollar}크레딧 = 플랫폼 청구 사용량 {amount}. 플랫폼 요금에는 제공자 정가 대비 {margin}%의 서비스 마진이 포함됩니다."
                 },
                 "charts": {
                     "byDay": "일별 사용량",
@@ -6397,7 +6421,7 @@
                     "trippedOn": "마지막 발동",
                     "inputLabel": "Fleet 전체 일일 상한(USD)",
                     "inputPlaceholder": "예: 25.00(상한을 두지 않으려면 비워 두세요)",
-                    "hint": "센트 단위까지 입력할 수 있으며, 하루 최대 $100,000입니다. 비워 두면 설정한 값이 지워지고 배포 기본값이 적용됩니다.",
+                    "hint": "센트 단위까지 입력할 수 있으며, 하루 최대 {max}입니다. 비워 두면 설정한 값이 지워지고 배포 기본값이 적용됩니다.",
                     "save": "저장",
                     "clear": "지우기",
                     "saved": "Fleet 비용 상한이 저장되었습니다",
@@ -6516,7 +6540,7 @@
             },
             "jobRuntime": {
                 "title": "작업 런타임",
-                "subtitle": "플랫폼 기본 작업 런타임 제공자를 자체 자격 증명으로 재정의합니다. 상속 모드는 플랫폼 기본값을 사용하고, BYO 모드는 같은 제공자를 유지하면서 테넌트 자격 증명을 사용하며, 재정의 모드는 제공자와 자격 증명을 모두 바꿉니다.",
+                "subtitle": "플랫폼 기본 작업 런타임 제공자를 자체 자격 증명으로 재정의합니다. 상속 모드는 플랫폼 기본값을 사용하고, 자체 자격 증명을 사용하면 같은 제공자가 유지되며, 재정의 모드는 제공자와 자격 증명을 모두 바꿉니다.",
                 "mode": {
                     "inherit": "상속(플랫폼 기본값)",
                     "byo": "자체 자격 증명 사용",
@@ -6566,15 +6590,15 @@
                     "banner": {
                         "inherit": "플랫폼의 공유 Trigger.dev 프로젝트를 사용합니다. 테넌트 자격 증명은 필요하지 않으며, 작업은 운영자 기본 프로젝트를 통해 디스패치됩니다.",
                         "byo": "자체 Trigger.dev 계정과 프로젝트를 사용합니다. Trigger.dev 대시보드에서 PAT, 프로젝트 시크릿 키, 프로젝트 참조를 붙여넣으세요.",
-                        "override": "플랫폼 기본값을 자체 Trigger.dev 프로젝트로 재정의합니다. 자격 증명 형식은 BYO와 같습니다. 플랫폼 기본값을 보완하지 않고 명시적으로 사용하지 않으려는 경우에 선택하세요."
+                        "override": "플랫폼 기본값을 자체 Trigger.dev 프로젝트로 재정의합니다. 필요한 자격 증명은 자체 자격 증명을 사용할 때와 같습니다. 플랫폼 기본값을 보완하지 않고 명시적으로 사용하지 않으려는 경우에 선택하세요."
                     },
                     "fields": {
                         "accessTokenLabel": "개인 액세스 토큰(PAT)",
-                        "accessTokenHelper": "Trigger.dev 계정에서 발급한 관리용 PAT(tr_pat_…)입니다. BYO / 재정의 모드에서는 필수이며 상속 모드에서는 사용하지 않습니다.",
+                        "accessTokenHelper": "Trigger.dev 계정에서 발급한 관리용 PAT(tr_pat_…)입니다. 자체 자격 증명을 사용하거나 제공자를 재정의할 때 필수이며 상속 모드에서는 사용하지 않습니다.",
                         "secretKeyLabel": "프로젝트 시크릿 키",
-                        "secretKeyHelper": "SDK가 tasks.trigger 호출을 인증할 때 사용하는 프로젝트 범위 서버 시크릿(tr_dev_… 또는 tr_prod_…)입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "secretKeyHelper": "SDK가 tasks.trigger 호출을 인증할 때 사용하는 프로젝트 범위 서버 시크릿(tr_dev_… 또는 tr_prod_…)입니다. 자체 자격 증명을 사용하거나 제공자를 재정의할 때 필수입니다.",
                         "projectRefLabel": "프로젝트 참조",
-                        "projectRefHelper": "Trigger.dev 프로젝트 참조(예: proj_abc123)입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "projectRefHelper": "Trigger.dev 프로젝트 참조(예: proj_abc123)입니다. 자체 자격 증명을 사용하거나 제공자를 재정의할 때 필수입니다.",
                         "apiUrlLabel": "API URL(셀프 호스팅 전용)",
                         "apiUrlHelper": "셀프 호스팅 인스턴스용 Trigger.dev API 엔드포인트를 재정의합니다. https://api.trigger.dev를 사용하려면 비워 두세요."
                     }
@@ -6582,7 +6606,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "BullMQ용 Redis 연결 문자열입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "redisUrlHelper": "BullMQ용 Redis 연결 문자열입니다. 자체 자격 증명을 사용하거나 제공자를 재정의할 때 필수입니다.",
                         "queuePrefixLabel": "큐 접두사",
                         "queuePrefixHelper": "이 테넌트의 큐를 분리하는 Redis 키 접두사입니다. 비워 두면 테넌트에서 만든 기본값을 사용합니다."
                     }
@@ -6590,7 +6614,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres 연결 문자열",
-                        "connectionStringHelper": "pg-boss 연결 문자열입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "connectionStringHelper": "pg-boss 연결 문자열입니다. 자체 자격 증명을 사용하거나 제공자를 재정의할 때 필수입니다.",
                         "schemaLabel": "pg-boss 스키마",
                         "schemaHelper": "이 테넌트의 큐를 분리하는 Postgres 스키마입니다. 비워 두면 인스턴스 기본 스키마를 사용합니다."
                     }
@@ -7110,7 +7134,7 @@
                     "copyAddress": "주소 {address} 복사",
                     "addressCopied": "주소가 복사되었습니다",
                     "addressNotCopied": "복사하지 못했습니다. 주소를 선택해 복사하세요.",
-                    "licenceHint": "업무용으로 운영하시나요? 라이선스에는 멤버 {included, number}명이 포함되며, 추가 멤버 1명당 월 ${price, number}입니다.",
+                    "licenceHint": "업무용으로 운영하시나요? 라이선스에는 멤버 {included, number}명이 포함되며, 추가 멤버 1명당 월 {price}입니다.",
                     "connect": "Ever Platform에 연결",
                     "enableModule": "이 설치에서는 연결이 꺼져 있습니다. 운영자가 API에 <code>EVER_CONNECT_ENABLED=true</code>를 설정하고 API를 다시 시작합니다. 그러면 이 페이지에 연결 코드 입력 양식이 표시됩니다.",
                     "askAdmin": "이 설치의 플랫폼 관리자가 이 페이지에서 Ever Platform에 연결합니다.",
@@ -7875,6 +7899,7 @@
                         "emailPlaceholder": "직접 전달하려면 비워 두세요"
                     },
                     "errors": {
+                        "notPermitted": "이 Work에서의 역할로는 이 초대를 만들 수 없습니다. Work 소유자에게 보내 달라고 요청하세요.",
                         "emailRequired": "이메일 주소가 필요합니다.",
                         "providerUsernameRequired": "소유권 청구 초대에는 제공자 사용자 이름이 필요합니다.",
                         "failed": "멤버 초대 실패. 다시 시도해 주세요."
@@ -8009,7 +8034,12 @@
                         "description": "자동 스케줄링을 해제하려면 하나의 성공적인 수동 실행을 완료하세요. Work에 데이터가 있으면 최신 상태로 유지해 드리겠습니다.",
                         "refresh": "상태 새로 고침"
                     },
-                    "requiresGeneration": "스케줄 활성화 전에 최소 하나의 항목 생성을 실행하세요."
+                    "requiresGeneration": "스케줄 활성화 전에 최소 하나의 항목 생성을 실행하세요.",
+                    "blocked": {
+                        "disabled": "예약된 업데이트가 현재 비활성화되어 있습니다.",
+                        "setupRequired": "예약된 업데이트를 켜기 전에 Work의 초기 설정을 완료하세요.",
+                        "checkFailed": "지금은 예약이 가능한지 확인할 수 없습니다. 잠시 후 다시 시도하세요."
+                    }
                 },
                 "actions": {
                     "invalid": "잘못된 데이터",
@@ -12753,7 +12783,7 @@
             },
             "fields": {
                 "title": "제목",
-                "titlePlaceholder": "예: 월간 Stripe 수입 $1,000",
+                "titlePlaceholder": "예: 월간 Stripe 수입 {amount}",
                 "description": "설명",
                 "descriptionPlaceholder": "이 목표에 대한 추가 설명(선택 사항)",
                 "goalKind": "목표 종류",
@@ -12912,7 +12942,7 @@
             "loop": {
                 "archived": "보관됨",
                 "iteration": "{n}번째 반복",
-                "spent": "{cap} 중 {spent} 지출",
+                "spent": "지출 {spent} / {cap}",
                 "uncapped": "한도 없음",
                 "nudgeLabel": "실행 중인 세션에 방향 제시",
                 "nudgePlaceholder": "먼저 요금제 페이지 문구에 집중해 주세요…",
@@ -15514,9 +15544,9 @@
         },
         "licenceNotice": {
             "overLicence": "멤버가 {used, number}명입니다. 라이선스는 {covered, number}명까지 적용됩니다.",
-            "overLicenceDetail": "{gap, plural, other {멤버 #명}} 추가: 멤버 1명당 월 ${price, number}입니다.",
+            "overLicenceDetail": "{gap, plural, other {멤버 #명}} 추가: 멤버 1명당 월 {price}입니다.",
             "noLicence": "멤버가 {used, number}명입니다. AGPL에 따라 무료입니다.",
-            "noLicenceDetail": "업무용으로 운영하시나요? 라이선스에는 멤버 {included, number}명이 포함되며, 추가 멤버 1명당 월 ${price, number}입니다.",
+            "noLicenceDetail": "업무용으로 운영하시나요? 라이선스에는 멤버 {included, number}명이 포함되며, 추가 멤버 1명당 월 {price}입니다.",
             "addMembers": "멤버 추가",
             "seeLicences": "라이선스 보기",
             "opensInNewTab": "(새 탭에서 열림)",
@@ -15655,7 +15685,7 @@
             "resetPasswordFailed": "비밀번호 재설정 실패",
             "magicLinkFailed": "로그인 링크를 보내지 못했습니다",
             "magicLinkInvalid": "로그인 링크가 유효하지 않거나 만료되었습니다",
-            "resendVerificationFailed": "인증 이메일을 보내지 못했습니다"
+            "resendVerificationFailed": "확인 이메일을 보내지 못했습니다"
         }
     },
     "actions": {
@@ -15767,8 +15797,8 @@
             },
             "emailVerification": {
                 "notAuthenticated": "인증되지 않음",
-                "sent": "인증 이메일이 발송되었습니다",
-                "sendFailed": "인증 이메일 발송 실패"
+                "sent": "확인 이메일이 발송되었습니다",
+                "sendFailed": "확인 이메일 발송 실패"
             }
         },
         "deploy": {
@@ -15877,6 +15907,7 @@
             },
             "uploadingPercent": "업로드 중: {progress}퍼센트",
             "uploadFailed": "업로드 실패",
+            "tooLarge": "파일이 {size} 한도를 초과합니다",
             "attachButton": "첨부 파일 추가",
             "attachTitle": "이미지, 파일 또는 폴더 추가",
             "attachTitleWithRepo": "이미지, 파일, 폴더 또는 GitHub 저장소 추가",
@@ -16090,6 +16121,8 @@
                     "user_already_a_member": "해당 사용자는 이미 이 조직의 멤버입니다.",
                     "invalid_email": "유효한 이메일 주소가 아닌 것 같습니다.",
                     "organization_has_no_tenant": "이 조직은 아직 설정이 완료되지 않아 멤버를 받을 수 없습니다.",
+                    "seat_limit_reached": "요금제의 모든 좌석이 사용 중입니다. 결제에서 좌석을 추가하거나 멤버를 제거하거나 에이전트를 보관해 좌석을 비운 뒤 초대를 다시 보내세요.",
+                    "forbidden": "이 조직의 관리자만 사람을 초대할 수 있습니다. 관리자에게 초대를 보내 달라고 요청하세요.",
                     "unknown": "초대를 보내지 못했습니다. 다시 시도하세요.",
                     "removeFailed": "해당 멤버를 제거하지 못했습니다. 다시 시도하세요.",
                     "revokeFailed": "해당 초대를 취소하지 못했습니다. 다시 시도하세요."

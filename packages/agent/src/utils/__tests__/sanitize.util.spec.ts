@@ -9,6 +9,8 @@ import {
     sanitizeStringArray,
     withoutNulCharacters,
     optionalTextWithoutNul,
+    withNulCharactersMarked,
+    optionalTextWithNulMarked,
     type SanitizeTextOptions,
 } from '../sanitize.util';
 
@@ -333,5 +335,28 @@ describe('optionalTextWithoutNul', () => {
 
     it.each([null, undefined])('leaves %s as it is', (absent) => {
         expect(optionalTextWithoutNul(absent)).toBe(absent);
+    });
+});
+
+describe('withNulCharactersMarked', () => {
+    it('replaces every NUL character with U+FFFD and keeps the length', () => {
+        const marked = withNulCharactersMarked('ow\u0000ner@example.com\u0000');
+        expect(marked).toBe('ow\ufffdner@example.com\ufffd');
+        expect(marked).toHaveLength('ow\u0000ner@example.com\u0000'.length);
+    });
+
+    it('keeps line breaks, tabs and every other character', () => {
+        const text = 'Ada <ada@example.com>\n\t\u00e9';
+        expect(withNulCharactersMarked(text)).toBe(text);
+    });
+});
+
+describe('optionalTextWithNulMarked', () => {
+    it('replaces every NUL character in a text', () => {
+        expect(optionalTextWithNulMarked('id\u0000@example.com')).toBe('id\ufffd@example.com');
+    });
+
+    it.each([null, undefined])('leaves %s as it is', (absent) => {
+        expect(optionalTextWithNulMarked(absent)).toBe(absent);
     });
 });

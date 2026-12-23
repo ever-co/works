@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Cpu, Laptop, RefreshCw, Server } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { ROUTES } from '@/lib/constants';
@@ -75,6 +75,7 @@ export function RunnerStatusPill({
     onInteraction,
 }: RunnerStatusPillProps) {
     const t = useTranslations('dashboard.runner');
+    const locale = useLocale();
     const { status, error, refresh } = useRunnerStatusPolling(initialStatus);
     // Fleet hub (FL-01, FR-12): Manage opens the hub when it is on, Settings → Fleet otherwise.
     const fleetHubEnabled = useFleetHubEnabled();
@@ -212,7 +213,7 @@ export function RunnerStatusPill({
                         {status.nodes.map((node) => {
                             const state = runnerRowState(node);
                             const seen = relativeTimeParts(node.lastHeartbeatAt);
-                            const disk = formatBytes(node.diskFreeBytes);
+                            const disk = formatBytes(node.diskFreeBytes, locale);
                             return (
                                 <li
                                     key={node.id}

@@ -1,0 +1,46 @@
+import type { TaskRefusalCode } from '@ever-works/contracts';
+
+/**
+ * The translated text for a Task refusal the API marked with a stable `code`, as a key under
+ * `dashboard.tasksPage.refusal`. A refusal without a code, or with a code this list does not
+ * know, gets no key: the page keeps the text it showed before.
+ */
+const REFUSAL_TEXT_KEYS = {
+    TASK_BLOCKERS_OPEN: 'blockersOpen',
+    TASK_MOVE_NOT_ALLOWED: 'moveNotAllowed',
+    TASK_NOT_PERMITTED: 'notPermitted',
+} as const satisfies Partial<Record<TaskRefusalCode, string>>;
+
+type KnownRefusalCode = keyof typeof REFUSAL_TEXT_KEYS;
+
+export type TaskRefusalTextKey = (typeof REFUSAL_TEXT_KEYS)[KnownRefusalCode];
+
+function isKnownRefusalCode(code: string): code is KnownRefusalCode {
+    return Object.hasOwn(REFUSAL_TEXT_KEYS, code);
+}
+
+export function taskRefusalTextKey(code: string | undefined): TaskRefusalTextKey | undefined {
+    if (!code) return undefined;
+    if (!isKnownRefusalCode(code)) return undefined;
+    return REFUSAL_TEXT_KEYS[code];
+}
+
+interface TaskRefusal {
+    readonly code?: string;
+    readonly message?: string;
+}
+
+/**
+ * The text a page shows for a refused move: the translated text of its code, else the server's
+ * own reason, else the page's own text.
+ */
+export function taskRefusalText(
+    refusal: TaskRefusal | null | undefined,
+    translate: (key: TaskRefusalTextKey) => string,
+    pageText: string,
+): string {
+    const key = taskRefusalTextKey(refusal?.code);
+    if (key) return translate(key);
+    if (refusal?.message) return refusal.message;
+    return pageText;
+}

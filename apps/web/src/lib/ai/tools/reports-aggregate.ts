@@ -37,6 +37,35 @@ export function toArray(data: unknown): Record<string, unknown>[] {
     return [];
 }
 
+const RECORD_ID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+/** The id of a record. An id with a meaning, such as `openrouter`, is not one. */
+export function isRecordId(value: unknown): boolean {
+    return typeof value === 'string' && RECORD_ID.test(value);
+}
+
+const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
+
+/** A point in time the way the API sends it: `2026-12-01T00:00:00.000Z`. */
+export function isInstant(value: unknown): value is string {
+    if (typeof value !== 'string' || !INSTANT.test(value)) return false;
+    return !Number.isNaN(Date.parse(value));
+}
+
+function timeOf(value: unknown): number {
+    return isInstant(value) ? Date.parse(value) : Number.MAX_SAFE_INTEGER;
+}
+
+/** Oldest first when the field holds times, so that the days of a chart follow each other. */
+export function inOrderOfTime(
+    rows: Record<string, unknown>[],
+    field: string,
+): Record<string, unknown>[] {
+    const holdsTimes = rows.some((row) => isInstant(row[field]));
+    if (!holdsTimes) return rows;
+    return [...rows].sort((a, b) => timeOf(a[field]) - timeOf(b[field]));
+}
+
 export function labelize(value: unknown): string {
     if (value === undefined || value === null || value === '') return 'Unknown';
     return String(value)

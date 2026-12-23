@@ -90,53 +90,64 @@ describe('computer-state.shared', () => {
             },
         ];
         for (const variant of variants) {
-            expect(sentences[computerStateCopy(variant).sentenceKey]).toBeTruthy();
+            expect(sentences[computerStateCopy(variant, 'en').sentenceKey]).toBeTruthy();
         }
     });
 
     it('busy names its job count, or says only "Busy" when the count is unknown', () => {
         expect(
-            computerStateCopy({ state: 'busy', params: { jobs: 2 }, action: null }),
+            computerStateCopy({ state: 'busy', params: { jobs: 2 }, action: null }, 'en'),
         ).toMatchObject({
             sentenceKey: 'busy',
             values: { jobs: 2 },
         });
-        expect(computerStateCopy({ state: 'busy', params: {}, action: null }).sentenceKey).toBe(
-            'busyNoCount',
-        );
+        expect(
+            computerStateCopy({ state: 'busy', params: {}, action: null }, 'en').sentenceKey,
+        ).toBe('busyNoCount');
     });
 
     it('offline carries the last beat for "last seen …", or the bare word without one', () => {
         expect(
-            computerStateCopy({
-                state: 'offline',
-                params: { lastSeenAt: '2026-10-18T07:00:00.000Z' },
-                action: null,
-            }).values,
+            computerStateCopy(
+                {
+                    state: 'offline',
+                    params: { lastSeenAt: '2026-10-18T07:00:00.000Z' },
+                    action: null,
+                },
+                'en',
+            ).values,
         ).toEqual({ lastSeenAt: '2026-10-18T07:00:00.000Z' });
         expect(
-            computerStateCopy({ state: 'offline', params: { lastSeenAt: null }, action: null })
-                .sentenceKey,
+            computerStateCopy(
+                { state: 'offline', params: { lastSeenAt: null }, action: null },
+                'en',
+            ).sentenceKey,
         ).toBe('offlineNever');
     });
 
     it('throttled picks the dimension sentence and formats the disk pair in binary bytes', () => {
         expect(
-            computerStateCopy({
-                state: 'throttled',
-                params: { dimension: 'cpu', value: 92, limit: 85 },
-                action: null,
-            }),
+            computerStateCopy(
+                {
+                    state: 'throttled',
+                    params: { dimension: 'cpu', value: 92, limit: 85 },
+                    action: null,
+                },
+                'en',
+            ),
         ).toMatchObject({ sentenceKey: 'throttledCpu', values: { value: 92, limit: 85 } });
         expect(
-            computerStateCopy({
-                state: 'throttled',
-                params: { dimension: 'disk', value: 3 * GIB, limit: 5 * GIB },
-                action: null,
-            }).values,
+            computerStateCopy(
+                {
+                    state: 'throttled',
+                    params: { dimension: 'disk', value: 3 * GIB, limit: 5 * GIB },
+                    action: null,
+                },
+                'en',
+            ).values,
         ).toEqual({ value: '3 GiB', limit: '5 GiB' });
         expect(
-            computerStateCopy({ state: 'throttled', params: { reason: 'x' }, action: null }),
+            computerStateCopy({ state: 'throttled', params: { reason: 'x' }, action: null }, 'en'),
         ).toMatchObject({
             sentenceKey: 'throttled',
             values: { reason: 'x' },
@@ -157,6 +168,7 @@ describe('computer-state.shared', () => {
                     },
                 ],
             }),
+            'en',
             { now: Date.parse('2026-10-18T09:41:00Z') },
         );
         expect(copy).toMatchObject({
@@ -168,21 +180,22 @@ describe('computer-state.shared', () => {
     });
 
     it('quarantined carries the machine command as its fix', () => {
-        expect(computerStateCopyFor(node({ workerState: 'quarantined' })).action).toEqual({
+        expect(computerStateCopyFor(node({ workerState: 'quarantined' }), 'en').action).toEqual({
             kind: 'copy-command',
             command: FLEET_NODE_CLEAR_QUARANTINE_COMMAND,
         });
     });
 
     it('formats bytes in binary units and never turns an unknown figure into 0', () => {
-        expect(formatBinaryBytes(6 * GIB)).toBe('6 GiB');
-        expect(formatBinaryBytes(1.5 * GIB)).toBe('1.5 GiB');
-        expect(formatBinaryBytes(118 * GIB)).toBe('118 GiB');
-        expect(formatBinaryBytes(512 * 1024 ** 2)).toBe('512 MiB');
-        expect(formatBinaryBytes(null)).toBeNull();
-        expect(formatBinaryBytes(-1)).toBeNull();
-        expect(formatMiB(9523)).toBe('9.3 GiB');
-        expect(formatMiB(undefined)).toBeNull();
+        expect(formatBinaryBytes(6 * GIB, 'en')).toBe('6 GiB');
+        expect(formatBinaryBytes(1.5 * GIB, 'en')).toBe('1.5 GiB');
+        expect(formatBinaryBytes(118 * GIB, 'en')).toBe('118 GiB');
+        expect(formatBinaryBytes(512 * 1024 ** 2, 'en')).toBe('512 MiB');
+        expect(formatBinaryBytes(null, 'en')).toBeNull();
+        expect(formatBinaryBytes(-1, 'en')).toBeNull();
+        expect(formatMiB(9523, 'en')).toBe('9.3 GiB');
+        expect(formatMiB(9523, 'uk')).toBe('9,3 ГіБ');
+        expect(formatMiB(undefined, 'en')).toBeNull();
     });
 
     it('uptime reads as days and hours, hours and minutes, or minutes', () => {

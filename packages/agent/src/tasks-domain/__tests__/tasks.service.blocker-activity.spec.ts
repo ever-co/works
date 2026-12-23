@@ -71,7 +71,12 @@ describe('TasksService.removeBlocker activity row', () => {
             actionType: ActivityActionType.TASK_BLOCKER_REMOVED,
             status: ActivityStatus.COMPLETED,
             summary: `Task ${TASK_ID} — ${ActivityActionType.TASK_BLOCKER_REMOVED}`,
-            details: { blockId: BLOCK_ID, resourceType: 'task', resourceId: TASK_ID },
+            details: {
+                blockId: BLOCK_ID,
+                title: 'Ship the release notes',
+                resourceType: 'task',
+                resourceId: TASK_ID,
+            },
         });
     });
 
@@ -83,6 +88,7 @@ describe('TasksService.removeBlocker activity row', () => {
         expect(log.mock.calls[0][0].details).toEqual({
             blockId: BLOCK_ID,
             blockedByTaskId: 'task-2',
+            title: 'Ship the release notes',
             resourceType: 'task',
             resourceId: TASK_ID,
         });

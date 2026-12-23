@@ -18,6 +18,7 @@ const PATHS = [
 /** Step names these languages write the same way as English. */
 const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'dashboard.aiChat.changeCard.stepBuild': ['de', 'fr', 'id', 'it', 'nl', 'pt'],
+    'dashboard.aiChat.changeCard.stepDeployment': ['nl'],
     'dashboard.aiChat.changeCard.stepLive': ['de', 'nl'],
     'dashboard.aiChat.changeCard.stepPullRequest': ['nl', 'vi'],
 };

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     Bot,
     ChevronRight,
@@ -32,6 +32,7 @@ import type {
     MemoryFolderSyncRepo,
     MemoryFolderTreeResponse,
 } from '@/lib/api/memory-files-types';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * Memory Files — the "Files" area of /memory.
@@ -62,15 +63,16 @@ import type {
 
 type ScopeFilter = 'all' | 'global' | 'agents';
 
-function formatSize(bytes: number | null): string {
+function formatSize(bytes: number | null, locale: string): string {
     if (bytes === null || !Number.isFinite(bytes) || bytes < 0) return '—';
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    if (bytes < 1024) return sizeText(bytes, 'B', locale);
+    if (bytes < 1024 * 1024) return sizeText(Math.round(bytes / 1024), 'KB', locale);
+    return sizeText(bytes / (1024 * 1024), 'MB', locale, 1);
 }
 
 export function MemoryFilesPanel() {
     const t = useTranslations('dashboard.memoryPage.files');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
     // Download is a navigation, so the tab's workspace rides on the href.
     const workspace = useWorkspaceScope();
@@ -754,7 +756,7 @@ export function MemoryFilesPanel() {
                                             </span>
                                         </td>
                                         <td className="py-2 pr-3 text-text-muted dark:text-text-muted-dark">
-                                            {formatSize(row.size)}
+                                            {formatSize(row.size, locale)}
                                         </td>
                                         <td className="py-2 pr-3 text-text-muted dark:text-text-muted-dark">
                                             {dateTimeText(row.updatedAt, SHORT_DATE)}

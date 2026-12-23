@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     Archive,
     ArrowDownToLine,
@@ -699,8 +699,9 @@ function CodeFolders({
 }) {
     const t = useTranslations('fleet.checkouts.codeFolders');
     const tAge = useTranslations('fleet.checkouts');
+    const locale = useLocale();
     const folders = meta?.codeFolders ?? null;
-    const total = formatCheckoutSize(meta?.totalSizeBytes ?? totalCheckoutBytes(rows));
+    const total = formatCheckoutSize(meta?.totalSizeBytes ?? totalCheckoutBytes(rows), locale);
     const discovered = rows.filter((row) => row.kind === 'discovered').length;
     return (
         <div
@@ -785,10 +786,11 @@ function CheckoutRow({
     onCancelDelete: () => void;
 }) {
     const t = useTranslations('fleet.checkouts');
+    const locale = useLocale();
     const online = isComputerOnline(node);
     const context = { node };
     const dimmed = !online || row.state === 'missing';
-    const size = formatCheckoutSize(row.sizeBytes);
+    const size = formatCheckoutSize(row.sizeBytes, locale);
     const actions = checkoutRowActions(row);
     const ago = (iso: string | null) => formatAge(t, now === null ? null : ageParts(iso, now));
 

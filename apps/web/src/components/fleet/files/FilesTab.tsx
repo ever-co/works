@@ -391,7 +391,7 @@ export default function FilesTab({ node }: FleetComputerTabProps) {
         xhr.onerror = () => {
             const message = t('operations.interrupted', {
                 node: node.name,
-                moved: formatFileBytes(upload.loaded),
+                moved: formatFileBytes(upload.loaded, locale),
             });
             patch({ state: 'failed', message });
             setAnnouncement(message);
@@ -614,7 +614,7 @@ export default function FilesTab({ node }: FleetComputerTabProps) {
           ].join(', ')
         : '';
     const current = transfers?.transfers.find((view) => view.state === 'running') ?? null;
-    const today = formatFileBytes(transfers?.todayBytes ?? 0);
+    const today = formatFileBytes(transfers?.todayBytes ?? 0, locale);
     const tooMany = selectionTooLarge(selection.length);
 
     return (
@@ -757,7 +757,7 @@ export default function FilesTab({ node }: FleetComputerTabProps) {
                         {selection.length > 0
                             ? t('actions.selected', {
                                   count: selection.length,
-                                  size: formatFileBytes(selectionBytes),
+                                  size: formatFileBytes(selectionBytes, locale),
                               })
                             : t('grid.keyboardHint')}
                     </span>
@@ -863,7 +863,10 @@ export default function FilesTab({ node }: FleetComputerTabProps) {
                     </p>
                     <p>
                         {current
-                            ? t('footer.cost', { current: formatFileBytes(current.bytes), today })
+                            ? t('footer.cost', {
+                                  current: formatFileBytes(current.bytes, locale),
+                                  today,
+                              })
                             : t('footer.costIdle', { today })}
                     </p>
                 </footer>
