@@ -38,7 +38,6 @@ const ENGLISH = new Map(textsOf(readLocaleBundle('en')));
 function textsWhereEnglishSays(locale: string, english: RegExp): [string, string][] {
     return textsOf(readLocaleBundle(locale))
         .filter(([path]) => !path.startsWith(LEFT_OUT))
-        .filter(([path, text]) => text !== ENGLISH.get(path))
         .filter(([path]) => english.test(ENGLISH.get(path) ?? ''));
 }
 

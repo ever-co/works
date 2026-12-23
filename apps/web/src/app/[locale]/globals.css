@@ -585,6 +585,11 @@ select:-webkit-autofill:focus {
         direction: ltr;
         unicode-bidi: isolate;
     }
+    /* A browser centres the heading of a column while its row has no side, and "start" counts
+       as none. */
+    .text-start th {
+        text-align: inherit;
+    }
     /* A name chooses its reading order, so it is cut at its end, and stays on the side of the
        text around it. A <pre> and a field stand on the side of their own language. */
     [dir='auto']:not(pre, input, textarea),
@@ -732,6 +737,9 @@ select:-webkit-autofill:focus {
     inset: 0;
     background: linear-gradient(90deg, transparent 0%, var(--gp-bar-shimmer) 50%, transparent 100%);
     animation: gp-shimmer 2.4s ease-in-out infinite;
+}
+[dir='rtl'] .gp-shimmer {
+    animation-direction: reverse;
 }
 
 /* Entrance animation for progress sections */

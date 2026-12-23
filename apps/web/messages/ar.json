@@ -5293,6 +5293,18 @@
                     "signInRefused": "تم رفض تسجيل الدخول باستخدام {provider}",
                     "appReadAppWorks": "قرأ {app} الـ App Works الخاصة بك",
                     "providerSettingsChanged": "تم تغيير إعدادات {provider}"
+                },
+                "knowledge": {
+                    "moved": "{title}: نُقل من {from} إلى {to}",
+                    "edited": "{title}: تم التعديل",
+                    "archived": "{title}: تمت الأرشفة",
+                    "unarchived": "{title}: تم إلغاء الأرشفة",
+                    "deleted": "{title}: تم الحذف",
+                    "createdFromUpload": "{title}: أُنشئ من ملف مرفوع",
+                    "filed": "{title}: صُنّف في مجلد",
+                    "unfiled": "{title}: أُزيل من المجلد",
+                    "exported": "{title}: تم التصدير",
+                    "linksUpdated": "{title}: حُدّثت الروابط في {count, plural, zero {# مستند} one {مستند واحد} two {مستندين} few {# مستندات} many {# مستندًا} other {# مستند}}"
                 }
             },
             "pagination": {
@@ -13082,7 +13094,7 @@
             },
             "fields": {
                 "title": "العنوان",
-                "titlePlaceholder": "مثال: دخل شهري من Stripe بقيمة {amount}",
+                "titlePlaceholder": "مثال: {amount} شهريًا من Stripe",
                 "description": "الوصف",
                 "descriptionPlaceholder": "سياق اختياري لهذا الهدف",
                 "goalKind": "نوع الهدف",

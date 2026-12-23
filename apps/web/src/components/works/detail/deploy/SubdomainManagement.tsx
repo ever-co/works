@@ -160,7 +160,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                                 rel="noopener noreferrer"
                                                 className="inline-flex items-center gap-1.5 font-mono text-sm text-primary dark:text-primary-dark hover:underline break-all"
                                             >
-                                                {state.fqdn}
+                                                <bdi dir="ltr">{state.fqdn}</bdi>
                                                 <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                                                 <span className="sr-only">
                                                     {t('openLink', { url: state.url })}
@@ -168,7 +168,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                             </a>
                                         ) : (
                                             <span className="font-mono text-sm text-text dark:text-text-dark break-all">
-                                                {state.fqdn}
+                                                <bdi dir="ltr">{state.fqdn}</bdi>
                                             </span>
                                         )}
                                         {state.recordOk ? (
@@ -240,7 +240,7 @@ function SubdomainManagementContent({ work }: SubdomainManagementProps) {
                                             ) : (
                                                 <Save className="w-4 h-4" />
                                             )}
-                                            <span className="ml-1">{t('saveButton')}</span>
+                                            <span className="ms-1">{t('saveButton')}</span>
                                         </Button>
                                     </div>
                                     <p className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark">

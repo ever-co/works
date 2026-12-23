@@ -281,7 +281,8 @@ email follows **Email me budget alerts** under **Budget alert emails** in your p
 so you never get the same alert twice.
 
 Each email's subject is `[<app name>] <title>`. When the notification points at a page, its button opens that page in the web app,
-and every email links to **Settings → Notifications**.
+and every email links to **Settings → Notifications**. The email is written in the language you chose for Ever Works; the title
+and message of the notification itself stay in English.
 
 ## Event subscriptions: which event goes where
 

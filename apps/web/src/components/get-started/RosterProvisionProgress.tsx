@@ -163,7 +163,7 @@ export function RosterProvisionProgress({
                             <OutcomeIcon outcome={lane.outcome} />
                             {lane.finalName ?? lane.requestedName}
                         </span>
-                        <span className="text-xs text-text-muted dark:text-text-muted-dark text-right">
+                        <span className="text-xs text-text-muted dark:text-text-muted-dark text-end">
                             {outcomeLabel(lane)}
                         </span>
                     </li>

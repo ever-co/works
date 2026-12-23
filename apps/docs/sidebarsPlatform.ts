@@ -120,6 +120,7 @@ const sidebars: SidebarsConfig = {
 				// Goals rather than with the other Work kinds.
 				'features/campaigns',
 				'features/tasks',
+				'features/recurring-tasks',
 				// The webhook-to-Task edge of Tasks: a signed HTTPS call or a
 				// matched platform event spawns a Task and hands it to an
 				// Agent, so it sits between the two pages it joins.

@@ -5293,6 +5293,18 @@
                     "signInRefused": "Anmeldung mit {provider} abgelehnt",
                     "appReadAppWorks": "{app} hat Ihre App Works gelesen",
                     "providerSettingsChanged": "Einstellungen von {provider} geändert"
+                },
+                "knowledge": {
+                    "moved": "{title}: Verschoben von {from} nach {to}",
+                    "edited": "{title}: Bearbeitet",
+                    "archived": "{title}: Archiviert",
+                    "unarchived": "{title}: Aus dem Archiv geholt",
+                    "deleted": "{title}: Gelöscht",
+                    "createdFromUpload": "{title}: Aus einer hochgeladenen Datei erstellt",
+                    "filed": "{title}: In einem Ordner abgelegt",
+                    "unfiled": "{title}: Aus dem Ordner entfernt",
+                    "exported": "{title}: Exportiert",
+                    "linksUpdated": "{title}: Links in {count, plural, one {# Dokument} other {# Dokumenten}} aktualisiert"
                 }
             },
             "pagination": {
@@ -13082,7 +13094,7 @@
             },
             "fields": {
                 "title": "Titel",
-                "titlePlaceholder": "z. B. monatliche Stripe-Einnahmen von {amount}",
+                "titlePlaceholder": "z. B. Stripe: {amount}/Monat",
                 "description": "Beschreibung",
                 "descriptionPlaceholder": "Optionaler Kontext zu diesem Ziel",
                 "goalKind": "Art des Ziels",

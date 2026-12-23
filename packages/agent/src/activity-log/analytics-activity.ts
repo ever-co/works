@@ -19,8 +19,24 @@ function writerStoredTitle(actionType: string, details: Record<string, unknown>)
     return isCreatedRow && namesSlug;
 }
 
+/** Knowledge rows keep the document's title for the app's own pages only. */
+function isKnowledgeRow(actionType: string): boolean {
+    return actionType.startsWith('kb_');
+}
+
+function titleKeptForTheApp(actionType: string, details: Record<string, unknown>): boolean {
+    if (isKnowledgeRow(actionType)) {
+        return true;
+    }
+    const isTaskRow = details.resourceType === 'task';
+    if (!isTaskRow) {
+        return false;
+    }
+    return !writerStoredTitle(actionType, details);
+}
+
 /**
- * The record as the analytics receive it. Task rows keep the Task's title for the app's own
+ * The record as the analytics receive it. Task and knowledge rows keep a title for the app's own
  * pages, but an analytics event carries it only where the writer stored it itself, as before.
  * A record with nothing to leave out is returned as the same object.
  */
@@ -29,12 +45,11 @@ export function analyticsActivityOf(activity: ActivityLog): ActivityLog {
     if (!isRecord(details)) {
         return activity;
     }
-    const isTaskRow = details.resourceType === 'task';
     const hasTitle = Object.prototype.hasOwnProperty.call(details, 'title');
-    if (!isTaskRow || !hasTitle) {
+    if (!hasTitle) {
         return activity;
     }
-    if (writerStoredTitle(activity.actionType, details)) {
+    if (!titleKeptForTheApp(activity.actionType, details)) {
         return activity;
     }
     const withoutTitle = { ...details };
