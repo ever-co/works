@@ -9693,7 +9693,7 @@
                             "addLink": "إضافة رابط",
                             "noLinks": "لا توجد روابط مخصصة مضافة",
                             "labelPlaceholder": "تسمية الرابط",
-                            "pathPlaceholder": "/about",
+                            "pathPlaceholder": "/about أو https://...",
                             "targetSelf": "نفس التبويب",
                             "targetBlank": "تبويب جديد"
                         }

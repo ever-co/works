@@ -9693,7 +9693,7 @@
                             "addLink": "הוסף קישור",
                             "noLinks": "לא נוספו קישורים מותאמים",
                             "labelPlaceholder": "תווית קישור",
-                            "pathPlaceholder": "/about",
+                            "pathPlaceholder": "/about או https://...",
                             "targetSelf": "לשונית זהה",
                             "targetBlank": "לשונית חדשה"
                         }
