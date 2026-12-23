@@ -219,7 +219,9 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                         </h3>
                         <ul className="list-disc list-inside text-sm space-y-1.5">
                             {preview.errors.map((err, i) => (
-                                <li key={i}>{err}</li>
+                                <li key={i}>
+                                    <span dir="auto">{err}</span>
+                                </li>
                             ))}
                         </ul>
                     </div>
@@ -445,7 +447,7 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                                     className="flex items-start gap-2 text-text-muted dark:text-text-muted-dark"
                                 >
                                     <span className="mt-1.5 w-1 h-1 rounded-full bg-warning shrink-0" />
-                                    {w}
+                                    <span dir="auto">{w}</span>
                                 </li>
                             ))}
                         </ul>
@@ -466,7 +468,7 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                                     className="flex items-start gap-2 text-text-muted dark:text-text-muted-dark"
                                 >
                                     <span className="mt-1.5 w-1 h-1 rounded-full bg-destructive shrink-0" />
-                                    {e}
+                                    <span dir="auto">{e}</span>
                                 </li>
                             ))}
                         </ul>
