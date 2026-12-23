@@ -1107,6 +1107,52 @@ export class AgentRepository {
     }
 
     /**
+     * Active Agents with a scheduled heartbeat and no next slot. Only an
+     * active Agent gets a slot when its cadence is saved, so a schedule saved
+     * while the Agent ran, and missed by its release, left it scheduled with
+     * nothing due: the due scan needs a slot, and the Agent never ran again.
+     * A halted Agent, a paused heartbeat and a manual cadence are not listed.
+     */
+    async findScheduledWithoutSlot(limit: number): Promise<Agent[]> {
+        return this.repository
+            .createQueryBuilder('agent')
+            .where('agent.status = :active', { active: AgentStatus.ACTIVE })
+            .andWhere('agent.heartbeatPausedAt IS NULL')
+            .andWhere('agent.haltReason IS NULL')
+            .andWhere('agent.heartbeatCadence IS NOT NULL')
+            .andWhere("agent.heartbeatCadence != 'manual'")
+            .andWhere('agent.nextHeartbeatAt IS NULL')
+            .orderBy('agent.id', 'ASC')
+            .take(limit)
+            .getMany();
+    }
+
+    /**
+     * Give an Agent listed by {@link findScheduledWithoutSlot} its slot back.
+     * The same guards, plus the cadence it was listed with, so it loses
+     * cleanly to a claim, a pause, a halt, a saved cadence or a sweep that
+     * got there first. `false` when it lost.
+     */
+    async restoreLostSlot(
+        agentId: string,
+        cadence: string,
+        nextHeartbeatAt: Date,
+    ): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Agent)
+            .set({ nextHeartbeatAt, updatedAt: new Date() })
+            .where('id = :id', { id: agentId })
+            .andWhere('status = :active', { active: AgentStatus.ACTIVE })
+            .andWhere('nextHeartbeatAt IS NULL')
+            .andWhere('heartbeatPausedAt IS NULL')
+            .andWhere('haltReason IS NULL')
+            .andWhere('heartbeatCadence = :cadence', { cadence })
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
      * Put an Agent found by {@link findStuckRunning} back to `active` with its
      * next slot, in one write that applies only while it is still stuck: an
      * Agent archived meanwhile, released by its late worker, or claimed again
