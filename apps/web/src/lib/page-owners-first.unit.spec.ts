@@ -41,6 +41,15 @@ describe('withPagesFirst', () => {
 
         expect(withPagesFirst(only)).toEqual(only);
     });
+
+    it.each([
+        ['node', { node: [] }],
+        ['node', {}],
+        ['node.40bb.workers', { node: { '40bb': { workers: [CHAT, ITEMS] } } }],
+        ['node.40bb.workers', { node: { '40bb': {} } }],
+    ])('stops the build when "%s" is not an object any more', (name, changed) => {
+        expect(() => withPagesFirst(changed as never)).toThrow(`"${name}" is not an object`);
+    });
 });
 
 describe('the build of the web app', () => {

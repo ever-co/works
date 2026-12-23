@@ -34,8 +34,20 @@ function isRouteHandler(owner: string): boolean {
     return owner.endsWith('/route');
 }
 
+/** An array would pass as an object below, and the app would start with a list it cannot read. */
+function assertPlainObject(value: unknown, name: string): void {
+    const isPlainObject = Object.prototype.toString.call(value) === '[object Object]';
+    if (isPlainObject) return;
+    throw new Error(
+        `Next.js changed its list of Server Actions: "${name}" is not an object. ` +
+            'Adapt src/lib/page-owners-first.ts to the new form.',
+    );
+}
+
 export function withPagesFirst(list: ServerActionList): ServerActionList {
+    assertPlainObject(list.node, 'node');
     const node = Object.entries(list.node).map(([id, action]) => {
+        assertPlainObject(action.workers, `node.${id}.workers`);
         const owners = Object.entries(action.workers);
         const pages = owners.filter(([owner]) => !isRouteHandler(owner));
         const routes = owners.filter(([owner]) => isRouteHandler(owner));
