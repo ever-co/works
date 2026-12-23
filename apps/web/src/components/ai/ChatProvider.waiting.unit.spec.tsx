@@ -190,4 +190,55 @@ describe('the first message of a chat, while its conversation is still being cre
         ]);
         expect(thread()).toBe('How is my fleet? | A suggestion');
     });
+
+    describe('and a second one behind it', () => {
+        /** Both messages wait, the conversation opens, and the answer to the first one takes its time. */
+        async function firstAnswerRuns() {
+            const conversation = slowConversation();
+            let answered = () => {};
+            chat.send.mockImplementationOnce(async (message) => {
+                chat.set([...chat.read(), message]);
+                await new Promise<void>((resolve) => (answered = resolve));
+            });
+            await type('How is my fleet?');
+            fireEvent.click(screen.getByText('suggestion'));
+            await conversation.opens();
+            return { answered: () => act(async () => answered()) };
+        }
+        const sent = () => chat.send.mock.calls.map(([message]) => message.parts[0].text);
+
+        it('waits for the answer to the first one', async () => {
+            const first = await firstAnswerRuns();
+            expect(sent()).toEqual(['How is my fleet?']);
+            expect(thread()).toBe('How is my fleet? | A suggestion');
+
+            await first.answered();
+            expect(sent()).toEqual(['How is my fleet?', 'A suggestion']);
+            expect(thread()).toBe('How is my fleet? | A suggestion');
+        });
+
+        it('comes back when the person stops the first answer', async () => {
+            const first = await firstAnswerRuns();
+            fireEvent.click(screen.getByRole('button', { name: 'Stop generating' }));
+            await first.answered();
+            expect(sent()).toEqual(['How is my fleet?']);
+            expect(field().value).toBe('A suggestion');
+        });
+
+        it('keeps its place when a third one is sent during the first answer', async () => {
+            const first = await firstAnswerRuns();
+            fireEvent.click(screen.getByText('suggestion'));
+            await first.answered();
+            expect(sent()).toEqual(['How is my fleet?', 'A suggestion', 'A suggestion']);
+        });
+
+        it('does not hold up a new chat', async () => {
+            await firstAnswerRuns();
+            fireEvent.click(screen.getByText('new chat'));
+            createConversation.mockResolvedValue({ id: 'conversation-2' });
+            await type('Something else');
+            expect(sent()).toEqual(['How is my fleet?', 'Something else']);
+            expect(chat.send.mock.calls[1][1].body.conversationId).toBe('conversation-2');
+        });
+    });
 });
