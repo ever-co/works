@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { LineCounter, isMap, isScalar, isSeq, parse as parseYaml, parseDocument } from 'yaml';
 import type { AppSpec, AppSpecIssueCode, AppSpecSeverity } from '@ever-works/contracts';
 import {
@@ -900,6 +901,45 @@ describe('schema.md §22 — a failing and a passing fixture per rule', () => {
 // ---------------------------------------------------------------------------
 // R19 in blueprint mode (§22:473), the §12 invalid examples (ACC-03-49)
 // ---------------------------------------------------------------------------
+
+describe('R9 — generated samples against `validate.pattern`', () => {
+    function evaluatePattern(pattern: string): readonly AppSpecRuleFinding[] {
+        const document = fixture(
+            '    env:',
+            `        - { name: APP_SECRET, secret: true, generate: { kind: hex, bytes: 32 }, validate: { pattern: '${pattern}' } }`,
+        );
+        return runInNewContext('judge()', { judge: () => evaluate(document) }, { timeout: 5_000 });
+    }
+
+    it.each(['^[0-9a-f]{64}$', '^(?:[0-9a-f]{8}){8}$', '[0-9]', '^\\S+$', '^(?<key>\\w+)$'])(
+        'accepts %s, which finds a match in every sample',
+        (pattern) => {
+            expect(evaluatePattern(pattern)).toEqual([]);
+        },
+    );
+
+    it.each(['^[0-9a-f]{32}$', '^[A-Z]', '[g-z]', '\\s'])(
+        'reports %s, which finds none',
+        (pattern) => {
+            const findings = evaluatePattern(pattern);
+            expect(codesOf(findings)).toEqual(['generate_validate_conflict']);
+            expect(findings[0].path).toBe('spec.env[0].validate.pattern');
+        },
+    );
+
+    it('judges a pattern with a repeat inside a repeat', () => {
+        const findings = evaluatePattern('^(([0-9a-f])+)+[!]$');
+        expect(codesOf(findings)).toEqual(['generate_validate_conflict']);
+    });
+
+    it.each([
+        ['has a repeat the engine does not take', '^.{0,2000}[!]$'],
+        ['an editor may read in another way', '^[^\\p{L}]+$'],
+        ['is far larger than a sample', `^${'\\w{0,1000}'.repeat(40)}[!]$`],
+    ])('leaves out a pattern that %s', (_, pattern) => {
+        expect(evaluatePattern(pattern)).toEqual([]);
+    });
+});
 
 describe('R19 — severity depends on where it runs', () => {
     const tagOnly = fixture(
