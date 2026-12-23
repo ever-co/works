@@ -14582,6 +14582,24 @@
             "seeLicences": "라이선스 보기",
             "opensInNewTab": "(새 탭에서 열림)",
             "dismiss": "닫기"
+        },
+        "adminPluginAllowlist": {
+            "package": "패키지",
+            "source": "출처",
+            "saving": "저장 중…",
+            "enabled": "활성화",
+            "disabled": "비활성화됨",
+            "actions": "작업",
+            "remove": "제거",
+            "title": "플러그인 허용 목록",
+            "subtitle": "런타임 설치가 허용된 타사 패키지입니다(EW-693). 자사 <code>@ever-works/*</code> 플러그인은 항상 허용되며 여기에 표시되지 않습니다.",
+            "addTitle": "패키지 추가",
+            "packageName": "패키지 이름",
+            "versionRange": "버전 범위",
+            "submit": "허용 목록에 추가",
+            "required": "패키지 이름과 버전 범위는 필수입니다.",
+            "empty": "허용 목록이 아직 비어 있습니다. 위에서 패키지를 추가하세요.",
+            "confirmRemove": "허용 목록에서 \"{name}\"을(를) 제거할까요?"
         }
     },
     "layout": {

@@ -14582,6 +14582,24 @@
             "seeLicences": "Lisansları görüntüle",
             "opensInNewTab": "(yeni sekmede açılır)",
             "dismiss": "Kapat"
+        },
+        "adminPluginAllowlist": {
+            "package": "Paket",
+            "source": "Kaynak",
+            "saving": "Kaydediliyor…",
+            "enabled": "Etkin",
+            "disabled": "Devre dışı",
+            "actions": "Eylemler",
+            "remove": "Kaldır",
+            "title": "İzin verilen eklentiler listesi",
+            "subtitle": "Çalışma sırasında kurulmasına izin verilen üçüncü taraf paketler (EW-693). Kendi <code>@ever-works/*</code> eklentilerimize her zaman izin verilir ve bunlar burada listelenmez.",
+            "addTitle": "Paket ekle",
+            "packageName": "Paket adı",
+            "versionRange": "Sürüm aralığı",
+            "submit": "Listeye ekle",
+            "required": "Paket adı ve sürüm aralığı zorunludur.",
+            "empty": "Liste henüz boş. Yukarıdan bir paket ekleyin.",
+            "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?"
         }
     },
     "layout": {

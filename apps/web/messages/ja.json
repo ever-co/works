@@ -14582,6 +14582,24 @@
             "seeLicences": "ライセンスを確認",
             "opensInNewTab": "（新しいタブで開きます）",
             "dismiss": "閉じる"
+        },
+        "adminPluginAllowlist": {
+            "package": "パッケージ",
+            "source": "ソース",
+            "saving": "保存中…",
+            "enabled": "有効",
+            "disabled": "無効",
+            "actions": "操作",
+            "remove": "解除",
+            "title": "プラグインの許可リスト",
+            "subtitle": "実行時のインストールが許可されている、他社製のパッケージです (EW-693)。自社の <code>@ever-works/*</code> プラグインは常に許可されるため、ここには表示されません。",
+            "addTitle": "パッケージを追加",
+            "packageName": "パッケージ名",
+            "versionRange": "バージョン範囲",
+            "submit": "許可リストに追加",
+            "required": "パッケージ名とバージョン範囲は必須です。",
+            "empty": "許可リストはまだ空です。上でパッケージを追加してください。",
+            "confirmRemove": "「{name}」を許可リストから削除しますか？"
         }
     },
     "layout": {

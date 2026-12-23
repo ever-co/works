@@ -14582,6 +14582,24 @@
             "seeLicences": "Lihat lisensi",
             "opensInNewTab": "(terbuka di tab baru)",
             "dismiss": "Tutup"
+        },
+        "adminPluginAllowlist": {
+            "package": "Paket",
+            "source": "Sumber",
+            "saving": "Menyimpan…",
+            "enabled": "Diaktifkan",
+            "disabled": "Dinonaktifkan",
+            "actions": "Aksi",
+            "remove": "Hapus",
+            "title": "Daftar plugin yang diizinkan",
+            "subtitle": "Paket pihak ketiga yang boleh dipasang saat aplikasi berjalan (EW-693). Plugin kami sendiri, <code>@ever-works/*</code>, selalu diizinkan dan tidak tercantum di sini.",
+            "addTitle": "Tambah paket",
+            "packageName": "Nama paket",
+            "versionRange": "Rentang versi",
+            "submit": "Tambahkan ke daftar",
+            "required": "Nama paket dan rentang versi wajib diisi.",
+            "empty": "Daftar masih kosong. Tambahkan paket di atas.",
+            "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?"
         }
     },
     "layout": {

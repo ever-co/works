@@ -14582,6 +14582,24 @@
             "seeLicences": "Licenties bekijken",
             "opensInNewTab": "(opent in een nieuw tabblad)",
             "dismiss": "Sluiten"
+        },
+        "adminPluginAllowlist": {
+            "package": "Pakket",
+            "source": "Bron",
+            "saving": "Opslaan…",
+            "enabled": "Ingeschakeld",
+            "disabled": "Uitgeschakeld",
+            "actions": "Acties",
+            "remove": "Verwijderen",
+            "title": "Lijst met toegestane plug-ins",
+            "subtitle": "Pakketten van derden die tijdens het draaien mogen worden geïnstalleerd (EW-693). Eigen plug-ins (<code>@ever-works/*</code>) zijn altijd toegestaan en staan niet in deze lijst.",
+            "addTitle": "Pakket toevoegen",
+            "packageName": "Pakketnaam",
+            "versionRange": "Versiebereik",
+            "submit": "Aan de lijst toevoegen",
+            "required": "Pakketnaam en versiebereik zijn verplicht.",
+            "empty": "De lijst is nog leeg. Voeg hierboven een pakket toe.",
+            "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?"
         }
     },
     "layout": {

@@ -14582,6 +14582,24 @@
             "seeLicences": "Zobacz licencje",
             "opensInNewTab": "(otwiera się w nowej karcie)",
             "dismiss": "Zamknij"
+        },
+        "adminPluginAllowlist": {
+            "package": "Pakiet",
+            "source": "Źródło",
+            "saving": "Zapisywanie…",
+            "enabled": "Włączone",
+            "disabled": "Wyłączona",
+            "actions": "Akcje",
+            "remove": "Usuń",
+            "title": "Lista dozwolonych wtyczek",
+            "subtitle": "Pakiety innych dostawców, które wolno instalować w trakcie działania (EW-693). Własne wtyczki <code>@ever-works/*</code> są zawsze dozwolone i nie ma ich na tej liście.",
+            "addTitle": "Dodaj pakiet",
+            "packageName": "Nazwa pakietu",
+            "versionRange": "Zakres wersji",
+            "submit": "Dodaj do listy",
+            "required": "Nazwa pakietu i zakres wersji są wymagane.",
+            "empty": "Lista jest jeszcze pusta. Dodaj pakiet powyżej.",
+            "confirmRemove": "Usunąć „{name}” z listy dozwolonych wtyczek?"
         }
     },
     "layout": {

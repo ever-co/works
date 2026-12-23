@@ -14582,6 +14582,24 @@
             "seeLicences": "Xem giấy phép",
             "opensInNewTab": "(mở trong thẻ mới)",
             "dismiss": "Đóng"
+        },
+        "adminPluginAllowlist": {
+            "package": "Gói",
+            "source": "Nguồn",
+            "saving": "Đang lưu…",
+            "enabled": "Đã bật",
+            "disabled": "Đã tắt",
+            "actions": "Thao tác",
+            "remove": "Gỡ",
+            "title": "Danh sách plugin được phép",
+            "subtitle": "Các gói của bên thứ ba được phép cài đặt khi đang chạy (EW-693). Plugin của chính chúng tôi, <code>@ever-works/*</code>, luôn được phép và không có trong danh sách này.",
+            "addTitle": "Thêm gói",
+            "packageName": "Tên gói",
+            "versionRange": "Khoảng phiên bản",
+            "submit": "Thêm vào danh sách",
+            "required": "Cần có tên gói và khoảng phiên bản.",
+            "empty": "Danh sách còn trống. Hãy thêm một gói ở trên.",
+            "confirmRemove": "Xóa \"{name}\" khỏi danh sách plugin được phép?"
         }
     },
     "layout": {

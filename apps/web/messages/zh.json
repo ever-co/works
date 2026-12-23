@@ -14582,6 +14582,24 @@
             "seeLicences": "查看许可证",
             "opensInNewTab": "（在新标签页中打开）",
             "dismiss": "关闭"
+        },
+        "adminPluginAllowlist": {
+            "package": "软件包",
+            "source": "来源",
+            "saving": "保存中…",
+            "enabled": "已启用",
+            "disabled": "已禁用",
+            "actions": "操作",
+            "remove": "移除",
+            "title": "插件允许列表",
+            "subtitle": "允许在运行时安装的第三方软件包 (EW-693)。自有的 <code>@ever-works/*</code> 插件始终允许，不会在此列出。",
+            "addTitle": "添加软件包",
+            "packageName": "软件包名称",
+            "versionRange": "版本范围",
+            "submit": "添加到允许列表",
+            "required": "软件包名称和版本范围为必填项。",
+            "empty": "允许列表目前为空。请在上方添加软件包。",
+            "confirmRemove": "要从允许列表中移除“{name}”吗？"
         }
     },
     "layout": {

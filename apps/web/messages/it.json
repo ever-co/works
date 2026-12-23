@@ -14582,6 +14582,24 @@
             "seeLicences": "Vedi le licenze",
             "opensInNewTab": "(si apre in una nuova scheda)",
             "dismiss": "Ignora"
+        },
+        "adminPluginAllowlist": {
+            "package": "Pacchetto",
+            "source": "Origine",
+            "saving": "Salvataggio…",
+            "enabled": "Attivato",
+            "disabled": "Disattivato",
+            "actions": "Azioni",
+            "remove": "Rimuovi",
+            "title": "Elenco dei plugin consentiti",
+            "subtitle": "Pacchetti di terze parti di cui è consentita l'installazione in fase di esecuzione (EW-693). I plugin propri <code>@ever-works/*</code> sono sempre consentiti e non compaiono qui.",
+            "addTitle": "Aggiungi pacchetto",
+            "packageName": "Nome del pacchetto",
+            "versionRange": "Intervallo di versioni",
+            "submit": "Aggiungi all'elenco",
+            "required": "Il nome del pacchetto e l'intervallo di versioni sono obbligatori.",
+            "empty": "L'elenco è ancora vuoto. Aggiungi un pacchetto qui sopra.",
+            "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?"
         }
     },
     "layout": {

@@ -14581,6 +14581,24 @@
             "seeLicences": "Ver licencias",
             "opensInNewTab": "(se abre en una pestaña nueva)",
             "dismiss": "Descartar"
+        },
+        "adminPluginAllowlist": {
+            "package": "Paquete",
+            "source": "Origen",
+            "saving": "Guardando…",
+            "enabled": "Activado",
+            "disabled": "Desactivado",
+            "actions": "Acciones",
+            "remove": "Quitar",
+            "title": "Lista de complementos permitidos",
+            "subtitle": "Paquetes de terceros cuya instalación en tiempo de ejecución está permitida (EW-693). Los complementos propios <code>@ever-works/*</code> están siempre permitidos y no aparecen aquí.",
+            "addTitle": "Añadir paquete",
+            "packageName": "Nombre del paquete",
+            "versionRange": "Rango de versiones",
+            "submit": "Añadir a la lista",
+            "required": "El nombre del paquete y el rango de versiones son obligatorios.",
+            "empty": "La lista aún está vacía. Añade un paquete arriba.",
+            "confirmRemove": "¿Quitar «{name}» de la lista de complementos permitidos?"
         }
     },
     "layout": {

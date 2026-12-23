@@ -14581,6 +14581,24 @@
             "seeLicences": "Lizenzen ansehen",
             "opensInNewTab": "(öffnet in einem neuen Tab)",
             "dismiss": "Ausblenden"
+        },
+        "adminPluginAllowlist": {
+            "package": "Paket",
+            "source": "Quelle",
+            "saving": "Wird gespeichert…",
+            "enabled": "Aktiviert",
+            "disabled": "Deaktiviert",
+            "actions": "Aktionen",
+            "remove": "Entfernen",
+            "title": "Plugin-Zulassungsliste",
+            "subtitle": "Pakete von Drittanbietern, die zur Laufzeit installiert werden dürfen (EW-693). Eigene Plugins (<code>@ever-works/*</code>) sind immer erlaubt und stehen nicht in dieser Liste.",
+            "addTitle": "Paket hinzufügen",
+            "packageName": "Paketname",
+            "versionRange": "Versionsbereich",
+            "submit": "Zur Zulassungsliste hinzufügen",
+            "required": "Paketname und Versionsbereich sind erforderlich.",
+            "empty": "Die Zulassungsliste ist noch leer. Fügen Sie oben ein Paket hinzu.",
+            "confirmRemove": "„{name}“ von der Zulassungsliste entfernen?"
         }
     },
     "layout": {

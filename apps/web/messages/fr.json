@@ -14581,6 +14581,24 @@
             "seeLicences": "Voir les licences",
             "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
             "dismiss": "Masquer"
+        },
+        "adminPluginAllowlist": {
+            "package": "Paquet",
+            "source": "Origine",
+            "saving": "Enregistrement…",
+            "enabled": "Activé",
+            "disabled": "Désactivé",
+            "actions": "Actions",
+            "remove": "Retirer",
+            "title": "Liste des greffons autorisés",
+            "subtitle": "Paquets tiers dont l'installation à l'exécution est autorisée (EW-693). Les greffons maison <code>@ever-works/*</code> sont toujours autorisés et n'apparaissent pas ici.",
+            "addTitle": "Ajouter un paquet",
+            "packageName": "Nom du paquet",
+            "versionRange": "Plage de versions",
+            "submit": "Ajouter à la liste",
+            "required": "Le nom du paquet et la plage de versions sont obligatoires.",
+            "empty": "La liste est encore vide. Ajoutez un paquet ci-dessus.",
+            "confirmRemove": "Retirer « {name} » de la liste des greffons autorisés ?"
         }
     },
     "layout": {

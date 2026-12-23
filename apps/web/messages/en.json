@@ -14657,6 +14657,24 @@
                 "contributingGuide": "Contributing guide"
             },
             "opensInNewTab": "(opens in a new tab)"
+        },
+        "adminPluginAllowlist": {
+            "package": "Package",
+            "source": "Source",
+            "saving": "Saving…",
+            "enabled": "Enabled",
+            "disabled": "Disabled",
+            "actions": "Actions",
+            "remove": "Remove",
+            "title": "Plugin allowlist",
+            "subtitle": "Non-first-party packages permitted for runtime install (EW-693). First-party <code>@ever-works/*</code> plugins are implicitly allowed and are not listed here.",
+            "addTitle": "Add package",
+            "packageName": "Package name",
+            "versionRange": "Version range",
+            "submit": "Add to allowlist",
+            "required": "Package name and version range are required.",
+            "empty": "No allowlist entries yet. Add a package above.",
+            "confirmRemove": "Remove \"{name}\" from the allowlist?"
         }
     },
     "anonymousAccount": {
