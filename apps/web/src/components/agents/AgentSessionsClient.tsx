@@ -1,12 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Loader2, SquareTerminal } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { formatMoneyCents } from '@/lib/utils/money';
 import { Select } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import type {
@@ -77,6 +78,7 @@ function SessionRow({
     workName: string | null;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
+    const locale = useLocale();
     const durationText = useRunDurationText();
     const dateTimeText = useDateTimeText();
     const tone = STATUS_TONES[session.status] ?? STATUS_TONES.cancelled;
@@ -185,7 +187,7 @@ function SessionRow({
                     )}
                     {session.costCents != null && (
                         <span className="text-[10px] font-mono text-text-muted shrink-0">
-                            ${(session.costCents / 100).toFixed(2)}
+                            {formatMoneyCents(session.costCents, 'usd', locale)}
                         </span>
                     )}
 
