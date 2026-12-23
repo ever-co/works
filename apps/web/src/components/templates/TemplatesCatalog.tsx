@@ -488,7 +488,7 @@ function TemplateCard({
                                         onClick={() => onSetDefault(template.id)}
                                         disabled={isDefault || loading}
                                     >
-                                        <Star className="mr-2 h-3.5 w-3.5" />
+                                        <Star className="me-2 h-3.5 w-3.5" />
                                         {isDefault
                                             ? t('card.defaultSelected')
                                             : t('card.makeDefault')}

@@ -515,7 +515,7 @@ export function ComparisonsPageClient({
                             )}
                         </p>
                         <Button size="sm" variant="secondary" onClick={handleStopGenerateAll}>
-                            <Square className="w-3 h-3 mr-1 fill-current" />
+                            <Square className="w-3 h-3 me-1 fill-current" />
                             {t('actions.stop')}
                         </Button>
                     </div>

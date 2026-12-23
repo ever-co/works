@@ -475,7 +475,7 @@ export function TaskDetailClient({
                                 );
                             })}
                             {pendingTransition && (
-                                <Loader2 className="w-4 h-4 animate-spin text-text-muted ml-1" />
+                                <Loader2 className="w-4 h-4 animate-spin text-text-muted ms-1" />
                             )}
                         </div>
                         {transitionError && (

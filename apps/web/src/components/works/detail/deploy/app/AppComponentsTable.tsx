@@ -110,7 +110,7 @@ export function AppComponentsTable({ components, canReadLogs, onLogs }: AppCompo
                                             data-testid="app-component-logs"
                                         >
                                             <ScrollText
-                                                className="mr-1 h-3.5 w-3.5"
+                                                className="me-1 h-3.5 w-3.5"
                                                 aria-hidden="true"
                                             />
                                             {t('logs')}

@@ -132,7 +132,7 @@ export function ComputerControls({
             ) : null}
 
             <Button size="sm" variant="ghost" onClick={onRefresh} disabled={!canRefresh}>
-                <RefreshCw className="mr-1 h-3.5 w-3.5" aria-hidden />
+                <RefreshCw className="me-1 h-3.5 w-3.5" aria-hidden />
                 {t('refresh')}
             </Button>
 
@@ -223,7 +223,7 @@ function ControlButtons({ control }: { control: ComputerControlsControl }) {
                     onClick={control.onGiveBack}
                     disabled={control.busy}
                 >
-                    <Hand className="mr-1 h-3.5 w-3.5" aria-hidden />
+                    <Hand className="me-1 h-3.5 w-3.5" aria-hidden />
                     {t('giveBack')}
                 </Button>
                 {control.onExtend ? (
@@ -259,7 +259,7 @@ function ControlButtons({ control }: { control: ComputerControlsControl }) {
                 disabled={disabled}
                 aria-describedby={why ? 'computer-take-over-why' : undefined}
             >
-                <Hand className="mr-1 h-3.5 w-3.5" aria-hidden />
+                <Hand className="me-1 h-3.5 w-3.5" aria-hidden />
                 {t('takeOver')}
             </Button>
             {why ? (

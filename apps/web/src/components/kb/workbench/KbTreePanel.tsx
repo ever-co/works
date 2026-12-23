@@ -460,7 +460,7 @@ function KbTreeGroup({
                 <Chevron className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{label}</span>
-                <span className="ml-auto text-text-muted/60">({docs.length})</span>
+                <span className="ms-auto text-text-muted/60">({docs.length})</span>
             </button>
             {open ? (
                 <ul className="ml-2 flex flex-col gap-0.5 border-l border-border/60 pl-2 dark:border-border-dark/60">
@@ -501,7 +501,7 @@ function KbTreeGroup({
                                         <KbSourceBadge
                                             document={doc}
                                             compact
-                                            className="ml-auto"
+                                            className="ms-auto"
                                             testId={`kb-workbench-row-${doc.id}-source`}
                                         />
                                         {doc.locked ? (

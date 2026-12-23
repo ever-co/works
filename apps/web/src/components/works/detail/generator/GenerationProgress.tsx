@@ -212,9 +212,9 @@ export function GenerationProgress({ work }: GenerationProgressProps) {
                             <Terminal className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110" />
                             {showLogs ? t('hideLogs') : t('showLogs')}
                             {showLogs ? (
-                                <ChevronUp className="h-3 w-3 ml-0.5 opacity-40" />
+                                <ChevronUp className="h-3 w-3 ms-0.5 opacity-40" />
                             ) : (
-                                <ChevronDown className="h-3 w-3 ml-0.5 opacity-40" />
+                                <ChevronDown className="h-3 w-3 ms-0.5 opacity-40" />
                             )}
                         </button>
 

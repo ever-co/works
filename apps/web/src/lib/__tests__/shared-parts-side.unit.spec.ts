@@ -15,6 +15,9 @@ const FIXED_SIDE =
 const FIELD_PART =
     /<(?:input|Input|Textarea|ComboboxInput)\b(?:=>|[^>])*>|<\w+\b(?:=>|[^>])*\babsolute\b[^>]*\btop-1\/2\b(?:=>|[^>])*>|<Combobox\w+\b(?:=>|[^>])*>/g;
 
+/** An icon beside a text: `<Plus className="me-1 h-4 w-4" />`. */
+const ICON = /<(?:svg|[A-Z]\w*)\b(?:=>|[^>])*[\s'"](?:[wh]|size)-\d(?:=>|[^>])*>/g;
+
 const TABLE_PART = /<(?:table|caption|thead|tbody|tfoot|tr|th|td)\b(?:=>|[^>])*>/g;
 
 /** The text of a row, a menu entry or a card, also when its classes stand in a constant. */
@@ -53,6 +56,16 @@ describe('the parts every page is built from', () => {
 
     it('keeps the icon of a field and the room for it on the same side', () => {
         expect(files.flatMap((file) => fixedSides(file, FIELD_PART))).toEqual([]);
+    });
+
+    it('keeps the gap between an icon and its text', () => {
+        expect(files.flatMap((file) => fixedSides(file, ICON))).toEqual([]);
+    });
+
+    it('has no fixed side in the components every page shares', () => {
+        const shared = componentsIn('components/ui');
+
+        expect(shared.flatMap((file) => fixedSides(file, /[^\n]+/g))).toEqual([]);
     });
 
     it('starts the text of a row, a menu entry and a card where the page starts', () => {

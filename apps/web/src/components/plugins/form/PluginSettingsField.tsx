@@ -89,7 +89,7 @@ export function PluginSettingsField({
             <div className="space-y-1.5">
                 <label className="block text-sm font-medium text-text dark:text-text-dark">
                     {label}
-                    {required && <span className="text-danger ml-1">*</span>}
+                    {required && <span className="text-danger ms-1">*</span>}
                 </label>
                 <div className="px-3 py-2 rounded-lg border border-border dark:border-border-dark bg-surface-tertiary/50 dark:bg-surface-tertiary-dark/50 text-text-muted dark:text-text-muted-dark text-sm">
                     {t('nullValue')}
@@ -418,7 +418,7 @@ export function PluginSettingsField({
         <div className="space-y-1.5">
             <label className="block text-sm font-medium text-text dark:text-text-dark">
                 {label}
-                {required && <span className="text-danger ml-1">*</span>}
+                {required && <span className="text-danger ms-1">*</span>}
             </label>
 
             {schema.widget === 'github-packages-oauth' && pluginId && (

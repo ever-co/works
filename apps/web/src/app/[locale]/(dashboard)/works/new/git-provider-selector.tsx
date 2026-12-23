@@ -291,7 +291,7 @@ export function GitProviderSelector({
                             </div>
                             {isSelected && (
                                 <Check
-                                    className="w-3.5 h-3.5 text-primary ml-1 shrink-0"
+                                    className="w-3.5 h-3.5 text-primary ms-1 shrink-0"
                                     strokeWidth={2.5}
                                 />
                             )}

@@ -128,7 +128,7 @@ export function RunsTable({
                                     {triggerLabel(row.triggerKind)}
                                     {row.scheduleKey && (
                                         <CalendarClock
-                                            className="inline ml-1 w-3 h-3 text-text-muted"
+                                            className="inline ms-1 w-3 h-3 text-text-muted"
                                             aria-label={t('table.scheduled')}
                                         />
                                     )}

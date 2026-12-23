@@ -240,7 +240,7 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
                                 onClick={() => handleCopy(createdKey)}
                                 className="w-full"
                             >
-                                <Copy className="w-4 h-4 mr-2" />
+                                <Copy className="w-4 h-4 me-2" />
                                 {copied ? t('dialog.copied') : t('dialog.copy')}
                             </Button>
                             <DialogFooter>

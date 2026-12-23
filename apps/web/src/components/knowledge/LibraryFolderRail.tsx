@@ -449,7 +449,7 @@ function RailButton({
             <span dir={directionOfText(label)} className="truncate">
                 {label}
             </span>
-            <span className="ml-auto shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
+            <span className="ms-auto shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
                 {count}
             </span>
         </button>

@@ -97,7 +97,7 @@ export function ProposeUpstreamAction({ view }: { view: ProposeUpstreamActionVie
                 aria-describedby="propose-upstream-reason"
                 data-testid="propose-upstream-button"
             >
-                <GitPullRequestArrow className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                <GitPullRequestArrow className="me-1.5 h-3.5 w-3.5" aria-hidden="true" />
                 {t('action')}
             </Button>
             <p

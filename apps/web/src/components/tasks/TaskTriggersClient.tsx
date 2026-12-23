@@ -468,11 +468,11 @@ export function TaskTriggersClient({
                         disabled={presetBusy}
                         data-testid="task-triggers-github-for-me"
                     >
-                        {presetBusy ? <Loader2 className="mr-1 h-4 w-4 animate-spin" /> : null}
+                        {presetBusy ? <Loader2 className="me-1 h-4 w-4 animate-spin" /> : null}
                         {tGithub('preset.button')}
                     </Button>
                     <Button size="sm" onClick={openCreate} data-testid="task-triggers-new">
-                        <Plus className="mr-1 h-4 w-4" />
+                        <Plus className="me-1 h-4 w-4" />
                         {t('new')}
                     </Button>
                 </div>
@@ -600,30 +600,30 @@ export function TaskTriggersClient({
                                                 <DropdownMenuItem
                                                     onClick={() => handleFireNow(row)}
                                                 >
-                                                    <Play className="mr-2 h-4 w-4" />
+                                                    <Play className="me-2 h-4 w-4" />
                                                     {t('actions.fireNow')}
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem
                                                     onClick={() => handleTestFire(row)}
                                                 >
-                                                    <FlaskConical className="mr-2 h-4 w-4" />
+                                                    <FlaskConical className="me-2 h-4 w-4" />
                                                     {t('actions.testFire')}
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem onClick={() => openEdit(row)}>
-                                                    <Pencil className="mr-2 h-4 w-4" />
+                                                    <Pencil className="me-2 h-4 w-4" />
                                                     {t('actions.edit')}
                                                 </DropdownMenuItem>
                                                 {row.sourceType === 'webhook' ? (
                                                     <DropdownMenuItem
                                                         onClick={() => handleRotate(row)}
                                                     >
-                                                        <RefreshCw className="mr-2 h-4 w-4" />
+                                                        <RefreshCw className="me-2 h-4 w-4" />
                                                         {t('actions.rotate')}
                                                     </DropdownMenuItem>
                                                 ) : null}
                                                 <DropdownMenuSeparator />
                                                 <DropdownMenuItem onClick={() => handleDelete(row)}>
-                                                    <Trash2 className="mr-2 h-4 w-4 text-danger" />
+                                                    <Trash2 className="me-2 h-4 w-4 text-danger" />
                                                     {t('actions.delete')}
                                                 </DropdownMenuItem>
                                             </DropdownMenuContent>
@@ -980,7 +980,7 @@ export function TaskTriggersClient({
                             data-testid="task-trigger-form-submit"
                         >
                             {isSubmitting ? (
-                                <Loader2 className="mr-1 h-4 w-4 animate-spin" />
+                                <Loader2 className="me-1 h-4 w-4 animate-spin" />
                             ) : null}
                             {editing ? t('actions.save') : t('actions.create')}
                         </Button>

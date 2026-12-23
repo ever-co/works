@@ -167,7 +167,7 @@ export const RunsFilters = forwardRef<
                         onClick={() => onChange({})}
                         data-testid="runs-clear-filters"
                     >
-                        <X className="w-3.5 h-3.5 mr-1" aria-hidden />
+                        <X className="w-3.5 h-3.5 me-1" aria-hidden />
                         {t('clear')}
                     </Button>
                 </>

@@ -309,7 +309,7 @@ const Select = React.forwardRef<HTMLButtonElement, SelectProps>(
                     </span>
                     <ChevronDownIcon
                         className={cn(
-                            'ml-2 size-4 shrink-0 opacity-50',
+                            'ms-2 size-4 shrink-0 opacity-50',
                             'text-text-muted dark:text-text-muted-dark',
                             'transition-transform duration-200',
                             open && 'rotate-180',
@@ -449,7 +449,7 @@ function OptionRow({
                     : size === 'xs'
                       ? 'px-2 py-1 mx-1 rounded-sm my-px text-xs'
                       : 'px-2 py-1.5 mx-1 rounded-sm my-px text-sm',
-                indent && 'pl-6',
+                indent && 'ps-6',
                 selected
                     ? 'bg-surface-secondary dark:bg-white/6 font-medium text-text dark:text-text-dark'
                     : 'text-text dark:text-text-dark hover:bg-surface-secondary dark:hover:bg-white/4',

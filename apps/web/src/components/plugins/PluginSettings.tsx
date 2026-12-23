@@ -230,12 +230,12 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                     >
                                         {optimisticEnabled ? (
                                             <>
-                                                <PowerOff className="w-4 h-4 mr-2" />
+                                                <PowerOff className="w-4 h-4 me-2" />
                                                 {t('disable')}
                                             </>
                                         ) : (
                                             <>
-                                                <Power className="w-4 h-4 mr-2" />
+                                                <Power className="w-4 h-4 me-2" />
                                                 {t('enable')}
                                             </>
                                         )}
@@ -434,7 +434,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                 disabled={!hasChanges || isSaving || saveBlockedByEnableState}
                                 loading={isSaving}
                             >
-                                <Save className="w-4 h-4 mr-2" />
+                                <Save className="w-4 h-4 me-2" />
                                 {t('saveSettings')}
                             </Button>
 

@@ -235,7 +235,7 @@ export function MentionPicker({
                             </span>
                             <span
                                 dir="auto"
-                                className="ml-auto truncate font-mono text-[11px] text-text-muted dark:text-text-muted-dark"
+                                className="ms-auto truncate font-mono text-[11px] text-text-muted dark:text-text-muted-dark"
                             >
                                 @{candidate.slug}
                             </span>

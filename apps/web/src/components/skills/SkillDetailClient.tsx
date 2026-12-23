@@ -719,7 +719,7 @@ function BindingsPanel({
                         />
                     </div>
                     <Button type="submit" size="sm" disabled={pending}>
-                        <Plus className="w-3.5 h-3.5 mr-1" />
+                        <Plus className="w-3.5 h-3.5 me-1" />
                         {pending ? t('adding') : t('add')}
                     </Button>
                 </form>

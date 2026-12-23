@@ -195,7 +195,7 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                                         ) : (
                                             <Server className="h-4 w-4" />
                                         )}
-                                        <span className="ml-1">{t('useShared')}</span>
+                                        <span className="ms-1">{t('useShared')}</span>
                                     </Button>
                                 )}
                             </div>
@@ -250,7 +250,7 @@ function RuntimeEnvContent({ work }: RuntimeEnvManagementProps) {
                                     ) : (
                                         <Save className="h-4 w-4" />
                                     )}
-                                    <span className="ml-1">{t('saveButton')}</span>
+                                    <span className="ms-1">{t('saveButton')}</span>
                                 </Button>
                             </div>
                             {test.status === 'ok' && (
@@ -397,7 +397,7 @@ function EnvVarsSection({
                                     ) : (
                                         <Save className="h-4 w-4" />
                                     )}
-                                    <span className="ml-1">{t('saveButton')}</span>
+                                    <span className="ms-1">{t('saveButton')}</span>
                                 </Button>
                                 {entry.set && (
                                     <Button
@@ -408,7 +408,7 @@ function EnvVarsSection({
                                         aria-label={t('removeAria', { key: entry.key })}
                                     >
                                         <Trash2 className="h-4 w-4" />
-                                        <span className="ml-1">{t('removeButton')}</span>
+                                        <span className="ms-1">{t('removeButton')}</span>
                                     </Button>
                                 )}
                             </div>

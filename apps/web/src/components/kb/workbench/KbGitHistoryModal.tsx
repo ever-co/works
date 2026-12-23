@@ -279,7 +279,7 @@ function HistoryBody({
                                 onClick={() => onRestore(commit.sha)}
                             >
                                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span className="ml-1">
+                                <span className="ms-1">
                                     {wasRestored ? labels.restored : labels.restore}
                                 </span>
                             </Button>
