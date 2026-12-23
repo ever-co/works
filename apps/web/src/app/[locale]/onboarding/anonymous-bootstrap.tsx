@@ -26,6 +26,17 @@ function readHashParam(hash: string, key: string): string | null {
     }
 }
 
+/** An unreachable server must end in the page's own message: uncaught, it replaces the page with an error screen. */
+async function askForGuestSession(
+    input: Parameters<typeof startAnonymousOnboarding>[0],
+): ReturnType<typeof startAnonymousOnboarding> {
+    try {
+        return await startAnonymousOnboarding(input);
+    } catch {
+        return { success: false, reason: 'error' };
+    }
+}
+
 export function AnonymousOnboardingBootstrap() {
     const t = useTranslations('onboarding.setup.guest');
     const router = useRouter();
@@ -66,7 +77,7 @@ export function AnonymousOnboardingBootstrap() {
                     ? readHashParam(window.location.hash, 'corrId')
                     : null;
             const captchaToken = await getToken(); // '' when Turnstile unavailable
-            const result = await startAnonymousOnboarding({
+            const result = await askForGuestSession({
                 captchaToken: captchaToken || undefined,
                 correlationId: corrId || undefined,
             });
