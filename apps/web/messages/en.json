@@ -939,8 +939,8 @@
                 "matcherWorkIdPlaceholder": "Work ID (optional, exact match)",
                 "matcherHint": "source and kind allow a trailing * wildcard; all filled fields must match.",
                 "taskTitle": "Task title template",
-                "taskTitlePlaceholder": "Trigger: {name}",
-                "templateHint": "Placeholders: {{trigger.name}}, {{event.kind}}, {{event.title}}, {{event.payload.<key>}} …",
+                "taskTitlePlaceholder": "Trigger: '{name}'",
+                "templateHint": "Placeholders: '{{trigger.name}}', '{{event.kind}}', '{{event.title}}', '{{event.payload.<key>}}' …",
                 "taskDescription": "Task description template",
                 "taskDescriptionPlaceholder": "Optional. Same placeholders as the title; empty keeps the payload dump.",
                 "templateSlug": "Task template slug",
@@ -955,7 +955,7 @@
                 "modeImmutable": "The mode can't be changed after creation.",
                 "agentPrompt": "Agent instructions",
                 "agentPromptPlaceholder": "What should the agent do with each delivery?",
-                "agentPromptHint": "Instructions for the agent. The webhook body is appended in <webhook_body> tags.",
+                "agentPromptHint": "Instructions for the agent. The webhook body is appended in '<webhook_body>' tags.",
                 "variables": "Expected variables",
                 "variablesPlaceholder": "repo*\nbranch | Branch name",
                 "variablesHint": "One per line: key, or key* when required. A delivery missing a required key is refused. Add a label after |.",
@@ -1885,7 +1885,9 @@
                 "lastRunCancelled": "cancelled",
                 "lastRunDispatchFailed": "could not start",
                 "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "lastRunUnknown": "unknown",
+                "lastRunBudgetBlocked": "stopped by the budget",
+                "lastRunInterrupted": "interrupted"
             },
             "tabs": {
                 "dashboard": "Dashboard",
@@ -2082,6 +2084,54 @@
                     "propose": "Propose work",
                     "noop": "Do nothing",
                     "observe": "Observe only"
+                },
+                "form": {
+                    "identity": "Identity",
+                    "name": "Name",
+                    "jobTitle": "Title",
+                    "capabilities": "Capabilities",
+                    "runtime": "Runtime",
+                    "runtimeHint": "Model, cadence, and idle behavior for this Agent.",
+                    "aiProvider": "AI provider",
+                    "accountDefault": "Account default",
+                    "customProvider": "Enter a provider id…",
+                    "customProviderExample": "e.g. openrouter",
+                    "model": "Model",
+                    "modelHint": "Leave empty to use the provider default.",
+                    "modelNeedsProvider": "Pick an AI provider first.",
+                    "environment": "Environment",
+                    "environmentNone": "None (default)",
+                    "heartbeatCadence": "Heartbeat cadence",
+                    "heartbeatCadencePlaceholder": "manual or cron expression",
+                    "customCadence": "Enter a cron expression…",
+                    "idleBehavior": "Idle behavior",
+                    "skillContextTokens": "Skill context tokens",
+                    "pauseAfterFailures": "Pause after failures",
+                    "permissions": "Permissions",
+                    "permissionsHint": "Control what this Agent is allowed to do on its own.",
+                    "save": "Save settings",
+                    "mergePolicy": "Merge policy",
+                    "mergePolicyHint": "Whether this Agent may land the pull requests it opens, and under what conditions."
+                },
+                "cadence": {
+                    "manual": "Manual",
+                    "manualHint": "Only runs when you trigger it",
+                    "hourly": "Hourly",
+                    "everySixHours": "Every 6 hours",
+                    "daily": "Daily at 09:00",
+                    "weekly": "Weekly on Monday",
+                    "monthly": "Monthly on the 1st"
+                },
+                "toast": {
+                    "organizationSaved": "Organization settings saved",
+                    "organizationSaveFailed": "Could not save organization settings",
+                    "saved": "Agent settings saved",
+                    "saveFailed": "Could not save settings",
+                    "paused": "Agent paused",
+                    "pausedDuringRun": "Agent paused. The run in progress finishes first.",
+                    "activated": "Agent activated",
+                    "statusFailed": "Could not update status",
+                    "mergePolicySaveFailed": "Could not save the merge policy"
                 }
             },
             "guardrails": {
@@ -2350,7 +2400,7 @@
                     "none": "No access",
                     "scopes": {
                         "default": "platform",
-                        "tenant": "tenant",
+                        "tenant": "workspace",
                         "organization": "organization",
                         "work": "Work",
                         "agent": "agent"
@@ -2373,7 +2423,171 @@
                 }
             },
             "messageAgent": "Message {agent}",
-            "subTabsLabel": "Agents sections"
+            "subTabsLabel": "Agents sections",
+            "overview": {
+                "noTitle": "No title set",
+                "scope": "{scope} scope",
+                "defaultModel": "default model",
+                "heartbeat": "Heartbeat",
+                "manual": "Manual",
+                "idleBehavior": "Idle behavior",
+                "lastRun": "Last run",
+                "nextHeartbeat": "Next heartbeat",
+                "healthy": "Healthy",
+                "failing": "Recent runs are failing",
+                "errorCount": "{count, plural, one {# error} other {# errors}}",
+                "pausesAfter": "{count, plural, one {pauses after # consecutive failure} other {pauses after # consecutive failures}}",
+                "lastRunStatus": "last run {status}",
+                "capabilities": "Capabilities",
+                "capabilitiesEmpty": "No capabilities set yet."
+            },
+            "permissions": {
+                "canCreateAgents": "Create agents",
+                "canAssignTasks": "Assign tasks",
+                "canEditSkills": "Edit skills",
+                "canEditAgentFiles": "Edit instructions",
+                "canSpend": "Spend budget",
+                "canCommitToRepo": "Commit to repo",
+                "canOpenPullRequests": "Open pull requests",
+                "canCallExternalTools": "Call external tools"
+            },
+            "activity": {
+                "title": "Activity",
+                "total": "{count, plural, one {# run total} other {# runs total}}",
+                "loading": "Loading…",
+                "expand": "Expand",
+                "dateTime": "Date / Time",
+                "type": "Type",
+                "summary": "Summary",
+                "duration": "Duration",
+                "status": "Status",
+                "empty": "No activity yet. The Agent will record runs and status changes here once the dispatcher fires its first heartbeat.",
+                "noSummary": "(no summary)",
+                "cancel": "Cancel",
+                "loadingDetails": "Loading run details…",
+                "detailsFailed": "Could not load run details.",
+                "retry": "Retry",
+                "run": "Run",
+                "created": "Created",
+                "started": "Started",
+                "finished": "Finished",
+                "task": "Task",
+                "chatMessage": "Chat message",
+                "memorySession": "Memory session",
+                "error": "Error",
+                "steps": "Steps ({count})",
+                "stepsEmpty": "No step logs were recorded for this run.",
+                "metadata": "metadata",
+                "showing": "{total, plural, one {Showing {from} to {to} of # run} other {Showing {from} to {to} of # runs}}",
+                "page": "Page {page} of {pages}",
+                "previous": "Previous",
+                "next": "Next",
+                "events": {
+                    "created": "Created",
+                    "paused": "Paused",
+                    "resumed": "Resumed",
+                    "archived": "Archived",
+                    "unarchived": "Unarchived",
+                    "exported": "Exported",
+                    "imported": "Imported",
+                    "budgetExceeded": "Budget exceeded",
+                    "blockedOnCredential": "Blocked on a credential",
+                    "runHeld": "Run held",
+                    "runsReleased": "Runs released",
+                    "runCancelled": "Run cancelled",
+                    "runTriggered": "Run triggered",
+                    "taskAssigned": "Task assigned",
+                    "collaboratorEnabled": "Collaborator enabled",
+                    "collaboratorDisabled": "Collaborator disabled",
+                    "collaboratorRemoved": "Collaborator removed"
+                },
+                "eventLines": {
+                    "created": "Agent created <time></time>",
+                    "paused": "Agent paused <time></time>",
+                    "resumed": "Agent resumed <time></time>",
+                    "archived": "Agent archived <time></time>",
+                    "unarchived": "Agent unarchived <time></time>",
+                    "exported": "Agent exported <time></time>",
+                    "imported": "Agent imported <time></time>",
+                    "budgetExceeded": "Agent budget exceeded <time></time>",
+                    "blockedOnCredential": "Agent blocked on a credential <time></time>",
+                    "runHeld": "Agent run held <time></time>",
+                    "runsReleased": "Agent runs released <time></time>",
+                    "runCancelled": "Agent run cancelled <time></time>",
+                    "runTriggered": "Agent run triggered <time></time>",
+                    "taskAssigned": "Task assigned to the Agent <time></time>",
+                    "collaboratorEnabled": "Agent collaborator enabled <time></time>",
+                    "collaboratorDisabled": "Agent collaborator disabled <time></time>",
+                    "collaboratorRemoved": "Agent collaborator removed <time></time>",
+                    "other": "Agent event: {event} <time></time>"
+                }
+            },
+            "agentInbox": {
+                "title": "Inbox",
+                "summary": "{count, plural, one {Inbound and outbound email for this Agent. # message.} other {Inbound and outbound email for this Agent. # messages.}}",
+                "compose": "Compose",
+                "empty": "No messages yet. Assign an inbound email address to this Agent under Settings → Integrations → Emails to start receiving mail.",
+                "direction": "Direction",
+                "from": "From",
+                "to": "To",
+                "cc": "Cc",
+                "subject": "Subject",
+                "when": "When",
+                "status": "Status",
+                "message": "Message",
+                "optional": "(optional)",
+                "inboundShort": "in",
+                "outboundShort": "out",
+                "inbound": "inbound",
+                "outbound": "outbound",
+                "via": "via {provider}",
+                "back": "Back to inbox",
+                "bodyTitle": "Message body",
+                "sent": "Sent ✓ (provider id: {id})",
+                "send": "Send",
+                "sending": "Sending…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "At least one recipient is required.",
+                    "invalidTo": "Invalid recipient address: {address}",
+                    "invalidCc": "Invalid Cc address: {address}",
+                    "subjectRequired": "Subject is required.",
+                    "bodyRequired": "Message body is required.",
+                    "sendFailed": "Send failed. Please try again."
+                }
+            },
+            "skillBindings": {
+                "title": "Skills",
+                "count": "{count, plural, one {# active binding} other {# active bindings}}",
+                "empty": "No skills bound yet. Bind a Skill to this Agent from the Skills detail page.",
+                "priority": "priority {priority}",
+                "binding": "{target} binding",
+                "removeTitle": "Remove binding",
+                "remove": "Remove",
+                "targetAgent": "Agent"
+            },
+            "instructions": {
+                "conflict": "Another edit happened in parallel. Refresh to load the latest version, then re-apply your change.",
+                "saveFailed": "Save failed. Check your secret-scan, size cap (64 KB), or network and try again."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Title (optional)",
+                "comingSoon": "{description} (coming soon)",
+                "scopeWithParent": "<strong>{scope}</strong> scope: <strong>{parent}</strong>",
+                "managerFailed": "Agent created, but setting its manager failed",
+                "teamFailed": "Agent created, but adding it to the Team failed",
+                "failed": "Failed to create Agent",
+                "scopeOnly": "<strong>{scope}</strong> scope"
+            },
+            "scorecardEditor": {
+                "removeMetric": "Remove {label}",
+                "removeUnnamedMetric": "Remove metric"
+            },
+            "templatesPage": {
+                "title": "Agent templates",
+                "back": "Agents",
+                "description": "Pre-built Agent shapes you can spin up in a click. Click “Use template” to open the New flow with the body pre-filled."
+            }
         },
         "runsPage": {
             "title": "Runs",
@@ -3462,6 +3676,7 @@
             "title": "Templates",
             "subtitle": "Pre-built starting points for Agents, Skills, and Tasks.",
             "empty": "No templates available yet.",
+            "all": "All ({count, number})",
             "useTemplate": "Use template",
             "browse": "Browse templates",
             "entity": {
@@ -4459,6 +4674,20 @@
                 "missionTick": "Mission tick",
                 "sourceValidation": "Source validation",
                 "dataSync": "Data sync"
+            },
+            "cadence": {
+                "manual": "Manual",
+                "onEvent": "On event",
+                "minutes": "{count, plural, one {Every minute} other {Every # minutes}}",
+                "hours": "{count, plural, one {Every hour} other {Every # hours}}",
+                "days": "{count, plural, one {Every day} other {Every # days}}",
+                "weeks": "{count, plural, one {Every week} other {Every # weeks}}",
+                "months": "{count, plural, one {Every month} other {Every # months}}",
+                "weekdays": "Every weekday",
+                "weekday": "{day, select, sun {Every Sunday} mon {Every Monday} tue {Every Tuesday} wed {Every Wednesday} thu {Every Thursday} fri {Every Friday} other {Every Saturday}}",
+                "weeksOn": "{weeks} on {days}",
+                "monthDay": "Monthly on day {day}",
+                "whenAt": "{when} at {time}"
             },
             "statuses": {
                 "active": "Active",
@@ -6563,7 +6792,7 @@
                     "external-seo": "External SEO Research",
                     "providerHelp": "Enable the matching plugin for your Work, then enter the server’s MCP endpoint and bearer credential.",
                     "name": "Name",
-                    "nameHelp": "Lowercase letters, digits, hyphens. Becomes the mcp__<name>__<tool> prefix.",
+                    "nameHelp": "Lowercase letters, digits, hyphens. Becomes the mcp__'<'name>__'<'tool> prefix.",
                     "transport": "Transport",
                     "streamableHttp": "Streamable HTTP",
                     "sse": "SSE (legacy)",
@@ -8072,7 +8301,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# added} other {# added}} {updated, plural, =0 {} one {# updated} other {# updated}}"
                 }
             },
             "items": {
@@ -8165,7 +8394,7 @@
                 "editDisplay": "Edit display",
                 "editDisplayDescription": "Toggle featured status and set display order.",
                 "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
+                "editContentDescription": "Edit the long-form markdown body for this item. Written to '<slug>'.md in the data repository.",
                 "editContentSuccess": "Item content updated.",
                 "editContentFailed": "Failed to update item content.",
                 "editContentError": "An error occurred while updating item content.",

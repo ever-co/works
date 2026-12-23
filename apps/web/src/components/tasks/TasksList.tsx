@@ -6,8 +6,10 @@ import { useTranslations } from 'next-intl';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { TASK_BOARD_TERMINAL_WINDOW_ALL, type TaskBoardSort } from '@ever-works/contracts';
 import { Link, useRouter } from '@/i18n/navigation';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 import type {
     Task,
     TaskBoardQuery,
@@ -328,7 +330,7 @@ export function TasksList({
                         ? boardGrandTotal
                         : view === 'board' || !enableStatusFilter
                           ? tasks.length
-                          : `${filtered.length} / ${tasks.length}`}
+                          : isolateLeftToRight(`${filtered.length} / ${tasks.length}`)}
                 </span>
             </div>
 
@@ -588,6 +590,7 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
 
 function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
     const t = useTranslations('dashboard.tasksPage.scopedSection');
+    const dateTimeText = useDateTimeText();
     return (
         <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark overflow-hidden">
             <table className="w-full text-sm">
@@ -649,7 +652,7 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
                                 </span>
                             </td>
                             <td className="px-4 py-2.5 text-xs text-text-muted">
-                                {new Date(t.updatedAt).toLocaleDateString()}
+                                {dateTimeText(t.updatedAt, SHORT_DATE)}
                             </td>
                             {scope && (
                                 <td className="px-4 py-2.5">

@@ -6,6 +6,12 @@ import { isAgentIdleBehavior } from '@/lib/api/agents.shared';
 import { AgentAttachmentsPanel } from '@/components/agents/AgentAttachmentsPanel';
 import { AgentGuardrailsCard } from '@/components/agents/AgentGuardrailsCard';
 import { AgentSessionsBlock } from '@/components/agents/AgentSessionsBlock';
+import {
+    AGENT_SCOPE_KEY,
+    AGENT_STATUS_KEY,
+    agentLastRunStatusKey,
+    hasHeartbeatCadence,
+} from '@/components/agents/agent-card.shared';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { MessageAgentButton } from '@/components/ai/conversations/ConversationEntryButtons';
 import { Button } from '@/components/ui/button';
@@ -73,7 +79,27 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
     // on a stale env doesn't 500 the whole page.
     const attachments = await agentsAPI.listAttachments(id).catch(() => []);
 
+    const t = await getTranslations('dashboard.agentsPage.overview');
+    const tCard = await getTranslations('dashboard.agentsPage.card');
     const runFailing = agent.errorCount > 0;
+    let healthTitle = t('healthy');
+    if (runFailing) {
+        healthTitle = t('failing');
+    }
+    const healthFacts = [
+        t('errorCount', { count: agent.errorCount }),
+        t('pausesAfter', { count: agent.pauseAfterFailures }),
+    ];
+    if (agent.lastRunStatus) {
+        const lastRunKey = agentLastRunStatusKey(agent.lastRunStatus);
+        // A status this build does not know shows as stored.
+        const status = lastRunKey ? tCard(lastRunKey) : agent.lastRunStatus;
+        healthFacts.push(t('lastRunStatus', { status }));
+    }
+    let heartbeatLabel = t('manual');
+    if (hasHeartbeatCadence(agent.heartbeatCadence)) {
+        heartbeatLabel = agent.heartbeatCadence;
+    }
     // Agent computers — the primary action row's "Watch computer", shown
     // with the fleet it watches. With no computer yet it still opens the
     // page, whose empty state is the way to add one.
@@ -109,7 +135,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                                 className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide ${STATUS_TONE[agent.status]}`}
                             >
                                 <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                                {agent.status}
+                                {tCard(AGENT_STATUS_KEY[agent.status])}
                             </span>
                             {/* Opens a Conversation with this Agent in the docked panel, in place. */}
                             <MessageAgentButton
@@ -118,14 +144,14 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                             />
                         </div>
                         <p className="mt-0.5 text-sm text-text-muted dark:text-text-muted-dark truncate">
-                            {agent.title ?? 'No title set'}
+                            {agent.title ?? t('noTitle')}
                         </p>
                         <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
-                            <span className="rounded-md bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 capitalize text-text-secondary dark:text-text-secondary-dark">
-                                {agent.scope} scope
+                            <span className="rounded-md bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 text-text-secondary dark:text-text-secondary-dark">
+                                {t('scope', { scope: tCard(AGENT_SCOPE_KEY[agent.scope]) })}
                             </span>
                             <span className="rounded-md bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 font-mono text-text-secondary dark:text-text-secondary-dark">
-                                {agent.modelId ?? 'default model'}
+                                {agent.modelId ?? t('defaultModel')}
                             </span>
                             <span className="rounded-md bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 font-mono text-text-muted dark:text-text-muted-dark">
                                 {agent.slug}
@@ -152,16 +178,16 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
 
             {/* Quick stats */}
             <div className="grid grid-cols-2 @lg/main:grid-cols-4 gap-3">
-                <StatTile icon={HeartPulse} label="Heartbeat" accent="text-danger">
-                    {agent.heartbeatCadence ?? 'Manual'}
+                <StatTile icon={HeartPulse} label={t('heartbeat')} accent="text-danger">
+                    {heartbeatLabel}
                 </StatTile>
-                <StatTile icon={Moon} label="Idle behavior">
+                <StatTile icon={Moon} label={t('idleBehavior')}>
                     {idleBehaviorLabel}
                 </StatTile>
-                <StatTile icon={Clock} label="Last run">
+                <StatTile icon={Clock} label={t('lastRun')}>
                     {agent.lastRunAt ? <ShowDateTime value={agent.lastRunAt} /> : '—'}
                 </StatTile>
-                <StatTile icon={CalendarClock} label="Next heartbeat">
+                <StatTile icon={CalendarClock} label={t('nextHeartbeat')}>
                     {agent.nextHeartbeatAt ? <ShowDateTime value={agent.nextHeartbeatAt} /> : '—'}
                 </StatTile>
             </div>
@@ -187,13 +213,10 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                 </div>
                 <div className="min-w-0 flex-1">
                     <div className="text-sm font-medium text-text dark:text-text-dark">
-                        {runFailing ? 'Recent runs are failing' : 'Healthy'}
+                        {healthTitle}
                     </div>
                     <div className="text-xs text-text-muted dark:text-text-muted-dark">
-                        {agent.errorCount} error{agent.errorCount === 1 ? '' : 's'} · pauses after{' '}
-                        {agent.pauseAfterFailures} consecutive failure
-                        {agent.pauseAfterFailures === 1 ? '' : 's'}
-                        {agent.lastRunStatus ? ` · last run ${agent.lastRunStatus}` : ''}
+                        {healthFacts.join(' · ')}
                     </div>
                 </div>
             </section>
@@ -202,7 +225,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
             <section className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-5">
                 <div className="mb-3">
                     <h2 className="text-sm font-medium text-text dark:text-text-dark">
-                        Capabilities
+                        {t('capabilities')}
                     </h2>
                 </div>
                 {agent.capabilities ? (
@@ -213,7 +236,7 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                     />
                 ) : (
                     <p className="text-sm text-text-muted dark:text-text-muted-dark italic">
-                        No capabilities set yet.
+                        {t('capabilitiesEmpty')}
                     </p>
                 )}
             </section>

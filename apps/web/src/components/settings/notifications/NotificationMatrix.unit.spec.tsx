@@ -26,6 +26,7 @@ vi.mock('next-intl', () => ({
         }
         return text;
     },
+    useLocale: () => 'en',
 }));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (

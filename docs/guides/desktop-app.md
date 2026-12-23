@@ -229,6 +229,8 @@ Two repo-specific gotchas:
 | macOS   | `.dmg`, `.zip`      | `ever-works-desktop-macos`   |
 | Linux   | `.AppImage`, `.deb` | `ever-works-desktop-linux`   |
 
+On the release, every installer has a `<file>.sha256` beside it. To check a download, put both in one folder and run `sha256sum -c <file>.sha256` (macOS: `shasum -a 256 -c <file>.sha256`); on Windows, compare the first word of the `.sha256` file with `(Get-FileHash <file> -Algorithm SHA256).Hash`. A release built from `main` becomes the latest release only once a cell has uploaded all of its files, so a failed build never leaves an empty latest release.
+
 Besides the release (see the status note at the top), each run keeps its own copy. When the `CI_ARTIFACTS_S3_*` settings are present, the files go to the CI artifact storage instead of a workflow artifact: the job summary lists a download link per file, valid 7 days, and the files are deleted after 14 days. Without those settings (forks, for example) they are the workflow artifacts in the table, retained 14 days.
 
 Code-signing certificates never live in the repository: the workflow maps repository secrets into the packaging script's environment. Windows installers are signed with Azure Trusted Signing (`AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`; Ever's account `ever`, certificate profile `ever-public-trust`, publisher `Ever Co. LTD`), or with a PFX certificate (`DESKTOP_WINDOWS_CERTIFICATE_BASE64` and its password) when Azure is not configured; macOS uses `DESKTOP_MACOS_CERTIFICATE_BASE64`, its password and the Apple notarization trio. When any of them are missing — which is always the case for forks and for pull requests from forks — the build **degrades to unsigned** and prints a `::warning` naming the missing secrets, never their values. Linux artifacts are unsigned by design.
@@ -245,6 +247,8 @@ Code-signing certificates never live in the repository: the workflow maps reposi
 | **Test connection** returns **Failed** with a transport error              | DNS, TLS or the network — the message names the exact URL it could not reach.                                                                                            |
 | The URL is refused before any probe runs                                   | It carries credentials or uses a non-HTTP scheme. Both are rejected rather than silently rewritten.                                                                      |
 | A service badge sits on `starting`, then `crashed`                         | Read the log pane on the **Boot services** step; it streams both processes' output. Common cause: the database or Redis named in the env file is not up.                 |
+| The AppImage exits with `dlopen(): error loading libfuse.so.2`             | An older AppImage, built on the FUSE 2 runtime Ubuntu 22.04+ lacks. Use a current release, `sudo apt install libfuse2t64`, or run it with `--appimage-extract-and-run`.  |
+| An arm64 AppImage reports `libz.so: cannot open shared object file`        | It was packaged with electron-builder's legacy runtime. Rebuild with `toolsets.appimage: '1.0.3'` (the repo's setting), or `sudo apt install zlib1g-dev`.                |
 
 ## Related
 

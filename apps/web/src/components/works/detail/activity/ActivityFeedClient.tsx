@@ -295,7 +295,7 @@ export function ActivityFeedClient({
             {error && (
                 <div
                     role="alert"
-                    className="rounded-md border border-error/30 bg-error/10 p-3 text-sm text-error"
+                    className="rounded-md border border-danger/30 bg-danger/10 p-3 text-sm text-danger"
                 >
                     {error}
                 </div>

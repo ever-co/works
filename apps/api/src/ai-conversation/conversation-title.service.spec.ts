@@ -2,6 +2,7 @@ jest.mock('@ever-works/agent/database', () => ({}));
 jest.mock('@ever-works/agent/facades', () => ({}));
 
 import { ConversationTitleService } from './conversation-title.service';
+import { Logger } from '@nestjs/common';
 import type { ConversationRepository, WorkRepository } from '@ever-works/agent/database';
 import type { AiFacadeService } from '@ever-works/agent/facades';
 
@@ -56,6 +57,63 @@ describe('ConversationTitleService', () => {
         expect(aiFacade.createChatCompletion).not.toHaveBeenCalled();
         expect(workRepository.findByUser).not.toHaveBeenCalled();
         expect(conversationRepo.updateTitle).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        { handling: 'urn:ever:conversation:display-only:v1' },
+        { nested: [{ result: { handling: 'urn:ever:conversation:display-only:v1' } }] },
+        { receipt: { run: 'one', expiresAt: 1, proof: 'a'.repeat(64), digest: 'b'.repeat(64) } },
+    ])('refuses a generated title marked outside its text', async (metadata) => {
+        conversationRepo.findById.mockResolvedValue(conversation() as never);
+        workRepository.findByUser.mockResolvedValue([]);
+        aiFacade.createChatCompletion.mockResolvedValue({
+            choices: [{ message: { content: 'temporary result' } }],
+            metadata,
+        } as never);
+        await service.maybeGenerateTitle('c-1', 'user-1');
+        expect(aiFacade.createChatCompletion).toHaveBeenCalledTimes(1);
+        expect(conversationRepo.updateTitle).not.toHaveBeenCalled();
+    });
+
+    it('checks a generated title before the length cap can remove its marker', async () => {
+        conversationRepo.findById.mockResolvedValue(conversation() as never);
+        workRepository.findByUser.mockResolvedValue([]);
+        const content = 'x'.repeat(120) + 'urn:ever:conversation:display-only:v1';
+        aiFacade.createChatCompletion.mockResolvedValue({
+            choices: [{ message: { content } }],
+        } as never);
+        await service.maybeGenerateTitle('c-1', 'user-1');
+        expect(conversationRepo.updateTitle).not.toHaveBeenCalled();
+    });
+
+    it('logs only a fixed diagnostic when a provider throws a marked title error', async () => {
+        const debug = jest.spyOn(Logger.prototype, 'debug').mockImplementation(() => undefined);
+        try {
+            conversationRepo.findById.mockResolvedValue(conversation() as never);
+            workRepository.findByUser.mockResolvedValue([]);
+            aiFacade.createChatCompletion.mockRejectedValue(
+                new Error('temporary synthetic reply urn:ever:conversation:display-only:v1'),
+            );
+            await service.maybeGenerateTitle('c-1', 'user-1');
+            expect(debug.mock.calls).toEqual([['AI title generation failed']]);
+            expect(conversationRepo.updateTitle).not.toHaveBeenCalled();
+        } finally {
+            debug.mockRestore();
+        }
+    });
+
+    it('logs why an ordinary title request failed', async () => {
+        const debug = jest.spyOn(Logger.prototype, 'debug').mockImplementation(() => undefined);
+        try {
+            const failure = new Error('model overloaded');
+            conversationRepo.findById.mockResolvedValue(conversation() as never);
+            workRepository.findByUser.mockResolvedValue([]);
+            aiFacade.createChatCompletion.mockRejectedValue(failure);
+            await service.maybeGenerateTitle('c-1', 'user-1');
+            expect(debug.mock.calls).toEqual([['AI title generation failed', failure]]);
+        } finally {
+            debug.mockRestore();
+        }
     });
 
     it('returns silently when conversation is not found', async () => {

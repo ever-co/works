@@ -42,7 +42,7 @@ export function DeployProviderSelector({
                 className={cn(
                     'rounded-lg p-6',
                     'bg-surface dark:bg-surface-dark',
-                    'border border-warning/20 dark:border-warning-dark/20',
+                    'border border-warning/20',
                 )}
             >
                 <div className="flex items-center gap-2 text-text-muted dark:text-text-muted-dark">

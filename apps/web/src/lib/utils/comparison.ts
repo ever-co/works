@@ -11,12 +11,18 @@ export function buildPublicComparisonUrl(websiteUrl: string, comparisonSlug: str
     return `${websiteUrl.replace(/\/+$/, '')}/comparisons/${comparisonSlug}`;
 }
 
-export function formatComparisonDate(value: string): string {
-    const match = value.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if (!match) return value;
-
-    const [, year, month, day] = match;
-    return `${Number(month)}/${Number(day)}/${year}`;
+/** Shows the day in UTC: a comparison file edited by hand can hold the day alone. */
+export function formatComparisonDate(value: string, locale: string): string {
+    const day = value.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+    const date = new Date(day ?? '');
+    if (Number.isNaN(date.getTime())) return value;
+    const formatter = new Intl.DateTimeFormat(locale, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        timeZone: 'UTC',
+    });
+    return formatter.format(date);
 }
 
 type ScheduledComparisonsSubject = Pick<Work, 'comparisonsEnabled' | 'kind' | 'userRole'>;

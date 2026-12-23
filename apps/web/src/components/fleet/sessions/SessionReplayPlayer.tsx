@@ -289,7 +289,9 @@ export function SessionReplayPlayer({
                             <FastForward className="w-4 h-4" aria-hidden="true" />
                         </Button>
                         <span className="tabular-nums text-xs text-text-muted dark:text-text-muted-dark">
-                            {formatPosition(position)} / {formatPosition(duration)}
+                            <bdi dir="ltr">
+                                {formatPosition(position)} / {formatPosition(duration)}
+                            </bdi>
                         </span>
                         <span
                             className="ms-auto inline-flex items-center gap-1 text-xs"

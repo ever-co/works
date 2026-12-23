@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from 'react';
 import type { Work, WebsiteTemplateOption } from '@/lib/api';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { toast } from 'sonner';
 import { useTranslations } from 'next-intl';
@@ -22,7 +23,6 @@ import { pageIntervalRefresh } from '@/lib/utils';
 import { TeamSelectionDialog, type DeployTeam } from './TeamSelectionDialog';
 import { DeployConfigDialog, type DeployConfigData } from './DeployConfigDialog';
 import { updateWebsiteSettings } from '@/app/actions/dashboard/works';
-import { formatDistanceToNow } from 'date-fns';
 import { WebsiteTemplateSelector } from '@/components/works/shared/WebsiteTemplateSelector';
 import { resolveWebsiteTemplateSelection } from '@/components/works/shared/WebsiteTemplateSelector';
 import {
@@ -233,9 +233,9 @@ export function DeployForm({
                         </p>
 
                         {work.website && (
-                            <div className="mb-4 p-4 rounded-lg bg-success/10 dark:bg-success-dark/10 border border-success/20 dark:border-success-dark/20">
+                            <div className="mb-4 p-4 rounded-lg bg-success/10 border border-success/20">
                                 {work.deploymentState === 'READY' && (
-                                    <p className="text-sm text-success dark:text-success-dark mb-2">
+                                    <p className="text-sm text-success mb-2">
                                         {t('form.deployment.successMessage')}
                                     </p>
                                 )}
@@ -293,9 +293,9 @@ export function DeployForm({
             />
 
             {/* Info Section */}
-            <div className="p-6 rounded-lg bg-info/5 dark:bg-info-dark/5 border border-info/20 dark:border-info-dark/20 hidden">
+            <div className="p-6 rounded-lg bg-info/5 border border-info/20 hidden">
                 <div className="flex gap-3">
-                    <Info className="shrink-0 w-5 h-5 text-info dark:text-info-dark mt-0.5" />
+                    <Info className="shrink-0 w-5 h-5 text-info mt-0.5" />
                     <div className="space-y-2 text-sm text-text-secondary dark:text-text-secondary-dark">
                         <p>{t('form.info.deployInfo')}</p>
                         <p>{t('form.info.updateInfo')}</p>
@@ -336,10 +336,10 @@ function UpdateWebsiteRepository({ work }: DeployFormProps) {
                 <div
                     className={cn(
                         'shrink-0 w-10 h-10 rounded-full flex items-center justify-center',
-                        'bg-info/10 dark:bg-info-dark/10',
+                        'bg-info/10',
                     )}
                 >
-                    <RefreshCw className="w-5 h-5 text-info dark:text-info-dark" />
+                    <RefreshCw className="w-5 h-5 text-info" />
                 </div>
                 <div className="flex-1">
                     <h3 className="text-lg font-semibold text-text dark:text-text-dark mb-2">
@@ -389,6 +389,7 @@ function WebsiteTemplateSettings({
     canRedeployAfterTemplateUpdates = false,
 }: Pick<DeployFormProps, 'work' | 'websiteTemplates' | 'canRedeployAfterTemplateUpdates'>) {
     const t = useTranslations('dashboard.workDetail.deploy');
+    const relativeTimeText = useRelativeTimeText();
     const [isPending, startTransition] = useTransition();
     const router = useRouter();
     const [autoUpdate, setAutoUpdate] = useState(work.websiteTemplateAutoUpdate ?? false);
@@ -471,11 +472,7 @@ function WebsiteTemplateSettings({
 
     const formatDate = (dateString: string | null | undefined) => {
         if (!dateString) return null;
-        try {
-            return formatDistanceToNow(new Date(dateString), { addSuffix: true });
-        } catch {
-            return null;
-        }
+        return relativeTimeText(dateString);
     };
 
     const lastUpdated = formatDate(work.websiteTemplateLastUpdatedAt);
@@ -562,10 +559,10 @@ function WebsiteTemplateSettings({
                 <div
                     className={cn(
                         'shrink-0 w-10 h-10 rounded-full flex items-center justify-center',
-                        'bg-accent/10 dark:bg-accent-dark/10',
+                        'bg-accent/10',
                     )}
                 >
-                    <Settings2 className="w-5 h-5 text-accent dark:text-accent-dark" />
+                    <Settings2 className="w-5 h-5 text-accent" />
                 </div>
                 <div className="flex-1">
                     <h3 className="text-lg font-semibold text-text dark:text-text-dark mb-2">
@@ -701,11 +698,11 @@ function WebsiteTemplateSettings({
 
                         {/* Error display */}
                         {hasError && (
-                            <div className="mt-4 p-3 rounded-lg bg-error/10 dark:bg-error-dark/10 border border-error/20 dark:border-error-dark/20">
+                            <div className="mt-4 p-3 rounded-lg bg-danger/10 border border-danger/20">
                                 <div className="flex gap-2 items-start">
-                                    <AlertCircle className="shrink-0 w-4 h-4 text-error dark:text-error-dark mt-0.5" />
+                                    <AlertCircle className="shrink-0 w-4 h-4 text-danger mt-0.5" />
                                     <div>
-                                        <p className="text-sm font-medium text-error dark:text-error-dark">
+                                        <p className="text-sm font-medium text-danger">
                                             {t('form.websiteTemplate.lastError')}
                                         </p>
                                         <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-1">

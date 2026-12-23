@@ -1,6 +1,9 @@
+import type { ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { NextIntlClientProvider } from 'next-intl';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 import { AgentActivityClient } from './AgentActivityClient';
 
 const listAgentRunsAction = vi.fn();
@@ -39,10 +42,23 @@ function makeDetail(index: number) {
     return { ...makeRun(index), chatMessageId: null, memorySessionId: null, logs: [] };
 }
 
-/** `total` runs exist; the server-rendered page holds the newest 25. */
-function renderFeed(total: number, focusRunId: string | null) {
-    const all = Array.from({ length: total }, (_, i) => makeRun(i));
+function renderIn(locale: string, feed: ReactElement) {
     return render(
+        <NextIntlClientProvider
+            locale={locale}
+            messages={localeMessages(locale)}
+            timeZone="Etc/UTC"
+        >
+            {feed}
+        </NextIntlClientProvider>,
+    );
+}
+
+/** `total` runs exist; the server-rendered page holds the newest 25. */
+function renderFeed(total: number, focusRunId: string | null, locale = 'en') {
+    const all = Array.from({ length: total }, (_, i) => makeRun(i));
+    return renderIn(
+        locale,
         <AgentActivityClient
             agentId={AGENT_ID}
             initial={{
@@ -61,6 +77,13 @@ beforeEach(() => {
     vi.clearAllMocks();
     // jsdom implements neither; both are called on deep-link arrival.
     Element.prototype.scrollIntoView = vi.fn();
+});
+
+describe('AgentActivityClient dates', () => {
+    it('shows when a run started in the language of the page', () => {
+        renderFeed(1, null, 'de');
+        expect(runRow('run-0')).toHaveTextContent('01.01.2026');
+    });
 });
 
 describe('AgentActivityClient deep links', () => {

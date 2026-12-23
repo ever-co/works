@@ -2,8 +2,8 @@ import {
     describeFleetScheduleSkip,
     fleetScheduleCadenceFromForm,
     fleetScheduleFormFromCadence,
+    fleetScheduleZone,
     fleetScheduleZonesDiffer,
-    formatFleetScheduleInstant,
     previewFleetScheduleFires,
     type FleetCommandRunView,
     type FleetScheduleCadence,
@@ -28,6 +28,18 @@ export function viewerTimeZone(): string {
     }
 }
 
+/** `Tue 02:00`: the weekday in the page's language, the time on a 24-hour clock everywhere. */
+function formatInstant(ms: number, timeZone: string | null, locale: string): string {
+    const formatter = new Intl.DateTimeFormat(locale, {
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+        timeZone: fleetScheduleZone(timeZone),
+    });
+    return formatter.format(ms);
+}
+
 /**
  * `Tue 02:00 (Mon 20:00 yours)` — an instant on the computer's clock, and on
  * the viewer's in parentheses only when the two read differently (spec §5.1).
@@ -36,13 +48,14 @@ export function twoZoneTime(
     at: string | number | null,
     computerZone: string | null,
     viewerZone: string,
+    locale: string,
 ): { computer: string; viewer: string | null } | null {
     if (at === null) return null;
     const ms = typeof at === 'number' ? at : Date.parse(at);
     if (!Number.isFinite(ms)) return null;
-    const computer = formatFleetScheduleInstant(ms, computerZone);
+    const computer = formatInstant(ms, computerZone, locale);
     const viewer = fleetScheduleZonesDiffer(computerZone, viewerZone, ms)
-        ? formatFleetScheduleInstant(ms, viewerZone)
+        ? formatInstant(ms, viewerZone, locale)
         : null;
     return { computer, viewer };
 }
@@ -162,10 +175,11 @@ export function previewFires(
     computerZone: string | null,
     viewerZone: string,
     now: number,
+    locale: string,
 ): Array<{ computer: string; viewer: string | null }> {
     if (!cadence) return [];
     return previewFleetScheduleFires(cadence, computerZone, now, 3)
-        .map((ms) => twoZoneTime(ms, computerZone, viewerZone))
+        .map((ms) => twoZoneTime(ms, computerZone, viewerZone, locale))
         .filter((entry): entry is { computer: string; viewer: string | null } => entry !== null);
 }
 
@@ -190,6 +204,7 @@ export interface AgentSessionScheduleRow {
     taskId: string;
     name: string;
     agentName: string | null;
+    cadenceRaw: string | null;
     cadenceHuman: string;
     nextRunAt: string | null;
     lastRunAt: string | null;
@@ -209,6 +224,7 @@ export function agentSessionsOfPage(page: unknown): AgentSessionScheduleRow[] {
             taskId: typeof item.ownerId === 'string' ? item.ownerId : '',
             name: typeof item.ownerName === 'string' ? item.ownerName : '',
             agentName: typeof item.agentName === 'string' ? item.agentName : null,
+            cadenceRaw: typeof item.cadenceRaw === 'string' ? item.cadenceRaw : null,
             cadenceHuman: typeof item.cadenceHuman === 'string' ? item.cadenceHuman : '',
             nextRunAt: typeof item.nextRunAt === 'string' ? item.nextRunAt : null,
             lastRunAt: typeof item.lastRunAt === 'string' ? item.lastRunAt : null,

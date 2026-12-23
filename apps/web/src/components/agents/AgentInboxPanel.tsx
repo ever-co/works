@@ -6,6 +6,7 @@ import { useAgentInbox } from '@/lib/hooks/use-agent-inbox';
 import { useInboxStream } from '@/lib/hooks/use-inbox-stream';
 import { isDecidableDraft } from '@/lib/agent-email-policy';
 import { AgentEmailDraftActions } from './AgentEmailDraftActions';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 interface Props {
     agentId: string;
@@ -41,6 +42,8 @@ interface Props {
  */
 export function AgentInboxPanel({ agentId, initialMessages }: Props) {
     const t = useTranslations('dashboard.agentsPage.email');
+    const tInbox = useTranslations('dashboard.agentsPage.agentInbox');
+    const dateTimeText = useDateTimeText();
     // AW-05 — the live hooks (shared per-Agent store + SSE with a polling
     // fallback). The server-rendered list shows until the first client fetch
     // lands, and stays if that fetch fails, so the page never goes blank.
@@ -54,10 +57,9 @@ export function AgentInboxPanel({ agentId, initialMessages }: Props) {
         <div className="space-y-6">
             <header className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-2xl font-semibold">Inbox</h1>
+                    <h1 className="text-2xl font-semibold">{tInbox('title')}</h1>
                     <p className="text-sm text-muted-foreground">
-                        Inbound + outbound email for this agent. {messages.length} message
-                        {messages.length === 1 ? '' : 's'}.
+                        {tInbox('summary', { count: messages.length })}
                     </p>
                     {waitingDrafts > 0 ? (
                         <p
@@ -72,26 +74,23 @@ export function AgentInboxPanel({ agentId, initialMessages }: Props) {
                     href={`/agents/${agentId}/inbox/compose`}
                     className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
                 >
-                    Compose
+                    {tInbox('compose')}
                 </a>
             </header>
 
             {messages.length === 0 ? (
                 <div className="rounded-lg border border-dashed p-8 text-center">
-                    <p className="text-sm text-muted-foreground">
-                        No messages yet. Assign an inbound email address to this agent under
-                        Settings → Integrations → Emails to start receiving mail.
-                    </p>
+                    <p className="text-sm text-muted-foreground">{tInbox('empty')}</p>
                 </div>
             ) : (
                 <table className="w-full text-sm">
                     <thead className="border-b text-left text-muted-foreground">
                         <tr>
-                            <th className="py-2">Direction</th>
-                            <th className="py-2">From</th>
-                            <th className="py-2">Subject</th>
-                            <th className="py-2">When</th>
-                            <th className="py-2">Status</th>
+                            <th className="py-2">{tInbox('direction')}</th>
+                            <th className="py-2">{tInbox('from')}</th>
+                            <th className="py-2">{tInbox('subject')}</th>
+                            <th className="py-2">{tInbox('when')}</th>
+                            <th className="py-2">{tInbox('status')}</th>
                             <th className="py-2">
                                 <span className="sr-only">{t('drafts.approve')}</span>
                             </th>
@@ -110,7 +109,9 @@ export function AgentInboxPanel({ agentId, initialMessages }: Props) {
                                                     : 'text-blue-700'
                                             }
                                         >
-                                            {m.direction === 'inbound' ? '↓ in' : '↑ out'}
+                                            {m.direction === 'inbound'
+                                                ? `↓ ${tInbox('inboundShort')}`
+                                                : `↑ ${tInbox('outboundShort')}`}
                                         </span>
                                     </td>
                                     {/* Security: m.from is untrusted external content; safe here as a React text child */}
@@ -125,7 +126,7 @@ export function AgentInboxPanel({ agentId, initialMessages }: Props) {
                                         </a>
                                     </td>
                                     <td className="py-2 text-xs text-muted-foreground">
-                                        {new Date(when).toLocaleString()}
+                                        {dateTimeText(when)}
                                     </td>
                                     <td className="py-2">
                                         {m.deliveryStatus ?? '—'}

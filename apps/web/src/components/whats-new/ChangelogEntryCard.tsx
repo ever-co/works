@@ -22,7 +22,7 @@ interface ChangelogEntryCardProps {
 }
 
 const KIND_STYLES: Record<ChangelogEntryDto['kind'], string> = {
-    new: 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-light',
+    new: 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-dark',
     improved:
         'bg-surface-secondary text-text-secondary dark:bg-surface-secondary-dark dark:text-text-secondary-dark',
     fixed: 'bg-surface-secondary text-text-secondary dark:bg-surface-secondary-dark dark:text-text-secondary-dark',

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { FleetCommandRunView, FleetScheduleView } from '@ever-works/contracts';
 import { commandsClient } from '../commands/commands.client';
 import { schedulesClient } from './schedules.client';
@@ -23,6 +23,7 @@ export function ScheduleRunHistory({
     viewerZone: string;
 }) {
     const t = useTranslations('fleet.schedules.history');
+    const locale = useLocale();
     const [runs, setRuns] = useState<FleetCommandRunView[] | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [open, setOpen] = useState<string | null>(null);
@@ -75,6 +76,7 @@ export function ScheduleRunHistory({
                         run.scheduledFor ?? run.startedAt,
                         schedule.nodeTimeZone,
                         viewerZone,
+                        locale,
                     );
                     const skip = runSkipText(run, computer);
                     const hasOutput = run.outputHead.length > 0 || run.outputTail.length > 0;

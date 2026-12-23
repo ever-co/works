@@ -954,9 +954,10 @@ export class AgentsController {
     @Post(':id/pause')
     @ApiOperation({
         summary:
-            'Pause an active Agent (ACTIVE → PAUSED). Optional body records why. ' +
-            'A paused Agent picks up nothing new: scheduled runs, assigned tasks, ' +
-            'chat replies and delegated work are all held until it resumes.',
+            'Pause an Agent (ACTIVE, RUNNING or ERROR → PAUSED). A run in progress ' +
+            'finishes first. Optional body records why. A paused Agent picks up ' +
+            'nothing new: scheduled runs, assigned tasks, chat replies and delegated ' +
+            'work are all held until it resumes.',
     })
     @HttpCode(HttpStatus.OK)
     @Throttle({ long: { limit: 30, ttl: 60_000 } })
@@ -1029,7 +1030,8 @@ export class AgentsController {
     @Post(':id/resume')
     @ApiOperation({
         summary:
-            'Resume a paused/errored Agent (→ ACTIVE). Clears the stored halt reason and ' +
+            'Resume a paused/errored Agent (→ ACTIVE, or RUNNING while the run it was ' +
+            'paused in still works). Clears the stored halt reason and ' +
             'releases work held while it was paused, oldest first.',
     })
     @HttpCode(HttpStatus.OK)

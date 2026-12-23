@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { ArrowLeft, ArrowUpRight, Loader2, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link, useRouter } from '@/i18n/navigation';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { CollapsibleMarkdown } from '@/components/markdown/CollapsibleMarkdown';
@@ -94,11 +95,6 @@ const NEXT_STATUS: Record<TaskStatus, TaskStatus[]> = {
     // EW-P1-6 — a cancelled Task re-opens into the backlog or todo.
     cancelled: ['backlog', 'todo'],
 };
-
-function formatDate(iso: string): string {
-    const d = new Date(iso);
-    return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString(undefined, { dateStyle: 'medium' });
-}
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 13.3 client.
@@ -190,6 +186,7 @@ export function TaskDetailClient({
     initialRuns?: AgentRunSession[];
 }) {
     const t = useTranslations('dashboard.tasksPage.detail');
+    const dateTimeText = useDateTimeText();
     const tStatus = useTranslations('dashboard.tasksPage.status');
     const tPriority = useTranslations('dashboard.tasksPage.priority');
     const [messages, setMessages] = useState(initialChat);
@@ -649,7 +646,7 @@ export function TaskDetailClient({
                                                           : `${m.authorId.slice(0, 8)}…`}
                                                 </span>
                                                 <span>
-                                                    {new Date(m.createdAt).toLocaleString()}
+                                                    {dateTimeText(m.createdAt)}
                                                     {m.editedAt && ` · ${t('edited')}`}
                                                 </span>
                                             </div>
@@ -854,12 +851,12 @@ export function TaskDetailClient({
                             </DetailRow>
                             <DetailRow label={t('created')}>
                                 <span className="text-xs text-text-secondary">
-                                    {formatDate(task.createdAt)}
+                                    {dateTimeText(task.createdAt, SHORT_DATE)}
                                 </span>
                             </DetailRow>
                             <DetailRow label={t('updated')}>
                                 <span className="text-xs text-text-secondary">
-                                    {formatDate(task.updatedAt)}
+                                    {dateTimeText(task.updatedAt, SHORT_DATE)}
                                 </span>
                             </DetailRow>
                         </dl>

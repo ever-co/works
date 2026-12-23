@@ -125,7 +125,7 @@ Numbered, atomic, testable. `MUST` / `SHOULD` / `MUST NOT` per Spec Kit conventi
 - **FR-2** The system MUST enforce `UNIQUE(userId, scope, missionId?, ideaId?, workId?, name)` so the same name cannot collide within a scope (E1).
 - **FR-3** The system MUST validate `scope`, `missionId`, `ideaId`, `workId` are mutually consistent on insert: exactly one of {missionId, ideaId, workId} non-null iff scope is the matching enum value; all three null iff scope='tenant'.
 - **FR-4** The system MUST default `status` to `draft` on insert.
-- **FR-5** The system MUST allow status transitions only along this graph: `draft → active`, `active ⇄ paused`, `active ⇄ running`, `active → error`, `error → paused`, `paused → active`, `* → archived`. Other transitions return 409.
+- **FR-5** The system MUST allow status transitions only along this graph: `draft → active`, `active ⇄ paused`, `running ⇄ paused` (the run in progress finishes; back to `running` only while it still works), `active ⇄ running`, `active → error`, `error → paused`, `paused → active`, `* → archived`. Other transitions return 409.
 
 ### 3.2 Provider & model selection
 
@@ -139,7 +139,7 @@ Numbered, atomic, testable. `MUST` / `SHOULD` / `MUST NOT` per Spec Kit conventi
 - **FR-10** The system MUST run an `agent-heartbeat-dispatcher` Trigger.dev cron task every `AGENT_DISPATCH_INTERVAL_MINUTES` minutes (default 1).
 - **FR-11** The dispatcher MUST select Agents with `status='active'` and `nextHeartbeatAt <= now()`, CAS-update them to `status='running'`, and dispatch `agent-heartbeat` runs in batches.
 - **FR-12** Each heartbeat run MUST insert an `agent_runs` row (status=`running`), update on terminal state, and emit `AGENT_HEARTBEAT_STARTED` / `AGENT_HEARTBEAT_COMPLETED` / `AGENT_HEARTBEAT_FAILED` activity rows.
-- **FR-13** On `failed` terminal state the system MUST increment `agents.errorCount`. On `errorCount >= pauseAfterFailures` (default 3), the system MUST transition the agent to `status='error'` and emit `AGENT_PAUSED`. A heartbeat the budget refused (S6) or a person interrupted MUST NOT change `errorCount`: the Agent goes back to its next slot with `lastRunStatus` saying why. Resuming the Agent MUST reset `errorCount` to 0.
+- **FR-13** On `failed` terminal state the system MUST increment `agents.errorCount`. On `errorCount >= pauseAfterFailures` (default 3), the system MUST transition the agent to `status='error'` and emit `AGENT_PAUSED`. A heartbeat the budget refused (S6), one a person interrupted, or one the job runtime could not queue MUST NOT change `errorCount`: the Agent goes back to its next slot with `lastRunStatus` saying why. Resuming the Agent MUST reset `errorCount` to 0.
 
 ### 3.4 Budgets
 
@@ -147,6 +147,7 @@ Numbered, atomic, testable. `MUST` / `SHOULD` / `MUST NOT` per Spec Kit conventi
 - **FR-15** Before any AI call in a heartbeat/task/chat run, the system MUST consult `BudgetGuardService.checkBudget({ownerType:'agent', ownerId:agentId, estimatedCostCents})` and short-circuit on a `block` decision.
 - **FR-16** The system MUST aggregate per-Agent spend over `intervalUnit` (hour/day/week/month/unlimited) by joining `plugin_usage_events` rows where `agentId = <id>`.
 - **FR-17** The Agent's Budgets tab MUST surface current-interval spend, the cap, the remaining headroom, and the next reset timestamp. The user MUST be able to edit cap, interval, and overage-allowance via this tab.
+- **FR-46** A scheduled heartbeat the budget refused MUST be tried again at the first slot at least one hour after the refused one, and no later than the first slot of the next budget period, so a capped Agent records at most one refused run an hour; a cadence of an hour or slower keeps its own slots. Saving the Agent's cap (`PUT /api/agents/:id/budget`, raised, lowered or removed) MUST bring such an Agent back to its next slot. A refused "Run now" keeps the next slot, and a paused heartbeat or a paused, archived or running Agent is left as it is.
 
 ### 3.5 Skills
 

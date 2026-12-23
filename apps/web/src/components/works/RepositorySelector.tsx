@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Select } from '@/components/ui/select';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
@@ -295,6 +296,7 @@ export function RepositorySelector({ providerId, onSelect, selectedUrl }: Reposi
     const [orgsLoading, setOrgsLoading] = useState(true);
     const requestIdRef = useRef(0);
     const t = useTranslations('dashboard.workCreation.import.repositorySelector');
+    const dateTimeText = useDateTimeText();
 
     const perPage = 30;
 
@@ -399,7 +401,7 @@ export function RepositorySelector({ providerId, onSelect, selectedUrl }: Reposi
         if (diffDays === 1) return t('yesterday');
         if (diffDays < 7) return t('daysAgo', { days: diffDays });
         if (diffDays < 30) return t('weeksAgo', { weeks: Math.floor(diffDays / 7) });
-        return date.toLocaleDateString();
+        return dateTimeText(date, SHORT_DATE);
     };
 
     const selectedRepo = repositories.find((r) => r.html_url === selectedUrl);

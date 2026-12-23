@@ -1,5 +1,6 @@
 'use server';
 
+import { getTranslations } from 'next-intl/server';
 import { emailAddressesAPI } from '@/lib/api/email-addresses';
 import { describeEmailSendRefusal, type EmailSendRefusal } from '@/lib/agent-email-policy';
 
@@ -40,24 +41,25 @@ export async function sendAgentEmailAction(
     agentId: string,
     form: { to: string; cc: string; subject: string; bodyText: string },
 ): Promise<ComposeActionResult> {
+    const t = await getTranslations('dashboard.agentsPage.agentInbox.errors');
     const to = splitRecipients(form.to);
-    if (to.length === 0) return { ok: false, error: 'At least one recipient is required.' };
+    if (to.length === 0) return { ok: false, error: t('recipientRequired') };
 
     // Security: validate each To address against RFC 5321 format to prevent
     // forwarding bare internal hostnames (e.g. user@localhost) to the mail stack.
     const invalidTo = to.find((addr) => !isValidEmail(addr));
-    if (invalidTo) return { ok: false, error: `Invalid recipient address: ${invalidTo}` };
+    if (invalidTo) return { ok: false, error: t('invalidTo', { address: invalidTo }) };
 
     const cc = form.cc ? splitRecipients(form.cc) : undefined;
 
     // Security: validate each Cc address the same way.
     if (cc) {
         const invalidCc = cc.find((addr) => !isValidEmail(addr));
-        if (invalidCc) return { ok: false, error: `Invalid CC address: ${invalidCc}` };
+        if (invalidCc) return { ok: false, error: t('invalidCc', { address: invalidCc }) };
     }
 
-    if (!form.subject.trim()) return { ok: false, error: 'Subject is required.' };
-    if (!form.bodyText.trim()) return { ok: false, error: 'Message body is required.' };
+    if (!form.subject.trim()) return { ok: false, error: t('subjectRequired') };
+    if (!form.bodyText.trim()) return { ok: false, error: t('bodyRequired') };
 
     try {
         const result = await emailAddressesAPI.sendMessage({
@@ -76,8 +78,8 @@ export async function sendAgentEmailAction(
         console.error('sendAgentEmailAction failed:', err);
         const refusal = describeEmailSendRefusal(err);
         if (refusal) {
-            return { ok: false, error: 'Send failed — please try again.', refusal };
+            return { ok: false, error: t('sendFailed'), refusal };
         }
-        return { ok: false, error: 'Send failed — please try again.' };
+        return { ok: false, error: t('sendFailed') };
     }
 }

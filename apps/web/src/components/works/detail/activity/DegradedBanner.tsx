@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { formatDistanceToNow } from 'date-fns';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import type { FeedDegradedReason } from '@/lib/api/works/activity-feed.types';
 
@@ -11,11 +11,12 @@ interface DegradedBannerProps {
 
 export function DegradedBanner({ degraded }: DegradedBannerProps) {
     const t = useTranslations('dashboard.workDetail.activity.degraded');
+    const relativeTimeText = useRelativeTimeText();
 
     const actionLabel = t(`action.${degraded.reason}`);
     const lastSuccessLabel = degraded.lastSuccessAt
         ? t('lastSuccess', {
-              time: formatDistanceToNow(new Date(degraded.lastSuccessAt), { addSuffix: true }),
+              time: relativeTimeText(degraded.lastSuccessAt),
           })
         : t('lastSuccessNever');
 
@@ -25,7 +26,7 @@ export function DegradedBanner({ degraded }: DegradedBannerProps) {
             className={cn(
                 'rounded-md border p-3 mb-4',
                 'border-warning/30 bg-warning/10',
-                'text-warning-foreground dark:text-text-dark',
+                'text-warning dark:text-text-dark',
             )}
         >
             <div className="flex items-start gap-3">
@@ -52,7 +53,7 @@ export function DegradedBanner({ degraded }: DegradedBannerProps) {
                         {actionLabel}
                     </div>
                     {degraded.detail && (
-                        <code className="mt-1 block max-w-full truncate rounded bg-warning/10 px-1 py-0.5 text-[11px] text-warning-foreground dark:text-text-dark">
+                        <code className="mt-1 block max-w-full truncate rounded bg-warning/10 px-1 py-0.5 text-[11px] text-warning dark:text-text-dark">
                             {degraded.detail}
                         </code>
                     )}

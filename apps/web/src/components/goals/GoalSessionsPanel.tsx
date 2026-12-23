@@ -3,8 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { GoalSession } from '@/lib/api/goals';
-import { formatDateTime } from './goal-ui';
 import { formatCents, formatDuration } from './goal-loop-ui';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 
 /**
  * Autonomy layer — the Sessions tab.
@@ -29,6 +29,7 @@ function isKnownRunStatus(status: string): status is KnownRunStatus {
 
 export function GoalSessionsPanel({ sessions }: { sessions: GoalSession[] }) {
     const t = useTranslations('dashboard.goalDetail.sessions');
+    const dateTimeText = useDateTimeText();
     const runStatusLabel = (status: string | null) => {
         if (!status) return '—';
         if (!isKnownRunStatus(status)) return status;
@@ -77,8 +78,8 @@ export function GoalSessionsPanel({ sessions }: { sessions: GoalSession[] }) {
                             <td className="px-3 py-2">{runStatusLabel(session.runStatus)}</td>
                             <td className="px-3 py-2">
                                 {session.startedAt ? (
-                                    <time dateTime={session.startedAt} suppressHydrationWarning>
-                                        {formatDateTime(session.startedAt)}
+                                    <time dateTime={session.startedAt}>
+                                        {dateTimeText(session.startedAt, DAY_AND_TIME)}
                                     </time>
                                 ) : (
                                     '—'

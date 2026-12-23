@@ -3,6 +3,7 @@
 import { useRouter } from '@/i18n/navigation';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslations } from 'next-intl';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { NOTIFICATION_TYPE_STYLES } from '@/lib/utils/notification-styles';
 import { Notification } from '@/lib/api/notifications';
@@ -14,7 +15,6 @@ import {
     dismissNotification,
 } from '@/app/actions/notifications';
 import { toast } from 'sonner';
-import { formatDistanceToNow } from 'date-fns';
 import { Bell, X } from 'lucide-react';
 import { Tooltip } from '@/components/ui/tooltip';
 import { HeaderCountBadge } from './HeaderCountBadge';
@@ -58,6 +58,7 @@ function NotificationItem({
     dismissLabel: string;
 }) {
     const styles = NOTIFICATION_TYPE_STYLES[notification.type];
+    const relativeTimeText = useRelativeTimeText();
     const TypeIcon = styles.icon;
 
     const handleClick = () => {
@@ -115,12 +116,10 @@ function NotificationItem({
                     </p>
                     <div className="flex items-center justify-between mt-2">
                         <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                            {formatDistanceToNow(new Date(notification.createdAt), {
-                                addSuffix: true,
-                            })}
+                            {relativeTimeText(notification.createdAt)}
                         </span>
                         {notification.actionUrl && notification.actionLabel && (
-                            <span className="text-xs font-medium text-primary dark:text-primary-light">
+                            <span className="text-xs font-medium text-primary dark:text-primary-dark">
                                 {notification.actionLabel} &rarr;
                             </span>
                         )}
@@ -325,8 +324,10 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
 
             {isOpen && (
                 <div
+                    data-testid="notification-panel"
                     className={cn(
-                        'absolute right-0 mt-2 w-96 max-w-[calc(100vw-2rem)] rounded-lg shadow-lg z-50',
+                        'fixed inset-x-4 mt-2 rounded-lg shadow-lg z-50',
+                        'sm:absolute sm:inset-x-auto sm:end-0 sm:w-96',
                         'bg-white dark:bg-surface-dark',
                         'border border-border dark:border-border-dark',
                     )}
@@ -343,7 +344,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                         {unreadCount > 0 && (
                             <button
                                 onClick={handleMarkAllAsRead}
-                                className="text-xs text-primary dark:text-primary-light hover:underline"
+                                className="text-xs text-primary dark:text-primary-dark hover:underline"
                             >
                                 Mark all as read
                             </button>
@@ -389,7 +390,7 @@ export function NotificationDropdown({ className }: NotificationDropdownProps) {
                                 e.preventDefault();
                                 handleNavigate(ROUTES.DASHBOARD_SETTINGS_NOTIFICATIONS);
                             }}
-                            className="text-xs text-primary dark:text-primary-light hover:underline"
+                            className="text-xs text-primary dark:text-primary-dark hover:underline"
                         >
                             {t('notifications.settingsLink')}
                         </a>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useState, useTransition, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Bot, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
@@ -20,6 +20,7 @@ import { addTeamMemberAction } from '@/app/actions/dashboard/teams';
 // template catalog so the templates flow has an actual on-ramp into
 // Agent creation.
 import { listAstTemplates, type AstTemplateEntry } from '@/lib/api/agent-templates';
+import { AGENT_SCOPE_KEY } from './agent-card.shared';
 // Security: shared sanitizer used to strip control characters from
 // untrusted URL-derived input (mirrors use-start-from-prompt.tsx).
 import { sanitizeName } from '@/lib/utils/sanitize';
@@ -94,6 +95,11 @@ export interface NewAgentDialogProps {
     agentOptions?: ScopeParentOption[];
 }
 
+/** The scope and the parent's name stand out in the line above the name field. */
+const emphasized = (chunks: ReactNode) => (
+    <span className="font-medium text-text dark:text-text-dark">{chunks}</span>
+);
+
 export function NewAgentDialog({
     createAgent,
     pinned,
@@ -106,6 +112,9 @@ export function NewAgentDialog({
     agentOptions = [],
 }: NewAgentDialogProps) {
     const t = useTranslations('dashboard.agentsPage.newDialog');
+    const tCreate = useTranslations('dashboard.agentsPage.createAgent');
+    const tCard = useTranslations('dashboard.agentsPage.card');
+    const scopeName = (value: AgentScope): string => tCard(AGENT_SCOPE_KEY[value]);
     const router = useRouter();
     const searchParams = useSearchParams();
     const [step, setStep] = useState<WizardStep>(
@@ -224,6 +233,8 @@ export function NewAgentDialog({
     const parentOptions =
         scope === 'mission' ? missions : scope === 'work' ? works : scope === 'idea' ? ideas : [];
 
+    const parentName = parentOptions.find((option) => option.id === parentId)?.label ?? '';
+
     const canAdvance =
         scope === 'tenant' || (!!parentId && parentOptions.some((o) => o.id === parentId));
 
@@ -272,7 +283,7 @@ export function NewAgentDialog({
                                 reportsToAgentId: reportsToId,
                             });
                         } catch {
-                            toast.error('Agent created, but setting its manager failed');
+                            toast.error(tCreate('managerFailed'));
                         }
                     }
                     if (activeOrgId && teamId) {
@@ -282,12 +293,12 @@ export function NewAgentDialog({
                                 memberId: created.id,
                             });
                         } catch {
-                            toast.error('Agent created, but adding it to the Team failed');
+                            toast.error(tCreate('teamFailed'));
                         }
                     }
                     router.push(ROUTES.DASHBOARD_AGENT(created.id));
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : 'Failed to create Agent');
+                    setError(err instanceof Error ? err.message : tCreate('failed'));
                 }
             })();
         });
@@ -366,12 +377,13 @@ export function NewAgentDialog({
                                             : 'border-border dark:border-border-dark hover:border-border-secondary dark:hover:border-border-secondary-dark hover:bg-surface-secondary/50 dark:hover:bg-surface-secondary-dark/50'
                                     } disabled:opacity-50 disabled:cursor-not-allowed`}
                                 >
-                                    <div className="text-sm font-medium text-text dark:text-text-dark capitalize">
-                                        {c.value}
+                                    <div className="text-sm font-medium text-text dark:text-text-dark">
+                                        {scopeName(c.value)}
                                     </div>
                                     <div className="text-xs text-text-muted dark:text-text-muted-dark">
-                                        {c.desc}
-                                        {c.disabled ? ' — coming soon' : ''}
+                                        {c.disabled
+                                            ? tCreate('comingSoon', { description: c.desc })
+                                            : c.desc}
                                     </div>
                                     {c.emptyHint && scope === c.value && (
                                         <div className="mt-1 text-xs text-warning">
@@ -389,7 +401,7 @@ export function NewAgentDialog({
                                 htmlFor="agent-scope-parent"
                                 className="block text-xs text-text-secondary dark:text-text-secondary-dark mb-1"
                             >
-                                {t('parentLabel', { scope })}
+                                {t('parentLabel', { scope: scopeName(scope) })}
                             </label>
                             <select
                                 id="agent-scope-parent"
@@ -430,7 +442,7 @@ export function NewAgentDialog({
                         <div className="flex flex-col items-end gap-1">
                             {!canAdvance && (
                                 <p className="text-xs text-text-muted dark:text-text-muted-dark text-right">
-                                    {t('pickParentHint', { scope })}
+                                    {t('pickParentHint', { scope: scopeName(scope) })}
                                 </p>
                             )}
                             <Button
@@ -452,29 +464,25 @@ export function NewAgentDialog({
                 <section>
                     {pinned && (
                         <div className="mb-4 rounded-md border border-border dark:border-border-dark bg-surface-secondary dark:bg-surface-secondary-dark px-3 py-2 text-xs text-text-secondary dark:text-text-secondary-dark">
-                            <span className="font-medium text-text dark:text-text-dark capitalize">
-                                {pinned.scope}
-                            </span>{' '}
-                            scope
-                            {pinned.parentLabel ? (
-                                <>
-                                    {' — '}
-                                    <span className="font-medium text-text dark:text-text-dark">
-                                        {pinned.parentLabel}
-                                    </span>
-                                </>
-                            ) : null}
+                            {pinned.parentLabel
+                                ? tCreate.rich('scopeWithParent', {
+                                      scope: scopeName(pinned.scope),
+                                      parent: pinned.parentLabel,
+                                      strong: emphasized,
+                                  })
+                                : tCreate.rich('scopeOnly', {
+                                      scope: scopeName(pinned.scope),
+                                      strong: emphasized,
+                                  })}
                         </div>
                     )}
                     {!pinned && scope !== 'tenant' && parentId && (
                         <div className="mb-4 rounded-md border border-border dark:border-border-dark bg-surface-secondary dark:bg-surface-secondary-dark px-3 py-2 text-xs text-text-secondary dark:text-text-secondary-dark">
-                            <span className="font-medium text-text dark:text-text-dark capitalize">
-                                {scope}
-                            </span>{' '}
-                            scope —{' '}
-                            <span className="font-medium text-text dark:text-text-dark">
-                                {parentOptions.find((o) => o.id === parentId)?.label}
-                            </span>
+                            {tCreate.rich('scopeWithParent', {
+                                scope: scopeName(scope),
+                                parent: parentName,
+                                strong: emphasized,
+                            })}
                         </div>
                     )}
                     <h2 className="text-sm font-medium text-text dark:text-text-dark mb-3">
@@ -496,7 +504,7 @@ export function NewAgentDialog({
                         type="text"
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
-                        placeholder="Title (optional)"
+                        placeholder={tCreate('titlePlaceholder')}
                         className="w-full mt-2 rounded-md border border-border dark:border-border-dark bg-card dark:bg-card-primary-dark px-3 h-9 text-sm text-text dark:text-text-dark placeholder:text-text-muted dark:placeholder:text-text-muted-dark outline-none transition-colors hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20"
                         maxLength={120}
                     />

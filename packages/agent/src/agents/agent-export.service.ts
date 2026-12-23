@@ -42,6 +42,7 @@ import { assertNoSecrets } from '../utils/secret-scan';
 import { assertNoInjectionTokens } from '../utils/content-policy';
 import type { AgentDto } from './types';
 import { toAgentDto } from './types';
+import { computeNextHeartbeat, isScheduledCadence } from './heartbeat-cron';
 
 // Security: per-file byte cap for imported instruction bodies. Mirrors
 // the 64 KB `MAX_FILE_BYTES` limit enforced on the live-edit path
@@ -56,6 +57,27 @@ const SUPPORTED_AGENT_TARGET_TYPES = new Set(['mission', 'idea', 'work', 'wildca
 
 function isSupportedAgentTargetType(value: unknown): value is AgentTarget['type'] {
     return typeof value === 'string' && SUPPORTED_AGENT_TARGET_TYPES.has(value);
+}
+
+export const SCHEDULE_NOT_IMPORTED_WARNING =
+    'The schedule was not imported because it has no upcoming time. Set a new one on the Agent.';
+
+export const SCHEDULE_KEPT_WARNING =
+    'The schedule was not imported because it has no upcoming time. The Agent keeps the one it had.';
+
+/**
+ * The envelope's schedule when a save would accept it (none, manual, or a schedule with an
+ * upcoming time), otherwise none, so the rest of the Agent still imports.
+ */
+function importableCadence(cadence: string | null): string | null {
+    if (!isScheduledCadence(cadence)) {
+        return cadence;
+    }
+    const next = computeNextHeartbeat(cadence, new Date());
+    if (next === null) {
+        return null;
+    }
+    return cadence;
 }
 
 /**
@@ -201,6 +223,8 @@ export interface AgentImportResult {
     conflictResolution: 'none' | 'skipped' | 'overwritten' | 'renamed';
     originalSlug: string;
     finalSlug: string;
+    /** Parts of the envelope left out of the imported Agent, one sentence each. */
+    warnings: string[];
 }
 
 /**
@@ -413,6 +437,9 @@ export class AgentExportService {
 
         let finalSlug = originalSlug;
         let conflictResolution: AgentImportResult['conflictResolution'] = 'none';
+        const heartbeatCadence = importableCadence(envelope.runtime.heartbeatCadence);
+        const warnings: string[] = [];
+        const scheduleLeftOut = heartbeatCadence !== envelope.runtime.heartbeatCadence;
 
         if (conflict) {
             if (mode === 'skip') {
@@ -430,7 +457,12 @@ export class AgentExportService {
                         `Agent with slug "${originalSlug}" already exists in this scope.`,
                     );
                 }
-                await this.applyEnvelopeToExisting(conflict, envelope);
+                // A refused save leaves the schedule as it was, and so does an
+                // overwrite: writing none would stop an Agent that runs on its own.
+                await this.applyEnvelopeToExisting(conflict, envelope, !scheduleLeftOut);
+                if (scheduleLeftOut) {
+                    warnings.push(SCHEDULE_KEPT_WARNING);
+                }
                 conflictResolution = 'overwritten';
                 const refreshed = (await this.agents.findByIdAndUser(
                     conflict.id,
@@ -447,6 +479,7 @@ export class AgentExportService {
                     conflictResolution,
                     originalSlug,
                     finalSlug: originalSlug,
+                    warnings,
                 };
             } else {
                 // rename
@@ -481,6 +514,9 @@ export class AgentExportService {
                 ? AgentAvatarMode.INITIALS
                 : envelope.avatar.mode;
 
+        if (scheduleLeftOut) {
+            warnings.push(SCHEDULE_NOT_IMPORTED_WARNING);
+        }
         const created = await this.agents.create({
             userId,
             ...ownershipStamp(ownershipScope),
@@ -506,7 +542,7 @@ export class AgentExportService {
             status: AgentStatus.DRAFT, // imported Agents always start in DRAFT — user vets before activating
             permissions,
             targets: envelope.runtime.targets,
-            heartbeatCadence: envelope.runtime.heartbeatCadence,
+            heartbeatCadence,
             idleBehavior: envelope.runtime.idleBehavior,
             pauseAfterFailures: envelope.runtime.pauseAfterFailures,
             errorCount: 0,
@@ -549,6 +585,7 @@ export class AgentExportService {
             conflictResolution,
             originalSlug,
             finalSlug,
+            warnings,
         };
     }
 
@@ -701,6 +738,7 @@ export class AgentExportService {
     private async applyEnvelopeToExisting(
         target: Agent,
         envelope: AgentExportEnvelope,
+        writeSchedule: boolean,
     ): Promise<void> {
         // Review-fix I7: recompute contentHash so subsequent
         // Instructions-editor writes (which use expectedHash for
@@ -744,7 +782,6 @@ export class AgentExportService {
             // explicitly after vetting. Deliberately not the envelope value.
             permissions: { ...AGENT_PERMISSIONS_DEFAULT },
             targets: envelope.runtime.targets,
-            heartbeatCadence: envelope.runtime.heartbeatCadence,
             idleBehavior: envelope.runtime.idleBehavior,
             pauseAfterFailures: envelope.runtime.pauseAfterFailures,
             soulMd: files.soulMd,
@@ -758,6 +795,9 @@ export class AgentExportService {
             avatarImageUploadId:
                 safeAvatarMode === AgentAvatarMode.IMAGE ? envelope.avatar.imageUploadId : null,
         };
+        if (writeSchedule) {
+            patch.heartbeatCadence = envelope.runtime.heartbeatCadence;
+        }
         await this.agents.updateById(target.id, patch);
     }
 

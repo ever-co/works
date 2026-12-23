@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import {
     Archive,
     Building2,
@@ -13,6 +13,8 @@ import {
     MoreHorizontal,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { formatFolderPath, type KbLibraryDocumentDto } from '@/lib/api/knowledge-library-types';
@@ -31,18 +33,6 @@ export interface LibraryDocumentRowProps {
 /** Workbench route of a Work document; organization documents have none. */
 export function libraryDocumentHref(document: KbLibraryDocumentDto): string | null {
     return document.workId ? `${ROUTES.DASHBOARD_WORK_KB(document.workId)}/${document.path}` : null;
-}
-
-/**
- * A shelf date in the application's active locale. `locale` comes from
- * `useLocale()` at the call site — the runtime default (`undefined`) would
- * show a person reading the app in one language dates in another.
- */
-export function formatLibraryDate(iso: string | null | undefined, locale?: string): string {
-    if (!iso) return '';
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return '';
-    return d.toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 /**
@@ -66,12 +56,14 @@ export function LibraryDocumentRow({
     busy = false,
 }: LibraryDocumentRowProps) {
     const t = useTranslations('dashboard.memoryPage.library');
-    const locale = useLocale();
+    const valueLabel = useKbValueLabel();
+    const dateTimeText = useDateTimeText();
     const [menuOpen, setMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement | null>(null);
     const href = libraryDocumentHref(document);
     const folder = formatFolderPath(document.folderPath) ?? t('unfiled');
-    const changed = formatLibraryDate(document.revisionAt ?? document.updatedAt, locale);
+    const changedAt = document.revisionAt ?? document.updatedAt;
+    const changed = changedAt ? dateTimeText(changedAt, SHORT_DATE) : '';
     const fileBlocked = !document.canEdit;
     const archiveBlocked = !document.canEdit;
 
@@ -155,7 +147,7 @@ export function LibraryDocumentRow({
                         </span>
                     )}
                     <span className="inline-flex items-center rounded border border-card-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-muted dark:border-white/9 dark:text-text-muted-dark">
-                        {document.class}
+                        {valueLabel('type', document.class)}
                     </span>
                 </div>
                 {document.description ? (

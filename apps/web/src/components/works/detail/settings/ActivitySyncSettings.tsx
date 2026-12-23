@@ -3,12 +3,12 @@
 import { useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Loader2 } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { useSettings } from './SettingsContext';
 import { rotateActivitySyncSecret, updateActivitySyncMode } from '@/app/actions/dashboard/works';
 import { useRouter } from '@/i18n/navigation';
 import { toast } from 'sonner';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 
 type Mode = 'pull' | 'push' | 'disabled';
 const MODES: readonly Mode[] = ['pull', 'push', 'disabled'];
@@ -23,6 +23,7 @@ const MODES: readonly Mode[] = ['pull', 'push', 'disabled'];
  */
 export function ActivitySyncSettings() {
     const t = useTranslations('dashboard.workDetail.settings.activitySync');
+    const relativeTimeText = useRelativeTimeText();
     const router = useRouter();
     const { context } = useSettings();
     const { work } = context;
@@ -60,7 +61,7 @@ export function ActivitySyncSettings() {
     };
 
     const lastSuccess = work.platformSyncLastSuccessAt
-        ? formatDistanceToNow(new Date(work.platformSyncLastSuccessAt), { addSuffix: true })
+        ? relativeTimeText(work.platformSyncLastSuccessAt)
         : null;
     const lastError = work.platformSyncLastErrorMessage ?? null;
 
@@ -156,7 +157,7 @@ export function ActivitySyncSettings() {
                                     <div>{t('status.lastSuccess', { time: lastSuccess })}</div>
                                 )}
                                 {lastError && (
-                                    <div className="text-error">
+                                    <div className="text-danger">
                                         {t('status.lastError', { error: lastError })}
                                     </div>
                                 )}

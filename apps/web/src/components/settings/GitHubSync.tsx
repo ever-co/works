@@ -15,9 +15,11 @@ import {
 } from '@/app/actions/account-transfer';
 import type { SyncStatus, ImportPreview } from '@/lib/api/account-transfer.types';
 import { ImportFlow } from './ImportFlow';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 export function GitHubSync() {
     const t = useTranslations('dashboard.settings.data.sync');
+    const dateTimeText = useDateTimeText();
     const tSections = useTranslations('dashboard.settings.data.sections');
     const [status, setStatus] = useState<SyncStatus | null>(null);
     const [isPending, startTransition] = useTransition();
@@ -276,7 +278,7 @@ export function GitHubSync() {
                                 {t('lastPush')}
                             </span>
                             <span className="text-text dark:text-text-dark font-medium tabular-nums">
-                                {new Date(status.lastPushAt).toLocaleString()}
+                                {dateTimeText(status.lastPushAt)}
                             </span>
                         </div>
                     )}
@@ -286,7 +288,7 @@ export function GitHubSync() {
                                 {t('lastPull')}
                             </span>
                             <span className="text-text dark:text-text-dark font-medium tabular-nums">
-                                {new Date(status.lastPullAt).toLocaleString()}
+                                {dateTimeText(status.lastPullAt)}
                             </span>
                         </div>
                     )}
@@ -316,7 +318,7 @@ export function GitHubSync() {
                 </label>
 
                 {includeSecrets && (
-                    <div className="mt-3 p-3.5 rounded-xl bg-warning/10 border border-warning/20 text-sm text-warning-foreground leading-relaxed flex items-start gap-2.5">
+                    <div className="mt-3 p-3.5 rounded-xl bg-warning/10 border border-warning/20 text-sm text-warning leading-relaxed flex items-start gap-2.5">
                         <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-warning" />
                         <span>{t('secretsWarning')}</span>
                     </div>

@@ -8,4 +8,9 @@ export type { SubmitItemDto } from './submit-item.dto.js';
 export type { RemoveItemDto } from './remove-item.dto.js';
 export type { UpdateItemDto } from './update-item.dto.js';
 export type { CheckItemHealthDto, CheckItemHealthResponseDto } from './check-item-health.dto.js';
+export type {
+	FillItemRelationsDto,
+	FillItemRelationsMode,
+	FillItemRelationsResponseDto
+} from './fill-item-relations.dto.js';
 export type { ExtractItemDetailsDto } from './extract-item-details.dto.js';

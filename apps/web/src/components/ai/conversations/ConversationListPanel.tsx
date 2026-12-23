@@ -5,18 +5,23 @@ import { useTranslations } from 'next-intl';
 import { Plus } from 'lucide-react';
 import type { ConversationSummaryView } from '@ever-works/contracts';
 import { listNamedConversations } from '@/app/actions/dashboard/conversations';
+import { CLOCK_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { useChatContext } from '../ChatProvider';
 
-/** "09:14" today, "Mon" this week, "12 Aug" before that. */
-export function formatActivityTime(value: string, now: Date = new Date()): string {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return '';
-    const sameDay = date.toDateString() === now.toDateString();
-    if (sameDay) return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
-    const days = (now.getTime() - date.getTime()) / 86_400_000;
-    if (days < 7) return date.toLocaleDateString(undefined, { weekday: 'short' });
-    return date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+/** "09:14" today, "Mon" this week, "12 Aug" before that, in the page's language. */
+export function useActivityTimeText() {
+    const dateTimeText = useDateTimeText();
+
+    return (value: string, now: Date = new Date()): string => {
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return '';
+        const sameDay = date.toDateString() === now.toDateString();
+        if (sameDay) return dateTimeText(value, CLOCK_TIME);
+        const days = (now.getTime() - date.getTime()) / 86_400_000;
+        if (days < 7) return dateTimeText(value, { weekday: 'short' });
+        return dateTimeText(value, { day: 'numeric', month: 'short' });
+    };
 }
 
 /**
@@ -40,6 +45,7 @@ export function conversationRowText(
  * (`ChatHistory`) stays exactly as it is for the assistant.
  */
 export function ConversationListPanel() {
+    const activityTimeText = useActivityTimeText();
     const t = useTranslations('dashboard.aiChat.conversations');
     const tPanel = useTranslations('dashboard.aiChat.panel');
     const { panel, openAgentConversation } = useChatContext();
@@ -182,7 +188,7 @@ export function ConversationListPanel() {
                                         </span>
                                         <span className="flex shrink-0 flex-col items-end gap-1">
                                             <span className="text-[11px] text-text-muted dark:text-text-muted-dark">
-                                                {formatActivityTime(
+                                                {activityTimeText(
                                                     conversation.lastMessageAt ??
                                                         conversation.updatedAt,
                                                 )}

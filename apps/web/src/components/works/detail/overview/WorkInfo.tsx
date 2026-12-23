@@ -2,7 +2,7 @@
 
 import { WorkMemberRole } from '@/lib/api/enums';
 import { Work, WorkConfig } from '@/lib/api/types-only';
-import { useMounted } from '@/lib/hooks/use-mounted';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { useTranslations } from 'next-intl';
 import { useWorkDetail } from '../WorkDetailContext';
@@ -96,7 +96,7 @@ function RepositoryRow({
                     {label}
                 </Link>
             ) : (
-                <span className="text-foreground-muted">{label}</span>
+                <span className="text-text-muted dark:text-text-muted-dark">{label}</span>
             )}
             <InfoPopover title={helpTitle} body={helpBody} ariaLabel={helpAriaLabel} />
         </li>
@@ -105,6 +105,7 @@ function RepositoryRow({
 
 export function WorkInfo({ work, config }: WorkInfoProps) {
     const t = useTranslations('dashboard.workDetail.info');
+    const dateTimeText = useDateTimeText();
     const tKind = useTranslations('dashboard.workKind');
     const { repoLinks, oauthConnection } = useWorkDetail();
     const providerName = formatGitProviderName(work.gitProvider);
@@ -290,7 +291,9 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
                             </div>
                             <div className="flex-1 text-xs text-text dark:text-text-dark">
                                 {item.value instanceof Date ? (
-                                    <DisplayDate date={item.value.toISOString()} />
+                                    <time dateTime={item.value.toISOString()}>
+                                        {dateTimeText(item.value)}
+                                    </time>
                                 ) : (
                                     item.value
                                 )}
@@ -300,12 +303,4 @@ export function WorkInfo({ work, config }: WorkInfoProps) {
             </div>
         </div>
     );
-}
-
-function DisplayDate({ date }: { date: string }) {
-    const isMounted = useMounted();
-
-    if (!isMounted) return null;
-
-    return <time dateTime={date}>{new Date(date).toLocaleString()}</time>;
 }

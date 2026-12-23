@@ -393,6 +393,11 @@ export function formatUsageMonthLabel(month: string, locale = 'en-US'): string {
     }
 }
 
+/** `2026-07-01T00:00:00.000Z` → `July 2026`. A period starts on the first of a month in UTC. */
+export function formatPeriodMonth(periodStart: string, locale: string): string {
+    return formatUsageMonthLabel(periodStart.slice(0, 7), locale);
+}
+
 /**
  * Build the `/credits/usage/export` query string (B29 CSV download).
  *

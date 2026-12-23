@@ -144,7 +144,7 @@ function parseField(field: string, spec: FieldSpec): Set<number> {
     return out;
 }
 
-interface ParsedCron {
+export interface ParsedCron {
     minute: Set<number>;
     hour: Set<number>;
     dayOfMonth: Set<number>;
@@ -192,14 +192,27 @@ export function parseCron(cron: string): ParsedCron {
  * out UTC explicitly (§1.3 Mission.schedule).
  */
 export function matchesCron(cron: string, date: Date): boolean {
-    const parsed = parseCron(cron);
+    return matchesParsedCron(parseCron(cron), date);
+}
+
+/** {@link matchesCron} for an expression already parsed by {@link parseCron}. */
+export function matchesParsedCron(parsed: ParsedCron, date: Date): boolean {
     const minute = date.getUTCMinutes();
     const hour = date.getUTCHours();
+    if (!parsed.minute.has(minute)) return false;
+    if (!parsed.hour.has(hour)) return false;
+    return matchesParsedCronDay(parsed, date);
+}
+
+/**
+ * True iff the UTC day of `date` matches the expression's date fields: the
+ * month, the day of the month and the day of the week, combined as
+ * {@link matchesCron} combines them. No minute of a day that fails can match.
+ */
+export function matchesParsedCronDay(parsed: ParsedCron, date: Date): boolean {
     const dom = date.getUTCDate();
     const month = date.getUTCMonth() + 1; // JS months are 0-indexed
     const dow = date.getUTCDay(); // 0..6 (Sun..Sat) — already matches our normalization
-    if (!parsed.minute.has(minute)) return false;
-    if (!parsed.hour.has(hour)) return false;
     if (!parsed.month.has(month)) return false;
 
     // Day-of-month and day-of-week have OR semantics when BOTH

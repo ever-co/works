@@ -20,11 +20,12 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }));
 
+import { Switch } from '@/components/ui/switch';
 import { ComparisonsPageClient } from './ComparisonsPageClient';
 
 afterEach(cleanup);
 
-function extendedAnalysisKnob(extendedAnalysis: boolean): Element | null {
+function extendedAnalysisSwitch(extendedAnalysis: boolean): HTMLElement {
     render(
         <NextIntlClientProvider locale="en" messages={localeMessages('en')}>
             <ComparisonsPageClient
@@ -37,7 +38,23 @@ function extendedAnalysisKnob(extendedAnalysis: boolean): Element | null {
         </NextIntlClientProvider>,
     );
     fireEvent.click(screen.getByRole('button', { name: 'AI Model' }));
-    return screen.getByRole('switch').firstElementChild;
+    return screen.getByRole('switch');
+}
+
+function extendedAnalysisKnob(extendedAnalysis: boolean): Element | null {
+    return extendedAnalysisSwitch(extendedAnalysis).firstElementChild;
+}
+
+function backgroundClasses(element: Element): string[] {
+    const classes = element.className.split(/\s+/);
+    return classes.filter((name) => /(^|:)bg-/.test(name)).sort();
+}
+
+function sharedSwitchOffTrack(): string[] {
+    const { unmount } = render(<Switch checked={false} />);
+    const classes = backgroundClasses(screen.getByRole('switch'));
+    unmount();
+    return classes;
 }
 
 describe('ComparisonsPageClient extended analysis switch in a right-to-left page', () => {
@@ -47,5 +64,12 @@ describe('ComparisonsPageClient extended analysis switch in a right-to-left page
 
     it('keeps the knob at the start when off', () => {
         expect(extendedAnalysisKnob(false)).toHaveClass('translate-x-0');
+    });
+});
+
+describe('ComparisonsPageClient extended analysis switch track', () => {
+    it('paints the off track like the shared switch', () => {
+        const expected = sharedSwitchOffTrack();
+        expect(backgroundClasses(extendedAnalysisSwitch(false))).toEqual(expected);
     });
 });

@@ -1,6 +1,7 @@
 import { createTranslator } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import { localeMessages, localeNames, readLocaleBundle } from './locale-messages';
+import { missingPluralForms } from './plural-forms';
 
 type Tree = { [key: string]: string | Tree };
 type Wrap = (chunks: string) => string;
@@ -29,7 +30,7 @@ export interface AreaStrings {
     leafCount?: number;
     /** Values of the placeholders that are formatted as numbers or select a plural form. */
     numericValues?: Readonly<Record<string, number>>;
-    /** Also require each plural form the language uses. Off by default: some older texts lack forms. */
+    /** Also require each plural form the language uses, and name the leaf of the area that lacks one. */
     requirePluralForms?: boolean;
 }
 
@@ -90,50 +91,6 @@ function icuArguments(message: string): string[] {
     return [...new Set([...matches].map((match) => match[1]))];
 }
 
-/** The option names of the plural whose options start at `from`: `=0`, `one`, `other`. */
-function optionNames(message: string, from: number): string[] {
-    const names: string[] = [];
-    let depth = 0;
-    let name = '';
-    for (const character of message.slice(from)) {
-        if (character === '{') {
-            if (depth === 0) {
-                names.push(name.trim());
-                name = '';
-            }
-            depth += 1;
-        } else if (character === '}') {
-            depth -= 1;
-        } else if (depth === 0) {
-            name += character;
-        }
-        if (depth < 0) {
-            break;
-        }
-    }
-    return names;
-}
-
-/** They select every plural form the supported languages use for whole numbers below one million. */
-const PLURAL_SAMPLES = [0, 1, 2, 3, 5, 11, 21, 100];
-
-/** The plural forms `locale` uses that a plural of the message leaves out. */
-function missingPluralForms(message: string, locale: string): string[] {
-    const rules = new Intl.PluralRules(locale);
-    const missing = new Set<string>();
-    for (const start of message.matchAll(/\{\s*[A-Za-z0-9_]+\s*,\s*plural\s*,/g)) {
-        const names = optionNames(message, start.index + start[0].length);
-        for (const sample of PLURAL_SAMPLES) {
-            const form = rules.select(sample);
-            const isWritten = names.includes(form) || names.includes(`=${sample}`);
-            if (!isWritten) {
-                missing.add(form);
-            }
-        }
-    }
-    return [...missing];
-}
-
 /** A number for each placeholder the message formats, a recognizable token for the others, each tag kept. */
 function sampleValues(message: string, numericValues: Readonly<Record<string, number>>): Values {
     const values: Values = {};
@@ -148,8 +105,60 @@ function sampleValues(message: string, numericValues: Readonly<Record<string, nu
     return values;
 }
 
+/**
+ * ICU apostrophe quoting, as the formatter reads it: `''` shows one apostrophe, and an apostrophe
+ * before one of the given syntax characters shows the text up to the next lone apostrophe, or to the
+ * end, as it is.
+ */
+const QUOTING = (syntax: string) => `''|'([${syntax}](?:[^']|'')*)(?:'|$)`;
+
+/** A placeholder or quoted text of a message without a plural, where `#` is plain text. */
+const TEXT_TOKEN = new RegExp(`${QUOTING('{}<>')}|\\{\\s*([A-Za-z0-9_]+)\\s*\\}`, 'g');
+
+/** Inside a plural an apostrophe before `#` quotes as well; reading it so everywhere only hides more. */
+const QUOTED_TEXT = new RegExp(QUOTING('{}<>#'), 'g');
+
 function withSampleValues(message: string, values: Values): string {
-    return message.replace(/\{\s*([A-Za-z0-9_]+)\s*\}/g, (_, name: string) => String(values[name]));
+    return message.replace(
+        TEXT_TOKEN,
+        (_, quoted: string | undefined, name: string | undefined) => {
+            if (name !== undefined) {
+                return String(values[name]);
+            }
+            if (quoted !== undefined) {
+                return quoted.split("''").join("'");
+            }
+            return "'";
+        },
+    );
+}
+
+/** The message without the text an apostrophe hides from the formatter. */
+function withoutQuotedText(message: string): string {
+    return message.replace(QUOTED_TEXT, '');
+}
+
+/**
+ * The tags and formatted arguments of the English text that an apostrophe of the translation hides,
+ * as in `l'<b>aide</b> d'Ever`: the page then shows them as raw text.
+ */
+export function hiddenByQuoting(english: string, translation: string): string[] {
+    const visibleEnglish = withoutQuotedText(english);
+    const visibleTranslation = withoutQuotedText(translation);
+    const hidden: string[] = [];
+    for (const tag of tags(visibleEnglish)) {
+        const isVisible = tags(visibleTranslation).includes(tag);
+        if (!isVisible) {
+            hidden.push(`<${tag}>`);
+        }
+    }
+    for (const name of icuArguments(visibleEnglish)) {
+        const isVisible = icuArguments(visibleTranslation).includes(name);
+        if (!isVisible) {
+            hidden.push(`{${name}, ...}`);
+        }
+    }
+    return hidden;
 }
 
 /** The sample tokens an English render shows. No text uses their brackets, unlike the ones of a Markdown link. */
@@ -271,6 +280,10 @@ export function describeAreaStrings(area: AreaStrings): void {
                         name,
                     );
                 }
+                expect(
+                    hiddenByQuoting(english, text),
+                    `${locale}: ${path} hides behind an apostrophe`,
+                ).toEqual([]);
 
                 if (area.requirePluralForms) {
                     const missing = missingPluralForms(text, locale);

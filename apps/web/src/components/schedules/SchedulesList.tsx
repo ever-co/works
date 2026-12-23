@@ -22,6 +22,7 @@ import { Link } from '@/i18n/navigation';
 import { getSchedules } from '@/app/actions/dashboard/schedules';
 import type { ScheduleEntry, ScheduleSourceType, ScheduleStatus } from '@/lib/api/schedules';
 import { ActivityTimestamp } from '@/components/activity-log/ActivityTimestamp';
+import { useCadenceText } from './use-cadence-text';
 
 type IconType = ComponentType<LucideProps>;
 
@@ -258,6 +259,7 @@ function FilterChip({
 
 function ScheduleRow({ schedule }: { schedule: ScheduleEntry }) {
     const t = useTranslations('dashboard.schedules');
+    const cadenceText = useCadenceText();
     const meta = SOURCE_META[schedule.sourceType];
     const Icon = meta.icon;
     const statusStyle = STATUS_STYLES[schedule.status] ?? STATUS_STYLES.disabled;
@@ -291,7 +293,7 @@ function ScheduleRow({ schedule }: { schedule: ScheduleEntry }) {
                 <span className="@2xl/main:hidden text-xs text-text-muted dark:text-text-muted-dark mr-1">
                     {t('columns.cadence')}:
                 </span>
-                {schedule.cadenceHuman || schedule.cadenceRaw || '—'}
+                {cadenceText(schedule)}
             </div>
 
             {/* Next run */}

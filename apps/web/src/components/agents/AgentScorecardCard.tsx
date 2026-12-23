@@ -163,6 +163,11 @@ interface AgentScorecardCardProps {
 
 export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
     const t = useTranslations('dashboard.agentsPage.scorecard');
+    const tEditor = useTranslations('dashboard.agentsPage.scorecardEditor');
+    const removeLabel = (label: string): string => {
+        if (!label) return tEditor('removeUnnamedMetric');
+        return tEditor('removeMetric', { label });
+    };
     const router = useRouter();
     const [metrics, setMetrics] = useState<AgentScorecardMetric[]>(agent.scorecard ?? []);
     const [drafts, setDrafts] = useState<DraftMetric[]>([]);
@@ -314,7 +319,7 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
                                         )
                                     }
                                     className="px-2 py-1.5"
-                                    aria-label={`Remove ${draft.label || 'metric'}`}
+                                    aria-label={removeLabel(draft.label)}
                                 >
                                     <X className="h-3.5 w-3.5" />
                                 </Button>
@@ -413,7 +418,9 @@ export function AgentScorecardCard({ agent }: AgentScorecardCardProps) {
                                     />
                                 </div>
                                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                                    {metric.current} / {metric.target}
+                                    <bdi dir="ltr">
+                                        {metric.current} / {metric.target}
+                                    </bdi>
                                     {metric.unit ? ` ${metric.unit}` : ''}
                                     {' · '}
                                     {t(`periods.${metric.period}`)}
