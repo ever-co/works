@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { TaskAcceptanceCheck } from '@ever-works/contracts';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 const { editor, updateTaskAction } = vi.hoisted(() => ({
     // What the stubbed editor hands the section when its "fill" button is clicked.
@@ -133,5 +134,12 @@ describe('TaskChecksSection — limits the save cannot fix', () => {
         await waitFor(() => expect(updateTaskAction).toHaveBeenCalledTimes(1));
         expect(updateTaskAction.mock.calls[0]![1].acceptanceChecks).toHaveLength(20);
         expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    it("shows the section's own text when a production build hides the refusal", async () => {
+        updateTaskAction.mockReset();
+        updateTaskAction.mockRejectedValueOnce(hiddenServerError());
+        editAndSave([row(1)]);
+        expect((await screen.findByRole('alert')).textContent).toBe('saveError');
     });
 });

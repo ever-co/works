@@ -383,7 +383,7 @@ function TaskKanbanCard({
                             {t('board.moveTo')}
                         </button>
                         {menuOpen && (
-                            <ul className="absolute bottom-full left-0 mb-1 flex flex-col gap-0.5 z-10 bg-card dark:bg-card-primary-dark border border-border/60 dark:border-border-dark/60 rounded-md p-1 shadow-sm min-w-[110px]">
+                            <ul className="absolute bottom-full start-0 mb-1 flex flex-col gap-0.5 z-10 bg-card dark:bg-card-primary-dark border border-border/60 dark:border-border-dark/60 rounded-md p-1 shadow-sm min-w-[110px]">
                                 {targets.map((to) => (
                                     <li key={to}>
                                         <button

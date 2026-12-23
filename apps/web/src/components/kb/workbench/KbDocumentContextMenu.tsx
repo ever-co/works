@@ -736,7 +736,7 @@ const ContextMenuPanel = function ContextMenuPanel({
                             role="menu"
                             aria-label={labels.lock}
                             className={cn(
-                                'absolute left-full top-0 ml-1 min-w-[12rem] rounded-md border shadow-lg',
+                                'absolute start-full top-0 ms-1 min-w-[12rem] rounded-md border shadow-lg',
                                 'border-border dark:border-border-dark',
                                 'bg-surface dark:bg-surface-dark',
                                 'p-1',

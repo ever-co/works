@@ -11,6 +11,7 @@ import type { Task } from '@/lib/api/tasks';
 import { scheduleTaskAction, unscheduleTaskAction } from '@/app/actions/tasks';
 import { TaskRecurringSection } from './TaskRecurringSection';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * Tasks upgrades — the Task-detail Schedule section.
@@ -123,7 +124,7 @@ function RunOncePanel({ task }: { task: Task }) {
                     await unscheduleTaskAction(task.id);
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('unscheduleError'));
+                    setError(readableErrorMessage(err, t('unscheduleError')));
                 }
             })();
         });
@@ -196,7 +197,7 @@ function ScheduledPanel({ task }: { task: Task }) {
                     await scheduleTaskAction(task.id, parsed.toISOString());
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('scheduleError'));
+                    setError(readableErrorMessage(err, t('scheduleError')));
                 }
             })();
         });
@@ -211,7 +212,7 @@ function ScheduledPanel({ task }: { task: Task }) {
                     setRunAt('');
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('unscheduleError'));
+                    setError(readableErrorMessage(err, t('unscheduleError')));
                 }
             })();
         });

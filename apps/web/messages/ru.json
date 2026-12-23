@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "Создайте свою первую работу",
+                "title": "Создайте свой первый Work",
                 "description": "Работа — это ваш центр контента. Добавляйте элементы, настраивайте макет и публикуйте одним кликом.",
                 "detail": "Вы все настроили! Создайте свою первую работу, чтобы начать создание и публикацию контента.",
-                "action": "Создать работу"
+                "action": "Создать Work"
             },
             "publish": {
                 "title": "Запустить",
@@ -1086,35 +1086,35 @@
                 "titleWithName": "Идеи"
             },
             "actions": {
-                "accept": "Build",
-                "viewWork": "View Work",
-                "dismiss": "Dismiss",
-                "dismissAria": "Dismiss this idea",
-                "createAgent": "Создать нового агента в рамках Idea",
-                "refresh": "Suggest more"
+                "accept": "Собрать",
+                "viewWork": "Открыть Work",
+                "dismiss": "Отклонить",
+                "dismissAria": "Отклонить эту идею",
+                "createAgent": "Создать нового агента в рамках идеи",
+                "refresh": "Предложить ещё"
             },
             "researching": {
-                "title": "Drafting ideas from your profile…",
-                "subtitle": "This usually takes under a minute."
+                "title": "Генерация идей",
+                "subtitle": "Персональные предложения появятся здесь, как только будут готовы."
             },
             "empty": {
-                "title": "No ideas right now.",
-                "subtitle": "New suggestions will appear here when they are ready."
+                "title": "Сейчас идей нет.",
+                "subtitle": "Новые предложения появятся здесь, когда будут готовы."
             },
             "errors": {
-                "rateLimited": "Daily limit reached. Try again tomorrow.",
-                "generic": "Couldn't refresh ideas. Please try again."
+                "rateLimited": "Дневной лимит исчерпан. Попробуйте снова завтра.",
+                "generic": "Не удалось обновить идеи. Попробуйте снова."
             },
             "plugins": {
-                "label": "Suggested plugins"
+                "label": "Рекомендуемые плагины"
             },
             "failureKinds": {
-                "transient-network": "Network blip",
-                "transient-rate-limit": "Rate limited",
-                "transient-upstream-5xx": "Upstream service error",
-                "transient-plugin": "Plugin timeout",
-                "permanent-invalid-input": "Invalid input",
-                "permanent-unknown": "Build failed"
+                "transient-network": "Кратковременный сбой сети",
+                "transient-rate-limit": "Достигнут лимит запросов",
+                "transient-upstream-5xx": "Ошибка внешнего сервиса",
+                "transient-plugin": "Плагин не ответил вовремя",
+                "permanent-invalid-input": "Недопустимые входные данные",
+                "permanent-unknown": "Сборка не удалась"
             }
         },
         "missionsPreview": {
@@ -2660,7 +2660,7 @@
                 "scope": "Область действия",
                 "created": "Создано",
                 "updated": "Обновлено",
-                "scopeWork": "Работа",
+                "scopeWork": "Work",
                 "scopeMission": "Миссия",
                 "scopeIdea": "Идея",
                 "delete": {
@@ -2727,12 +2727,12 @@
                 "dayOfMonth": "День месяца",
                 "timezone": "Часовой пояс",
                 "save": "Сохранить расписание",
-                "cron": "Cron expression",
-                "cronHint": "Five fields: minute hour day-of-month month day-of-week, evaluated in UTC. Examples: “0 9 * * 1” Mondays at 09:00, “*/15 * * * *” every 15 minutes, “0 0 1 * *” the 1st of each month.",
-                "errorPickWeekday": "Pick at least one weekday.",
-                "errorTimeRequired": "Pick a time of day: the schedule runs at that time in its time zone.",
-                "errorInvalidRule": "A valid recurrence rule is required.",
-                "errorInvalidCron": "A cron expression needs exactly 5 fields.",
+                "cron": "Выражение Cron",
+                "cronHint": "Пять полей: минута, час, день месяца, месяц, день недели, время в UTC. Примеры: «0 9 * * 1» по понедельникам в 09:00, «*/15 * * * *» каждые 15 минут, «0 0 1 * *» 1-го числа каждого месяца.",
+                "errorPickWeekday": "Выберите хотя бы один день недели.",
+                "errorTimeRequired": "Выберите время суток: расписание срабатывает в это время в своём часовом поясе.",
+                "errorInvalidRule": "Нужно допустимое правило повторения.",
+                "errorInvalidCron": "В выражении cron должно быть ровно 5 полей.",
                 "frequency": "Частота",
                 "endsAt": "Окончание (необязательно)",
                 "maxOccurrences": "Макс. повторений (необязательно)",
@@ -2811,43 +2811,43 @@
                 "dropRefusedCancelled": "Отменённую задачу можно открыть заново только в колонке «Бэклог» или «К выполнению»."
             },
             "runChip": {
-                "queued": "Queued",
-                "running": "Running",
-                "completed": "Completed",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "tokens": "{count} tokens"
+                "queued": "В очереди",
+                "running": "Выполняется",
+                "completed": "Завершено",
+                "failed": "Ошибка",
+                "cancelled": "Отменено",
+                "tokens": "Токены: {count}"
             },
             "branch": {
-                "section": "Branch",
-                "branch": "Branch",
-                "copy": "Copy branch name",
-                "copied": "Copied",
-                "baseSha": "Base",
-                "state": "State",
-                "pullRequest": "Pull request",
-                "openPr": "Open PR",
-                "conflictTitle": "This branch has merge conflicts",
-                "resolve": "Resolve conflicts",
-                "resolving": "Resolving…",
-                "resolveError": "Failed to resolve conflicts",
-                "discard": "Discard branch",
-                "discardConfirm": "Discard this Task's branch? All unmerged changes on the branch will be permanently lost. This cannot be undone.",
-                "discardConfirmMultiRepo": "Discard this Task's branches in {count} repositories? Every unmerged change is permanently lost, and any pull request still open on those branches is closed. This cannot be undone.",
-                "discardError": "Failed to discard branch",
-                "isolationLabel": "Task isolation",
-                "isolationDescription": "Override the Work-level isolation setting for this Task. When off, agents work directly against the Work's repositories.",
-                "isolationInherit": "Inherit from Work",
-                "isolationOn": "On — isolated branch",
-                "isolationOff": "Off — work directly",
-                "isolationSaveError": "Failed to update isolation override",
-                "linkedPullRequests": "Also in",
-                "linkedPrPushed": "branch pushed, no pull request yet",
-                "linkedPrFailed": "branch pushed; opening the pull request failed",
-                "linkedPrRefused": "refused by an App Work's change rules",
-                "linkedPrRefusedDoNotMerge": "This pull request now carries a change those rules refuse. Do not merge it as it stands.",
-                "linkedPrNeedsAttention": "needs attention",
-                "guardRefusalTitle": "An App Work's change guard blocked this branch"
+                "section": "Ветка",
+                "branch": "Ветка",
+                "copy": "Скопировать имя ветки",
+                "copied": "Скопировано",
+                "baseSha": "Исходный коммит",
+                "state": "Состояние",
+                "pullRequest": "Пул-реквест",
+                "openPr": "Открыть PR",
+                "conflictTitle": "В этой ветке есть конфликты слияния",
+                "resolve": "Разрешить конфликты",
+                "resolving": "Разрешение…",
+                "resolveError": "Не удалось разрешить конфликты",
+                "discard": "Отбросить ветку",
+                "discardConfirm": "Отбросить ветку этой задачи? Все неслитые изменения в этой ветке будут безвозвратно потеряны. Это действие нельзя отменить.",
+                "discardConfirmMultiRepo": "Отбросить ветки этой задачи во всех репозиториях ({count})? Все неслитые изменения будут безвозвратно потеряны, а все ещё открытые пул-реквесты этих веток будут закрыты. Это действие нельзя отменить.",
+                "discardError": "Не удалось отбросить ветку",
+                "isolationLabel": "Изоляция задач",
+                "isolationDescription": "Переопределите для этой задачи настройку изоляции, заданную на уровне Work. Когда изоляция выключена, агенты работают прямо в репозиториях Work.",
+                "isolationInherit": "Наследовать от Work",
+                "isolationOn": "Вкл.: отдельная ветка",
+                "isolationOff": "Выкл.: работать напрямую",
+                "isolationSaveError": "Не удалось обновить настройку изоляции этой задачи",
+                "linkedPullRequests": "Также в",
+                "linkedPrPushed": "ветка отправлена, пул-реквеста пока нет",
+                "linkedPrFailed": "ветка отправлена; не удалось открыть пул-реквест",
+                "linkedPrRefused": "отклонено правилами изменений в App Work",
+                "linkedPrRefusedDoNotMerge": "В этом пул-реквесте теперь есть изменение, которое эти правила отклоняют. Не сливайте его в текущем виде.",
+                "linkedPrNeedsAttention": "требует внимания",
+                "guardRefusalTitle": "Защита изменений в App Work заблокировала эту ветку"
             },
             "gateChip": {
                 "green": "Шлюз пройден",
@@ -2856,58 +2856,58 @@
                 "none": "Нет проверок"
             },
             "decisionConflicts": {
-                "title": "This may re-open {count} settled decision(s)",
-                "subtitle": "Your organization already recorded a call on this subject.",
-                "overlap": "Shared terms: {terms}",
-                "advisory": "Advisory only — nothing is blocked. Open a decision to read the rationale, or supersede it if the call has changed.",
+                "title": "Это может заново открыть уже принятые решения: {count}",
+                "subtitle": "Ваша организация уже записала решение по этой теме.",
+                "overlap": "Общие термины: {terms}",
+                "advisory": "Это только предупреждение, ничего не заблокировано. Откройте решение, чтобы прочитать обоснование, или замените его новым, если позиция изменилась.",
                 "signal": {
-                    "strong": "Strong match",
-                    "moderate": "Possible match"
+                    "strong": "Сильное совпадение",
+                    "moderate": "Возможное совпадение"
                 }
             },
             "checks": {
-                "title": "Checks",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save",
-                "saveError": "Failed to save checks",
-                "empty": "No acceptance checks declared. This Task inherits the Work's default checks, if any.",
-                "optional": "optional",
-                "notRun": "not run yet",
-                "exit": "exit {code}",
-                "attempts": "Attempt {count}",
-                "attemptsOf": "Attempt {count} of {max}",
-                "maxAttempts": "Max gate attempts",
-                "maxAttemptsInherit": "Inherit from Work",
+                "title": "Проверки",
+                "edit": "Редактировать",
+                "cancel": "Отмена",
+                "save": "Сохранить",
+                "saveError": "Не удалось сохранить проверки",
+                "empty": "Приёмочные проверки не заданы. Эта задача наследует проверки Work по умолчанию, если они есть.",
+                "optional": "необязательная",
+                "notRun": "ещё не запускалась",
+                "exit": "код выхода {code}",
+                "attempts": "Попытка {count}",
+                "attemptsOf": "Попытка {count} из {max}",
+                "maxAttempts": "Макс. число попыток шлюза",
+                "maxAttemptsInherit": "Наследовать от Work",
                 "result": {
-                    "green": "Passed",
-                    "red": "Failed",
-                    "timeout": "Timeout",
-                    "error": "Error",
-                    "notAdmitted": "Not admitted",
-                    "missingTool": "Error — a tool this check needs is missing on this machine"
+                    "green": "Пройдена",
+                    "red": "Не пройдена",
+                    "timeout": "Время истекло",
+                    "error": "Ошибка",
+                    "notAdmitted": "Не допущена",
+                    "missingTool": "Ошибка: на этой машине нет инструмента, который нужен для этой проверки"
                 }
             },
             "checksEditor": {
-                "empty": "No checks yet. Add a command whose exit code decides green or red.",
-                "name": "Name",
-                "namePlaceholder": "e.g. Build",
-                "id": "Id",
-                "kind": "Kind",
-                "command": "Command",
-                "commandPlaceholder": "e.g. pnpm build",
-                "timeout": "Timeout (s)",
-                "required": "Required",
-                "remove": "Remove",
-                "addCheck": "Add check",
-                "tooManyChecks": "A Task can have at most {max} checks; this one has {count}. Remove some, then save.",
-                "commandTooLong": "The command of the check “{name}” is {length} characters long; a check command can be at most {max} characters.",
+                "empty": "Проверок пока нет. Добавьте команду, код выхода которой определяет зелёный или красный результат.",
+                "name": "Название",
+                "namePlaceholder": "например, Сборка",
+                "id": "ID",
+                "kind": "Тип",
+                "command": "Команда",
+                "commandPlaceholder": "например, pnpm build",
+                "timeout": "Лимит времени (с)",
+                "required": "Обязательная",
+                "remove": "Удалить",
+                "addCheck": "Добавить проверку",
+                "tooManyChecks": "Максимум проверок в одной задаче: {max}, а в этой: {count}. Удалите лишние и сохраните.",
+                "commandTooLong": "Длина команды проверки «{name}» в символах: {length}. Максимум для команды проверки: {max}.",
                 "kinds": {
-                    "build": "Build",
-                    "test": "Test",
-                    "lint": "Lint",
-                    "typecheck": "Type check",
-                    "custom": "Custom"
+                    "build": "Сборка",
+                    "test": "Тест",
+                    "lint": "Линтинг",
+                    "typecheck": "Проверка типов",
+                    "custom": "Пользовательская"
                 }
             },
             "planning": {
@@ -2925,34 +2925,34 @@
                 "overdue": "Просрочено · {date}"
             },
             "schedule": {
-                "section": "Schedule",
-                "modeOnce": "Run once",
-                "modeScheduled": "Scheduled",
-                "modeRecurring": "Recurring",
-                "onceHint": "This Task runs when it is dispatched — there is no schedule.",
-                "scheduledHint": "Run this Task once, automatically, at the time you pick.",
-                "recurringHint": "Spawn a fresh instance of this Task on a repeating cadence.",
-                "runAt": "Run at",
-                "save": "Schedule",
-                "unschedule": "Remove schedule",
-                "scheduleError": "Failed to schedule this Task",
-                "unscheduleError": "Failed to remove the schedule",
-                "errorInvalidDate": "Pick a valid date and time.",
-                "errorPastDate": "Pick a time in the future.",
-                "armedFor": "Armed for {at}",
-                "firedAt": "Dispatched at {at}",
-                "stillScheduled": "Still scheduled for {at}",
-                "recurringConflict": "This Task is a recurring template. Stop the recurrence before scheduling a one-shot run."
+                "section": "Расписание",
+                "modeOnce": "Запустить один раз",
+                "modeScheduled": "Запланирована",
+                "modeRecurring": "Повторяющаяся",
+                "onceHint": "Эта задача выполняется, когда её запускают. Расписания нет.",
+                "scheduledHint": "Запустите эту задачу один раз, автоматически, в выбранное время.",
+                "recurringHint": "Создавайте новый экземпляр этой задачи с заданной периодичностью.",
+                "runAt": "Время запуска",
+                "save": "Запланировать",
+                "unschedule": "Удалить расписание",
+                "scheduleError": "Не удалось запланировать эту задачу",
+                "unscheduleError": "Не удалось удалить расписание",
+                "errorInvalidDate": "Выберите допустимые дату и время.",
+                "errorPastDate": "Выберите время в будущем.",
+                "armedFor": "Запуск назначен на {at}",
+                "firedAt": "Запущена: {at}",
+                "stillScheduled": "По-прежнему запланирована на {at}",
+                "recurringConflict": "Эта задача является повторяющимся шаблоном. Остановите повторение, прежде чем планировать разовый запуск."
             },
             "subtasks": {
-                "section": "Sub-tasks",
-                "empty": "No sub-tasks yet.",
-                "add": "Add",
-                "addPlaceholder": "Add a sub-task…",
-                "addError": "Failed to add the sub-task",
-                "approvalPending": "Approval",
-                "approvalCleared": "Approved",
-                "approvalCount": "{approved} of {total} approvers signed off"
+                "section": "Подзадачи",
+                "empty": "Подзадач пока нет.",
+                "add": "Добавить",
+                "addPlaceholder": "Добавить подзадачу…",
+                "addError": "Не удалось добавить подзадачу",
+                "approvalPending": "Одобрение",
+                "approvalCleared": "Одобрена",
+                "approvalCount": "Одобрений: {approved} из {total}"
             },
             "activity": {
                 "section": "Активность",
@@ -2961,14 +2961,14 @@
                 "truncated": "Показано записей: {shown} из {total}"
             },
             "templates": {
-                "workflowsSection": "My workflows",
-                "workflowsEmpty": "No workflow templates yet.",
-                "useInNewTask": "Use in a new Task",
-                "stepCount": "{count} steps",
-                "delete": "Delete template",
-                "deleteConfirm": "Delete the workflow template “{name}”? Tasks already created from it are kept.",
-                "deleteError": "Failed to delete the template",
-                "requiresApproval": "Requires approval"
+                "workflowsSection": "Мои рабочие процессы",
+                "workflowsEmpty": "Шаблонов рабочих процессов пока нет.",
+                "useInNewTask": "Использовать в новой задаче",
+                "stepCount": "Шагов: {count}",
+                "delete": "Удалить шаблон",
+                "deleteConfirm": "Удалить шаблон рабочего процесса «{name}»? Уже созданные по нему задачи сохранятся.",
+                "deleteError": "Не удалось удалить шаблон",
+                "requiresApproval": "Требует одобрения"
             },
             "extraRepos": {
                 "loading": "Загрузка репозиториев…",
@@ -2977,16 +2977,16 @@
                 "emptyLink": "Добавьте его в разделе «Настройки → Репозитории»"
             },
             "proposeUpstream": {
-                "action": "Propose upstream",
-                "theUpstream": "the upstream project",
-                "yourFork": "your fork",
-                "notAvailableYet": "This change can be proposed upstream, but preparing an upstream pull request isn't available yet.",
-                "unavailable": "This Task can't be proposed upstream right now.",
-                "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
+                "action": "Предложить в исходный проект",
+                "theUpstream": "исходный проект",
+                "yourFork": "ваш форк",
+                "notAvailableYet": "Это изменение можно предложить в исходный проект, но подготовка пул-реквеста в него пока недоступна.",
+                "unavailable": "Сейчас эту задачу нельзя предложить в исходный проект.",
+                "privateCopy": "Приватная копия не связана на GitHub с оригиналом ({upstream}), поэтому не может предлагать туда пул-реквесты. Чтобы внести вклад, используйте форк.",
+                "activeProposal": "У этой задачи уже есть предложение. Откройте его, а не создавайте новое.",
                 "limits": {
                     "openPerUpstream": "У вас уже есть {count, plural, one {# открытый пул-реквест} few {# открытых пул-реквеста} many {# открытых пул-реквестов} other {# открытого пул-реквеста}} в {upstream}.",
-                    "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
+                    "window": "Пока этот лимит исчерпан (лимит: {count} за 24 часа). Следующая возможность: {time}."
                 }
             },
             "delivery": {
@@ -3098,8 +3098,8 @@
                 }
             },
             "appRules": {
-                "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox.",
-                "allowOnThisMachine": "Allow on this machine"
+                "containmentDowngrade": "Эта машина выполняет изменения приложения без изолированного домашнего каталога. Разрешите это один раз или запустите задачу в изолированной песочнице.",
+                "allowOnThisMachine": "Разрешить на этой машине"
             },
             "runMenu": {
                 "run": "Запустить",
@@ -3122,32 +3122,32 @@
                 "refusedFallback": "Запуск не начался."
             },
             "deliveryPosts": {
-                "runStarted": "Run started.",
-                "prOpened": "Opened pull request #{number}.",
-                "checksPassed": "Checks passed.",
-                "checksFailed": "Checks failed: {names}.",
-                "checksFailedUnnamed": "Checks failed.",
-                "merged": "Merged into {branch}.",
-                "mergedNoBranch": "Merged.",
-                "buildStarted": "Build #{number} started.",
-                "buildStartedUnnumbered": "Build started.",
-                "buildSucceeded": "Build #{number} succeeded.",
-                "buildSucceededUnnumbered": "Build succeeded.",
-                "buildFailed": "Build #{number} failed: {reason}.",
-                "buildFailedUnnumbered": "Build failed: {reason}.",
-                "buildFailedNoReason": "Build #{number} failed.",
-                "buildFailedUnnumberedNoReason": "Build failed.",
-                "deploying": "Deploying.",
-                "live": "Live at {url}.",
-                "liveNoUrl": "Live.",
-                "deployFailed": "Deployment failed: {outcome}.",
-                "followUpOpened": "Opened follow-up {taskSlug}.",
-                "closedWithoutDeploy": "Closed without deploying.",
-                "answerSent": "Sent to @{slug} as the answer to its question.",
-                "answerSentUnnamed": "Sent to the agent as the answer to its question.",
-                "answerRecorded": "Recorded as your answer to the question, but it did not reach a run. Resume the run to continue.",
-                "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
-                "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox."
+                "runStarted": "Запуск начат.",
+                "prOpened": "Открыт пул-реквест #{number}.",
+                "checksPassed": "Проверки пройдены.",
+                "checksFailed": "Проверки не пройдены: {names}.",
+                "checksFailedUnnamed": "Проверки не пройдены.",
+                "merged": "Слит в ветку {branch}.",
+                "mergedNoBranch": "Слит.",
+                "buildStarted": "Сборка #{number} начата.",
+                "buildStartedUnnumbered": "Сборка начата.",
+                "buildSucceeded": "Сборка #{number} выполнена успешно.",
+                "buildSucceededUnnumbered": "Сборка выполнена успешно.",
+                "buildFailed": "Сборка #{number} не удалась: {reason}.",
+                "buildFailedUnnumbered": "Сборка не удалась: {reason}.",
+                "buildFailedNoReason": "Сборка #{number} не удалась.",
+                "buildFailedUnnumberedNoReason": "Сборка не удалась.",
+                "deploying": "Идёт развертывание.",
+                "live": "Работает по адресу {url}.",
+                "liveNoUrl": "Работает.",
+                "deployFailed": "Развертывание не удалось: {outcome}.",
+                "followUpOpened": "Открыта последующая задача {taskSlug}.",
+                "closedWithoutDeploy": "Закрыто без развертывания.",
+                "answerSent": "Отправлено @{slug} как ответ на заданный вопрос.",
+                "answerSentUnnamed": "Отправлено агенту как ответ на его вопрос.",
+                "answerRecorded": "Записано как ваш ответ на вопрос, но до запуска он не дошёл. Возобновите запуск, чтобы продолжить.",
+                "answerRoutingFailed": "Сохранено, но отправить это в запуск как ответ на вопрос не удалось. Проверьте вопрос во «Входящих» и ответьте там, если он ещё открыт.",
+                "answerTooLong": "Сохранено, но не отправлено как ответ на вопрос: длина превышает лимит в символах ({limit}). Сократите текст и отправьте снова или ответьте во «Входящих»."
             }
         },
         "skillsPage": {
@@ -3656,10 +3656,10 @@
                 "detachDialog": {
                     "title": "Открепить эту Работу?",
                     "body": "{title} будет удалена из этой Миссии. Сама Работа не изменяется — удаляется только связь.",
-                    "confirm": "Открепить Работу",
+                    "confirm": "Открепить Work",
                     "cancel": "Отмена",
                     "detaching": "Открепление…",
-                    "error": "Не удалось открепить Работу"
+                    "error": "Не удалось открепить Work"
                 },
                 "noWorksToAttach": "У вас пока нет Works для прикрепления.",
                 "relations": {
@@ -4134,7 +4134,7 @@
                 "shortcuts": {
                     "title": "Горячие клавиши",
                     "search": "Поиск работ",
-                    "newWork": "Создать новую работу",
+                    "newWork": "Создать новый Work",
                     "help": "Открыть справку",
                     "hint": "Используйте Cmd на Mac или Ctrl на Windows/Linux",
                     "palette": "Открыть поиск и команды",
@@ -4291,7 +4291,7 @@
             "columns": {
                 "status": "Статус",
                 "dateTime": "Дата / Время",
-                "work": "Работа",
+                "work": "Work",
                 "type": "Тип",
                 "summary": "Описание"
             },
@@ -4306,9 +4306,9 @@
                     "appFork": "Форк",
                     "appActions": "Унаследованные рабочие процессы",
                     "appUpstream": "Исходный репозиторий",
-                    "workCreated": "Работа создана",
-                    "workUpdated": "Работа обновлена",
-                    "workDeleted": "Работа удалена",
+                    "workCreated": "Work создан",
+                    "workUpdated": "Work обновлён",
+                    "workDeleted": "Work удалён",
                     "pluginEnabled": "Плагин включён",
                     "pluginDisabled": "Плагин выключен",
                     "pluginConfigured": "Плагин настроен",
@@ -4352,7 +4352,7 @@
                     "settingsUpdated": "Настройки обновлены",
                     "websiteSettingsUpdated": "Настройки сайта обновлены",
                     "promptsUpdated": "Промпты обновлены",
-                    "worksConfigSync": "Конфигурация работ синхронизирована",
+                    "worksConfigSync": "Конфигурация Works синхронизирована",
                     "providerConnected": "Провайдер подключён",
                     "relayTokenIssued": "Токен релея выдан",
                     "chatConversation": "Диалог в чате",
@@ -4735,17 +4735,17 @@
             }
         },
         "works": {
-            "title": "Работы",
+            "title": "Works",
             "subtitle": "Управляйте и организуйте AI-работы",
             "summary": {
-                "totalWorks": "Всего работ",
+                "totalWorks": "Всего Works",
                 "generating": "Генерируется",
                 "totalItems": "Всего элементов"
             },
             "recent": "Works",
             "viewAll": "Показать все ({count})",
             "search": "Поиск работ…",
-            "create": "Создать работу",
+            "create": "Создать Work",
             "showing": "Показаны {current} из {total} работ",
             "searchFailed": "Ошибка поиска работ. Попробуйте снова.",
             "pagination": {
@@ -4755,7 +4755,7 @@
             "empty": {
                 "title": "Пока нет работ",
                 "description": "Создайте первую AI-работу, чтобы начать организовывать и демонстрировать контент.",
-                "action": "Создать первую работу",
+                "action": "Создать первый Work",
                 "notFound": {
                     "title": "Работы не найдены",
                     "withSearch": "Попробуйте изменить запрос поиска",
@@ -4789,7 +4789,7 @@
                     "cancelled": "Отменено"
                 }
             },
-            "add": "Add"
+            "add": "Добавить"
         },
         "settings": {
             "title": "Настройки",
@@ -5002,7 +5002,7 @@
                     "invalidJson": "Неверный JSON-файл",
                     "previewError": "Не удалось проанализировать файл импорта",
                     "summary": "Сводка импорта",
-                    "works": "Работы",
+                    "works": "Works",
                     "items": "Элементы",
                     "userPlugins": "Пользовательские плагины",
                     "version": "Версия формата",
@@ -5025,9 +5025,9 @@
                     "validationErrors": "Ошибки валидации",
                     "resultSuccess": "Импорт успешно завершен",
                     "resultFailed": "Импорт не удался",
-                    "worksCreated": "Работы созданы",
-                    "worksUpdated": "Работы обновлены",
-                    "worksSkipped": "Работы пропущены",
+                    "worksCreated": "Works созданы",
+                    "worksUpdated": "Works обновлены",
+                    "worksSkipped": "Works пропущены",
                     "pluginsImported": "Плагины импортированы",
                     "warnings": "Предупреждения",
                     "errors": "Ошибки"
@@ -6930,7 +6930,7 @@
         "stats": {
             "totalMissions": "Всего миссий",
             "totalIdeas": "Всего идей",
-            "totalWorks": "Всего работ",
+            "totalWorks": "Всего Works",
             "totalItems": "Всего элементов",
             "activeWebsites": "Активные веб-сайты",
             "monthSpend": "Расходы за месяц",
@@ -7057,8 +7057,8 @@
             }
         },
         "workList": {
-            "title": "Ваши работы",
-            "createButton": "Создать работу"
+            "title": "Ваши Works",
+            "createButton": "Создать Work"
         },
         "workDetail": {
             "pause": {
@@ -7188,7 +7188,7 @@
             },
             "agentsDropdown": {
                 "trigger": "Агенты",
-                "heading": "Агенты этой Работы",
+                "heading": "Агенты этого Work",
                 "emptyTitle": "Пока нет агентов",
                 "emptySubtitle": "Создайте агента, чтобы автоматизировать эту Работу.",
                 "pause": "Приостановить агента",
@@ -7211,7 +7211,7 @@
                 "assignCancel": "Отмена",
                 "assignedLabel": "Назначен",
                 "assignedHint": "Назначен этой Работе — создан не здесь",
-                "unassign": "Убрать с этой Работы",
+                "unassign": "Убрать с этого Work",
                 "unassignedToast": "{name} убран с этой Работы",
                 "unassignFailed": "Не удалось убрать агента"
             },
@@ -7253,7 +7253,7 @@
                     "kb": "База знаний",
                     "generator": "Сгенерировать Work — разово или по расписанию",
                     "deploy": "Развернуть Work",
-                    "tasks": "Задачи этой работы",
+                    "tasks": "Задачи этого Work",
                     "pullRequests": "Открытые пул-реквесты в репозиториях этой работы с ревью агента",
                     "builds": "Образы контейнеров, собранные из вашего репозитория"
                 },
@@ -7347,7 +7347,7 @@
                 "page": {
                     "title": "Запланированные обновления",
                     "subtitle": "Автоматизируйте обновления для {name} с заданной периодичностью и обработкой ошибок.",
-                    "fallbackName": "эта работа",
+                    "fallbackName": "этого Work",
                     "loadFailed": "Не удалось загрузить настройки расписания.",
                     "providerCategories": {
                         "pipeline": "Пайплайн",
@@ -7510,7 +7510,7 @@
                 "teamMembers": "Участники команды",
                 "agents": "Агенты",
                 "openTasks": "Открытые задачи",
-                "worksOwned": "Работы",
+                "worksOwned": "Works",
                 "pageViews": "Просмотры страниц",
                 "sessions": "Сеансы",
                 "conversions": "Конверсии",
@@ -7688,7 +7688,7 @@
                 }
             },
             "info": {
-                "title": "Информация о работе",
+                "title": "Информация о Work",
                 "yourRole": "Ваша роль",
                 "role": {
                     "owner": "Владелец",
@@ -7699,7 +7699,7 @@
                 "slug": "Слаг",
                 "repositories": "Репозитории",
                 "dataRepo": "Репозиторий данных",
-                "websiteRepo": "Репозиторий работы",
+                "websiteRepo": "Репозиторий Work",
                 "mainRepo": "Репозиторий {provider}",
                 "gitProvider": "Провайдер Git",
                 "organization": "Организация",
@@ -7725,7 +7725,7 @@
                         "body": "Удобная для чтения и просмотра версия вашей работы, которую ИИ создаёт на основе репозитория данных. Она публикуется в {provider}, но нигде не разворачивается — её читают прямо в {provider}. Для awesome-списка это оформленный README, а для других типов работ — аналогичное представление того же контента в Markdown. Её генерацию можно отключить в настройках."
                     },
                     "work": {
-                        "title": "Репозиторий работы",
+                        "title": "Репозиторий Work",
                         "body": "Основной результат вашей работы. Платформа берёт репозиторий данных, применяет выбранный вами шаблон работы и создаёт этот репозиторий — обычно это готовый к развертыванию сайт или веб-приложение, но в зависимости от шаблона это может быть мобильное приложение, сайт документации или любой другой проект. Именно этот репозиторий и разворачивается."
                     },
                     "ariaLabel": "Что это за репозиторий?"
@@ -7754,8 +7754,8 @@
                 "title": "Лента активности",
                 "subtitle": "Всё, что происходит с этой работой",
                 "noActivity": "Активности пока нет",
-                "created": "Работа создана",
-                "workCreated": "Работа успешно создана",
+                "created": "Work создан",
+                "workCreated": "Work успешно создан",
                 "justNow": "Только что",
                 "empty": {
                     "title": "Активности пока нет",
@@ -7808,7 +7808,7 @@
                 }
             },
             "items": {
-                "title": "Элементы работы",
+                "title": "Элементы Work",
                 "subtitle": "Управляйте и организуйте элементы вашей работы",
                 "noItemsTitle": "Пока нет элементов",
                 "noItemsDescription": "В вашей работе пока нет элементов. Сгенерируйте элементы, чтобы заполнить работу контентом.",
@@ -8098,6 +8098,97 @@
                     "saving": "Сохранение...",
                     "saveSuccess": "Настройки проверки источника сохранены",
                     "saveFailed": "Не удалось сохранить настройки проверки источника"
+                },
+                "import": {
+                    "button": "Импорт",
+                    "title": "Импорт элементов",
+                    "description": "Загрузите файл CSV или Excel. Пока вы не подтвердите импорт, ничего не записывается.",
+                    "close": "Закрыть",
+                    "dismiss": "Скрыть",
+                    "steps": {
+                        "upload": "Загрузка",
+                        "mapping": "Сопоставление",
+                        "preview": "Предпросмотр",
+                        "confirm": "Подтверждение",
+                        "results": "Результаты"
+                    },
+                    "cancel": "Отмена",
+                    "back": "Назад",
+                    "continue": "Продолжить",
+                    "confirmImport": "Подтвердить импорт",
+                    "done": "Готово",
+                    "errors": {
+                        "fileType": "Файл должен быть в формате .csv, .xls или .xlsx",
+                        "validate": "Не удалось проверить файл",
+                        "execute": "Не удалось выполнить импорт",
+                        "sample": "Не удалось скачать пример",
+                        "sampleReason": "Не удалось скачать пример: {reason}",
+                        "request": "Запрос не выполнен ({status})"
+                    },
+                    "upload": {
+                        "checking": "Читаем и проверяем файл…",
+                        "drop": "Перетащите сюда файл CSV или Excel",
+                        "or": "или",
+                        "browse": "Выбрать файл",
+                        "limit": "Максимум строк в файле: {count}. Только CSV / XLSX / XLS.",
+                        "sampleHint": "Нужна отправная точка?",
+                        "sampleCsv": "Скачать пример CSV",
+                        "sampleExcel": "Скачать пример Excel",
+                        "downloadingCsv": "Скачиваем CSV…",
+                        "downloadingExcel": "Скачиваем Excel…"
+                    },
+                    "mapping": {
+                        "intro": "Сопоставьте каждый столбец файла с полем элемента. Обязательные: <code>name</code>, <code>description</code>, <code>source_url</code> и <code>category</code> (или <code>categories</code>).",
+                        "fileColumn": "Столбец файла",
+                        "itemField": "Поле элемента",
+                        "skip": "(пропустить)",
+                        "alreadyMapped": "Уже сопоставлено"
+                    },
+                    "preview": {
+                        "total": "Всего строк",
+                        "valid": "Корректные",
+                        "invalid": "Некорректные",
+                        "duplicates": "Дубликаты",
+                        "note": "Пока ничего не записано. Импорт подтверждается на следующем шаге.",
+                        "row": "Строка",
+                        "status": "Статус",
+                        "problems": "Ошибки / предупреждения",
+                        "rowValid": "Корректна",
+                        "rowInvalid": "Некорректна",
+                        "rowDuplicate": "Дубликат",
+                        "duplicateOf": "Дубликат существующего элемента",
+                        "firstRows": "Показаны первые строки: {shown} из {total}."
+                    },
+                    "confirm": {
+                        "intro": "Всё готово к импорту. Выберите, что делать с дубликатами и отсутствующими полями, и нажмите <strong>{action}</strong>.",
+                        "duplicates": "Обработка дубликатов",
+                        "skip": "Пропускать дубликаты (рекомендуется)",
+                        "update": "Обновлять существующие элементы",
+                        "skipHint": "Повторяющихся строк будет пропущено: {count}",
+                        "updateHint": "Существующих элементов будет перезаписано: {count}",
+                        "status": "Статус новых элементов по умолчанию",
+                        "pending": "Ожидание",
+                        "published": "Опубликован",
+                        "statusHint": "Применяется к строкам без своего статуса.",
+                        "summary": "Итоги",
+                        "create": "Элементов будет создано: <value>{count}</value>",
+                        "createOrUpdate": "Элементов будет создано или обновлено: <value>{count}</value>",
+                        "invalidRows": "Некорректных строк будет пропущено: <value>{count}</value>",
+                        "duplicateRows": "Повторяющихся строк будет пропущено: <value>{count}</value>",
+                        "commitNote": "В репозиторий данных добавится один коммит. Если автоматическое одобрение выключено, вместо этого откроется Pull Request."
+                    },
+                    "results": {
+                        "completed": "Импорт завершён.",
+                        "created": "Создано",
+                        "updated": "Обновлено",
+                        "skipped": "Пропущено",
+                        "errors": "Ошибки",
+                        "prOpened": "Открыт Pull Request #{number}",
+                        "prNote": "Элементы появятся после слияния Pull Request.",
+                        "directCommit": "Элементы записаны сразу в основную ветку (автоматическое одобрение включено).",
+                        "rowErrors": "Ошибки по строкам",
+                        "rowError": "<strong>Строка {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -8120,7 +8211,7 @@
                 "loadingFormSchema": "Загрузка конфигурации формы...",
                 "failedToLoadFormSchema": "Не удалось загрузить конфигурацию формы",
                 "selectOption": "Выберите вариант",
-                "workName": "Имя работы",
+                "workName": "Имя Work",
                 "generationPrompt": "Промпт Worker",
                 "modelOverride": "Переопределение модели ИИ",
                 "modelOverridePlaceholder": "например, openai/gpt-6.1-sol или openrouter/openai/gpt-6.1-sol",
@@ -8136,13 +8227,13 @@
                 "startGeneration": "Запустить Work",
                 "regenerateItems": "Регенерировать элементы",
                 "updateItems": "Запустить генерацию",
-                "recreateWork": "Пересоздать работу",
+                "recreateWork": "Пересоздать Work",
                 "showAdvancedOptions": "Показать расширенные опции",
                 "hideAdvancedOptions": "Скрыть расширенные опции",
                 "offTopicTitle": "Похоже, этот промпт на другую тему",
                 "offTopicDescription": "Кажется, он не соответствует «{name}». Вы можете всё равно обновить эту работу или создать новую работу по этому промпту.",
                 "offTopicUpdateAnyway": "Всё равно обновить",
-                "offTopicCreateNew": "Создать новую работу",
+                "offTopicCreateNew": "Создать новый Work",
                 "cancel": "Отмена",
                 "companyInformation": "Информация о компании",
                 "companyInfoDescription": "Необязательные детали компании для брендированного контента",
@@ -8175,10 +8266,10 @@
                 "enableBadgeEvaluationDescription": "Оценить и добавить бейджи качества к элементам",
                 "captureScreenshots": "Сделать скриншоты элементов",
                 "captureScreenshotsDescription": "Автоматически делать скриншоты или изображения продуктов для каждого элемента во время генерации",
-                "websiteRepositoryCreationMethod": "Метод создания репозитория работы",
+                "websiteRepositoryCreationMethod": "Метод создания репозитория Work",
                 "methodDuplicate": "Дублировать",
                 "methodFork": "Форк",
-                "workNamePlaceholder": "Введите имя работы",
+                "workNamePlaceholder": "Введите имя Work",
                 "methodCreateFromTemplate": "Создать из шаблона",
                 "aiProcessingConfiguration": "Конфигурация обработки ИИ",
                 "maxSearchQueries": "Макс. поисковых запросов",
@@ -8233,7 +8324,7 @@
                 "aiProviderDescription": "Провайдер модели ИИ для генерации и извлечения контента",
                 "contentExtractorProvider": "Извлекатель контента",
                 "contentExtractorProviderDescription": "Провайдер для извлечения контента из веб-страниц",
-                "useWorkDefault": "Использовать значение по умолчанию работы",
+                "useWorkDefault": "Использовать значение по умолчанию Work",
                 "default": "По умолчанию",
                 "notConfigured": "Не настроено",
                 "notConfiguredTooltip": "Этот провайдер требует настройки. Перейдите в Настройки → Плагины, чтобы настроить.",
@@ -8702,7 +8793,7 @@
                         "model": "Модель",
                         "schedule": "Расписание",
                         "providers": "Провайдеры",
-                        "websiteRepo": "Репозиторий работы"
+                        "websiteRepo": "Репозиторий Work"
                     },
                     "sourceTypes": {
                         "dataRepo": "Репозиторий данных",
@@ -8723,7 +8814,7 @@
                     "saveFailed": "Не удалось сохранить. Попробуйте снова."
                 },
                 "generalTitle": "Общие настройки",
-                "workName": "Имя работы",
+                "workName": "Имя Work",
                 "description": "Описание",
                 "organizationRepository": "Репозиторий организации",
                 "organizationHelp": "Создавать репозитории в организации вместо личного аккаунта",
@@ -8747,17 +8838,17 @@
                 "deleteDataRepositoryDescription": "Удалить репозиторий JSON-данных из GitHub",
                 "deleteMarkdownRepository": "Удалить репозиторий markdown",
                 "deleteMarkdownRepositoryDescription": "Удалить репозиторий markdown, содержащий README",
-                "deleteWebsiteRepository": "Удалить репозиторий работы",
+                "deleteWebsiteRepository": "Удалить репозиторий Work",
                 "deleteWebsiteRepositoryDescription": "Удалить развернутый репозиторий работы",
                 "deleteConfirm": "Вы абсолютно уверены?",
                 "deleteConfirmDetail": "Это действие нельзя отменить. Работа и выбранные репозитории будут безвозвратно удалены.",
                 "confirmWorkName": "Введите имя работы для подтверждения",
                 "confirmWorkNameDescription": "Введите \"{name}\" для подтверждения удаления",
                 "deleteNameMismatch": "Имя работы не совпадает",
-                "deleteButton": "Удалить работу",
+                "deleteButton": "Удалить Work",
                 "deleteConfirmButton": "Да, удалить",
-                "deleteSuccess": "Работа успешно удалена",
-                "deleteFailed": "Не удалось удалить работу",
+                "deleteSuccess": "Work успешно удалён",
+                "deleteFailed": "Не удалось удалить Work",
                 "yesDelete": "Да, удалить",
                 "cancel": "Отмена",
                 "saveChanges": "Сохранить изменения",
@@ -8869,7 +8960,7 @@
                         "siteName": {
                             "title": "Идентичность сайта",
                             "label": "Название сайта",
-                            "placeholder": "Моя работа",
+                            "placeholder": "Мой Work",
                             "helper": "Название, отображаемое в заголовке сайта и вкладке браузера"
                         },
                         "siteUrl": {
@@ -9256,6 +9347,19 @@
                         "tooLong": "Идентификаторы могут содержать не более {max} символов.",
                         "tooMany": "Не более {max} идентификаторов на тип."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Импорт и экспорт элементов",
+                    "description": "Массовый импорт и экспорт элементов в CSV или Excel.",
+                    "intro": "По умолчанию обе функции выключены. Включите их, чтобы на странице элементов появились меню экспорта и мастер импорта.",
+                    "exportLabel": "Включить экспорт элементов",
+                    "importLabel": "Включить импорт элементов",
+                    "maxRows": "Максимум строк на один импорт",
+                    "maxRowsHelp": "Верхний предел: {max}, по умолчанию: {standard}. Файлы больше лимита отклоняются до начала записи.",
+                    "save": "Сохранить настройки",
+                    "saved": "Настройки импорта и экспорта сохранены",
+                    "saveFailed": "Не удалось сохранить настройки",
+                    "loadFailed": "Не удалось загрузить настройки импорта и экспорта"
                 }
             },
             "deploy": {
@@ -9290,7 +9394,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "Развернуть работу",
+                        "title": "Развернуть Work",
                         "description": "Разверните репозиторий вашей работы.",
                         "deployButton": "Развернуть на {provider}",
                         "unknownProvider": "Провайдер",
@@ -9307,9 +9411,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "Обновить репозиторий работы",
+                        "title": "Обновить репозиторий Work",
                         "description": "Синхронизировать последние изменения из шаблона с",
-                        "websiteRepository": "репозиторием работы",
+                        "websiteRepository": "репозиторием Work",
                         "updateButton": "Обновить репозиторий",
                         "updatingButton": "Обновление..."
                     },
@@ -9331,7 +9435,7 @@
                     "websiteTemplate": {
                         "title": "Автоматические обновления шаблона",
                         "description": "Автоматически синхронизируйте вашу работу с последними изменениями шаблона.",
-                        "selectorLabel": "Шаблон работы",
+                        "selectorLabel": "Шаблон Work",
                         "currentTemplateLabel": "Текущий шаблон",
                         "unknownTemplate": "Наследованное значение по умолчанию",
                         "currentHelperText": "Выбранный шаблон определяет, как инициализируется и обновляется репозиторий работы.",
@@ -9364,7 +9468,7 @@
                         "title": "Настроить перед развертыванием",
                         "description": "Просмотрите и настройте параметры сайта перед развертыванием",
                         "siteName": "Название сайта",
-                        "siteNamePlaceholder": "Моя работа",
+                        "siteNamePlaceholder": "Мой Work",
                         "siteNameHelper": "Название, отображаемое на вашем сайте (по умолчанию: Acme)",
                         "tabGeneral": "Общие",
                         "tabHeader": "Шапка",
@@ -11062,78 +11166,78 @@
             }
         },
         "newPage": {
-            "title": "+ New",
-            "subtitle": "Tell us what you want to build. Pick a chip to bias toward a specific kind, or use one of the cards below for the per-mode flow.",
-            "promptLabel": "What do you want to build?",
-            "promptPlaceholder": "Describe what you want — e.g. \"A weekly curated list of new AI coding agents\" or \"Landing page for my SaaS launch\".",
-            "chipLabel": "Pick a kind",
+            "title": "Начните что-то новое",
+            "subtitle": "Расскажите, что вы хотите создать. Выберите вид ниже, чтобы уточнить результат.",
+            "promptLabel": "Что вы хотите создать?",
+            "promptPlaceholder": "Опишите, что вам нужно, например «Еженедельная подборка новых ИИ-агентов для программирования» или «Лендинг для запуска моего SaaS».",
+            "chipLabel": "Выберите вид",
             "chips": {
-                "mission": "Mission",
-                "idea": "Idea",
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "mission": "Миссия",
+                "idea": "Идея",
+                "website": "Сайт",
+                "landing-page": "Лендинг",
+                "blog": "Блог",
+                "directory": "Каталог",
+                "awesome-repo": "Awesome-репозиторий",
+                "knowledge-base": "База знаний",
                 "repo": "Репозиторий",
-                "company": "Company",
-                "agent": "Agent",
-                "task": "Task",
+                "company": "Компания",
+                "agent": "Агент",
+                "task": "Задача",
                 "app": "Приложение",
-                "store": "Store"
+                "store": "Магазин"
             },
             "chipDescriptions": {
-                "mission": "An ongoing Goal the agent keeps working on — generates Ideas on a schedule or one-shot.",
-                "idea": "A one-shot brief the agent turns into a Work plan you can build.",
-                "agent": "An AI teammate that acts across Missions, Works, or your whole Workspace.",
-                "task": "A trackable item assigned to a person or an Agent.",
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "mission": "Постоянная Цель, над которой агент продолжает работать: создаёт Идеи по расписанию или однократно.",
+                "idea": "Разовое описание, которое агент превращает в план Work, готовый к сборке.",
+                "agent": "ИИ-коллега, который работает с миссиями, Works или со всем вашим рабочим пространством.",
+                "task": "Отслеживаемый элемент, назначенный человеку или Агенту.",
+                "website": "Многостраничный сайт компании, услуги или бренда со сгенерированным контентом и кодом.",
+                "landing-page": "Одна страница с одной целью: списки ожидания, запуски продуктов, запись на вебинары, сбор контактов.",
+                "blog": "Блог с категориями, RSS, подсветкой кода и контентом, готовым для SEO.",
+                "directory": "Сайт-каталог с отобранными элементами, поиском, фильтрами и структурированными данными.",
+                "awesome-repo": "Репозиторий в формате awesome-list: индекс в Markdown, ссылки по категориям и обновляемые метаданные.",
+                "knowledge-base": "Центр помощи с практическими руководствами и справочными статьями, сгруппированными по разделам.",
                 "repo": "Существующий репозиторий кода как Work — к нему привязываются задачи, цели и запуски флота. Ничего не генерируется и не разворачивается.",
-                "company": "Register a new entity. Becomes an Organization in your account.",
+                "company": "Зарегистрируйте новое юридическое лицо. Оно станет Организацией в вашем аккаунте.",
                 "app": "Запускайте и развивайте любой репозиторий GitHub — привяжите его или сделайте форк, а затем выберите, где он будет работать.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Каталог товаров с ценами, категориями и тегами, где у каждого товара есть ссылка на его страницу. Оформления заказа пока нет."
             },
-            "submit": "Create",
-            "or": "or",
+            "submit": "Создать",
+            "or": "или",
             "hints": {
                 "pickChip": "Pick a chip above to enable Create.",
-                "minLength": "Add a description (at least 10 characters) to enable Create."
+                "minLength": "Добавьте описание (не менее 10 символов), чтобы начать."
             },
             "toasts": {
-                "missionCreated": "Mission created",
-                "ideaCreated": "Idea added",
-                "submitError": "Couldn't create. Please try again.",
-                "agentDraft": "Opening Agent setup — finish to create.",
-                "taskDraft": "Opening Task setup — finish to create."
+                "missionCreated": "Миссия создана",
+                "ideaCreated": "Идея добавлена",
+                "submitError": "Не удалось создать. Попробуйте снова.",
+                "agentDraft": "Открываем настройку агента: завершите её, чтобы создать агента.",
+                "taskDraft": "Открываем настройку задачи: завершите её, чтобы создать задачу."
             },
             "cards": {
                 "ai": {
-                    "title": "Create Work with AI",
-                    "subtitle": "Describe what you want and let the agent prepare an approval-ready plan.",
-                    "cta": "Get started"
+                    "title": "Создать Work с помощью ИИ",
+                    "subtitle": "Опишите, что вам нужно, и агент подготовит план, готовый к утверждению.",
+                    "cta": "Начать"
                 },
                 "manual": {
-                    "title": "Create Work Manually",
-                    "subtitle": "Configure every step yourself — provider, template, items, and deploy.",
-                    "cta": "Configure now"
+                    "title": "Создать Work вручную",
+                    "subtitle": "Настройте каждый шаг сами: провайдер, шаблон, элементы и развертывание.",
+                    "cta": "Настроить сейчас"
                 },
                 "import": {
-                    "title": "Import Existing Work",
-                    "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
-                    "cta": "Import now"
+                    "title": "Импортировать существующий Work",
+                    "subtitle": "Перенесите Work, который у вас уже есть: репозиторий, элементы и настройки провайдера.",
+                    "cta": "Импортировать сейчас"
                 }
             },
-            "submitTitle": "Create"
+            "submitTitle": "Создать"
         },
         "workCreation": {
-            "title": "Создать новую работу",
-            "subtitle": "Выберите, как вы хотите создать свою работу",
+            "title": "Создать новый Work",
+            "subtitle": "Опишите, что вы хотите создать, или перейдите к ручной настройке либо импортируйте существующий репозиторий.",
             "backToOptions": "Назад к вариантам",
             "sidebar": {
                 "selectedProvider": "Провайдер Git",
@@ -11156,7 +11260,7 @@
                 "personalHelp": "Репозиторий будет создан в вашем личном аккаунте GitHub",
                 "organizationHelp": "Репозиторий будет создан в организации {org}",
                 "connectRequired": "Подключите провайдер Git в боковой панели, чтобы выбрать, где будет создан ваш репозиторий.",
-                "managedByEverWorks": "The repository will be created in the managed Ever Works GitHub organization."
+                "managedByEverWorks": "Репозиторий будет создан в управляемой организации Ever Works на GitHub."
             },
             "ai": {
                 "title": "Создать с помощью ИИ",
@@ -11164,10 +11268,10 @@
                 "getStarted": "Начать",
                 "formTitle": "Создать работу с помощью ИИ",
                 "formSubtitle": "Опишите идею работы и позвольте ИИ настроить и сгенерировать начальный контент",
-                "workNameLabel": "Название работы",
-                "workNamePlaceholder": "e.g., Awesome AI Tools",
+                "workNameLabel": "Название Work",
+                "workNamePlaceholder": "например, Лучшие ИИ-инструменты",
                 "workNameHelp": "ИИ предложит название, если оставить пустым",
-                "promptLabel": "Опишите вашу работу",
+                "promptLabel": "Опишите ваш Work",
                 "slugChecking": "Проверка доступности…",
                 "slugAvailable": "{slug} доступен",
                 "slugTakenName": "{slug} уже существует в ваших работах",
@@ -11175,11 +11279,11 @@
                 "slugCheckError": "Не удалось проверить доступность — вы всё равно можете продолжить",
                 "githubRequired": "Сначала подключите аккаунт GitHub.",
                 "promptPlaceholder": "Опишите, какую работу вы хотите создать, какие элементы она должна содержать и любые конкретные требования...",
-                "inspirationText": "Нужен вдохновение? Попробуйте одно из этих:",
+                "inspirationText": "Нужно вдохновение? Попробуйте один из вариантов:",
                 "examplePrompts": {
                     "0": {
                         "name": "Инструменты ИИ для разработчиков",
-                        "prompt": "Создайте работу лучших инструментов ИИ для разработчиков"
+                        "prompt": "Создайте Work с каталогом лучших ИИ-инструментов для разработчиков"
                     },
                     "1": {
                         "name": "Хаб компонентов React",
@@ -11187,7 +11291,7 @@
                     },
                     "2": {
                         "name": "Инструменты для удаленных команд",
-                        "prompt": "Сгенерируйте работу приложений для продуктивности удаленных команд"
+                        "prompt": "Создайте Work с каталогом приложений для продуктивности удалённых команд"
                     },
                     "3": {
                         "name": "Устойчивая мода",
@@ -11195,7 +11299,7 @@
                     },
                     "4": {
                         "name": "Самостоятельно размещаемые приложения",
-                        "prompt": "Создайте каталог self-hosted приложений с открытым исходным кодом — альтернатив популярным SaaS-инструментам"
+                        "prompt": "Создайте каталог self-hosted альтернатив популярным SaaS-инструментам с открытым исходным кодом"
                     },
                     "5": {
                         "name": "ИИ-агенты для кодинга",
@@ -11225,16 +11329,16 @@
                 "errors": {
                     "promptRequired": "Пожалуйста, опишите, какую работу вы хотите создать",
                     "unconfiguredProviders": "{providers} не настроены. Перейдите в Настройки → Плагины, чтобы настроить перед генерацией.",
-                    "nameRequired": "Название работы обязательно",
-                    "slugRequired": "Слаг работы обязателен",
+                    "nameRequired": "Название Work обязательно",
+                    "slugRequired": "Слаг Work обязателен",
                     "slugTaken": "Этот slug уже существует в ваших работах. Выберите другой.",
                     "slugTooLong": "Slug может содержать не более {max} символов. Сократите его.",
-                    "descriptionRequired": "Описание работы обязательно",
+                    "descriptionRequired": "Описание Work обязательно",
                     "githubRequired": "Сначала подключите аккаунт GitHub.",
-                    "createFailed": "Не удалось создать работу"
+                    "createFailed": "Не удалось создать Work"
                 },
                 "success": {
-                    "started": "Создание работы начато!",
+                    "started": "Work создан, генерируется контент…",
                     "generating": "ИИ генерирует контент. Это может занять несколько минут...",
                     "created": "Работа успешно создана!"
                 },
@@ -11245,9 +11349,9 @@
                 "organizationNameLabel": "Название организации",
                 "organizationNamePlaceholder": "Введите название организации",
                 "websiteTemplateHelperText": "Выберите шаблон работы, который будет использоваться при первом создании репозитория работы.",
-                "slugLabel": "Work Slug",
+                "slugLabel": "Slug Work",
                 "slugPlaceholder": "awesome-ai-tools",
-                "slugHelp": "URL-friendly identifier. Auto-generated from the name — edit to override."
+                "slugHelp": "Идентификатор, подходящий для URL. Создаётся автоматически из названия; отредактируйте, чтобы изменить."
             },
             "repo": {
                 "formTitle": "Новый Work — Репозиторий",
@@ -11276,13 +11380,13 @@
                 "formTitle": "Создать работу вручную",
                 "formSubtitle": "Настройте работу с полным контролем над всеми параметрами",
                 "proposalBanner": {
-                    "title": "Pre-filled from an AI suggestion.",
-                    "subtitle": "Tweak anything before creating."
+                    "title": "Заполнено по предложению ИИ.",
+                    "subtitle": "Перед созданием можно всё изменить."
                 },
                 "basicInfo": "Основная информация",
-                "nameLabel": "Название работы *",
-                "namePlaceholder": "e.g., Awesome AI Tools",
-                "slugLabel": "Слаг работы *",
+                "nameLabel": "Название Work *",
+                "namePlaceholder": "например, Лучшие ИИ-инструменты",
+                "slugLabel": "Слаг Work *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Сначала подключите аккаунт GitHub.",
                 "slugHelp": "URL-дружественный идентификатор (только строчные буквы, цифры и дефисы)",
@@ -11301,13 +11405,13 @@
                 "footerLabel": "Пользовательский футер README",
                 "footerPlaceholder": "Добавить пользовательский контент в конец файла README",
                 "footerOverwrite": "Полностью заменить стандартный футер",
-                "createButton": "Создать работу",
+                "createButton": "Создать Work",
                 "creatingButton": "Создание работы...",
                 "cancelButton": "Отмена",
-                "nameRequired": "Название работы обязательно",
-                "slugRequired": "Слаг работы обязателен",
-                "descriptionRequired": "Описание работы обязательно",
-                "createFailed": "Не удалось создать работу",
+                "nameRequired": "Название Work обязательно",
+                "slugRequired": "Слаг Work обязателен",
+                "descriptionRequired": "Описание Work обязательно",
+                "createFailed": "Не удалось создать Work",
                 "success": {
                     "created": "Работа успешно создана!"
                 }
@@ -11318,7 +11422,7 @@
                 "importNow": "Импортировать сейчас",
                 "aiProviderSettings": "Провайдер ИИ",
                 "aiProviderSettingsDescription": "Выберите провайдер ИИ для разбора README",
-                "formTitle": "Импортировать работу из GitHub",
+                "formTitle": "Импортировать Work из GitHub",
                 "formSubtitle": "Импортировать элементы из существующего репозитория GitHub для создания работы",
                 "sync": {
                     "title": "Поддерживать синхронизацию",
@@ -11326,7 +11430,7 @@
                 },
                 "worksConfigRestore": {
                     "title": "Восстановить настройки .works/works.yml",
-                    "description": "Применить поставщика ИИ, модель, расписание и связанные репозитории из этого репозитория."
+                    "description": "Применить провайдера ИИ, модель, расписание и связанные настройки репозитория из этого репозитория."
                 },
                 "sourceMethod": {
                     "url": {
@@ -11359,7 +11463,7 @@
                 "detectedType": {
                     "dataRepo": "Обнаружен репозиторий данных",
                     "awesomeReadme": "Обнаружен Awesome List",
-                    "worksConfig": "Репозиторий конфигурации works"
+                    "worksConfig": "Репозиторий конфигурации Works"
                 },
                 "badges": {
                     "dataRepo": "Репозиторий данных",
@@ -11372,8 +11476,8 @@
                     "schedule": "Расписание: {cadence}",
                     "providers": "Провайдеры: {providers}"
                 },
-                "nameLabel": "Название работы",
-                "namePlaceholder": "e.g., My Awesome Work",
+                "nameLabel": "Название Work",
+                "namePlaceholder": "например, Мой лучший Work",
                 "advancedSettings": "Расширенные настройки",
                 "advancedSubtitle": "Настройте организацию и параметры репозитория",
                 "attribution": {
@@ -11383,7 +11487,7 @@
                 "research": {
                     "title": "Режим импорта и исследования",
                     "description": "Элементы из исходного репозитория будут использованы как исходные данные для исследования. Пайплайн ИИ обнаружит новые элементы, перепишет описания и расширит таксономию.",
-                    "seedDetected": "~{count} обнаружено исходных элементов",
+                    "seedDetected": "Обнаружено исходных элементов: ~{count}",
                     "expansionFactor": "Цель расширения",
                     "expansionDescription": "Во сколько раз больше должна быть итоговая коллекция по сравнению с исходной?",
                     "recommendedMultiplier": "{value} (рекомендуется)",
@@ -11394,31 +11498,31 @@
                     "expandTaxonomy": "Расширить категории и теги",
                     "expandTaxonomyHint": "Сгенерировать новые категории и теги сверх таксономии источника",
                     "parsePrIssues": "Разобрать PR и issues",
-                    "parsePrIssuesHint": "Извлечь дополнительные элементы из pull-запросов и issues",
+                    "parsePrIssuesHint": "Извлечь дополнительные элементы из пул-реквестов и issues",
                     "legalNote": "Примечание:",
                     "legalDescription": "Режим исследования использует исходный репозиторий только как входные данные. Итоговая коллекция будет состоять преимущественно из вновь обнаруженных элементов с оригинальными описаниями, сгенерированными ИИ. Контент источника не копируется дословно.",
                     "importButton": "Начать импорт и исследование",
                     "importingButton": "Запуск пайплайна исследования...",
                     "mainRepository": {
                         "title": "Репозиторий GitHub",
-                        "description": "Choose whether Ever Works should create a generated README repository or keep the source README repository as the main reference.",
+                        "description": "Выберите, должен ли Ever Works создать сгенерированный репозиторий README или оставить исходный репозиторий README главным источником.",
                         "clone": {
-                            "title": "Clone / recreate",
+                            "title": "Клонировать / создать заново",
                             "description": "Создать для этой работы новый генерируемый репозиторий README. Репозитории данных и работы всё равно будут созданы."
                         },
                         "reuse": {
-                            "title": "Reuse source README",
+                            "title": "Использовать исходный README",
                             "description": "Не создавать генерируемый репозиторий README. Ссылки на репозиторий GitHub будут вести на исходный репозиторий README."
                         }
                     }
                 },
                 "analyzeButton": "Анализировать репозиторий",
-                "importButton": "Импортировать работу",
+                "importButton": "Импортировать Work",
                 "importingButton": "Импорт...",
                 "backButton": "Назад",
                 "cancelButton": "Отмена",
                 "importing": {
-                    "title": "Импорт работы",
+                    "title": "Импорт Work",
                     "subtitle": "Настройка вашей работы из исходного репозитория..."
                 },
                 "repositorySelector": {
@@ -11469,7 +11573,7 @@
                     "descriptionReady": "Все репозитории найдены. Готово к связыванию.",
                     "dataRepo": "Репозиторий данных",
                     "markdownRepo": "Репозиторий Markdown",
-                    "websiteRepo": "Репозиторий работы",
+                    "websiteRepo": "Репозиторий Work",
                     "found": "Найден",
                     "notFound": "Не найден",
                     "cancel": "Отмена",
@@ -11486,83 +11590,83 @@
                     "unsupportedFormat": "Этот формат репозитория не поддерживается. Используйте формат репозитория данных или Awesome List.",
                     "analyzeFailed": "Не удалось проанализировать репозиторий",
                     "analyzeForLinkingFailed": "Не удалось проанализировать для связывания",
-                    "nameRequired": "Название работы обязательно",
+                    "nameRequired": "Название Work обязательно",
                     "noAnalysis": "Сначала проанализируйте репозиторий",
                     "githubRequired": "Сначала подключите аккаунт GitHub",
                     "providerRequired": "Пожалуйста, сначала выберите провайдера Git",
-                    "importFailed": "Не удалось импортировать работу",
-                    "linkFailed": "Не удалось связать работу",
+                    "importFailed": "Не удалось импортировать Work",
+                    "linkFailed": "Не удалось связать Work",
                     "providerNotConfigured": "{provider} не настроен. Перейдите в Настройки → Плагины, чтобы настроить перед импортом."
                 },
                 "success": {
                     "started": "Импорт начат! Перенаправление в вашу работу...",
-                    "linked": "Работа успешно связана"
+                    "linked": "Work успешно связан"
                 },
                 "slugConflict": {
                     "title": "Конфликт имени репозитория",
                     "description": "Репозитории с таким именем уже существуют в вашем аккаунте. Можно использовать другое имя или принять предложение.",
-                    "useSuggestion": "Использовать \"{slug}\" вместо"
+                    "useSuggestion": "Использовать «{slug}» вместо этого"
                 }
             },
-            "promptLabel": "What kind of Work do you want to build?",
-            "or": "or",
+            "promptLabel": "Какой вид Work вы хотите создать?",
+            "or": "или",
             "kinds": {
-                "website": "Website",
-                "landing-page": "Landing Page",
-                "blog": "Blog",
-                "directory": "Directory",
-                "awesome-repo": "Awesome Repo",
-                "knowledge-base": "Knowledge Base",
+                "website": "Сайт",
+                "landing-page": "Лендинг",
+                "blog": "Блог",
+                "directory": "Каталог",
+                "awesome-repo": "Awesome-репозиторий",
+                "knowledge-base": "База знаний",
                 "repo": "Репозиторий",
                 "app": "Приложение",
-                "store": "Store"
+                "store": "Магазин"
             },
             "kindDescriptions": {
-                "website": "A multi-page site for a business, service, or brand — generated content + code.",
-                "landing-page": "A focused one-pager — waitlists, product launches, webinar signups, lead capture.",
-                "blog": "A blog with categories, RSS, code highlighting, and SEO-ready content.",
-                "directory": "A curated directory site with search, filters, and structured item data.",
-                "awesome-repo": "An awesome-list repo — markdown index, categorized links, and refreshable metadata.",
-                "knowledge-base": "A help center of how-to guides and reference articles, grouped in sections.",
+                "website": "Многостраничный сайт компании, услуги или бренда со сгенерированным контентом и кодом.",
+                "landing-page": "Одна страница с одной целью: списки ожидания, запуски продуктов, запись на вебинары, сбор контактов.",
+                "blog": "Блог с категориями, RSS, подсветкой кода и контентом, готовым для SEO.",
+                "directory": "Сайт-каталог с отобранными элементами, поиском, фильтрами и структурированными данными.",
+                "awesome-repo": "Репозиторий в формате awesome-list: индекс в Markdown, ссылки по категориям и обновляемые метаданные.",
+                "knowledge-base": "Центр помощи с практическими руководствами и справочными статьями, сгруппированными по разделам.",
                 "repo": "Существующий репозиторий кода как Work — к нему привязываются задачи, цели и запуски флота. Ничего не генерируется и не разворачивается.",
                 "app": "Запускайте и развивайте любой репозиторий GitHub — привяжите его или сделайте форк, а затем выберите, где он будет работать.",
-                "store": "A product catalog — products with prices, categories, and tags, each linking to its own page. No checkout yet."
+                "store": "Каталог товаров с ценами, категориями и тегами, где у каждого товара есть ссылка на его страницу. Оформления заказа пока нет."
             },
             "promptHints": {
-                "minLength": "Add a description (at least 10 characters) to start.",
-                "submitTitle": "Create with AI"
+                "minLength": "Добавьте описание (не менее 10 символов), чтобы начать.",
+                "submitTitle": "Создать с помощью ИИ"
             },
             "buttons": {
-                "manual": "Create Work Manually",
-                "import": "Import Existing Work"
+                "manual": "Создать Work вручную",
+                "import": "Импортировать существующий Work"
             },
             "campaign": {
-                "chip": "Start a campaign",
-                "title": "Start a campaign",
-                "subtitle": "Describe the campaign and we provision the whole go-to-market setup: a campaign Work, a goal for the objective, the prebuilt go-to-market agents, and tasks for the first pipeline stages.",
-                "nameLabel": "Campaign name",
-                "namePlaceholder": "Q3 developer launch",
-                "objectiveLabel": "Objective",
-                "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
-                "targetLabel": "Target (optional)",
+                "chip": "Начать кампанию",
+                "title": "Начать кампанию",
+                "subtitle": "Опишите кампанию, и мы подготовим всё для вывода на рынок: Work кампании, цель с желаемым результатом, готовых агентов для вывода на рынок и задачи для первых этапов пайплайна.",
+                "nameLabel": "Название кампании",
+                "namePlaceholder": "Запуск для разработчиков в 3-м квартале",
+                "objectiveLabel": "Желаемый результат",
+                "objectivePlaceholder": "Назначить 25 квалифицированных демонстраций с командами платформенной разработки",
+                "targetLabel": "Целевое значение (необязательно)",
                 "targetValuePlaceholder": "25",
-                "targetUnitPlaceholder": "demos",
-                "channelsLabel": "Channels (optional)",
-                "channelsPlaceholder": "email, linkedin, newsletter",
-                "channelsHelper": "Comma-separated. Recorded as labels on the seeded pipeline tasks.",
-                "submit": "Start campaign",
-                "submitting": "Provisioning your campaign…",
-                "success": "Campaign \"{name}\" is ready",
-                "failed": "Could not start the campaign",
+                "targetUnitPlaceholder": "демонстрации",
+                "channelsLabel": "Каналы (необязательно)",
+                "channelsPlaceholder": "email, linkedin, рассылка",
+                "channelsHelper": "Через запятую. Записываются как метки в задачах пайплайна, созданных в начале.",
+                "submit": "Начать кампанию",
+                "submitting": "Подготовка вашей кампании…",
+                "success": "Кампания «{name}» готова",
+                "failed": "Не удалось начать кампанию",
                 "provisions": {
-                    "title": "What this provisions",
-                    "work": "A Work of kind campaign",
-                    "goal": "A goal capturing the objective",
-                    "agents": "The prebuilt go-to-market agents",
-                    "tasks": "Tasks for the first pipeline stages",
-                    "pipeline": "The go-to-market pipeline as this Work's pipeline preference"
+                    "title": "Что будет подготовлено",
+                    "work": "Work вида «кампания»",
+                    "goal": "Цель, в которой записан желаемый результат",
+                    "agents": "Готовые агенты для вывода на рынок",
+                    "tasks": "Задачи для первых этапов пайплайна",
+                    "pipeline": "Пайплайн вывода на рынок как предпочтительный пайплайн этого Work"
                 },
-                "pipelineNotPinned": "The go-to-market pipeline could not be pinned to this Work; runs will auto-detect a pipeline instead."
+                "pipelineNotPinned": "Не удалось закрепить пайплайн вывода на рынок за этим Work; вместо этого запуски будут определять пайплайн автоматически."
             },
             "app": {
                 "composerPlaceholder": "например, «https://github.com/owner/repo — open-source приложение, собственную копию которого вы хотите получить»",
@@ -11633,6 +11737,10 @@
                 "promptHint": "Blueprint {name} запрашивает эти значения. Их можно изменить позже в настройках.",
                 "promptRequired": "Обязательно",
                 "promptsIncomplete": "Сначала заполните значения, необходимые приложению.",
+                "handoff": {
+                    "blueprintNotFound": "Приложения, выбранного на Ever Platform, нет в здешнем каталоге приложений. Выберите приложение ниже или вставьте репозиторий.",
+                    "forInstall": "Вы установили это приложение на Ever Platform. Приложение, которое вы создадите здесь, будет относиться именно к этой установке."
+                },
                 "autoProvision": "Пусть агент разберётся, как это запустить",
                 "autoProvisionHelp": "Запускается, когда репозиторий готов. Расходует токены ИИ и минуты раннеров сборки в пределах лимитов подготовки ресурсов. Это можно отменить или снять отметку и запустить позже из обзора кнопкой Provision.",
                 "deployTargetTitle": "Где оно должно работать?",
@@ -11809,7 +11917,7 @@
             "email": {
                 "title": "Уведомления по email",
                 "workUpdates": {
-                    "label": "Обновления работ",
+                    "label": "Обновления Work",
                     "description": "Получать уведомления об важных обновлениях ваших работ"
                 },
                 "newItems": {
@@ -12256,11 +12364,11 @@
         "sidebar": {
             "menu": "Меню",
             "aiChat": "Ever SI",
-            "newWork": "Новая работа",
+            "newWork": "Новый Work",
             "new": "Новое",
             "create": "Создать",
             "createMore": "Ещё…",
-            "activityIndicator": "Генерация работы",
+            "activityIndicator": "Генерация Work",
             "inboxUnread": "Непрочитанные сообщения: {count}",
             "navigation": {
                 "dashboard": "Панель управления",
@@ -12270,7 +12378,7 @@
                 "missions": "Миссии",
                 "goals": "Цели",
                 "ideas": "Идеи",
-                "works": "Работы",
+                "works": "Works",
                 "tasks": "Задачи",
                 "agents": "Агенты",
                 "memory": "Memory",
@@ -12349,7 +12457,7 @@
             "disclosureTemporary": "Вы общаетесь с SI-ассистентом Ever. Он может ошибаться. Этот разговор удаляется вместе с этим временным аккаунтом.",
             "welcomeMessage": "Привет! Я могу помочь вам создать работы с помощью естественного языка. Спросите что-то вроде «Создай работу для инструментов ИИ» или опишите, что вам нужно.",
             "capabilities": {
-                "workCreation": "Создание работ",
+                "workCreation": "Создание Work",
                 "workCreationDesc": "Создавайте работы из описаний на естественном языке",
                 "webResearch": "Веб-исследования",
                 "webResearchDesc": "Ищите и собирайте данные из интернета",
@@ -12451,7 +12559,7 @@
             },
             "inCanvas": "на холсте",
             "stats": {
-                "works": "Работы",
+                "works": "Works",
                 "items": "Элементы",
                 "websites": "Веб-сайты"
             },
@@ -12515,7 +12623,7 @@
                 "contextTypes": {
                     "mission": "Миссия",
                     "task": "Задача",
-                    "work": "Работа",
+                    "work": "Work",
                     "idea": "Идея",
                     "agent": "Агент"
                 },
@@ -12737,13 +12845,13 @@
             "title": "Шаблоны",
             "subtitle": "Просматривайте встроенные шаблоны работ, управляйте своим пользовательским каталогом и контролируйте, с какого шаблона начинаются новые работы.",
             "kindSwitcher": {
-                "mission": "Mission Templates",
-                "work": "Work Templates",
-                "website": "Website Templates"
+                "mission": "Шаблоны миссий",
+                "work": "Шаблоны Work",
+                "website": "Шаблоны сайтов"
             },
             "actions": {
                 "addTemplate": "Добавить пользовательский шаблон",
-                "customizeTemplate": "Create with AI",
+                "customizeTemplate": "Создать с помощью ИИ",
                 "refreshTemplates": "Обновить шаблоны"
             },
             "hero": {
@@ -12752,7 +12860,7 @@
             },
             "stats": {
                 "defaultLabel": "Активное значение по умолчанию",
-                "defaultHint": "Новые работы начинаются с этого шаблона, если вы не переопределяете его для каждой работы.",
+                "defaultHint": "Новые Works начинаются с этого шаблона, если вы не переопределите его для отдельного Work.",
                 "builtInLabel": "Встроенный",
                 "builtInHint": "Поддерживаемые шаблоны Ever Works.",
                 "customLabel": "Пользовательский",
@@ -12778,30 +12886,30 @@
                 "defaultSelected": "Выбрано значение по умолчанию",
                 "makeDefault": "Сделать значением по умолчанию",
                 "fork": "Форкнуть",
-                "useTemplate": "Use",
-                "useTemplateFull": "Use this Template",
-                "moreActions": "More actions",
+                "useTemplate": "Использовать",
+                "useTemplateFull": "Использовать этот шаблон",
+                "moreActions": "Другие действия",
                 "edit": "Редактировать",
                 "archive": "Архивировать",
-                "customizeAgain": "Customize again",
-                "viewStatus": "View customization status",
-                "catalogOnly": "Только элемент каталога",
+                "customizeAgain": "Персонализировать снова",
+                "viewStatus": "Посмотреть статус персонализации",
+                "catalogOnly": "Элемент каталога",
                 "openRepository": "Открыть репозиторий",
-                "previewAlt": "{name} превью",
+                "previewAlt": "Превью {name}",
                 "frameworkAgnostic": "Независимо от фреймворка",
                 "branch": "Ветка: {branch}",
                 "syncBranches": "{count} веток синхронизации",
                 "betaBranch": "Бета: {branch}",
                 "noDescription": "Описание пока отсутствует.",
                 "status": {
-                    "pending": "Queued",
-                    "forking": "Forking",
-                    "customizing": "Customizing",
-                    "pushing": "Pushing",
-                    "succeeded": "Customized",
-                    "failed": "Last run failed"
+                    "pending": "В очереди",
+                    "forking": "Создание форка",
+                    "customizing": "Персонализация",
+                    "pushing": "Отправка",
+                    "succeeded": "Персонализирован",
+                    "failed": "Последний запуск не удался"
                 },
-                "syncBase": "Sync from base"
+                "syncBase": "Синхронизировать с базовым шаблоном"
             },
             "dialog": {
                 "title": "Добавить пользовательский шаблон",
@@ -12823,7 +12931,7 @@
                 "descriptionPlaceholder": "Для чего лучше всего подходит этот шаблон",
                 "branchLabel": "Основная ветка",
                 "branchPlaceholder": "main",
-                "branchHelp": "Оставьте пустым, чтобы использовать основную ветку по умолчанию.",
+                "branchHelp": "Оставьте пустым, чтобы использовать ветку main.",
                 "betaBranchLabel": "Бета-ветка",
                 "betaBranchPlaceholder": "beta",
                 "betaBranchHelp": "Необязательно. Ветка, используемая для бета-развёртываний.",
@@ -12836,8 +12944,8 @@
                 "description": "Создайте свою копию этого стандартного шаблона в GitHub, добавьте её в каталог и сделайте значением по умолчанию для новых работ.",
                 "sourceLabel": "Источник шаблона",
                 "targetLabel": "Назначение форка",
-                "targetPlaceholder": "Select a GitHub account or organization",
-                "targetHelp": "Форк будет создан под {target}.",
+                "targetPlaceholder": "Выберите аккаунт или организацию GitHub",
+                "targetHelp": "Форк будет создан в {target}.",
                 "personalTarget": "Личный аккаунт ({login})",
                 "organizationTarget": "Организация ({login})",
                 "noTargets": "Подключите GitHub и загрузите свои организации перед форком шаблона.",
@@ -12866,7 +12974,7 @@
                 "addSuccess": "Шаблон сохранён из URL GitHub.",
                 "addFailed": "Не удалось сохранить шаблон.",
                 "updateSuccess": "Детали шаблона обновлены.",
-                "updateFailed": "Не удалось обновить детали шаблон.",
+                "updateFailed": "Не удалось обновить детали шаблона.",
                 "archiveSuccess": "Шаблон заархивирован из вашего каталога.",
                 "archiveFailed": "Не удалось заархивировать шаблон.",
                 "forkSuccess": "Форкнут {repository}, добавлен в ваш каталог и установлен как значение по умолчанию.",
@@ -12874,82 +12982,82 @@
                 "forkFailed": "Не удалось форкнуть шаблон.",
                 "refreshSuccess": "Каталог шаблонов обновлён.",
                 "refreshFailed": "Не удалось обновить шаблоны.",
-                "defaultUpdated": "Значение по умолчанию шаблона обновлено.",
-                "defaultFailed": "Не удалось обновить значение по умолчанию шаблона.",
-                "customizeFailed": "Failed to start template customization.",
-                "customizationSucceeded": "Template customization completed.",
-                "customizationFailed": "Template customization failed.",
-                "syncBaseSuccess": "Template synced from its base.",
-                "syncBaseUpToDate": "Template is already up to date with its base.",
-                "syncBaseFailed": "Failed to sync template from base."
+                "defaultUpdated": "Шаблон по умолчанию обновлён.",
+                "defaultFailed": "Не удалось обновить шаблон по умолчанию.",
+                "customizeFailed": "Не удалось начать персонализацию шаблона.",
+                "customizationSucceeded": "Персонализация шаблона завершена.",
+                "customizationFailed": "Персонализация шаблона не удалась.",
+                "syncBaseSuccess": "Шаблон синхронизирован с базовым.",
+                "syncBaseUpToDate": "Шаблон уже соответствует последней версии базового.",
+                "syncBaseFailed": "Не удалось синхронизировать шаблон с базовым."
             },
             "customizeDialog": {
-                "title": "Create a custom template with AI",
-                "titleIterate": "Customize {name} again",
-                "titleStatus": "Customization status — {name}",
-                "description": "We duplicate a base template into a new repo in your GitHub account, then run your chosen AI agent against it to apply UI-only changes. Functionality stays untouched.",
-                "descriptionIterate": "Run another round of agent edits on the same repository. A new commit is pushed each time.",
-                "descriptionStatus": "Live status of the latest customization run for this template.",
-                "templateLabel": "Template",
-                "templateIterateHelp": "Re-running on this existing custom template's repository.",
-                "nameLabel": "Template name",
-                "namePlaceholder": "e.g. Dark Purple Theme",
-                "nameHelp": "Shown in your catalog and used to name the new GitHub repo.",
-                "baseLabel": "Base template",
-                "baseHelp": "Only bases marked AI-customizable are listed.",
-                "providerLabel": "Code-edit agent",
-                "providerHelp": "Pick one of your installed code-edit plugins. The default is preselected.",
-                "aiProviderLabel": "AI provider",
-                "aiProviderHelp": "{plugin} runs against an external LLM — pick which one to use.",
-                "targetLabel": "GitHub destination",
-                "targetHelp": "Where to create the new repo. Personal account or an org you belong to.",
-                "personalTarget": "Personal account ({login})",
-                "organizationTarget": "Organization ({login})",
-                "promptLabel": "Describe the UI you want",
-                "promptPlaceholder": "Example: switch to a dark theme with subtle purple accents, rounded corners, and a more modern serif headline font.",
-                "promptIteratePlaceholder": "Example: increase the sidebar contrast and switch the headline font to Inter.",
-                "promptHelp": "Be specific about styling. New features are out of scope — UI only.",
-                "submit": "Create custom template",
-                "submitIterate": "Run customization",
-                "retry": "Retry",
-                "cancel": "Cancel",
-                "done": "Done",
-                "successHelp": "Your custom template is ready. It now appears in your catalog.",
+                "title": "Создать пользовательский шаблон с помощью ИИ",
+                "titleIterate": "Персонализировать {name} снова",
+                "titleStatus": "Статус персонализации: {name}",
+                "description": "Мы копируем базовый шаблон в новый репозиторий в вашем аккаунте GitHub, а затем запускаем в нём выбранного ИИ-агента, чтобы внести изменения только в интерфейс. Функциональность остаётся нетронутой.",
+                "descriptionIterate": "Запустите ещё один раунд правок агента в том же репозитории. Каждый раз отправляется новый коммит.",
+                "descriptionStatus": "Текущий статус последнего запуска персонализации этого шаблона.",
+                "templateLabel": "Шаблон",
+                "templateIterateHelp": "Повторный запуск в репозитории этого существующего пользовательского шаблона.",
+                "nameLabel": "Имя шаблона",
+                "namePlaceholder": "например, Тёмно-фиолетовая тема",
+                "nameHelp": "Показывается в вашем каталоге и используется как имя нового репозитория GitHub.",
+                "baseLabel": "Базовый шаблон",
+                "baseHelp": "В списке только базовые шаблоны, помеченные как доступные для персонализации с помощью ИИ.",
+                "providerLabel": "Агент для правки кода",
+                "providerHelp": "Выберите один из установленных плагинов для правки кода. Плагин по умолчанию уже выбран.",
+                "aiProviderLabel": "Провайдер ИИ",
+                "aiProviderHelp": "{plugin} работает с внешней LLM: выберите, какую использовать.",
+                "targetLabel": "Место назначения на GitHub",
+                "targetHelp": "Где создать новый репозиторий: в личном аккаунте или в организации, в которой вы состоите.",
+                "personalTarget": "Личный аккаунт ({login})",
+                "organizationTarget": "Организация ({login})",
+                "promptLabel": "Опишите нужный вам интерфейс",
+                "promptPlaceholder": "Пример: переключить на тёмную тему с ненавязчивыми фиолетовыми акцентами, скруглёнными углами и более современным шрифтом с засечками в заголовках.",
+                "promptIteratePlaceholder": "Пример: увеличить контраст боковой панели и сменить шрифт заголовков на Inter.",
+                "promptHelp": "Опишите стиль конкретно. Новые функции сюда не входят: только интерфейс.",
+                "submit": "Создать пользовательский шаблон",
+                "submitIterate": "Запустить персонализацию",
+                "retry": "Повторить",
+                "cancel": "Отмена",
+                "done": "Готово",
+                "successHelp": "Ваш пользовательский шаблон готов. Теперь он есть в вашем каталоге.",
                 "status": {
-                    "pending": "Queued…",
-                    "forking": "Provisioning the new repo…",
-                    "customizing": "Agent is applying your changes…",
-                    "pushing": "Pushing changes…",
-                    "succeeded": "Customization completed successfully.",
-                    "failed": "Customization failed."
+                    "pending": "В очереди…",
+                    "forking": "Подготовка нового репозитория…",
+                    "customizing": "Агент вносит ваши изменения…",
+                    "pushing": "Отправка изменений…",
+                    "succeeded": "Персонализация успешно завершена.",
+                    "failed": "Персонализация не удалась."
                 },
                 "toast": {
-                    "started": "Customization started — this typically takes a few minutes.",
-                    "success": "Template customized successfully.",
-                    "failed": "Template customization failed.",
-                    "startFailed": "Could not start the customization."
+                    "started": "Персонализация начата: обычно это занимает несколько минут.",
+                    "success": "Шаблон успешно персонализирован.",
+                    "failed": "Персонализация шаблона не удалась.",
+                    "startFailed": "Не удалось начать персонализацию."
                 },
                 "messages": {
-                    "nameRequired": "Template name is required.",
-                    "baseRequired": "Choose a base template.",
-                    "providerRequired": "Choose a code-edit agent.",
-                    "aiProviderRequired": "Choose an AI provider for the selected agent.",
-                    "promptTooShort": "Describe the changes in at least a few words.",
-                    "noCustomizableBases": "No customizable base templates are available.",
-                    "noProviders": "No code-edit agent plugins are installed or enabled. Install one from the plugin catalog (e.g. claude-code, codex, gemini, opencode).",
-                    "noAiProviders": "{plugin} requires an AI provider, but none are installed or enabled. Install one (e.g. openai, anthropic, google) from the plugin catalog.",
-                    "noTargets": "Connect a GitHub account to choose a destination.",
-                    "browsePlugins": "Browse plugin catalog",
-                    "noRuns": "No customization runs yet for this template."
+                    "nameRequired": "Укажите имя шаблона.",
+                    "baseRequired": "Выберите базовый шаблон.",
+                    "providerRequired": "Выберите агента для правки кода.",
+                    "aiProviderRequired": "Выберите провайдера ИИ для выбранного агента.",
+                    "promptTooShort": "Опишите изменения хотя бы несколькими словами.",
+                    "noCustomizableBases": "Нет доступных базовых шаблонов, которые можно персонализировать.",
+                    "noProviders": "Ни один плагин агента для правки кода не установлен или не включён. Установите его из каталога плагинов (например, claude-code, codex, gemini, opencode).",
+                    "noAiProviders": "{plugin} требует провайдера ИИ, но ни один не установлен или не включён. Установите его (например, openai, anthropic, google) из каталога плагинов.",
+                    "noTargets": "Подключите аккаунт GitHub, чтобы выбрать место назначения.",
+                    "browsePlugins": "Открыть каталог плагинов",
+                    "noRuns": "У этого шаблона ещё не было запусков персонализации."
                 }
             },
             "syncDialog": {
-                "title": "Sync from base template",
-                "description": "Sync this custom template to the latest built-in base template code.",
-                "templateLabel": "Custom template",
-                "cancel": "Cancel",
-                "submit": "Sync and replace",
-                "warning": "This replaces the custom template repository with the latest base template code, then pushes it to GitHub. AI styling and manual code changes in the template repo can be overwritten."
+                "title": "Синхронизация с базовым шаблоном",
+                "description": "Синхронизируйте этот пользовательский шаблон с последней версией кода встроенного базового шаблона.",
+                "templateLabel": "Пользовательский шаблон",
+                "cancel": "Отмена",
+                "submit": "Синхронизировать и заменить",
+                "warning": "Это действие заменяет репозиторий пользовательского шаблона последней версией кода базового шаблона, а затем отправляет его на GitHub. Стили, созданные ИИ, и ручные изменения кода в репозитории шаблона могут быть перезаписаны."
             }
         },
         "templateSelector": {
@@ -12961,18 +13069,18 @@
             "changeAnywayLink": "Изменить всё равно",
             "typeLabel": "Тип шаблона",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "Сайт",
+                "landing": "Лендинг",
+                "blog": "Блог",
+                "directory": "Каталог",
+                "store": "Магазин",
+                "company": "Компания",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Поиск шаблонов…",
             "searchAriaLabel": "Поиск шаблонов",
             "groupYourTemplates": "Ваши шаблоны",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "Blueprint",
             "featuredBadge": "Рекомендуемый",
             "defaultBadge": "По умолчанию",
             "empty": "Нет шаблонов, соответствующих вашему запросу.",
@@ -12987,24 +13095,24 @@
                 "inheritedTitle": "Используется шаблон по умолчанию",
                 "inheritedDescription": "Эта работа будет следовать вашему текущему шаблону по умолчанию, пока вы не закрепите конкретный.",
                 "pinnedTitle": "Закреплённый шаблон",
-                "pinnedDescription": "Эта работа будет продолжать использовать этот шаблон даже если ваше значение по умолчанию изменится позже."
+                "pinnedDescription": "Этот Work будет и дальше использовать этот шаблон, даже если ваше значение по умолчанию позже изменится."
             },
-            "noBlueprintsForKind": "Для этого вида работы заготовок пока нет."
+            "noBlueprintsForKind": "Для этого вида Work пока нет Blueprint."
         },
         "workPlugins": {
-            "title": "Плагины работы",
+            "title": "Плагины Work",
             "subtitle": "Настройка плагинов для этой работы",
             "active": "Активен",
             "enable": "Включить",
             "disable": "Отключить",
-            "enableForWork": "Включить для этой работы",
-            "disableForWork": "Отключить для этой работы",
+            "enableForWork": "Включить для этого Work",
+            "disableForWork": "Отключить для этого Work",
             "enableAtUserLevelFirst": "Сначала включите этот плагин в ваших настройках",
             "disabledByUser": "Отключен на уровне пользователя",
             "systemAlwaysEnabled": "Системный плагин — всегда включен",
             "showSettings": "Показать настройки",
             "hideSettings": "Скрыть настройки",
-            "workSettingsInfo": "Настройте параметры, специфичные для работы, здесь",
+            "workSettingsInfo": "Настройте параметры, специфичные для Work, здесь",
             "save": "Сохранить",
             "saved": "Сохранено",
             "showInstalledOnly": "Показать только установленные",
@@ -13030,7 +13138,7 @@
             "errors": {
                 "unableToSend": "Не удалось отправить сообщение."
             },
-            "settingsModalTitle": "Настройки работы",
+            "settingsModalTitle": "Настройки Work",
             "settingsModalDescription": "Переопределите настройки для этой работы. Неустановленные поля наследуются от ваших пользовательских настроек.",
             "inheritedFrom": "Наследовано: {value}",
             "inheritedSecret": "Наследовано: ••••••••",
@@ -13213,7 +13321,8 @@
                 "weekday": "{day, select, sun {Каждое воскресенье} mon {Каждый понедельник} tue {Каждый вторник} wed {Каждую среду} thu {Каждый четверг} fri {Каждую пятницу} other {Каждую субботу}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "Каждый месяц {day}-го числа",
-                "whenAt": "{when} в {time}"
+                "whenAt": "{when} в {time}",
+                "whenAtMinute": "{when}, на {minute}-й минуте"
             },
             "statuses": {
                 "active": "Активный",
@@ -13573,16 +13682,16 @@
         },
         "workKind": {
             "label": "Тип",
-            "website": "Website",
-            "landing-page": "Landing Page",
-            "blog": "Blog",
-            "directory": "Directory",
-            "awesome-repo": "Awesome Repo",
+            "website": "Сайт",
+            "landing-page": "Лендинг",
+            "blog": "Блог",
+            "directory": "Каталог",
+            "awesome-repo": "Awesome-репозиторий",
             "repo": "Репозиторий",
             "app": "Приложение",
             "knowledge-base": "База знаний",
             "store": "Магазин",
-            "company": "Company",
+            "company": "Компания",
             "campaign": "Кампания",
             "project": "Проект",
             "default": "Work"
@@ -13606,8 +13715,8 @@
             "filterBar": {
                 "source": "Источник",
                 "anySource": "Любой источник",
-                "work": "Работа",
-                "anyWork": "Любая Работа",
+                "work": "Work",
+                "anyWork": "Любой Work",
                 "apply": "Применить",
                 "reset": "Сбросить"
             },
@@ -13653,8 +13762,8 @@
                 "startedAtHint": "Оставьте пустым, чтобы использовать текущее время.",
                 "endedAt": "Окончание (необязательно)",
                 "source": "Источник",
-                "work": "Работа",
-                "workNone": "Вся организация (без Работы)",
+                "work": "Work",
+                "workNone": "Вся организация (без Work)",
                 "workHint": "Привяжите встречу к одной Работе или оставьте её для всей организации.",
                 "sourceUrl": "Ссылка на запись (необязательно)",
                 "externalId": "ID встречи у провайдера (необязательно)",
@@ -13716,7 +13825,7 @@
                 "endedAt": "Окончание",
                 "openEnded": "Ещё идёт",
                 "duration": "Длительность",
-                "work": "Работа",
+                "work": "Work",
                 "orgWide": "Вся организация",
                 "externalId": "ID у провайдера",
                 "createdAt": "Зафиксирована",
@@ -13731,8 +13840,8 @@
                 "startedAt": "Начало",
                 "endedAt": "Окончание",
                 "sourceUrl": "Ссылка на запись",
-                "work": "Работа",
-                "workNone": "Вся организация (без Работы)",
+                "work": "Work",
+                "workNone": "Вся организация (без Work)",
                 "participants": "Участники",
                 "participantName": "Имя",
                 "participantEmail": "Эл. почта (необязательно)",
@@ -13786,17 +13895,17 @@
             "cadence": "интервал: {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Задачи",
+            "add": "Добавить",
+            "viewAll": "Показать все ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "Пока нет задач.",
+                "subtitle": "Создайте первую, чтобы начать отслеживать работу."
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "Переключить вид задач",
+                "list": "Вид списком",
+                "cards": "Вид карточками"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13843,35 +13952,35 @@
             "dismiss": "Закрыть"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "Раннер",
+            "ariaLabel": "Локальные раннеры: в сети {online} из {total}",
+            "count": "В сети {online} из {total}",
+            "popoverTitle": "Локальные раннеры",
+            "refreshNow": "Обновить сейчас",
+            "refreshCaption": "Обновляется каждые {seconds} с",
+            "manage": "Управление раннерами",
+            "staleWarning": "Не удалось обновить. Показано последнее известное состояние.",
+            "loadUnavailable": "Данные об активности заданий временно недоступны.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "Работает",
+                "busy": "Занят",
+                "offline": "Не в сети",
+                "none": "Нет"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "В сети",
+                "busy": "Занят",
+                "offline": "Не в сети",
+                "paused": "Приостановлен",
+                "disabled": "Отключён",
+                "enrolling": "Регистрация"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "Последний сигнал активности",
+                "daemonVersion": "Демон",
+                "cliVersion": "CLI агента",
+                "diskFree": "Свободно на диске",
+                "notInstalled": "Не установлен"
             },
             "relative": {
                 "second": "{value} с назад",
@@ -14235,8 +14344,8 @@
             "footerHelper": "Возможно, потребуется войти.",
             "manageLink": "Управление приложениями",
             "emptyWorks": "Приложения, которые вы развернёте, появятся здесь.",
-            "emptyWorksCreateApp": "Создать работу-приложение",
-            "emptyWorksGoToWorks": "Перейти к работам",
+            "emptyWorksCreateApp": "Создать App Work",
+            "emptyWorksGoToWorks": "Перейти к Works",
             "allHidden": "Вы скрыли все свои приложения.",
             "catalogError": "Не удалось загрузить Ever apps.",
             "worksError": "Не удалось загрузить ваши приложения.",
@@ -14341,7 +14450,7 @@
                 "missions": "Миссии",
                 "tasks": "Задачи",
                 "agents": "Агенты",
-                "works": "Работы",
+                "works": "Works",
                 "ideas": "Идеи",
                 "skills": "Навыки",
                 "teams": "Команды",
@@ -14363,7 +14472,7 @@
             "commands": {
                 "newMission": "Новая миссия",
                 "newIdea": "Новая идея",
-                "newWork": "Новая работа",
+                "newWork": "Новый Work",
                 "newTask": "Новая задача",
                 "newAgent": "Новый агент",
                 "newTeam": "Новая команда",
@@ -14448,7 +14557,7 @@
         "auth": {
             "backToHome": "На главную",
             "feature": {
-                "title": "Создавайте работы с помощью ИИ",
+                "title": "Создавайте Works с помощью ИИ",
                 "subtitle": "Создавайте красивые работы для поиска за считанные минуты с помощью естественного языка. Программирование не требуется.",
                 "badge": "На основе ИИ",
                 "benefits": {
@@ -14511,9 +14620,9 @@
             "authError": "Ошибка аутентификации",
             "dashboard": "Панель управления",
             "activity": "Журнал активности",
-            "works": "Работы",
-            "newWork": "Новая работа",
-            "work": "Работа",
+            "works": "Works",
+            "newWork": "Новый Work",
+            "work": "Work",
             "overview": "Обзор",
             "items": "Элементы",
             "generator": "Worker",
@@ -14582,16 +14691,16 @@
             "oauthRequired": "Требуется подключение OAuth. Пожалуйста, сначала подключите аккаунт {provider}.",
             "githubRequired": "Требуется подключение GitHub. Пожалуйста, сначала подключите аккаунт GitHub.",
             "createSuccess": "Работа успешно создана!",
-            "createFailed": "Не удалось создать работу",
+            "createFailed": "Не удалось создать Work",
             "updateSuccess": "Работа успешно обновлена!",
-            "updateFailed": "Не удалось обновить работу",
+            "updateFailed": "Не удалось обновить Work",
             "invalidGeneratedData": "Не удалось сгенерировать валидные данные работы",
             "aiGenerationStarted": "Создание работы начато! ИИ генерирует контент...",
             "generationNotStarted": "Work создан, но его генерация не началась: {reason}. Откройте его, чтобы попробовать ещё раз.",
-            "invalidId": "Неверный ID работы",
-            "deleteSuccess": "Работа успешно удалена",
+            "invalidId": "Неверный ID Work",
+            "deleteSuccess": "Work успешно удалён",
             "deletePending": "Удаление… Приложение удаляется оттуда, где оно работает. Work исчезнет, когда это завершится.",
-            "deleteFailed": "Не удалось удалить работу",
+            "deleteFailed": "Не удалось удалить Work",
             "fetchFailed": "Не удалось загрузить работы",
             "organization": {
                 "requiredWhenOwnerProvided": "Организация должна быть включена, когда указан владелец"
@@ -14600,7 +14709,7 @@
                 "invalidUrl": "Пожалуйста, введите действительный URL",
                 "analyzeFailed": "Не удалось проанализировать репозиторий",
                 "started": "Импорт успешно запущен",
-                "failed": "Не удалось импортировать работу",
+                "failed": "Не удалось импортировать Work",
                 "fetchReposFailed": "Не удалось загрузить репозитории"
             },
             "app": {
@@ -18730,7 +18839,7 @@
             "descriptionWithProvider": "Ваши работы остаются с вами. Теперь входите через {provider}."
         },
         "reminder": {
-            "ready": "Ваша работа готова",
+            "ready": "Ваш Work готов",
             "kept": "Эта работа находится во временном аккаунте",
             "description": "Сохраните аккаунт, чтобы не потерять её. Временные аккаунты удаляются через несколько дней.",
             "action": "Сохранить мой аккаунт"

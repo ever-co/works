@@ -156,6 +156,20 @@ describe.each(agentTestDatabaseEngines())(
             await expect(statusOf(agent)).resolves.toBe(AgentStatus.PAUSED);
         });
 
+        it('gives the Agent back to its schedule when it is resumed while its failed run is closed', async () => {
+            const agent = await dueAgent();
+            const runId = await startHeartbeat(agent);
+            await service.pause(userId, agent.id);
+
+            // The worker's order on a failed run: the run ends, then the failure counts.
+            await runRepository.markFailed(runId, 'the model did not answer');
+            const resumed = await service.resume(userId, agent.id);
+            await repository.incrementErrorCount(agent.id, inFiveMinutes());
+
+            expect(resumed.status).toBe(AgentStatus.ACTIVE);
+            await expect(statusOf(agent)).resolves.toBe(AgentStatus.ACTIVE);
+        });
+
         it('pauses again an Agent that was resumed to its run', async () => {
             const agent = await dueAgent();
             const runId = await startHeartbeat(agent);

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { AlertCircle, CheckCircle2, FileText, Loader2, Upload, X } from 'lucide-react';
 import { toast } from 'sonner';
 import {
@@ -88,6 +89,7 @@ const CANONICAL_FIELDS = [
     'images',
 ] as const;
 const SKIP_OPTION = '__skip__';
+const PREVIEW_ROWS = 200;
 
 const ACCEPTED_FILE_RE = /\.(csv|xlsx|xls)$/i;
 
@@ -97,6 +99,7 @@ const ACCEPTED_FILE_RE = /\.(csv|xlsx|xls)$/i;
  * with a "Confirm Import" action.
  */
 export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardProps) {
+    const t = useTranslations('dashboard.workDetail.items.import');
     const [step, setStep] = useState<WizardStep>('upload');
     const [file, setFile] = useState<File | null>(null);
     const [mapping, setMapping] = useState<Record<string, string>>({});
@@ -160,7 +163,7 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
                 });
                 if (!response.ok) {
                     const detail = await readErrorDetail(response);
-                    setError(detail);
+                    setError(detail ?? t('errors.request', { status: response.status }));
                     return null;
                 }
                 const data = (await response.json()) as ImportValidationResponse;
@@ -170,18 +173,18 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
                 );
                 return data;
             } catch (e) {
-                setError(e instanceof Error ? e.message : 'Failed to validate file');
+                setError(e instanceof Error ? e.message : t('errors.validate'));
                 return null;
             } finally {
                 setIsWorking(false);
             }
         },
-        [workId],
+        [workId, t],
     );
 
     const handleFileSelected = async (chosenFile: File) => {
         if (!ACCEPTED_FILE_RE.test(chosenFile.name)) {
-            setError('File must be .csv, .xls, or .xlsx');
+            setError(t('errors.fileType'));
             return;
         }
         setFile(chosenFile);
@@ -208,8 +211,8 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
         } catch (e) {
             toast.error(
                 e instanceof Error
-                    ? `Sample download failed: ${e.message}`
-                    : 'Sample download failed',
+                    ? t('errors.sampleReason', { reason: e.message })
+                    : t('errors.sample'),
             );
         } finally {
             setDownloadingSample(null);
@@ -234,14 +237,14 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
             });
             if (!response.ok) {
                 const detail = await readErrorDetail(response);
-                setError(detail);
+                setError(detail ?? t('errors.request', { status: response.status }));
                 return;
             }
             const result = (await response.json()) as ImportResult;
             setExecutionResult(result);
             setStep('results');
         } catch (e) {
-            setError(e instanceof Error ? e.message : 'Failed to execute import');
+            setError(e instanceof Error ? e.message : t('errors.execute'));
         } finally {
             setIsWorking(false);
         }
@@ -255,18 +258,15 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
                         <div>
                             <DialogTitle>
                                 <span className="text-lg font-semibold text-text dark:text-text-dark">
-                                    Import items
+                                    {t('title')}
                                 </span>
                             </DialogTitle>
-                            <DialogDescription>
-                                Upload a CSV or Excel file. Validation only — no writes happen until
-                                you confirm in the next phase.
-                            </DialogDescription>
+                            <DialogDescription>{t('description')}</DialogDescription>
                         </div>
                         <button
                             type="button"
                             onClick={onClose}
-                            aria-label="Close"
+                            aria-label={t('close')}
                             className="text-text-muted hover:text-text dark:text-text-muted-dark dark:hover:text-text-dark"
                         >
                             <X className="w-5 h-5" />
@@ -316,51 +316,51 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
                 <DialogFooter>
                     {step === 'upload' ? (
                         <Button variant="ghost" onClick={onClose}>
-                            Cancel
+                            {t('cancel')}
                         </Button>
                     ) : null}
                     {step === 'mapping' ? (
                         <>
                             <Button variant="ghost" onClick={() => setStep('upload')}>
-                                Back
+                                {t('back')}
                             </Button>
                             <Button
                                 onClick={handleRevalidateWithMapping}
                                 disabled={isWorking}
                                 loading={isWorking}
                             >
-                                Continue
+                                {t('continue')}
                             </Button>
                         </>
                     ) : null}
                     {step === 'preview' && validation ? (
                         <>
                             <Button variant="ghost" onClick={() => setStep('mapping')}>
-                                Back
+                                {t('back')}
                             </Button>
                             <Button
                                 onClick={() => setStep('confirm')}
                                 disabled={validation.summary.valid === 0}
                             >
-                                Continue
+                                {t('continue')}
                             </Button>
                         </>
                     ) : null}
                     {step === 'confirm' ? (
                         <>
                             <Button variant="ghost" onClick={() => setStep('preview')}>
-                                Back
+                                {t('back')}
                             </Button>
                             <Button
                                 onClick={handleExecute}
                                 disabled={isWorking}
                                 loading={isWorking}
                             >
-                                Confirm Import
+                                {t('confirmImport')}
                             </Button>
                         </>
                     ) : null}
-                    {step === 'results' ? <Button onClick={onClose}>Done</Button> : null}
+                    {step === 'results' ? <Button onClick={onClose}>{t('done')}</Button> : null}
                 </DialogFooter>
             </DialogContent>
         </Dialog>
@@ -370,12 +370,13 @@ export function ItemImportWizard({ workId, isOpen, onClose }: ItemImportWizardPr
 // ---------------------------------------------------------------------------
 
 function WizardSteps({ current }: { current: WizardStep }) {
+    const t = useTranslations('dashboard.workDetail.items.import');
     const steps: { id: WizardStep; label: string }[] = [
-        { id: 'upload', label: '1. Upload' },
-        { id: 'mapping', label: '2. Mapping' },
-        { id: 'preview', label: '3. Preview' },
-        { id: 'confirm', label: '4. Confirm' },
-        { id: 'results', label: '5. Results' },
+        { id: 'upload', label: t('steps.upload') },
+        { id: 'mapping', label: t('steps.mapping') },
+        { id: 'preview', label: t('steps.preview') },
+        { id: 'confirm', label: t('steps.confirm') },
+        { id: 'results', label: t('steps.results') },
     ];
     const currentIdx = steps.findIndex((s) => s.id === current);
     return (
@@ -401,7 +402,7 @@ function WizardSteps({ current }: { current: WizardStep }) {
                                 : 'text-text-muted dark:text-text-muted-dark',
                         )}
                     >
-                        {s.label.replace(/^\d\.\s*/, '')}
+                        {s.label}
                     </span>
                     {idx < steps.length - 1 ? (
                         <span className="text-text-muted dark:text-text-muted-dark">→</span>
@@ -433,6 +434,7 @@ function UploadStep({
     downloadingSample,
     maxRows,
 }: UploadStepProps) {
+    const t = useTranslations('dashboard.workDetail.items.import');
     return (
         <div className="space-y-4">
             <div
@@ -465,15 +467,17 @@ function UploadStep({
                 {isWorking ? (
                     <div className="flex flex-col items-center gap-2 text-text-muted dark:text-text-muted-dark">
                         <Loader2 className="w-8 h-8 animate-spin" />
-                        <span>Parsing + validating…</span>
+                        <span>{t('upload.checking')}</span>
                     </div>
                 ) : (
                     <>
                         <Upload className="w-10 h-10 mx-auto text-text-muted dark:text-text-muted-dark mb-3" />
                         <p className="text-sm text-text dark:text-text-dark mb-1">
-                            Drag a CSV or Excel file here
+                            {t('upload.drop')}
                         </p>
-                        <p className="text-xs text-text-muted dark:text-text-muted-dark mb-4">or</p>
+                        <p className="text-xs text-text-muted dark:text-text-muted-dark mb-4">
+                            {t('upload.or')}
+                        </p>
                         <label className="inline-block">
                             <input
                                 type="file"
@@ -488,17 +492,17 @@ function UploadStep({
                             />
                             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-button-primary text-button-primary-foreground cursor-pointer text-sm hover:bg-button-primary-hover">
                                 <FileText className="w-4 h-4" />
-                                Browse file
+                                {t('upload.browse')}
                             </span>
                         </label>
                         <p className="text-xs text-text-muted dark:text-text-muted-dark mt-4">
-                            Max {maxRows} rows per upload. CSV / XLSX / XLS only.
+                            {t('upload.limit', { count: maxRows })}
                         </p>
                     </>
                 )}
             </div>
             <div className="flex items-center justify-between text-xs text-text-muted dark:text-text-muted-dark">
-                <span>Need a starting point?</span>
+                <span>{t('upload.sampleHint')}</span>
                 <div className="flex items-center gap-3">
                     <button
                         type="button"
@@ -509,7 +513,9 @@ function UploadStep({
                         {downloadingSample === 'csv' ? (
                             <Loader2 className="w-3 h-3 animate-spin" />
                         ) : null}
-                        {downloadingSample === 'csv' ? 'Downloading CSV…' : 'Download sample CSV'}
+                        {downloadingSample === 'csv'
+                            ? t('upload.downloadingCsv')
+                            : t('upload.sampleCsv')}
                     </button>
                     <button
                         type="button"
@@ -521,8 +527,8 @@ function UploadStep({
                             <Loader2 className="w-3 h-3 animate-spin" />
                         ) : null}
                         {downloadingSample === 'xlsx'
-                            ? 'Downloading Excel…'
-                            : 'Download sample Excel'}
+                            ? t('upload.downloadingExcel')
+                            : t('upload.sampleExcel')}
                     </button>
                 </div>
             </div>
@@ -539,6 +545,7 @@ interface MappingStepProps {
 }
 
 function MappingStep({ headers, mapping, onMappingChange }: MappingStepProps) {
+    const t = useTranslations('dashboard.workDetail.items.import');
     const usedTargets = useMemo(() => {
         const counts: Record<string, number> = {};
         for (const value of Object.values(mapping)) {
@@ -552,18 +559,16 @@ function MappingStep({ headers, mapping, onMappingChange }: MappingStepProps) {
     return (
         <div className="space-y-3 max-h-[50vh] overflow-y-auto">
             <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                Map each column in your file to a directory item field. Required: <code>name</code>,{' '}
-                <code>description</code>, <code>source_url</code>, and <code>category</code> (or{' '}
-                <code>categories</code>).
+                {t.rich('mapping.intro', { code: (chunks) => <code>{chunks}</code> })}
             </p>
             <table className="w-full text-sm">
                 <thead>
                     <tr className="text-left border-b border-border dark:border-border-dark">
                         <th className="py-2 font-medium text-text-muted dark:text-text-muted-dark">
-                            File column
+                            {t('mapping.fileColumn')}
                         </th>
                         <th className="py-2 font-medium text-text-muted dark:text-text-muted-dark">
-                            Item field
+                            {t('mapping.itemField')}
                         </th>
                     </tr>
                 </thead>
@@ -594,7 +599,7 @@ function MappingStep({ headers, mapping, onMappingChange }: MappingStepProps) {
                                                 : 'border-border dark:border-border-dark',
                                         )}
                                     >
-                                        <option value={SKIP_OPTION}>(skip)</option>
+                                        <option value={SKIP_OPTION}>{t('mapping.skip')}</option>
                                         {CANONICAL_FIELDS.map((field) => (
                                             <option key={field} value={field}>
                                                 {field}
@@ -603,7 +608,7 @@ function MappingStep({ headers, mapping, onMappingChange }: MappingStepProps) {
                                     </select>
                                     {isDuplicate ? (
                                         <span className="ml-2 text-xs text-danger">
-                                            Already mapped
+                                            {t('mapping.alreadyMapped')}
                                         </span>
                                     ) : null}
                                 </td>
@@ -619,28 +624,31 @@ function MappingStep({ headers, mapping, onMappingChange }: MappingStepProps) {
 // ---------------------------------------------------------------------------
 
 function PreviewStep({ validation }: { validation: ImportValidationResponse }) {
+    const t = useTranslations('dashboard.workDetail.items.import');
     const { summary, validationResults } = validation;
     return (
         <div className="space-y-4 max-h-[55vh] overflow-y-auto">
             <div className="grid grid-cols-4 gap-3 text-center text-sm">
-                <SummaryCard label="Total rows" value={summary.total} />
-                <SummaryCard label="Valid" value={summary.valid} tone="success" />
-                <SummaryCard label="Invalid" value={summary.invalid} tone="danger" />
-                <SummaryCard label="Duplicates" value={summary.duplicates} tone="warning" />
+                <SummaryCard label={t('preview.total')} value={summary.total} />
+                <SummaryCard label={t('preview.valid')} value={summary.valid} tone="success" />
+                <SummaryCard label={t('preview.invalid')} value={summary.invalid} tone="danger" />
+                <SummaryCard
+                    label={t('preview.duplicates')}
+                    value={summary.duplicates}
+                    tone="warning"
+                />
             </div>
-            <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                Phase 2 (dry-run) — nothing is written. The Confirm Import step lands in Phase 3.
-            </p>
+            <p className="text-xs text-text-muted dark:text-text-muted-dark">{t('preview.note')}</p>
             <table className="w-full text-sm">
                 <thead>
                     <tr className="text-left border-b border-border dark:border-border-dark">
-                        <th className="py-2 w-12">Row</th>
-                        <th className="py-2 w-24">Status</th>
-                        <th className="py-2">Errors / warnings</th>
+                        <th className="py-2 w-12">{t('preview.row')}</th>
+                        <th className="py-2 w-24">{t('preview.status')}</th>
+                        <th className="py-2">{t('preview.problems')}</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {validationResults.slice(0, 200).map((row) => (
+                    {validationResults.slice(0, PREVIEW_ROWS).map((row) => (
                         <tr
                             key={row.rowIndex}
                             className="border-b border-border/50 dark:border-border-dark/50 align-top"
@@ -678,7 +686,7 @@ function PreviewStep({ validation }: { validation: ImportValidationResponse }) {
                                 )}
                                 {row.duplicate ? (
                                     <p className="text-xs text-warning mt-1">
-                                        Duplicate of existing item
+                                        {t('preview.duplicateOf')}
                                         {row.duplicate.slug ? ` (slug: ${row.duplicate.slug})` : ''}
                                         {row.duplicate.source_url
                                             ? ` (url: ${row.duplicate.source_url})`
@@ -690,9 +698,12 @@ function PreviewStep({ validation }: { validation: ImportValidationResponse }) {
                     ))}
                 </tbody>
             </table>
-            {validationResults.length > 200 ? (
+            {validationResults.length > PREVIEW_ROWS ? (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark text-center">
-                    Showing the first 200 rows of {validationResults.length}.
+                    {t('preview.firstRows', {
+                        shown: PREVIEW_ROWS,
+                        total: validationResults.length,
+                    })}
                 </p>
             ) : null}
         </div>
@@ -700,23 +711,24 @@ function PreviewStep({ validation }: { validation: ImportValidationResponse }) {
 }
 
 function RowStatusBadge({ row }: { row: ImportRowValidation }) {
+    const t = useTranslations('dashboard.workDetail.items.import');
     if (!row.valid) {
         return (
             <span className="inline-flex items-center gap-1 text-xs text-danger">
-                <AlertCircle className="w-3 h-3" /> Invalid
+                <AlertCircle className="w-3 h-3" /> {t('preview.rowInvalid')}
             </span>
         );
     }
     if (row.duplicate) {
         return (
             <span className="inline-flex items-center gap-1 text-xs text-warning">
-                <AlertCircle className="w-3 h-3" /> Duplicate
+                <AlertCircle className="w-3 h-3" /> {t('preview.rowDuplicate')}
             </span>
         );
     }
     return (
         <span className="inline-flex items-center gap-1 text-xs text-success">
-            <CheckCircle2 className="w-3 h-3" /> Valid
+            <CheckCircle2 className="w-3 h-3" /> {t('preview.rowValid')}
         </span>
     );
 }
@@ -738,18 +750,22 @@ function ConfirmStep({
     defaultStatus,
     onDefaultStatusChange,
 }: ConfirmStepProps) {
+    const t = useTranslations('dashboard.workDetail.items.import');
     const { summary } = validation;
     const toImport = summary.valid - (duplicateStrategy === 'skip' ? summary.duplicates : 0);
+    const createdKey = duplicateStrategy === 'update' ? 'confirm.createOrUpdate' : 'confirm.create';
     return (
         <div className="space-y-4">
             <p className="text-sm text-text dark:text-text-dark">
-                Ready to import. Choose how duplicates and missing fields should be handled, then
-                click <strong>Confirm Import</strong>.
+                {t.rich('confirm.intro', {
+                    action: t('confirmImport'),
+                    strong: (chunks) => <strong>{chunks}</strong>,
+                })}
             </p>
             <div className="grid grid-cols-1 @md/main:grid-cols-2 gap-4">
                 <div>
                     <label className="block text-xs font-medium text-text-muted dark:text-text-muted-dark mb-1.5">
-                        Duplicate handling
+                        {t('confirm.duplicates')}
                     </label>
                     <select
                         value={duplicateStrategy}
@@ -758,29 +774,29 @@ function ConfirmStep({
                         }
                         className="w-full rounded-sm border border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2 py-1.5 text-sm"
                     >
-                        <option value="skip">Skip duplicates (recommended)</option>
-                        <option value="update">Update existing items</option>
+                        <option value="skip">{t('confirm.skip')}</option>
+                        <option value="update">{t('confirm.update')}</option>
                     </select>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1">
                         {duplicateStrategy === 'skip'
-                            ? `${summary.duplicates} duplicate row${summary.duplicates === 1 ? '' : 's'} will be skipped.`
-                            : `${summary.duplicates} existing item${summary.duplicates === 1 ? '' : 's'} will be overwritten.`}
+                            ? t('confirm.skipHint', { count: summary.duplicates })
+                            : t('confirm.updateHint', { count: summary.duplicates })}
                     </p>
                 </div>
                 <div>
                     <label className="block text-xs font-medium text-text-muted dark:text-text-muted-dark mb-1.5">
-                        Default status for new items
+                        {t('confirm.status')}
                     </label>
                     <select
                         value={defaultStatus}
                         onChange={(e) => onDefaultStatusChange(e.target.value)}
                         className="w-full rounded-sm border border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2 py-1.5 text-sm"
                     >
-                        <option value="pending">pending</option>
-                        <option value="published">published</option>
+                        <option value="pending">{t('confirm.pending')}</option>
+                        <option value="published">{t('confirm.published')}</option>
                     </select>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1">
-                        Applied to rows without an explicit status.
+                        {t('confirm.statusHint')}
                     </p>
                 </div>
             </div>
@@ -791,28 +807,41 @@ function ConfirmStep({
                     'border-card-border dark:border-border-secondary-dark',
                 )}
             >
-                <p className="font-medium text-text dark:text-text-dark mb-2">Summary</p>
+                <p className="font-medium text-text dark:text-text-dark mb-2">
+                    {t('confirm.summary')}
+                </p>
                 <ul className="space-y-1 text-text-muted dark:text-text-muted-dark text-xs">
                     <li>
-                        <strong className="text-text dark:text-text-dark">{toImport}</strong> rows
-                        will be {duplicateStrategy === 'update' ? 'created or updated' : 'created'}
+                        {t.rich(createdKey, {
+                            count: toImport,
+                            value: (chunks) => (
+                                <strong className="text-text dark:text-text-dark">{chunks}</strong>
+                            ),
+                        })}
                     </li>
                     {summary.invalid > 0 ? (
                         <li>
-                            <strong className="text-danger">{summary.invalid}</strong> invalid rows
-                            will be skipped
+                            {t.rich('confirm.invalidRows', {
+                                count: summary.invalid,
+                                value: (chunks) => (
+                                    <strong className="text-danger">{chunks}</strong>
+                                ),
+                            })}
                         </li>
                     ) : null}
                     {duplicateStrategy === 'skip' && summary.duplicates > 0 ? (
                         <li>
-                            <strong className="text-warning">{summary.duplicates}</strong> duplicate
-                            rows will be skipped
+                            {t.rich('confirm.duplicateRows', {
+                                count: summary.duplicates,
+                                value: (chunks) => (
+                                    <strong className="text-warning">{chunks}</strong>
+                                ),
+                            })}
                         </li>
                     ) : null}
                 </ul>
                 <p className="text-xs text-text-muted dark:text-text-muted-dark mt-2">
-                    A single commit will be added to the data repo. If autoapproval is off, a PR
-                    will be opened instead.
+                    {t('confirm.commitNote')}
                 </p>
             </div>
         </div>
@@ -824,22 +853,27 @@ interface ResultsStepProps {
 }
 
 function ResultsStep({ result }: ResultsStepProps) {
+    const t = useTranslations('dashboard.workDetail.items.import');
     return (
         <div className="space-y-4">
             <div className="flex items-center gap-2 rounded-md border border-success/30 bg-success/10 px-3 py-2 text-sm text-success">
                 <CheckCircle2 className="w-5 h-5 shrink-0" />
-                <span>Import completed.</span>
+                <span>{t('results.completed')}</span>
             </div>
             <div className="grid grid-cols-4 gap-3 text-center text-sm">
-                <SummaryCard label="Created" value={result.created} tone="success" />
-                <SummaryCard label="Updated" value={result.updated} tone="success" />
-                <SummaryCard label="Skipped" value={result.skipped} tone="warning" />
-                <SummaryCard label="Errors" value={result.errors.length} tone="danger" />
+                <SummaryCard label={t('results.created')} value={result.created} tone="success" />
+                <SummaryCard label={t('results.updated')} value={result.updated} tone="success" />
+                <SummaryCard label={t('results.skipped')} value={result.skipped} tone="warning" />
+                <SummaryCard
+                    label={t('results.errors')}
+                    value={result.errors.length}
+                    tone="danger"
+                />
             </div>
             {result.pr_url ? (
                 <div className="rounded-md border border-card-border dark:border-border-secondary-dark bg-card dark:bg-card-primary-dark/30 px-4 py-3 text-sm">
                     <p className="font-medium text-text dark:text-text-dark mb-1">
-                        Pull request #{result.pr_number} opened
+                        {t('results.prOpened', { number: String(result.pr_number ?? '') })}
                     </p>
                     <a
                         href={safeHttpsUrl(result.pr_url) ?? undefined}
@@ -850,18 +884,18 @@ function ResultsStep({ result }: ResultsStepProps) {
                         {result.pr_url}
                     </a>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1">
-                        Items will appear in the directory after the PR is merged.
+                        {t('results.prNote')}
                     </p>
                 </div>
             ) : null}
             {result.direct_commit ? (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                    Items were committed directly to the main branch (autoapproval is enabled).
+                    {t('results.directCommit')}
                 </p>
             ) : null}
             {result.errors.length > 0 ? (
                 <div className="space-y-2">
-                    <p className="text-sm font-medium text-danger">Per-row errors</p>
+                    <p className="text-sm font-medium text-danger">{t('results.rowErrors')}</p>
                     <ul className="space-y-1 max-h-60 overflow-y-auto">
                         {result.errors.map((err, idx) => (
                             <li
@@ -870,7 +904,11 @@ function ResultsStep({ result }: ResultsStepProps) {
                             >
                                 <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" />
                                 <span>
-                                    <strong>Row {err.rowIndex + 1}:</strong> {err.message}
+                                    {t.rich('results.rowError', {
+                                        row: err.rowIndex + 1,
+                                        message: err.message,
+                                        strong: (chunks) => <strong>{chunks}</strong>,
+                                    })}
                                 </span>
                             </li>
                         ))}
@@ -915,11 +953,12 @@ function SummaryCard({
 }
 
 function ErrorBanner({ message, onDismiss }: { message: string; onDismiss: () => void }) {
+    const t = useTranslations('dashboard.workDetail.items.import');
     return (
         <div className="flex items-start gap-2 rounded-md border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger">
             <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
             <span className="flex-1">{message}</span>
-            <button type="button" onClick={onDismiss} aria-label="Dismiss">
+            <button type="button" onClick={onDismiss} aria-label={t('dismiss')}>
                 <X className="w-4 h-4" />
             </button>
         </div>
@@ -936,7 +975,7 @@ function stripSkippedFields(mapping: Record<string, string>): Record<string, str
     return out;
 }
 
-async function readErrorDetail(response: Response): Promise<string> {
+async function readErrorDetail(response: Response): Promise<string | null> {
     try {
         const data = await response.json();
         if (data && typeof data === 'object' && 'message' in data) {
@@ -945,5 +984,5 @@ async function readErrorDetail(response: Response): Promise<string> {
     } catch {
         // fall through
     }
-    return `Validation request failed (${response.status})`;
+    return null;
 }

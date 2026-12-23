@@ -6,8 +6,8 @@ import { ActivityTypeBadge } from './ActivityTypeBadge';
 
 /**
  * The badge's labels are written in each locale's own letter case: German and
- * French keep their lowercase words ("Werk erstellt", "Tâche créée"). A
- * `capitalize` class on a translated label turns them into "Werk Erstellt" and
+ * French keep their lowercase words ("Work erstellt", "Tâche créée"). A
+ * `capitalize` class on a translated label turns them into "Work Erstellt" and
  * "Tâche Créée". Only the raw value of an unmapped type is capitalized.
  */
 
@@ -23,7 +23,7 @@ describe('ActivityTypeBadge letter case', () => {
     it('shows a German label as written, without capitalizing every word', () => {
         renderBadge('de', 'work_created');
 
-        const badge = screen.getByText('Werk erstellt');
+        const badge = screen.getByText('Work erstellt');
         expect(badge.className).not.toMatch(/\bcapitalize\b/);
     });
 

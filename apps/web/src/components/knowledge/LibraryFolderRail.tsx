@@ -477,7 +477,7 @@ function FolderMenu({ children, onClose }: { children: ReactNode; onClose: () =>
         <div
             ref={ref}
             role="menu"
-            className="absolute right-0 top-7 z-20 min-w-[12rem] rounded-md border border-border bg-surface p-1 shadow-lg dark:border-border-dark dark:bg-surface-dark"
+            className="absolute end-0 top-7 z-20 min-w-[12rem] rounded-md border border-border bg-surface p-1 shadow-lg dark:border-border-dark dark:bg-surface-dark"
         >
             {children}
         </div>
