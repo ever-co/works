@@ -15,8 +15,8 @@ const SQLITE_TYPES: ReadonlySet<string> = new Set(['better-sqlite3', 'sqlite']);
  * foreign keys off, and SQLite ignores that switch inside a transaction. A `down` that
  * rebuilds a table others point at (`addColumn`, `dropColumn` and `changeColumn` all
  * rebuild it there) then deletes every row that points at it. This revert switches the
- * keys off first, as `migration:run` does, and keeps the result only when no row is
- * left pointing at a row that no longer exists. Other databases revert as before.
+ * keys off first, as `migration:run` does, and keeps the result only when it leaves no
+ * new row pointing at a row that no longer exists. Other databases revert as before.
  */
 export class MigrationDataSource extends DataSource {
     override async undoLastMigration(options?: RevertOptions): Promise<void> {
