@@ -3179,6 +3179,47 @@
                 "answerRecorded": "Registrado como tu respuesta a la pregunta, pero no llegó a ninguna ejecución. Reanuda la ejecución para continuar.",
                 "answerRoutingFailed": "Guardado, pero no se pudo enviar a la ejecución como respuesta a la pregunta. Revisa la pregunta en la Bandeja de entrada y responde allí si sigue abierta.",
                 "answerTooLong": "Guardado, pero no enviado como respuesta a la pregunta: el texto supera los {limit} caracteres. Acórtalo y envíalo de nuevo, o responde en la Bandeja de entrada."
+            },
+            "changesSheet": {
+                "title": "Cambios",
+                "files": "{count, plural, one {1 archivo} other {# archivos}}",
+                "label": "Cambios de la Tarea",
+                "loading": "Cargando el diff…",
+                "patchOmitted": "Parche omitido: la respuesta alcanzó su tamaño máximo.",
+                "cappedLink": "Esta vista previa está limitada. <link>Abrir el diff completo en el pull request</link>.",
+                "capped": "Esta vista previa está limitada. Abre la rama en tu proveedor de Git para ver el diff completo.",
+                "empty": "Aún no hay archivos modificados en esta rama.",
+                "errors": {
+                    "notFound": "Esta Tarea aún no tiene una rama ni un pull request que comparar.",
+                    "providerUnavailable": "El proveedor de Git conectado no puede ofrecer un diff. Conecta un proveedor que lo permita o abre el pull request directamente.",
+                    "failed": "No se pudo cargar el diff. Inténtalo de nuevo en un momento."
+                }
+            },
+            "runHistory": {
+                "title": "Ejecuciones",
+                "pages": "Páginas del historial de ejecuciones",
+                "range": "Ejecuciones {from}–{to}",
+                "viewLogs": "Ver registros"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "no encontrado en el proveedor de Git (eliminado o ya no visible para la conexión)",
+                "blocked": "bloqueado por la protección de cambios de un App Work, no lo fusiones tal como está",
+                "states": {
+                    "open": "abierto",
+                    "draft": "borrador",
+                    "merged": "fusionado",
+                    "closed": "cerrado",
+                    "notFound": "no encontrado"
+                },
+                "refused": "rechazado",
+                "checks": {
+                    "passing": "comprobaciones superadas",
+                    "failing": "comprobaciones con fallos",
+                    "pending": "comprobaciones en curso",
+                    "unknown": "sin comprobaciones"
+                },
+                "failingChecks": "Con fallos: {names}"
             }
         },
         "skillsPage": {

@@ -3394,6 +3394,47 @@
                 "answerRecorded": "Recorded as your answer to the question, but it did not reach a run. Resume the run to continue.",
                 "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
                 "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox."
+            },
+            "changesSheet": {
+                "title": "Changes",
+                "files": "{count, plural, one {1 file} other {# files}}",
+                "label": "Task changes",
+                "loading": "Loading the diff…",
+                "patchOmitted": "Patch omitted — the response reached its size budget.",
+                "cappedLink": "This preview is capped. <link>Open the full diff on the pull request</link>.",
+                "capped": "This preview is capped. Open the branch on your git provider for the full diff.",
+                "empty": "No file changes on this branch yet.",
+                "errors": {
+                    "notFound": "This Task has no branch or pull request to diff yet.",
+                    "providerUnavailable": "The connected git provider cannot supply a diff. Connect a provider that supports it, or open the pull request directly.",
+                    "failed": "The diff could not be loaded. Try again in a moment."
+                }
+            },
+            "runHistory": {
+                "title": "Runs",
+                "pages": "Run history pages",
+                "range": "Runs {from}–{to}",
+                "viewLogs": "View logs"
+            },
+            "prPill": {
+                "title": "Pull request #{number} — {state}",
+                "notFoundLong": "not found by the git provider (deleted, or no longer visible to the connection)",
+                "blocked": "blocked by an App Work's change guard, do not merge it as it stands",
+                "states": {
+                    "open": "open",
+                    "draft": "draft",
+                    "merged": "merged",
+                    "closed": "closed",
+                    "notFound": "not found"
+                },
+                "refused": "refused",
+                "checks": {
+                    "passing": "checks passing",
+                    "failing": "checks failing",
+                    "pending": "checks running",
+                    "unknown": "no checks reported"
+                },
+                "failingChecks": "Failing: {names}"
             }
         },
         "skillsPage": {

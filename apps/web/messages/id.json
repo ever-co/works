@@ -3148,6 +3148,47 @@
                 "answerRecorded": "Dicatat sebagai jawaban Anda atas pertanyaan itu, tetapi tidak sampai ke eksekusi mana pun. Lanjutkan eksekusi untuk meneruskan.",
                 "answerRoutingFailed": "Disimpan, tetapi tidak dapat dikirim ke eksekusi sebagai jawaban atas pertanyaan itu. Periksa pertanyaannya di kotak masuk dan jawab di sana jika masih terbuka.",
                 "answerTooLong": "Disimpan, tetapi tidak dikirim sebagai jawaban atas pertanyaan itu: panjangnya lebih dari {limit} karakter. Persingkat lalu kirim lagi, atau jawab di kotak masuk."
+            },
+            "changesSheet": {
+                "title": "Perubahan",
+                "files": "{count, plural, one {1 berkas} other {# berkas}}",
+                "label": "Perubahan Tugas",
+                "loading": "Memuat diff…",
+                "patchOmitted": "Patch dilewati: respons mencapai ukuran maksimum.",
+                "cappedLink": "Pratinjau ini dibatasi. <link>Buka diff lengkap di pull request</link>.",
+                "capped": "Pratinjau ini dibatasi. Buka branch di penyedia Git Anda untuk melihat diff lengkap.",
+                "empty": "Belum ada perubahan berkas di branch ini.",
+                "errors": {
+                    "notFound": "Tugas ini belum memiliki branch atau pull request untuk dibandingkan.",
+                    "providerUnavailable": "Penyedia Git yang terhubung tidak dapat memberikan diff. Hubungkan penyedia yang mendukungnya, atau buka pull request secara langsung.",
+                    "failed": "Diff tidak dapat dimuat. Coba lagi sebentar lagi."
+                }
+            },
+            "runHistory": {
+                "title": "Eksekusi",
+                "pages": "Halaman riwayat eksekusi",
+                "range": "Eksekusi {from}–{to}",
+                "viewLogs": "Lihat log"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "tidak ditemukan di penyedia Git (dihapus, atau tidak lagi terlihat oleh koneksi)",
+                "blocked": "diblokir oleh pelindung perubahan App Work, jangan di-merge dalam keadaan ini",
+                "states": {
+                    "open": "terbuka",
+                    "draft": "draf",
+                    "merged": "digabungkan",
+                    "closed": "ditutup",
+                    "notFound": "tidak ditemukan"
+                },
+                "refused": "ditolak",
+                "checks": {
+                    "passing": "pemeriksaan lolos",
+                    "failing": "pemeriksaan gagal",
+                    "pending": "pemeriksaan berjalan",
+                    "unknown": "tidak ada pemeriksaan yang dilaporkan"
+                },
+                "failingChecks": "Gagal: {names}"
             }
         },
         "skillsPage": {

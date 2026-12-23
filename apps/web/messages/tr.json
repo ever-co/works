@@ -3148,6 +3148,47 @@
                 "answerRecorded": "Soruya yanıtınız olarak kaydedildi, ancak bir çalıştırmaya ulaşmadı. Devam etmek için çalıştırmayı sürdürün.",
                 "answerRoutingFailed": "Kaydedildi, ancak sorunun yanıtı olarak çalıştırmaya gönderilemedi. Soruyu gelen kutusunda kontrol edin ve hâlâ açıksa orada yanıtlayın.",
                 "answerTooLong": "Kaydedildi, ancak sorunun yanıtı olarak gönderilmedi: {limit} karakterden uzun. Kısaltıp yeniden gönderin veya gelen kutusunda yanıtlayın."
+            },
+            "changesSheet": {
+                "title": "Değişiklikler",
+                "files": "{count, plural, one {1 dosya} other {# dosya}}",
+                "label": "Görev değişiklikleri",
+                "loading": "Fark yükleniyor…",
+                "patchOmitted": "Yama atlandı: yanıt en büyük boyutuna ulaştı.",
+                "cappedLink": "Bu önizleme kısaltıldı. <link>Farkın tamamını pull request'te açın</link>.",
+                "capped": "Bu önizleme kısaltıldı. Farkın tamamı için dalı Git sağlayıcınızda açın.",
+                "empty": "Bu dalda henüz dosya değişikliği yok.",
+                "errors": {
+                    "notFound": "Bu Görevin henüz karşılaştırılacak bir dalı veya pull request'i yok.",
+                    "providerUnavailable": "Bağlı Git sağlayıcısı fark gösteremiyor. Bunu destekleyen bir sağlayıcı bağlayın veya pull request'i doğrudan açın.",
+                    "failed": "Fark yüklenemedi. Birazdan tekrar deneyin."
+                }
+            },
+            "runHistory": {
+                "title": "Çalıştırmalar",
+                "pages": "Çalıştırma geçmişi sayfaları",
+                "range": "Çalıştırmalar {from}–{to}",
+                "viewLogs": "Günlükleri görüntüle"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "Git sağlayıcısında bulunamadı (silinmiş veya bağlantı artık göremiyor)",
+                "blocked": "bir App Work'ün değişiklik koruması tarafından engellendi, bu haliyle birleştirmeyin",
+                "states": {
+                    "open": "açık",
+                    "draft": "taslak",
+                    "merged": "birleştirildi",
+                    "closed": "kapalı",
+                    "notFound": "bulunamadı"
+                },
+                "refused": "reddedildi",
+                "checks": {
+                    "passing": "kontroller geçti",
+                    "failing": "kontroller başarısız",
+                    "pending": "kontroller sürüyor",
+                    "unknown": "bildirilen kontrol yok"
+                },
+                "failingChecks": "Başarısız: {names}"
             }
         },
         "skillsPage": {

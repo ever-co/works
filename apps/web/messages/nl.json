@@ -3148,6 +3148,47 @@
                 "answerRecorded": "Vastgelegd als jouw antwoord op de vraag, maar het heeft geen uitvoering bereikt. Hervat de uitvoering om door te gaan.",
                 "answerRoutingFailed": "Opgeslagen, maar het kon niet als antwoord op de vraag naar de uitvoering worden gestuurd. Bekijk de vraag in de Inbox en antwoord daar als die nog openstaat.",
                 "answerTooLong": "Opgeslagen, maar niet verstuurd als antwoord op de vraag: de tekst is langer dan {limit} tekens. Maak hem korter en verstuur hem opnieuw, of antwoord in de Inbox."
+            },
+            "changesSheet": {
+                "title": "Wijzigingen",
+                "files": "{count, plural, one {1 bestand} other {# bestanden}}",
+                "label": "Wijzigingen van de Taak",
+                "loading": "Diff laden…",
+                "patchOmitted": "Patch weggelaten: het antwoord heeft de maximale grootte bereikt.",
+                "cappedLink": "Dit voorbeeld is ingekort. <link>Open de volledige diff in de pull request</link>.",
+                "capped": "Dit voorbeeld is ingekort. Open de branch bij je Git-provider voor de volledige diff.",
+                "empty": "Nog geen bestandswijzigingen op deze branch.",
+                "errors": {
+                    "notFound": "Deze Taak heeft nog geen branch of pull request om te vergelijken.",
+                    "providerUnavailable": "De gekoppelde Git-provider kan geen diff leveren. Koppel een provider die dat wel kan, of open de pull request rechtstreeks.",
+                    "failed": "De diff kon niet worden geladen. Probeer het zo meteen opnieuw."
+                }
+            },
+            "runHistory": {
+                "title": "Runs",
+                "pages": "Pagina's van de runs-geschiedenis",
+                "range": "Runs {from}–{to}",
+                "viewLogs": "Logs bekijken"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "niet gevonden bij de Git-provider (verwijderd of niet meer zichtbaar voor de koppeling)",
+                "blocked": "geblokkeerd door de wijzigingsbeveiliging van een App Work, voeg hem zo niet samen",
+                "states": {
+                    "open": "open",
+                    "draft": "concept",
+                    "merged": "samengevoegd",
+                    "closed": "gesloten",
+                    "notFound": "niet gevonden"
+                },
+                "refused": "geweigerd",
+                "checks": {
+                    "passing": "controles geslaagd",
+                    "failing": "controles mislukt",
+                    "pending": "controles bezig",
+                    "unknown": "geen controles gemeld"
+                },
+                "failingChecks": "Mislukt: {names}"
             }
         },
         "skillsPage": {

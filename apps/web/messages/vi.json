@@ -3148,6 +3148,47 @@
                 "answerRecorded": "Đã ghi lại làm câu trả lời của bạn cho câu hỏi, nhưng câu trả lời không đến được lượt chạy nào. Hãy tiếp tục lượt chạy để làm tiếp.",
                 "answerRoutingFailed": "Đã lưu, nhưng không thể gửi đến lượt chạy làm câu trả lời cho câu hỏi. Hãy xem câu hỏi trong Hộp thư đến và trả lời ở đó nếu câu hỏi vẫn còn mở.",
                 "answerTooLong": "Đã lưu, nhưng không gửi làm câu trả lời cho câu hỏi: nội dung dài hơn {limit} ký tự. Hãy rút ngắn rồi gửi lại, hoặc trả lời trong Hộp thư đến."
+            },
+            "changesSheet": {
+                "title": "Thay đổi",
+                "files": "{count, plural, other {# file}}",
+                "label": "Thay đổi của Task",
+                "loading": "Đang tải phần khác biệt…",
+                "patchOmitted": "Đã bỏ qua bản vá: phản hồi đã đạt kích thước tối đa.",
+                "cappedLink": "Bản xem trước này bị giới hạn. <link>Mở toàn bộ phần khác biệt trong pull request</link>.",
+                "capped": "Bản xem trước này bị giới hạn. Hãy mở nhánh trên nhà cung cấp Git của bạn để xem toàn bộ phần khác biệt.",
+                "empty": "Nhánh này chưa có thay đổi tệp nào.",
+                "errors": {
+                    "notFound": "Task này chưa có nhánh hoặc pull request để so sánh.",
+                    "providerUnavailable": "Nhà cung cấp Git đã kết nối không thể cung cấp phần khác biệt. Hãy kết nối nhà cung cấp có hỗ trợ, hoặc mở trực tiếp pull request.",
+                    "failed": "Không tải được phần khác biệt. Hãy thử lại sau giây lát."
+                }
+            },
+            "runHistory": {
+                "title": "Lượt chạy",
+                "pages": "Các trang lịch sử chạy",
+                "range": "Lượt chạy {from}–{to}",
+                "viewLogs": "Xem nhật ký"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "không tìm thấy ở nhà cung cấp Git (đã bị xóa hoặc kết nối không còn thấy được)",
+                "blocked": "bị chặn bởi lớp bảo vệ thay đổi của App Work, đừng hợp nhất khi còn như hiện tại",
+                "states": {
+                    "open": "đang mở",
+                    "draft": "bản nháp",
+                    "merged": "đã hợp nhất",
+                    "closed": "đã đóng",
+                    "notFound": "không tìm thấy"
+                },
+                "refused": "bị từ chối",
+                "checks": {
+                    "passing": "kiểm tra đạt",
+                    "failing": "kiểm tra không đạt",
+                    "pending": "đang kiểm tra",
+                    "unknown": "chưa có kết quả kiểm tra"
+                },
+                "failingChecks": "Không đạt: {names}"
             }
         },
         "skillsPage": {

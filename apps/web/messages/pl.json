@@ -3148,6 +3148,47 @@
                 "answerRecorded": "Zapisano jako Twoją odpowiedź na pytanie, ale nie dotarła ona do żadnego uruchomienia. Wznów uruchomienie, aby kontynuować.",
                 "answerRoutingFailed": "Zapisano, ale nie udało się wysłać tego do uruchomienia jako odpowiedzi na pytanie. Sprawdź pytanie w Skrzynce odbiorczej i odpowiedz tam, jeśli nadal jest otwarte.",
                 "answerTooLong": "Zapisano, ale nie wysłano jako odpowiedzi na pytanie: tekst ma więcej niż {limit} znaków. Skróć go i wyślij ponownie albo odpowiedz w Skrzynce odbiorczej."
+            },
+            "changesSheet": {
+                "title": "Zmiany",
+                "files": "{count, plural, one {1 plik} few {# pliki} many {# plików} other {# plików}}",
+                "label": "Zmiany w Zadaniu",
+                "loading": "Wczytywanie różnic…",
+                "patchOmitted": "Pominięto łatkę: odpowiedź osiągnęła maksymalny rozmiar.",
+                "cappedLink": "Ten podgląd jest skrócony. <link>Otwórz pełne różnice w pull requeście</link>.",
+                "capped": "Ten podgląd jest skrócony. Otwórz gałąź u dostawcy Git, aby zobaczyć pełne różnice.",
+                "empty": "Na tej gałęzi nie ma jeszcze zmian w plikach.",
+                "errors": {
+                    "notFound": "To Zadanie nie ma jeszcze gałęzi ani pull requesta do porównania.",
+                    "providerUnavailable": "Połączony dostawca Git nie udostępnia różnic. Połącz dostawcę, który to obsługuje, albo otwórz pull request bezpośrednio.",
+                    "failed": "Nie udało się wczytać różnic. Spróbuj ponownie za chwilę."
+                }
+            },
+            "runHistory": {
+                "title": "Uruchomienia",
+                "pages": "Strony historii uruchomień",
+                "range": "Uruchomienia {from}–{to}",
+                "viewLogs": "Zobacz logi"
+            },
+            "prPill": {
+                "title": "Pull request #{number}: {state}",
+                "notFoundLong": "nie znaleziono u dostawcy Git (usunięty lub niewidoczny już dla połączenia)",
+                "blocked": "zablokowany przez ochronę zmian w App Work, nie scalaj go w tej postaci",
+                "states": {
+                    "open": "otwarty",
+                    "draft": "szkic",
+                    "merged": "scalony",
+                    "closed": "zamknięty",
+                    "notFound": "nie znaleziono"
+                },
+                "refused": "odrzucony",
+                "checks": {
+                    "passing": "kontrole zaliczone",
+                    "failing": "kontrole niezaliczone",
+                    "pending": "kontrole w toku",
+                    "unknown": "nie zgłoszono kontroli"
+                },
+                "failingChecks": "Niezaliczone: {names}"
             }
         },
         "skillsPage": {

@@ -3148,6 +3148,47 @@
                 "answerRecorded": "已记录为您对该问题的回答，但未送达任何运行。请恢复运行以继续。",
                 "answerRoutingFailed": "已保存，但无法作为问题的回答发送给运行。请在收件箱中查看该问题，如果仍未解决，请在那里回答。",
                 "answerTooLong": "已保存，但未作为问题的回答发送：内容超过 {limit} 个字符。请缩短后重新发送，或在收件箱中回答。"
+            },
+            "changesSheet": {
+                "title": "变更",
+                "files": "{count, plural, one {1 个文件} other {# 个文件}}",
+                "label": "任务变更",
+                "loading": "正在加载差异…",
+                "patchOmitted": "补丁已省略：响应已达到大小上限。",
+                "cappedLink": "此预览内容有限。<link>在拉取请求中打开完整差异</link>。",
+                "capped": "此预览内容有限。如需查看完整差异，请在 Git 提供商处打开该分支。",
+                "empty": "此分支上还没有文件变更。",
+                "errors": {
+                    "notFound": "此任务还没有可供比较的分支或拉取请求。",
+                    "providerUnavailable": "已连接的 Git 提供商无法提供差异。请连接支持此功能的提供商，或直接打开拉取请求。",
+                    "failed": "无法加载差异。请稍后重试。"
+                }
+            },
+            "runHistory": {
+                "title": "运行记录",
+                "pages": "运行记录的页面",
+                "range": "运行 {from}–{to}",
+                "viewLogs": "查看日志"
+            },
+            "prPill": {
+                "title": "拉取请求 #{number}：{state}",
+                "notFoundLong": "在 Git 提供商处未找到（已删除，或此连接已无法查看）",
+                "blocked": "已被 App Work 的变更保护拦截，请勿按现状合并",
+                "states": {
+                    "open": "已打开",
+                    "draft": "草稿",
+                    "merged": "已合并",
+                    "closed": "已关闭",
+                    "notFound": "未找到"
+                },
+                "refused": "已拒绝",
+                "checks": {
+                    "passing": "检查已通过",
+                    "failing": "检查未通过",
+                    "pending": "检查进行中",
+                    "unknown": "没有检查结果"
+                },
+                "failingChecks": "未通过：{names}"
             }
         },
         "skillsPage": {

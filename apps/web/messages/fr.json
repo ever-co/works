@@ -3179,6 +3179,47 @@
                 "answerRecorded": "Enregistré comme votre réponse à la question, mais aucune exécution ne l’a reçue. Reprenez l’exécution pour continuer.",
                 "answerRoutingFailed": "Enregistré, mais impossible de l’envoyer à l’exécution comme réponse à la question. Consultez la question dans la Boîte de réception et répondez-y si elle est encore ouverte.",
                 "answerTooLong": "Enregistré, mais pas envoyé comme réponse à la question : le texte dépasse {limit} caractères. Raccourcissez-le et renvoyez-le, ou répondez dans la Boîte de réception."
+            },
+            "changesSheet": {
+                "title": "Modifications",
+                "files": "{count, plural, one {# fichier} other {# fichiers}}",
+                "label": "Modifications de la Tâche",
+                "loading": "Chargement du diff…",
+                "patchOmitted": "Correctif omis : la réponse a atteint sa taille maximale.",
+                "cappedLink": "Cet aperçu est limité. <link>Ouvrir le diff complet dans la pull request</link>.",
+                "capped": "Cet aperçu est limité. Ouvrez la branche chez votre fournisseur Git pour voir le diff complet.",
+                "empty": "Aucun fichier modifié sur cette branche pour l'instant.",
+                "errors": {
+                    "notFound": "Cette Tâche n'a pas encore de branche ni de pull request à comparer.",
+                    "providerUnavailable": "Le fournisseur Git connecté ne peut pas fournir de diff. Connectez un fournisseur qui le permet ou ouvrez directement la pull request.",
+                    "failed": "Le diff n'a pas pu être chargé. Réessayez dans un instant."
+                }
+            },
+            "runHistory": {
+                "title": "Exécutions",
+                "pages": "Pages de l'historique des exécutions",
+                "range": "Exécutions {from}–{to}",
+                "viewLogs": "Voir les journaux"
+            },
+            "prPill": {
+                "title": "Pull request #{number} : {state}",
+                "notFoundLong": "introuvable chez le fournisseur Git (supprimée ou plus visible pour la connexion)",
+                "blocked": "bloquée par la protection des modifications d'un App Work, ne la fusionnez pas en l'état",
+                "states": {
+                    "open": "ouverte",
+                    "draft": "brouillon",
+                    "merged": "fusionnée",
+                    "closed": "fermée",
+                    "notFound": "introuvable"
+                },
+                "refused": "refusée",
+                "checks": {
+                    "passing": "vérifications réussies",
+                    "failing": "vérifications en échec",
+                    "pending": "vérifications en cours",
+                    "unknown": "aucune vérification signalée"
+                },
+                "failingChecks": "En échec : {names}"
             }
         },
         "skillsPage": {

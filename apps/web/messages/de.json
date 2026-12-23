@@ -3179,6 +3179,47 @@
                 "answerRecorded": "Als Ihre Antwort auf die Frage gespeichert, aber sie hat keine Ausführung erreicht. Setzen Sie die Ausführung fort, um weiterzumachen.",
                 "answerRoutingFailed": "Gespeichert, konnte aber nicht als Antwort auf die Frage an die Ausführung gesendet werden. Sehen Sie sich die Frage im Posteingang an und antworten Sie dort, falls sie noch offen ist.",
                 "answerTooLong": "Gespeichert, aber nicht als Antwort auf die Frage gesendet: Der Text ist länger als {limit} Zeichen. Kürzen Sie ihn und senden Sie ihn erneut, oder antworten Sie im Posteingang."
+            },
+            "changesSheet": {
+                "title": "Änderungen",
+                "files": "{count, plural, one {1 Datei} other {# Dateien}}",
+                "label": "Änderungen der Aufgabe",
+                "loading": "Diff wird geladen…",
+                "patchOmitted": "Patch ausgelassen: Die Antwort hat ihre maximale Größe erreicht.",
+                "cappedLink": "Diese Vorschau ist gekürzt. <link>Vollständigen Diff im Pull Request öffnen</link>.",
+                "capped": "Diese Vorschau ist gekürzt. Öffnen Sie den Branch bei Ihrem Git-Anbieter, um den vollständigen Diff zu sehen.",
+                "empty": "Auf diesem Branch gibt es noch keine Dateiänderungen.",
+                "errors": {
+                    "notFound": "Diese Aufgabe hat noch keinen Branch oder Pull Request, für den ein Diff möglich wäre.",
+                    "providerUnavailable": "Der verbundene Git-Anbieter kann keinen Diff liefern. Verbinden Sie einen Anbieter, der das unterstützt, oder öffnen Sie den Pull Request direkt.",
+                    "failed": "Der Diff konnte nicht geladen werden. Versuchen Sie es gleich noch einmal."
+                }
+            },
+            "runHistory": {
+                "title": "Ausführungen",
+                "pages": "Seiten des Ausführungsverlaufs",
+                "range": "Ausführungen {from}–{to}",
+                "viewLogs": "Protokolle ansehen"
+            },
+            "prPill": {
+                "title": "Pull Request #{number}: {state}",
+                "notFoundLong": "beim Git-Anbieter nicht gefunden (gelöscht oder für die Verbindung nicht mehr sichtbar)",
+                "blocked": "durch den Änderungsschutz eines App-Works blockiert, so nicht zusammenführen",
+                "states": {
+                    "open": "offen",
+                    "draft": "Entwurf",
+                    "merged": "zusammengeführt",
+                    "closed": "geschlossen",
+                    "notFound": "nicht gefunden"
+                },
+                "refused": "abgelehnt",
+                "checks": {
+                    "passing": "Prüfungen bestanden",
+                    "failing": "Prüfungen fehlgeschlagen",
+                    "pending": "Prüfungen laufen",
+                    "unknown": "keine Prüfungen gemeldet"
+                },
+                "failingChecks": "Fehlgeschlagen: {names}"
             }
         },
         "skillsPage": {
