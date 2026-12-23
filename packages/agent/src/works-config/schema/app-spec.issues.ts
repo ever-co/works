@@ -248,6 +248,7 @@ export const APP_SPEC_ISSUE_PARAM_NAMES = [
     'offered',
     'engine',
     'wanted',
+    'maxSize',
 ] as const;
 
 /** One name of {@link APP_SPEC_ISSUE_PARAM_NAMES}. */
@@ -556,7 +557,10 @@ const DESCRIBERS: Readonly<Record<string, (p?: AppSpecIssueParams) => AppSpecIss
     }),
     pattern_unsupported: (p) => ({
         message: `${named(p, 'entry', 'The entry')} uses a \`validate.pattern\` the resolver cannot run.`,
-        hint: 'RE2 has no look-around and no back-references — rewrite the pattern without them.',
+        hint:
+            p?.maxSize === undefined
+                ? 'RE2 has no look-around and no back-references — rewrite the pattern without them.'
+                : 'The pattern is too large once its repeats are written out — use smaller repeat counts.',
     }),
     prompt_example_secret: (p) => ({
         message: `${named(p, 'entry', 'The entry')} has a prompt example that looks like a real credential.`,

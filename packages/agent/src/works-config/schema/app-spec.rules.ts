@@ -80,6 +80,7 @@ import {
     type AppSpecReference,
     type AppSpecReferenceAnalysis,
 } from './app-spec.refs';
+import { APP_SPEC_PATTERN_MAX_SIZE, isAppSpecPatternTooLarge } from './app-spec.pattern-size';
 
 // ---------------------------------------------------------------------------
 // The shape a rule returns
@@ -1686,7 +1687,10 @@ export function checkCronExpressions(
     return findings;
 }
 
-/** §12:254 — an RE2-unsupported `validate.pattern` is `pattern_unsupported`. */
+/**
+ * §12:254 — an RE2-unsupported `validate.pattern` is `pattern_unsupported`. One that is too large
+ * to check a value with gets the same code as a warning.
+ */
 export function checkValidatePatterns(
     spec: AppSpec,
     ctx: AppSpecRuleContext = {},
@@ -1695,19 +1699,20 @@ export function checkValidatePatterns(
     envEntriesOf(spec).forEach((entry, index) => {
         const pattern = entry?.validate?.pattern;
         if (typeof pattern !== 'string' || pattern.length === 0) return;
-        if (isRe2Pattern(pattern)) return;
-        findings.push(
-            issue(
-                spec,
-                ctx,
-                'pattern_unsupported',
-                'error',
-                ptr('env', index, 'validate', 'pattern'),
-                {
-                    entry: entry.name,
-                },
-            ),
-        );
+        const pointer = ptr('env', index, 'validate', 'pattern');
+        const params = { entry: entry.name };
+        if (!isRe2Pattern(pattern)) {
+            findings.push(issue(spec, ctx, 'pattern_unsupported', 'error', pointer, params));
+            return;
+        }
+        if (isAppSpecPatternTooLarge(pattern)) {
+            findings.push(
+                issue(spec, ctx, 'pattern_unsupported', 'warning', pointer, {
+                    ...params,
+                    maxSize: APP_SPEC_PATTERN_MAX_SIZE,
+                }),
+            );
+        }
     });
     return findings;
 }

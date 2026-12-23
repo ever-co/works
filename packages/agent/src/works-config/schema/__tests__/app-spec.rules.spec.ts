@@ -1327,6 +1327,18 @@ describe('companion checks', () => {
         expect(unsupported[0].displayPath).toBe('env › APP_SECRET › validate › pattern');
     });
 
+    it('a pattern that is too large for the value check is a pattern_unsupported warning', () => {
+        const findings = evaluate(
+            fixture(
+                '    env:',
+                `        - { name: APP_LABEL, prompt: { description: Label }, validate: { pattern: '^${'\\w{0,1000}'.repeat(6)}$' } }`,
+            ),
+        );
+        expect(codesOf(findings)).toEqual(['pattern_unsupported']);
+        expect(findings[0].severity).toBe('warning');
+        expect(findings[0].params).toEqual({ entry: 'APP_LABEL', maxSize: 10_000 });
+    });
+
     it('isRe2Pattern separates RE2 syntax from ECMAScript extensions', () => {
         expect(isRe2Pattern('^[A-Za-z0-9_-]{43}$')).toBe(true);
         expect(isRe2Pattern('(?<name>a)')).toBe(true); // a named group is RE2 syntax

@@ -275,6 +275,7 @@ describe('what the product tells the shared rules (facts)', () => {
         expect(facts.matchesPattern?.('[a-f0-9]{4}', 'beef')).toBe(true);
         expect(facts.matchesPattern?.('[a-f0-9]{4}', 'beef!')).toBe(false);
         expect(facts.matchesPattern?.('(a)\\1', 'aa')).toBeUndefined();
+        expect(facts.matchesPattern?.('\\w{0,1000}'.repeat(6), 'beef')).toBeUndefined();
         expect(facts.requirePinnedImage).toBe(false);
         expect('repositoryIsPublic' in facts).toBe(false);
         expect('licenseClass' in facts).toBe(false);

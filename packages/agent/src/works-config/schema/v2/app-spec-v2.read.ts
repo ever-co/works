@@ -37,6 +37,7 @@ import {
 } from '@ever-works/contracts/app-spec';
 import { RE2JS } from 're2js';
 import { describeIssue } from '../app-spec.issues';
+import { isAppSpecPatternTooLarge } from '../app-spec.pattern-size';
 import { displayPathFor, pointerToPath, type AppSpecRuleContext } from '../app-spec.rules';
 
 const ON_VALUES = new Set(['true', '1', 'on', 'yes', 'enabled']);
@@ -56,9 +57,10 @@ export function readAppSpecV2Switch(env: EnvLike = process.env): boolean {
 /**
  * Whether a pattern of the file finds a whole text, with the engine and the anchoring of the value check at run
  * time (`re2js`, `^(?:…)$`, APW-07), so the shared rules judge a generated value as the platform will. Undefined
- * when the engine cannot read the pattern: the shared rules then report `pattern_unsupported`.
+ * when the engine cannot read the pattern or it is too large: the shared rules then report `pattern_unsupported`.
  */
 function matchesPattern(pattern: string, text: string): boolean | undefined {
+    if (isAppSpecPatternTooLarge(pattern)) return undefined;
     try {
         return RE2JS.compile(`^(?:${pattern})$`).matches(text);
     } catch {
