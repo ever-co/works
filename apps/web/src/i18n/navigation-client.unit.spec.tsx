@@ -124,6 +124,11 @@ describe('workspace-aware navigation', () => {
         fireEvent.click(link);
         expect(onClick).toHaveBeenCalledTimes(1);
         expect(openDocument).toHaveBeenCalledWith(href);
+        expect(link).toHaveAttribute('aria-busy', 'true');
+        expect(link).toHaveClass('font-medium', 'cursor-progress');
+
+        fireEvent.click(link);
+        expect(openDocument).toHaveBeenCalledTimes(1);
     });
 
     it('leaves a click for a new tab, or one the page handles itself, to the browser', () => {

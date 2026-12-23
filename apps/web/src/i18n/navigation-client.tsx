@@ -2,7 +2,9 @@
 
 import {
     forwardRef,
+    useEffect,
     useMemo,
+    useState,
     type ComponentProps,
     type ComponentRef,
     type MouseEvent,
@@ -14,6 +16,7 @@ import {
     serializeWorkspaceScope,
 } from '@/lib/workspace-scope';
 import { openDocument } from '@/lib/leave-page';
+import { cn } from '@/lib/utils/cn';
 import { navigationBase } from './navigation-base';
 
 type LinkProps = ComponentProps<typeof navigationBase.Link>;
@@ -93,6 +96,45 @@ function opensInThisTab(event: MouseEvent<HTMLAnchorElement>): boolean {
     return inThisTab && !withModifier;
 }
 
+type AnchorProps = Omit<ComponentProps<'a'>, 'ref'> & { href: string };
+
+/** Loads a new document after the saves of this page, and shows at once that it is on its way. */
+const NewDocumentLink = forwardRef<HTMLAnchorElement, AnchorProps>(function NewDocumentLink(
+    { href, onClick, className, ...props },
+    ref,
+) {
+    const [isLeaving, setIsLeaving] = useState(false);
+
+    // A page the browser brings back from its cache is not on its way any more.
+    useEffect(() => {
+        const onPageShow = (event: PageTransitionEvent) => {
+            if (event.persisted) setIsLeaving(false);
+        };
+        window.addEventListener('pageshow', onPageShow);
+        return () => window.removeEventListener('pageshow', onPageShow);
+    }, []);
+
+    const openAnew = (event: MouseEvent<HTMLAnchorElement>) => {
+        onClick?.(event);
+        if (event.defaultPrevented || !opensInThisTab(event)) return;
+        event.preventDefault();
+        if (isLeaving) return;
+        setIsLeaving(true);
+        void openDocument(href);
+    };
+
+    return (
+        <a
+            ref={ref}
+            {...props}
+            href={href}
+            onClick={openAnew}
+            aria-busy={isLeaving || undefined}
+            className={cn(className, isLeaving && 'animate-pulse cursor-progress')}
+        />
+    );
+});
+
 /**
  * Workspace-aware drop-in replacement for next-intl's Link.
  *
@@ -105,13 +147,7 @@ export const Link = forwardRef<ComponentRef<typeof navigationBase.Link>, LinkPro
         const pathname = navigationBase.usePathname();
         const scopedHref = withWorkspaceHref(href as WorkspaceNavigableHref, pathname) as LinkHref;
         if (leadsIntoAnotherOrganization(scopedHref, pathname)) {
-            const openAnew = (event: MouseEvent<HTMLAnchorElement>) => {
-                props.onClick?.(event);
-                if (event.defaultPrevented || !opensInThisTab(event)) return;
-                event.preventDefault();
-                void openDocument(scopedHref);
-            };
-            return <a ref={ref} {...anchorProps(props)} href={scopedHref} onClick={openAnew} />;
+            return <NewDocumentLink ref={ref} {...anchorProps(props)} href={scopedHref} />;
         }
         return <navigationBase.Link ref={ref} href={scopedHref} {...props} />;
     },
