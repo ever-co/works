@@ -3,6 +3,8 @@ import {
     AgentExportService,
     SCHEDULE_KEPT_WARNING,
     SCHEDULE_NOT_IMPORTED_WARNING,
+    SCHEDULE_TOO_LONG_KEPT_WARNING,
+    SCHEDULE_TOO_LONG_NOT_IMPORTED_WARNING,
     type AgentExportEnvelope,
 } from '../agent-export.service';
 import {
@@ -357,7 +359,7 @@ describe('AgentExportService', () => {
                 expect(agents.create).toHaveBeenCalledWith(
                     expect.objectContaining({ heartbeatCadence: null }),
                 );
-                expect(createdResult.warnings).toEqual([SCHEDULE_NOT_IMPORTED_WARNING]);
+                expect(createdResult.warnings).toEqual([SCHEDULE_TOO_LONG_NOT_IMPORTED_WARNING]);
 
                 const existing = makeAgent({ id: 'existing-ceo' });
                 agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
@@ -369,7 +371,7 @@ describe('AgentExportService', () => {
                 });
                 const patch = agents.updateById.mock.calls[0][1];
                 expect('heartbeatCadence' in patch).toBe(false);
-                expect(overwrittenResult.warnings).toEqual([SCHEDULE_KEPT_WARNING]);
+                expect(overwrittenResult.warnings).toEqual([SCHEDULE_TOO_LONG_KEPT_WARNING]);
             });
 
             it('leaves out a schedule that is not a cron expression', async () => {
