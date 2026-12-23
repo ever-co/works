@@ -3053,7 +3053,8 @@
                 "openAgent": "Deze Agent openen",
                 "extraRepos": "Ook in",
                 "extraReposUpdateError": "Bijwerken van de extra repositories mislukt",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Het bericht kon niet worden verzonden. Probeer het opnieuw."
             },
             "recurring": {
                 "section": "Terugkerend schema",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "Typ \"{name}\" om te bevestigen. Dit kan niet ongedaan worden gemaakt.",
                         "deleteConfirmInput": "Documentnaam",
                         "deleteCancel": "Annuleren",
-                        "deleteConfirm": "Verwijderen"
+                        "deleteConfirm": "Verwijderen",
+                        "duplicateFailed": "Het document kon niet worden gedupliceerd. Probeer het opnieuw."
                     },
                     "search": {
                         "placeholder": "Kennisbankdocumenten doorzoeken…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "Repositories tonen voor {org}",
                     "errors": {
                         "fetchFailed": "Fout bij laden repositories"
-                    }
+                    },
+                    "noDescription": "Geen beschrijving"
                 },
                 "chooseMode": {
                     "title": "Importmethode kiezen",
@@ -15848,7 +15851,12 @@
             "increment": "Verhogen",
             "decrement": "Verlagen",
             "yes": "Ja",
-            "no": "Nee"
+            "no": "Nee",
+            "listLoadFailed": "Deze lijst kon niet worden geladen. Probeer het opnieuw.",
+            "noMatches": "Geen resultaten voor “{query}”",
+            "nothingToChoose": "Er is niets om uit te kiezen",
+            "customValue": "Eigen waarde invoeren…",
+            "setValue": "Toepassen"
         },
         "theme": {
             "toggle": "Thema wisselen",
@@ -15974,7 +15982,8 @@
                 "reading": "Bestand lezen…",
                 "truncated": "De eerste {size} van dit bestand worden getoond.",
                 "unreadable": "Dit bestand kan niet worden gelezen."
-            }
+            },
+            "dropHint": "Zet hier bestanden of een map neer om ze bij te voegen"
         },
         "uploadErrors": {
             "aborted": "Upload afgebroken",

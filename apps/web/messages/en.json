@@ -3307,7 +3307,8 @@
                 "openAgent": "Open this Agent",
                 "extraRepos": "Also in",
                 "extraReposUpdateError": "Failed to update the extra repositories",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "The message could not be sent. Try again."
             },
             "recurring": {
                 "section": "Recurring schedule",
@@ -11177,7 +11178,8 @@
                         "deleteConfirmInstruction": "Type \"{name}\" to confirm. This cannot be undone.",
                         "deleteConfirmInput": "Document name",
                         "deleteCancel": "Cancel",
-                        "deleteConfirm": "Delete"
+                        "deleteConfirm": "Delete",
+                        "duplicateFailed": "Couldn't duplicate the document. Try again."
                     },
                     "search": {
                         "placeholder": "Search Knowledge Base documents…",
@@ -12916,7 +12918,8 @@
                     "showingOrgRepos": "Showing repositories for {org}",
                     "errors": {
                         "fetchFailed": "Failed to load repositories"
-                    }
+                    },
+                    "noDescription": "No description"
                 },
                 "chooseMode": {
                     "title": "Choose Import Method",
@@ -16026,7 +16029,12 @@
             "increment": "Increment",
             "decrement": "Decrement",
             "yes": "Yes",
-            "no": "No"
+            "no": "No",
+            "listLoadFailed": "This list could not be loaded. Please try again.",
+            "noMatches": "No matches for “{query}”",
+            "nothingToChoose": "Nothing to choose from",
+            "customValue": "Enter a custom value…",
+            "setValue": "Set"
         },
         "theme": {
             "toggle": "Toggle theme",
@@ -16152,7 +16160,8 @@
                 "reading": "Reading file…",
                 "truncated": "Showing the first {size} of this file.",
                 "unreadable": "Could not read this file."
-            }
+            },
+            "dropHint": "Drop files or a folder to attach"
         },
         "uploadErrors": {
             "aborted": "Upload aborted",

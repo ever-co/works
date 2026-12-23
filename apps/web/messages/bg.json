@@ -3084,7 +3084,8 @@
                 "openAgent": "Отваряне на този Агент",
                 "extraRepos": "Също в",
                 "extraReposUpdateError": "Неуспешно обновяване на допълнителните хранилища",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Съобщението не можа да бъде изпратено. Опитайте отново."
             },
             "recurring": {
                 "section": "Повтарящ се график",
@@ -10848,7 +10849,8 @@
                         "deleteConfirmInstruction": "Въведете „{name}“, за да потвърдите. Това действие е необратимо.",
                         "deleteConfirmInput": "Име на документа",
                         "deleteCancel": "Отказ",
-                        "deleteConfirm": "Изтрий"
+                        "deleteConfirm": "Изтрий",
+                        "duplicateFailed": "Документът не можа да бъде дублиран. Опитайте отново."
                     },
                     "search": {
                         "placeholder": "Търсене в документите на базата знания…",
@@ -12563,7 +12565,8 @@
                     "showingOrgRepos": "Показват се хранилища за {org}",
                     "errors": {
                         "fetchFailed": "Грешка при зареждане на хранилища"
-                    }
+                    },
+                    "noDescription": "Няма описание"
                 },
                 "chooseMode": {
                     "title": "Избери метод за импорт",
@@ -15847,7 +15850,12 @@
             "increment": "Увеличи",
             "decrement": "Намали",
             "yes": "Да",
-            "no": "Не"
+            "no": "Не",
+            "listLoadFailed": "Този списък не можа да се зареди. Опитайте отново.",
+            "noMatches": "Няма съвпадения за „{query}“",
+            "nothingToChoose": "Няма от какво да изберете",
+            "customValue": "Въведете собствена стойност…",
+            "setValue": "Задай"
         },
         "theme": {
             "toggle": "Превключи тема",
@@ -15973,7 +15981,8 @@
                 "reading": "Четене на файла…",
                 "truncated": "Показани са първите {size} от този файл.",
                 "unreadable": "Файлът не може да бъде прочетен."
-            }
+            },
+            "dropHint": "Пуснете файлове или папка, за да ги прикачите"
         },
         "uploadErrors": {
             "aborted": "Качването е прекъснато",

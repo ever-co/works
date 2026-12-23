@@ -3053,7 +3053,8 @@
                 "openAgent": "यह एजेंट खोलें",
                 "extraRepos": "इनमें भी",
                 "extraReposUpdateError": "अतिरिक्त रिपॉज़िटरी अपडेट करने में विफल",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "संदेश नहीं भेजा जा सका। पुनः प्रयास करें।"
             },
             "recurring": {
                 "section": "पुनरावर्ती अनुसूची",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "पुष्टि के लिए \"{name}\" टाइप करें। इसे पूर्ववत नहीं किया जा सकता।",
                         "deleteConfirmInput": "दस्तावेज़ का नाम",
                         "deleteCancel": "रद्द करें",
-                        "deleteConfirm": "हटाएँ"
+                        "deleteConfirm": "हटाएँ",
+                        "duplicateFailed": "दस्तावेज़ की प्रतिलिपि नहीं बनाई जा सकी। पुनः प्रयास करें।"
                     },
                     "search": {
                         "placeholder": "ज्ञान आधार के दस्तावेज़ खोजें…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "{org} के लिए रिपॉजिटरीज़ दिखाई जा रही हैं",
                     "errors": {
                         "fetchFailed": "रिपॉजिटरीज़ लोड करने में विफल"
-                    }
+                    },
+                    "noDescription": "कोई विवरण नहीं"
                 },
                 "chooseMode": {
                     "title": "आयात विधि चुनें",
@@ -15848,7 +15851,12 @@
             "increment": "बढ़ाएँ",
             "decrement": "घटाएँ",
             "yes": "हाँ",
-            "no": "नहीं"
+            "no": "नहीं",
+            "listLoadFailed": "यह सूची लोड नहीं हो सकी। पुनः प्रयास करें।",
+            "noMatches": "“{query}” से कुछ भी मेल नहीं खाता",
+            "nothingToChoose": "चुनने के लिए कुछ नहीं है",
+            "customValue": "कस्टम मान दर्ज करें…",
+            "setValue": "सेट करें"
         },
         "theme": {
             "toggle": "थीम टॉगल करें",
@@ -15974,7 +15982,8 @@
                 "reading": "फ़ाइल पढ़ी जा रही है…",
                 "truncated": "इस फ़ाइल के पहले {size} दिखाए जा रहे हैं।",
                 "unreadable": "यह फ़ाइल पढ़ी नहीं जा सकी।"
-            }
+            },
+            "dropHint": "संलग्न करने के लिए फ़ाइलें या फ़ोल्डर यहाँ छोड़ें"
         },
         "uploadErrors": {
             "aborted": "अपलोड रद्द हुआ",

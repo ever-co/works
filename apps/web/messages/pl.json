@@ -3053,7 +3053,8 @@
                 "openAgent": "Otwórz tego Agenta",
                 "extraRepos": "Także w",
                 "extraReposUpdateError": "Nie udało się zaktualizować dodatkowych repozytoriów",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Nie udało się wysłać wiadomości. Spróbuj ponownie."
             },
             "recurring": {
                 "section": "Cykliczne harmonogramy",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "Wpisz „{name}”, aby potwierdzić. Tego nie można cofnąć.",
                         "deleteConfirmInput": "Nazwa dokumentu",
                         "deleteCancel": "Anuluj",
-                        "deleteConfirm": "Usuń"
+                        "deleteConfirm": "Usuń",
+                        "duplicateFailed": "Nie udało się zduplikować dokumentu. Spróbuj ponownie."
                     },
                     "search": {
                         "placeholder": "Szukaj dokumentów w bazie wiedzy…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "Pokazuję repozytoria dla {org}",
                     "errors": {
                         "fetchFailed": "Nie udało się załadować repozytoriów"
-                    }
+                    },
+                    "noDescription": "Brak opisu"
                 },
                 "chooseMode": {
                     "title": "Wybierz metodę importu",
@@ -15848,7 +15851,12 @@
             "increment": "Zwiększ",
             "decrement": "Zmniejsz",
             "yes": "Tak",
-            "no": "Nie"
+            "no": "Nie",
+            "listLoadFailed": "Nie udało się wczytać tej listy. Spróbuj ponownie.",
+            "noMatches": "Brak wyników dla „{query}”",
+            "nothingToChoose": "Brak opcji do wyboru",
+            "customValue": "Wpisz własną wartość…",
+            "setValue": "Ustaw"
         },
         "theme": {
             "toggle": "Przełącz motyw",
@@ -15974,7 +15982,8 @@
                 "reading": "Odczytywanie pliku…",
                 "truncated": "Pokazano pierwsze {size} tego pliku.",
                 "unreadable": "Nie udało się odczytać tego pliku."
-            }
+            },
+            "dropHint": "Upuść pliki lub folder, aby je załączyć"
         },
         "uploadErrors": {
             "aborted": "Przesyłanie przerwane",

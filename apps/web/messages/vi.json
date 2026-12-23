@@ -3053,7 +3053,8 @@
                 "openAgent": "Mở Agent này",
                 "extraRepos": "Kho lưu trữ bổ sung",
                 "extraReposUpdateError": "Không thể cập nhật các kho lưu trữ bổ sung",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Không thể gửi tin nhắn, hãy thử lại."
             },
             "recurring": {
                 "section": "Lên lịch định kỳ",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "Nhập \"{name}\" để xác nhận. Không thể hoàn tác.",
                         "deleteConfirmInput": "Tên tài liệu",
                         "deleteCancel": "Hủy",
-                        "deleteConfirm": "Xóa"
+                        "deleteConfirm": "Xóa",
+                        "duplicateFailed": "Không thể nhân bản tài liệu, hãy thử lại."
                     },
                     "search": {
                         "placeholder": "Tìm tài liệu trong Cơ sở tri thức…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "Hiển thị kho cho {org}",
                     "errors": {
                         "fetchFailed": "Tải kho thất bại"
-                    }
+                    },
+                    "noDescription": "Không có mô tả"
                 },
                 "chooseMode": {
                     "title": "Chọn Phương Thức Nhập",
@@ -15848,7 +15851,12 @@
             "increment": "Tăng",
             "decrement": "Giảm",
             "yes": "Có",
-            "no": "Không"
+            "no": "Không",
+            "listLoadFailed": "Không thể tải danh sách này, hãy thử lại.",
+            "noMatches": "Không có kết quả nào cho “{query}”",
+            "nothingToChoose": "Không có gì để chọn",
+            "customValue": "Nhập giá trị tùy chỉnh…",
+            "setValue": "Đặt"
         },
         "theme": {
             "toggle": "Chuyển đổi chủ đề",
@@ -15974,7 +15982,8 @@
                 "reading": "Đang đọc tệp…",
                 "truncated": "Đang hiển thị {size} đầu tiên của tệp này.",
                 "unreadable": "Không thể đọc tệp này."
-            }
+            },
+            "dropHint": "Thả tệp hoặc thư mục vào đây để đính kèm"
         },
         "uploadErrors": {
             "aborted": "Đã hủy tải lên",

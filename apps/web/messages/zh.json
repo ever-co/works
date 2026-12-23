@@ -3053,7 +3053,8 @@
                 "openAgent": "打开此智能体",
                 "extraRepos": "附加仓库",
                 "extraReposUpdateError": "更新附加仓库失败",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "无法发送消息，请重试。"
             },
             "recurring": {
                 "section": "重复计划",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "输入“{name}”以确认。此操作无法撤销。",
                         "deleteConfirmInput": "文档名称",
                         "deleteCancel": "取消",
-                        "deleteConfirm": "删除"
+                        "deleteConfirm": "删除",
+                        "duplicateFailed": "无法创建文档副本，请重试。"
                     },
                     "search": {
                         "placeholder": "搜索知识库文档…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "显示 {org} 的仓库",
                     "errors": {
                         "fetchFailed": "加载仓库失败"
-                    }
+                    },
+                    "noDescription": "无描述"
                 },
                 "chooseMode": {
                     "title": "选择导入方法",
@@ -15848,7 +15851,12 @@
             "increment": "增加",
             "decrement": "减少",
             "yes": "是",
-            "no": "否"
+            "no": "否",
+            "listLoadFailed": "无法加载此列表，请重试。",
+            "noMatches": "没有与“{query}”匹配的项",
+            "nothingToChoose": "没有可选项",
+            "customValue": "输入自定义值…",
+            "setValue": "设置"
         },
         "theme": {
             "toggle": "切换主题",
@@ -15974,7 +15982,8 @@
                 "reading": "正在读取文件…",
                 "truncated": "仅显示此文件的前 {size}。",
                 "unreadable": "无法读取此文件。"
-            }
+            },
+            "dropHint": "将文件或文件夹拖放到此处以添加附件"
         },
         "uploadErrors": {
             "aborted": "上传已中止",

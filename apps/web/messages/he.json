@@ -3084,7 +3084,8 @@
                 "openAgent": "פתח את הסוכן הזה",
                 "extraRepos": "גם במאגרים",
                 "extraReposUpdateError": "עדכון המאגרים הנוספים נכשל",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "לא ניתן לשלוח את ההודעה. נסה שוב."
             },
             "recurring": {
                 "section": "תדירות חוזרת",
@@ -10848,7 +10849,8 @@
                         "deleteConfirmInstruction": "הקלד \"{name}\" כדי לאשר. אי אפשר לבטל את הפעולה.",
                         "deleteConfirmInput": "שם המסמך",
                         "deleteCancel": "ביטול",
-                        "deleteConfirm": "מחק"
+                        "deleteConfirm": "מחק",
+                        "duplicateFailed": "לא ניתן לשכפל את המסמך. נסה שוב."
                     },
                     "search": {
                         "placeholder": "חיפוש במסמכי מאגר הידע…",
@@ -12563,7 +12565,8 @@
                     "showingOrgRepos": "מציג מאגרים עבור {org}",
                     "errors": {
                         "fetchFailed": "נכשל בטעינת מאגרים"
-                    }
+                    },
+                    "noDescription": "אין תיאור"
                 },
                 "chooseMode": {
                     "title": "בחר שיטת ייבוא",
@@ -15847,7 +15850,12 @@
             "increment": "הגבר",
             "decrement": "הקטן",
             "yes": "כן",
-            "no": "לא"
+            "no": "לא",
+            "listLoadFailed": "לא ניתן היה לטעון את הרשימה. נסה שוב.",
+            "noMatches": "אין התאמות עבור „{query}”",
+            "nothingToChoose": "אין אפשרויות לבחירה",
+            "customValue": "הזן ערך מותאם אישית…",
+            "setValue": "החל"
         },
         "theme": {
             "toggle": "החלף נושא",
@@ -15973,7 +15981,8 @@
                 "reading": "קורא את הקובץ…",
                 "truncated": "מוצגים {size} הראשונים של הקובץ.",
                 "unreadable": "לא ניתן לקרוא את הקובץ."
-            }
+            },
+            "dropHint": "שחרר קבצים או תיקייה כדי לצרף אותם"
         },
         "uploadErrors": {
             "aborted": "ההעלאה בוטלה",

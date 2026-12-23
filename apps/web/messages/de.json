@@ -3084,7 +3084,8 @@
                 "openAgent": "Diesen Agent öffnen",
                 "extraRepos": "Auch in",
                 "extraReposUpdateError": "Die zusätzlichen Repositorys konnten nicht aktualisiert werden",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Die Nachricht konnte nicht gesendet werden. Versuchen Sie es erneut."
             },
             "recurring": {
                 "section": "Wiederkehrender Zeitplan",
@@ -10848,7 +10849,8 @@
                         "deleteConfirmInstruction": "Geben Sie „{name}“ zur Bestätigung ein. Dies kann nicht rückgängig gemacht werden.",
                         "deleteConfirmInput": "Dokumentname",
                         "deleteCancel": "Abbrechen",
-                        "deleteConfirm": "Löschen"
+                        "deleteConfirm": "Löschen",
+                        "duplicateFailed": "Das Dokument konnte nicht dupliziert werden. Versuchen Sie es erneut."
                     },
                     "search": {
                         "placeholder": "Dokumente der Wissensdatenbank durchsuchen…",
@@ -12563,7 +12565,8 @@
                     "showingOrgRepos": "Zeige Repositories für {org}",
                     "errors": {
                         "fetchFailed": "Fehler beim Laden der Repositories"
-                    }
+                    },
+                    "noDescription": "Keine Beschreibung"
                 },
                 "chooseMode": {
                     "title": "Import-Methode wählen",
@@ -15847,7 +15850,12 @@
             "increment": "Erhöhen",
             "decrement": "Verringern",
             "yes": "Ja",
-            "no": "Nein"
+            "no": "Nein",
+            "listLoadFailed": "Diese Liste konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+            "noMatches": "Keine Treffer für „{query}“",
+            "nothingToChoose": "Nichts zur Auswahl vorhanden",
+            "customValue": "Eigenen Wert eingeben…",
+            "setValue": "Übernehmen"
         },
         "theme": {
             "toggle": "Theme umschalten",
@@ -15973,7 +15981,8 @@
                 "reading": "Datei wird gelesen…",
                 "truncated": "Die ersten {size} dieser Datei werden angezeigt.",
                 "unreadable": "Diese Datei konnte nicht gelesen werden."
-            }
+            },
+            "dropHint": "Dateien oder einen Ordner hier ablegen, um sie anzuhängen"
         },
         "uploadErrors": {
             "aborted": "Upload abgebrochen",

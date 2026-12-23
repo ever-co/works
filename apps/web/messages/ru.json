@@ -3053,7 +3053,8 @@
                 "openAgent": "Открыть этого Агента",
                 "extraRepos": "Также в",
                 "extraReposUpdateError": "Не удалось обновить дополнительные репозитории",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Не удалось отправить сообщение. Попробуйте снова."
             },
             "recurring": {
                 "section": "Повторяющееся расписание",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "Введите «{name}», чтобы подтвердить. Действие нельзя отменить.",
                         "deleteConfirmInput": "Название документа",
                         "deleteCancel": "Отмена",
-                        "deleteConfirm": "Удалить"
+                        "deleteConfirm": "Удалить",
+                        "duplicateFailed": "Не удалось дублировать документ. Попробуйте снова."
                     },
                     "search": {
                         "placeholder": "Поиск документов базы знаний…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "Показаны репозитории для {org}",
                     "errors": {
                         "fetchFailed": "Не удалось загрузить репозитории"
-                    }
+                    },
+                    "noDescription": "Нет описания"
                 },
                 "chooseMode": {
                     "title": "Выберите метод импорта",
@@ -15848,7 +15851,12 @@
             "increment": "Увеличить",
             "decrement": "Уменьшить",
             "yes": "Да",
-            "no": "Нет"
+            "no": "Нет",
+            "listLoadFailed": "Не удалось загрузить этот список. Попробуйте снова.",
+            "noMatches": "Нет совпадений по запросу «{query}»",
+            "nothingToChoose": "Выбирать не из чего",
+            "customValue": "Введите своё значение…",
+            "setValue": "Задать"
         },
         "theme": {
             "toggle": "Переключить тему",
@@ -15974,7 +15982,8 @@
                 "reading": "Чтение файла…",
                 "truncated": "Показаны первые {size} этого файла.",
                 "unreadable": "Не удалось прочитать этот файл."
-            }
+            },
+            "dropHint": "Перетащите файлы или папку, чтобы прикрепить их"
         },
         "uploadErrors": {
             "aborted": "Загрузка прервана",

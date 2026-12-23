@@ -3053,7 +3053,8 @@
                 "openAgent": "Abrir este Agente",
                 "extraRepos": "Também em",
                 "extraReposUpdateError": "Falha ao atualizar os repositórios adicionais",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Não foi possível enviar a mensagem. Tente novamente."
             },
             "recurring": {
                 "section": "Agenda recorrente",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "Digite \"{name}\" para confirmar. Esta ação não pode ser desfeita.",
                         "deleteConfirmInput": "Nome do documento",
                         "deleteCancel": "Cancelar",
-                        "deleteConfirm": "Excluir"
+                        "deleteConfirm": "Excluir",
+                        "duplicateFailed": "Não foi possível duplicar o documento. Tente novamente."
                     },
                     "search": {
                         "placeholder": "Pesquisar documentos da base de conhecimento…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "Mostrando repositórios para {org}",
                     "errors": {
                         "fetchFailed": "Falha ao carregar repositórios"
-                    }
+                    },
+                    "noDescription": "Sem descrição"
                 },
                 "chooseMode": {
                     "title": "Escolher Método de Importação",
@@ -15848,7 +15851,12 @@
             "increment": "Incrementar",
             "decrement": "Decrementar",
             "yes": "Sim",
-            "no": "Não"
+            "no": "Não",
+            "listLoadFailed": "Não foi possível carregar esta lista. Tente novamente.",
+            "noMatches": "Nenhum resultado para “{query}”",
+            "nothingToChoose": "Nenhuma opção disponível",
+            "customValue": "Inserir um valor personalizado…",
+            "setValue": "Aplicar"
         },
         "theme": {
             "toggle": "Alternar tema",
@@ -15974,7 +15982,8 @@
                 "reading": "Lendo arquivo…",
                 "truncated": "Mostrando os primeiros {size} deste arquivo.",
                 "unreadable": "Não foi possível ler este arquivo."
-            }
+            },
+            "dropHint": "Solte arquivos ou uma pasta para anexar"
         },
         "uploadErrors": {
             "aborted": "Envio cancelado",

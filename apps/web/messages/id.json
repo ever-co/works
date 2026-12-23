@@ -3053,7 +3053,8 @@
                 "openAgent": "Buka Agen ini",
                 "extraRepos": "Juga di",
                 "extraReposUpdateError": "Gagal memperbarui repositori tambahan",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Pesan tidak dapat dikirim. Coba lagi."
             },
             "recurring": {
                 "section": "Jadwal berulang",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "Ketik \"{name}\" untuk mengonfirmasi. Tindakan ini tidak dapat dibatalkan.",
                         "deleteConfirmInput": "Nama dokumen",
                         "deleteCancel": "Batal",
-                        "deleteConfirm": "Hapus"
+                        "deleteConfirm": "Hapus",
+                        "duplicateFailed": "Tidak dapat menduplikat dokumen. Coba lagi."
                     },
                     "search": {
                         "placeholder": "Cari dokumen Basis Pengetahuan…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "Menampilkan repositori untuk {org}",
                     "errors": {
                         "fetchFailed": "Gagal memuat repositori"
-                    }
+                    },
+                    "noDescription": "Tidak ada deskripsi"
                 },
                 "chooseMode": {
                     "title": "Pilih Metode Impor",
@@ -15848,7 +15851,12 @@
             "increment": "Tambah",
             "decrement": "Kurang",
             "yes": "Ya",
-            "no": "Tidak"
+            "no": "Tidak",
+            "listLoadFailed": "Daftar ini tidak dapat dimuat. Coba lagi.",
+            "noMatches": "Tidak ada yang cocok dengan “{query}”",
+            "nothingToChoose": "Tidak ada pilihan",
+            "customValue": "Masukkan nilai khusus…",
+            "setValue": "Terapkan"
         },
         "theme": {
             "toggle": "Ubah tema",
@@ -15974,7 +15982,8 @@
                 "reading": "Membaca berkas…",
                 "truncated": "Menampilkan {size} pertama dari berkas ini.",
                 "unreadable": "Berkas ini tidak dapat dibaca."
-            }
+            },
+            "dropHint": "Lepaskan file atau folder untuk melampirkannya"
         },
         "uploadErrors": {
             "aborted": "Unggahan dibatalkan",

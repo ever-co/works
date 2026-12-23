@@ -3053,7 +3053,8 @@
                 "openAgent": "이 에이전트 열기",
                 "extraRepos": "추가 저장소",
                 "extraReposUpdateError": "추가 저장소를 업데이트하지 못했습니다",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "메시지를 보내지 못했습니다. 다시 시도하세요."
             },
             "recurring": {
                 "section": "반복 일정",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "확인하려면 \"{name}\"을(를) 입력하세요. 되돌릴 수 없습니다.",
                         "deleteConfirmInput": "문서 이름",
                         "deleteCancel": "취소",
-                        "deleteConfirm": "삭제"
+                        "deleteConfirm": "삭제",
+                        "duplicateFailed": "문서를 복제하지 못했습니다. 다시 시도하세요."
                     },
                     "search": {
                         "placeholder": "지식 베이스 문서 검색…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "{org}의 저장소 표시 중",
                     "errors": {
                         "fetchFailed": "저장소 로드 실패"
-                    }
+                    },
+                    "noDescription": "설명 없음"
                 },
                 "chooseMode": {
                     "title": "가져오기 방법 선택",
@@ -15848,7 +15851,12 @@
             "increment": "증가",
             "decrement": "감소",
             "yes": "예",
-            "no": "아니오"
+            "no": "아니오",
+            "listLoadFailed": "이 목록을 불러오지 못했습니다. 다시 시도하세요.",
+            "noMatches": "“{query}”에 대한 일치 항목이 없습니다",
+            "nothingToChoose": "선택할 항목이 없습니다",
+            "customValue": "사용자 지정 값 입력…",
+            "setValue": "설정"
         },
         "theme": {
             "toggle": "테마 토글",
@@ -15974,7 +15982,8 @@
                 "reading": "파일 읽는 중…",
                 "truncated": "이 파일의 처음 {size}만 표시합니다.",
                 "unreadable": "이 파일을 읽을 수 없습니다."
-            }
+            },
+            "dropHint": "첨부할 파일이나 폴더를 여기에 놓으세요"
         },
         "uploadErrors": {
             "aborted": "업로드가 중단되었습니다",

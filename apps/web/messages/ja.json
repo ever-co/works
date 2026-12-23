@@ -3053,7 +3053,8 @@
                 "openAgent": "このエージェントを開く",
                 "extraRepos": "追加のリポジトリ",
                 "extraReposUpdateError": "追加のリポジトリを更新できませんでした",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "メッセージを送信できませんでした。もう一度お試しください。"
             },
             "recurring": {
                 "section": "定期的なスケジュール",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "確認のため「{name}」と入力してください。この操作は元に戻せません。",
                         "deleteConfirmInput": "ドキュメント名",
                         "deleteCancel": "キャンセル",
-                        "deleteConfirm": "削除"
+                        "deleteConfirm": "削除",
+                        "duplicateFailed": "ドキュメントを複製できませんでした。もう一度お試しください。"
                     },
                     "search": {
                         "placeholder": "ナレッジベースのドキュメントを検索…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "{org} のリポジトリを表示中",
                     "errors": {
                         "fetchFailed": "リポジトリの読み込みに失敗しました"
-                    }
+                    },
+                    "noDescription": "説明なし"
                 },
                 "chooseMode": {
                     "title": "インポート方法を選択",
@@ -15848,7 +15851,12 @@
             "increment": "増やす",
             "decrement": "減らす",
             "yes": "はい",
-            "no": "いいえ"
+            "no": "いいえ",
+            "listLoadFailed": "この一覧を読み込めませんでした。もう一度お試しください。",
+            "noMatches": "「{query}」に一致するものがありません",
+            "nothingToChoose": "選択できる項目がありません",
+            "customValue": "カスタム値を入力…",
+            "setValue": "設定"
         },
         "theme": {
             "toggle": "テーマの切り替え",
@@ -15974,7 +15982,8 @@
                 "reading": "ファイルを読み込み中…",
                 "truncated": "このファイルの最初の {size} を表示しています。",
                 "unreadable": "このファイルを読み込めませんでした。"
-            }
+            },
+            "dropHint": "ファイルまたはフォルダーをドロップして添付"
         },
         "uploadErrors": {
             "aborted": "アップロードを中止しました",

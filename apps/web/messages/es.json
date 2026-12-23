@@ -3084,7 +3084,8 @@
                 "openAgent": "Abrir este Agente",
                 "extraRepos": "También en",
                 "extraReposUpdateError": "No se pudieron actualizar los repositorios adicionales",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "No se pudo enviar el mensaje. Inténtalo de nuevo."
             },
             "recurring": {
                 "section": "Programación recurrente",
@@ -10848,7 +10849,8 @@
                         "deleteConfirmInstruction": "Escribe «{name}» para confirmar. Esta acción no se puede deshacer.",
                         "deleteConfirmInput": "Nombre del documento",
                         "deleteCancel": "Cancelar",
-                        "deleteConfirm": "Eliminar"
+                        "deleteConfirm": "Eliminar",
+                        "duplicateFailed": "No se pudo duplicar el documento. Inténtalo de nuevo."
                     },
                     "search": {
                         "placeholder": "Buscar documentos de la base de conocimiento…",
@@ -12563,7 +12565,8 @@
                     "showingOrgRepos": "Mostrando repositorios para {org}",
                     "errors": {
                         "fetchFailed": "Error al cargar repositorios"
-                    }
+                    },
+                    "noDescription": "Sin descripción"
                 },
                 "chooseMode": {
                     "title": "Elegir Método de Importación",
@@ -15847,7 +15850,12 @@
             "increment": "Incrementar",
             "decrement": "Decrementar",
             "yes": "Sí",
-            "no": "No"
+            "no": "No",
+            "listLoadFailed": "No se pudo cargar esta lista. Inténtalo de nuevo.",
+            "noMatches": "No hay resultados para «{query}»",
+            "nothingToChoose": "No hay nada que elegir",
+            "customValue": "Introduce un valor personalizado…",
+            "setValue": "Aplicar"
         },
         "theme": {
             "toggle": "Cambiar tema",
@@ -15973,7 +15981,8 @@
                 "reading": "Leyendo archivo…",
                 "truncated": "Se muestran los primeros {size} de este archivo.",
                 "unreadable": "No se pudo leer este archivo."
-            }
+            },
+            "dropHint": "Suelta archivos o una carpeta para adjuntarlos"
         },
         "uploadErrors": {
             "aborted": "Subida cancelada",

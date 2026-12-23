@@ -3053,7 +3053,8 @@
                 "openAgent": "Відкрити цього Агента",
                 "extraRepos": "Також у",
                 "extraReposUpdateError": "Не вдалося оновити додаткові репозиторії",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Не вдалося надіслати повідомлення. Спробуйте ще раз."
             },
             "recurring": {
                 "section": "Повторюване розкладання",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "Введіть «{name}», щоб підтвердити. Цю дію не можна скасувати.",
                         "deleteConfirmInput": "Назва документа",
                         "deleteCancel": "Скасувати",
-                        "deleteConfirm": "Видалити"
+                        "deleteConfirm": "Видалити",
+                        "duplicateFailed": "Не вдалося дублювати документ. Спробуйте ще раз."
                     },
                     "search": {
                         "placeholder": "Пошук документів бази знань…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "Показую репозиторії для {org}",
                     "errors": {
                         "fetchFailed": "Не вдалося завантажити репозиторії"
-                    }
+                    },
+                    "noDescription": "Немає опису"
                 },
                 "chooseMode": {
                     "title": "Оберіть метод імпорту",
@@ -15848,7 +15851,12 @@
             "increment": "Збільшити",
             "decrement": "Зменшити",
             "yes": "Так",
-            "no": "Ні"
+            "no": "Ні",
+            "listLoadFailed": "Не вдалося завантажити цей список. Спробуйте ще раз.",
+            "noMatches": "Немає збігів за запитом «{query}»",
+            "nothingToChoose": "Немає з чого вибирати",
+            "customValue": "Введіть власне значення…",
+            "setValue": "Задати"
         },
         "theme": {
             "toggle": "Перемкнути тему",
@@ -15974,7 +15982,8 @@
                 "reading": "Читання файлу…",
                 "truncated": "Показано перші {size} цього файлу.",
                 "unreadable": "Не вдалося прочитати цей файл."
-            }
+            },
+            "dropHint": "Перетягніть файли або папку, щоб прикріпити їх"
         },
         "uploadErrors": {
             "aborted": "Вивантаження перервано",

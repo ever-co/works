@@ -3053,7 +3053,8 @@
                 "openAgent": "Bu Ajanı aç",
                 "extraRepos": "Ayrıca şurada",
                 "extraReposUpdateError": "Ek depolar güncellenemedi",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Mesaj gönderilemedi. Tekrar deneyin."
             },
             "recurring": {
                 "section": "Tekrarlayan zamanlama",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "Onaylamak için \"{name}\" yazın. Bu işlem geri alınamaz.",
                         "deleteConfirmInput": "Belge adı",
                         "deleteCancel": "İptal",
-                        "deleteConfirm": "Sil"
+                        "deleteConfirm": "Sil",
+                        "duplicateFailed": "Belge çoğaltılamadı. Tekrar deneyin."
                     },
                     "search": {
                         "placeholder": "Bilgi Tabanı belgelerinde ara…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "{org} için depolar gösteriliyor",
                     "errors": {
                         "fetchFailed": "Depolar yüklenemedi"
-                    }
+                    },
+                    "noDescription": "Açıklama yok"
                 },
                 "chooseMode": {
                     "title": "İçe Aktarma Yöntemi Seç",
@@ -15848,7 +15851,12 @@
             "increment": "Artır",
             "decrement": "Azalt",
             "yes": "Evet",
-            "no": "Hayır"
+            "no": "Hayır",
+            "listLoadFailed": "Bu liste yüklenemedi. Tekrar deneyin.",
+            "noMatches": "“{query}” için eşleşme yok",
+            "nothingToChoose": "Seçilecek bir şey yok",
+            "customValue": "Özel bir değer girin…",
+            "setValue": "Ayarla"
         },
         "theme": {
             "toggle": "Tema değiştir",
@@ -15974,7 +15982,8 @@
                 "reading": "Dosya okunuyor…",
                 "truncated": "Bu dosyanın ilk {size} kısmı gösteriliyor.",
                 "unreadable": "Bu dosya okunamadı."
-            }
+            },
+            "dropHint": "Eklemek için dosyaları veya bir klasörü bırakın"
         },
         "uploadErrors": {
             "aborted": "Yükleme iptal edildi",

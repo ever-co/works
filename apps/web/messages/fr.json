@@ -3084,7 +3084,8 @@
                 "openAgent": "Ouvrir cet Agent",
                 "extraRepos": "Également dans",
                 "extraReposUpdateError": "Échec de la mise à jour des dépôts supplémentaires",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "Impossible d’envoyer le message. Réessayez."
             },
             "recurring": {
                 "section": "Calendrier récurrent",
@@ -10848,7 +10849,8 @@
                         "deleteConfirmInstruction": "Saisissez « {name} » pour confirmer. Cette action est irréversible.",
                         "deleteConfirmInput": "Nom du document",
                         "deleteCancel": "Annuler",
-                        "deleteConfirm": "Supprimer"
+                        "deleteConfirm": "Supprimer",
+                        "duplicateFailed": "Impossible de dupliquer le document. Réessayez."
                     },
                     "search": {
                         "placeholder": "Rechercher dans les documents de la base de connaissances…",
@@ -12563,7 +12565,8 @@
                     "showingOrgRepos": "Affichage des dépôts pour {org}",
                     "errors": {
                         "fetchFailed": "Échec du chargement des dépôts"
-                    }
+                    },
+                    "noDescription": "Aucune description"
                 },
                 "chooseMode": {
                     "title": "Choisir la méthode d'import",
@@ -15847,7 +15850,12 @@
             "increment": "Incrémenter",
             "decrement": "Décrémenter",
             "yes": "Oui",
-            "no": "Non"
+            "no": "Non",
+            "listLoadFailed": "Impossible de charger cette liste. Réessayez.",
+            "noMatches": "Aucun résultat pour « {query} »",
+            "nothingToChoose": "Aucun choix disponible",
+            "customValue": "Saisir une valeur personnalisée…",
+            "setValue": "Appliquer"
         },
         "theme": {
             "toggle": "Basculer le thème",
@@ -15973,7 +15981,8 @@
                 "reading": "Lecture du fichier…",
                 "truncated": "Seuls les {size} premiers de ce fichier sont affichés.",
                 "unreadable": "Impossible de lire ce fichier."
-            }
+            },
+            "dropHint": "Déposez des fichiers ou un dossier pour les joindre"
         },
         "uploadErrors": {
             "aborted": "Envoi annulé",

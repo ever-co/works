@@ -3053,7 +3053,8 @@
                 "openAgent": "เปิดเอเจนต์นี้",
                 "extraRepos": "คลังข้อมูลเพิ่มเติม",
                 "extraReposUpdateError": "อัปเดตคลังข้อมูลเพิ่มเติมไม่สำเร็จ",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "ส่งข้อความไม่สำเร็จ ลองอีกครั้ง"
             },
             "recurring": {
                 "section": "กำหนดการทำซ้ำ",
@@ -10607,7 +10608,8 @@
                         "deleteConfirmInstruction": "พิมพ์ \"{name}\" เพื่อยืนยัน การดำเนินการนี้ย้อนกลับไม่ได้",
                         "deleteConfirmInput": "ชื่อเอกสาร",
                         "deleteCancel": "ยกเลิก",
-                        "deleteConfirm": "ลบ"
+                        "deleteConfirm": "ลบ",
+                        "duplicateFailed": "ทำสำเนาเอกสารไม่สำเร็จ ลองอีกครั้ง"
                     },
                     "search": {
                         "placeholder": "ค้นหาเอกสารในฐานความรู้…",
@@ -12291,7 +12293,8 @@
                     "showingOrgRepos": "แสดงรีโพซิทอรีของ {org}",
                     "errors": {
                         "fetchFailed": "ไม่สามารถโหลดรีโพซิทอรีได้"
-                    }
+                    },
+                    "noDescription": "ไม่มีคำอธิบาย"
                 },
                 "chooseMode": {
                     "title": "เลือกวิธีนำเข้า",
@@ -15848,7 +15851,12 @@
             "increment": "เพิ่ม",
             "decrement": "ลด",
             "yes": "ใช่",
-            "no": "ไม่"
+            "no": "ไม่",
+            "listLoadFailed": "โหลดรายการนี้ไม่สำเร็จ ลองอีกครั้ง",
+            "noMatches": "ไม่พบรายการที่ตรงกับ “{query}”",
+            "nothingToChoose": "ไม่มีตัวเลือก",
+            "customValue": "ป้อนค่าที่กำหนดเอง…",
+            "setValue": "ตั้งค่า"
         },
         "theme": {
             "toggle": "สลับธีม",
@@ -15974,7 +15982,8 @@
                 "reading": "กำลังอ่านไฟล์…",
                 "truncated": "แสดง {size} แรกของไฟล์นี้",
                 "unreadable": "อ่านไฟล์นี้ไม่ได้"
-            }
+            },
+            "dropHint": "วางไฟล์หรือโฟลเดอร์เพื่อแนบ"
         },
         "uploadErrors": {
             "aborted": "ยกเลิกการอัปโหลดแล้ว",

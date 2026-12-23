@@ -3084,7 +3084,8 @@
                 "openAgent": "فتح هذا الوكيل",
                 "extraRepos": "أيضًا في",
                 "extraReposUpdateError": "فشل تحديث المستودعات الإضافية",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "postFailed": "تعذّر إرسال الرسالة. حاول مرة أخرى."
             },
             "recurring": {
                 "section": "جدول متكرر",
@@ -10848,7 +10849,8 @@
                         "deleteConfirmInstruction": "اكتب \"{name}\" للتأكيد. لا يمكن التراجع عن ذلك.",
                         "deleteConfirmInput": "اسم المستند",
                         "deleteCancel": "إلغاء",
-                        "deleteConfirm": "حذف"
+                        "deleteConfirm": "حذف",
+                        "duplicateFailed": "تعذّر تكرار المستند. حاول مرة أخرى."
                     },
                     "search": {
                         "placeholder": "البحث في مستندات قاعدة المعرفة…",
@@ -12563,7 +12565,8 @@
                     "showingOrgRepos": "عرض مستودعات {org}",
                     "errors": {
                         "fetchFailed": "فشل في تحميل المستودعات"
-                    }
+                    },
+                    "noDescription": "لا يوجد وصف"
                 },
                 "chooseMode": {
                     "title": "اختيار طريقة الاستيراد",
@@ -15847,7 +15850,12 @@
             "increment": "زيادة",
             "decrement": "نقصان",
             "yes": "نعم",
-            "no": "لا"
+            "no": "لا",
+            "listLoadFailed": "تعذّر تحميل هذه القائمة. حاول مرة أخرى.",
+            "noMatches": "لا توجد نتائج مطابقة لـ «{query}»",
+            "nothingToChoose": "لا توجد خيارات متاحة",
+            "customValue": "أدخل قيمة مخصصة…",
+            "setValue": "تعيين"
         },
         "theme": {
             "toggle": "تبديل الثيم",
@@ -15973,7 +15981,8 @@
                 "reading": "جارٍ قراءة الملف…",
                 "truncated": "يُعرض أول {size} من هذا الملف.",
                 "unreadable": "تعذّرت قراءة هذا الملف."
-            }
+            },
+            "dropHint": "أفلت الملفات أو مجلدًا لإرفاقها"
         },
         "uploadErrors": {
             "aborted": "أُلغي الرفع",
