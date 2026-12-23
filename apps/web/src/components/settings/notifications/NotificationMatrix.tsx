@@ -397,8 +397,10 @@ export function NotificationMatrix({ initialMatrix }: { initialMatrix: Notificat
     return (
         <div className="space-y-6">
             <header className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                    <h1 className="text-2xl font-semibold">{t('title')}</h1>
+                <div className="min-w-0">
+                    <h1 className="text-2xl font-semibold break-words max-sm:text-xl">
+                        {t('title')}
+                    </h1>
                     <p className="text-sm text-muted-foreground">{t('intro')}</p>
                 </div>
                 <button
