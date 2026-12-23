@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "Crea il tuo account",
-            "subtitle": "Inizia a creare lavori incredibili oggi",
+            "subtitle": "Inizia a creare Works incredibili oggi",
             "form": {
                 "name": {
                     "label": "Nome completo",
@@ -4419,7 +4419,7 @@
         },
         "header": {
             "welcome": "Bentornato, {username}!",
-            "subtitle": "Gestisci i tuoi lavori con IA e monitora le loro performance",
+            "subtitle": "Gestisci i tuoi Works con IA e monitora le loro performance",
             "onboarding": {
                 "badge": "Procedura guidata {currentStep}/{totalSteps}",
                 "dismiss": "Nascondi collegamento procedura guidata"
@@ -4455,12 +4455,12 @@
                     "title": "Suggerimenti Rapidi",
                     "tip1": "Crea il tuo primo Work cliccando sul pulsante 'Crea Work' nel cruscotto.",
                     "tip2": "Usa il generatore IA per popolare automaticamente il tuo Work con elementi rilevanti.",
-                    "tip3": "Collega il tuo account GitHub per sincronizzare e distribuire i tuoi lavori come repository.",
+                    "tip3": "Collega il tuo account GitHub per sincronizzare e distribuire i tuoi Works come repository.",
                     "tip4": "Premi ? in qualsiasi momento per riaprire questo pannello Aiuto e Risorse."
                 },
                 "shortcuts": {
                     "title": "Scorciatoie da Tastiera",
-                    "search": "Cerca lavori",
+                    "search": "Cerca Works",
                     "newWork": "Crea nuovo Work",
                     "help": "Apri aiuto",
                     "hint": "Usa Cmd su Mac o Ctrl su Windows/Linux",
@@ -4491,7 +4491,7 @@
                     "a1s2": "L’IA cerca fonti e redige elementi, categorie e tag.",
                     "a1s3": "Rivedi, poi modifica o rigenera ciò che vuoi prima di pubblicare.",
                     "q2": "Come collego GitHub?",
-                    "a2": "Collegalo per sincronizzare e distribuire i tuoi works come repository:",
+                    "a2": "Collegalo per sincronizzare e distribuire i tuoi Works come repository:",
                     "a2s1": "Apri Impostazioni → Integrazioni e fai clic su Connetti per GitHub.",
                     "a2s2": "Autorizza Ever Works e scegli un account o un’organizzazione.",
                     "a2s3": "Scegli il repository da sincronizzare o distribuire dal tuo Work.",
@@ -4603,7 +4603,7 @@
         },
         "activity": {
             "title": "Registro Attività",
-            "subtitle": "Monitora tutte le operazioni nei tuoi lavori",
+            "subtitle": "Monitora tutte le operazioni nei tuoi Works",
             "viewToggle": {
                 "log": "Registro",
                 "schedules": "Pianificazioni",
@@ -4906,7 +4906,7 @@
             },
             "kanban": {
                 "empty": "Nessuna attività qui",
-                "noWork": "Nessun lavoro",
+                "noWork": "Nessun Work",
                 "loadMore": "Carica altri {count}",
                 "columns": {
                     "pending": "In attesa",
@@ -5063,7 +5063,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "Gestisci e organizza i tuoi lavori con IA",
+            "subtitle": "Gestisci e organizza i tuoi Works con IA",
             "summary": {
                 "totalWorks": "Totale Works",
                 "generating": "In Generazione",
@@ -5071,20 +5071,20 @@
             },
             "recent": "Works",
             "viewAll": "Visualizza tutte ({count})",
-            "search": "Cerca lavori...",
+            "search": "Cerca Works...",
             "create": "Crea Work",
-            "showing": "Visualizzazione di {current} su {total} lavori",
-            "searchFailed": "Impossibile cercare lavori. Riprova.",
+            "showing": "Visualizzazione di {current} su {total} Works",
+            "searchFailed": "Impossibile cercare Works. Riprova.",
             "pagination": {
                 "previous": "Precedente",
                 "next": "Successivo"
             },
             "empty": {
-                "title": "Nessun lavoro ancora",
+                "title": "Nessun Work ancora",
                 "description": "Crea il tuo primo Work con IA per iniziare a organizzare e mostrare i tuoi contenuti.",
                 "action": "Crea il Tuo Primo Work",
                 "notFound": {
-                    "title": "Nessun lavoro trovato",
+                    "title": "Nessun Work trovato",
                     "withSearch": "Prova a modificare i termini di ricerca",
                     "withoutSearch": "Crea il tuo primo Work con IA per iniziare"
                 }
@@ -5096,7 +5096,7 @@
             "kanban": {
                 "items": "{count} elementi",
                 "noDescription": "Nessuna descrizione",
-                "empty": "Nessun lavoro qui",
+                "empty": "Nessun Work qui",
                 "loadMore": "Carica altri {count}",
                 "columns": {
                     "not_started": "Non avviato",
@@ -5300,7 +5300,7 @@
             },
             "data": {
                 "exportTitle": "Esporta dati",
-                "exportDescription": "Scarica i dati del tuo account inclusi lavori, impostazioni dei plugin e informazioni del profilo come file JSON.",
+                "exportDescription": "Scarica i dati del tuo account inclusi Works, impostazioni dei plugin e informazioni del profilo come file JSON.",
                 "includeSecrets": "Includi impostazioni segrete (chiavi API, token) — esportate come valori mascherati",
                 "secretsWarning": "Le impostazioni segrete verranno esportate come valori mascherati. Dovrai sostituirle manualmente con credenziali reali prima dell'importazione.",
                 "sections": {
@@ -5317,7 +5317,7 @@
                 "exportSuccess": "Dati esportati con successo",
                 "exportError": "Errore nell'esportazione dei dati",
                 "importTitle": "Importa dati",
-                "importDescription": "Importa dati da un file JSON esportato precedentemente. Puoi risolvere i conflitti per i lavori con slug corrispondenti.",
+                "importDescription": "Importa dati da un file JSON esportato precedentemente. Puoi risolvere i conflitti per i Works con slug corrispondenti.",
                 "importButton": "Importa dati",
                 "syncTitle": "Sincronizzazione GitHub",
                 "syncDescription": "Sincronizza la configurazione del tuo account con un repository GitHub privato per backup e migrazione tra istanze.",
@@ -5549,8 +5549,8 @@
                 "subtitle": "Collega i tuoi account esterni per funzionalità avanzate",
                 "github": {
                     "name": "GitHub",
-                    "connected": "Crea e gestisci lavori con repository GitHub",
-                    "disconnected": "Connettiti per creare lavori da repository",
+                    "connected": "Crea e gestisci Works con repository GitHub",
+                    "disconnected": "Connettiti per creare Works da repository",
                     "scopes": "Ambiti",
                     "organizations": "Organizzazioni collegate",
                     "organizationsHint": "Usa Riconnetti per concedere accesso a organizzazioni aggiuntive",
@@ -7432,8 +7432,8 @@
             "views": "{count} visualizzazioni",
             "updated": "Aggiornato {date}",
             "viewAction": "Visualizza →",
-            "openingTitle": "Apertura lavori",
-            "openingMessage": "Preparazione del tuo lavoro. I dettagli si apriranno a breve. Rimani su questa pagina.",
+            "openingTitle": "Apertura del Work",
+            "openingMessage": "Preparazione del tuo Work. I dettagli si apriranno a breve. Rimani su questa pagina.",
             "statusPopup": {
                 "errorTitle": "Generazione non riuscita",
                 "warningsTitle": "Completato con avvisi",
@@ -7696,7 +7696,7 @@
                     },
                     "ownerClaim": {
                         "label": "Proprietario (rivendicazione)",
-                        "description": "Trasferisce la proprietà del lavoro all'accettazione.",
+                        "description": "Trasferisce la proprietà del Work all'accettazione.",
                         "usernameLabel": "Nome utente presso il fornitore (ad es. login GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Indirizzo email (facoltativo)",
@@ -9867,8 +9867,8 @@
                         "lastUpdated": "Ultimo aggiornamento",
                         "lastChecked": "Ultimo controllo",
                         "lastError": "Ultimo errore",
-                        "inheritedState": "Questo lavoro sta ereditando il tuo modello predefinito corrente.",
-                        "explicitState": "Questo lavoro è fissato su una selezione esplicita di modello.",
+                        "inheritedState": "Questo Work sta ereditando il tuo modello predefinito corrente.",
+                        "explicitState": "Questo Work è fissato su una selezione esplicita di modello.",
                         "originStandard": "Standard",
                         "originForked": "Forkato",
                         "originCustomUrl": "URL personalizzato",
@@ -12266,7 +12266,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} non connesso",
-                    "subtitle": "Collega il tuo account {provider} per creare lavori",
+                    "subtitle": "Collega il tuo account {provider} per creare Works",
                     "connectButton": "Collega {provider}",
                     "connectingButton": "Connessione in corso..."
                 }
@@ -12286,7 +12286,7 @@
             },
             "settings": {
                 "title": "Connessioni Provider Git",
-                "subtitle": "Collega i tuoi account provider git per importare repository, creare lavori e gestire i tuoi progetti.",
+                "subtitle": "Collega i tuoi account provider git per importare repository, creare Works e gestire i tuoi progetti.",
                 "connectedCount": "{count, plural, =0 {Nessun provider connesso} =1 {1 provider connesso} other {# provider connessi}}",
                 "noProvidersConnected": "Nessun provider connesso",
                 "canImport": "Puoi importare e gestire repository",
@@ -12317,7 +12317,7 @@
                 "subtitle": "Configura i provider di deployment nelle Impostazioni Plugin",
                 "connected": "Connesso",
                 "notConnected": "Non Connesso",
-                "connectedMessage": "Il tuo provider di deployment è configurato. Ora puoi distribuire i lavori.",
+                "connectedMessage": "Il tuo provider di deployment è configurato. Ora puoi distribuire i Works.",
                 "disconnect": "Disconnetti",
                 "disconnecting": "Rimozione in corso...",
                 "apiTokenLabel": "Token API",
@@ -12355,15 +12355,15 @@
                 "title": "Notifiche Email",
                 "workUpdates": {
                     "label": "Aggiornamenti dei Works",
-                    "description": "Ricevi notifiche sugli aggiornamenti importanti dei tuoi lavori"
+                    "description": "Ricevi notifiche sugli aggiornamenti importanti dei tuoi Works"
                 },
                 "newItems": {
                     "label": "Nuovi Elementi",
-                    "description": "Ricevi notifiche quando nuovi elementi vengono aggiunti ai tuoi lavori"
+                    "description": "Ricevi notifiche quando nuovi elementi vengono aggiunti ai tuoi Works"
                 },
                 "weeklyDigest": {
                     "label": "Riepilogo Settimanale",
-                    "description": "Ricevi un riepilogo settimanale dell'attività dei tuoi lavori"
+                    "description": "Ricevi un riepilogo settimanale dell'attività dei tuoi Works"
                 },
                 "marketing": {
                     "label": "Marketing & Promozioni",
@@ -12378,7 +12378,7 @@
                 },
                 "comments": {
                     "label": "Commenti",
-                    "description": "Ricevi notifiche sui commenti ai tuoi lavori"
+                    "description": "Ricevi notifiche sui commenti ai tuoi Works"
                 },
                 "mentions": {
                     "label": "Menzioni",
@@ -12852,7 +12852,7 @@
             "subtitle": "Azioni irreversibili e distruttive",
             "export": {
                 "title": "Esporta i Tuoi Dati",
-                "subtitle": "Scarica tutti i tuoi lavori, elementi e impostazioni",
+                "subtitle": "Scarica tutti i tuoi Works, elementi e impostazioni",
                 "action": "Esporta Dati (Prossimamente)"
             },
             "delete": {
@@ -12862,7 +12862,7 @@
                 "confirmTitle": "⚠️ Questo eliminerà permanentemente:",
                 "confirmItems": [
                     "Il tuo account e profilo",
-                    "Tutti i tuoi lavori",
+                    "Tutti i tuoi Works",
                     "Tutti gli elementi e dati dei Works",
                     "Chiavi API e integrazioni",
                     "Tutti i siti web associati"
@@ -12887,7 +12887,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "Crea lavori con linguaggio naturale",
+            "subtitle": "Crea Works con linguaggio naturale",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "Chiedi come creare Works, generare contenuti o organizzare i tuoi dati.",
             "disclosure": "Stai chattando con l'assistente SI di Ever. Può commettere errori. Conserviamo questa conversazione finché non la elimini.",
@@ -12895,7 +12895,7 @@
             "welcomeMessage": "Ciao! Posso aiutarti a creare Works usando linguaggio naturale. Chiedi qualcosa come \"Crea un Work per tool AI\" o descrivi ciò di cui hai bisogno.",
             "capabilities": {
                 "workCreation": "Creazione di Work",
-                "workCreationDesc": "Costruisci lavori da descrizioni in linguaggio naturale",
+                "workCreationDesc": "Costruisci Works da descrizioni in linguaggio naturale",
                 "webResearch": "Ricerca Web",
                 "webResearchDesc": "Cerca e raccogli dati da tutto il web",
                 "contentGeneration": "Generazione Contenuti",
@@ -12930,34 +12930,34 @@
             "selectProvider": "Provider",
             "notConfigured": "Non configurato",
             "gitNotConnected": "Provider Git non connesso",
-            "gitNotConnectedDesc": "Collega il tuo provider git per creare e gestire lavori.",
+            "gitNotConnectedDesc": "Collega il tuo provider git per creare e gestire Works.",
             "connectGithub": "Collega GitHub",
             "gitConnectedAs": "Connesso come {username} tramite {provider}",
             "deployNotConfigured": "Provider Deploy non configurato",
-            "deployNotConfiguredDesc": "Configura un provider di deployment per pubblicare i siti web dei tuoi lavori.",
+            "deployNotConfiguredDesc": "Configura un provider di deployment per pubblicare i siti web dei tuoi Works.",
             "configureDeployProvider": "Configura Provider Deploy",
             "deployConfigured": "Provider Deploy configurato ({provider})",
             "opened": "Aperto",
             "toolLabels": {
-                "listWorks": "Recupero dei lavori",
-                "getWorkDetails": "Caricamento del lavoro",
+                "listWorks": "Recupero dei Works",
+                "getWorkDetails": "Caricamento del Work",
                 "getStats": "Caricamento delle statistiche",
                 "getWorkItemsSummary": "Caricamento del riepilogo degli elementi",
                 "getWorkConfig": "Caricamento della configurazione",
                 "getGenerationHistory": "Caricamento della cronologia",
                 "getScheduleStatus": "Verifica della pianificazione",
-                "syncWork": "Sincronizzazione del lavoro",
+                "syncWork": "Sincronizzazione del Work",
                 "checkGitConnection": "Verifica di Git",
                 "checkDeployConnection": "Verifica della connessione di deploy",
                 "listGitProviders": "Verifica dei provider",
                 "listAvailablePipelines": "Caricamento delle pipeline",
-                "createWorkManual": "Creazione del lavoro",
-                "createWorkWithAI": "Creazione del lavoro con IA",
-                "importWork": "Importazione del lavoro",
+                "createWorkManual": "Creazione del Work",
+                "createWorkWithAI": "Creazione del Work con IA",
+                "importWork": "Importazione del Work",
                 "analyzeImportSource": "Analisi del repository",
                 "inspectAppSource": "Verifica del repository",
-                "updateWork": "Aggiornamento del lavoro",
-                "deleteWork": "Eliminazione del lavoro",
+                "updateWork": "Aggiornamento del Work",
+                "deleteWork": "Eliminazione del Work",
                 "addItem": "Aggiunta dell'elemento",
                 "removeItem": "Rimozione dell'elemento",
                 "updateItem": "Aggiornamento dell'elemento",
@@ -12972,7 +12972,7 @@
                 "cancelSchedule": "Annullamento della pianificazione",
                 "webSearch": "Ricerca sul web",
                 "getUserInfo": "Caricamento del profilo utente",
-                "suggestWorks": "Ricerca di idee per nuovi lavori",
+                "suggestWorks": "Ricerca di idee per nuovi Works",
                 "navigate": "Apertura della pagina",
                 "reloadPage": "Aggiornamento della pagina"
             },
@@ -13006,7 +13006,7 @@
             "historyYesterday": "Ieri",
             "historyDaysAgo": "{days}g fa",
             "suggestions": {
-                "s1": "Mostra i miei lavori",
+                "s1": "Mostra i miei Works",
                 "s2": "Crea un Work per tool AI",
                 "s3": "Controlla la mia connessione git",
                 "s4": "Mostra le mie statistiche"
@@ -13146,7 +13146,7 @@
             "enabled": "Abilitato",
             "disabled": "Disabilitato",
             "enable": "Abilita",
-            "enableDescription": "Configura come questo plugin è abilitato nei tuoi lavori.",
+            "enableDescription": "Configura come questo plugin è abilitato nei tuoi Works.",
             "disable": "Disabilita",
             "settings": "Impostazioni",
             "saveSettings": "Salva impostazioni",
@@ -13183,10 +13183,10 @@
                 "pipeline": "Pipeline"
             },
             "alwaysEnabled": "Sempre abilitato",
-            "disableWarning": "Disabilitare questo plugin lo disabiliterà anche in tutti i tuoi lavori",
+            "disableWarning": "Disabilitare questo plugin lo disabiliterà anche in tutti i tuoi Works",
             "cannotDisableSystem": "I plugin di sistema non possono essere disabilitati",
             "disableFailed": "Impossibile disabilitare il plugin",
-            "autoEnableForWorks": "Abilita anche per tutti i lavori",
+            "autoEnableForWorks": "Abilita anche per tutti i Works",
             "autoEnableForWorksDescription": "Questo plugin sarà automaticamente attivo in tutti i tuoi Works. Puoi comunque disabilitarlo per singolo Work.",
             "confirmDisable": "Conferma disabilitazione",
             "cancel": "Annulla",
@@ -15044,7 +15044,7 @@
             "backToHome": "Torna alla home",
             "feature": {
                 "title": "Crea Works con l'IA",
-                "subtitle": "Crea lavori belli e ricercabili in pochi minuti usando linguaggio naturale. Nessuna programmazione richiesta.",
+                "subtitle": "Crea Works belli e ricercabili in pochi minuti usando linguaggio naturale. Nessuna programmazione richiesta.",
                 "badge": "Potenziato dall'IA",
                 "benefits": {
                     "ai": {
@@ -15188,7 +15188,7 @@
             "deleteSuccess": "Work eliminato con successo",
             "deletePending": "Eliminazione in corso… L'App viene rimossa da dove è in esecuzione. Il Work scomparirà al termine.",
             "deleteFailed": "Impossibile eliminare il Work",
-            "fetchFailed": "Impossibile recuperare lavori",
+            "fetchFailed": "Impossibile recuperare Works",
             "organization": {
                 "requiredWhenOwnerProvided": "L'organizzazione deve essere abilitata quando è fornito il proprietario"
             },

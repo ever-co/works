@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "إنشاء حسابك",
-            "subtitle": "ابدأ في بناء أعمال رائعة اليوم",
+            "subtitle": "ابدأ في بناء Works رائعة اليوم",
             "form": {
                 "name": {
                     "label": "الاسم الكامل",
@@ -4450,7 +4450,7 @@
         },
         "header": {
             "welcome": "مرحباً بعودتك، {username}!",
-            "subtitle": "إدارة أعمالك المدعومة بالذكاء الاصطناعي وتتبع أدائها",
+            "subtitle": "إدارة الـ Works الخاصة بك المدعومة بالذكاء الاصطناعي وتتبع أدائها",
             "onboarding": {
                 "badge": "الإرشاد {currentStep}/{totalSteps}",
                 "dismiss": "إخفاء اختصار الإرشاد"
@@ -4486,12 +4486,12 @@
                     "title": "نصائح سريعة",
                     "tip1": "أنشئ أول Work لك بالنقر على زر 'إنشاء Work' في لوحة التحكم.",
                     "tip2": "استخدم مولّد الذكاء الاصطناعي لملء الـ Work الخاص بك تلقائيًا بالعناصر ذات الصلة.",
-                    "tip3": "ربط حساب GitHub الخاص بك لمزامنة ونشر أعمالك كمستودعات.",
+                    "tip3": "اربط حساب GitHub الخاص بك لمزامنة الـ Works الخاصة بك ونشرها كمستودعات.",
                     "tip4": "اضغط على ? في أي وقت لإعادة فتح لوحة المساعدة والموارد هذه."
                 },
                 "shortcuts": {
                     "title": "اختصارات لوحة المفاتيح",
-                    "search": "البحث في الأعمال",
+                    "search": "البحث في الـ Works",
                     "newWork": "إنشاء Work جديد",
                     "help": "فتح المساعدة",
                     "hint": "استخدم Cmd على Mac أو Ctrl على Windows/Linux",
@@ -4522,7 +4522,7 @@
                     "a1s2": "يبحث الذكاء الاصطناعي في المصادر ويصيغ العناصر والفئات والوسوم.",
                     "a1s3": "راجِع، ثم عدِّل أو أعِد التوليد لأي شيء قبل النشر.",
                     "q2": "كيف أربط GitHub؟",
-                    "a2": "اربطه لمزامنة أعمالك (works) ونشرها كمستودعات:",
+                    "a2": "اربطه لمزامنة الـ Works الخاصة بك ونشرها كمستودعات:",
                     "a2s1": "افتح الإعدادات ← التكاملات وانقر على ربط في GitHub.",
                     "a2s2": "امنح الإذن لـ Ever Works واختر حسابًا أو مؤسسة.",
                     "a2s3": "اختر المستودع للمزامنة أو النشر من عملك (Work).",
@@ -4844,7 +4844,7 @@
         },
         "activity": {
             "title": "النشاط",
-            "subtitle": "تتبع جميع العمليات عبر أعمالك",
+            "subtitle": "تتبع جميع العمليات عبر الـ Works الخاصة بك",
             "viewToggle": {
                 "log": "السجل",
                 "schedules": "الجداول الزمنية",
@@ -5147,7 +5147,7 @@
             },
             "kanban": {
                 "empty": "لا توجد أنشطة هنا",
-                "noWork": "لا يوجد عمل",
+                "noWork": "لا يوجد Work",
                 "loadMore": "تحميل {count} المزيد",
                 "columns": {
                     "pending": "قيد الانتظار",
@@ -5304,7 +5304,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "إدارة وتنظيم أعمالك المدعومة بالذكاء الاصطناعي",
+            "subtitle": "إدارة وتنظيم الـ Works الخاصة بك المدعومة بالذكاء الاصطناعي",
             "summary": {
                 "totalWorks": "إجمالي الـ Works",
                 "generating": "جار التوليد",
@@ -5313,20 +5313,20 @@
             "recent": "Works",
             "add": "إضافة",
             "viewAll": "عرض الكل ({count})",
-            "search": "البحث في الأعمال...",
+            "search": "البحث في الـ Works...",
             "create": "إنشاء Work",
-            "showing": "عرض {current} من {total} عمل",
-            "searchFailed": "فشل في البحث في الأعمال. يرجى المحاولة مرة أخرى.",
+            "showing": "عرض {current} من {total} Works",
+            "searchFailed": "فشل البحث في الـ Works. يرجى المحاولة مرة أخرى.",
             "pagination": {
                 "previous": "السابق",
                 "next": "التالي"
             },
             "empty": {
-                "title": "لا توجد أعمال بعد",
+                "title": "لا توجد Works بعد",
                 "description": "أنشئ أول Work لك مدعوم بالذكاء الاصطناعي لبدء تنظيم وعرض محتواك.",
                 "action": "إنشاء أول Work لك",
                 "notFound": {
-                    "title": "لم يتم العثور على أعمال",
+                    "title": "لم يتم العثور على Works",
                     "withSearch": "جرب تعديل مصطلحات البحث",
                     "withoutSearch": "أنشئ أول Work لك مدعوم بالذكاء الاصطناعي لبدء العمل"
                 }
@@ -5338,7 +5338,7 @@
             "kanban": {
                 "items": "{count} عناصر",
                 "noDescription": "لا يوجد وصف",
-                "empty": "لا توجد أعمال هنا",
+                "empty": "لا توجد Works هنا",
                 "loadMore": "تحميل {count} المزيد",
                 "columns": {
                     "not_started": "لم يبدأ",
@@ -5541,7 +5541,7 @@
             },
             "data": {
                 "exportTitle": "تصدير البيانات",
-                "exportDescription": "تحميل بيانات حسابك بما في ذلك الأعمال، إعدادات الإضافات، ومعلومات الملف الشخصي كملف JSON.",
+                "exportDescription": "تنزيل بيانات حسابك، بما في ذلك الـ Works وإعدادات الإضافات ومعلومات الملف الشخصي، كملف JSON.",
                 "includeSecrets": "تضمين الإعدادات السرية (مفاتيح API، الرموز) — يتم تصديرها كقيم مقنعة",
                 "secretsWarning": "ستُصدر الإعدادات السرية كقيم مقنعة. ستحتاج إلى استبدالها يدويًا بالبيانات الاعتمادية الحقيقية قبل الاستيراد.",
                 "sections": {
@@ -5558,7 +5558,7 @@
                 "exportSuccess": "تم تصدير البيانات بنجاح",
                 "exportError": "فشل في تصدير البيانات",
                 "importTitle": "استيراد البيانات",
-                "importDescription": "استيراد بيانات من ملف JSON تم تصديره سابقًا. يمكنك حل التعارضات للأعمال ذات الـ slugs المطابقة.",
+                "importDescription": "استيراد بيانات من ملف JSON تم تصديره سابقًا. يمكنك حل التعارضات للـ Works ذات المعرّفات (slugs) المتطابقة.",
                 "importButton": "استيراد البيانات",
                 "syncTitle": "مزامنة GitHub",
                 "syncDescription": "مزامنة تكوين حسابك مع مستودع GitHub خاص للنسخ الاحتياطي والانتقال بين النسخ.",
@@ -5790,8 +5790,8 @@
                 "subtitle": "ربط حساباتك الخارجية لتحسين الوظائف",
                 "github": {
                     "name": "GitHub",
-                    "connected": "إنشاء وإدارة الأعمال بمستودعات GitHub",
-                    "disconnected": "ربط لإنشاء أعمال من المستودعات",
+                    "connected": "إنشاء وإدارة الـ Works بمستودعات GitHub",
+                    "disconnected": "اربط حسابك لإنشاء Works من المستودعات",
                     "scopes": "النطاقات",
                     "organizations": "المنظمات المتصلة",
                     "organizationsHint": "استخدم إعادة الربط لمنح الوصول إلى منظمات إضافية",
@@ -7673,8 +7673,8 @@
             "views": "{count} مشاهدات",
             "updated": "تم التحديث {date}",
             "viewAction": "عرض →",
-            "openingTitle": "فتح العمل",
-            "openingMessage": "جارٍ تحضير عملك. ستُفتح التفاصيل قريبًا. ابقَ في هذه الصفحة.",
+            "openingTitle": "جارٍ فتح الـ Work",
+            "openingMessage": "جارٍ تحضير الـ Work الخاص بك. ستُفتح التفاصيل قريبًا. ابقَ في هذه الصفحة.",
             "statusPopup": {
                 "errorTitle": "فشل الإنشاء",
                 "warningsTitle": "اكتمل مع تحذيرات",
@@ -7937,7 +7937,7 @@
                     },
                     "ownerClaim": {
                         "label": "مالك (مطالبة)",
-                        "description": "نقل ملكية العمل عند القبول.",
+                        "description": "نقل ملكية الـ Work عند القبول.",
                         "usernameLabel": "اسم المستخدم لدى المزود (مثل اسم الدخول في GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "عنوان البريد الإلكتروني (اختياري)",
@@ -10108,8 +10108,8 @@
                         "lastUpdated": "آخر تحديث",
                         "lastChecked": "آخر فحص",
                         "lastError": "آخر خطأ",
-                        "inheritedState": "هذا العمل يرث القالب الافتراضي الحالي الخاص بك.",
-                        "explicitState": "هذا العمل مثبت على اختيار قالب صريح.",
+                        "inheritedState": "هذا الـ Work يرث القالب الافتراضي الحالي الخاص بك.",
+                        "explicitState": "هذا الـ Work مثبّت على قالب تم اختياره صراحةً.",
                         "originStandard": "قياسي",
                         "originForked": "مُشَتّت",
                         "originCustomUrl": "عنوان URL مخصص",
@@ -11986,7 +11986,7 @@
                 "slugHelp": "معرّف صديق لـ URL. يتم إنشاؤه تلقائيًا من الاسم — عدّل لتجاوزه.",
                 "slugChecking": "جارٍ التحقق من التوفر…",
                 "slugAvailable": "{slug} متاح",
-                "slugTakenName": "{slug} موجود بالفعل في أعمالك",
+                "slugTakenName": "{slug} موجود بالفعل في الـ Works الخاصة بك",
                 "slugUseSuggestion": "استخدم {suggestion}",
                 "slugCheckError": "تعذّر التحقق من التوفر — لا يزال بإمكانك المتابعة",
                 "githubRequired": "يرجى ربط حساب GitHub الخاص بك أولاً.",
@@ -12043,7 +12043,7 @@
                     "unconfiguredProviders": "{providers} غير مُهيأ. قم بزيارة الإعدادات → الإضافات للتهيئة قبل التوليد.",
                     "nameRequired": "اسم الـ Work مطلوب",
                     "slugRequired": "معرف الـ Work مطلوب",
-                    "slugTaken": "هذا المُعرّف موجود بالفعل في أعمالك. اختر غيره.",
+                    "slugTaken": "هذا المُعرّف موجود بالفعل في الـ Works الخاصة بك. اختر غيره.",
                     "slugTooLong": "يمكن أن يصل طول المُعرّف إلى {max} حرفًا كحد أقصى. اختصره.",
                     "descriptionRequired": "وصف الـ Work مطلوب",
                     "githubRequired": "يرجى ربط حساب GitHub الخاص بك أولاً.",
@@ -12506,7 +12506,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} غير متصل",
-                    "subtitle": "ربط حساب {provider} الخاص بك لإنشاء الأعمال",
+                    "subtitle": "اربط حساب {provider} الخاص بك لإنشاء Works",
                     "connectButton": "ربط {provider}",
                     "connectingButton": "جاري الربط..."
                 }
@@ -12526,7 +12526,7 @@
             },
             "settings": {
                 "title": "اتصالات مزود Git",
-                "subtitle": "ربط حسابات مزودي git الخاصة بك لاستيراد المستودعات، وإنشاء الأعمال، وإدارة مشاريعك.",
+                "subtitle": "اربط حسابات مزودي Git الخاصة بك لاستيراد المستودعات وإنشاء Works وإدارة مشاريعك.",
                 "connectedCount": "{count, plural, =0 {لا توجد مزودات متصلة} one {مزود واحد متصل} two {مزودان متصلان} few {# مزودات متصلة} many {# مزودًا متصلًا} other {# مزود متصل}}",
                 "noProvidersConnected": "لا توجد مزودات متصلة",
                 "canImport": "يمكنك استيراد وإدارة المستودعات",
@@ -12557,7 +12557,7 @@
                 "subtitle": "تكوين مزودي النشر في إعدادات الإضافات",
                 "connected": "متصل",
                 "notConnected": "غير متصل",
-                "connectedMessage": "تم تكوين مزود النشر الخاص بك. يمكنك الآن نشر الأعمال.",
+                "connectedMessage": "تم تكوين مزود النشر الخاص بك. يمكنك الآن نشر الـ Works.",
                 "disconnect": "فصل الاتصال",
                 "disconnecting": "جاري الإزالة...",
                 "apiTokenLabel": "رمز واجهة برمجة التطبيقات",
@@ -12595,15 +12595,15 @@
                 "title": "إشعارات البريد الإلكتروني",
                 "workUpdates": {
                     "label": "تحديثات الـ Work",
-                    "description": "احصل على إشعارات حول التحديثات المهمة لأعمالك"
+                    "description": "احصل على إشعارات حول التحديثات المهمة للـ Works الخاصة بك"
                 },
                 "newItems": {
                     "label": "عناصر جديدة",
-                    "description": "احصل على إشعارات عند إضافة عناصر جديدة إلى أعمالك"
+                    "description": "احصل على إشعارات عند إضافة عناصر جديدة إلى الـ Works الخاصة بك"
                 },
                 "weeklyDigest": {
                     "label": "ملخص أسبوعي",
-                    "description": "تلقي ملخص أسبوعي لنشاط عملك"
+                    "description": "تلقَّ ملخصًا أسبوعيًا لنشاط الـ Works الخاصة بك"
                 },
                 "marketing": {
                     "label": "التسويق والعروض الترويجية",
@@ -12618,7 +12618,7 @@
                 },
                 "comments": {
                     "label": "التعليقات",
-                    "description": "احصل على إشعارات حول التعليقات على أعمالك"
+                    "description": "احصل على إشعارات حول التعليقات على الـ Works الخاصة بك"
                 },
                 "mentions": {
                     "label": "الإشارات",
@@ -13092,7 +13092,7 @@
             "subtitle": "إجراءات غير قابلة للعكس ومدمرة",
             "export": {
                 "title": "تصدير بياناتك",
-                "subtitle": "تنزيل جميع أعمالك وعناصرك وإعداداتك",
+                "subtitle": "تنزيل جميع الـ Works والعناصر والإعدادات الخاصة بك",
                 "action": "تصدير البيانات (قريبًا)"
             },
             "delete": {
@@ -13102,7 +13102,7 @@
                 "confirmTitle": "⚠️ سيتم حذف هذا نهائيًا:",
                 "confirmItems": [
                     "حسابك وملفك الشخصي",
-                    "جميع أعمالك",
+                    "جميع الـ Works الخاصة بك",
                     "جميع عناصر الـ Works وبياناتها",
                     "مفاتيح واجهات برمجة التطبيقات والتكاملات",
                     "جميع المواقع المرتبطة"
@@ -13127,7 +13127,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "إنشاء الأعمال بلغة طبيعية",
+            "subtitle": "إنشاء Works بلغة طبيعية",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "اسأل عن إنشاء الـ Works وتوليد المحتوى وتنظيم بياناتك.",
             "disclosure": "أنت تتحدث مع مساعد SI من Ever. قد يخطئ. نحتفظ بهذه المحادثة إلى أن تحذفها.",
@@ -13135,7 +13135,7 @@
             "welcomeMessage": "مرحبًا! يمكنني مساعدتك في إنشاء الـ Works بلغة طبيعية. اطلب شيئًا مثل \"إنشاء Work لأدوات الذكاء الاصطناعي\" أو صف ما تحتاجه.",
             "capabilities": {
                 "workCreation": "إنشاء الـ Works",
-                "workCreationDesc": "بناء الأعمال من وصفات بلغة طبيعية",
+                "workCreationDesc": "بناء Works من أوصاف مكتوبة بلغة طبيعية",
                 "webResearch": "البحث على الويب",
                 "webResearchDesc": "البحث وجمع البيانات من جميع أنحاء الويب",
                 "contentGeneration": "توليد المحتوى",
@@ -13170,34 +13170,34 @@
             "selectProvider": "المزود",
             "notConfigured": "غير مكوّن",
             "gitNotConnected": "مزود Git غير متصل",
-            "gitNotConnectedDesc": "ربط مزود Git الخاص بك لإنشاء وإدارة الأعمال.",
+            "gitNotConnectedDesc": "اربط مزود Git الخاص بك لإنشاء الـ Works وإدارتها.",
             "connectGithub": "ربط GitHub",
             "gitConnectedAs": "متصل كـ {username} عبر {provider}",
             "deployNotConfigured": "مزود النشر غير مكوّن",
-            "deployNotConfiguredDesc": "تكوين مزود نشر لنشر مواقع أعمالك.",
+            "deployNotConfiguredDesc": "كوّن مزود نشر لنشر مواقع الـ Works الخاصة بك.",
             "configureDeployProvider": "تكوين مزود النشر",
             "deployConfigured": "مزود النشر مكوّن ({provider})",
             "opened": "مفتوح",
             "toolLabels": {
-                "listWorks": "جارٍ جلب الأعمال",
-                "getWorkDetails": "جارٍ تحميل العمل",
+                "listWorks": "جارٍ جلب الـ Works",
+                "getWorkDetails": "جارٍ تحميل الـ Work",
                 "getStats": "جارٍ تحميل الإحصاءات",
                 "getWorkItemsSummary": "جارٍ تحميل ملخص العناصر",
                 "getWorkConfig": "جارٍ تحميل الإعدادات",
                 "getGenerationHistory": "جارٍ تحميل السجل",
                 "getScheduleStatus": "جارٍ التحقق من الجدولة",
-                "syncWork": "جارٍ مزامنة العمل",
+                "syncWork": "جارٍ مزامنة الـ Work",
                 "checkGitConnection": "جارٍ التحقق من Git",
                 "checkDeployConnection": "جارٍ التحقق من اتصال النشر",
                 "listGitProviders": "جارٍ التحقق من المزودين",
                 "listAvailablePipelines": "جارٍ تحميل خطوط المعالجة",
-                "createWorkManual": "جارٍ إنشاء العمل",
-                "createWorkWithAI": "جارٍ إنشاء العمل بالذكاء الاصطناعي",
-                "importWork": "جارٍ استيراد العمل",
+                "createWorkManual": "جارٍ إنشاء الـ Work",
+                "createWorkWithAI": "جارٍ إنشاء الـ Work بالذكاء الاصطناعي",
+                "importWork": "جارٍ استيراد الـ Work",
                 "analyzeImportSource": "جارٍ تحليل المستودع",
                 "inspectAppSource": "جارٍ فحص المستودع",
-                "updateWork": "جارٍ تحديث العمل",
-                "deleteWork": "جارٍ حذف العمل",
+                "updateWork": "جارٍ تحديث الـ Work",
+                "deleteWork": "جارٍ حذف الـ Work",
                 "addItem": "جارٍ إضافة العنصر",
                 "removeItem": "جارٍ إزالة العنصر",
                 "updateItem": "جارٍ تحديث العنصر",
@@ -13212,7 +13212,7 @@
                 "cancelSchedule": "جارٍ إلغاء الجدولة",
                 "webSearch": "جارٍ البحث على الويب",
                 "getUserInfo": "جارٍ تحميل الملف الشخصي",
-                "suggestWorks": "جارٍ البحث عن أفكار لأعمال جديدة",
+                "suggestWorks": "جارٍ البحث عن أفكار لـ Works جديدة",
                 "navigate": "جارٍ الانتقال",
                 "reloadPage": "جارٍ تحديث الصفحة"
             },
@@ -13246,7 +13246,7 @@
             "historyYesterday": "أمس",
             "historyDaysAgo": "منذ {days} أيام",
             "suggestions": {
-                "s1": "عرض أعمالي",
+                "s1": "عرض الـ Works الخاصة بي",
                 "s2": "إنشاء Work لأدوات الذكاء الاصطناعي",
                 "s3": "التحقق من اتصال git الخاص بي",
                 "s4": "عرض إحصائياتي"
@@ -13386,7 +13386,7 @@
             "enabled": "مُفعّل",
             "disabled": "مُعَطَّل",
             "enable": "تفعيل",
-            "enableDescription": "قم بتكوين كيفية تفعيل هذه الملحقة عبر أعمالك.",
+            "enableDescription": "قم بتكوين كيفية تفعيل هذه الملحقة عبر الـ Works الخاصة بك.",
             "disable": "إلغاء التفعيل",
             "settings": "الإعدادات",
             "saveSettings": "حفظ الإعدادات",
@@ -13423,10 +13423,10 @@
                 "pipeline": "خط الأنابيب"
             },
             "alwaysEnabled": "مُفعّل دائمًا",
-            "disableWarning": "إلغاء تفعيل هذه الملحقة سيؤدي أيضًا إلى إلغاء تفعيلها في جميع أعمالك",
+            "disableWarning": "إلغاء تفعيل هذه الملحقة سيؤدي أيضًا إلى إلغاء تفعيلها في جميع الـ Works الخاصة بك",
             "cannotDisableSystem": "لا يمكن إلغاء تفعيل الملحقات النظامية",
             "disableFailed": "فشل في إلغاء تفعيل الملحقة",
-            "autoEnableForWorks": "تفعيل أيضًا لجميع الأعمال",
+            "autoEnableForWorks": "التفعيل أيضًا لجميع الـ Works",
             "autoEnableForWorksDescription": "ستكون هذه الملحقة نشطة تلقائيًا في جميع الـ Works الخاصة بك. لا يزال بإمكانك إلغاء تفعيلها في كل Work على حدة.",
             "confirmDisable": "تأكيد إلغاء التفعيل",
             "cancel": "إلغاء",
@@ -13537,7 +13537,7 @@
             },
             "stats": {
                 "defaultLabel": "الافتراضي النشط",
-                "defaultHint": "تبدأ الأعمال الجديدة من هذا القالب ما لم تقم بتجاوزه لكل عمل.",
+                "defaultHint": "تبدأ الـ Works الجديدة من هذا القالب ما لم تحدّد قالبًا آخر لـ Work معيّن.",
                 "builtInLabel": "جاهز",
                 "builtInHint": "قوالب Ever Works المُحافظة عليها.",
                 "customLabel": "مخصص",
@@ -13633,7 +13633,7 @@
             },
             "archiveDialog": {
                 "title": "أرشفة قالب مخصص",
-                "description": "أَرْشِفْ هذا القالب من كتالوجك. يمكنك أرشفة القوالب فقط التي لا تُعيّن حاليًا لأي أعمال.",
+                "description": "أرشف هذا القالب من كتالوجك. لا يمكنك أرشفة إلا القوالب غير المعيّنة حاليًا لأي Work.",
                 "templateLabel": "القالب",
                 "cancel": "إلغاء",
                 "submit": "أرشفة القالب"
@@ -13770,9 +13770,9 @@
             "state": {
                 "defaultBadge": "الافتراضي الموروث",
                 "inheritedTitle": "استخدام القالب الافتراضي",
-                "inheritedDescription": "سيتبع هذا العمل القالب الافتراضي الحالي الخاص بك حتى تقوم بتثبيت قالب معين.",
+                "inheritedDescription": "سيتبع هذا الـ Work القالب الافتراضي الحالي الخاص بك حتى تقوم بتثبيت قالب معين.",
                 "pinnedTitle": "قالب مثبت",
-                "pinnedDescription": "سيستمر هذا العمل في استخدام هذا القالب حتى إذا تغير الافتراضي لاحقًا."
+                "pinnedDescription": "سيستمر هذا الـ Work في استخدام هذا القالب حتى لو تغيّر القالب الافتراضي لاحقًا."
             },
             "noBlueprintsForKind": "لا توجد Blueprints لهذا النوع من الـ Works بعد."
         },
@@ -15043,7 +15043,7 @@
             "backToHome": "العودة إلى الصفحة الرئيسية",
             "feature": {
                 "title": "بناء Works باستخدام الذكاء الاصطناعي",
-                "subtitle": "أنشئ أعمالًا جميلة وقابلة للبحث في دقائق باستخدام اللغة الطبيعية. لا يلزم البرمجة.",
+                "subtitle": "أنشئ Works جميلة وقابلة للبحث في دقائق باستخدام اللغة الطبيعية. لا حاجة إلى البرمجة.",
                 "badge": "مدعوم بالذكاء الاصطناعي",
                 "benefits": {
                     "ai": {
@@ -15187,7 +15187,7 @@
             "deleteSuccess": "تم حذف الـ Work بنجاح",
             "deletePending": "جارٍ الحذف… تتم إزالة التطبيق من المكان الذي يعمل فيه. سيختفي الـ Work بمجرد اكتمال ذلك.",
             "deleteFailed": "فشل في حذف الـ Work",
-            "fetchFailed": "فشل في جلب الأعمال",
+            "fetchFailed": "فشل في جلب الـ Works",
             "organization": {
                 "requiredWhenOwnerProvided": "يجب تفعيل المنظمة عند تقديم المالك"
             },

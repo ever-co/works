@@ -42,7 +42,7 @@ The empty palette shows, in this order:
 | Command                                                                                                                              | What it does                                                             |
 | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
 | **New Mission**, **New Task**, **New Idea**, **New Work**, **New Agent**, **New Team**, **New Skill**, **New Goal**, **New Meeting** | Opens the matching creation screen                                       |
-| **Search works**                                                                                                                     | Opens the Works list with its search field ready                         |
+| **Search Works**                                                                                                                     | Opens the Works list with its search field ready                         |
 | **Open Help**, **Keyboard shortcuts**                                                                                                | Opens the Help drawer, on its Manual or Shortcuts tab                    |
 | **App Launcher**                                                                                                                     | Opens the [App Launcher](./app-launcher.md); shown only when it is on    |
 | **Toggle dark mode**                                                                                                                 | Switches between light and dark                                          |

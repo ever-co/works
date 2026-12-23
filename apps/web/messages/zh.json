@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "创建您的帐户",
-            "subtitle": "今天开始构建精彩的作品",
+            "subtitle": "今天开始构建精彩的 Works",
             "form": {
                 "name": {
                     "label": "全名",
@@ -4419,7 +4419,7 @@
         },
         "header": {
             "welcome": "欢迎回来，{username}！",
-            "subtitle": "管理您的 AI 驱动作品并跟踪其性能",
+            "subtitle": "管理您的 AI 驱动 Works 并跟踪其性能",
             "onboarding": {
                 "badge": "入门 {currentStep}/{totalSteps}",
                 "dismiss": "隐藏入门快捷方式"
@@ -4455,12 +4455,12 @@
                     "title": "快速提示",
                     "tip1": "通过点击仪表板上的“创建 Work”按钮创建您的第一个 Work。",
                     "tip2": "使用 AI 生成器自动用相关项目填充您的 Work。",
-                    "tip3": "连接您的 GitHub 帐户，以将作品作为仓库同步和部署。",
+                    "tip3": "连接您的 GitHub 帐户，以将 Works 作为仓库同步和部署。",
                     "tip4": "随时按 ? 键即可重新打开此“帮助与资源”面板。"
                 },
                 "shortcuts": {
                     "title": "键盘快捷键",
-                    "search": "搜索作品",
+                    "search": "搜索 Works",
                     "newWork": "创建新 Work",
                     "help": "打开帮助",
                     "hint": "在 Mac 上使用 Cmd，在 Windows/Linux 上使用 Ctrl",
@@ -4491,7 +4491,7 @@
                     "a1s2": "AI 研究资料，并起草条目、分类和标签。",
                     "a1s3": "查看后，在发布前随意编辑或重新生成。",
                     "q2": "如何连接 GitHub？",
-                    "a2": "连接后即可将 works 作为仓库同步和部署:",
+                    "a2": "连接后即可将您的 Works 作为仓库同步和部署:",
                     "a2s1": "打开 设置 → 集成，在 GitHub 处点击连接。",
                     "a2s2": "授权 Ever Works，并选择账户或组织。",
                     "a2s3": "在 Work 中选择要同步或部署的仓库。",
@@ -4603,7 +4603,7 @@
         },
         "activity": {
             "title": "活动日志",
-            "subtitle": "跟踪您的作品中的所有操作",
+            "subtitle": "跟踪您的 Works 中的所有操作",
             "viewToggle": {
                 "log": "日志",
                 "schedules": "计划任务",
@@ -4906,7 +4906,7 @@
             },
             "kanban": {
                 "empty": "此处无活动",
-                "noWork": "无工作",
+                "noWork": "无 Work",
                 "loadMore": "加载更多 {count} 项",
                 "columns": {
                     "pending": "待处理",
@@ -5063,7 +5063,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "管理和组织您的 AI 驱动作品",
+            "subtitle": "管理和组织您的 AI 驱动 Works",
             "summary": {
                 "totalWorks": "Works 总数",
                 "generating": "正在生成",
@@ -5071,20 +5071,20 @@
             },
             "recent": "Works",
             "viewAll": "查看全部 ({count})",
-            "search": "搜索作品...",
+            "search": "搜索 Works...",
             "create": "创建 Work",
-            "showing": "显示 {total} 个作品中的 {current} 个",
-            "searchFailed": "搜索作品失败。请重试。",
+            "showing": "显示 {total} 个 Works 中的 {current} 个",
+            "searchFailed": "搜索 Works 失败。请重试。",
             "pagination": {
                 "previous": "上一页",
                 "next": "下一页"
             },
             "empty": {
-                "title": "尚无作品",
+                "title": "尚无 Works",
                 "description": "创建您的第一个 AI 驱动 Work，开始组织和展示您的内容。",
                 "action": "创建您的第一个 Work",
                 "notFound": {
-                    "title": "未找到作品",
+                    "title": "未找到 Works",
                     "withSearch": "尝试调整搜索词",
                     "withoutSearch": "创建您的第一个 AI 驱动 Work 以开始使用"
                 }
@@ -5096,7 +5096,7 @@
             "kanban": {
                 "items": "{count} 个项目",
                 "noDescription": "暂无描述",
-                "empty": "此处无工作",
+                "empty": "此处没有 Works",
                 "loadMore": "加载更多 {count} 项",
                 "columns": {
                     "not_started": "未开始",
@@ -5300,7 +5300,7 @@
             },
             "data": {
                 "exportTitle": "导出数据",
-                "exportDescription": "以 JSON 文件形式下载您的帐户数据，包括作品、插件设置和个人资料信息。",
+                "exportDescription": "以 JSON 文件形式下载您的帐户数据，包括 Works、插件设置和个人资料信息。",
                 "includeSecrets": "包含机密设置（API 密钥、令牌）—以掩码值导出",
                 "secretsWarning": "机密设置将以掩码值导出。导入前，您需要手动用真实凭据替换它们。",
                 "sections": {
@@ -5317,7 +5317,7 @@
                 "exportSuccess": "数据导出成功",
                 "exportError": "导出数据失败",
                 "importTitle": "导入数据",
-                "importDescription": "从以前导出的 JSON 文件导入数据。您可以解决具有匹配 slug 的作品冲突。",
+                "importDescription": "从以前导出的 JSON 文件导入数据。您可以解决具有匹配 slug 的 Works 冲突。",
                 "importButton": "导入数据",
                 "syncTitle": "GitHub 同步",
                 "syncDescription": "将您的帐户配置同步到私有 GitHub 存储库，用于备份和实例间迁移。",
@@ -5549,8 +5549,8 @@
                 "subtitle": "连接您的外部帐户以增强功能",
                 "github": {
                     "name": "GitHub",
-                    "connected": "使用 GitHub 存储库创建和管理作品",
-                    "disconnected": "连接以从存储库创建作品",
+                    "connected": "使用 GitHub 存储库创建和管理 Works",
+                    "disconnected": "连接以从存储库创建 Works",
                     "scopes": "权限范围",
                     "organizations": "已连接组织",
                     "organizationsHint": "使用重新连接授予对其他组织的访问权限",
@@ -7432,8 +7432,8 @@
             "views": "{count} 次查看",
             "updated": "更新于 {date}",
             "viewAction": "查看 →",
-            "openingTitle": "正在打开作品",
-            "openingMessage": "正在准备您的工作。详情即将打开。请留在此页面。",
+            "openingTitle": "正在打开 Work",
+            "openingMessage": "正在准备您的 Work。详情即将打开。请留在此页面。",
             "statusPopup": {
                 "errorTitle": "生成失败",
                 "warningsTitle": "已完成，但有警告",
@@ -7696,7 +7696,7 @@
                     },
                     "ownerClaim": {
                         "label": "所有者（认领）",
-                        "description": "接受后转移作品的所有权。",
+                        "description": "接受后转移 Work 的所有权。",
                         "usernameLabel": "提供商用户名（例如 GitHub 登录名）",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "电子邮件地址（可选）",
@@ -9867,8 +9867,8 @@
                         "lastUpdated": "最后更新",
                         "lastChecked": "最后检查",
                         "lastError": "最后错误",
-                        "inheritedState": "此工作正在继承您当前的默认模板。",
-                        "explicitState": "此工作已固定到显式模板选择。",
+                        "inheritedState": "此 Work 正在继承您当前的默认模板。",
+                        "explicitState": "此 Work 已固定到显式模板选择。",
                         "originStandard": "标准",
                         "originForked": "派生",
                         "originCustomUrl": "自定义 URL",
@@ -12266,7 +12266,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} 未连接",
-                    "subtitle": "连接您的 {provider} 帐户以创建作品",
+                    "subtitle": "连接您的 {provider} 帐户以创建 Works",
                     "connectButton": "连接 {provider}",
                     "connectingButton": "连接中..."
                 }
@@ -12286,7 +12286,7 @@
             },
             "settings": {
                 "title": "Git 提供商连接",
-                "subtitle": "连接您的 git 提供商帐户以导入仓库、创建作品和管理您的项目。",
+                "subtitle": "连接您的 git 提供商帐户以导入仓库、创建 Works 和管理您的项目。",
                 "connectedCount": "{count, plural, =0 {没有提供商已连接} =1 {1 个提供商已连接} other {# 个提供商已连接}}",
                 "noProvidersConnected": "没有提供商已连接",
                 "canImport": "您可以导入和管理仓库",
@@ -12317,7 +12317,7 @@
                 "subtitle": "在插件设置中配置部署提供商",
                 "connected": "已连接",
                 "notConnected": "未连接",
-                "connectedMessage": "您的部署提供商已配置。您现在可以部署作品。",
+                "connectedMessage": "您的部署提供商已配置。您现在可以部署 Works。",
                 "disconnect": "断开连接",
                 "disconnecting": "移除中...",
                 "apiTokenLabel": "API 令牌",
@@ -12355,15 +12355,15 @@
                 "title": "电子邮件通知",
                 "workUpdates": {
                     "label": "Work 更新",
-                    "description": "接收作品重要更新的通知"
+                    "description": "接收 Works 重要更新的通知"
                 },
                 "newItems": {
                     "label": "新项目",
-                    "description": "当作品中添加新项目时接收通知"
+                    "description": "当 Works 中添加新项目时接收通知"
                 },
                 "weeklyDigest": {
                     "label": "每周摘要",
-                    "description": "接收作品活动的每周摘要"
+                    "description": "接收 Works 活动的每周摘要"
                 },
                 "marketing": {
                     "label": "营销与促销",
@@ -12378,7 +12378,7 @@
                 },
                 "comments": {
                     "label": "评论",
-                    "description": "接收作品评论的通知"
+                    "description": "接收 Works 评论的通知"
                 },
                 "mentions": {
                     "label": "@提及",
@@ -12852,7 +12852,7 @@
             "subtitle": "不可逆的破坏性操作",
             "export": {
                 "title": "导出您的数据",
-                "subtitle": "下载您的所有作品、项目和设置",
+                "subtitle": "下载您的所有 Works、项目和设置",
                 "action": "导出数据（即将推出）"
             },
             "delete": {
@@ -12862,7 +12862,7 @@
                 "confirmTitle": "⚠️ 这将永久删除：",
                 "confirmItems": [
                     "您的帐户和个人资料",
-                    "您的所有作品",
+                    "您的所有 Works",
                     "所有 Work 项目和数据",
                     "API 密钥和集成",
                     "所有相关网站"
@@ -12887,7 +12887,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "使用自然语言创建作品",
+            "subtitle": "使用自然语言创建 Works",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "可以询问如何创建 Works、生成内容或整理你的数据。",
             "disclosure": "你正在与 Ever 的 SI 助手聊天。它可能会出错。我们会保留此对话，直到你将其删除。",
@@ -12895,7 +12895,7 @@
             "welcomeMessage": "嗨！我可以使用自然语言帮助您创建 Works。例如询问“为 AI 工具创建一个 Work”或描述您的需求。",
             "capabilities": {
                 "workCreation": "Work 创建",
-                "workCreationDesc": "从自然语言描述构建作品",
+                "workCreationDesc": "从自然语言描述构建 Works",
                 "webResearch": "网络研究",
                 "webResearchDesc": "在整个网络上搜索和收集数据",
                 "contentGeneration": "内容生成",
@@ -12930,34 +12930,34 @@
             "selectProvider": "提供商",
             "notConfigured": "未配置",
             "gitNotConnected": "Git 提供商未连接",
-            "gitNotConnectedDesc": "连接您的 Git 提供商以创建和管理作品。",
+            "gitNotConnectedDesc": "连接您的 Git 提供商以创建和管理 Works。",
             "connectGithub": "连接 GitHub",
             "gitConnectedAs": "通过 {provider} 以 {username} 身份连接",
             "deployNotConfigured": "部署提供商未配置",
-            "deployNotConfiguredDesc": "配置部署提供商以发布您的作品网站。",
+            "deployNotConfiguredDesc": "配置部署提供商以发布您的 Works 网站。",
             "configureDeployProvider": "配置部署提供商",
             "deployConfigured": "部署提供商已配置 ({provider})",
             "opened": "已打开",
             "toolLabels": {
-                "listWorks": "正在获取作品",
-                "getWorkDetails": "正在加载作品",
+                "listWorks": "正在获取 Works",
+                "getWorkDetails": "正在加载 Work",
                 "getStats": "正在加载统计",
                 "getWorkItemsSummary": "正在加载项目摘要",
                 "getWorkConfig": "正在加载配置",
                 "getGenerationHistory": "正在加载历史",
                 "getScheduleStatus": "正在检查计划",
-                "syncWork": "正在同步作品",
+                "syncWork": "正在同步 Work",
                 "checkGitConnection": "正在检查 Git",
                 "checkDeployConnection": "正在检查部署连接",
                 "listGitProviders": "正在检查提供商",
                 "listAvailablePipelines": "正在加载流水线",
-                "createWorkManual": "正在创建作品",
-                "createWorkWithAI": "正在用 AI 创建作品",
-                "importWork": "正在导入作品",
+                "createWorkManual": "正在创建 Work",
+                "createWorkWithAI": "正在用 AI 创建 Work",
+                "importWork": "正在导入 Work",
                 "analyzeImportSource": "正在分析仓库",
                 "inspectAppSource": "正在检查仓库",
-                "updateWork": "正在更新作品",
-                "deleteWork": "正在删除作品",
+                "updateWork": "正在更新 Work",
+                "deleteWork": "正在删除 Work",
                 "addItem": "正在添加项目",
                 "removeItem": "正在移除项目",
                 "updateItem": "正在更新项目",
@@ -12972,7 +12972,7 @@
                 "cancelSchedule": "正在取消计划",
                 "webSearch": "正在搜索网络",
                 "getUserInfo": "正在加载用户资料",
-                "suggestWorks": "正在研究新作品的创意",
+                "suggestWorks": "正在研究新 Works 的创意",
                 "navigate": "正在跳转",
                 "reloadPage": "正在刷新"
             },
@@ -13006,7 +13006,7 @@
             "historyYesterday": "昨天",
             "historyDaysAgo": "{days} 天前",
             "suggestions": {
-                "s1": "显示我的作品",
+                "s1": "显示我的 Works",
                 "s2": "创建一个 AI 工具 Work",
                 "s3": "检查我的 Git 连接",
                 "s4": "显示我的统计信息"
@@ -13146,7 +13146,7 @@
             "enabled": "已启用",
             "disabled": "已禁用",
             "enable": "启用",
-            "enableDescription": "配置此插件在您的作品中的启用方式。",
+            "enableDescription": "配置此插件在您的 Works 中的启用方式。",
             "disable": "禁用",
             "settings": "设置",
             "saveSettings": "保存设置",
@@ -13183,10 +13183,10 @@
                 "pipeline": "流水线"
             },
             "alwaysEnabled": "始终启用",
-            "disableWarning": "禁用此插件也将禁用您所有作品中的插件",
+            "disableWarning": "禁用此插件也将禁用您所有 Works 中的插件",
             "cannotDisableSystem": "系统插件无法禁用",
             "disableFailed": "禁用插件失败",
-            "autoEnableForWorks": "同时为所有作品启用",
+            "autoEnableForWorks": "同时为所有 Works 启用",
             "autoEnableForWorksDescription": "此插件将在您所有 Works 中自动激活。您仍可按 Work 禁用它。",
             "confirmDisable": "确认禁用",
             "cancel": "取消",
@@ -15044,7 +15044,7 @@
             "backToHome": "返回首页",
             "feature": {
                 "title": "使用 AI 构建 Works",
-                "subtitle": "使用自然语言在几分钟内创建美丽、可搜索的作品。无需编码。",
+                "subtitle": "使用自然语言在几分钟内创建美丽、可搜索的 Works。无需编码。",
                 "badge": "AI 驱动",
                 "benefits": {
                     "ai": {
@@ -15188,7 +15188,7 @@
             "deleteSuccess": "Work 删除成功",
             "deletePending": "正在删除… 应用正从其运行位置移除。完成后，该 Work 将会消失。",
             "deleteFailed": "删除 Work 失败",
-            "fetchFailed": "获取作品失败",
+            "fetchFailed": "获取 Works 失败",
             "organization": {
                 "requiredWhenOwnerProvided": "当提供所有者时，必须启用组织"
             },
