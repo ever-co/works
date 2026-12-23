@@ -67,36 +67,21 @@ function safeExternalUrl(raw: string | undefined | null): string | undefined {
  *   - "retry imagePullSecret" button when the pod is `ImagePullBackOff`.
  *   - tailing `kubectl logs` of the deployed pod.
  */
-// Inline state labels keep this MVP self-contained — these strings are
-// the canonical deployment-state enum names plus a short user-facing
-// description. They live here (not in i18n catalogs) so adding a new
-// state on the platform side doesn't require touching 20 locale files.
-const STATE_LABELS: Record<string, { title: string; message: string }> = {
-    INITIALIZING: {
-        title: 'Initializing deploy',
-        message: 'Setting up your deploy environment.',
-    },
-    QUEUED: {
-        title: 'Queued',
-        message: 'Waiting for the deploy workflow runner to pick up the job.',
-    },
-    BUILDING: {
-        title: 'Building',
-        message: 'Building your container image and pushing to the registry.',
-    },
-    READY: { title: 'Deployed successfully', message: 'Your website is live.' },
-    ERROR: {
-        title: 'Deploy failed',
-        message:
-            'The deploy workflow finished with an error. Check the GitHub Actions logs on the website repository for details.',
-    },
-    CANCELED: { title: 'Deploy canceled', message: 'The deploy was canceled.' },
-    TIMEOUT: {
-        title: 'Deploy timed out',
-        message: 'The deploy took too long to finish. The cluster may still be rolling out.',
-    },
-    UNKNOWN: { title: 'Status unknown', message: 'No recent deploy activity yet.' },
-};
+/** The states the panel has texts for, by the name of their texts. */
+const STATE_TEXTS = {
+    INITIALIZING: 'initializing',
+    QUEUED: 'queued',
+    BUILDING: 'building',
+    READY: 'ready',
+    ERROR: 'error',
+    CANCELED: 'canceled',
+    TIMEOUT: 'timeout',
+    UNKNOWN: 'unknown',
+} as const;
+
+function isKnownState(state: string): state is keyof typeof STATE_TEXTS {
+    return Object.hasOwn(STATE_TEXTS, state);
+}
 
 export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanelProps) {
     const t = useTranslations('dashboard.workDetail.deploy.progress');
@@ -176,6 +161,7 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
     }
 
     const stateKey = (status.deploymentState ?? 'UNKNOWN').toUpperCase();
+    const stateText = isKnownState(stateKey) ? STATE_TEXTS[stateKey] : STATE_TEXTS.UNKNOWN;
     const isReady = stateKey === 'READY';
     const isError = stateKey === 'ERROR' || stateKey === 'TIMEOUT';
     const isCanceled = stateKey === 'CANCELED';
@@ -208,7 +194,7 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                         <h3 className="text-sm font-semibold text-text dark:text-text-dark">
-                            {(STATE_LABELS[stateKey] || STATE_LABELS.UNKNOWN).title}
+                            {t(`states.${stateText}.title`)}
                         </h3>
                         <span
                             className={cn(
@@ -230,7 +216,7 @@ export function DeployProgressPanel({ workId, isDeploying }: DeployProgressPanel
                     </div>
 
                     <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-1">
-                        {(STATE_LABELS[stateKey] || STATE_LABELS.UNKNOWN).message}
+                        {t(`states.${stateText}.message`)}
                     </p>
 
                     {isReady && safeWebsite && (
