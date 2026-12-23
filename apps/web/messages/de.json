@@ -6618,7 +6618,7 @@
                     "trippedOn": "Zuletzt ausgelöst",
                     "inputLabel": "Fleet-weite Obergrenze pro Tag (USD)",
                     "inputPlaceholder": "z. B. 25.00, leer lassen für keine Obergrenze",
-                    "hint": "Ganze Cent, höchstens 100.000 $ pro Tag. Ein leeres Feld löscht Ihren Wert und greift auf den Standard der Bereitstellung zurück.",
+                    "hint": "Ganze Cent, höchstens {max} pro Tag. Ein leeres Feld löscht Ihren Wert und greift auf den Standard der Bereitstellung zurück.",
                     "save": "Speichern",
                     "clear": "Löschen",
                     "saved": "Fleet-Kostenobergrenze gespeichert",

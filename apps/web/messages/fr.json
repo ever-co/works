@@ -6618,7 +6618,7 @@
                     "trippedOn": "Dernier déclenchement",
                     "inputLabel": "Plafond quotidien pour toute la Fleet (USD)",
                     "inputPlaceholder": "ex. 25.00, laisser vide pour aucun plafond",
-                    "hint": "Centimes entiers, 100 000 $ par jour au maximum. Un champ vide efface votre valeur et rétablit la valeur par défaut du déploiement.",
+                    "hint": "Centimes entiers, {max} par jour au maximum. Un champ vide efface votre valeur et rétablit la valeur par défaut du déploiement.",
                     "save": "Enregistrer",
                     "clear": "Effacer",
                     "saved": "Plafond de coûts de la Fleet enregistré",

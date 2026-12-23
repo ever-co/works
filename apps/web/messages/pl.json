@@ -6377,7 +6377,7 @@
                     "trippedOn": "Ostatnio przekroczony",
                     "inputLabel": "Dzienny pułap dla całego Fleet (USD)",
                     "inputPlaceholder": "np. 25.00, zostaw puste, aby nie ustawiać pułapu",
-                    "hint": "Pełne centy, maksymalnie 100 000 USD dziennie. Puste pole usuwa Twoją wartość i przywraca wartość domyślną wdrożenia.",
+                    "hint": "Pełne centy, maksymalnie {max} dziennie. Puste pole usuwa Twoją wartość i przywraca wartość domyślną wdrożenia.",
                     "save": "Zapisz",
                     "clear": "Wyczyść",
                     "saved": "Zapisano pułap kosztów Fleet",

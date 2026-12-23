@@ -6377,7 +6377,7 @@
                     "trippedOn": "Laatst overschreden",
                     "inputLabel": "Plafond per dag voor de hele Fleet (USD)",
                     "inputPlaceholder": "bijv. 25.00, laat leeg voor geen plafond",
-                    "hint": "Hele centen, maximaal $ 100.000 per dag. Leeg wist je waarde en valt terug op de standaard van de implementatie.",
+                    "hint": "Hele centen, maximaal {max} per dag. Leeg wist je waarde en valt terug op de standaard van de implementatie.",
                     "save": "Opslaan",
                     "clear": "Wissen",
                     "saved": "Kostenplafond van de Fleet opgeslagen",

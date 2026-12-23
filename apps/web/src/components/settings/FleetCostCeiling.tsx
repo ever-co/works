@@ -4,12 +4,14 @@ import { useEffect, useState, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { CircleDollarSign } from 'lucide-react';
+import { FLEET_MAX_DAILY_COST_CEILING_CENTS } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import type { FleetCostCeilingView } from '@/lib/api/fleet';
 import { getFleetCostCeilingAction, setFleetCostCeilingAction } from '@/app/actions/settings/fleet';
 import { centsToUsdInput, formatCeilingCents, usdInputToCents } from './fleet-cost-ceiling.shared';
 import { isolateLeftToRight } from '@/lib/utils/bidi';
+import { formatMoneyCents, WHOLE_AMOUNT } from '@/lib/utils/money';
 
 /**
  * Fleet cost accounting (EW-777) — the account's FLEET-WIDE daily
@@ -182,7 +184,16 @@ export function FleetCostCeiling() {
                         {t('clear')}
                     </Button>
                 </div>
-                <p className="text-xs text-text-muted dark:text-text-muted-dark">{t('hint')}</p>
+                <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                    {t('hint', {
+                        max: formatMoneyCents(
+                            FLEET_MAX_DAILY_COST_CEILING_CENTS,
+                            'usd',
+                            locale,
+                            WHOLE_AMOUNT,
+                        ),
+                    })}
+                </p>
             </div>
         </div>
     );

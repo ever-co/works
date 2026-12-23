@@ -6377,7 +6377,7 @@
                     "trippedOn": "Terakhir terpicu",
                     "inputLabel": "Batas atas per hari untuk seluruh fleet (USD)",
                     "inputPlaceholder": "mis. 25.00, kosongkan jika tanpa batas atas",
-                    "hint": "Sen bulat, maksimal $100.000 per hari. Jika dikosongkan, nilai Anda dihapus dan default penerapan yang berlaku.",
+                    "hint": "Sen bulat, maksimal {max} per hari. Jika dikosongkan, nilai Anda dihapus dan default penerapan yang berlaku.",
                     "save": "Simpan",
                     "clear": "Hapus",
                     "saved": "Batas atas biaya fleet disimpan",

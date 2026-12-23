@@ -6377,7 +6377,7 @@
                     "trippedOn": "Ultimo superamento",
                     "inputLabel": "Tetto giornaliero per tutta la Fleet (USD)",
                     "inputPlaceholder": "es. 25.00, lascia vuoto per nessun tetto",
-                    "hint": "Centesimi interi, al massimo 100.000 $ al giorno. Se lasci il campo vuoto, il tuo valore viene cancellato e si torna al predefinito della distribuzione.",
+                    "hint": "Centesimi interi, al massimo {max} al giorno. Se lasci il campo vuoto, il tuo valore viene cancellato e si torna al predefinito della distribuzione.",
                     "save": "Salva",
                     "clear": "Cancella",
                     "saved": "Tetto di costo della Fleet salvato",

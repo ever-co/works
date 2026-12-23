@@ -6377,7 +6377,7 @@
                     "trippedOn": "Último acionamento",
                     "inputLabel": "Teto diário para todo o Fleet (USD)",
                     "inputPlaceholder": "ex.: 25.00 (deixe vazio para não ter teto)",
-                    "hint": "Centavos inteiros, no máximo US$ 100.000 por dia. Vazio apaga o seu valor e volta ao padrão da implantação.",
+                    "hint": "Centavos inteiros, no máximo {max} por dia. Vazio apaga o seu valor e volta ao padrão da implantação.",
                     "save": "Salvar",
                     "clear": "Limpar",
                     "saved": "Teto de custo do Fleet salvo",

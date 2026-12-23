@@ -6377,7 +6377,7 @@
                     "trippedOn": "Son tetiklenme",
                     "inputLabel": "Filo genelinde günlük tavan (USD)",
                     "inputPlaceholder": "örn. 25.00; tavan istemiyorsanız boş bırakın",
-                    "hint": "Tam sent, günde en fazla 100.000 $. Boş bırakmak değerinizi temizler ve dağıtım varsayılanına döner.",
+                    "hint": "Tam sent, günde en fazla {max}. Boş bırakmak değerinizi temizler ve dağıtım varsayılanına döner.",
                     "save": "Kaydet",
                     "clear": "Temizle",
                     "saved": "Filo maliyet tavanı kaydedildi",

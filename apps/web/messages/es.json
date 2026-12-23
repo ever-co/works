@@ -6618,7 +6618,7 @@
                     "trippedOn": "Última activación",
                     "inputLabel": "Límite diario para toda la Fleet (USD)",
                     "inputPlaceholder": "p. ej. 25.00; déjalo vacío para no tener límite",
-                    "hint": "Centavos enteros, como máximo 100.000 USD al día. Si lo dejas vacío, se borra tu valor y se usa el valor predeterminado del despliegue.",
+                    "hint": "Centavos enteros, como máximo {max} al día. Si lo dejas vacío, se borra tu valor y se usa el valor predeterminado del despliegue.",
                     "save": "Guardar",
                     "clear": "Borrar",
                     "saved": "Límite de costo de la Fleet guardado",

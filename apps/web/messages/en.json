@@ -6493,7 +6493,7 @@
                     "trippedOn": "Last tripped",
                     "inputLabel": "Fleet-wide ceiling per day (USD)",
                     "inputPlaceholder": "e.g. 25.00 — leave empty for no ceiling",
-                    "hint": "Whole cents, at most $100,000 per day. Empty clears your value and falls back to the deployment default.",
+                    "hint": "Whole cents, at most {max} per day. Empty clears your value and falls back to the deployment default.",
                     "save": "Save",
                     "clear": "Clear",
                     "saved": "Fleet cost ceiling saved",

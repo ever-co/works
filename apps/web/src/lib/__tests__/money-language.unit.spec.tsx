@@ -14,6 +14,10 @@ const { axis } = vi.hoisted(() => ({
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children }: { children?: ReactNode }) => <a>{children}</a>,
 }));
+vi.mock('@/app/actions/settings/fleet', () => ({
+    getFleetCostCeilingAction: () => new Promise(() => {}),
+    setFleetCostCeilingAction: vi.fn(),
+}));
 vi.mock('recharts', () => ({
     Bar: () => null,
     BarChart: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
@@ -33,6 +37,7 @@ import { SpendTrendCard } from '@/components/dashboard/SpendTrendCard';
 import { StatsOverview } from '@/components/dashboard/StatsOverview';
 import { TopPluginsCard } from '@/components/dashboard/TopPluginsCard';
 import { CostsByModelList } from '@/components/settings/costs/CostsByModelList';
+import { FleetCostCeiling } from '@/components/settings/FleetCostCeiling';
 
 const SOURCE_DIR = resolve(process.cwd(), 'src');
 
@@ -154,6 +159,11 @@ describe('money in the language of the page', () => {
             />,
         );
         expect(container).toHaveTextContent(text);
+    });
+
+    it('in the hint of the cost ceiling', () => {
+        const { container } = renderIn('de', <FleetCostCeiling />);
+        expect(container).toHaveTextContent('höchstens 100.000 $ pro Tag');
     });
 
     it('on the axis of a chart, in whole amounts', () => {

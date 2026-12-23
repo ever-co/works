@@ -6377,7 +6377,7 @@
                     "trippedOn": "Lần kích hoạt gần nhất",
                     "inputLabel": "Mức trần mỗi ngày cho toàn Fleet (USD)",
                     "inputPlaceholder": "vd. 25.00, để trống nếu không đặt mức trần",
-                    "hint": "Tính đến từng cent, tối đa $100,000 mỗi ngày. Để trống sẽ xóa giá trị của bạn và quay về mặc định của bản triển khai.",
+                    "hint": "Tính đến từng cent, tối đa {max} mỗi ngày. Để trống sẽ xóa giá trị của bạn và quay về mặc định của bản triển khai.",
                     "save": "Lưu",
                     "clear": "Xóa",
                     "saved": "Đã lưu mức trần chi phí của Fleet",
