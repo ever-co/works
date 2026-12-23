@@ -56,6 +56,8 @@ describeAreaStrings({
     sameAsEnglishIn: {
         'missions.title': ['fr'],
         'activity.filters.deployment': ['nl'],
+        'comparisons.aiModel.provider': ['nl'],
+        'items.screenshot.providerLabel': ['nl'],
         'agentsDropdown.trigger': ['fr'],
         'role.editor': ['es', 'id', 'pt'],
         'status.error': ['es'],
