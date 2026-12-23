@@ -14735,7 +14735,9 @@
             "build": "Build",
             "web": "Web",
             "api": "API",
-            "about": "Info"
+            "about": "Info",
+            "copyright": "© {year}-heden, <link>{company}</link> van {owner}. Alle rechten voorbehouden.",
+            "visit": "Website van {company} bezoeken"
         },
         "markdown": {
             "showMore": "Meer tonen",

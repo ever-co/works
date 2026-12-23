@@ -14735,7 +14735,9 @@
             "build": "बिल्ड",
             "web": "वेब",
             "api": "API",
-            "about": "के बारे में"
+            "about": "के बारे में",
+            "copyright": "© {year} से अब तक, <link>{company}</link>, {owner} की ओर से। सर्वाधिकार सुरक्षित।",
+            "visit": "{company} की वेबसाइट पर जाएँ"
         },
         "markdown": {
             "showMore": "और दिखाएँ",

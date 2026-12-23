@@ -14734,7 +14734,9 @@
             "build": "بناء",
             "web": "ويب",
             "api": "API",
-            "about": "حول"
+            "about": "حول",
+            "copyright": "© {year} حتى الآن، <link>{company}</link> من {owner}. جميع الحقوق محفوظة.",
+            "visit": "زيارة موقع {company}"
         },
         "markdown": {
             "showMore": "عرض المزيد",

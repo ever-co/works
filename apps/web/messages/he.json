@@ -14734,7 +14734,9 @@
             "build": "בנייה",
             "web": "אינטרנט",
             "api": "API",
-            "about": "אודות"
+            "about": "אודות",
+            "copyright": "© {year} עד היום, <link>{company}</link> מבית {owner}. כל הזכויות שמורות.",
+            "visit": "מעבר לאתר של {company}"
         },
         "markdown": {
             "showMore": "הצג עוד",

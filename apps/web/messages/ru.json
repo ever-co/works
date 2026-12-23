@@ -14735,7 +14735,9 @@
             "build": "Сборка",
             "web": "Веб",
             "api": "API",
-            "about": "О приложении"
+            "about": "О приложении",
+            "copyright": "© {year} по настоящее время, <link>{company}</link> от {owner}. Все права защищены.",
+            "visit": "Перейти на сайт {company}"
         },
         "markdown": {
             "showMore": "Показать больше",

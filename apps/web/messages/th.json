@@ -14735,7 +14735,9 @@
             "build": "บิลด์",
             "web": "เว็บ",
             "api": "API",
-            "about": "เกี่ยวกับ"
+            "about": "เกี่ยวกับ",
+            "copyright": "© {year}-ปัจจุบัน <link>{company}</link> โดย {owner} สงวนลิขสิทธิ์ทุกประการ",
+            "visit": "เยี่ยมชมเว็บไซต์ {company}"
         },
         "markdown": {
             "showMore": "แสดงเพิ่มเติม",

@@ -14943,7 +14943,9 @@
             "build": "Build",
             "web": "Web",
             "api": "API",
-            "about": "About"
+            "about": "About",
+            "copyright": "© {year}-Present, <link>{company}</link> By {owner} All rights reserved.",
+            "visit": "Visit {company} website"
         },
         "markdown": {
             "showMore": "Show more",

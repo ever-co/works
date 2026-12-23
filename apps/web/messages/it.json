@@ -14735,7 +14735,9 @@
             "build": "Build",
             "web": "Web",
             "api": "API",
-            "about": "Informazioni"
+            "about": "Informazioni",
+            "copyright": "© {year}-oggi, <link>{company}</link> di {owner}. Tutti i diritti riservati.",
+            "visit": "Visita il sito web di {company}"
         },
         "markdown": {
             "showMore": "Mostra altro",

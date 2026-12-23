@@ -14735,7 +14735,9 @@
             "build": "Збірка",
             "web": "Веб",
             "api": "API",
-            "about": "Про застосунок"
+            "about": "Про застосунок",
+            "copyright": "© {year} донині, <link>{company}</link> від {owner}. Усі права захищено.",
+            "visit": "Перейти на вебсайт {company}"
         },
         "markdown": {
             "showMore": "Показати більше",

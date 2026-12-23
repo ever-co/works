@@ -14735,7 +14735,9 @@
             "build": "Bản dựng",
             "web": "Web",
             "api": "API",
-            "about": "Giới thiệu"
+            "about": "Giới thiệu",
+            "copyright": "© {year}-nay, <link>{company}</link>, bởi {owner}. Bảo lưu mọi quyền.",
+            "visit": "Truy cập trang web {company}"
         },
         "markdown": {
             "showMore": "Hiện thêm",

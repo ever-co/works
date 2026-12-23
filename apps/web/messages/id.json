@@ -14735,7 +14735,9 @@
             "build": "Build",
             "web": "Web",
             "api": "API",
-            "about": "Tentang"
+            "about": "Tentang",
+            "copyright": "© {year} hingga sekarang, <link>{company}</link> oleh {owner}. Hak cipta dilindungi.",
+            "visit": "Kunjungi situs web {company}"
         },
         "markdown": {
             "showMore": "Tampilkan lebih banyak",

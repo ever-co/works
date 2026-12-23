@@ -14735,7 +14735,9 @@
             "build": "Derleme",
             "web": "Web",
             "api": "API",
-            "about": "Hakkında"
+            "about": "Hakkında",
+            "copyright": "© {year}-günümüz, <link>{company}</link>. Bir {owner} ürünüdür. Tüm hakları saklıdır.",
+            "visit": "{company} web sitesini ziyaret edin"
         },
         "markdown": {
             "showMore": "Daha fazla göster",

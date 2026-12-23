@@ -14735,7 +14735,9 @@
             "build": "Kompilacja",
             "web": "Web",
             "api": "API",
-            "about": "O aplikacji"
+            "about": "O aplikacji",
+            "copyright": "© {year} do dziś, <link>{company}</link> od {owner}. Wszelkie prawa zastrzeżone.",
+            "visit": "Odwiedź stronę {company}"
         },
         "markdown": {
             "showMore": "Pokaż więcej",

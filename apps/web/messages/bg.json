@@ -14734,7 +14734,9 @@
             "build": "Изграждане",
             "web": "Уеб",
             "api": "API",
-            "about": "Относно"
+            "about": "Относно",
+            "copyright": "© {year} до днес, <link>{company}</link> от {owner}. Всички права запазени.",
+            "visit": "Към уебсайта на {company}"
         },
         "markdown": {
             "showMore": "Покажи повече",

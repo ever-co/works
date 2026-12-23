@@ -14735,7 +14735,9 @@
             "build": "빌드",
             "web": "웹",
             "api": "API",
-            "about": "정보"
+            "about": "정보",
+            "copyright": "© {year}-현재, <link>{company}</link>, 제공: {owner}. 모든 권리 보유.",
+            "visit": "{company} 웹사이트 방문"
         },
         "markdown": {
             "showMore": "더 보기",

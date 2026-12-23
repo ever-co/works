@@ -14735,7 +14735,9 @@
             "build": "构建",
             "web": "网页端",
             "api": "API",
-            "about": "关于"
+            "about": "关于",
+            "copyright": "© {year} 至今，<link>{company}</link>，由 {owner} 提供。保留所有权利。",
+            "visit": "访问 {company} 网站"
         },
         "markdown": {
             "showMore": "展开更多",

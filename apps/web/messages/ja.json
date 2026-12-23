@@ -14735,7 +14735,9 @@
             "build": "ビルド",
             "web": "ウェブ",
             "api": "API",
-            "about": "概要"
+            "about": "概要",
+            "copyright": "© {year}-現在、<link>{company}</link>（提供: {owner}）。すべての権利を留保します。",
+            "visit": "{company} のウェブサイトを開く"
         },
         "markdown": {
             "showMore": "もっと見る",
