@@ -705,6 +705,31 @@ export class AgentRepository {
     }
 
     /**
+     * Bring an Agent whose last heartbeat its budget refused back to its next
+     * normal slot, once its cap was saved. A refused heartbeat waits about an
+     * hour before the next try (`nextHeartbeatAfterBudgetRefusal`); a raised
+     * or removed cap should not wait that long.
+     *
+     * Only an active Agent with a live heartbeat whose next slot lies later
+     * than `nextHeartbeatAt` moves: a paused heartbeat, an Agent that is
+     * paused, archived, in error or running, and one whose last heartbeat was
+     * not refused all stay as they are. `false` when nothing moved.
+     */
+    async resumeBudgetRefusedHeartbeat(agentId: string, nextHeartbeatAt: Date): Promise<boolean> {
+        const result = await this.repository
+            .createQueryBuilder()
+            .update(Agent)
+            .set({ nextHeartbeatAt, updatedAt: new Date() })
+            .where('id = :id', { id: agentId })
+            .andWhere('status = :active', { active: AgentStatus.ACTIVE })
+            .andWhere('lastRunStatus = :refused', { refused: 'budget-blocked' })
+            .andWhere('nextHeartbeatAt > :nextHeartbeatAt', { nextHeartbeatAt })
+            .andWhere('heartbeatPausedAt IS NULL')
+            .execute();
+        return (result.affected ?? 0) > 0;
+    }
+
+    /**
      * FU-2 (post-review) — manual run-now variant. Permissive about
      * `nextHeartbeatAt` (manual agents may have no scheduled heartbeat)
      * and accepts ACTIVE *or* ERROR (operator hitting "Run now" on a

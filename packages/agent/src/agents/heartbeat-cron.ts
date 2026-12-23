@@ -69,6 +69,39 @@ export function computeNextHeartbeat(
     return null;
 }
 
+/** A scheduled heartbeat its budget refused is tried again at most once an hour. */
+export const BUDGET_REFUSAL_RETRY_MS = 60 * 60_000;
+
+/**
+ * The next slot of an Agent whose scheduled heartbeat its budget refused.
+ * Taking the next slot as usual made a capped Agent on a five-minute cadence
+ * record a refused run, and a "budget exceeded" activity, every five minutes
+ * until its period ended: about 7,000 over 25 days.
+ *
+ * The retry is the first slot at least an hour after the refused one, so a
+ * cadence of an hour or slower keeps its own rhythm, and a faster one sees a
+ * cap raised by any means within the hour. It is never later than the first
+ * slot of the next budget period, and never at or before `now`.
+ */
+export function nextHeartbeatAfterBudgetRefusal(
+    cadence: string | null,
+    refusedSlot: Date,
+    periodEnd: Date | null,
+    now: Date = new Date(),
+): Date | null {
+    const nextSlot = computeNextHeartbeat(cadence, now);
+    if (!nextSlot) return null;
+    let retryFrom = refusedSlot.getTime() + BUDGET_REFUSAL_RETRY_MS;
+    const periodEndsFirst = periodEnd !== null && periodEnd.getTime() < retryFrom;
+    if (periodEndsFirst) {
+        retryFrom = periodEnd.getTime();
+    }
+    if (Number.isNaN(retryFrom) || retryFrom <= now.getTime()) return nextSlot;
+    // One millisecond back so a slot that falls exactly on `retryFrom` counts.
+    const retrySlot = computeNextHeartbeat(cadence, new Date(retryFrom - 1));
+    return retrySlot ?? nextSlot;
+}
+
 /**
  * True when the cadence asks for automatic heartbeats: a cron string, not
  * `null` and not `'manual'`. A scheduled cadence for which
