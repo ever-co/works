@@ -51,4 +51,11 @@ describe('TasksScopedSection: the head in the page language', () => {
         const { container } = renderInGerman(tasksWithStatus('done', 'todo'), 'Work');
         expect(container.querySelector('bdi[dir="ltr"]')?.textContent).toBe('1 / 2');
     });
+
+    it('lets the buttons move under the heading when the row is too narrow', () => {
+        renderInGerman(tasksWithStatus('todo'), 'Work');
+        const buttons = screen.getByText('Neue Aufgabe').parentElement;
+        expect(buttons).not.toHaveClass('shrink-0');
+        expect(buttons?.parentElement).toHaveClass('flex-wrap');
+    });
 });

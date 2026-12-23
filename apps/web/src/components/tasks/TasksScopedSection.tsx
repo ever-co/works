@@ -66,8 +66,8 @@ export function TasksScopedSection({
     return (
         <div className="space-y-5">
             {/* ── Section header ───────────────────────────────────────────── */}
-            <div className="flex items-start justify-between gap-3">
-                <div className="flex items-start gap-3 min-w-0">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex min-w-0 flex-1 basis-60 items-start gap-3">
                     <div className="shrink-0 w-9 h-9 rounded-lg bg-info/10 border border-info/20 flex items-center justify-center">
                         <ListChecks className="w-4 h-4 text-info" />
                     </div>
@@ -104,7 +104,7 @@ export function TasksScopedSection({
                     what a scope wants was raised elsewhere long before the
                     scope existed. "Add existing" opens a picker of it. */}
                 {canFileTasks && (
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2">
                         <AddExistingTaskButton scopeKey={scopeParam} scopeId={scopeId} />
                         <Link
                             href={newTaskHref}
