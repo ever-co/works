@@ -165,8 +165,8 @@ the root `package.json`. The bar is both of:
 Current entries. The first two rows (struck through) are `image-size`, reached via
 `apps/docs > @docusaurus/core > @docusaurus/mdx-loader`, and are kept for the record only — they
 are no longer ignored; the next two are `extract-zip`, reached via `packages/plugins/opencode`;
-then `http-cache-semantics` and `braces`; then the 21 `tar` 7 advisories of 2026-12-01/07, reached
-only via `packages/agent > pacote`; the last row is `unzipper`, reached only via `apps/web > exceljs` (see below):
+then `http-cache-semantics` and `braces`; then the 21 `tar` 7 advisories of 2026-12-01/07 (struck through, no longer
+ignored); the last row is `unzipper`, reached only via `apps/web > exceljs` (see below):
 
 | GHSA                      | Issue                                                                     | Why it's ignored                                                                                                             |
 | ------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -176,7 +176,7 @@ only via `packages/agent > pacote`; the last row is `unzipper`, reached only via
 | `GHSA-7pqw-9j4j-h8q3`     | `extract-zip` write through a planted same-name symlink entry             | No fix exists (`patched_versions` is `<0.0.0`); same call site, same symlink vector — see below                              |
 | `GHSA-ch52-4w7c-c8xp`     | `http-cache-semantics` `max-stale` cross-user cache disclosure            | No fix exists (`<=4.2.0`, `patched_versions` `<0.0.0`); no shared cache serves one user's response to another — see below    |
 | `GHSA-vfj7-8cjw-p6xm`     | `braces` stack exhaustion on deeply nested patterns                       | No fix exists (`<=3.0.3`, `patched_versions` `<0.0.0`); every pattern is ours or the docs build's — see below                |
-| 21 `tar` GHSAs (below)    | `tar` 7 extraction: symlinks, PAX framing, CPU and memory exhaustion      | Only fix is `tar` 8, which `pacote` cannot use; allowlisted packages only, links dropped — see below                         |
+| ~~21 `tar` GHSAs~~        | `tar` 7 extraction: symlinks, PAX framing, CPU and memory exhaustion      | **Removed 2026-12-23** (packages are unpacked with `tar` 8 now), see below                                                   |
 | `GHSA-2756-j7rr-9464`     | `unzipper` `Extract` writes outside its target (string-prefix path check) | `exceljs` (newest) needs `unzipper` 0.10; 0.12 breaks the web build; `Extract` never runs — see below                        |
 
 **Removed 2026-10-09:** `GHSA-w3rx-r6r6-pgpr` and `GHSA-5p2g-fcmc-qvqq` (`image-size`) came out of `ignoreGhsas` — `image-size` 2.0.3 fixed both and the lockfile now resolves 2.0.4, inside `@docusaurus/mdx-loader`'s `^2.0.2`.
@@ -257,75 +257,23 @@ release above 2.0.1, or if the plugin ever extracts an archive whose source is
 not checksum-pinned. Review at the next dependency sweep and no later than
 **2027-02-15**.
 
-**On the 18 `tar` 7 advisories (added 2026-12-03; a 19th, 20th and 21st follow below).** `GHSA-25mm-r35j-6hgm`, `GHSA-3wwj-8j6r-q339`,
-`GHSA-4pf9-5fpx-xmr6`, `GHSA-6wwr-g865-f46r`, `GHSA-72fp-85cc-g945`, `GHSA-7c32-79xj-j3jp`, `GHSA-98v3-7xjr-fg83`,
-`GHSA-9hmx-4f52-v64x`, `GHSA-ffhw-4r4q-5cwv`, `GHSA-gvrf-jx37-rjv5`, `GHSA-hqgx-p3r3-2cfg`, `GHSA-jmj2-9c5q-vw73`,
-`GHSA-mhqm-9wj8-w7r4`, `GHSA-mpg7-vg3p-wc3m`, `GHSA-qv2w-fc3h-pm27`, `GHSA-rgjp-p5j7-w36x`, `GHSA-wpwg-r92p-fjjh`
-and `GHSA-xm6h-2993-3ch9` were published on 2026-12-01/02 against every `tar` below 8.0.0 (8.0.2 for
-`GHSA-7c32`). Our own two consumers, the codex and opencode plugins, moved to `tar` `^8.1.0` the same day; the
-one advisory with a 7.x fix (`GHSA-ph3c-p786-j4rp`, 7.5.24) is cleared by the override `tar@<7.5.24` instead of
-being ignored. What is left is `@ever-works/agent > pacote > tar` 7.5.24:
+**Removed 2026-12-23: the 21 `tar` 7 advisories.** No `tar` 7 release fixes them, nor `GHSA-p96f-8xj2-g85p`
+(moderate), which this record had missed: the first fixed version is 8.0.0, or 8.0.2 for `GHSA-7c32-79xj-j3jp`. `tar` 7 was
+shipped only below `@ever-works/agent > pacote`, and `pacote` still has no release on `tar` 8: 22.0.2, the newest, asks for `^7.4.3` and pipes
+the package into the stream that `tar.x()` returned in 7.x. So the installers no longer use that step.
+`packages/agent/src/utils/npm-package-client.ts` downloads and verifies a package with `pacote.tarball()` and unpacks it
+with our own `tar` 8. Two overrides move the copies nobody calls any more: `pacote>tar`, and
+`node-gyp@>=13.0.0 <13.2.0` below `pacote > @npmcli/run-script` (13.2.0 is the first `node-gyp` on `tar` 8).
 
-1. **No fix that `pacote` can take.** `tar` 8 is a rewrite: `extract()` returns a promise and needs `file` or
-   `input`, while `pacote` pipes the tarball into the stream `tar.x()` returned in 7.x. The `pacote`
-   we resolve (22.0.2, from `^22.0.2`, also the newest release, 2026-12-02) and the 21.x line before it depend on `tar` `^7.4.3`,
-   so neither a `pacote` bump nor a `pacote>tar` override helps: the override would break every plugin install.
-2. **The input is not attacker-controlled.** `pacote.extract` runs only in `PluginInstallerService` and the
-   Agent Plugins `npm-source`, both allowlist-first and fail-closed: a package is fetched only if it is
-   first-party `@ever-works/*` or an operator enabled its allowlist row, with a registry version grammar that
-   cannot name a git or file transport, and its integrity is checked against the registry manifest. That is the
-   same trust as installing that package with npm itself (npm uses `pacote` and `tar` 7 too).
-3. **The symlink half is filtered anyway.** `pacote`'s extract filter returns `false` for every `*Link` entry
-   and keeps only file entries, so the symlink containment advisories (`3wwj`, `4pf9`, `6wwr`, `gvrf`, `hqgx`,
-   `jmj2`, `mhqm`) have no link to create. The header-framing and exhaustion advisories remain reachable by
-   the publisher of an allowlisted package; the impact there is a crash or a wrong file set inside the
-   extraction directory of one install.
+- **Never call `pacote.extract`**, and never give `pacote` a folder or a git repository: those are its only uses of `tar`,
+  and with `tar` 8 they fail (`TypeError: this.dest.on is not a function`). `manifest()` and `tarball()` of a registry
+  package do not touch it.
+- **The Trigger.dev worker image installs `pacote` and `tar` itself**, outside this lockfile
+  (`packages/tasks/trigger.config.ts`). There `pacote` still brings its own `tar` 7, which nothing calls.
+- **`tar` 7 is left in build tools only:** `electron-builder` 26 (27 is on `tar` 8, still an alpha) and `trigger.dev` 4.9.3
+  (newer 4.9 releases are on `tar` 8). `pnpm audit --prod` does not report them, Dependabot does.
 
-**Update 2026-12-06: a 19th advisory.** `GHSA-9239-v992-p74f` (published 2026-12-05, high) lets a crafted
-archive allocate memory without bound, getting past `maxDecompressionRatio`; it covers every `tar` below 8.0.0 and has
-no 7.x fix. It reaches us by the same single path (`@ever-works/agent > pacote > tar` 7.5.24). Points 1 and 2
-hold unchanged: `pacote` cannot take `tar` 8, and the archive comes only from a first-party or operator-allowlisted
-package whose integrity is checked against the registry. Point 3 (links filtered) does not apply to it: like the
-header-framing and exhaustion advisories, it stays reachable by the publisher of an allowlisted package, and here the
-worst case is that the process running the install (the API or a worker) runs out of memory and restarts. It is
-ignored with the other 18 for points 1 and 2, and leaves under the same trigger. On the bar above ("not reachable
-with attacker-controlled input"): the publisher of a first-party or operator-allowlisted package is not treated as an
-attacker here, because installing that package already means running its code with the same trust, which a hostile
-publisher could abuse far more directly than by exhausting memory. The header-framing and exhaustion entries among the
-18 rely on the same reading; it is why the allowlist, not the archive parser, is the control.
-
-**Update 2026-12-07: a 20th and a 21st advisory.** `GHSA-5qxq-cgm8-6j7r` and `GHSA-343g-5v7x-x325` (both published
-2026-12-07, high) report one flaw twice. The async extractor caps the depth of `entry.path` (`maxDepth`) but not of
-`entry.linkpath`, and on POSIX it reserves every parent directory of the link target through `getDirs`, which is
-quadratic in the number of path parts. A link target of a few thousand parts freezes the event loop, and a longer one
-aborts the process with an out-of-memory error that no `catch` sees. Both cover every `tar` below 8.0.0 and have no 7.x
-fix. They reach us by the same path, `@ever-works/agent > pacote > tar` 7.5.24. With that path overridden, pnpm reports
-the second one, `pacote > @npmcli/run-script > node-gyp > tar`, the same 7.5.24 (`node-gyp` 13.1.0, the newest, is on
-`tar` `^7.5.7`).
-
-- **Point 1 was tested again.** With `"pacote>tar": "^8.1.5"` in the overrides, pnpm resolves `pacote > tar` 8.1.5.
-  `pacote.extract` of a real package (`is-number@7.0.0`) then fails at once
-  (`TypeError: this.dest.on is not a function`), and `tar` 8 also leaves an unhandled rejection
-  (`TypeError: extract needs input or file`), which stops a Node process that has no handler for it. The override
-  would make every plugin install fail, and the audit still fails with it, on the `node-gyp` path. It would not reach
-  the Trigger.dev worker image either: that image installs `pacote` itself (`packages/tasks/trigger.config.ts`),
-  outside this lockfile.
-- **Point 3 does not cover them.** It still holds for the advisories it names, since no link is ever created. But
-  `tar` 7 reserves `entry.linkpath` for any entry type, and a PAX `linkpath` record can sit on a regular file, which
-  `pacote`'s filter keeps. On Linux (`node:26.12.1-slim`), with `tar` 7.5.24 and `pacote`'s own extract options, a
-  gzipped archive under 1 KiB holding one file with a `linkpath` of 8000 parts took 10.3 s to extract (1000 parts:
-  0.13 s; 4000: 2.4 s). With 16000 parts the process aborted with a heap out-of-memory error (exit 134, 512 MiB heap).
-  The same `linkpath` on a symbolic link entry is dropped by the filter in 2 ms.
-
-So, like `GHSA-9239`, both stay reachable by the publisher of a first-party or operator-allowlisted package, and the
-worst case is that the process running the install (the API or a worker) stops and restarts. They are ignored for points
-1 and 2, on the same reading of the bar as `GHSA-9239`, and leave under the same trigger.
-
-**Re-check trigger:** drop these entries the moment `pacote` releases a version on `tar` 8 (then bump it) and the
-`node-gyp` that `pacote` pulls in through `@npmcli/run-script` is on `tar` 8 too, or if anything else starts extracting
-a `tar` 7 archive from input we do not choose. The other way out is to stop calling `pacote.extract` (fetch with
-`pacote.tarball()` and unpack with our own `tar` 8, then override `pacote>tar`; the `node-gyp` path needs the same).
-Review at the next dependency sweep and no later than **2027-01-31**.
+**Re-check trigger:** drop both overrides when `pacote` releases a version on `tar` 8.
 
 **On `GHSA-2756-j7rr-9464` (`unzipper`, added 2026-12-08).** Published 2026-12-07, high. `unzipper`'s `Extract`
 accepts an entry when its resolved path starts with the target directory as a string, so an entry
