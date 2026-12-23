@@ -75,6 +75,17 @@ describe('the parts every page is built from', () => {
         expect(shared.flatMap((file) => fixedSides(file, /[^\n]+/g))).toEqual([]);
     });
 
+    it('has no fixed side in the prompt box and in the parts around every page', () => {
+        const parts = [
+            join(SOURCE, 'components/common/PromptComposer.tsx'),
+            join(SOURCE, 'components/common/composer/VoiceBar.tsx'),
+            join(SOURCE, 'components/dashboard/JobRuntimeDegradedBanner.tsx'),
+            ...componentsIn('components/footer'),
+        ];
+
+        expect(parts.flatMap((file) => fixedSides(file, /[^\n]+/g))).toEqual([]);
+    });
+
     it('starts the text of a row, a menu entry and a card where the page starts', () => {
         const fixed = files.filter((file) => TEXT_SIDE.test(readFileSync(file, 'utf8')));
 

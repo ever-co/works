@@ -1322,7 +1322,7 @@ export function PromptComposer({
                             </button>
                         ) : null}
 
-                        <div className="ml-auto flex items-center gap-3">
+                        <div className="ms-auto flex items-center gap-3">
                             {/* Counter stays out of the way until it's close to
                                 mattering, or the user is actively typing. */}
                             {showCounter && (focused || trimmed.length > maxLength * 0.6) ? (
