@@ -158,5 +158,22 @@
         "singleUse": "Ce lien ne peut être utilisé qu’une seule fois et expire le {expiresAtFormatted}.",
         "ignore": "Si vous n’attendiez pas cet e-mail, vous pouvez l’ignorer.",
         "copyright": "© {currentYear} {companyOwner}. Tous droits réservés."
+    },
+    "organization-invitation": {
+        "subject": "Invitation à rejoindre {organizationName}",
+        "byline": "par {companyOwner}",
+        "heading": "Vous avez reçu une invitation !",
+        "intro": "{inviterName} vous invite à rejoindre {organizationName} sur {appName}.",
+        "organizationLabel": "Organisation",
+        "invitedByLabel": "Invitation de",
+        "expiresLabel": "Expire le",
+        "button": "Accepter l’invitation",
+        "addressOnly": "Cette invitation est destinée à {recipientEmail} et ne peut être acceptée qu’avec une session ouverte sous cette adresse. Elle expire le {expiresAtFormatted}.",
+        "fallback": "Si le bouton ne fonctionne pas, collez ce lien dans votre navigateur :",
+        "ignore": "Si vous n’attendiez pas cet e-mail, vous pouvez l’ignorer. L’invitation ne peut pas être utilisée sans accès à cette boîte de réception.",
+        "copyright": "© {currentYear} {companyOwner}. Tous droits réservés."
+    },
+    "defaults": {
+        "inviter": "Un membre de votre équipe"
     }
 }

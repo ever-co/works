@@ -158,5 +158,22 @@
         "singleUse": "このリンクは 1 回だけ使用でき、有効期限は {expiresAtFormatted} です。",
         "ignore": "このメールに心当たりがない場合は、無視してください。",
         "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
+    },
+    "organization-invitation": {
+        "subject": "{organizationName} に招待されました",
+        "byline": "提供：{companyOwner}",
+        "heading": "招待が届きました！",
+        "intro": "{inviterName} から、{appName} の {organizationName} への参加の招待が届きました。",
+        "organizationLabel": "組織",
+        "invitedByLabel": "招待者",
+        "expiresLabel": "有効期限",
+        "button": "招待を承認",
+        "addressOnly": "この招待は {recipientEmail} 宛てのもので、このアドレスでサインインしている場合にのみ承認できます。有効期限は {expiresAtFormatted} です。",
+        "fallback": "ボタンが機能しない場合は、次のリンクをブラウザに貼り付けてください：",
+        "ignore": "このメールに心当たりがない場合は、無視してください。このメールボックスにアクセスできない限り、招待は使用できません。",
+        "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
+    },
+    "defaults": {
+        "inviter": "チームメイト"
     }
 }

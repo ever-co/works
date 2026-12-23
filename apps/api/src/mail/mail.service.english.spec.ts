@@ -249,9 +249,10 @@ const EMAILS: Record<string, EnglishEmail> = {
             mailService(mailer).sendOrganizationInvitation({
                 recipientEmail: user.email as string,
                 organizationName: 'Harbor & Co',
-                inviterName: user.username ?? 'A teammate',
+                inviterName: user.username,
                 acceptUrl: URL_WITH_QUERY,
                 expiresAt: AT,
+                locale: user.locale,
             }),
     },
     'budget-alert-75': { template: 'budget-alert', send: budgetAlert('75', 'openai') },

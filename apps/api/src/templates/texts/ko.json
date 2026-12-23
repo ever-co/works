@@ -158,5 +158,22 @@
         "singleUse": "이 링크는 한 번만 사용할 수 있으며 {expiresAtFormatted}에 만료됩니다.",
         "ignore": "예상하지 못한 이메일이라면 무시하셔도 됩니다.",
         "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
+    },
+    "organization-invitation": {
+        "subject": "{organizationName}에 초대되었습니다",
+        "byline": "{companyOwner} 제공",
+        "heading": "초대가 도착했습니다!",
+        "intro": "{inviterName}님이 {appName}의 {organizationName}에 회원님을 초대했습니다.",
+        "organizationLabel": "조직",
+        "invitedByLabel": "초대한 사람",
+        "expiresLabel": "만료",
+        "button": "초대 수락",
+        "addressOnly": "이 초대는 {recipientEmail} 주소로 발송되었으며, 해당 주소로 로그인한 상태에서만 수락할 수 있습니다. {expiresAtFormatted}에 만료됩니다.",
+        "fallback": "버튼이 작동하지 않으면 다음 링크를 브라우저에 붙여 넣으세요:",
+        "ignore": "예상하지 못한 이메일이라면 무시하셔도 됩니다. 이 메일함에 접근할 수 없으면 초대를 사용할 수 없습니다.",
+        "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
+    },
+    "defaults": {
+        "inviter": "팀원"
     }
 }

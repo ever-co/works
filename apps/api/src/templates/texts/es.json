@@ -158,5 +158,22 @@
         "singleUse": "Este enlace es de un solo uso y caduca el {expiresAtFormatted}.",
         "ignore": "Si no esperabas este correo, puedes ignorarlo sin problema.",
         "copyright": "© {currentYear} {companyOwner}. Todos los derechos reservados."
+    },
+    "organization-invitation": {
+        "subject": "Tienes una invitación para unirte a {organizationName}",
+        "byline": "por {companyOwner}",
+        "heading": "¡Tienes una invitación!",
+        "intro": "{inviterName} te invitó a unirte a {organizationName} en {appName}.",
+        "organizationLabel": "Organización",
+        "invitedByLabel": "Invitación de",
+        "expiresLabel": "Caduca el",
+        "button": "Aceptar invitación",
+        "addressOnly": "Esta invitación es para {recipientEmail} y solo se puede aceptar si inicias sesión con esa dirección. Caduca el {expiresAtFormatted}.",
+        "fallback": "Si el botón no funciona, pega este enlace en tu navegador:",
+        "ignore": "Si no esperabas este correo, puedes ignorarlo sin problema: la invitación no se puede usar sin acceso a este buzón.",
+        "copyright": "© {currentYear} {companyOwner}. Todos los derechos reservados."
+    },
+    "defaults": {
+        "inviter": "Alguien de tu equipo"
     }
 }

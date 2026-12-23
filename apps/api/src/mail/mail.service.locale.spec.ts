@@ -200,6 +200,24 @@ describe('MailService: the account e-mails in the language of the person', () =>
         expect(html).toContain('décembre 2026');
     });
 
+    it('writes an organization invitation in the language of the invitee, bold where it puts the name', async () => {
+        await service.sendOrganizationInvitation({
+            recipientEmail: 'mara.lind@example.com',
+            organizationName: 'Harbor & Co',
+            inviterName: null,
+            acceptUrl: LINK,
+            expiresAt: new Date('2026-12-30T09:30:00.000Z'),
+            locale: 'ar',
+        });
+
+        const mail = sent();
+        const html = render(mail);
+        expect(html).toContain("<html lang='ar' dir='rtl'>");
+        expect(html).toContain('<bdi><strong>Harbor &amp; Co</strong></bdi>');
+        expect(html).toContain('<bdi>أحد زملائك في الفريق</bdi>');
+        expect(html).not.toContain('A teammate');
+    });
+
     it('writes an Arabic e-mail from right to left', async () => {
         await service.sendWelcomeEmail(new UserConfirmedEvent(person('ar'), LINK));
 

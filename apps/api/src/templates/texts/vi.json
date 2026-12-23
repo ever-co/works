@@ -158,5 +158,22 @@
         "singleUse": "Liên kết này chỉ dùng được một lần và hết hạn vào {expiresAtFormatted}.",
         "ignore": "Nếu bạn không mong đợi email này, bạn có thể yên tâm bỏ qua.",
         "copyright": "© {currentYear} {companyOwner}. Bảo lưu mọi quyền."
+    },
+    "organization-invitation": {
+        "subject": "Bạn được mời tham gia {organizationName}",
+        "byline": "của {companyOwner}",
+        "heading": "Bạn đã nhận được lời mời!",
+        "intro": "{inviterName} đã mời bạn tham gia {organizationName} trên {appName}.",
+        "organizationLabel": "Tổ chức",
+        "invitedByLabel": "Người mời",
+        "expiresLabel": "Hết hạn",
+        "button": "Chấp nhận lời mời",
+        "addressOnly": "Lời mời này dành cho {recipientEmail} và chỉ có thể được chấp nhận khi bạn đăng nhập bằng địa chỉ đó. Lời mời hết hạn vào {expiresAtFormatted}.",
+        "fallback": "Nếu nút không hoạt động, hãy dán nội dung này vào trình duyệt:",
+        "ignore": "Nếu bạn không mong đợi email này, bạn có thể yên tâm bỏ qua. Lời mời không thể được sử dụng nếu không có quyền truy cập vào hộp thư này.",
+        "copyright": "© {currentYear} {companyOwner}. Bảo lưu mọi quyền."
+    },
+    "defaults": {
+        "inviter": "Một thành viên trong nhóm"
     }
 }

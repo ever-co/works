@@ -158,5 +158,22 @@
         "singleUse": "Questo link si può usare una sola volta e scade il {expiresAtFormatted}.",
         "ignore": "Se non ti aspettavi questa email, puoi ignorarla.",
         "copyright": "© {currentYear} {companyOwner}. Tutti i diritti riservati."
+    },
+    "organization-invitation": {
+        "subject": "Hai ricevuto un invito a unirti a {organizationName}",
+        "byline": "di {companyOwner}",
+        "heading": "Hai ricevuto un invito!",
+        "intro": "{inviterName} ti invita a unirti a {organizationName} su {appName}.",
+        "organizationLabel": "Organizzazione",
+        "invitedByLabel": "Invito di",
+        "expiresLabel": "Scade il",
+        "button": "Accetta l'invito",
+        "addressOnly": "Questo invito è per {recipientEmail} e si può accettare solo dopo aver effettuato l'accesso con questo indirizzo. Scade il {expiresAtFormatted}.",
+        "fallback": "Se il pulsante non funziona, incolla questo link nel browser:",
+        "ignore": "Se non ti aspettavi questa email, puoi ignorarla. Senza accesso a questa casella di posta l'invito non può essere usato.",
+        "copyright": "© {currentYear} {companyOwner}. Tutti i diritti riservati."
+    },
+    "defaults": {
+        "inviter": "Un membro del team"
     }
 }

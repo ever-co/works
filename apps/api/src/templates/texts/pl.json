@@ -158,5 +158,22 @@
         "singleUse": "Ten link jest jednorazowy. Data wygaśnięcia: {expiresAtFormatted}.",
         "ignore": "Jeśli nie spodziewasz się tej wiadomości, możesz ją zignorować.",
         "copyright": "© {currentYear} {companyOwner}. Wszelkie prawa zastrzeżone."
+    },
+    "organization-invitation": {
+        "subject": "Masz zaproszenie do organizacji {organizationName}",
+        "byline": "od {companyOwner}",
+        "heading": "Masz zaproszenie!",
+        "intro": "{inviterName} zaprasza Cię do organizacji {organizationName} w {appName}.",
+        "organizationLabel": "Organizacja",
+        "invitedByLabel": "Zaproszenie od",
+        "expiresLabel": "Wygasa",
+        "button": "Zaakceptuj zaproszenie",
+        "addressOnly": "To zaproszenie jest przeznaczone dla {recipientEmail} i można je zaakceptować tylko po zalogowaniu się tym adresem. Data wygaśnięcia: {expiresAtFormatted}.",
+        "fallback": "Jeśli przycisk nie działa, wklej ten link w przeglądarce:",
+        "ignore": "Jeśli nie spodziewasz się tej wiadomości, możesz ją zignorować. Bez dostępu do tej skrzynki pocztowej nie da się użyć zaproszenia.",
+        "copyright": "© {currentYear} {companyOwner}. Wszelkie prawa zastrzeżone."
+    },
+    "defaults": {
+        "inviter": "Osoba z zespołu"
     }
 }

@@ -158,5 +158,22 @@
         "singleUse": "Це посилання одноразове й дійсне до {expiresAtFormatted}.",
         "ignore": "Якщо ви не чекали цього листа, просто проігноруйте його.",
         "copyright": "© {currentYear} {companyOwner}. Усі права захищено."
+    },
+    "organization-invitation": {
+        "subject": "Вас запросили до організації {organizationName}",
+        "byline": "від {companyOwner}",
+        "heading": "Вас запросили!",
+        "intro": "{inviterName} запрошує вас приєднатися до організації {organizationName} в {appName}.",
+        "organizationLabel": "Організація",
+        "invitedByLabel": "Запрошення від",
+        "expiresLabel": "Дійсне до",
+        "button": "Прийняти запрошення",
+        "addressOnly": "Це запрошення призначене для {recipientEmail}, і прийняти його можна, лише увійшовши з цією адресою. Воно дійсне до {expiresAtFormatted}.",
+        "fallback": "Якщо кнопка не працює, вставте це посилання в браузер:",
+        "ignore": "Якщо ви не чекали цього листа, просто проігноруйте його. Без доступу до цієї поштової скриньки скористатися запрошенням неможливо.",
+        "copyright": "© {currentYear} {companyOwner}. Усі права захищено."
+    },
+    "defaults": {
+        "inviter": "Учасник команди"
     }
 }

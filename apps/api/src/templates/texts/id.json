@@ -158,5 +158,22 @@
         "singleUse": "Tautan ini sekali pakai dan kedaluwarsa pada {expiresAtFormatted}.",
         "ignore": "Jika Anda tidak mengharapkan email ini, abaikan saja.",
         "copyright": "© {currentYear} {companyOwner}. Hak cipta dilindungi undang-undang."
+    },
+    "organization-invitation": {
+        "subject": "Anda diundang ke {organizationName}",
+        "byline": "oleh {companyOwner}",
+        "heading": "Anda diundang!",
+        "intro": "{inviterName} mengundang Anda untuk bergabung dengan {organizationName} di {appName}.",
+        "organizationLabel": "Organisasi",
+        "invitedByLabel": "Diundang oleh",
+        "expiresLabel": "Kedaluwarsa",
+        "button": "Terima undangan",
+        "addressOnly": "Undangan ini untuk {recipientEmail} dan hanya bisa diterima saat Anda masuk dengan alamat tersebut. Undangan ini kedaluwarsa pada {expiresAtFormatted}.",
+        "fallback": "Jika tombol tidak berfungsi, tempel ini di browser Anda:",
+        "ignore": "Jika Anda tidak mengharapkan email ini, abaikan saja. Undangan ini tidak dapat digunakan tanpa akses ke kotak surat ini.",
+        "copyright": "© {currentYear} {companyOwner}. Hak cipta dilindungi undang-undang."
+    },
+    "defaults": {
+        "inviter": "Seorang rekan tim"
     }
 }

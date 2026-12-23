@@ -158,5 +158,22 @@
         "singleUse": "ลิงก์นี้ใช้ได้เพียงครั้งเดียวและจะหมดอายุในวันที่ {expiresAtFormatted}",
         "ignore": "หากคุณไม่ได้คาดว่าจะได้รับอีเมลนี้ ไม่ต้องดำเนินการใดๆ กับอีเมลนี้",
         "copyright": "© {currentYear} {companyOwner} สงวนลิขสิทธิ์"
+    },
+    "organization-invitation": {
+        "subject": "คุณได้รับเชิญให้เข้าร่วม {organizationName}",
+        "byline": "โดย {companyOwner}",
+        "heading": "คุณได้รับคำเชิญ!",
+        "intro": "{inviterName} ได้เชิญคุณให้เข้าร่วม {organizationName} บน {appName}",
+        "organizationLabel": "องค์กร",
+        "invitedByLabel": "เชิญโดย",
+        "expiresLabel": "หมดอายุ",
+        "button": "ยอมรับคำเชิญ",
+        "addressOnly": "คำเชิญนี้สำหรับ {recipientEmail} และยอมรับได้เฉพาะเมื่อเข้าสู่ระบบด้วยที่อยู่นั้นเท่านั้น คำเชิญจะหมดอายุในวันที่ {expiresAtFormatted}",
+        "fallback": "หากปุ่มใช้งานไม่ได้ ให้วางลิงก์นี้ในเบราว์เซอร์ของคุณ:",
+        "ignore": "หากคุณไม่ได้คาดว่าจะได้รับอีเมลนี้ ไม่ต้องดำเนินการใดๆ กับอีเมลนี้ คำเชิญนี้ใช้ไม่ได้หากไม่มีสิทธิ์เข้าถึงกล่องจดหมายนี้",
+        "copyright": "© {currentYear} {companyOwner} สงวนลิขสิทธิ์"
+    },
+    "defaults": {
+        "inviter": "เพื่อนร่วมทีม"
     }
 }

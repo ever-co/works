@@ -16,6 +16,7 @@ export const TRANSLATED_EMAIL_TEMPLATES = [
     'account-deleted',
     'member-invitation',
     'work-invitation-claim',
+    'organization-invitation',
 ] as const;
 
 export type TranslatedEmailTemplate = (typeof TRANSLATED_EMAIL_TEMPLATES)[number];
@@ -24,7 +25,7 @@ export type TranslatedEmailTemplate = (typeof TRANSLATED_EMAIL_TEMPLATES)[number
  * Sentences the code picks and hands to a template as a value, which the template
  * escapes like any other value: the names of roles, the states of a budget alert.
  */
-export const EMAIL_PHRASE_SECTIONS = ['roles'] as const;
+export const EMAIL_PHRASE_SECTIONS = ['roles', 'defaults'] as const;
 
 export type EmailPhraseSection = (typeof EMAIL_PHRASE_SECTIONS)[number];
 

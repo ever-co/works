@@ -158,5 +158,22 @@
         "singleUse": "This link is single-use and expires on {expiresAtFormatted}.",
         "ignore": "If you didn't expect this email, you can safely ignore it.",
         "copyright": "© {currentYear} {companyOwner}. All rights reserved."
+    },
+    "organization-invitation": {
+        "subject": "You've been invited to {organizationName}",
+        "byline": "by {companyOwner}",
+        "heading": "You've been invited!",
+        "intro": "{inviterName}\n                    has invited you to join\n                    {organizationName}\n                    on\n                    {appName}.",
+        "organizationLabel": "Organization",
+        "invitedByLabel": "Invited by",
+        "expiresLabel": "Expires",
+        "button": "Accept invitation",
+        "addressOnly": "This invitation is for\n                    {recipientEmail}\n                    and can only be accepted while signed in as that address. It expires on\n                    {expiresAtFormatted}.",
+        "fallback": "If the button doesn't work, paste this into your browser:",
+        "ignore": "If you didn't expect this email, you can safely ignore it — the invitation\n                    cannot be used without access to this mailbox.",
+        "copyright": "©\n                    {currentYear}\n                    {companyOwner}. All rights reserved."
+    },
+    "defaults": {
+        "inviter": "A teammate"
     }
 }

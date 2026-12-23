@@ -81,10 +81,10 @@ describe('e-mail texts', () => {
                         where,
                         markup: false,
                     });
-                    expect({ where, dash: /[\u2013\u2014]/.test(sentence) }).toEqual({
-                        where,
-                        dash: false,
-                    });
+                    // English keeps the words it always had; a translation never adds a long dash.
+                    const translated = locale !== 'en';
+                    const dash = translated && /[\u2013\u2014]/.test(sentence);
+                    expect({ where, dash }).toEqual({ where, dash: false });
                     // "Work" the product, not the "Workspace" of an account.
                     const englishNamesWork = /\bWorks?\b/.test(english[template][key]);
                     if (englishNamesWork) {

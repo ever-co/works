@@ -1,8 +1,8 @@
-<html lang='en'>
+<html lang='{{lang}}'{{#if rtl}} dir='rtl'{{/if}}>
     <head>
         <meta charset='UTF-8' />
         <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-        <title>You've been invited to {{organizationName}}</title>
+        <title>{{{text.title}}}</title>
         <style>
             body {
                 margin: 0;
@@ -94,23 +94,19 @@
         </style>
     </head>
     <body>
-        <div class='container'>
+        <div class='container'{{#if rtl}} dir='rtl'{{/if}}>
             <div class='logo-section'>
                 <h1 class='logo-title'>{{appName}}</h1>
-                <p class='logo-subtitle'>by {{companyOwner}}</p>
+                <p class='logo-subtitle'>{{{text.byline}}}</p>
             </div>
 
             <div class='main-card'>
                 <div class='icon'>👋</div>
 
-                <h2 class='title'>You've been invited!</h2>
+                <h2 class='title'>{{{text.heading}}}</h2>
 
                 <p class='subtitle'>
-                    {{inviterName}}
-                    has invited you to join
-                    <strong>{{organizationName}}</strong>
-                    on
-                    {{appName}}.
+                    {{{text.intro}}}
                 </p>
 
                 <table
@@ -122,13 +118,13 @@
                     <tr>
                         <td
                             style='padding: 12px 16px; font-size: 14px; color: #94a3b8; width: 120px;'
-                        >Organization</td>
+                        >{{{text.organizationLabel}}}</td>
                         <td
                             style='padding: 12px 16px; font-size: 14px; color: #1e293b; font-weight: 500;'
                         >{{organizationName}}</td>
                     </tr>
                     <tr>
-                        <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8;'>Invited by</td>
+                        <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8;'>{{{text.invitedByLabel}}}</td>
                         <td
                             style='padding: 12px 16px; font-size: 14px; color: #1e293b; font-weight: 500;'
                         >{{inviterName}}</td>
@@ -136,7 +132,7 @@
                     <tr>
                         <td
                             style='padding: 12px 16px; font-size: 14px; color: #94a3b8;'
-                        >Expires</td>
+                        >{{{text.expiresLabel}}}</td>
                         <td
                             style='padding: 12px 16px; font-size: 14px; color: #1e293b;'
                         >{{expiresAtFormatted}}</td>
@@ -144,7 +140,7 @@
                 </table>
 
                 <div class='button-container'>
-                    <a href='{{acceptUrl}}' class='button'>Accept invitation</a>
+                    <a href='{{acceptUrl}}' class='button'>{{{text.button}}}</a>
                 </div>
 
                 {{!
@@ -154,25 +150,19 @@
                     confusing 403 into an obvious "sign in as this one".
                 }}
                 <p class='meta'>
-                    This invitation is for
-                    <strong>{{recipientEmail}}</strong>
-                    and can only be accepted while signed in as that address. It expires on
-                    {{expiresAtFormatted}}.
+                    {{{text.addressOnly}}}
                 </p>
 
                 <p class='fallback'>
-                    If the button doesn't work, paste this into your browser:<br />
+                    {{{text.fallback}}}<br />
                     {{acceptUrl}}
                 </p>
             </div>
 
             <div class='footer'>
                 <p class='footer-text'>
-                    If you didn't expect this email, you can safely ignore it — the invitation
-                    cannot be used without access to this mailbox.<br /><br />
-                    ©
-                    {{currentYear}}
-                    {{companyOwner}}. All rights reserved.
+                    {{{text.ignore}}}<br /><br />
+                    {{{text.copyright}}}
                 </p>
             </div>
         </div>

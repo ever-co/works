@@ -158,5 +158,22 @@
         "singleUse": "Bu bağlantı tek kullanımlıktır ve süresi {expiresAtFormatted} tarihinde dolar.",
         "ignore": "Bu e-postayı beklemiyorduysanız yok sayabilirsiniz.",
         "copyright": "© {currentYear} {companyOwner}. Tüm hakları saklıdır."
+    },
+    "organization-invitation": {
+        "subject": "{organizationName} kuruluşuna davet edildiniz",
+        "byline": "{companyOwner} tarafından",
+        "heading": "Davet edildiniz!",
+        "intro": "{inviterName} sizi {appName} üzerinde {organizationName} kuruluşuna katılmaya davet etti.",
+        "organizationLabel": "Kuruluş",
+        "invitedByLabel": "Davet eden",
+        "expiresLabel": "Son geçerlilik",
+        "button": "Daveti kabul et",
+        "addressOnly": "Bu davet {recipientEmail} adresi içindir ve yalnızca bu adresle giriş yapmışken kabul edilebilir. Davetin süresi {expiresAtFormatted} tarihinde dolar.",
+        "fallback": "Düğme çalışmıyorsa bunu tarayıcınıza yapıştırın:",
+        "ignore": "Bu e-postayı beklemiyorduysanız yok sayabilirsiniz. Davet, bu posta kutusuna erişim olmadan kullanılamaz.",
+        "copyright": "© {currentYear} {companyOwner}. Tüm hakları saklıdır."
+    },
+    "defaults": {
+        "inviter": "Bir ekip arkadaşınız"
     }
 }

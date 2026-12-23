@@ -158,5 +158,22 @@
         "singleUse": "यह लिंक सिर्फ़ एक बार इस्तेमाल किया जा सकता है और {expiresAtFormatted} को समाप्त हो जाएगा।",
         "ignore": "अगर आपको इस ईमेल की उम्मीद नहीं थी, तो आप इसे बेझिझक अनदेखा कर सकते हैं।",
         "copyright": "© {currentYear} {companyOwner} सर्वाधिकार सुरक्षित।"
+    },
+    "organization-invitation": {
+        "subject": "आपको {organizationName} में आमंत्रित किया गया है",
+        "byline": "{companyOwner} द्वारा",
+        "heading": "आपको आमंत्रण मिला है!",
+        "intro": "{inviterName} ने आपको {appName} पर {organizationName} से जुड़ने के लिए आमंत्रित किया है।",
+        "organizationLabel": "संगठन",
+        "invitedByLabel": "आमंत्रित करने वाले",
+        "expiresLabel": "समाप्ति",
+        "button": "आमंत्रण स्वीकार करें",
+        "addressOnly": "यह आमंत्रण {recipientEmail} के लिए है और इसे केवल उसी पते से साइन इन करके स्वीकार किया जा सकता है। यह {expiresAtFormatted} को समाप्त होगा।",
+        "fallback": "अगर बटन काम नहीं करता, तो इसे अपने ब्राउज़र में पेस्ट करें:",
+        "ignore": "अगर आपको इस ईमेल की उम्मीद नहीं थी, तो आप इसे बेझिझक अनदेखा कर सकते हैं। इस मेलबॉक्स तक पहुँच के बिना आमंत्रण का इस्तेमाल नहीं किया जा सकता।",
+        "copyright": "© {currentYear} {companyOwner} सर्वाधिकार सुरक्षित।"
+    },
+    "defaults": {
+        "inviter": "एक टीम सदस्य"
     }
 }

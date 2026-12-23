@@ -158,5 +158,22 @@
         "singleUse": "Deze link werkt maar één keer en verloopt op {expiresAtFormatted}.",
         "ignore": "Had je deze e-mail niet verwacht? Dan kun je hem gewoon negeren.",
         "copyright": "© {currentYear} {companyOwner}. Alle rechten voorbehouden."
+    },
+    "organization-invitation": {
+        "subject": "Je bent uitgenodigd voor {organizationName}",
+        "byline": "door {companyOwner}",
+        "heading": "Je bent uitgenodigd!",
+        "intro": "{inviterName} heeft je uitgenodigd om lid te worden van {organizationName} op {appName}.",
+        "organizationLabel": "Organisatie",
+        "invitedByLabel": "Uitgenodigd door",
+        "expiresLabel": "Verloopt op",
+        "button": "Uitnodiging accepteren",
+        "addressOnly": "Deze uitnodiging is voor {recipientEmail} en kan alleen worden geaccepteerd als je met dat adres bent ingelogd. Ze verloopt op {expiresAtFormatted}.",
+        "fallback": "Werkt de knop niet? Plak deze link in je browser:",
+        "ignore": "Had je deze e-mail niet verwacht? Dan kun je hem gewoon negeren. Zonder toegang tot deze mailbox kan de uitnodiging niet worden gebruikt.",
+        "copyright": "© {currentYear} {companyOwner}. Alle rechten voorbehouden."
+    },
+    "defaults": {
+        "inviter": "Een teamgenoot"
     }
 }

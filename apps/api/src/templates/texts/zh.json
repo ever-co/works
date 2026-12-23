@@ -158,5 +158,22 @@
         "singleUse": "此链接仅限使用一次，将于 {expiresAtFormatted} 过期。",
         "ignore": "如果您没有预料到这封邮件，可以放心忽略。",
         "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
+    },
+    "organization-invitation": {
+        "subject": "您已受邀加入 {organizationName}",
+        "byline": "由 {companyOwner} 提供",
+        "heading": "您收到了邀请！",
+        "intro": "{inviterName} 邀请您加入 {appName} 上的 {organizationName}。",
+        "organizationLabel": "组织",
+        "invitedByLabel": "邀请人",
+        "expiresLabel": "过期时间",
+        "button": "接受邀请",
+        "addressOnly": "此邀请发送给 {recipientEmail}，只有以该地址登录时才能接受。邀请将于 {expiresAtFormatted} 过期。",
+        "fallback": "如果按钮无法使用，请将以下链接粘贴到浏览器中：",
+        "ignore": "如果您没有预料到这封邮件，可以放心忽略。没有此邮箱的访问权限，邀请无法使用。",
+        "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
+    },
+    "defaults": {
+        "inviter": "一位团队成员"
     }
 }

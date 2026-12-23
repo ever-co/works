@@ -158,5 +158,22 @@
         "singleUse": "Эта ссылка одноразовая и действует до {expiresAtFormatted}.",
         "ignore": "Если вы не ожидали этого письма, просто проигнорируйте его.",
         "copyright": "© {currentYear} {companyOwner}. Все права защищены."
+    },
+    "organization-invitation": {
+        "subject": "Вас пригласили в организацию {organizationName}",
+        "byline": "от {companyOwner}",
+        "heading": "Вас пригласили!",
+        "intro": "{inviterName} приглашает вас присоединиться к организации {organizationName} в {appName}.",
+        "organizationLabel": "Организация",
+        "invitedByLabel": "Приглашение от",
+        "expiresLabel": "Действует до",
+        "button": "Принять приглашение",
+        "addressOnly": "Это приглашение предназначено для {recipientEmail}, и принять его можно, только войдя в аккаунт с этим адресом. Оно действует до {expiresAtFormatted}.",
+        "fallback": "Если кнопка не работает, вставьте эту ссылку в браузер:",
+        "ignore": "Если вы не ожидали этого письма, просто проигнорируйте его. Без доступа к этому почтовому ящику приглашением воспользоваться нельзя.",
+        "copyright": "© {currentYear} {companyOwner}. Все права защищены."
+    },
+    "defaults": {
+        "inviter": "Участник команды"
     }
 }

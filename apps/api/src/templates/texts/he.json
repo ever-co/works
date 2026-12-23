@@ -158,5 +158,22 @@
         "singleUse": "אפשר להשתמש בקישור הזה פעם אחת בלבד, ותוקפו יפוג ב-{expiresAtFormatted}.",
         "ignore": "אם לא ציפיתם לאימייל הזה, אפשר פשוט להתעלם ממנו.",
         "copyright": "© {currentYear} {companyOwner}. כל הזכויות שמורות."
+    },
+    "organization-invitation": {
+        "subject": "הוזמנתם להצטרף ל-{organizationName}",
+        "byline": "מאת {companyOwner}",
+        "heading": "הוזמנתם!",
+        "intro": "קיבלתם הזמנה מאת {inviterName} להצטרף ל-{organizationName} ב-{appName}.",
+        "organizationLabel": "ארגון",
+        "invitedByLabel": "הזמנה מאת",
+        "expiresLabel": "תוקף עד",
+        "button": "אישור ההזמנה",
+        "addressOnly": "ההזמנה הזו מיועדת ל-{recipientEmail}, ואפשר לאשר אותה רק כשמחוברים עם הכתובת הזו. תוקפה יפוג ב-{expiresAtFormatted}.",
+        "fallback": "אם הכפתור לא עובד, הדביקו את הקישור הזה בדפדפן:",
+        "ignore": "אם לא ציפיתם לאימייל הזה, אפשר פשוט להתעלם ממנו. אי אפשר להשתמש בהזמנה בלי גישה לתיבת הדואר הזו.",
+        "copyright": "© {currentYear} {companyOwner}. כל הזכויות שמורות."
+    },
+    "defaults": {
+        "inviter": "אחד מחברי הצוות"
     }
 }

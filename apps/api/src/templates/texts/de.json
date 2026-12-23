@@ -158,5 +158,22 @@
         "singleUse": "Dieser Link kann nur einmal verwendet werden und läuft am {expiresAtFormatted} ab.",
         "ignore": "Wenn Sie diese E-Mail nicht erwartet haben, können Sie sie einfach ignorieren.",
         "copyright": "© {currentYear} {companyOwner}. Alle Rechte vorbehalten."
+    },
+    "organization-invitation": {
+        "subject": "Sie wurden zu {organizationName} eingeladen",
+        "byline": "von {companyOwner}",
+        "heading": "Sie wurden eingeladen!",
+        "intro": "{inviterName} hat Sie eingeladen, der Organisation {organizationName} bei {appName} beizutreten.",
+        "organizationLabel": "Organisation",
+        "invitedByLabel": "Eingeladen von",
+        "expiresLabel": "Gültig bis",
+        "button": "Einladung annehmen",
+        "addressOnly": "Diese Einladung gilt für {recipientEmail} und kann nur angenommen werden, wenn Sie mit dieser Adresse angemeldet sind. Sie läuft am {expiresAtFormatted} ab.",
+        "fallback": "Falls der Button nicht funktioniert, fügen Sie diesen Link in Ihren Browser ein:",
+        "ignore": "Wenn Sie diese E-Mail nicht erwartet haben, können Sie sie einfach ignorieren. Ohne Zugriff auf dieses Postfach kann die Einladung nicht verwendet werden.",
+        "copyright": "© {currentYear} {companyOwner}. Alle Rechte vorbehalten."
+    },
+    "defaults": {
+        "inviter": "Ein Teammitglied"
     }
 }

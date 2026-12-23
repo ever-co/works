@@ -91,24 +91,34 @@ export class MailService {
     async sendOrganizationInvitation(data: {
         recipientEmail: string;
         organizationName: string;
-        inviterName: string;
+        /** None: "A teammate", in the e-mail's language. */
+        inviterName: string | null;
         acceptUrl: string;
         expiresAt: Date;
+        /** The language stored for the account at the invited address; none means English. */
+        locale?: string | null;
     }): Promise<void> {
         try {
+            const locale = pickEmailLocale(data.locale);
+            const inviterName = data.inviterName ?? emailPhrase('defaults', 'inviter', locale);
+            const written = this.writtenIn(
+                'organization-invitation',
+                locale,
+                {
+                    organizationName: data.organizationName,
+                    inviterName,
+                    acceptUrl: data.acceptUrl,
+                    recipientEmail: data.recipientEmail,
+                    expiresAtFormatted: this.formatDateTime(data.expiresAt, locale),
+                },
+                { strong: ['organizationName', 'recipientEmail'] },
+            );
             await this.mailerService.sendMail(
                 {
                     to: data.recipientEmail,
-                    subject: `You've been invited to ${data.organizationName}`,
+                    subject: written.subject,
                     template: 'organization-invitation',
-                    context: {
-                        ...this.getBrandingContext(),
-                        organizationName: data.organizationName,
-                        inviterName: data.inviterName,
-                        acceptUrl: data.acceptUrl,
-                        recipientEmail: data.recipientEmail,
-                        expiresAtFormatted: this.formatDateTime(data.expiresAt),
-                    },
+                    context: written.context,
                 },
                 PERSONAL_MAIL,
             );

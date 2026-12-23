@@ -158,5 +158,22 @@
         "singleUse": "هذا الرابط صالح للاستخدام مرة واحدة فقط، وتنتهي صلاحيته في {expiresAtFormatted}.",
         "ignore": "إذا لم تكن تتوقع هذه الرسالة، يمكنك تجاهلها بأمان.",
         "copyright": "© {currentYear} {companyOwner}. جميع الحقوق محفوظة."
+    },
+    "organization-invitation": {
+        "subject": "تمت دعوتك للانضمام إلى {organizationName}",
+        "byline": "من {companyOwner}",
+        "heading": "لقد تلقيت دعوة!",
+        "intro": "دعاك {inviterName} إلى الانضمام إلى {organizationName} على {appName}.",
+        "organizationLabel": "المؤسسة",
+        "invitedByLabel": "الدعوة من",
+        "expiresLabel": "تاريخ الانتهاء",
+        "button": "قبول الدعوة",
+        "addressOnly": "هذه الدعوة موجّهة إلى {recipientEmail}، ولا يمكن قبولها إلا بعد تسجيل الدخول بهذا العنوان. تنتهي صلاحيتها في {expiresAtFormatted}.",
+        "fallback": "إذا لم يعمل الزر، فالصق هذا الرابط في المتصفح:",
+        "ignore": "إذا لم تكن تتوقع هذه الرسالة، يمكنك تجاهلها بأمان. لا يمكن استخدام الدعوة دون الوصول إلى صندوق البريد هذا.",
+        "copyright": "© {currentYear} {companyOwner}. جميع الحقوق محفوظة."
+    },
+    "defaults": {
+        "inviter": "أحد زملائك في الفريق"
     }
 }
