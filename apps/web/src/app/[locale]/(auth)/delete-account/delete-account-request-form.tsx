@@ -109,6 +109,7 @@ export function DeleteAccountRequestForm() {
                     disabled={isPending || !email}
                     loading={isPending}
                     fullWidth
+                    className="h-auto min-h-9 whitespace-normal py-2"
                 >
                     {isPending ? t('form.submitting') : t('form.submit')}
                 </Button>
