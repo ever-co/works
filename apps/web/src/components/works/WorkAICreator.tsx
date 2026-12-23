@@ -527,7 +527,7 @@ export function WorkAICreator({
                         <h4 className="text-sm font-medium text-text dark:text-text-dark mb-2">
                             {t('featuresTitle')}
                         </h4>
-                        <ul className="space-y-1 text-sm text-text-secondary dark:text-text-secondary-dark border-l border-primary/20 pl-4">
+                        <ul className="space-y-1 text-sm text-text-secondary dark:text-text-secondary-dark border-s border-primary/20 ps-4">
                             <li className="flex items-start gap-2">
                                 <Check className="w-4 h-4 bg-black dark:bg-white p-1 rounded-full text-white dark:text-black mt-0.5 shrink-0" />
                                 <span>{t('features.0')}</span>

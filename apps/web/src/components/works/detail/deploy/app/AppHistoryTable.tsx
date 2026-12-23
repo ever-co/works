@@ -148,7 +148,7 @@ export function AppHistoryTable({ workId, refreshKey }: AppHistoryTableProps) {
                                                 {t(`states.${leaf}`)}
                                             </span>
                                             {row.current && (
-                                                <span className="ml-1.5 rounded bg-surface-tertiary px-1.5 text-[10px] text-text-secondary dark:bg-surface-tertiary-dark">
+                                                <span className="ms-1.5 rounded bg-surface-tertiary px-1.5 text-[10px] text-text-secondary dark:bg-surface-tertiary-dark">
                                                     {t('current')}
                                                 </span>
                                             )}
@@ -178,7 +178,7 @@ export function AppHistoryTable({ workId, refreshKey }: AppHistoryTableProps) {
                                             ) : null}
                                             {row.commitSha && (
                                                 <code
-                                                    className="ml-1.5 text-text-muted"
+                                                    className="ms-1.5 text-text-muted"
                                                     title={row.commitSha}
                                                 >
                                                     {shortSha(row.commitSha)}

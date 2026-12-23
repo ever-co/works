@@ -109,7 +109,7 @@ const ItemCardList = memo(function ItemCardList({
                 {item.description && (
                     <p
                         dir="auto"
-                        className="text-xs text-text-secondary dark:text-text-secondary-dark truncate mt-0.5 mr-10"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark truncate mt-0.5 me-10"
                     >
                         {item.description}
                     </p>
@@ -207,7 +207,7 @@ const ItemCardGrid = memo(function ItemCardGrid({
                     <ItemHealthBadge item={item} />
                 </div>
                 {canEdit && onDelete && (
-                    <div className="shrink-0 -mt-1 -mr-1">
+                    <div className="shrink-0 -mt-1 -me-1">
                         <ItemActions item={item} onDelete={onDelete} onUpdate={onUpdate} />
                     </div>
                 )}

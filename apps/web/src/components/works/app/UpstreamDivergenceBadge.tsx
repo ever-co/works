@@ -117,7 +117,7 @@ export function UpstreamDivergenceBadge({ divergence, now }: UpstreamDivergenceB
                 {message.values ? t(message.key, message.values) : t(message.key)}
             </span>
             {divergence && (
-                <span className="ml-2 text-xs text-text-muted dark:text-text-muted-dark">
+                <span className="ms-2 text-xs text-text-muted dark:text-text-muted-dark">
                     {t('checkedAgo', { ago: upstreamAgeText(divergence.computedAt, now) })}
                 </span>
             )}
