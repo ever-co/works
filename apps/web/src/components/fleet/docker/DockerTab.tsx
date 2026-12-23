@@ -333,7 +333,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                             className="w-full text-sm break-keep"
                             data-testid="fleet-docker-containers"
                         >
-                            <thead className="text-left rtl:text-right text-xs uppercase text-text-muted dark:text-text-muted-dark">
+                            <thead className="text-start text-xs uppercase text-text-muted dark:text-text-muted-dark">
                                 <tr>
                                     <th className="px-3 py-2">{t('columns.name')}</th>
                                     <th className="px-3 py-2">{t('columns.image')}</th>
@@ -501,7 +501,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                 className="w-full text-sm break-keep"
                                 data-testid="fleet-docker-images"
                             >
-                                <thead className="text-left rtl:text-right text-xs uppercase text-text-muted dark:text-text-muted-dark">
+                                <thead className="text-start text-xs uppercase text-text-muted dark:text-text-muted-dark">
                                     <tr>
                                         <th className="px-3 py-2">{t('images.columns.tag')}</th>
                                         <th className="px-3 py-2">{t('images.columns.id')}</th>

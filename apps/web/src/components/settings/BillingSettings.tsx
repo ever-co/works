@@ -1550,20 +1550,20 @@ export function BillingSettings({
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm" data-testid="billing-invoices-table">
                             <thead>
-                                <tr className="text-left text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
-                                    <th className="py-2 pr-4 font-medium">
+                                <tr className="text-start text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('invoices.colNumber')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('invoices.colDate')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('invoices.colStatus')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium text-right">
+                                    <th className="py-2 pe-4 font-medium text-end">
                                         {t('invoices.colTotal')}
                                     </th>
-                                    <th className="py-2 font-medium text-right" />
+                                    <th className="py-2 font-medium text-end" />
                                 </tr>
                             </thead>
                             <tbody>
@@ -1573,13 +1573,13 @@ export function BillingSettings({
                                         data-testid="billing-invoice-row"
                                         className="border-b border-border/60 dark:border-border-dark/60 last:border-0"
                                     >
-                                        <td className="py-2 pr-4 text-text dark:text-text-dark">
+                                        <td className="py-2 pe-4 text-text dark:text-text-dark">
                                             {invoice.number ?? '—'}
                                         </td>
-                                        <td className="py-2 pr-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
                                             {dateTimeText(invoice.issuedAt, SHORT_DATE)}
                                         </td>
-                                        <td className="py-2 pr-4">
+                                        <td className="py-2 pe-4">
                                             <span
                                                 className={cn(
                                                     'inline-flex rounded-full px-2 py-0.5 text-xs font-medium',
@@ -1591,14 +1591,14 @@ export function BillingSettings({
                                                 {t(`invoices.statuses.${invoice.status}`)}
                                             </span>
                                         </td>
-                                        <td className="py-2 pr-4 text-right whitespace-nowrap text-text dark:text-text-dark">
+                                        <td className="py-2 pe-4 text-end whitespace-nowrap text-text dark:text-text-dark">
                                             {formatCreditsAsDollars(
                                                 invoice.totalCents,
                                                 invoice.currency,
                                                 locale,
                                             )}
                                         </td>
-                                        <td className="py-2 text-right">
+                                        <td className="py-2 text-end">
                                             {safeHttpsUrl(invoice.hostedUrl) ? (
                                                 <a
                                                     href={
@@ -1669,16 +1669,16 @@ export function BillingSettings({
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm" data-testid="billing-ledger-table">
                             <thead>
-                                <tr className="text-left text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
-                                    <th className="py-2 pr-4 font-medium">{t('ledger.colDate')}</th>
-                                    <th className="py-2 pr-4 font-medium">{t('ledger.colType')}</th>
-                                    <th className="py-2 pr-4 font-medium">
+                                <tr className="text-start text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
+                                    <th className="py-2 pe-4 font-medium">{t('ledger.colDate')}</th>
+                                    <th className="py-2 pe-4 font-medium">{t('ledger.colType')}</th>
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('ledger.colDescription')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium text-right">
+                                    <th className="py-2 pe-4 font-medium text-end">
                                         {t('ledger.colAmount')}
                                     </th>
-                                    <th className="py-2 font-medium text-right">
+                                    <th className="py-2 font-medium text-end">
                                         {t('ledger.colBalance')}
                                     </th>
                                 </tr>
@@ -1690,10 +1690,10 @@ export function BillingSettings({
                                         data-testid="billing-ledger-row"
                                         className="border-b border-border/60 dark:border-border-dark/60 last:border-0"
                                     >
-                                        <td className="py-2 pr-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
                                             {dateTimeText(entry.createdAt, SHORT_DATE)}
                                         </td>
-                                        <td className="py-2 pr-4">
+                                        <td className="py-2 pe-4">
                                             <span
                                                 className={cn(
                                                     'inline-flex rounded-full px-2 py-0.5 text-xs font-medium',
@@ -1705,13 +1705,13 @@ export function BillingSettings({
                                         </td>
                                         <td
                                             dir="auto"
-                                            className="py-2 pr-4 text-text dark:text-text-dark max-w-64 truncate"
+                                            className="py-2 pe-4 text-text dark:text-text-dark max-w-64 truncate"
                                         >
                                             {entry.description ?? '—'}
                                         </td>
                                         <td
                                             className={cn(
-                                                'py-2 pr-4 text-right font-medium whitespace-nowrap',
+                                                'py-2 pe-4 text-end font-medium whitespace-nowrap',
                                                 entry.amountCredits >= 0
                                                     ? 'text-emerald-600 dark:text-emerald-400'
                                                     : 'text-text dark:text-text-dark',
@@ -1723,7 +1723,7 @@ export function BillingSettings({
                                                 locale,
                                             )}
                                         </td>
-                                        <td className="py-2 text-right whitespace-nowrap text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 text-end whitespace-nowrap text-text-muted dark:text-text-muted-dark">
                                             {formatCreditsAsDollars(
                                                 entry.balanceAfter,
                                                 'usd',

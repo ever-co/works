@@ -279,13 +279,13 @@ export function BudgetsUsageClient({
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
                                 <thead>
-                                    <tr className="text-left text-xs uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
+                                    <tr className="text-start text-xs uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
                                         <th className="pb-2">{tBreakdown('columnPlugin')}</th>
                                         <th className="pb-2">{tBreakdown('columnCapability')}</th>
-                                        <th className="pb-2 text-right">
+                                        <th className="pb-2 text-end">
                                             {tBreakdown('columnUnits')}
                                         </th>
-                                        <th className="pb-2 text-right">
+                                        <th className="pb-2 text-end">
                                             {tBreakdown('columnCost')}
                                         </th>
                                     </tr>
@@ -299,10 +299,10 @@ export function BudgetsUsageClient({
                                             <td className="py-2 text-text-muted dark:text-text-muted-dark uppercase text-xs">
                                                 {row.capability}
                                             </td>
-                                            <td className="py-2 text-right text-text dark:text-text-dark">
+                                            <td className="py-2 text-end text-text dark:text-text-dark">
                                                 {row.units.toLocaleString(locale)}
                                             </td>
-                                            <td className="py-2 text-right text-text dark:text-text-dark">
+                                            <td className="py-2 text-end text-text dark:text-text-dark">
                                                 {formatMoneyCents(row.costCents, currency, locale)}
                                             </td>
                                         </tr>

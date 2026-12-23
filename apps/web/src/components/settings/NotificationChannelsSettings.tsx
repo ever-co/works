@@ -189,7 +189,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                 </div>
             ) : (
                 <table className="w-full text-sm">
-                    <thead className="border-b text-left text-muted-foreground">
+                    <thead className="border-b text-start text-muted-foreground">
                         <tr>
                             <th className="py-2">Name</th>
                             <th className="py-2">Provider</th>
@@ -208,7 +208,7 @@ export function NotificationChannelsSettings({ initialChannels }: Props) {
                                     <td className="py-2 font-medium">{c.name}</td>
                                     <td className="py-2">{providerLabel(c.pluginId)}</td>
                                     <td className="py-2">{c.verified ? '✓' : '—'}</td>
-                                    <td className="py-2 text-right">
+                                    <td className="py-2 text-end">
                                         <div className="flex items-center justify-end gap-3">
                                             {removeError && (
                                                 <span className="text-xs text-red-600">

@@ -250,17 +250,17 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm" data-testid="costs-by-agent-table">
                                 <thead>
-                                    <tr className="text-left text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
-                                        <th className="py-2 pr-4 font-medium">
+                                    <tr className="text-start text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
+                                        <th className="py-2 pe-4 font-medium">
                                             {t('byAgent.colAgent')}
                                         </th>
-                                        <th className="py-2 pr-4 font-medium text-right">
+                                        <th className="py-2 pe-4 font-medium text-end">
                                             {t('byAgent.colCost')}
                                         </th>
-                                        <th className="py-2 pr-4 font-medium text-right">
+                                        <th className="py-2 pe-4 font-medium text-end">
                                             {t('byAgent.colRuns')}
                                         </th>
-                                        <th className="py-2 font-medium text-right">
+                                        <th className="py-2 font-medium text-end">
                                             {t('byAgent.colAvg')}
                                         </th>
                                     </tr>
@@ -272,7 +272,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                             data-testid="costs-by-agent-row"
                                             className="border-b border-border/60 dark:border-border-dark/60 last:border-0"
                                         >
-                                            <td className="py-2 pr-4">
+                                            <td className="py-2 pe-4">
                                                 {row.agentId ? (
                                                     <Link
                                                         href={ROUTES.DASHBOARD_AGENT(row.agentId)}
@@ -286,13 +286,13 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                     </span>
                                                 )}
                                             </td>
-                                            <td className="py-2 pr-4 text-right tabular-nums">
+                                            <td className="py-2 pe-4 text-end tabular-nums">
                                                 {formatCents(row.costCents, 'usd', locale)}
                                             </td>
-                                            <td className="py-2 pr-4 text-right tabular-nums text-text-muted dark:text-text-muted-dark">
+                                            <td className="py-2 pe-4 text-end tabular-nums text-text-muted dark:text-text-muted-dark">
                                                 {countFormat.format(row.runs)}
                                             </td>
-                                            <td className="py-2 text-right tabular-nums text-text-muted dark:text-text-muted-dark">
+                                            <td className="py-2 text-end tabular-nums text-text-muted dark:text-text-muted-dark">
                                                 {formatCents(row.avgPerRunCents, 'usd', locale)}
                                             </td>
                                         </tr>
@@ -330,20 +330,20 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm" data-testid="costs-top-runs-table">
                             <thead>
-                                <tr className="text-left text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
-                                    <th className="py-2 pr-4 font-medium">
+                                <tr className="text-start text-xs text-text-muted dark:text-text-muted-dark border-b border-border dark:border-border-dark">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('topRuns.colCost')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('topRuns.colAgent')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('topRuns.colTask')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('topRuns.colModel')}
                                     </th>
-                                    <th className="py-2 pr-4 font-medium">
+                                    <th className="py-2 pe-4 font-medium">
                                         {t('topRuns.colStarted')}
                                     </th>
                                     <th className="py-2 font-medium">{t('topRuns.colStatus')}</th>
@@ -356,7 +356,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                         data-testid="costs-top-runs-row"
                                         className="border-b border-border/60 dark:border-border-dark/60 last:border-0"
                                     >
-                                        <td className="py-2 pr-4 font-medium tabular-nums">
+                                        <td className="py-2 pe-4 font-medium tabular-nums">
                                             {/* Runs ledger (AW-09) — the cost opens the run's
                                                 receipt, which itemises this same figure. */}
                                             <Link
@@ -368,7 +368,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                 {formatCents(row.costCents, 'usd', locale)}
                                             </Link>
                                         </td>
-                                        <td className="py-2 pr-4">
+                                        <td className="py-2 pe-4">
                                             <Link
                                                 href={ROUTES.DASHBOARD_AGENT_ACTIVITY(row.agentId)}
                                                 className="text-primary hover:underline"
@@ -377,7 +377,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                 {row.agentName ?? t('series.unknownAgent')}
                                             </Link>
                                         </td>
-                                        <td dir="auto" className="py-2 pr-4 max-w-[16rem] truncate">
+                                        <td dir="auto" className="py-2 pe-4 max-w-[16rem] truncate">
                                             {row.taskId ? (
                                                 <Link
                                                     href={ROUTES.DASHBOARD_TASK(row.taskId)}
@@ -394,10 +394,10 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                 </span>
                                             )}
                                         </td>
-                                        <td className="py-2 pr-4 text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-4 text-text-muted dark:text-text-muted-dark">
                                             {row.modelId ?? t('series.noModel')}
                                         </td>
-                                        <td className="py-2 pr-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-4 whitespace-nowrap text-text-muted dark:text-text-muted-dark">
                                             {dateTimeText(row.startedAt, DAY_AND_TIME)}
                                         </td>
                                         <td

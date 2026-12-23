@@ -101,20 +101,20 @@ export function AppHistoryTable({ workId, refreshKey }: AppHistoryTableProps) {
                 <p className="text-sm text-text-secondary">{t('empty')}</p>
             ) : (
                 <div className="overflow-x-auto">
-                    <table className="w-full text-left text-sm" data-testid="app-history-table">
+                    <table className="w-full text-start text-sm" data-testid="app-history-table">
                         <caption className="sr-only">{t('caption')}</caption>
                         <thead className="text-xs text-text-secondary">
                             <tr>
-                                <th scope="col" className="py-1 pr-3 font-medium">
+                                <th scope="col" className="py-1 pe-3 font-medium">
                                     {t('state')}
                                 </th>
-                                <th scope="col" className="py-1 pr-3 font-medium">
+                                <th scope="col" className="py-1 pe-3 font-medium">
                                     {t('trigger')}
                                 </th>
-                                <th scope="col" className="py-1 pr-3 font-medium">
+                                <th scope="col" className="py-1 pe-3 font-medium">
                                     {t('version')}
                                 </th>
-                                <th scope="col" className="py-1 pr-3 font-medium">
+                                <th scope="col" className="py-1 pe-3 font-medium">
                                     {t('when')}
                                 </th>
                                 <th scope="col" className="py-1 font-medium">
@@ -134,7 +134,7 @@ export function AppHistoryTable({ workId, refreshKey }: AppHistoryTableProps) {
                                         data-state={row.state}
                                         data-current={row.current}
                                     >
-                                        <td className="py-1.5 pr-3">
+                                        <td className="py-1.5 pe-3">
                                             <span
                                                 className={cn(
                                                     'font-medium',
@@ -158,12 +158,12 @@ export function AppHistoryTable({ workId, refreshKey }: AppHistoryTableProps) {
                                                 </span>
                                             )}
                                         </td>
-                                        <td className="py-1.5 pr-3 text-xs text-text-secondary">
+                                        <td className="py-1.5 pe-3 text-xs text-text-secondary">
                                             {trigger
                                                 ? t(`triggers.${trigger}`)
                                                 : (row.trigger ?? '—')}
                                         </td>
-                                        <td className="py-1.5 pr-3 text-xs">
+                                        <td className="py-1.5 pe-3 text-xs">
                                             {row.buildId ? (
                                                 <Link
                                                     href={ROUTES.DASHBOARD_WORK_BUILDS(workId)}
@@ -185,7 +185,7 @@ export function AppHistoryTable({ workId, refreshKey }: AppHistoryTableProps) {
                                                 </code>
                                             )}
                                         </td>
-                                        <td className="py-1.5 pr-3 text-xs text-text-secondary">
+                                        <td className="py-1.5 pe-3 text-xs text-text-secondary">
                                             {at && !Number.isNaN(at.getTime())
                                                 ? format.dateTime(at, {
                                                       dateStyle: 'medium',

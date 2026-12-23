@@ -288,7 +288,7 @@ export function RepositoriesSettings({
                 <div className="overflow-x-auto rounded-xl border border-border/60 dark:border-border-dark/60">
                     <table className="w-full text-sm">
                         <thead>
-                            <tr className="border-b border-border/60 bg-surface/40 text-left text-xs uppercase tracking-wide text-text-muted dark:border-border-dark/60 dark:bg-surface-dark/20 dark:text-text-muted-dark">
+                            <tr className="border-b border-border/60 bg-surface/40 text-start text-xs uppercase tracking-wide text-text-muted dark:border-border-dark/60 dark:bg-surface-dark/20 dark:text-text-muted-dark">
                                 <th className="px-4 py-2.5 font-medium">{t('columns.name')}</th>
                                 <th className="px-4 py-2.5 font-medium">{t('columns.url')}</th>
                                 <th className="px-4 py-2.5 font-medium">

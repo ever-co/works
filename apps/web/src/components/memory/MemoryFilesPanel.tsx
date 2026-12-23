@@ -606,12 +606,12 @@ export function MemoryFilesPanel() {
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
                             <thead>
-                                <tr className="text-left text-xs text-text-muted dark:text-text-muted-dark">
-                                    <th className="py-1.5 pr-3 font-medium">{t('columnName')}</th>
-                                    <th className="py-1.5 pr-3 font-medium w-24">
+                                <tr className="text-start text-xs text-text-muted dark:text-text-muted-dark">
+                                    <th className="py-1.5 pe-3 font-medium">{t('columnName')}</th>
+                                    <th className="py-1.5 pe-3 font-medium w-24">
                                         {t('columnSize')}
                                     </th>
-                                    <th className="py-1.5 pr-3 font-medium w-32">
+                                    <th className="py-1.5 pe-3 font-medium w-32">
                                         {t('columnModified')}
                                     </th>
                                     <th className="py-1.5 w-40" aria-label={t('columnActions')} />
@@ -623,7 +623,7 @@ export function MemoryFilesPanel() {
                                         key={folder.id}
                                         data-testid={`memory-files-folder-${folder.id}`}
                                     >
-                                        <td className="py-2 pr-3">
+                                        <td className="py-2 pe-3">
                                             <button
                                                 type="button"
                                                 onClick={() => setCurrentFolderId(folder.id)}
@@ -654,10 +654,10 @@ export function MemoryFilesPanel() {
                                                 </span>
                                             </button>
                                         </td>
-                                        <td className="py-2 pr-3 text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-3 text-text-muted dark:text-text-muted-dark">
                                             —
                                         </td>
-                                        <td className="py-2 pr-3 text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-3 text-text-muted dark:text-text-muted-dark">
                                             {dateTimeText(folder.updatedAt, SHORT_DATE)}
                                         </td>
                                         <td className="py-2">
@@ -735,7 +735,7 @@ export function MemoryFilesPanel() {
                                         key={`${row.source}:${row.id}`}
                                         data-testid={`memory-files-row-${row.id}`}
                                     >
-                                        <td className="py-2 pr-3">
+                                        <td className="py-2 pe-3">
                                             <span className="inline-flex items-center gap-2 min-w-0 text-text dark:text-text-dark">
                                                 <FileText
                                                     className="w-4 h-4 shrink-0 text-text-muted dark:text-text-muted-dark"
@@ -756,10 +756,10 @@ export function MemoryFilesPanel() {
                                                 </span>
                                             </span>
                                         </td>
-                                        <td className="py-2 pr-3 text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-3 text-text-muted dark:text-text-muted-dark">
                                             {formatSize(row.size)}
                                         </td>
-                                        <td className="py-2 pr-3 text-text-muted dark:text-text-muted-dark">
+                                        <td className="py-2 pe-3 text-text-muted dark:text-text-muted-dark">
                                             {dateTimeText(row.updatedAt, SHORT_DATE)}
                                         </td>
                                         <td className="py-2">

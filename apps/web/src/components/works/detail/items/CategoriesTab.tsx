@@ -246,10 +246,10 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
                     <table className="w-full">
                         <thead>
                             <tr className="bg-muted/40 dark:bg-muted/10 border-b border-border dark:border-border-dark">
-                                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                                <th className="text-start px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                     {t('categories.columns.name')}
                                 </th>
-                                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
+                                <th className="text-start px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
                                     {t('categories.columns.description')}
                                 </th>
                                 <th className="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark w-24">
@@ -259,7 +259,7 @@ export function CategoriesTab({ workId, initialCategories, items, canEdit }: Cat
                                     {t('categories.columns.priority')}
                                 </th>
                                 {canEdit && (
-                                    <th className="text-right px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark w-24">
+                                    <th className="text-end px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark w-24">
                                         {t('categories.columns.actions')}
                                     </th>
                                 )}

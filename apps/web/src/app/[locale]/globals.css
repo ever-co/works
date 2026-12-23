@@ -585,6 +585,11 @@ select:-webkit-autofill:focus {
         direction: ltr;
         unicode-bidi: isolate;
     }
+    /* A browser centres the heading of a column while its row has no side, and "start" counts
+       as none. */
+    .text-start th {
+        text-align: inherit;
+    }
     /* A name chooses its reading order, so it is cut at its end, and stays on the side of the
        text around it. A <pre> and a field stand on the side of their own language. */
     [dir='auto']:not(pre, input, textarea),

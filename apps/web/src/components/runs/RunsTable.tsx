@@ -43,22 +43,22 @@ export function RunsTable({
                 <caption className="sr-only">{caption}</caption>
                 <thead className="bg-surface-secondary/60 dark:bg-surface-secondary-dark/40 text-[11px] uppercase tracking-wide text-text-muted">
                     <tr>
-                        <th scope="col" className="px-3 py-2 text-left font-medium">
+                        <th scope="col" className="px-3 py-2 text-start font-medium">
                             {t('columns.time')}
                         </th>
-                        <th scope="col" className="px-3 py-2 text-left font-medium">
+                        <th scope="col" className="px-3 py-2 text-start font-medium">
                             {t('columns.agent')}
                         </th>
-                        <th scope="col" className="px-3 py-2 text-left font-medium">
+                        <th scope="col" className="px-3 py-2 text-start font-medium">
                             {t('columns.trigger')}
                         </th>
-                        <th scope="col" className="px-3 py-2 text-right font-medium">
+                        <th scope="col" className="px-3 py-2 text-end font-medium">
                             {t('columns.duration')}
                         </th>
-                        <th scope="col" className="px-3 py-2 text-right font-medium">
+                        <th scope="col" className="px-3 py-2 text-end font-medium">
                             {t('columns.cost')}
                         </th>
-                        <th scope="col" className="px-3 py-2 text-left font-medium">
+                        <th scope="col" className="px-3 py-2 text-start font-medium">
                             {t('columns.outcome')}
                         </th>
                     </tr>
@@ -133,7 +133,7 @@ export function RunsTable({
                                         />
                                     )}
                                 </td>
-                                <td className="px-3 py-2 align-top text-right tabular-nums whitespace-nowrap">
+                                <td className="px-3 py-2 align-top text-end tabular-nums whitespace-nowrap">
                                     {duration ?? (
                                         <span
                                             title={t('table.notStarted')}
@@ -143,7 +143,7 @@ export function RunsTable({
                                         </span>
                                     )}
                                 </td>
-                                <td className="px-3 py-2 align-top text-right tabular-nums whitespace-nowrap">
+                                <td className="px-3 py-2 align-top text-end tabular-nums whitespace-nowrap">
                                     {cost ?? (
                                         <span
                                             title={

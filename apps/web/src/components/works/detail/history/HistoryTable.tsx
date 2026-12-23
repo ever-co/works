@@ -261,28 +261,28 @@ export function HistoryTable({ entries, locale }: HistoryTableProps) {
                 <table className="min-w-[700px] w-full divide-y divide-border dark:divide-border-dark">
                     <thead className="bg-muted/50 dark:bg-muted/20">
                         <tr>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.run')}
                             </th>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.startedAt')}
                             </th>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.duration')}
                             </th>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.newItems')}
                             </th>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.updatedItems')}
                             </th>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.totalItems')}
                             </th>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.tokens')}
                             </th>
-                            {/* <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            {/* <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                             {t('table.cost')}
                         </th> */}
                         </tr>

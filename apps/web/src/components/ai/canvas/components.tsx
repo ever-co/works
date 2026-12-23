@@ -556,7 +556,7 @@ function Heatmap({ props }: { props: Record<string, unknown> }) {
                 <tbody>
                     {rows.map((r, ri) => (
                         <tr key={ri}>
-                            <td className="pr-2 text-[10px] text-text dark:text-text-dark">
+                            <td className="pe-2 text-[10px] text-text dark:text-text-dark">
                                 {r.label}
                             </td>
                             {r.values.map((v, ci) => (

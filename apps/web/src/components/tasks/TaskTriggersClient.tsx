@@ -484,7 +484,7 @@ export function TaskTriggersClient({
                 </p>
             ) : (
                 <div className="overflow-x-auto rounded-lg border border-border dark:border-border-dark">
-                    <table className="w-full text-left text-sm">
+                    <table className="w-full text-start text-sm">
                         <thead>
                             <tr className="border-b border-border bg-surface text-xs text-text-muted dark:border-border-dark dark:bg-surface-dark dark:text-text-muted-dark">
                                 <th className="px-4 py-2.5 font-medium">{t('columns.name')}</th>
@@ -494,7 +494,7 @@ export function TaskTriggersClient({
                                 <th className="px-4 py-2.5 font-medium">
                                     {t('columns.lastFired')}
                                 </th>
-                                <th className="px-4 py-2.5 font-medium text-right">
+                                <th className="px-4 py-2.5 font-medium text-end">
                                     {t('columns.fires')}
                                 </th>
                                 <th className="px-4 py-2.5" />
@@ -576,10 +576,10 @@ export function TaskTriggersClient({
                                             t('neverFired')
                                         )}
                                     </td>
-                                    <td className="px-4 py-3 text-right text-xs tabular-nums text-text dark:text-text-dark">
+                                    <td className="px-4 py-3 text-end text-xs tabular-nums text-text dark:text-text-dark">
                                         {row.fireCount}
                                     </td>
-                                    <td className="px-4 py-3 text-right">
+                                    <td className="px-4 py-3 text-end">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger
                                                 aria-label={t('actions.menu')}

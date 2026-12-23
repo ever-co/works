@@ -81,7 +81,7 @@ export function FleetComputersTable({
         <div className="relative overflow-x-auto rounded-lg border border-border dark:border-border-dark">
             <table className="w-full text-sm break-keep" data-testid="fleet-nodes-table">
                 <thead>
-                    <tr className="border-b border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-left rtl:text-right">
+                    <tr className="border-b border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 text-start">
                         {favorites && (
                             <th className="ps-4 pe-0 py-2.5 w-8 font-medium text-text-muted dark:text-text-muted-dark">
                                 <span className="sr-only">{favorites.columnLabel}</span>
