@@ -599,7 +599,9 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
                     <tr>
                         <th className="text-start px-4 py-2.5 font-medium">{t('columns.slug')}</th>
                         <th className="text-start px-4 py-2.5 font-medium">{t('columns.title')}</th>
-                        <th className="text-start px-4 py-2.5 font-medium">{t('columns.status')}</th>
+                        <th className="text-start px-4 py-2.5 font-medium">
+                            {t('columns.status')}
+                        </th>
                         <th className="text-start px-4 py-2.5 font-medium">
                             {t('columns.priority')}
                         </th>
