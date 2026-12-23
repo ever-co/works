@@ -199,6 +199,23 @@ describe('OAuthClaimController (POST /api/oauth/:providerId/claim)', () => {
         expect(String(res._headers['set-cookie'])).toContain('Max-Age=0');
     });
 
+    it('hands the language of the page to the save, so the welcome mail is written in it', async () => {
+        const { state, req } = signedIn();
+        const fromGermanPage = { ...req, headers: { ...req.headers, 'x-ever-locale': 'de' } };
+
+        await controller.claim(
+            'github',
+            { code: 'code-1', state, expectedUserId: 'anon-1' },
+            fromGermanPage,
+            makeRes(),
+        );
+
+        expect(socialClaim.claim).toHaveBeenCalledWith('anon-1', socialUser, {
+            emailVerificationCallbackUrl: undefined,
+            locale: 'de',
+        });
+    });
+
     it('records the terms BEFORE the code is spent or the account changes', async () => {
         const { state, req } = signedIn();
 
