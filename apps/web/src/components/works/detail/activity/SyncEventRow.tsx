@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { cn } from '@/lib/utils/cn';
 import type { SyncEvent, SyncEventSource } from './SyncEvent.types';
 export type { SyncEvent, SyncEventSource };
@@ -42,13 +44,18 @@ const DOT_CLASS: Record<SyncEvent['kind'], string> = {
     failed: 'bg-destructive',
 };
 
-const LABEL: Record<SyncEvent['kind'], string> = {
-    success: 'Sync complete',
-    skipped: 'Sync skipped',
-    failed: 'Sync failed',
-};
+function durationText(ms: number, unitText: DurationUnitText): string {
+    const seconds = Math.round(ms / 100) / 10;
+    if (Number.isInteger(seconds)) {
+        return unitText(seconds, 'second');
+    }
+    return unitText(seconds, 'second', { fraction: 1 });
+}
 
 export function SyncEventRow({ event }: SyncEventRowProps) {
+    const t = useTranslations('dashboard.workDetail.activity.sync');
+    const unitText = useDurationUnitText();
+
     return (
         <div
             data-testid={`sync-event-row-${event.kind}`}
@@ -61,9 +68,9 @@ export function SyncEventRow({ event }: SyncEventRowProps) {
             />
             <div className="flex-1 min-w-0">
                 <div className="flex items-baseline gap-2">
-                    <span className="text-sm font-medium">{LABEL[event.kind]}</span>
+                    <span className="text-sm font-medium">{t(event.kind)}</span>
                     <span className="text-xs uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark">
-                        {event.source}
+                        {t(`source.${event.source}`)}
                     </span>
                 </div>
                 {event.kind === 'success' && (
@@ -71,9 +78,9 @@ export function SyncEventRow({ event }: SyncEventRowProps) {
                         <bdi dir="ltr" className="font-mono">
                             {sha(event.beforeSha)} → {sha(event.afterSha)}
                         </bdi>{' '}
-                        <span>· {event.filesChanged} files</span>
+                        <span>· {t('files', { count: event.filesChanged })}</span>
                         {typeof event.durationMs === 'number' && (
-                            <span> · {Math.round(event.durationMs / 100) / 10}s</span>
+                            <span> · {durationText(event.durationMs, unitText)}</span>
                         )}
                     </div>
                 )}
@@ -83,7 +90,10 @@ export function SyncEventRow({ event }: SyncEventRowProps) {
                             messages, stderr output) and is attacker-controlled. React JSX string-child escaping
                             is active here, so no XSS risk in this path. Do NOT pass this value to
                             dangerouslySetInnerHTML, a markdown renderer, or an HTML template without sanitization. */}
-                        Reason: <code>{event.reason}</code>
+                        {t.rich('reason', {
+                            reason: event.reason,
+                            code: (chunks) => <code>{chunks}</code>,
+                        })}
                     </div>
                 )}
                 {event.kind === 'failed' && (

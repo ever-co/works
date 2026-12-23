@@ -8272,6 +8272,18 @@
                         "parse_error": "Triển khai lại trang danh bạ để trang trả về dữ liệu hoạt động như mong đợi."
                     }
                 },
+                "sync": {
+                    "success": "Đồng bộ hoàn tất",
+                    "skipped": "Đã bỏ qua đồng bộ",
+                    "failed": "Đồng bộ thất bại",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Kiểm tra định kỳ",
+                        "manual": "Thủ công"
+                    },
+                    "files": "{count, plural, other {# tệp}}",
+                    "reason": "Lý do: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} other {đã thêm #}} {updated, plural, =0 {} other {đã cập nhật #}}"
                 }

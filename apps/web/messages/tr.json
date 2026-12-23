@@ -8272,6 +8272,18 @@
                         "parse_error": "Beklenen etkinlik verisini döndürmesi için dizin sitesini yeniden dağıtın."
                     }
                 },
+                "sync": {
+                    "success": "Senkronizasyon tamamlandı",
+                    "skipped": "Senkronizasyon atlandı",
+                    "failed": "Senkronizasyon başarısız",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Düzenli denetim",
+                        "manual": "Manuel"
+                    },
+                    "files": "{count, plural, one {# dosya} other {# dosya}}",
+                    "reason": "Neden: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# öğe eklendi} other {# öğe eklendi}} {updated, plural, =0 {} one {# öğe güncellendi} other {# öğe güncellendi}}"
                 }

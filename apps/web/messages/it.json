@@ -8272,6 +8272,18 @@
                         "parse_error": "Ridistribuisci il sito della directory in modo che restituisca i dati di attività previsti."
                     }
                 },
+                "sync": {
+                    "success": "Sincronizzazione completata",
+                    "skipped": "Sincronizzazione saltata",
+                    "failed": "Sincronizzazione non riuscita",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Controllo periodico",
+                        "manual": "Manuale"
+                    },
+                    "files": "{count, plural, one {# file} other {# file}}",
+                    "reason": "Motivo: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# aggiunto} other {# aggiunti}} {updated, plural, =0 {} one {# aggiornato} other {# aggiornati}}"
                 }

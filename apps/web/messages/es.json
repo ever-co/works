@@ -8513,6 +8513,18 @@
                         "parse_error": "Vuelve a implementar el sitio del directorio para que devuelva la carga útil de actividades esperada."
                     }
                 },
+                "sync": {
+                    "success": "Sincronización completada",
+                    "skipped": "Sincronización omitida",
+                    "failed": "Error en la sincronización",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Comprobación periódica",
+                        "manual": "Manual"
+                    },
+                    "files": "{count, plural, one {# archivo} other {# archivos}}",
+                    "reason": "Motivo: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# añadido} other {# añadidos}} {updated, plural, =0 {} one {# actualizado} other {# actualizados}}"
                 }

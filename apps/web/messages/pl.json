@@ -8272,6 +8272,18 @@
                         "parse_error": "Wdróż ponownie stronę katalogu, aby zwracała oczekiwane dane aktywności."
                     }
                 },
+                "sync": {
+                    "success": "Synchronizacja zakończona",
+                    "skipped": "Synchronizacja pominięta",
+                    "failed": "Błąd synchronizacji",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Okresowe sprawdzenie",
+                        "manual": "Ręcznie"
+                    },
+                    "files": "{count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}",
+                    "reason": "Powód: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# dodany} few {# dodane} many {# dodanych} other {# dodanego}} {updated, plural, =0 {} one {# zaktualizowany} few {# zaktualizowane} many {# zaktualizowanych} other {# zaktualizowanego}}"
                 }

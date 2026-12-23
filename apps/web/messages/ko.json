@@ -8272,6 +8272,18 @@
                         "parse_error": "예상된 활동 페이로드를 반환하도록 디렉터리 사이트를 다시 배포하세요."
                     }
                 },
+                "sync": {
+                    "success": "동기화 완료",
+                    "skipped": "동기화 건너뜀",
+                    "failed": "동기화 실패",
+                    "source": {
+                        "webhook": "웹훅",
+                        "poll": "정기 확인",
+                        "manual": "수동"
+                    },
+                    "files": "{count, plural, other {파일 #개}}",
+                    "reason": "사유: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} other {#개 추가됨}} {updated, plural, =0 {} other {#개 업데이트됨}}"
                 }

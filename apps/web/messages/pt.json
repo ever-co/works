@@ -8272,6 +8272,18 @@
                         "parse_error": "Reimplante o site do diretório para que ele retorne os dados de atividade esperados."
                     }
                 },
+                "sync": {
+                    "success": "Sincronização concluída",
+                    "skipped": "Sincronização ignorada",
+                    "failed": "Falha na sincronização",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Verificação periódica",
+                        "manual": "Manual"
+                    },
+                    "files": "{count, plural, one {# arquivo} other {# arquivos}}",
+                    "reason": "Motivo: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# adicionado} other {# adicionados}} {updated, plural, =0 {} one {# atualizado} other {# atualizados}}"
                 }

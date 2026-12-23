@@ -8513,6 +8513,18 @@
                         "parse_error": "أعد نشر موقع الدليل ليعيد الحمولة النشوية المتوقعة."
                     }
                 },
+                "sync": {
+                    "success": "اكتملت المزامنة",
+                    "skipped": "تم تخطي المزامنة",
+                    "failed": "فشلت المزامنة",
+                    "source": {
+                        "webhook": "خطّاف ويب",
+                        "poll": "فحص دوري",
+                        "manual": "يدوي"
+                    },
+                    "files": "{count, plural, zero {لا ملفات} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}",
+                    "reason": "السبب: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {أُضيف عنصر واحد} two {أُضيف عنصران} few {أُضيفت # عناصر} many {أُضيف # عنصرًا} other {أُضيف # عنصر}} {updated, plural, =0 {} one {حُدّث عنصر واحد} two {حُدّث عنصران} few {حُدّثت # عناصر} many {حُدّث # عنصرًا} other {حُدّث # عنصر}}"
                 }
