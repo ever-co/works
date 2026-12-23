@@ -52,7 +52,7 @@ function StatTile({ label, value, testId }: { label: string; value: string; test
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
     return (
-        <div className="rounded-lg border border-border dark:border-border-dark p-5 space-y-3">
+        <div className="min-w-0 rounded-lg border border-border dark:border-border-dark p-5 space-y-3">
             <h3 className="text-sm font-semibold text-text dark:text-text-dark">{title}</h3>
             {children}
         </div>
