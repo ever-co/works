@@ -14658,6 +14658,52 @@
             "required": "软件包名称和版本范围为必填项。",
             "empty": "允许列表目前为空。请在上方添加软件包。",
             "confirmRemove": "要从允许列表中移除“{name}”吗？"
+        },
+        "mergePolicy": {
+            "title": "合并策略",
+            "workSubtitle": "决定代理能否合并其为此 Work 打开的拉取请求，以及需要满足哪些条件。除非此 Work 自行设置，否则每个字段都继承自组织。",
+            "summary": {
+                "loading": "正在加载生效的策略…",
+                "noMerge": "代理可以在此打开拉取请求，但不能合并。",
+                "noMethod": "代理可以在此合并，但没有允许的合并方式。",
+                "merge": "代理可以使用 {methods} 合并。",
+                "mergeWhenGreen": "质量门禁通过时，代理可以使用 {methods} 合并。",
+                "mergeWhenApproved": "经人工批准后，代理可以使用 {methods} 合并。",
+                "mergeWhenGreenAndApproved": "质量门禁通过且经人工批准后，代理可以使用 {methods} 合并。"
+            },
+            "origin": {
+                "here": "在此处设置",
+                "default": "平台默认值",
+                "tenant": "继承自租户",
+                "organization": "继承自组织",
+                "work": "继承自 Work",
+                "agent": "继承自代理"
+            },
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "代理可以合并拉取请求",
+                    "hint": "打开拉取请求是代理的另一项权限。此处控制的是合并。"
+                },
+                "requireGreenGate": {
+                    "label": "要求质量门禁通过",
+                    "hint": "运行的所有验收检查都通过后，代理才能合并。"
+                },
+                "requireHumanApproval": {
+                    "label": "要求人工批准",
+                    "hint": "代理完成自己的工作并不等于批准。请保持开启，让人始终参与其中。"
+                },
+                "allowedMergeMethods": {
+                    "label": "允许的合并方式",
+                    "hint": "如果什么都不选，代理的所有合并都会被拒绝。"
+                },
+                "protectedBranches": {
+                    "label": "受保护的分支",
+                    "hint": "每行一个。代理永远不能合并到这些分支（不区分大小写）。"
+                }
+            },
+            "saveFailed": "无法保存合并策略。",
+            "reset": "恢复继承",
+            "saveBranches": "保存分支"
         }
     },
     "layout": {

@@ -1,3 +1,4 @@
+import type { useTranslations } from 'next-intl';
 import type {
     MergePolicy,
     MergePolicyChainEntry,
@@ -45,6 +46,9 @@ export const MERGE_POLICY_UI_METHODS: readonly MergeMethod[] = ['merge', 'squash
  * card's scope (i.e. the card owns it and can reset it to inherit) or an
  * ancestor's (the card can override it).
  */
+/** Translator of the merge policy texts (`dashboard.mergePolicy`). */
+export type MergePolicyTranslator = ReturnType<typeof useTranslations<'dashboard.mergePolicy'>>;
+
 export interface MergePolicyFieldOrigin {
     source: MergePolicySource;
     /** True when the field's owner is the scope this card edits. */
@@ -90,10 +94,12 @@ export function resolveFieldOrigins(
  * rather than just naming the scope: a bare scope name reads as "this is
  * set here", which is the exact confusion the chain exists to prevent.
  */
-export function describeFieldOrigin(origin: MergePolicyFieldOrigin): string {
-    if (origin.ownedHere) return 'Set here';
-    if (origin.source === 'default') return 'Platform default';
-    return `Inherited from ${origin.source}`;
+export function describeFieldOrigin(
+    origin: MergePolicyFieldOrigin,
+    t: MergePolicyTranslator,
+): string {
+    if (origin.ownedHere) return t('origin.here');
+    return t(`origin.${origin.source}`);
 }
 
 /**
@@ -187,20 +193,18 @@ export function formatBranchList(branches: readonly string[] | undefined): strin
  * One-line summary for the card header: the answer to "can an agent merge
  * here?" without reading five controls.
  */
-export function summarizePolicy(policy: MergePolicy | undefined): string {
-    if (!policy) return 'Loading the effective policy…';
-    if (!policy.allowAgentMerge) {
-        return 'Agents may open pull requests here, but may not merge them.';
+export function summarizePolicy(policy: MergePolicy | undefined, t: MergePolicyTranslator): string {
+    if (!policy) return t('summary.loading');
+    if (!policy.allowAgentMerge) return t('summary.noMerge');
+    if (policy.allowedMergeMethods.length === 0) return t('summary.noMethod');
+
+    const methods = policy.allowedMergeMethods.join(' / ');
+    if (policy.requireGreenGate && policy.requireHumanApproval) {
+        return t('summary.mergeWhenGreenAndApproved', { methods });
     }
-    const conditions: string[] = [];
-    if (policy.requireGreenGate) conditions.push('the quality gate is green');
-    if (policy.requireHumanApproval) conditions.push('a human has approved');
-    const methods =
-        policy.allowedMergeMethods.length > 0
-            ? policy.allowedMergeMethods.join(' / ')
-            : 'no method';
-    const suffix = conditions.length > 0 ? ` when ${conditions.join(' and ')}` : '';
-    return `Agents may merge using ${methods}${suffix}.`;
+    if (policy.requireGreenGate) return t('summary.mergeWhenGreen', { methods });
+    if (policy.requireHumanApproval) return t('summary.mergeWhenApproved', { methods });
+    return t('summary.merge', { methods });
 }
 
 /** Narrowing helper for the fetch layer — the wire shape is untrusted. */

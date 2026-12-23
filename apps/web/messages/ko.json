@@ -14658,6 +14658,52 @@
             "required": "패키지 이름과 버전 범위는 필수입니다.",
             "empty": "허용 목록이 아직 비어 있습니다. 위에서 패키지를 추가하세요.",
             "confirmRemove": "허용 목록에서 \"{name}\"을(를) 제거할까요?"
+        },
+        "mergePolicy": {
+            "title": "병합 정책",
+            "workSubtitle": "에이전트가 이 Work를 위해 연 풀 리퀘스트를 병합할 수 있는지, 어떤 조건에서 가능한지 정합니다. 이 Work에서 설정하지 않은 항목은 조직의 설정을 이어받습니다.",
+            "summary": {
+                "loading": "적용 중인 정책을 불러오는 중…",
+                "noMerge": "에이전트는 여기서 풀 리퀘스트를 열 수 있지만 병합할 수는 없습니다.",
+                "noMethod": "에이전트는 여기서 병합할 수 있지만 허용된 병합 방법이 없습니다.",
+                "merge": "에이전트는 {methods} 방식으로 병합할 수 있습니다.",
+                "mergeWhenGreen": "품질 게이트를 통과하면 에이전트가 {methods} 방식으로 병합할 수 있습니다.",
+                "mergeWhenApproved": "사람이 승인하면 에이전트가 {methods} 방식으로 병합할 수 있습니다.",
+                "mergeWhenGreenAndApproved": "품질 게이트를 통과하고 사람이 승인하면 에이전트가 {methods} 방식으로 병합할 수 있습니다."
+            },
+            "origin": {
+                "here": "여기서 설정됨",
+                "default": "플랫폼 기본값",
+                "tenant": "테넌트에서 상속됨",
+                "organization": "조직에서 상속됨",
+                "work": "Work에서 상속됨",
+                "agent": "에이전트에서 상속됨"
+            },
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "에이전트의 풀 리퀘스트 병합 허용",
+                    "hint": "풀 리퀘스트를 여는 것은 에이전트의 별도 권한입니다. 이 설정은 병합에 관한 것입니다."
+                },
+                "requireGreenGate": {
+                    "label": "품질 게이트 통과 필수",
+                    "hint": "에이전트가 병합하려면 먼저 실행의 모든 승인 검사를 통과해야 합니다."
+                },
+                "requireHumanApproval": {
+                    "label": "사람의 승인 필수",
+                    "hint": "에이전트가 자기 작업을 끝낸 것은 승인이 아닙니다. 사람이 계속 참여하도록 켜 두세요."
+                },
+                "allowedMergeMethods": {
+                    "label": "허용된 병합 방법",
+                    "hint": "아무것도 선택하지 않으면 에이전트의 모든 병합이 거부됩니다."
+                },
+                "protectedBranches": {
+                    "label": "보호된 브랜치",
+                    "hint": "한 줄에 하나씩 입력하세요. 에이전트는 이 브랜치로 절대 병합할 수 없습니다(대소문자 구분 안 함)."
+                }
+            },
+            "saveFailed": "병합 정책을 저장하지 못했습니다.",
+            "reset": "상속으로 되돌리기",
+            "saveBranches": "브랜치 저장"
         }
     },
     "layout": {

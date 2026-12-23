@@ -14658,6 +14658,52 @@
             "required": "Nama paket dan rentang versi wajib diisi.",
             "empty": "Daftar masih kosong. Tambahkan paket di atas.",
             "confirmRemove": "Hapus \"{name}\" dari daftar plugin yang diizinkan?"
+        },
+        "mergePolicy": {
+            "title": "Kebijakan merge",
+            "workSubtitle": "Menentukan apakah agen boleh me-merge pull request yang mereka buka untuk Work ini, dan dengan syarat apa. Setiap kolom diwarisi dari organisasi kecuali Work ini mengaturnya sendiri.",
+            "summary": {
+                "loading": "Memuat kebijakan yang berlaku…",
+                "noMerge": "Agen boleh membuka pull request di sini, tetapi tidak boleh me-merge-nya.",
+                "noMethod": "Agen boleh me-merge di sini, tetapi tidak ada metode merge yang diizinkan.",
+                "merge": "Agen boleh me-merge dengan {methods}.",
+                "mergeWhenGreen": "Agen boleh me-merge dengan {methods} saat gerbang mutu hijau.",
+                "mergeWhenApproved": "Agen boleh me-merge dengan {methods} setelah seseorang menyetujui.",
+                "mergeWhenGreenAndApproved": "Agen boleh me-merge dengan {methods} saat gerbang mutu hijau dan seseorang telah menyetujui."
+            },
+            "origin": {
+                "here": "Diatur di sini",
+                "default": "Bawaan platform",
+                "tenant": "Diwarisi dari tenant",
+                "organization": "Diwarisi dari organisasi",
+                "work": "Diwarisi dari Work",
+                "agent": "Diwarisi dari agen"
+            },
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agen boleh me-merge pull request",
+                    "hint": "Membuka pull request adalah izin Agen yang terpisah. Pengaturan ini mengatur merge-nya."
+                },
+                "requireGreenGate": {
+                    "label": "Wajibkan gerbang mutu hijau",
+                    "hint": "Semua pemeriksaan penerimaan pada eksekusi harus lolos sebelum agen boleh me-merge."
+                },
+                "requireHumanApproval": {
+                    "label": "Wajibkan persetujuan manusia",
+                    "hint": "Agen yang menyelesaikan pekerjaannya sendiri bukanlah persetujuan. Biarkan ini aktif agar tetap ada orang yang terlibat."
+                },
+                "allowedMergeMethods": {
+                    "label": "Metode merge yang diizinkan",
+                    "hint": "Jika tidak ada yang dipilih, setiap merge oleh agen ditolak."
+                },
+                "protectedBranches": {
+                    "label": "Branch yang dilindungi",
+                    "hint": "Satu per baris. Agen tidak pernah boleh me-merge KE branch ini (huruf besar dan kecil dianggap sama)."
+                }
+            },
+            "saveFailed": "Kebijakan merge tidak dapat disimpan.",
+            "reset": "Kembali mewarisi",
+            "saveBranches": "Simpan branch"
         }
     },
     "layout": {

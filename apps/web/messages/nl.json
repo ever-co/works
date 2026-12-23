@@ -14658,6 +14658,52 @@
             "required": "Pakketnaam en versiebereik zijn verplicht.",
             "empty": "De lijst is nog leeg. Voeg hierboven een pakket toe.",
             "confirmRemove": "\"{name}\" uit de lijst met toegestane plug-ins verwijderen?"
+        },
+        "mergePolicy": {
+            "title": "Mergebeleid",
+            "workSubtitle": "Bepaalt of en onder welke voorwaarden agents de pull requests mogen samenvoegen die ze voor dit Work openen. Elk veld wordt van de organisatie overgenomen, tenzij dit Work het zelf instelt.",
+            "summary": {
+                "loading": "Geldend beleid laden…",
+                "noMerge": "Agents mogen hier pull requests openen, maar niet samenvoegen.",
+                "noMethod": "Agents mogen hier samenvoegen, maar er is geen mergemethode toegestaan.",
+                "merge": "Agents mogen samenvoegen met {methods}.",
+                "mergeWhenGreen": "Agents mogen samenvoegen met {methods} als de kwaliteitspoort groen is.",
+                "mergeWhenApproved": "Agents mogen samenvoegen met {methods} als een mens akkoord heeft gegeven.",
+                "mergeWhenGreenAndApproved": "Agents mogen samenvoegen met {methods} als de kwaliteitspoort groen is en een mens akkoord heeft gegeven."
+            },
+            "origin": {
+                "here": "Hier ingesteld",
+                "default": "Platformstandaard",
+                "tenant": "Overgenomen van de tenant",
+                "organization": "Overgenomen van de organisatie",
+                "work": "Overgenomen van het Work",
+                "agent": "Overgenomen van de agent"
+            },
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agents mogen pull requests samenvoegen",
+                    "hint": "Een pull request openen is een aparte Agent-bevoegdheid. Dit gaat over het samenvoegen."
+                },
+                "requireGreenGate": {
+                    "label": "Groene kwaliteitspoort vereisen",
+                    "hint": "Alle acceptatiecontroles van de run moeten slagen voordat een agent mag samenvoegen."
+                },
+                "requireHumanApproval": {
+                    "label": "Akkoord van een mens vereisen",
+                    "hint": "Dat een agent zijn eigen werk afrondt, is geen akkoord. Laat dit aan staan om een mens betrokken te houden."
+                },
+                "allowedMergeMethods": {
+                    "label": "Toegestane mergemethoden",
+                    "hint": "Zonder keuze wordt elke samenvoeging door een agent geweigerd."
+                },
+                "protectedBranches": {
+                    "label": "Beveiligde branches",
+                    "hint": "Eén per regel. Agents mogen nooit NAAR deze branches samenvoegen (hoofdletters maken niet uit)."
+                }
+            },
+            "saveFailed": "Het mergebeleid kon niet worden opgeslagen.",
+            "reset": "Weer overnemen",
+            "saveBranches": "Branches opslaan"
         }
     },
     "layout": {

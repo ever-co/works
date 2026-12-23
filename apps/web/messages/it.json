@@ -14658,6 +14658,52 @@
             "required": "Il nome del pacchetto e l'intervallo di versioni sono obbligatori.",
             "empty": "L'elenco è ancora vuoto. Aggiungi un pacchetto qui sopra.",
             "confirmRemove": "Rimuovere \"{name}\" dall'elenco dei plugin consentiti?"
+        },
+        "mergePolicy": {
+            "title": "Criteri di unione",
+            "workSubtitle": "Stabilisce se gli agenti possono unire le pull request che aprono per questo Work e a quali condizioni. Ogni campo è ereditato dall'organizzazione, a meno che questo Work non lo imposti.",
+            "summary": {
+                "loading": "Caricamento dei criteri in vigore…",
+                "noMerge": "Qui gli agenti possono aprire pull request, ma non unirle.",
+                "noMethod": "Qui gli agenti possono unire, ma nessun metodo di unione è consentito.",
+                "merge": "Gli agenti possono unire con {methods}.",
+                "mergeWhenGreen": "Gli agenti possono unire con {methods} quando il gate di qualità è verde.",
+                "mergeWhenApproved": "Gli agenti possono unire con {methods} quando una persona ha approvato.",
+                "mergeWhenGreenAndApproved": "Gli agenti possono unire con {methods} quando il gate di qualità è verde e una persona ha approvato."
+            },
+            "origin": {
+                "here": "Impostato qui",
+                "default": "Valore predefinito della piattaforma",
+                "tenant": "Ereditato dal tenant",
+                "organization": "Ereditato dall'organizzazione",
+                "work": "Ereditato dal Work",
+                "agent": "Ereditato dall'agente"
+            },
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Gli agenti possono unire le pull request",
+                    "hint": "Aprire una pull request è un'autorizzazione separata dell'Agente. Qui si decide chi può unirla."
+                },
+                "requireGreenGate": {
+                    "label": "Richiedi un gate di qualità verde",
+                    "hint": "Tutti i controlli di accettazione dell'esecuzione devono essere superati prima che un agente possa unire."
+                },
+                "requireHumanApproval": {
+                    "label": "Richiedi l'approvazione di una persona",
+                    "hint": "Un agente che termina il proprio lavoro non equivale a un'approvazione: lascia attiva questa opzione per mantenere una persona nel processo."
+                },
+                "allowedMergeMethods": {
+                    "label": "Metodi di unione consentiti",
+                    "hint": "Senza alcuna selezione, ogni unione da parte degli agenti viene rifiutata."
+                },
+                "protectedBranches": {
+                    "label": "Branch protetti",
+                    "hint": "Uno per riga. Gli agenti non possono mai unire VERSO questi branch (maiuscole e minuscole indifferenti)."
+                }
+            },
+            "saveFailed": "Impossibile salvare i criteri di unione.",
+            "reset": "Torna a ereditare",
+            "saveBranches": "Salva i branch"
         }
     },
     "layout": {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { GitMerge, Loader2, RotateCcw } from 'lucide-react';
 import type { MergePolicyOverride, MergePolicyScope } from '@ever-works/contracts';
 import { Button } from '@/components/ui/button';
@@ -44,29 +45,6 @@ export interface MergePolicyCardProps {
     testIdPrefix: string;
 }
 
-const FIELD_LABELS: Record<MergePolicyField, { label: string; hint: string }> = {
-    allowAgentMerge: {
-        label: 'Agents may merge pull requests',
-        hint: 'Opening a pull request is a separate Agent permission. This controls landing one.',
-    },
-    requireGreenGate: {
-        label: 'Require a green quality gate',
-        hint: 'The run’s acceptance checks must all pass before an agent may merge.',
-    },
-    requireHumanApproval: {
-        label: 'Require a human approval',
-        hint: 'An agent finishing its own work is not an approval — leave this on to keep a person in the loop.',
-    },
-    allowedMergeMethods: {
-        label: 'Allowed merge methods',
-        hint: 'An empty selection refuses every agent merge.',
-    },
-    protectedBranches: {
-        label: 'Protected branches',
-        hint: 'One per line. Agents may never merge INTO these (case-insensitive).',
-    },
-};
-
 /**
  * Merge-policy matrix (Wave 3, founder decision D4) — the settings card,
  * shared by the Work, Agent and organization mounts.
@@ -95,6 +73,7 @@ export function MergePolicyCard({
     subtitle,
     testIdPrefix,
 }: MergePolicyCardProps) {
+    const t = useTranslations('dashboard.mergePolicy');
     const { resolution, isLoading, error, refresh } = useMergePolicy({
         workId,
         agentId,
@@ -132,7 +111,7 @@ export function MergePolicyCard({
         try {
             const result = await onSave(next);
             if (!result.success) {
-                setSaveError(result.error ?? 'Could not save the merge policy.');
+                setSaveError(result.error ?? t('saveFailed'));
                 return;
             }
             setDraft(next);
@@ -140,7 +119,7 @@ export function MergePolicyCard({
             // reports "Set here" instead of its previous owner.
             refresh();
         } catch (err) {
-            setSaveError(err instanceof Error ? err.message : 'Could not save the merge policy.');
+            setSaveError(err instanceof Error ? err.message : t('saveFailed'));
         } finally {
             setSaving(false);
         }
@@ -157,7 +136,7 @@ export function MergePolicyCard({
                     className="text-[11px] text-text-muted dark:text-text-muted-dark"
                     data-testid={`${testIdPrefix}-${field}-origin`}
                 >
-                    {describeFieldOrigin(origin)}
+                    {describeFieldOrigin(origin, t)}
                 </span>
                 {overridden ? (
                     <button
@@ -168,7 +147,7 @@ export function MergePolicyCard({
                         data-testid={`${testIdPrefix}-${field}-reset`}
                     >
                         <RotateCcw className="h-3 w-3" />
-                        Reset to inherit
+                        {t('reset')}
                     </button>
                 ) : null}
             </div>
@@ -179,10 +158,10 @@ export function MergePolicyCard({
         <div className="flex items-start justify-between gap-4">
             <div>
                 <h4 className="text-xs font-medium text-text dark:text-text-dark">
-                    {FIELD_LABELS[field].label}
+                    {t(`fields.${field}.label`)}
                 </h4>
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                    {FIELD_LABELS[field].hint}
+                    {t(`fields.${field}.hint`)}
                 </p>
                 {originRow(field)}
             </div>
@@ -218,7 +197,7 @@ export function MergePolicyCard({
                     className="mt-1.5 text-xs font-medium text-text-secondary dark:text-text-secondary-dark"
                     data-testid={`${testIdPrefix}-summary`}
                 >
-                    {summarizePolicy(policy)}
+                    {summarizePolicy(policy, t)}
                 </p>
             </div>
 
@@ -247,10 +226,10 @@ export function MergePolicyCard({
                 {/* Allowed merge methods */}
                 <div>
                     <h4 className="text-xs font-medium text-text dark:text-text-dark">
-                        {FIELD_LABELS.allowedMergeMethods.label}
+                        {t('fields.allowedMergeMethods.label')}
                     </h4>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                        {FIELD_LABELS.allowedMergeMethods.hint}
+                        {t('fields.allowedMergeMethods.hint')}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-3">
                         {MERGE_POLICY_UI_METHODS.map((method) => {
@@ -290,10 +269,10 @@ export function MergePolicyCard({
                 {/* Protected branches */}
                 <div>
                     <h4 className="text-xs font-medium text-text dark:text-text-dark">
-                        {FIELD_LABELS.protectedBranches.label}
+                        {t('fields.protectedBranches.label')}
                     </h4>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark mb-2">
-                        {FIELD_LABELS.protectedBranches.hint}
+                        {t('fields.protectedBranches.hint')}
                     </p>
                     <Textarea
                         variant="form"
@@ -319,7 +298,7 @@ export function MergePolicyCard({
                             }
                             data-testid={`${testIdPrefix}-protected-branches-save`}
                         >
-                            Save branches
+                            {t('saveBranches')}
                         </Button>
                     </div>
                     {originRow('protectedBranches')}
