@@ -8,6 +8,7 @@ import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { HomeBlockShell } from './HomeBlockShell';
 import { formatCount, HOME_SPEND_WINDOW_DAYS, homeCapTone } from './home.shared';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 /** The costs surface with the 7-day window already selected. */
 export const HOME_MANAGE_SPEND_HREF = `${ROUTES.DASHBOARD_USAGE_COSTS}&windowDays=${HOME_SPEND_WINDOW_DAYS}`;
@@ -73,7 +74,7 @@ export function ThisWeekPanel({ block, organizationName, onRetry }: ThisWeekPane
                     aria-describedby="home-this-week-manage-description"
                     className="font-medium text-primary hover:underline"
                 >
-                    {t('thisWeek.manage')} →
+                    {t('thisWeek.manage')} <TextArrow />
                     <span id="home-this-week-manage-description" className="sr-only">
                         {t('thisWeek.manageDescription')}
                     </span>
@@ -152,7 +153,7 @@ export function ThisWeekPanel({ block, organizationName, onRetry }: ThisWeekPane
                                     href={HOME_SET_CAP_HREF}
                                     className="font-medium text-primary hover:underline"
                                 >
-                                    {t('thisWeek.setCap')} →
+                                    {t('thisWeek.setCap')} <TextArrow />
                                 </Link>
                             </p>
                         )}

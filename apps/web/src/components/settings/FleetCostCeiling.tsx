@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import type { FleetCostCeilingView } from '@/lib/api/fleet';
 import { getFleetCostCeilingAction, setFleetCostCeilingAction } from '@/app/actions/settings/fleet';
 import { centsToUsdInput, formatCeilingCents, usdInputToCents } from './fleet-cost-ceiling.shared';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 /**
  * Fleet cost accounting (EW-777) — the account's FLEET-WIDE daily
@@ -117,7 +118,7 @@ export function FleetCostCeiling() {
                     </div>
                     <div>
                         <dt className="text-text-muted dark:text-text-muted-dark text-xs">
-                            {t('todaySpend', { day: view.day })}
+                            {t('todaySpend', { day: isolateLeftToRight(view.day) })}
                         </dt>
                         <dd
                             className="text-text dark:text-text-dark"

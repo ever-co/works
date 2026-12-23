@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { teamsAPI, type TeamsOrganization } from '@/lib/api/teams';
 import { OrgChartClient } from '@/components/teams/OrgChartClient';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('dashboard.agentsChartPage');
@@ -68,7 +69,7 @@ export default async function AgentsChartPage() {
                 href={ROUTES.DASHBOARD_AGENTS}
                 className="text-xs text-text-muted hover:text-text"
             >
-                ← {t('backToAgents')}
+                <TextArrow to="back" /> {t('backToAgents')}
             </Link>
             <div>
                 <h1 className="text-2xl font-semibold text-text dark:text-text-dark">

@@ -20,6 +20,7 @@ import {
     hourly,
     money,
 } from './cloud.shared';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 type Translate = ReturnType<typeof useTranslations<'fleet.cloud'>>;
 type CloudDialog = { act: 'off' | 'on' | 'destroy'; model: ConfirmDialogModel };
@@ -54,6 +55,7 @@ function destroyDialog(t: Translate, node: FleetNodeView, cloud: FleetNodeCloudV
     // The block's figure is the server's at page load; the 409 carries the
     // server's again, and the destroy answers with the final figure.
     const costSoFar = cloud.cost.sinceCreatedCents;
+    const createdDay = (cloud.machineCreatedAt ?? cloud.createdAt).slice(0, 10);
     return {
         act: 'destroy',
         model: {
@@ -61,7 +63,7 @@ function destroyDialog(t: Translate, node: FleetNodeView, cloud: FleetNodeCloudV
             title: t('destroy.title', { name: node.name }),
             body: t('destroy.body', {
                 cost: money(costSoFar, cloud.currency),
-                date: (cloud.machineCreatedAt ?? cloud.createdAt).slice(0, 10),
+                date: isolateLeftToRight(createdDay),
                 provider: cloud.providerName,
             }),
             typeName: node.name,

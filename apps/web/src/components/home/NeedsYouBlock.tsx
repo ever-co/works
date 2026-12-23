@@ -15,6 +15,7 @@ import { buildDecisionsHref } from '@/lib/api/inbox.shared';
 import { cn } from '@/lib/utils/cn';
 import { HomeBlockShell } from './HomeBlockShell';
 import { formatCount, formatWaiting, HOME_ALSO_BROKEN_MAX, homeWaitingTone } from './home.shared';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 const KIND_ICON: Record<HomeDecisionKind, typeof Gavel> = {
     approval: Gavel,
@@ -84,7 +85,8 @@ export function NeedsYouBlock({ block, alsoBroken, onRetry }: NeedsYouBlockProps
                             className="font-medium text-primary hover:underline"
                             data-testid="home-needs-you-open-all"
                         >
-                            {t('needsYou.openAll', { count: formatCount(data.total) })} →
+                            {t('needsYou.openAll', { count: formatCount(data.total) })}{' '}
+                            <TextArrow />
                         </Link>
                     ) : null
                 }
