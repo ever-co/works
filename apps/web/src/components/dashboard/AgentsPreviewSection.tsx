@@ -2,6 +2,7 @@
 
 import { Bot, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { AGENT_STATUS_KEYS } from '@/components/agents/agent-status-keys';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
@@ -96,6 +97,7 @@ function AgentPreviewCard({
     agent: Agent;
     t: ReturnType<typeof useTranslations<'dashboard.agentsPreview'>>;
 }) {
+    const tAgent = useTranslations('dashboard.agentsPage.card');
     const initials =
         agent.name
             .split(/\s+/)
@@ -144,7 +146,7 @@ function AgentPreviewCard({
                         STATUS_TONES[agent.status],
                     )}
                 >
-                    {agent.status}
+                    {tAgent(AGENT_STATUS_KEYS[agent.status])}
                 </span>
             </div>
 
