@@ -161,6 +161,9 @@ export function DataManagement() {
                                     {tSections('taskChatNote')}
                                 </p>
                             )}
+                            <p className="text-[11px] text-text-muted dark:text-text-muted-dark leading-relaxed">
+                                {tSections('knowledgeBaseNote')}
+                            </p>
                         </fieldset>
 
                         <div className="pt-1">
