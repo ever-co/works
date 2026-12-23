@@ -191,7 +191,10 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                             >
                                 <div className="min-w-0">
                                     <div className="flex items-center gap-2">
-                                        <span className="truncate text-sm font-medium text-text dark:text-text-dark">
+                                        <span
+                                            dir="auto"
+                                            className="truncate text-sm font-medium text-text dark:text-text-dark"
+                                        >
                                             {row.name}
                                         </span>
                                         <span
