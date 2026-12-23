@@ -17423,6 +17423,7 @@
             "removeUnusedCount": "הסר אימג׳ים שאינם בשימוש ({count} · {size})",
             "logs": "יומנים",
             "working": "בביצוע…",
+            "internalPort": "(פנימי {port})",
             "ownerOnly": "רק הבעלים של {name} יכול לשנות את הקונטיינרים והאימג׳ים שלו.",
             "notInstalled": "Docker אינו מותקן ב-{name}.",
             "installLink": "איך מתקינים את Docker",

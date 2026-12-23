@@ -63,6 +63,7 @@ interface RunningOperation {
 export default function DockerTab({ node }: FleetComputerTabProps) {
     const t = useTranslations('fleet.docker');
     const tActions = useTranslations('fleet.actions');
+    const internalPort = (port: number) => t('internalPort', { port });
     const [view, setView] = useState<View>('containers');
     const [runOpen, setRunOpen] = useState<{ image?: string } | null>(null);
     const [pullRef, setPullRef] = useState('');
@@ -382,7 +383,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 </bdi>
                                             </td>
                                             <td className="px-3 py-1.5 text-xs">
-                                                <bdi dir="ltr">{portsText(container.ports)}</bdi>
+                                                {portsText(container.ports, internalPort)}
                                             </td>
                                             <td className="px-3 py-1.5 text-end tabular-nums">
                                                 {formatPercent(container.cpuPercent)}

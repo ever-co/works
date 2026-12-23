@@ -17423,6 +17423,7 @@
             "removeUnusedCount": "إزالة غير المستخدمة ({count} · {size})",
             "logs": "السجلات",
             "working": "جارٍ التنفيذ…",
+            "internalPort": "(داخلي {port})",
             "ownerOnly": "مالك {name} وحده يمكنه تغيير حاوياته وصوره.",
             "notInstalled": "Docker غير مثبّت على {name}.",
             "installLink": "كيفية تثبيت Docker",

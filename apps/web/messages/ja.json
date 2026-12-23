@@ -17424,6 +17424,7 @@
             "removeUnusedCount": "未使用を削除（{count} · {size}）",
             "logs": "ログ",
             "working": "処理中…",
+            "internalPort": "(内部 {port})",
             "ownerOnly": "{name} のコンテナとイメージを変更できるのは所有者だけです。",
             "notInstalled": "{name} には Docker がインストールされていません。",
             "installLink": "Docker のインストール方法",

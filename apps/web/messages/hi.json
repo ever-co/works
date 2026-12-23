@@ -17424,6 +17424,7 @@
             "removeUnusedCount": "अप्रयुक्त इमेज हटाएँ ({count} · {size})",
             "logs": "लॉग",
             "working": "काम जारी है…",
+            "internalPort": "(आंतरिक {port})",
             "ownerOnly": "केवल {name} का मालिक ही इसके कंटेनर और इमेज बदल सकता है।",
             "notInstalled": "{name} पर Docker इंस्टॉल नहीं है।",
             "installLink": "Docker इंस्टॉल करने का तरीका",

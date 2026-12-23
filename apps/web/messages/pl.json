@@ -17424,6 +17424,7 @@
             "removeUnusedCount": "Usuń nieużywane ({count} · {size})",
             "logs": "Logi",
             "working": "przetwarzanie…",
+            "internalPort": "(wewnętrzny {port})",
             "ownerOnly": "Tylko właściciel komputera {name} może zmieniać jego kontenery i obrazy.",
             "notInstalled": "Docker nie jest zainstalowany na komputerze {name}.",
             "installLink": "Jak zainstalować Dockera",

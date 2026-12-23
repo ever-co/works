@@ -17424,6 +17424,7 @@
             "removeUnusedCount": "Ongebruikte verwijderen ({count} · {size})",
             "logs": "Logs",
             "working": "bezig…",
+            "internalPort": "(intern {port})",
             "ownerOnly": "Alleen de eigenaar van {name} kan de containers en images daar wijzigen.",
             "notInstalled": "Docker is niet geïnstalleerd op {name}.",
             "installLink": "Zo installeer je Docker",

@@ -17424,6 +17424,7 @@
             "removeUnusedCount": "นำอิมเมจที่ไม่ได้ใช้ออก ({count} · {size})",
             "logs": "บันทึก",
             "working": "กำลังดำเนินการ…",
+            "internalPort": "(ภายใน {port})",
             "ownerOnly": "เฉพาะเจ้าของ {name} เท่านั้นที่เปลี่ยนคอนเทนเนอร์และอิมเมจของเครื่องได้",
             "notInstalled": "ไม่ได้ติดตั้ง Docker บน {name}",
             "installLink": "วิธีติดตั้ง Docker",

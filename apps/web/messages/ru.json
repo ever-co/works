@@ -17424,6 +17424,7 @@
             "removeUnusedCount": "Удалить неиспользуемые ({count} · {size})",
             "logs": "Журналы",
             "working": "выполняется…",
+            "internalPort": "(внутренний {port})",
             "ownerOnly": "Менять контейнеры и образы на компьютере {name} может только его владелец.",
             "notInstalled": "На компьютере {name} не установлен Docker.",
             "installLink": "Как установить Docker",
