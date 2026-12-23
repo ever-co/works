@@ -18,10 +18,12 @@ export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
     de: {
         works: ['Werke'],
         'settings.workAgent': ['Arbeits-Agent'],
+        'work.deploy': ['Bereitstellen'],
     },
     es: {
         works: ['Trabajos'],
         'settings.workAgent': ['Agente de trabajo'],
+        'work.deploy': ['Implementar'],
     },
     fr: {
         works: ['Travaux'],
@@ -38,6 +40,7 @@ export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
     },
     id: {
         works: ['Karya'],
+        'work.deploy': ['Penerapan'],
     },
     it: {
         works: ['Lavori'],
@@ -62,6 +65,7 @@ export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
     pt: {
         works: ['Trabalhos'],
         plugins: ['Plug-ins'],
+        'work.deploy': ['Implantar'],
         'work.generator': ['Worker'],
     },
     ru: {
@@ -84,7 +88,9 @@ export const FORMER_SCREEN_NAMES: Readonly<Record<string, NamesByScreen>> = {
     },
     vi: {
         works: ['Công việc'],
+        agents: ['Agents'],
         skills: ['Skills'],
+        tasks: ['Tasks'],
         'settings.agentPlugins': ['Plugin tác nhân'],
         'work.kb': ['Memory'],
         'work.tasks': ['Nhiệm vụ'],
