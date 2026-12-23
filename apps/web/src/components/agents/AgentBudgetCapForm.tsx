@@ -77,7 +77,8 @@ export function AgentBudgetCapForm({ agentId, snapshot, onSaved }: Props) {
                         label={t('capLabel', { interval, currency: snapshot.currency })}
                         variant="form"
                         {...cap.field}
-                        className="rtl:text-right"
+                        onStep={cap.step}
+                        className="rtl:pr-4 rtl:pl-8 rtl:text-right"
                         placeholder={moneyDraftText(5000, locale)}
                         onKeyDown={(event) => {
                             if (isSignKey(event.key)) {

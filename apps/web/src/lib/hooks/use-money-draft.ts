@@ -1,5 +1,6 @@
 import { useCallback, useState, type ChangeEvent, type KeyboardEvent } from 'react';
 import { useLocale } from 'next-intl';
+import type { StepDirection } from '@/components/ui/input';
 import {
     moneyDraftText,
     readTypedMoney,
@@ -17,9 +18,11 @@ interface MoneyDraftOptions {
     minimumDecimals?: number;
 }
 
-function stepOfKey(key: string): 1 | -1 | null {
-    if (key === 'ArrowUp') return 1;
-    if (key === 'ArrowDown') return -1;
+const CENTS_OF_A_STEP = { up: 1, down: -1 } as const;
+
+function directionOfKey(key: string): StepDirection | null {
+    if (key === 'ArrowUp') return 'up';
+    if (key === 'ArrowDown') return 'down';
     return null;
 }
 
@@ -52,15 +55,19 @@ export function useMoneyDraft(
         return typed;
     };
 
-    /** Up and Down change the amount by one cent, as they do in a number field. */
-    const stepByArrowKey = (event: KeyboardEvent<HTMLInputElement>) => {
-        const step = stepOfKey(event.key);
-        const isChoosingCharacters = event.nativeEvent.isComposing;
-        if (step === null || isChoosingCharacters) return;
-        event.preventDefault();
+    /** One cent up or down, as in a number field. */
+    const step = (direction: StepDirection) => {
         const typed = readTypedMoney(draft, locale, readPlain);
-        const cents = steppedCents(typed, step, minCents);
+        const cents = steppedCents(typed, CENTS_OF_A_STEP[direction], minCents);
         if (cents !== null) changeCents(cents);
+    };
+
+    const stepByArrowKey = (event: KeyboardEvent<HTMLInputElement>) => {
+        const direction = directionOfKey(event.key);
+        const isChoosingCharacters = event.nativeEvent.isComposing;
+        if (direction === null || isChoosingCharacters) return;
+        event.preventDefault();
+        step(direction);
     };
 
     const field = {
@@ -72,5 +79,5 @@ export function useMoneyDraft(
         onKeyDown: stepByArrowKey,
     } as const;
 
-    return { draft, changeDraft, changeCents, readDraft, choices, field };
+    return { draft, changeDraft, changeCents, readDraft, choices, field, step };
 }

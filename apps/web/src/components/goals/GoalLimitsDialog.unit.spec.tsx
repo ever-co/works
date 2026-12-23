@@ -110,8 +110,12 @@ describe('GoalLimitsDialog — the spend cap', () => {
         expect(updateLimits).not.toHaveBeenCalled();
 
         fireEvent.click(within(screen.getByTestId('amount-choice')).getByText('1,23 $'));
-        await waitFor(() => expect(updateLimits).toHaveBeenCalledTimes(1));
-        expect(updateLimits.mock.calls[0]![1]).toMatchObject({ spendCapCents: 123 });
+        await waitFor(() =>
+            expect(updateLimits).toHaveBeenCalledWith(
+                'goal-1',
+                expect.objectContaining({ spendCapCents: 123 }),
+            ),
+        );
     });
 
     it('shows a stored cap with the decimal sign of the page', () => {

@@ -230,7 +230,8 @@ export function GoalLimitsDialog({
                             label={t('fields.spendCap')}
                             helperText={t('fields.spendCapHelp')}
                             {...spendCap.field}
-                            className="rtl:text-right"
+                            onStep={spendCap.step}
+                            className="rtl:pr-4 rtl:pl-8 rtl:text-right"
                         />
                         <AmountChoice
                             choices={spendCap.choices}

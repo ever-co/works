@@ -142,8 +142,22 @@ describe('AgentBudgetCapForm', () => {
         fireEvent.keyDown(input, { key: 'ArrowUp' });
         expect(input).toHaveDisplayValue('0.02');
 
-        for (const _press of [1, 2, 3]) fireEvent.keyDown(input, { key: 'ArrowDown' });
+        fireEvent.keyDown(input, { key: 'ArrowDown' });
+        fireEvent.keyDown(input, { key: 'ArrowDown' });
+        fireEvent.keyDown(input, { key: 'ArrowDown' });
         expect(input).toHaveDisplayValue('0.00');
+    });
+
+    it('keeps the two step buttons, which count in the language of the page', () => {
+        page.locale = 'de';
+        renderForm(snapshot({ capCents: 1250 }));
+        const input = screen.getByTestId('agent-budget-cap-input');
+
+        fireEvent.mouseDown(screen.getByRole('button', { name: 'increment' }));
+        expect(input).toHaveDisplayValue('12,51');
+
+        fireEvent.mouseDown(screen.getByRole('button', { name: 'decrement' }));
+        expect(input).toHaveDisplayValue('12,50');
     });
 
     it.each(['', '-5', 'abc'])('refuses %p without calling the API', (value) => {
