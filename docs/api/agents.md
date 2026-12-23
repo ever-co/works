@@ -56,8 +56,8 @@ Per-Agent JSON envelope round-trip (Phase 6a, N5 override).
 
 The import answers `201` with `{ created, conflictResolution, originalSlug, finalSlug, warnings }`.
 `warnings` holds one sentence for each part left out of the Agent. Today that is
-a schedule with no upcoming time: a new Agent is created without a schedule, and
-an overwritten Agent keeps the one it had.
+a schedule with no upcoming time, or one longer than 64 characters: a new Agent
+is created without a schedule, and an overwritten Agent keeps the one it had.
 
 ## Notes
 
