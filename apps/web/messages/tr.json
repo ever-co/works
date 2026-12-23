@@ -3945,6 +3945,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "Yenilikler",
+            "controlLabel": "Yenilikler",
+            "controlLabelUnread": "Yenilikler, okunmamış: {count}",
+            "close": "“Yenilikler” panelini kapat",
+            "subtitleUnread": "Okumadığınız {count} güncelleme var",
+            "subtitleUnreadOne": "Okumadığınız 1 güncelleme var",
+            "subtitleCaughtUp": "Hepsini okudunuz",
+            "markAllRead": "Tümünü okundu olarak işaretle",
+            "markedAllRead": "Hepsini okudunuz",
+            "unread": "Okunmadı",
+            "pinned": "Sabitlendi",
+            "filters": {
+                "label": "Güncellemeleri alana göre filtrele",
+                "all": "Tümü",
+                "agents": "Ajanlar ve Misyonlar",
+                "decisions": "Kararlar ve Güvenlik",
+                "knowledge": "Bilgi ve Memory",
+                "connections": "Bağlantılar ve Bilgisayarlar",
+                "costs": "Çalıştırmalar ve Maliyetler",
+                "platform": "Platform",
+                "emptyTooltip": "Bu alanda henüz güncelleme yok"
+            },
+            "kinds": {
+                "new": "Yeni",
+                "improved": "İyileştirildi",
+                "fixed": "Düzeltildi",
+                "security": "Güvenlik"
+            },
+            "empty": {
+                "title": "Henüz güncelleme yok",
+                "description": "Yeni sürümler burada görünecek."
+            },
+            "emptyFiltered": {
+                "title": "Burada henüz bir şey yok",
+                "description": "“{category}” alanında güncelleme yok.",
+                "action": "Tüm güncellemeleri göster"
+            },
+            "error": {
+                "title": "Güncellemeler yüklenemedi.",
+                "retry": "Tekrar dene"
+            }
+        },
+        "helpCenter": {
+            "title": "Yardım",
+            "tabLabel": "Kılavuz",
+            "openTooltip": "Yardım: ? tuşuna basın",
+            "close": "Yardımı kapat",
+            "searchLabel": "Kılavuzda ara",
+            "searchPlaceholder": "Kılavuzda ara…",
+            "clearSearch": "Aramayı temizle",
+            "onThisScreen": "Bu ekranda",
+            "browse": "Göz at",
+            "articleCount": "{count, plural, one {# makale} other {# makale}}",
+            "resultCount": "{count, plural, one {# sonuç} other {# sonuç}}",
+            "noResults": "“{query}” için sonuç yok.",
+            "back": "Yardıma dön",
+            "reviewedOn": "Gözden geçirme tarihi: {date}",
+            "onThisPage": "Bu sayfada",
+            "related": "İlgili makaleler",
+            "openScreen": "“{screen}” ekranını aç",
+            "buildStamp": "{version} · {commit} derlemesinin kılavuzu",
+            "openFullPage": "Tam sayfayı aç",
+            "pageSubtitle": "Kullandığınız derlemenin kılavuzu.",
+            "englishOnly": "Bu makale yalnızca İngilizce olarak mevcut.",
+            "headingMoved": "Bu bölüm taşındı. Makalenin tamamı burada.",
+            "dismiss": "Kapat",
+            "externalLink": "Uygulamanın dışında açılır",
+            "loadingArticle": "Makale yükleniyor…",
+            "bodyUnavailable": "Bu makalenin tam metni şu anda kullanılamıyor.",
+            "readOnDocsSite": "Belgeler sitesinde oku",
+            "retry": "Tekrar dene",
+            "sections": {
+                "startHere": "Buradan başlayın",
+                "runningTheLoop": "Günlük döngüyü yürütme",
+                "yourAgents": "Ajanlarınız",
+                "setupAndConnections": "Kurulum ve bağlantılar",
+                "moneyAndLimits": "Para ve limitler",
+                "whenSomethingGoesWrong": "Bir şeyler ters gittiğinde"
+            },
+            "notInBuild": {
+                "title": "Bu makale bu derlemede yok.",
+                "body": "Bu dağıtım {version} sürümünü çalıştırıyor. Bağlantısını izlediğiniz makale daha sonra eklenmiş veya kaldırılmış olabilir.",
+                "bodyUnknownVersion": "Bağlantısını izlediğiniz makale daha sonra eklenmiş veya kaldırılmış olabilir.",
+                "suggestions": "Bunu mu demek istediniz?",
+                "browseAll": "Tüm makalelere göz at"
+            },
+            "link": {
+                "howThisWorks": "Bu nasıl çalışır",
+                "whyAmISeeingThis": "Bunu neden görüyorum?"
+            }
+        },
         "activity": {
             "title": "Etkinlik Günlüğü",
             "subtitle": "İşlerinizdeki tüm işlemleri izleyin",
@@ -6646,10 +6738,26 @@
             "title": "Yakında",
             "more": "+{n} daha",
             "source": {
-                "work": "İş",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "work": "Work",
+                "mission": "Misyon",
+                "recurringTask": "yinelenen görev",
+                "agentHeartbeat": "kalp atışı",
+                "workSchedule": "Work zamanlaması",
+                "missionTick": "misyon döngüsü",
+                "sourceValidation": "kaynak kontrolü",
+                "dataSync": "veri senkronizasyonu",
+                "inboundTrigger": "tetikleyici",
+                "nodeSchedule": "bilgisayar zamanlaması",
+                "appUpstreamSync": "kaynak depo senkronizasyonu"
+            },
+            "todayTitle": "Bugün",
+            "ranAt": "çalışma saati: {time}",
+            "emptyTitle": "Bugün için planlanmış bir şey yok.",
+            "emptyAction": "Bir şey planla",
+            "nothingElse": "Bugün için planlanmış başka bir şey yok.",
+            "statusPaused": "duraklatıldı",
+            "statusError": "hata",
+            "ranLabel": "Bugün çalışmış olanlar"
         },
         "adminUsage": {
             "title": "Platform usage",
@@ -13782,6 +13890,61 @@
             "alsoSignOutEverId": "Ever ID oturumunu da kapat",
             "cancel": "İptal",
             "confirm": "Oturumu kapat"
+        },
+        "about": {
+            "title": "Hakkında",
+            "product": {
+                "description": "Yapay zekâ için atölye: işletmeleri baştan sona, 24/7 araştıran, hayata geçiren ve sürdüren, açık kaynaklı, genişletilebilir bir ajan çalışma zamanı ortamı.",
+                "license": "Açık kaynak, <license>AGPL-3.0</license> lisansıyla yayımlanır"
+            },
+            "version": {
+                "title": "Sürüm ayrıntıları",
+                "web": "Web uygulaması",
+                "api": "API",
+                "inSync": "Uyumlu",
+                "different": "Farklı derlemeler",
+                "apiUnavailable": "API, sürümünü bildirmedi.",
+                "viewCommit": "{sha} commit’ini GitHub’da görüntüle",
+                "ref": "Kaynak: {ref}",
+                "builtAt": "Derleme zamanı: {time}"
+            },
+            "environment": {
+                "title": "Ortam",
+                "build": "Derleme",
+                "name": "Ortam",
+                "apiAddress": "API adresi",
+                "copyApiAddress": "API adresini kopyala",
+                "copied": "Kopyalandı",
+                "copyFailed": "Kopyalanamadı. Kopyalamak için adresi seçin.",
+                "notAvailable": "Mevcut değil",
+                "builds": {
+                    "development": "Geliştirme",
+                    "production": "Üretim"
+                },
+                "names": {
+                    "local": "Yerel",
+                    "dev": "Geliştirme (dev)",
+                    "stage": "Hazırlık (stage)",
+                    "prod": "Üretim (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "Daha fazla bilgi",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "GitHub’da",
+                "description": "Ever Works herkese açık olarak geliştirilir: sürümleri takip edin, sorun bildirin veya katkıda bulunun.",
+                "repository": "Depo",
+                "releases": "Sürümler",
+                "issues": "Sorunlar",
+                "pullRequests": "Pull request’ler",
+                "contributors": "Katkıda bulunanlar",
+                "contributingGuide": "Katkı kılavuzu"
+            },
+            "opensInNewTab": "(yeni sekmede açılır)"
         },
         "commandPalette": {
             "trigger": "Ara…",

@@ -3976,6 +3976,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "מה חדש",
+            "controlLabel": "מה חדש",
+            "controlLabelUnread": "מה חדש, לא נקראו: {count}",
+            "close": "סגור את „מה חדש”",
+            "subtitleUnread": "{count} עדכונים שלא קראת",
+            "subtitleUnreadOne": "עדכון אחד שלא קראת",
+            "subtitleCaughtUp": "הכול נקרא",
+            "markAllRead": "סמן הכול כנקרא",
+            "markedAllRead": "הכול נקרא",
+            "unread": "לא נקרא",
+            "pinned": "מוצמד",
+            "filters": {
+                "label": "סינון עדכונים לפי תחום",
+                "all": "הכל",
+                "agents": "סוכנים ויוזמות",
+                "decisions": "החלטות ובטיחות",
+                "knowledge": "ידע ו-Memory",
+                "connections": "חיבורים ומחשבים",
+                "costs": "הרצות ועלויות",
+                "platform": "פלטפורמה",
+                "emptyTooltip": "אין עדיין עדכונים בתחום הזה"
+            },
+            "kinds": {
+                "new": "חדש",
+                "improved": "שיפור",
+                "fixed": "תיקון",
+                "security": "אבטחה"
+            },
+            "empty": {
+                "title": "אין עדיין עדכונים",
+                "description": "גרסאות חדשות יופיעו כאן."
+            },
+            "emptyFiltered": {
+                "title": "אין כאן עדיין כלום",
+                "description": "אין עדכונים בתחום „{category}”.",
+                "action": "הצג את כל העדכונים"
+            },
+            "error": {
+                "title": "לא ניתן היה לטעון את העדכונים.",
+                "retry": "נסה שוב"
+            }
+        },
+        "helpCenter": {
+            "title": "עזרה",
+            "tabLabel": "מדריך למשתמש",
+            "openTooltip": "עזרה: הקש ?",
+            "close": "סגור את העזרה",
+            "searchLabel": "חיפוש במדריך למשתמש",
+            "searchPlaceholder": "חיפוש במדריך למשתמש…",
+            "clearSearch": "נקה חיפוש",
+            "onThisScreen": "במסך הזה",
+            "browse": "עיון",
+            "articleCount": "{count, plural, one {מאמר אחד} two {שני מאמרים} other {# מאמרים}}",
+            "resultCount": "{count, plural, one {תוצאה אחת} two {שתי תוצאות} other {# תוצאות}}",
+            "noResults": "אין תוצאות עבור „{query}”.",
+            "back": "חזרה לעזרה",
+            "reviewedOn": "נבדק בתאריך {date}",
+            "onThisPage": "בדף הזה",
+            "related": "מאמרים קשורים",
+            "openScreen": "פתח את „{screen}”",
+            "buildStamp": "מדריך למשתמש עבור בנייה {version} · {commit}",
+            "openFullPage": "פתח בדף מלא",
+            "pageSubtitle": "המדריך למשתמש של הבנייה שפועלת אצלך.",
+            "englishOnly": "המאמר הזה זמין באנגלית בלבד.",
+            "headingMoved": "החלק הזה הועבר. הנה המאמר המלא.",
+            "dismiss": "סגור",
+            "externalLink": "נפתח מחוץ לאפליקציה",
+            "loadingArticle": "טוען את המאמר…",
+            "bodyUnavailable": "הטקסט המלא של המאמר הזה אינו זמין כרגע.",
+            "readOnDocsSite": "לקריאה באתר התיעוד",
+            "retry": "נסה שוב",
+            "sections": {
+                "startHere": "מתחילים כאן",
+                "runningTheLoop": "ניהול המחזור היומי",
+                "yourAgents": "הסוכנים שלך",
+                "setupAndConnections": "הגדרה וחיבורים",
+                "moneyAndLimits": "כסף ומגבלות",
+                "whenSomethingGoesWrong": "כשמשהו משתבש"
+            },
+            "notInBuild": {
+                "title": "המאמר הזה לא נמצא בבנייה הזו.",
+                "body": "הפריסה הזו פועלת בגרסה {version}. ייתכן שהמאמר שהקישור הוביל אליו נוסף מאוחר יותר, או הוסר.",
+                "bodyUnknownVersion": "ייתכן שהמאמר שהקישור הוביל אליו נוסף מאוחר יותר, או הוסר.",
+                "suggestions": "האם התכוונת לאלה?",
+                "browseAll": "עיין בכל המאמרים"
+            },
+            "link": {
+                "howThisWorks": "איך זה עובד",
+                "whyAmISeeingThis": "למה אני רואה את זה?"
+            }
+        },
         "schedules": {
             "title": "תזמונים",
             "subtitle": "כל מה שמתוזמן לרוץ ב-Works, בסוכנים, ביוזמות ובמשימות שלך",
@@ -6886,10 +6978,26 @@
             "title": "בקרוב",
             "more": "+{n} נוספים",
             "source": {
-                "work": "עבודה",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "work": "Work",
+                "mission": "יוזמה",
+                "recurringTask": "משימה חוזרת",
+                "agentHeartbeat": "פעימה",
+                "workSchedule": "תזמון Work",
+                "missionTick": "פעימת יוזמה",
+                "sourceValidation": "בדיקת מקורות",
+                "dataSync": "סנכרון נתונים",
+                "inboundTrigger": "טריגר",
+                "nodeSchedule": "תזמון מחשב",
+                "appUpstreamSync": "סנכרון עם מאגר המקור"
+            },
+            "todayTitle": "היום",
+            "ranAt": "הורץ בשעה {time}",
+            "emptyTitle": "שום דבר לא מתוזמן להיום.",
+            "emptyAction": "תזמון משהו",
+            "nothingElse": "שום דבר נוסף לא מתוזמן להיום.",
+            "statusPaused": "מושהה",
+            "statusError": "שגיאה",
+            "ranLabel": "כבר רצו היום"
         },
         "adminUsage": {
             "title": "שימוש בפלטפורמה",
@@ -13781,6 +13889,61 @@
             "alsoSignOutEverId": "להתנתק גם מ-Ever ID",
             "cancel": "ביטול",
             "confirm": "התנתקות"
+        },
+        "about": {
+            "title": "אודות",
+            "product": {
+                "description": "בית המלאכה ל-AI: סביבת הרצה לסוכנים, בקוד פתוח וניתנת להרחבה, שחוקרת, משיקה ומתחזקת עסקים שלמים, 24/7.",
+                "license": "קוד פתוח, מופץ ברישיון <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "פרטי הגרסה",
+                "web": "אפליקציית הווב",
+                "api": "API",
+                "inSync": "מסונכרנות",
+                "different": "בניות שונות",
+                "apiUnavailable": "ה-API לא דיווח על הגרסה שלו.",
+                "viewCommit": "הצג את ה-commit {sha} ב-GitHub",
+                "ref": "מתוך {ref}",
+                "builtAt": "זמן הבנייה: {time}"
+            },
+            "environment": {
+                "title": "סביבה",
+                "build": "בנייה",
+                "name": "סביבה",
+                "apiAddress": "כתובת ה-API",
+                "copyApiAddress": "העתק את כתובת ה-API",
+                "copied": "הועתק",
+                "copyFailed": "לא ניתן היה להעתיק. סמן את הכתובת כדי להעתיק אותה.",
+                "notAvailable": "לא זמין",
+                "builds": {
+                    "development": "פיתוח",
+                    "production": "ייצור"
+                },
+                "names": {
+                    "local": "מקומית",
+                    "dev": "פיתוח (dev)",
+                    "stage": "קדם-ייצור (stage)",
+                    "prod": "ייצור (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "מידע נוסף",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "ב-GitHub",
+                "description": "Ever Works מפותח בגלוי: אפשר לעקוב אחרי הגרסאות, לדווח על בעיה או לתרום.",
+                "repository": "מאגר",
+                "releases": "גרסאות",
+                "issues": "בעיות",
+                "pullRequests": "בקשות משיכה",
+                "contributors": "תורמים",
+                "contributingGuide": "מדריך לתורמים"
+            },
+            "opensInNewTab": "(נפתח בכרטיסייה חדשה)"
         },
         "commandPalette": {
             "trigger": "חיפוש…",

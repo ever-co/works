@@ -3976,6 +3976,98 @@
                 }
             }
         },
+        "whatsNew": {
+            "title": "ما الجديد",
+            "controlLabel": "ما الجديد",
+            "controlLabelUnread": "ما الجديد، غير المقروء: {count}",
+            "close": "إغلاق «ما الجديد»",
+            "subtitleUnread": "التحديثات التي لم تقرأها: {count}",
+            "subtitleUnreadOne": "تحديث واحد لم تقرأه",
+            "subtitleCaughtUp": "لا يوجد جديد لم تقرأه",
+            "markAllRead": "تحديد الكل كمقروء",
+            "markedAllRead": "لا يوجد جديد لم تقرأه",
+            "unread": "غير مقروء",
+            "pinned": "مثبّت",
+            "filters": {
+                "label": "تصفية التحديثات حسب المجال",
+                "all": "الكل",
+                "agents": "الوكلاء والمبادرات",
+                "decisions": "القرارات والسلامة",
+                "knowledge": "المعرفة وMemory",
+                "connections": "الاتصالات والحواسيب",
+                "costs": "التشغيلات والتكاليف",
+                "platform": "المنصة",
+                "emptyTooltip": "لا توجد تحديثات في هذا المجال بعد"
+            },
+            "kinds": {
+                "new": "جديد",
+                "improved": "تحسين",
+                "fixed": "إصلاح",
+                "security": "الأمان"
+            },
+            "empty": {
+                "title": "لا توجد تحديثات بعد",
+                "description": "ستظهر الإصدارات الجديدة هنا."
+            },
+            "emptyFiltered": {
+                "title": "لا شيء هنا بعد",
+                "description": "لا توجد تحديثات في «{category}».",
+                "action": "عرض كل التحديثات"
+            },
+            "error": {
+                "title": "تعذّر تحميل التحديثات.",
+                "retry": "حاول مرة أخرى"
+            }
+        },
+        "helpCenter": {
+            "title": "المساعدة",
+            "tabLabel": "دليل الاستخدام",
+            "openTooltip": "المساعدة: اضغط ?",
+            "close": "إغلاق المساعدة",
+            "searchLabel": "البحث في دليل الاستخدام",
+            "searchPlaceholder": "ابحث في دليل الاستخدام…",
+            "clearSearch": "مسح البحث",
+            "onThisScreen": "في هذه الشاشة",
+            "browse": "تصفح",
+            "articleCount": "{count, plural, zero {لا مقالات} one {مقالة واحدة} two {مقالتان} few {# مقالات} many {# مقالة} other {# مقالة}}",
+            "resultCount": "{count, plural, zero {لا نتائج} one {نتيجة واحدة} two {نتيجتان} few {# نتائج} many {# نتيجة} other {# نتيجة}}",
+            "noResults": "لا توجد نتائج لـ «{query}».",
+            "back": "العودة إلى المساعدة",
+            "reviewedOn": "تاريخ المراجعة: {date}",
+            "onThisPage": "في هذه الصفحة",
+            "related": "مقالات ذات صلة",
+            "openScreen": "فتح «{screen}»",
+            "buildStamp": "دليل الاستخدام لعملية البناء {version} · {commit}",
+            "openFullPage": "فتح الصفحة الكاملة",
+            "pageSubtitle": "دليل الاستخدام الخاص بعملية البناء التي تستخدمها.",
+            "englishOnly": "هذه المقالة متاحة بالإنجليزية فقط.",
+            "headingMoved": "نُقل ذلك القسم. إليك المقالة كاملة.",
+            "dismiss": "إغلاق",
+            "externalLink": "يُفتح خارج التطبيق",
+            "loadingArticle": "جارٍ تحميل المقالة…",
+            "bodyUnavailable": "النص الكامل لهذه المقالة غير متاح حاليًا.",
+            "readOnDocsSite": "قراءتها على موقع الوثائق",
+            "retry": "حاول مرة أخرى",
+            "sections": {
+                "startHere": "ابدأ من هنا",
+                "runningTheLoop": "إدارة الدورة اليومية",
+                "yourAgents": "وكلاؤك",
+                "setupAndConnections": "الإعداد والاتصالات",
+                "moneyAndLimits": "المال والحدود",
+                "whenSomethingGoesWrong": "عندما يحدث خطأ ما"
+            },
+            "notInBuild": {
+                "title": "هذه المقالة غير موجودة في عملية البناء هذه.",
+                "body": "يعمل هذا النشر بالإصدار {version}. ربما أُضيفت المقالة التي اتبعت رابطها لاحقًا، أو أُزيلت.",
+                "bodyUnknownVersion": "ربما أُضيفت المقالة التي اتبعت رابطها لاحقًا، أو أُزيلت.",
+                "suggestions": "هل كنت تقصد؟",
+                "browseAll": "تصفح كل المقالات"
+            },
+            "link": {
+                "howThisWorks": "كيف يعمل هذا",
+                "whyAmISeeingThis": "لماذا أرى هذا؟"
+            }
+        },
         "schedules": {
             "title": "الجداول الزمنية",
             "subtitle": "كل ما هو مُجدوَل للتشغيل عبر الـ Works والوكلاء والمبادرات والمهام لديك",
@@ -6886,10 +6978,26 @@
             "title": "قادم قريبًا",
             "more": "+{n} إضافية",
             "source": {
-                "work": "عمل",
-                "mission": "Mission",
-                "appUpstreamSync": "upstream sync"
-            }
+                "work": "Work",
+                "mission": "مبادرة",
+                "recurringTask": "مهمة متكررة",
+                "agentHeartbeat": "نبض",
+                "workSchedule": "جدولة Work",
+                "missionTick": "نبضة مبادرة",
+                "sourceValidation": "فحص المصادر",
+                "dataSync": "مزامنة البيانات",
+                "inboundTrigger": "مشغّل",
+                "nodeSchedule": "جدولة حاسوب",
+                "appUpstreamSync": "المزامنة مع المصدر الأصلي"
+            },
+            "todayTitle": "اليوم",
+            "ranAt": "وقت التشغيل: {time}",
+            "emptyTitle": "لا شيء مجدول اليوم.",
+            "emptyAction": "جدولة شيء ما",
+            "nothingElse": "لا شيء آخر مجدول اليوم.",
+            "statusPaused": "متوقّف مؤقتًا",
+            "statusError": "خطأ",
+            "ranLabel": "ما تم تشغيله اليوم بالفعل"
         },
         "adminUsage": {
             "title": "استخدام المنصة",
@@ -13781,6 +13889,61 @@
             "alsoSignOutEverId": "تسجيل الخروج من Ever ID أيضاً",
             "cancel": "إلغاء",
             "confirm": "تسجيل الخروج"
+        },
+        "about": {
+            "title": "حول",
+            "product": {
+                "description": "ورشة الذكاء الاصطناعي: بيئة تشغيل للوكلاء، مفتوحة المصدر وقابلة للتوسيع، تُجري الأبحاث لأعمال تجارية كاملة وتُطلقها وتتولى صيانتها، 24/7.",
+                "license": "مفتوح المصدر، صادر بموجب ترخيص <license>AGPL-3.0</license>"
+            },
+            "version": {
+                "title": "تفاصيل الإصدار",
+                "web": "تطبيق الويب",
+                "api": "API",
+                "inSync": "متزامنان",
+                "different": "عمليتا بناء مختلفتان",
+                "apiUnavailable": "لم تُبلغ واجهة API عن إصدارها.",
+                "viewCommit": "عرض الإيداع {sha} على GitHub",
+                "ref": "من {ref}",
+                "builtAt": "وقت البناء: {time}"
+            },
+            "environment": {
+                "title": "البيئة",
+                "build": "البناء",
+                "name": "البيئة",
+                "apiAddress": "عنوان API",
+                "copyApiAddress": "نسخ عنوان API",
+                "copied": "تم النسخ",
+                "copyFailed": "تعذّر النسخ. حدّد العنوان لنسخه.",
+                "notAvailable": "غير متاح",
+                "builds": {
+                    "development": "تطوير",
+                    "production": "إنتاج"
+                },
+                "names": {
+                    "local": "محلية",
+                    "dev": "التطوير (dev)",
+                    "stage": "ما قبل الإنتاج (stage)",
+                    "prod": "الإنتاج (prod)"
+                }
+            },
+            "learnMore": {
+                "title": "اعرف المزيد",
+                "website": "ever.works",
+                "docs": "docs.ever.works",
+                "company": "Ever Co. LTD"
+            },
+            "github": {
+                "title": "على GitHub",
+                "description": "يُطوَّر Ever Works بشكل مفتوح للجميع: تابع الإصدارات أو أبلغ عن مشكلة أو ساهم.",
+                "repository": "المستودع",
+                "releases": "الإصدارات",
+                "issues": "المشكلات",
+                "pullRequests": "طلبات السحب",
+                "contributors": "المساهمون",
+                "contributingGuide": "دليل المساهمة"
+            },
+            "opensInNewTab": "(يُفتح في علامة تبويب جديدة)"
         },
         "commandPalette": {
             "trigger": "بحث…",
