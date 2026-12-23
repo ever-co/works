@@ -1131,7 +1131,8 @@
                 "ideas": "Ý tưởng",
                 "works": "Works",
                 "sites": "Trang web"
-            }
+            },
+            "add": "Thêm"
         },
         "missionsPage": {
             "title": "Sứ mệnh",
@@ -1224,7 +1225,8 @@
                 "apply": "Áp dụng",
                 "reset": "Đặt lại",
                 "status": "Trạng thái"
-            }
+            },
+            "loadFailed": "Không tải được các Sứ mệnh."
         },
         "memoryPage": {
             "files": {
@@ -4148,7 +4150,8 @@
                     "deleted": "Đã xóa Ý tưởng",
                     "actionError": "Không thực hiện được. Vui lòng thử lại."
                 }
-            }
+            },
+            "loadFailed": "Không tải được các Ý tưởng."
         },
         "header": {
             "welcome": "Chào mừng trở lại, {username}!",
@@ -15133,6 +15136,12 @@
             "descriptionTooLong": "Mô tả không được dài quá {max} ký tự.",
             "saveError": "Không thể lưu thay đổi. Hãy thử lại.",
             "discardConfirm": "Bỏ các thay đổi chưa lưu?"
+        },
+        "pagination": {
+            "emptyPage": "Không có kết quả nào trên trang này",
+            "previous": "Trước",
+            "next": "Tiếp theo",
+            "showing": "Đang hiển thị {from}-{to}"
         }
     },
     "organizations": {

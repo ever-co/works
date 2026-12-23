@@ -1131,7 +1131,8 @@
                 "ideas": "Fikirler",
                 "works": "Works",
                 "sites": "Siteler"
-            }
+            },
+            "add": "Ekle"
         },
         "missionsPage": {
             "title": "Misyonlar",
@@ -1224,7 +1225,8 @@
                 "apply": "Uygula",
                 "reset": "Sıfırla",
                 "status": "Durum"
-            }
+            },
+            "loadFailed": "Misyonlar yüklenemedi."
         },
         "memoryPage": {
             "files": {
@@ -4148,7 +4150,8 @@
                     "deleted": "Fikir silindi",
                     "actionError": "İşlem tamamlanamadı. Lütfen tekrar deneyin."
                 }
-            }
+            },
+            "loadFailed": "Fikirler yüklenemedi."
         },
         "header": {
             "welcome": "Tekrar hoş geldiniz, {username}!",
@@ -15133,6 +15136,12 @@
             "descriptionTooLong": "Açıklama en fazla {max} karakter olabilir.",
             "saveError": "Değişiklikler kaydedilemedi. Tekrar deneyin.",
             "discardConfirm": "Kaydedilmemiş değişikliklerden vazgeçilsin mi?"
+        },
+        "pagination": {
+            "emptyPage": "Bu sayfada sonuç yok",
+            "previous": "Önceki",
+            "next": "Sonraki",
+            "showing": "{from}-{to} gösteriliyor"
         }
     },
     "organizations": {

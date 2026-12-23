@@ -1131,7 +1131,8 @@
                 "ideas": "Ideeën",
                 "works": "Works",
                 "sites": "Sites"
-            }
+            },
+            "add": "Toevoegen"
         },
         "missionsPage": {
             "title": "Missies",
@@ -1224,7 +1225,8 @@
                 },
                 "created": "Missie aangemaakt",
                 "error": "Kon de Missie niet aanmaken. Probeer het opnieuw."
-            }
+            },
+            "loadFailed": "De Missies konden niet worden geladen."
         },
         "memoryPage": {
             "files": {
@@ -4148,7 +4150,8 @@
                     "deleted": "Idee verwijderd",
                     "actionError": "Actie mislukt. Probeer het opnieuw."
                 }
-            }
+            },
+            "loadFailed": "De Ideeën konden niet worden geladen."
         },
         "header": {
             "welcome": "Welkom terug, {username}!",
@@ -15133,6 +15136,12 @@
             "descriptionTooLong": "De beschrijving mag maximaal {max} tekens lang zijn.",
             "saveError": "De wijzigingen konden niet worden opgeslagen. Probeer het opnieuw.",
             "discardConfirm": "Niet-opgeslagen wijzigingen verwerpen?"
+        },
+        "pagination": {
+            "emptyPage": "Geen resultaten op deze pagina",
+            "previous": "Vorige",
+            "next": "Volgende",
+            "showing": "{from}-{to} weergegeven"
         }
     },
     "organizations": {

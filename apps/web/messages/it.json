@@ -1131,7 +1131,8 @@
                 "ideas": "Idee",
                 "works": "Works",
                 "sites": "Siti"
-            }
+            },
+            "add": "Aggiungi"
         },
         "missionsPage": {
             "title": "Missioni",
@@ -1224,7 +1225,8 @@
                 "apply": "Applica",
                 "reset": "Reimposta",
                 "status": "Stato"
-            }
+            },
+            "loadFailed": "Impossibile caricare le Missioni."
         },
         "memoryPage": {
             "files": {
@@ -4148,7 +4150,8 @@
                     "deleted": "Idea eliminata",
                     "actionError": "Azione non riuscita. Riprova."
                 }
-            }
+            },
+            "loadFailed": "Impossibile caricare le Idee."
         },
         "header": {
             "welcome": "Bentornato, {username}!",
@@ -15133,6 +15136,12 @@
             "descriptionTooLong": "La descrizione può contenere al massimo {max} caratteri.",
             "saveError": "Impossibile salvare le modifiche. Riprova.",
             "discardConfirm": "Scartare le modifiche non salvate?"
+        },
+        "pagination": {
+            "emptyPage": "Nessun risultato in questa pagina",
+            "previous": "Precedente",
+            "next": "Successiva",
+            "showing": "Risultati {from}-{to}"
         }
     },
     "organizations": {

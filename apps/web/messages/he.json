@@ -1131,7 +1131,8 @@
                 "ideas": "רעיונות",
                 "works": "Works",
                 "sites": "אתרים"
-            }
+            },
+            "add": "הוסף"
         },
         "agentsPreview": {
             "title": "סוכנים",
@@ -1255,7 +1256,8 @@
             },
             "menu": {
                 "chat": "שוחח על זה"
-            }
+            },
+            "loadFailed": "לא ניתן היה לטעון את היוזמות."
         },
         "memoryPage": {
             "files": {
@@ -4179,7 +4181,8 @@
                     "deleted": "הרעיון נמחק",
                     "actionError": "הפעולה נכשלה. נסה שוב."
                 }
-            }
+            },
+            "loadFailed": "לא ניתן היה לטעון את הרעיונות."
         },
         "header": {
             "welcome": "ברוך שובך, {username}!",
@@ -15132,6 +15135,12 @@
             "descriptionTooLong": "התיאור יכול להכיל {max} תווים לכל היותר.",
             "saveError": "לא ניתן היה לשמור את השינויים. נא לנסות שוב.",
             "discardConfirm": "לבטל את השינויים שלא נשמרו?"
+        },
+        "pagination": {
+            "emptyPage": "אין תוצאות בדף זה",
+            "previous": "קודם",
+            "next": "הבא",
+            "showing": "מוצגים {from}-{to}"
         }
     },
     "organizations": {

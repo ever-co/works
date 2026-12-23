@@ -1345,7 +1345,8 @@
                 "ideas": "Ideas",
                 "works": "Works",
                 "sites": "Sites"
-            }
+            },
+            "add": "Add"
         },
         "agentsPreview": {
             "title": "Agents",
@@ -1469,7 +1470,8 @@
             },
             "menu": {
                 "chat": "Chat about it"
-            }
+            },
+            "loadFailed": "Could not load Missions."
         },
         "memoryPage": {
             "files": {
@@ -4394,7 +4396,8 @@
                     "deleted": "Idea deleted",
                     "actionError": "Couldn't complete that action. Please try again."
                 }
-            }
+            },
+            "loadFailed": "Could not load Ideas."
         },
         "header": {
             "welcome": "Welcome back, {username}!",
@@ -15337,6 +15340,12 @@
             "descriptionTooLong": "Keep the description to {max} characters or fewer.",
             "saveError": "The changes could not be saved. Try again.",
             "discardConfirm": "Discard your unsaved changes?"
+        },
+        "pagination": {
+            "emptyPage": "No results on this page",
+            "previous": "Previous",
+            "next": "Next",
+            "showing": "Showing {from}-{to}"
         }
     },
     "organizations": {

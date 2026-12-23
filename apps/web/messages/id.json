@@ -1131,7 +1131,8 @@
                 "ideas": "Ide",
                 "works": "Works",
                 "sites": "Situs"
-            }
+            },
+            "add": "Tambah"
         },
         "missionsPage": {
             "title": "Misi",
@@ -1224,7 +1225,8 @@
                 "apply": "Terapkan",
                 "reset": "Atur ulang",
                 "status": "Status"
-            }
+            },
+            "loadFailed": "Misi tidak dapat dimuat."
         },
         "memoryPage": {
             "files": {
@@ -4148,7 +4150,8 @@
                     "deleted": "Ide dihapus",
                     "actionError": "Tindakan gagal. Silakan coba lagi."
                 }
-            }
+            },
+            "loadFailed": "Ide tidak dapat dimuat."
         },
         "header": {
             "welcome": "Selamat datang kembali, {username}!",
@@ -15133,6 +15136,12 @@
             "descriptionTooLong": "Deskripsi maksimal {max} karakter.",
             "saveError": "Perubahan tidak dapat disimpan. Coba lagi.",
             "discardConfirm": "Buang perubahan yang belum disimpan?"
+        },
+        "pagination": {
+            "emptyPage": "Tidak ada hasil di halaman ini",
+            "previous": "Sebelumnya",
+            "next": "Berikutnya",
+            "showing": "Menampilkan {from}-{to}"
         }
     },
     "organizations": {

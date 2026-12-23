@@ -1131,7 +1131,8 @@
                 "ideas": "アイデア",
                 "works": "Works",
                 "sites": "サイト"
-            }
+            },
+            "add": "追加"
         },
         "missionsPage": {
             "title": "ミッション",
@@ -1224,7 +1225,8 @@
                 },
                 "created": "ミッションを作成しました",
                 "error": "ミッションを作成できませんでした。もう一度お試しください。"
-            }
+            },
+            "loadFailed": "ミッションを読み込めませんでした。"
         },
         "memoryPage": {
             "files": {
@@ -4148,7 +4150,8 @@
                     "deleted": "アイデアを削除しました",
                     "actionError": "操作を完了できませんでした。もう一度お試しください。"
                 }
-            }
+            },
+            "loadFailed": "アイデアを読み込めませんでした。"
         },
         "header": {
             "welcome": "おかえりなさい、{username}！",
@@ -15133,6 +15136,12 @@
             "descriptionTooLong": "説明は {max} 文字以内で入力してください。",
             "saveError": "変更を保存できませんでした。もう一度お試しください。",
             "discardConfirm": "保存されていない変更を破棄しますか？"
+        },
+        "pagination": {
+            "emptyPage": "このページに結果はありません",
+            "previous": "前へ",
+            "next": "次へ",
+            "showing": "{from}-{to} を表示中"
         }
     },
     "organizations": {

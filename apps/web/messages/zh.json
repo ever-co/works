@@ -1131,7 +1131,8 @@
                 "ideas": "想法",
                 "works": "Works",
                 "sites": "网站"
-            }
+            },
+            "add": "添加"
         },
         "missionsPage": {
             "title": "使命",
@@ -1224,7 +1225,8 @@
                 "apply": "应用",
                 "reset": "重置",
                 "status": "状态"
-            }
+            },
+            "loadFailed": "无法加载使命。"
         },
         "memoryPage": {
             "files": {
@@ -4148,7 +4150,8 @@
                     "deleted": "想法已删除",
                     "actionError": "操作未完成，请重试。"
                 }
-            }
+            },
+            "loadFailed": "无法加载想法。"
         },
         "header": {
             "welcome": "欢迎回来，{username}！",
@@ -15133,6 +15136,12 @@
             "descriptionTooLong": "描述不得超过 {max} 个字符。",
             "saveError": "无法保存更改。请重试。",
             "discardConfirm": "要放弃未保存的更改吗？"
+        },
+        "pagination": {
+            "emptyPage": "此页面没有结果",
+            "previous": "上一页",
+            "next": "下一页",
+            "showing": "显示第 {from}-{to} 项"
         }
     },
     "organizations": {

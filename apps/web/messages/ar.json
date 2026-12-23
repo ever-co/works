@@ -1131,7 +1131,8 @@
                 "ideas": "أفكار",
                 "works": "Works",
                 "sites": "مواقع"
-            }
+            },
+            "add": "إضافة"
         },
         "agentsPreview": {
             "title": "الوكلاء",
@@ -1255,7 +1256,8 @@
             },
             "menu": {
                 "chat": "الدردشة حول ذلك"
-            }
+            },
+            "loadFailed": "تعذّر تحميل المبادرات."
         },
         "memoryPage": {
             "files": {
@@ -4179,7 +4181,8 @@
                     "deleted": "تم حذف الفكرة",
                     "actionError": "تعذّر إتمام الإجراء. حاول مرة أخرى."
                 }
-            }
+            },
+            "loadFailed": "تعذّر تحميل الأفكار."
         },
         "header": {
             "welcome": "مرحباً بعودتك، {username}!",
@@ -15132,6 +15135,12 @@
             "descriptionTooLong": "الحد الأقصى لعدد أحرف الوصف هو {max}.",
             "saveError": "تعذّر حفظ التغييرات. حاول مرة أخرى.",
             "discardConfirm": "هل تريد تجاهل التغييرات غير المحفوظة؟"
+        },
+        "pagination": {
+            "emptyPage": "لا توجد نتائج في هذه الصفحة",
+            "previous": "السابق",
+            "next": "التالي",
+            "showing": "عرض {from}-{to}"
         }
     },
     "organizations": {

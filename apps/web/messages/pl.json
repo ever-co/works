@@ -1131,7 +1131,8 @@
                 "ideas": "Pomysły",
                 "works": "Works",
                 "sites": "Strony"
-            }
+            },
+            "add": "Dodaj"
         },
         "missionsPage": {
             "title": "Misje",
@@ -1224,7 +1225,8 @@
                 "apply": "Zastosuj",
                 "reset": "Resetuj",
                 "status": "Status"
-            }
+            },
+            "loadFailed": "Nie udało się wczytać Misji."
         },
         "memoryPage": {
             "files": {
@@ -4148,7 +4150,8 @@
                     "deleted": "Pomysł usunięty",
                     "actionError": "Nie udało się wykonać akcji. Spróbuj ponownie."
                 }
-            }
+            },
+            "loadFailed": "Nie udało się wczytać Pomysłów."
         },
         "header": {
             "welcome": "Witaj z powrotem, {username}!",
@@ -15133,6 +15136,12 @@
             "descriptionTooLong": "Opis może mieć najwyżej {max} znaków.",
             "saveError": "Nie udało się zapisać zmian. Spróbuj ponownie.",
             "discardConfirm": "Odrzucić niezapisane zmiany?"
+        },
+        "pagination": {
+            "emptyPage": "Brak wyników na tej stronie",
+            "previous": "Poprzednia",
+            "next": "Następna",
+            "showing": "Wyświetlane: {from}-{to}"
         }
     },
     "organizations": {

@@ -1131,7 +1131,8 @@
                 "ideas": "Ideen",
                 "works": "Works",
                 "sites": "Websites"
-            }
+            },
+            "add": "Hinzufügen"
         },
         "agentsPreview": {
             "title": "Agenten",
@@ -1255,7 +1256,8 @@
             },
             "menu": {
                 "chat": "Darüber chatten"
-            }
+            },
+            "loadFailed": "Die Missionen konnten nicht geladen werden."
         },
         "memoryPage": {
             "files": {
@@ -4179,7 +4181,8 @@
                     "deleted": "Idee gelöscht",
                     "actionError": "Aktion fehlgeschlagen. Bitte erneut versuchen."
                 }
-            }
+            },
+            "loadFailed": "Die Ideen konnten nicht geladen werden."
         },
         "header": {
             "welcome": "Willkommen zurück, {username}!",
@@ -15132,6 +15135,12 @@
             "descriptionTooLong": "Die Beschreibung darf höchstens {max} Zeichen lang sein.",
             "saveError": "Die Änderungen konnten nicht gespeichert werden. Versuchen Sie es erneut.",
             "discardConfirm": "Nicht gespeicherte Änderungen verwerfen?"
+        },
+        "pagination": {
+            "emptyPage": "Keine Ergebnisse auf dieser Seite",
+            "previous": "Vorherige",
+            "next": "Nächste",
+            "showing": "{from}–{to} werden angezeigt"
         }
     },
     "organizations": {

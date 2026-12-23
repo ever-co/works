@@ -1131,7 +1131,8 @@
                 "ideas": "Ideas",
                 "works": "Works",
                 "sites": "Sitios"
-            }
+            },
+            "add": "Agregar"
         },
         "agentsPreview": {
             "title": "Agentes",
@@ -1255,7 +1256,8 @@
             },
             "menu": {
                 "chat": "Chatear sobre esto"
-            }
+            },
+            "loadFailed": "No se pudieron cargar las Misiones."
         },
         "memoryPage": {
             "files": {
@@ -4179,7 +4181,8 @@
                     "deleted": "Idea eliminada",
                     "actionError": "No se pudo completar la acción. Inténtalo de nuevo."
                 }
-            }
+            },
+            "loadFailed": "No se pudieron cargar las Ideas."
         },
         "header": {
             "welcome": "¡Bienvenido de nuevo, {username}!",
@@ -15132,6 +15135,12 @@
             "descriptionTooLong": "La descripción no puede superar los {max} caracteres.",
             "saveError": "No se pudieron guardar los cambios. Inténtalo de nuevo.",
             "discardConfirm": "¿Descartar los cambios sin guardar?"
+        },
+        "pagination": {
+            "emptyPage": "No hay resultados en esta página",
+            "previous": "Anterior",
+            "next": "Siguiente",
+            "showing": "Mostrando {from}-{to}"
         }
     },
     "organizations": {
