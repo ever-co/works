@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { formatBytes } from './KbPdfViewer';
 import { MediaSizeFallback } from './MediaSizeFallback';
@@ -40,6 +40,7 @@ export function KbAudioViewer({
     maxInlineBytes = KB_AUDIO_INLINE_MAX_BYTES,
 }: KbAudioViewerProps) {
     const t = useTranslations('dashboard.workDetail.kb.audio');
+    const locale = useLocale();
     const overCap = sizeBytes > maxInlineBytes;
 
     return (
@@ -59,8 +60,8 @@ export function KbAudioViewer({
                     maxInlineBytes={maxInlineBytes}
                     title={t('tooLargeTitle')}
                     body={t('tooLargeBody', {
-                        size: formatBytes(sizeBytes),
-                        cap: formatBytes(maxInlineBytes),
+                        size: formatBytes(sizeBytes, locale),
+                        cap: formatBytes(maxInlineBytes, locale),
                     })}
                     download={t('download')}
                 />

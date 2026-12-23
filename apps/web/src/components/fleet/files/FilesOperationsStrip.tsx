@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { X } from 'lucide-react';
 import type { FleetFilesOperationView } from '@ever-works/contracts';
 import { formatFileBytes, operationNotice } from './files.shared';
@@ -37,6 +37,7 @@ export function FilesOperationsStrip({
     onCancel(transfer: FleetFilesOperationView): void;
 }) {
     const t = useTranslations('fleet.files.operations');
+    const locale = useLocale();
     if (transfers.length === 0 && uploads.length === 0) return null;
 
     const line = (view: FleetFilesOperationView): string => {
@@ -46,18 +47,27 @@ export function FilesOperationsStrip({
                 return notice.percent !== null
                     ? t('running', {
                           percent: notice.percent,
-                          speed: formatFileBytes(view.bytesPerSec ?? 0),
+                          speed: formatFileBytes(view.bytesPerSec ?? 0, locale),
                       })
                     : t('runningNoTotal', {
-                          moved: formatFileBytes(view.bytes),
-                          speed: formatFileBytes(view.bytesPerSec ?? 0),
+                          moved: formatFileBytes(view.bytes, locale),
+                          speed: formatFileBytes(view.bytesPerSec ?? 0, locale),
                       });
             case 'done':
-                return t('done', { size: formatFileBytes(notice.bytes), seconds: notice.seconds });
+                return t('done', {
+                    size: formatFileBytes(notice.bytes, locale),
+                    seconds: notice.seconds,
+                });
             case 'cancelled':
-                return t('cancelled', { moved: formatFileBytes(notice.bytes), node: nodeName });
+                return t('cancelled', {
+                    moved: formatFileBytes(notice.bytes, locale),
+                    node: nodeName,
+                });
             case 'interrupted':
-                return t('interrupted', { moved: formatFileBytes(notice.bytes), node: nodeName });
+                return t('interrupted', {
+                    moved: formatFileBytes(notice.bytes, locale),
+                    node: nodeName,
+                });
             default:
                 return t('failed', { hint: notice.hint });
         }
@@ -92,7 +102,7 @@ export function FilesOperationsStrip({
                                 {upload.state === 'running'
                                     ? t('running', {
                                           percent,
-                                          speed: formatFileBytes(upload.loaded / seconds),
+                                          speed: formatFileBytes(upload.loaded / seconds, locale),
                                       })
                                     : (upload.message ?? '')}
                             </span>

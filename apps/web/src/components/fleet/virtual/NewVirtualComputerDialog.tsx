@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
     FLEET_VIRTUAL_CPU_CHOICES,
@@ -31,6 +31,7 @@ import {
     VIRTUAL_REASON_KEYS,
     type VirtualForm,
 } from './virtual.shared';
+import { sizeText } from '@/lib/utils/size-text';
 
 const FIELD =
     'h-8 w-full rounded-md border border-border dark:border-border-dark bg-surface dark:bg-surface-dark px-2 text-sm';
@@ -60,6 +61,7 @@ export function NewVirtualComputerDialog({
     onCreated?: (created: FleetVirtualCreateResponse) => void;
 }) {
     const t = useTranslations('fleet.virtual');
+    const locale = useLocale();
     const [form, setForm] = useState<VirtualForm>(() =>
         initialVirtualForm(DEFAULT_SYSTEM, hostNodeId),
     );
@@ -229,8 +231,9 @@ export function NewVirtualComputerDialog({
                                     {option.eligible
                                         ? t('create.hostLine', {
                                               name: option.name,
-                                              memory: formatGiB(option.freeMemoryMiB) ?? '—',
-                                              disk: formatGiB(option.freeDiskMiB) ?? '—',
+                                              memory:
+                                                  formatGiB(option.freeMemoryMiB, locale) ?? '—',
+                                              disk: formatGiB(option.freeDiskMiB, locale) ?? '—',
                                           })
                                         : `${option.name} — ${reason(option)}`}
                                 </option>
@@ -258,7 +261,7 @@ export function NewVirtualComputerDialog({
                             legend={t('create.memory')}
                             choices={FLEET_VIRTUAL_MEMORY_GIB_CHOICES}
                             value={form.memoryGiB}
-                            format={(value) => `${value} GB`}
+                            format={(value) => sizeText(value, 'GB', locale)}
                             onChange={(value) => set('memoryGiB', value)}
                         />
                         {isVm ? (
@@ -266,7 +269,7 @@ export function NewVirtualComputerDialog({
                                 legend={t('create.disk')}
                                 choices={FLEET_VIRTUAL_DISK_GIB_CHOICES}
                                 value={form.diskGiB}
-                                format={(value) => `${value} GB`}
+                                format={(value) => sizeText(value, 'GB', locale)}
                                 onChange={(value) => set('diskGiB', value)}
                             />
                         ) : null}

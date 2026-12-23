@@ -11,7 +11,7 @@ describeAreaStrings({
         'capabilities.dns',
     ],
     sameAsEnglishIn: {
-        title: ['de'],
+        title: ['de', 'fr'],
         system: ['de', 'pl'],
         docs: ['fr'],
         documentation: ['fr'],
@@ -50,6 +50,7 @@ describeAreaStrings({
             'vi',
             'zh',
         ],
+        'categories.deployment': ['nl'],
         'categories.pipeline': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pt', 'vi'],
         'modelSelect.context': ['es', 'fr', 'he', 'id', 'it', 'ja', 'nl', 'pt', 'th', 'tr', 'vi'],
         'settingsField.personalAccount': ['es'],

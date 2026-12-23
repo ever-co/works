@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { ChevronLeft, Gauge } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Input } from '@/components/ui/input';
@@ -11,6 +11,7 @@ import { MarkdownField, isOverMarkdownLimit } from '@/components/markdown/Markdo
 import { Select } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
+import { formatMoney, WHOLE_AMOUNT } from '@/lib/utils/money';
 import {
     MIN_CHECK_FREQUENCY_MINUTES,
     MAX_CHECK_FREQUENCY_MINUTES,
@@ -66,6 +67,7 @@ const dateInput = cn(
  */
 export function GoalForm() {
     const t = useTranslations('dashboard.goalNew');
+    const locale = useLocale();
     const router = useRouter();
     const [pending, startSubmit] = useTransition();
 
@@ -218,7 +220,9 @@ export function GoalForm() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     maxLength={200}
-                    placeholder={t('fields.titlePlaceholder')}
+                    placeholder={t('fields.titlePlaceholder', {
+                        amount: formatMoney(1000, 'USD', locale, WHOLE_AMOUNT),
+                    })}
                 />
                 <MarkdownField
                     id="goal-description"

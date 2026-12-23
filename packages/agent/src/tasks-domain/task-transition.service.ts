@@ -23,6 +23,7 @@ import {
 import { TaskRepository } from '../database/repositories/task.repository';
 import { WorkRepository } from '../database/repositories/work.repository';
 import { resolveChecksPolicy } from './task-gates';
+import { taskRefusal } from './task-refusal';
 import {
     TaskAssigneeRepository,
     TaskBlockRepository,
@@ -515,7 +516,11 @@ export class TaskTransitionService {
         }
         const from = task.status;
         if (!ALLOWED[from]?.includes(to)) {
-            throw new BadRequestException(`Cannot transition Task from ${from} to ${to}.`);
+            throw taskRefusal(
+                BadRequestException,
+                'TASK_MOVE_NOT_ALLOWED',
+                `Cannot transition Task from ${from} to ${to}.`,
+            );
         }
 
         // Blocker gate — Review-fix C6: spec FR-9 requires 409 on
@@ -525,7 +530,9 @@ export class TaskTransitionService {
         if (to === TaskStatus.IN_PROGRESS || to === TaskStatus.DONE) {
             const openBlockers = await this.findOpenBlockers(task.id);
             if (openBlockers.length > 0) {
-                throw new ConflictException(
+                throw taskRefusal(
+                    ConflictException,
+                    'TASK_BLOCKERS_OPEN',
                     `Task cannot transition to ${to} — has ${openBlockers.length} open blocker(s).`,
                 );
             }
@@ -676,7 +683,11 @@ export class TaskTransitionService {
               })
             : await this.tasks.casUpdateStatus(task.id, from, patch);
         if (!won) {
-            throw new BadRequestException(`Cannot transition Task from ${from} to ${to}.`);
+            throw taskRefusal(
+                BadRequestException,
+                'TASK_MOVE_NOT_ALLOWED',
+                `Cannot transition Task from ${from} to ${to}.`,
+            );
         }
         const refreshed = await this.tasks.findById(task.id);
         if (!refreshed) {

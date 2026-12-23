@@ -56,7 +56,10 @@ export function ComputerStateLine({
     const locale = useLocale();
     const ticking = useNow();
     const now = nowProp ?? ticking;
-    const copy = computerStateCopy(preferredStateResolution(resolution, node, { now, canWake }));
+    const copy = computerStateCopy(
+        preferredStateResolution(resolution, node, { now, canWake }),
+        locale,
+    );
 
     const values: Record<string, string | number> = { ...copy.values };
     let tooltip: string | undefined;

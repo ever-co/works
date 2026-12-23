@@ -13,6 +13,7 @@ import {
     cloudPowerChoice,
     cloudRemoveAvailability,
     createLabelPrice,
+    formatMemory,
     formatSince,
     hourly,
     initialCloudForm,
@@ -323,6 +324,12 @@ describe('cloud computers P2 (idle policy and usage)', () => {
         });
         expect(rows.map((entry) => entry.name)).toEqual(['b', 'a', 'new', 'old']);
         expect(cloudUsageRows(null)).toEqual([]);
+    });
+
+    it('writes the memory of a size in the language of the page', () => {
+        expect(formatMemory(512, 'en')).toBe('512 MB');
+        expect(formatMemory(1536, 'en')).toBe('1.5 GB');
+        expect(formatMemory(1536, 'fr')).toBe('1,5 Go');
     });
 
     it('opens an act from a needs-a-look link', () => {

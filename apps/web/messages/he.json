@@ -2959,8 +2959,8 @@
                 "workPlaceholder": "בחר Work…",
                 "workHint": "אופציונלי. ניתן לצרף קבצים רק למשימות בהיקף Work.",
                 "workScopedTask": "משימה בהיקף Work",
-                "missionScopedTask": "משימה בהיקף Mission",
-                "ideaScopedTask": "משימה בהיקף Idea",
+                "missionScopedTask": "משימה בהיקף יוזמה",
+                "ideaScopedTask": "משימה בהיקף רעיון",
                 "prefillPromptNotice": "טופס זה מולא מראש מקישור URL. בדוק את התוכן לפני יצירת המשימה.",
                 "prefillTemplateNotice": "מולא מראש מהתבנית <name>{slug}</name>. בדוק את התוכן לפני יצירת המשימה.",
                 "priorityP0": "P0 — דחוף",
@@ -3610,34 +3610,39 @@
                 "title": "תבניות משימה",
                 "description": "תבניות משימה מוכנות (מיון באגים, סקירה שבועית, רשימת בדיקה לשחרור) שבהן הסטטוס, התוויות ותתי-המשימות כבר מוגדרים."
             },
-            "taskTitle": "משימה"
+            "taskTitle": "משימה",
+            "refusal": {
+                "blockersOpen": "למשימה הזו עדיין יש חסימות פתוחות. סיימו או הסירו אותן, ואז העבירו אותה שוב.",
+                "moveNotAllowed": "המשימה הזו השתנתה מאז שהדף נטען. טענו את הדף מחדש, ואז העבירו אותה שוב.",
+                "notPermitted": "רק הבעלים, המוקצים, המאשרים והסוקרים של המשימה הזו יכולים להעביר אותה. בקשו מאחד מהם."
+            }
         },
         "skillsPage": {
             "title": "מיומנויות",
             "subtitle": "הוראות ניתנות לשימוש חוזר, בגרסאות, שסוכנים יכולים להפעיל בהפעלה כאשר הם רלוונטיים.",
             "tabs": {
-                "label": "מחלקות כישורים",
+                "label": "מחלקות מיומנויות",
                 "installed": "מותקן",
                 "available": "זמין",
                 "custom": "התאמה אישית"
             },
             "search": {
-                "label": "חיפוש כישורים",
-                "placeholder": "חפש כישורים לפי כותרת, slug או תיאור",
+                "label": "חיפוש מיומנויות",
+                "placeholder": "חפש מיומנויות לפי כותרת, slug או תיאור",
                 "submit": "חפש",
                 "clear": "נקה"
             },
             "errors": {
-                "installed": "לא ניתן לטעון כישורים מותקנים. נסה לרענן את הדף.",
-                "catalog": "לא ניתן לטעון את קטלוג הכישורים. כישורים מותקנים ומותאמים אישית עדיין זמינים."
+                "installed": "לא ניתן לטעון מיומנויות מותקנות. נסה לרענן את הדף.",
+                "catalog": "לא ניתן לטעון את קטלוג המיומנויות. מיומנויות מותקנות ומותאמות אישית עדיין זמינות."
             },
             "empty": {
                 "title": "אין מיומנויות עדיין.",
                 "subtitle": "התקן מיומנות מהקטלוג או צור מיומנות מותאמת אישית לסביבת העבודה שלך."
             },
             "catalog": {
-                "emptyTitle": "אין כישורים מהקטלוג זמינים.",
-                "emptySubtitle": "הפעיל תוסף ספק כישורים או התאם את החיפוש.",
+                "emptyTitle": "אין מיומנויות זמינות בקטלוג.",
+                "emptySubtitle": "הפעיל תוסף ספק מיומנויות או התאם את החיפוש.",
                 "install": "התקן",
                 "installing": "מתקין...",
                 "installed": "מותקן",
@@ -3645,8 +3650,8 @@
             },
             "custom": {
                 "summary": "{count, plural, =0 {אין עדיין מיומנויות שנכתבו ידנית.} one {מיומנות אחת שנכתבה ידנית.} two {שתי מיומנויות שנכתבו ידנית.} other {# מיומנויות שנכתבו ידנית.}}",
-                "new": "כישור חדש",
-                "formTitle": "כישור התאמה אישית חדש",
+                "new": "מיומנות חדשה",
+                "formTitle": "מיומנות מותאמת אישית חדשה",
                 "title": "כותרת",
                 "titlePlaceholder": "למשל, רשימת בדיקות קוד",
                 "description": "תיאור (אופציונלי)",
@@ -3655,7 +3660,7 @@
                 "creating": "יוצר...",
                 "cancel": "בטל",
                 "titleRequired": "הכותרת חובה.",
-                "createFailed": "יצירת הכישור נכשלה"
+                "createFailed": "יצירת המיומנות נכשלה"
             },
             "card": {
                 "fromCatalog": "מהקטלוג"
@@ -3758,10 +3763,10 @@
                 "unbindFailed": "ביטול הקישור נכשל"
             },
             "newPage": {
-                "title": "כישור חדש",
+                "title": "מיומנות חדשה",
                 "templateStepTitle": "התחלה מתבנית (אופציונלי)",
                 "startFromScratch": "התחלה מאפס",
-                "scopeStepTitle": "איפה הכישור הזה צריך לחיות?",
+                "scopeStepTitle": "איפה המיומנות הזו צריכה לחיות?",
                 "scopeTenantLabel": "סביבת עבודה",
                 "scopeTenantDesc": "זמין בכל סביבת העבודה שלך.",
                 "scopeMissionDesc": "מוגבל ליוזמה אחת.",
@@ -3777,22 +3782,22 @@
                 "pickParentHint": "כדי להמשיך, בחרו: {scope}. או בחרו בהיקף \"סביבת עבודה\".",
                 "nextDisabledReason": "בחרו הורה כדי להמשיך",
                 "scopeSuffix": "היקף:",
-                "detailsStepTitle": "תארו את הכישור",
+                "detailsStepTitle": "תארו את המיומנות",
                 "titleLabel": "כותרת",
                 "titlePlaceholder": "למשל: רשימת בדיקה לסקירת קוד",
                 "descriptionLabel": "תיאור (אופציונלי)",
-                "descriptionPlaceholder": "סיכום בשורה אחת שסוכנים רואים כשהם טוענים את הכישור.",
+                "descriptionPlaceholder": "סיכום בשורה אחת שסוכנים רואים כשהם טוענים את המיומנות.",
                 "instructionsLabel": "הוראות (Markdown, אופציונלי)",
-                "instructionsPlaceholder": "# הכישור שלי\n\nמה הסוכן צריך לדעת או לעשות?",
-                "instructionsHint": "אפשר לחדד את התוכן מאוחר יותר בעמוד פרטי הכישור.",
+                "instructionsPlaceholder": "# המיומנות שלי\n\nמה הסוכן צריך לדעת או לעשות?",
+                "instructionsHint": "אפשר לחדד את התוכן מאוחר יותר בעמוד פרטי המיומנות.",
                 "back": "חזרה",
                 "next": "הבא",
                 "cancel": "ביטול",
-                "create": "יצירת כישור",
+                "create": "יצירת מיומנות",
                 "creating": "יוצר...",
                 "titleRequired": "כותרת היא שדה חובה.",
                 "parentRequired": "בחרו הורה להיקף הזה.",
-                "createFailed": "יצירת הכישור נכשלה",
+                "createFailed": "יצירת המיומנות נכשלה",
                 "invocationLabel": "מזהה הפעלה (אופציונלי)",
                 "invocationPlaceholder": "plan",
                 "invocationHint": "פקודת לוכסן כמו ‎/plan שמוסיפה את המיומנות הזו להודעה בצ׳אט."
@@ -4428,18 +4433,18 @@
             "newPage": {
                 "link": "יצירה ידנית",
                 "or": "או",
-                "title": "Idea חדשה",
-                "subtitle": "כתוב Idea משלך. תאר את ה-Work שברצונך ליצור — לאחר מכן תוכל להוסיף אותו לתור הבנייה.",
+                "title": "רעיון חדש",
+                "subtitle": "כתוב רעיון משלך. תאר את ה-Work שברצונך ליצור, ולאחר מכן תוכל להוסיף אותו לתור הבנייה.",
                 "nameLabel": "כותרת",
                 "namePlaceholder": "אופציונלי — השאר ריק כדי לגזור אותו מהתיאור",
                 "descriptionLabel": "תיאור",
-                "descriptionPlaceholder": "תאר את ה-Work ש-Idea זו צריכה להפוך אליו — לדוגמה “ספרייה אצורה של מסגרות סוכני AI בקוד פתוח, מאורגנת לפי סוג מסגרת ורישיון.”",
+                "descriptionPlaceholder": "תאר את ה-Work שהרעיון הזה צריך להפוך אליו, לדוגמה “ספרייה אצורה של מסגרות סוכני AI בקוד פתוח, מאורגנת לפי סוג מסגרת ורישיון.”",
                 "descriptionHint": "לפחות 10 תווים.",
                 "cancel": "ביטול",
-                "create": "צור Idea",
+                "create": "צור רעיון",
                 "creating": "יוצר…",
                 "minLength": "התיאור חייב להכיל לפחות 10 תווים.",
-                "error": "לא ניתן ליצור את ה-Idea. נסה שוב."
+                "error": "לא ניתן ליצור את הרעיון. נסה שוב."
             },
             "linkedWorks": {
                 "title": "Works מקושרים",
@@ -5096,15 +5101,15 @@
                     "memoryFolderDeleted": "תיקיית Memory נמחקה",
                     "memoryFolderSynced": "תיקיית Memory סונכרנה",
                     "memoryFolderRenamed": "שם תיקיית Memory שונה",
-                    "missionCreated": "Mission נוצרה",
-                    "missionPaused": "Mission הושהתה",
-                    "missionResumed": "Mission חודשה",
-                    "missionCompleted": "Mission הושלמה",
-                    "missionFailed": "Mission נכשלה",
-                    "missionDeleted": "Mission נמחקה",
-                    "missionTick": "פעימת Mission",
-                    "missionTickCapped": "פעימת Mission נעצרה במגבלה",
-                    "missionNothingToFile": "Mission לא מצאה מה לתייק",
+                    "missionCreated": "יוזמה נוצרה",
+                    "missionPaused": "יוזמה הושהתה",
+                    "missionResumed": "יוזמה חודשה",
+                    "missionCompleted": "יוזמה הושלמה",
+                    "missionFailed": "יוזמה נכשלה",
+                    "missionDeleted": "יוזמה נמחקה",
+                    "missionTick": "פעימת יוזמה",
+                    "missionTickCapped": "פעימת יוזמה נעצרה במגבלה",
+                    "missionNothingToFile": "יוזמה לא מצאה מה לתייק",
                     "goalLoopStarted": "יעד הופעל",
                     "goalLoopPaused": "יעד הושהה",
                     "goalLoopResumed": "יעד חודש",
@@ -5268,6 +5273,25 @@
                 "generation": {
                     "withChanges": "נוספו {added}. שונו {changed}. סה\"כ: {total}",
                     "noChanges": "אין שינויים בפריטים. סה\"כ: {total}"
+                },
+                "account": {
+                    "signedIn": "התחברות",
+                    "signedInWith": "התחברות עם {provider}",
+                    "signedInFromTerminal": "התחברות ממסוף עם {provider}",
+                    "accountCreated": "החשבון נוצר",
+                    "accountCreatedWith": "נוצר חשבון עם {provider}",
+                    "passwordChanged": "הסיסמה שונתה",
+                    "signedOutEverywhere": "התנתקות מכל המכשירים",
+                    "connected": "{provider} חובר",
+                    "disconnected": "{provider} נותק",
+                    "signedOutElsewhere": "התנתקות מ-{provider} במקום אחר",
+                    "signedInWithEmail": "התחברות עם אימייל",
+                    "temporaryAccountCreated": "נוצר חשבון זמני",
+                    "accountSaved": "החשבון נשמר",
+                    "accountSavedWith": "החשבון נשמר עם {provider}",
+                    "signInRefused": "ההתחברות עם {provider} נדחתה",
+                    "appReadAppWorks": "{app} קרא את ה-App Works שלך",
+                    "providerSettingsChanged": "ההגדרות של {provider} שונו"
                 }
             },
             "pagination": {
@@ -6368,8 +6392,8 @@
                     "agentRuns": "הרצות סוכנים",
                     "periodNote": "מוצגת התקופה {period}",
                     "expired": "קרדיטים שפג תוקפם",
-                    "pricingNote": "{perDollar} קרדיטים = $1 של שימוש שמחויב דרך הפלטפורמה.",
-                    "pricingNoteWithMargin": "{perDollar} קרדיטים = $1 של שימוש שמחויב דרך הפלטפורמה. התעריף של הפלטפורמה כולל מרווח שירות של {margin}% מעל מחירי המחירון של הספקים."
+                    "pricingNote": "{perDollar} קרדיטים = {amount} של שימוש שמחויב דרך הפלטפורמה.",
+                    "pricingNoteWithMargin": "{perDollar} קרדיטים = {amount} של שימוש שמחויב דרך הפלטפורמה. התעריף של הפלטפורמה כולל מרווח שירות של {margin}% מעל מחירי המחירון של הספקים."
                 },
                 "charts": {
                     "byDay": "שימוש ליום",
@@ -6638,7 +6662,7 @@
                     "trippedOn": "הופעלה לאחרונה",
                     "inputLabel": "תקרה יומית לכל ה-Fleet (USD)",
                     "inputPlaceholder": "לדוגמה 25.00, או השאירו ריק ללא תקרה",
-                    "hint": "סנטים שלמים, לכל היותר $100,000 ליום. שדה ריק מנקה את הערך שלכם וחוזר לברירת המחדל של הפריסה.",
+                    "hint": "סנטים שלמים, לכל היותר {max} ליום. שדה ריק מנקה את הערך שלכם וחוזר לברירת המחדל של הפריסה.",
                     "save": "שמירה",
                     "clear": "ניקוי",
                     "saved": "תקרת העלות של ה-Fleet נשמרה",
@@ -6757,7 +6781,7 @@
             },
             "jobRuntime": {
                 "title": "סביבת הרצת עבודות",
-                "subtitle": "עקוף את ספק סביבת הרצת העבודות שמוגדר כברירת מחדל בפלטפורמה באמצעות פרטי הגישה שלך. ירושה חוזרת לברירת המחדל של הפלטפורמה; BYO שומר על אותו ספק עם פרטי הגישה של הדייר; עקיפה מחליפה גם את הספק וגם את פרטי הגישה.",
+                "subtitle": "עקוף את ספק סביבת הרצת העבודות שמוגדר כברירת מחדל בפלטפורמה באמצעות פרטי הגישה שלך. ירושה חוזרת לברירת המחדל של הפלטפורמה; שימוש בפרטי גישה משלך שומר על אותו ספק; עקיפה מחליפה גם את הספק וגם את פרטי הגישה.",
                 "mode": {
                     "inherit": "ירושה (ברירת המחדל של הפלטפורמה)",
                     "byo": "שימוש בפרטי גישה משלך",
@@ -6807,15 +6831,15 @@
                     "banner": {
                         "inherit": "נעשה שימוש בפרויקט Trigger.dev המשותף של הפלטפורמה. לא נדרשים פרטי גישה של הדייר: העבודות משוגרות דרך פרויקט ברירת המחדל של המפעיל.",
                         "byo": "השתמש בחשבון ובפרויקט Trigger.dev משלך. הדבק את ה-PAT, את המפתח הסודי של הפרויקט ואת הפניית הפרויקט מלוח הבקרה של Trigger.dev.",
-                        "override": "עקוף את ברירת המחדל של הפלטפורמה עם פרויקט Trigger.dev משלך. מבנה פרטי הגישה זהה ל-BYO: בחר באפשרות הזו כשאתה בוחר במפורש לצאת מברירת המחדל של הפלטפורמה במקום להשלים אותה."
+                        "override": "עקוף את ברירת המחדל של הפלטפורמה עם פרויקט Trigger.dev משלך. פרטי הגישה זהים לאלה של שימוש בפרטי גישה משלך: בחר באפשרות הזו כשאתה בוחר במפורש לצאת מברירת המחדל של הפלטפורמה במקום להשלים אותה."
                     },
                     "fields": {
                         "accessTokenLabel": "אסימון גישה אישי (PAT)",
-                        "accessTokenHelper": "PAT לניהול של Trigger.dev (tr_pat_…) מחשבון Trigger.dev שלך. נדרש ב-BYO / עקיפה; לא בשימוש במצב ירושה.",
+                        "accessTokenHelper": "PAT לניהול של Trigger.dev (tr_pat_…) מחשבון Trigger.dev שלך. נדרש כשמשתמשים בפרטי גישה משלך או עוקפים את הספק; לא בשימוש במצב ירושה.",
                         "secretKeyLabel": "מפתח סודי של הפרויקט",
-                        "secretKeyHelper": "סוד שרת ברמת הפרויקט (tr_dev_… או tr_prod_…) שה-SDK משתמש בו כדי לאמת קריאות tasks.trigger. נדרש ב-BYO / עקיפה.",
+                        "secretKeyHelper": "סוד שרת ברמת הפרויקט (tr_dev_… או tr_prod_…) שה-SDK משתמש בו כדי לאמת קריאות tasks.trigger. נדרש כשמשתמשים בפרטי גישה משלך או עוקפים את הספק.",
                         "projectRefLabel": "הפניית פרויקט",
-                        "projectRefHelper": "הפניית הפרויקט ב-Trigger.dev (לדוגמה proj_abc123). נדרש ב-BYO / עקיפה.",
+                        "projectRefHelper": "הפניית הפרויקט ב-Trigger.dev (לדוגמה proj_abc123). נדרש כשמשתמשים בפרטי גישה משלך או עוקפים את הספק.",
                         "apiUrlLabel": "כתובת API (באירוח עצמי בלבד)",
                         "apiUrlHelper": "עקוף את נקודת הקצה של ה-API של Trigger.dev עבור מופע באירוח עצמי. השאר ריק כדי להשתמש ב-https://api.trigger.dev."
                     }
@@ -6823,7 +6847,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "מחרוזת החיבור ל-Redis של BullMQ. נדרשת ב-BYO / עקיפה.",
+                        "redisUrlHelper": "מחרוזת החיבור ל-Redis של BullMQ. נדרשת כשמשתמשים בפרטי גישה משלך או עוקפים את הספק.",
                         "queuePrefixLabel": "קידומת התורים",
                         "queuePrefixHelper": "קידומת המפתחות ב-Redis שמפרידה את התורים של הדייר הזה. השאירו ריק כדי להשתמש בערך ברירת מחדל שנגזר מהדייר."
                     }
@@ -6831,7 +6855,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "מחרוזת החיבור ל-Postgres",
-                        "connectionStringHelper": "מחרוזת החיבור של pg-boss. נדרשת ב-BYO / עקיפה.",
+                        "connectionStringHelper": "מחרוזת החיבור של pg-boss. נדרשת כשמשתמשים בפרטי גישה משלך או עוקפים את הספק.",
                         "schemaLabel": "סכמת pg-boss",
                         "schemaHelper": "סכמת Postgres שמפרידה את התורים של הדייר הזה. השאירו ריק כדי להשתמש בסכמת ברירת המחדל של המופע."
                     }
@@ -7351,7 +7375,7 @@
                     "copyAddress": "העתק את הכתובת {address}",
                     "addressCopied": "הכתובת הועתקה",
                     "addressNotCopied": "לא ניתן היה להעתיק. בחר את הכתובת כדי להעתיק אותה.",
-                    "licenceHint": "מפעיל את זה עבור העסק שלך? רישיון מכסה {included, number} חברים, ועוד ${price, number} לכל חבר נוסף לחודש.",
+                    "licenceHint": "מפעיל את זה עבור העסק שלך? רישיון מכסה {included, number} חברים, ועוד {price} לכל חבר נוסף לחודש.",
                     "connect": "התחבר ל-Ever Platform",
                     "enableModule": "החיבור כבוי בהתקנה הזו. המפעיל שלה מגדיר <code>EVER_CONNECT_ENABLED=true</code> עבור ה-API ומפעיל אותו מחדש. לאחר מכן הטופס להזנת קוד חיבור מופיע בדף הזה.",
                     "askAdmin": "מנהל פלטפורמה של ההתקנה הזו מחבר אותה ל-Ever Platform, בדף הזה.",
@@ -8116,6 +8140,7 @@
                         "emailPlaceholder": "השאר ריק כדי למסור ידנית"
                     },
                     "errors": {
+                        "notPermitted": "התפקיד שלך ב-Work זה אינו מאפשר ליצור את ההזמנה הזו. בקש מאחד הבעלים של ה-Work לשלוח אותה.",
                         "emailRequired": "כתובת דוא\"ל נדרשת.",
                         "providerUsernameRequired": "בהזמנות לתביעת בעלות נדרש שם משתמש אצל הספק.",
                         "failed": "נכשל בהזמנת החבר. נסה שוב."
@@ -8250,7 +8275,12 @@
                         "description": "השלם הרצה ידנית מוצלחת אחת כדי לפתוח תזמון אוטומטי. לאחר שיהיו נתונים ב-Work שלך נוכל לשמור אותו טרי.",
                         "refresh": "רענן סטטוס"
                     },
-                    "requiresGeneration": "הרץ לפחות יצירת פריט אחת לפני הפעלת תזמונים."
+                    "requiresGeneration": "הרץ לפחות יצירת פריט אחת לפני הפעלת תזמונים.",
+                    "blocked": {
+                        "disabled": "העדכונים המתוזמנים מושבתים כרגע.",
+                        "setupRequired": "יש להשלים את ההגדרה הראשונית של ה-Work לפני הפעלת עדכונים מתוזמנים.",
+                        "checkFailed": "לא ניתן לבדוק כרגע אם אפשר לתזמן עדכונים. נסו שוב בעוד רגע."
+                    }
                 },
                 "actions": {
                     "invalid": "נתונים לא תקינים",
@@ -9953,7 +9983,7 @@
                 },
                 "defaultAgent": {
                     "title": "סוכן ברירת מחדל",
-                    "subtitle": "הסוכן שמריץ את המשימות החדשות של ה-Work הזה כשאף אחד לא בוחר סוכן: „הרצה”, המשימות של Mission, האיטרציה הראשונה של יעד ושינויים ב-App מנסים אותו קודם.",
+                    "subtitle": "הסוכן שמריץ את המשימות החדשות של ה-Work הזה כשאף אחד לא בוחר סוכן: „הרצה”, המשימות של יוזמה, האיטרציה הראשונה של יעד ושינויים ב-App מנסים אותו קודם.",
                     "label": "סוכן ברירת מחדל",
                     "description": "השתמשו בו עבור סוכן שמשרת כמה Works. בלי ברירת מחדל, הסוכן היחיד של ה-Work מריץ את המשימות שלו. סוכן שתעבירו לארכיון בהמשך ידולג.",
                     "none": "ללא ברירת מחדל (שימוש בסוכן היחיד של ה-Work)",
@@ -11935,7 +11965,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "פריסה",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -12993,7 +13023,7 @@
             },
             "fields": {
                 "title": "כותרת",
-                "titlePlaceholder": "לדוגמה: הכנסה חודשית של $1,000 מ-Stripe",
+                "titlePlaceholder": "לדוגמה: הכנסה חודשית של {amount} מ-Stripe",
                 "description": "תיאור",
                 "descriptionPlaceholder": "הקשר ליעד הזה (לא חובה)",
                 "goalKind": "סוג היעד",
@@ -15574,9 +15604,9 @@
         },
         "licenceNotice": {
             "overLicence": "מספר החברים שלך: {used, number}. הרישיון שלך מכסה: {covered, number}.",
-            "overLicenceDetail": "הוסיפו {gap, plural, one {חבר אחד} two {שני חברים} other {# חברים}}: ${price, number} לכל חבר לחודש.",
+            "overLicenceDetail": "הוסיפו {gap, plural, one {חבר אחד} two {שני חברים} other {# חברים}}: {price} לכל חבר לחודש.",
             "noLicence": "מספר החברים שלך: {used, number}. השימוש חינמי תחת רישיון AGPL.",
-            "noLicenceDetail": "מפעיל את זה עבור העסק שלך? רישיון מכסה {included, number} חברים, ועוד ${price, number} לכל חבר נוסף לחודש.",
+            "noLicenceDetail": "מפעיל את זה עבור העסק שלך? רישיון מכסה {included, number} חברים, ועוד {price} לכל חבר נוסף לחודש.",
             "addMembers": "הוסף חברים",
             "seeLicences": "הצג רישיונות",
             "opensInNewTab": "(נפתח בכרטיסייה חדשה)",
@@ -15666,7 +15696,7 @@
             "forgotPassword": "שכחת סיסמה",
             "resetPassword": "אפס סיסמה",
             "authError": "שגיאת אימות",
-            "dashboard": "לוח בקרה",
+            "dashboard": "לוח מחוונים",
             "activity": "פעילות",
             "works": "Works",
             "newWork": "Work חדש",
@@ -15937,6 +15967,7 @@
             },
             "uploadingPercent": "מעלה: {progress} אחוז",
             "uploadFailed": "ההעלאה נכשלה",
+            "tooLarge": "הקובץ גדול ממגבלת {size}",
             "attachButton": "הוספת קובץ מצורף",
             "attachTitle": "הוספת תמונות, קבצים או תיקיות",
             "attachTitleWithRepo": "הוספת תמונות, קבצים, תיקיות או מאגר GitHub",
@@ -16111,7 +16142,7 @@
             "selectLabel": "ארגון",
             "visionLabel": "חזון",
             "visionPlaceholder": "לדוגמה: להיות הפלטפורמה המובילה שבה צוותים קטנים משיקים ומצמיחים עסקים שמנוהלים על ידי AI.",
-            "visionHelp": "משותף לכל סוכן AI שפועל בארגון הזה: יצירת רעיונות, הרצות של Missions ומשימות של סוכנים מקבלות אותו כהקשר.",
+            "visionHelp": "משותף לכל סוכן AI שפועל בארגון הזה: יצירת רעיונות, הרצות של יוזמות ומשימות של סוכנים מקבלות אותו כהקשר.",
             "lastUpdated": "החזון עודכן לאחרונה",
             "save": "שמור",
             "saved": "נשמר",
@@ -16150,6 +16181,8 @@
                     "user_already_a_member": "האדם הזה כבר חבר בארגון הזה.",
                     "invalid_email": "זו לא נראית כמו כתובת אימייל תקינה.",
                     "organization_has_no_tenant": "הגדרת הארגון הזה עדיין לא הושלמה, ולכן אי אפשר לצרף אליו חברים.",
+                    "seat_limit_reached": "כל המושבים בתוכנית שלך תפוסים. הוסיפו מושבים בדף החיוב, או פנו מושב על ידי הסרת חבר או העברת סוכן לארכיון, ואז שלחו את ההזמנה שוב.",
+                    "forbidden": "רק מנהל של הארגון הזה יכול להזמין אנשים. בקשו ממנהל לשלוח את ההזמנה.",
                     "unknown": "לא ניתן היה לשלוח את ההזמנה. נא לנסות שוב.",
                     "removeFailed": "לא ניתן היה להסיר את החבר הזה. נא לנסות שוב.",
                     "revokeFailed": "לא ניתן היה לבטל את ההזמנה הזו. נא לנסות שוב."
@@ -16172,7 +16205,7 @@
             "visionToggle": "הוספת חזון החברה (אופציונלי)",
             "visionLabel": "חזון",
             "visionPlaceholder": "לדוגמה: להיות הפלטפורמה המובילה שבה צוותים קטנים משיקים ומצמיחים עסקים שמנוהלים על ידי AI.",
-            "visionHelp": "אופציונלי. מנחה את כל הסוכנים שפועלים בארגון הזה: יצירת רעיונות, הרצות של Missions ומשימות של סוכנים מקבלות אותו כהקשר. אפשר להוסיף או לערוך אותו מאוחר יותר בהגדרות.",
+            "visionHelp": "אופציונלי. מנחה את כל הסוכנים שפועלים בארגון הזה: יצירת רעיונות, הרצות של יוזמות ומשימות של סוכנים מקבלות אותו כהקשר. אפשר להוסיף או לערוך אותו מאוחר יותר בהגדרות.",
             "title": "יצירת ארגון",
             "description": "יש לתת שם לארגון שלך. אנחנו נקצה slug ייחודי לכתובת ה-URL שלו.",
             "nameLabel": "שם",
@@ -16203,7 +16236,7 @@
             "title": "להעביר את הפריטים הקיימים שלך?",
             "description": "אפשר להעביר לארגון הזה את העבודה הקיימת שלך, או להתחיל עם ארגון ריק.",
             "upgradeOption": "העברת הפריטים הקיימים",
-            "upgradeHelp": "מומלץ. ה-Missions, הרעיונות וה-Works שלך עוברים לארגון הזה.",
+            "upgradeHelp": "מומלץ. היוזמות, הרעיונות וה-Works שלך עוברים לארגון הזה.",
             "emptyOption": "התחלה עם ארגון ריק",
             "emptyHelp": "הפריטים הקיימים שלך נשארים בחשבון האישי שלך. הארגון הזה מתחיל מאפס.",
             "confirm": "המשך",
@@ -16215,7 +16248,7 @@
         },
         "registerCompany": {
             "title": "רישום חברה",
-            "description": "רישום ישות משפטית חדשה. ניצור ארגון בחשבון שלך, ובו אפשר יהיה להפעיל Missions, רעיונות ו-Works.",
+            "description": "רישום ישות משפטית חדשה. ניצור ארגון בחשבון שלך, ובו אפשר יהיה להפעיל יוזמות, רעיונות ו-Works.",
             "nameLabel": "שם החברה",
             "namePlaceholder": "Acme Inc.",
             "countryCodeLabel": "מדינה (ISO 3166-1)",

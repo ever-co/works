@@ -26,6 +26,7 @@ import {
 import type { AccountWideUsage } from '@/lib/api/usage';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
 import { isolateLeftToRight } from '@/lib/utils/bidi';
+import { formatMoney, WHOLE_AMOUNT } from '@/lib/utils/money';
 
 /** Everything the page renders for ONE period. */
 interface UsageSnapshot {
@@ -110,6 +111,7 @@ export function UsageCreditsSettings({
 }: UsageCreditsSettingsProps) {
     const t = useTranslations('dashboard.settings.usage');
     const locale = useLocale();
+    const oneDollar = formatMoney(1, 'USD', locale, WHOLE_AMOUNT);
     // The export is a navigation, so the tab's workspace rides on the href.
     const scope = useWorkspaceScope();
 
@@ -342,9 +344,13 @@ export function UsageCreditsSettings({
                     {pricing.marginPercent > 0
                         ? t('tiles.pricingNoteWithMargin', {
                               perDollar: pricing.creditsPerDollar,
+                              amount: oneDollar,
                               margin: pricing.marginPercent,
                           })
-                        : t('tiles.pricingNote', { perDollar: pricing.creditsPerDollar })}
+                        : t('tiles.pricingNote', {
+                              perDollar: pricing.creditsPerDollar,
+                              amount: oneDollar,
+                          })}
                 </p>
             ) : null}
 

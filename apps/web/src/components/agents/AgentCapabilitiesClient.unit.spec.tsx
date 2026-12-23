@@ -36,7 +36,10 @@ const routerRefresh = vi.fn();
 const toastError = vi.fn();
 const toastSuccess = vi.fn();
 
+const page = vi.hoisted(() => ({ locale: 'en' }));
+
 vi.mock('next-intl', () => ({
+    useLocale: () => page.locale,
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${Object.values(values).join(',')}` : key,
 }));
@@ -505,6 +508,16 @@ describe('AgentCapabilitiesClient — init script', () => {
         await waitFor(() =>
             expect(screen.getByTestId('capabilities-init-script-save')).toBeDisabled(),
         );
+    });
+
+    it.each([
+        ['en', '1.5'],
+        ['de', '1,5'],
+    ])('writes the size of the init script in %s', (locale, size) => {
+        page.locale = locale;
+        renderTab({ initScript: 'x'.repeat(1536) });
+        page.locale = 'en';
+        expect(screen.getByText(`initScript.bytes:${size},16`)).toBeInTheDocument();
     });
 
     it('clears the column with null when the editor is emptied', async () => {

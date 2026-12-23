@@ -39,6 +39,7 @@ import { toTaskCommentDto } from '../domain-events/domain-event-snapshots';
 import { RecordAccessPolicy } from '../record-visibility/record-access-policy.service';
 import { INBOX_MAX_REPLY_CHARS } from '@ever-works/contracts';
 import { Mission } from '../entities/mission.entity';
+import { withTaskTitle } from './task-activity-details';
 import { resolveTaskRunBudgetCapCents } from './run-budget-cap';
 import { renderTaskThreadPost, taskThreadPost, type TaskThreadPost } from './task-thread-posts';
 
@@ -260,6 +261,7 @@ export class TaskChatService {
                 taskId: task.id,
                 scope: ownershipScopeOf(task),
                 actionType: ActivityActionType.TASK_COMMENTED,
+                title: task.title,
                 details: {
                     messageId: row.id,
                     mentions: mentions.records.map((m) => m.slug ?? m.id ?? null),
@@ -867,6 +869,8 @@ export class TaskChatService {
         scope: OwnershipScope;
         actionType: ActivityActionType;
         details?: Record<string, unknown>;
+        /** The Task's title, kept on the row so it still has a name after a rename or a deletion. */
+        title: string;
     }): Promise<void> {
         if (!this.activityLog) return;
         try {
@@ -880,7 +884,11 @@ export class TaskChatService {
                 actionType: args.actionType,
                 status: ActivityStatus.COMPLETED,
                 summary: `Task ${args.taskId} — ${args.actionType}`,
-                details: { ...(args.details ?? {}), resourceType: 'task', resourceId: args.taskId },
+                details: {
+                    ...withTaskTitle(args.details, args.title),
+                    resourceType: 'task',
+                    resourceId: args.taskId,
+                },
             });
         } catch (err) {
             this.logger.warn(`Failed to log activity ${args.actionType}: ${err}`);

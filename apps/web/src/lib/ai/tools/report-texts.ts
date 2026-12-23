@@ -1,6 +1,6 @@
 import { createTranslator, type Locale, type Messages } from 'next-intl';
 import { formatPeriodMonth } from '@/lib/api/credits.shared';
-import { labelize } from './reports-aggregate';
+import { isInstant, labelize } from './reports-aggregate';
 
 /**
  * The words of the report cards in one language. A report counts what the API stored, so
@@ -104,6 +104,9 @@ export function createReportTexts(locale: Locale, messages: Messages) {
         return t('how.byField', { field: labelize(field) });
     };
 
+    // The API counts a period in UTC days.
+    const days = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
+
     return {
         title: (subject: ReportSubject, key: FixedHow) => title(subject, t(`how.${key}`)),
         titleBy: (subject: ReportSubject, field: string) => title(subject, groupedBy(field)),
@@ -120,12 +123,16 @@ export function createReportTexts(locale: Locale, messages: Messages) {
             if (!periodStart) return '—';
             return formatPeriodMonth(periodStart, locale);
         },
+        day: (instant: string) => days.format(new Date(instant)),
+        /** A period ends with the first moment of the next one, so its last day is the one before. */
+        lastDayBefore: (instant: string) => days.format(new Date(Date.parse(instant) - 1)),
         priority: (value: unknown) => t('priority', { priority: labelize(value) }),
 
         /** The word for a stored value, or the value itself, made readable, when no word is known. */
         value(subject: ReportSubject, field: string, raw: unknown): string {
             const isEmpty = raw === undefined || raw === null || raw === '';
             if (isEmpty) return values.unknown;
+            if (isInstant(raw)) return days.format(new Date(raw));
             const place = `${subject}.${field}`;
             const sent = String(raw);
             const stored = STORED_IN_CAPITALS.has(place) ? sent.toLowerCase() : sent;

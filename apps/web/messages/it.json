@@ -1157,7 +1157,7 @@
             },
             "actionType": {
                 "spawn_agent": "Crea agente",
-                "schedule_task": "Pianifica attività",
+                "schedule_task": "Pianifica Task",
                 "send_message": "Invia messaggio",
                 "budget_override": "Sostituzione del budget",
                 "merge_pull_request": "Unisci la pull request",
@@ -2166,7 +2166,7 @@
                 "blockedHint": "Le azioni bloccate vengono rifiutate automaticamente e registrate nella cronologia della coda.",
                 "actionTypes": {
                     "spawn_agent": "Crea Agente",
-                    "schedule_task": "Pianifica attività",
+                    "schedule_task": "Pianifica Task",
                     "send_message": "Invia messaggio",
                     "budget_override": "Deroga al budget",
                     "merge_pull_request": "Unisci la pull request",
@@ -2926,18 +2926,18 @@
                 "work": "Work",
                 "workNone": "Nessun Work (Workspace)",
                 "workPlaceholder": "Seleziona un Work…",
-                "workHint": "Facoltativo. I file possono essere allegati solo alle attività legate a un Work.",
-                "workScopedTask": "Attività limitata a un Work",
-                "missionScopedTask": "Attività limitata a una Mission",
-                "ideaScopedTask": "Attività limitata a una Idea",
-                "prefillPromptNotice": "Questo modulo è stato precompilato da un link URL. Controlla il contenuto prima di creare l'attività.",
-                "prefillTemplateNotice": "Precompilato dal modello <name>{slug}</name>. Controlla il contenuto prima di creare l'attività.",
+                "workHint": "Facoltativo. I file possono essere allegati solo ai Task legati a un Work.",
+                "workScopedTask": "Task limitato a un Work",
+                "missionScopedTask": "Task limitato a una missione",
+                "ideaScopedTask": "Task limitato a un'idea",
+                "prefillPromptNotice": "Questo modulo è stato precompilato da un link URL. Controlla il contenuto prima di creare il Task.",
+                "prefillTemplateNotice": "Precompilato dal modello <name>{slug}</name>. Controlla il contenuto prima di creare il Task.",
                 "priorityP0": "P0 — urgente",
                 "priorityP1": "P1",
                 "priorityP2": "P2",
                 "priorityP3": "P3 — predefinita",
                 "priorityP4": "P4 — bassa",
-                "createError": "Creazione dell'attività non riuscita",
+                "createError": "Creazione del Task non riuscita",
                 "cancel": "Annulla",
                 "create": "Crea",
                 "acceptanceChecks": "Controlli di accettazione",
@@ -2978,7 +2978,7 @@
                 "openFile": "Apri {filename}",
                 "detachFile": "Scollega {filename}",
                 "detachFailed": "Scollegamento non riuscito",
-                "attachmentsWorkOnly": "Gli allegati sono disponibili solo per le attività legate a un Work. Scegli un Work nel pannello Dettagli per allegare file.",
+                "attachmentsWorkOnly": "Gli allegati sono disponibili solo per i Task legati a un Work. Scegli un Work nel pannello Dettagli per allegare file.",
                 "workNone": "Nessun Work (Workspace)",
                 "workPlaceholder": "Seleziona un Work…",
                 "workUpdateError": "Impossibile aggiornare il Work",
@@ -3006,12 +3006,12 @@
                 "scopeIdea": "Idea",
                 "delete": {
                     "action": "Elimina",
-                    "title": "Eliminare questa attività?",
+                    "title": "Eliminare questo Task?",
                     "body": "{slug} e tutto ciò che vi è collegato — conversazione, allegati, assegnatari e relazioni — verranno eliminati definitivamente. L'operazione è irreversibile.",
-                    "confirm": "Elimina attività",
+                    "confirm": "Elimina Task",
                     "cancel": "Annulla",
                     "deleting": "Eliminazione…",
-                    "error": "Impossibile eliminare l'attività"
+                    "error": "Impossibile eliminare il Task"
                 },
                 "runControls": {
                     "title": "Controlli dell’esecuzione",
@@ -3083,7 +3083,7 @@
                 "rulePreview": "Anteprima della regola",
                 "ruleInvalid": "non valida",
                 "cancel": "Annulla",
-                "inactiveHint": "Questa attività non si ripete. Promuovila a modello ricorrente per generare nuove istanze secondo un programma.",
+                "inactiveHint": "Questo Task non si ripete. Promuovilo a modello ricorrente per generare nuove istanze secondo un programma.",
                 "rule": "Regola",
                 "nextAt": "Prossima il",
                 "ends": "Fine",
@@ -3579,7 +3579,12 @@
                 "title": "Modelli di task",
                 "description": "Modelli di Task già pronti (smistamento dei bug, revisione settimanale, checklist di rilascio) con stato, etichette e sotto-task già configurati."
             },
-            "taskTitle": "Task"
+            "taskTitle": "Task",
+            "refusal": {
+                "blockersOpen": "Questo Task ha ancora dei blocchi aperti. Completali o rimuovili, poi spostalo di nuovo.",
+                "moveNotAllowed": "Questo Task è cambiato da quando la pagina è stata caricata. Ricarica la pagina, poi spostalo di nuovo.",
+                "notPermitted": "Solo il proprietario, gli assegnatari, gli approvatori e i revisori di questo Task possono spostarlo. Chiedi a uno di loro."
+            }
         },
         "skillsPage": {
             "title": "Competenze",
@@ -4129,7 +4134,7 @@
             "backToMissions": "Torna alle Missioni",
             "tabs": {
                 "overview": "Panoramica",
-                "tasks": "Attività",
+                "tasks": "Task",
                 "agents": "Agenti"
             },
             "badges": {
@@ -4397,7 +4402,7 @@
             "newPage": {
                 "link": "Crea manualmente",
                 "or": "Oppure",
-                "title": "Nuova Idea",
+                "title": "Nuova idea",
                 "subtitle": "Scrivi la tua Idea. Descrivi il Work che vuoi creare — potrai poi metterlo in coda per la generazione.",
                 "nameLabel": "Titolo",
                 "namePlaceholder": "Facoltativo — lascia vuoto per ricavarlo dalla descrizione",
@@ -4405,10 +4410,10 @@
                 "descriptionPlaceholder": "Descrivi il Work in cui questa Idea dovrebbe trasformarsi — ad es. «Una directory curata di framework open source per agenti IA, organizzati per tipo di framework e licenza.»",
                 "descriptionHint": "Almeno 10 caratteri.",
                 "cancel": "Annulla",
-                "create": "Crea Idea",
+                "create": "Crea idea",
                 "creating": "Creazione…",
                 "minLength": "La descrizione deve contenere almeno 10 caratteri.",
-                "error": "Impossibile creare la Idea. Riprova."
+                "error": "Impossibile creare l'idea. Riprova."
             },
             "linkedWorks": {
                 "title": "Works collegati",
@@ -4736,7 +4741,7 @@
             }
         },
         "activity": {
-            "title": "Registro Attività",
+            "title": "Attività",
             "subtitle": "Monitora tutte le operazioni nei tuoi Works",
             "viewToggle": {
                 "log": "Registro",
@@ -4792,7 +4797,7 @@
                     "agentCreated": "Agente Creato",
                     "agentArchived": "Agente Archiviato",
                     "agentDeleted": "Agente Eliminato",
-                    "taskBlockerRemoved": "Blocco Attività Rimosso",
+                    "taskBlockerRemoved": "Blocco del Task Rimosso",
                     "taskRecurrenceFired": "Prossima Ricorrenza Creata",
                     "itemAdded": "Elemento Aggiunto",
                     "itemUpdated": "Elemento Aggiornato",
@@ -4893,7 +4898,7 @@
                     "agentRunFailed": "Esecuzione Agente Non Riuscita",
                     "agentRunCancelled": "Esecuzione Agente Annullata",
                     "agentRunTriggered": "Esecuzione Agente Richiesta",
-                    "agentTaskAssigned": "Attività Assegnata all'Agente",
+                    "agentTaskAssigned": "Task Assegnato all'Agente",
                     "agentFileEdited": "File Modificato dall'Agente",
                     "agentFileReverted": "Modifica al File dell'Agente Annullata",
                     "agentFileEditFailed": "Modifica al File dell'Agente Non Riuscita",
@@ -4923,18 +4928,18 @@
                     "repoConnectionImported": "Connessioni ai Repository Importate",
                     "repoAttachedToAgent": "Repository Assegnato all'Agente",
                     "repoDetachedFromAgent": "Repository Rimosso dall'Agente",
-                    "taskCreated": "Attività Creata",
-                    "taskUpdated": "Attività Aggiornata",
-                    "taskDeleted": "Attività Eliminata",
-                    "taskAssigned": "Attività Assegnata",
-                    "taskAssigneeAdded": "Assegnatario Aggiunto all'Attività",
-                    "taskAssigneeRemoved": "Assegnatario Rimosso dall'Attività",
-                    "taskBlockerAdded": "Blocco Attività Aggiunto",
-                    "taskTransitioned": "Attività Spostata",
-                    "taskCommented": "Attività Commentata",
-                    "taskCompleted": "Attività Completata",
-                    "taskMerged": "Attività Unita",
-                    "taskMergeRefused": "Unione dell'Attività Rifiutata",
+                    "taskCreated": "Task Creato",
+                    "taskUpdated": "Task Aggiornato",
+                    "taskDeleted": "Task Eliminato",
+                    "taskAssigned": "Task Assegnato",
+                    "taskAssigneeAdded": "Assegnatario Aggiunto al Task",
+                    "taskAssigneeRemoved": "Assegnatario Rimosso dal Task",
+                    "taskBlockerAdded": "Blocco del Task Aggiunto",
+                    "taskTransitioned": "Task Spostato",
+                    "taskCommented": "Task Commentato",
+                    "taskCompleted": "Task Completato",
+                    "taskMerged": "Task Unito",
+                    "taskMergeRefused": "Unione del Task Rifiutata",
                     "externalEventIngested": "Evento Esterno Ricevuto",
                     "gitPushed": "Push Git",
                     "gitCommitted": "Commit Git",
@@ -5027,6 +5032,25 @@
                 "generation": {
                     "withChanges": "Aggiunto {added}. Modificato {changed}. Totale: {total}",
                     "noChanges": "Nessuna modifica agli elementi. Totale: {total}"
+                },
+                "account": {
+                    "signedIn": "Accesso effettuato",
+                    "signedInWith": "Accesso effettuato con {provider}",
+                    "signedInFromTerminal": "Accesso effettuato da un terminale con {provider}",
+                    "accountCreated": "Account creato",
+                    "accountCreatedWith": "Account creato con {provider}",
+                    "passwordChanged": "Password modificata",
+                    "signedOutEverywhere": "Disconnesso da tutti i dispositivi",
+                    "connected": "{provider} collegato",
+                    "disconnected": "{provider} scollegato",
+                    "signedOutElsewhere": "Disconnesso da {provider} altrove",
+                    "signedInWithEmail": "Accesso effettuato con email",
+                    "temporaryAccountCreated": "Account temporaneo creato",
+                    "accountSaved": "Account salvato",
+                    "accountSavedWith": "Account salvato con {provider}",
+                    "signInRefused": "Accesso con {provider} rifiutato",
+                    "appReadAppWorks": "{app} ha letto i tuoi App Works",
+                    "providerSettingsChanged": "Impostazioni di {provider} modificate"
                 }
             },
             "pagination": {
@@ -6127,8 +6151,8 @@
                     "agentRuns": "Esecuzioni di agenti",
                     "periodNote": "Periodo visualizzato: {period}",
                     "expired": "Crediti scaduti",
-                    "pricingNote": "{perDollar} crediti = 1 USD di utilizzo fatturato dalla piattaforma.",
-                    "pricingNoteWithMargin": "{perDollar} crediti = 1 USD di utilizzo fatturato dalla piattaforma. La tariffa della piattaforma include un margine di servizio del {margin}% sui prezzi di listino dei provider."
+                    "pricingNote": "{perDollar} crediti = {amount} di utilizzo fatturato dalla piattaforma.",
+                    "pricingNoteWithMargin": "{perDollar} crediti = {amount} di utilizzo fatturato dalla piattaforma. La tariffa della piattaforma include un margine di servizio del {margin}% sui prezzi di listino dei provider."
                 },
                 "charts": {
                     "byDay": "Utilizzo al giorno",
@@ -6397,7 +6421,7 @@
                     "trippedOn": "Ultimo superamento",
                     "inputLabel": "Tetto giornaliero per tutta la Fleet (USD)",
                     "inputPlaceholder": "es. 25.00, lascia vuoto per nessun tetto",
-                    "hint": "Centesimi interi, al massimo 100.000 $ al giorno. Se lasci il campo vuoto, il tuo valore viene cancellato e si torna al predefinito della distribuzione.",
+                    "hint": "Centesimi interi, al massimo {max} al giorno. Se lasci il campo vuoto, il tuo valore viene cancellato e si torna al predefinito della distribuzione.",
                     "save": "Salva",
                     "clear": "Cancella",
                     "saved": "Tetto di costo della Fleet salvato",
@@ -6516,7 +6540,7 @@
             },
             "jobRuntime": {
                 "title": "Runtime dei job",
-                "subtitle": "Usa le tue credenziali al posto del provider di runtime dei job predefinito della piattaforma. Eredita torna al predefinito della piattaforma; BYO mantiene lo stesso provider con le credenziali del tenant; Sostituisci cambia sia il provider sia le credenziali.",
+                "subtitle": "Usa le tue credenziali al posto del provider di runtime dei job predefinito della piattaforma. Eredita torna al predefinito della piattaforma; portando le tue credenziali il provider resta lo stesso; Sostituisci cambia sia il provider sia le credenziali.",
                 "mode": {
                     "inherit": "Eredita (predefinito della piattaforma)",
                     "byo": "Porta le tue credenziali",
@@ -6566,15 +6590,15 @@
                     "banner": {
                         "inherit": "Viene usato il progetto Trigger.dev condiviso della piattaforma. Non servono credenziali del tenant: i job passano dal progetto predefinito dell’operatore.",
                         "byo": "Porta il tuo account e progetto Trigger.dev. Incolla il PAT, la chiave segreta del progetto e il riferimento del progetto dal tuo dashboard Trigger.dev.",
-                        "override": "Sostituisci il predefinito della piattaforma con il tuo progetto Trigger.dev. Stesse credenziali di BYO: scegli questa opzione quando vuoi rinunciare esplicitamente al predefinito della piattaforma invece di integrarlo."
+                        "override": "Sostituisci il predefinito della piattaforma con il tuo progetto Trigger.dev. Stesse credenziali di quando porti le tue: scegli questa opzione quando vuoi rinunciare esplicitamente al predefinito della piattaforma invece di integrarlo."
                     },
                     "fields": {
                         "accessTokenLabel": "Token di accesso personale (PAT)",
-                        "accessTokenHelper": "PAT di gestione di Trigger.dev (tr_pat_…) dal tuo account Trigger.dev. Obbligatorio per BYO / Sostituisci; non usato in modalità Eredita.",
+                        "accessTokenHelper": "PAT di gestione di Trigger.dev (tr_pat_…) dal tuo account Trigger.dev. Obbligatorio se porti le tue credenziali o sostituisci il provider; non usato in modalità Eredita.",
                         "secretKeyLabel": "Chiave segreta del progetto",
-                        "secretKeyHelper": "Segreto server a livello di progetto (tr_dev_… o tr_prod_…) usato dall’SDK per autenticare le chiamate tasks.trigger. Obbligatorio per BYO / Sostituisci.",
+                        "secretKeyHelper": "Segreto server a livello di progetto (tr_dev_… o tr_prod_…) usato dall’SDK per autenticare le chiamate tasks.trigger. Obbligatorio se porti le tue credenziali o sostituisci il provider.",
                         "projectRefLabel": "Riferimento del progetto",
-                        "projectRefHelper": "Riferimento del progetto Trigger.dev (ad es. proj_abc123). Obbligatorio per BYO / Sostituisci.",
+                        "projectRefHelper": "Riferimento del progetto Trigger.dev (ad es. proj_abc123). Obbligatorio se porti le tue credenziali o sostituisci il provider.",
                         "apiUrlLabel": "URL dell’API (solo self-hosted)",
                         "apiUrlHelper": "Sostituisce l’endpoint dell’API di Trigger.dev per un’istanza self-hosted. Lascia vuoto per usare https://api.trigger.dev."
                     }
@@ -6582,7 +6606,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Stringa di connessione Redis per BullMQ. Obbligatoria per BYO / Sostituisci.",
+                        "redisUrlHelper": "Stringa di connessione Redis per BullMQ. Obbligatoria se porti le tue credenziali o sostituisci il provider.",
                         "queuePrefixLabel": "Prefisso delle code",
                         "queuePrefixHelper": "Prefisso delle chiavi Redis che separa le code di questo tenant. Lascia vuoto per usare un valore predefinito ricavato dal tenant."
                     }
@@ -6590,7 +6614,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Stringa di connessione Postgres",
-                        "connectionStringHelper": "Stringa di connessione di pg-boss. Obbligatoria per BYO / Sostituisci.",
+                        "connectionStringHelper": "Stringa di connessione di pg-boss. Obbligatoria se porti le tue credenziali o sostituisci il provider.",
                         "schemaLabel": "Schema pg-boss",
                         "schemaHelper": "Schema Postgres che separa le code di questo tenant. Lascia vuoto per usare lo schema predefinito dell’istanza."
                     }
@@ -7110,7 +7134,7 @@
                     "copyAddress": "Copia l'indirizzo {address}",
                     "addressCopied": "Indirizzo copiato",
                     "addressNotCopied": "Impossibile copiare. Seleziona l'indirizzo per copiarlo.",
-                    "licenceHint": "Lo usi per la tua azienda? Una licenza copre {included, number} membri, più {price, number} $ al mese per ogni membro aggiuntivo.",
+                    "licenceHint": "Lo usi per la tua azienda? Una licenza copre {included, number} membri, più {price} al mese per ogni membro aggiuntivo.",
                     "connect": "Connetti a Ever Platform",
                     "enableModule": "La connessione è disattivata su questa installazione. Il suo operatore imposta <code>EVER_CONNECT_ENABLED=true</code> per l'API e la riavvia. Il modulo per un codice di connessione compare quindi in questa pagina.",
                     "askAdmin": "Un amministratore della piattaforma di questa installazione la connette a Ever Platform, in questa pagina.",
@@ -7811,11 +7835,11 @@
                     "kb": "Base di conoscenza",
                     "generator": "Genera Work, una tantum o pianificato",
                     "deploy": "Distribuisci Work",
-                    "tasks": "Attività di questo Work",
+                    "tasks": "Task di questo Work",
                     "pullRequests": "Pull Request aperte nei repository di questo Work, con la revisione dell'agente",
                     "builds": "Immagini container compilate dal tuo repository"
                 },
-                "tasks": "Attività",
+                "tasks": "Task",
                 "posts": "Articoli",
                 "pages": "Pagine",
                 "articles": "Articoli",
@@ -7875,6 +7899,7 @@
                         "emailPlaceholder": "lascia vuoto per consegna manuale"
                     },
                     "errors": {
+                        "notPermitted": "Il tuo ruolo in questo Work non ti consente di creare questo invito. Chiedi a un proprietario del Work di inviarlo.",
                         "emailRequired": "L'indirizzo email è obbligatorio.",
                         "providerUsernameRequired": "Il nome utente presso il fornitore è obbligatorio per gli inviti di rivendicazione della proprietà.",
                         "failed": "Impossibile invitare il membro. Riprova."
@@ -8009,7 +8034,12 @@
                         "description": "Completa una esecuzione manuale riuscita per sbloccare la programmazione automatica. Una volta che il Work ha dati, possiamo mantenerlo aggiornato per te.",
                         "refresh": "Aggiorna stato"
                     },
-                    "requiresGeneration": "Esegui almeno una generazione di elementi prima di abilitare le programmazioni."
+                    "requiresGeneration": "Esegui almeno una generazione di elementi prima di abilitare le programmazioni.",
+                    "blocked": {
+                        "disabled": "Gli aggiornamenti programmati sono al momento disattivati.",
+                        "setupRequired": "Completa la configurazione iniziale del Work prima di attivare gli aggiornamenti programmati.",
+                        "checkFailed": "Al momento non è possibile verificare se la programmazione è disponibile. Riprova tra poco."
+                    }
                 },
                 "actions": {
                     "invalid": "Dati non validi",
@@ -8067,7 +8097,7 @@
                 "registeredUsers": "Utenti registrati",
                 "teamMembers": "Membri del team",
                 "agents": "Agenti",
-                "openTasks": "Attività aperte",
+                "openTasks": "Task aperti",
                 "worksOwned": "Works",
                 "pageViews": "Visualizzazioni",
                 "sessions": "Sessioni",
@@ -8840,7 +8870,7 @@
                 "methodDuplicate": "Duplica",
                 "methodFork": "Fork",
                 "workNamePlaceholder": "Inserisci il nome del Work",
-                "methodCreateFromTemplate": "Crea da Template",
+                "methodCreateFromTemplate": "Crea da modello",
                 "aiProcessingConfiguration": "Configurazione Elaborazione AI",
                 "maxSearchQueries": "Max Ricerche",
                 "resultsPerQuery": "Risultati per Query",
@@ -8862,7 +8892,7 @@
                 "targetKeywordsDescription": "Parole chiave per guidare la ricerca AI e la generazione contenuti. Parole chiave più specifiche danno migliori risultati.",
                 "sourceUrlsFieldDescription": "URL specifici da cui estrarre contenuto. Se vuoti, il generatore cercherà sul web automaticamente.",
                 "generationMethodDescription": "Scegli se aggiornare gli elementi esistenti o ricreare tutto da zero.",
-                "websiteRepositoryCreationMethodDescription": "Come viene creato il repository del Work. Template è raccomandato nella maggior parte dei casi.",
+                "websiteRepositoryCreationMethodDescription": "Come viene creato il repository del Work. Per la maggior parte dei casi è consigliato il modello.",
                 "maxSearchQueriesDescription": "Numero di query di ricerca che l'AI genererà per trovare contenuto rilevante (1-50).",
                 "resultsPerQueryDescription": "Numero massimo di risultati da recuperare per query di ricerca (1-20).",
                 "maxPagesToProcessDescription": "Numero massimo di pagine web da elaborare per estrazione contenuto (1-100).",
@@ -9023,8 +9053,8 @@
                 "resultPullRequestUpdated": "Pull request di sincronizzazione aggiornata ({count} commit)",
                 "resultLicenseChanged": "Il repository di origine ha cambiato licenza in {spdx}. Esamina la pull request prima di unirla.",
                 "resultLicenseChangedNoSpdx": "Il repository di origine ha cambiato licenza. Esamina la pull request prima di unirla.",
-                "resultConflict": "Ci sono conflitti da risolvere — è stata creata un'attività.",
-                "openTheTask": "Apri l'attività",
+                "resultConflict": "Ci sono conflitti da risolvere: è stato creato un Task.",
+                "openTheTask": "Apri il Task",
                 "resultFailed": "Sincronizzazione non riuscita: {reason}",
                 "openPullRequest": "Apri pull request",
                 "workflowsDisabled": "{count, plural, =1 {1 workflow ereditato disattivato} other {# workflow ereditati disattivati}}",
@@ -9158,7 +9188,7 @@
                         "extensionUnavailable": "L'estensione Postgres `{extension}` non è disponibile.",
                         "cronInvalid": "`{schedule}` non è un'espressione cron valida di cinque campi.",
                         "referenceSyntax": "`{reference}` non è un riferimento definito da questo formato.",
-                        "templateCycle": "Ciclo di template tra `{entries}`.",
+                        "templateCycle": "Ciclo di modelli tra `{entries}`.",
                         "templateTooDeep": "`{entry}` si risolve a {depth} livelli di profondità; il limite è {max}.",
                         "blueprintRepoOutsideOrg": "`blueprint.repo` è al di fuori dell'organizzazione `ever-works/`.",
                         "webComponentNeedsPort": "I componenti web devono dichiarare la porta su cui ascoltano.",
@@ -9659,11 +9689,11 @@
                     "modes": {
                         "pull": {
                             "label": "Pull",
-                            "description": "La piattaforma interroga il sito distribuito su richiesta con un segreto HMAC per ogni Work. Il template deve esporre un endpoint `/_platform/events`."
+                            "description": "La piattaforma interroga il sito distribuito su richiesta con un segreto HMAC per ogni Work. Il modello di sito deve esporre un endpoint `/_platform/events`."
                         },
                         "push": {
                             "label": "Push",
-                            "description": "Il sito distribuito invia ogni evento alla piattaforma via POST con un token bearer condiviso. Accoppiamento più leggero: al template bastano quattro chiamate fetch."
+                            "description": "Il sito distribuito invia ogni evento alla piattaforma via POST con un token bearer condiviso. Accoppiamento più leggero: al modello di sito bastano quattro chiamate fetch."
                         },
                         "disabled": {
                             "label": "Disattivata",
@@ -9841,16 +9871,16 @@
                     "visibility": "Mostra la chat ai visitatori",
                     "on": "Attivo",
                     "off": "Disattivo",
-                    "inherit": "Questo sito segue l’impostazione predefinita del template. Scegli Attivo o Disattivo per sovrascriverla.",
+                    "inherit": "Questo sito segue l’impostazione predefinita del modello. Scegli Attivo o Disattivo per sovrascriverla.",
                     "offHelp": "I visitatori possono ancora cercare nella directory. Il layout della chat resta salvato per dopo.",
                     "connection": "Servizio di chat",
                     "work-si": "Work SI per questo Work",
                     "custom": "Work SI self-hosted o endpoint personalizzato",
-                    "template": "Provider del template Classic",
+                    "template": "Provider del modello di sito Classic",
                     "available": "Questo Work ha un endpoint pubblico di Work SI.",
                     "unavailable": "A questo Work non è assegnato alcun endpoint pubblico di Work SI. Chiedi al tuo amministratore di assegnarne uno o scegli un servizio self-hosted.",
                     "changed": "L’endpoint di Work SI assegnato è cambiato. Salva per aggiornare la directory.",
-                    "nativeHelp": "Il template Classic richiede una propria chiave del provider di IA sul server del sito web.",
+                    "nativeHelp": "Il modello di sito Classic richiede una propria chiave del provider di IA sul server del sito web.",
                     "endpoint": "Endpoint pubblico della chat",
                     "required": "Inserisci un endpoint pubblico della chat per attivarla. Non includere mai una chiave o un token.",
                     "endpointHelp": "I visitatori inviano le domande direttamente a questo indirizzo. Usa HTTPS o un percorso di questo sito. Non includere mai una chiave o un token.",
@@ -9867,7 +9897,7 @@
                     "sidebar": "Barra laterale",
                     "hero-takeover": "Al posto della sezione hero",
                     "loadFailed": "Impossibile leggere le impostazioni della chat di questo Work.",
-                    "unsupported": "Il template del sito web selezionato non supporta la chat della directory.",
+                    "unsupported": "Il modello del sito web selezionato non supporta la chat della directory.",
                     "retry": "Riprova",
                     "save": "Salva le impostazioni della chat",
                     "saved": "Impostazioni della chat salvate. La modifica compare quando la directory si aggiorna o viene ridistribuita.",
@@ -10008,7 +10038,7 @@
                     },
                     "updateRepository": {
                         "title": "Aggiorna Repository del Work",
-                        "description": "Sincronizza le ultime modifiche dal template al",
+                        "description": "Sincronizza le ultime modifiche dal modello al",
                         "websiteRepository": "repository del Work",
                         "updateButton": "Aggiorna Repository",
                         "updatingButton": "Aggiornamento in corso..."
@@ -10029,8 +10059,8 @@
                         "updateInfo": "Gli aggiornamenti sincronizzano il contenuto del tuo Work con il repository del Work per la prossima distribuzione."
                     },
                     "websiteTemplate": {
-                        "title": "Aggiornamenti Automatici del Template",
-                        "description": "Mantieni il tuo Work automaticamente sincronizzato con le ultime modifiche del template.",
+                        "title": "Aggiornamenti Automatici del Modello",
+                        "description": "Mantieni il tuo Work automaticamente sincronizzato con le ultime modifiche del modello.",
                         "selectorLabel": "Modello di Work",
                         "currentTemplateLabel": "Modello corrente",
                         "unknownTemplate": "Predefinito ereditato",
@@ -10043,11 +10073,11 @@
                         "switchConfirmButton": "Cambia modello",
                         "switchCancel": "Annulla",
                         "autoUpdate": "Aggiorna automaticamente",
-                        "autoUpdateDescription": "Controlla gli aggiornamenti del template ogni ora e applicali automaticamente.",
-                        "useBeta": "Usa versione beta del template",
+                        "autoUpdateDescription": "Controlla gli aggiornamenti del modello ogni ora e applicali automaticamente.",
+                        "useBeta": "Usa versione beta del modello",
                         "useBetaDescription": "Usa il branch stage invece del branch main stabile.",
-                        "redeploy": "Ridistribuisci dopo gli aggiornamenti del template",
-                        "redeployDescription": "Ogni aggiornamento del template ridistribuisce questo sito. Una ridistribuzione effettua chiamate a GitHub, che contano nel limite orario dell'account GitHub del proprietario del Work. Finché è disattivato, il sito riceve il nuovo template alla prossima distribuzione.",
+                        "redeploy": "Ridistribuisci dopo gli aggiornamenti del modello",
+                        "redeployDescription": "Ogni aggiornamento del modello ridistribuisce questo sito. Una ridistribuzione effettua chiamate a GitHub, che contano nel limite orario dell'account GitHub del proprietario del Work. Finché è disattivato, il sito riceve il nuovo modello alla prossima distribuzione.",
                         "lastUpdated": "Ultimo aggiornamento",
                         "lastChecked": "Ultimo controllo",
                         "lastError": "Ultimo errore",
@@ -10838,7 +10868,7 @@
                 "awaitingOwner": "È stata registrata per il proprietario dell'App Work, che decide quando inizia.",
                 "cloudPushOff": "Solo un'esecuzione su uno dei tuoi computer può pubblicare questa modifica; un'esecuzione nel cloud la lascia soltanto lì.",
                 "errors": {
-                    "agentRequired": "Nessun agente è ancora configurato per modificare questo App Work. Creane uno (per esempio dal template \"App Engineer\") o assegnane uno, poi riprova.",
+                    "agentRequired": "Nessun agente è ancora configurato per modificare questo App Work. Creane uno (per esempio dal modello \"App Engineer\") o assegnane uno, poi riprova.",
                     "switchOff": "Le modifiche alle app sono sospese dall'operatore. I tuoi task e la cronologia sono conservati; riprova più tardi.",
                     "appSpecMissing": "Questo App Work non ha ancora un'App spec. Unisci la sua pull request di configurazione, poi riprova.",
                     "agentNotEligible": "Quell'agente non può modificare un App Work.",
@@ -11694,7 +11724,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "Distribuzione",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -12753,7 +12783,7 @@
             },
             "fields": {
                 "title": "Titolo",
-                "titlePlaceholder": "es. ricavi mensili Stripe di 1.000 $",
+                "titlePlaceholder": "es. ricavi mensili Stripe di {amount}",
                 "description": "Descrizione",
                 "descriptionPlaceholder": "Contesto facoltativo per questo obiettivo",
                 "goalKind": "Tipo di obiettivo",
@@ -14459,7 +14489,7 @@
         },
         "triggers": {
             "title": "Trigger in entrata",
-            "subtitle": "Webhook e chiamate API firmati che creano un’Attività quando attivati.",
+            "subtitle": "Webhook e chiamate API firmati che creano un Task quando attivati.",
             "new": "Nuovo trigger",
             "empty": "Ancora nessun trigger. Creane uno per ricevere webhook firmati.",
             "firedCount": "{count} attivazioni",
@@ -14469,13 +14499,13 @@
                 "paused": "In pausa"
             },
             "createTitle": "Nuovo trigger in entrata",
-            "createDescription": "Ottieni un URL webhook firmato e un segreto. I sistemi esterni inviano un POST per creare un’Attività.",
+            "createDescription": "Ottieni un URL webhook firmato e un segreto. I sistemi esterni inviano un POST per creare un Task.",
             "form": {
                 "name": "Nome",
                 "namePlaceholder": "Notifiche di deploy",
                 "description": "Descrizione",
                 "descriptionPlaceholder": "Cosa attiva questo trigger?",
-                "taskTitle": "Modello del titolo dell’attività",
+                "taskTitle": "Modello del titolo del Task",
                 "taskTitlePlaceholder": "Trigger: {name}",
                 "taskTitleHint": "{name} viene sostituito con il nome del trigger."
             },
@@ -15575,9 +15605,9 @@
         },
         "licenceNotice": {
             "overLicence": "Hai {used, number} membri. La tua licenza ne copre {covered, number}.",
-            "overLicenceDetail": "Aggiungi {gap, plural, one {# membro} other {# membri}}: {price, number} $ al mese per membro.",
+            "overLicenceDetail": "Aggiungi {gap, plural, one {# membro} other {# membri}}: {price} al mese per membro.",
             "noLicence": "Hai {used, number} membri. Gratis con licenza AGPL.",
-            "noLicenceDetail": "Lo usi per la tua azienda? Una licenza copre {included, number} membri, più {price, number} $ al mese per ogni membro aggiuntivo.",
+            "noLicenceDetail": "Lo usi per la tua azienda? Una licenza copre {included, number} membri, più {price} al mese per ogni membro aggiuntivo.",
             "addMembers": "Aggiungi membri",
             "seeLicences": "Vedi le licenze",
             "opensInNewTab": "(si apre in una nuova scheda)",
@@ -15615,7 +15645,7 @@
                         "description": "Descrivi ciò che vuoi e lascia che l'IA faccia il lavoro"
                     },
                     "templates": {
-                        "title": "Template professionali",
+                        "title": "Modelli professionali",
                         "description": "Inizia con design belli e personalizzabili"
                     },
                     "management": {
@@ -15625,7 +15655,7 @@
                 },
                 "howItWorks": {
                     "step1": "Descrivi la tua idea",
-                    "step2": "Scegli un template",
+                    "step2": "Scegli un modello",
                     "step3": "L'IA genera il contenuto",
                     "step4": "Pubblica e condividi"
                 }
@@ -15668,7 +15698,7 @@
             "resetPassword": "Reimposta password",
             "authError": "Errore di autenticazione",
             "dashboard": "Dashboard",
-            "activity": "Registro attività",
+            "activity": "Attività",
             "works": "Works",
             "newWork": "Nuovo Work",
             "work": "Work",
@@ -15938,6 +15968,7 @@
             },
             "uploadingPercent": "Caricamento: {progress} percento",
             "uploadFailed": "Caricamento non riuscito",
+            "tooLarge": "Il file supera il limite di {size}",
             "attachButton": "Aggiungi allegato",
             "attachTitle": "Aggiungi immagini, file o cartelle",
             "attachTitleWithRepo": "Aggiungi immagini, file, cartelle o un repository GitHub",
@@ -16151,6 +16182,8 @@
                     "user_already_a_member": "Questa persona è già membro di questa organizzazione.",
                     "invalid_email": "Non sembra un indirizzo email valido.",
                     "organization_has_no_tenant": "Questa organizzazione non è ancora configurata del tutto, quindi non può accettare membri.",
+                    "seat_limit_reached": "Tutti i posti del tuo piano sono occupati. Aggiungi posti in Fatturazione, oppure liberane uno rimuovendo un membro o archiviando un agente, poi invia di nuovo l'invito.",
+                    "forbidden": "Solo un amministratore di questa organizzazione può invitare persone. Chiedi a un amministratore di inviare l'invito.",
                     "unknown": "Impossibile inviare l'invito. Riprova.",
                     "removeFailed": "Impossibile rimuovere il membro. Riprova.",
                     "revokeFailed": "Impossibile revocare l'invito. Riprova."

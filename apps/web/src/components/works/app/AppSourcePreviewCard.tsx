@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { AppSourceInspectResponse } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -37,6 +37,7 @@ const chip = 'inline-flex items-center rounded-full border px-2 py-0.5 text-xs f
  */
 export function AppSourcePreviewCard({ preview }: { preview: AppSourceInspectResponse }) {
     const t = useTranslations('dashboard.workCreation.app');
+    const locale = useLocale();
     const { repository, license, blueprint } = preview;
     const parent = repository.parent ?? repository.source;
     const badge = blueprintBadgeKey(blueprint);
@@ -61,7 +62,9 @@ export function AppSourcePreviewCard({ preview }: { preview: AppSourceInspectRes
                 </span>
                 {repository.sizeKb > APP_PREVIEW_LARGE_REPOSITORY_KB && (
                     <span className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                        {t('largeRepository', { size: formatRepositorySizeKb(repository.sizeKb) })}
+                        {t('largeRepository', {
+                            size: formatRepositorySizeKb(repository.sizeKb, locale),
+                        })}
                     </span>
                 )}
             </div>
