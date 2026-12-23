@@ -5270,6 +5270,12 @@
                     "worksUpdated": "Works עודכנו",
                     "worksSkipped": "Works דולגו",
                     "pluginsImported": "תוספים יובאו",
+                    "agentsImported": "סוכנים יובאו",
+                    "agentsSkipped": "סוכנים דולגו",
+                    "skillsImported": "מיומנויות יובאו",
+                    "skillsSkipped": "מיומנויות דולגו",
+                    "tasksImported": "משימות יובאו",
+                    "tasksSkipped": "משימות דולגו",
                     "warnings": "אזהרות",
                     "errors": "שגיאות"
                 },

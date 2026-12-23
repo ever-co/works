@@ -5270,6 +5270,12 @@
                     "worksUpdated": "Works mis à jour",
                     "worksSkipped": "Works ignorés",
                     "pluginsImported": "Plugins importés",
+                    "agentsImported": "Agents importés",
+                    "agentsSkipped": "Agents ignorés",
+                    "skillsImported": "Compétences importées",
+                    "skillsSkipped": "Compétences ignorées",
+                    "tasksImported": "Tâches importées",
+                    "tasksSkipped": "Tâches ignorées",
                     "warnings": "Avertissements",
                     "errors": "Erreurs"
                 },

@@ -5029,6 +5029,12 @@
                     "worksUpdated": "Works aggiornati",
                     "worksSkipped": "Works ignorati",
                     "pluginsImported": "Plugin importati",
+                    "agentsImported": "Agenti importati",
+                    "agentsSkipped": "Agenti ignorati",
+                    "skillsImported": "Competenze importate",
+                    "skillsSkipped": "Competenze ignorate",
+                    "tasksImported": "Task importati",
+                    "tasksSkipped": "Task ignorati",
                     "warnings": "Avvisi",
                     "errors": "Errori"
                 },

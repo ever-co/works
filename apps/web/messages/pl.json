@@ -5029,6 +5029,12 @@
                     "worksUpdated": "Works zaktualizowane",
                     "worksSkipped": "Works pominięte",
                     "pluginsImported": "Wtyczki zaimportowane",
+                    "agentsImported": "Agenci zaimportowani",
+                    "agentsSkipped": "Agenci pominięci",
+                    "skillsImported": "Umiejętności zaimportowane",
+                    "skillsSkipped": "Umiejętności pominięte",
+                    "tasksImported": "Zadania zaimportowane",
+                    "tasksSkipped": "Zadania pominięte",
                     "warnings": "Ostrzeżenia",
                     "errors": "Błędy"
                 },

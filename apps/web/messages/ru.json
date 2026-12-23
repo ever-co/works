@@ -5029,6 +5029,12 @@
                     "worksUpdated": "Works обновлены",
                     "worksSkipped": "Works пропущены",
                     "pluginsImported": "Плагины импортированы",
+                    "agentsImported": "Агенты импортированы",
+                    "agentsSkipped": "Агенты пропущены",
+                    "skillsImported": "Навыки импортированы",
+                    "skillsSkipped": "Навыки пропущены",
+                    "tasksImported": "Задачи импортированы",
+                    "tasksSkipped": "Задачи пропущены",
                     "warnings": "Предупреждения",
                     "errors": "Ошибки"
                 },

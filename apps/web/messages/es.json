@@ -5270,6 +5270,12 @@
                     "worksUpdated": "Works actualizados",
                     "worksSkipped": "Works omitidos",
                     "pluginsImported": "Plugins importados",
+                    "agentsImported": "Agentes importados",
+                    "agentsSkipped": "Agentes omitidos",
+                    "skillsImported": "Habilidades importadas",
+                    "skillsSkipped": "Habilidades omitidas",
+                    "tasksImported": "Tareas importadas",
+                    "tasksSkipped": "Tareas omitidas",
                     "warnings": "Advertencias",
                     "errors": "Errores"
                 },

@@ -5029,6 +5029,12 @@
                     "worksUpdated": "Works güncellendi",
                     "worksSkipped": "Works atlandı",
                     "pluginsImported": "Eklentiler içe aktarıldı",
+                    "agentsImported": "Ajanlar içe aktarıldı",
+                    "agentsSkipped": "Ajanlar atlandı",
+                    "skillsImported": "Yetenekler içe aktarıldı",
+                    "skillsSkipped": "Yetenekler atlandı",
+                    "tasksImported": "Görevler içe aktarıldı",
+                    "tasksSkipped": "Görevler atlandı",
                     "warnings": "Uyarılar",
                     "errors": "Hatalar"
                 },

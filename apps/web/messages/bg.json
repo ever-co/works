@@ -5270,6 +5270,12 @@
                     "worksUpdated": "Актуализирани Works",
                     "worksSkipped": "Прескочени Works",
                     "pluginsImported": "Импортирани плъгини",
+                    "agentsImported": "Импортирани агенти",
+                    "agentsSkipped": "Прескочени агенти",
+                    "skillsImported": "Импортирани умения",
+                    "skillsSkipped": "Прескочени умения",
+                    "tasksImported": "Импортирани задачи",
+                    "tasksSkipped": "Прескочени задачи",
                     "warnings": "Предупреждения",
                     "errors": "Грешки"
                 },

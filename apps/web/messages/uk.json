@@ -5029,6 +5029,12 @@
                     "worksUpdated": "Works оновлено",
                     "worksSkipped": "Works пропущено",
                     "pluginsImported": "Плагіни імпортовано",
+                    "agentsImported": "Агенти імпортовано",
+                    "agentsSkipped": "Агенти пропущено",
+                    "skillsImported": "Навички імпортовано",
+                    "skillsSkipped": "Навички пропущено",
+                    "tasksImported": "Завдання імпортовано",
+                    "tasksSkipped": "Завдання пропущено",
                     "warnings": "Попередження",
                     "errors": "Помилки"
                 },

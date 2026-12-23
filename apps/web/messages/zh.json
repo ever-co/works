@@ -5029,6 +5029,12 @@
                     "worksUpdated": "Works 已更新",
                     "worksSkipped": "Works 已跳过",
                     "pluginsImported": "插件已导入",
+                    "agentsImported": "代理已导入",
+                    "agentsSkipped": "代理已跳过",
+                    "skillsImported": "技能已导入",
+                    "skillsSkipped": "技能已跳过",
+                    "tasksImported": "任务已导入",
+                    "tasksSkipped": "任务已跳过",
                     "warnings": "警告",
                     "errors": "错误"
                 },

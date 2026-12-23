@@ -5029,6 +5029,12 @@
                     "worksUpdated": "Works bijgewerkt",
                     "worksSkipped": "Works overgeslagen",
                     "pluginsImported": "Plugins geïmporteerd",
+                    "agentsImported": "Agenten geïmporteerd",
+                    "agentsSkipped": "Agenten overgeslagen",
+                    "skillsImported": "Vaardigheden geïmporteerd",
+                    "skillsSkipped": "Vaardigheden overgeslagen",
+                    "tasksImported": "Taken geïmporteerd",
+                    "tasksSkipped": "Taken overgeslagen",
                     "warnings": "Waarschuwingen",
                     "errors": "Fouten"
                 },

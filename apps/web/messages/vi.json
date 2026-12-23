@@ -5029,6 +5029,12 @@
                     "worksUpdated": "Works được cập nhật",
                     "worksSkipped": "Works bị bỏ qua",
                     "pluginsImported": "Plugin được nhập",
+                    "agentsImported": "Tác nhân được nhập",
+                    "agentsSkipped": "Tác nhân bị bỏ qua",
+                    "skillsImported": "Skills được nhập",
+                    "skillsSkipped": "Skills bị bỏ qua",
+                    "tasksImported": "Tasks được nhập",
+                    "tasksSkipped": "Tasks bị bỏ qua",
                     "warnings": "Cảnh báo",
                     "errors": "Lỗi"
                 },
