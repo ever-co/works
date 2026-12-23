@@ -33,17 +33,17 @@ export function DeployTokenAlert({
                 className={cn(
                     'rounded-lg p-6',
                     'bg-surface dark:bg-surface-dark',
-                    'border border-warning/20 dark:border-warning-dark/20',
+                    'border border-warning/20',
                 )}
             >
                 <div className="flex items-start gap-4">
                     <div
                         className={cn(
                             'shrink-0 w-10 h-10 rounded-full flex items-center justify-center',
-                            'bg-warning/10 dark:bg-warning-dark/10',
+                            'bg-warning/10',
                         )}
                     >
-                        <AlertTriangle className="w-5 h-5 text-warning dark:text-warning-dark" />
+                        <AlertTriangle className="w-5 h-5 text-warning" />
                     </div>
                     <div className="flex-1">
                         <h3 className="text-lg font-semibold text-text dark:text-text-dark mb-2">
@@ -57,8 +57,8 @@ export function DeployTokenAlert({
                                 href={ROUTES.DASHBOARD_PLUGIN_DETAIL(providerId)}
                                 className={cn(
                                     'inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors',
-                                    'bg-primary dark:bg-primary-dark text-white',
-                                    'hover:bg-primary/90 dark:hover:bg-primary-dark/90',
+                                    'bg-primary text-white',
+                                    'hover:bg-primary/90',
                                 )}
                             >
                                 <Settings className="w-4 h-4" />

@@ -21,6 +21,7 @@ import { FleetNodeDrawer } from './FleetNodeDrawer';
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${Object.values(values).join(',')}` : key,
+    useLocale: () => 'en',
 }));
 
 // `Button` pulls in the locale-aware `Link`; next-intl's navigation

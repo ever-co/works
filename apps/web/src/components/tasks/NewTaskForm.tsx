@@ -35,6 +35,7 @@ import {
 // Security: sanitizers strip control characters from untrusted URL-derived
 // input (mirrors the pattern used in NewAgentDialog.tsx).
 import { sanitizeName, sanitizePrompt } from '@/lib/utils/sanitize';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 type CreateTaskFn = (input: {
     /** EW-P2-3 — planning dates (ISO) + estimate in whole minutes. */
@@ -290,7 +291,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                 setWorkflowTemplateId((prev) => prev || (rows[0]?.id ?? ''));
                 setTemplatesError(null);
             } catch (err) {
-                setTemplatesError(err instanceof Error ? err.message : t('templatesLoadError'));
+                setTemplatesError(readableErrorMessage(err, t('templatesLoadError')));
             } finally {
                 setTemplatesLoaded(true);
             }
@@ -344,7 +345,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                         );
                         router.push(ROUTES.DASHBOARD_TASK(parentTask.id));
                     } catch (err) {
-                        setError(err instanceof Error ? err.message : t('createError'));
+                        setError(readableErrorMessage(err, t('createError')));
                     }
                 })();
             });
@@ -396,7 +397,7 @@ export function NewTaskForm({ createTask }: { createTask: CreateTaskFn }) {
                     });
                     router.push(ROUTES.DASHBOARD_TASK(task.id));
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('createError'));
+                    setError(readableErrorMessage(err, t('createError')));
                 }
             })();
         });

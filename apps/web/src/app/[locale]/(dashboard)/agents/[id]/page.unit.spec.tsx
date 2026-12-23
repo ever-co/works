@@ -6,16 +6,28 @@ import { render, screen, within } from '@testing-library/react';
  * (`propose`, `noop`, `observe`) and shows any other stored value as written.
  */
 
-const { getAgent } = vi.hoisted(() => ({ getAgent: vi.fn() }));
+const { getAgent, page } = vi.hoisted(() => ({
+    getAgent: vi.fn(),
+    page: { locale: 'en' },
+}));
 
 vi.mock('next/navigation', () => ({
     notFound: () => {
         throw new Error('NEXT_NOT_FOUND');
     },
 }));
-vi.mock('next-intl/server', () => ({
-    getTranslations: () => Promise.resolve((key: string) => `label:${key}`),
-}));
+vi.mock('next-intl/server', async () => {
+    const { createTranslator } = await import('next-intl');
+    const { localeMessages } = await import('@/lib/__tests__/locale-messages');
+    return {
+        getTranslations: async (namespace: 'dashboard.agentsPage.overview') =>
+            createTranslator({
+                locale: page.locale,
+                messages: localeMessages(page.locale),
+                namespace,
+            }),
+    };
+});
 vi.mock('@/lib/api/agents', () => ({
     agentsAPI: { get: getAgent, listAttachments: vi.fn().mockResolvedValue([]) },
 }));
@@ -32,7 +44,7 @@ vi.mock('@/components/ui/button', () => ({ Button: () => null }));
 
 import AgentDashboardPage from './page';
 
-function agent(idleBehavior: string) {
+function agent(idleBehavior: string, overrides: Record<string, unknown> = {}) {
     return {
         id: 'agent-1',
         name: 'Researcher',
@@ -51,6 +63,7 @@ function agent(idleBehavior: string) {
         lastRunStatus: null,
         nextHeartbeatAt: null,
         guardrails: null,
+        ...overrides,
     };
 }
 
@@ -64,12 +77,17 @@ async function idleBehaviorTile(): Promise<HTMLElement> {
 describe('Agent Dashboard tab — Idle behavior tile', () => {
     beforeEach(() => {
         getAgent.mockReset();
+        page.locale = 'en';
     });
 
-    it.each(['propose', 'noop', 'observe'])('names the stored value %s', async (value) => {
+    it.each([
+        ['propose', 'Propose work'],
+        ['noop', 'Do nothing'],
+        ['observe', 'Observe only'],
+    ])('names the stored value %s', async (value, name) => {
         getAgent.mockResolvedValue(agent(value));
 
-        expect(await idleBehaviorTile()).toHaveTextContent(`label:${value}`);
+        expect(await idleBehaviorTile()).toHaveTextContent(name);
     });
 
     it('shows a stored value outside the enum as written', async () => {
@@ -78,16 +96,74 @@ describe('Agent Dashboard tab — Idle behavior tile', () => {
         const tile = await idleBehaviorTile();
 
         expect(tile).toHaveTextContent('sleep');
-        expect(tile).not.toHaveTextContent('label:');
+        expect(tile).not.toHaveTextContent('Propose work');
     });
 
     it('wraps a long value onto a second line instead of cutting it short', async () => {
         getAgent.mockResolvedValue(agent('propose'));
 
         const tile = await idleBehaviorTile();
-        const value = within(tile).getByText('label:propose');
+        const value = within(tile).getByText('Propose work');
 
         expect(value).not.toHaveClass('truncate');
         expect(value).toHaveClass('line-clamp-2', 'break-words');
+    });
+});
+
+describe('Agent Dashboard tab in the language of the page', () => {
+    const failing = {
+        status: 'active',
+        scope: 'mission',
+        errorCount: 1,
+        pauseAfterFailures: 3,
+        lastRunStatus: 'budget-blocked',
+    };
+
+    async function renderPage(locale: string, overrides: Record<string, unknown>) {
+        page.locale = locale;
+        getAgent.mockResolvedValue(agent('propose', overrides));
+        render(await AgentDashboardPage({ params: Promise.resolve({ id: 'agent-1' }) }));
+    }
+
+    it('counts one error and several failures with the right form of each', async () => {
+        await renderPage('en', failing);
+
+        expect(screen.getByText('Recent runs are failing')).toBeInTheDocument();
+        expect(
+            screen.getByText(
+                '1 error · pauses after 3 consecutive failures · last run stopped by the budget',
+            ),
+        ).toBeInTheDocument();
+    });
+
+    it('says in words that a person stopped the last run', async () => {
+        await renderPage('en', { lastRunStatus: 'interrupted' });
+
+        expect(
+            screen.getByText(
+                '0 errors · pauses after 3 consecutive failures · last run interrupted',
+            ),
+        ).toBeInTheDocument();
+    });
+
+    it('writes nothing in English on a German page', async () => {
+        await renderPage('de', { ...failing, errorCount: 2 });
+
+        const text = document.body.textContent ?? '';
+        const english = [
+            'No title set',
+            'scope',
+            'default model',
+            'Manual',
+            'Idle behavior',
+            'Last run',
+            'Next heartbeat',
+            'Recent runs',
+            'errors',
+            'consecutive',
+            'budget-blocked',
+            'No capabilities',
+        ];
+        expect(english.filter((words) => text.includes(words))).toEqual([]);
     });
 });

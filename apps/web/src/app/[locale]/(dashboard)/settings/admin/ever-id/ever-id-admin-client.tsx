@@ -2,6 +2,7 @@
 
 import { Fragment, useId, useState, useTransition } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { toast } from 'sonner';
 import { disableEverId, enableEverId, testEverIdConnection } from '@/app/actions/ever-id';
 import { Button } from '@/components/ui/button';
@@ -80,6 +81,7 @@ function toDate(value: string | null | undefined): Date | null {
 export function EverIdAdminClient({ initialStatus, initialHealth }: EverIdAdminClientProps) {
     const t = useTranslations('dashboard.settings.admin.everId');
     const format = useFormatter();
+    const relativeTimeText = useRelativeTimeText();
     const statusHeadingId = useId();
     const sourcesHeadingId = useId();
     const testHeadingId = useId();
@@ -102,7 +104,7 @@ export function EverIdAdminClient({ initialStatus, initialHealth }: EverIdAdminC
 
     const formatAgo = (value: string): string => {
         const date = toDate(value);
-        return date ? format.relativeTime(date) : value;
+        return date ? relativeTimeText(date) : value;
     };
 
     const runTest = () => {

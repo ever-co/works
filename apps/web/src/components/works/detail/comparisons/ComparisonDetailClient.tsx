@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { useState, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { ComparisonData } from '@/lib/api/work';
 import { ROUTES } from '@/lib/constants';
 import { formatComparisonDate } from '@/lib/utils/comparison';
@@ -102,6 +102,7 @@ export function ComparisonDetailClient({
     extendedAnalysisMarkdown,
 }: ComparisonDetailClientProps) {
     const t = useTranslations('dashboard.workDetail.comparisons');
+    const locale = useLocale();
     const [isExtendedOpen, setIsExtendedOpen] = useState(false);
     const [mounted, setMounted] = useState(false);
 
@@ -181,7 +182,7 @@ export function ComparisonDetailClient({
                             </span>
                         )}
                         <span className="text-[11px] text-text-secondary dark:text-text-secondary-dark opacity-60">
-                            {formatComparisonDate(comparison.generated_at)}
+                            {formatComparisonDate(comparison.generated_at, locale)}
                         </span>
                     </div>
 

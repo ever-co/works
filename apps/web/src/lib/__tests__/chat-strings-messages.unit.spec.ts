@@ -18,6 +18,9 @@ const PATHS = [
     'dashboard.aiChat.stats',
 ] as const;
 
+/** The product word stays English in every language. */
+const PRODUCT_WORD = 'dashboard.aiChat.stats.works';
+
 /** Words these languages write the same way as English. */
 const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'dashboard.aiChat.stats.items': ['nl'],
@@ -58,6 +61,9 @@ function placeholders(message: string): string[] {
 }
 
 function mayMatchEnglish(path: string, locale: string): boolean {
+    if (path === PRODUCT_WORD) {
+        return true;
+    }
     const locales = SAME_AS_ENGLISH_IN[path] ?? [];
     return locales.includes(locale);
 }

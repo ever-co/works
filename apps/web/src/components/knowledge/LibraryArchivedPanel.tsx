@@ -1,11 +1,12 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Archive, Download, FolderClosed, Loader2, RotateCcw } from 'lucide-react';
+import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
 import { Link } from '@/i18n/navigation';
 import { formatFolderPath, type KbLibraryDocumentDto } from '@/lib/api/knowledge-library-types';
 import { cn } from '@/lib/utils/cn';
-import { formatLibraryDate, libraryDocumentHref } from './LibraryDocumentRow';
+import { libraryDocumentHref } from './LibraryDocumentRow';
 
 export interface LibraryArchivedPanelProps {
     documents: KbLibraryDocumentDto[];
@@ -40,7 +41,7 @@ export function LibraryArchivedPanel({
     busyDocId,
 }: LibraryArchivedPanelProps) {
     const t = useTranslations('dashboard.memoryPage.library');
-    const locale = useLocale();
+    const dateTimeText = useDateTimeText();
 
     return (
         <section data-testid="library-archived-panel" className="flex flex-col gap-3">
@@ -129,7 +130,7 @@ export function LibraryArchivedPanel({
                                         {doc.archivedAt ? (
                                             <span>
                                                 {t('archivedAt', {
-                                                    date: formatLibraryDate(doc.archivedAt, locale),
+                                                    date: dateTimeText(doc.archivedAt, SHORT_DATE),
                                                 })}
                                             </span>
                                         ) : null}

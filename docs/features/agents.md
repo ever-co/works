@@ -77,6 +77,14 @@ Set a `heartbeatCadence` (a cron expression, or `manual`) and the Agent wakes on
 
 A tick with assigned work, **Run now**, and Task or chat runs always behave like `propose`, whatever the setting. This is the loop that makes Ever Works _keep going_.
 
+### Choosing the schedule
+
+**Heartbeat cadence** on the Agent's **Settings** tab offers **Manual**, **Hourly**, **Every 6 hours**, **Daily at 09:00**, **Weekly on Monday** and **Monthly on the 1st**, and accepts any other five-field cron expression. Times are UTC.
+
+- **It needs an upcoming time.** A schedule with none in the next 400 days, such as `0 9 30 2 *` (30 February), is refused when you save it, and the API answers `400`.
+- **A change during a run waits for the run.** The Agent takes its next heartbeat from the new schedule when the run ends.
+- **A schedule that runs out pauses the Agent.** Once no upcoming time is left, the Agent is paused, and its **Activity** shows the pause. Choose another schedule, then resume it.
+
 ### Agents without a heartbeat, and the last run
 
 A heartbeat is optional. Many Agents have none on purpose — for example Agents that work through **recurring Tasks** (heartbeat runs execute on the cloud worker, never on a fleet computer, while a recurring Task can run anywhere). The Agent card on the Agents tab says what drives each Agent:
@@ -88,7 +96,7 @@ A heartbeat is optional. Many Agents have none on purpose — for example Agents
 Under that, every card shows **Last run `<time ago>` · `<status>`**: the Agent's most recent run that has **ended**, of any kind — a cloud Task run, a fleet run, a heartbeat, a chat reply, a cancel, or a run the stuck-run sweeper reaped or parked. The time is when it finished; the status is how (`completed`, `failed`, `cancelled`). It is read from the Agent's runs, for the whole list page at once. A run still in progress is not a finished run: the status pill already says **Running** for a heartbeat in flight.
 
 :::note `lastRunAt` is the heartbeat's
-The Agent's own `lastRunAt` / `lastRunStatus` fields (on `GET /api/agents/:id`, and on the Schedules page's heartbeat rows and Home's Today) keep meaning the **heartbeat's** last run — only the heartbeat claim and release write them. The card's "Last run" is a separate value, `latestRun`, on the Agents list response.
+The Agent's own `lastRunAt` / `lastRunStatus` fields (on `GET /api/agents/:id`, and on the Schedules page's heartbeat rows and Home's Today) keep meaning the **heartbeat's** last run — only the heartbeat claim and release write them. The card's "Last run" is a separate value, `latestRun`, on the Agents list response. The Agent's **Dashboard** tab shows the heartbeat's result, which can also be **could not start**, **recovered after getting stuck**, **stopped by the budget** or **interrupted**.
 :::
 
 ## Memory
@@ -130,7 +138,7 @@ Agents live under **Sidebar → Teams**, which is the hub for your people _and_ 
 
 - **Sidebar → Teams → Agents tab** lists your Agents as cards, under a **Show** strip: **Mine**, **Shared with me**, **Organization**. Above the cards, type in **Describe the Agent you want**, or pick a template chip.
 - Each **Agent detail page** has these tabs: **Dashboard**, **Activity**, **Terminal**, **Computer** (while the fleet is on, which is the default), **Instructions**, **Skills**, **Capabilities**, **MCP Servers**, **Collaborators**, **Budgets**, **Inbox**, **Settings**. They are listed in full below.
-- Lifecycle actions sit on the **Settings** tab: **Run now**, **Pause** / **Resume** (**Activate** for a draft), **Archive** (**Restore** once archived) and **Delete**. **Run now** starts one run whatever the heartbeat cadence, so it is how a manual Agent runs; it is unavailable while the Agent is paused, a draft, archived or already running, and says which. A heartbeat run can also start from **Run now** on the Agent's row on the **Schedules** page.
+- Lifecycle actions sit on the **Settings** tab: **Run now**, **Pause** / **Resume** (**Activate** for a draft), **Archive** (**Restore** once archived) and **Delete**. **Run now** starts one run whatever the heartbeat cadence, so it is how a manual Agent runs; it is unavailable while the Agent is paused, a draft, archived or already running, and says which. **Pause** also works while a run is going: the run finishes and the Agent stays paused. Resumed before that run ends, the Agent shows as running again, and no second run starts beside it. A heartbeat run can also start from **Run now** on the Agent's row on the **Schedules** page.
 - A Mission's detail page has an **Agents** tab, a Work's header has an **Agents** menu, and an Idea's detail page lists its Agents, so each one shows the Agents that can act on it.
 
 ### The tabs {#the-ten-tabs}

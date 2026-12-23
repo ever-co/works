@@ -19,6 +19,7 @@ import { useSessionPolling } from '@/lib/hooks/use-session-polling';
 import { formatCompactTokens } from '@/components/tasks/TaskRunChip';
 import { GateChip } from '@/components/tasks/GateChip';
 import { countFailedRequired } from '@/components/tasks/TaskChecksSection';
+import { useRunDurationText } from './use-run-duration-text';
 
 /**
  * Run orchestration (Wave 4 M4) — the Sessions tab body.
@@ -57,16 +58,6 @@ const SESSION_STATUSES: AgentRunSessionStatus[] = [
     'cancelled',
 ];
 
-function formatDuration(ms: number): string {
-    if (!Number.isFinite(ms) || ms < 0) return '—';
-    const seconds = Math.floor(ms / 1000);
-    if (seconds < 60) return `${seconds}s`;
-    const minutes = Math.floor(seconds / 60);
-    if (minutes < 60) return `${minutes}m ${seconds % 60}s`;
-    const hours = Math.floor(minutes / 60);
-    return `${hours}h ${minutes % 60}m`;
-}
-
 function sessionDurationMs(session: AgentRunSession): number | null {
     if (session.durationMs != null) return session.durationMs;
     if (!session.startedAt) return null;
@@ -86,6 +77,7 @@ function SessionRow({
     workName: string | null;
 }) {
     const t = useTranslations('dashboard.agentsPage.sessions');
+    const durationText = useRunDurationText();
     const dateTimeText = useDateTimeText();
     const tone = STATUS_TONES[session.status] ?? STATUS_TONES.cancelled;
     const dot = STATUS_DOTS[session.status] ?? STATUS_DOTS.cancelled;
@@ -207,7 +199,7 @@ function SessionRow({
                                   minute: '2-digit',
                               })
                             : t('notStarted')}
-                        {durationMs != null && ` · ${formatDuration(durationMs)}`}
+                        {durationMs != null && ` · ${durationText.run(durationMs)}`}
                     </span>
                 </Link>
 

@@ -99,7 +99,7 @@ function agent(idleBehavior: string): Agent {
 
 /** The trigger of the select labelled "Idle behavior". */
 function idleBehaviorTrigger(): HTMLElement {
-    const field = screen.getByText('Idle behavior').closest('div');
+    const field = screen.getByText('idleBehavior').closest('div');
     if (!field) throw new Error('The Idle behavior field is not rendered');
     return within(field).getByRole('button');
 }
@@ -149,7 +149,7 @@ describe('AgentSettingsClient — Idle behavior', () => {
                 .find((candidate) => candidate.getAttribute('data-value') === value);
             if (!option) throw new Error(`Option ${value} is not rendered`);
             await user.click(option);
-            await user.click(screen.getByRole('button', { name: /Save settings/ }));
+            await user.click(screen.getByRole('button', { name: 'save' }));
             await waitFor(() => expect(updateAgentAction).toHaveBeenCalled());
 
             expect(accepted).toContain(lastUpdate().idleBehavior);
@@ -163,7 +163,7 @@ describe('AgentSettingsClient — Idle behavior', () => {
         render(<AgentSettingsClient agent={agent('sleep')} />);
 
         expect(idleBehaviorTrigger()).toHaveTextContent('sleep');
-        await user.click(screen.getByRole('button', { name: /Save settings/ }));
+        await user.click(screen.getByRole('button', { name: 'save' }));
         await waitFor(() => expect(updateAgentAction).toHaveBeenCalled());
 
         expect(lastUpdate()).not.toHaveProperty('idleBehavior');

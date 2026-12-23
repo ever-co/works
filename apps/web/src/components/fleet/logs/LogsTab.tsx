@@ -137,7 +137,10 @@ export default function LogsTab({ node }: FleetComputerTabProps) {
     }
 
     return (
-        <div className="grid gap-4 md:grid-cols-[18rem_minmax(0,1fr)]" data-testid="fleet-logs-tab">
+        <div
+            className="grid grid-cols-1 gap-4 md:grid-cols-[18rem_minmax(0,1fr)]"
+            data-testid="fleet-logs-tab"
+        >
             <aside className="space-y-3 min-w-0">
                 <div className="flex items-center justify-between">
                     <h2 className="text-xs font-semibold uppercase tracking-wide text-text-muted dark:text-text-muted-dark">

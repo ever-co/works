@@ -108,7 +108,7 @@ export function FleetEnrollHandoff({
                 </Button>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-[auto_1fr] sm:items-start">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-[auto_1fr] sm:items-start">
                 <div className="space-y-1.5">
                     <FleetQrCode
                         value={command}

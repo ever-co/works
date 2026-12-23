@@ -20,7 +20,7 @@ import {
     ComboboxOptions,
     ComboboxOption,
 } from '@headlessui/react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
@@ -93,6 +93,7 @@ export function ComparisonsPageClient({
     const itemsList: ComparisonPairItem[] = items ?? [];
     const isLoadingItems = items === null;
     const t = useTranslations('dashboard.workDetail.comparisons');
+    const locale = useLocale();
     const [comparisons, setComparisons] = useState<ComparisonData[]>(initialComparisons);
     const [isPending, startTransition] = useTransition();
     const [selectedItemA, setSelectedItemA] = useState('');
@@ -477,7 +478,7 @@ export function ComparisonsPageClient({
                                         'relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary/20',
                                         extendedAnalysis
                                             ? 'bg-primary'
-                                            : 'bg-surface-hover dark:bg-surface-hover-dark',
+                                            : 'bg-gray-300 dark:bg-gray-600',
                                     )}
                                 >
                                     <span
@@ -887,7 +888,9 @@ export function ComparisonsPageClient({
                                         <span className="text-border dark:text-border-dark">|</span>
                                         <span>{comparison.category}</span>
                                         <span className="text-border dark:text-border-dark">|</span>
-                                        <span>{formatComparisonDate(comparison.generated_at)}</span>
+                                        <span>
+                                            {formatComparisonDate(comparison.generated_at, locale)}
+                                        </span>
                                     </div>
                                     <p className="mt-2 text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2 leading-relaxed">
                                         {comparison.summary}
@@ -933,7 +936,9 @@ export function ComparisonsPageClient({
                             <ChevronLeft className="w-4 h-4" />
                         </Button>
                         <span className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                            {currentPage} / {totalPages}
+                            <bdi dir="ltr">
+                                {currentPage} / {totalPages}
+                            </bdi>
                         </span>
                         <Button
                             variant="ghost"

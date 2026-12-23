@@ -57,6 +57,8 @@ describe('agent card — what drives an Agent', () => {
         expect(agentLastRunStatusKey('cancelled')).toBe('lastRunCancelled');
         expect(agentLastRunStatusKey('dispatch-failed')).toBe('lastRunDispatchFailed');
         expect(agentLastRunStatusKey('recovered-stuck')).toBe('lastRunRecoveredStuck');
+        expect(agentLastRunStatusKey('budget-blocked')).toBe('lastRunBudgetBlocked');
+        expect(agentLastRunStatusKey('interrupted')).toBe('lastRunInterrupted');
         expect(agentLastRunStatusKey('weird')).toBeNull();
         expect(agentLastRunStatusKey(null)).toBeNull();
     });

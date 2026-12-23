@@ -223,7 +223,7 @@ interface AuthLayoutProps {
 	subtitle: string;
 	children: React.ReactNode;
 	formWidth?: string; // defaults to 'lg:w-1/2'
-	mLeft?: string; // defaults to 'lg:ml-10'
+	mLeft?: string; // defaults to 'lg:ms-10'
 	innerMaxWidth?: string; // defaults to 'max-w-md'
 }
 ```

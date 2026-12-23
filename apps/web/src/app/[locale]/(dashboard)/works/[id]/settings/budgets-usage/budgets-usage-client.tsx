@@ -10,9 +10,10 @@ import {
     ComboboxOptions,
 } from '@headlessui/react';
 import { toast } from 'sonner';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { createBudget, updateBudget, deleteBudget } from '@/app/actions/dashboard/budgets';
+import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import type { UsageSummary, WorkBudget, PerPluginSpend } from '@/lib/api/types-only';
 
 export interface BudgetEligiblePlugin {
@@ -54,6 +55,7 @@ export function BudgetsUsageClient({
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
     const tBreakdown = useTranslations('dashboard.workDetail.settings.budgets.spendByPlugin');
     const tExport = useTranslations('dashboard.workDetail.settings.budgets.export');
+    const locale = useLocale();
     const [isPending, startTransition] = useTransition();
     const [isExporting, setIsExporting] = useState(false);
 
@@ -68,7 +70,9 @@ export function BudgetsUsageClient({
 
     const currency = globalBudget?.currency ?? initialSummary?.currency ?? 'usd';
     const totalSpendCents = initialSummary?.totalSpendCents ?? 0;
-    const periodLabel = initialSummary?.periodLabel ?? 'this period';
+    const periodLabel = initialSummary
+        ? formatPeriodMonth(initialSummary.periodStart, locale)
+        : 'this period';
     // EW-602 review fix (lint): wrap perPlugin in useMemo so the
     // pluginSpendById useMemo below has stable deps. Otherwise the
     // `?? []` fallback creates a new array reference each render and
@@ -390,7 +394,7 @@ function GlobalCapForm({
                         onChange={(e) => setCapInput(e.target.value)}
                         disabled={disabled}
                         placeholder="50.00"
-                        className="mt-1 w-32 rounded-md border border-input-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
+                        className="mt-1 w-32 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
                     />
                 </label>
 
@@ -525,7 +529,7 @@ function PluginBudgetRow({
                 value={capInput}
                 onChange={(e) => setCapInput(e.target.value)}
                 disabled={disabled}
-                className="w-28 rounded-md border border-input-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
+                className="w-28 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
             />
 
             <label className="flex items-center gap-2 text-xs text-text dark:text-text-dark">
@@ -670,7 +674,7 @@ function PluginBudgetForm({
                                 <div
                                     className={cn(
                                         'flex min-h-9 items-center gap-2 rounded-md border px-2 py-1.5',
-                                        'border-input-border dark:border-border-dark',
+                                        'border-card-border dark:border-border-dark',
                                         'bg-input dark:bg-surface-secondary-dark',
                                         'focus-within:border-primary dark:focus-within:border-primary-dark',
                                         'focus-within:ring-2 focus-within:ring-primary/15',
@@ -770,7 +774,7 @@ function PluginBudgetForm({
                             onChange={(e) => setCapInput(e.target.value)}
                             disabled={disabled}
                             placeholder="20.00"
-                            className="mt-1 w-32 rounded-md border border-input-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
+                            className="mt-1 w-32 rounded-md border border-card-border dark:border-border-dark bg-input dark:bg-surface-secondary-dark px-2 py-1.5 text-sm text-text dark:text-text-dark"
                         />
                     </label>
                     <label className="flex items-center gap-2 text-sm text-text dark:text-text-dark mb-1.5">

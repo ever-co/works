@@ -1885,7 +1885,9 @@
                 "lastRunCancelled": "cancelled",
                 "lastRunDispatchFailed": "could not start",
                 "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "lastRunUnknown": "unknown",
+                "lastRunBudgetBlocked": "stopped by the budget",
+                "lastRunInterrupted": "interrupted"
             },
             "tabs": {
                 "dashboard": "Dashboard",
@@ -2082,6 +2084,54 @@
                     "propose": "Propose work",
                     "noop": "Do nothing",
                     "observe": "Observe only"
+                },
+                "form": {
+                    "identity": "Identity",
+                    "name": "Name",
+                    "jobTitle": "Title",
+                    "capabilities": "Capabilities",
+                    "runtime": "Runtime",
+                    "runtimeHint": "Model, cadence, and idle behavior for this Agent.",
+                    "aiProvider": "AI provider",
+                    "accountDefault": "Account default",
+                    "customProvider": "Enter a provider id…",
+                    "customProviderExample": "e.g. openrouter",
+                    "model": "Model",
+                    "modelHint": "Leave empty to use the provider default.",
+                    "modelNeedsProvider": "Pick an AI provider first.",
+                    "environment": "Environment",
+                    "environmentNone": "None (default)",
+                    "heartbeatCadence": "Heartbeat cadence",
+                    "heartbeatCadencePlaceholder": "manual or cron expression",
+                    "customCadence": "Enter a cron expression…",
+                    "idleBehavior": "Idle behavior",
+                    "skillContextTokens": "Skill context tokens",
+                    "pauseAfterFailures": "Pause after failures",
+                    "permissions": "Permissions",
+                    "permissionsHint": "Control what this Agent is allowed to do on its own.",
+                    "save": "Save settings",
+                    "mergePolicy": "Merge policy",
+                    "mergePolicyHint": "Whether this Agent may land the pull requests it opens, and under what conditions."
+                },
+                "cadence": {
+                    "manual": "Manual",
+                    "manualHint": "Only runs when you trigger it",
+                    "hourly": "Hourly",
+                    "everySixHours": "Every 6 hours",
+                    "daily": "Daily at 09:00",
+                    "weekly": "Weekly on Monday",
+                    "monthly": "Monthly on the 1st"
+                },
+                "toast": {
+                    "organizationSaved": "Organization settings saved",
+                    "organizationSaveFailed": "Could not save organization settings",
+                    "saved": "Agent settings saved",
+                    "saveFailed": "Could not save settings",
+                    "paused": "Agent paused",
+                    "pausedDuringRun": "Agent paused. The run in progress finishes first.",
+                    "activated": "Agent activated",
+                    "statusFailed": "Could not update status",
+                    "mergePolicySaveFailed": "Could not save the merge policy"
                 }
             },
             "guardrails": {
@@ -2350,7 +2400,7 @@
                     "none": "No access",
                     "scopes": {
                         "default": "platform",
-                        "tenant": "tenant",
+                        "tenant": "workspace",
                         "organization": "organization",
                         "work": "Work",
                         "agent": "agent"
@@ -2373,7 +2423,171 @@
                 }
             },
             "messageAgent": "Message {agent}",
-            "subTabsLabel": "Agents sections"
+            "subTabsLabel": "Agents sections",
+            "overview": {
+                "noTitle": "No title set",
+                "scope": "{scope} scope",
+                "defaultModel": "default model",
+                "heartbeat": "Heartbeat",
+                "manual": "Manual",
+                "idleBehavior": "Idle behavior",
+                "lastRun": "Last run",
+                "nextHeartbeat": "Next heartbeat",
+                "healthy": "Healthy",
+                "failing": "Recent runs are failing",
+                "errorCount": "{count, plural, one {# error} other {# errors}}",
+                "pausesAfter": "{count, plural, one {pauses after # consecutive failure} other {pauses after # consecutive failures}}",
+                "lastRunStatus": "last run {status}",
+                "capabilities": "Capabilities",
+                "capabilitiesEmpty": "No capabilities set yet."
+            },
+            "permissions": {
+                "canCreateAgents": "Create agents",
+                "canAssignTasks": "Assign tasks",
+                "canEditSkills": "Edit skills",
+                "canEditAgentFiles": "Edit instructions",
+                "canSpend": "Spend budget",
+                "canCommitToRepo": "Commit to repo",
+                "canOpenPullRequests": "Open pull requests",
+                "canCallExternalTools": "Call external tools"
+            },
+            "activity": {
+                "title": "Activity",
+                "total": "{count, plural, one {# run total} other {# runs total}}",
+                "loading": "Loading…",
+                "expand": "Expand",
+                "dateTime": "Date / Time",
+                "type": "Type",
+                "summary": "Summary",
+                "duration": "Duration",
+                "status": "Status",
+                "empty": "No activity yet. The Agent will record runs and status changes here once the dispatcher fires its first heartbeat.",
+                "noSummary": "(no summary)",
+                "cancel": "Cancel",
+                "loadingDetails": "Loading run details…",
+                "detailsFailed": "Could not load run details.",
+                "retry": "Retry",
+                "run": "Run",
+                "created": "Created",
+                "started": "Started",
+                "finished": "Finished",
+                "task": "Task",
+                "chatMessage": "Chat message",
+                "memorySession": "Memory session",
+                "error": "Error",
+                "steps": "Steps ({count})",
+                "stepsEmpty": "No step logs were recorded for this run.",
+                "metadata": "metadata",
+                "showing": "{total, plural, one {Showing {from} to {to} of # run} other {Showing {from} to {to} of # runs}}",
+                "page": "Page {page} of {pages}",
+                "previous": "Previous",
+                "next": "Next",
+                "events": {
+                    "created": "Created",
+                    "paused": "Paused",
+                    "resumed": "Resumed",
+                    "archived": "Archived",
+                    "unarchived": "Unarchived",
+                    "exported": "Exported",
+                    "imported": "Imported",
+                    "budgetExceeded": "Budget exceeded",
+                    "blockedOnCredential": "Blocked on a credential",
+                    "runHeld": "Run held",
+                    "runsReleased": "Runs released",
+                    "runCancelled": "Run cancelled",
+                    "runTriggered": "Run triggered",
+                    "taskAssigned": "Task assigned",
+                    "collaboratorEnabled": "Collaborator enabled",
+                    "collaboratorDisabled": "Collaborator disabled",
+                    "collaboratorRemoved": "Collaborator removed"
+                },
+                "eventLines": {
+                    "created": "Agent created <time></time>",
+                    "paused": "Agent paused <time></time>",
+                    "resumed": "Agent resumed <time></time>",
+                    "archived": "Agent archived <time></time>",
+                    "unarchived": "Agent unarchived <time></time>",
+                    "exported": "Agent exported <time></time>",
+                    "imported": "Agent imported <time></time>",
+                    "budgetExceeded": "Agent budget exceeded <time></time>",
+                    "blockedOnCredential": "Agent blocked on a credential <time></time>",
+                    "runHeld": "Agent run held <time></time>",
+                    "runsReleased": "Agent runs released <time></time>",
+                    "runCancelled": "Agent run cancelled <time></time>",
+                    "runTriggered": "Agent run triggered <time></time>",
+                    "taskAssigned": "Task assigned to the Agent <time></time>",
+                    "collaboratorEnabled": "Agent collaborator enabled <time></time>",
+                    "collaboratorDisabled": "Agent collaborator disabled <time></time>",
+                    "collaboratorRemoved": "Agent collaborator removed <time></time>",
+                    "other": "Agent event: {event} <time></time>"
+                }
+            },
+            "agentInbox": {
+                "title": "Inbox",
+                "summary": "{count, plural, one {Inbound and outbound email for this Agent. # message.} other {Inbound and outbound email for this Agent. # messages.}}",
+                "compose": "Compose",
+                "empty": "No messages yet. Assign an inbound email address to this Agent under Settings → Integrations → Emails to start receiving mail.",
+                "direction": "Direction",
+                "from": "From",
+                "to": "To",
+                "cc": "Cc",
+                "subject": "Subject",
+                "when": "When",
+                "status": "Status",
+                "message": "Message",
+                "optional": "(optional)",
+                "inboundShort": "in",
+                "outboundShort": "out",
+                "inbound": "inbound",
+                "outbound": "outbound",
+                "via": "via {provider}",
+                "back": "Back to inbox",
+                "bodyTitle": "Message body",
+                "sent": "Sent ✓ (provider id: {id})",
+                "send": "Send",
+                "sending": "Sending…",
+                "recipientsExample": "recipient@example.com, another@example.com",
+                "errors": {
+                    "recipientRequired": "At least one recipient is required.",
+                    "invalidTo": "Invalid recipient address: {address}",
+                    "invalidCc": "Invalid Cc address: {address}",
+                    "subjectRequired": "Subject is required.",
+                    "bodyRequired": "Message body is required.",
+                    "sendFailed": "Send failed. Please try again."
+                }
+            },
+            "skillBindings": {
+                "title": "Skills",
+                "count": "{count, plural, one {# active binding} other {# active bindings}}",
+                "empty": "No skills bound yet. Bind a Skill to this Agent from the Skills detail page.",
+                "priority": "priority {priority}",
+                "binding": "{target} binding",
+                "removeTitle": "Remove binding",
+                "remove": "Remove",
+                "targetAgent": "Agent"
+            },
+            "instructions": {
+                "conflict": "Another edit happened in parallel. Refresh to load the latest version, then re-apply your change.",
+                "saveFailed": "Save failed. Check your secret-scan, size cap (64 KB), or network and try again."
+            },
+            "createAgent": {
+                "titlePlaceholder": "Title (optional)",
+                "comingSoon": "{description} (coming soon)",
+                "scopeWithParent": "<strong>{scope}</strong> scope: <strong>{parent}</strong>",
+                "managerFailed": "Agent created, but setting its manager failed",
+                "teamFailed": "Agent created, but adding it to the Team failed",
+                "failed": "Failed to create Agent",
+                "scopeOnly": "<strong>{scope}</strong> scope"
+            },
+            "scorecardEditor": {
+                "removeMetric": "Remove {label}",
+                "removeUnnamedMetric": "Remove metric"
+            },
+            "templatesPage": {
+                "title": "Agent templates",
+                "back": "Agents",
+                "description": "Pre-built Agent shapes you can spin up in a click. Click “Use template” to open the New flow with the body pre-filled."
+            }
         },
         "runsPage": {
             "title": "Runs",
@@ -3462,6 +3676,7 @@
             "title": "Templates",
             "subtitle": "Pre-built starting points for Agents, Skills, and Tasks.",
             "empty": "No templates available yet.",
+            "all": "All ({count, number})",
             "useTemplate": "Use template",
             "browse": "Browse templates",
             "entity": {
@@ -4472,7 +4687,8 @@
                 "weekday": "{day, select, sun {Every Sunday} mon {Every Monday} tue {Every Tuesday} wed {Every Wednesday} thu {Every Thursday} fri {Every Friday} other {Every Saturday}}",
                 "weeksOn": "{weeks} on {days}",
                 "monthDay": "Monthly on day {day}",
-                "whenAt": "{when} at {time}"
+                "whenAt": "{when} at {time}",
+                "whenAtMinute": "{when} at minute {minute}"
             },
             "statuses": {
                 "active": "Active",
@@ -8086,7 +8302,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} one {# added} other {# added}} {updated, plural, =0 {} one {# updated} other {# updated}}"
                 }
             },
             "items": {
@@ -8380,6 +8596,97 @@
                     "saving": "Saving...",
                     "saveSuccess": "Source validation settings saved",
                     "saveFailed": "Failed to save source validation settings"
+                },
+                "import": {
+                    "button": "Import",
+                    "title": "Import items",
+                    "description": "Upload a CSV or Excel file. Nothing is written until you confirm the import.",
+                    "close": "Close",
+                    "dismiss": "Dismiss",
+                    "steps": {
+                        "upload": "Upload",
+                        "mapping": "Mapping",
+                        "preview": "Preview",
+                        "confirm": "Confirm",
+                        "results": "Results"
+                    },
+                    "cancel": "Cancel",
+                    "back": "Back",
+                    "continue": "Continue",
+                    "confirmImport": "Confirm Import",
+                    "done": "Done",
+                    "errors": {
+                        "fileType": "File must be .csv, .xls, or .xlsx",
+                        "validate": "Failed to validate file",
+                        "execute": "Failed to execute import",
+                        "sample": "Sample download failed",
+                        "sampleReason": "Sample download failed: {reason}",
+                        "request": "Request failed ({status})"
+                    },
+                    "upload": {
+                        "checking": "Reading and checking the file…",
+                        "drop": "Drag a CSV or Excel file here",
+                        "or": "or",
+                        "browse": "Browse file",
+                        "limit": "Max {count} rows per upload. CSV / XLSX / XLS only.",
+                        "sampleHint": "Need a starting point?",
+                        "sampleCsv": "Download sample CSV",
+                        "sampleExcel": "Download sample Excel",
+                        "downloadingCsv": "Downloading CSV…",
+                        "downloadingExcel": "Downloading Excel…"
+                    },
+                    "mapping": {
+                        "intro": "Map each column in your file to an item field. Required: <code>name</code>, <code>description</code>, <code>source_url</code>, and <code>category</code> (or <code>categories</code>).",
+                        "fileColumn": "File column",
+                        "itemField": "Item field",
+                        "skip": "(skip)",
+                        "alreadyMapped": "Already mapped"
+                    },
+                    "preview": {
+                        "total": "Total rows",
+                        "valid": "Valid",
+                        "invalid": "Invalid",
+                        "duplicates": "Duplicates",
+                        "note": "Nothing is written yet. You confirm the import in the next step.",
+                        "row": "Row",
+                        "status": "Status",
+                        "problems": "Errors / warnings",
+                        "rowValid": "Valid",
+                        "rowInvalid": "Invalid",
+                        "rowDuplicate": "Duplicate",
+                        "duplicateOf": "Duplicate of existing item",
+                        "firstRows": "Showing the first {shown} rows of {total}."
+                    },
+                    "confirm": {
+                        "intro": "Ready to import. Choose how duplicates and missing fields should be handled, then click <strong>{action}</strong>.",
+                        "duplicates": "Duplicate handling",
+                        "skip": "Skip duplicates (recommended)",
+                        "update": "Update existing items",
+                        "skipHint": "Duplicate rows to skip: {count}",
+                        "updateHint": "Existing items to overwrite: {count}",
+                        "status": "Default status for new items",
+                        "pending": "Pending",
+                        "published": "Published",
+                        "statusHint": "Applied to rows without an explicit status.",
+                        "summary": "Summary",
+                        "create": "Items to create: <value>{count}</value>",
+                        "createOrUpdate": "Items to create or update: <value>{count}</value>",
+                        "invalidRows": "Invalid rows to skip: <value>{count}</value>",
+                        "duplicateRows": "Duplicate rows to skip: <value>{count}</value>",
+                        "commitNote": "A single commit will be added to the data repository. If automatic approval is off, a pull request is opened instead."
+                    },
+                    "results": {
+                        "completed": "Import completed.",
+                        "created": "Created",
+                        "updated": "Updated",
+                        "skipped": "Skipped",
+                        "errors": "Errors",
+                        "prOpened": "Pull request #{number} opened",
+                        "prNote": "Items will appear after the pull request is merged.",
+                        "directCommit": "Items were committed directly to the main branch (automatic approval is on).",
+                        "rowErrors": "Per-row errors",
+                        "rowError": "<strong>Row {row}:</strong> {message}"
+                    }
                 }
             },
             "generator": {
@@ -9635,6 +9942,19 @@
                         "tooLong": "Identifiers can be at most {max} characters.",
                         "tooMany": "At most {max} identifiers per kind."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Item Import & Export",
+                    "description": "Bulk CSV / Excel import and export for items.",
+                    "intro": "Both are off by default. Turn them on to show the Export menu on the items page and the bulk import wizard.",
+                    "exportLabel": "Enable item export",
+                    "importLabel": "Enable item import",
+                    "maxRows": "Max rows per import upload",
+                    "maxRowsHelp": "Hard ceiling is {max}. Default is {standard}. Files above the limit are rejected before any write.",
+                    "save": "Save Settings",
+                    "saved": "Item import/export settings saved",
+                    "saveFailed": "Failed to save settings",
+                    "loadFailed": "Failed to load item import/export settings"
                 }
             },
             "deploy": {

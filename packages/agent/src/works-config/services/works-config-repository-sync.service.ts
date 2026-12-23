@@ -2,6 +2,7 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { WorkRepository } from '@src/database/repositories/work.repository';
 import { isAppWork } from '@src/works/app-work-guard';
+import { isNonFastForwardPushError } from '@src/utils/git-push.utils';
 import { GitFacadeService } from '@src/facades/git.facade';
 import { DataRepository } from '@src/generators/data-generator/data-repository';
 import type { User } from '@src/entities/user.entity';
@@ -145,7 +146,7 @@ export class WorksConfigRepositorySyncService {
         try {
             await this.gitFacade.push({ dir }, { userId, providerId, workId });
         } catch (error) {
-            if (!this.isNonFastForwardPushError(error)) {
+            if (!isNonFastForwardPushError(error)) {
                 throw error;
             }
 
@@ -158,14 +159,5 @@ export class WorksConfigRepositorySyncService {
             );
             await this.gitFacade.push({ dir, force: true }, { userId, providerId, workId });
         }
-    }
-
-    private isNonFastForwardPushError(error: unknown): boolean {
-        const message = error instanceof Error ? error.message : String(error);
-        return (
-            message.includes('not a simple fast-forward') ||
-            message.includes('non-fast-forward') ||
-            message.includes('fetch first')
-        );
     }
 }

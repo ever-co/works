@@ -3,6 +3,7 @@ import {
     type FleetGpuView,
     type FleetProcessView,
 } from '@ever-works/contracts';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 import { formatBytes } from '../machine/machine-actions.shared';
 
 /**
@@ -41,7 +42,7 @@ export function gpuParts(gpu: FleetGpuView): {
     const used = gpu.memUsedBytes;
     const memory =
         total !== null && used !== null
-            ? `${formatBytes(used)} / ${formatBytes(total)}`
+            ? isolateLeftToRight(`${formatBytes(used)} / ${formatBytes(total)}`)
             : total !== null
               ? formatBytes(total)
               : null;

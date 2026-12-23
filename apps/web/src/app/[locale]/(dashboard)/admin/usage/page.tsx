@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { adminUsageAPI, type AdminUsageResponse } from '@/lib/api/budgets';
+import { formatPeriodMonth } from '@/lib/api/credits.shared';
 import { authAPI } from '@/lib/api';
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ function formatCents(cents: number, currency = 'usd'): string {
  */
 export default async function AdminUsagePage() {
     const t = await getTranslations('dashboard.adminUsage');
+    const locale = await getLocale();
 
     // Security: defense-in-depth — when the profile DTO carries
     // `isPlatformAdmin`, short-circuit to notFound() for non-admins so
@@ -70,7 +72,9 @@ export default async function AdminUsagePage() {
                 <div className="rounded-sm p-5 bg-card dark:bg-surface-secondary-dark border border-card-border dark:border-border-dark">
                     <div className="flex items-baseline justify-between mb-4">
                         <p className="text-sm text-text-muted dark:text-text-muted-dark">
-                            {t('periodLabel', { period: data.periodLabel })}
+                            {t('periodLabel', {
+                                period: formatPeriodMonth(data.periodStart, locale),
+                            })}
                         </p>
                         <p className="text-sm font-medium text-text dark:text-text-dark">
                             {t('totalSpend', { amount: formatCents(data.totalSpendCents) })}

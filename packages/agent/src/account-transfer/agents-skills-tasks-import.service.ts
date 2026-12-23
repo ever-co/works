@@ -158,10 +158,15 @@ export class AgentsSkillsTasksImportService {
         if (options.importAgents && tail.agents?.length) {
             for (const envelope of tail.agents) {
                 try {
-                    await this.agentExport.importOne(userId, envelope as any, {
+                    const imported = await this.agentExport.importOne(userId, envelope as any, {
                         onConflict: options.onConflictAgent ?? 'rename',
                     });
                     summary.agents.imported += 1;
+                    // A part the Agent import left out is listed the way a Skill's
+                    // unrestored invocation slug is: the Agent itself counts as imported.
+                    for (const warning of imported.warnings) {
+                        summary.agents.errors.push(`${envelope.identity?.slug ?? '?'}: ${warning}`);
+                    }
                 } catch (err) {
                     const msg = err instanceof Error ? err.message : String(err);
                     if (msg.toLowerCase().includes('skip')) {

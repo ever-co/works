@@ -866,7 +866,7 @@ function CheckoutRow({
                     nodeName={node?.name ?? ''}
                 />
             ) : null}
-            <span className="ml-auto flex items-center gap-1">
+            <span className="ml-auto flex flex-wrap items-center justify-end gap-1">
                 {confirming ? (
                     <>
                         <span className="text-xs">

@@ -85,6 +85,10 @@ jest.mock('./item-health.service', () => ({ ItemHealthService: class {} }));
 jest.mock('./item-source-validation-scheduler.service', () => ({
     ItemSourceValidationSchedulerService: class {},
 }));
+jest.mock('./item-relations-fill.service', () => ({ ItemRelationsFillService: class {} }));
+jest.mock('../cache/distributed-task-lock.service', () => ({
+    DistributedTaskLockService: class {},
+}));
 jest.mock('./repository-management.service', () => ({
     RepositoryManagementService: class {},
 }));
@@ -167,6 +171,8 @@ import { GeneratorFormSchemaService } from './generator-form-schema.service';
 import { WorkWebsiteRepositoryStateService } from './work-website-repository-state.service';
 import { ItemHealthService } from './item-health.service';
 import { ItemSourceValidationSchedulerService } from './item-source-validation-scheduler.service';
+import { ItemRelationsFillService } from './item-relations-fill.service';
+import { DistributedTaskLockService } from '../cache/distributed-task-lock.service';
 import { RepositoryManagementService } from './repository-management.service';
 import { WorksConfigImportApplierService } from '@src/works-config/services/works-config-import-applier.service';
 import { WorksConfigImportPlannerService } from '@src/works-config/services/works-config-import-planner.service';
@@ -267,6 +273,10 @@ describe('WorkModule', () => {
             WorkTaxonomyService,
             ItemHealthService,
             ItemSourceValidationSchedulerService,
+            // Fills item relations without a regeneration; exported for the API's Works controller.
+            ItemRelationsFillService,
+            // Its one-fill-per-Work lock (internal, not exported).
+            DistributedTaskLockService,
             RepositoryManagementService,
             GeneratorFormSchemaService,
             WorksConfigImportPlannerService,
@@ -365,6 +375,8 @@ describe('WorkModule', () => {
                 AnonymousUserWorkCleanupService,
                 // Only WorkQueryService follows claim transfers.
                 WorkClaimTransferFollowService,
+                // Only ItemRelationsFillService takes this lock.
+                DistributedTaskLockService,
             ]);
             for (const provider of providers) {
                 // Check classes here. The quota factory and cleanup alias have separate checks.
@@ -386,7 +398,7 @@ describe('WorkModule', () => {
             expect(exports).toContain(TemplateCatalogModule);
         });
 
-        it('keeps the exports list at the documented 38-entry shape (35 services + 3 re-exported modules)', () => {
+        it('keeps the exports list at the documented 39-entry shape (36 services + 3 re-exported modules)', () => {
             // Bumped to 28 with the PlatformSyncSecretService resurrection for
             // EW-120 dual-mode (pull/push/disabled) Activity Feed sync.
             // Bumped to 29 with AnonymousUserCleanupService for EW-617 G2
@@ -403,7 +415,8 @@ describe('WorkModule', () => {
             // CampaignsModule can pin `gtm-pipeline` on a campaign Work.
             // Bumped to 36 with WorkSourceRepositoryRefreshService (follow a moved repository).
             // WorkSiService is public. ReleaseStore belongs to this module only.
-            expect(meta('exports')).toHaveLength(38);
+            // Bumped to 39 with ItemRelationsFillService (fill item relations on demand).
+            expect(meta('exports')).toHaveLength(39);
         });
 
         it('does NOT re-export DatabaseModule (callers must import it explicitly when they need entities/repositories)', () => {

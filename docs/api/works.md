@@ -77,6 +77,20 @@ curl -X POST http://localhost:3100/api/works/:id/generate \
 | `POST` | `/api/works/:id/update-item`         | Update item metadata                  |
 | `POST` | `/api/extract-item-details`          | Extract item details from a URL       |
 | `POST` | `/api/works/:id/bulk-capture-images` | Capture screenshots for items in bulk |
+| `POST` | `/api/works/:id/fill-relations`      | Add relations to existing items       |
+
+### Fill Item Relations
+
+`POST /api/works/:id/fill-relations` reads each item's own page and adds the links to other products that page states ("alternative to", "integrates with", "built on"...). Nothing else in the items changes, and relations they already have stay as written.
+
+```bash
+curl -X POST http://localhost:3100/api/works/:id/fill-relations \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{ "limit": 10 }'
+```
+
+All fields are optional: `item_slugs` (only these items), `mode` (`missing`, the default, reads items without relations; `all` also reads items that have some) and `limit` (the most items to read). It answers `202` with `{ "status": "started", "message": "..." }` and runs in the background; the work's activity log shows the result. Returns `409` while the work is generating or another fill of it runs.
 
 ## Repository Operations
 
