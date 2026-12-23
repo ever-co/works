@@ -13,6 +13,7 @@ import {
     type ExportedTask,
 } from './agents-skills-tasks-types';
 import { taskLossLines, type ImportedTask } from './imported-task-losses';
+import { inOldNumberOrder } from './restored-task';
 
 /** Per-Task isolation override values (drop-if-unrecognized on import). */
 const TASK_ISOLATION_MODES: readonly string[] = ['on', 'off'];
@@ -287,7 +288,7 @@ export class AgentsSkillsTasksImportService {
         // The importer creates each Task at tenant scope (no
         // missionId/ideaId/workId).
         const importedTasks: ImportedTask[] = [];
-        for (const task of tasks) {
+        for (const task of inOldNumberOrder(tasks)) {
             try {
                 // User-authored Task settings round-trip with the same
                 // posture as every other imported field: `null` means
