@@ -77,6 +77,14 @@ Set a `heartbeatCadence` (a cron expression, or `manual`) and the Agent wakes on
 
 A tick with assigned work, **Run now**, and Task or chat runs always behave like `propose`, whatever the setting. This is the loop that makes Ever Works _keep going_.
 
+### Choosing the schedule
+
+**Heartbeat cadence** on the Agent's **Settings** tab offers **Manual**, **Hourly**, **Every 6 hours**, **Daily at 09:00**, **Weekly on Monday** and **Monthly on the 1st**, and accepts any other five-field cron expression. Times are UTC.
+
+- **It needs an upcoming time.** A schedule with none in the next 400 days, such as `0 9 30 2 *` (30 February), is refused when you save it, and the API answers `400`.
+- **A change during a run waits for the run.** The Agent takes its next heartbeat from the new schedule when the run ends.
+- **A schedule that runs out pauses the Agent.** Once no upcoming time is left, the Agent is paused, and its **Activity** shows the pause. Choose another schedule, then resume it.
+
 ### Agents without a heartbeat, and the last run
 
 A heartbeat is optional. Many Agents have none on purpose — for example Agents that work through **recurring Tasks** (heartbeat runs execute on the cloud worker, never on a fleet computer, while a recurring Task can run anywhere). The Agent card on the Agents tab says what drives each Agent:
