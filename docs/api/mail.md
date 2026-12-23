@@ -15,6 +15,8 @@ The mail system handles all transactional email delivery for the platform, suppo
 apps/api/src/mail/
   mail.service.ts                   # Event listeners and email orchestration
   mail.module.ts                    # Module config (SMTP, Resend, templates)
+  email-locale.ts                   # The languages an email can be written in
+  email-texts.ts                    # Fills the sentences of an email in one language
   templates.ts                      # Template dir resolution + packaging checks
   types.ts                          # SendMailOptions interface
   providers/
@@ -35,6 +37,7 @@ apps/api/src/templates/
   organization-invitation.hbs       # Organization invitation
   budget-alert.hbs                  # Budget threshold alert
   notification.hbs                  # Notification and trial-ending email
+  texts/<locale>.json               # The sentences of every email, one file per language
 ```
 
 ## Mail Providers
@@ -84,6 +87,9 @@ variable missing from the context fails the send. All templates receive common b
 }
 ```
 
+They also receive `text` (the finished sentences of the email in one language), `lang` and `rtl`. See
+[Languages](#languages).
+
 ### Available Templates
 
 | Template                  | Event                         | Additional Context                                                                                                              |
@@ -107,6 +113,29 @@ A `--` event means a direct call: `organization-invitation` from `MailService.se
 `MailService.sendTrialEndingEmail()`, and `account-deletion` and `account-deleted` from `AccountDeletionMailer`
 (`apps/api/src/account-deletion/`).
 
+## Languages
+
+Every email is written in the language stored for the account it goes to (`users.locale`), one of the
+[21 languages of the web app](../environment-variables.md). Arabic and Hebrew are written from right to left, and
+dates, amounts and lengths of time follow the language.
+
+The language is stored:
+
+- when an account is created or signs in from the web app, which sends the language of the page in the `x-ever-locale`
+  header. Another client may send the same header; one that sends none changes nothing.
+- when a signed-in person picks another language in **Settings → Preferences** or in the language menu.
+- with `locale` in [`PUT /api/auth/profile`](./authentication.md#profile).
+
+| Case                                                   | Language of the email                                    |
+| ------------------------------------------------------ | -------------------------------------------------------- |
+| Password reset or sign-in link, no language stored yet | The language of the page that asked for it, else English |
+| An invitation to an address that has an account        | The language of that account                             |
+| An invitation to an address without an account         | English                                                  |
+| No language stored, or one the web app does not have   | English                                                  |
+
+The title and message of a notification come from the code that raises it and stay in English. Only the email around
+them is translated.
+
 ## Event-Driven Delivery
 
 The `MailService` subscribes to domain events using `@OnEvent()`:
@@ -114,11 +143,17 @@ The `MailService` subscribes to domain events using `@OnEvent()`:
 ```typescript
 @OnEvent(UserCreatedEvent.EVENT_NAME)
 async sendSignupConfirmation(data: UserCreatedEvent): Promise<void> {
+  const locale = pickEmailLocale(data.user.locale);
+  const written = this.writtenIn('signup-confirmation', locale, {
+    firstName: data.user.username,
+    confirmationUrl: data.confirmationUrl,
+    confirmationToken: data.confirmationToken,
+  });
   await this.mailerService.sendMail({
     to: data.user.email,
-    subject: `Confirm your ${appName} account`,
+    subject: written.subject,
     template: 'signup-confirmation',
-    context: { ...brandingContext, firstName: data.user.username, ... },
+    context: written.context,
   });
 }
 ```
@@ -151,12 +186,19 @@ fails the image build unless every source template reached `dist/templates`.
 
 ## Adding a New Template
 
-1. Create a `.hbs` file in `apps/api/src/templates/`:
+1. Create a `.hbs` file in `apps/api/src/templates/`. Its sentences come from `text`, its values from the context:
 
     ```handlebars
-    <h1>Hello {{firstName}},</h1>
-    <p>Your notification from {{appName}}.</p>
-    <p>&copy; {{currentYear}} {{companyOwner}}</p>
+    <html lang='{{lang}}'{{#if rtl}} dir='rtl'{{/if}}>
+    	<head><title>{{{text.title}}}</title></head>
+    	<body>
+    		<div class='container'{{#if rtl}} dir='rtl'{{/if}}>
+    			<h1>{{{text.heading}}}</h1>
+    			<a href='{{actionUrl}}'>{{{text.button}}}</a>
+    			<p>{{{text.copyright}}}</p>
+    		</div>
+    	</body>
+    </html>
     ```
 
     Then register its slug in `KNOWN_EMAIL_TEMPLATES`
@@ -165,23 +207,45 @@ fails the image build unless every source template reached `dist/templates`.
     fails the suite — that registry is what the boot-time check and the API
     Dockerfile's packaging gate compare against.
 
-2. Define a new event class in `apps/api/src/events/`.
+2. Add the slug to `TRANSLATED_EMAIL_TEMPLATES` (`apps/api/src/mail/email-texts.ts`) and a section with the same name
+   to every file in `apps/api/src/templates/texts/`:
 
-3. Add an `@OnEvent()` handler in `MailService`:
+    ```json
+    "my-new-template": {
+    	"subject": "News from {appName}",
+    	"heading": "Hello {firstName}",
+    	"headingNoName": "Hello",
+    	"button": "Open",
+    	"copyright": "© {currentYear} {companyOwner} All rights reserved."
+    }
+    ```
+
+    `subject` is the subject line and, unless there is a `title`, the page title. A sentence whose key ends in `NoName`
+    is used when the person has no name. `email-texts.spec.ts` fails when a language misses a sentence, when a value in
+    braces differs from the English one, and when a template uses a sentence that is not there.
+
+3. Define a new event class in `apps/api/src/events/`.
+
+4. Add an `@OnEvent()` handler in `MailService`:
 
     ```typescript
     @OnEvent(MyNewEvent.EVENT_NAME)
     async sendMyNewEmail(data: MyNewEvent): Promise<void> {
+      const locale = pickEmailLocale(data.user.locale);
+      const written = this.writtenIn('my-new-template', locale, {
+        firstName: data.user.username,
+        actionUrl: data.actionUrl,
+      });
       await this.mailerService.sendMail({
         to: data.user.email,
-        subject: 'My Subject',
+        subject: written.subject,
         template: 'my-new-template',
-        context: { ...this.getBrandingContext(), ...data },
+        context: written.context,
       });
     }
     ```
 
-4. Emit the event from your service:
+5. Emit the event from your service:
 
     ```typescript
     this.eventEmitter.emit(MyNewEvent.EVENT_NAME, new MyNewEvent({ ... }));
