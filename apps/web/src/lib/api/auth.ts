@@ -348,6 +348,16 @@ export const authAPI = {
         });
     },
 
+    /** Stores the person's language on their own account, whatever workspace the page shows. */
+    updateLanguage: async (locale: string, signal: AbortSignal) => {
+        return serverFetch<AuthResponse['user']>('/auth/profile', {
+            method: 'PUT',
+            body: JSON.stringify({ locale }),
+            publicRouteScope: 'personal',
+            signal,
+        });
+    },
+
     // OAuth URLs
     //
     // The API server mints the CSRF state nonce and returns it alongside the
