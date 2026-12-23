@@ -3816,7 +3816,8 @@
                 "description": "完全フォーク: メタデータと、却下されていないアイデア（保留中として）をコピーします。Works は複製されず、コピー元に紐付けられたままです。",
                 "titleLabel": "新しいミッションのタイトル（任意）",
                 "cancel": "キャンセル",
-                "confirm": "ミッションを複製"
+                "confirm": "ミッションを複製",
+                "copyOf": "{title} のコピー"
             },
             "completeDialog": {
                 "title": "このミッションを完了",
@@ -3860,7 +3861,8 @@
                     "tasks-filed": "ミッションの App Works または Repository Works にタスクを登録しました。",
                     "no-tasks": "ミッションの App Works または Repository Works に登録する新しいものはありません。",
                     "spawned-and-tasks-filed": "新しいアイデアを生成し、ミッションの App Works または Repository Works にタスクを登録しました。"
-                }
+                },
+                "runNowStatus": "今すぐ実行: {status}"
             },
             "goals": {
                 "title": "ゴール",

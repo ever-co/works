@@ -3847,7 +3847,8 @@
                 "description": "Fork complet : copie les métadonnées + les Idées non écartées (au statut En attente). Les Works ne sont PAS clonés : ils restent attachés à la source.",
                 "titleLabel": "Titre de la nouvelle Mission (facultatif)",
                 "cancel": "Annuler",
-                "confirm": "Cloner la Mission"
+                "confirm": "Cloner la Mission",
+                "copyOf": "Copie de {title}"
             },
             "completeDialog": {
                 "title": "Terminer cette Mission",
@@ -3891,7 +3892,8 @@
                     "tasks-filed": "Tâches créées sur les App Works ou Repository Works de la Mission.",
                     "no-tasks": "Rien de nouveau à créer sur les App Works ou Repository Works de la Mission.",
                     "spawned-and-tasks-filed": "Nouvelles Idées générées et Tâches créées sur les App Works ou Repository Works de la Mission."
-                }
+                },
+                "runNowStatus": "Exécuter maintenant : {status}"
             },
             "goals": {
                 "title": "Objectifs",

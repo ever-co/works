@@ -3847,7 +3847,8 @@
                 "description": "פורק מלא: מעתיק את המטא-נתונים ואת הרעיונות שלא נדחו (במצב בהמתנה). ה-Works לא משוכפלים: הם נשארים מחוברים ליוזמת המקור.",
                 "titleLabel": "כותרת ליוזמה החדשה (לא חובה)",
                 "cancel": "ביטול",
-                "confirm": "שכפל יוזמה"
+                "confirm": "שכפל יוזמה",
+                "copyOf": "עותק של {title}"
             },
             "completeDialog": {
                 "title": "סיום היוזמה הזו",
@@ -3891,7 +3892,8 @@
                     "tasks-filed": "משימות תויקו ב-App Works או ב-Repository Works של המשימה.",
                     "no-tasks": "אין שום דבר חדש לתייק ב-App Works או ב-Repository Works של המשימה.",
                     "spawned-and-tasks-filed": "נוצרו רעיונות חדשים ומשימות תויקו ב-App Works או ב-Repository Works של המשימה."
-                }
+                },
+                "runNowStatus": "הרצה עכשיו: {status}"
             },
             "goals": {
                 "title": "יעדים",

@@ -3816,7 +3816,8 @@
                 "description": "Bản fork đầy đủ: sao chép siêu dữ liệu và các Ý tưởng chưa bị loại bỏ (ở trạng thái Đang chờ). Works KHÔNG được nhân bản, chúng vẫn được đính kèm vào Sứ mệnh gốc.",
                 "titleLabel": "Tiêu đề cho Sứ mệnh mới (không bắt buộc)",
                 "cancel": "Hủy",
-                "confirm": "Nhân bản Sứ mệnh"
+                "confirm": "Nhân bản Sứ mệnh",
+                "copyOf": "Bản sao của {title}"
             },
             "completeDialog": {
                 "title": "Hoàn thành Sứ mệnh này",
@@ -3860,7 +3861,8 @@
                     "tasks-filed": "Đã ghi các tác vụ vào App Works hoặc Repository Works của Nhiệm vụ.",
                     "no-tasks": "Không có gì mới để ghi vào App Works hoặc Repository Works của Nhiệm vụ.",
                     "spawned-and-tasks-filed": "Đã tạo Ý tưởng mới và ghi các tác vụ vào App Works hoặc Repository Works của Nhiệm vụ."
-                }
+                },
+                "runNowStatus": "Chạy ngay: {status}"
             },
             "goals": {
                 "title": "Mục tiêu",

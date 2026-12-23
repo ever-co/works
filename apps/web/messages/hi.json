@@ -3816,7 +3816,8 @@
                 "description": "पूर्ण फ़ोर्क: मेटाडेटा और खारिज न किए गए आइडिया (लंबित के रूप में) कॉपी करता है। Works क्लोन नहीं किए जाते: वे स्रोत मिशन से जुड़े रहते हैं।",
                 "titleLabel": "नए मिशन का शीर्षक (वैकल्पिक)",
                 "cancel": "रद्द करें",
-                "confirm": "मिशन क्लोन करें"
+                "confirm": "मिशन क्लोन करें",
+                "copyOf": "{title} की कॉपी"
             },
             "completeDialog": {
                 "title": "इस मिशन को पूरा करें",
@@ -3860,7 +3861,8 @@
                     "tasks-filed": "Mission के App या Repository Works पर Tasks दर्ज किए गए।",
                     "no-tasks": "Mission के App या Repository Works पर दर्ज करने के लिए कुछ नया नहीं है।",
                     "spawned-and-tasks-filed": "नए Ideas बनाए गए और Mission के App या Repository Works पर Tasks दर्ज किए गए।"
-                }
+                },
+                "runNowStatus": "अभी चलाएँ: {status}"
             },
             "goals": {
                 "title": "लक्ष्य",

@@ -3816,7 +3816,8 @@
                 "description": "ฟอร์กแบบเต็ม: คัดลอกเมทาดาทาและไอเดียที่ไม่ได้ถูกปฏิเสธ (ในสถานะรอดำเนินการ) Works จะไม่ถูกโคลน และยังคงแนบอยู่กับภารกิจต้นทาง",
                 "titleLabel": "ชื่อของภารกิจใหม่ (ไม่บังคับ)",
                 "cancel": "ยกเลิก",
-                "confirm": "โคลนภารกิจ"
+                "confirm": "โคลนภารกิจ",
+                "copyOf": "สำเนาของ {title}"
             },
             "completeDialog": {
                 "title": "ทำภารกิจนี้ให้เสร็จสิ้น",
@@ -3860,7 +3861,8 @@
                     "tasks-filed": "บันทึกงานลงใน App Works หรือ Repository Works ของภารกิจแล้ว",
                     "no-tasks": "ไม่มีอะไรใหม่ให้บันทึกใน App Works หรือ Repository Works ของภารกิจ",
                     "spawned-and-tasks-filed": "สร้างไอเดียใหม่และบันทึกงานลงใน App Works หรือ Repository Works ของภารกิจแล้ว"
-                }
+                },
+                "runNowStatus": "รันตอนนี้: {status}"
             },
             "goals": {
                 "title": "เป้าหมาย",

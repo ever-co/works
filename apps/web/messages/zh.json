@@ -3816,7 +3816,8 @@
                 "description": "完整复刻：复制元数据和未忽略的想法（设为待定）。Works 不会被复制，仍关联在源使命上。",
                 "titleLabel": "新使命的标题（可选）",
                 "cancel": "取消",
-                "confirm": "复制使命"
+                "confirm": "复制使命",
+                "copyOf": "{title} 的副本"
             },
             "completeDialog": {
                 "title": "完成此使命",
@@ -3860,7 +3861,8 @@
                     "tasks-filed": "已在该任务的 App Works 或 Repository Works 上录入任务。",
                     "no-tasks": "该任务的 App Works 或 Repository Works 上没有可录入的新内容。",
                     "spawned-and-tasks-filed": "已生成新的创意，并在该任务的 App Works 或 Repository Works 上录入任务。"
-                }
+                },
+                "runNowStatus": "立即运行：{status}"
             },
             "goals": {
                 "title": "目标",

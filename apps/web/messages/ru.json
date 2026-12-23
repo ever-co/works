@@ -3816,7 +3816,8 @@
                 "description": "Полный форк: копирует метаданные и неотклонённые Идеи (как ожидающие). Works НЕ клонируются: они остаются прикреплёнными к исходной Миссии.",
                 "titleLabel": "Заголовок новой Миссии (необязательно)",
                 "cancel": "Отмена",
-                "confirm": "Клонировать Миссию"
+                "confirm": "Клонировать Миссию",
+                "copyOf": "Копия: {title}"
             },
             "completeDialog": {
                 "title": "Завершить эту Миссию",
@@ -3860,7 +3861,8 @@
                     "tasks-filed": "Задачи созданы в App Works или Repository Works миссии.",
                     "no-tasks": "Нечего нового создать в App Works или Repository Works миссии.",
                     "spawned-and-tasks-filed": "Созданы новые идеи и задачи в App Works или Repository Works миссии."
-                }
+                },
+                "runNowStatus": "Запустить сейчас: {status}"
             },
             "goals": {
                 "title": "Цели",

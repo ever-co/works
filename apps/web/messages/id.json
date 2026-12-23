@@ -3816,7 +3816,8 @@
                 "description": "Fork Penuh: menyalin metadata dan Ide yang tidak ditolak (sebagai Menunggu). Works TIDAK dikloning: Works tetap terlampir pada Misi sumber.",
                 "titleLabel": "Judul untuk Misi baru (opsional)",
                 "cancel": "Batal",
-                "confirm": "Kloning Misi"
+                "confirm": "Kloning Misi",
+                "copyOf": "Salinan {title}"
             },
             "completeDialog": {
                 "title": "Selesaikan Misi ini",
@@ -3860,7 +3861,8 @@
                     "tasks-filed": "Tugas dicatat di App Works atau Repository Works Misi.",
                     "no-tasks": "Tidak ada hal baru untuk dicatat di App Works atau Repository Works Misi.",
                     "spawned-and-tasks-filed": "Ide baru dibuat dan Tugas dicatat di App Works atau Repository Works Misi."
-                }
+                },
+                "runNowStatus": "Jalankan sekarang: {status}"
             },
             "goals": {
                 "title": "Sasaran",

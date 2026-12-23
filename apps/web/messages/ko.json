@@ -3816,7 +3816,8 @@
                 "description": "전체 포크: 메타데이터와 거절되지 않은 아이디어(대기 중 상태로)를 복사합니다. Works는 복제되지 않으며 원본에 연결된 상태로 남습니다.",
                 "titleLabel": "새 미션의 제목(선택 사항)",
                 "cancel": "취소",
-                "confirm": "미션 복제"
+                "confirm": "미션 복제",
+                "copyOf": "{title} 사본"
             },
             "completeDialog": {
                 "title": "이 미션 완료",
@@ -3860,7 +3861,8 @@
                     "tasks-filed": "미션의 App Works 또는 Repository Works에 작업을 등록했습니다.",
                     "no-tasks": "미션의 App Works 또는 Repository Works에 등록할 새 항목이 없습니다.",
                     "spawned-and-tasks-filed": "새 아이디어를 생성하고 미션의 App Works 또는 Repository Works에 작업을 등록했습니다."
-                }
+                },
+                "runNowStatus": "지금 실행: {status}"
             },
             "goals": {
                 "title": "목표",

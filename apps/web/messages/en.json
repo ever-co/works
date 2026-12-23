@@ -4062,7 +4062,8 @@
                 "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
                 "titleLabel": "Title for the new Mission (optional)",
                 "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "confirm": "Clone Mission",
+                "copyOf": "Copy of {title}"
             },
             "completeDialog": {
                 "title": "Complete this Mission",
@@ -4106,7 +4107,8 @@
                     "tasks-filed": "Tasks filed on the Mission’s App or Repository Works.",
                     "no-tasks": "Nothing new to file on the Mission’s App or Repository Works.",
                     "spawned-and-tasks-filed": "New Ideas spawned and Tasks filed on the Mission’s App or Repository Works."
-                }
+                },
+                "runNowStatus": "Run now: {status}"
             },
             "goals": {
                 "title": "Goals",

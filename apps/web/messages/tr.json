@@ -3816,7 +3816,8 @@
                 "description": "Tam çatal: meta verileri ve reddedilmemiş Fikirleri (Beklemede durumunda) kopyalar. Works klonlanmaz: kaynak Misyona ekli kalır.",
                 "titleLabel": "Yeni Misyonun başlığı (isteğe bağlı)",
                 "cancel": "İptal",
-                "confirm": "Misyonu klonla"
+                "confirm": "Misyonu klonla",
+                "copyOf": "{title} kopyası"
             },
             "completeDialog": {
                 "title": "Bu Misyonu tamamla",
@@ -3860,7 +3861,8 @@
                     "tasks-filed": "Görevin App Works veya Repository Works’üne işler kaydedildi.",
                     "no-tasks": "Görevin App Works veya Repository Works’üne kaydedilecek yeni bir şey yok.",
                     "spawned-and-tasks-filed": "Yeni Fikirler oluşturuldu ve Görevin App Works veya Repository Works’üne işler kaydedildi."
-                }
+                },
+                "runNowStatus": "Şimdi çalıştır: {status}"
             },
             "goals": {
                 "title": "Hedefler",

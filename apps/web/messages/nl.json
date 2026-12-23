@@ -3816,7 +3816,8 @@
                 "description": "Volledige fork: kopieert de metadata en de niet-afgewezen Ideeën (als In afwachting). Works worden NIET gekloond: ze blijven gekoppeld aan de bron.",
                 "titleLabel": "Titel voor de nieuwe Missie (optioneel)",
                 "cancel": "Annuleren",
-                "confirm": "Missie klonen"
+                "confirm": "Missie klonen",
+                "copyOf": "Kopie van {title}"
             },
             "completeDialog": {
                 "title": "Deze Missie voltooien",
@@ -3860,7 +3861,8 @@
                     "tasks-filed": "Taken aangemaakt op de App Works of Repository Works van de Missie.",
                     "no-tasks": "Niets nieuws om aan te maken op de App Works of Repository Works van de Missie.",
                     "spawned-and-tasks-filed": "Nieuwe Ideeën gegenereerd en Taken aangemaakt op de App Works of Repository Works van de Missie."
-                }
+                },
+                "runNowStatus": "Nu uitvoeren: {status}"
             },
             "goals": {
                 "title": "Doelen",

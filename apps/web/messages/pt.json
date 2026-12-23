@@ -3816,7 +3816,8 @@
                 "description": "Fork completo: copia os metadados + as Ideias não descartadas (como Pendentes). Os Works NÃO são clonados: continuam anexados à origem.",
                 "titleLabel": "Título da nova Missão (opcional)",
                 "cancel": "Cancelar",
-                "confirm": "Clonar Missão"
+                "confirm": "Clonar Missão",
+                "copyOf": "Cópia de {title}"
             },
             "completeDialog": {
                 "title": "Concluir esta Missão",
@@ -3860,7 +3861,8 @@
                     "tasks-filed": "Tarefas registradas nos App Works ou Repository Works da Missão.",
                     "no-tasks": "Nada novo para registrar nos App Works ou Repository Works da Missão.",
                     "spawned-and-tasks-filed": "Novas Ideias geradas e Tarefas registradas nos App Works ou Repository Works da Missão."
-                }
+                },
+                "runNowStatus": "Executar agora: {status}"
             },
             "goals": {
                 "title": "Objetivos",
