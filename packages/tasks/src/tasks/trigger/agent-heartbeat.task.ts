@@ -180,6 +180,25 @@ async function claimedAgain(runs: AgentRunRepository, runId: string | undefined)
 }
 
 /**
+ * Ends a failed run. A write the database refuses every time must not keep
+ * the Agent from being released and its failure from being counted, so the
+ * hook goes on as before.
+ */
+async function endFailedRun(
+    runs: AgentRunRepository,
+    runId: string,
+    message: string,
+): Promise<void> {
+    try {
+        await runs.markFailed(runId, message);
+    } catch (err) {
+        heartbeatLogger.warn(
+            `Could not mark run ${runId} failed; releasing its Agent anyway: ${err}`,
+        );
+    }
+}
+
+/**
  * True when a later heartbeat or "Run now" claimed the Agent of this run,
  * however that claim ended. Asked when the run starts: the run no longer
  * holds its Agent then, and calling a model would pay for a second heartbeat
@@ -250,7 +269,7 @@ export const agentHeartbeatTask = task<'agent-heartbeat', AgentHeartbeatPayload>
                 // running after the release put the Agent back to `running` with
                 // nothing left to end it, until the stuck sweep.
                 if (run && (run.status === 'queued' || run.status === 'running')) {
-                    await runs.markFailed(run.id, message);
+                    await endFailedRun(runs, run.id, message);
                 }
 
                 const reclaimed = await claimedAgain(runs, run?.id);
