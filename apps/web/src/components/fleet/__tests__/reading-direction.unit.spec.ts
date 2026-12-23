@@ -68,3 +68,40 @@ describe('Sides of the Fleet pages', () => {
         expect(centered).toEqual([]);
     });
 });
+
+/**
+ * Inside a sentence no element can carry the direction, so the text itself
+ * does: the invisible mark U+200E on both sides of the value keeps the slash of
+ * `/srv/garden` in front.
+ */
+const MACHINE_VALUE = /(.?)\{(?:path|folder|command|url|root|flags?)\}(.?)/g;
+const LEFT_TO_RIGHT_MARK = '\u200e';
+
+function sentences(node: object, path: string): Array<{ key: string; text: string }> {
+    return Object.entries(node).flatMap(([name, value]) => {
+        const key = `${path}.${name}`;
+        return typeof value === 'string' ? [{ key, text: value }] : sentences(value, key);
+    });
+}
+
+describe.each(['ar', 'he'])('Machine text inside a sentence (%s)', (locale) => {
+    const bundle = JSON.parse(
+        readFileSync(join(process.cwd(), 'messages', `${locale}.json`), 'utf8'),
+    );
+    const values = sentences(bundle.fleet, 'fleet').flatMap(({ key, text }) =>
+        [...text.matchAll(MACHINE_VALUE)].map((match) => ({
+            key,
+            before: match[1],
+            after: match[2],
+        })),
+    );
+
+    it('stands between two left-to-right marks', () => {
+        const bare = values.filter(
+            ({ before, after }) => before !== LEFT_TO_RIGHT_MARK || after !== LEFT_TO_RIGHT_MARK,
+        );
+
+        expect(values.length).toBeGreaterThan(15);
+        expect(bare).toEqual([]);
+    });
+});

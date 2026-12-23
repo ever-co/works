@@ -15529,9 +15529,9 @@
             },
             "checkout": {
                 "label": "עותק עבודה",
-                "worktree": "worktree חדש של {path} על {branch}",
-                "worktreeNoBranch": "worktree חדש של {path}",
-                "existing": "{path} עצמו",
+                "worktree": "worktree חדש של ‎{path}‎ על {branch}",
+                "worktreeNoBranch": "worktree חדש של ‎{path}‎",
+                "existing": "‎{path}‎ עצמו",
                 "clone": "שכפול חדש של {repository}",
                 "noMatching": "ב-{node} אין עדיין עותק עבודה של {repository}. שכפול חדש ייצור אחד.",
                 "noRepository": "ל-Work של המשימה הזו אין מאגר: התחילו בעותק עבודה במחשב או בתיקיית הבית.",
@@ -15563,7 +15563,7 @@
         "sessionGit": {
             "gitLine": {
                 "noCheckout": "לא בעותק עבודה",
-                "worktreeOf": "worktree של {folder}",
+                "worktreeOf": "worktree של ‎{folder}‎",
                 "folderGone": "התיקייה כבר לא קיימת",
                 "worktreeRemoved": "ה-worktree הוסר · הענף {branch} נשמר"
             },
@@ -15919,8 +15919,8 @@
                 "lostFiles": "{count, plural, one {קובץ אחד ללא קומיט} two {שני קבצים ללא קומיט} other {# קבצים ללא קומיט}}",
                 "lostCommits": "{count, plural, one {קומיט אחד שלא נמצא באף מאגר מרוחק} two {שני קומיטים שלא נמצאים באף מאגר מרוחק} other {# קומיטים שלא נמצאים באף מאגר מרוחק}}",
                 "and": " וגם ",
-                "cleanSummary": "למחוק את {path}? שום דבר לא יאבד.",
-                "forgetSummary": "להסיר את {path} מהרשימה? התיקייה עצמה לא תשתנה.",
+                "cleanSummary": "למחוק את ‎{path}‎? שום דבר לא יאבד.",
+                "forgetSummary": "להסיר את ‎{path}‎ מהרשימה? התיקייה עצמה לא תשתנה.",
                 "typeName": "הקלידו {name} לאישור.",
                 "cancel": "ביטול",
                 "delete": "מחק",
@@ -16238,8 +16238,8 @@
                 "unsupportedKind": "עוד לא זמין לסוג הזה של מחשב"
             },
             "bytes": "{bytes} בחיבור הזה",
-            "missing": "כבוי: ‎{flags}",
-            "missingTooltip": "כדי להפעיל, הריצו את הפקודה הזו ב-{name}: {command}",
+            "missing": "כבוי: ‎{flags}‎",
+            "missingTooltip": "כדי להפעיל, הריצו את הפקודה הזו ב-{name}: ‎{command}‎",
             "since": "מחובר מאז {time}"
         },
         "consents": {
@@ -16255,7 +16255,7 @@
             "granted": "מותר",
             "notGranted": "לא מותר",
             "missingHint": "האפשרות {consent} כבויה. כדי להפעיל אותה, הריצו את הפקודה הזו ב-{name}:",
-            "missingHintShared": "האפשרות {consent} כבויה. בקשו מהבעלים של {name} להפעיל אותו עם ‎{flag}.",
+            "missingHintShared": "האפשרות {consent} כבויה. בקשו מהבעלים של {name} להפעיל אותו עם ‎{flag}‎.",
             "allGranted": "כל מה שהמחשב הזה יכול לאפשר מופעל.",
             "inferred": "ב-{name} רץ צומת שעדיין אינו מדווח על ההסכמות שלו; הן נלמדו ממה שהוא מפרסם. שדרגו את הצומת כדי שידווח עליהן.",
             "kindCannot": "האפשרות {consent} עדיין לא זמינה בסוג המחשב הזה.",
@@ -16366,7 +16366,7 @@
             "placeholder": {
                 "notShipped": "{tabId, select, desktop {{tab} יגיע} docker {{tab} יגיע} other {{tab} יגיעו}} עם {epic}.",
                 "switchedOff": "{tabId, select, desktop {הלשונית {tab}} docker {הלשונית {tab}} other {הלשונית {tab}}} כבויה בפריסה הזו.",
-                "consentMissing": "כדי להשתמש בלשונית {tab}, הפעילו את הצומת עם ‎{flag} ב-{node}.",
+                "consentMissing": "כדי להשתמש בלשונית {tab}, הפעילו את הצומת עם ‎{flag}‎ ב-{node}.",
                 "kindCannot": "עדיין לא זמין בסוג המחשב הזה.",
                 "copy": "העתק",
                 "copied": "הועתק",
@@ -16596,7 +16596,7 @@
                 "createConfirmed": "צור את התזמון",
                 "saveConfirmed": "שמור את התזמון",
                 "failed": "לא ניתן היה לשמור את התזמון הזה. שום דבר לא השתנה.",
-                "confirmRunsAs": "רץ ב-{shell} בשם הבעלים של המכונה, מתוך {folder}, ללא קלט.",
+                "confirmRunsAs": "רץ ב-{shell} בשם הבעלים של המכונה, מתוך ‎{folder}‎, ללא קלט.",
                 "confirmWhen": "מתי: {cadence}, לפי השעון של המחשב.",
                 "confirm": {
                     "create": "לתזמן את “{name}” ב-{computer}?",
@@ -16681,8 +16681,8 @@
                 "title": "להריץ ב-{count} מחשבים?",
                 "titleOne": "להריץ ב-{name}?",
                 "description": "בדקו את הפקודה והיכן היא תרוץ.",
-                "line": "{name} · {os} · {shell} בשם הבעלים של המכונה, מתוך {folder}",
-                "lineNoOs": "{name} · {shell} בשם הבעלים של המכונה, מתוך {folder}",
+                "line": "{name} · {os} · {shell} בשם הבעלים של המכונה, מתוך ‎{folder}‎",
+                "lineNoOs": "{name} · {shell} בשם הבעלים של המכונה, מתוך ‎{folder}‎",
                 "refusedLine": "{name}: {hint}",
                 "timeout": "מגבלת זמן {minutes} דק׳ · אי אפשר להזין קלט (שאלות אישור ייכשלו: הוסיפו -y)",
                 "nothingRunnable": "אף אחד מהמחשבים האלה לא יכול להריץ אותה.",
@@ -16748,7 +16748,7 @@
             },
             "rerun": {
                 "action": "הרץ שוב",
-                "label": "הרץ שוב את {command}",
+                "label": "הרץ שוב את ‎{command}‎",
                 "redacted": "חלק מהפקודה השמורה הוסתר: הקלידו אותה שוב כדי להריץ.",
                 "none": "אף אחד מהמחשבים האלה לא יכול לקבל פקודה כרגע."
             }
@@ -17236,12 +17236,12 @@
             "copied": "הכתובת הועתקה",
             "showInProcesses": "הצג בתהליכים",
             "showInDocker": "הצג ב-Docker",
-            "openedDesktop": "{url} נפתח בדפדפן ברירת המחדל ב-{name}.",
+            "openedDesktop": "‎{url}‎ נפתח בדפדפן ברירת המחדל ב-{name}.",
             "watchDesktop": "צפה בשולחן העבודה",
             "openFailed": "לא ניתן היה לפתוח את ‎:{port}",
             "noOpen": "רק הבעלים של {name} יכול לפתוח את השרתים שלו",
             "reasons": {
-                "attendMissing": "הצפייה החיה כבויה: הריצו שם ‎{command}",
+                "attendMissing": "הצפייה החיה כבויה: הריצו שם ‎{command}‎",
                 "desktopFamily": "אין לכם הרשאה לשלוט בשולחן העבודה של {name}",
                 "noDesktop": "ב-{name} אין שולחן עבודה שהצומת יכול לפתוח בו דפדפן",
                 "previewOff": "דפדפן התצוגה המקדימה כבוי עבור {name}: הפעילו אותו בהגדרות",
@@ -17728,13 +17728,13 @@
             },
             "breadcrumb": {
                 "label": "תיקייה",
-                "top": "הרמה העליונה של {root}"
+                "top": "הרמה העליונה של ‎{root}‎"
             },
             "hidden": "קבצים מוסתרים",
             "refresh": "רענן",
-            "loading": "קורא את התוכן של {folder}…",
+            "loading": "קורא את התוכן של ‎{folder}‎…",
             "grid": {
-                "label": "קבצים ב-{folder}",
+                "label": "קבצים ב-‎{folder}‎",
                 "name": "שם",
                 "size": "גודל",
                 "modified": "שונה",
@@ -17768,10 +17768,10 @@
                 "delete": "מחק",
                 "tooMany": "בחרו פחות מ-5,000 פריטים",
                 "checking": "בודק…",
-                "dropHint": "גררו קבצים לכאן כדי להעלות אותם אל {folder}"
+                "dropHint": "גררו קבצים לכאן כדי להעלות אותם אל ‎{folder}‎"
             },
             "conflicts": {
-                "title": "{count} מתוך {total} פריטים כבר קיימים ב-{folder}",
+                "title": "{count} מתוך {total} פריטים כבר קיימים ב-‎{folder}‎",
                 "line": "{size} · שונה {when} ב-{node}",
                 "replace": "החלף",
                 "skip": "דלג",
@@ -17784,7 +17784,7 @@
             },
             "delete": {
                 "titleOne": "למחוק את {name} מ-{node}?",
-                "titleMany": "למחוק {count} פריטים מ-{folder} ב-{node}?",
+                "titleMany": "למחוק {count} פריטים מ-‎{folder}‎ ב-{node}?",
                 "body": "לא ניתן לבטל פעולה זו.",
                 "typeOne": "הקלידו את השם לאישור:",
                 "typeMany": "הקלידו את שם התיקייה ({name}) לאישור:",
@@ -17982,7 +17982,7 @@
                     "title": "{name} אינו מחובר כרגע",
                     "body": "הוא מתחבר מחדש בעצמו; נסו שוב בעוד רגע."
                 },
-                "settingsOn": "ב-{name}: {path} → אשרו את ever-works-screen.",
+                "settingsOn": "ב-{name}: ‎{path}‎ → אשרו את ever-works-screen.",
                 "browserStill": "עדיין אפשר לצפות בדפדפן של הסוכן במחשב הזה.",
                 "copy": "העתק",
                 "copied": "הועתק",

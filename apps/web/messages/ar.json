@@ -15529,9 +15529,9 @@
             },
             "checkout": {
                 "label": "نسخة العمل",
-                "worktree": "worktree جديد من {path} على {branch}",
-                "worktreeNoBranch": "worktree جديد من {path}",
-                "existing": "{path} نفسه",
+                "worktree": "worktree جديد من ‎{path}‎ على {branch}",
+                "worktreeNoBranch": "worktree جديد من ‎{path}‎",
+                "existing": "‎{path}‎ نفسه",
                 "clone": "نسخة مستنسخة جديدة من {repository}",
                 "noMatching": "لا توجد على {node} نسخة عمل من {repository} بعد، والاستنساخ الجديد ينشئ واحدة.",
                 "noRepository": "ليس للـ Work الخاص بهذه المهمة مستودع: ابدأ في نسخة عمل على الحاسوب أو في المجلد الرئيسي.",
@@ -15563,7 +15563,7 @@
         "sessionGit": {
             "gitLine": {
                 "noCheckout": "ليست في نسخة عمل",
-                "worktreeOf": "worktree تابع لـ {folder}",
+                "worktreeOf": "worktree تابع لـ ‎{folder}‎",
                 "folderGone": "المجلد لم يعد موجودًا",
                 "worktreeRemoved": "أُزيل الـ worktree · بقي الفرع {branch}"
             },
@@ -15919,8 +15919,8 @@
                 "lostFiles": "{count, plural, zero {# ملف غير مودع} one {ملف واحد غير مودع} two {ملفان غير مودعين} few {# ملفات غير مودعة} many {# ملفًا غير مودع} other {# ملف غير مودع}}",
                 "lostCommits": "{count, plural, zero {# إيداع غير موجود في أي مستودع بعيد} one {إيداع واحد غير موجود في أي مستودع بعيد} two {إيداعان غير موجودين في أي مستودع بعيد} few {# إيداعات غير موجودة في أي مستودع بعيد} many {# إيداعًا غير موجود في أي مستودع بعيد} other {# إيداع غير موجود في أي مستودع بعيد}}",
                 "and": " و",
-                "cleanSummary": "هل تريد حذف {path}؟ لن يُفقد شيء.",
-                "forgetSummary": "هل تريد إزالة {path} من القائمة؟ لن يُمسّ المجلد.",
+                "cleanSummary": "هل تريد حذف ‎{path}‎؟ لن يُفقد شيء.",
+                "forgetSummary": "هل تريد إزالة ‎{path}‎ من القائمة؟ لن يُمسّ المجلد.",
                 "typeName": "اكتب {name} للتأكيد.",
                 "cancel": "إلغاء",
                 "delete": "حذف",
@@ -16238,8 +16238,8 @@
                 "unsupportedKind": "غير متاح لهذا النوع من الحواسيب بعد"
             },
             "bytes": "{bytes} عبر هذا الاتصال",
-            "missing": "غير مفعّل: ‎{flags}",
-            "missingTooltip": "للتفعيل، يُرجى تشغيل هذا الأمر على {name}: {command}",
+            "missing": "غير مفعّل: ‎{flags}‎",
+            "missingTooltip": "للتفعيل، يُرجى تشغيل هذا الأمر على {name}: ‎{command}‎",
             "since": "متصل منذ {time}"
         },
         "consents": {
@@ -16255,7 +16255,7 @@
             "granted": "مسموح به",
             "notGranted": "غير مسموح به",
             "missingHint": "إذن {consent} غير مفعّل. لتفعيله، يُرجى تشغيل هذا الأمر على {name}:",
-            "missingHintShared": "إذن {consent} غير مفعّل. يُرجى الطلب من مالك {name} بدء تشغيله بالخيار ‎{flag}.",
+            "missingHintShared": "إذن {consent} غير مفعّل. يُرجى الطلب من مالك {name} بدء تشغيله بالخيار ‎{flag}‎.",
             "allGranted": "كل ما يمكن لهذا الحاسوب السماح به مفعّل.",
             "inferred": "يشغّل {name} عقدة لا تُبلغ عن أذوناتها بعد؛ لذلك استُخلصت هذه الأذونات مما تعلن عنه. يُرجى ترقية العقدة كي تُبلغ عنها.",
             "kindCannot": "إذن {consent} غير متاح على هذا النوع من الحواسيب بعد.",
@@ -16366,7 +16366,7 @@
             "placeholder": {
                 "notShipped": "{tabId, select, desktop {سيتوفر {tab}} docker {سيتوفر {tab}} other {ستتوفر {tab}}} مع {epic}.",
                 "switchedOff": "{tabId, select, desktop {{tab} غير مفعّل} docker {{tab} غير مفعّل} other {{tab} غير مفعّلة}} في هذا النشر.",
-                "consentMissing": "لاستخدام {tab}، يلزم بدء العقدة بالخيار ‎{flag} على {node}.",
+                "consentMissing": "لاستخدام {tab}، يلزم بدء العقدة بالخيار ‎{flag}‎ على {node}.",
                 "kindCannot": "غير متاح على هذا النوع من الحواسيب بعد.",
                 "copy": "نسخ",
                 "copied": "تم النسخ",
@@ -16596,7 +16596,7 @@
                 "createConfirmed": "إنشاء الجدولة",
                 "saveConfirmed": "حفظ الجدولة",
                 "failed": "تعذّر حفظ هذه الجدولة. لم يتغير أي شيء.",
-                "confirmRunsAs": "يعمل في {shell} باسم مالك الحاسوب، من {folder}، دون أي إدخال.",
+                "confirmRunsAs": "يعمل في {shell} باسم مالك الحاسوب، من ‎{folder}‎، دون أي إدخال.",
                 "confirmWhen": "الموعد: {cadence}، حسب ساعة الحاسوب.",
                 "confirm": {
                     "create": "هل تريد جدولة «{name}» على {computer}؟",
@@ -16681,8 +16681,8 @@
                 "title": "هل تريد التشغيل على الحواسيب المحددة ({count})؟",
                 "titleOne": "هل تريد التشغيل على {name}؟",
                 "description": "تحقق من الأمر ومكان تشغيله.",
-                "line": "{name} · {os} · {shell} باسم مالك الحاسوب، من {folder}",
-                "lineNoOs": "{name} · {shell} باسم مالك الحاسوب، من {folder}",
+                "line": "{name} · {os} · {shell} باسم مالك الحاسوب، من ‎{folder}‎",
+                "lineNoOs": "{name} · {shell} باسم مالك الحاسوب، من ‎{folder}‎",
                 "refusedLine": "{name}: {hint}",
                 "timeout": "المهلة {minutes} د · لا يمكن إدخال أي شيء (تفشل أسئلة التأكيد: أضف -y)",
                 "nothingRunnable": "لا يمكن لأي من هذه الحواسيب تشغيله.",
@@ -16748,7 +16748,7 @@
             },
             "rerun": {
                 "action": "إعادة التشغيل",
-                "label": "إعادة تشغيل {command}",
+                "label": "إعادة تشغيل ‎{command}‎",
                 "redacted": "حُجب جزء من الأمر المحفوظ: اكتبه من جديد لتشغيله.",
                 "none": "لا يمكن لأي من هذه الحواسيب استقبال أمر الآن."
             }
@@ -17236,12 +17236,12 @@
             "copied": "تم نسخ العنوان",
             "showInProcesses": "عرض في العمليات",
             "showInDocker": "عرض في Docker",
-            "openedDesktop": "تم فتح {url} في المتصفح الافتراضي على {name}.",
+            "openedDesktop": "تم فتح ‎{url}‎ في المتصفح الافتراضي على {name}.",
             "watchDesktop": "مشاهدة سطح المكتب",
             "openFailed": "تعذّر فتح ‎:{port}",
             "noOpen": "مالك {name} وحده يمكنه فتح خوادمه",
             "reasons": {
-                "attendMissing": "المشاهدة المباشرة غير مفعّلة: يُرجى تشغيل ‎{command} هناك",
+                "attendMissing": "المشاهدة المباشرة غير مفعّلة: يُرجى تشغيل ‎{command}‎ هناك",
                 "desktopFamily": "لا يحق لك التحكم بسطح مكتب {name}",
                 "noDesktop": "لا يوجد على {name} سطح مكتب يمكن للعقدة فتح متصفح عليه",
                 "previewOff": "متصفح المعاينة غير مفعّل على {name}: يمكن تفعيله من الإعدادات",
@@ -17728,13 +17728,13 @@
             },
             "breadcrumb": {
                 "label": "المجلد",
-                "top": "أعلى {root}"
+                "top": "أعلى ‎{root}‎"
             },
             "hidden": "الملفات المخفية",
             "refresh": "تحديث",
-            "loading": "جارٍ سرد محتوى {folder}…",
+            "loading": "جارٍ سرد محتوى ‎{folder}‎…",
             "grid": {
-                "label": "الملفات في {folder}",
+                "label": "الملفات في ‎{folder}‎",
                 "name": "الاسم",
                 "size": "الحجم",
                 "modified": "تاريخ التعديل",
@@ -17768,10 +17768,10 @@
                 "delete": "حذف",
                 "tooMany": "حدّد أقل من 5,000 عنصر",
                 "checking": "جارٍ التحقق…",
-                "dropHint": "أفلت الملفات هنا لرفعها إلى {folder}"
+                "dropHint": "أفلت الملفات هنا لرفعها إلى ‎{folder}‎"
             },
             "conflicts": {
-                "title": "عناصر موجودة بالفعل في {folder}: {count} من {total}",
+                "title": "عناصر موجودة بالفعل في ‎{folder}‎: {count} من {total}",
                 "line": "{size} · عُدّل {when} على {node}",
                 "replace": "استبدال",
                 "skip": "تخطٍّ",
@@ -17784,7 +17784,7 @@
             },
             "delete": {
                 "titleOne": "هل تريد حذف {name} من {node}؟",
-                "titleMany": "هل تريد حذف العناصر المحددة ({count}) من {folder} على {node}؟",
+                "titleMany": "هل تريد حذف العناصر المحددة ({count}) من ‎{folder}‎ على {node}؟",
                 "body": "لا يمكن التراجع عن هذا.",
                 "typeOne": "اكتب اسمه للتأكيد:",
                 "typeMany": "اكتب اسم المجلد ({name}) للتأكيد:",
@@ -17982,7 +17982,7 @@
                     "title": "{name} غير متصل حاليًا",
                     "body": "يعاود الاتصال تلقائيًا؛ يُرجى إعادة المحاولة بعد لحظات."
                 },
-                "settingsOn": "على {name}: {path} → السماح لـ ever-works-screen.",
+                "settingsOn": "على {name}: ‎{path}‎ → السماح لـ ever-works-screen.",
                 "browserStill": "لا يزال بإمكانك مشاهدة متصفح الوكيل على هذا الحاسوب.",
                 "copy": "نسخ",
                 "copied": "تم النسخ",
