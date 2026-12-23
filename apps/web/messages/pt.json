@@ -18933,5 +18933,63 @@
             "stateChanged": "Outra pessoa acabou de aceitar ou revogar este convite.",
             "claimFailed": "Não foi possível concluir o resgate. Tente novamente."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Convite para uma organização",
+        "page": {
+            "title": "Você foi convidado para {organizationName}",
+            "sentTo": "Este convite foi enviado para <address>{email}</address>. Entre com esse endereço para aceitá-lo.",
+            "expires": "Expira em {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "Este convite expirou",
+                "body": "Os convites são válidos por tempo limitado. Peça a quem convidou você para enviar um novo."
+            },
+            "revoked": {
+                "title": "Este convite foi cancelado",
+                "body": "A organização retirou este convite. Se você acha que foi um engano, fale diretamente com ela."
+            },
+            "alreadyAccepted": {
+                "title": "Este convite já foi usado",
+                "body": "Cada convite pode ser aceito uma única vez. Se você já faz parte da organização, basta entrar."
+            },
+            "notFound": {
+                "title": "Não encontramos este convite",
+                "body": "O link pode estar incompleto. Copie-o novamente do seu e-mail e confira se o endereço está inteiro."
+            },
+            "other": {
+                "title": "Este convite não está disponível",
+                "body": "Algo deu errado ao carregá-lo. Tente o link novamente daqui a pouco."
+            }
+        },
+        "form": {
+            "joined": "Você entrou em {organizationName}",
+            "alreadyMember": "Você já é membro de {organizationName}",
+            "goToDashboard": "Ir para o painel",
+            "accept": "Aceitar convite",
+            "signIn": "Entrar",
+            "or": "ou",
+            "createAccount": "criar uma conta"
+        },
+        "failures": {
+            "emailMismatch": "Este convite é para {email}. Você entrou com outra conta. Saia e entre novamente com esse endereço.",
+            "otherOrganization": "Sua conta já pertence a outra organização. Contas não podem ser movidas entre organizações; peça a quem convidou você para usar um endereço que ainda não esteja em uso.",
+            "noEmail": "Sua conta não tem endereço de e-mail, por isso não é possível associar a ela um convite vinculado a um e-mail.",
+            "expired": "Este convite expirou. Peça a quem convidou você para enviar um novo.",
+            "revoked": "Este convite foi cancelado pela organização.",
+            "alreadyAccepted": "Este convite já foi usado. Se foi você, basta entrar.",
+            "notFound": "Não encontramos este convite. Copie o link do seu e-mail novamente.",
+            "other": "Não foi possível aceitar este convite. Se você ainda não entrou, use uma das opções abaixo."
+        }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Confirmar endereço de e-mail",
+        "title": "Confirme este endereço de e-mail",
+        "intro": "Este endereço foi adicionado para que agentes de IA enviem e-mails a partir dele. Confirme somente se você esperava por isso.",
+        "confirm": "Confirmar este endereço",
+        "confirming": "Confirmando…",
+        "confirmed": "Endereço confirmado. Os agentes já podem enviar e-mails a partir dele.",
+        "invalid": "Este link é inválido ou expirou (os links funcionam por 24 horas). Envie um novo em {settings} → {integrations} → {emails}."
     }
 }

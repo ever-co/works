@@ -18933,5 +18933,63 @@
             "stateChanged": "Ktoś inny właśnie zaakceptował lub unieważnił to zaproszenie.",
             "claimFailed": "Nie udało się dokończyć odbioru zaproszenia. Spróbuj ponownie."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Zaproszenie do organizacji",
+        "page": {
+            "title": "Masz zaproszenie do {organizationName}",
+            "sentTo": "To zaproszenie wysłano na adres <address>{email}</address>. Zaloguj się tym adresem, aby je zaakceptować.",
+            "expires": "Wygasa {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "To zaproszenie wygasło",
+                "body": "Zaproszenia są ważne przez ograniczony czas. Poproś osobę, która cię zaprosiła, o wysłanie nowego."
+            },
+            "revoked": {
+                "title": "To zaproszenie zostało anulowane",
+                "body": "Organizacja wycofała to zaproszenie. Jeśli uważasz, że to pomyłka, skontaktuj się z nią bezpośrednio."
+            },
+            "alreadyAccepted": {
+                "title": "To zaproszenie zostało już wykorzystane",
+                "body": "Każde zaproszenie można zaakceptować tylko raz. Jeśli należysz już do organizacji, po prostu się zaloguj."
+            },
+            "notFound": {
+                "title": "Nie znaleźliśmy tego zaproszenia",
+                "body": "Link może być niepełny. Skopiuj go ponownie z wiadomości e-mail i sprawdź, czy masz cały adres."
+            },
+            "other": {
+                "title": "To zaproszenie jest niedostępne",
+                "body": "Coś poszło nie tak podczas wczytywania. Spróbuj otworzyć link ponownie za chwilę."
+            }
+        },
+        "form": {
+            "joined": "Należysz teraz do {organizationName}",
+            "alreadyMember": "Należysz już do {organizationName}",
+            "goToDashboard": "Przejdź do pulpitu",
+            "accept": "Zaakceptuj zaproszenie",
+            "signIn": "Zaloguj się",
+            "or": "lub",
+            "createAccount": "utwórz konto"
+        },
+        "failures": {
+            "emailMismatch": "To zaproszenie jest dla {email}. Korzystasz teraz z innego konta. Wyloguj się, a potem zaloguj się tym adresem.",
+            "otherOrganization": "Twoje konto należy już do innej organizacji. Kont nie można przenosić między organizacjami; poproś nadawcę o zaproszenie adresu, który nie jest jeszcze używany.",
+            "noEmail": "Twoje konto nie ma adresu e-mail, więc nie można do niego dopasować zaproszenia przypisanego do adresu.",
+            "expired": "To zaproszenie wygasło. Poproś osobę, która cię zaprosiła, o wysłanie nowego.",
+            "revoked": "Organizacja anulowała to zaproszenie.",
+            "alreadyAccepted": "To zaproszenie zostało już wykorzystane. Jeśli to ty, po prostu się zaloguj.",
+            "notFound": "Nie znaleźliśmy tego zaproszenia. Skopiuj link ponownie z wiadomości e-mail.",
+            "other": "Nie udało się zaakceptować tego zaproszenia. Jeśli nie masz jeszcze aktywnej sesji, skorzystaj z jednej z opcji poniżej."
+        }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Potwierdzenie adresu e-mail",
+        "title": "Potwierdź ten adres e-mail",
+        "intro": "Ten adres dodano, aby agenci AI mogli wysyłać z niego wiadomości. Potwierdź go tylko wtedy, gdy się tego spodziewasz.",
+        "confirm": "Potwierdź ten adres",
+        "confirming": "Potwierdzanie…",
+        "confirmed": "Adres potwierdzony. Agenci mogą teraz wysyłać z niego wiadomości.",
+        "invalid": "Ten link jest nieprawidłowy lub wygasł (linki działają przez 24 godziny). Wyślij nowy w: {settings} → {integrations} → {emails}."
     }
 }

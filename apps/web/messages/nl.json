@@ -18933,5 +18933,63 @@
             "stateChanged": "Iemand anders heeft deze uitnodiging zojuist geaccepteerd of ingetrokken.",
             "claimFailed": "We konden het inwisselen van de uitnodiging niet afronden. Probeer het opnieuw."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Uitnodiging voor een organisatie",
+        "page": {
+            "title": "U bent uitgenodigd voor {organizationName}",
+            "sentTo": "Deze uitnodiging is verstuurd naar <address>{email}</address>. Log in met dat adres om haar te accepteren.",
+            "expires": "Verloopt op {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "Deze uitnodiging is verlopen",
+                "body": "Uitnodigingen zijn beperkt geldig. Vraag degene die u uitnodigde om een nieuwe te sturen."
+            },
+            "revoked": {
+                "title": "Deze uitnodiging is geannuleerd",
+                "body": "De organisatie heeft deze uitnodiging ingetrokken. Denkt u dat dit een vergissing is, neem dan rechtstreeks contact met haar op."
+            },
+            "alreadyAccepted": {
+                "title": "Deze uitnodiging is al gebruikt",
+                "body": "Elke uitnodiging kan één keer worden geaccepteerd. Bent u al lid, log dan gewoon in."
+            },
+            "notFound": {
+                "title": "We konden deze uitnodiging niet vinden",
+                "body": "De link is mogelijk onvolledig. Kopieer hem opnieuw uit uw e-mail en controleer of u het hele adres hebt."
+            },
+            "other": {
+                "title": "Deze uitnodiging is niet beschikbaar",
+                "body": "Er ging iets mis bij het laden. Probeer de link zo meteen opnieuw."
+            }
+        },
+        "form": {
+            "joined": "U bent nu lid van {organizationName}",
+            "alreadyMember": "U bent al lid van {organizationName}",
+            "goToDashboard": "Naar het dashboard",
+            "accept": "Uitnodiging accepteren",
+            "signIn": "Inloggen",
+            "or": "of",
+            "createAccount": "een account aanmaken"
+        },
+        "failures": {
+            "emailMismatch": "Deze uitnodiging is voor {email}. U bent ingelogd met een ander account. Log uit en log daarna in met dat adres.",
+            "otherOrganization": "Uw account hoort al bij een andere organisatie. Accounts kunnen niet tussen organisaties worden verplaatst; vraag de afzender om een adres uit te nodigen dat nog niet in gebruik is.",
+            "noEmail": "Uw account heeft geen e-mailadres, dus een uitnodiging die aan een e-mailadres is gekoppeld, kan er niet bij horen.",
+            "expired": "Deze uitnodiging is verlopen. Vraag degene die u uitnodigde om een nieuwe te sturen.",
+            "revoked": "Deze uitnodiging is door de organisatie geannuleerd.",
+            "alreadyAccepted": "Deze uitnodiging is al gebruikt. Was u dat zelf, log dan gewoon in.",
+            "notFound": "We konden deze uitnodiging niet vinden. Kopieer de link opnieuw uit uw e-mail.",
+            "other": "We konden deze uitnodiging niet accepteren. Bent u nog niet ingelogd, gebruik dan een van de opties hieronder."
+        }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "E-mailadres bevestigen",
+        "title": "Bevestig dit e-mailadres",
+        "intro": "Dit adres is toegevoegd zodat AI-agenten er e-mail vanaf kunnen sturen. Bevestig het alleen als u dit verwachtte.",
+        "confirm": "Dit adres bevestigen",
+        "confirming": "Bevestigen…",
+        "confirmed": "Adres bevestigd. Agenten kunnen er nu e-mail vanaf sturen.",
+        "invalid": "Deze link is ongeldig of verlopen (links werken 24 uur). Stuur een nieuwe via {settings} → {integrations} → {emails}."
     }
 }

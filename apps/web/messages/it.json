@@ -18933,5 +18933,63 @@
             "stateChanged": "Qualcun altro ha appena accettato o revocato questo invito.",
             "claimFailed": "Non siamo riusciti a riscattare l'invito. Riprova."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Invito a un’organizzazione",
+        "page": {
+            "title": "Hai ricevuto un invito a {organizationName}",
+            "sentTo": "Questo invito è stato inviato a <address>{email}</address>. Accedi con quell’indirizzo per accettarlo.",
+            "expires": "Scade il {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "Questo invito è scaduto",
+                "body": "Gli inviti sono validi per un periodo limitato. Chiedi a chi ti ha invitato di inviarne uno nuovo."
+            },
+            "revoked": {
+                "title": "Questo invito è stato annullato",
+                "body": "L’organizzazione ha ritirato questo invito. Se pensi che sia un errore, contattala direttamente."
+            },
+            "alreadyAccepted": {
+                "title": "Questo invito è già stato usato",
+                "body": "Ogni invito può essere accettato una sola volta. Se fai già parte dell’organizzazione, accedi e basta."
+            },
+            "notFound": {
+                "title": "Non abbiamo trovato questo invito",
+                "body": "Il link potrebbe essere incompleto. Copialo di nuovo dalla tua email, controllando che l’indirizzo sia intero."
+            },
+            "other": {
+                "title": "Questo invito non è disponibile",
+                "body": "Qualcosa è andato storto durante il caricamento. Riprova il link tra un momento."
+            }
+        },
+        "form": {
+            "joined": "Ora fai parte di {organizationName}",
+            "alreadyMember": "Fai già parte di {organizationName}",
+            "goToDashboard": "Vai alla dashboard",
+            "accept": "Accetta l’invito",
+            "signIn": "Accedi",
+            "or": "oppure",
+            "createAccount": "crea un account"
+        },
+        "failures": {
+            "emailMismatch": "Questo invito è per {email}. Hai effettuato l’accesso con un altro account. Esci e accedi di nuovo con quell’indirizzo.",
+            "otherOrganization": "Il tuo account appartiene già a un’altra organizzazione. Gli account non si possono spostare da un’organizzazione all’altra; chiedi a chi ti ha invitato di usare un indirizzo non ancora in uso.",
+            "noEmail": "Il tuo account non ha un indirizzo email, quindi non è possibile associargli un invito legato a un indirizzo.",
+            "expired": "Questo invito è scaduto. Chiedi a chi ti ha invitato di inviarne uno nuovo.",
+            "revoked": "Questo invito è stato annullato dall’organizzazione.",
+            "alreadyAccepted": "Questo invito è già stato usato. Se sei stato tu, accedi e basta.",
+            "notFound": "Non abbiamo trovato questo invito. Copia di nuovo il link dalla tua email.",
+            "other": "Non è stato possibile accettare questo invito. Se non hai ancora effettuato l’accesso, usa una delle opzioni qui sotto."
+        }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Conferma indirizzo email",
+        "title": "Conferma questo indirizzo email",
+        "intro": "Questo indirizzo è stato aggiunto perché gli agenti AI inviino email da lì. Confermalo solo se te lo aspettavi.",
+        "confirm": "Conferma questo indirizzo",
+        "confirming": "Conferma in corso…",
+        "confirmed": "Indirizzo confermato. Ora gli agenti possono inviare email da questo indirizzo.",
+        "invalid": "Questo link non è valido o è scaduto (i link funzionano per 24 ore). Inviane uno nuovo da {settings} → {integrations} → {emails}."
     }
 }

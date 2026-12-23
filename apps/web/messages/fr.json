@@ -18932,5 +18932,63 @@
             "stateChanged": "Quelqu'un d'autre vient d'accepter ou de révoquer cette invitation.",
             "claimFailed": "Nous n'avons pas pu utiliser cette invitation. Veuillez réessayer."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Invitation à une organisation",
+        "page": {
+            "title": "Vous êtes invité à rejoindre {organizationName}",
+            "sentTo": "Cette invitation a été envoyée à <address>{email}</address>. Connectez-vous avec cette adresse pour l’accepter.",
+            "expires": "Expire le {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "Cette invitation a expiré",
+                "body": "Les invitations ont une durée de validité limitée. Demandez à la personne qui vous a invité d’en envoyer une nouvelle."
+            },
+            "revoked": {
+                "title": "Cette invitation a été annulée",
+                "body": "L’organisation a retiré cette invitation. Si vous pensez qu’il s’agit d’une erreur, contactez-la directement."
+            },
+            "alreadyAccepted": {
+                "title": "Cette invitation a déjà été utilisée",
+                "body": "Chaque invitation ne peut être acceptée qu’une fois. Si vous avez déjà rejoint l’organisation, connectez-vous simplement."
+            },
+            "notFound": {
+                "title": "Cette invitation est introuvable",
+                "body": "Le lien est peut-être incomplet. Copiez-le à nouveau depuis votre e-mail en vérifiant que l’adresse est entière."
+            },
+            "other": {
+                "title": "Cette invitation n’est pas disponible",
+                "body": "Un problème est survenu pendant le chargement. Réessayez le lien dans un instant."
+            }
+        },
+        "form": {
+            "joined": "Vous avez rejoint {organizationName}",
+            "alreadyMember": "Vous êtes déjà membre de {organizationName}",
+            "goToDashboard": "Aller au tableau de bord",
+            "accept": "Accepter l’invitation",
+            "signIn": "Se connecter",
+            "or": "ou",
+            "createAccount": "créer un compte"
+        },
+        "failures": {
+            "emailMismatch": "Cette invitation est destinée à {email}. Vous êtes connecté avec un autre compte. Déconnectez-vous, puis reconnectez-vous avec cette adresse.",
+            "otherOrganization": "Votre compte appartient déjà à une autre organisation. Un compte ne peut pas passer d’une organisation à une autre ; demandez à l’expéditeur d’inviter une adresse qui n’est pas encore utilisée.",
+            "noEmail": "Votre compte n’a pas d’adresse e-mail ; une invitation liée à une adresse e-mail ne peut donc pas lui être associée.",
+            "expired": "Cette invitation a expiré. Demandez à la personne qui vous a invité d’en envoyer une nouvelle.",
+            "revoked": "Cette invitation a été annulée par l’organisation.",
+            "alreadyAccepted": "Cette invitation a déjà été utilisée. Si c’était vous, connectez-vous simplement.",
+            "notFound": "Cette invitation est introuvable. Copiez à nouveau le lien depuis votre e-mail.",
+            "other": "Impossible d’accepter cette invitation. Si vous n’êtes pas encore connecté, utilisez l’une des options ci-dessous."
+        }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Confirmer l’adresse e-mail",
+        "title": "Confirmer cette adresse e-mail",
+        "intro": "Cette adresse a été ajoutée pour que des agents IA envoient des e-mails depuis celle-ci. Ne la confirmez que si vous vous y attendiez.",
+        "confirm": "Confirmer cette adresse",
+        "confirming": "Confirmation…",
+        "confirmed": "Adresse confirmée. Les agents peuvent maintenant envoyer des e-mails depuis celle-ci.",
+        "invalid": "Ce lien n’est pas valide ou a expiré (les liens fonctionnent 24 heures). Envoyez-en un nouveau depuis {settings} → {integrations} → {emails}."
     }
 }
