@@ -1,12 +1,16 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
+import { useTranslations } from 'next-intl';
 import { useRouter, Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { useTurnstile } from '@/components/onboarding/use-turnstile';
 import { startAnonymousOnboarding } from '@/app/actions/onboarding/anonymous';
 
 type Phase = 'starting' | 'error';
+
+/** Why there is no guest session; a key of `onboarding.setup.guest.errors`. */
+type GuestError = 'attempted' | 'throttled' | 'captcha' | 'error';
 
 // Cross-mount guard key. If a mint "succeeds" but the session doesn't take and
 // we land back here, we must NOT auto-remint (that loops until the 5/hour/IP
@@ -23,11 +27,12 @@ function readHashParam(hash: string, key: string): string | null {
 }
 
 export function AnonymousOnboardingBootstrap() {
+    const t = useTranslations('onboarding.setup.guest');
     const router = useRouter();
     const { getToken, ready } = useTurnstile();
     const [, startTransition] = useTransition();
     const [phase, setPhase] = useState<Phase>('starting');
-    const [message, setMessage] = useState<string | null>(null);
+    const [guestError, setGuestError] = useState<GuestError>('error');
     // Guard against React StrictMode's dev double-mount (and any remount)
     // firing two mints and burning the throttle. Mirrors the magic-link
     // redeem client's `redeemedTokens` ref.
@@ -51,12 +56,11 @@ export function AnonymousOnboardingBootstrap() {
             }
             if (alreadyTried) {
                 setPhase('error');
-                setMessage('We couldn’t start a guest session. Please sign up to continue.');
+                setGuestError('attempted');
                 return;
             }
 
             setPhase('starting');
-            setMessage(null);
             const corrId =
                 typeof window !== 'undefined'
                     ? readHashParam(window.location.hash, 'corrId')
@@ -74,13 +78,13 @@ export function AnonymousOnboardingBootstrap() {
                 return;
             }
             setPhase('error');
-            setMessage(result.error ?? 'Something went wrong.');
+            setGuestError(result.reason ?? 'error');
         });
     }, [getToken, router, startTransition]);
 
     useEffect(() => {
-        const t = setTimeout(() => setForceAttempt(true), 8000);
-        return () => clearTimeout(t);
+        const timer = setTimeout(() => setForceAttempt(true), 8000);
+        return () => clearTimeout(timer);
     }, []);
 
     useEffect(() => {
@@ -104,22 +108,24 @@ export function AnonymousOnboardingBootstrap() {
             <main className="min-h-screen grid place-items-center bg-surface dark:bg-surface-dark px-6">
                 <div className="max-w-md text-center space-y-4">
                     <h1 className="text-lg font-semibold text-text dark:text-text-dark">
-                        Let’s get you started
+                        {t('title')}
                     </h1>
-                    <p className="text-sm text-text/60 dark:text-text-dark/60">{message}</p>
+                    <p className="text-sm text-text/60 dark:text-text-dark/60">
+                        {t(`errors.${guestError}`)}
+                    </p>
                     <div className="flex items-center justify-center gap-3">
                         <button
                             type="button"
                             onClick={retry}
                             className="px-4 py-2 rounded-md text-sm bg-text text-white dark:bg-white dark:text-black"
                         >
-                            Try again
+                            {t('retry')}
                         </button>
                         <Link
                             href={ROUTES.AUTH_REGISTER}
                             className="px-4 py-2 rounded-md text-sm border border-border dark:border-border-dark text-text dark:text-text-dark"
                         >
-                            Sign up
+                            {t('signUp')}
                         </Link>
                     </div>
                 </div>
@@ -131,9 +137,7 @@ export function AnonymousOnboardingBootstrap() {
         <main className="min-h-screen grid place-items-center bg-surface dark:bg-surface-dark">
             <div className="flex flex-col items-center gap-4" role="status" aria-live="polite">
                 <div className="h-8 w-8 animate-spin rounded-full border-2 border-border border-t-text dark:border-border-dark dark:border-t-white" />
-                <p className="text-sm text-text/60 dark:text-text-dark/60">
-                    Setting up your workspace…
-                </p>
+                <p className="text-sm text-text/60 dark:text-text-dark/60">{t('starting')}</p>
             </div>
         </main>
     );
