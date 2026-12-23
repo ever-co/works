@@ -5060,6 +5060,7 @@
                     "deleted": "{title}: Silindi",
                     "createdFromUpload": "{title}: Yüklenen bir dosyadan oluşturuldu",
                     "filed": "{title}: Bir klasöre dosyalandı",
+                    "unfiled": "{title}: Klasörden çıkarıldı",
                     "exported": "{title}: Dışa aktarıldı",
                     "linksUpdated": "{title}: {count, plural, one {# belgedeki} other {# belgedeki}} bağlantılar güncellendi"
                 }

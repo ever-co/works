@@ -5060,6 +5060,7 @@
                     "deleted": "{title}: Đã xóa",
                     "createdFromUpload": "{title}: Đã tạo từ tệp được tải lên",
                     "filed": "{title}: Đã xếp vào thư mục",
+                    "unfiled": "{title}: Đã đưa ra khỏi thư mục",
                     "exported": "{title}: Đã xuất",
                     "linksUpdated": "{title}: Đã cập nhật liên kết trong {count, plural, other {# tài liệu}}"
                 }

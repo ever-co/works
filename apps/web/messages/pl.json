@@ -5060,6 +5060,7 @@
                     "deleted": "{title}: Usunięto",
                     "createdFromUpload": "{title}: Utworzono z przesłanego pliku",
                     "filed": "{title}: Umieszczono w folderze",
+                    "unfiled": "{title}: Usunięto z folderu",
                     "exported": "{title}: Wyeksportowano",
                     "linksUpdated": "{title}: Zaktualizowano linki w {count, plural, one {# dokumencie} few {# dokumentach} many {# dokumentach} other {# dokumentu}}"
                 }

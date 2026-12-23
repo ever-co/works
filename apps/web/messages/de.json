@@ -5301,6 +5301,7 @@
                     "deleted": "{title}: Gelöscht",
                     "createdFromUpload": "{title}: Aus einer hochgeladenen Datei erstellt",
                     "filed": "{title}: In einem Ordner abgelegt",
+                    "unfiled": "{title}: Aus dem Ordner entfernt",
                     "exported": "{title}: Exportiert",
                     "linksUpdated": "{title}: Links in {count, plural, one {# Dokument} other {# Dokumenten}} aktualisiert"
                 }

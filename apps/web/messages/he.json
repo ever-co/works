@@ -5301,6 +5301,7 @@
                     "deleted": "{title}: נמחק",
                     "createdFromUpload": "{title}: נוצר מקובץ שהועלה",
                     "filed": "{title}: תויק בתיקייה",
+                    "unfiled": "{title}: הוסר מהתיקייה",
                     "exported": "{title}: בוצע ייצוא",
                     "linksUpdated": "{title}: הקישורים עודכנו {count, plural, one {במסמך אחד} two {בשני מסמכים} other {ב־# מסמכים}}"
                 }

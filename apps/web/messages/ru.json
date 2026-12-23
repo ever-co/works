@@ -5060,6 +5060,7 @@
                     "deleted": "{title}: Удалён",
                     "createdFromUpload": "{title}: Создан из загруженного файла",
                     "filed": "{title}: Размещён в папке",
+                    "unfiled": "{title}: Убран из папки",
                     "exported": "{title}: Экспортирован",
                     "linksUpdated": "{title}: Ссылки обновлены в {count, plural, one {# документе} few {# документах} many {# документах} other {# документа}}"
                 }
