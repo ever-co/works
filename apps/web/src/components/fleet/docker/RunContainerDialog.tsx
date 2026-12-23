@@ -78,6 +78,7 @@ export function RunContainerDialog({
                         <span>{t('image')}</span>
                         <input
                             className={FIELD}
+                            dir="ltr"
                             value={form.image}
                             onChange={(event) => update({ image: event.target.value })}
                             placeholder="redis:7"
@@ -341,6 +342,7 @@ export function RunContainerDialog({
                         <span>{t('command')}</span>
                         <input
                             className={FIELD}
+                            dir="ltr"
                             value={form.command}
                             onChange={(event) => update({ command: event.target.value })}
                             spellCheck={false}
