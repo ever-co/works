@@ -1542,7 +1542,13 @@
                 "reset": "Atur ulang",
                 "status": "Status"
             },
-            "loadFailed": "Misi tidak dapat dimuat."
+            "loadFailed": "Misi tidak dapat dimuat.",
+            "statuses": {
+                "active": "Aktif",
+                "paused": "Dijeda",
+                "completed": "Selesai",
+                "failed": "Gagal"
+            }
         },
         "memoryPage": {
             "files": {
@@ -4984,7 +4990,7 @@
                 "statuses": {
                     "allStatuses": "Semua Status",
                     "pending": "Menunggu",
-                    "inProgress": "Sedang Berlangsung",
+                    "inProgress": "Sedang berlangsung",
                     "completed": "Selesai",
                     "failed": "Gagal",
                     "cancelled": "Dibatalkan"
@@ -5424,6 +5430,20 @@
                     "goalError": "Gagal mengantrekan permintaan build",
                     "goalCanceled": "Permintaan build agen Work dibatalkan",
                     "cancelError": "Gagal membatalkan permintaan build"
+                },
+                "statuses": {
+                    "pending": "Menunggu",
+                    "queued": "Dalam antrean",
+                    "planning": "Merencanakan",
+                    "researching": "Meriset",
+                    "generating": "Membuat",
+                    "writing": "Menulis",
+                    "running": "Berjalan",
+                    "waiting-for-approval": "Menunggu persetujuan",
+                    "completed": "Selesai",
+                    "canceled": "Dibatalkan",
+                    "rejected": "Ditolak",
+                    "failed": "Gagal"
                 }
             },
             "data": {
@@ -6383,6 +6403,7 @@
                     "saved": "Batas atas biaya fleet disimpan",
                     "cleared": "Batas atas biaya fleet dihapus",
                     "invalid": "Masukkan jumlah dolar positif hingga 100000, atau kosongkan kolom ini",
+                    "whichAmount": "Jumlah mana yang Anda maksud?",
                     "nodeTitle": "Batas atas biaya harian untuk node ini",
                     "nodeHint": "Pengeluaran model yang boleh dilaporkan node ini per hari UTC, dalam USD. Jika terlampaui, node ini dikosongkan selama sisa hari itu; setelah tengah malam UTC node kembali beroperasi dengan sendirinya kecuali Anda menonaktifkannya sendiri. Jika dikosongkan, default penerapan yang diwarisi. Batas atas pada node yang CLI-nya tidak melaporkan harga (Codex) bersifat gagal-tertutup: penyelesaian pertama langsung mengosongkannya.",
                     "nodeInherit": "Mewarisi default penerapan",
@@ -11833,7 +11854,100 @@
                     "cta": "Impor sekarang"
                 }
             },
-            "submitTitle": "Buat"
+            "submitTitle": "Buat",
+            "exampleHint": "mis. \"{example}\"",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Pilih asisten coding AI terbaik dan perbarui daftarnya setiap minggu",
+                    "climateTech": "Kelola direktori perusahaan teknologi iklim yang mendukung kerja jarak jauh",
+                    "mcpServers": "Pantau server MCP baru yang rilis setiap minggu dan tandai yang paling menonjol",
+                    "observability": "Terbitkan perbandingan terbaru alat observabilitas open source untuk investor setiap bulan",
+                    "eslintRules": "Jaga awesome list aturan ESLint untuk TypeScript tetap sesuai dengan rilis terbaru"
+                },
+                "idea": {
+                    "aiCodingAgents": "Daftar pilihan agen coding AI terbaik yang dirilis tahun ini",
+                    "reactState": "Awesome list: pustaka manajemen state React terbaik beserta benchmark",
+                    "mcpDirectory": "Direktori server MCP: kemampuan, bahasa, perintah instalasi, repositori sumber",
+                    "sdkKnowledgeBase": "Basis pengetahuan untuk SDK open source kami dengan pencarian dan versi",
+                    "indieGameBlog": "Blog tentang pengembangan game indie dengan kategori untuk postmortem dan tooling"
+                },
+                "agent": {
+                    "safetyPapers": "Asisten riset yang mengambil makalah keamanan AI dan merangkumnya setiap minggu",
+                    "directoryEditor": "Editor yang menulis ulang deskripsi direktori kami dengan gaya yang seragam",
+                    "releaseNotes": "Penulis catatan rilis yang memantau repositori dan mengusulkan draf",
+                    "pullRequestTriage": "Agen yang memberi label pada pull request baru dari komunitas dan mengusulkan peninjau"
+                },
+                "task": {
+                    "missionBacklog": "Tinjau backlog Misi dan tandai item yang sudah usang",
+                    "weeklyRefresh": "Jalankan pembaruan data mingguan untuk direktori alat AI",
+                    "launchChecklist": "Susun daftar periksa peluncuran untuk template situs web yang baru",
+                    "pricingSync": "Sesuaikan teks situs web dengan perubahan harga terbaru"
+                },
+                "website": {
+                    "designStudio": "Situs web modern untuk studio desain kecil dengan studi kasus dan formulir kontak",
+                    "saasMarketing": "Situs pemasaran untuk SaaS B2B dengan harga, integrasi, dan dokumentasi",
+                    "photographer": "Portofolio fotografer lepas dengan galeri per genre dan testimoni",
+                    "dentist": "Situs lima halaman untuk klinik gigi saya: layanan, tim, dan janji temu online",
+                    "nonProfit": "Situs lembaga nirlaba dengan donasi, program, data dampak, dan pendaftaran relawan"
+                },
+                "landing-page": {
+                    "waitlist": "Halaman daftar tunggu untuk asisten AI layanan pelanggan, dengan demo dan FAQ",
+                    "earbuds": "Halaman peluncuran earbud peredam bising: spesifikasi, video, dan prapemesanan",
+                    "pricingBenchmark": "Halaman unduhan laporan gratis tentang harga SaaS",
+                    "webinar": "Halaman pendaftaran webinar dengan pembicara, agenda, dan hitung mundur",
+                    "comparison": "Halaman perbandingan: kami dan '<pesaing>', dengan tabel fitur dan panduan migrasi"
+                },
+                "blog": {
+                    "indieGames": "Blog pribadi tentang pengembangan game indie dengan evaluasi dan tag alat",
+                    "engineering": "Blog teknik dengan RSS, penyorotan kode, halaman penulis, dan pratinjau tautan",
+                    "aiResearch": "Blog riset AI: satu makalah per hari dalam 200 kata, dengan sumber",
+                    "founderJournal": "Jurnal pendiri: kemajuan mingguan dengan tag pendapatan, perekrutan, dan produk",
+                    "recipes": "Blog resep dengan data terstruktur, penghitung porsi, dan filter kategori"
+                },
+                "directory": {
+                    "codingAssistants": "Direktori asisten coding AI dengan ulasan, harga, dan editor yang didukung",
+                    "agentSkills": "Direktori keterampilan agen untuk Claude Code: kategori, instalasi, demo",
+                    "remoteCompanies": "Direktori perusahaan kerja jarak jauh dengan zona waktu, tunjangan, dan teknologi",
+                    "climateTech": "Direktori startup iklim per sektor, dengan tahap pendanaan dan ukuran tim",
+                    "mcpServers": "Direktori server MCP: kemampuan, bahasa, perintah instalasi, repositori sumber"
+                },
+                "awesome-repo": {
+                    "reactState": "Daftar awesome pustaka state management React dengan benchmark serta kelebihan dan kekurangan",
+                    "eslintRules": "Daftar awesome aturan ESLint untuk TypeScript dengan contoh dan kapan menonaktifkannya",
+                    "selfHostable": "Daftar awesome alternatif SaaS open source untuk dihosting sendiri, berkategori dan siap Docker",
+                    "agentFrameworks": "Daftar awesome framework agen (LangChain, AutoGen, CrewAI…) dengan kelebihan dan kekurangan",
+                    "designResources": "Daftar awesome sumber desain gratis untuk pendiri indie: ikon, ilustrasi, font"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Pusat bantuan untuk aplikasi manajemen proyek: memulai, penagihan, integrasi, pemecahan masalah",
+                    "sdk": "Basis pengetahuan untuk SDK open source kami: instalasi, konfigurasi, referensi API, FAQ",
+                    "smartThermostat": "Artikel bantuan untuk termostat pintar: penyiapan, Wi-Fi, jadwal, kode kesalahan",
+                    "remoteTeam": "Buku panduan untuk tim jarak jauh: orientasi, alat, pengeluaran, jadwal siaga"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — monorepo platform",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — template direktori",
+                    "service": "https://github.com/my-org/my-service — repositori layanan tempat agen akan bekerja",
+                    "anyRepository": "https://github.com/my-org/.github — repositori GitHub mana pun yang dapat Anda akses"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — aplikasi open source yang ingin Anda miliki salinannya",
+                    "scheduling": "https://github.com/calcom/cal.com — penjadwalan yang ingin saya jalankan di klaster sendiri",
+                    "analytics": "https://github.com/umami-software/umami — analitik yang ingin saya hosting dan kembangkan"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — organisasi untuk konsultan kami",
+                    "productLines": "Globex Holdings — entitas induk untuk lini produk kami",
+                    "research": "Soylent Labs — entitas riset untuk eksperimen AI",
+                    "billing": "Initech LLC — entitas penagihan untuk klien SaaS kami"
+                },
+                "store": {
+                    "ceramics": "Katalog cangkir, mangkuk, dan piring keramik buatan tangan, dengan harga dan cara perawatan",
+                    "coffee": "Kopi spesialti menurut asal dan sangrai, dengan catatan rasa dan harga",
+                    "refurbishedLaptops": "Laptop rekondisi dengan spesifikasi, kondisi, dan harga",
+                    "bakery": "Roti, kue kering, dan kue dari toko roti setempat, dengan harga dan alergen"
+                }
+            }
         },
         "workCreation": {
             "title": "Work Baru",
@@ -13300,6 +13414,181 @@
                 "copied": "Disalin",
                 "copyNow": "Salin sekarang: hanya ditampilkan di sini, sekali. Tidak disimpan dalam percakapan ini, dan Ever SI tidak dapat melihatnya.",
                 "shownOnce": "Sebuah rahasia ditampilkan sekali saat ini dijalankan. Rahasia itu tidak disimpan dalam percakapan; buat yang baru di Pengaturan jika Anda tidak lagi memilikinya."
+            },
+            "canvas": {
+                "yes": "Ya",
+                "no": "Tidak",
+                "region": "Kanvas",
+                "close": "Tutup kanvas",
+                "image": "Gambar {number}",
+                "unreadable": "Kartu ini tidak dapat ditampilkan",
+                "empty": {
+                    "chart": "Tidak ada data untuk grafik",
+                    "rows": "Tidak ada baris",
+                    "columns": "Tidak ada kolom",
+                    "values": "Tidak ada nilai",
+                    "events": "Tidak ada peristiwa",
+                    "sides": "Perlu dua sisi untuk dibandingkan",
+                    "content": "Tidak ada konten",
+                    "images": "Tidak ada gambar",
+                    "stages": "Tidak ada tahap",
+                    "metrics": "Tidak ada metrik",
+                    "data": "Tidak ada data",
+                    "points": "Titik tidak cukup",
+                    "items": "Tidak ada item",
+                    "steps": "Tidak ada langkah",
+                    "badges": "Tidak ada lencana",
+                    "days": "Tidak ada hari"
+                },
+                "question": {
+                    "unreadable": "Pertanyaan ini tidak dapat ditampilkan",
+                    "freeText": "Jawaban bebas",
+                    "yesNo": "{prompt} (ya/tidak)",
+                    "pickAny": "{prompt} (boleh pilih beberapa: {options})",
+                    "inOwnWords": "{prompt} (teks bebas)",
+                    "approve": "{prompt} (untuk disetujui: {action})"
+                },
+                "answer": {
+                    "unreadable": "Jawaban ini tidak dapat ditampilkan",
+                    "confirmed": "Dikonfirmasi",
+                    "declined": "Tidak dikonfirmasi",
+                    "nothingSelected": "Tidak ada yang dipilih",
+                    "empty": "(kosong)",
+                    "approved": "Disetujui",
+                    "rejected": "Ditolak",
+                    "to": "Jawaban untuk {question}"
+                }
+            },
+            "reports": {
+                "what": {
+                    "tasks": "Tugas",
+                    "agents": "Agen",
+                    "missions": "Misi",
+                    "ideas": "Ide",
+                    "works": "Works",
+                    "skills": "Keterampilan",
+                    "notifications": "Pemberitahuan",
+                    "webhooks": "Webhook",
+                    "plugins": "Plugin",
+                    "organizations": "Organisasi",
+                    "templates": "Template",
+                    "comparisons": "Perbandingan",
+                    "members": "Anggota",
+                    "items": "Item",
+                    "activity": "Aktivitas",
+                    "channels": "Saluran notifikasi",
+                    "deliveries": "Pengiriman webhook",
+                    "conversations": "Percakapan",
+                    "emailAddresses": "Alamat email",
+                    "emailMessages": "Pesan email",
+                    "apiKeys": "Kunci API",
+                    "kbDocuments": "Dokumen basis pengetahuan",
+                    "kbTags": "Tag basis pengetahuan",
+                    "domains": "Domain kustom",
+                    "catalogSkills": "Keterampilan di katalog",
+                    "spend": "Pengeluaran",
+                    "deployments": "Penerapan"
+                },
+                "labels": {
+                    "totalSpend": "Total pengeluaran",
+                    "period": "Periode",
+                    "items": "Item",
+                    "categories": "Kategori",
+                    "tags": "Tag",
+                    "comparisons": "Perbandingan",
+                    "count": "Jumlah",
+                    "events": "Peristiwa",
+                    "newItems": "Item baru",
+                    "spend": "Pengeluaran ($)",
+                    "pluginsBilled": "Plugin yang ditagih",
+                    "budgetUsed": "Anggaran terpakai",
+                    "currentSpend": "Pengeluaran saat ini",
+                    "cap": "Batas bulanan",
+                    "percentUsed": "Persentase terpakai",
+                    "currency": "Mata uang",
+                    "periodStart": "Awal periode",
+                    "periodEnd": "Akhir periode"
+                },
+                "values": {
+                    "true": "Ya",
+                    "false": "Tidak",
+                    "pending": "Tertunda",
+                    "in_progress": "Sedang Berjalan",
+                    "completed": "Selesai",
+                    "failed": "Gagal",
+                    "cancelled": "Dibatalkan",
+                    "queued": "Antre",
+                    "building": "Membangun",
+                    "accepted": "Diterima",
+                    "dismissed": "Ditolak",
+                    "active": "Aktif",
+                    "paused": "Dijeda",
+                    "draft": "Draf",
+                    "archived": "Diarsipkan",
+                    "running": "Berjalan",
+                    "error": "Kesalahan",
+                    "ready": "Siap",
+                    "success": "Berhasil",
+                    "warning": "Peringatan",
+                    "info": "Info",
+                    "delivered": "Terkirim ke tujuan",
+                    "retrying": "Mencoba lagi",
+                    "sent": "Dikirim",
+                    "received": "Diterima",
+                    "scheduled": "Dijadwalkan",
+                    "initializing": "Menyiapkan",
+                    "deploying": "Sedang diterapkan",
+                    "verifying": "Memverifikasi",
+                    "timeout": "Waktu habis",
+                    "rolled_back": "Dikembalikan",
+                    "superseded": "Digantikan",
+                    "unknown": "Tidak diketahui"
+                },
+                "domainTypes": {
+                    "software": "Perangkat lunak",
+                    "ecommerce": "Perdagangan elektronik",
+                    "services": "Layanan",
+                    "general": "Umum"
+                },
+                "title": "{what} {how}",
+                "usageOverview": "Ringkasan penggunaan",
+                "accountSpend": "Pengeluaran akun",
+                "grouped": "{count, plural, other {# item}} {how}",
+                "items": "{count, plural, other {# item}}",
+                "runs": "{count, plural, other {# kali pembuatan}}",
+                "untitled": "Tanpa judul",
+                "priority": "Prioritas: {priority}",
+                "how": {
+                    "byStatus": "menurut status",
+                    "byPriority": "menurut prioritas",
+                    "byType": "menurut jenis",
+                    "byCategory": "menurut kategori",
+                    "byScope": "menurut cakupan",
+                    "byAiProvider": "menurut penyedia AI",
+                    "byModel": "menurut model",
+                    "byDirection": "menurut arah",
+                    "byRole": "menurut peran",
+                    "byClass": "menurut kelas",
+                    "byVerification": "menurut verifikasi",
+                    "byEnabled": "menurut status aktif",
+                    "byRead": "menurut status baca",
+                    "byDomainType": "menurut bidang",
+                    "byDeployProvider": "menurut penyedia penerapan",
+                    "byTemplate": "menurut template situs web",
+                    "byPlugin": "menurut plugin",
+                    "byField": "menurut {field}",
+                    "perDay": "per hari",
+                    "createdPerDay": "menurut hari dibuat",
+                    "generatedPerDay": "menurut hari pembuatan konten",
+                    "overTime": "dari waktu ke waktu",
+                    "total": "secara keseluruhan",
+                    "board": "dalam papan"
+                },
+                "errors": {
+                    "failed": "Permintaan gagal",
+                    "noData": "Belum ada data untuk laporan ini.",
+                    "needsWork": "Laporan ini untuk Work yang mana?"
+                }
             }
         },
         "plugins": {

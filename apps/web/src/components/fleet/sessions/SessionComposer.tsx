@@ -62,7 +62,7 @@ export function SessionComposer({
                 className="min-h-9 flex-1 resize-y rounded-md border border-border dark:border-border-dark bg-transparent px-3 py-2 text-sm"
             />
             <Button type="submit" size="sm" disabled={disabled || text.trim().length === 0}>
-                <Send className="w-4 h-4" aria-hidden="true" />
+                <Send className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
                 {t('detail.send')}
             </Button>
         </form>

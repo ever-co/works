@@ -118,8 +118,8 @@ export function ApiKeysSettings({ initialKeys }: ApiKeysSettingsProps) {
 
     return (
         <div className="space-y-8">
-            <div className="flex justify-between items-start">
-                <div>
+            <div className="flex flex-wrap justify-between items-start gap-3">
+                <div className="min-w-0 flex-1 basis-60">
                     <h2 className="text-xl font-semibold text-text dark:text-text-dark mb-2">
                         {t('title')}
                     </h2>

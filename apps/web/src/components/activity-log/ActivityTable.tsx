@@ -310,7 +310,7 @@ export function ActivityTable({ activities, loading, onStopRequested }: Activity
                                                     />
                                                 ) : (
                                                     <ChevronRight
-                                                        className="w-4 h-4 text-text-muted dark:text-text-muted-dark"
+                                                        className="w-4 h-4 text-text-muted dark:text-text-muted-dark rtl:rotate-180"
                                                         aria-hidden="true"
                                                     />
                                                 )}

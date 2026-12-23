@@ -544,7 +544,9 @@ function ResultRow({ hit, onSelect }: ResultRowProps) {
             )}
         >
             <div className="flex items-center justify-between gap-2">
-                <span className="truncate font-medium">{hit.title || hit.path}</span>
+                <span dir="auto" className="truncate font-medium">
+                    {hit.title || hit.path}
+                </span>
                 <span
                     data-testid="kb-workbench-search-palette-result-class"
                     className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] uppercase tracking-wide text-primary"

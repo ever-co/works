@@ -484,7 +484,10 @@ function ConfirmCard({
                 // Rendered as text (React escapes it) — the content the
                 // assistant wants to store, so the user confirms the words,
                 // not just the action name.
-                <pre className="mb-3 max-h-40 overflow-auto whitespace-pre-wrap break-words rounded border border-border bg-surface-secondary p-2 text-[11px] text-text dark:border-white/15 dark:bg-white/5 dark:text-text-dark">
+                <pre
+                    dir="auto"
+                    className="mb-3 max-h-40 overflow-auto whitespace-pre-wrap break-words rounded border border-border bg-surface-secondary p-2 text-[11px] text-text dark:border-white/15 dark:bg-white/5 dark:text-text-dark"
+                >
                     {preview}
                 </pre>
             ) : null}

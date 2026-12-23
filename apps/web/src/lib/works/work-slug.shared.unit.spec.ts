@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { PLACEHOLDERS_BY_CHIP } from '@/components/new/new-prompt.shared';
+import type { Messages } from 'next-intl';
+import { localeNames, readLocaleBundle } from '@/lib/__tests__/locale-messages';
 import {
     GENERATED_WORK_SLUG_MAX_LENGTH,
     TYPED_WORK_SLUG_MAX_LENGTH,
@@ -107,13 +108,17 @@ describe('quickCreateSlugFromPrompt', () => {
         ).toBe(true);
     });
 
-    it.each(Object.values(PLACEHOLDERS_BY_CHIP).flat())(
-        'gives the example prompt "%s" a valid slug',
-        (prompt) => {
-            expect(quickCreateSlugFromPrompt(prompt, 'abc123')).toMatch(WORK_SLUG_PATTERN);
-            expect(quickCreateSlugFromPrompt(prompt)).toMatch(WORK_SLUG_PATTERN);
-        },
-    );
+    it.each(localeNames())('gives every example prompt in %s a valid slug', (locale) => {
+        const { dashboard } = readLocaleBundle(locale) as unknown as Messages;
+        const prompts = Object.values(dashboard.newPage.examples).flatMap((kind) =>
+            Object.values(kind),
+        );
+        expect(prompts).toHaveLength(62);
+        for (const prompt of prompts) {
+            expect(quickCreateSlugFromPrompt(prompt, 'abc123'), prompt).toMatch(WORK_SLUG_PATTERN);
+            expect(quickCreateSlugFromPrompt(prompt), prompt).toMatch(WORK_SLUG_PATTERN);
+        }
+    });
 });
 
 describe('isWorkSlugTooLong — a typed slug may be as long as a repository name allows', () => {

@@ -5,7 +5,8 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { buildAttachmentRefs, type ComposerAttachment } from '@/components/common/PromptComposer';
 import type { PromptChip } from '@/components/common/PromptChipsRow';
-import { seedFromExample, usePromptSeed } from '@/components/common/composer/use-prompt-seed';
+import { usePromptExamples } from '@/components/common/composer/use-prompt-examples';
+import { usePromptSeed } from '@/components/common/composer/use-prompt-seed';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { useStartFromPrompt } from '@/lib/hooks/use-start-from-prompt';
@@ -19,7 +20,6 @@ import {
     CHIP_TO_CANVAS_ROUTE,
     CHIP_TO_WORK_KIND,
     NEW_PROMPT_MIN_LENGTH,
-    PLACEHOLDERS_BY_CHIP,
     type ChipType,
 } from './new-prompt.shared';
 
@@ -254,12 +254,7 @@ export function useNewPrompt({
         });
     };
 
-    // Per-chip placeholder cycle. New reference on each chip flip
-    // resets the typewriter inside PromptComposer.
-    const placeholderExamples = useMemo(
-        () => PLACEHOLDERS_BY_CHIP[effectiveChip] ?? PLACEHOLDERS_BY_CHIP.mission,
-        [effectiveChip],
-    );
+    const { placeholderExamples, promptFor } = usePromptExamples(effectiveChip);
 
     // Full chip catalog, in `CHIP_ORDER`. `store` is the last chip, where it
     // sat as the inert "coming soon" entry; like every other kind it is
@@ -294,7 +289,7 @@ export function useNewPrompt({
         setSelectedChip(next);
         // Picking a chip writes that chip's example into the input — the
         // chip hands over a real prompt to edit, not just a hint.
-        seedPrompt(seedFromExample(PLACEHOLDERS_BY_CHIP[next][0]));
+        seedPrompt(promptFor(next));
     };
 
     return {
