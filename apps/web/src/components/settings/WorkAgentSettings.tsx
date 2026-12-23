@@ -4,7 +4,7 @@ import { useRouter } from '@/i18n/navigation';
 import { useEffect, useState, useTransition } from 'react';
 import type { ComponentType } from 'react';
 import { toast } from 'sonner';
-import { useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
 import {
     Bot,
     CircleStop,
@@ -61,6 +61,7 @@ export function WorkAgentSettings({
     logs,
 }: WorkAgentSettingsProps) {
     const t = useTranslations('dashboard.settings.workAgent');
+    const format = useFormatter();
     const router = useRouter();
     const [isSaving, startSaving] = useTransition();
     const [isSavingAutoGen, startSavingAutoGen] = useTransition();
@@ -665,8 +666,8 @@ export function WorkAgentSettings({
                             className="w-full rounded-lg border border-border dark:border-border-dark bg-background dark:bg-background-dark px-3 py-2 text-sm text-text dark:text-text-dark outline-none focus:ring-2 focus:ring-primary/25"
                         />
                         <p className="text-xs text-text-muted dark:text-text-muted-dark text-right">
-                            {instruction.length.toLocaleString()} /{' '}
-                            {MAX_INSTRUCTION_LENGTH.toLocaleString()}
+                            {format.number(instruction.length)} /{' '}
+                            {format.number(MAX_INSTRUCTION_LENGTH)}
                         </p>
                         <div className="flex flex-col gap-3 @3xl/main:flex-row @3xl/main:items-center @3xl/main:justify-between">
                             <ToggleRow

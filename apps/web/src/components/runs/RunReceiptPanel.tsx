@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Loader2, X } from 'lucide-react';
 import type { RunReceipt } from '@ever-works/contracts';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { getRunReceiptAction } from '@/app/actions/runs';
 import { RunOutcomeBadge, useRunTriggerLabel } from './RunOutcomeBadge';
 import { RunReceiptView } from './RunReceiptView';
@@ -31,6 +32,7 @@ export function RunReceiptPanel({
     onClose: () => void;
 }) {
     const t = useTranslations('dashboard.runsPage');
+    const dateTimeText = useDateTimeText();
     const triggerLabel = useRunTriggerLabel();
     const [loaded, setLoaded] = useState<Loaded | null>(null);
 
@@ -83,7 +85,7 @@ export function RunReceiptPanel({
                                     <>
                                         <span>·</span>
                                         <time dateTime={started} className="tabular-nums">
-                                            {new Date(started).toLocaleString(undefined, {
+                                            {dateTimeText(started, {
                                                 timeZone,
                                                 month: 'short',
                                                 day: 'numeric',

@@ -933,7 +933,9 @@ export function ComparisonsPageClient({
                             <ChevronLeft className="w-4 h-4" />
                         </Button>
                         <span className="text-sm text-text-secondary dark:text-text-secondary-dark">
-                            {currentPage} / {totalPages}
+                            <bdi dir="ltr">
+                                {currentPage} / {totalPages}
+                            </bdi>
                         </span>
                         <Button
                             variant="ghost"

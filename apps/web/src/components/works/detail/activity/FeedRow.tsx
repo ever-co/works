@@ -1,8 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { formatDistanceToNow } from 'date-fns';
 import { Link } from '@/i18n/navigation';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import type { FeedEntry, PlatformActivityLogEntry } from '@/lib/api/works/activity-feed.types';
@@ -46,12 +46,6 @@ function isSyncEventDetails(details: unknown): details is SyncEvent {
 
 function isSyncActivity(entry: FeedEntry): entry is PlatformActivityLogEntry {
     return entry.source === 'platform-activity-log' && entry.category === 'sync';
-}
-
-function formatRelativeTime(timestamp: string): string {
-    const date = new Date(timestamp);
-    if (Number.isNaN(date.getTime())) return '';
-    return formatDistanceToNow(date, { addSuffix: true });
 }
 
 /**
@@ -100,8 +94,9 @@ function entryHref(entry: FeedEntry, workId: string): { href: string; external: 
 
 export function FeedRow({ entry, workId }: FeedRowProps) {
     const t = useTranslations('dashboard.workDetail.activity');
+    const relativeTimeText = useRelativeTimeText();
     const { href, external } = entryHref(entry, workId);
-    const relative = formatRelativeTime(entry.timestamp);
+    const relative = relativeTimeText(entry.timestamp);
 
     if (isSyncActivity(entry) && isSyncEventDetails(entry.details)) {
         return <SyncEventRow event={entry.details} />;

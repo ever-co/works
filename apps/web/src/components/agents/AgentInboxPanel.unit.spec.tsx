@@ -17,6 +17,7 @@ const { inboxState, streamMock, approveMock, discardMock } = vi.hoisted(() => ({
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${JSON.stringify(values)}` : key,
+    useLocale: () => 'en',
 }));
 vi.mock('@/lib/hooks/use-agent-inbox', () => ({ useAgentInbox: () => inboxState }));
 vi.mock('@/lib/hooks/use-inbox-stream', () => ({ useInboxStream: streamMock }));

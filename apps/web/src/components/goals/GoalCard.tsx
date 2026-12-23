@@ -3,16 +3,11 @@
 import { ChevronRight, Gauge, Clock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { DAY_AND_TIME, useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import { StatusPill } from '@/components/work-agent';
 import type { Goal } from '@/lib/api/goals';
-import {
-    COMPARATOR_GLYPH,
-    GoalKindBadge,
-    OutcomeBadge,
-    formatMetricValue,
-    formatDateTime,
-} from './goal-ui';
+import { COMPARATOR_GLYPH, GoalKindBadge, OutcomeBadge, formatMetricValue } from './goal-ui';
 import { DodProgressBar, DodRollup } from './goal-loop-ui';
 import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
 
@@ -29,6 +24,7 @@ import { markdownExcerpt } from '@/lib/markdown/markdown-excerpt';
  */
 export function GoalCard({ goal }: { goal: Goal }) {
     const t = useTranslations('dashboard.goalsPage.card');
+    const dateTimeText = useDateTimeText();
     const isDelivery = goal.goalKind === 'delivery';
     const unit = goal.unit ?? undefined;
 
@@ -101,8 +97,8 @@ export function GoalCard({ goal }: { goal: Goal }) {
                         <span className="font-medium text-text-secondary dark:text-text-secondary-dark">
                             {t('nextCheckPrefix')}
                         </span>{' '}
-                        <time dateTime={goal.nextCheckAt} suppressHydrationWarning>
-                            {formatDateTime(goal.nextCheckAt)}
+                        <time dateTime={goal.nextCheckAt}>
+                            {dateTimeText(goal.nextCheckAt, DAY_AND_TIME)}
                         </time>
                     </div>
                 ) : !isDelivery ? (

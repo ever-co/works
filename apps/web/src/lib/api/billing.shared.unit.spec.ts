@@ -31,6 +31,7 @@ import {
     type SubscriptionState,
     type PaymentMethodRow,
 } from './billing.shared';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 function overview(partial: Partial<BillingOverview> = {}): BillingOverview {
     return {
@@ -102,9 +103,17 @@ describe('formatPaymentMethod / formatCardExpiry', () => {
     });
 
     it('zero-pads the expiry month', () => {
-        expect(formatCardExpiry({ expMonth: 4, expYear: 2031 })).toBe('04 / 2031');
+        expect(formatCardExpiry({ expMonth: 4, expYear: 2031 })).toBe(
+            isolateLeftToRight('04 / 2031'),
+        );
         expect(formatCardExpiry(null)).toBeNull();
         expect(formatCardExpiry({ expMonth: null, expYear: 2031 })).toBeNull();
+    });
+
+    it('keeps month and year in reading order inside a right-to-left sentence', () => {
+        const expiry = formatCardExpiry({ expMonth: 4, expYear: 2031 }) ?? '';
+        expect(expiry.startsWith('\u2066')).toBe(true);
+        expect(expiry.endsWith('\u2069')).toBe(true);
     });
 });
 
@@ -356,7 +365,9 @@ describe('formatters accept a payment-method row (no provider reference needed)'
     });
 
     it('formats the expiry', () => {
-        expect(formatCardExpiry(method({ expMonth: 9, expYear: 2030 }))).toBe('09 / 2030');
+        expect(formatCardExpiry(method({ expMonth: 9, expYear: 2030 }))).toBe(
+            isolateLeftToRight('09 / 2030'),
+        );
     });
 });
 

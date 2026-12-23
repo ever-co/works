@@ -77,15 +77,12 @@ describe('AgentBudgetsClient', () => {
             periodStart: '2026-12-15T12:00:00.000Z',
             periodEnd: '2027-01-14T12:00:00.000Z',
         };
-        const start = new Date(period.periodStart).toLocaleDateString('de');
-        const end = new Date(period.periodEnd).toLocaleDateString('de');
         render(<AgentBudgetsClient agentId="agent-1" initial={period} />);
 
-        expect(start).toMatch(/^\d{1,2}\.\d{1,2}\.20\d\d$/);
         expect(screen.getByText('12,50 $')).toBeInTheDocument();
         expect(screen.getByText('capOf 50,00 $')).toBeInTheDocument();
         expect(screen.getByText('percentUsed 25,0 %')).toBeInTheDocument();
-        expect(screen.getByText(`window ${start} ${end}`)).toBeInTheDocument();
+        expect(screen.getByText('window 15. Dez. 2026 14. Jan. 2027')).toBeInTheDocument();
     });
 
     it('says no cap is set from the budget messages', () => {

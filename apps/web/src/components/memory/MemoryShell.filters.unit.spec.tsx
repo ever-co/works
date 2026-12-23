@@ -1,4 +1,5 @@
-// MemoryShell — the filter chips read in the page's language and keep sending the stored values.
+// MemoryShell — document types and the filter chips read in the page's language, and the chips keep
+// sending the stored values.
 
 import React, { type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -10,7 +11,7 @@ import {
     KB_DOCUMENT_STATUSES,
 } from '@ever-works/contracts';
 import { localeMessages, localeNames } from '@/lib/__tests__/locale-messages';
-import type { MemoryFacet, MemoryResponse } from '@/lib/api/memory-types';
+import type { MemoryDocument, MemoryFacet, MemoryResponse } from '@/lib/api/memory-types';
 
 const { browserApiFetch } = vi.hoisted(() => ({ browserApiFetch: vi.fn() }));
 
@@ -61,6 +62,32 @@ function chipLabel(chip: string): string | null {
     const button = screen.getByTestId(`memory-filter-chip-${chip}`);
     return button.firstElementChild?.textContent ?? null;
 }
+
+const brandDocument: MemoryDocument = {
+    id: 'document-1',
+    title: 'Tone of voice',
+    description: null,
+    path: 'brand/tone.md',
+    workId: null,
+    workName: null,
+    class: 'brand',
+    status: 'active',
+    source: 'user',
+    updatedAt: '2026-08-01T12:00:00.000Z',
+    lastIndexedAt: null,
+};
+
+describe('MemoryShell — document type', () => {
+    it.each([
+        ['en', 'Brand'],
+        ['de', 'Marke'],
+        ['ar', 'العلامة التجارية'],
+    ])('is written on the row in %s', (locale, label) => {
+        renderShell(locale, { ...memoryWith({}), documents: [brandDocument] });
+        const row = screen.getByTestId('memory-doc-document-1');
+        expect(within(row).getByText(label)).toBeInTheDocument();
+    });
+});
 
 describe('MemoryShell — filter labels', () => {
     beforeEach(() => {

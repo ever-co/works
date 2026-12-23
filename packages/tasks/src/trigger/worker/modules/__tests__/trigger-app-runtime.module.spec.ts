@@ -68,7 +68,7 @@ import {
  * own the dependency (`packages/agent`), so the token under test is the real class Nest would
  * register, not a look-alike.
  */
-const agentRequire = createRequire(path.resolve(__dirname, '../../../../../agent/package.json'));
+const agentRequire = createRequire(path.resolve(__dirname, '../../../../../../agent/package.json'));
 const { DataSource } = agentRequire('typeorm') as { DataSource: new (...args: never[]) => unknown };
 
 /** Every file under `packages/tasks/src`, minus the specs and test helpers. */

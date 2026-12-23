@@ -2,6 +2,7 @@
 
 import { AlertOctagon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
 import type { OwnerBudgetSummary } from '@/lib/api/missions';
 
@@ -21,14 +22,16 @@ function formatMoney(cents: number, currency: string): string {
     }
 }
 
-function formatPeriod(iso: string): string {
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return iso;
-    return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-}
+/** A budget month starts at 00:00 UTC, which is still the month before in America. */
+const MONTH_AND_YEAR: Intl.DateTimeFormatOptions = {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+};
 
 export function BudgetSummaryCard({ summary }: BudgetSummaryCardProps) {
     const t = useTranslations('dashboard.budgetSummary');
+    const dateTimeText = useDateTimeText();
     const hasCap = summary.capCents !== null;
     const percent = summary.percentUsed ?? 0;
     const clampedPercent = Math.max(0, Math.min(100, percent));
@@ -39,7 +42,7 @@ export function BudgetSummaryCard({ summary }: BudgetSummaryCardProps) {
         <div className="space-y-4">
             {/* Period label */}
             <p className="text-[11px] font-medium text-text-muted dark:text-text-muted-dark uppercase tracking-wide">
-                {formatPeriod(summary.periodStart)}
+                {dateTimeText(summary.periodStart, MONTH_AND_YEAR)}
             </p>
 
             {/* Spend + Cap stats */}

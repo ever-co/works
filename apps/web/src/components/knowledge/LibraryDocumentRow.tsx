@@ -13,6 +13,7 @@ import {
     MoreHorizontal,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { useKbValueLabel } from '@/components/kb/use-kb-value-label';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
 import { formatFolderPath, type KbLibraryDocumentDto } from '@/lib/api/knowledge-library-types';
@@ -66,6 +67,7 @@ export function LibraryDocumentRow({
     busy = false,
 }: LibraryDocumentRowProps) {
     const t = useTranslations('dashboard.memoryPage.library');
+    const valueLabel = useKbValueLabel();
     const locale = useLocale();
     const [menuOpen, setMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement | null>(null);
@@ -155,7 +157,7 @@ export function LibraryDocumentRow({
                         </span>
                     )}
                     <span className="inline-flex items-center rounded border border-card-border px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-text-muted dark:border-white/9 dark:text-text-muted-dark">
-                        {document.class}
+                        {valueLabel('type', document.class)}
                     </span>
                 </div>
                 {document.description ? (

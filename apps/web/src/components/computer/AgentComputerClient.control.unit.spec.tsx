@@ -15,6 +15,7 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 vi.mock('@/components/ui/show-datetime', () => ({
     ShowDateTime: ({ value }: { value?: string | null }) => <span>{value}</span>,
+    CLOCK_TIME: {},
     useDateTimeText: () => (value: string | null | undefined) => value ?? '—',
 }));
 
@@ -297,7 +298,7 @@ describe('AgentComputerClient — taking control', () => {
         fireEvent.click(await screen.findByTestId('computer-take-over'));
 
         const prompt = await screen.findByTestId('computer-held-elsewhere');
-        expect(prompt).toHaveTextContent('computer.control.heldByYou');
+        expect(prompt).toHaveTextContent(`computer.control.heldByYou:${held.holder?.since}`);
         expect(screen.getByTestId('computer-status-line')).toHaveTextContent(
             'computer.modeWatching:Ops',
         );

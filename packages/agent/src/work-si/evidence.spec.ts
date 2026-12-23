@@ -1,4 +1,5 @@
-import { groundedAnswer, retrieve, visitorRequest } from './evidence';
+import * as similarity from './hybrid';
+import { consultationAnswer, groundedAnswer, retrieve, visitorRequest } from './evidence';
 
 const sources = [
     { slug: 'first', title: 'Desk Mode', description: 'Tracks work by project.' },
@@ -118,5 +119,176 @@ describe('Release-scoped hybrid retrieval', () => {
                 JSON.stringify({ answer: 'Exports', sources: ['timer'], span: { start: 5 } }),
             ),
         ).toThrow();
+    });
+});
+
+describe('Optional similarity availability', () => {
+    afterEach(() => {
+        jest.restoreAllMocks();
+    });
+
+    it('uses a current signed follow-up only before its exact expiry', () => {
+        jest.spyOn(similarity, 'hybridRank').mockImplementation(() => {
+            throw new Error('Local similarity unavailable');
+        });
+        const now = jest.spyOn(Date, 'now').mockReturnValue(1000);
+        const { cursor } = groundedAnswer(
+            'test',
+            'v1',
+            sources,
+            JSON.stringify({
+                answer: 'Supports offline mode.',
+                sources: ['second'],
+            }),
+        );
+        const query = { question: 'Freelancers', cursor };
+        now.mockReturnValue(1000 + 899999);
+        expect(retrieve('test', 'v1', sources, query, 'hybrid')).toEqual([sources[1]]);
+        now.mockReturnValue(1000 + 900000);
+        expect(retrieve('test', 'v1', sources, query, 'hybrid')).toEqual([]);
+    });
+
+    it('returns the fixed abstention when a current delegated release has no quotations', () => {
+        const response = { release: 'v1', evidence: [] };
+        expect(
+            consultationAnswer(response, 'v1', sources, 'https://directory.example.com'),
+        ).toEqual({
+            work_si_release: 'v1',
+            answer: 'The published directory does not have enough evidence to answer this question.',
+            claims: [],
+        });
+        expect(() =>
+            consultationAnswer(response, 'v2', sources, 'https://directory.example.com'),
+        ).toThrow();
+    });
+
+    it('retains the lexical order, strips unmatched rows and still verifies every cursor', () => {
+        const scorer = jest.spyOn(similarity, 'hybridRank').mockImplementation(() => {
+            throw new Error('Local similarity unavailable');
+        });
+        const query = { question: 'Pilot mode' };
+        expect(retrieve('test', 'v1', sources, query, 'hybrid')).toEqual([sources[1], sources[0]]);
+        expect(retrieve('test', 'v1', sources, { question: 'Freelancers' }, 'hybrid')).toEqual([]);
+        expect(() =>
+            retrieve('test', 'v1', sources, { ...query, cursor: 'invalid' }, 'hybrid'),
+        ).toThrow();
+        expect(scorer).toHaveBeenCalledTimes(2);
+        expect(retrieve('test', 'v1', sources, query, 'lexical')).toHaveLength(3);
+        expect(scorer).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe('Whole public quotations', () => {
+    const quote = (row: (typeof sources)[number]) => row.title + ' — ' + row.description;
+    const respond = (answer: string, ids: string[], rows = sources) =>
+        groundedAnswer('test', 'v1', rows, JSON.stringify({ answer, sources: ids }));
+
+    it('accepts a complete public quotation of its cited listing', () => {
+        const answer = respond(quote(sources[0]), ['first']);
+        expect(answer.answer).toBe(quote(sources[0]));
+        expect(answer.claims.map((row) => row.source)).toEqual(['first']);
+    });
+
+    it('refuses another retrieved listing quoted under the wrong slug', () => {
+        expect(() => respond(quote(sources[1]), ['first'])).toThrow();
+    });
+
+    it.each(['\r\n', '\n', '\u2028', '\u2029'])(
+        'refuses a second uncited whole line after %j',
+        (separator) => {
+            const answer = quote(sources[0]) + separator + '\t' + quote(sources[1]) + ' ';
+            expect(() => respond(answer, ['first'])).toThrow();
+            expect(respond(answer, ['first', 'second']).claims.map((row) => row.source)).toEqual([
+                'first',
+                'second',
+            ]);
+        },
+    );
+
+    it('accepts a quotation supported by the selected description or an identical public copy', () => {
+        const answer = quote(sources[1]);
+        const copy = { ...sources[1], slug: 'copy' };
+        const excerpt = { ...sources[0], description: 'Included tools:\n' + answer };
+        for (const row of [copy, excerpt]) {
+            expect(respond(answer, [row.slug], [row, sources[1]]).claims).toMatchObject([
+                { source: row.slug },
+            ]);
+        }
+    });
+
+    it.each([
+        'It works in a browser.',
+        'Funciona en un navegador.',
+        'ブラウザで動作します。',
+        'פועל בדפדפן.',
+    ])('retains a supported paraphrase in the requested language (%s)', (answer) => {
+        const result = respond(answer, ['third']);
+        expect(result.answer).toBe(answer);
+        expect(result.claims[0].source).toBe('third');
+    });
+});
+
+describe('Citation passage selection', () => {
+    const source = (description: string) => ({ slug: 'clock', title: 'Clock', description });
+    const slices = (answer: string, rows: (typeof sources)[number][]) => {
+        const output = JSON.stringify({ answer, sources: rows.map((row) => row.slug) });
+        const { claims } = groundedAnswer('test', 'v1', rows, output);
+        return claims.map(({ source: slug, span }) =>
+            rows.find((row) => row.slug === slug)?.description.slice(span?.start, span?.end),
+        );
+    };
+
+    it.each([
+        ['Does not export CSV. · Does export CSV.', 'Does export CSV.', 'Does export CSV.'],
+        ['CSVを出力できません。CSVを出力できます。', 'CSVを出力できます。', 'CSVを出力できます。'],
+        ['无法导出 CSV。导出 CSV。', '导出 CSV。', '导出 CSV。'],
+        ['Does export CSV. · Does not export CSV.', 'Does export CSV', 'Does export CSV.'],
+        ['Does not export CSV. · Does export CSV.', 'Does export CSV', 'Does export CSV.'],
+        [
+            'Usage 🌐. · Reports do not cover 3.5 hours. Reports cover 3.5 hours.',
+            'Reports cover 3.5 hours.',
+            'Reports cover 3.5 hours.',
+        ],
+    ])('prefers the quoted passage in %s', (description, answer, expected) => {
+        expect(slices(answer, [source(description)])).toEqual([expected]);
+    });
+
+    it('keeps the complete description when several sentences are quoted', () => {
+        const description = 'Runs offline. Tracks time.';
+        const clock = source(description);
+        const pilot = { slug: 'pilot', title: 'Pilot', description: 'Saves hours. Exports CSV.' };
+        expect(slices(description, [clock])).toEqual([description]);
+        const answer = 'Pilot — ' + pilot.description + '\nClock — ' + description;
+        expect(slices(answer, [clock, pilot])).toEqual([description, pilot.description]);
+    });
+
+    it('does not use a different cited listing’s quotation to select a passage', () => {
+        const clock = source('Syncs. Does not export CSV. · Does export CSV.');
+        const pilot = { slug: 'pilot', title: 'Pilot', description: 'Does export CSV.' };
+        const quote = 'Pilot — ' + pilot.description;
+        for (const line of [quote, quote + '\n' + quote]) {
+            expect(slices(line + '\nClock syncs.', [clock, pilot])).toEqual([
+                'Syncs.',
+                pilot.description,
+            ]);
+        }
+    });
+
+    it('prefers an exact passage over a punctuation variant or an earlier tied pair', () => {
+        expect(slices('Exports CSV.', [source('Exports CSV · Exports CSV.')])).toEqual([
+            'Exports CSV.',
+        ]);
+        const sourceText = 'Saves hours. Exports hours. Tracks hours offline.';
+        expect(slices('It tracks hours offline.', [source(sourceText)])).toEqual([
+            'Tracks hours offline.',
+        ]);
+    });
+
+    it('keeps context for an unresolved tie or a translation and narrows a clear paraphrase', () => {
+        const conflict = 'Time export is free. Time export is paid.';
+        expect(slices('Time export options.', [source(conflict)])).toEqual([conflict]);
+        const description = 'Runs offline. Tracks time.';
+        expect(slices('稼働時間を記録できます。', [source(description)])).toEqual([description]);
+        expect(slices('It tracks time.', [source(description)])).toEqual(['Tracks time.']);
     });
 });

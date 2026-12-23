@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { revokeInvitation } from '@/app/actions/invitations';
 import type { InvitationRole, WorkInvitation } from '@/lib/api/invitations';
+import { useDateTimeText } from '@/components/ui/show-datetime';
 
 const ROLE_LABEL_KEYS = {
     manager: 'roles.manager',
@@ -25,6 +26,7 @@ export function PendingInvitationsSection({
     canManage,
 }: PendingInvitationsSectionProps) {
     const t = useTranslations('dashboard.workDetail.members');
+    const dateTimeText = useDateTimeText();
     const [invitations, setInvitations] = useState<WorkInvitation[]>(initial);
     const [pending, setPending] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -78,7 +80,7 @@ export function PendingInvitationsSection({
                     if (isRevoking) {
                         revokeLabel = t('pendingInvitations.revoking');
                     }
-                    const expiresAt = new Date(invitation.tokenExpiresAt).toLocaleString();
+                    const expiresAt = dateTimeText(invitation.tokenExpiresAt);
                     return (
                         <li
                             key={invitation.id}

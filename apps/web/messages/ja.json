@@ -1562,16 +1562,16 @@
         },
         "agentsPage": {
             "title": "エージェント",
-            "subtitle": "あなたのAIチームメンバー。各々は魂（彼らの存在）、指示、予算を持ち、ミッション、作業、またはあなたの全テナントで行動します。",
+            "subtitle": "あなたの AI チームメイトです。それぞれがソウル（自分が何者か）、指示、予算を持ち、ミッション、Work、またはワークスペース全体に対して動作します。",
             "newAgent": "+ 新しいエージェント",
             "empty": {
                 "title": "まだエージェントがありません。",
-                "subtitle": "定期的な作業を委譲するために最初のエージェントを作成してください。テナントスコープのエージェントはアカウ全体で動作し、ミッションまたは作業スコープのものは単一の対象に集中します。"
+                "subtitle": "最初のエージェントを作成して、繰り返し発生する作業を任せましょう。ワークスペーススコープのエージェントはアカウント全体で動作し、ミッションまたは Work スコープのエージェントは 1 つの対象に集中します。"
             },
             "card": {
-                "scopeTenant": "テナント",
+                "scopeTenant": "ワークスペース",
                 "scopeMission": "ミッション",
-                "scopeWork": "作業",
+                "scopeWork": "Work",
                 "scopeIdea": "アイデア",
                 "statusDraft": "ドラフト",
                 "statusActive": "アクティブ",
@@ -1582,16 +1582,16 @@
                 "noTitle": "(タイトルなし)",
                 "noCadence": "ハートビートなし",
                 "cadencePrefix": "ハートビット:",
-                "runsOnSchedule": "Runs on schedule",
-                "runsOnScheduleNext": "Runs on schedule · next {time}",
-                "runsWhenAssigned": "Runs when assigned",
-                "lastRun": "Last run {time} · {status}",
-                "lastRunCompleted": "completed",
-                "lastRunFailed": "failed",
-                "lastRunCancelled": "cancelled",
-                "lastRunDispatchFailed": "could not start",
-                "lastRunRecoveredStuck": "recovered after getting stuck",
-                "lastRunUnknown": "unknown"
+                "runsOnSchedule": "スケジュールで実行",
+                "runsOnScheduleNext": "スケジュールで実行 · 次回 {time}",
+                "runsWhenAssigned": "割り当てられたときに実行",
+                "lastRun": "最終実行 {time} · {status}",
+                "lastRunCompleted": "完了",
+                "lastRunFailed": "失敗",
+                "lastRunCancelled": "キャンセル済み",
+                "lastRunDispatchFailed": "開始できませんでした",
+                "lastRunRecoveredStuck": "停止状態から復旧",
+                "lastRunUnknown": "不明"
             },
             "tabs": {
                 "dashboard": "ダッシュボード",
@@ -1607,16 +1607,113 @@
                 "computer": "コンピューター",
                 "inbox": "受信トレイ"
             },
+            "email": {
+                "policy": {
+                    "title": "送信ポリシー",
+                    "description": "このエージェントのメールがあなたの承認を待つかどうかと、送信できる量を決めます。上限はメッセージの送信時に確認されます。エージェントが何を書いても、上限を引き上げることはできません。",
+                    "modeLabel": "承認",
+                    "modeDraftReview": "確認用の下書き: 承認するまで何も送信されません",
+                    "modeAutoSend": "自動送信: 下記の上限の範囲内で、エージェントが自分で送信します",
+                    "modeSource": {
+                        "platform": "現在はプラットフォームのデフォルトです",
+                        "organization": "現在は組織のデフォルトです",
+                        "inbox": "このエージェントに設定されています"
+                    },
+                    "autoSendConfirm": "承認ゲートをオフにしますか？このエージェントは、事前にあなたに見せることなくメールを送信するようになります。送信の上限は引き続き適用されます。",
+                    "keepGate": "ゲートを維持",
+                    "turnItOff": "オフにする",
+                    "limitsTitle": "送信の上限",
+                    "limitsHint": "空欄にすると、その値を継承します。このエージェントに独自の設定がある場合、ほかのどこでも設定されていない上限には推奨値が使われます。0 は、このエージェントに上限がないことを意味します。",
+                    "enforcedOff": "このデプロイでは送信の上限がオフになっています。",
+                    "pausedUntil": "一時停止中: 1 日の上限に達しました。{time} に送信が自動的に再開されます。",
+                    "usage": "{used} / {cap}",
+                    "usageUnlimited": "{used} · 上限なし",
+                    "sourceLabel": "設定元: {source}",
+                    "source": {
+                        "platform": "プラットフォーム",
+                        "organization": "あなたの組織",
+                        "inbox": "このエージェント",
+                        "recommended": "推奨の上限",
+                        "unconfigured": "設定なし"
+                    },
+                    "noLimitsTitle": "このエージェントには送信の上限が設定されていません",
+                    "noLimitsConfigured": "このエージェントの上限は、エージェント自身の設定、組織、このデプロイのいずれでも設定されていません。そのため、独自の上限がないまま、これまでとまったく同じように送信を続けます。保護するには、推奨の上限を適用してください: 送信は 24 時間あたり {daily} 通、1 分あたり {perMinute} 通、宛先は 5 分あたり {recipients} 件、1 通あたり {perMessage} 件です。",
+                    "applyRecommended": "推奨の上限を適用",
+                    "recommendedApplied": "推奨の上限を適用しました",
+                    "notConfigured": "上限なし: 未設定",
+                    "usageNotConfigured": "{used} · 上限なし: 未設定",
+                    "windows": {
+                        "recipientsPerMessage": "1 通あたりの宛先数",
+                        "inboxBurst": "過去 1 分間の送信数",
+                        "inboxRecipients": "過去 5 分間の宛先数",
+                        "inboxDaily": "過去 24 時間の送信数",
+                        "workspaceDaily": "過去 24 時間のアカウント全体の送信数",
+                        "workspaceMonthly": "過去 30 日間のアカウント全体の送信数"
+                    },
+                    "fields": {
+                        "dailySendCap": "24 時間あたりの送信数",
+                        "burstSendCap": "1 分あたりの送信数",
+                        "recipientBurstCap": "5 分あたりの宛先数",
+                        "recipientsPerMessageCap": "1 通あたりの宛先数"
+                    },
+                    "inheritPlaceholder": "継承",
+                    "invalidNumber": "0 以上の整数を入力するか、空欄のままにしてください。",
+                    "save": "保存",
+                    "saving": "保存中…",
+                    "saved": "送信ポリシーを保存しました",
+                    "saveFailed": "送信ポリシーを保存できませんでした。"
+                },
+                "addresses": {
+                    "title": "アドレス",
+                    "description": "このエージェントが送信と受信に使う、あなたのメールアドレスです。",
+                    "empty": "このエージェントにはまだアドレスが割り当てられていません。",
+                    "noAddresses": "メールアドレスはまだありません。",
+                    "manage": "メールアドレスを管理",
+                    "usedFor": "用途",
+                    "sending": "送信",
+                    "receiving": "受信",
+                    "choose": "アドレスを選択",
+                    "add": "割り当てる",
+                    "remove": "削除",
+                    "duplicate": "そのアドレスは、その用途にすでに割り当てられています。",
+                    "failed": "このエージェントのアドレスを更新できませんでした。"
+                },
+                "drafts": {
+                    "status": {
+                        "received": "受信済み",
+                        "draft": "下書き",
+                        "revising": "修正中",
+                        "scheduled": "送信予約済み",
+                        "sending": "送信中",
+                        "sent": "送信済み",
+                        "failed": "失敗",
+                        "escalated": "エスカレーション済み",
+                        "discarded": "破棄済み",
+                        "blocked": "ブロック済み"
+                    },
+                    "waiting": "{count, plural, other {# 件の下書きがあなたの承認を待っています。}}",
+                    "approve": "承認して送信",
+                    "discard": "破棄",
+                    "approved": "承認しました。メッセージは送信されました。",
+                    "discarded": "下書きを破棄しました。何も送信されていません。",
+                    "alreadyDecided": "この下書きはすでに判断済みです。",
+                    "sendLimit": "送信されませんでした: {used} / {cap}（{limit}）。約 {minutes} 分後に再び送信できるようになります。",
+                    "sendLimitRecipients": "送信されませんでした: このメッセージの宛先は {used} 件ですが、上限は {cap} 件です。",
+                    "approvalRequired": "このメッセージを送信するには、人による承認が必要です。",
+                    "kept": "下書きは保持されています。",
+                    "failed": "この下書きを送信できませんでした。"
+                }
+            },
             "newDialog": {
                 "title": "新しいエージェント",
                 "step1Title": "スコープを選択",
                 "step2Title": "エージェントに名前を付ける",
                 "nameLabel": "名前",
                 "namePlaceholder": "例: CEO、レビューア、コンテンツドラフター",
-                "scopeTenantDesc": "あなたの全テナントで動作",
-                "scopeMissionDesc": "1つのミッションにロック",
-                "scopeWorkDesc": "1つの作業にロック",
-                "scopeIdeaDesc": "1つのアイデアにロック",
+                "scopeTenantDesc": "ワークスペース全体で動作",
+                "scopeMissionDesc": "1 つのミッションに限定",
+                "scopeWorkDesc": "1 つの Work に限定",
+                "scopeIdeaDesc": "1 つのアイデアに限定",
                 "cancel": "キャンセル",
                 "back": "戻る",
                 "next": "次へ",
@@ -1625,16 +1722,16 @@
                 "teamNone": "チームなし",
                 "reportsToLabel": "報告先",
                 "reportsToNone": "マネージャーなし",
-                "parentLabel": "Pick a {scope}",
-                "parentPlaceholder": "Select…",
-                "parentRequired": "Pick a parent to continue.",
-                "noMissions": "You don't have any Missions yet — create one to scope an Agent here.",
-                "noWorks": "You don't have any Works yet — create one to scope an Agent here.",
-                "noIdeas": "You don't have any Ideas yet — add one to scope an Agent here.",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "pickParentHint": "Pick a {scope} above to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Pick a parent or choose Workspace scope to continue."
+                "parentLabel": "選択: {scope}",
+                "parentPlaceholder": "選択…",
+                "parentRequired": "続けるには、所属先を選択してください。",
+                "noMissions": "ミッションはまだありません。作成すると、ここでエージェントのスコープに指定できます。",
+                "noWorks": "Work はまだありません。作成すると、ここでエージェントのスコープに指定できます。",
+                "noIdeas": "アイデアはまだありません。追加すると、ここでエージェントのスコープに指定できます。",
+                "templateStepTitle": "テンプレートから始める（任意）",
+                "startFromScratch": "ゼロから始める",
+                "pickParentHint": "続けるには、上で {scope} を選択するか、スコープに「テナント」を選んでください。",
+                "nextDisabledReason": "続けるには、所属先を選択するか、スコープに「テナント」を選んでください。"
             },
             "settings": {
                 "identity": {
@@ -1718,44 +1815,44 @@
                 }
             },
             "scorecard": {
-                "title": "Scorecard",
-                "empty": "No metrics yet. Add quantified goals so this Agent's output is measurable.",
-                "addMetric": "Add metric",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save scorecard",
+                "title": "スコアカード",
+                "empty": "指標はまだありません。数値目標を追加すると、このエージェントの成果を測定できます。",
+                "addMetric": "指標を追加",
+                "edit": "編集",
+                "cancel": "キャンセル",
+                "save": "スコアカードを保存",
                 "statuses": {
-                    "exceeded": "Exceeded",
-                    "onTrack": "On track",
-                    "behind": "Behind",
-                    "critical": "Critical"
+                    "exceeded": "目標超過",
+                    "onTrack": "順調",
+                    "behind": "目標未達",
+                    "critical": "重大"
                 },
                 "fields": {
-                    "label": "Metric",
-                    "target": "Target",
-                    "current": "Current",
-                    "floor": "Floor",
-                    "stretch": "Stretch",
-                    "period": "Period"
+                    "label": "指標",
+                    "target": "目標",
+                    "current": "現在",
+                    "floor": "下限",
+                    "stretch": "ストレッチ目標",
+                    "period": "期間"
                 },
                 "periods": {
-                    "weekly": "Weekly",
-                    "monthly": "Monthly",
-                    "quarterly": "Quarterly"
+                    "weekly": "週次",
+                    "monthly": "月次",
+                    "quarterly": "四半期"
                 },
-                "saved": "Scorecard saved",
+                "saved": "スコアカードを保存しました",
                 "errors": {
-                    "labelRequired": "Every metric needs a label",
-                    "numbersRequired": "Targets and values must be numbers",
-                    "saveFailed": "Could not save scorecard"
+                    "labelRequired": "すべての指標に名前が必要です",
+                    "numbersRequired": "目標と値は数値で入力してください",
+                    "saveFailed": "スコアカードを保存できませんでした"
                 }
             },
-            "orDivider": "Or",
-            "createManually": "Create Agent Manually",
+            "orDivider": "または",
+            "createManually": "エージェントを手動で作成",
             "prompt": {
-                "label": "Describe the Agent you want",
-                "minLength": "Describe your Agent in a few more words.",
-                "submitTitle": "Build this Agent",
+                "label": "作りたいエージェントを説明してください",
+                "minLength": "エージェントについて、もう少し詳しく説明してください。",
+                "submitTitle": "このエージェントを作成",
                 "examples": {
                     "researchAssistant": "例: 「AI安全性に関する論文を集め、毎週要約するリサーチアシスタント」",
                     "contentEditor": "例: 「ディレクトリの説明文を一貫したトーンで書き直すコンテンツ編集者」",
@@ -1764,77 +1861,83 @@
                 }
             },
             "chips": {
-                "viewAll": "View All",
-                "ariaLabel": "Pick an Agent template"
+                "viewAll": "すべて表示",
+                "ariaLabel": "エージェントテンプレートを選択"
             },
             "catalog": {
-                "allTemplates": "All templates",
-                "yourTemplates": "Your templates",
-                "yourTemplatesEmpty": "Agents you create will appear here as reusable templates.",
-                "openInWizard": "Open in wizard",
-                "browsePage": "Open the full template browser"
+                "allTemplates": "すべてのテンプレート",
+                "yourTemplates": "あなたのテンプレート",
+                "yourTemplatesEmpty": "作成したエージェントが、再利用できるテンプレートとしてここに表示されます。",
+                "openInWizard": "ウィザードで開く",
+                "browsePage": "テンプレートの一覧ページを開く"
             },
             "pageTabs": {
-                "agents": "Agents",
-                "sessions": "Sessions",
+                "agents": "エージェント",
+                "sessions": "セッション",
                 "archived": "アーカイブ済み",
-                "teams": "Teams"
+                "teams": "チーム"
             },
             "sessions": {
-                "title": "Sessions",
-                "subtitle": "Every agent run across your Agents and Works — live activity, tokens, cost and quality gates in one place.",
+                "title": "セッション",
+                "subtitle": "あなたのエージェントと Work のすべてのエージェント実行を、ライブの動き、トークン、コスト、品質ゲートとともに 1 か所で確認できます。",
+                "openInRuns": "実行履歴で開く",
                 "status": {
-                    "queued": "Queued",
-                    "running": "Running",
-                    "completed": "Completed",
-                    "failed": "Failed",
-                    "cancelled": "Cancelled"
+                    "queued": "待機中",
+                    "running": "実行中",
+                    "completed": "完了",
+                    "failed": "失敗",
+                    "cancelled": "キャンセル済み"
                 },
-                "awaitingInput": "Awaiting input",
-                "queuedConcurrency": "Waiting for a concurrency slot",
-                "tokens": "{count} tokens",
-                "attach": "Attach",
-                "notStarted": "Not started",
-                "filterStatusAll": "All statuses",
-                "filterWorkAll": "All Works",
-                "groupByWork": "Group by Work",
-                "noWork": "No Work",
-                "emptyTitle": "No sessions yet",
-                "emptyBody": "Runs appear here as soon as an agent starts working. Queued sessions are waiting for a free concurrency slot, running sessions are actively working, and sessions awaiting input need a reply before they continue.",
+                "awaitingInput": "入力待ち",
+                "queuedConcurrency": "同時実行枠の空きを待っています",
+                "tokens": "{count} トークン",
+                "attach": "ターミナルに参加",
+                "notStarted": "未開始",
+                "filterStatusAll": "すべてのステータス",
+                "filterWorkAll": "すべての Work",
+                "groupByWork": "Work ごとにグループ化",
+                "noWork": "Work なし",
+                "emptyTitle": "セッションはまだありません",
+                "emptyBody": "エージェントが作業を始めると、すぐにここに実行が表示されます。待機中のセッションは同時実行枠の空きを待っており、実行中のセッションは作業を進めています。入力待ちのセッションは、返信があるまで先に進みません。",
                 "detail": {
-                    "title": "Session detail",
-                    "backToSessions": "Back to sessions",
-                    "refresh": "Refresh",
-                    "openTerminal": "Open terminal",
-                    "viewTask": "View task",
-                    "viewTaskNamed": "Task: {title}",
-                    "messagesChip": "{count} messages",
-                    "toolCallsChip": "{count} tool calls",
-                    "filesChip": "{count} files",
-                    "filesTouched": "Files touched",
-                    "filesCountOnly": "{count} files changed (paths were not recorded for this run)",
-                    "timeline": "Timeline",
-                    "emptyTimeline": "No timeline entries were captured for this run yet.",
-                    "loadMore": "Load more entries",
-                    "captureTruncated": "Older entries were omitted — the capture cap for this run was reached.",
-                    "roleUser": "You",
-                    "roleAgent": "Agent",
-                    "unknownTool": "tool",
-                    "toolError": "error",
-                    "toolArgs": "Arguments",
-                    "toolResult": "Result",
-                    "noPreview": "No preview was captured for this call.",
-                    "previewTruncated": "Preview truncated",
-                    "callId": "Call ID",
-                    "chatMessage": "Chat message",
-                    "memorySession": "Memory session",
-                    "steerPlaceholder": "Send a message to this run…",
-                    "steerSend": "Send",
-                    "steerQueued": "Message queued — it will be injected into the live run.",
-                    "steerNewRun": "This run already finished — start a new run to continue.",
-                    "interrupt": "Interrupt",
-                    "cancel": "Cancel",
-                    "runBy": "Run by {agent}"
+                    "title": "セッションの詳細",
+                    "backToSessions": "セッションに戻る",
+                    "refresh": "更新",
+                    "openTerminal": "ターミナルを開く",
+                    "viewTask": "タスクを表示",
+                    "viewTaskNamed": "タスク: {title}",
+                    "messagesChip": "メッセージ {count} 件",
+                    "toolCallsChip": "ツール呼び出し {count} 回",
+                    "filesChip": "ファイル {count} 件",
+                    "filesTouched": "操作したファイル",
+                    "filesCountOnly": "{count} 件のファイルを変更（この実行ではパスが記録されていません）",
+                    "timeline": "タイムライン",
+                    "emptyTimeline": "この実行のタイムラインの記録はまだありません。",
+                    "loadMore": "記録をさらに読み込む",
+                    "captureTruncated": "古い記録は省略されています。この実行は記録の上限に達しました。",
+                    "roleUser": "あなた",
+                    "roleAgent": "エージェント",
+                    "unknownTool": "ツール",
+                    "toolError": "エラー",
+                    "toolArgs": "引数",
+                    "toolResult": "結果",
+                    "noPreview": "この呼び出しのプレビューは記録されていません。",
+                    "previewTruncated": "プレビューは途中で切り詰められています",
+                    "callId": "呼び出し ID",
+                    "chatMessage": "チャットメッセージ",
+                    "memorySession": "メモリセッション",
+                    "steerPlaceholder": "この実行にメッセージを送信…",
+                    "steerSend": "送信",
+                    "steerQueued": "メッセージをキューに追加しました。進行中の実行に渡されます。",
+                    "steerNewRun": "この実行はすでに終了しています。続けるには新しい実行を開始してください。",
+                    "interrupt": "中断",
+                    "cancel": "キャンセル",
+                    "runBy": "{agent} による実行",
+                    "receiptHeading": "レシート"
+                },
+                "viewToggle": {
+                    "sessions": "セッション",
+                    "ledger": "台帳"
                 }
             },
             "archived": {
@@ -1870,24 +1973,24 @@
                 "error": "エージェントを削除できませんでした"
             },
             "collaborators": {
-                "title": "Collaborator Agents",
-                "description": "Select which agents this agent can spawn as collaborators for subtasks. Delegations to agents that are not enabled here are refused.",
-                "empty": "No other agents yet. Create another agent to enable it as a collaborator.",
-                "enabledCount": "{count} enabled",
-                "noTitle": "No role set",
-                "toggleFailed": "Could not update collaborator",
-                "reset": "Clear rule",
-                "legacyNote": "With no collaborators enabled, this agent can only delegate subtasks to itself."
+                "title": "コラボレーターエージェント",
+                "description": "このエージェントが、サブタスクのコラボレーターとして起動できるエージェントを選択します。ここで有効になっていないエージェントへの委任は拒否されます。",
+                "empty": "ほかのエージェントはまだありません。別のエージェントを作成すると、コラボレーターとして有効にできます。",
+                "enabledCount": "{count} 件が有効",
+                "noTitle": "役割が未設定",
+                "toggleFailed": "コラボレーターを更新できませんでした",
+                "reset": "ルールをクリア",
+                "legacyNote": "コラボレーターが 1 つも有効になっていない場合、このエージェントはサブタスクを自分自身にしか委任できません。"
             },
             "mcpServers": {
-                "title": "MCP Servers",
-                "subtitle": "Choose which MCP connections this agent can use. Tenant-wide connections are inherited unless overridden here.",
-                "activeCount": "{count} active",
-                "empty": "No MCP connections configured. Add one under Settings → Connections.",
-                "inherited": "Inherited",
-                "overridden": "Override",
-                "connectionDisabled": "Connection disabled",
-                "revert": "Revert"
+                "title": "MCP サーバー",
+                "subtitle": "このエージェントが使える MCP 接続を選択します。テナント全体の接続は、ここで上書きしない限り継承されます。",
+                "activeCount": "{count} 件が有効",
+                "empty": "MCP 接続が設定されていません。設定 → 接続 で追加してください。",
+                "inherited": "継承",
+                "overridden": "上書き済み",
+                "connectionDisabled": "接続は無効",
+                "revert": "元に戻す"
             },
             "capabilities": {
                 "title": "機能",
@@ -1919,32 +2022,32 @@
                     "empty": "バインドされたスキルはまだありません。"
                 },
                 "mcp": {
-                    "title": "MCP Connections",
-                    "description": "Which MCP connections this agent can use. Tenant-wide connections are inherited unless this agent overrides them.",
-                    "inherited": "Inherited from tenant",
-                    "overridden": "Override",
-                    "connectionDisabled": "Connection disabled",
-                    "revert": "Reset to inherited",
-                    "manage": "Manage MCP servers",
-                    "empty": "No MCP connections configured. Add one under Settings → Connections."
+                    "title": "MCP 接続",
+                    "description": "このエージェントが使える MCP 接続です。テナント全体の接続は、このエージェントで上書きしない限り継承されます。",
+                    "inherited": "テナントから継承",
+                    "overridden": "上書き済み",
+                    "connectionDisabled": "接続は無効",
+                    "revert": "継承された設定に戻す",
+                    "manage": "MCP サーバーを管理",
+                    "empty": "MCP 接続が設定されていません。設定 → 接続 で追加してください。"
                 },
                 "repositories": {
-                    "title": "Repositories",
-                    "description": "Repositories from your registry this agent can work in. Repositories derived from a Work are managed with that Work and shown read-only here.",
-                    "source": "From {source}",
-                    "attached": "Attached",
-                    "notAttached": "Not attached",
-                    "manage": "Manage repositories",
-                    "empty": "No repositories in your registry yet.",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "リポジトリ",
+                    "description": "登録済みのリポジトリのうち、このエージェントが作業できるものです。Work に由来するリポジトリはその Work で管理され、ここでは読み取り専用で表示されます。",
+                    "source": "取得元: {source}",
+                    "attached": "追加済み",
+                    "notAttached": "未追加",
+                    "manage": "リポジトリを管理",
+                    "empty": "登録済みのリポジトリはまだありません。",
+                    "toggleError": "リポジトリの追加状態を更新できませんでした"
                 },
                 "environment": {
-                    "title": "Environment",
-                    "description": "The runtime recipe this agent runs in. Only published environments can be assigned.",
-                    "none": "None (default)",
-                    "manage": "Manage environments",
-                    "empty": "No published environments yet. Create one under Settings → Environments.",
-                    "saved": "Environment updated"
+                    "title": "環境",
+                    "description": "このエージェントが動作するランタイムのレシピです。割り当てられるのは公開済みの環境だけです。",
+                    "none": "なし（デフォルト）",
+                    "manage": "環境を管理",
+                    "empty": "公開済みの環境はまだありません。設定 → 環境 で作成してください。",
+                    "saved": "環境を更新しました"
                 },
                 "initScript": {
                     "title": "初期化スクリプト",
@@ -1956,34 +2059,64 @@
                     "tooLong": "初期化スクリプトが 16 KB を超えています。"
                 },
                 "fleet": {
-                    "title": "Execution",
-                    "description": "Where this agent's work runs when machines are enrolled in your Fleet: pin the agent to one of your nodes, and see the routing rule in force for your account.",
-                    "manage": "Manage fleet",
-                    "nodeLabel": "Preferred node",
-                    "nodeHelper": "With a node chosen, this agent's jobs are leased only by that machine — pick the one that holds the checkout, the credentials or the hardware the work needs. Any node lets whichever of your machines is free take them.",
-                    "anyNode": "Any node",
-                    "missingNode": "A node that is no longer enrolled",
-                    "hintOffline": "{name} is offline. Jobs for this agent will wait until it reports in again.",
-                    "hintDraining": "{name} is drained (paused or disabled). Jobs for this agent will wait until it returns to service.",
-                    "hintMissing": "The preferred node was removed from your fleet. Jobs for this agent would wait for a machine that no longer exists — pick another node, or Any node.",
-                    "noNodes": "No machines are enrolled in your Fleet yet, so there is nothing to pin this agent to.",
-                    "noNodesLink": "Enroll a machine in Settings → Fleet",
-                    "affinityPersonalScope": "A preferred node can be set for Organization agents only. Switch to an Organization workspace to pin this agent to a machine.",
-                    "affinityUnavailable": "The preferred node could not be loaded right now. Reload the page to try again.",
-                    "saved": "Preferred node saved",
-                    "cleared": "Preferred node cleared — any of your nodes can take this agent's work",
-                    "routingLabel": "Execution routing",
-                    "routingAccountDefault": "Your account default.",
-                    "routingPlatformDefault": "Platform default — nothing is configured for your account yet.",
-                    "routingOverrides": "{count, plural, one {# Work or Goal override takes} other {# Work or Goal overrides take}} precedence for runs in their own scope.",
-                    "routingUnavailable": "Execution routing could not be loaded right now.",
-                    "routingChange": "Change in Settings → Fleet"
+                    "title": "実行場所",
+                    "description": "Fleet にマシンが登録されている場合に、このエージェントの作業を実行する場所です。エージェントをいずれかのノードに固定したり、アカウントに適用されているルーティングルールを確認したりできます。",
+                    "manage": "Fleet を管理",
+                    "nodeLabel": "優先ノード",
+                    "nodeHelper": "ノードを選択すると、このエージェントのジョブはそのマシンにだけ割り当てられます。作業に必要なチェックアウト、認証情報、ハードウェアがあるマシンを選んでください。「任意のノード」にすると、空いているマシンがジョブを引き受けます。",
+                    "anyNode": "任意のノード",
+                    "missingNode": "すでに登録されていないノード",
+                    "hintOffline": "{name} はオフラインです。このエージェントのジョブは、このノードから再び応答があるまで待機します。",
+                    "hintDraining": "{name} はドレインされています（一時停止または無効）。このエージェントのジョブは、このノードが稼働を再開するまで待機します。",
+                    "hintMissing": "優先ノードは Fleet から削除されました。このままでは、このエージェントのジョブは存在しないマシンを待ち続けます。別のノードか「任意のノード」を選んでください。",
+                    "noNodes": "Fleet にはまだマシンが登録されていないため、このエージェントを固定できる先がありません。",
+                    "noNodesLink": "設定 → Fleet でマシンを登録",
+                    "affinityPersonalScope": "優先ノードを設定できるのは、組織のエージェントだけです。このエージェントをマシンに固定するには、組織のワークスペースに切り替えてください。",
+                    "affinityUnavailable": "現在、優先ノードを読み込めませんでした。ページを再読み込みして、もう一度お試しください。",
+                    "saved": "優先ノードを保存しました",
+                    "cleared": "優先ノードを解除しました。このエージェントの作業は、どのノードでも引き受けられます",
+                    "routingLabel": "実行ルーティング",
+                    "routingAccountDefault": "あなたのアカウントのデフォルトです。",
+                    "routingPlatformDefault": "プラットフォームのデフォルトです。アカウントにはまだ何も設定されていません。",
+                    "routingOverrides": "{count, plural, other {Work またはゴールの上書きが # 件あり、それぞれのスコープ内の実行で優先されます。}}",
+                    "routingUnavailable": "現在、実行ルーティングを読み込めませんでした。",
+                    "routingChange": "設定 → Fleet で変更"
+                },
+                "accessLevels": {
+                    "title": "アクセスレベル",
+                    "description": "アクセスレベルを選べる各プロバイダーについて、このエージェントに許可する操作を選択します。まずは狭い範囲から始めましょう。後から再接続せずに広げられます。",
+                    "pickerLabel": "{provider} のアクセスレベル",
+                    "levels": {
+                        "read": "読み取り専用",
+                        "write": "読み取りと書き込み"
+                    },
+                    "levelHints": {
+                        "read": "情報を調べます。何も変更しません。",
+                        "write": "情報を調べ、変更も行います。"
+                    },
+                    "narrowed": "実際の適用: {level}（制限している設定: {scope}）",
+                    "none": "アクセスなし",
+                    "scopes": {
+                        "default": "プラットフォーム",
+                        "tenant": "テナント",
+                        "organization": "組織",
+                        "work": "Work",
+                        "agent": "エージェント"
+                    },
+                    "unavailable": "現在のアクセスレベルを読み込めませんでした。",
+                    "reapproval": "エージェントが {provider} で変更を行うには、もう一度承認が必要です。",
+                    "reapprovalLink": "「プラグイン」で再接続",
+                    "saved": "{provider} のアクセスレベルを保存しました",
+                    "appliesNext": "変更は、このエージェントの次のツール呼び出しから適用されます。再起動は発生しません。",
+                    "blockedByExistingRule": "既存のルールによってブロックされています: {rules}。アクセスレベルによって、このエージェントに追加されたルールが削除されることはありません。このレベルを使うには、ツールを再度オンにしてください。"
                 }
             },
-            "agentsChartCta": "Agents Chart",
+            "messageAgent": "{agent} にメッセージ",
+            "subTabsLabel": "エージェントのセクション",
+            "agentsChartCta": "エージェント組織図",
             "skillsBlock": {
-                "title": "Skills",
-                "subtitle": "Skills your Agents can use — installed, available in the catalog, and custom ones you wrote."
+                "title": "スキル",
+                "subtitle": "エージェントが使えるスキルです。インストール済みのもの、カタログにあるもの、自分で作成したカスタムスキルが含まれます。"
             }
         },
         "runsPage": {
@@ -2404,6 +2537,48 @@
                 "p3": "通常",
                 "p4": "低"
             },
+            "board": {
+                "viewCards": "カード",
+                "viewTable": "テーブル",
+                "columnLabel": "{column}、{count, plural, other {タスク # 件}}",
+                "sortTooltip": "{sort, select, updated {更新が新しい順に並んでいます。} other {緊急のものから順に、同じ優先度では古い順に並んでいます。}}",
+                "sortLabel": "並べ替え",
+                "sortPriority": "優先度",
+                "sortUpdated": "更新が新しい順",
+                "terminalWindow": "過去 {days, plural, other {# 日間}}",
+                "terminalWindowAll": "全期間",
+                "doneWindowLabel": "完了",
+                "doneWindowDays": "{days, plural, other {# 日間}}",
+                "moveTo": "移動 →",
+                "runAll": "すべて実行",
+                "runAllTitle": "{column}の{count, plural, other {タスク # 件}}を実行",
+                "runAllSummary": "{total} 件中 {started} 件を開始しました",
+                "showMore": "さらに {count} 件を表示",
+                "showingOf": "{total} 件中 {shown} 件を表示",
+                "loadMoreFailed": "続きを読み込めませんでした。もう一度お試しください。",
+                "diffTooltip": "このタスクのブランチの変更をプレビュー",
+                "diffFiles": "± {count, plural, other {# ファイル}}",
+                "diffUnknown": "± 差分",
+                "priorityTooltip": "優先度: {label}",
+                "emptyBoardTitle": "まだタスクがありません。",
+                "emptyBoardBody": "タスクとは、エージェントに任せる作業や、自分で引き受ける作業のことです。作成するとバックログに入り、すぐに実行できます。",
+                "emptyBacklog": "バックログは空です。",
+                "emptyTodo": "順番待ちのタスクはありません。",
+                "emptyInProgress": "実行中のタスクはありません。",
+                "emptyInReview": "レビュー待ちのタスクはありません。",
+                "emptyBlocked": "ブロック中のタスクはありません。",
+                "emptyDone": "過去 {days, plural, other {# 日間}}に完了したタスクはありません。",
+                "emptyCancelled": "過去 {days, plural, other {# 日間}}にキャンセルされたタスクはありません。",
+                "emptyDoneAll": "完了したタスクはありません。",
+                "emptyCancelledAll": "キャンセルされたタスクはありません。",
+                "errorTitle": "ボードを読み込めませんでした。",
+                "errorBody": "タスクは失われていません。これは表示上の問題です。",
+                "errorRetry": "再試行",
+                "errorOpenTable": "代わりにテーブル表示を開く",
+                "columnErrorTitle": "この列を読み込めませんでした。",
+                "transitionFailed": "このタスクを移動できませんでした。",
+                "dropRefusedCancelled": "キャンセル済みのタスクを再開するときは、バックログか未着手にしか戻せません。"
+            },
             "runChip": {
                 "queued": "Queued",
                 "running": "Running",
@@ -2504,6 +2679,20 @@
                     "custom": "Custom"
                 }
             },
+            "planning": {
+                "section": "計画",
+                "hint": "タスクの期限と所要時間の目安です。計画用の情報なので、この日時に何かが実行されることはありません。",
+                "dueAt": "期限",
+                "startAt": "開始",
+                "estimateMinutes": "見積もり (分)",
+                "save": "保存",
+                "saved": "計画を保存しました",
+                "saveError": "計画を保存できませんでした",
+                "errorStartAfterDue": "開始日を期限より後にすることはできません。",
+                "errorEstimate": "見積もりは 0 から 525600 までの整数 (分) で入力してください。",
+                "due": "期限: {date}",
+                "overdue": "期限超過 · {date}"
+            },
             "schedule": {
                 "section": "Schedule",
                 "modeOnce": "Run once",
@@ -2565,7 +2754,7 @@
                 "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
                 "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
                 "limits": {
-                    "openPerUpstream": "You already have {count, plural, one {# open pull request} other {# open pull requests}} on {upstream}.",
+                    "openPerUpstream": "{upstream} にはすでにオープンなプルリクエストが {count, plural, other {# 件}}あります。",
                     "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
                 }
             },
@@ -2681,6 +2870,26 @@
                 "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox.",
                 "allowOnThisMachine": "Allow on this machine"
             },
+            "runMenu": {
+                "run": "実行",
+                "runLabel": "このタスクを実行",
+                "runTitle": "このタスクを実行 (r)",
+                "pickerLabel": "このタスクを実行するエージェントを選択",
+                "runWith": "実行するエージェント",
+                "loading": "読み込み中…",
+                "noAgentAvailable": "利用できるエージェントがありません。先に、このタスク (またはその Work) にエージェントを割り当ててください。",
+                "sourceAssignee": "割り当て済み",
+                "sourceTask": "タスクのエージェント",
+                "sourceWorkDefault": "Work のデフォルト",
+                "runStarted": "実行を開始しました。",
+                "queued": "キューに入りました。空きを待っています ({reason})。",
+                "queuedDefaultReason": "待機中",
+                "noAgentAssigned": "このタスクにはエージェントが割り当てられておらず、その Work にもデフォルトのエージェントがありません。",
+                "pickAgent": "このタスクを実行するエージェントを選んでください。",
+                "alreadyInFlight": "このエージェントはすでに実行中です。",
+                "runFailed": "実行に失敗しました。",
+                "refusedFallback": "実行は開始されませんでした。"
+            },
             "deliveryPosts": {
                 "runStarted": "Run started.",
                 "prOpened": "Opened pull request #{number}.",
@@ -2715,7 +2924,7 @@
             "subtitle": "エージェントが関連する場合に実行に取り込める再利用可能なバージョン管理された指示。",
             "empty": {
                 "title": "まだスキルがありません。",
-                "subtitle": "スキルはエージェント/スキル/タスクロールアウトの後のフェーズで提供されます。サイドバーのナビゲーションルートが解決されるように、ページは予約されています。"
+                "subtitle": "カタログからインストールするか、ワークスペース用のカスタムスキルを作成してください。"
             },
             "list": {
                 "newSkill": "新しいスキル",
@@ -2723,12 +2932,12 @@
                     "scope": "スコープ",
                     "all": "すべて"
                 },
-                "browseTemplates": "Browse templates"
+                "browseTemplates": "テンプレートを閲覧"
             },
             "detail": {
                 "instructions": "指示",
                 "bindings": "バインド",
-                "bindingHelper": "このスキルをエージェント、ミッション、アイデア、または作業にバインドします。優先度1 = 最高の優先度。",
+                "bindingHelper": "このスキルをエージェント、ミッション、アイデア、または Work にバインドします。優先度 1 = 最高の優先度。",
                 "addBinding": "+ バインドを追加",
                 "removeBinding": "削除",
                 "targetType": "バインド先",
@@ -2736,92 +2945,92 @@
                 "agent": "エージェント",
                 "mission": "ミッション",
                 "idea": "アイデア",
-                "work": "作業",
-                "tenant": "テナント",
-                "backToSkills": "Back to Skills",
+                "work": "Work",
+                "tenant": "ワークスペース",
+                "backToSkills": "スキルに戻る",
                 "body": {
-                    "write": "Write",
-                    "preview": "Preview",
-                    "saving": "Saving…",
-                    "saved": "Saved",
-                    "saveFailed": "Save failed",
-                    "placeholder": "# What this Skill does\n\nDescribe the steps, conventions, and examples the Agent should follow when this Skill is pulled into a run.",
-                    "emptyPreview": "Nothing to preview yet — click here to start writing.",
-                    "clickToEdit": "Click to edit",
-                    "markdownHint": "Markdown supported, including tables and task lists (GFM).",
-                    "words": "{count, plural, =1 {1 word} other {# words}}",
-                    "characters": "{count, plural, =1 {1 character} other {# characters}}"
+                    "write": "編集",
+                    "preview": "プレビュー",
+                    "saving": "保存中…",
+                    "saved": "保存しました",
+                    "saveFailed": "保存に失敗しました",
+                    "placeholder": "# このスキルの役割\n\nこのスキルが実行に取り込まれたときにエージェントが従う手順、規約、例を記述してください。",
+                    "emptyPreview": "プレビューする内容がまだありません。ここをクリックして書き始めてください。",
+                    "clickToEdit": "クリックして編集",
+                    "markdownHint": "表やタスクリストを含む Markdown (GFM) に対応しています。",
+                    "words": "{count, plural, other {# 語}}",
+                    "characters": "{count, plural, other {# 文字}}"
                 },
-                "addBindingTitle": "Add binding",
-                "noBindings": "No bindings yet — attach this Skill to a target below.",
-                "target": "Target",
+                "addBindingTitle": "バインドを追加",
+                "noBindings": "バインドはまだありません。このスキルを下の対象に割り当ててください。",
+                "target": "対象",
                 "picker": {
-                    "searchPlaceholder": "Search by name…",
-                    "workspaceWide": "Applies to the entire workspace",
-                    "pasteUuid": "Options unavailable — paste a UUID",
-                    "noOptionsPasteUuid": "Nothing to pick yet — paste a UUID",
-                    "loading": "Loading…",
-                    "noMatches": "No matches"
+                    "searchPlaceholder": "名前で検索…",
+                    "workspaceWide": "ワークスペース全体に適用されます",
+                    "pasteUuid": "選択肢を利用できません。UUID を貼り付けてください",
+                    "noOptionsPasteUuid": "選択できる項目がまだありません。UUID を貼り付けてください",
+                    "loading": "読み込み中…",
+                    "noMatches": "一致する項目がありません"
                 },
-                "agentOff": "Agent: off",
-                "generatorOn": "Generator: on",
-                "add": "Add",
-                "adding": "Adding…",
+                "agentOff": "エージェント: オフ",
+                "generatorOn": "ジェネレーター: オン",
+                "add": "追加",
+                "adding": "追加中…",
                 "invocation": {
-                    "title": "Invocation Slug",
-                    "helper": "Give this skill a slash command. Typing it at the start of a chat message injects the skill's full instructions into that turn.",
+                    "title": "呼び出しスラッグ",
+                    "helper": "このスキルにスラッシュコマンドを設定します。チャットメッセージの先頭に入力すると、スキルの指示全文がそのターンに挿入されます。",
                     "placeholder": "plan",
-                    "save": "Save",
-                    "saving": "Saving…",
-                    "savedNote": "Saved",
-                    "saveFailed": "Save failed"
+                    "save": "保存",
+                    "saving": "保存中…",
+                    "savedNote": "保存しました",
+                    "saveFailed": "保存に失敗しました"
                 },
                 "files": {
-                    "title": "Files",
-                    "helper": "Companion files the model can read on demand — scripts, reference docs, and configs. Scripts are read-only: they are never executed.",
-                    "empty": "No files yet — upload scripts, references, or configs below.",
-                    "upload": "Upload file",
-                    "uploading": "Uploading…",
-                    "uploadFailed": "Upload failed",
-                    "deleteFailed": "Remove failed",
-                    "remove": "Remove file",
-                    "kindLabel": "Kind",
-                    "kindAuto": "Auto (by extension)",
-                    "limits": "Max 2 MB per file, 20 files per skill",
+                    "title": "ファイル",
+                    "helper": "モデルが必要に応じて読み取れる付属ファイル: スクリプト、参照ドキュメント、設定ファイル。スクリプトは読み取り専用で、実行されることはありません。",
+                    "empty": "ファイルはまだありません。スクリプト、参照ドキュメント、設定ファイルを下でアップロードしてください。",
+                    "upload": "ファイルをアップロード",
+                    "uploading": "アップロード中…",
+                    "uploadFailed": "アップロードに失敗しました",
+                    "deleteFailed": "削除に失敗しました",
+                    "remove": "ファイルを削除",
+                    "kindLabel": "種類",
+                    "kindAuto": "自動（拡張子で判定）",
+                    "limits": "1 ファイルあたり最大 2 MB、1 スキルあたり最大 20 ファイル",
                     "kind": {
-                        "script": "Script",
-                        "reference": "Reference",
-                        "config": "Config",
-                        "asset": "Asset"
+                        "script": "スクリプト",
+                        "reference": "参照ドキュメント",
+                        "config": "設定ファイル",
+                        "asset": "アセット"
                     }
                 }
             },
             "tabs": {
-                "label": "Skill sections",
-                "installed": "Installed",
-                "available": "Available",
-                "custom": "Custom"
+                "label": "スキルのセクション",
+                "installed": "インストール済み",
+                "available": "利用可能",
+                "custom": "カスタム"
             },
             "search": {
-                "label": "Search skills",
-                "placeholder": "Search skills by title, slug, or description",
-                "submit": "Search",
-                "clear": "Clear"
+                "label": "スキルを検索",
+                "placeholder": "タイトル、スラッグ、説明でスキルを検索",
+                "submit": "検索",
+                "clear": "クリア"
             },
             "errors": {
-                "installed": "Installed skills could not be loaded. Try refreshing the page.",
-                "catalog": "The skills catalog could not be loaded. Installed and custom skills are still available."
+                "installed": "インストール済みのスキルを読み込めませんでした。ページを再読み込みしてみてください。",
+                "catalog": "スキルのカタログを読み込めませんでした。インストール済みのスキルとカスタムスキルは引き続き利用できます。"
             },
             "catalog": {
-                "emptyTitle": "No catalog Skills available.",
-                "emptySubtitle": "Enable a skills-provider plugin or adjust the search.",
-                "install": "Install",
-                "installing": "Installing...",
-                "installed": "Installed",
-                "installFailed": "Install failed"
+                "emptyTitle": "カタログに利用できるスキルがありません。",
+                "emptySubtitle": "スキルを提供するプラグインを有効にするか、検索条件を変更してください。",
+                "install": "インストール",
+                "installing": "インストール中...",
+                "installed": "インストール済み",
+                "installFailed": "インストールに失敗しました"
             },
             "custom": {
-                "summary": "{count, plural, =0 {No hand-authored Skills yet.} =1 {1 hand-authored Skill.} other {# hand-authored Skills.}}",
+                "summary": "{count, plural, =0 {手動で作成したスキルはまだありません。} other {手動で作成したスキルは # 件です。}}",
                 "new": "New Skill",
                 "formTitle": "New custom Skill",
                 "title": "Title",
@@ -2835,53 +3044,155 @@
                 "createFailed": "Failed to create Skill"
             },
             "card": {
-                "fromCatalog": "from catalog"
+                "fromCatalog": "カタログから"
             },
             "pagination": {
-                "showing": "Showing {start}-{end} of {total}",
-                "emptyPage": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{total} 件中 {start}-{end} 件を表示",
+                "emptyPage": "このページに結果はありません",
+                "previous": "前へ",
+                "next": "次へ"
             },
             "newPage": {
-                "title": "New Skill",
-                "templateStepTitle": "Start from a template (optional)",
-                "startFromScratch": "Start from scratch",
-                "scopeStepTitle": "Where should this Skill live?",
-                "scopeTenantLabel": "Workspace",
-                "scopeTenantDesc": "Available across your whole workspace.",
-                "scopeMissionDesc": "Scoped to a single Mission.",
-                "scopeWorkDesc": "Scoped to a single Work.",
-                "scopeIdeaDesc": "Scoped to a single Idea.",
-                "scopeAgentDesc": "Owned by a single Agent.",
-                "noMissions": "No Missions yet — create one first, or pick another scope.",
-                "noWorks": "No Works yet — create one first, or pick another scope.",
-                "noIdeas": "No Ideas yet — create one first, or pick another scope.",
-                "noAgents": "No Agents yet — create one first, or pick another scope.",
-                "parentLabel": "Which {scope}?",
-                "parentPlaceholder": "Select…",
-                "pickParentHint": "Pick a {scope} to continue, or choose Workspace scope.",
-                "nextDisabledReason": "Select a parent to continue",
-                "scopeSuffix": "scope —",
-                "detailsStepTitle": "Describe the Skill",
-                "titleLabel": "Title",
-                "titlePlaceholder": "e.g. Code review checklist",
-                "descriptionLabel": "Description (optional)",
-                "descriptionPlaceholder": "One-line summary Agents see when deciding to load this Skill.",
-                "instructionsLabel": "Instructions (Markdown, optional)",
-                "instructionsPlaceholder": "# My Skill\n\nWhat should the Agent know or do?",
-                "instructionsHint": "You can refine the body later on the Skill detail page.",
-                "back": "Back",
-                "next": "Next",
-                "cancel": "Cancel",
-                "create": "Create Skill",
-                "creating": "Creating...",
-                "titleRequired": "Title is required.",
-                "parentRequired": "Pick a parent for this scope.",
-                "createFailed": "Failed to create Skill",
-                "invocationLabel": "Invocation Slug (optional)",
+                "title": "新しいスキル",
+                "templateStepTitle": "テンプレートから始める（任意）",
+                "startFromScratch": "ゼロから始める",
+                "scopeStepTitle": "このスキルをどこに置きますか？",
+                "scopeTenantLabel": "ワークスペース",
+                "scopeTenantDesc": "ワークスペース全体で利用できます。",
+                "scopeMissionDesc": "スコープは 1 つのミッションに限定されます。",
+                "scopeWorkDesc": "スコープは 1 つの Work に限定されます。",
+                "scopeIdeaDesc": "スコープは 1 つのアイデアに限定されます。",
+                "scopeAgentDesc": "1 つのエージェントが所有します。",
+                "noMissions": "ミッションはまだありません。先に作成するか、別のスコープを選択してください。",
+                "noWorks": "Work はまだありません。先に作成するか、別のスコープを選択してください。",
+                "noIdeas": "アイデアはまだありません。先に作成するか、別のスコープを選択してください。",
+                "noAgents": "エージェントはまだありません。先に作成するか、別のスコープを選択してください。",
+                "parentLabel": "選択: {scope}",
+                "parentPlaceholder": "選択…",
+                "pickParentHint": "続けるには、{scope} を選択するか、スコープに「ワークスペース」を選んでください。",
+                "nextDisabledReason": "続けるには上位の項目を選択してください",
+                "scopeSuffix": "スコープ:",
+                "detailsStepTitle": "スキルの説明",
+                "titleLabel": "タイトル",
+                "titlePlaceholder": "例: コードレビューのチェックリスト",
+                "descriptionLabel": "説明（任意）",
+                "descriptionPlaceholder": "エージェントがこのスキルを読み込むかどうかを判断するときに見る 1 行の要約。",
+                "instructionsLabel": "指示（Markdown、任意）",
+                "instructionsPlaceholder": "# 私のスキル\n\nエージェントは何を知り、何をすればよいですか？",
+                "instructionsHint": "本文はあとからスキルの詳細ページで調整できます。",
+                "back": "戻る",
+                "next": "次へ",
+                "cancel": "キャンセル",
+                "create": "スキルを作成",
+                "creating": "作成中...",
+                "titleRequired": "タイトルは必須です。",
+                "parentRequired": "このスコープの上位の項目を選択してください。",
+                "createFailed": "スキルを作成できませんでした",
+                "invocationLabel": "呼び出しスラッグ（任意）",
                 "invocationPlaceholder": "plan",
-                "invocationHint": "A slash command like /plan that injects this skill into a chat message."
+                "invocationHint": "このスキルをチャットメッセージに挿入する、/plan のようなスラッシュコマンドです。"
+            },
+            "shelf": {
+                "filtersLabel": "スキルを絞り込む",
+                "sortLabel": "並べ替え",
+                "sortUpdated": "最近更新した順",
+                "sortName": "名前 (A–Z)",
+                "sortAttention": "要対応を先に表示",
+                "readinessLabel": "状態",
+                "readinessAny": "すべての状態",
+                "tagsLabel": "タグ:",
+                "tagsMore": "他 {count} 件",
+                "tagsSearchPlaceholder": "タグを検索",
+                "tagsSearchLabel": "タグを検索",
+                "tagsNoMatch": "一致するタグはありません。",
+                "tagsLimitTooltip": "1 つのフィルターに使えるタグは 6 個までです。",
+                "tagsClear": "クリア",
+                "tagCount": "{tag}、{count, plural, other {スキル # 件}}",
+                "attentionSummary": "{total} 件中 {count} 件のスキルに対応が必要です。",
+                "attentionAllReady": "{total} 件のスキルすべてが準備完了です。",
+                "attentionNoneNotChecked": "対応が必要なものはありません。{count, plural, other {{total} 件中 # 件のスキルはまだ確認されていません。}}",
+                "attentionNoneSwitchedOff": "対応が必要なものはありません。{count, plural, other {{total} 件中 # 件のスキルがオフになっています。}}",
+                "attentionFilterOn": "これらのみ表示",
+                "attentionFilterOff": "すべて表示",
+                "reach": "{count, plural, =0 {どこにも割り当てられていません} other {# か所に割り当て済み}}",
+                "toggleLabel": "「{title}」を使用",
+                "toggleHint": "次回の実行から有効になります。",
+                "toggleFailed": "保存できませんでした。もう一度お試しください。",
+                "emptyTitle": "まだスキルがありません。",
+                "emptyBody": "スキルは、うまくいった 1 回の実行を、エージェントが繰り返せるものに変えます。カタログからインストールするか、自分で書くか、実行を完了して保存してください。",
+                "emptyBrowse": "カタログを見る",
+                "emptyNew": "新しいスキル",
+                "emptyFromRun": "実行から保存",
+                "emptyFromRunTooltip": "実行が完了すると利用できます。",
+                "noResultsTagged": "「{tags}」に「{query}」と一致するスキルはありません。",
+                "noResultsTagsOnly": "「{tags}」のすべてのタグが付いたスキルはありません。",
+                "noResultsPlain": "「{query}」と一致するスキルはありません。",
+                "noResultsFilters": "これらのフィルターに一致するスキルはありません。",
+                "clearFilters": "フィルターをクリア",
+                "activeFiltersLabel": "ほかに適用中のフィルター:",
+                "filterProvenance": "提供元: {source}",
+                "filterEnabledOn": "オン",
+                "filterEnabledOff": "オフ",
+                "removeFilter": "フィルターを解除: {filter}",
+                "pastEnd": "このページに結果はありません。",
+                "backToFirstPage": "最初のページに戻る"
+            },
+            "readiness": {
+                "checkedAgo": "{ago} に確認",
+                "neverChecked": "未確認",
+                "recheck": "再確認",
+                "rechecking": "確認中…",
+                "recheckFailed": "再確認できませんでした。もう一度お試しください。",
+                "staleNote": "確認に時間がかかりすぎたため、前回の結果を表示しています。",
+                "panelTitle": "準備状況",
+                "requirementsTitle": "要件",
+                "requirementsEmpty": "このスキルはツールも認証情報も宣言していません。",
+                "provenanceTitle": "提供元",
+                "readyTitle": "準備完了",
+                "readyBody": "次に条件が一致する実行で使用されます。",
+                "needsSetupTitle": "どのエージェントにも届いていません",
+                "needsSetupBody": "バインドされているものがないため、どの実行でも使用されません。",
+                "needsSetupMuted": "すべてのバインドが、エージェントの実行ではオフになっています。",
+                "missingTitle": "{count, plural, other {要件が # 件不足}}",
+                "missingBody": "接続されるまで、このスキルは作業を完了できません。",
+                "blockedTitle": "アクセスルールによりブロック",
+                "blockedBody": "このスキルが使用するツールはすべて、このスキルが届くエージェントに対して拒否されています。",
+                "reviewTitle": "レビューが必要",
+                "reviewBody": "実行から作成された下書きです。あなたが承認するまで使用されません。",
+                "disabledTitle": "オフ",
+                "disabledBody": "オフです。ほかには何も変わっていません。いつでもオンに戻せます。",
+                "unknownTitle": "確認できませんでした",
+                "unknownBody": "準備ができているかどうかを判断できませんでした。",
+                "notCheckedTitle": "未確認",
+                "notCheckedBody": "このスキルはまだ確認されていません。まもなく自動で確認されますが、今すぐ再確認することもできます。",
+                "kindTool": "ツール",
+                "kindCredential": "認証情報",
+                "kindConnection": "接続",
+                "kindPluginSetting": "プラグイン設定",
+                "columnKind": "種類",
+                "columnName": "名前",
+                "columnStatus": "ステータス",
+                "statusMet": "利用可能",
+                "statusMissing": "不足",
+                "statusNotSet": "未設定",
+                "statusNotConnected": "未接続",
+                "statusDisabled": "オフ",
+                "statusRefused": "アクセスルールにより拒否",
+                "statusUnknown": "確認できませんでした",
+                "truncated": "…ほか {count} 件",
+                "fixAttach": "割り当てる",
+                "fixSwitchOn": "オンに戻す",
+                "fixConnect": "接続",
+                "fixReviewAccess": "アクセス権を確認",
+                "fixCredentialHint": "この認証情報は、運営者がワークスペースに設定します。",
+                "provenanceFirstParty": "公式",
+                "provenancePlugin": "プラグインから",
+                "provenancePackage": "パッケージから",
+                "provenanceAuthored": "自分で作成",
+                "provenanceAuthoredLong": "このワークスペースで作成されました。",
+                "provenanceCatalogLong": "カタログから「{slug}」（バージョン {version}）としてインストールされました。",
+                "provenanceCapturedLong": "実行から作成された下書きです。",
+                "openRun": "その実行を開く"
             }
         },
         "templatesPage": {
@@ -3637,6 +3948,13 @@
         "activity": {
             "title": "アクティビティログ",
             "subtitle": "ワーク全体のすべての操作を追跡",
+            "viewToggle": {
+                "log": "ログ",
+                "schedules": "スケジュール",
+                "feed": "ライブフィード",
+                "runs": "実行履歴",
+                "sessions": "セッション"
+            },
             "loading": "読み込み中...",
             "fetchFailed": "アクティビティの読み込みに失敗しました",
             "exportFailed": "アクティビティログのエクスポートに失敗しました",
@@ -3942,19 +4260,149 @@
                     "cancelled": "キャンセル"
                 }
             },
-            "viewToggle": {
-                "log": "ログ",
-                "schedules": "スケジュール"
+            "shortcuts": {
+                "switchView": "表示を切り替え"
+            },
+            "logHeading": {
+                "title": "アクティビティログ",
+                "subtitle": "プラットフォームが記録したすべての内容を新しい順に表示します。"
             }
         },
         "feed": {
+            "title": "ライブフィード",
+            "subtitle": "エージェントが行っていることをすべてリアルタイムで表示します。",
+            "refreshNote": "10 秒ごとに更新",
+            "listLabel": "ライブフィードの項目",
+            "loadOlder": "過去の項目を読み込む",
+            "loadingOlder": "過去のアクティビティを読み込み中…",
+            "loadOlderFailed": "過去のアクティビティを読み込めませんでした。",
+            "retryOlder": "再試行",
+            "filters": {
+                "agentsLabel": "エージェント:",
+                "kindsLabel": "種類:",
+                "allAgents": "すべて",
+                "moreAgents": "他 +{count} 件",
+                "onlyFailed": "失敗のみ",
+                "failedInView": "{count, plural, other {失敗 # 件}}を読み込み済み",
+                "clearFilters": "フィルターをクリア",
+                "agentLimit": "同時にウォッチできるエージェントは最大 20 件です。別のエージェントを追加するには、1 件の選択を解除してください。",
+                "agentsGroup": "エージェントで絞り込み",
+                "kindsGroup": "種類で絞り込み"
+            },
+            "agentPicker": {
+                "title": "エージェントをウォッチ",
+                "search": "エージェントを検索",
+                "selectedCount": "20 件中 {selected} 件を選択中",
+                "clearAll": "選択をすべて解除",
+                "done": "完了",
+                "noMatches": "検索に一致するエージェントはありません。",
+                "entryCount": "{count, plural, other {# 件}}"
+            },
+            "kinds": {
+                "work": "作業",
+                "decision": "判断",
+                "delivery": "成果物",
+                "problem": "問題",
+                "system": "システム"
+            },
+            "actors": {
+                "you": "あなた",
+                "unknownAgent": "削除されたエージェント",
+                "external": "外部ソース",
+                "system": "Ever Works"
+            },
+            "empty": {
+                "title": "まだ何も起きていません",
+                "body": "エージェントが作業に着手したとき、実行を完了したとき、ドキュメントを公開したとき、あなたの判断が必要なときに、ここにリアルタイムで表示されます。",
+                "createAgent": "エージェントを作成",
+                "startMission": "ミッションを開始"
+            },
+            "emptyFiltered": {
+                "title": "選択したエージェントのアクティビティはありません",
+                "titleGeneric": "このフィルターに一致するものはありません",
+                "body": "過去 90 日間に一致するものはありませんでした。新しいアクティビティは、これからも発生するたびにここに表示されます。"
+            },
+            "error": {
+                "title": "フィードを読み込めませんでした",
+                "body": "失われたものはありません。すべての項目は引き続きアクティビティログにあります。",
+                "retry": "再試行",
+                "openActivityLog": "アクティビティログを開く"
+            },
+            "end": {
+                "title": "過去 90 日間の内容は以上です",
+                "pageCapTitle": "今回の表示でさかのぼれるのはここまでです",
+                "body": "これより古い記録はアクティビティログにあります。",
+                "openActivityLog": "アクティビティログを開く"
+            },
+            "time": {
+                "justNow": "たった今",
+                "minutesAgo": "{count}分前",
+                "hoursAgo": "{count}時間前",
+                "yesterdayAt": "昨日 {time}",
+                "withinWeek": "{weekday} {time}",
+                "absolute": "{date}"
+            },
             "narration": {
+                "fallback": "<b>{actor}</b> · {action}",
+                "agentRunStarted": "<b>{actor}</b> が実行を開始しました",
+                "agentRunCompleted": "<b>{actor}</b> が実行を完了しました",
+                "agentRunFailed": "<b>{actor}</b> の実行が失敗しました",
+                "agentRunCancelled": "<b>{actor}</b> の実行がキャンセルされました",
+                "agentRunTriggered": "<b>{actor}</b> に今すぐ実行するよう依頼がありました",
+                "agentHeartbeatStarted": "<b>{actor}</b> がハートビート実行を開始しました",
+                "agentHeartbeatCompleted": "<b>{actor}</b> がハートビート実行を完了しました",
+                "agentHeartbeatFailed": "<b>{actor}</b> のハートビート実行が失敗しました",
+                "agentCreated": "<b>{actor}</b> が作成されました",
                 "agentArchived": "<b>{actor}</b> がアーカイブされました",
                 "agentDeleted": "<b>{actor}</b> が削除されました",
-                "missionNothingToFile": "<b>{actor}</b> は今日、ミッションの App Works または Repository Works に登録する新しいものを見つけませんでした",
+                "agentPaused": "<b>{actor}</b> が一時停止されました",
+                "agentResumed": "<b>{actor}</b> が再開されました",
+                "agentBudgetExceeded": "<b>{actor}</b> が予算の上限に達しました",
+                "agentFileEdited": "<b>{actor}</b> が{hasSubject, select, yes {エージェントファイル「{subject}」} other {エージェントファイル}}を編集しました",
+                "agentFileEditRejected": "<b>{actor}</b> は、別の場所で変更されていたため、{hasSubject, select, yes {エージェントファイル「{subject}」} other {エージェントファイル}}を保存できませんでした",
+                "agentTaskAssigned": "<b>{actor}</b> にタスクが割り当てられました",
+                "missionCreated": "<b>{actor}</b> が{hasSubject, select, yes {ミッション「{subject}」} other {ミッション}}を作成しました",
+                "missionCompleted": "<b>{actor}</b> が{hasSubject, select, yes {ミッション「{subject}」} other {ミッション}}を完了しました",
+                "missionFailed": "<b>{actor}</b> はミッションを実行できませんでした",
+                "missionPaused": "<b>{actor}</b> が{hasSubject, select, yes {ミッション「{subject}」} other {ミッション}}を一時停止しました",
+                "missionResumed": "<b>{actor}</b> が{hasSubject, select, yes {ミッション「{subject}」} other {ミッション}}を再開しました",
+                "missionTick": "<b>{actor}</b> がミッションのティックを実行し{hasCount, select, yes {、{count, plural, =0 {アイデアは作成しませんでした} other {アイデアを # 件作成しました}}} other {ました}}",
+                "missionTickCapped": "<b>{actor}</b> がミッションのティックを上限で保留しました",
+                "missionNothingToFile": "<b>{actor}</b> は今日、ミッションの App Works または Repository Works に登録する新しいものを見つけられませんでした",
+                "taskCreated": "<b>{actor}</b> が{hasSubject, select, yes {タスク「{subject}」} other {タスク}}を作成しました",
+                "taskAssigned": "<b>{actor}</b> がタスクを割り当てました",
                 "taskBlockerAdded": "<b>{actor}</b> がタスクにブロッカーを追加しました",
                 "taskBlockerRemoved": "<b>{actor}</b> がタスクのブロッカーを解除しました",
-                "appSpecNewerAccepted": "<b>{actor}</b> は{hasVersion, select, yes {バージョン {version} の App spec ファイル} other {より新しい App spec ファイル}}を読み取られたとおりに承認しました{hasWork, select, yes {（「{work}」）} other {}}"
+                "taskTransitioned": "<b>{actor}</b> がタスクを{to, select, backlog {「バックログ」} todo {「未着手」} in_progress {「進行中」} in_review {「レビュー中」} blocked {「ブロック中」} done {「完了」} cancelled {「キャンセル済み」} other {新しいステータス}}に移動しました",
+                "taskCommented": "<b>{actor}</b> がタスクにコメントしました",
+                "taskCompleted": "<b>{actor}</b> がタスクを完了しました",
+                "taskMerged": "<b>{actor}</b> がタスクの{hasPrNumber, select, yes {プルリクエスト #{prNumber}} other {プルリクエスト}}をマージしました",
+                "taskMergeRefused": "<b>{actor}</b> は{hasPrNumber, select, yes {プルリクエスト #{prNumber}} other {プルリクエスト}}のマージを許可されませんでした",
+                "taskRecurrenceFired": "<b>{actor}</b> が定期タスクの次回分を作成しました",
+                "goalLoopStarted": "<b>{actor}</b> がゴールに向けて作業を開始しました",
+                "goalLoopCompleted": "<b>{actor}</b> がゴールを達成しました",
+                "goalIterationDispatched": "<b>{actor}</b> がゴールの{hasIteration, select, yes {イテレーション {iteration} } other {次のイテレーション}}に着手しました",
+                "goalLimitTripped": "<b>{actor}</b> がゴールを上限で停止しました",
+                "ideaGenerated": "<b>{actor}</b> が{hasCount, select, yes {{count, plural, =0 {生成したアイデアはありませんでした} other {アイデアを # 件生成しました}}} other {新しいアイデアを生成しました}}",
+                "ideaAccepted": "<b>{actor}</b> がアイデアを承認しました",
+                "ideaFailed": "<b>{actor}</b> はアイデアをビルドできませんでした",
+                "skillInvoked": "<b>{actor}</b> が{hasSubject, select, yes {スキル「{subject}」} other {スキル}}を使用しました",
+                "skillInstalled": "<b>{actor}</b> がスキルをインストールしました",
+                "skillAttachedToAgent": "<b>{actor}</b> がエージェントにスキルを付与しました",
+                "inboxItemCreated": "<b>{actor}</b> があなたの判断を求めています",
+                "inboxItemAnswered": "<b>{actor}</b> が判断の依頼に回答しました",
+                "kbDocumentCreated": "<b>{actor}</b> がナレッジベースに{hasSubject, select, yes {「{subject}」} other {ドキュメント}}を追加しました",
+                "kbDocumentUpdated": "<b>{actor}</b> がナレッジベースの{hasSubject, select, yes {「{subject}」} other {ドキュメント}}を更新しました",
+                "kbReembedCompleted": "<b>{actor}</b> がナレッジベースの検索インデックスを更新しました",
+                "gitPushed": "<b>{actor}</b> が{hasSubject, select, yes { {subject} } other {リポジトリ}}にプッシュしました",
+                "gitCommitted": "<b>{actor}</b> が{hasSubject, select, yes { {subject} } other {リポジトリ}}にコミットしました",
+                "gitMerged": "<b>{actor}</b> が{hasSubject, select, yes { {subject} } other {リポジトリ}}のプルリクエストをマージしました",
+                "externalEventIngested": "<b>{actor}</b> が{hasSubject, select, yes {「{subject}」イベント} other {イベント}}を送信しました",
+                "scheduleExecuted": "<b>{actor}</b> がスケジュールされた更新を実行しました{hasWork, select, yes {（「{work}」）} other {}}",
+                "deploymentCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {のデプロイをキューに追加しました} in_progress {のデプロイを開始しました} failed {をデプロイできませんでした} cancelled {のデプロイを中止しました} other {をデプロイしました}}",
+                "generationCompleted": "<b>{actor}</b> が{hasWork, select, yes {「{work}」} other { Work }}{status, select, pending {の生成をキューに追加しました} in_progress {の生成を開始しました} failed {を生成できませんでした} cancelled {の生成を中止しました} other {の生成を完了しました}}",
+                "memoryFolderSynced": "<b>{actor}</b> が{hasSubject, select, yes { Memory フォルダー「{subject}」} other { Memory フォルダー}}を同期しました",
+                "appSpecNewerAccepted": "<b>{actor}</b> が{hasVersion, select, yes {バージョン {version} のアプリスペックファイル} other {より新しいアプリスペックファイル}}を読み取られたとおりに承認しました{hasWork, select, yes {（「{work}」）} other {}}"
             }
         },
         "works": {
@@ -4020,27 +4468,28 @@
             "tabs": {
                 "profile": "プロフィール",
                 "preferences": "環境設定",
-                "organization": "Organization",
+                "organization": "組織",
                 "security": "セキュリティ",
                 "apiKeys": "API キー",
                 "data": "データ",
                 "githubApp": "GitHub App",
-                "workAgent": "Work Agent",
+                "workAgent": "Work エージェント",
                 "gitProviders": "Git プロバイダー",
                 "dangerZone": "危険ゾーン",
-                "billing": "Billing",
-                "usageCredits": "Usage & Credits",
+                "billing": "請求",
+                "usageCredits": "使用量とクレジット",
                 "fleet": "Fleet",
-                "jobRuntime": "Job Runtime",
-                "digest": "Digest",
-                "notifications": "Notifications",
+                "jobRuntime": "ジョブ実行環境",
+                "digest": "ダイジェスト",
+                "notifications": "通知",
                 "appLauncher": "アプリランチャー",
-                "channels": "Channels",
-                "emails": "Email Addresses",
+                "channels": "チャンネル",
+                "emails": "メールアドレス",
                 "webhooks": "Webhook",
-                "environments": "Environments",
-                "connections": "Connections",
-                "repositories": "Repositories",
+                "everGauzy": "Ever Gauzy",
+                "environments": "環境",
+                "connections": "接続",
+                "repositories": "リポジトリ",
                 "agentPlugins": "エージェントプラグイン",
                 "everPlatform": "Ever Platform"
             },
@@ -4101,96 +4550,96 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Work agent planning",
-                        "description": "Prepare approval-ready Work plans from high-level build requests. Live execution stays blocked until an executor is connected."
+                        "title": "Work エージェントの計画",
+                        "description": "大まかなビルドリクエストから、承認できる状態の Work 計画を作成します。実行環境が接続されるまで、本番実行はブロックされたままです。"
                     },
                     "guardrails": {
-                        "title": "Guardrails",
-                        "description": "Set hard limits that future live execution must follow before creating Works, adding items, or spending budget."
+                        "title": "ガードレール",
+                        "description": "今後の本番実行が Works の作成、アイテムの追加、予算の消費を行う前に従うべき厳格な上限を設定します。"
                     },
                     "queue": {
-                        "title": "Queue a build request",
-                        "description": "Give the agent a broad instruction. It creates an approval-ready plan inside your guardrails."
+                        "title": "ビルドリクエストをキューに追加",
+                        "description": "エージェントに大まかな指示を与えてください。ガードレールの範囲内で、承認できる状態の計画を作成します。"
                     },
                     "liveRun": {
-                        "title": "Live run",
-                        "description": "Current state and recent agent activity."
+                        "title": "現在の実行",
+                        "description": "現在の状態と、最近のエージェントのアクティビティ。"
                     },
                     "recentGoals": {
-                        "title": "Recent build requests",
-                        "description": "Pending, running, and completed Work agent instructions."
+                        "title": "最近のビルドリクエスト",
+                        "description": "保留中、実行中、完了済みの Work エージェントへの指示。"
                     },
                     "autoGenerateIdeas": {
-                        "title": "Auto-generate Ideas",
-                        "description": "How often the platform suggests new Ideas across your account, and how many it suggests per cycle. Applies to both standalone Ideas and Ideas spawned by your Missions."
+                        "title": "アイデアの自動生成",
+                        "description": "プラットフォームがアカウント全体で新しいアイデアを提案する頻度と、1 サイクルあたりの提案数です。単独のアイデアにも、ミッションから生まれたアイデアにも適用されます。"
                     },
                     "autoBuildWorks": {
-                        "title": "Auto-build Works",
-                        "description": "How aggressively the platform builds Works from your Ideas without asking. Daily throttle caps how many Works the auto-builder may create in a 24h window; the Mission cap limits how many outstanding Ideas each Mission may queue at once."
+                        "title": "Works の自動ビルド",
+                        "description": "プラットフォームが確認なしでアイデアから Works をビルドする積極度です。1 日の制限は、自動ビルダーが 24 時間以内に作成できる Works の数の上限です。ミッションの上限は、各ミッションが一度にキューに入れられる未処理アイデアの数を制限します。"
                     },
                     "autoRetry": {
-                        "title": "Auto-retry policy",
-                        "description": "When an Idea build fails on a transient error (network blip, rate limit, upstream 5xx), the platform will retry automatically up to the cap with exponential backoff. Permanent failures (invalid input, unknown) never retry."
+                        "title": "自動再試行ポリシー",
+                        "description": "アイデアのビルドが一時的なエラー（ネットワークの瞬断、レート制限、上流の 5xx）で失敗した場合、プラットフォームは指数バックオフを使って上限まで自動で再試行します。恒久的な失敗（無効な入力、不明なエラー）は再試行しません。"
                     },
                     "accountBudgets": {
-                        "title": "Account-wide budgets",
-                        "description": "Optional ceiling on total spend across every Work, Idea, and Mission in your account each calendar month. When enabled and reached, the platform pauses Idea generation + auto-build until the next cycle (or overage if allowed)."
+                        "title": "アカウント全体の予算",
+                        "description": "アカウント内のすべての Work、アイデア、ミッションにわたる、暦月ごとの総支出の上限です（任意）。有効にして上限に達すると、プラットフォームは次のサイクルまでアイデアの生成と自動ビルドを一時停止します（超過を許可している場合は超過して続行します）。"
                     }
                 },
                 "fields": {
-                    "enabled": "Enable Work agent",
-                    "autoApproveLowImpact": "Auto-approve low-impact changes",
-                    "dailySuggestions": "Daily suggestions",
-                    "dryRunByDefault": "Dry run by default",
-                    "maxWorksPerRun": "Max Works per run",
-                    "maxItemsPerWork": "Max items per Work",
-                    "maxBudgetPerRun": "Max budget per run",
-                    "approvalThreshold": "Approval threshold",
-                    "confirmBeforeCreate": "Confirm before creating Works",
-                    "confirmBeforeDelete": "Confirm before deleting items",
-                    "dryRunThisGoal": "Dry run this build request",
-                    "autoGenerateCadenceMinutes": "Run every N minutes",
-                    "autoGenerateBatchSize": "Ideas per cycle",
-                    "autoBuildThrottlePerDay": "Daily auto-build cap",
-                    "missionDefaultOutstandingCap": "Default outstanding-Ideas cap per Mission (-1 = unlimited)",
-                    "maxAutoRetries": "Max retries (0–5)",
-                    "backoffSeconds": "Initial backoff (seconds, 10–3600)",
-                    "exponentialBackoffFactor": "Backoff factor (1.0–4.0)",
-                    "accountWideCapEnabled": "Set a monthly cap",
-                    "accountWideMonthlyCap": "Monthly spend cap (USD)",
-                    "accountWideAllowOverage": "Allow overage past the cap (with warning)"
+                    "enabled": "Work エージェントを有効にする",
+                    "autoApproveLowImpact": "影響の小さい変更を自動承認する",
+                    "dailySuggestions": "毎日の提案",
+                    "dryRunByDefault": "デフォルトでドライラン",
+                    "maxWorksPerRun": "1 回の実行あたりの最大 Works 数",
+                    "maxItemsPerWork": "Work あたりの最大アイテム数",
+                    "maxBudgetPerRun": "1 回の実行あたりの最大予算",
+                    "approvalThreshold": "承認しきい値",
+                    "confirmBeforeCreate": "Works を作成する前に確認する",
+                    "confirmBeforeDelete": "アイテムを削除する前に確認する",
+                    "dryRunThisGoal": "このビルドリクエストをドライランする",
+                    "autoGenerateCadenceMinutes": "N 分ごとに実行",
+                    "autoGenerateBatchSize": "1 サイクルあたりのアイデア数",
+                    "autoBuildThrottlePerDay": "1 日の自動ビルド上限",
+                    "missionDefaultOutstandingCap": "ミッションごとの未処理アイデア上限のデフォルト（-1 = 無制限）",
+                    "maxAutoRetries": "最大再試行回数（0–5）",
+                    "backoffSeconds": "初回バックオフ（秒、10–3600）",
+                    "exponentialBackoffFactor": "バックオフ係数（1.0–4.0）",
+                    "accountWideCapEnabled": "月間上限を設定する",
+                    "accountWideMonthlyCap": "月間支出上限（USD）",
+                    "accountWideAllowOverage": "上限を超える超過を許可する（警告あり）"
                 },
                 "actions": {
-                    "saveSettings": "Save settings",
-                    "saveSection": "Save",
-                    "useDefault": "Use default",
-                    "queueGoal": "Queue build request",
-                    "preparePlan": "Prepare plan",
-                    "stop": "Stop"
+                    "saveSettings": "設定を保存",
+                    "saveSection": "保存",
+                    "useDefault": "デフォルトを使用",
+                    "queueGoal": "ビルドリクエストをキューに追加",
+                    "preparePlan": "計画を作成",
+                    "stop": "停止"
                 },
                 "queue": {
-                    "placeholder": "Create a Work of the top 50 AI startups in healthcare"
+                    "placeholder": "ヘルスケア分野の AI スタートアップ上位 50 社の Work を作成"
                 },
                 "metrics": {
                     "works": "Works",
-                    "items": "Items"
+                    "items": "アイテム"
                 },
                 "labels": {
-                    "dryRun": "Dry run",
-                    "liveRun": "Live run"
+                    "dryRun": "ドライラン",
+                    "liveRun": "本番実行"
                 },
                 "empty": {
-                    "noActiveRun": "No active Work agent run.",
-                    "noGoals": "No Work agent build requests yet.",
-                    "waitingForUpdate": "Waiting for the first run update."
+                    "noActiveRun": "実行中の Work エージェントはありません。",
+                    "noGoals": "Work エージェントへのビルドリクエストはまだありません。",
+                    "waitingForUpdate": "最初の実行の更新を待っています。"
                 },
                 "toasts": {
-                    "settingsSaved": "Work agent settings saved",
-                    "settingsError": "Failed to save settings",
-                    "goalQueued": "Work agent plan prepared",
-                    "goalError": "Failed to queue build request",
-                    "goalCanceled": "Work agent build request canceled",
-                    "cancelError": "Failed to cancel build request"
+                    "settingsSaved": "Work エージェントの設定を保存しました",
+                    "settingsError": "設定を保存できませんでした",
+                    "goalQueued": "Work エージェントの計画を作成しました",
+                    "goalError": "ビルドリクエストをキューに追加できませんでした",
+                    "goalCanceled": "Work エージェントのビルドリクエストをキャンセルしました",
+                    "cancelError": "ビルドリクエストをキャンセルできませんでした"
                 }
             },
             "data": {
@@ -4319,9 +4768,9 @@
                 "title": "プロフィール設定",
                 "subtitle": "プロフィール情報とアバターを更新",
                 "budgetAlerts": {
-                    "title": "Budget alert emails",
+                    "title": "予算アラートのメール",
                     "description": "ワークの月間支出が 75%、90%、100% を超えたとき、または超過に入ったときにメールを受け取ります。アプリ内通知はこの設定に関係なく常に送信されます。",
-                    "toggleLabel": "Email me budget alerts"
+                    "toggleLabel": "予算アラートをメールで受け取る"
                 },
                 "fields": {
                     "name": "名前",
@@ -4354,6 +4803,15 @@
                     "description": "git コミットで使用する名前とメールを上書きします。アカウント名 ({defaultName}) とメール ({defaultEmail}) を使用する場合は空にしてください。",
                     "nameLabel": "コミッター名",
                     "emailLabel": "コミッター メール"
+                },
+                "timeZone": {
+                    "title": "タイムゾーン",
+                    "description": "時刻を表示するタイムゾーンです。ダッシュボード、実行履歴、通知オフの時間帯の解釈に使われます。現地時刻を選ぶか、ずれることのない UTC を選んでください。",
+                    "local": "自分の現地時刻",
+                    "utc": "UTC",
+                    "current": "時刻は {zone} で表示されます。",
+                    "unset": "タイムゾーンが未選択のため、時刻は UTC で表示されます。",
+                    "saveFailed": "タイムゾーンを保存できませんでした。"
                 }
             },
             "security": {
@@ -4568,6 +5026,43 @@
                         "revokeError": "統合キーの取り消しに失敗しました",
                         "copyError": "クリップボードへのコピーに失敗しました"
                     }
+                }
+            },
+            "everGauzy": {
+                "title": "Ever Gauzy",
+                "subtitle": "このワークスペースを Ever Gauzy に接続すると、タスク、チーム、目標などが双方向で同期されます。",
+                "howTitle": "接続方法",
+                "steps": {
+                    "one": "Ever Gauzy プリセットで統合キーを作成し、同期する組織に固定します。",
+                    "two": "キーをコピーします。キーは ew_int_ で始まり、表示されるのは一度だけです。",
+                    "three": "Ever Gauzy で Integrations → Ever Works → Connect を開き、この API URL と一緒にキーを貼り付けます。"
+                },
+                "apiUrlLabel": "Ever Works の API URL",
+                "apiUrlMissing": "このインストールでは公開されていません。運用者に NEXT_PUBLIC_API_URL を API の公開アドレスに設定するよう依頼してください。",
+                "createKey": "Ever Gauzy キーを作成",
+                "keysTitle": "有効な Ever Gauzy キー",
+                "noKeys": "Ever Gauzy キーはまだありません。Ever Gauzy は接続されていません。",
+                "manageKeys": "キーを管理",
+                "revoke": "取り消す",
+                "revokeHint": "キーを取り消すと、Ever Gauzy との接続がただちに解除されます。",
+                "lastUsed": "最終使用: {date}",
+                "neverUsed": "未使用",
+                "revokeSuccess": "Ever Gauzy キーを取り消しました",
+                "revokeError": "キーを取り消せませんでした",
+                "revokeHintWithWebhooks": "キーを取り消すと、Ever Gauzy との接続がただちに解除され、このキーが所有する Webhook サブスクリプション {count, plural, other {# 件}}も無効になります。",
+                "revokeSuccessWithWebhooks": "Ever Gauzy キーを取り消しました。このキーの Webhook サブスクリプション {count, plural, other {# 件}}も無効になりました",
+                "webhooksTitle": "{count, plural, other {Webhook サブスクリプション # 件}}",
+                "manageWebhooks": "Webhook を管理",
+                "noWebhooks": "Webhook サブスクリプションはまだありません。接続されると、Ever Gauzy が自動で作成します。",
+                "webhooksUnavailable": "Webhook サブスクリプションを読み込めませんでした。",
+                "webhookEvents": "{count, plural, other {イベントフィルター # 件}}",
+                "webhookLastDelivery": "最終配信: {date}",
+                "webhookNoDelivery": "未配信",
+                "webhookStatus": {
+                    "active": "有効",
+                    "paused": "一時停止中",
+                    "failed": "失敗中",
+                    "disabled": "無効"
                 }
             },
             "billing": {
@@ -4786,47 +5281,47 @@
                 }
             },
             "usage": {
-                "title": "Usage & Credits",
-                "subtitle": "Where your credits and spend went — by day, model, agent, and Work.",
-                "loadError": "Some usage data could not be loaded. Refresh the page to try again.",
+                "title": "使用量とクレジット",
+                "subtitle": "クレジットと支出の使い道を、日別、モデル別、エージェント別、Work 別に確認できます。",
+                "loadError": "一部の使用量データを読み込めませんでした。ページを再読み込みしてもう一度お試しください。",
                 "tiles": {
-                    "balance": "Credits balance",
-                    "consumed": "Credits used",
-                    "added": "Credits added",
-                    "spend": "Month spend",
-                    "tasksCompleted": "Tasks completed",
-                    "worksActive": "Works active",
-                    "agentRuns": "Agent runs",
-                    "periodNote": "Showing period {period}",
-                    "expired": "Credits expired",
-                    "pricingNote": "{perDollar} credits = $1 of platform-billed usage.",
-                    "pricingNoteWithMargin": "{perDollar} credits = $1 of platform-billed usage. The platform rate includes a {margin}% service margin over provider list prices."
+                    "balance": "クレジット残高",
+                    "consumed": "使用したクレジット",
+                    "added": "追加されたクレジット",
+                    "spend": "月間支出",
+                    "tasksCompleted": "完了したタスク",
+                    "worksActive": "アクティブな Work",
+                    "agentRuns": "エージェントの実行数",
+                    "periodNote": "表示期間: {period}",
+                    "expired": "期限切れのクレジット",
+                    "pricingNote": "{perDollar} クレジット = プラットフォーム請求の使用量 $1 分。",
+                    "pricingNoteWithMargin": "{perDollar} クレジット = プラットフォーム請求の使用量 $1 分。プラットフォームの料金には、プロバイダーの定価に対する {margin}% のサービスマージンが含まれます。"
                 },
                 "charts": {
-                    "byDay": "Usage per day",
-                    "byModel": "Usage by model",
-                    "byAgent": "Usage by agent",
-                    "byWork": "Usage by Work",
-                    "range7d": "7d",
-                    "range30d": "30d",
-                    "empty": "No usage in this period.",
-                    "loading": "Loading…",
-                    "error": "Failed to load chart data.",
-                    "unattributed": "Unattributed"
+                    "byDay": "日別の使用量",
+                    "byModel": "モデル別の使用量",
+                    "byAgent": "エージェント別の使用量",
+                    "byWork": "Work 別の使用量",
+                    "range7d": "7日",
+                    "range30d": "30日",
+                    "empty": "この期間の使用量はありません。",
+                    "loading": "読み込み中…",
+                    "error": "グラフのデータを読み込めませんでした。",
+                    "unattributed": "未割り当て"
                 },
                 "period": {
-                    "label": "Reporting period",
-                    "monthLabel": "Calendar month",
-                    "monthPlaceholder": "Pick a month"
+                    "label": "集計期間",
+                    "monthLabel": "暦月",
+                    "monthPlaceholder": "月を選択"
                 },
                 "export": {
-                    "csv": "Export CSV",
-                    "csvHint": "Download every usage event in {period} as a CSV file"
+                    "csv": "CSV をエクスポート",
+                    "csvHint": "{period} のすべての使用量イベントを CSV ファイルとしてダウンロード"
                 },
                 "tabs": {
-                    "label": "Usage views",
-                    "overview": "Overview",
-                    "costs": "Costs"
+                    "label": "使用量の表示",
+                    "overview": "概要",
+                    "costs": "コスト"
                 }
             },
             "fleet": {
@@ -4932,7 +5427,7 @@
                     "expiresAt": "有効期限",
                     "expired": "期限切れ",
                     "revoke": "取り消す",
-                    "rotated": "Credential rotated. The replacement token is shown once — copy it now.",
+                    "rotated": "ローテーション済み",
                     "revoked": "登録トークンを取り消しました。",
                     "revokeTitle": "この登録トークンを取り消しますか？",
                     "revokeDescription": "トークンはすぐに使えなくなります。このトークンの発行対象だったマシンは、新しいトークンを発行するまで登録できません。",
@@ -5186,352 +5681,377 @@
                 }
             },
             "jobRuntime": {
-                "title": "Job Runtime",
-                "subtitle": "Override the platform-default job-runtime provider with your own credentials. Inherit falls back to the platform default; BYO keeps the same provider with tenant credentials; Override switches both provider and credentials.",
+                "title": "ジョブ実行環境",
+                "subtitle": "プラットフォームのデフォルトのジョブ実行環境プロバイダーを、独自の認証情報で上書きします。継承モードではプラットフォームのデフォルトを使い、BYO モードでは同じプロバイダーのままテナントの認証情報を使い、上書きモードではプロバイダーと認証情報の両方を切り替えます。",
                 "mode": {
-                    "inherit": "Inherit (platform default)",
-                    "byo": "Bring your own credentials",
-                    "override": "Override provider and credentials"
+                    "inherit": "継承 (プラットフォームのデフォルト)",
+                    "byo": "自分の認証情報を使う",
+                    "override": "プロバイダーと認証情報を上書き"
                 },
                 "readout": {
-                    "mode": "Active mode",
-                    "provider": "Active provider",
-                    "providerNone": "Platform default",
-                    "credentialVersion": "Credential version",
-                    "credentialsRef": "Credential pointer",
-                    "noCredentials": "None",
-                    "noOverlay": "No overlay row",
-                    "updatedAt": "Last updated",
-                    "enabled": "Enabled",
-                    "yes": "Yes",
-                    "no": "No"
+                    "mode": "現在のモード",
+                    "provider": "現在のプロバイダー",
+                    "providerNone": "プラットフォームのデフォルト",
+                    "credentialVersion": "認証情報のバージョン",
+                    "credentialsRef": "認証情報ポインター",
+                    "noCredentials": "なし",
+                    "noOverlay": "オーバーレイ行なし",
+                    "updatedAt": "最終更新",
+                    "enabled": "有効",
+                    "yes": "はい",
+                    "no": "いいえ"
                 },
                 "fields": {
-                    "providerLabel": "Provider",
-                    "providerHelper": "Picks the worker runtime used to dispatch background jobs for this tenant.",
-                    "modeLabel": "Mode",
+                    "providerLabel": "プロバイダー",
+                    "providerHelper": "このテナントのバックグラウンドジョブのディスパッチに使うワーカーランタイムを選択します。",
+                    "modeLabel": "モード",
                     "modeHelper": {
-                        "inherit": "Use the platform-default credentials. The dispatcher resolves this tenant to the same runtime as everyone else.",
-                        "byo": "Keep the same provider as the platform default but use your own credentials.",
-                        "override": "Switch to a different provider and supply your own credentials."
+                        "inherit": "プラットフォームのデフォルトの認証情報を使います。ディスパッチャーは、このテナントを他のすべてのテナントと同じランタイムに割り当てます。",
+                        "byo": "プラットフォームのデフォルトと同じプロバイダーのまま、自分の認証情報を使います。",
+                        "override": "別のプロバイダーに切り替え、自分の認証情報を指定します。"
                     },
-                    "enabledLabel": "Enabled",
-                    "enabledHelper": "Soft-disable without dropping the credential pointer. When off, the dispatcher treats this tenant as inherit so operators can quickly fall back."
+                    "enabledLabel": "有効",
+                    "enabledHelper": "認証情報ポインターを削除せずに一時的に無効化します。オフの間、ディスパッチャーはこのテナントを継承モードとして扱うため、運用者はすばやくフォールバックできます。"
                 },
                 "credentials": {
-                    "title": "Credentials",
-                    "subtitle": "Provide an opaque pointer into the encrypted secrets store. Plaintext credentials never round-trip through this UI — paste the JSON blob to record what was provisioned; the secret pointer is what the dispatcher resolves.",
-                    "secretRefLabel": "Secret pointer",
+                    "title": "認証情報",
+                    "subtitle": "暗号化されたシークレットストアを指す不透明なポインターを指定します。平文の認証情報がこの画面を往復することはありません。プロビジョニングした内容を記録するには JSON を貼り付けてください。ディスパッチャーが解決するのはシークレットポインターです。",
+                    "secretRefLabel": "シークレットポインター",
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
-                    "jsonLabel": "Credentials JSON (reference only)",
+                    "jsonLabel": "認証情報 JSON (参照用のみ)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "プロバイダーごとのスキーマに基づくフォームは、今後のサブストーリーで追加されます。当面は、providers.md にある JSON の形を自由形式の参考として貼り付けてください。"
                 },
                 "trigger": {
                     "banner": {
-                        "inherit": "Using the platform's shared Trigger.dev project. No tenant credentials are required — jobs dispatch through the operator-default project.",
-                        "byo": "Bring your own Trigger.dev account + project. Paste the PAT, project secret key, and project ref from your Trigger.dev dashboard.",
-                        "override": "Override the platform default with your own Trigger.dev project. Same credential shape as BYO — choose this when you're explicitly opting out of the platform default rather than supplementing it."
+                        "inherit": "プラットフォームで共有の Trigger.dev プロジェクトを使用します。テナントの認証情報は不要です。ジョブは運用者のデフォルトのプロジェクトを通じてディスパッチされます。",
+                        "byo": "自分の Trigger.dev アカウントとプロジェクトを使用します。Trigger.dev ダッシュボードから PAT、プロジェクトのシークレットキー、プロジェクト参照を貼り付けてください。",
+                        "override": "プラットフォームのデフォルトを自分の Trigger.dev プロジェクトで上書きします。認証情報の形式は BYO と同じです。プラットフォームのデフォルトを補うのではなく、明示的に使わないことにする場合に選択してください。"
                     },
                     "fields": {
-                        "accessTokenLabel": "Personal Access Token (PAT)",
-                        "accessTokenHelper": "Trigger.dev management PAT (tr_pat_…) from your Trigger.dev account. Required for BYO / Override; unused in Inherit mode.",
-                        "secretKeyLabel": "Project Secret Key",
-                        "secretKeyHelper": "Project-scoped server secret (tr_dev_… or tr_prod_…) used by the SDK to authenticate tasks.trigger calls. Required for BYO / Override.",
-                        "projectRefLabel": "Project Ref",
-                        "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
-                        "apiUrlLabel": "API URL (self-hosted only)",
-                        "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                        "accessTokenLabel": "個人アクセストークン (PAT)",
+                        "accessTokenHelper": "Trigger.dev アカウントで発行した管理用 PAT (tr_pat_…)。BYO / 上書きでは必須で、継承モードでは使用しません。",
+                        "secretKeyLabel": "プロジェクトのシークレットキー",
+                        "secretKeyHelper": "SDK が tasks.trigger 呼び出しの認証に使う、プロジェクト単位のサーバーシークレット (tr_dev_… または tr_prod_…)。BYO / 上書きでは必須です。",
+                        "projectRefLabel": "プロジェクト参照",
+                        "projectRefHelper": "Trigger.dev のプロジェクト参照 (例: proj_abc123)。BYO / 上書きでは必須です。",
+                        "apiUrlLabel": "API URL (セルフホストのみ)",
+                        "apiUrlHelper": "セルフホストインスタンス用に Trigger.dev の API エンドポイントを上書きします。https://api.trigger.dev を使う場合は空欄のままにしてください。"
                     }
                 },
                 "actions": {
-                    "save": "Save",
-                    "rotate": "Rotate credential",
-                    "forceInvalidate": "Force invalidate",
-                    "revert": "Revert to inherit"
+                    "save": "保存",
+                    "rotate": "認証情報をローテーション",
+                    "forceInvalidate": "強制的に無効化",
+                    "revert": "継承に戻す"
                 },
                 "forceInvalidate": {
-                    "title": "Force-invalidate credential",
-                    "description": "Bumps the credential version and emits an audit row. Rate-limited to once per minute. In-flight runs keep their captured version and drain gracefully; new enqueues see the bumped version.",
-                    "cancel": "Cancel",
-                    "confirm": "Force invalidate"
+                    "title": "認証情報を強制的に無効化",
+                    "description": "認証情報のバージョンを上げ、監査ログを記録します。実行できるのは 1 分に 1 回までです。実行中の処理は取得済みのバージョンを使い続けて正常に完了し、新しくキューに入るものは上がったバージョンを使います。",
+                    "cancel": "キャンセル",
+                    "confirm": "強制的に無効化"
                 },
                 "revert": {
-                    "title": "Revert to inherit",
-                    "description": "Clears the credential pointer, bumps the credential version, and routes future jobs through the platform default. Idempotent — a tenant already in inherit mode is unchanged.",
-                    "cancel": "Cancel",
-                    "confirm": "Revert to inherit"
+                    "title": "継承に戻す",
+                    "description": "認証情報ポインターをクリアし、認証情報のバージョンを上げ、今後のジョブをプラットフォームのデフォルト経由で実行します。何度実行しても結果は同じで、すでに継承モードのテナントは変更されません。",
+                    "cancel": "キャンセル",
+                    "confirm": "継承に戻す"
                 },
                 "messages": {
-                    "saveSuccess": "Job-runtime configuration saved",
-                    "saveError": "Failed to save job-runtime configuration",
-                    "rotateSuccess": "Credential rotated (now v{version})",
-                    "rotateError": "Failed to rotate credential",
-                    "invalidateSuccess": "Credential invalidated (now v{version})",
-                    "invalidateError": "Failed to force-invalidate credential",
-                    "revertSuccess": "Reverted to inherit",
-                    "revertError": "Failed to revert to inherit",
-                    "invalidJson": "Credentials JSON is not valid JSON",
-                    "secretRefRequired": "Secret pointer is required when mode is not inherit",
-                    "requiredFieldsMissing": "Required credential fields are empty: {fields}",
-                    "providerNoLongerAllowed": "Provider {provider} is no longer enabled by the operator. Revert to inherit or pick an allowed provider before saving.",
-                    "noProvidersAvailable": "The operator has not enabled any job-runtime providers for tenant overlays. Switch to inherit mode or contact your operator."
+                    "saveSuccess": "ジョブ実行環境の設定を保存しました",
+                    "saveError": "ジョブ実行環境の設定を保存できませんでした",
+                    "rotateSuccess": "認証情報をローテーションしました (現在 v{version})",
+                    "rotateError": "認証情報をローテーションできませんでした",
+                    "invalidateSuccess": "認証情報を無効化しました (現在 v{version})",
+                    "invalidateError": "認証情報を強制的に無効化できませんでした",
+                    "revertSuccess": "継承に戻しました",
+                    "revertError": "継承に戻せませんでした",
+                    "invalidJson": "認証情報 JSON が有効な JSON ではありません",
+                    "secretRefRequired": "モードが継承以外の場合、シークレットポインターは必須です",
+                    "requiredFieldsMissing": "必須の認証情報フィールドが空です: {fields}",
+                    "providerNoLongerAllowed": "プロバイダー {provider} は運用者によって無効にされました。保存する前に、継承に戻すか、許可されているプロバイダーを選択してください。",
+                    "noProvidersAvailable": "運用者がテナントのオーバーレイ向けにジョブ実行環境プロバイダーを 1 つも有効にしていません。継承モードに切り替えるか、運用者に問い合わせてください。"
                 }
             },
             "digest": {
-                "title": "Digest",
-                "subtitle": "Scheduled activity briefings: agent runs, task movement, pull requests, connected-source events and goal progress, delivered on the cadence you choose. Your personal digest and your organization’s digest are separate settings — turning one on never changes the other.",
+                "title": "ダイジェスト",
+                "subtitle": "選んだ配信間隔で届く定期的なアクティビティレポートです。エージェントの実行、タスクの動き、プルリクエスト、接続済みソースのイベント、ゴールの進捗をまとめます。個人のダイジェストと組織のダイジェストは別々の設定です。一方をオンにしても、もう一方は変わりません。",
                 "scopes": {
-                    "personal": "Personal",
-                    "organization": "Organization"
+                    "personal": "個人",
+                    "organization": "組織"
                 },
                 "cadences": {
-                    "daily": "Daily",
-                    "weekly": "Weekly"
+                    "daily": "毎日",
+                    "weekly": "毎週"
                 },
                 "fields": {
-                    "scopeLabel": "Scope",
-                    "scopeHelper": "Personal covers only your own activity. Organization covers everything happening across your organization. Both can be on at the same time.",
-                    "orgContext": "Editing the digest for {name}.",
-                    "enabledLabel": "Send me a personal digest",
-                    "enabledHelper": "Delivered in-app and to any notification channel you have connected. Quiet windows are skipped instead of sending an empty briefing.",
-                    "orgEnabledLabel": "Send an organization digest",
-                    "orgEnabledHelper": "One shared briefing covering the whole organization, delivered to the organization owner. Members keep receiving their own personal digests.",
-                    "cadenceLabel": "Cadence",
-                    "cadenceHelper": "Daily covers the last 24 hours; weekly covers the last 7 days.",
-                    "narrativeLabel": "Include an AI summary",
-                    "narrativeHelper": "Adds a short written summary on top of the counts. The counts are always computed exactly; if no AI provider is available the summary is skipped and the digest says so.",
-                    "lastRunAt": "Last sent {when}"
+                    "scopeLabel": "スコープ",
+                    "scopeHelper": "個人はあなた自身のアクティビティだけが対象です。組織は組織全体で起きているすべてが対象です。両方を同時にオンにできます。",
+                    "orgContext": "{name} のダイジェストを編集しています。",
+                    "enabledLabel": "個人のダイジェストを受け取る",
+                    "enabledHelper": "アプリ内と、接続済みのすべての通知チャンネルに届きます。動きのない期間は、空のレポートを送らずにスキップします。",
+                    "orgEnabledLabel": "組織のダイジェストを送信する",
+                    "orgEnabledHelper": "組織全体をまとめた共有レポートを 1 通、組織のオーナーに届けます。メンバーは引き続き各自の個人ダイジェストを受け取ります。",
+                    "cadenceLabel": "配信間隔",
+                    "cadenceHelper": "毎日は直近 24 時間、毎週は直近 7 日間が対象です。",
+                    "narrativeLabel": "AI による要約を含める",
+                    "narrativeHelper": "件数に加えて、短い要約文を追加します。件数は常に正確に集計されます。AI プロバイダーを利用できない場合は要約を省略し、その旨をダイジェストに記載します。",
+                    "lastRunAt": "最終送信: {when}"
                 },
                 "actions": {
-                    "save": "Save",
-                    "saving": "Saving..."
+                    "save": "保存",
+                    "saving": "保存中..."
                 },
                 "messages": {
-                    "saveSuccess": "Digest settings saved",
-                    "saveError": "Failed to save the digest settings",
-                    "noOrg": "No active organization for this session, so there is no organization digest to configure. Create or switch to an organization first.",
-                    "noAiProvider": "No AI provider is configured, so digests will arrive without the written summary. Every count is still computed and delivered."
+                    "saveSuccess": "ダイジェストの設定を保存しました",
+                    "saveError": "ダイジェストの設定を保存できませんでした",
+                    "noOrg": "このセッションにはアクティブな組織がないため、設定できる組織のダイジェストはありません。先に組織を作成するか、組織に切り替えてください。",
+                    "noAiProvider": "AI プロバイダーが設定されていないため、ダイジェストは要約文なしで届きます。件数はすべて引き続き集計され、届けられます。"
                 }
             },
             "environments": {
-                "title": "Environments",
-                "subtitle": "Named, reusable runtime environments — packages and networking — you can assign to your Agents.",
-                "empty": "No environments yet. Create one to define the packages and networking your Agents run with.",
+                "title": "環境",
+                "subtitle": "エージェントに割り当てられる、名前付きで再利用できるランタイム環境です。パッケージとネットワークを定義します。",
+                "empty": "環境はまだありません。作成すると、エージェントの実行時に使うパッケージとネットワークを定義できます。",
                 "editor": {
-                    "createTitle": "New environment",
-                    "editTitle": "Edit environment"
+                    "createTitle": "新しい環境",
+                    "editTitle": "環境を編集"
                 },
                 "table": {
-                    "name": "Name",
-                    "networking": "Networking",
-                    "status": "Status",
-                    "updated": "Updated"
+                    "name": "名前",
+                    "networking": "ネットワーク",
+                    "status": "ステータス",
+                    "updated": "更新日時"
                 },
                 "status": {
-                    "draft": "Draft",
-                    "published": "Published"
+                    "draft": "ドラフト",
+                    "published": "公開済み"
                 },
                 "networking": {
-                    "unrestricted": "Unrestricted",
-                    "limited": "Limited ({count} hosts)"
+                    "unrestricted": "制限なし",
+                    "limited": "制限あり（ホスト {count} 個）"
                 },
                 "networkingOption": {
-                    "unrestricted": "Unrestricted — the runtime may reach any host",
-                    "limited": "Limited — only the allowed hosts below are reachable"
+                    "unrestricted": "制限なし: ランタイムはすべてのホストに接続できます",
+                    "limited": "制限あり: 下に指定した許可ホストにのみ接続できます"
                 },
                 "fields": {
-                    "name": "Name",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHelper": "Offer this environment everywhere Agents are assigned environments.",
-                    "pipPackages": "Python packages (pip)",
-                    "pipPackagesHelper": "One pip requirement specifier per line, e.g. pandas>=2.0,<3.0 (a specifier may itself contain a comma).",
-                    "npmPackages": "Node packages (npm)",
-                    "npmPackagesHelper": "One npm package spec per line, e.g. @scope/pkg@^1.2.0.",
-                    "networking": "Networking",
-                    "allowedHosts": "Allowed hosts",
-                    "allowedHostsHelper": "One host per line (or comma-separated). A single leading *. wildcard is allowed, e.g. *.example.com.",
-                    "allowPackageManagers": "Allow package managers",
-                    "allowPackageManagersHelper": "Keep package-manager registries reachable even with limited networking."
+                    "name": "名前",
+                    "description": "説明",
+                    "availableInAllProjects": "すべてのプロジェクトで利用可能",
+                    "availableInAllProjectsHelper": "エージェントに環境を割り当てるすべての場所で、この環境を選択肢として表示します。",
+                    "pipPackages": "Python パッケージ (pip)",
+                    "pipPackagesHelper": "pip の要件指定子を 1 行に 1 つずつ入力します。例: pandas>=2.0,<3.0（指定子自体にカンマが含まれる場合があります）。",
+                    "npmPackages": "Node パッケージ (npm)",
+                    "npmPackagesHelper": "npm パッケージの指定を 1 行に 1 つずつ入力します（例: @scope/pkg@^1.2.0）。",
+                    "networking": "ネットワーク",
+                    "allowedHosts": "許可するホスト",
+                    "allowedHostsHelper": "ホストを 1 行に 1 つずつ入力します（カンマ区切りも可）。先頭に *. のワイルドカードを 1 つだけ付けられます（例: *.example.com）。",
+                    "allowPackageManagers": "パッケージマネージャーを許可",
+                    "allowPackageManagersHelper": "ネットワークが制限されていても、パッケージマネージャーのレジストリには接続できるようにします。"
                 },
                 "actions": {
-                    "new": "New environment",
-                    "edit": "Edit",
-                    "delete": "Delete",
-                    "save": "Save draft",
-                    "publish": "Publish",
-                    "savePublish": "Save & publish",
-                    "cancel": "Cancel"
+                    "new": "新しい環境",
+                    "edit": "編集",
+                    "delete": "削除",
+                    "save": "ドラフトを保存",
+                    "publish": "公開",
+                    "savePublish": "保存して公開",
+                    "cancel": "キャンセル"
                 },
                 "messages": {
-                    "nameRequired": "Give the environment a name first.",
-                    "saveSuccess": "Environment saved",
-                    "publishSuccess": "Environment published",
-                    "deleteSuccess": "Environment deleted",
-                    "error": "Something went wrong. Please try again."
+                    "nameRequired": "先に環境の名前を入力してください。",
+                    "saveSuccess": "環境を保存しました",
+                    "publishSuccess": "環境を公開しました",
+                    "deleteSuccess": "環境を削除しました",
+                    "error": "問題が発生しました。もう一度お試しください。"
                 },
                 "delete": {
-                    "title": "Delete environment",
-                    "description": "Delete \"{name}\"? Agents must be unassigned from it first — deletion is refused while any Agent still uses it.",
-                    "cancel": "Cancel",
-                    "confirm": "Delete"
+                    "title": "環境を削除",
+                    "description": "\"{name}\" を削除しますか？先にエージェントへの割り当てを解除してください。この環境を使用しているエージェントがある間は削除できません。",
+                    "cancel": "キャンセル",
+                    "confirm": "削除"
                 }
             },
             "connections": {
-                "title": "Connections",
-                "subtitle": "External MCP servers your agents can use as tools. Auth header values are encrypted and never shown again.",
-                "addConnection": "Add Connection",
-                "empty": "No connections yet. Add an MCP server URL to give your agents external tools.",
-                "authHeaders": "Auth headers",
-                "lastConnected": "Connected {date}",
-                "test": "Test",
-                "testOk": "OK — {count} tools ({tools})",
-                "testFailed": "Connection test failed.",
-                "delete": "Delete",
+                "title": "接続",
+                "subtitle": "エージェントがツールとして使える外部 MCP サーバーです。認証ヘッダーの値は暗号化され、再表示されることはありません。",
+                "addConnection": "接続を追加",
+                "empty": "接続はまだありません。MCP サーバーの URL を追加すると、エージェントが外部ツールを使えるようになります。",
+                "authHeaders": "認証ヘッダー",
+                "lastConnected": "{date} に接続",
+                "test": "テスト",
+                "testOk": "OK: ツール {count} 個 ({tools})",
+                "testFailed": "接続テストに失敗しました。",
+                "delete": "削除",
                 "form": {
-                    "name": "Name",
-                    "nameHelp": "Lowercase letters, digits, hyphens. Becomes the mcp__<name>__<tool> prefix.",
-                    "transport": "Transport",
+                    "provider": "接続の種類",
+                    "accessToken": "アクセストークン",
+                    "customServer": "カスタム MCP サーバー",
+                    "ever-pinler": "Ever Pinler",
+                    "external-seo": "External SEO Research",
+                    "providerHelp": "Work で対応するプラグインを有効にしてから、サーバーの MCP エンドポイントと Bearer 認証情報を入力してください。",
+                    "name": "名前",
+                    "nameHelp": "英小文字、数字、ハイフンを使用できます。mcp__'<'name>__'<'tool> のプレフィックスになります。",
+                    "transport": "トランスポート",
                     "streamableHttp": "Streamable HTTP",
-                    "sse": "SSE (legacy)",
-                    "url": "Server URL",
-                    "headerName": "Auth header name",
-                    "headerValue": "Auth header value",
-                    "headerValueHelp": "Stored encrypted. Never shown again.",
-                    "cancel": "Cancel",
-                    "save": "Save"
+                    "sse": "SSE (レガシー)",
+                    "url": "サーバー URL",
+                    "headerName": "認証ヘッダー名",
+                    "headerValue": "認証ヘッダーの値",
+                    "headerValueHelp": "暗号化して保存されます。再表示されることはありません。",
+                    "cancel": "キャンセル",
+                    "save": "保存",
+                    "urlHelp": "認証ヘッダーが暗号化されるよう、https:// のアドレスを使用してください。認証情報の参照は https:// でのみ機能します。"
+                },
+                "banner": {
+                    "needsAttention": "{count, plural, other {# 件の接続で対応が必要です。}}",
+                    "insecureTransport": "{count, plural, other {# 件の接続が認証情報を暗号化せずに送信しています。}}"
+                },
+                "health": {
+                    "unknown": "未確認",
+                    "healthy": "正常",
+                    "degraded": "問題あり",
+                    "expired": "期限切れ",
+                    "unreachable": "到達不可",
+                    "credentialMissingHint": "この接続は、利用できない認証情報を参照しています。認証情報を利用可能にするか認証ヘッダーを置き換えてから、もう一度テストしてください。",
+                    "insecureTransportHint": "暗号化するには、サーバー URL を https:// に変更してください。",
+                    "credentialRejectedHint": "サーバーがこの認証情報を拒否しました。認証ヘッダーを置き換えてから、もう一度テストしてください。",
+                    "insecureTransport": "暗号化なし",
+                    "insecureTransportWarning": "認証情報は http:// 経由で暗号化されずに送信されます。",
+                    "httpsRequiredHint": "これらの認証情報は https:// のアドレスにのみ送信されます（認証情報の参照では常に、組織が https を必須にしている場合はすべての認証情報で）。サーバー URL を https:// に変更してください。"
                 }
             },
             "repositories": {
-                "title": "Repositories",
-                "subtitle": "A global registry of repositories your agents can be granted access to, independent of Works.",
-                "addRepo": "Add Repo",
-                "editRepo": "Edit {name}",
-                "emptyTitle": "No repositories yet",
-                "emptyDescription": "Add a repository manually or import one from a GitHub App installation to make it attachable to your agents.",
+                "title": "リポジトリ",
+                "subtitle": "エージェントにアクセスを許可できるリポジトリの共通レジストリです。Works とは独立しています。",
+                "addRepo": "リポジトリを追加",
+                "editRepo": "{name} を編集",
+                "emptyTitle": "まだリポジトリはありません",
+                "emptyDescription": "リポジトリを手動で追加するか、GitHub App のインストールからインポートすると、エージェントに紐付けられるようになります。",
                 "columns": {
-                    "name": "Name",
+                    "name": "名前",
                     "url": "URL",
-                    "credential": "Credential",
-                    "source": "Source",
-                    "updated": "Updated"
+                    "credential": "認証情報",
+                    "source": "ソース",
+                    "updated": "更新日"
                 },
                 "source": {
-                    "manual": "Manual",
+                    "manual": "手動",
                     "work": "Work",
                     "github-app": "GitHub App"
                 },
                 "credential": {
-                    "inherit": "Inherited",
+                    "inherit": "継承",
                     "github-app": "GitHub App",
-                    "secret-ref": "Secret reference"
+                    "secret-ref": "シークレット参照"
                 },
                 "tabs": {
-                    "general": "General",
-                    "environment": "Environment"
+                    "general": "一般",
+                    "environment": "環境"
                 },
                 "fields": {
-                    "url": "Repository URL",
-                    "name": "Name",
-                    "mountPath": "Mount Path",
-                    "mountPathHint": "Mounted at /workspace/{path}",
-                    "defaultBranch": "Default Branch",
-                    "credentialKey": "Credential Key",
-                    "credentialInstallation": "Select installation",
-                    "description": "Description",
-                    "availableInAllProjects": "Available in all projects",
-                    "availableInAllProjectsHint": "Offer this repository everywhere without an explicit attachment."
+                    "url": "リポジトリ URL",
+                    "name": "名前",
+                    "mountPath": "マウントパス",
+                    "mountPathHint": "/workspace/{path} にマウントされます",
+                    "defaultBranch": "デフォルトブランチ",
+                    "credentialKey": "認証情報キー",
+                    "credentialInstallation": "インストールを選択",
+                    "description": "説明",
+                    "availableInAllProjects": "すべてのプロジェクトで利用可能",
+                    "availableInAllProjectsHint": "個別に紐付けなくても、このリポジトリをどこでも利用できるようにします。"
                 },
-                "save": "Save",
-                "cancel": "Cancel",
-                "edit": "Edit",
-                "delete": "Delete",
-                "created": "Repository added",
-                "updated": "Repository updated",
-                "deleted": "Repository deleted",
-                "saveError": "Failed to save repository",
-                "deleteError": "Failed to delete repository",
-                "importTitle": "Import from GitHub App",
-                "importSubtitle": "Repositories available through your GitHub App installations can be imported with one click.",
-                "import": "Import",
-                "imported": "Repository imported",
-                "importError": "Failed to import repository",
+                "save": "保存",
+                "cancel": "キャンセル",
+                "edit": "編集",
+                "delete": "削除",
+                "created": "リポジトリを追加しました",
+                "updated": "リポジトリを更新しました",
+                "deleted": "リポジトリを削除しました",
+                "saveError": "リポジトリを保存できませんでした",
+                "deleteError": "リポジトリを削除できませんでした",
+                "importTitle": "GitHub App からインポート",
+                "importSubtitle": "GitHub App のインストールで利用できるリポジトリは、ワンクリックでインポートできます。",
+                "import": "インポート",
+                "imported": "リポジトリをインポートしました",
+                "importError": "リポジトリをインポートできませんでした",
                 "envFiles": {
-                    "masked": "{count} env file(s) stored. Contents are hidden until revealed.",
-                    "reveal": "Reveal",
-                    "revealError": "Failed to load env files",
-                    "add": "Add .env file",
-                    "remove": "Remove file",
-                    "saveAll": "Save All",
-                    "saved": "Env files saved",
-                    "saveError": "Failed to save env files",
-                    "savedWithRepo": "Env files are saved together with the repository."
+                    "masked": "{count} 件の env ファイルが保存されています。表示するまで内容は非表示です。",
+                    "reveal": "表示",
+                    "revealError": "env ファイルを読み込めませんでした",
+                    "add": ".env ファイルを追加",
+                    "remove": "ファイルを削除",
+                    "saveAll": "すべて保存",
+                    "saved": "env ファイルを保存しました",
+                    "saveError": "env ファイルを保存できませんでした",
+                    "savedWithRepo": "env ファイルはリポジトリと一緒に保存されます。"
                 },
                 "agentCard": {
-                    "title": "Repositories",
-                    "subtitle": "Grant this agent access to repositories from your registry.",
-                    "fleetHint": "Attached repositories are mounted next to the Task's repository on fleet runs and get their own pull request when they change.",
-                    "empty": "No repositories in your registry yet.",
-                    "manageLink": "Manage repositories",
-                    "toggleError": "Failed to update repository attachment"
+                    "title": "リポジトリ",
+                    "subtitle": "レジストリ内のリポジトリへのアクセスをこのエージェントに許可します。",
+                    "fleetHint": "紐付けたリポジトリは、Fleet での実行時にタスクのリポジトリと並べてマウントされ、変更があるとそれぞれ専用のプルリクエストが作成されます。",
+                    "empty": "レジストリにはまだリポジトリがありません。",
+                    "manageLink": "リポジトリを管理",
+                    "toggleError": "リポジトリの紐付けを更新できませんでした"
                 }
             },
             "costs": {
-                "title": "Costs",
-                "subtitle": "Total AI spend for the selected window, and where it went — by day, agent, model and run.",
-                "loadError": "Some cost data could not be loaded. Refresh the page to try again.",
-                "loading": "Loading…",
-                "empty": "No spend in this window.",
-                "cacheHitNote": "Cache-hit rate is not shown: the metering path does not record cached-read tokens yet.",
+                "title": "コスト",
+                "subtitle": "選択した期間の AI 支出の合計と、その内訳（日別、エージェント別、モデル別、実行別）です。",
+                "loadError": "一部のコストデータを読み込めませんでした。ページを再読み込みしてもう一度お試しください。",
+                "loading": "読み込み中…",
+                "empty": "この期間の支出はありません。",
+                "cacheHitNote": "キャッシュヒット率は表示されません。計測の仕組みがキャッシュ読み取りトークンをまだ記録していないためです。",
                 "window": {
-                    "label": "Reporting window",
-                    "days": "{days}d"
+                    "label": "集計期間",
+                    "days": "{days}日"
                 },
                 "tiles": {
-                    "total": "Total spend",
-                    "runs": "Agent runs",
-                    "avgPerRun": "Average per run"
+                    "total": "合計支出",
+                    "runs": "エージェントの実行数",
+                    "avgPerRun": "1 回の実行あたりの平均"
                 },
                 "panels": {
-                    "daily": "Spend per day, by agent",
-                    "byAgent": "By agent",
-                    "byModel": "By model",
-                    "topRuns": "Most expensive runs"
+                    "daily": "エージェント別の日次支出",
+                    "byAgent": "エージェント別",
+                    "byModel": "モデル別",
+                    "topRuns": "コストが最も高い実行"
                 },
                 "series": {
-                    "other": "Other agents",
-                    "unattributed": "Unattributed",
-                    "unknownAgent": "Deleted agent",
-                    "noModel": "No model"
+                    "other": "その他のエージェント",
+                    "unattributed": "未割り当て",
+                    "unknownAgent": "削除されたエージェント",
+                    "noModel": "モデルなし"
                 },
                 "byAgent": {
-                    "colAgent": "Agent",
-                    "colCost": "Cost",
-                    "colRuns": "Runs",
-                    "colAvg": "Avg / run"
+                    "colAgent": "エージェント",
+                    "colCost": "コスト",
+                    "colRuns": "実行数",
+                    "colAvg": "平均 / 実行"
                 },
                 "topRuns": {
-                    "colCost": "Cost",
-                    "colAgent": "Agent",
-                    "colTask": "Task",
-                    "colModel": "Model",
-                    "colStarted": "Started",
-                    "colStatus": "Status",
-                    "noTask": "{trigger} run",
-                    "runHint": "Run {runId}",
-                    "empty": "No runs with settled cost in this window.",
+                    "colCost": "コスト",
+                    "colAgent": "エージェント",
+                    "colTask": "タスク",
+                    "colModel": "モデル",
+                    "colStarted": "開始",
+                    "colStatus": "ステータス",
+                    "noTask": "{trigger} による実行",
+                    "runHint": "実行 {runId}",
+                    "openReceipt": "この実行のレシートを開く",
+                    "empty": "この期間にコストが確定した実行はありません。",
                     "status": {
-                        "queued": "Queued",
-                        "running": "Running",
-                        "completed": "Completed",
-                        "failed": "Failed",
-                        "cancelled": "Cancelled"
+                        "queued": "待機中",
+                        "running": "実行中",
+                        "completed": "完了",
+                        "failed": "失敗",
+                        "cancelled": "キャンセル済み"
                     }
                 },
                 "byModel": {
-                    "units": "{units} units",
-                    "total": "{total} across all models in this window"
+                    "units": "{units} ユニット",
+                    "total": "この期間の全モデル合計: {total}"
                 }
             },
             "agentPlugins": {
@@ -5985,6 +6505,81 @@
                     "linked": "組織をリンクしました。",
                     "whatIsSent": "リンク時には、コード、このアカウントの ID、組織の短い名前（スラッグ）が送信されます。それ以外の名前、メールアドレス、コンテンツは送信されません。"
                 }
+            },
+            "webhooksPage": {
+                "title": "Webhook",
+                "intro": "署名付きの HTTPS コールバックです。ドメインイベント Webhook (v2) はイベントエンベロープを送信し、X-Ever-Works-Signature ヘッダー (t=…,v1=…) で署名されます。",
+                "newWebhook": "新しい Webhook",
+                "secretTitle": "署名シークレット: 表示は一度だけです",
+                "secretHint": "今すぐ保管してください。再度読み取ることはできません。新しいシークレットが必要な場合はローテーションしてください。",
+                "copy": "コピー",
+                "done": "完了",
+                "loadFailed": "Webhook を読み込めませんでした。ページを再読み込みしてもう一度お試しください。",
+                "empty": "Webhook はまだありません。",
+                "colEndpoint": "エンドポイント",
+                "colEvents": "イベント",
+                "colStatus": "ステータス",
+                "colActions": "操作",
+                "legacyEvents": "Work とデプロイ (v1)",
+                "failedInARow": "{count} 回連続で失敗",
+                "lastDelivery": "最終配信: {when}",
+                "neverDelivered": "未配信",
+                "status": {
+                    "active": "有効",
+                    "paused": "一時停止中",
+                    "failed": "失敗",
+                    "disabled": "無効"
+                },
+                "pause": "一時停止",
+                "resume": "再開",
+                "test": "テスト",
+                "rotate": "シークレットをローテーション",
+                "deliveries": "配信履歴",
+                "hideDeliveries": "配信履歴を隠す",
+                "delete": "削除",
+                "resumed": "再開しました",
+                "pausedNotice": "一時停止しました",
+                "updateFailed": "更新に失敗しました",
+                "testDelivered": "配信成功: {outcome}",
+                "testFailedOutcome": "失敗: {outcome}",
+                "httpStatus": "(HTTP {status})",
+                "testFailed": "テストに失敗しました",
+                "rotatedV2": "シークレットをローテーションしました。ローテーションの猶予期間中は、以前のシークレットでも引き続き署名されます",
+                "rotated": "シークレットをローテーションしました",
+                "rotateFailed": "ローテーションに失敗しました",
+                "deleteFailed": "削除に失敗しました",
+                "deliveriesLoadFailed": "配信履歴を読み込めませんでした",
+                "loading": "読み込み中…",
+                "noDeliveries": "配信はまだありません。",
+                "dEvent": "イベント",
+                "dStatus": "ステータス",
+                "dAttempts": "試行回数",
+                "dResponse": "レスポンス",
+                "dCreated": "作成日時",
+                "redeliver": "再配信",
+                "redelivering": "送信中…",
+                "resent": "再送信しました",
+                "redeliverFailed": "再配信に失敗しました: {error}",
+                "dialogTitle": "新しい Webhook",
+                "endpointUrl": "エンドポイント URL",
+                "description": "説明",
+                "organizations": "組織",
+                "noOrganizations": "組織がまだありません。",
+                "events": "イベント",
+                "runtimeHint": "(PR / CI / 実行状態: 頻繁に届きます)",
+                "skipOrigins": "これらのオリジンからのイベントをスキップ (コンマ区切り、任意)",
+                "errUrl": "エンドポイントの https:// URL を入力してください。",
+                "errOrg": "組織を 1 つ以上選択してください。",
+                "errEvents": "イベントグループを 1 つ以上選択してください。",
+                "createFailed": "Webhook を作成できませんでした",
+                "creating": "作成中…",
+                "create": "作成",
+                "cancel": "キャンセル",
+                "confirmRotate": "{url} の署名シークレットをローテーションしますか？",
+                "confirmRotateV1": "これは v1 のサブスクリプションです。以前のシークレットはすぐに使えなくなるため、受信側をただちに更新してください。",
+                "confirmDelete": "{url} への Webhook を削除しますか？この操作は取り消せません。",
+                "confirmIntegrationOwned": "このサブスクリプションは連携 (Ever Gauzy など) によって作成されました。その連携はこれらのイベントを受信できなくなります。",
+                "secretFor": "対象: {url}"
             },
             "preferences": {
                 "themeTitle": "テーマ",
@@ -6757,7 +7352,7 @@
                     }
                 },
                 "entry": {
-                    "itemsSummary": "{added, plural, =0 {} other {# added}} {updated, plural, =0 {} other {# updated}}"
+                    "itemsSummary": "{added, plural, =0 {} other {# 件追加}} {updated, plural, =0 {} other {# 件更新}}"
                 }
             },
             "items": {
@@ -6850,7 +7445,7 @@
                 "editDisplay": "表示を編集",
                 "editDisplayDescription": "注目ステータスを切り替え、表示順序を設定。",
                 "editContent": "Edit content",
-                "editContentDescription": "Edit the long-form markdown body for this item. Written to <slug>.md in the data repository.",
+                "editContentDescription": "この項目の長い本文を Markdown で編集します。データリポジトリの '<slug>'.md に書き込まれます。",
                 "editContentSuccess": "Item content updated.",
                 "editContentFailed": "Failed to update item content.",
                 "editContentError": "An error occurred while updating item content.",
@@ -7242,7 +7837,7 @@
                     "aiNotAccepted": "{upstream} asks contributors not to submit AI-generated changes.",
                     "dcoRequired": "{upstream} requires you to sign off each commit yourself. Ever Works never adds a sign-off for you.",
                     "tooLarge": "This change is too large to propose upstream ({lines} changed lines; limit {limit}). Split it into smaller Tasks first.",
-                    "rateLimited": "You can open {count, plural, one {# pull request} other {# pull requests}} on {upstream} per day. Next one available at {time}.",
+                    "rateLimited": "{upstream} で 1 日に開けるプルリクエストは {count, plural, other {# 件}}までです。次は {time} に開けます。",
                     "doesNotPort": "This change depends on customisations in your fork that {upstream} doesn't have.",
                     "checksRed": "A check {upstream} documents failed: {command}.",
                     "tooManyExtraFiles": "The prepared change touches more files than the original change.",
@@ -7253,7 +7848,7 @@
                     "sourceNotMerged": "This change has to be merged into your fork before it can be proposed upstream.",
                     "excludedPath": "This change touches {path}, which {upstream} asks contributors not to change.",
                     "secretDetected": "Something in this change looks like a secret. Remove it before proposing it upstream.",
-                    "notSingleCommit": "Proposing upstream needs a single commit; this change has {count, plural, one {# commit} other {# commits}}.",
+                    "notSingleCommit": "上流リポジトリへの提案は 1 コミットにまとめる必要があります。この変更は {count, plural, other {# コミット}}です。",
                     "fingerprintMismatch": "The change is no longer the one that was approved. Review it and approve it again.",
                     "approvalExpired": "The approval expired before the pull request was opened. Approve it again.",
                     "timedOut": "Preparation took too long.",
@@ -7261,7 +7856,7 @@
                     "publishingOff": "Publishing is switched off in your autonomy settings, so Ever Works didn't open this pull request. Turn publishing on, then propose it again.",
                     "pullRequestsDisabled": "{upstream} has switched pull requests off, so nothing can be opened there right now.",
                     "outsideContributorCap": "{upstream} limits how many pull requests people outside the project can have open at once, and you've reached it. Close or merge one of yours there, then try again.",
-                    "platformCapReached": "Ever Works has opened its daily limit of {count, plural, one {# pull request} other {# pull requests}} on {upstream}. Next one available at {time}.",
+                    "platformCapReached": "Ever Works は {upstream} での 1 日の上限（プルリクエスト {count, plural, other {# 件}}）に達しました。次は {time} に開けます。",
                     "maintainerOptOut": "{upstream} asks not to receive automated contributions, so Ever Works won't open a pull request there.",
                     "deniedUpstream": "Ever Works has been asked not to open pull requests on {upstream}.",
                     "reportInvalid": "The preparation run didn't report what it found, so nothing was proposed. Try again."
@@ -7350,9 +7945,9 @@
                     "enableBuildWorkflow": "ビルドワークフローを有効にする"
                 },
                 "editAccessRequired": "この操作を行うには、この App Work の編集権限が必要です。",
-                "resultPullRequestMerged": "{count, plural, =1 {Sync pull request merged (1 commit)} other {Sync pull request merged (# commits)}}",
+                "resultPullRequestMerged": "同期のプルリクエストをマージしました（{count, plural, other {# コミット}}）",
                 "workflowHold": {
-                    "title": "Upstream changed {count, plural, =1 {1 workflow file} other {# workflow files}}. Nothing was synced.",
+                    "title": "上流リポジトリでワークフローファイルが {count, plural, other {# 件}}変更されました。何も同期されていません。",
                     "incomplete": "Upstream's changes are too large to check every file for workflow changes. Nothing was synced.",
                     "explain": "Syncing lets these workflows run in this repository with its secrets. Review the changes first.",
                     "review": "Review the changes",
@@ -7530,7 +8125,7 @@
                         "proposalUpgrade": "Pull request #{number} upgrades to version {version}",
                         "proposalApply": "Pull request #{number} applies version {version}",
                         "baseUnknown": "The version you applied could not be read, so every difference was treated as a conflict and your values were kept.",
-                        "conflicts": "{count, plural, =1 {1 conflict: your value was kept.} other {# conflicts: your values were kept.}}",
+                        "conflicts": "{count, plural, other {競合 # 件: あなたの値を維持しました。}}",
                         "noConflicts": "No conflicts: nothing you changed is touched.",
                         "proposed": "the Blueprint proposes {value}",
                         "unchanged": "Your App spec already matches the latest Blueprint version.",
@@ -9618,9 +10213,9 @@
                         "pasteLabel": "Contents",
                         "fileLabel": "Or pick a file:",
                         "preview": "Preview changes",
-                        "import": "{count, plural, =0 {Nothing to import} one {Import # change} other {Import # changes}}",
+                        "import": "{count, plural, =0 {インポートするものがありません} other {# 件の変更をインポート}}",
                         "cancel": "Cancel",
-                        "imported": "{count, plural, =0 {Nothing changed} one {# value imported} other {# values imported}}",
+                        "imported": "{count, plural, =0 {変更はありません} other {# 件の値をインポートしました}}",
                         "failed": "Couldn't import: {reason}",
                         "summary": "{add} new · {replace} replaced · {remove} removed · {refused} refused",
                         "undeclared": "The App spec doesn't declare {names}. Remove those lines to import the rest.",
@@ -12120,6 +12715,20 @@
                 "nodeSchedule": "コンピューター",
                 "appUpstreamSync": "上流リポジトリの同期"
             },
+            "cadence": {
+                "manual": "手動",
+                "onEvent": "イベント発生時",
+                "minutes": "{count, plural, other {#分ごと}}",
+                "hours": "{count, plural, other {#時間ごと}}",
+                "days": "{count, plural, =1 {毎日} other {#日ごと}}",
+                "weeks": "{count, plural, =1 {毎週} other {#週間ごと}}",
+                "months": "{count, plural, =1 {毎月} other {#か月ごと}}",
+                "weekdays": "月曜日から金曜日",
+                "weekday": "{day, select, sun {毎週日曜日} mon {毎週月曜日} tue {毎週火曜日} wed {毎週水曜日} thu {毎週木曜日} fri {毎週金曜日} other {毎週土曜日}}",
+                "weeksOn": "{weeks}（{days}）",
+                "monthDay": "毎月{day}日",
+                "whenAt": "{when} {time}"
+            },
             "statuses": {
                 "active": "アクティブ",
                 "paused": "一時停止",
@@ -12324,155 +12933,155 @@
             "confirmDelete": "このトリガーを削除しますか？ Webhook URL は直ちに使用できなくなり、元に戻せません。"
         },
         "taskTriggers": {
-            "title": "Task Triggers",
-            "subtitle": "Rules that fire on webhooks or platform events and create Tasks.",
-            "lead": "Triggers create Tasks automatically when a signed webhook arrives or an ingested platform event matches.",
-            "new": "New Trigger",
-            "empty": "No triggers yet. Create one to spawn Tasks from webhooks or platform events.",
-            "neverFired": "Never",
-            "confirmDelete": "Delete this trigger? Its webhook URL stops working immediately and this can't be undone.",
-            "createTitle": "New Trigger",
-            "createDescription": "Choose what fires the trigger and what Task it creates.",
-            "editTitle": "Edit Trigger",
-            "editDescription": "Update the trigger's rule and the Task it creates.",
+            "title": "タスクトリガー",
+            "subtitle": "Webhook やプラットフォームイベントで発火し、タスクを作成するルールです。",
+            "lead": "署名付き Webhook が届いたとき、または取り込まれたプラットフォームイベントが条件に一致したときに、トリガーがタスクを自動的に作成します。",
+            "new": "新規トリガー",
+            "empty": "トリガーはまだありません。作成すると、Webhook やプラットフォームイベントからタスクを生成できます。",
+            "neverFired": "なし",
+            "confirmDelete": "このトリガーを削除しますか？ Webhook URL は直ちに使用できなくなり、元に戻せません。",
+            "createTitle": "新規トリガー",
+            "createDescription": "トリガーを発火させるものと、作成するタスクを選択してください。",
+            "editTitle": "トリガーを編集",
+            "editDescription": "トリガーのルールと、作成するタスクを更新します。",
             "tabs": {
-                "tasks": "Tasks",
-                "triggers": "Triggers"
+                "tasks": "タスク",
+                "triggers": "トリガー"
             },
             "columns": {
-                "name": "Name",
-                "mode": "Mode",
-                "target": "Target",
-                "status": "Enabled",
-                "lastFired": "Last Fired",
-                "fires": "Fires"
+                "name": "名前",
+                "mode": "モード",
+                "target": "対象",
+                "status": "有効",
+                "lastFired": "最終発火",
+                "fires": "発火回数"
             },
             "mode": {
-                "template": "Template",
-                "task": "Task"
+                "template": "テンプレート",
+                "task": "タスク"
             },
             "target": {
-                "default": "Default task title"
+                "default": "デフォルトのタスクタイトル"
             },
             "source": {
-                "webhook": "Webhook (signed URL)",
-                "event": "Platform event"
+                "webhook": "Webhook (署名付き URL)",
+                "event": "プラットフォームイベント"
             },
             "form": {
-                "name": "Name",
-                "namePlaceholder": "Deploy notifications",
-                "description": "Description",
-                "descriptionPlaceholder": "What fires this trigger?",
-                "source": "Source",
-                "sourceImmutable": "The source can't be changed after creation.",
-                "webhookHint": "You'll get a signed webhook URL and secret after creating.",
-                "matcherTitle": "Event matcher (at least one field)",
-                "matcherSourcePlaceholder": "Source, e.g. slack-connector or github*",
-                "matcherKindPlaceholder": "Kind, e.g. github.push or github.*",
-                "matcherWorkIdPlaceholder": "Work ID (optional, exact match)",
-                "matcherHint": "source and kind allow a trailing * wildcard; all filled fields must match.",
-                "taskTitle": "Task title template",
-                "taskTitlePlaceholder": "Trigger: {name}",
-                "templateHint": "Placeholders: {{trigger.name}}, {{event.kind}}, {{event.title}}, {{event.payload.<key>}} …",
-                "taskDescription": "Task description template",
-                "taskDescriptionPlaceholder": "Optional. Same placeholders as the title; empty keeps the payload dump.",
-                "templateSlug": "Task template slug",
-                "templateSlugPlaceholder": "e.g. bug-triage (optional)",
-                "templateSlugHint": "Links a task template by slug once templates are available; resolved when the trigger fires.",
-                "agent": "Assign agent",
-                "agentNone": "No agent",
-                "agentUnknown": "This agent is not in your current list — it may have been removed.",
-                "enabled": "Enabled",
-                "enabledHint": "Disabled triggers ignore events and reject webhook calls.",
-                "mode": "Mode",
-                "modeImmutable": "The mode can't be changed after creation.",
-                "agentPrompt": "Agent instructions",
-                "agentPromptPlaceholder": "What should the agent do with each delivery?",
-                "agentPromptHint": "Instructions for the agent. The webhook body is appended in <webhook_body> tags.",
-                "variables": "Expected variables",
-                "variablesPlaceholder": "repo*\nbranch | Branch name",
-                "variablesHint": "One per line: key, or key* when required. A delivery missing a required key is refused. Add a label after |.",
-                "variablesInvalidKey": "A key may use only letters, digits, _ and - (up to 64 characters, no dots or spaces). Fix: {keys}",
-                "variablesDuplicateKey": "Each key may appear only once. Remove the repeated: {keys}",
-                "variablesLabelTooLong": "A label can be at most {max} characters. Shorten the label of: {keys}",
-                "variablesTooMany": "A trigger can declare at most {max} variables.",
-                "autoStart": "First task",
-                "replayWindow": "Replay window (seconds)",
-                "replayWindowHint": "Repeat deliveries inside this window are ignored.",
-                "replayWindowInvalid": "Enter a whole number of seconds from {min} to {max}.",
-                "showOnBoard": "Show on task board",
-                "showOnBoardHint": "The first task of each fire appears on the Kanban board."
+                "name": "名前",
+                "namePlaceholder": "デプロイ通知",
+                "description": "説明",
+                "descriptionPlaceholder": "このトリガーを発火させるもの",
+                "source": "ソース",
+                "sourceImmutable": "ソースは作成後に変更できません。",
+                "webhookHint": "作成すると、署名付きの Webhook URL とシークレットが発行されます。",
+                "matcherTitle": "イベントの一致条件 (1 項目以上)",
+                "matcherSourcePlaceholder": "ソース (例: slack-connector、github*)",
+                "matcherKindPlaceholder": "種類 (例: github.push、github.*)",
+                "matcherWorkIdPlaceholder": "Work ID (省略可、完全一致)",
+                "matcherHint": "ソースと種類では、末尾の * をワイルドカードとして使えます。入力した項目はすべて一致する必要があります。",
+                "taskTitle": "タスクタイトルのテンプレート",
+                "taskTitlePlaceholder": "トリガー: '{name}'",
+                "templateHint": "プレースホルダー: '{{trigger.name}}', '{{event.kind}}', '{{event.title}}', '{{event.payload.<key>}}' …",
+                "taskDescription": "タスクの説明のテンプレート",
+                "taskDescriptionPlaceholder": "省略可。タイトルと同じプレースホルダーを使えます。空欄にすると、ペイロードの全内容がそのまま入ります。",
+                "templateSlug": "タスクテンプレートのスラッグ",
+                "templateSlugPlaceholder": "例: bug-triage (省略可)",
+                "templateSlugHint": "テンプレートが利用できるようになると、スラッグでタスクテンプレートに紐づきます。スラッグはトリガーの発火時に解決されます。",
+                "agent": "エージェントを割り当て",
+                "agentNone": "エージェントなし",
+                "agentUnknown": "このエージェントは現在の一覧にありません。削除された可能性があります。",
+                "enabled": "有効",
+                "enabledHint": "無効なトリガーはイベントを無視し、Webhook の呼び出しを拒否します。",
+                "mode": "モード",
+                "modeImmutable": "モードは作成後に変更できません。",
+                "agentPrompt": "エージェントへの指示",
+                "agentPromptPlaceholder": "配信ごとにエージェントが行うこと",
+                "agentPromptHint": "エージェントへの指示です。Webhook の本文は '<webhook_body>' タグに入れて末尾に追加されます。",
+                "variables": "想定する変数",
+                "variablesPlaceholder": "repo*\nbranch | ブランチ名",
+                "variablesHint": "1 行に 1 つずつ、キーを入力します。必須のキーは「キー*」と書きます。必須のキーがない配信は拒否されます。ラベルは | の後に追加します。",
+                "variablesInvalidKey": "キーに使えるのは、英字、数字、_、- だけです (64 文字まで、ドットとスペースは不可)。修正するキー: {keys}",
+                "variablesDuplicateKey": "同じキーは 1 回しか使えません。重複しているキーを削除してください: {keys}",
+                "variablesLabelTooLong": "ラベルは {max} 文字までです。次のキーのラベルを短くしてください: {keys}",
+                "variablesTooMany": "1 つのトリガーで宣言できる変数は {max} 個までです。",
+                "autoStart": "最初のタスク",
+                "replayWindow": "重複配信を無視する時間 (秒)",
+                "replayWindowHint": "この時間内に繰り返された配信は無視されます。",
+                "replayWindowInvalid": "{min} から {max} までの整数 (秒) を入力してください。",
+                "showOnBoard": "タスクボードに表示",
+                "showOnBoardHint": "発火のたびに、最初のタスクがカンバンボードに表示されます。"
             },
             "actions": {
-                "menu": "Trigger actions",
-                "testFire": "Test fire",
-                "edit": "Edit",
-                "rotate": "Rotate secret",
-                "delete": "Delete",
-                "cancel": "Cancel",
-                "create": "Create",
-                "save": "Save",
-                "fireNow": "Fire now"
+                "menu": "トリガーの操作",
+                "testFire": "テスト発火",
+                "edit": "編集",
+                "rotate": "シークレットを再生成",
+                "delete": "削除",
+                "cancel": "キャンセル",
+                "create": "作成",
+                "save": "保存",
+                "fireNow": "今すぐ発火"
             },
             "reveal": {
-                "title": "Trigger secret",
-                "warning": "Copy the secret now — you won't be able to see it again.",
+                "title": "トリガーのシークレット",
+                "warning": "今すぐシークレットをコピーしてください。再表示はできません。",
                 "url": "Webhook URL",
-                "secret": "Signing secret",
-                "copy": "Copy",
-                "copyFailed": "Could not copy to clipboard",
-                "done": "Done"
+                "secret": "署名シークレット",
+                "copy": "コピー",
+                "copyFailed": "クリップボードにコピーできませんでした",
+                "done": "完了"
             },
             "toast": {
-                "created": "Trigger created",
-                "createFailed": "Could not create the trigger",
-                "updated": "Trigger updated",
-                "updateFailed": "Could not update the trigger",
-                "toggleFailed": "Could not update the trigger",
-                "deleted": "Trigger deleted",
-                "deleteFailed": "Could not delete the trigger",
-                "rotated": "Secret rotated",
-                "rotateFailed": "Could not rotate the secret",
-                "testFired": "Test task created: {title}",
-                "testFireFailed": "Could not test-fire the trigger",
-                "fired": "Trigger fired: {title}",
-                "fireFailed": "Could not fire the trigger"
+                "created": "トリガーを作成しました",
+                "createFailed": "トリガーを作成できませんでした",
+                "updated": "トリガーを更新しました",
+                "updateFailed": "トリガーを更新できませんでした",
+                "toggleFailed": "トリガーを更新できませんでした",
+                "deleted": "トリガーを削除しました",
+                "deleteFailed": "トリガーを削除できませんでした",
+                "rotated": "シークレットを再生成しました",
+                "rotateFailed": "シークレットを再生成できませんでした",
+                "testFired": "テストタスクを作成しました: {title}",
+                "testFireFailed": "トリガーをテスト発火できませんでした",
+                "fired": "トリガーが発火しました: {title}",
+                "fireFailed": "トリガーを発火できませんでした"
             },
             "autoStart": {
-                "always": "Start automatically",
-                "manual": "Leave in backlog"
+                "always": "自動的に開始",
+                "manual": "バックログに残す"
             },
             "detail": {
-                "title": "Trigger",
-                "fireNow": "Fire now",
-                "pause": "Pause",
-                "resume": "Resume",
-                "fireSummary": "{count} fires · {mode} mode",
+                "title": "トリガー",
+                "fireNow": "今すぐ発火",
+                "pause": "一時停止",
+                "resume": "再開",
+                "fireSummary": "{count} 回発火 · モード: {mode}",
                 "webhookTitle": "Webhook",
                 "webhookUrl": "Webhook URL",
-                "copy": "Copy",
-                "copyFailed": "Could not copy to clipboard",
-                "curlTitle": "Signed curl example",
-                "copyCurl": "Copy example",
-                "curlHint": "The signed timestamp must be within {window} seconds.",
-                "rotate": "Rotate secret",
-                "rotateHint": "The current secret stops working after a 24-hour grace period.",
-                "rotateConfirm": "Rotate the signing secret? The old one keeps working for 24 hours, then stops.",
-                "secretWarning": "Copy the new secret now — you won't be able to see it again.",
-                "recentFires": "Recent fires",
-                "noFires": "This trigger hasn't fired yet.",
+                "copy": "コピー",
+                "copyFailed": "クリップボードにコピーできませんでした",
+                "curlTitle": "署名付き curl の例",
+                "copyCurl": "例をコピー",
+                "curlHint": "署名付きタイムスタンプは {window} 秒以内のものである必要があります。",
+                "rotate": "シークレットを再生成",
+                "rotateHint": "現在のシークレットは、24 時間の猶予期間が過ぎると使用できなくなります。",
+                "rotateConfirm": "署名シークレットを再生成しますか？ 古いシークレットは 24 時間引き続き使用できますが、その後は使用できなくなります。",
+                "secretWarning": "今すぐ新しいシークレットをコピーしてください。再表示はできません。",
+                "recentFires": "最近の発火",
+                "noFires": "このトリガーはまだ発火していません。",
                 "viewTask": "タスクを表示",
                 "fireStatus": {
-                    "running": "Running",
-                    "done": "Done",
-                    "failed": "Failed",
-                    "refused": "Refused"
+                    "running": "実行中",
+                    "done": "完了",
+                    "failed": "失敗",
+                    "refused": "拒否"
                 },
                 "fireOrigin": {
                     "webhook": "Webhook",
-                    "event": "Platform event",
-                    "manual": "Manual",
-                    "test": "Test"
+                    "event": "プラットフォームイベント",
+                    "manual": "手動",
+                    "test": "テスト"
                 }
             }
         },
@@ -12493,93 +13102,93 @@
             "default": "Work"
         },
         "meetingsPage": {
-            "title": "Meetings",
-            "subtitle": "Every meeting the platform captured, newest first. Attach a transcript and it is summarized, remembered, and posted to your activity feed.",
-            "newMeeting": "New meeting",
-            "connectHint": "Zoom recordings and Google Meet transcripts sync automatically once their connector is enabled.",
-            "connectHintLink": "Manage connectors",
+            "title": "ミーティング",
+            "subtitle": "プラットフォームが記録したすべてのミーティングを新しい順に表示します。文字起こしを添付すると、要約・記憶され、アクティビティフィードに投稿されます。",
+            "newMeeting": "新しいミーティング",
+            "connectHint": "コネクターを有効にすると、Zoom の録画と Google Meet の文字起こしが自動的に同期されます。",
+            "connectHintLink": "コネクターを管理",
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "手動",
+                "import": "インポート",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "badges": {
-                "transcript": "Transcript",
-                "noTranscript": "No transcript"
+                "transcript": "文字起こし",
+                "noTranscript": "文字起こしなし"
             },
             "filterBar": {
-                "source": "Source",
-                "anySource": "Any source",
-                "work": "Work",
-                "anyWork": "Any Work",
-                "apply": "Apply",
-                "reset": "Reset"
+                "source": "ソース",
+                "anySource": "すべてのソース",
+                "work": "ワーク",
+                "anyWork": "すべてのワーク",
+                "apply": "適用",
+                "reset": "リセット"
             },
             "loadError": {
-                "title": "Could not load meetings."
+                "title": "ミーティングを読み込めませんでした。"
             },
             "empty": {
-                "title": "No meetings yet.",
-                "subtitle": "Capture a meeting by hand and paste its transcript, or enable a meetings connector so recordings sync on their own."
+                "title": "ミーティングはまだありません。",
+                "subtitle": "ミーティングを手動で記録して文字起こしを貼り付けるか、ミーティング用のコネクターを有効にして録画を自動的に同期してください。"
             },
             "pagination": {
-                "showing": "Showing {from}-{to}",
-                "noResults": "No results on this page",
-                "previous": "Previous",
-                "next": "Next"
+                "showing": "{from}〜{to} 件目を表示",
+                "noResults": "このページに結果はありません",
+                "previous": "前へ",
+                "next": "次へ"
             },
             "card": {
-                "participants": "{count, plural, =0 {No participants} one {# participant} other {# participants}}",
-                "durationPrefix": "Duration:",
-                "durationUnknown": "Still open"
+                "participants": "{count, plural, =0 {参加者なし} other {参加者 # 人}}",
+                "durationPrefix": "所要時間:",
+                "durationUnknown": "進行中"
             }
         },
         "meetingNew": {
-            "title": "New meeting",
-            "subtitle": "Capture a meeting the platform did not sync for you. Paste the transcript now and it is summarized, saved to Memory and posted to your activity feed in one step.",
-            "backToMeetings": "Back to Meetings",
-            "created": "Meeting captured",
+            "title": "新しいミーティング",
+            "subtitle": "プラットフォームが自動で同期しなかったミーティングを記録します。ここで文字起こしを貼り付けると、要約、Memory への保存、アクティビティフィードへの投稿が一度に行われます。",
+            "backToMeetings": "ミーティング一覧に戻る",
+            "created": "ミーティングを記録しました",
             "sections": {
-                "provenance": "Where it came from",
-                "transcript": "Transcript",
-                "participants": "Participants"
+                "provenance": "ミーティングの取得元",
+                "participants": "参加者",
+                "transcript": "文字起こし"
             },
             "sources": {
-                "manual": "Manual",
-                "import": "Import",
+                "manual": "手動",
+                "import": "インポート",
                 "zoom": "Zoom",
                 "google-meet": "Google Meet"
             },
             "fields": {
-                "title": "Title",
-                "titlePlaceholder": "e.g. Weekly roadmap review",
-                "startedAt": "Started at",
-                "startedAtHint": "Leave empty to use the current time.",
-                "endedAt": "Ended at (optional)",
-                "source": "Source",
-                "work": "Work",
-                "workNone": "Org-wide (no Work)",
-                "workHint": "Route the meeting to one Work, or leave it org-wide.",
-                "sourceUrl": "Recording link (optional)",
-                "externalId": "Provider meeting ID (optional)",
-                "externalIdHint": "Used to de-duplicate against a later connector sync of the same meeting.",
-                "participants": "Participants",
-                "transcript": "Transcript (optional)",
-                "transcriptPlaceholder": "Ada: shipping the gate.\nGrace: reviewing the branch.",
-                "transcriptHint": "Adding a transcript runs the summary, Memory and activity pipeline. You can also attach it later from the meeting page."
+                "title": "タイトル",
+                "titlePlaceholder": "例: 週次ロードマップレビュー",
+                "startedAt": "開始日時",
+                "startedAtHint": "空欄のままにすると、現在の日時が使用されます。",
+                "endedAt": "終了日時（任意）",
+                "source": "ソース",
+                "work": "ワーク",
+                "workNone": "組織全体（ワークなし）",
+                "workHint": "ミーティングを 1 つのワークに割り当てるか、組織全体のままにします。",
+                "sourceUrl": "録画のリンク（任意）",
+                "externalId": "プロバイダーのミーティング ID（任意）",
+                "externalIdHint": "後でコネクターが同じミーティングを同期したときに、重複を防ぐために使用されます。",
+                "participants": "参加者",
+                "transcript": "文字起こし（任意）",
+                "transcriptPlaceholder": "Ada: ゲートをリリースしています。\nGrace: ブランチをレビューしています。",
+                "transcriptHint": "文字起こしを追加すると、要約、Memory への保存、アクティビティフィードへの投稿が実行されます。後でミーティングのページから添付することもできます。"
             },
             "errors": {
-                "titleRequired": "Title is required.",
-                "startedAtInvalid": "Start time is not a valid date.",
-                "endedAtInvalid": "End time is not a valid date.",
-                "endedBeforeStarted": "End time cannot be before the start time.",
+                "titleRequired": "タイトルは必須です。",
+                "startedAtInvalid": "開始日時が有効な日付ではありません。",
+                "endedAtInvalid": "終了日時が有効な日付ではありません。",
+                "endedBeforeStarted": "終了日時を開始日時より前にすることはできません。",
                 "participantEmailInvalid": "有効なメールアドレスを入力するか、空欄のままにしてください。",
-                "createFailed": "Couldn't capture the meeting. Please try again."
+                "createFailed": "ミーティングを記録できませんでした。もう一度お試しください。"
             },
             "actions": {
-                "create": "Capture meeting",
-                "cancel": "Cancel"
+                "create": "ミーティングを記録",
+                "cancel": "キャンセル"
             }
         },
         "meetingDetail": {
@@ -12742,10 +13351,10 @@
             "startFailed": "Could not start a terminal session for this run."
         },
         "jobRuntimeBanner": {
-            "title": "Background job runtime is not configured.",
-            "message": "Agent runs cannot execute on this install until a job runtime (e.g. Trigger.dev credentials) is set up.",
-            "docsLink": "Setup guide",
-            "dismiss": "Dismiss"
+            "title": "バックグラウンドのジョブ実行環境が設定されていません。",
+            "message": "ジョブ実行環境（Trigger.dev の認証情報など）を設定するまで、このインストール環境ではエージェントを実行できません。",
+            "docsLink": "セットアップガイド",
+            "dismiss": "閉じる"
         },
         "runner": {
             "label": "Runner",
@@ -13018,12 +13627,110 @@
                 }
             }
         },
+        "home": {
+            "composer": {
+                "label": "エージェントに仕事を任せる",
+                "send": "送信"
+            },
+            "needsYou": {
+                "title": "対応が必要",
+                "overdue": "3 日を超えて待機中: {count} 件",
+                "openAll": "すべて開く ({count})",
+                "moreWaiting": "ほかに {count} 件が待機中",
+                "kinds": {
+                    "approval": "承認",
+                    "question": "質問",
+                    "escalation": "エスカレーション"
+                },
+                "waitingMinutes": "{count}分待ち",
+                "waitingHours": "{count}時間待ち",
+                "waitingDays": "{count}日待ち",
+                "blocking": "作業をブロック中",
+                "open": "開く",
+                "emptyTitle": "現在、対応が必要なものはありません。",
+                "emptyBody": "自分で判断できないことがあれば、エージェントがお知らせします。"
+            },
+            "glance": {
+                "needsYou": "対応が必要",
+                "workingNow": "現在作業中",
+                "doneToday": "今日完了",
+                "failedToday": "今日失敗"
+            },
+            "thisWeek": {
+                "title": "今週",
+                "window": "過去 7 日間 ({scope})",
+                "personalScope": "個人",
+                "organizationScope": "この組織",
+                "runs": "{count, plural, other {# 回の実行}} · 1 回あたり平均 {avg}",
+                "noAverage": "—",
+                "capBar": "今回の請求期間: アカウント全体の上限の {percent}%",
+                "capScopeNote": "上限はすべての組織に共通で適用されます。",
+                "manageDescription": "アカウント全体の支出を開きます",
+                "blocked": "新しい実行はブロックされています。",
+                "overage": "超過は許可されています。",
+                "noCap": "支出上限は設定されていません。",
+                "setCap": "上限を設定",
+                "manage": "支出を管理"
+            },
+            "workingNow": {
+                "title": "現在作業中 ({count})",
+                "heading": "現在作業中",
+                "fallback": "作業中…",
+                "elapsedMinutes": "{minutes}分",
+                "elapsedHours": "{hours}時間{minutes}分",
+                "longRun": "長時間の実行",
+                "stillGoing": "まだ実行中",
+                "seeAll": "すべての実行を表示",
+                "seeAllCount": "すべての実行を表示 ({count})",
+                "empty": "現在、作業中のエージェントはいません。",
+                "emptyAction": "仕事を任せる",
+                "unknownAgent": "エージェント"
+            },
+            "recentActivity": {
+                "title": "最近のアクティビティ",
+                "openFeed": "フィードを開く",
+                "empty": "まだ何も起きていません。"
+            },
+            "block": {
+                "errorTitle": "{block}を読み込めませんでした。",
+                "retry": "再試行",
+                "loading": "読み込み中",
+                "names": {
+                    "needsYou": "対応が必要な項目",
+                    "glance": "今日の概要",
+                    "today": "今日のスケジュール",
+                    "thisWeek": "今週の支出",
+                    "workingNow": "現在作業中のエージェント",
+                    "recentActivity": "最近のアクティビティ"
+                }
+            },
+            "summaryError": {
+                "title": "朝のレポートを読み込めませんでした。",
+                "body": "すべて引き続き動作しています。現在、この画面に表示できないだけです。",
+                "action": "再試行"
+            },
+            "firstRun": {
+                "title": "まだ何もありません。",
+                "body": "エージェントが作業を始めると、ここに朝のレポートが届きます。対応が必要なこと、実行されたこと、かかった費用がわかります。",
+                "action": "最初のエージェントをセットアップ"
+            },
+            "workspace": {
+                "title": "あなたのワークスペース",
+                "today": "今日",
+                "all": "すべて"
+            },
+            "more": {
+                "title": "その他",
+                "show": "もっと見る",
+                "hide": "表示を減らす"
+            }
+        },
         "agentsChartPage": {
-            "title": "Agents Chart",
-            "subtitle": "How your Agents are organized — teams and reporting lines, without human members.",
-            "backToAgents": "Back to Agents",
-            "empty": "No Agents yet. Create an Agent and it will appear here.",
-            "noOrg": "Create an Organization first — the Agents Chart is drawn per Organization."
+            "title": "エージェント組織図",
+            "subtitle": "エージェントの編成を、チームと報告ラインで表します。人間のメンバーは含まれません。",
+            "backToAgents": "エージェントに戻る",
+            "empty": "まだエージェントがありません。エージェントを作成すると、ここに表示されます。",
+            "noOrg": "先に組織を作成してください。エージェント組織図は組織ごとに作成されます。"
         },
         "appLauncher": {
             "controlLabel": "アプリランチャー",
@@ -13077,16 +13784,111 @@
             "confirm": "サインアウト"
         },
         "commandPalette": {
+            "trigger": "検索…",
+            "triggerHintMac": "⌘K",
+            "triggerHintOther": "Ctrl K",
+            "dialogLabel": "検索とコマンド",
+            "placeholder": "検索またはコマンドを入力…",
+            "clearQuery": "検索をクリア",
+            "removeFilter": "フィルター「{group}」を解除",
+            "groups": {
+                "recent": "最近の項目",
+                "suggested": "おすすめ",
+                "commands": "コマンド",
+                "screens": "画面",
+                "missions": "ミッション",
+                "tasks": "タスク",
+                "agents": "エージェント",
+                "works": "ワーク",
+                "ideas": "アイデア",
+                "skills": "スキル",
+                "teams": "チーム",
+                "knowledge": "ナレッジ",
+                "runs": "実行履歴",
+                "decisions": "あなたの判断",
+                "memory": "Memory",
+                "goals": "ゴール",
+                "meetings": "ミーティング",
+                "computers": "コンピューター",
+                "connections": "接続"
+            },
+            "showAll": "{count} 件をすべて表示",
+            "filteredHeader": "{group} · {total} 件中 {shown} 件を表示",
+            "openFullList": "「{group}」画面を開いて一覧全体を表示",
+            "loading": "検索中…",
+            "tooShort": "入力を続けてください。2 文字以上必要です。",
+            "announceResults": "{count, plural, other {結果 # 件}}",
             "commands": {
+                "newMission": "新しいミッション",
+                "newIdea": "新しいアイデア",
+                "newWork": "新規ワーク",
+                "newTask": "新しいタスク",
+                "newAgent": "新しいエージェント",
+                "newTeam": "新しいチーム",
+                "newSkill": "新しいスキル",
+                "newGoal": "新しいゴール",
+                "newMeeting": "新しいミーティング",
+                "openHelp": "ヘルプを開く",
+                "keyboardShortcuts": "キーボードショートカット",
+                "toggleTheme": "ダークモードを切り替え",
+                "collapseSidebar": "サイドバーを折りたたみ",
+                "expandSidebar": "サイドバーを展開",
                 "openChat": "Ever SI を開く",
-                "closeChat": "Ever SI を閉じる"
+                "closeChat": "Ever SI を閉じる",
+                "copyPageLink": "このページへのリンクをコピー",
+                "switchWorkspace": "ワークスペースを切り替え → {name}",
+                "switchWork": "Work を切り替え → {name}",
+                "signOut": "サインアウト",
+                "openAppLauncher": "アプリランチャー"
             },
             "commandAliases": {
+                "newMission": "ミッションを作成, ミッションを開始, ミッションを追加, 新規ミッション",
+                "newIdea": "アイデアを作成, アイデアを追加, アイデアを提案, 新規アイデア",
+                "newWork": "workを作成, workを追加, workを構築, 新規ワーク, ワークを作成",
+                "newTask": "タスクを作成, タスクを追加, タスクを割り当て, 新規タスク",
+                "newAgent": "エージェントを作成, エージェントを追加, エージェントを雇う, 新規エージェント",
+                "newTeam": "チームを作成, チームを追加, 新規チーム",
+                "newSkill": "スキルを作成, スキルを追加, 新規スキル",
+                "newGoal": "ゴールを作成, ゴールを追加, ゴールを設定, 目標を設定, 新規ゴール",
+                "newMeeting": "ミーティングを作成, ミーティングを追加, 会議を予約, 会議を作成, 新規ミーティング",
+                "searchWorks": "worksを検索, works一覧, worksを絞り込み, ワークを探す, ワーク一覧",
+                "openHelp": "使い方, ドキュメント, マニュアル, サポート, help",
+                "keyboardShortcuts": "ショートカットキー, ホットキー, キー操作, キーボードのヘルプ",
+                "toggleTheme": "ライトモード, テーマ, ナイトモード, 外観, dark mode",
+                "collapseSidebar": "サイドバーを隠す, サイドバーを最小化, サイドバーを閉じる, メニューを隠す",
+                "expandSidebar": "サイドバーを表示, サイドバーを開く, サイドバーを広げる, メニューを表示",
                 "openChat": "ever si, si, チャット, アシスタント, chat, assistant, ask ai",
-                "closeChat": "ever si, si, チャットを隠す, hide chat, chat, assistant"
+                "closeChat": "ever si, si, チャットを隠す, hide chat, chat, assistant",
+                "copyPageLink": "urlをコピー, リンクを共有, アドレスをコピー, ページを共有",
+                "switchWorkspace": "ワークスペースを変更, 組織を切り替え, 組織を変更",
+                "switchWork": "workを変更, workに移動, workを開く, ワークを切り替え, ワークを開く",
+                "signOut": "ログアウト, ログオフ, logout, log out",
+                "openAppLauncher": "ランチャー, アプリ一覧, アプリを切り替え, app launcher"
             },
             "noResults": {
-                "askChat": "「{query}」について Ever SI に質問"
+                "title": "「{query}」に一致するものがありません",
+                "hint": "もっと短い語で検索するか、次のいずれかをお試しください:",
+                "askChat": "「{query}」について Ever SI に質問",
+                "createTask": "「{query}」からタスクを作成",
+                "openHelp": "ヘルプを開く"
+            },
+            "banner": {
+                "partial": "一部の結果を読み込めませんでした。読み込めた結果を表示しています。",
+                "timeout": "検索に時間がかかりすぎました。Enter を押してもう一度お試しください。",
+                "error": "現在、検索を利用できません。Enter を押してもう一度お試しください。",
+                "offline": "オフラインです。最近の項目のみを表示しています。",
+                "throttled": "検索回数が多すぎます。しばらくしてからもう一度お試しください。"
+            },
+            "linkCopied": "リンクをコピーしました",
+            "linkCopyFailed": "リンクをコピーできませんでした",
+            "switchWorkspaceFailed": "ワークスペースを切り替えられませんでした。もう一度お試しください。",
+            "footer": {
+                "navigate": "移動",
+                "open": "開く",
+                "newTab": "新規タブ",
+                "filterGroup": "グループで絞り込み",
+                "removeFilter": "フィルターを解除",
+                "close": "閉じる"
             }
         }
     },
@@ -17267,41 +18069,41 @@
     },
     "everConnect": {
         "provision": {
-            "title": "Create your company in Ever Works",
-            "confirmPageTitle": "Confirm your company",
-            "checking": "One moment, checking your request…",
+            "title": "Ever Works に会社を作成",
+            "confirmPageTitle": "会社の確認",
+            "checking": "少々お待ちください。リクエストを確認しています…",
             "forHandle": "{name} · ever.co/{handle}",
-            "body": "Sign in with Ever ID to confirm. Nothing is created until you confirm.",
-            "continueEverId": "Continue with Ever ID",
-            "continue": "Continue",
-            "createHere": "Create a company in Ever Works",
-            "confirmTitle": "Create company {name}?",
-            "confirmSubtitle": "For ever.co/{handle}, in Ever Works.",
-            "existsTitle": "Your company is ready",
-            "name": "Company name",
-            "legalName": "Legal name",
-            "staffing": "Starter staff",
-            "staffingNone": "None",
-            "staffingHelp": "Agents arrive paused; you turn them on.",
-            "missionTitle": "First Mission",
-            "missionGoal": "Goal",
-            "create": "Create company",
-            "decline": "Not now",
-            "connectEverId": "Connect Ever ID in Settings",
+            "body": "確認するには Ever ID でサインインしてください。確認するまで何も作成されません。",
+            "continueEverId": "Ever ID で続行",
+            "continue": "続ける",
+            "createHere": "Ever Works で会社を作成",
+            "confirmTitle": "会社 {name} を作成しますか？",
+            "confirmSubtitle": "Ever Works 内に、ever.co/{handle} 用の会社として作成します。",
+            "existsTitle": "会社の準備ができました",
+            "name": "会社名",
+            "legalName": "正式名称",
+            "staffing": "最初のスタッフ",
+            "staffingNone": "なし",
+            "staffingHelp": "エージェントは一時停止の状態で追加されます。オンにするのはあなたです。",
+            "missionTitle": "最初のミッション",
+            "missionGoal": "ゴール",
+            "create": "会社を作成",
+            "decline": "今はしない",
+            "connectEverId": "設定で Ever ID を接続",
             "failure": {
-                "incomplete": "This link is not complete. Start again from Ever.",
-                "invalid": "This link is not valid any more. Start again from Ever.",
-                "expired": "This request has expired. Start again from Ever.",
-                "used": "This link was already used. Start again from Ever.",
-                "unavailable": "Creating a company from Ever is not available on this installation.",
-                "rateLimited": "Too many attempts. Wait a minute, then try again.",
-                "mismatch": "Sign in with the same Ever ID you used on app.ever.co.",
-                "tenantLinked": "Your account already has a company linked to Ever.",
-                "organizationLinked": "This Ever organization already has a company here.",
-                "inProgress": "This company is being created. Try again in a moment.",
-                "invalidValue": "One of these values cannot be used. Check them and try again.",
-                "unreachable": "Ever Platform cannot be reached right now. Try again in a minute.",
-                "failed": "The company could not be created. Try again."
+                "incomplete": "このリンクは不完全です。Ever からもう一度始めてください。",
+                "invalid": "このリンクはもう有効ではありません。Ever からもう一度始めてください。",
+                "expired": "このリクエストは期限切れです。Ever からもう一度始めてください。",
+                "used": "このリンクはすでに使用されています。Ever からもう一度始めてください。",
+                "unavailable": "このインストール環境では、Ever からの会社の作成を利用できません。",
+                "rateLimited": "試行回数が多すぎます。1 分待ってから、もう一度お試しください。",
+                "mismatch": "app.ever.co で使ったものと同じ Ever ID でサインインしてください。",
+                "tenantLinked": "あなたのアカウントには、Ever と連携済みの会社がすでにあります。",
+                "organizationLinked": "この Ever 組織に対応する会社が、すでにここにあります。",
+                "inProgress": "この会社は作成中です。しばらくしてから、もう一度お試しください。",
+                "invalidValue": "使用できない値が含まれています。値を確認して、もう一度お試しください。",
+                "unreachable": "現在、Ever Platform に接続できません。1 分後にもう一度お試しください。",
+                "failed": "会社を作成できませんでした。もう一度お試しください。"
             }
         }
     },
