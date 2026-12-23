@@ -9587,6 +9587,19 @@
                         "tooLong": "Kennungen dürfen höchstens {max} Zeichen lang sein.",
                         "tooMany": "Höchstens {max} Kennungen pro Art."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Import und Export von Einträgen",
+                    "description": "Einträge gesammelt als CSV oder Excel importieren und exportieren.",
+                    "intro": "Beides ist standardmäßig aus. Schalten Sie es ein, um das Exportmenü auf der Seite der Einträge und den Import-Assistenten zu zeigen.",
+                    "exportLabel": "Export von Einträgen aktivieren",
+                    "importLabel": "Import von Einträgen aktivieren",
+                    "maxRows": "Höchstzahl an Zeilen pro Import",
+                    "maxRowsHelp": "Die Obergrenze ist {max}, der Standard {standard}. Größere Dateien werden abgelehnt, bevor etwas geschrieben wird.",
+                    "save": "Einstellungen speichern",
+                    "saved": "Einstellungen für Import und Export gespeichert",
+                    "saveFailed": "Einstellungen konnten nicht gespeichert werden",
+                    "loadFailed": "Einstellungen für Import und Export konnten nicht geladen werden"
                 }
             },
             "deploy": {

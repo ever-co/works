@@ -9347,6 +9347,19 @@
                         "tooLong": "标识符最多 {max} 个字符。",
                         "tooMany": "每种类型最多 {max} 个标识符。"
                     }
+                },
+                "itemImportExport": {
+                    "title": "项目导入与导出",
+                    "description": "以 CSV 或 Excel 批量导入和导出项目。",
+                    "intro": "两者默认关闭。开启后，项目页面会显示导出菜单和批量导入向导。",
+                    "exportLabel": "启用项目导出",
+                    "importLabel": "启用项目导入",
+                    "maxRows": "每次导入的最大行数",
+                    "maxRowsHelp": "上限为 {max}，默认值为 {standard}。超过上限的文件会在写入之前被拒绝。",
+                    "save": "保存设置",
+                    "saved": "导入和导出设置已保存",
+                    "saveFailed": "无法保存设置",
+                    "loadFailed": "无法加载导入和导出设置"
                 }
             },
             "deploy": {

@@ -9347,6 +9347,19 @@
                         "tooLong": "Tanımlayıcılar en fazla {max} karakter olabilir.",
                         "tooMany": "Tür başına en fazla {max} tanımlayıcı."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Öğe İçe ve Dışa Aktarma",
+                    "description": "Öğeleri CSV veya Excel olarak toplu içe ve dışa aktarın.",
+                    "intro": "İkisi de varsayılan olarak kapalıdır. Öğeler sayfasında dışa aktarma menüsünü ve içe aktarma sihirbazını göstermek için açın.",
+                    "exportLabel": "Öğe dışa aktarmayı etkinleştir",
+                    "importLabel": "Öğe içe aktarmayı etkinleştir",
+                    "maxRows": "İçe aktarma başına en fazla satır",
+                    "maxRowsHelp": "Üst sınır {max}, varsayılan değer {standard}. Sınırı aşan dosyalar hiçbir şey yazılmadan reddedilir.",
+                    "save": "Ayarları Kaydet",
+                    "saved": "İçe ve dışa aktarma ayarları kaydedildi",
+                    "saveFailed": "Ayarlar kaydedilemedi",
+                    "loadFailed": "İçe ve dışa aktarma ayarları yüklenemedi"
                 }
             },
             "deploy": {

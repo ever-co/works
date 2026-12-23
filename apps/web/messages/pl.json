@@ -9347,6 +9347,19 @@
                         "tooLong": "Identyfikatory mogą mieć maksymalnie {max} znaków.",
                         "tooMany": "Maksymalnie {max} identyfikatorów na rodzaj."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Import i eksport elementów",
+                    "description": "Zbiorczy import i eksport elementów w formacie CSV lub Excel.",
+                    "intro": "Obie funkcje są domyślnie wyłączone. Włącz je, aby pokazać menu eksportu na stronie elementów i kreator importu.",
+                    "exportLabel": "Włącz eksport elementów",
+                    "importLabel": "Włącz import elementów",
+                    "maxRows": "Maksymalna liczba wierszy na import",
+                    "maxRowsHelp": "Górny limit to {max}, a wartość domyślna to {standard}. Większe pliki są odrzucane, zanim cokolwiek zostanie zapisane.",
+                    "save": "Zapisz ustawienia",
+                    "saved": "Zapisano ustawienia importu i eksportu",
+                    "saveFailed": "Nie udało się zapisać ustawień",
+                    "loadFailed": "Nie udało się wczytać ustawień importu i eksportu"
                 }
             },
             "deploy": {

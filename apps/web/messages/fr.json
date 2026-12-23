@@ -9587,6 +9587,19 @@
                         "tooLong": "Les identifiants peuvent contenir au maximum {max} caractères.",
                         "tooMany": "{max} identifiants au maximum par type."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Importation et exportation d’éléments",
+                    "description": "Importer et exporter des éléments en masse au format CSV ou Excel.",
+                    "intro": "Les deux sont désactivées par défaut. Activez-les pour afficher le menu d’exportation sur la page des éléments et l’assistant d’importation.",
+                    "exportLabel": "Activer l’exportation d’éléments",
+                    "importLabel": "Activer l’importation d’éléments",
+                    "maxRows": "Nombre maximal de lignes par importation",
+                    "maxRowsHelp": "La limite absolue est de {max} et la valeur par défaut de {standard}. Un fichier plus grand est refusé avant toute écriture.",
+                    "save": "Enregistrer les paramètres",
+                    "saved": "Paramètres d’importation et d’exportation enregistrés",
+                    "saveFailed": "Impossible d’enregistrer les paramètres",
+                    "loadFailed": "Impossible de charger les paramètres d’importation et d’exportation"
                 }
             },
             "deploy": {

@@ -9347,6 +9347,19 @@
                         "tooLong": "ID's mogen maximaal {max} tekens lang zijn.",
                         "tooMany": "Maximaal {max} ID's per soort."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Items importeren en exporteren",
+                    "description": "Items in bulk importeren en exporteren als CSV of Excel.",
+                    "intro": "Beide staan standaard uit. Zet ze aan om het exportmenu op de itempagina en de importwizard te tonen.",
+                    "exportLabel": "Export van items inschakelen",
+                    "importLabel": "Import van items inschakelen",
+                    "maxRows": "Maximaal aantal rijen per import",
+                    "maxRowsHelp": "De bovengrens is {max}, de standaard is {standard}. Grotere bestanden worden geweigerd voordat er iets wordt geschreven.",
+                    "save": "Instellingen opslaan",
+                    "saved": "Instellingen voor import en export opgeslagen",
+                    "saveFailed": "Instellingen konden niet worden opgeslagen",
+                    "loadFailed": "Instellingen voor import en export konden niet worden geladen"
                 }
             },
             "deploy": {

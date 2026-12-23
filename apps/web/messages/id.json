@@ -9347,6 +9347,19 @@
                         "tooLong": "Pengenal maksimal {max} karakter.",
                         "tooMany": "Maksimal {max} pengenal per jenis."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Impor & Ekspor Item",
+                    "description": "Impor dan ekspor item secara massal dalam CSV atau Excel.",
+                    "intro": "Keduanya nonaktif secara bawaan. Aktifkan untuk menampilkan menu Ekspor di halaman item dan panduan impor.",
+                    "exportLabel": "Aktifkan ekspor item",
+                    "importLabel": "Aktifkan impor item",
+                    "maxRows": "Baris maksimal per impor",
+                    "maxRowsHelp": "Batas tertinggi adalah {max} dan nilai bawaannya {standard}. File yang melebihi batas ditolak sebelum ada yang ditulis.",
+                    "save": "Simpan Pengaturan",
+                    "saved": "Pengaturan impor dan ekspor disimpan",
+                    "saveFailed": "Pengaturan tidak dapat disimpan",
+                    "loadFailed": "Pengaturan impor dan ekspor tidak dapat dimuat"
                 }
             },
             "deploy": {

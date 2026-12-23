@@ -9347,6 +9347,19 @@
                         "tooLong": "Gli identificatori possono avere al massimo {max} caratteri.",
                         "tooMany": "Al massimo {max} identificatori per tipo."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Importazione ed esportazione di elementi",
+                    "description": "Importa ed esporta elementi in blocco in CSV o Excel.",
+                    "intro": "Entrambe sono disattivate per impostazione predefinita. Attivale per mostrare il menu di esportazione nella pagina degli elementi e la procedura di importazione.",
+                    "exportLabel": "Attiva l’esportazione di elementi",
+                    "importLabel": "Attiva l’importazione di elementi",
+                    "maxRows": "Numero massimo di righe per importazione",
+                    "maxRowsHelp": "Il limite assoluto è {max}, il valore predefinito è {standard}. I file più grandi vengono rifiutati prima di scrivere qualsiasi dato.",
+                    "save": "Salva impostazioni",
+                    "saved": "Impostazioni di importazione ed esportazione salvate",
+                    "saveFailed": "Impossibile salvare le impostazioni",
+                    "loadFailed": "Impossibile caricare le impostazioni di importazione ed esportazione"
                 }
             },
             "deploy": {

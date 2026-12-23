@@ -9347,6 +9347,19 @@
                         "tooLong": "Mã định danh chỉ được dài tối đa {max} ký tự.",
                         "tooMany": "Tối đa {max} mã định danh cho mỗi loại."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Nhập và xuất các mục",
+                    "description": "Nhập và xuất hàng loạt mục bằng CSV hoặc Excel.",
+                    "intro": "Cả hai đều tắt theo mặc định. Hãy bật để hiển thị menu Xuất trên trang các mục và trình hướng dẫn nhập.",
+                    "exportLabel": "Bật xuất các mục",
+                    "importLabel": "Bật nhập các mục",
+                    "maxRows": "Số hàng tối đa mỗi lần nhập",
+                    "maxRowsHelp": "Giới hạn cao nhất là {max}, mặc định là {standard}. Tệp vượt giới hạn sẽ bị từ chối trước khi ghi bất cứ dữ liệu nào.",
+                    "save": "Lưu cài đặt",
+                    "saved": "Đã lưu cài đặt nhập và xuất",
+                    "saveFailed": "Không thể lưu cài đặt",
+                    "loadFailed": "Không thể tải cài đặt nhập và xuất"
                 }
             },
             "deploy": {

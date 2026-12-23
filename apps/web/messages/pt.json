@@ -9347,6 +9347,19 @@
                         "tooLong": "Os identificadores podem ter no máximo {max} caracteres.",
                         "tooMany": "No máximo {max} identificadores por tipo."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Importação e exportação de itens",
+                    "description": "Importe e exporte itens em massa em CSV ou Excel.",
+                    "intro": "As duas vêm desativadas por padrão. Ative-as para mostrar o menu de exportação na página de itens e o assistente de importação.",
+                    "exportLabel": "Ativar a exportação de itens",
+                    "importLabel": "Ativar a importação de itens",
+                    "maxRows": "Máximo de linhas por importação",
+                    "maxRowsHelp": "O limite absoluto é {max} e o padrão é {standard}. Arquivos maiores são recusados antes de qualquer gravação.",
+                    "save": "Salvar configurações",
+                    "saved": "Configurações de importação e exportação salvas",
+                    "saveFailed": "Não foi possível salvar as configurações",
+                    "loadFailed": "Não foi possível carregar as configurações de importação e exportação"
                 }
             },
             "deploy": {

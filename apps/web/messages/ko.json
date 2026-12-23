@@ -9347,6 +9347,19 @@
                         "tooLong": "식별자는 최대 {max}자까지 입력할 수 있습니다.",
                         "tooMany": "유형별 식별자는 최대 {max}개입니다."
                     }
+                },
+                "itemImportExport": {
+                    "title": "항목 가져오기 및 내보내기",
+                    "description": "CSV 또는 Excel로 항목을 한꺼번에 가져오고 내보냅니다.",
+                    "intro": "둘 다 기본적으로 꺼져 있습니다. 켜면 항목 페이지에 내보내기 메뉴와 가져오기 마법사가 표시됩니다.",
+                    "exportLabel": "항목 내보내기 사용",
+                    "importLabel": "항목 가져오기 사용",
+                    "maxRows": "가져오기당 최대 행 수",
+                    "maxRowsHelp": "상한은 {max}, 기본값은 {standard}입니다. 제한을 넘는 파일은 기록 전에 거부됩니다.",
+                    "save": "설정 저장",
+                    "saved": "가져오기 및 내보내기 설정을 저장했습니다",
+                    "saveFailed": "설정을 저장하지 못했습니다",
+                    "loadFailed": "가져오기 및 내보내기 설정을 불러오지 못했습니다"
                 }
             },
             "deploy": {

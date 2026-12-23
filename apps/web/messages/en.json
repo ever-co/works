@@ -9941,6 +9941,19 @@
                         "tooLong": "Identifiers can be at most {max} characters.",
                         "tooMany": "At most {max} identifiers per kind."
                     }
+                },
+                "itemImportExport": {
+                    "title": "Item Import & Export",
+                    "description": "Bulk CSV / Excel import and export for items.",
+                    "intro": "Both are off by default. Turn them on to show the Export menu on the items page and the bulk import wizard.",
+                    "exportLabel": "Enable item export",
+                    "importLabel": "Enable item import",
+                    "maxRows": "Max rows per import upload",
+                    "maxRowsHelp": "Hard ceiling is {max}. Default is {standard}. Files above the limit are rejected before any write.",
+                    "save": "Save Settings",
+                    "saved": "Item import/export settings saved",
+                    "saveFailed": "Failed to save settings",
+                    "loadFailed": "Failed to load item import/export settings"
                 }
             },
             "deploy": {
