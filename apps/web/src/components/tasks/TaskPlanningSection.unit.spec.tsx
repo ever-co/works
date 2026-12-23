@@ -44,6 +44,6 @@ describe('TaskPlanningSection', () => {
             />,
         );
         const fields = screen.getByTestId('task-planning-due').parentElement?.parentElement;
-        expect(fields).toHaveClass('grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]');
+        expect(fields).toHaveClass('grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))]');
     });
 });

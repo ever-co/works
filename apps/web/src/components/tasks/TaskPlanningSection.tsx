@@ -102,7 +102,7 @@ export function TaskPlanningSection({ task }: { task: Task }) {
                 {t('section')}
             </h2>
             <p className="text-xs text-text-muted dark:text-text-muted-dark">{t('hint')}</p>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-3">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))] gap-3">
                 <div>
                     <label
                         className="block text-[10px] text-text-muted"

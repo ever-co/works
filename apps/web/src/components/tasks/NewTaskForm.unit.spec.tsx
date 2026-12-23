@@ -156,6 +156,6 @@ describe('NewTaskForm: the planning fields', () => {
     it('gives each field the width a date needs, and wraps when there is no room', () => {
         render(<NewTaskForm createTask={createTask} />);
         const fields = screen.getByTestId('new-task-due').parentElement?.parentElement;
-        expect(fields).toHaveClass('grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]');
+        expect(fields).toHaveClass('grid-cols-[repeat(auto-fit,minmax(min(9rem,100%),1fr))]');
     });
 });
