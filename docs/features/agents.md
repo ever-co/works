@@ -96,7 +96,7 @@ A heartbeat is optional. Many Agents have none on purpose — for example Agents
 Under that, every card shows **Last run `<time ago>` · `<status>`**: the Agent's most recent run that has **ended**, of any kind — a cloud Task run, a fleet run, a heartbeat, a chat reply, a cancel, or a run the stuck-run sweeper reaped or parked. The time is when it finished; the status is how (`completed`, `failed`, `cancelled`). It is read from the Agent's runs, for the whole list page at once. A run still in progress is not a finished run: the status pill already says **Running** for a heartbeat in flight.
 
 :::note `lastRunAt` is the heartbeat's
-The Agent's own `lastRunAt` / `lastRunStatus` fields (on `GET /api/agents/:id`, and on the Schedules page's heartbeat rows and Home's Today) keep meaning the **heartbeat's** last run — only the heartbeat claim and release write them. The card's "Last run" is a separate value, `latestRun`, on the Agents list response. The Agent's **Overview** shows the heartbeat's result, which can also be **could not start**, **recovered after getting stuck**, **stopped by the budget** or **interrupted**.
+The Agent's own `lastRunAt` / `lastRunStatus` fields (on `GET /api/agents/:id`, and on the Schedules page's heartbeat rows and Home's Today) keep meaning the **heartbeat's** last run — only the heartbeat claim and release write them. The card's "Last run" is a separate value, `latestRun`, on the Agents list response. The Agent's **Dashboard** tab shows the heartbeat's result, which can also be **could not start**, **recovered after getting stuck**, **stopped by the budget** or **interrupted**.
 :::
 
 ## Memory
