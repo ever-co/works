@@ -16754,6 +16754,11 @@
                 "output": "出力",
                 "fullOutput": "出力全体を開く",
                 "truncated": "中間部分はコンピューターに保存されています"
+            },
+            "neverRuns": {
+                "consent-missing": "実行されません · 管理が有効になっていません。{computer} で `ever-works-node start --manage` を実行してください",
+                "node-removed": "実行されません · コンピューターが削除されました。別のコンピューターに移してください",
+                "node-unsupported": "実行されません · {computer} のノードを更新してください"
             }
         },
         "commands": {

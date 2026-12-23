@@ -16753,6 +16753,11 @@
                 "output": "Ausgabe",
                 "fullOutput": "Vollständige Ausgabe öffnen",
                 "truncated": "der mittlere Teil liegt auf dem Computer"
+            },
+            "neverRuns": {
+                "consent-missing": "WIRD NIE AUSGEFÜHRT · Geräteverwaltung nicht aktiviert: Führen Sie `ever-works-node start --manage` auf {computer} aus",
+                "node-removed": "WIRD NIE AUSGEFÜHRT · Computer entfernt: Verschieben Sie den Zeitplan auf einen anderen Computer",
+                "node-unsupported": "WIRD NIE AUSGEFÜHRT · Node auf {computer} aktualisieren"
             }
         },
         "commands": {

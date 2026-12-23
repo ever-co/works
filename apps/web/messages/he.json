@@ -16753,6 +16753,11 @@
                 "output": "פלט",
                 "fullOutput": "פתח את הפלט המלא",
                 "truncated": "החלק האמצעי נשמר במחשב"
+            },
+            "neverRuns": {
+                "consent-missing": "לעולם לא ירוץ · הניהול כבוי: הריצו `ever-works-node start --manage` ב-{computer}",
+                "node-removed": "לעולם לא ירוץ · המחשב הוסר: העבירו את התזמון למחשב אחר",
+                "node-unsupported": "לעולם לא ירוץ · עדכנו את הצומת ב-{computer}"
             }
         },
         "commands": {

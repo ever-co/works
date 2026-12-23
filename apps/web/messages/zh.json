@@ -16754,6 +16754,11 @@
                 "output": "输出",
                 "fullOutput": "打开完整输出",
                 "truncated": "中间部分保留在计算机上"
+            },
+            "neverRuns": {
+                "consent-missing": "永不运行 · 管理未启用：请在 {computer} 上运行 `ever-works-node start --manage`",
+                "node-removed": "永不运行 · 计算机已移除：请将计划移到另一台计算机",
+                "node-unsupported": "永不运行 · 请更新 {computer} 上的节点"
             }
         },
         "commands": {

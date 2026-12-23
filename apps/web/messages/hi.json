@@ -16754,6 +16754,11 @@
                 "output": "आउटपुट",
                 "fullOutput": "पूरा आउटपुट खोलें",
                 "truncated": "बीच का हिस्सा कंप्यूटर पर रखा गया है"
+            },
+            "neverRuns": {
+                "consent-missing": "कभी नहीं चलता · प्रबंधन बंद है: {computer} पर `ever-works-node start --manage` चलाएँ",
+                "node-removed": "कभी नहीं चलता · कंप्यूटर हटा दिया गया है: शेड्यूल को दूसरे कंप्यूटर पर ले जाएँ",
+                "node-unsupported": "कभी नहीं चलता · {computer} पर नोड अपडेट करें"
             }
         },
         "commands": {

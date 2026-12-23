@@ -16754,6 +16754,11 @@
                 "output": "keluaran",
                 "fullOutput": "Buka keluaran lengkap",
                 "truncated": "bagian tengah disimpan di komputer"
+            },
+            "neverRuns": {
+                "consent-missing": "TIDAK AKAN PERNAH BERJALAN · pengelolaan belum diaktifkan: jalankan `ever-works-node start --manage` di {computer}",
+                "node-removed": "TIDAK AKAN PERNAH BERJALAN · komputer telah dihapus: pindahkan jadwal ke komputer lain",
+                "node-unsupported": "TIDAK AKAN PERNAH BERJALAN · perbarui node di {computer}"
             }
         },
         "commands": {

@@ -16753,6 +16753,11 @@
                 "output": "salida",
                 "fullOutput": "Abrir la salida completa",
                 "truncated": "la parte central se guarda en la computadora"
+            },
+            "neverRuns": {
+                "consent-missing": "NUNCA SE EJECUTA · la gestión de la máquina está desactivada: ejecuta `ever-works-node start --manage` en {computer}",
+                "node-removed": "NUNCA SE EJECUTA · se quitó la computadora: mueve la programación a otra computadora",
+                "node-unsupported": "NUNCA SE EJECUTA · actualiza el nodo en {computer}"
             }
         },
         "commands": {

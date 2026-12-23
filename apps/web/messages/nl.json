@@ -16754,6 +16754,11 @@
                 "output": "uitvoer",
                 "fullOutput": "Volledige uitvoer openen",
                 "truncated": "het middelste deel staat op de computer"
+            },
+            "neverRuns": {
+                "consent-missing": "WORDT NOOIT UITGEVOERD · machinebeheer is niet ingeschakeld: voer `ever-works-node start --manage` uit op {computer}",
+                "node-removed": "WORDT NOOIT UITGEVOERD · computer verwijderd: verplaats het schema naar een andere computer",
+                "node-unsupported": "WORDT NOOIT UITGEVOERD · werk de node op {computer} bij"
             }
         },
         "commands": {

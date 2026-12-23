@@ -16754,6 +16754,11 @@
                 "output": "output",
                 "fullOutput": "Apri l’output completo",
                 "truncated": "la parte centrale è conservata sul computer"
+            },
+            "neverRuns": {
+                "consent-missing": "NON VIENE MAI ESEGUITA · la gestione della macchina non è attivata: esegui `ever-works-node start --manage` su {computer}",
+                "node-removed": "NON VIENE MAI ESEGUITA · computer rimosso: sposta la programmazione su un altro computer",
+                "node-unsupported": "NON VIENE MAI ESEGUITA · aggiorna il nodo su {computer}"
             }
         },
         "commands": {

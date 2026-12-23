@@ -16754,6 +16754,11 @@
                 "output": "çıktı",
                 "fullOutput": "Tam çıktıyı aç",
                 "truncated": "orta kısım bilgisayarda saklanıyor"
+            },
+            "neverRuns": {
+                "consent-missing": "HİÇ ÇALIŞMAZ · yönetim kapalı: {computer} bilgisayarında `ever-works-node start --manage` komutunu çalıştırın",
+                "node-removed": "HİÇ ÇALIŞMAZ · bilgisayar kaldırıldı: zamanlamayı başka bir bilgisayara taşıyın",
+                "node-unsupported": "HİÇ ÇALIŞMAZ · {computer} bilgisayarındaki düğümü güncelleyin"
             }
         },
         "commands": {

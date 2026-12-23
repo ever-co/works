@@ -16989,6 +16989,11 @@
                 "output": "output",
                 "fullOutput": "Open full output",
                 "truncated": "the middle is kept on the computer"
+            },
+            "neverRuns": {
+                "consent-missing": "NEVER RUNS · needs --manage — run `ever-works-node start --manage` on {computer}",
+                "node-removed": "NEVER RUNS · computer removed — move it to another computer",
+                "node-unsupported": "NEVER RUNS · update the node on {computer}"
             }
         },
         "commands": {

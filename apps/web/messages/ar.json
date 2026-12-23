@@ -16753,6 +16753,11 @@
                 "output": "الناتج",
                 "fullOutput": "فتح الناتج الكامل",
                 "truncated": "الجزء الأوسط محفوظ على الحاسوب"
+            },
+            "neverRuns": {
+                "consent-missing": "لا تعمل أبدًا · الإدارة غير مفعّلة: شغّل `ever-works-node start --manage` على {computer}",
+                "node-removed": "لا تعمل أبدًا · أُزيل الحاسوب: انقلها إلى حاسوب آخر",
+                "node-unsupported": "لا تعمل أبدًا · حدّث العقدة على {computer}"
             }
         },
         "commands": {

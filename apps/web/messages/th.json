@@ -16754,6 +16754,11 @@
                 "output": "เอาต์พุต",
                 "fullOutput": "เปิดเอาต์พุตทั้งหมด",
                 "truncated": "ส่วนกลางเก็บไว้บนคอมพิวเตอร์"
+            },
+            "neverRuns": {
+                "consent-missing": "จะไม่รันเลย · ยังไม่ได้เปิดการจัดการ: รัน `ever-works-node start --manage` บน {computer}",
+                "node-removed": "จะไม่รันเลย · คอมพิวเตอร์ถูกนำออกแล้ว: ย้ายกำหนดเวลาไปยังคอมพิวเตอร์เครื่องอื่น",
+                "node-unsupported": "จะไม่รันเลย · อัปเดตโหนดบน {computer}"
             }
         },
         "commands": {

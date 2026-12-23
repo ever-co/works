@@ -16754,6 +16754,11 @@
                 "output": "saída",
                 "fullOutput": "Abrir saída completa",
                 "truncated": "o meio fica guardado no computador"
+            },
+            "neverRuns": {
+                "consent-missing": "NUNCA EXECUTA · o gerenciamento está desativado: execute `ever-works-node start --manage` no computador {computer}",
+                "node-removed": "NUNCA EXECUTA · o computador foi removido: mova o agendamento para outro computador",
+                "node-unsupported": "NUNCA EXECUTA · atualize o nó no computador {computer}"
             }
         },
         "commands": {

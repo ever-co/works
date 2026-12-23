@@ -16753,6 +16753,11 @@
                 "output": "sortie",
                 "fullOutput": "Ouvrir la sortie complète",
                 "truncated": "la partie centrale est conservée sur l’ordinateur"
+            },
+            "neverRuns": {
+                "consent-missing": "NE S’EXÉCUTE JAMAIS · la gestion de la machine n’est pas activée : exécutez `ever-works-node start --manage` sur {computer}",
+                "node-removed": "NE S’EXÉCUTE JAMAIS · ordinateur retiré : déplacez la planification vers un autre ordinateur",
+                "node-unsupported": "NE S’EXÉCUTE JAMAIS · mettez à jour le nœud sur {computer}"
             }
         },
         "commands": {
