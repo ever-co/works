@@ -150,29 +150,29 @@ const HOW_IT_WORKS = [
     {
         num: '01',
         key: 'feature.howItWorks.step1',
-        pos: { top: '2%', right: 'calc(80%)' },
-        align: 'right',
+        pos: { top: '2%', insetInlineEnd: 'calc(80%)' },
+        align: 'end',
         delay: '0s',
     },
     {
         num: '02',
         key: 'feature.howItWorks.step2',
-        pos: { top: '2%', left: 'calc(80%)' },
-        align: 'left',
+        pos: { top: '2%', insetInlineStart: 'calc(80%)' },
+        align: 'start',
         delay: '0.25s',
     },
     {
         num: '03',
         key: 'feature.howItWorks.step3',
-        pos: { bottom: '2%', right: 'calc(80%)' },
-        align: 'right',
+        pos: { bottom: '2%', insetInlineEnd: 'calc(80%)' },
+        align: 'end',
         delay: '0.5s',
     },
     {
         num: '04',
         key: 'feature.howItWorks.step4',
-        pos: { bottom: '2%', left: 'calc(80%)' },
-        align: 'left',
+        pos: { bottom: '2%', insetInlineStart: 'calc(80%)' },
+        align: 'start',
         delay: '0.75s',
     },
 ] as const;
@@ -211,7 +211,7 @@ function HowItWorks() {
                             <div
                                 className="flex items-center gap-2 px-3 py-2 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md shadow-lg w-44"
                                 style={{
-                                    flexDirection: step.align === 'right' ? 'row-reverse' : 'row',
+                                    flexDirection: step.align === 'end' ? 'row-reverse' : 'row',
                                 }}
                             >
                                 <span className="shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-violet-500/30 text-violet-300 text-[10px] font-bold">

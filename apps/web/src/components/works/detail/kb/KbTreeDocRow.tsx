@@ -70,7 +70,7 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
                 data-locked={doc.locked ? 'true' : undefined}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                    'flex flex-1 items-center gap-2 rounded px-2 py-1.5 pr-8 text-sm transition-colors',
+                    'flex flex-1 items-center gap-2 rounded px-2 py-1.5 pe-8 text-sm transition-colors',
                     isActive
                         ? 'bg-primary/10 text-primary dark:bg-primary/20'
                         : 'text-text-secondary dark:text-text-secondary-dark/80 hover:bg-card-hover dark:hover:bg-card-primary-dark/40 hover:text-text dark:hover:text-text-dark',
@@ -80,7 +80,7 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
                 {doc.locked ? (
                     <span
                         aria-label="locked"
-                        className="ml-auto text-xs text-text-muted dark:text-text-muted-dark/60"
+                        className="ms-auto text-xs text-text-muted dark:text-text-muted-dark/60"
                     >
                         🔒
                     </span>
@@ -98,7 +98,7 @@ export function KbTreeDocRow({ workId, doc, href, isActive }: KbTreeDocRowProps)
                     setConfirmOpen(true);
                 }}
                 className={cn(
-                    'absolute right-1 flex h-6 w-6 items-center justify-center rounded',
+                    'absolute end-1 flex h-6 w-6 items-center justify-center rounded',
                     'text-text-muted dark:text-text-muted-dark/70',
                     'hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400',
                     // Stay visible while the dialog is open so the user

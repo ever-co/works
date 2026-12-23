@@ -25,6 +25,7 @@ import {
 } from '@/lib/api/credits.shared';
 import type { AccountWideUsage } from '@/lib/api/usage';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
+import { isolateLeftToRight } from '@/lib/utils/bidi';
 
 /** Everything the page renders for ONE period. */
 interface UsageSnapshot {
@@ -330,7 +331,7 @@ export function UsageCreditsSettings({
             ) : null}
             {totals ? (
                 <p className="text-xs text-text-muted dark:text-text-muted-dark -mt-4">
-                    {t('tiles.periodNote', { period: totals.period })}
+                    {t('tiles.periodNote', { period: isolateLeftToRight(totals.period) })}
                 </p>
             ) : null}
             {pricing ? (

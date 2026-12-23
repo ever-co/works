@@ -376,7 +376,7 @@ export function SettingsLayoutClient({
                 key={tab.id}
                 href={tab.href}
                 className={cn(
-                    'w-full flex items-center gap-3 px-4 text-sm py-2 rounded-lg text-left transition-colors',
+                    'w-full flex items-center gap-3 px-4 text-sm py-2 rounded-lg text-start transition-colors',
                     isActive(tab.href)
                         ? 'bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark font-medium'
                         : 'text-text-muted dark:text-text-muted-dark hover:bg-surface dark:hover:bg-surface-dark hover:text-text dark:hover:text-text-dark',
@@ -398,7 +398,7 @@ export function SettingsLayoutClient({
                 key={category.category}
                 href={categoryHref}
                 className={cn(
-                    'w-full flex items-center gap-3 px-4 text-sm py-2 rounded-lg text-left transition-colors',
+                    'w-full flex items-center gap-3 px-4 text-sm py-2 rounded-lg text-start transition-colors',
                     isCategoryActive(category)
                         ? 'bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark font-medium'
                         : 'text-text-muted dark:text-text-muted-dark hover:bg-surface dark:hover:bg-surface-dark hover:text-text dark:hover:text-text-dark',
