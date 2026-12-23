@@ -20,6 +20,7 @@ import {
 } from '../../app-spec.validate';
 import { validateWorksConfig } from '../../works-config.schema';
 import { APP_SPEC_SHARED_ISSUE_CODES } from '../../app-spec.issues';
+import { APP_SPEC_PATTERN_MAX_SIZE } from '../../app-spec.pattern-size';
 import {
     appSpecV2FactsOf,
     productIssuesOf,
@@ -332,6 +333,45 @@ function placeOf(issue: { code: string; severity: string; pointer: string; messa
         message: issue.message,
     };
 }
+
+describe("a pattern that is only too large (this product's own limit)", () => {
+    const readPattern = (pattern: string) => {
+        const document = {
+            kind: 'app',
+            name: 'notes',
+            spec: {
+                appSpecVersion: 2,
+                runtime: { form: 'container' },
+                env: [{ name: 'CODE', prompt: { description: 'Any.' }, validate: { pattern } }],
+            },
+        };
+        return validateAppSpecObject(document, { appSpecV2: true });
+    };
+
+    it('is a warning that names the limit, and the file stays valid', () => {
+        const result = readPattern('\\w{0,1000}'.repeat(12));
+
+        expect(result.errorCount).toBe(0);
+        expect(result.issues).toEqual([
+            expect.objectContaining({
+                code: 'pattern_unsupported',
+                severity: 'warning',
+                pointer: '/spec/env/0/validate/pattern',
+                params: { maxSize: APP_SPEC_PATTERN_MAX_SIZE },
+            }),
+        ]);
+        expect(result.appSpecV2?.document).not.toBeNull();
+    });
+
+    it('leaves a pattern the engine cannot read an error, whatever its size', () => {
+        for (const pattern of ['(?=a)', '(?=a)' + '\\w{0,1000}'.repeat(12)]) {
+            const result = readPattern(pattern);
+            expect(result.issues.map((issue) => [issue.code, issue.severity])).toEqual([
+                ['pattern_unsupported', 'error'],
+            ]);
+        }
+    });
+});
 
 describe('since T5 the version 1 list and the version 2 reading agree (ACC-18-04)', () => {
     const levels = ['error', 'warning'];
