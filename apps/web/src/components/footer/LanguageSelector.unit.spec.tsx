@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 const replaceMock = vi.hoisted(() => vi.fn());
-const rememberLanguageMock = vi.hoisted(() => vi.fn());
+const keepLanguageMock = vi.hoisted(() => vi.fn());
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string) => key,
@@ -15,7 +15,7 @@ vi.mock('@/i18n/navigation', () => ({
     usePathname: () => '/works',
 }));
 
-vi.mock('@/app/actions/language', () => ({ rememberLanguage: rememberLanguageMock }));
+vi.mock('@/i18n/keep-language', () => ({ keepLanguage: keepLanguageMock }));
 
 vi.mock('next/image', () => ({ default: () => null }));
 
@@ -38,23 +38,17 @@ import { LanguageSelector } from './LanguageSelector';
 
 beforeEach(() => {
     replaceMock.mockReset();
-    rememberLanguageMock.mockReset();
-    rememberLanguageMock.mockResolvedValue(undefined);
+    keepLanguageMock.mockReset();
 });
 
 describe('LanguageSelector', () => {
-    it('switches the page and keeps the language on the account', () => {
+    it('switches the page, then keeps the language on the account', () => {
         render(<LanguageSelector />);
         fireEvent.click(screen.getByRole('button', { name: 'De' }));
         expect(replaceMock).toHaveBeenCalledWith('/works', { locale: 'de' });
-        expect(rememberLanguageMock).toHaveBeenCalledWith('de');
-    });
-
-    it('switches the page even when keeping the language fails', async () => {
-        rememberLanguageMock.mockRejectedValue(new Error('offline'));
-        render(<LanguageSelector />);
-        fireEvent.click(screen.getByRole('button', { name: 'Ja' }));
-        expect(replaceMock).toHaveBeenCalledWith('/works', { locale: 'ja' });
-        await Promise.resolve();
+        expect(keepLanguageMock).toHaveBeenCalledWith('de');
+        const switchedFirst =
+            replaceMock.mock.invocationCallOrder[0] < keepLanguageMock.mock.invocationCallOrder[0];
+        expect(switchedFirst).toBe(true);
     });
 });
