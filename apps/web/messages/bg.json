@@ -7884,7 +7884,7 @@
                 "syncErrorTitle": "Синхронизацията на конфигурацията е неуспешна",
                 "actions": {
                     "configureAi": "Настройте доставчик на AI",
-                    "connectGithub": "Свържи GitHub",
+                    "connectGithub": "Свържете GitHub",
                     "updateGit": "Променете настройките на Git",
                     "viewBudgets": "Вижте използването и бюджетите",
                     "openPlugins": "Към плъгините"
