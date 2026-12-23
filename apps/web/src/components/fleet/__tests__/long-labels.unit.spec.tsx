@@ -96,6 +96,7 @@ vi.mock('../schedules/schedules.client', () => ({
                         id: 'schedule-1',
                         name: 'Nightly backup of the garden guides',
                         command: '/srv/garden/scripts/backup.sh',
+                        cadence: { kind: 'daily', at: '02:00', timezone: 'node' },
                         cadenceHuman: 'daily 02:00',
                         enabled: true,
                         running: false,
