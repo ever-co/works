@@ -70,6 +70,8 @@ overrides:
   cross-spawn@>=7.0.0 <7.1.2: '>=7.1.2 <8.0.0'
   markdown-it@<14.3.3: '>=14.3.3 <15.0.0'
   tar@<7.5.24: '>=7.5.24 <8.0.0'
+  pacote>tar: '>=8.1.12 <9.0.0'
+  node-gyp@>=13.0.0 <13.2.0: '>=13.2.0 <14.0.0'
   next@>=16.0.0 <16.5.3: '>=16.5.3 <17.0.0'
   launch-editor@<2.14.2: '>=2.14.2 <3.0.0'
   js-yaml@>=4.0.0 <4.3.2: '>=4.3.2 <5.0.0'
@@ -18762,8 +18764,8 @@ packages:
     engines: {node: ^20.17.0 || >=22.9.0}
     hasBin: true
 
-  node-gyp@13.1.0:
-    resolution: {integrity: sha512-FpNzOLFACKG0oRBYbZ5WOeWD1EqRTIWX90MaRIWTO18lVYPx8fqIjrdS3pihjnCkSmgop6zVGkSqg1vXZLksuw==}
+  node-gyp@13.2.0:
+    resolution: {integrity: sha512-hRNGzgl+ikdZourc5ci/X+xs4bsIi3XspJtdTTpUDWO4k9S5vJAFh/QH6PffFt229Gyl+YlO+U5pGK4ujkY/GA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -28515,7 +28517,7 @@ snapshots:
       '@npmcli/node-gyp': 6.0.0
       '@npmcli/package-json': 8.0.1
       '@npmcli/promise-spawn': 10.0.2
-      node-gyp: 13.1.0
+      node-gyp: 13.2.0
       proc-log: 7.0.0
 
   '@octokit/app@16.1.5':
@@ -40130,7 +40132,7 @@ snapshots:
       undici: 6.29.1
       which: 6.0.1
 
-  node-gyp@13.1.0:
+  node-gyp@13.2.0:
     dependencies:
       env-paths: 2.2.1
       exponential-backoff: 3.1.3
@@ -40138,7 +40140,7 @@ snapshots:
       nopt: 10.0.1
       proc-log: 7.0.0
       semver: 7.8.6
-      tar: 7.5.24
+      tar: 8.1.12
       tinyglobby: 0.2.17
       undici: 8.14.1
       which: 7.0.0
@@ -40655,7 +40657,7 @@ snapshots:
       proc-log: 7.0.0
       sigstore: 5.0.1
       ssri: 14.0.0
-      tar: 7.5.24
+      tar: 8.1.12
     transitivePeerDependencies:
       - kerberos
       - supports-color
