@@ -303,6 +303,21 @@ describe('TaskTemplatesService', () => {
             expect(tasks[1].description).toContain('Write the spec.');
         });
 
+        it('writes every Task title and description without the NUL character', async () => {
+            const { saved } = arm();
+            await svc.instantiateTemplate('u1', 'tpl-1', {
+                title: 'Ship feature X \u0000',
+                description: 'Feature\u0000 X does Y.',
+            });
+            const tasks = saved.filter((s) => s.entity === Task).map((s) => s.row);
+            expect(tasks[0].title).toBe('Ship feature X');
+            for (const task of tasks) {
+                expect(task.title).not.toContain('\u0000');
+                expect(task.description).not.toContain('\u0000');
+                expect(task.description).toContain('Feature X does Y.');
+            }
+        });
+
         it('skips the assignee for an agent that is no longer reachable', async () => {
             const { saved } = arm();
             agents.findByIdAndUser.mockResolvedValue(null);
