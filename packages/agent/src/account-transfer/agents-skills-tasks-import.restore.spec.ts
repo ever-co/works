@@ -36,6 +36,7 @@ describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
                     return row;
                 },
             ),
+            update: jest.fn(async () => ({})),
         };
         const taskRows = { restoreFinishTime: jest.fn(async () => undefined) };
         const taskChat = { insertMany: jest.fn(async (rows: unknown[]) => rows.length) };
@@ -223,6 +224,59 @@ describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
         expect(summary.tasks.leftBehind).toEqual([
             'Task T-1: imported without its 2 chat messages',
         ]);
+    });
+
+    it('puts a Task under its parent from the same file, whatever their order', async () => {
+        const { svc, tasksService } = makeSvc();
+
+        const summary = await svc.importTail(
+            'u1',
+            tailOf([makeTask({ slug: 'T-5' }), makeTask({ slug: 'T-2', parentTaskSlug: 'T-5' })]),
+            { importTasks: true },
+        );
+
+        expect(tasksService.update).toHaveBeenCalledTimes(1);
+        expect(tasksService.update).toHaveBeenCalledWith('u1', 't-new-1', {
+            parentTaskId: 't-new-2',
+        });
+        expect(summary.tasks.leftBehind).toEqual([]);
+    });
+
+    it('lists a parent link that failed and writes the finish time again after it', async () => {
+        const { svc, tasksService, taskRows } = makeSvc();
+        tasksService.update.mockRejectedValue(new Error('would create a sub-task cycle'));
+
+        const summary = await svc.importTail(
+            'u1',
+            tailOf([
+                makeTask({
+                    slug: 'T-1',
+                    status: 'done',
+                    completedAt: '2026-11-20T09:00:00.000Z',
+                    parentTaskSlug: 'T-2',
+                }),
+                makeTask({ slug: 'T-2' }),
+            ]),
+            { importTasks: true },
+        );
+
+        expect(summary.tasks.leftBehind).toEqual(['Task T-1: imported without its parent Task']);
+        expect(taskRows.restoreFinishTime).toHaveBeenCalledTimes(2);
+        expect(taskRows.restoreFinishTime).toHaveBeenLastCalledWith(
+            't-new-1',
+            new Date('2026-11-20T09:00:00.000Z'),
+        );
+    });
+
+    it('lists a parent that did not come in with the file', async () => {
+        const { svc, tasksService } = makeSvc();
+
+        const summary = await svc.importTail('u1', tailOf([makeTask({ parentTaskSlug: 'T-99' })]), {
+            importTasks: true,
+        });
+
+        expect(tasksService.update).not.toHaveBeenCalled();
+        expect(summary.tasks.leftBehind).toEqual(['Task T-1: imported without its parent Task']);
     });
 
     it('starts a done Task in the backlog when its finish time cannot be written', async () => {

@@ -18,7 +18,12 @@ import {
     type ExportedSkillFile,
     type ExportedTask,
 } from './agents-skills-tasks-types';
-import { NOTHING_RESTORED, taskLossLines, type ImportedTask } from './imported-task-losses';
+import {
+    NOTHING_RESTORED,
+    taskLossLines,
+    type ImportedTask,
+    type RestoredParts,
+} from './imported-task-losses';
 import { inOldNumberOrder, restoredChatRows, restoredStatus, restoredTime } from './restored-task';
 import type { TaskStatus } from '../entities/task.entity';
 
@@ -154,6 +159,39 @@ export interface AgentsSkillsTasksImportSummary {
  * can't be resolved to a local entity and reports them as
  * warnings — staying inside the v1 ADR scope.
  */
+/** A Task this import created, with what its later steps need. */
+interface CreatedTask {
+    imported: ImportedTask;
+    restored: RestoredParts;
+    id: string;
+    /** Its finish time, when it kept a done or cancelled status. */
+    finishedAt: Date | undefined;
+    /** A step after its create wrote to it, so its last change moved. */
+    changedAfterCreate: boolean;
+}
+
+function keptFinishTime(keptStatus: TaskStatus | undefined, finishedAt: Date): Date | undefined {
+    if (!keptStatus) {
+        return undefined;
+    }
+    return finishedAt;
+}
+
+/** The new id of a Task's parent, when the parent came in with the same import. */
+function importedParentId(
+    task: ExportedTask,
+    idsByOldSlug: Map<string, string>,
+): string | undefined {
+    const parentSlug = task.parentTaskSlug;
+    if (typeof parentSlug !== 'string') {
+        return undefined;
+    }
+    if (parentSlug === task.slug) {
+        return undefined;
+    }
+    return idsByOldSlug.get(parentSlug);
+}
+
 @Injectable()
 export class AgentsSkillsTasksImportService {
     private readonly logger = new Logger(AgentsSkillsTasksImportService.name);
@@ -297,11 +335,10 @@ export class AgentsSkillsTasksImportService {
         tasks: ExportedTask[],
         summary: AgentsSkillsTasksImportSummary,
     ): Promise<void> {
-        // v1: ignore scope cross-refs; ignore parent-task pointers
-        // (resolved post-import once the rest of the payload exists).
-        // The importer creates each Task at tenant scope (no
-        // missionId/ideaId/workId).
-        const importedTasks: ImportedTask[] = [];
+        // v1: ignore scope cross-refs. The importer creates each Task at
+        // tenant scope (no missionId/ideaId/workId); parent-task pointers
+        // are resolved once every Task of the file exists (linkParents).
+        const createdTasks: CreatedTask[] = [];
         const now = new Date();
         for (const task of inOldNumberOrder(tasks)) {
             try {
@@ -321,6 +358,7 @@ export class AgentsSkillsTasksImportService {
                     this.repoConnections,
                 );
                 const keptStatus = this.keptStatus(task);
+                const finishedAt = restoredTime(task.completedAt, now);
                 const input: CreateTaskInput = {
                     title: task.title,
                     description: task.description ?? null,
@@ -344,25 +382,80 @@ export class AgentsSkillsTasksImportService {
                 const created = await this.createTask(
                     userId,
                     input,
-                    this.finishTimeOptions(keptStatus, restoredTime(task.completedAt, now)),
+                    this.finishTimeOptions(keptStatus, finishedAt),
                 );
                 summary.tasks.imported += 1;
                 const chatMessages = await this.restoreChat(userId, created.id, task, now);
-                importedTasks.push({
-                    task,
-                    importedSlug: created?.slug,
-                    restored: {
-                        ...NOTHING_RESTORED,
-                        status: keptStatus !== undefined,
-                        chatMessages,
-                    },
+                const restored: RestoredParts = {
+                    ...NOTHING_RESTORED,
+                    status: keptStatus !== undefined,
+                    chatMessages,
+                };
+                createdTasks.push({
+                    imported: { task, importedSlug: created?.slug, restored },
+                    restored,
+                    id: created.id,
+                    finishedAt: keptFinishTime(keptStatus, finishedAt),
+                    changedAfterCreate: false,
                 });
             } catch (err) {
                 const msg = err instanceof Error ? err.message : String(err);
                 summary.tasks.errors.push(`${task.slug}: ${msg}`);
             }
         }
-        summary.tasks.leftBehind = taskLossLines(importedTasks);
+        await this.linkParents(userId, createdTasks);
+        await this.keepFinishTimes(createdTasks);
+        summary.tasks.leftBehind = taskLossLines(createdTasks.map((created) => created.imported));
+    }
+
+    /**
+     * Puts each imported Task under its parent again when the parent came in with it. It runs
+     * once every Task exists, so the order of the file does not matter. A link that fails, a
+     * loop for example, leaves the Task where it is and listed.
+     */
+    private async linkParents(userId: string, createdTasks: CreatedTask[]): Promise<void> {
+        const idsByOldSlug = new Map<string, string>();
+        for (const created of createdTasks) {
+            idsByOldSlug.set(created.imported.task.slug, created.id);
+        }
+        for (const created of createdTasks) {
+            const parentTaskId = importedParentId(created.imported.task, idsByOldSlug);
+            if (!parentTaskId) {
+                continue;
+            }
+            created.changedAfterCreate = true;
+            try {
+                await this.tasksService.update(userId, created.id, { parentTaskId });
+                created.restored.parent = true;
+            } catch (err) {
+                const msg = err instanceof Error ? err.message : String(err);
+                this.logger.warn(
+                    `Imported Task ${created.id} was not put under its parent: ${msg}`,
+                );
+            }
+        }
+    }
+
+    /**
+     * Writes a finished Task's finish time again as its last change when a step after its
+     * create wrote to it, so it still reads as unchanged since it was finished.
+     */
+    private async keepFinishTimes(createdTasks: CreatedTask[]): Promise<void> {
+        const taskRows = this.taskRows;
+        if (!taskRows) {
+            return;
+        }
+        for (const created of createdTasks) {
+            if (!created.finishedAt || !created.changedAfterCreate) {
+                continue;
+            }
+            try {
+                await taskRows.restoreFinishTime(created.id, created.finishedAt);
+            } catch (err) {
+                const msg = err instanceof Error ? err.message : String(err);
+                this.logger.warn(`Imported Task ${created.id} kept a later last change: ${msg}`);
+            }
+        }
     }
 
     /**
