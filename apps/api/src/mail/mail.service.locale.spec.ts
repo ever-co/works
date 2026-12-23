@@ -280,6 +280,21 @@ describe('MailService: the account e-mails in the language of the person', () =>
         expect(html).toContain('Benachrichtigung');
     });
 
+    it('keeps the punctuation of an English notification in place in a right-to-left e-mail', async () => {
+        await service.sendNotificationEmail('mara.lind@example.com', 'Mara Lind', {
+            title: 'Build finished for Harbor & Notes!',
+            message: 'The site build finished in 2 minutes.',
+            eventTitle: 'Builds',
+            actionUrl: '/works/w-1',
+            settingsPath: '/settings/notifications',
+            locale: 'ar',
+        });
+
+        const html = render(sent());
+        expect(html).toContain('<bdi>Build finished for Harbor &amp; Notes!</bdi>');
+        expect(html).toContain('<bdi>The site build finished in 2 minutes.</bdi>');
+    });
+
     it('keeps the provider login whole in a right-to-left ownership offer', async () => {
         const work = {
             id: 'work-1',

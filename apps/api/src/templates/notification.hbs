@@ -26,8 +26,8 @@
                 <p class='logo-subtitle'>{{{text.byline}}}</p>
             </div>
             <div class='main-card'>
-                <h2 class='title'>{{title}}</h2>
-                <p class='message'>{{message}}</p>
+                <h2 class='title'>{{#if rtl}}<bdi>{{title}}</bdi>{{else}}{{title}}{{/if}}</h2>
+                <p class='message'>{{#if rtl}}<bdi>{{message}}</bdi>{{else}}{{message}}{{/if}}</p>
 
                 {{#if actionUrl}}
                     <div class='button-container'>
