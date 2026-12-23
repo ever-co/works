@@ -16,10 +16,11 @@ import {
 import { stripHtmlTags as stripTagsToText } from '../common/strip-html-tags';
 import { DEFAULT_EMAIL_LOCALE, pickEmailLocale, type EmailLocale } from './email-locale';
 import {
-    emailText,
     formatDuration,
+    writtenEmail,
     type TextValues,
     type TranslatedEmailTemplate,
+    type WrittenEmail,
 } from './email-texts';
 
 const OWNER_CLAIM_ROLE = 'owner-claim';
@@ -30,11 +31,6 @@ const PERSONAL_MAIL = { redactRecipient: true };
 /** How long a link lasts when the event does not say it in minutes, as in the English default. */
 const PASSWORD_RESET_DEFAULT_MINUTES = 60;
 const MAGIC_LINK_DEFAULT_MINUTES = 15;
-
-interface WrittenEmail {
-    subject: string;
-    context: Record<string, unknown>;
-}
 
 @Injectable()
 export class MailService {
@@ -132,12 +128,7 @@ export class MailService {
         locale: EmailLocale,
         values: TextValues,
     ): WrittenEmail {
-        const context = { ...this.getBrandingContext(), ...values };
-        const written = emailText(template, locale, context);
-        return {
-            subject: written.subject,
-            context: { ...context, text: written.text, lang: written.lang, rtl: written.rtl },
-        };
+        return writtenEmail(template, locale, { ...this.getBrandingContext(), ...values });
     }
 
     /** English keeps the words it always used; another language writes the same length its own way. */

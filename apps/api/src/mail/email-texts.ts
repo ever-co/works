@@ -32,6 +32,11 @@ export interface EmailText {
     rtl: boolean;
 }
 
+export interface WrittenEmail {
+    subject: string;
+    context: Record<string, unknown>;
+}
+
 const textsByLocale = new Map<EmailLocale, TextsFile>();
 
 function readTexts(locale: EmailLocale): TextsFile {
@@ -122,6 +127,19 @@ export function emailText(
         text,
         lang: locale,
         rtl,
+    };
+}
+
+/** The subject and the template values of a translated e-mail: its values, its sentences and its language. */
+export function writtenEmail(
+    template: TranslatedEmailTemplate,
+    locale: EmailLocale,
+    values: TextValues,
+): WrittenEmail {
+    const written = emailText(template, locale, values);
+    return {
+        subject: written.subject,
+        context: { ...values, text: written.text, lang: written.lang, rtl: written.rtl },
     };
 }
 
