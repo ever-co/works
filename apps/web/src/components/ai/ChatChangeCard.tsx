@@ -379,9 +379,9 @@ function ChangeChain({ answer, workId }: { answer: AnswerShape['data']; workId: 
                     dir="auto"
                     className="text-[11px] font-medium text-text dark:text-text-dark truncate"
                 >
-                    <span className="font-mono text-text-muted dark:text-text-muted-dark me-1">
+                    <bdi className="font-mono text-text-muted dark:text-text-muted-dark me-1">
                         {chain.slug}
-                    </span>
+                    </bdi>
                     {chain.title}
                 </p>
             )}
