@@ -70,7 +70,7 @@ export function CommandRunCard({
         anchor.remove();
         setTimeout(() => URL.revokeObjectURL(url), 10_000);
     };
-    const outputDirection = hasOutput ? 'ltr' : undefined;
+    const outputDirection = hasOutput ? 'ltr' : 'auto';
     const fullOutputReady = run.hasFullOutput && run.status !== 'running';
 
     return (

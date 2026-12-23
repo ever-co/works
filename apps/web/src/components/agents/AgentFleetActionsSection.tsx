@@ -148,7 +148,10 @@ export function AgentFleetActionsSection({
                         </label>
                         <div className="space-y-1 text-xs text-text-muted dark:text-text-muted-dark">
                             <span className="block">{t('default')}</span>
-                            <p className="whitespace-pre-wrap rounded-md bg-surface-secondary/60 dark:bg-surface-secondary-dark/40 px-3 py-2">
+                            <p
+                                dir="auto"
+                                className="whitespace-pre-wrap rounded-md bg-surface-secondary/60 dark:bg-surface-secondary-dark/40 px-3 py-2"
+                            >
                                 {data.actions[id].default}
                             </p>
                         </div>

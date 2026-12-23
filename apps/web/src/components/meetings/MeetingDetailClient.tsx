@@ -611,6 +611,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
 
                         {hasTranscript && !editingTranscript ? (
                             <pre
+                                dir="auto"
                                 data-testid="meeting-transcript-body"
                                 className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-border/50 bg-surface p-4 font-mono text-xs leading-relaxed text-text dark:border-border-dark/50 dark:bg-surface-dark dark:text-text-dark"
                             >

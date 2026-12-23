@@ -739,7 +739,10 @@ function HitlQuestionBody({ question }: { question: HitlQuestion }) {
                         ) : null}
                     </div>
                     {question.preview ? (
-                        <pre className="max-h-56 overflow-auto rounded-lg bg-surface-secondary p-3 text-[10px] leading-relaxed text-text dark:bg-white/[0.04] dark:text-text-dark">
+                        <pre
+                            dir="auto"
+                            className="max-h-56 overflow-auto rounded-lg bg-surface-secondary p-3 text-[10px] leading-relaxed text-text dark:bg-white/[0.04] dark:text-text-dark"
+                        >
                             {question.preview}
                         </pre>
                     ) : null}

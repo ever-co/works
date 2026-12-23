@@ -66,6 +66,7 @@ function ProposalDetail({
                 </summary>
                 {/* Rendered as text, never as markup: the body is model-written. */}
                 <pre
+                    dir="auto"
                     data-testid={`approval-body-${proposal.id}`}
                     className="mt-2 max-h-80 overflow-auto whitespace-pre-wrap break-words rounded-md border border-border/60 dark:border-border-dark/60 bg-surface-secondary dark:bg-white/5 p-3 font-mono text-xs text-text dark:text-text-dark"
                 >
@@ -84,6 +85,7 @@ function ProposalDetail({
                 <p>{t('proposal.escalation', { id: String(payload.escalationId ?? '') })}</p>
                 {note ? (
                     <pre
+                        dir="auto"
                         data-testid={`approval-body-${proposal.id}`}
                         className="mt-1 whitespace-pre-wrap break-words rounded-md border border-border/60 dark:border-border-dark/60 p-2 font-mono"
                     >
