@@ -84,6 +84,6 @@ async function assertNoNewDanglingReferences(
     }
     tables.sort();
     throw new Error(
-        `The revert would leave ${addedRows} row(s) in ${tables.join(', ')} pointing at rows that no longer exist, so nothing was changed. Revert the migrations that created those tables first.`,
+        `The revert would leave ${addedRows} row(s) in ${tables.join(', ')} pointing at rows that no longer exist, so nothing was changed. Remove or re-link those rows, or revert the migrations that created those tables if they are newer, then try again.`,
     );
 }

@@ -14,6 +14,19 @@ class CreateParents1700000000000 implements MigrationInterface {
     }
 }
 
+// Like a down that removes the rows its up seeded while older tables still point at them.
+class DeleteSeededParent1700000001000 implements MigrationInterface {
+    name = 'DeleteSeededParent1700000001000';
+
+    public async up(queryRunner: QueryRunner): Promise<void> {
+        await queryRunner.query(`INSERT INTO "parents" ("id") VALUES ('seeded')`);
+    }
+
+    public async down(queryRunner: QueryRunner): Promise<void> {
+        await queryRunner.query(`DELETE FROM "parents" WHERE "id" = 'seeded'`);
+    }
+}
+
 function sqliteSource(migrations: Array<new () => MigrationInterface>): MigrationDataSource {
     return new MigrationDataSource({
         type: 'better-sqlite3',
@@ -96,6 +109,27 @@ describe('MigrationDataSource on SQLite', () => {
         ]);
         expect(await recordedMigrations(dataSource)).toEqual(['CreateParents1700000000000']);
         expect(await foreignKeysAreOn(dataSource)).toBe(true);
+    });
+
+    it('refuses a down that deletes rows older tables still point at, and says how to go on', async () => {
+        dataSource = sqliteSource([DeleteSeededParent1700000001000]);
+        await dataSource.initialize();
+        await dataSource.query(`CREATE TABLE "parents" ("id" varchar PRIMARY KEY NOT NULL)`);
+        await dataSource.query(
+            `CREATE TABLE "children" ("id" varchar PRIMARY KEY NOT NULL, "parentId" varchar NOT NULL REFERENCES "parents" ("id") ON DELETE CASCADE)`,
+        );
+        await dataSource.runMigrations();
+        await dataSource.query(`INSERT INTO "children" ("id", "parentId") VALUES ('c1', 'seeded')`);
+
+        await expect(dataSource.undoLastMigration()).rejects.toThrow(
+            'so nothing was changed. Remove or re-link those rows, or revert the migrations that created those tables if they are newer, then try again.',
+        );
+
+        expect(await dataSource.query(`SELECT * FROM "parents"`)).toEqual([{ id: 'seeded' }]);
+        expect(await dataSource.query(`SELECT * FROM "children"`)).toEqual([
+            { id: 'c1', parentId: 'seeded' },
+        ]);
+        expect(await recordedMigrations(dataSource)).toEqual(['DeleteSeededParent1700000001000']);
     });
 
     it('reverts even when the database already had rows pointing at nothing', async () => {
