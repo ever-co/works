@@ -1088,8 +1088,8 @@
             "actions": {
                 "accept": "Bangun",
                 "viewWork": "Lihat Work",
-                "dismiss": "Tutup",
-                "dismissAria": "Tutup ide ini",
+                "dismiss": "Tolak",
+                "dismissAria": "Tolak ide ini",
                 "createAgent": "Buat Agen baru dengan cakupan Ide",
                 "refresh": "Sarankan lagi"
             },
