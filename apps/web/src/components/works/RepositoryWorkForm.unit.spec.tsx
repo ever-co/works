@@ -92,6 +92,14 @@ describe('RepositoryWorkForm', () => {
         createWork.mockResolvedValue({ success: true, work: { id: 'w1', slug: 'ever-works' } });
     });
 
+    it('moves the second button to its own row when both do not fit', () => {
+        render(<RepositoryWorkForm gitProvider="github" />);
+        const submit = screen.getByTestId('repository-work-submit');
+        expect(submit).toHaveClass('flex-1');
+        expect(submit).not.toHaveClass('w-full');
+        expect(submit.parentElement).toHaveClass('flex-wrap');
+    });
+
     it('starts empty with submit disabled', () => {
         const { container } = render(<RepositoryWorkForm gitProvider="github" />);
 
