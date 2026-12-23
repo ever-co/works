@@ -15901,6 +15901,7 @@
             },
             "uploadingPercent": "업로드 중: {progress}퍼센트",
             "uploadFailed": "업로드 실패",
+            "tooLarge": "파일이 {size} 한도를 초과합니다",
             "attachButton": "첨부 파일 추가",
             "attachTitle": "이미지, 파일 또는 폴더 추가",
             "attachTitleWithRepo": "이미지, 파일, 폴더 또는 GitHub 저장소 추가",

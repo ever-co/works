@@ -85,9 +85,11 @@ describe('entries', () => {
     });
 
     it('formats sizes', () => {
-        expect(formatFileBytes(312)).toBe('312 B');
-        expect(formatFileBytes(4.1 * 1024)).toBe('4.1 KB');
-        expect(formatFileBytes(18 * 1024 * 1024)).toBe('18 MB');
+        expect(formatFileBytes(312, 'en')).toBe('312 B');
+        expect(formatFileBytes(4.1 * 1024, 'en')).toBe('4.1 KB');
+        expect(formatFileBytes(18 * 1024 * 1024, 'en')).toBe('18 MB');
+        expect(formatFileBytes(312, 'fr')).toBe('312 o');
+        expect(formatFileBytes(4.1 * 1024, 'de')).toBe('4,1 KB');
     });
 
     it('walks the breadcrumb', () => {

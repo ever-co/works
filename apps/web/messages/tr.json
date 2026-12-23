@@ -15901,6 +15901,7 @@
             },
             "uploadingPercent": "Yükleniyor: yüzde {progress}",
             "uploadFailed": "Yükleme başarısız oldu",
+            "tooLarge": "Dosya {size} sınırından büyük",
             "attachButton": "Ek ekle",
             "attachTitle": "Görsel, dosya veya klasör ekle",
             "attachTitleWithRepo": "Görsel, dosya, klasör veya bir GitHub deposu ekle",

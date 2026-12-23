@@ -15901,6 +15901,7 @@
             },
             "uploadingPercent": "Enviando: {progress} por cento",
             "uploadFailed": "Falha no envio",
+            "tooLarge": "O arquivo é maior que o limite de {size}",
             "attachButton": "Adicionar anexo",
             "attachTitle": "Adicionar imagens, arquivos ou pastas",
             "attachTitleWithRepo": "Adicionar imagens, arquivos, pastas ou um repositório do GitHub",

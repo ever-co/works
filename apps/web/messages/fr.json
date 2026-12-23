@@ -6770,7 +6770,7 @@
                     "fields": {
                         "maxConcurrentJobs": "Jobs simultanés max. (1–16)",
                         "maxCpuPercent": "Plafond CPU, % (5–100)",
-                        "maxMemoryMb": "Plafond mémoire, MB (256–1048576)"
+                        "maxMemoryMb": "Plafond mémoire, Mo (256–1048576)"
                     },
                     "save": "Enregistrer le plafond",
                     "clear": "Effacer le plafond",
@@ -9700,7 +9700,7 @@
                 "deleteAppPreviewDestroysWithData": "Également supprimé, avec ses données",
                 "deleteAppPreviewComponent": "Charge de travail {name}",
                 "deleteAppPreviewManagedDns": "L'enregistrement de son sous-domaine géré",
-                "deleteAppPreviewSize": "{size} GiB",
+                "deleteAppPreviewSize": "{size} Gio",
                 "deleteConfirm": "Êtes-vous absolument sûr ?",
                 "deleteConfirmDetail": "Cette action ne peut pas être annulée. Le Work et les dépôts sélectionnés seront définitivement supprimés.",
                 "confirmWorkName": "Saisir le nom du Work pour confirmer",
@@ -15900,6 +15900,7 @@
             },
             "uploadingPercent": "Envoi : {progress} pour cent",
             "uploadFailed": "Échec de l'envoi",
+            "tooLarge": "Le fichier dépasse la limite de {size}",
             "attachButton": "Ajouter une pièce jointe",
             "attachTitle": "Ajouter des images, des fichiers ou des dossiers",
             "attachTitleWithRepo": "Ajouter des images, des fichiers, des dossiers ou un dépôt GitHub",
@@ -18798,8 +18799,8 @@
                 "destroying": "destruction en cours"
             },
             "row": {
-                "size": "{cpus} CPU · {memory} GB",
-                "sizeWithDisk": "{cpus} CPU · {memory} GB · {disk} GB",
+                "size": "{cpus} CPU · {memory} Go",
+                "sizeWithDisk": "{cpus} CPU · {memory} Go · {disk} Go",
                 "notActivated": "non activé",
                 "failed": "Échec : {reason}",
                 "gone": "Hors ligne : son conteneur n’existe plus sur {host}",
@@ -19235,7 +19236,7 @@
                 "nameHint": "2–39 lettres minuscules, chiffres et traits d’union, commençant par une lettre ou un chiffre.",
                 "region": "Région",
                 "size": "Taille",
-                "sizeSpec": "{vcpus} CPU · {memory} · {disk} GB",
+                "sizeSpec": "{vcpus} CPU · {memory} · {disk} Go",
                 "sizePrice": "{month}/mois ({hour}/h)",
                 "software": "Logiciels",
                 "softwareNames": {
@@ -19273,7 +19274,7 @@
             },
             "block": {
                 "title": "Cloud",
-                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} GB",
+                "line": "{provider} · {region} · {vcpus} CPU · {memory} · {disk} Go",
                 "running": "en cours d’exécution depuis {duration}",
                 "off": "éteint depuis {duration}",
                 "offBills": "éteint depuis {duration} · toujours facturé pour cette taille même éteint",

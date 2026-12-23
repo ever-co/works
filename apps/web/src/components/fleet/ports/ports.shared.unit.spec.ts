@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { FleetListeningPort } from '@ever-works/contracts';
 import {
+    formatBytes,
     otherPortsLine,
     parsePortInput,
     portAddress,
@@ -56,6 +57,12 @@ describe('ports.shared (FL-10)', () => {
         expect(parsePortInput('0')).toBeNull();
         expect(parsePortInput('70000')).toBeNull();
         expect(parsePortInput('80a')).toBeNull();
+    });
+
+    it('writes the traffic of a tunnel in the language of the page', () => {
+        expect(formatBytes(300, 'en')).toBe('300 B');
+        expect(formatBytes(1.2 * 1024 * 1024, 'en')).toBe('1.2 MB');
+        expect(formatBytes(1.2 * 1024 * 1024, 'de')).toBe('1,2 MB');
     });
 
     it('formats the time left and the address', () => {

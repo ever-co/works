@@ -16079,6 +16079,7 @@
             },
             "uploadingPercent": "Uploading {progress} percent",
             "uploadFailed": "Upload failed",
+            "tooLarge": "File is larger than the {size} limit",
             "attachButton": "Add attachment",
             "attachTitle": "Add images, files, or folders",
             "attachTitleWithRepo": "Add images, files, folders, or a GitHub repo",

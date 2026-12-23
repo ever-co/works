@@ -15900,6 +15900,7 @@
             },
             "uploadingPercent": "Subiendo: {progress} por ciento",
             "uploadFailed": "Error al subir",
+            "tooLarge": "El archivo supera el límite de {size}",
             "attachButton": "Añadir archivo adjunto",
             "attachTitle": "Añadir imágenes, archivos o carpetas",
             "attachTitleWithRepo": "Añadir imágenes, archivos, carpetas o un repositorio de GitHub",

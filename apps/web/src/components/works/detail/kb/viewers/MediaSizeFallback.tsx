@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import { Button } from '@/components/ui/button';
 import { formatBytes } from './KbPdfViewer';
@@ -32,8 +33,9 @@ export function MediaSizeFallback({
     body,
     download,
 }: MediaSizeFallbackProps) {
-    const sizeLabel = formatBytes(sizeBytes);
-    const capLabel = formatBytes(maxInlineBytes);
+    const locale = useLocale();
+    const sizeLabel = formatBytes(sizeBytes, locale);
+    const capLabel = formatBytes(maxInlineBytes, locale);
     return (
         <div
             data-testid={`${testIdPrefix}-download-fallback`}

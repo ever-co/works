@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
 }));
@@ -123,6 +124,7 @@ describe('MessageRetryBar', () => {
     });
 
     it('rounds sizes up so a body just over the cap never reads as equal to it', () => {
-        expect(formatKilobytes(16 * 1024 + 1)).toBe('17 KB');
+        expect(formatKilobytes(16 * 1024 + 1, 'en')).toBe('17 KB');
+        expect(formatKilobytes(16 * 1024 + 1, 'fr')).toBe('17 Ko');
     });
 });

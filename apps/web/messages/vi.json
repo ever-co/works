@@ -15901,6 +15901,7 @@
             },
             "uploadingPercent": "Đang tải lên: {progress} phần trăm",
             "uploadFailed": "Tải lên thất bại",
+            "tooLarge": "Tệp lớn hơn giới hạn {size}",
             "attachButton": "Thêm tệp đính kèm",
             "attachTitle": "Thêm hình ảnh, tệp hoặc thư mục",
             "attachTitleWithRepo": "Thêm hình ảnh, tệp, thư mục hoặc một kho GitHub",

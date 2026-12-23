@@ -87,9 +87,10 @@ describe('FL-06 session git — shared rules', () => {
     });
 
     it('formats the Changes footer and file rows as text', () => {
-        expect(formatBytes(300)).toBe('300 B');
-        expect(formatBytes(12 * 1024)).toBe('12 KiB');
-        expect(formatBytes(1.4 * 1024 * 1024)).toBe('1.4 MiB');
+        expect(formatBytes(300, 'en')).toBe('300 B');
+        expect(formatBytes(12 * 1024, 'en')).toBe('12 KiB');
+        expect(formatBytes(1.4 * 1024 * 1024, 'en')).toBe('1.4 MiB');
+        expect(formatBytes(1.4 * 1024 * 1024, 'fr')).toBe('1,4 Mio');
         expect(changedFileCounts({ added: 12, removed: 3 })).toBe('+12 −3');
         expect(changedFileCounts({ added: null, removed: null })).toBeNull();
         expect(changedFileStatusKey('type-changed')).toBe('typeChanged');

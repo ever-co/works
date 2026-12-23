@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'en',
     useTranslations: (namespace: string) => (key: string, values?: Record<string, number>) => {
         const withNumbers = namespace === 'common.pagination' && values;
         return withNumbers ? `${key} ${Object.values(values).join('-')}` : key;

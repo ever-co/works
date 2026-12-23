@@ -15900,6 +15900,7 @@
             },
             "uploadingPercent": "Wird hochgeladen: {progress} Prozent",
             "uploadFailed": "Upload fehlgeschlagen",
+            "tooLarge": "Die Datei ist größer als das Limit von {size}",
             "attachButton": "Anhang hinzufügen",
             "attachTitle": "Bilder, Dateien oder Ordner hinzufügen",
             "attachTitleWithRepo": "Bilder, Dateien, Ordner oder ein GitHub-Repository hinzufügen",

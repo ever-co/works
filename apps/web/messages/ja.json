@@ -15901,6 +15901,7 @@
             },
             "uploadingPercent": "アップロード中: {progress} パーセント",
             "uploadFailed": "アップロードに失敗しました",
+            "tooLarge": "ファイルが {size} の上限を超えています",
             "attachButton": "添付ファイルを追加",
             "attachTitle": "画像、ファイル、フォルダーを追加",
             "attachTitleWithRepo": "画像、ファイル、フォルダー、GitHubリポジトリを追加",
