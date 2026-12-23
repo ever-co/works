@@ -34,9 +34,11 @@ const FOUND_FACT = {
 
 describe('the decimal sign of the page', () => {
     it.each([
-        ['en', '82.5%'],
-        ['de', '82,5%'],
-    ])('is used for the share of a budget in %s', (locale, percent) => {
+        ['en', 825, '82.5%'],
+        ['de', 825, '82,5%'],
+        ['en', 83.5, '8.3%'],
+        ['de', 83.5, '8,3%'],
+    ])('is used for the share of a budget in %s: %s cents of 1,000', (locale, spent, percent) => {
         const card = (
             <BudgetSummaryCard
                 summary={{
@@ -44,10 +46,10 @@ describe('the decimal sign of the page', () => {
                     ownerId: 'mission-1',
                     periodStart: '2026-05-01T00:00:00.000Z',
                     periodEnd: '2026-06-01T00:00:00.000Z',
-                    currentSpendCents: 825,
+                    currentSpendCents: spent,
                     capCents: 1_000,
                     currency: 'usd',
-                    percentUsed: 82.5,
+                    percentUsed: spent / 10,
                     allowOverage: true,
                     blocked: false,
                 }}

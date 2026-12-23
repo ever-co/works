@@ -11,6 +11,13 @@ describe('fixedText', () => {
         expect(fixedText(0.9, 2, locale)).toBe(expected);
     });
 
+    it.each([
+        ['en', '8.3'],
+        ['de', '8,3'],
+    ])('rounds the way the pages always did in %s', (locale, expected) => {
+        expect(fixedText(8.35, 1, locale)).toBe(expected);
+    });
+
     it('never groups the digits', () => {
         expect(fixedText(1234.5, 1, 'de')).toBe('1234,5');
     });
