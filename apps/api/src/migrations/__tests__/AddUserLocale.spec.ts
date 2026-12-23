@@ -70,7 +70,9 @@ describe('AddUserLocale1798530000000', () => {
         await asTheRunnerDoes('down');
         await asTheRunnerDoes('up');
 
-        expect(await dataSource.query(`SELECT * FROM "sessions"`)).toEqual([{ id: 's1', userId: 'u1' }]);
+        expect(await dataSource.query(`SELECT * FROM "sessions"`)).toEqual([
+            { id: 's1', userId: 'u1' },
+        ]);
     });
 
     it('does nothing when the table does not exist yet', async () => {
