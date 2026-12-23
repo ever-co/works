@@ -18,6 +18,7 @@ import {
     type FleetNodeView,
 } from '@ever-works/contracts';
 import { formatMoney, WHOLE_AMOUNT } from '@/lib/utils/money';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * Cloud computers (FL-17) — the pure half of the web surface: what a row, the
@@ -47,9 +48,10 @@ export function hourly(cents: number, currency: string | undefined, locale: stri
 }
 
 /** `2 GB`, `512 MB`. */
-export function formatMemory(mib: number): string {
+export function formatMemory(mib: number, locale: string): string {
     if (!Number.isFinite(mib) || mib <= 0) return '—';
-    return mib >= 1024 ? `${Math.round((mib / 1024) * 10) / 10} GB` : `${mib} MB`;
+    if (mib < 1024) return sizeText(mib, 'MB', locale);
+    return sizeText(Math.round((mib / 1024) * 10) / 10, 'GB', locale);
 }
 
 /** `3 d 7 h`, `4 h`, `12 min` — how long since an instant. */
