@@ -84,7 +84,7 @@ export function DeleteAccountRequestForm() {
                     <p className="font-medium text-text dark:text-text-dark">
                         {t('whatHappensTitle')}
                     </p>
-                    <ul className="list-disc pl-5 space-y-1">
+                    <ul className="list-disc ps-5 space-y-1">
                         <li>{t('whatHappens.0')}</li>
                         <li>{t('whatHappens.1')}</li>
                         <li>{t('whatHappens.2')}</li>
