@@ -5988,7 +5988,7 @@
                     "maxWorks": "עד {count} Works",
                     "cadences": "{count} קצבי תזמון",
                     "dailyFreeCredits": "קרדיטים חינמיים יומיים בשווי {amount}",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "השימוש מחויב מיתרת הקרדיטים שלך",
                     "seatsIncluded": "{count} חברים (עובדים וסוכני AI) כלולים",
                     "trial": "ניסיון חינם של {days} יום במינוי הראשון שלך (קרדיטים של תוכנית Free במהלך תקופת הניסיון)",
                     "current": "התוכנית הנוכחית",

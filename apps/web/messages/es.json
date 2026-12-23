@@ -5988,7 +5988,7 @@
                     "maxWorks": "Hasta {count} Works",
                     "cadences": "{count} cadencias de programación",
                     "dailyFreeCredits": "{amount} en créditos gratis al día",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "El uso se factura de tu saldo de créditos",
                     "seatsIncluded": "{count} miembros (empleados y agentes de IA) incluidos",
                     "trial": "Prueba gratuita de {days} días en tu primera suscripción (créditos del plan Free durante la prueba)",
                     "current": "Plan actual",

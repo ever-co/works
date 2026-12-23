@@ -5988,7 +5988,7 @@
                     "maxWorks": "Jusqu'à {count} Works",
                     "cadences": "{count} cadences de planification",
                     "dailyFreeCredits": "{amount} de crédits gratuits par jour",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "L'utilisation est facturée sur votre solde de crédits",
                     "seatsIncluded": "{count} membres (employés et agents IA) inclus",
                     "trial": "Essai gratuit de {days} jours sur votre premier abonnement (crédits du forfait Free pendant l'essai)",
                     "current": "Forfait actuel",

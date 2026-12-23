@@ -5747,7 +5747,7 @@
                     "maxWorks": "En fazla {count} Work",
                     "cadences": "{count} zamanlama sıklığı",
                     "dailyFreeCredits": "Günlük {amount} ücretsiz kredi",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "Kullanım kredi bakiyenizden faturalandırılır",
                     "seatsIncluded": "{count} üye (çalışanlar ve yapay zekâ ajanları) dahil",
                     "trial": "İlk aboneliğinizde {days} günlük ücretsiz deneme (deneme süresince Free plan kredileri)",
                     "current": "Mevcut plan",

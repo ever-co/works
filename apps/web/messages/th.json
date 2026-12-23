@@ -5747,7 +5747,7 @@
                     "maxWorks": "สูงสุด {count} Works",
                     "cadences": "รอบการตั้งเวลา {count} แบบ",
                     "dailyFreeCredits": "เครดิตฟรีรายวันมูลค่า {amount}",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "การใช้งานจะเรียกเก็บจากยอดเครดิตคงเหลือของคุณ",
                     "seatsIncluded": "รวมสมาชิก {count} คน (พนักงานและเอเจนต์ AI)",
                     "trial": "ทดลองใช้ฟรี {days} วันสำหรับการสมัครสมาชิกครั้งแรก (ระหว่างทดลองใช้ได้รับเครดิตของแพ็กเกจ Free)",
                     "current": "แพ็กเกจปัจจุบัน",

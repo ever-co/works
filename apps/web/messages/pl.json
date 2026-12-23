@@ -5747,7 +5747,7 @@
                     "maxWorks": "Do {count} Works",
                     "cadences": "Interwały harmonogramu: {count}",
                     "dailyFreeCredits": "Darmowe kredyty dziennie: {amount}",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "Użycie jest rozliczane z salda kredytów",
                     "seatsIncluded": "{count} członków (pracowników i agentów AI) w cenie",
                     "trial": "{days}-dniowy bezpłatny okres próbny przy pierwszej subskrypcji (kredyty planu Free w okresie próbnym)",
                     "current": "Aktualny plan",

@@ -5988,7 +5988,7 @@
                     "maxWorks": "حتى {count} Works",
                     "cadences": "تكرارات الجدولة: {count}",
                     "dailyFreeCredits": "أرصدة مجانية يومية بقيمة {amount}",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "يُخصم الاستخدام من رصيدك من الأرصدة",
                     "seatsIncluded": "{count} أعضاء (موظفون ووكلاء ذكاء اصطناعي) مشمولون",
                     "trial": "تجربة مجانية لمدة {days} يومًا على اشتراكك الأول (أرصدة الخطة المجانية Free خلال الفترة التجريبية)",
                     "current": "الخطة الحالية",

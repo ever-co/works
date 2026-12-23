@@ -5747,7 +5747,7 @@
                     "maxWorks": "최대 {count}개의 Work",
                     "cadences": "일정 주기 {count}개",
                     "dailyFreeCredits": "매일 {amount} 상당의 무료 크레딧",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "사용량은 크레딧 잔액에서 청구됩니다",
                     "seatsIncluded": "멤버 {count}명(직원 및 AI 에이전트) 포함",
                     "trial": "첫 구독 시 {days}일 무료 체험 (체험 기간에는 Free 요금제 크레딧)",
                     "current": "현재 플랜",

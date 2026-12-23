@@ -5747,7 +5747,7 @@
                     "maxWorks": "До {count} Works",
                     "cadences": "Вариантов периодичности расписания: {count}",
                     "dailyFreeCredits": "Бесплатные кредиты в день: {amount}",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "Использование оплачивается с баланса кредитов",
                     "seatsIncluded": "{count} участников (сотрудники и ИИ-агенты) включено",
                     "trial": "{days} дней бесплатного пробного периода для первой подписки (кредиты тарифа Free на время пробного периода)",
                     "current": "Текущий тариф",

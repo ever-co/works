@@ -5747,7 +5747,7 @@
                     "maxWorks": "Tối đa {count} Work",
                     "cadences": "{count} chu kỳ lập lịch",
                     "dailyFreeCredits": "{amount} tín dụng miễn phí mỗi ngày",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "Mức sử dụng được trừ vào số dư tín dụng của bạn",
                     "seatsIncluded": "Bao gồm {count} thành viên (nhân viên và tác tử AI)",
                     "trial": "Dùng thử miễn phí {days} ngày cho gói đăng ký đầu tiên (tín dụng của gói Free trong thời gian dùng thử)",
                     "current": "Gói hiện tại",

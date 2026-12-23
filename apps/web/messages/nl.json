@@ -5747,7 +5747,7 @@
                     "maxWorks": "Tot {count} Works",
                     "cadences": "{count} planningsfrequenties",
                     "dailyFreeCredits": "{amount} aan gratis credits per dag",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "Gebruik wordt afgerekend met je creditsaldo",
                     "seatsIncluded": "{count} leden (medewerkers en AI-agents) inbegrepen",
                     "trial": "{days} dagen gratis proberen bij je eerste abonnement (tegoed van het Free-abonnement tijdens de proefperiode)",
                     "current": "Huidig abonnement",

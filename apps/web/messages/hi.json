@@ -5747,7 +5747,7 @@
                     "maxWorks": "अधिकतम {count} Works",
                     "cadences": "{count} शेड्यूल कैडेंस",
                     "dailyFreeCredits": "{amount} के दैनिक मुफ्त क्रेडिट",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "उपयोग का बिल आपके क्रेडिट बैलेंस से कटता है",
                     "seatsIncluded": "{count} सदस्य (कर्मचारी और AI एजेंट) शामिल",
                     "trial": "आपकी पहली सदस्यता पर {days} दिन का निःशुल्क परीक्षण (ट्रायल के दौरान Free प्लान के क्रेडिट)",
                     "current": "वर्तमान प्लान",

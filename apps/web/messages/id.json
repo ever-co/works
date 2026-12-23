@@ -5747,7 +5747,7 @@
                     "maxWorks": "Hingga {count} Work",
                     "cadences": "{count} frekuensi jadwal",
                     "dailyFreeCredits": "{amount} kredit gratis harian",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "Penggunaan ditagih dari saldo kredit Anda",
                     "seatsIncluded": "{count} anggota (karyawan dan agen AI) termasuk",
                     "trial": "Uji coba gratis {days} hari untuk langganan pertama Anda (kredit paket Free selama masa uji coba)",
                     "current": "Paket saat ini",

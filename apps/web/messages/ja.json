@@ -5747,7 +5747,7 @@
                     "maxWorks": "最大 {count} 個の Work",
                     "cadences": "{count} 種類のスケジュール間隔",
                     "dailyFreeCredits": "毎日 {amount} 分の無料クレジット",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "使用量はクレジット残高から請求されます",
                     "seatsIncluded": "メンバー {count} 名（従業員と AI エージェント）を含む",
                     "trial": "初回のサブスクリプションは {days} 日間の無料トライアル付き（トライアル期間中は Free プランのクレジット）",
                     "current": "現在のプラン",

@@ -5988,7 +5988,7 @@
                     "maxWorks": "До {count} Works",
                     "cadences": "Интервали на графика: {count}",
                     "dailyFreeCredits": "Безплатни кредити дневно: {amount}",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "Използването се таксува от баланса ви с кредити",
                     "seatsIncluded": "{count} членове (служители и ИИ агенти) включени",
                     "trial": "{days}-дневен безплатен пробен период за първия ви абонамент (кредити от плана Free по време на пробния период)",
                     "current": "Текущ план",

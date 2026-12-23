@@ -5747,7 +5747,7 @@
                     "maxWorks": "最多 {count} 个 Work",
                     "cadences": "{count} 种调度节奏",
                     "dailyFreeCredits": "每日 {amount} 免费积分",
-                    "payAsYouGo": "Pay-as-you-go from your credits balance",
+                    "payAsYouGo": "用量从您的积分余额中扣费",
                     "seatsIncluded": "包含 {count} 名成员（员工和 AI 智能体）",
                     "trial": "首次订阅可免费试用 {days} 天（试用期间享受 Free 套餐额度）",
                     "current": "当前套餐",
