@@ -2066,7 +2066,7 @@
                 "noMissions": "Anda belum memiliki misi. Buat satu untuk membatasi cakupan agen pada misi itu.",
                 "noWorks": "Anda belum memiliki Work. Buat satu untuk membatasi cakupan agen pada Work itu.",
                 "noIdeas": "Anda belum memiliki ide. Tambahkan satu untuk membatasi cakupan agen pada ide itu.",
-                "templateStepTitle": "Mulai dari templat (opsional)",
+                "templateStepTitle": "Mulai dari template (opsional)",
                 "startFromScratch": "Mulai dari nol",
                 "pickParentHint": "Untuk melanjutkan, pilih di atas: {scope}. Atau pilih cakupan “Ruang kerja”.",
                 "nextDisabledReason": "Untuk melanjutkan, pilih misi, Work, atau ide yang menaungi agen ini, atau pilih cakupan “Ruang kerja”."
@@ -2248,14 +2248,14 @@
             },
             "chips": {
                 "viewAll": "Lihat semua",
-                "ariaLabel": "Pilih templat agen"
+                "ariaLabel": "Pilih template agen"
             },
             "catalog": {
-                "allTemplates": "Semua templat",
-                "yourTemplates": "Templat Anda",
-                "yourTemplatesEmpty": "Agen yang Anda buat akan muncul di sini sebagai templat yang dapat digunakan kembali.",
+                "allTemplates": "Semua template",
+                "yourTemplates": "Template Anda",
+                "yourTemplatesEmpty": "Agen yang Anda buat akan muncul di sini sebagai template yang dapat digunakan kembali.",
                 "openInWizard": "Buka di wizard",
-                "browsePage": "Buka penjelajah templat lengkap"
+                "browsePage": "Buka penjelajah template lengkap"
             },
             "pageTabs": {
                 "agents": "Agen",
@@ -2664,9 +2664,9 @@
                 "removeUnnamedMetric": "Hapus metrik"
             },
             "templatesPage": {
-                "title": "Templat agen",
+                "title": "Template agen",
                 "back": "Agen",
-                "description": "Agen siap pakai yang dapat Anda buat dengan sekali klik. Klik “Gunakan templat” untuk membuka alur pembuatan agen baru dengan isi yang sudah terisi."
+                "description": "Agen siap pakai yang dapat Anda buat dengan sekali klik. Klik “Gunakan template” untuk membuka alur pembuatan agen baru dengan isi yang sudah terisi."
             }
         },
         "runsPage": {
@@ -2902,7 +2902,7 @@
                     "previous": "Sebelumnya",
                     "next": "Berikutnya"
                 },
-                "browseTemplates": "Telusuri templat"
+                "browseTemplates": "Telusuri template"
             },
             "newDialog": {
                 "title": "Buat Tugas baru",
@@ -2914,7 +2914,7 @@
                 "labels": "Label",
                 "labelsPlaceholder": "dipisahkan koma",
                 "labelsTooLong": "Label yang lebih dari {max} karakter dipendekkan menjadi {max} karakter pertamanya.",
-                "descriptionTooLong": "Dengan templat alur kerja, deskripsi paling banyak {max} karakter (saat ini {count}). Persingkat deskripsinya.",
+                "descriptionTooLong": "Dengan template alur kerja, deskripsi paling banyak {max} karakter (saat ini {count}). Persingkat deskripsinya.",
                 "dueDate": "Tenggat",
                 "startDate": "Tanggal mulai",
                 "estimateMinutes": "Estimasi (menit)",
@@ -2928,10 +2928,10 @@
                 "workPlaceholder": "Pilih sebuah Work…",
                 "workHint": "Opsional. File hanya dapat dilampirkan pada tugas yang terkait dengan Work.",
                 "workScopedTask": "Tugas terbatas pada Work",
-                "missionScopedTask": "Tugas terbatas pada Mission",
-                "ideaScopedTask": "Tugas terbatas pada Idea",
+                "missionScopedTask": "Tugas terbatas pada misi",
+                "ideaScopedTask": "Tugas terbatas pada ide",
                 "prefillPromptNotice": "Formulir ini telah diisi sebelumnya dari tautan URL. Tinjau konten sebelum membuat tugas.",
-                "prefillTemplateNotice": "Diisi sebelumnya dari templat <name>{slug}</name>. Tinjau konten sebelum membuat tugas.",
+                "prefillTemplateNotice": "Diisi sebelumnya dari template <name>{slug}</name>. Tinjau konten sebelum membuat tugas.",
                 "priorityP0": "P0 — mendesak",
                 "priorityP1": "P1",
                 "priorityP2": "P2",
@@ -2946,12 +2946,12 @@
                 "maxGateAttemptsInherit": "Mewarisi dari Work",
                 "modeLabel": "Apa yang akan dibuat",
                 "modeBlank": "Tugas kosong",
-                "modeTemplate": "Dari templat",
-                "template": "Templat alur kerja",
+                "modeTemplate": "Dari template",
+                "template": "Template alur kerja",
                 "templateOption": "{name}: {steps} langkah",
-                "templatesEmpty": "Tidak ada templat alur kerja yang tersedia",
-                "templatesLoadError": "Gagal memuat templat alur kerja",
-                "templateRequired": "Pilih templat alur kerja terlebih dahulu.",
+                "templatesEmpty": "Tidak ada template alur kerja yang tersedia",
+                "templatesLoadError": "Gagal memuat template alur kerja",
+                "templateRequired": "Pilih template alur kerja terlebih dahulu.",
                 "branchName": "Nama cabang (opsional)",
                 "branchNamePlaceholder": "feat/my-feature",
                 "willCreate": "Akan membuat satu Tugas induk dan {steps} subtugas:",
@@ -3083,7 +3083,7 @@
                 "rulePreview": "Pratinjau aturan",
                 "ruleInvalid": "tidak valid",
                 "cancel": "Batal",
-                "inactiveHint": "Tugas ini tidak berulang. Naikkan menjadi templat berulang untuk membuat instance baru sesuai jadwal.",
+                "inactiveHint": "Tugas ini tidak berulang. Naikkan menjadi template berulang untuk membuat instance baru sesuai jadwal.",
                 "rule": "Aturan",
                 "nextAt": "Berikutnya pada",
                 "ends": "Berakhir",
@@ -3599,7 +3599,7 @@
                     "scope": "Cakupan",
                     "all": "Semua"
                 },
-                "browseTemplates": "Telusuri templat"
+                "browseTemplates": "Telusuri template"
             },
             "detail": {
                 "instructions": "Petunjuk",
@@ -3733,7 +3733,7 @@
             },
             "newPage": {
                 "title": "Keterampilan Baru",
-                "templateStepTitle": "Mulai dari templat (opsional)",
+                "templateStepTitle": "Mulai dari template (opsional)",
                 "startFromScratch": "Mulai dari nol",
                 "scopeStepTitle": "Di mana Keterampilan ini ditempatkan?",
                 "scopeTenantLabel": "Ruang kerja",
@@ -3881,12 +3881,12 @@
             }
         },
         "templatesPage": {
-            "title": "Templat",
+            "title": "Template",
             "subtitle": "Titik awal yang telah dibangun sebelumnya untuk Agen, Keterampilan, dan Tugas.",
-            "empty": "Belum ada templat yang tersedia.",
+            "empty": "Belum ada template yang tersedia.",
             "all": "Semua ({count, number})",
-            "useTemplate": "Gunakan templat",
-            "browse": "Telusuri templat",
+            "useTemplate": "Gunakan template",
+            "browse": "Telusuri template",
             "entity": {
                 "agent": "Agen",
                 "skill": "Keterampilan",
@@ -4402,18 +4402,18 @@
             "newPage": {
                 "link": "Buat manual",
                 "or": "Atau",
-                "title": "Idea Baru",
-                "subtitle": "Tulis Idea Anda sendiri. Jelaskan Work yang ingin Anda buat — Anda bisa mengantrekannya untuk dibangun setelahnya.",
+                "title": "Ide Baru",
+                "subtitle": "Tulis ide Anda sendiri. Jelaskan Work yang ingin Anda buat. Setelah itu Anda bisa mengantrekannya untuk dibangun.",
                 "nameLabel": "Judul",
                 "namePlaceholder": "Opsional — biarkan kosong untuk menurunkannya dari deskripsi",
                 "descriptionLabel": "Deskripsi",
-                "descriptionPlaceholder": "Jelaskan Work yang akan menjadi Idea ini — mis. “Direktori terkurasi framework agen AI sumber terbuka, diatur menurut jenis framework dan lisensi.”",
+                "descriptionPlaceholder": "Jelaskan Work yang akan diwujudkan dari ide ini, mis. “Direktori terkurasi framework agen AI sumber terbuka, diatur menurut jenis framework dan lisensi.”",
                 "descriptionHint": "Minimal 10 karakter.",
                 "cancel": "Batal",
-                "create": "Buat Idea",
+                "create": "Buat Ide",
                 "creating": "Membuat…",
                 "minLength": "Deskripsi harus minimal 10 karakter.",
-                "error": "Tidak dapat membuat Idea. Silakan coba lagi."
+                "error": "Tidak dapat membuat ide. Silakan coba lagi."
             },
             "linkedWorks": {
                 "title": "Works Tertaut",
@@ -4741,7 +4741,7 @@
             }
         },
         "activity": {
-            "title": "Log Aktivitas",
+            "title": "Aktivitas",
             "subtitle": "Lacak semua operasi di seluruh Works Anda",
             "viewToggle": {
                 "log": "Log",
@@ -9142,7 +9142,7 @@
                     "defaultMarker": "default",
                     "envGenerated": "Dibuat sekali",
                     "envFrom": "Dari {reference}",
-                    "envTemplate": "Templat",
+                    "envTemplate": "Template",
                     "envPrompt": "Ditanyakan saat penyiapan",
                     "envValue": "Nilai tetap",
                     "envSecret": "Rahasia",
@@ -11724,7 +11724,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "Penerapan",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -14444,7 +14444,7 @@
                 "namePlaceholder": "Notifikasi deploy",
                 "description": "Deskripsi",
                 "descriptionPlaceholder": "Apa yang memicu ini?",
-                "taskTitle": "Templat judul tugas",
+                "taskTitle": "Template judul tugas",
                 "taskTitlePlaceholder": "Pemicu: {name}",
                 "taskTitleHint": "{name} diganti dengan nama pemicu."
             },
@@ -14503,7 +14503,7 @@
                 "fires": "Jumlah pemicuan"
             },
             "mode": {
-                "template": "Templat",
+                "template": "Template",
                 "task": "Tugas"
             },
             "target": {
@@ -14526,14 +14526,14 @@
                 "matcherKindPlaceholder": "Jenis, mis. github.push atau github.*",
                 "matcherWorkIdPlaceholder": "ID Work (opsional, harus sama persis)",
                 "matcherHint": "Sumber dan jenis boleh diakhiri dengan wildcard *. Semua kolom yang diisi harus cocok.",
-                "taskTitle": "Templat judul tugas",
+                "taskTitle": "Template judul tugas",
                 "taskTitlePlaceholder": "Pemicu: '{name}'",
                 "templateHint": "Placeholder: '{{trigger.name}}', '{{event.kind}}', '{{event.title}}', '{{event.payload.<key>}}' …",
-                "taskDescription": "Templat deskripsi tugas",
+                "taskDescription": "Template deskripsi tugas",
                 "taskDescriptionPlaceholder": "Opsional. Placeholder-nya sama dengan yang untuk judul. Jika dikosongkan, Tugas menampilkan seluruh isi peristiwa.",
-                "templateSlug": "Slug templat tugas",
+                "templateSlug": "Slug template tugas",
                 "templateSlugPlaceholder": "mis. bug-triage (opsional)",
-                "templateSlugHint": "Menautkan templat tugas melalui slug-nya setelah templat tersedia. Templat yang dipakai ditentukan pada saat pemicuan.",
+                "templateSlugHint": "Menautkan template tugas melalui slug-nya setelah template tersedia. Template yang dipakai ditentukan pada saat pemicuan.",
                 "agent": "Tetapkan agen",
                 "agentNone": "Tanpa agen",
                 "agentUnknown": "Agen ini tidak ada dalam daftar Anda saat ini. Mungkin sudah dihapus.",
@@ -15637,7 +15637,7 @@
             "resetPassword": "Atur Ulang Kata Sandi",
             "authError": "Kesalahan Autentikasi",
             "dashboard": "Dasbor",
-            "activity": "Log Aktivitas",
+            "activity": "Aktivitas",
             "works": "Works",
             "newWork": "Work Baru",
             "work": "Work",
@@ -16168,8 +16168,8 @@
                 "blankTitle": "Organisasi kosong",
                 "blankDescription": "Mulai dari kosong — tambahkan tim dan agen nanti.",
                 "meta": "{agents, plural, other {# agen}} · {teams, plural, other {# tim}}",
-                "submitImport": "Buat dari templat",
-                "importError": "Tidak dapat membuat organisasi dari templat ini"
+                "submitImport": "Buat dari template",
+                "importError": "Tidak dapat membuat organisasi dari template ini"
             }
         },
         "upgrade": {
