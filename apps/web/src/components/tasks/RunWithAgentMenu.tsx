@@ -192,7 +192,7 @@ export function RunWithAgentMenu({
                     aria-label={t('pickerLabel')}
                     data-testid="task-run-agent-picker"
                     className={cn(
-                        'absolute top-full right-0 mt-1 z-20 min-w-[200px] max-w-[280px]',
+                        'absolute top-full end-0 mt-1 z-20 min-w-[200px] max-w-[280px]',
                         'rounded-md border border-border/60 dark:border-border-dark/60',
                         'bg-card dark:bg-card-primary-dark p-1.5 shadow-md',
                     )}
@@ -232,7 +232,7 @@ export function RunWithAgentMenu({
             {message && (
                 <p
                     className={cn(
-                        'mt-1 text-[10px]',
+                        'mt-1 max-w-32 text-[10px] sm:max-w-none',
                         tone === 'error' ? 'text-danger' : 'text-text-muted',
                     )}
                     role={tone === 'error' ? 'alert' : 'status'}

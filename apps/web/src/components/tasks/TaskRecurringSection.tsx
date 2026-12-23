@@ -14,6 +14,7 @@ import { parseMaxOpenInstances } from './recurring-overlap';
 import { recurrenceEndsAtFor, validZone } from '@/lib/tasks/recurrence-ends-at.shared';
 import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote';
 import { SHORT_DATE, useDateTimeText } from '@/components/ui/show-datetime';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 17.8 UI.
@@ -116,7 +117,7 @@ function ActivePanel({ task }: { task: Task }) {
                     await clearTaskRecurringAction(task.id);
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('stopError'));
+                    setError(readableErrorMessage(err, t('stopError')));
                 }
             })();
         });
@@ -343,7 +344,7 @@ function InactivePanel({ task }: { task: Task }) {
                     setOpen(false);
                     router.refresh();
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('saveError'));
+                    setError(readableErrorMessage(err, t('saveError')));
                 }
             })();
         });

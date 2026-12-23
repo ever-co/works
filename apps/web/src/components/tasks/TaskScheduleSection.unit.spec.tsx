@@ -1,6 +1,7 @@
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) => {
@@ -162,5 +163,17 @@ describe('TaskScheduleSection', () => {
         fireEvent.click(screen.getByTestId('task-schedule-clear'));
 
         await waitFor(() => expect(unscheduleTaskAction).toHaveBeenCalledWith('task-1'));
+    });
+
+    it("shows the section's own text when a production build hides the refusal", async () => {
+        scheduleTaskAction.mockRejectedValueOnce(hiddenServerError());
+        render(<TaskScheduleSection task={makeTask()} />);
+        fireEvent.click(screen.getByTestId('task-schedule-mode-scheduled'));
+        fireEvent.change(screen.getByTestId('task-schedule-run-at'), {
+            target: { value: localInputValue(new Date(Date.now() + 3 * 86_400_000)) },
+        });
+        fireEvent.click(screen.getByTestId('task-schedule-save'));
+
+        expect((await screen.findByRole('alert')).textContent).toBe('scheduleError');
     });
 });

@@ -21,11 +21,13 @@ const AREAS = [
 ];
 const ENGLISH_LEAF_COUNT = 265;
 
-/** A cron example, a product name and the Memory page title read the same everywhere. */
+/** A cron example, product names and the Memory page title read the same everywhere. */
 const SAME_IN_EVERY_LOCALE = new Set([
     'missionsPage.newPage.schedulePlaceholder',
+    'missionsPage.buildOnApp.appWork',
     'missionsPreview.counters.works',
     'sidebar.navigation.memory',
+    'sidebar.navigation.works',
 ]);
 
 /** Locales whose own word is spelled like the English one. */

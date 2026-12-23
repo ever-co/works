@@ -145,16 +145,10 @@ flowchart LR
 | **1. Upload**  | Drag a file onto the drop zone or click **Browse file**. `.csv`, `.xlsx` and `.xls` names are accepted. Two links offer **Download sample CSV** / **Download sample Excel** — a template with the canonical headers and two filled example rows. The panel states the row cap in force. |
 | **2. Mapping** | A `File column → Item field` table, one dropdown per header, pre-filled by the auto-mapper. Choose `(skip)` to ignore a column; mapping two columns onto the same field is flagged **Already mapped**. **Continue** re-validates with your mapping.                                     |
 | **3. Preview** | Four tiles — Total rows / Valid / Invalid / Duplicates — over a per-row table marking each row **Valid**, **Invalid** or **Duplicate**, with its errors (red) and warnings (amber). The first 200 rows are listed. **Continue** stays disabled while zero rows are valid.               |
-| **4. Confirm** | Pick **Duplicate handling** (`Skip duplicates` — recommended — or `Update existing items`) and **Default status for new items** (`pending` or `published`), then read the live summary of how many rows will be created, updated or skipped.                                            |
+| **4. Confirm** | Pick **Duplicate handling** (`Skip duplicates` — recommended — or `Update existing items`) and **Default status for new items** (`Pending` or `Published`), then read the live summary of how many rows will be created, updated or skipped.                                            |
 | **5. Results** | Created / Updated / Skipped / Errors counts, the pull-request link when one was opened, a direct-commit note when it was not, and a per-row error list when the executor hit problems.                                                                                                  |
 
 Steps 1&ndash;3 are a **dry run**: the file is parsed and validated server-side, existing items are re-read for duplicate detection, and nothing at all is written. The first write happens when you press **Confirm Import**.
-
-:::caution Stale wording in the Preview step
-
-The Preview panel still carries a line from the feature's staged rollout — "Phase 2 (dry-run) … the Confirm Import step lands in Phase 3". **Confirm Import is live.** Nothing is written until you press it, and pressing it does write.
-
-:::
 
 ### What Confirm Import actually does
 
@@ -202,7 +196,7 @@ A full round trip on a directory Work:
 4. **Save as CSV or `.xlsx`.** Legacy binary `.xls` and password-protected workbooks cannot be parsed — re-save as `.xlsx`.
 5. **Import.** `/works/:id/items` → **Import** → drop the file in. Fix the column mapping if anything auto-mapped wrongly, then **Continue**.
 6. **Read the Preview.** Invalid rows are skipped by the writer, so fix the file and re-upload rather than importing something half broken.
-7. **Confirm.** Choose `Update existing items` if your edits are meant to change items you already have, or `Skip duplicates` if you are only adding new ones. Pick `pending` or `published` for new rows, then **Confirm Import**.
+7. **Confirm.** Choose `Update existing items` if your edits are meant to change items you already have, or `Skip duplicates` if you are only adding new ones. Pick `Pending` or `Published` for new rows, then **Confirm Import**.
 8. **Land it.** Follow the PR link on the Results step and merge it — or, with `autoapproval` on, the commit is already on the default branch. Items appear on the generated site after the next build.
 
 Starting from scratch instead of from an export? Use **Download sample CSV** in step 1 of the wizard: same columns, two worked example rows.
@@ -269,7 +263,7 @@ Use Work Import to bring an existing directory or awesome-list repository onto t
 - **Markdown bodies are not part of the contract.** Import creates and updates item YAML only; long-form content is added per item afterwards.
 - **The column set is fixed.** Per-directory custom fields are not wired into the mapper yet.
 - **Large files are synchronous.** An import runs inside the HTTP request, which is why the ceiling is 2000 rows; there is no background pathway for bigger files yet.
-- **The wizard's strings are English-only.** Unlike the rest of the dashboard, this UI is not translated yet.
+- **Row errors are English-only.** The wizard follows the page language, but the reason next to a row that cannot be imported comes from the API in English.
 - **No CLI or MCP surface.** Import and export are dashboard plus REST only today — see [MCP Server](./mcp-server.md) for what is exposed to machines.
 
 ## Related

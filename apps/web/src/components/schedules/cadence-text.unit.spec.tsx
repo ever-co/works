@@ -59,6 +59,8 @@ describe('useCadenceText', () => {
     it.each([
         ['*/5 * * * *', 'Every 5 minutes'],
         ['0 * * * *', 'Every hour'],
+        ['17 * * * *', 'Every hour at minute 17'],
+        ['17 */2 * * *', 'Every 2 hours at minute 17'],
         ['weekly', 'Every week'],
         ['0 9 * * *', 'Every day at 09:00'],
         ['0 9 * * 1', 'Every Monday at 09:00'],
@@ -75,6 +77,7 @@ describe('useCadenceText', () => {
     it.each([
         ['de', '*/5 * * * *', 'Alle 5 Minuten'],
         ['de', '0 9 * * 1', 'Jeden Montag um 09:00'],
+        ['de', '17 */2 * * *', 'Alle 2 Stunden, jeweils in Minute 17'],
         ['de', '0 9 1 * *', 'Monatlich am 1. um 09:00'],
         ['fr', '0 9 * * 1,3', 'Lundi et mercredi à 09:00'],
         ['fr', 'FREQ=WEEKLY;INTERVAL=2;BYDAY=MO', 'Toutes les 2 semaines : lundi'],
@@ -102,9 +105,10 @@ describe('useCadenceText', () => {
     });
 
     it.each(localeNames())('has every sentence in %s', (locale) => {
-        const raws = ['*/5 * * * *', '0 */3 * * *', '0 9 * * *', '0 9 * * 1-5', '0 9 * * 2'];
+        const steps = ['*/5 * * * *', '0 */3 * * *', '17 */3 * * *'];
+        const days = ['0 9 * * *', '0 9 * * 1-5', '0 9 * * 2'];
         const rules = ['FREQ=DAILY;INTERVAL=3', 'FREQ=MONTHLY;INTERVAL=3', '0 9 1 * *', 'manual'];
-        const entries = [...raws, ...rules].map((raw) => schedule(raw));
+        const entries = [...steps, ...days, ...rules].map((raw) => schedule(raw));
         const texts = [...entries, EVENT].map((entry) => cadenceIn(locale, entry));
 
         expect(new Set(texts).size).toBe(texts.length);

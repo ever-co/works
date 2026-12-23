@@ -59,7 +59,7 @@ describeAreaStrings({
     },
     /** The App Works parts of the page. */
     leftOut: ['appSpec', 'appLauncher', 'qualityGates.appChecks', 'deleteApp*'],
-    leafCount: 503,
+    leafCount: 514,
     /** Placeholders that select a plural form or format a number. */
     numericValues: { count: 3, remaining: 2, attempt: 4 },
 });

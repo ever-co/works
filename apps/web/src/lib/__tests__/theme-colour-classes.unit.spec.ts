@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { compile } from 'tailwindcss';
 import ts from 'typescript';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 // Tailwind draws nothing for a colour class whose colour the theme does not define
 // (`bg-surface-hover` without `--color-surface-hover`), and nothing warns. This builds every
@@ -13,6 +13,9 @@ import { describe, expect, it } from 'vitest';
 const WEB_ROOT = process.cwd();
 const SOURCE_ROOT = resolve(WEB_ROOT, 'src');
 const GLOBALS_CSS = resolve(SOURCE_ROOT, 'app/[locale]/globals.css');
+
+// The last test parses every source file of the app: 15 to 30 s, and minutes on a busy machine.
+vi.setConfig({ testTimeout: 300_000 });
 
 // Tailwind's utilities that take a colour. A class with one of these roots and a plain name
 // after it (`text-sm`, `bg-danger/10`) must produce CSS; `text-[13px]` and `bg-[#fff]` are

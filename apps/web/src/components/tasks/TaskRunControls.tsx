@@ -20,6 +20,7 @@ import {
     resumeAgentRunAction,
     steerAgentRunAction,
 } from '@/app/actions/agents';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * Run steering (Wave 4 M5) + attach-session action (Wave 4 M8) — the run
@@ -108,7 +109,7 @@ export function TaskRunControls({
                 try {
                     setNotice(await fn());
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : t('genericError'));
+                    setError(readableErrorMessage(err, t('genericError')));
                 }
             })();
         });
