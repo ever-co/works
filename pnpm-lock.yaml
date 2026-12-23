@@ -271,8 +271,8 @@ importers:
         specifier: ^1.2.47
         version: 1.2.47
       '@trigger.dev/sdk':
-        specifier: ^4.9.3
-        version: 4.9.3(ai@6.0.316(zod@4.6.7))(react@19.3.1)(zod@4.6.7)
+        specifier: ^4.9.10
+        version: 4.9.10(ai@6.0.316(zod@4.6.7))(react@19.3.1)(zod@4.6.7)
       axios:
         specifier: ^1.23.0
         version: 1.23.0
@@ -4358,8 +4358,8 @@ importers:
         specifier: ^11.2.7
         version: 11.2.7(@nestjs/common@11.2.7(class-transformer@0.5.1)(class-validator@0.15.1)(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@11.2.7)(reflect-metadata@0.2.2)(rxjs@7.8.2)
       '@trigger.dev/sdk':
-        specifier: 4.9.3
-        version: 4.9.3(ai@6.0.316(zod@4.6.7))(react@19.3.1)(zod@4.6.7)
+        specifier: 4.9.10
+        version: 4.9.10(ai@6.0.316(zod@4.6.7))(react@19.3.1)(zod@4.6.7)
       class-transformer:
         specifier: ^0.5.1
         version: 0.5.1
@@ -4377,8 +4377,8 @@ importers:
         version: 8.23.1
     devDependencies:
       '@trigger.dev/build':
-        specifier: 4.9.3
-        version: 4.9.3(magicast@0.3.5)(supports-color@10.2.2)(typescript@5.9.3)(zod@4.6.7)
+        specifier: 4.9.10
+        version: 4.9.10(magicast@0.3.5)(supports-color@10.2.2)(typescript@5.9.3)(zod@4.6.7)
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
@@ -4386,8 +4386,8 @@ importers:
         specifier: ^8.18.2
         version: 8.18.2
       trigger.dev:
-        specifier: 4.9.3
-        version: 4.9.3(@cfworker/json-schema@4.1.8)(@sinclair/typebox@0.34.52)(rxjs@7.8.2)(typescript@5.9.3)
+        specifier: 4.9.10
+        version: 4.9.10(@cfworker/json-schema@4.1.8)(@sinclair/typebox@0.34.52)(rxjs@7.8.2)(typescript@5.9.3)
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -9489,18 +9489,21 @@ packages:
   '@opentelemetry/sdk-trace-base@2.8.0':
     resolution: {integrity: sha512-mhU4jp+vW0mGbFRd+GeXHvmfA4aDqWjBjLC3pE5XMpLs0IE2ryYb019Ts2AQrOq67gaTF25D91+fgvEHDZEnuQ==}
     engines: {node: ^18.19.0 || >=20.6.0}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.3.0 <1.10.0'
 
   '@opentelemetry/sdk-trace-node@2.12.0':
     resolution: {integrity: sha512-9DufH1IlmQMoKAfot5y/FhTP1RnmhLb5K6eKmJO/bvzPjYwPAazoiAUbTZFdPbqxOXN0FEbhZx/e6SB1Og4jmg==}
     engines: {node: ^18.19.0 || >=20.6.0}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0 <1.10.0'
 
   '@opentelemetry/sdk-trace-node@2.8.0':
     resolution: {integrity: sha512-nZt9OGufioAc3AfoLTqA9bsAeaMJAictYDdI2VcNQ+PmT+3rfKjAZDZvgPfd8VPX0O5Bw1hdQF6kDK8VSpZiWg==}
     engines: {node: ^18.19.0 || >=20.6.0}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.0.0 <1.10.0'
 
@@ -10949,11 +10952,6 @@ packages:
     cpu: [x64]
     os: [android]
 
-  '@rollup/rollup-darwin-arm64@4.60.2':
-    resolution: {integrity: sha512-UwRE7CGpvSVEQS8gUMBe1uADWjNnVgP3Iusyda1nSRwNDCsRjnGc7w6El6WLQsXmZTbLZx9cecegumcitNfpmA==}
-    cpu: [arm64]
-    os: [darwin]
-
   '@rollup/rollup-darwin-arm64@4.70.0':
     resolution: {integrity: sha512-/8jE9aOrnKICUKETafMILaZAlwUVCrBzjpBQdyAnvc8iqq+u/OEtb4MAOImvbWX6d8sa+DZmXcvCKFdaJC2Fww==}
     cpu: [arm64]
@@ -12034,8 +12032,8 @@ packages:
     resolution: {integrity: sha512-xQcPxVrKr3yT9+ZEM3skYXikJc/ocZlGDIcsBQ3mMwL3Weq1QL7jx/uGLXvrSO2Yh0DWUjWI6Q/oiRCEUM6P8w==}
     engines: {node: '>=14'}
 
-  '@trigger.dev/build@4.9.3':
-    resolution: {integrity: sha512-e/gOwJYmTZJh2A4Aty6yvXyC5zJIOwXObY96m807+V3ITnIkKWDifGM2ylkETatmXBtI+LB8v9GiL9Wz2LBFOQ==}
+  '@trigger.dev/build@4.9.10':
+    resolution: {integrity: sha512-Nh2l8LODePUy0OD8me0+CGocYcUAZdyHSrx2R1LA7ij/GKg7hz4+mo/1I16h6F4cgHC4YHHlMGrApZIrlDpZxA==}
     engines: {node: '>=18.20.0'}
     peerDependencies:
       '@typescript/typescript6': ^6.0.0
@@ -12046,14 +12044,14 @@ packages:
       typescript:
         optional: true
 
-  '@trigger.dev/core@4.9.3':
-    resolution: {integrity: sha512-ZM8UOSYfXp5lBYQj5pQZBGhqOsR0UavI+KVf27BXoZsfLACRc4GlPLeieqbv43YQ5GvJ2yNkdorh75xb80kneQ==}
+  '@trigger.dev/core@4.9.10':
+    resolution: {integrity: sha512-38eBy8imYfhA2ft7pPEgLoL4C96FyzeBbRfMWa6vD2nhbRc20j9PTQzk9NL/OcK3UlVlVdjYuZYemQ40clCd9w==}
     engines: {node: '>=18.20.0'}
     peerDependencies:
       zod: '>=4.6.7 <5.0.0'
 
-  '@trigger.dev/schema-to-json@4.9.3':
-    resolution: {integrity: sha512-BbkJgAF8kbMASst0HSoWH6uUwgSQmuNPCphbO84rjd0bHsLj6/s+eBcnWlM4DwQzKa8Is2JVhDk16saRDyCQrQ==}
+  '@trigger.dev/schema-to-json@4.9.10':
+    resolution: {integrity: sha512-+VyYuEpko3RBdL6c//0ZH9xmg4TH7gxmMDMUfxssd2rMo7wh3nWQerPLUxkxWOr829Wy7aiDv3hjl91jBTbxag==}
     engines: {node: '>=18.20.0'}
     peerDependencies:
       '@sinclair/typebox': '>=0.34.30'
@@ -12074,8 +12072,8 @@ packages:
       valibot:
         optional: true
 
-  '@trigger.dev/sdk@4.9.3':
-    resolution: {integrity: sha512-cgjBGU6DsnmdaxehVDf2MV9W+ftnQAtxTnJa+cxSDNcsANzxAGFO0Kc6f7nqx/RyWcf2a/ObdN1AzfO5hOpjPQ==}
+  '@trigger.dev/sdk@4.9.10':
+    resolution: {integrity: sha512-OqU8vp6MD6zGrORZKqJLkrzpwHiBvV60c0K5fHpL57EjYChjj2gtpnVIXVdKdFrDviuynA7KaamBTruo4UFszw==}
     engines: {node: '>=18.20.0'}
     peerDependencies:
       '@ai-sdk/otel': '>=1.0.0-0 <2'
@@ -13932,18 +13930,18 @@ packages:
     resolution: {integrity: sha512-U1Z/ob71V/bXfVABvNr/Kumf5VyeQRBEm6Txb0PQ6S7V5GpBM3w4Cbqz/xPDicR5tN0uvDifng8C+5qECeGwyQ==}
     engines: {node: '>=6.0.0'}
 
-  c12@1.11.2:
-    resolution: {integrity: sha512-oBs8a4uvSDO9dm8b7OCFW7+dgtVrwmwnrVXYzLm43ta7ep2jCn/0MhoUFygIWtxhyy6+/MG7/agvpY0U1Iemew==}
-    peerDependencies:
-      magicast: ^0.3.4
-    peerDependenciesMeta:
-      magicast:
-        optional: true
-
   c12@3.1.0:
     resolution: {integrity: sha512-uWoS8OU1MEIsOv8p/5a82c3H31LsWVR5qiyXVfBNOzfffjUWtPnhAb4BYI2uG2HfGmZmFjCtui5XNWaps+iFuw==}
     peerDependencies:
       magicast: ^0.3.5
+    peerDependenciesMeta:
+      magicast:
+        optional: true
+
+  c12@3.3.4:
+    resolution: {integrity: sha512-cM0ApFQSBXuourJejzwv/AuPRvAxordTyParRVcHjjtXirtkzM0uK2L9TTn9s0cXZbG7E55jCivRQzoxYmRAlA==}
+    peerDependencies:
+      magicast: '*'
     peerDependenciesMeta:
       magicast:
         optional: true
@@ -16244,12 +16242,12 @@ packages:
   get-tsconfig@4.14.3:
     resolution: {integrity: sha512-++QEw4DIY7WGoukz+/+A/8dGYPT9l9yIadnmSgZ8Rjr3YVSVDipQSO9CdnJo9ePqFqUUqh+wk9uIaoiAwsiPkA==}
 
-  giget@1.2.5:
-    resolution: {integrity: sha512-r1ekGw/Bgpi3HLV3h1MRBIlSAdHoIMklpaQ3OQLFcRw9PwAj2rqigvIbg+dBUI51OxVI2jsEtDywDBjSiuf7Ug==}
-    hasBin: true
-
   giget@2.0.0:
     resolution: {integrity: sha512-L5bGsVkxJbJgdnwyuheIunkGatUF/zssUoxxjACCseZYAVbaqdh9Tsmmlkl8vYan09H7sbvKt4pS8GqKLBrEzA==}
+    hasBin: true
+
+  giget@3.3.2:
+    resolution: {integrity: sha512-QvDrtEcSjwEUx0vzeY8TINwz3PVwAKs0xHYtHGSZfQ3V3ZMtUFFzW+ecUB4zB6a2ffHbXclNDafr/p/Z/kMUag==}
     hasBin: true
 
   git-last-commit@1.0.1:
@@ -18947,9 +18945,6 @@ packages:
     resolution: {integrity: sha512-eXwMd2YynKrm6o6nxYvLnlX2pU85Y8fWpilU0udHwMqDymuz/o+0SGFgZYubceYUeuBf4MZjK23m4NMbCU8y4w==}
     engines: {node: '>= 20'}
 
-  ohash@1.1.6:
-    resolution: {integrity: sha512-TBu7PtV8YkAZn0tSxobKY2n2aAQva936lhRrj6957aDaCf9IEtqsKbgMzXE/F/sjqYOwmrukeORHNLe5glk7Cg==}
-
   ohash@2.0.11:
     resolution: {integrity: sha512-RdR9FQrFwNBNXAr4GixM8YaRZRJ5PUWbKYbE5eOsrwAjJW0q2REGcf79oYPsLyskQCZG1PLN+S/K1V00joZAoQ==}
 
@@ -19348,9 +19343,6 @@ packages:
     resolution: {integrity: sha512-gDKb8aZMDeD/tZWs9P6+q0J9Mwkdl6xMV8TjnGP3qJVJ06bdMgkbBlLU8IdfOsIsFz2BW1rNVT3XuNEl8zPAvw==}
     engines: {node: '>=8'}
 
-  pathe@1.1.2:
-    resolution: {integrity: sha512-whLdWMYL2TwI08hn8/ZqAbrVemu0LNaNNJZX73O6qaIdCTfXutsLhMkjdENX0qhsQ9uIimo4/aQOmXkoon2nDQ==}
-
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
 
@@ -19384,6 +19376,9 @@ packages:
 
   perfect-debounce@1.0.0:
     resolution: {integrity: sha512-xCy9V055GLEqoFaHoC1SoLIaLmWctgCUaBaWxDZ7/Zx4CTyX7cJQLJOok/orfjZAh9kEYpjJa4d0KcJmCbctZA==}
+
+  perfect-debounce@2.1.0:
+    resolution: {integrity: sha512-LjgdTytVFXeUgtHZr9WYViYSM/g8MkcTPYDlPa3cDqMirHjKiSZPYd6DoL7pK8AJQr+uWkQvCjHNdiMqsrJs+g==}
 
   pg-boss@12.41.0:
     resolution: {integrity: sha512-ZYkxHbBmgMOD7WnTtkJFAQmHJa9B8DPy2zJdLCiiXH1Q0Cw+EdbQcosMzg8ElI+Y4+PAiOFaRvn+6A7YpDD4Cg==}
@@ -20150,6 +20145,7 @@ packages:
   prom-client@15.1.3:
     resolution: {integrity: sha512-6ZiOBfCywsD4k1BN9IX0uZhF+tJkV8q8llP64G5Hajs4JOeVLPCwpPVcpXy3BwYiUGgyJzsJJQeOIv7+hDSq8g==}
     engines: {node: ^16 || ^18 || >=20}
+    deprecated: prom-client has been replaced by @prometheus-io/client
 
   promise-retry@2.0.1:
     resolution: {integrity: sha512-y+WKFlBR8BGXnsNlIHFGPZmyDf3DFMoLhaflAnyZgV6rG6xu+JwesTo2Q9R6XwYmtmwAFCkAk3e35jEdoeh/3g==}
@@ -20361,6 +20357,9 @@ packages:
 
   rc9@2.1.2:
     resolution: {integrity: sha512-btXCnMmRIBINM2LDZoEmOogIZU7Qe7zn4BpomSKZ/ykbLObuBdvG+mFq11DL6fjH1DRwHhrlgtYWG96bJiC7Cg==}
+
+  rc9@3.1.0:
+    resolution: {integrity: sha512-ufjkNVzbRHKcCOmTahZkmVsyc3W+MSk3jY03m+a7tGHkIsdVMG9l10/3HvFbWkkKzY5VFp3pkRsIo/UYgmFL7Q==}
 
   rc@1.2.8:
     resolution: {integrity: sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==}
@@ -21850,9 +21849,9 @@ packages:
     resolution: {integrity: sha512-L0Orpi8qGpRG//Nd+H90vFB+3iHnue1zSSGmNOOCh1GLJ7rUKVwV2HvijphGQS2UmhUZewS9VgvxYIdgr+fG1A==}
     hasBin: true
 
-  trigger.dev@4.9.3:
-    resolution: {integrity: sha512-gs7s2XARDy2oqjgNZiwyhqjZSqmdXUcrESXrUbWpOceBPZcZyyV2MRHJsdpSspn/CD2hpC3Fxxoe6RtQyJVIiQ==}
-    engines: {node: '>=18.20.0'}
+  trigger.dev@4.9.10:
+    resolution: {integrity: sha512-8p5OfknYsJMLOJXD4zdQD6xbp+mYyIwS0gd+ufJuuP1AsJ7Vqf3+rWK9aZIJ/KrwuCyIr3aELJw9qyydFWnllw==}
+    engines: {node: '>=22.22.0'}
     hasBin: true
 
   trim-lines@3.0.1:
@@ -21948,6 +21947,7 @@ packages:
   tsconfck@3.1.3:
     resolution: {integrity: sha512-ulNZP1SVpRDesxeMLON/LtWM8HIgAJEIVpVVhBM6gsmvQ8+Rh+ZG7FWGvHh7Ah3pRABwVJWklWCr/BTZSv0xnQ==}
     engines: {node: ^18 || >=20}
+    deprecated: unmaintained
     hasBin: true
     peerDependencies:
       typescript: ^5.0.0
@@ -26262,7 +26262,7 @@ snapshots:
     dependencies:
       '@microsoft/fetch-event-source': 2.0.1
     optionalDependencies:
-      '@rollup/rollup-darwin-arm64': 4.60.2
+      '@rollup/rollup-darwin-arm64': 4.70.0
 
   '@electron-internal/extract-zip@1.0.11': {}
 
@@ -30833,9 +30833,6 @@ snapshots:
   '@rollup/rollup-android-x64@4.70.0':
     optional: true
 
-  '@rollup/rollup-darwin-arm64@4.60.2':
-    optional: true
-
   '@rollup/rollup-darwin-arm64@4.70.0':
     optional: true
 
@@ -31913,10 +31910,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@trigger.dev/build@4.9.3(magicast@0.3.5)(supports-color@10.2.2)(typescript@5.9.3)(zod@4.6.7)':
+  '@trigger.dev/build@4.9.10(magicast@0.3.5)(supports-color@10.2.2)(typescript@5.9.3)(zod@4.6.7)':
     dependencies:
       '@prisma/config': 6.19.2(magicast@0.3.5)
-      '@trigger.dev/core': 4.9.3(supports-color@10.2.2)(zod@4.6.7)
+      '@trigger.dev/core': 4.9.10(supports-color@10.2.2)(zod@4.6.7)
       mlly: 1.8.2
       pkg-types: 1.3.1
       tinyglobby: 0.2.17
@@ -31930,7 +31927,7 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@trigger.dev/core@4.9.3(supports-color@10.2.2)(zod@4.6.7)':
+  '@trigger.dev/core@4.9.10(supports-color@10.2.2)(zod@4.6.7)':
     dependencies:
       '@bugsnag/cuid': 3.2.1
       '@electric-sql/client': 1.3.0
@@ -31968,10 +31965,10 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@trigger.dev/schema-to-json@4.9.3(@sinclair/typebox@0.34.52)(supports-color@10.2.2)(zod@4.6.7)':
+  '@trigger.dev/schema-to-json@4.9.10(@sinclair/typebox@0.34.52)(supports-color@10.2.2)(zod@4.6.7)':
     dependencies:
       '@sodaru/yup-to-json-schema': 2.0.1
-      '@trigger.dev/core': 4.9.3(supports-color@10.2.2)(zod@4.6.7)
+      '@trigger.dev/core': 4.9.10(supports-color@10.2.2)(zod@4.6.7)
       effect: 3.22.6
       zod: 4.6.7
       zod-to-json-schema: 3.25.2(zod@4.6.7)
@@ -31982,11 +31979,11 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@trigger.dev/sdk@4.9.3(ai@6.0.316(zod@4.6.7))(react@19.3.1)(zod@4.6.7)':
+  '@trigger.dev/sdk@4.9.10(ai@6.0.316(zod@4.6.7))(react@19.3.1)(zod@4.6.7)':
     dependencies:
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/semantic-conventions': 1.41.1
-      '@trigger.dev/core': 4.9.3(supports-color@10.2.2)(zod@4.6.7)
+      '@trigger.dev/core': 4.9.10(supports-color@10.2.2)(zod@4.6.7)
       uncrypto: 0.1.3
       zod: 4.6.7
     optionalDependencies:
@@ -34061,23 +34058,6 @@ snapshots:
 
   bytestreamjs@2.0.1: {}
 
-  c12@1.11.2(magicast@0.3.5):
-    dependencies:
-      chokidar: 3.6.0
-      confbox: 0.1.8
-      defu: 6.1.7
-      dotenv: 16.6.1
-      giget: 1.2.5
-      jiti: 1.21.7
-      mlly: 1.8.2
-      ohash: 1.1.6
-      pathe: 1.1.2
-      perfect-debounce: 1.0.0
-      pkg-types: 1.3.1
-      rc9: 2.1.2
-    optionalDependencies:
-      magicast: 0.3.5
-
   c12@3.1.0(magicast@0.3.5):
     dependencies:
       chokidar: 4.0.3
@@ -34092,6 +34072,23 @@ snapshots:
       perfect-debounce: 1.0.0
       pkg-types: 2.3.0
       rc9: 2.1.2
+    optionalDependencies:
+      magicast: 0.3.5
+
+  c12@3.3.4(magicast@0.3.5):
+    dependencies:
+      chokidar: 5.0.0
+      confbox: 0.2.4
+      defu: 6.1.7
+      dotenv: 17.4.2
+      exsolve: 1.0.8
+      giget: 3.3.2
+      jiti: 2.7.0
+      ohash: 2.0.11
+      pathe: 2.0.3
+      perfect-debounce: 2.1.0
+      pkg-types: 2.3.0
+      rc9: 3.1.0
     optionalDependencies:
       magicast: 0.3.5
 
@@ -36895,16 +36892,6 @@ snapshots:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
-  giget@1.2.5:
-    dependencies:
-      citty: 0.1.6
-      consola: 3.4.2
-      defu: 6.1.7
-      node-fetch-native: 1.6.7
-      nypm: 0.5.4
-      pathe: 2.0.3
-      tar: 7.5.24
-
   giget@2.0.0:
     dependencies:
       citty: 0.1.6
@@ -36913,6 +36900,8 @@ snapshots:
       node-fetch-native: 1.6.7
       nypm: 0.6.5
       pathe: 2.0.3
+
+  giget@3.3.2: {}
 
   git-last-commit@1.0.1: {}
 
@@ -40326,8 +40315,6 @@ snapshots:
       '@octokit/types': 18.0.0
       '@octokit/webhooks': 14.3.0
 
-  ohash@1.1.6: {}
-
   ohash@2.0.11: {}
 
   on-finished@2.4.1:
@@ -40814,8 +40801,6 @@ snapshots:
 
   path-type@4.0.0: {}
 
-  pathe@1.1.2: {}
-
   pathe@2.0.3: {}
 
   pause@0.0.1: {}
@@ -40845,6 +40830,8 @@ snapshots:
   pend@1.2.0: {}
 
   perfect-debounce@1.0.0: {}
+
+  perfect-debounce@2.1.0: {}
 
   pg-boss@12.41.0(@opentelemetry/api@1.9.1):
     dependencies:
@@ -41966,6 +41953,11 @@ snapshots:
       unpipe: 1.0.0
 
   rc9@2.1.2:
+    dependencies:
+      defu: 6.1.7
+      destr: 2.0.5
+
+  rc9@3.1.0:
     dependencies:
       defu: 6.1.7
       destr: 2.0.5
@@ -43817,7 +43809,7 @@ snapshots:
 
   tree-kill@1.2.2: {}
 
-  trigger.dev@4.9.3(@cfworker/json-schema@4.1.8)(@sinclair/typebox@0.34.52)(rxjs@7.8.2)(typescript@5.9.3):
+  trigger.dev@4.9.10(@cfworker/json-schema@4.1.8)(@sinclair/typebox@0.34.52)(rxjs@7.8.2)(typescript@5.9.3):
     dependencies:
       '@babel/parser': 7.29.9
       '@clack/prompts': 0.11.0
@@ -43827,12 +43819,12 @@ snapshots:
       '@opentelemetry/api-logs': 0.219.0
       '@opentelemetry/instrumentation': 0.219.0(@opentelemetry/api@1.9.1)(supports-color@10.2.2)
       '@s2-dev/streamstore': 0.25.0(supports-color@10.2.2)
-      '@trigger.dev/build': 4.9.3(magicast@0.3.5)(supports-color@10.2.2)(typescript@5.9.3)(zod@4.6.7)
-      '@trigger.dev/core': 4.9.3(supports-color@10.2.2)(zod@4.6.7)
-      '@trigger.dev/schema-to-json': 4.9.3(@sinclair/typebox@0.34.52)(supports-color@10.2.2)(zod@4.6.7)
+      '@trigger.dev/build': 4.9.10(magicast@0.3.5)(supports-color@10.2.2)(typescript@5.9.3)(zod@4.6.7)
+      '@trigger.dev/core': 4.9.10(supports-color@10.2.2)(zod@4.6.7)
+      '@trigger.dev/schema-to-json': 4.9.10(@sinclair/typebox@0.34.52)(supports-color@10.2.2)(zod@4.6.7)
       ansi-escapes: 7.3.0
       braces: 3.0.3
-      c12: 1.11.2(magicast@0.3.5)
+      c12: 3.3.4(magicast@0.3.5)
       chalk: 5.6.2
       chokidar: 3.6.0
       cli-table3: 0.6.5
@@ -43849,6 +43841,7 @@ snapshots:
       ignore: 7.0.12
       import-in-the-middle: 3.0.1
       ini: 5.0.0
+      jiti: 2.7.0
       json-stable-stringify: 1.3.0
       jsonc-parser: 3.2.1
       magicast: 0.3.5
@@ -43867,7 +43860,7 @@ snapshots:
       std-env: 3.10.0
       strip-ansi: 7.2.0
       supports-color: 10.2.2
-      tar: 7.5.24
+      tar: 8.1.12
       tinyexec: 0.3.2
       tinyglobby: 0.2.17
       xdg-app-paths: 8.3.0
