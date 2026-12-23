@@ -14,7 +14,7 @@ import { PluginSettingsField } from '@/components/plugins/form/PluginSettingsFie
 import { GitHubOrganizationsSettings } from '@/components/settings/GitHubOrganizationsSettings';
 import { PluginDeviceAuthConnection } from '@/components/settings/PluginDeviceAuthConnection';
 import { PluginOAuthConnection } from '@/components/settings/PluginOAuthConnection';
-import { getCapabilityLabel } from '@/lib/utils/plugin-category-icons';
+import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
 
@@ -54,6 +54,7 @@ export function PluginSettingsInline({
 }: PluginSettingsInlineProps) {
     const t = useTranslations('dashboard.plugins');
     const tOnboarding = useTranslations('onboarding.plugins');
+    const { capabilityName } = usePluginNames();
     const byokTrigger = plugin.uiHints?.byok?.triggerField;
     const displaySettings = plugin.resolvedSettings || plugin.settings || {};
     const [byokRevealed, setByokRevealed] = useState(
@@ -154,6 +155,7 @@ export function PluginSettingsInline({
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
                     <span
+                        dir="auto"
                         className="text-sm font-semibold text-text dark:text-text-dark truncate"
                         title={plugin.name}
                     >
@@ -176,12 +178,15 @@ export function PluginSettingsInline({
                                 key={cap}
                                 className="text-xs px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-muted dark:text-text-muted-dark"
                             >
-                                {getCapabilityLabel(cap)}
+                                {capabilityName(cap)}
                             </span>
                         ))}
                 </div>
                 {plugin.description && (
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 line-clamp-1">
+                    <p
+                        dir="auto"
+                        className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 line-clamp-1"
+                    >
                         {plugin.description}
                     </p>
                 )}

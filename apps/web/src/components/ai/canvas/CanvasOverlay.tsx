@@ -37,7 +37,10 @@ export function CanvasOverlay() {
                 aria-label={t('region')}
             >
                 <header className="flex items-center justify-between border-b border-border px-4 py-3 dark:border-border-dark">
-                    <h2 className="truncate text-sm font-semibold text-text dark:text-text-dark">
+                    <h2
+                        dir="auto"
+                        className="truncate text-sm font-semibold text-text dark:text-text-dark"
+                    >
                         {active.title}
                     </h2>
                     <button
@@ -70,7 +73,10 @@ export function CanvasOverlay() {
 
                 <div className="flex-1 overflow-auto p-4">
                     {active.description ? (
-                        <p className="mb-3 text-xs text-text-muted dark:text-text-muted-dark">
+                        <p
+                            dir="auto"
+                            className="mb-3 text-xs text-text-muted dark:text-text-muted-dark"
+                        >
                             {active.description}
                         </p>
                     ) : null}

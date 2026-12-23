@@ -4,9 +4,12 @@ import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import type { KbMemoryHealth } from '@ever-works/contracts';
 import { BROWSER_WORKSPACE_SCOPE_HEADER } from '@/lib/workspace-scope';
 
+const page = vi.hoisted(() => ({ locale: 'en' }));
+
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}:${JSON.stringify(values)}` : key,
+    useLocale: () => page.locale,
 }));
 
 import { KbMemoryHealthPanel } from './KbMemoryHealthPanel';
@@ -52,6 +55,15 @@ describe('KbMemoryHealthPanel', () => {
         expect(screen.getByTestId('kb-memory-health-recall-value').textContent).toBe('42%');
         expect(screen.getByTestId('kb-memory-health-stale-value').textContent).toBe('25%');
         expect(screen.getByTestId('kb-memory-health-backlog-value').textContent).toBe('3');
+    });
+
+    it('writes the rates the way the language of the page does', () => {
+        page.locale = 'tr';
+        render(<KbMemoryHealthPanel initialHealth={health()} />);
+        page.locale = 'en';
+
+        expect(screen.getByTestId('kb-memory-health-recall-value').textContent).toBe('%42');
+        expect(screen.getByTestId('kb-memory-health-stale-value').textContent).toBe('%25');
     });
 
     it('renders "not measurable" — never 0% — when there is no citation signal', () => {

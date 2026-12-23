@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/navigation';
+import { keepLanguage } from '@/i18n/keep-language';
 import { LOCALES } from '@/lib/constants';
 import {
     DropdownMenu,
@@ -119,6 +120,7 @@ export function LanguageSelector({ className }: LanguageSelectorProps) {
 
     const handleLocaleChange = (newLocale: Locale) => {
         router.replace(pathname, { locale: newLocale });
+        keepLanguage(newLocale);
     };
 
     const currentLocaleName = LOCALE_NAMES[locale] || LOCALE_NAMES.en;

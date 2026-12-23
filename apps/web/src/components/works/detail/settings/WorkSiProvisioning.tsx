@@ -289,7 +289,9 @@ function SourceReview({
                                             {t(`comparison.${changes.state(item.slug)}`)}
                                         </span>
                                     )}
-                                    <span className="mt-1 block">{item.description}</span>
+                                    <span dir="auto" className="mt-1 block">
+                                        {item.description}
+                                    </span>
                                 </span>
                             </label>
                         ))}

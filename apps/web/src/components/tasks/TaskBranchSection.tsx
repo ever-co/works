@@ -321,7 +321,10 @@ function BranchPanel({ task }: { task: Task }) {
                                         data-testid={`task-linked-pr-${linked.repositoryId}`}
                                     >
                                         <div className="flex flex-wrap items-center gap-2 text-xs min-w-0">
-                                            <span className="font-mono truncate text-text dark:text-text-dark">
+                                            <span
+                                                dir="auto"
+                                                className="font-mono truncate text-text dark:text-text-dark"
+                                            >
                                                 {linked.repositoryId}
                                             </span>
                                             {linkedHref ? (

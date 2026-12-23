@@ -219,7 +219,9 @@ export function MemoryUploadsPanel() {
                             ) : (
                                 <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
                             )}
-                            <span className="truncate">{p.name}</span>
+                            <span dir="auto" className="truncate">
+                                {p.name}
+                            </span>
                             <span className={cn(p.error && 'text-danger')}>
                                 {p.error ?? t('uploading')}
                             </span>
@@ -251,7 +253,10 @@ export function MemoryUploadsPanel() {
                                 ) : (
                                     <FileText className="w-3.5 h-3.5 text-text-muted shrink-0" />
                                 )}
-                                <span className="truncate text-sm text-text dark:text-text-dark">
+                                <span
+                                    dir="auto"
+                                    className="truncate text-sm text-text dark:text-text-dark"
+                                >
                                     {item.originalFilename}
                                 </span>
                                 <span className="text-xs text-text-muted dark:text-text-muted-dark shrink-0">

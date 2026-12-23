@@ -332,7 +332,10 @@ export function NewAgentDialog({
                                 <div className="text-sm font-medium text-text dark:text-text-dark">
                                     {tpl.title}
                                 </div>
-                                <div className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2">
+                                <div
+                                    dir="auto"
+                                    className="mt-0.5 text-xs text-text-muted dark:text-text-muted-dark line-clamp-2"
+                                >
                                     {tpl.description}
                                 </div>
                             </button>

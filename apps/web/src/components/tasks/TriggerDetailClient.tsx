@@ -338,7 +338,10 @@ export function TriggerDetailClient({
                                     </Link>
                                 ) : null}
                                 {fire.reason ? (
-                                    <span className="text-text-muted dark:text-text-muted-dark">
+                                    <span
+                                        dir="auto"
+                                        className="text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {fire.reason}
                                     </span>
                                 ) : null}

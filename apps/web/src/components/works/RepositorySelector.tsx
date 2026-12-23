@@ -176,6 +176,7 @@ function RepoItem({
                         </span>
                     </div>
                     <p
+                        dir="auto"
                         className={cn(
                             'mt-1 text-[11px] leading-relaxed truncate',
                             repo.description
@@ -430,7 +431,10 @@ export function RepositorySelector({ providerId, onSelect, selectedUrl }: Reposi
                                     {t('title')}
                                 </span>
                                 {selectedRepo && (
-                                    <span className="inline-block px-1.5 py-0.5 rounded text-[12px] font-mono bg-surface dark:bg-white/5 border border-border dark:border-border-dark text-text-secondary dark:text-text-secondary-dark max-w-[320px] truncate">
+                                    <span
+                                        dir="auto"
+                                        className="inline-block px-1.5 py-0.5 rounded text-[12px] font-mono bg-surface dark:bg-white/5 border border-border dark:border-border-dark text-text-secondary dark:text-text-secondary-dark max-w-[320px] truncate"
+                                    >
                                         {selectedRepo.full_name}
                                     </span>
                                 )}

@@ -294,7 +294,10 @@ export function WorkCard({ work }: WorkCardProps) {
                         </div>
 
                         <div className="min-h-[2lh] flex items-center min-w-0">
-                            <h3 className="text-sm font-semibold text-text dark:text-text-dark line-clamp-2">
+                            <h3
+                                dir="auto"
+                                className="text-sm font-semibold text-text dark:text-text-dark line-clamp-2"
+                            >
                                 {work.name}
                             </h3>
                         </div>
@@ -309,7 +312,10 @@ export function WorkCard({ work }: WorkCardProps) {
                         <WorkKindBadge kind={work.kind} />
                         <div className="inline-flex items-center gap-1 bg-primary-400/10 dark:bg-white/10 max-w-full px-1.5 py-0.5 rounded-full">
                             <Github className="w-3 h-3 shrink-0 text-gray-600 dark:text-gray-200" />
-                            <span className="text-xs text-gray-600 dark:text-gray-200 truncate">
+                            <span
+                                dir="auto"
+                                className="text-xs text-gray-600 dark:text-gray-200 truncate"
+                            >
                                 {work.owner && (
                                     <span className="text-gray-400 dark:text-gray-400">
                                         {work.owner}/
@@ -320,7 +326,7 @@ export function WorkCard({ work }: WorkCardProps) {
                         </div>
                     </div>
 
-                    <p className="text-xs leading-4.5 line-clamp-2 min-h-[2lh]">
+                    <p dir="auto" className="text-xs leading-4.5 line-clamp-2 min-h-[2lh]">
                         {work.description ? (
                             <span className="text-text-secondary dark:text-text-secondary-dark">
                                 {markdownExcerpt(work.description)}

@@ -143,7 +143,10 @@ export function SkillShelfCard({ skill }: { skill: Skill }) {
             )}
         >
             <div className="flex items-start justify-between gap-2">
-                <h3 className="min-w-0 truncate text-sm font-semibold text-text dark:text-text-dark">
+                <h3
+                    dir="auto"
+                    className="min-w-0 truncate text-sm font-semibold text-text dark:text-text-dark"
+                >
                     <Link href={ROUTES.DASHBOARD_SKILL(skill.id)} className="hover:underline">
                         {skill.title}
                     </Link>
@@ -182,7 +185,10 @@ export function SkillShelfCard({ skill }: { skill: Skill }) {
                 </div>
             </div>
 
-            <p className="mt-1.5 line-clamp-2 min-h-8 text-xs text-text-muted dark:text-text-muted-dark">
+            <p
+                dir="auto"
+                className="mt-1.5 line-clamp-2 min-h-8 text-xs text-text-muted dark:text-text-muted-dark"
+            >
                 {skill.description}
             </p>
 
@@ -200,7 +206,10 @@ export function SkillShelfCard({ skill }: { skill: Skill }) {
             ) : null}
 
             <div className="mt-2 flex min-w-0 items-center gap-2">
-                <span className="min-w-0 truncate font-mono text-[10px] text-text-muted dark:text-text-muted-dark">
+                <span
+                    dir="auto"
+                    className="min-w-0 truncate font-mono text-[10px] text-text-muted dark:text-text-muted-dark"
+                >
                     {skill.slug}
                 </span>
                 {skill.invocationSlug ? (

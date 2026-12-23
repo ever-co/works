@@ -117,7 +117,10 @@ export function TaskDecisionConflicts({
                                     </span>
                                 )}
                                 {conflict.rationale ? (
-                                    <p className="mt-0.5 text-xs text-text-secondary dark:text-text-secondary-dark/80">
+                                    <p
+                                        dir="auto"
+                                        className="mt-0.5 text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                                    >
                                         {conflict.rationale}
                                     </p>
                                 ) : null}

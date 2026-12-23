@@ -10,28 +10,30 @@ import {
     useMemo,
 } from 'react';
 import { useChat, type UIMessage } from '@ai-sdk/react';
-import { DefaultChatTransport } from 'ai';
+import { DefaultChatTransport, generateId } from 'ai';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import type { ProviderOption } from '@/lib/api/types-only';
 import { getGlobalFormSchema } from '@/app/actions/dashboard/generator-form';
 import { resolveEffectiveDefault } from '@ever-works/plugin';
-import {
-    attachmentUploadIds,
-    formatAttachmentsBlock,
-    type ChatAttachmentRef,
-} from '@/lib/ai/attachments';
+import { attachmentUploadIds, type ChatAttachmentRef } from '@/lib/ai/attachments';
 import { toast } from 'sonner';
 import { DEFAULT_AI_PROVIDER } from '@/lib/constants';
 import { useLocalStorage } from '@/lib/hooks/use-local-storage';
 import { applyBrowserWorkspaceScope } from '@/lib/api/browser-api';
+import { createChatConversation } from '@/lib/api/chat-conversation.client';
+import {
+    toUserMessage,
+    useWaitingMessages,
+    type OutgoingMessage,
+    type UnsentMessage,
+} from './use-waiting-messages';
 
 import type { ConversationSummary } from '@/lib/api/conversations';
 import type { ConversationContextType } from '@ever-works/contracts';
 import {
     listConversations,
     getConversation,
-    createConversation,
     deleteConversation,
     updateConversationModel,
 } from '@/app/actions/dashboard/conversations';
@@ -153,6 +155,9 @@ interface ChatContextValue {
      * unchanged — only the composer passes them.
      */
     sendMessage: (text: string, attachments?: ReadonlyArray<ChatAttachmentRef>) => void;
+    /** A message that could not go out. The composer takes it back, so nothing typed is lost. */
+    unsent: UnsentMessage | null;
+    takeUnsent: () => void;
     resetChat: () => void;
     providers: ProviderOption[];
     selectedProvider: string;
@@ -488,65 +493,117 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
         refreshConversations();
     }, [refreshConversations]);
 
+    const { waiting, unsent, hold, release, giveBack, giveAllBack, takeUnsent } =
+        useWaitingMessages();
+
+    // Shared by every message that is sent before the conversation exists, so they all
+    // end up in the same one.
+    const startRef = useRef<Promise<void> | null>(null);
+    const startConversation = useCallback(
+        ({ text, attachments }: OutgoingMessage): Promise<void> => {
+            // Title from the TEXT only. A conversation titled after a
+            // filename tells the user nothing useful in the history
+            // list, and the attachment block is machine-shaped.
+            const seed = text || attachments[0]?.name || '';
+            const normalised = seed.replace(/\s+/g, ' ').trim();
+            const title =
+                normalised.length <= 60 ? normalised : normalised.substring(0, 57) + '...';
+            // The seed becomes the new thread's own pin, stamped on the
+            // row at creation so it survives a reload on any device.
+            const modelPin = selectedModelRef.current;
+            startRef.current ??= createChatConversation({
+                providerId: selectedProviderRef.current,
+                title,
+                model: modelPin ?? undefined,
+            })
+                .then((conv) => {
+                    const openedAnother = conversationIdRef.current !== null;
+                    if (openedAnother) return;
+                    setThreadModel(modelPin);
+                    updateConversationId(conv.id);
+                })
+                .finally(() => {
+                    startRef.current = null;
+                });
+            return startRef.current;
+        },
+        [updateConversationId],
+    );
+
+    // The fenced block is what the MODEL sees; `attachmentIds` is
+    // what the PLATFORM sees. Sending both means the server never
+    // has to re-parse a model-facing string to recover ids — the
+    // block can change wording freely without breaking tool calls.
+    const postMessage = useCallback(
+        (message: OutgoingMessage): Promise<void> =>
+            chatRef.current.sendMessage(toUserMessage(message), {
+                body: {
+                    providerOverride: selectedProviderRef.current,
+                    // Omitted (not sent as null) when unpinned: the route
+                    // schema treats absence as "let the provider resolve
+                    // its configured model", which is exactly the
+                    // `'auto'` path the engine already understood.
+                    ...(selectedModelRef.current ? { model: selectedModelRef.current } : {}),
+                    conversationId: conversationIdRef.current,
+                    currentPageUrl: pathnameRef.current,
+                    locale,
+                    attachmentIds: attachmentUploadIds(message.attachments),
+                },
+            }),
+        [locale],
+    );
+
+    /** The last message in the row. The next one goes out after the answer to it. */
+    const lastTurnRef = useRef<Promise<void> | null>(null);
+    const sendInTurn = useCallback(
+        async (message: OutgoingMessage, turnBefore: Promise<void> | null) => {
+            try {
+                if (!conversationIdRef.current) await startConversation(message);
+                await turnBefore;
+            } catch {
+                if (giveBack(message)) toast.error(t('errors.unableToSend'));
+                return;
+            }
+            if (release(message)) await postMessage(message);
+        },
+        [t, giveBack, release, postMessage, startConversation],
+    );
+
     const sendMessage = useCallback(
-        async (text: string, attachments?: ReadonlyArray<ChatAttachmentRef>) => {
+        (text: string, attachments?: ReadonlyArray<ChatAttachmentRef>) => {
             const refs = attachments ?? [];
             // A message carrying only files is legitimate — "here, look at
             // this" — so an empty string is allowed when attachments exist.
             if (!text.trim() && refs.length === 0) return;
 
-            if (!conversationIdRef.current) {
-                try {
-                    // Title from the TEXT only. A conversation titled after a
-                    // filename tells the user nothing useful in the history
-                    // list, and the attachment block is machine-shaped.
-                    const seed = text.trim() || refs[0]?.name || '';
-                    const normalised = seed.replace(/\s+/g, ' ').trim();
-                    const title =
-                        normalised.length <= 60 ? normalised : normalised.substring(0, 57) + '...';
-                    // The seed becomes the new thread's own pin, stamped on the
-                    // row at creation so it survives a reload on any device.
-                    const modelPin = selectedModelRef.current;
-                    const conv = await createConversation(
-                        selectedProviderRef.current,
-                        title,
-                        modelPin ?? undefined,
-                    );
-                    setThreadModel(modelPin);
-                    updateConversationId(conv.id);
-                } catch {
-                    toast.error(t('errors.unableToSend'));
-                    return;
-                }
+            const message: OutgoingMessage = {
+                id: generateId(),
+                text: text.trim(),
+                attachments: refs,
+            };
+            const someoneWaits = lastTurnRef.current !== null;
+            if (conversationIdRef.current && !someoneWaits) {
+                void postMessage(message);
+                return;
             }
 
-            // The fenced block is what the MODEL sees; `attachmentIds` is
-            // what the PLATFORM sees. Sending both means the server never
-            // has to re-parse a model-facing string to recover ids — the
-            // block can change wording freely without breaking tool calls.
-            const body = text.trim() + formatAttachmentsBlock(refs);
-            chatRef.current.sendMessage(
-                { text: body },
-                {
-                    body: {
-                        providerOverride: selectedProviderRef.current,
-                        // Omitted (not sent as null) when unpinned: the route
-                        // schema treats absence as "let the provider resolve
-                        // its configured model", which is exactly the
-                        // `'auto'` path the engine already understood.
-                        ...(selectedModelRef.current ? { model: selectedModelRef.current } : {}),
-                        conversationId: conversationIdRef.current,
-                        currentPageUrl: pathnameRef.current,
-                        locale,
-                        attachmentIds: attachmentUploadIds(refs),
-                    },
-                },
-            );
+            hold(message);
+            const turn = sendInTurn(message, lastTurnRef.current).finally(() => {
+                if (lastTurnRef.current === turn) lastTurnRef.current = null;
+            });
+            lastTurnRef.current = turn;
         },
-        [locale, t, updateConversationId],
+        [hold, postMessage, sendInTurn],
     );
 
+    const stop = useCallback(() => {
+        giveAllBack();
+        void chatRef.current.stop();
+    }, [giveAllBack]);
+
     const resetChat = useCallback(() => {
+        giveAllBack();
+        lastTurnRef.current = null;
         chatRef.current.setMessages([]);
         // Carry the pin forward into the seed so "New chat" continues on the
         // model the user was just working with, instead of snapping back to
@@ -555,10 +612,12 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
         setThreadModel(null);
         updateConversationId(null);
         refreshConversations();
-    }, [refreshConversations, setSeedModel, updateConversationId]);
+    }, [giveAllBack, refreshConversations, setSeedModel, updateConversationId]);
 
     const loadConversation = useCallback(
         async (id: string) => {
+            giveAllBack();
+            lastTurnRef.current = null;
             try {
                 const conv = await getConversation(id);
                 updateConversationId(conv.id);
@@ -584,7 +643,7 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
                 toast.error(t('errors.unableToSend'));
             }
         },
-        [t, updateConversationId, setSelectedProvider],
+        [t, giveAllBack, updateConversationId, setSelectedProvider],
     );
 
     const deleteConv = useCallback(
@@ -657,15 +716,26 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
         [setSeedModel, persistModelPin],
     );
 
+    const messages = useMemo(() => {
+        const inThread = new Set(chat.messages.map((message) => message.id));
+        const ahead = waiting.filter((message) => !inThread.has(message.id));
+        if (ahead.length === 0) return chat.messages;
+        return [...chat.messages, ...ahead.map(toUserMessage)];
+    }, [chat.messages, waiting]);
+    const isIdle = chat.status === 'ready' || chat.status === 'error';
+    const status = waiting.length > 0 && isIdle ? 'submitted' : chat.status;
+
     const value: ChatContextValue = useMemo(
         () => ({
-            messages: chat.messages,
+            messages,
             setMessages: chat.setMessages,
-            status: chat.status,
+            status,
             error: chat.error,
-            stop: chat.stop,
+            stop,
             regenerate: chat.regenerate,
             sendMessage,
+            unsent,
+            takeUnsent,
             resetChat,
             providers,
             selectedProvider,
@@ -687,12 +757,14 @@ export function ChatProvider({ children }: { children: React.ReactNode }) {
             updateNamedConversation,
         }),
         [
-            chat.messages,
+            messages,
             chat.setMessages,
-            chat.status,
+            status,
             chat.error,
-            chat.stop,
+            stop,
             chat.regenerate,
+            unsent,
+            takeUnsent,
             sendMessage,
             resetChat,
             providers,

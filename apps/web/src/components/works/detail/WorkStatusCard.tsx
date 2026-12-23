@@ -3,11 +3,12 @@
 import { useState } from 'react';
 import { Work } from '@/lib/api/types-only';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import { getGenerationStatusConfig } from '@/lib/utils/generation-status';
 import { Button } from '@/components/ui/button';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { GenerateStatusType } from '@/lib/api/enums';
 import { getStepProgress, getStepText, getItemsProcessedText } from '@/lib/utils/generator-steps';
 import { Terminal } from 'lucide-react';
@@ -24,6 +25,7 @@ export function WorkStatusCard({ work }: WorkStatusCardProps) {
     const router = useRouter();
     const t = useTranslations('dashboard.workDetail.statusCard');
     const tProgress = useTranslations('dashboard.workDetail.progress');
+    const locale = useLocale();
     const [showLogs, setShowLogs] = useState(false);
     const { work: syncedWork } = useWorkDetail();
     const currentWork = syncedWork.id === work.id ? syncedWork : work;
@@ -107,7 +109,7 @@ export function WorkStatusCard({ work }: WorkStatusCardProps) {
                             <div className="flex items-center justify-between text-xs text-text-muted dark:text-text-muted-dark mb-1">
                                 <span>{t('generating.processing')}</span>
                                 <span className="font-medium tabular-nums">
-                                    {progressPercentage}%
+                                    {percentText(progressPercentage, locale)}
                                 </span>
                             </div>
                             {/* Progress bar — same palette as GenerationProgress */}

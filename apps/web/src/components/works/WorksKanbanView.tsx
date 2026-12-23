@@ -152,11 +152,17 @@ function KanbanCard({ work, col }: KanbanCardProps) {
             {/* Header row */}
             <div className="flex items-start gap-2.5">
                 <div className="flex-1 min-w-0">
-                    <h4 className="text-xs font-semibold text-text dark:text-text-dark leading-snug line-clamp-2">
+                    <h4
+                        dir="auto"
+                        className="text-xs font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
+                    >
                         {work.name}
                     </h4>
                     {work.slug && (
-                        <p className="text-[10px] text-text-muted dark:text-text-muted-dark mt-0.5 truncate">
+                        <p
+                            dir="auto"
+                            className="text-[10px] text-text-muted dark:text-text-muted-dark mt-0.5 truncate"
+                        >
                             {work.owner ? `${work.owner}/` : ''}
                             {work.slug}
                         </p>
@@ -169,7 +175,10 @@ function KanbanCard({ work, col }: KanbanCardProps) {
 
             {/* Description */}
             {work.description ? (
-                <p className="text-[11px] leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-2">
+                <p
+                    dir="auto"
+                    className="text-[11px] leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-2"
+                >
                     {markdownExcerpt(work.description)}
                 </p>
             ) : (

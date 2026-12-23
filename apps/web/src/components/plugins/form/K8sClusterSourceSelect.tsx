@@ -94,7 +94,7 @@ export function K8sClusterSourceSelect({
                 ))}
             </Select>
             {selected?.description && (
-                <p className="text-xs text-text-muted dark:text-text-muted-dark">
+                <p dir="auto" className="text-xs text-text-muted dark:text-text-muted-dark">
                     {selected.description}
                 </p>
             )}

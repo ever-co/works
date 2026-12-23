@@ -4,6 +4,12 @@ import { describeAreaStrings } from './area-strings';
 describeAreaStrings({
     name: 'Plugin settings',
     root: 'dashboard.plugins',
+    sameInEveryLocale: [
+        'categories.mcp',
+        'capabilities.git-provider',
+        'capabilities.lfs',
+        'capabilities.dns',
+    ],
     sameAsEnglishIn: {
         title: ['de', 'fr', 'pt'],
         system: ['de', 'pl'],
@@ -29,13 +35,33 @@ describeAreaStrings({
             'zh',
         ],
         'categories.screenshot': ['de', 'it'],
-        'categories.ai': ['bg', 'id', 'ja', 'ko', 'nl', 'pl', 'th', 'vi', 'zh'],
+        'categories.ai': [
+            'bg',
+            'he',
+            'hi',
+            'id',
+            'it',
+            'ja',
+            'ko',
+            'nl',
+            'pl',
+            'th',
+            'tr',
+            'vi',
+            'zh',
+        ],
         'categories.deployment': ['nl'],
         'categories.pipeline': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pt', 'vi'],
         'modelSelect.context': ['es', 'fr', 'he', 'id', 'it', 'ja', 'nl', 'pt', 'th', 'tr', 'vi'],
         'settingsField.personalAccount': ['es'],
+        'capabilities.screenshot': ['de', 'it', 'nl'],
+        'capabilities.pipeline': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pt', 'th', 'vi'],
+        'capabilities.build': ['de', 'fr', 'id', 'it', 'nl', 'pt'],
+        'capabilities.deployment': ['id', 'nl'],
+        'capabilities.database': ['it', 'nl'],
+        'capabilities.connector': ['nl'],
     },
-    leafCount: 149,
+    leafCount: 208,
 });
 
 describeAreaStrings({

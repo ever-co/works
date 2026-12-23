@@ -10,6 +10,7 @@ import {
     IsIn,
 } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
+import { EMAIL_LOCALES, type EmailLocale } from '../../mail/email-locale';
 
 export class UpdateProfileDto {
     @ApiPropertyOptional({ description: 'New username', example: 'johndoe', minLength: 3 })
@@ -87,4 +88,14 @@ export class UpdateProfileDto {
     @IsIn(['off', 'daily', 'weekly'])
     @IsOptional()
     digestFrequency?: 'off' | 'daily' | 'weekly';
+
+    @ApiPropertyOptional({
+        description:
+            'The language the e-mails to this account are written in, one of the languages ' +
+            'of the web app. The web app sends it when the person changes the language.',
+        enum: EMAIL_LOCALES,
+    })
+    @IsIn(EMAIL_LOCALES)
+    @IsOptional()
+    locale?: EmailLocale;
 }

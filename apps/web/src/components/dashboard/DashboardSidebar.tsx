@@ -632,10 +632,16 @@ export function DashboardSidebar({
                                         </ConditionalTooltip>
                                         {!isCollapsed && (
                                             <div className="flex-1 min-w-0 text-start">
-                                                <p className="text-sm font-medium text-text dark:text-text-dark truncate">
+                                                <p
+                                                    dir="auto"
+                                                    className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                                >
                                                     {user.username}
                                                 </p>
-                                                <p className="text-xs text-text-muted dark:text-text-muted-dark truncate">
+                                                <p
+                                                    dir="auto"
+                                                    className="text-xs text-text-muted dark:text-text-muted-dark truncate"
+                                                >
                                                     {user.email}
                                                 </p>
                                             </div>
@@ -656,8 +662,13 @@ export function DashboardSidebar({
                                     className="w-56 bg-white"
                                 >
                                     <DropdownMenuLabel className="cursor-pointer px-3 rounded-md hover:bg-surface-tertiary/50 dark:hover:bg-card-primary-dark">
-                                        <p className="truncate">{user.username}</p>
-                                        <p className="text-xs font-normal text-text-muted dark:text-text-muted-dark truncate">
+                                        <p dir="auto" className="truncate">
+                                            {user.username}
+                                        </p>
+                                        <p
+                                            dir="auto"
+                                            className="text-xs font-normal text-text-muted dark:text-text-muted-dark truncate"
+                                        >
                                             {user.email}
                                         </p>
                                     </DropdownMenuLabel>
@@ -842,10 +853,16 @@ export function DashboardSidebar({
                                     </div>
                                     {!isCollapsed && (
                                         <div className="flex-1 min-w-0 text-start">
-                                            <p className="text-sm font-medium text-text dark:text-text-dark truncate">
+                                            <p
+                                                dir="auto"
+                                                className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                            >
                                                 {user.username}
                                             </p>
-                                            <p className="text-xs text-text-muted dark:text-text-muted-dark truncate">
+                                            <p
+                                                dir="auto"
+                                                className="text-xs text-text-muted dark:text-text-muted-dark truncate"
+                                            >
                                                 {user.email}
                                             </p>
                                         </div>

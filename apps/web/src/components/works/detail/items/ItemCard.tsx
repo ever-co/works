@@ -98,13 +98,19 @@ const ItemCardList = memo(function ItemCardList({
                     {isFeatured && (
                         <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
                     )}
-                    <span className="font-medium text-sm text-text dark:text-text-dark truncate">
+                    <span
+                        dir="auto"
+                        className="font-medium text-sm text-text dark:text-text-dark truncate"
+                    >
                         {item.name}
                     </span>
                     <ItemHealthBadge item={item} />
                 </div>
                 {item.description && (
-                    <p className="text-xs text-text-secondary dark:text-text-secondary-dark truncate mt-0.5 mr-10">
+                    <p
+                        dir="auto"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark truncate mt-0.5 mr-10"
+                    >
                         {item.description}
                     </p>
                 )}
@@ -119,7 +125,10 @@ const ItemCardList = memo(function ItemCardList({
                     </span>
                 )}
                 {categoryName && (
-                    <span className="px-1.5 py-0.5 text-[11px] rounded-full bg-primary/10 text-primary font-medium truncate max-w-[120px]">
+                    <span
+                        dir="auto"
+                        className="px-1.5 py-0.5 text-[11px] rounded-full bg-primary/10 text-primary font-medium truncate max-w-[120px]"
+                    >
                         {categoryName}
                     </span>
                 )}
@@ -189,7 +198,10 @@ const ItemCardGrid = memo(function ItemCardGrid({
                     {isFeatured && (
                         <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
                     )}
-                    <h4 className="font-semibold text-sm text-text dark:text-text-dark truncate leading-snug">
+                    <h4
+                        dir="auto"
+                        className="font-semibold text-sm text-text dark:text-text-dark truncate leading-snug"
+                    >
                         {item.name}
                     </h4>
                     <ItemHealthBadge item={item} />
@@ -206,7 +218,10 @@ const ItemCardGrid = memo(function ItemCardGrid({
 
             {/* Description */}
             {item.description && (
-                <p className="text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-3 flex-1 leading-relaxed">
+                <p
+                    dir="auto"
+                    className="text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-3 flex-1 leading-relaxed"
+                >
                     {item.description}
                 </p>
             )}
@@ -220,7 +235,10 @@ const ItemCardGrid = memo(function ItemCardGrid({
                         </span>
                     )}
                     {categoryName && (
-                        <span className="px-2 py-0.5 text-[11px] rounded-full bg-primary/10 text-primary font-medium truncate max-w-[120px]">
+                        <span
+                            dir="auto"
+                            className="px-2 py-0.5 text-[11px] rounded-full bg-primary/10 text-primary font-medium truncate max-w-[120px]"
+                        >
                             {categoryName}
                         </span>
                     )}

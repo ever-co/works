@@ -5,6 +5,7 @@ import {
     dialogFromRefusal,
     fieldsForDialog,
     formatBytes,
+    formatPercent,
     formatRuntime,
     isDangerDialog,
     rootRequiredFrom,
@@ -105,6 +106,9 @@ describe('formatting', () => {
         expect(formatBytes(1.2 * 1024 ** 3, 'en')).toBe('1.2 GB');
         expect(formatBytes(null, 'en')).toBe('—');
         expect(formatBytes(1.2 * 1024 ** 3, 'fr')).toBe('1,2 Go');
+        expect(formatPercent(97, 'en')).toBe('97.0%');
+        expect(formatPercent(0.34, 'de')).toBe('0,3\u00a0%');
+        expect(formatPercent(null, 'de')).toBe('—');
         expect(formatRuntime(724, 'en')).toBe('12:04');
         expect(formatRuntime(3 * 86400, 'en')).toBe('3 d');
     });

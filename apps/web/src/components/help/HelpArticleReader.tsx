@@ -272,7 +272,9 @@ export function HelpArticleReader({
                 />
             ) : (
                 <div className="space-y-3 text-sm text-text-secondary dark:text-text-secondary-dark">
-                    <p lang="en">{article.summary}</p>
+                    <p dir="auto" lang="en">
+                        {article.summary}
+                    </p>
                     {body.status === 'loading' ? (
                         <p
                             role="status"

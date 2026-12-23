@@ -114,7 +114,10 @@ export function FeedRow({ entry, workId }: FeedRowProps) {
             <IconForSource source={entry.source} />
             <div className="flex-1 min-w-0">
                 <div className="flex items-baseline gap-2 flex-wrap">
-                    <span className="text-sm font-medium text-text dark:text-text-dark truncate">
+                    <span
+                        dir="auto"
+                        className="text-sm font-medium text-text dark:text-text-dark truncate"
+                    >
                         {entry.summary}
                     </span>
                     {relative && (

@@ -19,6 +19,7 @@ describeAreaStrings({
         'values.info': ['de', 'fr', 'id', 'nl'],
         'values.false': ['es', 'it'],
         'values.error': ['es'],
+        'values.system': ['de', 'pl'],
         'domainTypes.software': ['de', 'es', 'it', 'nl', 'pt'],
         'domainTypes.general': ['es'],
         'domainTypes.services': ['fr'],
@@ -27,7 +28,7 @@ describeAreaStrings({
     },
     numericValues: { count: 3 },
     requirePluralForms: true,
-    leafCount: 117,
+    leafCount: 123,
 });
 
 describeAreaStrings({

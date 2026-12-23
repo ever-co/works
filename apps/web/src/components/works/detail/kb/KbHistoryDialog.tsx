@@ -197,7 +197,7 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                                                 <span className="font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
                                                     {shortSha}
                                                 </span>
-                                                <span className="grow truncate">
+                                                <span dir="auto" className="grow truncate">
                                                     {commit.message}
                                                 </span>
                                             </div>

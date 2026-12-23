@@ -20,6 +20,7 @@ import {
     navigateToWorkspaceDashboard,
     persistActiveOrganization,
 } from '@/lib/workspace-navigation';
+import { showWorkspaceSwitch } from '@/lib/workspace-switch-notice';
 import { UpgradeOrCreateDialog } from './UpgradeOrCreateDialog';
 
 const MAX_NAME_LENGTH = 200;
@@ -57,6 +58,7 @@ export interface RegisterCompanyDialogProps {
  */
 export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDialogProps) {
     const t = useTranslations('organizations.registerCompany');
+    const tSwitcher = useTranslations('organizations.switcher');
     const { organizations, isLoading, error: orgsError, mutate } = useOrganizations();
 
     const [name, setName] = useState('');
@@ -170,6 +172,7 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
             } else {
                 await persistActiveOrganization(org.slug);
                 onOpenChange(false);
+                showWorkspaceSwitch(tSwitcher('switching', { name: org.displayName ?? org.slug }));
                 navigateToWorkspaceDashboard({ kind: 'organization', slug: org.slug });
             }
         } catch (err) {
@@ -200,10 +203,13 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
             setShowUpgradeDialog(false);
             setCreatedOrg(null);
             onOpenChange(false);
+            showWorkspaceSwitch(
+                tSwitcher('switching', { name: target.displayName ?? target.slug }),
+            );
             navigateToWorkspaceDashboard({ kind: 'organization', slug: target.slug });
             if (didUpgrade) void mutate();
         },
-        [createdOrg, mutate, onOpenChange, t],
+        [createdOrg, mutate, onOpenChange, t, tSwitcher],
     );
 
     const showCreatePanel = !showUpgradeDialog;

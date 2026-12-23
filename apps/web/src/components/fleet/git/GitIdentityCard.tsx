@@ -69,7 +69,7 @@ export function GitIdentityCard({
                 <>
                     <dl className="grid grid-cols-[6rem_1fr_auto] gap-x-3 gap-y-1.5 text-sm">
                         <dt className="text-text-muted">{t('card.name')}</dt>
-                        <dd className="truncate" data-testid="fleet-git-identity-name">
+                        <dd dir="auto" className="truncate" data-testid="fleet-git-identity-name">
                             {valueOf(state.identity.name)}
                         </dd>
                         <dd>
@@ -77,6 +77,7 @@ export function GitIdentityCard({
                         </dd>
                         <dt className="text-text-muted">{t('card.email')}</dt>
                         <dd
+                            dir="auto"
                             className="truncate font-mono text-xs"
                             data-testid="fleet-git-identity-email"
                         >
@@ -86,7 +87,7 @@ export function GitIdentityCard({
                             <Mark ok={state.identity.email.set} />
                         </dd>
                         <dt className="text-text-muted">{t('card.helper')}</dt>
-                        <dd className="truncate">
+                        <dd dir="auto" className="truncate">
                             {state.identity.helper.value ??
                                 (state.identity.helper.present ? t('card.set') : t('card.none'))}
                         </dd>

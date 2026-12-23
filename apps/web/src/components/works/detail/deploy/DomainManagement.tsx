@@ -213,7 +213,10 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                 >
                                     <div className="flex items-center justify-between p-3">
                                         <div className="flex items-center gap-2 min-w-0">
-                                            <span className="text-sm text-text dark:text-text-dark font-medium truncate">
+                                            <span
+                                                dir="auto"
+                                                className="text-sm text-text dark:text-text-dark font-medium truncate"
+                                            >
                                                 {domain.name}
                                             </span>
                                             {isVercelAutoAssigned(domain.name) ? (
@@ -301,13 +304,16 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                                 <span className="font-mono text-xs px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark">
                                                                     {v.type}
                                                                 </span>
-                                                                <span>{v.reason}</span>
+                                                                <span dir="auto">{v.reason}</span>
                                                             </div>
                                                             <div className="grid grid-cols-[auto_1fr_auto] gap-2 items-center font-mono text-xs bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded p-2">
                                                                 <span className="text-text-muted dark:text-text-muted-dark">
                                                                     {t('dnsName')}
                                                                 </span>
-                                                                <span className="truncate">
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="truncate"
+                                                                >
                                                                     {v.domain}
                                                                 </span>
                                                                 <button
@@ -322,7 +328,10 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                                 <span className="text-text-muted dark:text-text-muted-dark">
                                                                     {t('dnsValue')}
                                                                 </span>
-                                                                <span className="truncate">
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="truncate"
+                                                                >
                                                                     {v.value}
                                                                 </span>
                                                                 <button

@@ -71,7 +71,11 @@ export function TaskRunChip({ task }: { task: Task }) {
         >
             <span className={cn('w-1.5 h-1.5 rounded-full shrink-0', dot)} aria-hidden="true" />
             <span className="font-medium uppercase tracking-wide shrink-0">{statusLabel}</span>
-            {run.currentActivity ? <span className="truncate">{run.currentActivity}</span> : null}
+            {run.currentActivity ? (
+                <span dir="auto" className="truncate">
+                    {run.currentActivity}
+                </span>
+            ) : null}
             {run.totalTokens != null && (
                 <span
                     className="font-mono shrink-0"

@@ -273,6 +273,7 @@ export function KbCitationHover({
                                     {resolvedDoc.class}
                                 </span>
                                 <span
+                                    dir="auto"
                                     data-testid="kb-citation-popover-path"
                                     className="truncate font-mono"
                                 >
@@ -280,6 +281,7 @@ export function KbCitationHover({
                                 </span>
                             </div>
                             <div
+                                dir="auto"
                                 data-testid="kb-citation-popover-snippet"
                                 className="text-text-secondary dark:text-text-secondary-dark/80 mt-2 line-clamp-4 whitespace-pre-wrap"
                             >

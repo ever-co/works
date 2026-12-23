@@ -302,7 +302,10 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                         <span data-testid={`kb-review-row-${doc.id}-created`}>{createdAt}</span>
                     </div>
                     {doc.description ? (
-                        <p className="mt-1 line-clamp-2 text-xs text-text-secondary dark:text-text-secondary-dark/80">
+                        <p
+                            dir="auto"
+                            className="mt-1 line-clamp-2 text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                        >
                             {doc.description}
                         </p>
                     ) : null}

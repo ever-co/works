@@ -847,7 +847,10 @@ export function IdeaDetailClient({
                                                     className="w-3.5 h-3.5 text-text-secondary dark:text-text-secondary-dark"
                                                 />
                                             </span>
-                                            <span className="min-w-0 flex-1 truncate text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors">
+                                            <span
+                                                dir="auto"
+                                                className="min-w-0 flex-1 truncate text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors"
+                                            >
                                                 {row.label}
                                             </span>
                                             <span
@@ -916,7 +919,10 @@ export function IdeaDetailClient({
                                                     isAssigned && 'pe-11',
                                                 )}
                                             >
-                                                <span className="min-w-0 flex-1 truncate text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors">
+                                                <span
+                                                    dir="auto"
+                                                    className="min-w-0 flex-1 truncate text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors"
+                                                >
                                                     {agent.name}
                                                 </span>
                                                 <span className="shrink-0 rounded-full border border-border dark:border-border-dark px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-text-muted dark:text-text-muted-dark">
@@ -1075,7 +1081,10 @@ export function IdeaDetailClient({
                                 <dt className="text-text-muted dark:text-text-muted-dark">
                                     {tDetail('meta.source')}
                                 </dt>
-                                <dd className="min-w-0 truncate font-medium text-text dark:text-text-dark">
+                                <dd
+                                    dir="auto"
+                                    className="min-w-0 truncate font-medium text-text dark:text-text-dark"
+                                >
                                     {idea.source}
                                 </dd>
                             </div>
@@ -1083,7 +1092,10 @@ export function IdeaDetailClient({
                                 <dt className="text-text-muted dark:text-text-muted-dark">
                                     {tDetail('meta.slug')}
                                 </dt>
-                                <dd className="min-w-0 truncate font-mono text-text dark:text-text-dark">
+                                <dd
+                                    dir="auto"
+                                    className="min-w-0 truncate font-mono text-text dark:text-text-dark"
+                                >
                                     {idea.slugSuggestion}
                                 </dd>
                             </div>

@@ -30,6 +30,15 @@ describe('buildEndpoint', () => {
         ).toBe('/tasks?status=open&page=2');
     });
 
+    it('sends a list as one key per value', () => {
+        expect(
+            buildEndpoint({
+                path: '/api/me/work-proposals',
+                query: { statuses: ['pending', '', 'failed'] },
+            }),
+        ).toBe('/me/work-proposals?statuses=pending&statuses=failed');
+    });
+
     it('leaves non-/api paths intact (e.g. /admin)', () => {
         expect(buildEndpoint({ path: '/admin/usage' })).toBe('/admin/usage');
     });

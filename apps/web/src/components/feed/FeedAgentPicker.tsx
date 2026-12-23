@@ -96,7 +96,10 @@ export function FeedAgentPicker({
                                                 onChange={() => onToggle(actor.agentId)}
                                                 className="h-4 w-4"
                                             />
-                                            <span className="min-w-0 flex-1 truncate text-text dark:text-text-dark">
+                                            <span
+                                                dir="auto"
+                                                className="min-w-0 flex-1 truncate text-text dark:text-text-dark"
+                                            >
                                                 {actor.label}
                                             </span>
                                             {statusKey ? (

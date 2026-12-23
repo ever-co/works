@@ -77,6 +77,7 @@ export function MissionTasksOnWorksPanel({ missionId }: { missionId: string }) {
                             data-testid="mission-task-row"
                         >
                             <Link
+                                dir="auto"
                                 href={`/tasks/${task.id}`}
                                 className="truncate font-medium text-text hover:text-primary hover:underline dark:text-text-dark"
                             >

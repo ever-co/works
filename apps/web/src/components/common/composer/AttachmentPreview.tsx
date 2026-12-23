@@ -166,7 +166,11 @@ export function AttachmentPreview({
         >
             <div className="flex items-center gap-3 px-4 py-3 text-white">
                 <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium" title={current.displayName}>
+                    <p
+                        dir="auto"
+                        className="truncate text-sm font-medium"
+                        title={current.displayName}
+                    >
                         {current.displayName}
                     </p>
                     <p className="text-[11px] text-white/60">

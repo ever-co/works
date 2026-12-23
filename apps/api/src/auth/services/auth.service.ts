@@ -650,6 +650,12 @@ export class AuthService {
         return await this.userRepository.findById(userId);
     }
 
+    /** The language stored for the account at this address, for e-mails others send to it. */
+    async storedLocaleOf(email: string): Promise<string | null> {
+        const account = await this.userRepository.findByEmail(email);
+        return account?.locale ?? null;
+    }
+
     /**
      * 1f — Magic-link issuance. Always returns the same response body
      * regardless of whether the email exists, so a caller cannot use
@@ -912,6 +918,8 @@ export class AuthService {
         // value to 'off' | 'daily' | 'weekly'.
         if (typeof updateData.digestFrequency === 'string')
             updateFields.digestFrequency = updateData.digestFrequency;
+        // The DTO's @IsIn already limited it to a language the e-mails are written in.
+        if (typeof updateData.locale === 'string') updateFields.locale = updateData.locale;
 
         await this.userRepository.update(userId, updateFields);
 

@@ -6,6 +6,7 @@ import { SkillRepository } from '../database/repositories/skill.repository';
 import { SkillBindingRepository } from '../database/repositories/skill-binding.repository';
 import { SkillFileRepository } from '../database/repositories/skill-file.repository';
 import { TaskRepository } from '../database/repositories/task.repository';
+import type { TaskChatMessage } from '../entities/task-chat-message.entity';
 import {
     TaskAssigneeRepository,
     TaskReviewerRepository,
@@ -160,9 +161,7 @@ export class AgentsSkillsTasksExportService {
                 this.reviewers.findByTaskId(task.id).catch(() => []),
                 this.approvers.findByTaskId(task.id).catch(() => []),
             ]);
-            const chat = includeChat
-                ? await this.chat.findByTaskId(task.id, 500, 0).catch(() => [])
-                : undefined;
+            const chat = await this.exportChat(task.id, includeChat);
 
             out.push({
                 __kind: 'task',
@@ -214,16 +213,52 @@ export class AgentsSkillsTasksExportService {
                 createdAt: task.createdAt.toISOString(),
                 startedAt: task.startedAt?.toISOString() ?? null,
                 completedAt: task.completedAt?.toISOString() ?? null,
-                chat: chat
-                    ? chat.map((m) => ({
-                          authorType: m.authorType,
-                          authorIdentifier: m.authorId,
-                          body: m.body,
-                          createdAt: m.createdAt.toISOString(),
-                      }))
-                    : undefined,
+                chat: chat?.messages.map((m) => ({
+                    authorType: m.authorType,
+                    authorIdentifier: m.authorId,
+                    body: m.body,
+                    createdAt: m.createdAt.toISOString(),
+                })),
+                ...leftOutField(chat),
             });
         }
         return out;
     }
+
+    /**
+     * A Task's chat as the export writes it: its newest messages, oldest of them first, and how
+     * many older ones were left out. `undefined` when the caller did not ask for chat.
+     */
+    private async exportChat(
+        taskId: string,
+        includeChat: boolean,
+    ): Promise<ExportedChat | undefined> {
+        if (!includeChat) {
+            return undefined;
+        }
+        const messages = await this.chat
+            .findNewestByTaskId(taskId, CHAT_MESSAGES_PER_TASK)
+            .catch(() => []);
+        if (messages.length < CHAT_MESSAGES_PER_TASK) {
+            return { messages, leftOut: 0 };
+        }
+        const total = await this.chat.countByTaskId(taskId).catch(() => messages.length);
+        return { messages, leftOut: Math.max(0, total - messages.length) };
+    }
+}
+
+/** How many chat messages of one Task an export writes: the newest ones. */
+const CHAT_MESSAGES_PER_TASK = 500;
+
+interface ExportedChat {
+    messages: TaskChatMessage[];
+    leftOut: number;
+}
+
+/** The count of older chat messages the export left out, only when there are some. */
+function leftOutField(chat: ExportedChat | undefined): { chatMessagesLeftOut?: number } {
+    if (!chat || chat.leftOut === 0) {
+        return {};
+    }
+    return { chatMessagesLeftOut: chat.leftOut };
 }

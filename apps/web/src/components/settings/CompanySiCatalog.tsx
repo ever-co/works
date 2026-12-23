@@ -47,7 +47,7 @@ export function CompanySiCatalog({ orgId }: { orgId: string }) {
             {preview && (
                 <section className="space-y-2 break-words border-l-2 border-card-border pl-3">
                     <p>{t('record', { slug: preview.itemSlug, work: preview.workId })}</p>
-                    {preview.text && <blockquote>{preview.text}</blockquote>}
+                    {preview.text && <blockquote dir="auto">{preview.text}</blockquote>}
                     <p>{t('audience', { roles: preview.roles.join(', ') })}</p>
                     <p>{t(preview.action === 'share' ? 'shareHelp' : 'withdrawHelp')}</p>
                     <Button type="button" loading={busy} onClick={() => run('confirm')}>

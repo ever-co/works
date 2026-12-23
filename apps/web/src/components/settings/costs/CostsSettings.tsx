@@ -377,7 +377,7 @@ export function CostsSettings({ initialWindowDays, initialSnapshot }: CostsSetti
                                                 {row.agentName ?? t('series.unknownAgent')}
                                             </Link>
                                         </td>
-                                        <td className="py-2 pr-4 max-w-[16rem] truncate">
+                                        <td dir="auto" className="py-2 pr-4 max-w-[16rem] truncate">
                                             {row.taskId ? (
                                                 <Link
                                                     href={ROUTES.DASHBOARD_TASK(row.taskId)}

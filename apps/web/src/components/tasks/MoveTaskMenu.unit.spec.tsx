@@ -52,6 +52,15 @@ describe('MoveTaskMenu', () => {
         expect(screen.getByRole('menu')).toBeInTheDocument();
     });
 
+    it('keeps the arrow beside the word, closed and open', async () => {
+        renderMenu();
+        expect(trigger()).toHaveClass('whitespace-nowrap');
+
+        await userEvent.click(trigger());
+        await closeWithEscape();
+        expect(trigger()).toHaveClass('whitespace-nowrap');
+    });
+
     it('leaves the press to the card, so that a drag from the word moves the card', async () => {
         renderMenu();
         const press = { pointerType: 'mouse', button: 0 };

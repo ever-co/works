@@ -44,7 +44,7 @@ export function WorkflowRunTrace({ run, graph }: { run: WorkflowRunDetail; graph
             </header>
 
             {run.errorMessage && (
-                <p role="alert" className="text-sm text-danger">
+                <p dir="auto" role="alert" className="text-sm text-danger">
                     {run.errorMessage}
                 </p>
             )}
@@ -75,7 +75,11 @@ export function WorkflowRunTrace({ run, graph }: { run: WorkflowRunDetail; graph
                             )}
                             {node.ok ? t('nodeOk') : t('nodeFailed')}
                         </span>
-                        {node.error && <span className="text-xs text-danger">{node.error}</span>}
+                        {node.error && (
+                            <span dir="auto" className="text-xs text-danger">
+                                {node.error}
+                            </span>
+                        )}
                     </li>
                 ))}
                 {(trace?.nodes ?? []).length === 0 && (

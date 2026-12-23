@@ -46,11 +46,17 @@ export function MeetingCard({ meeting }: { meeting: Meeting }) {
                     <Video strokeWidth={1.4} className="h-4 w-4 text-info" />
                 </div>
                 <div className="min-w-0 flex-1">
-                    <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-text dark:text-text-dark">
+                    <h3
+                        dir="auto"
+                        className="line-clamp-2 text-sm font-semibold leading-snug text-text dark:text-text-dark"
+                    >
                         {meeting.title}
                     </h3>
                     {summaryLine ? (
-                        <p className="mt-1 line-clamp-2 text-xs text-text-muted dark:text-text-muted-dark">
+                        <p
+                            dir="auto"
+                            className="mt-1 line-clamp-2 text-xs text-text-muted dark:text-text-muted-dark"
+                        >
                             {summaryLine}
                         </p>
                     ) : null}

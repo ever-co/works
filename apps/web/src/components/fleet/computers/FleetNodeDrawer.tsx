@@ -53,6 +53,7 @@ import {
     hasFleetNodeHousekeeping,
     type FleetJobFilter,
 } from './fleet-node-drawer.shared';
+import { percentText } from '@/lib/utils/number-text';
 import { sizeText } from '@/lib/utils/size-text';
 
 interface FleetNodeDrawerProps {
@@ -200,7 +201,7 @@ export function FleetNodeDrawer({
         onSaveLimitCeiling(parsed.ceiling);
     };
     const formatCpu = (value: number | null | undefined) =>
-        typeof value === 'number' ? `${value}%` : t('limits.noCeilingValue');
+        typeof value === 'number' ? percentText(value, locale) : t('limits.noCeilingValue');
     const formatMemory = (value: number | null | undefined) =>
         typeof value === 'number' ? sizeText(value, 'MB', locale) : t('limits.noCeilingValue');
     const limitCeiling = node.limitCeiling ?? null;
@@ -930,7 +931,10 @@ export function FleetNodeDrawer({
                                         >
                                             <div className="flex items-center justify-between gap-3 flex-wrap">
                                                 <span className="flex items-center gap-2 min-w-0">
-                                                    <span className="font-medium font-mono text-text dark:text-text-dark truncate">
+                                                    <span
+                                                        dir="auto"
+                                                        className="font-medium font-mono text-text dark:text-text-dark truncate"
+                                                    >
                                                         {job.kind}
                                                     </span>
                                                     <span

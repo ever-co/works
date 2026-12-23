@@ -1,9 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { FileText, Loader2, Paperclip, X } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
 import { useUploadErrorMessage } from '@/lib/hooks/use-upload-error-message';
 import { AttachmentPreview } from '@/components/common/composer/AttachmentPreview';
@@ -61,6 +62,21 @@ const MAX_BYTES = 25 * 1024 * 1024;
 
 let seq = 0;
 const nextLocalId = () => `att-${Date.now()}-${(seq += 1)}`;
+
+/** A file that is uploaded already, without the bytes the browser once had. */
+function uploadedAttachment(ref: ChatAttachmentRef): ChatAttachment {
+    return {
+        kind: 'file',
+        localId: nextLocalId(),
+        file: new File([], ref.name, { type: ref.mimeType }),
+        displayName: ref.name,
+        progress: 100,
+        uploading: false,
+        url: ref.url,
+        mimeType: ref.mimeType,
+        ref,
+    };
+}
 
 export function useChatAttachments() {
     const t = useTranslations('dashboard.aiChat.attachments');
@@ -161,10 +177,23 @@ export function useChatAttachments() {
         },
         [items, releaseUrl],
     );
+
+    // The files of the last message stay at hand until the next one: that message may come back.
+    const sentRef = useRef<ReadonlyArray<ChatAttachment>>([]);
     const clear = useCallback(() => {
-        items.forEach((i) => releaseUrl(i.previewUrl));
+        sentRef.current.forEach((i) => releaseUrl(i.previewUrl));
+        sentRef.current = items;
         setItems([]);
     }, [items, releaseUrl]);
+
+    const restore = useCallback((refs: ReadonlyArray<ChatAttachmentRef>) => {
+        const sent = sentRef.current;
+        sentRef.current = [];
+        const back = refs.map(
+            (ref) => sent.find((i) => i.ref?.url === ref.url) ?? uploadedAttachment(ref),
+        );
+        setItems((prev) => [...back, ...prev]);
+    }, []);
 
     /**
      * Only fully-uploaded attachments are worth sending.
@@ -180,7 +209,7 @@ export function useChatAttachments() {
     );
     const uploading = items.some((i) => i.uploading);
 
-    return { items, addFiles, remove, clear, readyRefs, uploading };
+    return { items, addFiles, remove, clear, restore, readyRefs, uploading };
 }
 
 export function ChatAttachmentChips({
@@ -191,6 +220,7 @@ export function ChatAttachmentChips({
     readonly onRemove: (localId: string) => void;
 }) {
     const t = useTranslations('dashboard.aiChat.attachments');
+    const locale = useLocale();
     // Exactly the set whose chips are clickable (see `canPreview` below).
     // A failed attachment renders its error instead of a preview button, so
     // letting the overlay's arrow keys step onto it would open something the
@@ -250,15 +280,21 @@ export function ChatAttachmentChips({
                                     className="flex min-w-0 cursor-pointer items-center gap-1.5 rounded underline-offset-2 hover:text-text hover:underline dark:hover:text-white"
                                 >
                                     {face}
-                                    <span className="truncate">{item.displayName}</span>
+                                    <span dir="auto" className="truncate">
+                                        {item.displayName}
+                                    </span>
                                 </button>
                             ) : (
                                 <>
                                     {face}
-                                    <span className="truncate">{item.displayName}</span>
+                                    <span dir="auto" className="truncate">
+                                        {item.displayName}
+                                    </span>
                                 </>
                             )}
-                            {item.uploading ? <span>{item.progress}%</span> : null}
+                            {item.uploading ? (
+                                <span>{percentText(item.progress, locale)}</span>
+                            ) : null}
                             <button
                                 type="button"
                                 aria-label={t('remove')}

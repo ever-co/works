@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { SHORTCUT_PRIORITY } from '@/lib/keyboard/shortcut-registry';
 import { useShortcut } from '@/lib/hooks/use-shortcut';
 import { cn } from '@/lib/utils/cn';
+import { fixedText } from '@/lib/utils/number-text';
 import { relativeTimeParts } from '@/components/dashboard/runner-status.shared';
 import { ComputerStateLine } from '../ComputerStateLine';
 import type { ClearModelThrottle } from '../FixAction';
@@ -373,7 +374,9 @@ export function HealthMetrics({
                     <MetricCard
                         label={t('load')}
                         value={
-                            typeof health.loadAvg1 === 'number' ? health.loadAvg1.toFixed(2) : dash
+                            typeof health.loadAvg1 === 'number'
+                                ? fixedText(health.loadAvg1, 2, locale)
+                                : dash
                         }
                         missing={health.loadAvg1 === undefined ? missing : undefined}
                         detail={
