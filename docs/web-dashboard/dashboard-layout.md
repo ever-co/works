@@ -221,7 +221,7 @@ All components use Tailwind CSS 4 with the project's custom design tokens:
 
 Dark mode is handled via the `dark:` variant prefix. The `cn()` utility from `@/lib/utils` (wrapping `clsx` + `tailwind-merge`) is used throughout for conditional class composition.
 
-The sidebar uses `transition-[left,margin,width] duration-300` for smooth width changes and collapse animations. The help drawer uses HeadlessUI `Transition` with translate-x transforms for its slide-in effect.
+The sidebar uses `transition-[inset-inline-start,margin,width] duration-300` for smooth width changes and collapse animations. The help drawer uses HeadlessUI `Transition` with translate-x transforms for its slide-in effect.
 
 ## Usage Examples
 

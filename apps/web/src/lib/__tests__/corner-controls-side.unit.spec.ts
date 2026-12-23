@@ -12,6 +12,10 @@ const COMPONENTS = join(__dirname, '..', '..', 'components');
 const FILES = [
     'activity-log/ActivityTable.tsx',
     'agents/AgentActivityClient.tsx',
+    'dashboard/DashboardSidebar.tsx',
+    'dashboard/HeaderCountBadge.tsx',
+    'dashboard/RunnerStatusPill.tsx',
+    'dashboard/sidebar-open.ts',
     'ideas/IdeaCard.tsx',
     'ideas/IdeaDetailClient.tsx',
     'inbox/InboxClient.tsx',
