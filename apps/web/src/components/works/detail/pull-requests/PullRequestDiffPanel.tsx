@@ -181,7 +181,9 @@ export function PullRequestDiffPanel({
                         #{diff.pullRequest.number} {diff.pullRequest.title}
                     </h3>
                     <p className="mt-0.5 font-mono text-xs text-text-secondary dark:text-text-secondary-dark break-all">
-                        {diff.pullRequest.head} → {diff.pullRequest.base}
+                        <bdi dir="ltr">
+                            {diff.pullRequest.head} → {diff.pullRequest.base}
+                        </bdi>
                     </p>
                 </div>
                 <div className="flex items-center gap-2">

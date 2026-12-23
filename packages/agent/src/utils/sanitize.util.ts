@@ -246,3 +246,11 @@ export function sanitizeStringArray(arr: string[] | undefined | null): string[] 
 export function withoutNulCharacters(text: string): string {
     return text.replaceAll('\u0000', '');
 }
+
+/** {@link withoutNulCharacters} for a text that may be absent: null and undefined stay as they are. */
+export function optionalTextWithoutNul<T extends string | null | undefined>(text: T): T {
+    if (typeof text !== 'string') {
+        return text;
+    }
+    return withoutNulCharacters(text) as T;
+}

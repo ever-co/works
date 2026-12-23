@@ -17,7 +17,7 @@ describeAreaStrings({
 describeAreaStrings({
     name: 'Task run menu',
     root: 'dashboard.tasksPage.runMenu',
-    leafCount: 18,
+    leafCount: 29,
 });
 
 describeAreaStrings({

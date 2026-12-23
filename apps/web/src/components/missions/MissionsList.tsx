@@ -76,6 +76,7 @@ export function MissionsList({
     tab = 'mine',
 }: MissionsListProps) {
     const t = useTranslations('dashboard.missionsPage');
+    const tPages = useTranslations('common.pagination');
     // The composer restarts its typing animation whenever this list changes, so it is kept stable.
     const placeholderExamples = useMemo(
         () => MISSION_EXAMPLE_KEYS.map((key) => t(`quickAdd.examples.${key}`)),
@@ -241,7 +242,7 @@ export function MissionsList({
                     role="alert"
                     className="mb-5 rounded-lg border border-danger/30 bg-danger/5 p-4"
                 >
-                    <p className="text-sm font-medium text-danger">Could not load Missions.</p>
+                    <p className="text-sm font-medium text-danger">{t('loadFailed')}</p>
                     <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                         {loadError}
                     </p>
@@ -280,10 +281,13 @@ export function MissionsList({
                 <nav className="mt-5 flex items-center justify-between gap-3 text-xs text-text-muted dark:text-text-muted-dark">
                     {missions.length > 0 ? (
                         <span>
-                            Showing {pagination.offset + 1}-{pagination.offset + missions.length}
+                            {tPages('showing', {
+                                from: pagination.offset + 1,
+                                to: pagination.offset + missions.length,
+                            })}
                         </span>
                     ) : (
-                        <span>No results on this page</span>
+                        <span>{tPages('emptyPage')}</span>
                     )}
                     <div className="flex items-center gap-2">
                         {pagination.hasPrevious ? (
@@ -291,7 +295,7 @@ export function MissionsList({
                                 href={pagination.previousHref}
                                 className="rounded-md border border-border/60 dark:border-border-dark/60 px-3 py-1.5 text-text dark:text-text-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark"
                             >
-                                Previous
+                                {tPages('previous')}
                             </Link>
                         ) : null}
                         {pagination.hasNext ? (
@@ -299,7 +303,7 @@ export function MissionsList({
                                 href={pagination.nextHref}
                                 className="rounded-md border border-border/60 dark:border-border-dark/60 px-3 py-1.5 text-text dark:text-text-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark"
                             >
-                                Next
+                                {tPages('next')}
                             </Link>
                         ) : null}
                     </div>

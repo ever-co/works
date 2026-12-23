@@ -3,7 +3,8 @@
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { cn } from '@/lib/utils/cn';
 import { Activity } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { formatMoneyCents, WHOLE_AMOUNT } from '@/lib/utils/money';
 import type { DailySpendBucket } from '@/lib/api/types-only';
 
 interface SpendTrendCardProps {
@@ -12,20 +13,13 @@ interface SpendTrendCardProps {
     periodLabel: string;
 }
 
-function formatCents(cents: number, currency: string): string {
-    return new Intl.NumberFormat('en-US', {
-        style: 'currency',
-        currency: currency.toUpperCase(),
-        maximumFractionDigits: 2,
-    }).format(cents / 100);
-}
-
 export function SpendTrendCard({ buckets, currency, periodLabel }: SpendTrendCardProps) {
     const t = useTranslations('dashboard.budgets');
+    const locale = useLocale();
     const chartData = buckets.map((b) => ({
         day: b.day.slice(5),
         costCents: b.costCents,
-        costLabel: formatCents(b.costCents, currency),
+        costLabel: formatMoneyCents(b.costCents, currency, locale),
     }));
 
     return (
@@ -74,10 +68,14 @@ export function SpendTrendCard({ buckets, currency, periodLabel }: SpendTrendCar
                                     width="auto"
                                     axisLine={false}
                                     tickLine={false}
-                                    tickFormatter={(v: number) => `$${(v / 100).toFixed(0)}`}
+                                    tickFormatter={(cents: number) =>
+                                        formatMoneyCents(cents, currency, locale, WHOLE_AMOUNT)
+                                    }
                                 />
                                 <Tooltip
-                                    formatter={(value) => formatCents(Number(value), currency)}
+                                    formatter={(value) =>
+                                        formatMoneyCents(Number(value), currency, locale)
+                                    }
                                     labelFormatter={(label) =>
                                         t('trendDayLabel', { day: String(label) })
                                     }

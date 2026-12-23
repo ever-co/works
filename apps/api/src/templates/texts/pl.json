@@ -1,0 +1,54 @@
+{
+    "signup-confirmation": {
+        "subject": "Potwierdź swoje konto w {appName}",
+        "byline": "od {companyOwner}",
+        "heading": "Witamy w {appName}, {firstName}",
+        "headingNoName": "Witamy w {appName}",
+        "intro": "Potwierdź swój adres e-mail, aby zacząć.",
+        "button": "Potwierdź adres e-mail",
+        "linkHelp": "Przycisk nie działa? Skopiuj ten link i wklej go w przeglądarce:",
+        "ignore": "Jeśli nie zakładasz konta, możesz zignorować tę wiadomość.",
+        "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
+    },
+    "forgot-password": {
+        "subject": "Zresetuj hasło do {appName}",
+        "byline": "od {companyOwner}",
+        "heading": "Zresetuj hasło",
+        "intro": "Cześć {firstName}, otrzymaliśmy prośbę o zresetowanie hasła do Twojego konta w {appName}. Kliknij przycisk poniżej, aby ustawić nowe hasło.",
+        "introNoName": "Otrzymaliśmy prośbę o zresetowanie hasła do Twojego konta w {appName}. Kliknij przycisk poniżej, aby ustawić nowe hasło.",
+        "button": "Zresetuj hasło",
+        "expiry": "Ze względów bezpieczeństwa link jest ważny przez ograniczony czas: {expiresIn}.",
+        "ignore": "To nie Ty? Możesz zignorować tę wiadomość.",
+        "unchanged": "Twoje hasło zmieni się dopiero po kliknięciu przycisku powyżej.",
+        "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
+    },
+    "magic-link": {
+        "subject": "Zaloguj się do {appName}",
+        "byline": "od {companyOwner}",
+        "heading": "Zaloguj się do {appName}",
+        "intro": "Cześć {firstName}, kliknij przycisk poniżej, aby zalogować się do swojego konta w {appName}. Hasło nie jest potrzebne.",
+        "introNoName": "Kliknij przycisk poniżej, aby zalogować się do swojego konta w {appName}. Hasło nie jest potrzebne.",
+        "button": "Zaloguj się do {appName}",
+        "expiry": "Link jest ważny przez ograniczony czas: {expiresIn}. Można go użyć tylko raz.",
+        "ignore": "To nie Ty? Możesz zignorować tę wiadomość.",
+        "mistake": "Ktoś mógł przez pomyłkę wpisać Twój adres e-mail.",
+        "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
+    },
+    "welcome": {
+        "subject": "Witamy w {appName}!",
+        "byline": "od {companyOwner}",
+        "heading": "Wszystko gotowe, {firstName}!",
+        "headingNoName": "Wszystko gotowe!",
+        "intro": "Twoje konto jest gotowe. Zacznij budować z AI w kilka minut.",
+        "stepsTitle": "Zacznij w 3 prostych krokach:",
+        "step1Title": "1. Utwórz swój pierwszy Work",
+        "step1Text": "Opisz, co chcesz zbudować: stronę internetową, aplikację, katalog i nie tylko",
+        "step2Title": "2. Generuj z AI",
+        "step2Text": "Użyj generatora AI, aby automatycznie tworzyć i porządkować treści",
+        "step3Title": "3. Opublikuj swój Work",
+        "step3Text": "Udostępnij go w sieci, a AI zadba o to, by był zawsze aktualny",
+        "button": "Utwórz swój pierwszy Work",
+        "help": "Potrzebujesz pomocy? Odpowiedz na tę wiadomość lub odwiedź nasze centrum pomocy.",
+        "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
+    }
+}

@@ -74,7 +74,7 @@ export function MatrixOverflowPicker({
                             close();
                         }
                     }}
-                    className="absolute end-0 z-20 mt-1 w-64 rounded-md border border-border bg-white p-3 text-left shadow-lg dark:border-border-dark dark:bg-surface-dark"
+                    className="absolute end-0 z-20 mt-1 w-64 rounded-md border border-border bg-white p-3 text-start shadow-lg dark:border-border-dark dark:bg-surface-dark"
                 >
                     <ul className="space-y-1">
                         {columns.map((column) => (

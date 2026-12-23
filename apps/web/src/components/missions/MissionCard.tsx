@@ -49,7 +49,7 @@ export function MissionCard({ mission }: { mission: Mission }) {
                     'no-underline',
                 )}
             >
-                <div className="flex items-start gap-3 mb-3 pr-6 min-w-0">
+                <div className="flex items-start gap-3 mb-3 pe-6 min-w-0">
                     <div className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center bg-concept-missions/10 border border-concept-missions/20">
                         <Target strokeWidth={1.4} className="w-4 h-4 text-concept-missions" />
                     </div>
@@ -108,7 +108,7 @@ export function MissionCard({ mission }: { mission: Mission }) {
                 contextType="mission"
                 contextId={mission.id}
                 label={mission.title}
-                className="absolute right-3 bottom-3"
+                className="absolute end-3 bottom-3"
             />
         </div>
     );

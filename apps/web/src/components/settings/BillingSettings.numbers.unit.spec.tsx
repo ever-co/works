@@ -25,7 +25,7 @@ const SEATS: SeatsState = {
 };
 
 function renderSeats(locale: string) {
-    render(
+    return render(
         <NextIntlClientProvider locale={locale} messages={localeMessages(locale)} timeZone="UTC">
             <BillingSettings
                 paymentsEnabled
@@ -51,6 +51,14 @@ describe('the numbers of the billing page', () => {
         const usage = screen.getByTestId('billing-seats-usage');
         expect(usage).toHaveTextContent(used);
         expect(usage).toHaveTextContent(allowance);
+    });
+
+    it.each([
+        ['en', '$9.00'],
+        ['de', '9,00 $'],
+    ])('write the price of a seat the way %s does it', (locale, price) => {
+        const { container } = renderSeats(locale);
+        expect(container).toHaveTextContent(price);
     });
 
     it('are grouped the same way in a message', async () => {

@@ -1,13 +1,15 @@
 'use client';
 
 import { Wallet } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { HomeBlock, HomeSpend } from '@ever-works/contracts';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { formatMoneyCents } from '@/lib/utils/money';
 import { HomeBlockShell } from './HomeBlockShell';
 import { formatCount, HOME_SPEND_WINDOW_DAYS, homeCapTone } from './home.shared';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 /** The costs surface with the 7-day window already selected. */
 export const HOME_MANAGE_SPEND_HREF = `${ROUTES.DASHBOARD_USAGE_COSTS}&windowDays=${HOME_SPEND_WINDOW_DAYS}`;
@@ -38,17 +40,13 @@ interface ThisWeekPanelProps {
  */
 export function ThisWeekPanel({ block, organizationName, onRetry }: ThisWeekPanelProps) {
     const t = useTranslations('dashboard.home');
-    const format = useFormatter();
+    const locale = useLocale();
     const data = block?.status === 'ok' ? block.data : null;
 
     if (data && !data.everSpent) return null;
 
     const state = !block ? 'loading' : block.status === 'failed' || !data ? 'failed' : 'ready';
-    const money = (cents: number) =>
-        format.number(cents / 100, {
-            style: 'currency',
-            currency: (data?.currency || 'usd').toUpperCase(),
-        });
+    const money = (cents: number) => formatMoneyCents(cents, data?.currency || 'usd', locale);
     const scope =
         data?.scope.kind === 'organization'
             ? (organizationName ?? t('thisWeek.organizationScope'))
@@ -73,7 +71,7 @@ export function ThisWeekPanel({ block, organizationName, onRetry }: ThisWeekPane
                     aria-describedby="home-this-week-manage-description"
                     className="font-medium text-primary hover:underline"
                 >
-                    {t('thisWeek.manage')} →
+                    {t('thisWeek.manage')} <TextArrow />
                     <span id="home-this-week-manage-description" className="sr-only">
                         {t('thisWeek.manageDescription')}
                     </span>
@@ -152,7 +150,7 @@ export function ThisWeekPanel({ block, organizationName, onRetry }: ThisWeekPane
                                     href={HOME_SET_CAP_HREF}
                                     className="font-medium text-primary hover:underline"
                                 >
-                                    {t('thisWeek.setCap')} →
+                                    {t('thisWeek.setCap')} <TextArrow />
                                 </Link>
                             </p>
                         )}

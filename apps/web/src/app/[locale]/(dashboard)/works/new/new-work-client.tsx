@@ -547,7 +547,7 @@ export default function NewWorkClient({
                         className="flex cursor-pointer items-center gap-2 text-text-secondary dark:text-text-secondary-dark hover:text-text dark:hover:text-text-dark transition-colors mb-4"
                     >
                         <svg
-                            className="w-5 h-5"
+                            className="w-5 h-5 rtl:rotate-180"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"

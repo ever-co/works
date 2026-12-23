@@ -1,11 +1,11 @@
 import {
-    formatFleetUsageCents,
     formatFleetUsageTokens,
     totalFleetUsageTokens,
     type FleetSessionUsage,
     type FleetUsageScanState,
     type FleetUsageTokens,
 } from '@ever-works/contracts';
+import { formatMoneyCents } from '@/lib/utils/money';
 
 /**
  * Usage & cost on the fleet (FL-20, plan §8) — the pure half of every usage
@@ -15,8 +15,11 @@ import {
  */
 
 /** `$0.42` (or `<$0.01`); null for "nothing priced" — never `$0.00` for an unknown model (FR-8). */
-export function usageMoney(cents: number | null | undefined): string | null {
-    return formatFleetUsageCents(cents ?? null);
+export function usageMoney(cents: number | null | undefined, locale: string): string | null {
+    if (cents === null || cents === undefined || !Number.isFinite(cents)) return null;
+    const underOneCent = cents > 0 && cents < 1;
+    if (underOneCent) return `<${formatMoneyCents(1, 'usd', locale)}`;
+    return formatMoneyCents(cents, 'usd', locale);
 }
 
 /** `61 k` — one token class, compact. */
@@ -37,11 +40,14 @@ export function usageTotalTokens(tokens: FleetUsageTokens): number {
 export type SessionCostChipModel =
     { kind: 'cost'; cost: string } | { kind: 'tokensOnly'; model: string | null; tokens: string };
 
-export function sessionCostChipModel(input: {
-    costCents?: number | null;
-    tokens?: FleetSessionUsage | null;
-}): SessionCostChipModel | null {
-    const cost = usageMoney(input.costCents);
+export function sessionCostChipModel(
+    input: {
+        costCents?: number | null;
+        tokens?: FleetSessionUsage | null;
+    },
+    locale: string,
+): SessionCostChipModel | null {
+    const cost = usageMoney(input.costCents, locale);
     if (cost) return { kind: 'cost', cost };
     const usage = input.tokens;
     if (!usage) return null;
@@ -90,13 +96,14 @@ export function computerUsageLineState(
     scan: FleetUsageScanState | null | undefined,
     costCents: number | null,
     now: number,
+    locale: string,
 ): ComputerUsageLineState {
     if (!scan || scan.state === 'unsupported') return { kind: 'unsupported' };
     if (scan.state === 'off') return { kind: 'off' };
     const backlog = scan.backlogPct;
     return {
         kind: 'on',
-        cost: usageMoney(costCents),
+        cost: usageMoney(costCents, locale),
         age: usageAge(scan.lastScanAt, now),
         online: scan.online,
         scannedPct:

@@ -13,6 +13,7 @@ import {
     type RunLedgerWindow,
 } from '@ever-works/contracts';
 import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
+import { formatMoneyCents } from '@/lib/utils/money';
 
 /**
  * Runs ledger (AW-09) — pure, client-safe helpers for the Runs page: the
@@ -289,11 +290,9 @@ export function runElapsedMs(
  * Integer cents → money text, or null when the value was not measured.
  * Callers render null as "—" with an explanation, never as `$0.00`.
  */
-export function formatCents(cents: number | null | undefined, locale?: string): string | null {
+export function formatCents(cents: number | null | undefined, locale: string): string | null {
     if (cents == null || !Number.isFinite(cents)) return null;
-    return new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(
-        cents / 100,
-    );
+    return formatMoneyCents(cents, 'usd', locale);
 }
 
 /** Compact token count (`412k`), or null when not measured. */

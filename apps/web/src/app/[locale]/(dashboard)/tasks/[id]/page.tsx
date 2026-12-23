@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import {
     tasksAPI,
@@ -25,7 +26,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { id } = await params;
     const task = await tasksAPI.get(id);
-    return { title: task ? `${task.slug} — ${task.title}` : 'Task' };
+    if (task) return { title: `${task.slug} — ${task.title}` };
+
+    const t = await getTranslations('dashboard.tasksPage');
+    return { title: t('taskTitle') };
 }
 
 /**
