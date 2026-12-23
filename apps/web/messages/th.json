@@ -15995,7 +15995,8 @@
             "noMatches": "ไม่พบรายการที่ตรงกับ “{query}”",
             "nothingToChoose": "ไม่มีตัวเลือก",
             "customValue": "ป้อนค่าที่กำหนดเอง…",
-            "setValue": "ตั้งค่า"
+            "setValue": "ตั้งค่า",
+            "whichNumber": "คุณหมายถึงตัวเลขใด?"
         },
         "theme": {
             "toggle": "สลับธีม",

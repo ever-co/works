@@ -15995,7 +15995,8 @@
             "noMatches": "“{query}” से कुछ भी मेल नहीं खाता",
             "nothingToChoose": "चुनने के लिए कुछ नहीं है",
             "customValue": "कस्टम मान दर्ज करें…",
-            "setValue": "सेट करें"
+            "setValue": "सेट करें",
+            "whichNumber": "आपका मतलब किस संख्या से है?"
         },
         "theme": {
             "toggle": "थीम टॉगल करें",

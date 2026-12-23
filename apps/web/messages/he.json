@@ -15994,7 +15994,8 @@
             "noMatches": "אין התאמות עבור „{query}”",
             "nothingToChoose": "אין אפשרויות לבחירה",
             "customValue": "הזן ערך מותאם אישית…",
-            "setValue": "החל"
+            "setValue": "החל",
+            "whichNumber": "לאיזה מספר התכוונתם?"
         },
         "theme": {
             "toggle": "החלף נושא",

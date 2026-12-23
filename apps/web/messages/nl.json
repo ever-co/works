@@ -15995,7 +15995,8 @@
             "noMatches": "Geen resultaten voor “{query}”",
             "nothingToChoose": "Er is niets om uit te kiezen",
             "customValue": "Eigen waarde invoeren…",
-            "setValue": "Toepassen"
+            "setValue": "Toepassen",
+            "whichNumber": "Welk getal bedoel je?"
         },
         "theme": {
             "toggle": "Thema wisselen",

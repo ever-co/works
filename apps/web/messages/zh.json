@@ -15995,7 +15995,8 @@
             "noMatches": "没有与“{query}”匹配的项",
             "nothingToChoose": "没有可选项",
             "customValue": "输入自定义值…",
-            "setValue": "设置"
+            "setValue": "设置",
+            "whichNumber": "您指的是哪个数字？"
         },
         "theme": {
             "toggle": "切换主题",

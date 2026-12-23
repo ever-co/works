@@ -15995,7 +15995,8 @@
             "noMatches": "Nessun risultato per «{query}»",
             "nothingToChoose": "Nessuna opzione disponibile",
             "customValue": "Inserisci un valore personalizzato…",
-            "setValue": "Applica"
+            "setValue": "Applica",
+            "whichNumber": "Quale numero intendi?"
         },
         "theme": {
             "toggle": "Attiva/disattiva tema",

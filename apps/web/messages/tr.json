@@ -15995,7 +15995,8 @@
             "noMatches": "“{query}” için eşleşme yok",
             "nothingToChoose": "Seçilecek bir şey yok",
             "customValue": "Özel bir değer girin…",
-            "setValue": "Ayarla"
+            "setValue": "Ayarla",
+            "whichNumber": "Hangi sayıyı kastediyorsunuz?"
         },
         "theme": {
             "toggle": "Tema değiştir",

@@ -15994,7 +15994,8 @@
             "noMatches": "لا توجد نتائج مطابقة لـ «{query}»",
             "nothingToChoose": "لا توجد خيارات متاحة",
             "customValue": "أدخل قيمة مخصصة…",
-            "setValue": "تعيين"
+            "setValue": "تعيين",
+            "whichNumber": "أي رقم تقصد؟"
         },
         "theme": {
             "toggle": "تبديل الثيم",

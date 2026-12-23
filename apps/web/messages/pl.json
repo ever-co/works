@@ -15995,7 +15995,8 @@
             "noMatches": "Brak wyników dla „{query}”",
             "nothingToChoose": "Brak opcji do wyboru",
             "customValue": "Wpisz własną wartość…",
-            "setValue": "Ustaw"
+            "setValue": "Ustaw",
+            "whichNumber": "O którą liczbę chodzi?"
         },
         "theme": {
             "toggle": "Przełącz motyw",

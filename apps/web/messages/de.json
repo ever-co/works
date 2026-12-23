@@ -15994,7 +15994,8 @@
             "noMatches": "Keine Treffer für „{query}“",
             "nothingToChoose": "Nichts zur Auswahl vorhanden",
             "customValue": "Eigenen Wert eingeben…",
-            "setValue": "Übernehmen"
+            "setValue": "Übernehmen",
+            "whichNumber": "Welche Zahl meinen Sie?"
         },
         "theme": {
             "toggle": "Theme umschalten",

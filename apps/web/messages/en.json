@@ -16173,7 +16173,8 @@
             "noMatches": "No matches for “{query}”",
             "nothingToChoose": "Nothing to choose from",
             "customValue": "Enter a custom value…",
-            "setValue": "Set"
+            "setValue": "Set",
+            "whichNumber": "Which number do you mean?"
         },
         "theme": {
             "toggle": "Toggle theme",

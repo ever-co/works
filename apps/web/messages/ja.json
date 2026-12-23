@@ -15995,7 +15995,8 @@
             "noMatches": "「{query}」に一致するものがありません",
             "nothingToChoose": "選択できる項目がありません",
             "customValue": "カスタム値を入力…",
-            "setValue": "設定"
+            "setValue": "設定",
+            "whichNumber": "どちらの数値ですか？"
         },
         "theme": {
             "toggle": "テーマの切り替え",

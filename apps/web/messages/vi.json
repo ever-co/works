@@ -15995,7 +15995,8 @@
             "noMatches": "Không có kết quả nào cho “{query}”",
             "nothingToChoose": "Không có gì để chọn",
             "customValue": "Nhập giá trị tùy chỉnh…",
-            "setValue": "Đặt"
+            "setValue": "Đặt",
+            "whichNumber": "Ý bạn là số nào?"
         },
         "theme": {
             "toggle": "Chuyển đổi chủ đề",

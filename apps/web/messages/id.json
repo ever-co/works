@@ -15995,7 +15995,8 @@
             "noMatches": "Tidak ada yang cocok dengan “{query}”",
             "nothingToChoose": "Tidak ada pilihan",
             "customValue": "Masukkan nilai khusus…",
-            "setValue": "Terapkan"
+            "setValue": "Terapkan",
+            "whichNumber": "Angka mana yang Anda maksud?"
         },
         "theme": {
             "toggle": "Ubah tema",

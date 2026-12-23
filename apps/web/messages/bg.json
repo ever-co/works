@@ -15994,7 +15994,8 @@
             "noMatches": "Няма съвпадения за „{query}“",
             "nothingToChoose": "Няма от какво да изберете",
             "customValue": "Въведете собствена стойност…",
-            "setValue": "Задай"
+            "setValue": "Задай",
+            "whichNumber": "Кое число имате предвид?"
         },
         "theme": {
             "toggle": "Превключи тема",
