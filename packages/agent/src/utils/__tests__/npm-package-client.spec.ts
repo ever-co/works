@@ -176,6 +176,15 @@ describe('loadNpmPackageClient', () => {
         ]);
     });
 
+    it('reads packages from the registry only', async () => {
+        const client = await loadNpmPackageClient();
+        const folder = await emptyDir();
+
+        const lookup = client.manifest(`${PACKAGE_NAME}@file:${folder}`);
+
+        await expect(lookup).rejects.toThrow('packages of type "directory" have been disabled');
+    });
+
     describe('unpacking', () => {
         async function unpack(entries: WriteEntry[]): Promise<string> {
             const registry = await startRegistry(await pack(entries));
