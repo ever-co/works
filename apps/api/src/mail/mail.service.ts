@@ -21,7 +21,7 @@ import {
     type EmailLocale,
 } from './email-locale';
 import {
-    formatDuration,
+    lengthOfTime,
     writtenEmail,
     type EmailTextOptions,
     type TextValues,
@@ -138,14 +138,6 @@ export class MailService {
         return writtenEmail(template, locale, { ...this.getBrandingContext(), ...values }, options);
     }
 
-    /** English keeps the words it always used; another language writes the same length its own way. */
-    private lengthOfTime(locale: EmailLocale, english: string, minutes: number): string {
-        if (locale === DEFAULT_EMAIL_LOCALE) {
-            return english;
-        }
-        return formatDuration(locale, minutes);
-    }
-
     /**
      * Send signup confirmation email
      */
@@ -192,7 +184,7 @@ export class MailService {
             // Someone who lost their password may have no language stored yet: the page
             // they asked from decides then.
             const locale = pickEmailLocale(data.user.locale, data.requestLocale);
-            const expiresIn = this.lengthOfTime(
+            const expiresIn = lengthOfTime(
                 locale,
                 data.expiresIn || '1 hour',
                 data.expiresInMinutes ?? PASSWORD_RESET_DEFAULT_MINUTES,
@@ -236,7 +228,7 @@ export class MailService {
                 return;
             }
             const locale = pickEmailLocale(data.user.locale, data.requestLocale);
-            const expiresIn = this.lengthOfTime(
+            const expiresIn = lengthOfTime(
                 locale,
                 data.expiresIn || '15 minutes',
                 data.expiresInMinutes ?? MAGIC_LINK_DEFAULT_MINUTES,

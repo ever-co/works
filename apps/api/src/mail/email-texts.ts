@@ -207,6 +207,14 @@ const WRITTEN_DURATIONS: Partial<Record<EmailLocale, Partial<Record<number, stri
     he: { 60: 'שעה אחת' },
 };
 
+/** English keeps the words it always used; another language writes the same length its own way. */
+export function lengthOfTime(locale: EmailLocale, english: string, minutes: number): string {
+    if (locale === DEFAULT_EMAIL_LOCALE) {
+        return english;
+    }
+    return formatDuration(locale, minutes);
+}
+
 /** "1 Stunde", "15 دقيقة": a length of time written the way the language writes it. */
 export function formatDuration(locale: EmailLocale, minutes: number): string {
     const written = WRITTEN_DURATIONS[locale]?.[minutes];
