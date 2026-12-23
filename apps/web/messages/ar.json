@@ -15930,7 +15930,8 @@
             "increment": "زيادة",
             "decrement": "نقصان",
             "yes": "نعم",
-            "no": "لا"
+            "no": "لا",
+            "whichNumber": "أي رقم تقصد؟"
         },
         "theme": {
             "toggle": "تبديل الثيم",

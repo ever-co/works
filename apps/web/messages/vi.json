@@ -15931,7 +15931,8 @@
             "increment": "Tăng",
             "decrement": "Giảm",
             "yes": "Có",
-            "no": "Không"
+            "no": "Không",
+            "whichNumber": "Ý bạn là số nào?"
         },
         "theme": {
             "toggle": "Chuyển đổi chủ đề",

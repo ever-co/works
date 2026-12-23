@@ -15930,7 +15930,8 @@
             "increment": "Incrementar",
             "decrement": "Decrementar",
             "yes": "Sí",
-            "no": "No"
+            "no": "No",
+            "whichNumber": "¿Qué número quieres decir?"
         },
         "theme": {
             "toggle": "Cambiar tema",

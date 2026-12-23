@@ -15931,7 +15931,8 @@
             "increment": "増やす",
             "decrement": "減らす",
             "yes": "はい",
-            "no": "いいえ"
+            "no": "いいえ",
+            "whichNumber": "どちらの数値ですか？"
         },
         "theme": {
             "toggle": "テーマの切り替え",

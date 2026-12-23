@@ -15931,7 +15931,8 @@
             "increment": "증가",
             "decrement": "감소",
             "yes": "예",
-            "no": "아니오"
+            "no": "아니오",
+            "whichNumber": "어느 숫자를 말씀하시나요?"
         },
         "theme": {
             "toggle": "테마 토글",

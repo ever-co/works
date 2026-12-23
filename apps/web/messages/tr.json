@@ -15931,7 +15931,8 @@
             "increment": "Artır",
             "decrement": "Azalt",
             "yes": "Evet",
-            "no": "Hayır"
+            "no": "Hayır",
+            "whichNumber": "Hangi sayıyı kastediyorsunuz?"
         },
         "theme": {
             "toggle": "Tema değiştir",

@@ -15931,7 +15931,8 @@
             "increment": "Tambah",
             "decrement": "Kurang",
             "yes": "Ya",
-            "no": "Tidak"
+            "no": "Tidak",
+            "whichNumber": "Angka mana yang Anda maksud?"
         },
         "theme": {
             "toggle": "Ubah tema",

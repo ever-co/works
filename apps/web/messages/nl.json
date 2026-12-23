@@ -15931,7 +15931,8 @@
             "increment": "Verhogen",
             "decrement": "Verlagen",
             "yes": "Ja",
-            "no": "Nee"
+            "no": "Nee",
+            "whichNumber": "Welk getal bedoel je?"
         },
         "theme": {
             "toggle": "Thema wisselen",

@@ -15931,7 +15931,8 @@
             "increment": "Zwiększ",
             "decrement": "Zmniejsz",
             "yes": "Tak",
-            "no": "Nie"
+            "no": "Nie",
+            "whichNumber": "O którą liczbę chodzi?"
         },
         "theme": {
             "toggle": "Przełącz motyw",

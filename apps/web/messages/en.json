@@ -16109,7 +16109,8 @@
             "increment": "Increment",
             "decrement": "Decrement",
             "yes": "Yes",
-            "no": "No"
+            "no": "No",
+            "whichNumber": "Which number do you mean?"
         },
         "theme": {
             "toggle": "Toggle theme",

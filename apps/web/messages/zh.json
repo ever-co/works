@@ -15931,7 +15931,8 @@
             "increment": "增加",
             "decrement": "减少",
             "yes": "是",
-            "no": "否"
+            "no": "否",
+            "whichNumber": "您指的是哪个数字？"
         },
         "theme": {
             "toggle": "切换主题",
