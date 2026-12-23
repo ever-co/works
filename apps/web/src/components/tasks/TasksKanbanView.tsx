@@ -12,12 +12,6 @@ import {
     type TaskBoardTerminalWindow,
 } from '@ever-works/contracts';
 import { useDateTimeText } from '@/components/ui/show-datetime';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils/cn';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
@@ -43,6 +37,7 @@ import { TaskDeliveryChips } from './TaskDeliveryChips';
 import { TaskPrPill } from './TaskPrPill';
 import { TaskDueChip } from './TaskDueChip';
 import { TaskDiffSheet } from './TaskDiffSheet';
+import { MoveTaskMenu } from './MoveTaskMenu';
 import { RunWithAgentMenu } from './RunWithAgentMenu';
 import { isRunRefused } from './run-refusal';
 import { FixOnComputerButton } from './FixOnComputerButton';
@@ -382,29 +377,11 @@ function TaskKanbanCard({
             <div className="relative flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-2 border-t border-border dark:border-border-dark mt-auto">
                 {targets.length > 0 ? (
                     <div className="grow basis-[min-content]">
-                        <DropdownMenu>
-                            <DropdownMenuTrigger className="flex w-fit justify-start text-start text-[10px] text-text-muted hover:text-primary underline">
-                                {t('board.moveTo')}
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent side="top">
-                                {targets.map((to) => (
-                                    <DropdownMenuItem
-                                        key={to}
-                                        asChild
-                                        disabled={pending}
-                                        className="text-xs"
-                                    >
-                                        <button
-                                            type="button"
-                                            data-status={to}
-                                            onClick={() => startTransition(() => onMove(to))}
-                                        >
-                                            {t(`status.${to}`)}
-                                        </button>
-                                    </DropdownMenuItem>
-                                ))}
-                            </DropdownMenuContent>
-                        </DropdownMenu>
+                        <MoveTaskMenu
+                            targets={targets}
+                            disabled={pending}
+                            onMove={(to) => startTransition(() => onMove(to))}
+                        />
                     </div>
                 ) : (
                     <span />
