@@ -381,7 +381,7 @@ function WizardSteps({ current }: { current: WizardStep }) {
     ];
     const currentIdx = steps.findIndex((s) => s.id === current);
     return (
-        <div className="flex items-center gap-2 mt-4 text-xs">
+        <div className="flex flex-wrap items-center gap-2 mt-4 text-xs">
             {steps.map((s, idx) => (
                 <div key={s.id} className="flex items-center gap-2">
                     <span
