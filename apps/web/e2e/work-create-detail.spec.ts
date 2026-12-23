@@ -32,7 +32,7 @@ import { loadSeededTestUser } from './helpers/seeded-test-user';
  *   GET  /api/works?search=... -> server-side substring filter on name (verified)
  *
  * Selectors verified against real source:
- *   /works list search input  -> placeholder "Search works..." (works-client.tsx:283)
+ *   /works list search input  -> placeholder "Search Works..." (works-client.tsx:283)
  *   list card                 -> <a href=".../works/<id>"> with <h3>{work.name}</h3> (WorkCard.tsx)
  *   /works/<id> detail        -> <h1>{work.name}</h1> + <code>{work.slug}</code> (WorkHeader.tsx)
  */
@@ -98,7 +98,7 @@ test.describe('Work create + detail (core domain)', () => {
         // regardless of how many works the seeded account has accrued.
         await page.goto('/en/works', { waitUntil: 'domcontentloaded' });
 
-        const searchInput = page.locator('input[placeholder="Search works..."]').first();
+        const searchInput = page.locator('input[placeholder="Search Works..."]').first();
         await expect(searchInput, 'works list search input is present').toBeVisible({
             timeout: 30_000,
         });

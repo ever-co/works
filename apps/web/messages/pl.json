@@ -210,7 +210,7 @@
         },
         "register": {
             "title": "Utwórz konto",
-            "subtitle": "Zacznij budować niesamowite prace już dziś",
+            "subtitle": "Zacznij budować niesamowite Works już dziś",
             "form": {
                 "name": {
                     "label": "Imię i nazwisko",
@@ -2830,6 +2830,15 @@
             "scopedSection": {
                 "addExisting": "Dodaj istniejące",
                 "newTask": "Nowe Zadanie",
+                "doneOfTotal": "<pair><strong>{done}</strong> / {total}</pair> ukończone",
+                "openCount": "{count, plural, one {# otwarte zadanie} few {# otwarte zadania} many {# otwartych zadań} other {# otwartego zadania}}",
+                "noneYet": "Nie ma jeszcze zadań",
+                "allComplete": "Wszystkie zadania ukończone",
+                "scopes": {
+                    "workId": "w tym Work",
+                    "missionId": "w tej Misji",
+                    "ideaId": "w tym Pomyśle"
+                },
                 "assignTitle": "Dodaj istniejące Zadanie",
                 "assignSubtitle": "Wybierz Zadanie ze swojego backlogu zamiast tworzyć nowe.",
                 "assignSearchPlaceholder": "Szukaj Zadań…",
@@ -4410,7 +4419,7 @@
         },
         "header": {
             "welcome": "Witaj z powrotem, {username}!",
-            "subtitle": "Zarządzaj pracami zasilanymi AI i śledź ich wydajność",
+            "subtitle": "Zarządzaj Works zasilanymi AI i śledź ich wydajność",
             "onboarding": {
                 "badge": "Wprowadzenie {currentStep}/{totalSteps}",
                 "dismiss": "Ukryj skrót wprowadzenia"
@@ -4446,12 +4455,12 @@
                     "title": "Szybkie wskazówki",
                     "tip1": "Utwórz swój pierwszy Work, klikając przycisk „Utwórz Work” na pulpicie.",
                     "tip2": "Użyj generatora AI, aby automatycznie wypełnić swój Work odpowiednimi elementami.",
-                    "tip3": "Połącz konto GitHub, aby synchronizować i wdrażać prace jako repozytoria.",
+                    "tip3": "Połącz konto GitHub, aby synchronizować i wdrażać Works jako repozytoria.",
                     "tip4": "Naciśnij ? w dowolnym momencie, aby ponownie otworzyć ten panel Pomoc i zasoby."
                 },
                 "shortcuts": {
                     "title": "Skróty klawiaturowe",
-                    "search": "Wyszukaj prace",
+                    "search": "Wyszukaj Works",
                     "newWork": "Utwórz nowy Work",
                     "help": "Otwórz pomoc",
                     "hint": "Użyj Cmd na Mac lub Ctrl na Windows/Linux",
@@ -4482,7 +4491,7 @@
                     "a1s2": "AI bada źródła i tworzy elementy, kategorie i tagi.",
                     "a1s3": "Sprawdź, a potem edytuj lub wygeneruj ponownie cokolwiek przed publikacją.",
                     "q2": "Jak połączyć GitHub?",
-                    "a2": "Połącz go, aby synchronizować i wdrażać swoje works jako repozytoria:",
+                    "a2": "Połącz go, aby synchronizować i wdrażać swoje Works jako repozytoria:",
                     "a2s1": "Otwórz Ustawienia → Integracje i kliknij Połącz przy GitHub.",
                     "a2s2": "Autoryzuj Ever Works i wybierz konto lub organizację.",
                     "a2s3": "Wybierz repozytorium do synchronizacji lub wdrożenia ze swojego Work.",
@@ -4594,7 +4603,7 @@
         },
         "activity": {
             "title": "Dziennik aktywności",
-            "subtitle": "Śledź wszystkie operacje w swoich pracach",
+            "subtitle": "Śledź wszystkie operacje w swoich Works",
             "viewToggle": {
                 "log": "Dziennik",
                 "schedules": "Harmonogramy",
@@ -4897,7 +4906,7 @@
             },
             "kanban": {
                 "empty": "Brak aktywności tutaj",
-                "noWork": "Brak pracy",
+                "noWork": "Brak Work",
                 "loadMore": "Załaduj {count} więcej",
                 "columns": {
                     "pending": "Oczekujące",
@@ -5054,7 +5063,7 @@
         },
         "works": {
             "title": "Works",
-            "subtitle": "Zarządzaj i organizuj prace zasilane AI",
+            "subtitle": "Zarządzaj i organizuj Works zasilane AI",
             "summary": {
                 "totalWorks": "Łączna liczba Works",
                 "generating": "Generowanie",
@@ -5062,20 +5071,20 @@
             },
             "recent": "Works",
             "viewAll": "Zobacz wszystkie ({count})",
-            "search": "Wyszukaj prace…",
+            "search": "Wyszukaj Works…",
             "create": "Utwórz Work",
-            "showing": "Pokazywanie {current} z {total} prac",
-            "searchFailed": "Nie udało się wyszukać prac. Spróbuj ponownie.",
+            "showing": "Pokazywanie {current} z {total} Works",
+            "searchFailed": "Nie udało się wyszukać Works. Spróbuj ponownie.",
             "pagination": {
                 "previous": "Poprzednia",
                 "next": "Następna"
             },
             "empty": {
-                "title": "Brak prac",
+                "title": "Brak Works",
                 "description": "Utwórz swój pierwszy Work zasilany AI, aby zacząć organizować i prezentować treści.",
                 "action": "Utwórz swój pierwszy Work",
                 "notFound": {
-                    "title": "Nie znaleziono prac",
+                    "title": "Nie znaleziono Works",
                     "withSearch": "Spróbuj dostosować warunki wyszukiwania",
                     "withoutSearch": "Utwórz swój pierwszy Work zasilany AI, aby zacząć"
                 }
@@ -5087,7 +5096,7 @@
             "kanban": {
                 "items": "{count} elementy",
                 "noDescription": "Brak opisu",
-                "empty": "Brak prac tutaj",
+                "empty": "Brak Works tutaj",
                 "loadMore": "Załaduj {count} więcej",
                 "columns": {
                     "not_started": "Nie rozpoczęto",
@@ -5291,7 +5300,7 @@
             },
             "data": {
                 "exportTitle": "Eksportuj dane",
-                "exportDescription": "Pobierz dane konta, w tym prace, ustawienia wtyczek i informacje profilu, jako plik JSON.",
+                "exportDescription": "Pobierz dane konta, w tym Works, ustawienia wtyczek i informacje profilu, jako plik JSON.",
                 "includeSecrets": "Dołącz tajne ustawienia (klucze API, tokeny) — eksportowane jako zamaskowane wartości",
                 "secretsWarning": "Tajne ustawienia zostaną wyeksportowane jako zamaskowane wartości. Będziesz musiał ręcznie zastąpić je prawdziwymi poświadczeniami przed importem.",
                 "sections": {
@@ -5308,7 +5317,7 @@
                 "exportSuccess": "Dane wyeksportowane pomyślnie",
                 "exportError": "Nie udało się wyeksportować danych",
                 "importTitle": "Importuj dane",
-                "importDescription": "Importuj dane z wcześniej wyeksportowanego pliku JSON. Możesz rozwiązać konflikty dla prac o identycznych identyfikatorach.",
+                "importDescription": "Importuj dane z wcześniej wyeksportowanego pliku JSON. Możesz rozwiązać konflikty dla Works o identycznych identyfikatorach.",
                 "importButton": "Importuj dane",
                 "syncTitle": "Synchronizacja z GitHub",
                 "syncDescription": "Synchronizuj konfigurację konta z prywatnym repozytorium GitHub w celu tworzenia kopii zapasowych i migracji między instancjami.",
@@ -5347,6 +5356,12 @@
                     "worksUpdated": "Works zaktualizowane",
                     "worksSkipped": "Works pominięte",
                     "pluginsImported": "Wtyczki zaimportowane",
+                    "agentsImported": "Agenci zaimportowani",
+                    "agentsSkipped": "Agenci pominięci",
+                    "skillsImported": "Umiejętności zaimportowane",
+                    "skillsSkipped": "Umiejętności pominięte",
+                    "tasksImported": "Zadania zaimportowane",
+                    "tasksSkipped": "Zadania pominięte",
                     "warnings": "Ostrzeżenia",
                     "errors": "Błędy"
                 },
@@ -5534,8 +5549,8 @@
                 "subtitle": "Połącz zewnętrzne konta w celu rozszerzenia funkcjonalności",
                 "github": {
                     "name": "GitHub",
-                    "connected": "Twórz i zarządzaj pracami z repozytoriami GitHub",
-                    "disconnected": "Połącz, aby tworzyć prace z repozytoriów",
+                    "connected": "Twórz i zarządzaj Works z repozytoriami GitHub",
+                    "disconnected": "Połącz, aby tworzyć Works z repozytoriów",
                     "scopes": "Zakresy",
                     "organizations": "Połączone organizacje",
                     "organizationsHint": "Użyj Ponowne połączenie, aby nadać dostęp do dodatkowych organizacji",
@@ -6367,7 +6382,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON poświadczeń (tylko informacyjnie)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Formularze dla poszczególnych dostawców oparte na schemacie pojawią się w kolejnym etapie. Na razie wklej strukturę JSON z providers.md jako dowolny wzorzec."
+                    "jsonHelper": "Formularze dla poszczególnych dostawców oparte na schemacie pojawią się w kolejnym etapie. Na razie wklej strukturę JSON z providers.md jako dowolny wzorzec.",
+                    "noTenantCredentialsTitle": "Brak poświadczeń od dzierżawcy",
+                    "noTenantCredentialsDescription": "Tego dostawcę konfiguruje tylko operator: nie przyjmuje on poświadczeń od dzierżawcy.",
+                    "noSchema": "Dla dostawcy <code>{provider}</code> nie są znane pola poświadczeń. Być może tylko operator może go skonfigurować.",
+                    "required": "wymagane",
+                    "revealSecret": "Pokaż sekret",
+                    "hideSecret": "Ukryj sekret"
                 },
                 "trigger": {
                     "banner": {
@@ -6384,6 +6405,53 @@
                         "projectRefHelper": "Identyfikator projektu Trigger.dev (np. proj_abc123). Wymagany w trybach BYO / Nadpisanie.",
                         "apiUrlLabel": "URL API (tylko własna instalacja)",
                         "apiUrlHelper": "Nadpisz punkt końcowy API Trigger.dev dla własnej instalacji. Zostaw puste, aby używać https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Ciąg połączenia z Redis dla BullMQ. Wymagany w trybach BYO / Nadpisanie.",
+                        "queuePrefixLabel": "Prefiks kolejek",
+                        "queuePrefixHelper": "Prefiks kluczy Redis, który oddziela kolejki tego dzierżawcy. Zostaw puste, aby użyć wartości domyślnej wyprowadzonej z dzierżawcy."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Ciąg połączenia z Postgres",
+                        "connectionStringHelper": "Ciąg połączenia pg-boss. Wymagany w trybach BYO / Nadpisanie.",
+                        "schemaLabel": "Schemat pg-boss",
+                        "schemaHelper": "Schemat Postgres, który oddziela kolejki tego dzierżawcy. Zostaw puste, aby użyć domyślnego schematu instancji."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace Temporal tego dzierżawcy: każdy dzierżawca ma własny.",
+                        "addressLabel": "Adres Temporal",
+                        "addressHelper": "Punkt końcowy gRPC klastra Temporal dzierżawcy.",
+                        "tlsCertLabel": "Certyfikat klienta TLS (PEM)",
+                        "tlsCertHelper": "Certyfikat klienta mTLS do łączenia się z klastrem dzierżawcy. Wklej cały blok PEM.",
+                        "tlsKeyLabel": "Klucz klienta TLS (PEM)",
+                        "tlsKeyHelper": "Klucz klienta mTLS pasujący do certyfikatu powyżej."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Publikuje zdarzenia w projekcie Inngest dzierżawcy. Tylko dla hostowanego Inngest.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Weryfikuje żądania webhook wysyłane przez Inngest. Tylko dla hostowanego Inngest."
+                    }
+                },
+                "node": {
+                    "providerName": "Węzły Fleet",
+                    "fields": {
+                        "apiUrlLabel": "URL API platformy",
+                        "apiUrlHelper": "Adres, pod który węzły zgłaszają się po pracę, na przykład https://api.ever.works. Węzły łączą się tylko na zewnątrz: na maszynie nie jest otwierany żaden port.",
+                        "leaseTtlSecondsLabel": "Czas rezerwacji (sekundy)",
+                        "leaseTtlSecondsHelper": "Jak długo węzeł trzyma zadanie, zanim musi odnowić rezerwację. Gdy węzeł zatrzyma się w trakcie zadania, zadanie zostanie zaoferowane ponownie po tym czasie.",
+                        "requiredCapabilitiesLabel": "Wymagane tagi możliwości",
+                        "requiredCapabilitiesHelper": "Tagi rozdzielone przecinkami, które węzeł musi mieć, aby przejąć tę pracę, na przykład workspace,git. Zostaw puste, aby dopuścić każdy zarejestrowany węzeł."
                     }
                 },
                 "actions": {
@@ -7364,8 +7432,8 @@
             "views": "{count} wyświetleń",
             "updated": "Zaktualizowano {date}",
             "viewAction": "Wyświetl →",
-            "openingTitle": "Otwieranie pracy",
-            "openingMessage": "Przygotowywanie pracy. Szczegóły zostaną otwarte wkrótce. Pozostań na tej stronie.",
+            "openingTitle": "Otwieranie Work",
+            "openingMessage": "Przygotowywanie Twojego Work. Szczegóły zostaną otwarte wkrótce. Pozostań na tej stronie.",
             "statusPopup": {
                 "errorTitle": "Generowanie nie powiodło się",
                 "warningsTitle": "Zakończono z ostrzeżeniami",
@@ -7628,7 +7696,7 @@
                     },
                     "ownerClaim": {
                         "label": "Właściciel (przejęcie)",
-                        "description": "Przekazuje własność pracy po akceptacji.",
+                        "description": "Przekazuje własność Work po akceptacji.",
                         "usernameLabel": "Nazwa użytkownika u dostawcy (np. login GitHub)",
                         "usernamePlaceholder": "example-user",
                         "emailLabel": "Adres e-mail (opcjonalnie)",
@@ -9811,8 +9879,8 @@
                         "lastUpdated": "Ostatnia aktualizacja",
                         "lastChecked": "Ostatnio sprawdzono",
                         "lastError": "Ostatni błąd",
-                        "inheritedState": "Ta praca dziedziczy bieżący domyślny szablon.",
-                        "explicitState": "Ta praca jest przypięta do jawnie wybranego szablonu.",
+                        "inheritedState": "Ten Work dziedziczy bieżący domyślny szablon.",
+                        "explicitState": "Ten Work jest przypięty do jawnie wybranego szablonu.",
                         "originStandard": "Standardowy",
                         "originForked": "Rozgałęziony",
                         "originCustomUrl": "Niestandardowy URL",
@@ -11475,6 +11543,7 @@
                     "tooShort": "Musi mieć co najmniej {min} znaków.",
                     "tooLong": "Może mieć najwyżej {max} znaków.",
                     "patternMismatch": "To nie pasuje do wzorca wymaganego przez tę aplikację.",
+                    "patternUnsupported": "Wzorca wymaganego przez tę aplikację nie można użyć do sprawdzenia wartości. Uprość wzorzec w specyfikacji App.",
                     "generatedValueUseRotate": "Ta wartość jest generowana. Użyj rotacji, aby ją zastąpić.",
                     "neverRotateNotAcknowledged": "Ta aplikacja wymaga, aby ta wartość nigdy się nie zmieniała. Potwierdź, że rozumiesz, zanim wykonasz rotację.",
                     "rotateConfirmationMismatch": "Wpisana nazwa nie pasuje do nazwy tej wartości.",
@@ -11654,7 +11723,7 @@
                 "promptLabel": "Opisz swój Work",
                 "slugChecking": "Sprawdzanie dostępności…",
                 "slugAvailable": "{slug} jest dostępny",
-                "slugTakenName": "{slug} już istnieje w Twoich pracach",
+                "slugTakenName": "{slug} już istnieje w Twoich Works",
                 "slugUseSuggestion": "Użyj {suggestion}",
                 "slugCheckError": "Nie udało się sprawdzić dostępności — możesz mimo to kontynuować",
                 "githubRequired": "Najpierw połącz konto GitHub.",
@@ -11711,7 +11780,7 @@
                     "unconfiguredProviders": "{providers} nie skonfigurowane. Odwiedź Ustawienia → Wtyczki, aby skonfigurować przed generowaniem.",
                     "nameRequired": "Nazwa Work jest wymagana",
                     "slugRequired": "Slug Work jest wymagany",
-                    "slugTaken": "Ten slug już istnieje w Twoich pracach. Wybierz inny.",
+                    "slugTaken": "Ten slug już istnieje w Twoich Works. Wybierz inny.",
                     "slugTooLong": "Slug może mieć najwyżej {max} znaków. Skróć go.",
                     "descriptionRequired": "Opis Work jest wymagany",
                     "githubRequired": "Najpierw połącz konto GitHub.",
@@ -12209,7 +12278,7 @@
             "connection": {
                 "alert": {
                     "title": "{provider} nie jest podłączony",
-                    "subtitle": "Podłącz konto {provider}, aby tworzyć prace",
+                    "subtitle": "Podłącz konto {provider}, aby tworzyć Works",
                     "connectButton": "Podłącz {provider}",
                     "connectingButton": "Łączenie..."
                 }
@@ -12229,7 +12298,7 @@
             },
             "settings": {
                 "title": "Połączenia dostawców Git",
-                "subtitle": "Podłącz konta dostawców git, aby importować repozytoria, tworzyć prace i zarządzać projektami.",
+                "subtitle": "Podłącz konta dostawców git, aby importować repozytoria, tworzyć Works i zarządzać projektami.",
                 "connectedCount": "{count, plural, =0 {Brak podłączonych dostawców} one {# podłączony dostawca} few {# podłączonych dostawców} many {# podłączonych dostawców} other {# podłączonego dostawcy}}",
                 "noProvidersConnected": "Brak podłączonych dostawców",
                 "canImport": "Możesz importować i zarządzać repozytoriami",
@@ -12260,7 +12329,7 @@
                 "subtitle": "Skonfiguruj dostawców wdrożeń w ustawieniach wtyczek",
                 "connected": "Podłączony",
                 "notConnected": "Niepodłączony",
-                "connectedMessage": "Twój dostawca wdrożeń jest skonfigurowany. Teraz możesz wdrażać prace.",
+                "connectedMessage": "Twój dostawca wdrożeń jest skonfigurowany. Teraz możesz wdrażać Works.",
                 "disconnect": "Rozłącz",
                 "disconnecting": "Usuwanie...",
                 "apiTokenLabel": "Token API",
@@ -12298,15 +12367,15 @@
                 "title": "Powiadomienia e-mail",
                 "workUpdates": {
                     "label": "Aktualizacje Work",
-                    "description": "Otrzymuj powiadomienia o ważnych aktualizacjach swoich prac"
+                    "description": "Otrzymuj powiadomienia o ważnych aktualizacjach swoich Works"
                 },
                 "newItems": {
                     "label": "Nowe elementy",
-                    "description": "Otrzymuj powiadomienia, gdy nowe elementy są dodawane do prac"
+                    "description": "Otrzymuj powiadomienia, gdy nowe elementy są dodawane do Twoich Works"
                 },
                 "weeklyDigest": {
                     "label": "Tygodniowe podsumowanie",
-                    "description": "Otrzymuj tygodniowe podsumowanie aktywności prac"
+                    "description": "Otrzymuj tygodniowe podsumowanie aktywności swoich Works"
                 },
                 "marketing": {
                     "label": "Marketing i promocje",
@@ -12321,7 +12390,7 @@
                 },
                 "comments": {
                     "label": "Komentarze",
-                    "description": "Otrzymuj powiadomienia o komentarzach do swoich prac"
+                    "description": "Otrzymuj powiadomienia o komentarzach do swoich Works"
                 },
                 "mentions": {
                     "label": "Wzmianki",
@@ -12795,7 +12864,7 @@
             "subtitle": "Nieodwracalne i destrukcyjne działania",
             "export": {
                 "title": "Eksportuj swoje dane",
-                "subtitle": "Pobierz wszystkie swoje prace, elementy i ustawienia",
+                "subtitle": "Pobierz wszystkie swoje Works, elementy i ustawienia",
                 "action": "Eksportuj dane (Wkrótce)"
             },
             "delete": {
@@ -12805,7 +12874,7 @@
                 "confirmTitle": "⚠️ To trwale usunie:",
                 "confirmItems": [
                     "Twoje konto i profil",
-                    "Wszystkie twoje prace",
+                    "Wszystkie Twoje Works",
                     "Wszystkie elementy i dane Work",
                     "Klucz API i integracje",
                     "Wszystkie powiązane strony internetowe"
@@ -12830,7 +12899,7 @@
         "aiChat": {
             "title": "Ever SI",
             "panelTitle": "Ever SI",
-            "subtitle": "Twórz prace za pomocą języka naturalnego",
+            "subtitle": "Twórz Works za pomocą języka naturalnego",
             "welcomeTitle": "Ever SI",
             "welcomeSubtitle": "Pytaj o tworzenie Works, generowanie treści lub porządkowanie danych.",
             "disclosure": "Rozmawiasz z asystentem SI firmy Ever. Może popełniać błędy. Przechowujemy tę rozmowę, dopóki jej nie usuniesz.",
@@ -12838,7 +12907,7 @@
             "welcomeMessage": "Cześć! Mogę pomóc ci tworzyć Works za pomocą języka naturalnego. Poproś np. „Stwórz Work dla narzędzi AI” lub opisz, czego potrzebujesz.",
             "capabilities": {
                 "workCreation": "Tworzenie Work",
-                "workCreationDesc": "Buduj prace na podstawie opisów w języku naturalnym",
+                "workCreationDesc": "Buduj Works na podstawie opisów w języku naturalnym",
                 "webResearch": "Badania internetowe",
                 "webResearchDesc": "Szukaj i zbieraj dane z internetu",
                 "contentGeneration": "Generowanie treści",
@@ -12873,34 +12942,34 @@
             "selectProvider": "Dostawca",
             "notConfigured": "Nieskonfigurowany",
             "gitNotConnected": "Dostawca Git niepodłączony",
-            "gitNotConnectedDesc": "Podłącz dostawcę Git, aby tworzyć i zarządzać pracami.",
+            "gitNotConnectedDesc": "Podłącz dostawcę Git, aby tworzyć i zarządzać Works.",
             "connectGithub": "Podłącz GitHub",
             "gitConnectedAs": "Podłączony jako {username} przez {provider}",
             "deployNotConfigured": "Dostawca wdrożeń nieskonfigurowany",
-            "deployNotConfiguredDesc": "Skonfiguruj dostawcę wdrożeń, aby publikować strony prac.",
+            "deployNotConfiguredDesc": "Skonfiguruj dostawcę wdrożeń, aby publikować strony swoich Works.",
             "configureDeployProvider": "Skonfiguruj dostawcę wdrożeń",
             "deployConfigured": "Dostawca wdrożeń skonfigurowany ({provider})",
             "opened": "Otwarty",
             "toolLabels": {
-                "listWorks": "Pobieranie prac",
-                "getWorkDetails": "Wczytywanie pracy",
+                "listWorks": "Pobieranie Works",
+                "getWorkDetails": "Wczytywanie Work",
                 "getStats": "Wczytywanie statystyk",
                 "getWorkItemsSummary": "Wczytywanie podsumowania elementów",
                 "getWorkConfig": "Wczytywanie konfiguracji",
                 "getGenerationHistory": "Wczytywanie historii",
                 "getScheduleStatus": "Sprawdzanie harmonogramu",
-                "syncWork": "Synchronizowanie pracy",
+                "syncWork": "Synchronizowanie Work",
                 "checkGitConnection": "Sprawdzanie Git",
                 "checkDeployConnection": "Sprawdzanie połączenia wdrożeń",
                 "listGitProviders": "Sprawdzanie dostawców",
                 "listAvailablePipelines": "Wczytywanie potoków",
-                "createWorkManual": "Tworzenie pracy",
-                "createWorkWithAI": "Tworzenie pracy z AI",
-                "importWork": "Importowanie pracy",
+                "createWorkManual": "Tworzenie Work",
+                "createWorkWithAI": "Tworzenie Work z AI",
+                "importWork": "Importowanie Work",
                 "analyzeImportSource": "Analizowanie repozytorium",
                 "inspectAppSource": "Sprawdzanie repozytorium",
-                "updateWork": "Aktualizowanie pracy",
-                "deleteWork": "Usuwanie pracy",
+                "updateWork": "Aktualizowanie Work",
+                "deleteWork": "Usuwanie Work",
                 "addItem": "Dodawanie elementu",
                 "removeItem": "Usuwanie elementu",
                 "updateItem": "Aktualizowanie elementu",
@@ -12915,7 +12984,7 @@
                 "cancelSchedule": "Anulowanie harmonogramu",
                 "webSearch": "Przeszukiwanie sieci",
                 "getUserInfo": "Wczytywanie profilu użytkownika",
-                "suggestWorks": "Szukanie pomysłów na nowe prace",
+                "suggestWorks": "Szukanie pomysłów na nowe Works",
                 "navigate": "Otwieranie strony",
                 "reloadPage": "Odświeżanie"
             },
@@ -12949,7 +13018,7 @@
             "historyYesterday": "Wczoraj",
             "historyDaysAgo": "{days} dni temu",
             "suggestions": {
-                "s1": "Pokaż moje prace",
+                "s1": "Pokaż moje Works",
                 "s2": "Stwórz Work dla narzędzi AI",
                 "s3": "Sprawdź połączenie git",
                 "s4": "Pokaż moje statystyki"
@@ -13089,7 +13158,7 @@
             "enabled": "Włączone",
             "disabled": "Wyłączone",
             "enable": "Włącz",
-            "enableDescription": "Skonfiguruj sposób włączania tej wtyczki w pracach.",
+            "enableDescription": "Skonfiguruj sposób włączania tej wtyczki w Works.",
             "disable": "Wyłącz",
             "settings": "Ustawienia",
             "saveSettings": "Zapisz ustawienia",
@@ -13126,10 +13195,10 @@
                 "pipeline": "Potok"
             },
             "alwaysEnabled": "Zawsze włączone",
-            "disableWarning": "Wyłączenie tej wtyczki wyłączy ją również we wszystkich pracach",
+            "disableWarning": "Wyłączenie tej wtyczki wyłączy ją również we wszystkich Works",
             "cannotDisableSystem": "Wtyczek systemowych nie można wyłączyć",
             "disableFailed": "Nie udało się wyłączyć wtyczki",
-            "autoEnableForWorks": "Włącz również dla wszystkich prac",
+            "autoEnableForWorks": "Włącz również dla wszystkich Works",
             "autoEnableForWorksDescription": "Ta wtyczka będzie automatycznie aktywna we wszystkich Twoich Works. Nadal możesz ją wyłączyć dla konkretnego Work.",
             "confirmDisable": "Potwierdź wyłączenie",
             "cancel": "Anuluj",
@@ -13321,7 +13390,7 @@
             },
             "forkDialog": {
                 "title": "Rozgałęź szablon standardowy",
-                "description": "Utwórz własną kopię GitHub tego standardowego szablonu, dodaj ją do swojego katalogu i ustaw jako domyślny dla nowych prac.",
+                "description": "Utwórz własną kopię GitHub tego standardowego szablonu, dodaj ją do swojego katalogu i ustaw jako domyślny dla nowych Works.",
                 "sourceLabel": "Źródło szablonu",
                 "targetLabel": "Cel rozgałęzienia",
                 "targetPlaceholder": "Wybierz konto GitHub lub organizację",
@@ -13336,7 +13405,7 @@
             },
             "archiveDialog": {
                 "title": "Archiwizuj niestandardowy szablon",
-                "description": "Archiwizuj ten szablon ze swojego katalogu. Możesz archiwizować tylko szablony, które nie są obecnie przypisane do żadnych prac.",
+                "description": "Archiwizuj ten szablon ze swojego katalogu. Możesz archiwizować tylko szablony, które nie są obecnie przypisane do żadnego Work.",
                 "templateLabel": "Szablon",
                 "cancel": "Anuluj",
                 "submit": "Archiwizuj szablon"
@@ -14075,6 +14144,55 @@
             "campaign": "Kampania",
             "project": "Projekt",
             "default": "Work"
+        },
+        "mergePolicyCard": {
+            "workTitle": "Zasady scalania",
+            "workSubtitle": "Określają, czy agenci mogą scalać pull requesty, które otwierają dla tego Work, i na jakich warunkach. Każde pole dziedziczy wartość z organizacji, chyba że ten Work ustawi własną.",
+            "origin": {
+                "here": "Ustawione tutaj",
+                "default": "Domyślne dla platformy",
+                "tenant": "Dziedziczone z konta",
+                "organization": "Dziedziczone z organizacji",
+                "work": "Dziedziczone z Work",
+                "agent": "Dziedziczone z agenta"
+            },
+            "reset": "Przywróć wartość dziedziczoną",
+            "fields": {
+                "allowAgentMerge": {
+                    "label": "Agenci mogą scalać pull requesty",
+                    "hint": "Otwieranie pull requesta to osobne uprawnienie agenta. To ustawienie dotyczy jego scalania."
+                },
+                "requireGreenGate": {
+                    "label": "Wymagaj zaliczonej bramki jakości",
+                    "hint": "Wszystkie kontrole akceptacyjne uruchomienia muszą zakończyć się powodzeniem, zanim agent będzie mógł scalać."
+                },
+                "requireHumanApproval": {
+                    "label": "Wymagaj zatwierdzenia przez człowieka",
+                    "hint": "To, że agent skończył własną pracę, nie jest zatwierdzeniem. Pozostaw tę opcję włączoną, aby w procesie uczestniczył człowiek."
+                },
+                "allowedMergeMethods": {
+                    "label": "Dozwolone metody scalania",
+                    "hint": "Jeśli żadna nie jest wybrana, każde scalenie przez agenta jest odrzucane."
+                },
+                "protectedBranches": {
+                    "label": "Chronione gałęzie",
+                    "hint": "Po jednej w wierszu. Agenci nigdy nie mogą scalać do tych gałęzi (wielkość liter nie ma znaczenia)."
+                }
+            },
+            "summary": {
+                "loading": "Wczytywanie obowiązujących zasad…",
+                "notAllowed": "Agenci mogą tu otwierać pull requesty, ale nie mogą ich scalać.",
+                "noMethod": "Żadna metoda scalania nie jest dozwolona, więc agenci nie mogą tu scalać.",
+                "always": "Agenci mogą scalać metodą {methods}.",
+                "afterGate": "Agenci mogą scalać metodą {methods}, gdy bramka jakości jest zaliczona.",
+                "afterApproval": "Agenci mogą scalać metodą {methods}, gdy zatwierdził to człowiek.",
+                "afterGateAndApproval": "Agenci mogą scalać metodą {methods}, gdy bramka jakości jest zaliczona i zatwierdził to człowiek."
+            },
+            "saveBranches": "Zapisz gałęzie",
+            "errors": {
+                "loadFailed": "Nie udało się wczytać obowiązujących zasad scalania.",
+                "saveFailed": "Nie udało się zapisać zasad scalania."
+            }
         },
         "meetingsPage": {
             "title": "Spotkania",
@@ -14938,7 +15056,7 @@
             "backToHome": "Powrót do strony głównej",
             "feature": {
                 "title": "Buduj Works z AI",
-                "subtitle": "Twórz piękne, wyszukiwalne prace w kilka minut za pomocą języka naturalnego. Bez kodowania.",
+                "subtitle": "Twórz piękne, wyszukiwalne Works w kilka minut za pomocą języka naturalnego. Bez kodowania.",
                 "badge": "Napędzane AI",
                 "benefits": {
                     "ai": {
@@ -15082,7 +15200,7 @@
             "deleteSuccess": "Work usunięty pomyślnie",
             "deletePending": "Usuwanie… Aplikacja jest usuwana z miejsca, w którym działa. Work zniknie, gdy to się zakończy.",
             "deleteFailed": "Nie udało się usunąć Work",
-            "fetchFailed": "Nie udało się pobrać prac",
+            "fetchFailed": "Nie udało się pobrać Works",
             "organization": {
                 "requiredWhenOwnerProvided": "Organizacja musi być włączona, gdy podano właściciela"
             },
@@ -16496,7 +16614,21 @@
                     "warn": "Ostrzeżenie",
                     "info": "Uwaga"
                 },
-                "since": "zaczęło się {time}"
+                "since": "zaczęło się {time}",
+                "actions": {
+                    "open": "Otwórz",
+                    "answer": "Odpowiedz",
+                    "showCommand": "Pokaż polecenie",
+                    "changeLimits": "Zmień limity",
+                    "clearLimit": "Wyczyść limit teraz",
+                    "clearLimits": "Wyczyść limity teraz",
+                    "start": "Uruchom",
+                    "cancelRun": "Anuluj uruchomienie przepływu pracy…",
+                    "powerOn": "Włącz…",
+                    "powerOff": "Wyłącz…",
+                    "destroy": "Zniszcz…",
+                    "remove": "Usuń…"
+                }
             },
             "computers": {
                 "heading": "Komputery",
@@ -17137,6 +17269,11 @@
                 "output": "dane wyjściowe",
                 "fullOutput": "Otwórz pełne dane wyjściowe",
                 "truncated": "środek jest przechowywany na komputerze"
+            },
+            "neverRuns": {
+                "consent-missing": "NIE URUCHOMI SIĘ · zarządzanie jest wyłączone: uruchom `ever-works-node start --manage` na komputerze {computer}",
+                "node-removed": "NIE URUCHOMI SIĘ · komputer został usunięty: przenieś harmonogram na inny komputer",
+                "node-unsupported": "NIE URUCHOMI SIĘ · zaktualizuj węzeł na komputerze {computer}"
             }
         },
         "commands": {

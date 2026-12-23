@@ -256,8 +256,8 @@ export function RepositoriesSettings({
 
     return (
         <div className="space-y-6">
-            <div className="flex items-start justify-between gap-3">
-                <div>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 flex-1 basis-60">
                     <h2 className="text-xl font-semibold text-text dark:text-text-dark">
                         {t('title')}
                     </h2>

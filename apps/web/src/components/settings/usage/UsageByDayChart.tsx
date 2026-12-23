@@ -33,7 +33,7 @@ export function UsageByDayChart({ rows, emptyLabel }: UsageByDayChartProps) {
     return (
         <div className="h-48 w-full" data-testid="usage-by-day-chart">
             <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData} margin={{ top: 0, right: 0, left: -10, bottom: 0 }}>
+                <BarChart data={chartData} margin={{ top: 0, right: 0, left: 0, bottom: 0 }}>
                     <XAxis
                         dataKey="day"
                         tick={{ fontSize: 10 }}
@@ -43,7 +43,7 @@ export function UsageByDayChart({ rows, emptyLabel }: UsageByDayChartProps) {
                     />
                     <YAxis
                         tick={{ fontSize: 10 }}
-                        width={36}
+                        width="auto"
                         axisLine={false}
                         tickLine={false}
                         tickFormatter={(v: number) => `$${(v / 100).toFixed(0)}`}
