@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { WorkSelect } from '@/components/tasks/WorkSelect';
 import type { MissionTemplateInputs, MissionTemplateManifestView } from '@/lib/api/missions';
+import { formatMoneyCents } from '@/lib/utils/money';
 
 /** The cadence the summary line's copy describes ("Every Monday 08:00 UTC"). */
 const MONDAY_0800_UTC = '0 8 * * 1';
@@ -128,9 +129,7 @@ export function BuildOnAppTemplateFields({
     const appWork = manifest.appWork;
     const amount =
         defaults?.maxBudgetCentsPerRun !== null && defaults?.maxBudgetCentsPerRun !== undefined
-            ? new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(
-                  defaults.maxBudgetCentsPerRun / 100,
-              )
+            ? formatMoneyCents(defaults.maxBudgetCentsPerRun, 'usd', locale)
             : null;
     const showSummary =
         defaults?.cadence === MONDAY_0800_UTC &&
