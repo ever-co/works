@@ -224,7 +224,7 @@ export function RunWithAgentMenu({
                             data-testid="task-run-agent-picker"
                             className={cn(
                                 'absolute mt-1 z-20',
-                                compact ? 'inset-x-0' : 'start-[min(0px,100%-17.5rem)] w-70',
+                                compact ? 'start-0 end-0' : 'start-[min(0px,100%-17.5rem)] w-70',
                                 'rounded-md border border-border/60 dark:border-border-dark/60',
                                 'bg-card dark:bg-card-primary-dark p-1.5 shadow-md',
                             )}
