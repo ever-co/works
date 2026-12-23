@@ -13512,6 +13512,12 @@
                     "sent": "נשלח",
                     "received": "התקבל",
                     "scheduled": "מתוזמן",
+                    "initializing": "באתחול",
+                    "deploying": "בפריסה",
+                    "verifying": "באימות",
+                    "timeout": "חרגה ממגבלת הזמן",
+                    "rolled_back": "הוחזרה לאחור",
+                    "superseded": "הוחלפה",
                     "unknown": "לא ידוע"
                 },
                 "domainTypes": {

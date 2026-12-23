@@ -13272,6 +13272,12 @@
                     "sent": "ส่งแล้ว",
                     "received": "ได้รับแล้ว",
                     "scheduled": "กำหนดเวลาแล้ว",
+                    "initializing": "กำลังเตรียม",
+                    "deploying": "กำลังปรับใช้",
+                    "verifying": "กำลังตรวจสอบความถูกต้อง",
+                    "timeout": "หมดเวลา",
+                    "rolled_back": "ย้อนกลับแล้ว",
+                    "superseded": "ถูกแทนที่",
                     "unknown": "ไม่ทราบ"
                 },
                 "domainTypes": {

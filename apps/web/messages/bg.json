@@ -13512,6 +13512,12 @@
                     "sent": "Изпратено",
                     "received": "Получено",
                     "scheduled": "Планирано",
+                    "initializing": "Подготвя се",
+                    "deploying": "Разполага се",
+                    "verifying": "Проверява се",
+                    "timeout": "Времето изтече",
+                    "rolled_back": "Върнато",
+                    "superseded": "Заменено",
                     "unknown": "Неизвестно"
                 },
                 "domainTypes": {

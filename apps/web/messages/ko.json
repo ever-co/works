@@ -13272,6 +13272,12 @@
                     "sent": "보냄",
                     "received": "받음",
                     "scheduled": "예약됨",
+                    "initializing": "초기화 중",
+                    "deploying": "배포 중",
+                    "verifying": "검증 중",
+                    "timeout": "시간 초과",
+                    "rolled_back": "롤백됨",
+                    "superseded": "대체됨",
                     "unknown": "알 수 없음"
                 },
                 "domainTypes": {

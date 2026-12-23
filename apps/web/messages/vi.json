@@ -13272,6 +13272,12 @@
                     "sent": "Đã gửi",
                     "received": "Đã nhận",
                     "scheduled": "Đã lên lịch",
+                    "initializing": "Đang chuẩn bị",
+                    "deploying": "Đang triển khai",
+                    "verifying": "Đang xác minh",
+                    "timeout": "Hết thời gian chờ",
+                    "rolled_back": "Đã rollback",
+                    "superseded": "Đã bị thay thế",
                     "unknown": "Không xác định"
                 },
                 "domainTypes": {

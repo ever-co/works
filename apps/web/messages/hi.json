@@ -13272,6 +13272,12 @@
                     "sent": "भेजा गया",
                     "received": "प्राप्त हुआ",
                     "scheduled": "निर्धारित",
+                    "initializing": "प्रारंभ हो रहा है",
+                    "deploying": "डिप्लॉय हो रहा है",
+                    "verifying": "सत्यापन हो रहा है",
+                    "timeout": "समय समाप्त",
+                    "rolled_back": "वापस लौटाया गया",
+                    "superseded": "प्रतिस्थापित",
                     "unknown": "अज्ञात"
                 },
                 "domainTypes": {

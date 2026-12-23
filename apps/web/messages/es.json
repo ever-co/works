@@ -13512,6 +13512,12 @@
                     "sent": "Enviado",
                     "received": "Recibido",
                     "scheduled": "Programado",
+                    "initializing": "Inicializando",
+                    "deploying": "Desplegando",
+                    "verifying": "Verificando",
+                    "timeout": "Tiempo agotado",
+                    "rolled_back": "Revertido",
+                    "superseded": "Reemplazado",
                     "unknown": "Desconocido"
                 },
                 "domainTypes": {

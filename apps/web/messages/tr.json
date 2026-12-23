@@ -13272,6 +13272,12 @@
                     "sent": "Gönderildi",
                     "received": "Alındı",
                     "scheduled": "Planlandı",
+                    "initializing": "Hazırlanıyor",
+                    "deploying": "Dağıtılıyor",
+                    "verifying": "Doğrulanıyor",
+                    "timeout": "Zaman aşımı",
+                    "rolled_back": "Geri alındı",
+                    "superseded": "Değiştirildi",
                     "unknown": "Bilinmiyor"
                 },
                 "domainTypes": {

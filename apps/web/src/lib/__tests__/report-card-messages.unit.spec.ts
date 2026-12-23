@@ -27,7 +27,7 @@ describeAreaStrings({
     },
     numericValues: { count: 3 },
     requirePluralForms: true,
-    leafCount: 111,
+    leafCount: 117,
 });
 
 describeAreaStrings({

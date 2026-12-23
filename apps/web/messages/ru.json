@@ -13272,6 +13272,12 @@
                     "sent": "Отправлено",
                     "received": "Получено",
                     "scheduled": "Запланировано",
+                    "initializing": "Подготовка",
+                    "deploying": "Идёт развёртывание",
+                    "verifying": "Проверяется",
+                    "timeout": "Время истекло",
+                    "rolled_back": "Выполнен откат",
+                    "superseded": "Заменено",
                     "unknown": "Неизвестно"
                 },
                 "domainTypes": {

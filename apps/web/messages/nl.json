@@ -13272,6 +13272,12 @@
                     "sent": "Verzonden",
                     "received": "Ontvangen",
                     "scheduled": "Gepland",
+                    "initializing": "Wordt voorbereid",
+                    "deploying": "Wordt uitgerold",
+                    "verifying": "Wordt geverifieerd",
+                    "timeout": "Time-out",
+                    "rolled_back": "Teruggedraaid",
+                    "superseded": "Vervangen",
                     "unknown": "Onbekend"
                 },
                 "domainTypes": {

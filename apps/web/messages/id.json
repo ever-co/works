@@ -13272,6 +13272,12 @@
                     "sent": "Dikirim",
                     "received": "Diterima",
                     "scheduled": "Dijadwalkan",
+                    "initializing": "Menyiapkan",
+                    "deploying": "Sedang diterapkan",
+                    "verifying": "Memverifikasi",
+                    "timeout": "Waktu habis",
+                    "rolled_back": "Dikembalikan",
+                    "superseded": "Digantikan",
                     "unknown": "Tidak diketahui"
                 },
                 "domainTypes": {

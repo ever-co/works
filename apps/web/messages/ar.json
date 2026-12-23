@@ -13512,6 +13512,12 @@
                     "sent": "أُرسل",
                     "received": "تم الاستلام",
                     "scheduled": "مجدول",
+                    "initializing": "جارٍ التهيئة",
+                    "deploying": "قيد النشر",
+                    "verifying": "جارٍ التحقق",
+                    "timeout": "انتهت المهلة",
+                    "rolled_back": "تم التراجع عنه",
+                    "superseded": "مُستبدَل",
                     "unknown": "غير معروف"
                 },
                 "domainTypes": {

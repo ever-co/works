@@ -41,6 +41,9 @@ const HOW_BY_FIELD: Record<string, FixedHow> = {
 /** Fields that hold a name somebody typed: a category called "draft" is not a status. */
 const TYPED_NAMES = new Set(['items.category', 'catalogSkills.category']);
 
+/** Fields whose states are stored in capitals: `READY`, `ROLLED_BACK`. */
+const STORED_IN_CAPITALS = new Set(['deployments.state']);
+
 const CODE = /^[a-z0-9]+(?:[_-][a-z0-9]+)*$/;
 
 type Words = Readonly<Record<string, string>>;
@@ -50,6 +53,7 @@ function wordsOfPages(messages: Messages): Record<string, Words> {
     const { dashboard } = messages;
     const scope = dashboard.agentsPreview.scope;
     const direction = messages['notifications-v2'].emails.directions;
+    const agent = dashboard.agentsPage.card;
     return {
         'tasks.status': dashboard.tasksPage.status,
         'ideas.status': dashboard.ideasPage.filters,
@@ -61,9 +65,18 @@ function wordsOfPages(messages: Messages): Record<string, Words> {
         'plugins.category': dashboard.settings.pluginCategories,
         'works.domainType': dashboard.aiChat.reports.domainTypes,
         'agents.scope': scope,
+        'agents.status': {
+            draft: agent.statusDraft,
+            active: agent.statusActive,
+            paused: agent.statusPaused,
+            running: agent.statusRunning,
+            error: agent.statusError,
+            archived: agent.statusArchived,
+        },
         'skills.scope': scope,
         'emailAddresses.direction': direction,
         'emailMessages.direction': direction,
+        'emailMessages.status': dashboard.agentsPage.email.drafts.status,
     };
 }
 
@@ -113,8 +126,9 @@ export function createReportTexts(locale: Locale, messages: Messages) {
         value(subject: ReportSubject, field: string, raw: unknown): string {
             const isEmpty = raw === undefined || raw === null || raw === '';
             if (isEmpty) return values.unknown;
-            const stored = String(raw);
             const place = `${subject}.${field}`;
+            const sent = String(raw);
+            const stored = STORED_IN_CAPITALS.has(place) ? sent.toLowerCase() : sent;
             const isTypedName = TYPED_NAMES.has(place) || !CODE.test(stored);
             if (isTypedName) return labelize(stored);
             const code = sameSpelling(stored);

@@ -14046,6 +14046,12 @@
                     "sent": "Sent",
                     "received": "Received",
                     "scheduled": "Scheduled",
+                    "initializing": "Initializing",
+                    "deploying": "Deploying",
+                    "verifying": "Verifying",
+                    "timeout": "Timed out",
+                    "rolled_back": "Rolled back",
+                    "superseded": "Superseded",
                     "unknown": "Unknown"
                 },
                 "domainTypes": {

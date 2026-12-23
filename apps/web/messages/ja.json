@@ -13272,6 +13272,12 @@
                     "sent": "送信済み",
                     "received": "受信済み",
                     "scheduled": "予定",
+                    "initializing": "初期化中",
+                    "deploying": "デプロイ中",
+                    "verifying": "検証中",
+                    "timeout": "タイムアウト",
+                    "rolled_back": "ロールバック済み",
+                    "superseded": "置き換え済み",
                     "unknown": "不明"
                 },
                 "domainTypes": {

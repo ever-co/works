@@ -13272,6 +13272,12 @@
                     "sent": "Надіслано",
                     "received": "Отримано",
                     "scheduled": "Заплановано",
+                    "initializing": "Підготовка",
+                    "deploying": "Розгортається",
+                    "verifying": "Перевіряється",
+                    "timeout": "Час вичерпано",
+                    "rolled_back": "Відкочено",
+                    "superseded": "Замінено",
                     "unknown": "Невідомо"
                 },
                 "domainTypes": {
