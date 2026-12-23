@@ -1,6 +1,7 @@
 import { HttpException, HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { mkdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
+import { loadNpmPackageClient } from '../utils/npm-package-client';
 import { AgentPluginAllowlistService } from './allowlist.service';
 
 /**
@@ -333,8 +334,7 @@ export class AgentPluginNpmSource {
     private async getPacote(packageName: string): Promise<PacoteLike> {
         if (this.pacote) return this.pacote;
         try {
-            const mod: { default?: PacoteLike } & PacoteLike = await import('pacote');
-            const impl = mod.default ?? mod;
+            const impl: PacoteLike = await loadNpmPackageClient();
             this.pacote = impl;
             return impl;
         } catch {

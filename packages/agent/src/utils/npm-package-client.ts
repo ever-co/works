@@ -1,0 +1,94 @@
+import * as path from 'path';
+import { Logger } from '@nestjs/common';
+
+export type NpmPackageManifest = {
+    name?: string;
+    version: string;
+    bin?: Record<string, string>;
+    deprecated?: string;
+    _integrity?: string;
+    _resolved?: string;
+};
+
+type RegistryOptions = Record<string, unknown>;
+
+interface RegistryClient {
+    manifest(spec: string, opts?: RegistryOptions): Promise<NpmPackageManifest>;
+    tarball(spec: string, opts?: RegistryOptions): Promise<Uint8Array>;
+}
+
+export interface NpmPackageClient {
+    manifest(spec: string, opts?: RegistryOptions): Promise<NpmPackageManifest>;
+    /** Unpacks the package into `dest`, an existing directory. Nothing is written before its integrity is verified. */
+    extract(spec: string, dest: string, opts?: RegistryOptions): Promise<void>;
+}
+
+interface PackageEntry {
+    path: string;
+    mode?: number;
+}
+
+const READ_WRITE = 0o666;
+const EXECUTABLE = 0o111;
+
+const logger = new Logger('NpmPackageClient');
+
+/**
+ * `pacote` resolves, downloads and verifies a package, and our own `tar` unpacks it.
+ * `pacote.extract` is avoided because `pacote` still depends on `tar` 7. See decision record 003.
+ */
+export async function loadNpmPackageClient(): Promise<NpmPackageClient> {
+    const mod: { default?: RegistryClient } & RegistryClient = await import('pacote');
+    const registry = mod.default ?? mod;
+
+    return {
+        manifest: (spec, opts) => registry.manifest(spec, opts),
+        extract: async (spec, dest, opts) => {
+            const manifest = await registry.manifest(spec, opts);
+            const tarball = await registry.tarball(spec, opts);
+            const executables = Object.values(manifest.bin ?? {});
+            await unpack(tarball, dest, executables);
+        },
+    };
+}
+
+/** Follows npm's own rules for unpacking, so an installed package looks the same as before. */
+async function unpack(tarball: Uint8Array, dest: string, executables: string[]): Promise<void> {
+    const { extract } = await import('tar');
+    const npmIgnores = new Set<string>();
+
+    await extract({
+        input: tarball,
+        cwd: path.resolve(dest),
+        strip: 1,
+        noMtime: true,
+        preserveOwner: false,
+        filter: (_path, entry) => {
+            const isFile = /File$/.test(entry.type);
+            if (!isFile) return false;
+
+            entry.mode = fileMode(entry, executables);
+            return keepWithNpmIgnoreName(entry, npmIgnores);
+        },
+        onwarn: (code, message) => logger.warn(`${code}: ${message}`),
+    });
+}
+
+function fileMode(entry: PackageEntry, executables: string[]): number {
+    const pathInPackage = entry.path.replace(/^[^\\/]*\//, '');
+    const mode = (entry.mode ?? 0) | READ_WRITE;
+    return executables.includes(pathInPackage) ? mode | EXECUTABLE : mode;
+}
+
+/** npm stores a `.gitignore` as `.npmignore`, unless the package has its own `.npmignore`. */
+function keepWithNpmIgnoreName(entry: PackageEntry, npmIgnores: Set<string>): boolean {
+    const name = path.posix.basename(entry.path);
+    if (name === '.npmignore') npmIgnores.add(entry.path);
+    if (name !== '.gitignore') return true;
+
+    const npmIgnorePath = entry.path.replace(/\.gitignore$/, '.npmignore');
+    if (npmIgnores.has(npmIgnorePath)) return false;
+
+    entry.path = npmIgnorePath;
+    return true;
+}

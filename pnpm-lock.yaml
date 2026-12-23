@@ -1288,6 +1288,9 @@ importers:
       superjson:
         specifier: ^1.13.3
         version: 1.13.3
+      tar:
+        specifier: ^8.1.12
+        version: 8.1.12
       turndown:
         specifier: ^7.2.5
         version: 7.2.5
