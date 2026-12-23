@@ -109,6 +109,34 @@ describe('readTypedMoney with the digits of other keyboards', () => {
     });
 });
 
+describe('readTypedMoney with other ways to write an amount', () => {
+    const anyAmount = (plain: string) => {
+        const amount = Number(plain);
+        if (!Number.isFinite(amount)) return null;
+        return Math.round(amount * 100);
+    };
+
+    it.each([
+        ['1,00,000', 10_000_000],
+        ['12,34,567.50', 123_456_750],
+        ["1'234.50", 123_450],
+        ['1\u2019234,50', 123_450],
+        ['5,', 500],
+        ['5.', 500],
+    ])('reads %s the same in every language', (value, cents) => {
+        for (const locale of localeNames()) {
+            expect(readTypedMoney(value, locale, anyAmount), locale).toEqual({
+                kind: 'amount',
+                cents,
+            });
+        }
+    });
+
+    it.each(['1,00,00', '1,000,00,000', '1,00,000,5'])('refuses %s', (value) => {
+        expect(readTypedMoney(value, 'hi', anyAmount)).toEqual({ kind: 'invalid' });
+    });
+});
+
 describe('moneyDraftText', () => {
     it('shows an amount with two decimals and the decimal sign of the page', () => {
         expect(moneyDraftText(5000, 'en')).toBe('50.00');

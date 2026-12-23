@@ -23,8 +23,15 @@ const ONE_SIGN_THREE_DIGITS = /^([1-9]\d{0,2})[.,](\d{3})$/;
 /** `12,50`. A comma before one or two digits never separates thousands. */
 const COMMA_DECIMALS = /^\d+,\d{1,2}$/;
 
-/** `1.234,50`, `1,234.50`, `1 234,50`, `1,234`. */
-const GROUPED_THOUSANDS = /^([1-9]\d{0,2}(?:([.,\s])\d{3})(?:\2\d{3})*)(?:([.,])(\d{1,2}))?$/;
+/** `5,` before the cents are typed. */
+const COMMA_AT_THE_END = /^\d+,$/;
+
+/** `1.234,50`, `1,234.50`, `1 234,50`, `1'234.50`, `1,234`. */
+const GROUPED_THOUSANDS =
+    /^([1-9]\d{0,2}(?:([.,\s'\u2019])\d{3})(?:\2\d{3})*)(?:([.,])(\d{1,2}))?$/;
+
+/** `1,00,000`, the way Hindi groups a large amount. */
+const INDIAN_THOUSANDS = /^\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d{1,2})?$/;
 
 export function writesDecimalsWithComma(locale: string): boolean {
     const parts = new Intl.NumberFormat(locale).formatToParts(0.5);
@@ -34,6 +41,8 @@ export function writesDecimalsWithComma(locale: string): boolean {
 /** The amount the way `Number` reads it. Signs that do not fit together stay as they are. */
 function plainAmount(typed: string): string {
     if (COMMA_DECIMALS.test(typed)) return typed.replace(',', '.');
+    if (COMMA_AT_THE_END.test(typed)) return typed.replace(',', '');
+    if (INDIAN_THOUSANDS.test(typed)) return typed.replaceAll(',', '');
     const grouped = GROUPED_THOUSANDS.exec(typed);
     if (!grouped) return typed;
     const [, thousands, groupSign, decimalSign, decimals] = grouped;
