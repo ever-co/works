@@ -3931,6 +3931,13 @@
                 "neverRan": "Mai eseguito",
                 "viaStandingTasks": "Task permanenti su {name}",
                 "viaStandingTasksUnnamed": "Task permanenti su un Work allegato"
+            },
+            "agentsTab": {
+                "title": "Agenti",
+                "newAgent": "Nuovo Agente",
+                "pageTitle": "Agenti: Missione",
+                "subtitle": "Agenti di questa Missione.",
+                "empty": "Questa Missione non ha ancora Agenti."
             }
         },
         "ideasPage": {

@@ -3931,6 +3931,13 @@
                 "neverRan": "Hiç çalışmadı",
                 "viaStandingTasks": "{name} üzerinde kalıcı görevler",
                 "viaStandingTasksUnnamed": "Ekli bir Work üzerinde kalıcı görevler"
+            },
+            "agentsTab": {
+                "title": "Ajanlar",
+                "newAgent": "Yeni Ajan",
+                "pageTitle": "Ajanlar: Misyon",
+                "subtitle": "Bu Misyona ait Ajanlar.",
+                "empty": "Bu Misyona ait henüz Ajan yok."
             }
         },
         "ideasPage": {

@@ -3962,6 +3962,13 @@
                 "neverRan": "Noch nie ausgeführt",
                 "viaStandingTasks": "Daueraufgaben in {name}",
                 "viaStandingTasksUnnamed": "Daueraufgaben in einem angehängten Work"
+            },
+            "agentsTab": {
+                "title": "Agenten",
+                "newAgent": "Neuer Agent",
+                "pageTitle": "Agenten: Mission",
+                "subtitle": "Agenten, die zu dieser Mission gehören.",
+                "empty": "Zu dieser Mission gehören noch keine Agenten."
             }
         },
         "ideasPage": {

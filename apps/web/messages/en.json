@@ -4177,6 +4177,13 @@
                 "neverRan": "Never ran",
                 "viaStandingTasks": "Standing tasks on {name}",
                 "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+            },
+            "agentsTab": {
+                "title": "Agents",
+                "newAgent": "New Agent",
+                "pageTitle": "Agents — Mission",
+                "subtitle": "Agents scoped to this Mission.",
+                "empty": "No Agents scoped to this Mission yet."
             }
         },
         "ideasPage": {

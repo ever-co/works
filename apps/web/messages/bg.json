@@ -3962,6 +3962,13 @@
                 "neverRan": "Никога не е изпълняван",
                 "viaStandingTasks": "Постоянни задачи в {name}",
                 "viaStandingTasksUnnamed": "Постоянни задачи в прикачен Work"
+            },
+            "agentsTab": {
+                "title": "Агенти",
+                "newAgent": "Нов Агент",
+                "pageTitle": "Агенти: Мисия",
+                "subtitle": "Агенти на тази Мисия.",
+                "empty": "Тази Мисия все още няма Агенти."
             }
         },
         "ideasPage": {

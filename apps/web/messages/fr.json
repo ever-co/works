@@ -3962,6 +3962,13 @@
                 "neverRan": "Jamais exécuté",
                 "viaStandingTasks": "Tâches permanentes sur {name}",
                 "viaStandingTasksUnnamed": "Tâches permanentes sur un Work attaché"
+            },
+            "agentsTab": {
+                "title": "Agents",
+                "newAgent": "Nouvel Agent",
+                "pageTitle": "Agents : Mission",
+                "subtitle": "Agents rattachés à cette Mission.",
+                "empty": "Aucun Agent rattaché à cette Mission pour l'instant."
             }
         },
         "ideasPage": {

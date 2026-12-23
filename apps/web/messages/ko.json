@@ -3931,6 +3931,13 @@
                 "neverRan": "실행한 적 없음",
                 "viaStandingTasks": "{name}의 반복 작업",
                 "viaStandingTasksUnnamed": "연결된 Work의 반복 작업"
+            },
+            "agentsTab": {
+                "title": "에이전트",
+                "newAgent": "새 에이전트",
+                "pageTitle": "에이전트: 미션",
+                "subtitle": "이 미션에 속한 에이전트입니다.",
+                "empty": "이 미션에 속한 에이전트가 아직 없습니다."
             }
         },
         "ideasPage": {

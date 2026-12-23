@@ -3931,6 +3931,13 @@
                 "neverRan": "ยังไม่เคยรัน",
                 "viaStandingTasks": "งานที่ทำซ้ำใน {name}",
                 "viaStandingTasksUnnamed": "งานที่ทำซ้ำใน Work ที่แนบไว้"
+            },
+            "agentsTab": {
+                "title": "เอเจนต์",
+                "newAgent": "เอเจนต์ใหม่",
+                "pageTitle": "เอเจนต์: ภารกิจ",
+                "subtitle": "เอเจนต์ที่อยู่ในภารกิจนี้",
+                "empty": "ภารกิจนี้ยังไม่มีเอเจนต์"
             }
         },
         "ideasPage": {

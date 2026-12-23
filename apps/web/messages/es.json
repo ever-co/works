@@ -3962,6 +3962,13 @@
                 "neverRan": "Nunca se ha ejecutado",
                 "viaStandingTasks": "Tareas permanentes en {name}",
                 "viaStandingTasksUnnamed": "Tareas permanentes en un Work adjunto"
+            },
+            "agentsTab": {
+                "title": "Agentes",
+                "newAgent": "Nuevo Agente",
+                "pageTitle": "Agentes: Misión",
+                "subtitle": "Agentes de esta Misión.",
+                "empty": "Esta Misión aún no tiene Agentes."
             }
         },
         "ideasPage": {

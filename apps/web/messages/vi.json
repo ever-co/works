@@ -3931,6 +3931,13 @@
                 "neverRan": "Chưa từng chạy",
                 "viaStandingTasks": "Task định kỳ trên {name}",
                 "viaStandingTasksUnnamed": "Task định kỳ trên một Work đính kèm"
+            },
+            "agentsTab": {
+                "title": "Tác nhân",
+                "newAgent": "Agent mới",
+                "pageTitle": "Tác nhân: Sứ mệnh",
+                "subtitle": "Các Tác nhân thuộc Sứ mệnh này.",
+                "empty": "Sứ mệnh này chưa có Tác nhân nào."
             }
         },
         "ideasPage": {

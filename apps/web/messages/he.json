@@ -3962,6 +3962,13 @@
                 "neverRan": "מעולם לא רץ",
                 "viaStandingTasks": "משימות קבועות ב-{name}",
                 "viaStandingTasksUnnamed": "משימות קבועות ב-Work מחובר"
+            },
+            "agentsTab": {
+                "title": "סוכנים",
+                "newAgent": "סוכן חדש",
+                "pageTitle": "סוכנים: יוזמה",
+                "subtitle": "הסוכנים ששייכים ליוזמה הזו.",
+                "empty": "עדיין אין סוכנים ששייכים ליוזמה הזו."
             }
         },
         "ideasPage": {

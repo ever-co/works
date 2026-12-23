@@ -3931,6 +3931,13 @@
                 "neverRan": "从未运行",
                 "viaStandingTasks": "{name} 上的定期任务",
                 "viaStandingTasksUnnamed": "已关联 Work 上的定期任务"
+            },
+            "agentsTab": {
+                "title": "代理",
+                "newAgent": "新代理",
+                "pageTitle": "代理：使命",
+                "subtitle": "属于此使命的代理。",
+                "empty": "此使命还没有代理。"
             }
         },
         "ideasPage": {

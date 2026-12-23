@@ -3931,6 +3931,13 @@
                 "neverRan": "Жодного разу не запускався",
                 "viaStandingTasks": "Постійні завдання в {name}",
                 "viaStandingTasksUnnamed": "Постійні завдання в прикріпленому Work"
+            },
+            "agentsTab": {
+                "title": "Агенти",
+                "newAgent": "Новий Агент",
+                "pageTitle": "Агенти: Місія",
+                "subtitle": "Агенти цієї Місії.",
+                "empty": "Ця Місія ще не має Агентів."
             }
         },
         "ideasPage": {

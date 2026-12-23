@@ -3931,6 +3931,13 @@
                 "neverRan": "未実行",
                 "viaStandingTasks": "{name} の定期タスク",
                 "viaStandingTasksUnnamed": "紐付けられた Work の定期タスク"
+            },
+            "agentsTab": {
+                "title": "エージェント",
+                "newAgent": "新しいエージェント",
+                "pageTitle": "エージェント: ミッション",
+                "subtitle": "このミッションに属するエージェントです。",
+                "empty": "このミッションに属するエージェントはまだありません。"
             }
         },
         "ideasPage": {

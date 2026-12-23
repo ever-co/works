@@ -3931,6 +3931,13 @@
                 "neverRan": "Nooit uitgevoerd",
                 "viaStandingTasks": "Doorlopende taken op {name}",
                 "viaStandingTasksUnnamed": "Doorlopende taken op een gekoppeld Work"
+            },
+            "agentsTab": {
+                "title": "Agenten",
+                "newAgent": "Nieuwe Agent",
+                "pageTitle": "Agenten: Missie",
+                "subtitle": "Agenten die bij deze Missie horen.",
+                "empty": "Bij deze Missie horen nog geen Agenten."
             }
         },
         "ideasPage": {

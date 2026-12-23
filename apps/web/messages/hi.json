@@ -3931,6 +3931,13 @@
                 "neverRan": "कभी नहीं चला",
                 "viaStandingTasks": "{name} पर स्थायी कार्य",
                 "viaStandingTasksUnnamed": "किसी जुड़े Work पर स्थायी कार्य"
+            },
+            "agentsTab": {
+                "title": "एजेंट",
+                "newAgent": "नए एजेंट",
+                "pageTitle": "एजेंट: मिशन",
+                "subtitle": "इस मिशन के एजेंट।",
+                "empty": "इस मिशन में अभी तक कोई एजेंट नहीं है।"
             }
         },
         "ideasPage": {
