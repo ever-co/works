@@ -65,13 +65,20 @@ export const SCHEDULE_NOT_IMPORTED_WARNING =
 export const SCHEDULE_KEPT_WARNING =
     'The schedule was not imported because it has no upcoming time. The Agent keeps the one it had.';
 
+/** The longest schedule an Agent stores, as a save allows. */
+const CADENCE_MAX_LENGTH = 64;
+
 /**
- * The envelope's schedule when a save would accept it (none, manual, or a schedule with an
- * upcoming time), otherwise none, so the rest of the Agent still imports.
+ * The envelope's schedule when a save would accept it (none, manual, or a schedule of at
+ * most 64 characters with an upcoming time), otherwise none, so the rest of the Agent
+ * still imports.
  */
 function importableCadence(cadence: string | null): string | null {
     if (!isScheduledCadence(cadence)) {
         return cadence;
+    }
+    if (cadence.length > CADENCE_MAX_LENGTH) {
+        return null;
     }
     const next = computeNextHeartbeat(cadence, new Date());
     if (next === null) {

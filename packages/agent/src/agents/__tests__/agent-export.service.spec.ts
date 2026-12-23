@@ -14,6 +14,7 @@ import {
 } from '../../entities/agent.entity';
 import type { Agent } from '../../entities/agent.entity';
 import { ActivityActionType } from '../../entities/activity-log.types';
+import { computeNextHeartbeat } from '../heartbeat-cron';
 
 function makeAgent(over: Partial<Agent> = {}): Agent {
     return {
@@ -340,6 +341,35 @@ describe('AgentExportService', () => {
                 expect('heartbeatCadence' in patch).toBe(false);
                 expect(res.conflictResolution).toBe('overwritten');
                 expect(res.warnings).toEqual([SCHEDULE_KEPT_WARNING]);
+            });
+
+            it('leaves out a schedule longer than an Agent stores, on create and on overwrite', async () => {
+                const minutes = Array.from({ length: 30 }, (_, minute) => minute).join(',');
+                const long = `${minutes} * * * *`;
+                expect(long.length).toBeGreaterThan(64);
+                expect(computeNextHeartbeat(long, new Date())).not.toBeNull();
+
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(null);
+                agents.create.mockResolvedValueOnce(makeAgent({ id: 'new-a' }));
+                const created = baseEnvelope();
+                created.runtime.heartbeatCadence = long;
+                const createdResult = await svc.importOne('u1', created);
+                expect(agents.create).toHaveBeenCalledWith(
+                    expect.objectContaining({ heartbeatCadence: null }),
+                );
+                expect(createdResult.warnings).toEqual([SCHEDULE_NOT_IMPORTED_WARNING]);
+
+                const existing = makeAgent({ id: 'existing-ceo' });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const overwritten = baseEnvelope();
+                overwritten.runtime.heartbeatCadence = long;
+                const overwrittenResult = await svc.importOne('u1', overwritten, {
+                    onConflict: 'overwrite',
+                });
+                const patch = agents.updateById.mock.calls[0][1];
+                expect('heartbeatCadence' in patch).toBe(false);
+                expect(overwrittenResult.warnings).toEqual([SCHEDULE_KEPT_WARNING]);
             });
 
             it('leaves out a schedule that is not a cron expression', async () => {
