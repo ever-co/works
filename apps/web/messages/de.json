@@ -3339,7 +3339,8 @@
                     "pasteUuid": "Optionen nicht verfügbar: UUID einfügen",
                     "noOptionsPasteUuid": "Noch nichts zur Auswahl: UUID einfügen",
                     "loading": "Wird geladen…",
-                    "noMatches": "Keine Treffer"
+                    "noMatches": "Keine Treffer",
+                    "loadFailed": "Die Optionen konnten nicht geladen werden"
                 },
                 "agentOff": "Agent: aus",
                 "generatorOn": "Generator: ein",
@@ -3372,7 +3373,19 @@
                         "config": "Konfiguration",
                         "asset": "Ressource"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Gefahrenzone",
+                    "cancel": "Abbrechen",
+                    "body": "Beim Löschen wird eine Fähigkeit endgültig entfernt. Ihre Bindungen werden automatisch mitgelöscht.",
+                    "confirm": "Löschen bestätigen",
+                    "delete": "Diese Fähigkeit löschen",
+                    "failed": "Löschen fehlgeschlagen"
+                },
+                "saveFailed": "Speichern fehlgeschlagen",
+                "targetRequired": "Wählen Sie zuerst ein Ziel.",
+                "bindFailed": "Binden fehlgeschlagen",
+                "unbindFailed": "Bindung konnte nicht gelöst werden"
             },
             "newPage": {
                 "title": "Neuer Skill",
@@ -3515,7 +3528,9 @@
                 "provenanceCatalogLong": "Aus dem Katalog als „{slug}“ installiert, Version {version}.",
                 "provenanceCapturedLong": "Aus einer Ausführung entworfen.",
                 "openRun": "Diese Ausführung öffnen"
-            }
+            },
+            "skillTitle": "Fähigkeit",
+            "slashCommands": "Slash-Befehle der Fähigkeiten"
         },
         "templatesPage": {
             "title": "Vorlagen",

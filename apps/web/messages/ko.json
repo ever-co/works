@@ -3261,7 +3261,8 @@
                     "pasteUuid": "옵션을 사용할 수 없습니다. UUID를 붙여넣으세요",
                     "noOptionsPasteUuid": "아직 선택할 항목이 없습니다. UUID를 붙여넣으세요",
                     "loading": "불러오는 중…",
-                    "noMatches": "일치하는 항목 없음"
+                    "noMatches": "일치하는 항목 없음",
+                    "loadFailed": "옵션을 불러오지 못했습니다"
                 },
                 "agentOff": "에이전트: 꺼짐",
                 "generatorOn": "생성기: 켜짐",
@@ -3294,7 +3295,19 @@
                         "config": "구성 파일",
                         "asset": "에셋"
                     }
-                }
+                },
+                "danger": {
+                    "title": "위험 구역",
+                    "cancel": "취소",
+                    "body": "기술을 삭제하면 되돌릴 수 없습니다. 바인딩도 자동으로 삭제됩니다.",
+                    "confirm": "삭제 확인",
+                    "delete": "이 기술 삭제",
+                    "failed": "삭제하지 못했습니다"
+                },
+                "saveFailed": "저장하지 못했습니다",
+                "targetRequired": "먼저 대상을 선택하세요.",
+                "bindFailed": "바인딩하지 못했습니다",
+                "unbindFailed": "바인딩을 해제하지 못했습니다"
             },
             "tabs": {
                 "label": "기술 섹션",
@@ -3484,7 +3497,9 @@
                 "provenanceCatalogLong": "카탈로그에서 “{slug}”(버전 {version})로 설치되었습니다.",
                 "provenanceCapturedLong": "실행에서 작성된 초안입니다.",
                 "openRun": "해당 실행 열기"
-            }
+            },
+            "skillTitle": "기술",
+            "slashCommands": "기술 슬래시 명령어"
         },
         "templatesPage": {
             "title": "템플릿",

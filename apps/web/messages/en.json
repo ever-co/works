@@ -3549,7 +3549,8 @@
                     "pasteUuid": "Options unavailable — paste a UUID",
                     "noOptionsPasteUuid": "Nothing to pick yet — paste a UUID",
                     "loading": "Loading…",
-                    "noMatches": "No matches"
+                    "noMatches": "No matches",
+                    "loadFailed": "Failed to load options"
                 },
                 "agentOff": "Agent: off",
                 "generatorOn": "Generator: on",
@@ -3587,7 +3588,19 @@
                         "config": "Config",
                         "asset": "Asset"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Danger zone",
+                    "cancel": "Cancel",
+                    "body": "Deleting a Skill removes it permanently. Bindings cascade automatically.",
+                    "confirm": "Confirm delete",
+                    "delete": "Delete this Skill",
+                    "failed": "Delete failed"
+                },
+                "saveFailed": "Save failed",
+                "targetRequired": "Choose a target first.",
+                "bindFailed": "Bind failed",
+                "unbindFailed": "Unbind failed"
             },
             "newPage": {
                 "title": "New Skill",
@@ -3730,7 +3743,9 @@
                 "provenanceCatalogLong": "Installed from the catalogue as “{slug}”, version {version}.",
                 "provenanceCapturedLong": "Drafted from a run.",
                 "openRun": "Open that run"
-            }
+            },
+            "skillTitle": "Skill",
+            "slashCommands": "Skill slash commands"
         },
         "templatesPage": {
             "title": "Templates",

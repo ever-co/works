@@ -3339,7 +3339,8 @@
                     "pasteUuid": "Options indisponibles : collez un UUID",
                     "noOptionsPasteUuid": "Rien à choisir pour l'instant : collez un UUID",
                     "loading": "Chargement…",
-                    "noMatches": "Aucun résultat"
+                    "noMatches": "Aucun résultat",
+                    "loadFailed": "Impossible de charger les options"
                 },
                 "agentOff": "Agent : désactivé",
                 "generatorOn": "Générateur : activé",
@@ -3372,7 +3373,19 @@
                         "config": "Configuration",
                         "asset": "Ressource"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Zone de danger",
+                    "cancel": "Annuler",
+                    "body": "La suppression d'une Compétence est définitive. Ses associations sont supprimées automatiquement.",
+                    "confirm": "Confirmer la suppression",
+                    "delete": "Supprimer cette Compétence",
+                    "failed": "Échec de la suppression"
+                },
+                "saveFailed": "Échec de l'enregistrement",
+                "targetRequired": "Choisissez d'abord une cible.",
+                "bindFailed": "Échec de l'association",
+                "unbindFailed": "Échec de la dissociation"
             },
             "newPage": {
                 "title": "Nouvelle compétence",
@@ -3515,7 +3528,9 @@
                 "provenanceCatalogLong": "Installée depuis le catalogue sous le nom « {slug} », version {version}.",
                 "provenanceCapturedLong": "Rédigée à partir d'une exécution.",
                 "openRun": "Ouvrir cette exécution"
-            }
+            },
+            "skillTitle": "Compétence",
+            "slashCommands": "Commandes slash des compétences"
         },
         "templatesPage": {
             "title": "Modèles",

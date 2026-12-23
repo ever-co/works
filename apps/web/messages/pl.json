@@ -3261,7 +3261,8 @@
                     "pasteUuid": "Opcje niedostępne: wklej UUID",
                     "noOptionsPasteUuid": "Nie ma jeszcze z czego wybierać: wklej UUID",
                     "loading": "Wczytywanie…",
-                    "noMatches": "Brak wyników"
+                    "noMatches": "Brak wyników",
+                    "loadFailed": "Nie udało się wczytać opcji"
                 },
                 "agentOff": "Agent: wył.",
                 "generatorOn": "Generator: wł.",
@@ -3294,7 +3295,19 @@
                         "config": "Konfiguracja",
                         "asset": "Zasób"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Strefa niebezpieczeństwa",
+                    "cancel": "Anuluj",
+                    "body": "Usunięcie Umiejętności jest trwałe. Jej powiązania są usuwane automatycznie.",
+                    "confirm": "Potwierdź usunięcie",
+                    "delete": "Usuń tę Umiejętność",
+                    "failed": "Nie udało się usunąć"
+                },
+                "saveFailed": "Nie udało się zapisać",
+                "targetRequired": "Najpierw wybierz obiekt docelowy.",
+                "bindFailed": "Nie udało się powiązać",
+                "unbindFailed": "Nie udało się usunąć powiązania"
             },
             "tabs": {
                 "label": "Sekcje umiejętności",
@@ -3484,7 +3497,9 @@
                 "provenanceCatalogLong": "Zainstalowana z katalogu jako „{slug}”, wersja {version}.",
                 "provenanceCapturedLong": "Szkic utworzony na podstawie uruchomienia.",
                 "openRun": "Otwórz to uruchomienie"
-            }
+            },
+            "skillTitle": "Umiejętność",
+            "slashCommands": "Polecenia z ukośnikiem dla umiejętności"
         },
         "templatesPage": {
             "title": "Szablony",

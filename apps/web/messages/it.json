@@ -3261,7 +3261,8 @@
                     "pasteUuid": "Opzioni non disponibili: incolla un UUID",
                     "noOptionsPasteUuid": "Ancora niente da scegliere: incolla un UUID",
                     "loading": "Caricamento…",
-                    "noMatches": "Nessun risultato"
+                    "noMatches": "Nessun risultato",
+                    "loadFailed": "Impossibile caricare le opzioni"
                 },
                 "agentOff": "Agente: disattivato",
                 "generatorOn": "Generatore: attivato",
@@ -3294,7 +3295,19 @@
                         "config": "Configurazione",
                         "asset": "Risorsa"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Zona di pericolo",
+                    "cancel": "Annulla",
+                    "body": "Eliminando una Competenza la rimuovi in modo definitivo. I suoi collegamenti vengono rimossi automaticamente.",
+                    "confirm": "Conferma eliminazione",
+                    "delete": "Elimina questa Competenza",
+                    "failed": "Eliminazione non riuscita"
+                },
+                "saveFailed": "Salvataggio non riuscito",
+                "targetRequired": "Scegli prima una destinazione.",
+                "bindFailed": "Collegamento non riuscito",
+                "unbindFailed": "Rimozione del collegamento non riuscita"
             },
             "tabs": {
                 "label": "Sezioni delle competenze",
@@ -3484,7 +3497,9 @@
                 "provenanceCatalogLong": "Installata dal catalogo come «{slug}», versione {version}.",
                 "provenanceCapturedLong": "Redatta a partire da un'esecuzione.",
                 "openRun": "Apri quell'esecuzione"
-            }
+            },
+            "skillTitle": "Competenza",
+            "slashCommands": "Comandi slash delle competenze"
         },
         "templatesPage": {
             "title": "Modelli",

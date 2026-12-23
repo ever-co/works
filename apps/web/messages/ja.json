@@ -3261,7 +3261,8 @@
                     "pasteUuid": "選択肢を利用できません。UUID を貼り付けてください",
                     "noOptionsPasteUuid": "選択できる項目がまだありません。UUID を貼り付けてください",
                     "loading": "読み込み中…",
-                    "noMatches": "一致する項目がありません"
+                    "noMatches": "一致する項目がありません",
+                    "loadFailed": "選択肢を読み込めませんでした"
                 },
                 "agentOff": "エージェント: オフ",
                 "generatorOn": "ジェネレーター: オン",
@@ -3294,7 +3295,19 @@
                         "config": "設定ファイル",
                         "asset": "アセット"
                     }
-                }
+                },
+                "danger": {
+                    "title": "危険領域",
+                    "cancel": "キャンセル",
+                    "body": "スキルを削除すると元に戻せません。バインドも自動的に削除されます。",
+                    "confirm": "削除を確定",
+                    "delete": "このスキルを削除",
+                    "failed": "削除できませんでした"
+                },
+                "saveFailed": "保存できませんでした",
+                "targetRequired": "先に対象を選択してください。",
+                "bindFailed": "バインドできませんでした",
+                "unbindFailed": "バインドを解除できませんでした"
             },
             "tabs": {
                 "label": "スキルのセクション",
@@ -3484,7 +3497,9 @@
                 "provenanceCatalogLong": "カタログから「{slug}」（バージョン {version}）としてインストールされました。",
                 "provenanceCapturedLong": "実行から作成された下書きです。",
                 "openRun": "その実行を開く"
-            }
+            },
+            "skillTitle": "スキル",
+            "slashCommands": "スキルのスラッシュコマンド"
         },
         "templatesPage": {
             "title": "テンプレート",

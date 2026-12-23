@@ -3261,7 +3261,8 @@
                     "pasteUuid": "Opções indisponíveis: cole um UUID",
                     "noOptionsPasteUuid": "Ainda não há nada para escolher: cole um UUID",
                     "loading": "Carregando…",
-                    "noMatches": "Nenhum resultado"
+                    "noMatches": "Nenhum resultado",
+                    "loadFailed": "Não foi possível carregar as opções"
                 },
                 "agentOff": "Agente: desativado",
                 "generatorOn": "Gerador: ativado",
@@ -3294,7 +3295,19 @@
                         "config": "Configuração",
                         "asset": "Recurso"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Zona de Perigo",
+                    "cancel": "Cancelar",
+                    "body": "Excluir uma Habilidade a remove permanentemente. As vinculações dela são removidas automaticamente.",
+                    "confirm": "Confirmar exclusão",
+                    "delete": "Excluir esta Habilidade",
+                    "failed": "Falha ao excluir"
+                },
+                "saveFailed": "Falha ao salvar",
+                "targetRequired": "Escolha um destino primeiro.",
+                "bindFailed": "Falha ao vincular",
+                "unbindFailed": "Falha ao desvincular"
             },
             "tabs": {
                 "label": "Seções de habilidades",
@@ -3484,7 +3497,9 @@
                 "provenanceCatalogLong": "Instalada do catálogo como “{slug}”, versão {version}.",
                 "provenanceCapturedLong": "Rascunho criado a partir de uma execução.",
                 "openRun": "Abrir essa execução"
-            }
+            },
+            "skillTitle": "Habilidade",
+            "slashCommands": "Comandos de barra das habilidades"
         },
         "templatesPage": {
             "title": "Modelos",

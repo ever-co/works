@@ -3339,7 +3339,8 @@
                     "pasteUuid": "Opciones no disponibles: pega un UUID",
                     "noOptionsPasteUuid": "Aún no hay nada que elegir: pega un UUID",
                     "loading": "Cargando…",
-                    "noMatches": "No hay resultados"
+                    "noMatches": "No hay resultados",
+                    "loadFailed": "No se pudieron cargar las opciones"
                 },
                 "agentOff": "Agente: desactivado",
                 "generatorOn": "Generador: activado",
@@ -3372,7 +3373,19 @@
                         "config": "Configuración",
                         "asset": "Recurso"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Zona de peligro",
+                    "cancel": "Cancelar",
+                    "body": "Al eliminar una Habilidad, se borra de forma permanente. Sus vínculos se eliminan automáticamente.",
+                    "confirm": "Confirmar eliminación",
+                    "delete": "Eliminar esta Habilidad",
+                    "failed": "No se pudo eliminar"
+                },
+                "saveFailed": "No se pudo guardar",
+                "targetRequired": "Elige primero un destino.",
+                "bindFailed": "No se pudo vincular",
+                "unbindFailed": "No se pudo desvincular"
             },
             "newPage": {
                 "title": "Nueva habilidad",
@@ -3515,7 +3528,9 @@
                 "provenanceCatalogLong": "Instalada desde el catálogo como «{slug}», versión {version}.",
                 "provenanceCapturedLong": "Redactada a partir de una ejecución.",
                 "openRun": "Abrir esa ejecución"
-            }
+            },
+            "skillTitle": "Habilidad",
+            "slashCommands": "Comandos de barra de las habilidades"
         },
         "templatesPage": {
             "title": "Plantillas",

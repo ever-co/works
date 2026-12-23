@@ -145,7 +145,7 @@ function BodyEditor({ skill }: { skill: Skill }) {
             await updateSkillAction(skill.id, { instructionsMd: next });
             setStatus('saved');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Save failed');
+            setError(err instanceof Error ? err.message : t('saveFailed'));
             setStatus('error');
         }
     }
@@ -539,7 +539,7 @@ function BindingsPanel({
     const handleAdd = (e: React.FormEvent) => {
         e.preventDefault();
         if (targetType !== 'tenant' && !targetId.trim()) {
-            setError('targetId is required for non-tenant scopes.');
+            setError(t('targetRequired'));
             return;
         }
         setError(null);
@@ -554,7 +554,7 @@ function BindingsPanel({
                     setBindings((prev) => [...prev, created]);
                     setTargetId('');
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : 'Bind failed');
+                    setError(err instanceof Error ? err.message : t('bindFailed'));
                 }
             })();
         });
@@ -568,7 +568,7 @@ function BindingsPanel({
                 await deleteBindingAction(bindingId);
             } catch (err) {
                 setBindings(before);
-                setError(err instanceof Error ? err.message : 'Unbind failed');
+                setError(err instanceof Error ? err.message : t('unbindFailed'));
             }
         })();
     };
@@ -789,7 +789,7 @@ function SkillBindingTargetPicker({
                 if (!cancelled) setOptions(next);
             } catch (err) {
                 if (!cancelled) {
-                    setLoadError(err instanceof Error ? err.message : 'Failed to load options');
+                    setLoadError(err instanceof Error ? err.message : t('loadFailed'));
                 }
             } finally {
                 if (!cancelled) setLoading(false);
@@ -798,7 +798,7 @@ function SkillBindingTargetPicker({
         return () => {
             cancelled = true;
         };
-    }, [targetType]);
+    }, [targetType, t]);
 
     // Keep the keyboard-highlighted option visible while arrowing
     // through a list longer than the dropdown's max height.
@@ -943,6 +943,7 @@ function SkillBindingTargetPicker({
 }
 
 function DangerZone({ skillId }: { skillId: string }) {
+    const t = useTranslations('dashboard.skillsPage.detail.danger');
     const [confirming, setConfirming] = useState(false);
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
@@ -961,7 +962,7 @@ function DangerZone({ skillId }: { skillId: string }) {
                     // now the Skills block on the Agents tab.
                     router.push(ROUTES.DASHBOARD_AGENTS_SKILLS);
                 } catch (err) {
-                    setError(err instanceof Error ? err.message : 'Delete failed');
+                    setError(err instanceof Error ? err.message : t('failed'));
                     setConfirming(false);
                 }
             })();
@@ -970,10 +971,8 @@ function DangerZone({ skillId }: { skillId: string }) {
 
     return (
         <section className="rounded-xl border border-danger/30 bg-danger/5 p-5 space-y-3">
-            <h2 className="text-sm font-medium text-danger">Danger zone</h2>
-            <p className="text-xs text-text-secondary dark:text-text-secondary-dark">
-                Deleting a Skill removes it permanently. Bindings cascade automatically.
-            </p>
+            <h2 className="text-sm font-medium text-danger">{t('title')}</h2>
+            <p className="text-xs text-text-secondary dark:text-text-secondary-dark">{t('body')}</p>
             {confirming ? (
                 <div className="flex items-center gap-2">
                     <Button
@@ -982,10 +981,10 @@ function DangerZone({ skillId }: { skillId: string }) {
                         onClick={() => setConfirming(false)}
                         disabled={pending}
                     >
-                        Cancel
+                        {t('cancel')}
                     </Button>
                     <Button size="sm" variant="danger" onClick={handleDelete} disabled={pending}>
-                        {pending ? '…' : 'Confirm delete'}
+                        {pending ? '…' : t('confirm')}
                     </Button>
                 </div>
             ) : (
@@ -995,7 +994,7 @@ function DangerZone({ skillId }: { skillId: string }) {
                     onClick={() => setConfirming(true)}
                     className="text-danger"
                 >
-                    Delete this Skill
+                    {t('delete')}
                 </Button>
             )}
             {error && (

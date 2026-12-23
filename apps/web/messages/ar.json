@@ -3339,7 +3339,8 @@
                     "pasteUuid": "الخيارات غير متوفرة. الصق معرّف UUID",
                     "noOptionsPasteUuid": "لا يوجد ما يمكن اختياره بعد. الصق معرّف UUID",
                     "loading": "جارٍ التحميل…",
-                    "noMatches": "لا توجد نتائج مطابقة"
+                    "noMatches": "لا توجد نتائج مطابقة",
+                    "loadFailed": "تعذّر تحميل الخيارات"
                 },
                 "agentOff": "الوكيل: معطّل",
                 "generatorOn": "المولّد: مفعّل",
@@ -3372,7 +3373,19 @@
                         "config": "تكوين",
                         "asset": "أصل"
                     }
-                }
+                },
+                "danger": {
+                    "title": "منطقة الخطر",
+                    "cancel": "إلغاء",
+                    "body": "يؤدي حذف المهارة إلى إزالتها نهائيًا. وتُحذف ربطاتها تلقائيًا.",
+                    "confirm": "تأكيد الحذف",
+                    "delete": "حذف هذه المهارة",
+                    "failed": "تعذّر الحذف"
+                },
+                "saveFailed": "تعذّر الحفظ",
+                "targetRequired": "اختر وجهة أولًا.",
+                "bindFailed": "تعذّر الربط",
+                "unbindFailed": "تعذّر إلغاء الربط"
             },
             "newPage": {
                 "title": "مهارة جديدة",
@@ -3515,7 +3528,9 @@
                 "provenanceCatalogLong": "ثُبّتت من الكتالوج باسم «{slug}»، الإصدار {version}.",
                 "provenanceCapturedLong": "صيغت من تشغيل.",
                 "openRun": "فتح ذلك التشغيل"
-            }
+            },
+            "skillTitle": "مهارة",
+            "slashCommands": "أوامر الشرطة المائلة الخاصة بالمهارات"
         },
         "templatesPage": {
             "title": "القوالب",

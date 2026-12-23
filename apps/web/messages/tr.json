@@ -3261,7 +3261,8 @@
                     "pasteUuid": "Seçenekler kullanılamıyor. Bir UUID yapıştırın",
                     "noOptionsPasteUuid": "Henüz seçilecek bir şey yok. Bir UUID yapıştırın",
                     "loading": "Yükleniyor…",
-                    "noMatches": "Eşleşme yok"
+                    "noMatches": "Eşleşme yok",
+                    "loadFailed": "Seçenekler yüklenemedi"
                 },
                 "agentOff": "Ajan: kapalı",
                 "generatorOn": "Oluşturucu: açık",
@@ -3294,7 +3295,19 @@
                         "config": "Yapılandırma",
                         "asset": "Varlık"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Tehlike Alanı",
+                    "cancel": "İptal",
+                    "body": "Bir Yeteneği silmek onu kalıcı olarak kaldırır. Bağlantıları otomatik olarak silinir.",
+                    "confirm": "Silmeyi onayla",
+                    "delete": "Bu Yeteneği sil",
+                    "failed": "Silinemedi"
+                },
+                "saveFailed": "Kaydedilemedi",
+                "targetRequired": "Önce bir hedef seçin.",
+                "bindFailed": "Bağlanamadı",
+                "unbindFailed": "Bağlantı kaldırılamadı"
             },
             "tabs": {
                 "label": "Yetenek bölümleri",
@@ -3484,7 +3497,9 @@
                 "provenanceCatalogLong": "Katalogdan “{slug}” olarak yüklendi, sürüm {version}.",
                 "provenanceCapturedLong": "Bir çalıştırmadan taslak olarak hazırlandı.",
                 "openRun": "O çalıştırmayı aç"
-            }
+            },
+            "skillTitle": "Yetenek",
+            "slashCommands": "Yetenek eğik çizgi komutları"
         },
         "templatesPage": {
             "title": "Şablonlar",

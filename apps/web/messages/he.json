@@ -3339,7 +3339,8 @@
                     "pasteUuid": "האפשרויות אינן זמינות. הדבק UUID",
                     "noOptionsPasteUuid": "אין עדיין מה לבחור. הדבק UUID",
                     "loading": "טוען…",
-                    "noMatches": "אין תוצאות תואמות"
+                    "noMatches": "אין תוצאות תואמות",
+                    "loadFailed": "לא ניתן היה לטעון את האפשרויות"
                 },
                 "agentOff": "סוכן: כבוי",
                 "generatorOn": "מחולל: פעיל",
@@ -3372,7 +3373,19 @@
                         "config": "תצורה",
                         "asset": "נכס"
                     }
-                }
+                },
+                "danger": {
+                    "title": "אזור סכנה",
+                    "cancel": "ביטול",
+                    "body": "מחיקת מיומנות היא לצמיתות. הקישורים שלה נמחקים אוטומטית.",
+                    "confirm": "אישור המחיקה",
+                    "delete": "מחיקת המיומנות הזו",
+                    "failed": "המחיקה נכשלה"
+                },
+                "saveFailed": "השמירה נכשלה",
+                "targetRequired": "יש לבחור קודם יעד.",
+                "bindFailed": "הקישור נכשל",
+                "unbindFailed": "ביטול הקישור נכשל"
             },
             "newPage": {
                 "title": "כישור חדש",
@@ -3515,7 +3528,9 @@
                 "provenanceCatalogLong": "הותקנה מהקטלוג בתור „{slug}”, גרסה {version}.",
                 "provenanceCapturedLong": "נוסחה מתוך הרצה.",
                 "openRun": "פתח את ההרצה"
-            }
+            },
+            "skillTitle": "מיומנות",
+            "slashCommands": "פקודות לוכסן של מיומנויות"
         },
         "templatesPage": {
             "title": "תבניות",

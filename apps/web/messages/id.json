@@ -3261,7 +3261,8 @@
                     "pasteUuid": "Opsi tidak tersedia. Tempel UUID",
                     "noOptionsPasteUuid": "Belum ada yang bisa dipilih. Tempel UUID",
                     "loading": "Memuat…",
-                    "noMatches": "Tidak ada yang cocok"
+                    "noMatches": "Tidak ada yang cocok",
+                    "loadFailed": "Opsi tidak dapat dimuat"
                 },
                 "agentOff": "Agen: dimatikan",
                 "generatorOn": "Generator: dihidupkan",
@@ -3294,7 +3295,19 @@
                         "config": "Konfigurasi",
                         "asset": "Aset"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Zona Bahaya",
+                    "cancel": "Batal",
+                    "body": "Menghapus Keterampilan akan menghilangkannya secara permanen. Penyambungannya ikut terhapus otomatis.",
+                    "confirm": "Konfirmasi penghapusan",
+                    "delete": "Hapus Keterampilan ini",
+                    "failed": "Gagal menghapus"
+                },
+                "saveFailed": "Gagal menyimpan",
+                "targetRequired": "Pilih tujuan terlebih dahulu.",
+                "bindFailed": "Gagal menyambungkan",
+                "unbindFailed": "Gagal melepas sambungan"
             },
             "tabs": {
                 "label": "Bagian Keterampilan",
@@ -3484,7 +3497,9 @@
                 "provenanceCatalogLong": "Dipasang dari katalog sebagai “{slug}”, versi {version}.",
                 "provenanceCapturedLong": "Draf yang dibuat dari sebuah eksekusi.",
                 "openRun": "Buka eksekusi itu"
-            }
+            },
+            "skillTitle": "Keterampilan",
+            "slashCommands": "Perintah garis miring untuk keterampilan"
         },
         "templatesPage": {
             "title": "Templat",

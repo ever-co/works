@@ -3261,7 +3261,8 @@
                     "pasteUuid": "选项不可用，请粘贴 UUID",
                     "noOptionsPasteUuid": "暂无可选项，请粘贴 UUID",
                     "loading": "加载中…",
-                    "noMatches": "没有匹配项"
+                    "noMatches": "没有匹配项",
+                    "loadFailed": "无法加载选项"
                 },
                 "agentOff": "代理：关闭",
                 "generatorOn": "生成器：开启",
@@ -3294,7 +3295,19 @@
                         "config": "配置文件",
                         "asset": "素材"
                     }
-                }
+                },
+                "danger": {
+                    "title": "危险区域",
+                    "cancel": "取消",
+                    "body": "删除技能后无法恢复。其绑定会自动一并删除。",
+                    "confirm": "确认删除",
+                    "delete": "删除此技能",
+                    "failed": "删除失败"
+                },
+                "saveFailed": "保存失败",
+                "targetRequired": "请先选择目标对象。",
+                "bindFailed": "绑定失败",
+                "unbindFailed": "解除绑定失败"
             },
             "tabs": {
                 "label": "技能分区",
@@ -3484,7 +3497,9 @@
                 "provenanceCatalogLong": "以“{slug}”从目录安装，版本 {version}。",
                 "provenanceCapturedLong": "根据一次运行起草。",
                 "openRun": "打开该运行"
-            }
+            },
+            "skillTitle": "技能",
+            "slashCommands": "技能斜杠命令"
         },
         "templatesPage": {
             "title": "模板",

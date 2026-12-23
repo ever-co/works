@@ -3261,7 +3261,8 @@
                     "pasteUuid": "Opties niet beschikbaar: plak een UUID",
                     "noOptionsPasteUuid": "Nog niets om te kiezen: plak een UUID",
                     "loading": "Laden…",
-                    "noMatches": "Geen resultaten"
+                    "noMatches": "Geen resultaten",
+                    "loadFailed": "De opties konden niet worden geladen"
                 },
                 "agentOff": "Agent: uit",
                 "generatorOn": "Generator: aan",
@@ -3294,7 +3295,19 @@
                         "config": "Configuratie",
                         "asset": "Hulpbestand"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Gevarenzone",
+                    "cancel": "Annuleren",
+                    "body": "Een Vaardigheid verwijderen is definitief. De bindingen worden automatisch mee verwijderd.",
+                    "confirm": "Verwijderen bevestigen",
+                    "delete": "Deze Vaardigheid verwijderen",
+                    "failed": "Verwijderen mislukt"
+                },
+                "saveFailed": "Opslaan mislukt",
+                "targetRequired": "Kies eerst een doel.",
+                "bindFailed": "Koppelen mislukt",
+                "unbindFailed": "Ontkoppelen mislukt"
             },
             "tabs": {
                 "label": "Onderdelen van vaardigheden",
@@ -3484,7 +3497,9 @@
                 "provenanceCatalogLong": "Geïnstalleerd uit de catalogus als “{slug}”, versie {version}.",
                 "provenanceCapturedLong": "Opgesteld op basis van een run.",
                 "openRun": "Deze run openen"
-            }
+            },
+            "skillTitle": "Vaardigheid",
+            "slashCommands": "Slash-opdrachten van vaardigheden"
         },
         "templatesPage": {
             "title": "Sjablonen",

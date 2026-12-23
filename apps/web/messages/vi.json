@@ -3261,7 +3261,8 @@
                     "pasteUuid": "Tùy chọn không khả dụng, hãy dán UUID",
                     "noOptionsPasteUuid": "Chưa có gì để chọn, hãy dán UUID",
                     "loading": "Đang tải…",
-                    "noMatches": "Không có mục nào khớp"
+                    "noMatches": "Không có mục nào khớp",
+                    "loadFailed": "Không tải được các lựa chọn"
                 },
                 "agentOff": "Tác nhân: tắt",
                 "generatorOn": "Trình tạo: bật",
@@ -3294,7 +3295,19 @@
                         "config": "Tệp cấu hình",
                         "asset": "Tài nguyên"
                     }
-                }
+                },
+                "danger": {
+                    "title": "Vùng nguy hiểm",
+                    "cancel": "Hủy",
+                    "body": "Xóa một Skill là xóa vĩnh viễn. Các ràng buộc của nó cũng tự động bị xóa.",
+                    "confirm": "Xác nhận xóa",
+                    "delete": "Xóa Skill này",
+                    "failed": "Không xóa được"
+                },
+                "saveFailed": "Không lưu được",
+                "targetRequired": "Hãy chọn đối tượng trước.",
+                "bindFailed": "Không gắn được",
+                "unbindFailed": "Không gỡ được ràng buộc"
             },
             "tabs": {
                 "label": "Các mục của Skill",
@@ -3484,7 +3497,9 @@
                 "provenanceCatalogLong": "Được cài đặt từ danh mục với tên “{slug}”, phiên bản {version}.",
                 "provenanceCapturedLong": "Được soạn nháp từ một lượt chạy.",
                 "openRun": "Mở lượt chạy đó"
-            }
+            },
+            "skillTitle": "Skill",
+            "slashCommands": "Lệnh gạch chéo của Skill"
         },
         "templatesPage": {
             "title": "Templates",
