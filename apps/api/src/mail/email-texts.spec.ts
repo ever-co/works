@@ -166,6 +166,9 @@ describe('e-mail texts', () => {
             ['ar', 15, '15 دقيقة'],
             ['fr', 60, '1\u00a0heure'],
             ['ja', 15, '15 分'],
+            ['he', 60, 'שעה אחת'],
+            ['he', 15, '15 דקות'],
+            ['he', 120, 'שעתיים'],
         ] as const)('%s writes %i minutes as %j', (locale, minutes, expected) => {
             expect(formatDuration(locale, minutes)).toBe(expected);
         });

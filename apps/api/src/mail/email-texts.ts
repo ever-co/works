@@ -132,8 +132,18 @@ interface DurationFormat {
 }
 type DurationFormatConstructor = new (locale: string, options: { style: 'long' }) => DurationFormat;
 
+// Hebrew writes one hour as "שעה אחת", the way the app's own sign-in pages do,
+// where `Intl.DurationFormat` gives "1 שעה".
+const WRITTEN_DURATIONS: Partial<Record<EmailLocale, Partial<Record<number, string>>>> = {
+    he: { 60: 'שעה אחת' },
+};
+
 /** "1 Stunde", "15 دقيقة": a length of time written the way the language writes it. */
 export function formatDuration(locale: EmailLocale, minutes: number): string {
+    const written = WRITTEN_DURATIONS[locale]?.[minutes];
+    if (written) {
+        return written;
+    }
     const DurationFormat = (Intl as unknown as { DurationFormat: DurationFormatConstructor })
         .DurationFormat;
     const formatter = new DurationFormat(locale, { style: 'long' });
