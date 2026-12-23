@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { listAstTemplates } from '@/lib/api/agent-templates';
 import { AstTemplatesBrowser } from '@/components/templates/AstTemplatesBrowser';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 export const metadata: Metadata = {
     title: 'Skill templates',
@@ -26,7 +27,7 @@ export default async function SkillTemplatesPage() {
                 href={ROUTES.DASHBOARD_AGENTS_SKILLS}
                 className="text-xs text-text-muted hover:text-text"
             >
-                ← Skills
+                <TextArrow to="back" /> Skills
             </Link>
             <div className="flex items-start gap-3">
                 <div className="shrink-0 w-9 h-9 rounded-lg bg-success/10 border border-success/20 flex items-center justify-center">

@@ -17,6 +17,7 @@ import {
     runForWorkflow,
 } from '@/components/catalog/workflow-pages';
 import { workflowsAPI } from '@/lib/api/workflows';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 type Params = Promise<{ id: string }>;
 type SearchParams = Promise<{ run?: string | string[]; runsOffset?: string | string[] }>;
@@ -87,7 +88,7 @@ export default async function CatalogWorkflowPage({
                 href={ROUTES.DASHBOARD_CATALOG_WORKFLOWS}
                 className="text-xs text-text-muted hover:text-text"
             >
-                ← {t('backToList')}
+                <TextArrow to="back" /> {t('backToList')}
             </Link>
             <div className="space-y-1">
                 <h1 className="text-2xl font-semibold text-text dark:text-text-dark">

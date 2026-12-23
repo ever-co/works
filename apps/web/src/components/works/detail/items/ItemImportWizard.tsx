@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils/cn';
 import { downloadFromUrl } from './downloadFromUrl';
 import { safeHttpsUrl } from '@/lib/utils/safe-link';
+import { TextArrow } from '@/components/ui/text-arrow';
 
 interface ItemImportWizardProps {
     workId: string;
@@ -405,7 +406,9 @@ function WizardSteps({ current }: { current: WizardStep }) {
                         {s.label}
                     </span>
                     {idx < steps.length - 1 ? (
-                        <span className="text-text-muted dark:text-text-muted-dark">→</span>
+                        <span className="text-text-muted dark:text-text-muted-dark">
+                            <TextArrow />
+                        </span>
                     ) : null}
                 </div>
             ))}
