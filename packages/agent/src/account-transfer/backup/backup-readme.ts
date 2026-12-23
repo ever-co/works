@@ -46,11 +46,11 @@ Archive format ${manifest.formatVersion}, written by build ${manifest.producedBy
 
 - \`manifest.json\` — what this archive contains, section by section: record counts, what was
   trimmed and from when, which files were left out, and what a restore could recreate. Every
-  count in it matches the number of lines in the file it describes.
-- \`data/\` — one folder per section, holding newline-delimited JSON. One line is one record.
-  Files are UTF-8 with LF line endings and are sorted oldest first, so two backups of unchanged
-  data differ only in their timestamps.
-- \`files/\` — the actual bytes of your uploaded documents and attachments, at
+  count matches the lines in its file.
+- \`data/\` — one folder per section, holding newline-delimited JSON, one record per line.
+  Files are UTF-8 with LF line endings, sorted oldest first, so backups of unchanged data differ
+  only in timestamps.
+- \`files/\` — your uploaded documents and attachments, at
   \`files/<id>/<original filename>\`. ${omittedLine}
 - \`checksums.txt\` — a SHA-256 for every other file in this archive. Verify it with
   \`sha256sum -c checksums.txt\`.
@@ -67,13 +67,13 @@ API keys or connection credentials.
 - Recreated by a restore: ${names(restorable)}.
 - Partly recreated: ${names(partly)} — settings and addresses come back, message history and
   machine inventory stay a record.
-- Kept as a record only: ${names(recordOnly)}. Runs, decisions, money and history describe
-  something that happened in this workspace; restoring them elsewhere would invent a past.
+- Kept as a record only: ${names(recordOnly)}. These describe what happened in this
+  workspace; restoring them elsewhere would invent a past.
 
 ## How long our copy lasted
 
-We kept our copy of this archive for ${input.retentionDays} days after it was produced, then
-deleted it. The copy you are reading is yours and has no expiry.
+We kept our copy for ${input.retentionDays} days after it was produced, then deleted it. Your copy
+has no expiry.
 
 Field reference: ${input.formatReferenceUrl}
 `;
