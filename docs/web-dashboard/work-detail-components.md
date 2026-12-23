@@ -168,7 +168,7 @@ Renders a horizontal tab navigation bar. Each tab is a link that navigates to a 
 
 Schedule, History and Comparisons are pages under `generator/` (`generator/schedule`, `generator/history`, `generator/comparisons`). Members is `settings/members`.
 
-The active tab is visually indicated with a primary-colored bottom border and text. Inactive tabs use muted text with a hover effect. The tab bar scrolls horizontally on small screens.
+The active tab is visually indicated with a primary-colored bottom border and text. Inactive tabs use muted text with a hover effect. The active tab also carries `aria-current="page"`. When the tabs do not fit, the tab bar scrolls sideways and keeps the active tab in view.
 
 Permission gating is handled by checking `useWorkPermissions()` - for example, the Plugins and Settings tabs are only rendered if the user has the `canAccessSettings` permission.
 
