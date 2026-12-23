@@ -1,10 +1,13 @@
 import { DataSource } from 'typeorm';
 import { agentTestDatabaseEngines } from '../__tests__/agent-database-engines.test-helpers';
 import { AgentRunLog } from '../../entities/agent-run-log.entity';
+import { Conversation } from '../../entities/conversation.entity';
+import { ConversationMessage } from '../../entities/conversation-message.entity';
 import { Task } from '../../entities/task.entity';
 import { TaskChatMessage } from '../../entities/task-chat-message.entity';
 import { User } from '../../entities/user.entity';
 import { AgentRunLogRepository } from './agent-run-log.repository';
+import { ConversationRepository } from './conversation.repository';
 import { TaskChatMessageRepository } from './task-side.repositories';
 
 /**
@@ -84,6 +87,45 @@ describe.each(agentTestDatabaseEngines())(
 
             await comments.updateBodyAndMentions(comment.id, 'Published\u0000 twice.', null);
             expect((await rows.findOneByOrFail({ id: comment.id })).body).toBe('Published twice.');
+        });
+
+        it('stores chat messages without it', async () => {
+            const messages = dataSource.getRepository(ConversationMessage);
+            const conversations = new ConversationRepository(
+                dataSource.getRepository(Conversation),
+                messages,
+            );
+            const conversation = await conversations.create({ userId, title: 'Release week' });
+
+            const [appended] = await conversations.appendMessages([
+                {
+                    conversationId: conversation.id,
+                    role: 'assistant',
+                    content: 'Here is the summary:\u0000 two fixes shipped.',
+                },
+            ]);
+            const single = await conversations.appendMessage({
+                conversationId: conversation.id,
+                role: 'assistant',
+                content: 'One more\u0000 fix.',
+            });
+            const inserted = await conversations.insertMessage({
+                conversationId: conversation.id,
+                role: 'assistant',
+                authorType: 'agent',
+                content: 'Done.\u0000',
+            });
+
+            const stored = await Promise.all(
+                [appended, single, inserted].map((message) =>
+                    messages.findOneByOrFail({ id: message.id }),
+                ),
+            );
+            expect(stored.map((message) => message.content)).toEqual([
+                'Here is the summary: two fixes shipped.',
+                'One more fix.',
+                'Done.',
+            ]);
         });
     },
 );
