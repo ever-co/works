@@ -301,6 +301,45 @@ describe('WebsiteUpdateService', () => {
             expect(branchSyncService.syncFromTemplate).not.toHaveBeenCalled();
         });
 
+        it('says which template branch is missing and leaves the website alone', async () => {
+            const work = makeWork();
+            gitFacade.repositoryExists.mockResolvedValue(true);
+            gitFacade.getLatestCommit.mockResolvedValue(null);
+            // What `cloneOrPull` throws for a checkout that must exist when the branch is not there.
+            const notReady = Object.assign(
+                new Error(
+                    'Repository ever-works/directory-web-template does not exist or is empty.',
+                ),
+                {
+                    code: 'repository_not_ready',
+                    owner: 'ever-works',
+                    repo: 'directory-web-template',
+                },
+            );
+            gitFacade.cloneOrPull.mockImplementation(async (clone: { repo: string }) => {
+                if (clone.repo === 'directory-web-template') {
+                    throw notReady;
+                }
+                return '/tmp/website';
+            });
+            jest.spyOn((service as any).logger, 'warn').mockImplementation(() => undefined);
+            jest.spyOn((service as any).logger, 'error').mockImplementation(() => undefined);
+
+            await expect(service.updateRepository(work as any, { id: 'u' } as any)).rejects.toThrow(
+                "All update methods failed. Last error: The template ever-works/directory-web-template has no branch 'main', so the website was not changed.",
+            );
+            const templateCheckouts = gitFacade.cloneOrPull.mock.calls
+                .map(([clone]: any[]) => clone)
+                .filter((clone: { repo: string }) => clone.repo === 'directory-web-template');
+            expect(templateCheckouts).toHaveLength(2);
+            for (const clone of templateCheckouts) {
+                expect(clone.expectExisting).toBe(true);
+            }
+            expect(fsMock.rm).not.toHaveBeenCalled();
+            expect(gitFacade.commit).not.toHaveBeenCalled();
+            expect(gitFacade.push).not.toHaveBeenCalled();
+        });
+
         it('uses options.branch when provided, falling back to template.branch otherwise', async () => {
             const work = makeWork();
             gitFacade.repositoryExists.mockResolvedValue(true);

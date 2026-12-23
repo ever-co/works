@@ -15,6 +15,30 @@ import {
 } from '../../works/repository-work-guard';
 import { SiteContentWebsiteRendererService } from '../site-content/site-content-website-renderer.service';
 
+type TemplateRef = { owner: string; repo: string };
+
+type CheckoutFailure = { message: string; code?: unknown; owner?: unknown; repo?: unknown };
+
+/**
+ * A template checkout that must exist refuses with `repository_not_ready` when the branch is not on
+ * the template (or the clone answered nothing); the person reads which branch, and that nothing
+ * was changed.
+ */
+function templateFailureReason(
+    error: CheckoutFailure,
+    template: TemplateRef,
+    branch: string,
+): string {
+    const notReady = error.code === 'repository_not_ready';
+    const sameOwner = error.owner === template.owner;
+    const sameRepo = error.repo === template.repo;
+    const isTemplateCheckout = notReady && sameOwner && sameRepo;
+    if (!isTemplateCheckout) {
+        return error.message;
+    }
+    return `The template ${template.owner}/${template.repo} has no branch '${branch}', so the website was not changed.`;
+}
+
 @Injectable()
 export class WebsiteUpdateService {
     private readonly logger = new Logger(WebsiteUpdateService.name);
@@ -152,7 +176,8 @@ export class WebsiteUpdateService {
                 };
             } catch (templateError) {
                 this.logger.error(`Template update failed: ${templateError.message}`);
-                throw new Error(`All update methods failed. Last error: ${templateError.message}`);
+                const reason = templateFailureReason(templateError, template, branch);
+                throw new Error(`All update methods failed. Last error: ${reason}`);
             }
         }
 
@@ -306,6 +331,7 @@ export class WebsiteUpdateService {
                     repo: template.repo,
                     branch: resolvedBranch,
                     committer: work.resolveCommitter(user),
+                    expectExisting: true,
                 },
             ],
             gitOptions,
@@ -362,6 +388,7 @@ export class WebsiteUpdateService {
                     repo: template.repo,
                     branch: resolvedBranch,
                     committer,
+                    expectExisting: true,
                 },
                 {
                     owner: websiteOwner,

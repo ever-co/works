@@ -39,6 +39,11 @@ export class BareRemotes {
         runGit(['config', 'http.receivepack', 'true'], this.dir(repository));
     }
 
+    /** The branch a clone without a branch checks out, as a provider's default branch. */
+    setDefaultBranch(repository: Coordinates, branch: string): void {
+        runGit(['symbolic-ref', 'HEAD', `refs/heads/${branch}`], this.dir(repository));
+    }
+
     /** One commit on `branch` whose tree is exactly `files`, on top of `from` when given. */
     commitFiles(
         repository: Coordinates,
