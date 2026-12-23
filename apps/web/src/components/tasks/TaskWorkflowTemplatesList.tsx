@@ -8,6 +8,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { TaskTemplateRow } from '@/lib/api/task-templates.shared';
 import { deleteTaskTemplateAction } from '@/app/actions/task-templates';
+import { readableErrorMessage } from '@/lib/readable-error-message';
 
 /**
  * Tasks upgrades — the user's own workflow Task Templates on
@@ -41,7 +42,7 @@ export function TaskWorkflowTemplatesList({
                     await deleteTaskTemplateAction(template.id);
                     router.refresh();
                 } catch (err) {
-                    setActionError(err instanceof Error ? err.message : t('deleteError'));
+                    setActionError(readableErrorMessage(err, t('deleteError')));
                 } finally {
                     setPendingId(null);
                 }
