@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import messages from '../../../messages/en.json';
+import { runTaskAction } from '@/app/actions/tasks';
 import type { Task, TaskStatus } from '@/lib/api/tasks';
 import { TasksKanbanView, type TasksKanbanViewProps } from './TasksKanbanView';
 
@@ -515,6 +516,29 @@ describe('TasksKanbanView', () => {
         expect(within(cardsIn('todo')[0]).getByRole('alert').textContent).toBe(
             "Couldn't move this Task.",
         );
+    });
+
+    it('moves the date to a second line when the words of the language are too long for one', () => {
+        renderBoard({ tasks: [task()] });
+        const dateLine = screen.getByText('Sep 9').parentElement;
+        expect(dateLine).toHaveClass('ms-auto', 'flex-wrap');
+        expect(dateLine).not.toHaveClass('shrink-0');
+        expect(dateLine?.parentElement).toHaveClass('flex-wrap');
+    });
+
+    it('keeps the reason of a refused start inside the card', async () => {
+        vi.mocked(runTaskAction).mockResolvedValueOnce({
+            ok: false,
+            code: 'RUN_FAILED',
+            message: 'No job runtime is set up on this install.',
+        });
+        renderBoard({ tasks: [task()] });
+        fireEvent.click(screen.getByTestId('task-run-button'));
+        const reason = await screen.findByText('No job runtime is set up on this install.');
+        // Across the card, below the line with the buttons, which has no room for a sentence.
+        const place = reason.parentElement;
+        expect(place?.parentElement).toBe(screen.getByTestId('task-kanban-card'));
+        expect(place).not.toContainElement(screen.getByTestId('task-run-button'));
     });
 
     it('explains, once per drag, why a cancelled Task can only be dropped on Backlog or To do', () => {

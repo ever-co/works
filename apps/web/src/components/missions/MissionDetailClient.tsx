@@ -397,7 +397,7 @@ export function MissionDetailClient({
     const isScheduled = mission.type === 'scheduled';
 
     return (
-        <div className="w-full p-6 max-w-screen-2xl mx-auto space-y-6">
+        <div className="w-full p-6 max-w-screen-2xl mx-auto space-y-6 wrap-break-word">
             {/* ── Header ───────────────────────────────────────────────────── */}
             <div>
                 {/* Top bar — every action on the page lives here, on the

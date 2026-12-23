@@ -285,7 +285,7 @@ export function GoalDetailClient({
     };
 
     return (
-        <div className="w-full p-6 max-w-screen-2xl mx-auto space-y-6">
+        <div className="w-full p-6 max-w-screen-2xl mx-auto space-y-6 wrap-break-word">
             {/* Header */}
             <div>
                 <Link
@@ -298,7 +298,7 @@ export function GoalDetailClient({
 
                 <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
                     {/* A real flex basis (not flex-1's 0%): with 0% the row never wraps, so the
-                        shrink-0 actions kept their full width and squeezed the title and the
+                        actions kept their full width and squeezed the title and the
                         description into a one-word column whenever the page was narrow (Ever SI
                         panel open at 100% zoom). With 22rem the actions drop to their own line. */}
                     <div className="flex items-start gap-3 min-w-0 flex-[1_1_22rem]">
@@ -349,7 +349,7 @@ export function GoalDetailClient({
                     {/* Every action below is the owner’s: on a Goal shared with the viewer
                         each one answered 404 (all Goal writes are owner-only). */}
                     {canEdit ? (
-                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <div className="flex flex-wrap items-center gap-2">
                             <button
                                 type="button"
                                 data-testid="goal-edit-button"

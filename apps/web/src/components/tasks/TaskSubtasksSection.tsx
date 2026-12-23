@@ -213,7 +213,7 @@ export function TaskSubtasksSection({
                     placeholder={t('addPlaceholder')}
                     disabled={pending}
                     data-testid="task-subtask-input"
-                    className="flex-1 rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-3 h-8 text-xs text-text dark:text-text-dark"
+                    className="min-w-0 flex-1 rounded-md border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark px-3 h-8 text-xs text-text dark:text-text-dark"
                 />
                 <Button type="submit" size="sm" disabled={pending || !title.trim()}>
                     {pending ? '…' : t('add')}
