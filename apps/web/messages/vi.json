@@ -3429,15 +3429,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "Đang hiển thị 100 Works gần đây nhất của bạn. Mở trang Works để xem danh sách đầy đủ.",
+                "title": "Works đính kèm",
+                "empty": "Chưa có Work nào được đính kèm vào Sứ mệnh này. Hãy đính kèm một Work bên dưới.",
+                "attachTitle": "Đính kèm một Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "Chọn một Work",
+                "relationLabel": "Quan hệ",
+                "attach": "Đính kèm",
+                "detach": "Gỡ",
                 "detachDialog": {
                     "title": "Gỡ Công việc này?",
                     "body": "{title} sẽ được gỡ khỏi Nhiệm vụ này. Bản thân Công việc không bao giờ bị thay đổi — thao tác này chỉ xóa liên kết.",
@@ -3446,59 +3446,59 @@
                     "detaching": "Đang gỡ…",
                     "error": "Không thể gỡ Công việc"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "Bạn chưa có Work nào để đính kèm.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Đã tạo",
+                    "improves": "Cải thiện",
+                    "operates": "Vận hành",
+                    "markets": "Tiếp thị",
+                    "researches": "Nghiên cứu",
+                    "retires": "Ngừng hoạt động"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "Đã đính kèm Work",
+                    "attachError": "Không thể đính kèm Work",
+                    "detached": "Đã gỡ Work",
+                    "detachError": "Không thể gỡ Work"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "Quay lại Sứ mệnh",
             "tabs": {
                 "overview": "Tổng quan",
                 "tasks": "Nhiệm vụ",
                 "agents": "Tác nhân"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "Theo lịch",
+                "oneShot": "Một lần",
+                "cloned": "Đã nhân bản",
+                "clonedTooltip": "Sứ mệnh này là bản fork đầy đủ của một Sứ mệnh khác"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "Cài đặt Sứ mệnh",
+                "guardrails": "Ghi đè rào chắn",
+                "liveRuns": "Lượt chạy đang diễn ra",
+                "ideas": "Ý tưởng",
+                "relatedWorks": "Works liên quan",
+                "inheritedWorks": "Works liên quan (kế thừa)",
+                "activity": "Hoạt động",
+                "spend": "Chi tiêu theo thời gian"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "Lịch chạy (cron, UTC)",
+                "autoBuildWorks": "Tự động dựng Works từ các Ý tưởng được tạo",
+                "capInherit": "Kế thừa giới hạn mặc định cấp người dùng",
+                "outstandingCap": "Giới hạn Ý tưởng chờ xử lý (-1 = không giới hạn)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "Chỉnh sửa",
+                "saveSettings": "Lưu cài đặt",
+                "pause": "Tạm dừng",
+                "resume": "Tiếp tục",
+                "complete": "Hoàn thành",
+                "delete": "Xóa",
+                "runNow": "Chạy ngay",
+                "clone": "Nhân bản"
             },
             "deleteDialog": {
                 "title": "Xóa Nhiệm vụ này?",
@@ -3509,79 +3509,79 @@
                 "error": "Không thể xóa Nhiệm vụ"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "Chỉnh sửa Sứ mệnh",
                 "description": "Thay đổi tiêu đề và mô tả. Mô tả được lưu dưới dạng Markdown: dùng nút chuyển Văn bản định dạng / Markdown để chọn trình soạn thảo và kéo hộp để đổi kích thước.",
-                "saved": "Mission updated"
+                "saved": "Đã cập nhật Sứ mệnh"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "Sứ mệnh này đang dùng các thiết lập ghi đè rào chắn tùy chỉnh.",
+                "inheriting": "Chưa đặt ghi đè nào: đang dùng rào chắn Work Agent chung của bạn."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "Không có lượt chạy nào đang diễn ra."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "Sứ mệnh này chưa tạo Ý tưởng nào."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "Chưa có Works nào được dựng từ các Ý tưởng của Sứ mệnh này."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "Kế thừa từ",
+                "empty": "Sứ mệnh nguồn không có Works nào để kế thừa."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "Dòng thời gian hoạt động sẽ xuất hiện tại đây khi các tick của Sứ mệnh bắt đầu chạy."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "Biểu đồ chi tiêu sẽ xuất hiện tại đây khi ngân sách được thiết lập."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "Nhân bản Sứ mệnh này",
+                "description": "Bản fork đầy đủ: sao chép siêu dữ liệu và các Ý tưởng chưa bị loại bỏ (ở trạng thái Đang chờ). Works KHÔNG được nhân bản, chúng vẫn được đính kèm vào Sứ mệnh gốc.",
+                "titleLabel": "Tiêu đề cho Sứ mệnh mới (không bắt buộc)",
+                "cancel": "Hủy",
+                "confirm": "Nhân bản Sứ mệnh"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "Hoàn thành Sứ mệnh này",
+                "description": "Có thể ghi lại phán quyết kết luận cho Sứ mệnh này. “Không có phán quyết” sẽ hoàn thành Sứ mệnh mà không ghi lại kết quả.",
+                "outcomeLabel": "Kết quả (không bắt buộc)",
+                "noVerdict": "Không có phán quyết",
+                "cancel": "Hủy",
+                "confirm": "Hoàn thành Sứ mệnh"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "Thành công",
+                "partially_succeeded": "Thành công một phần",
+                "failed": "Thất bại",
+                "cancelled": "Đã hủy",
+                "superseded": "Đã bị thay thế"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "Kết quả được ghi lại khi Sứ mệnh này hoàn thành",
+            "completedAtLabel": "Hoàn thành lúc",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "Đã lưu cài đặt Sứ mệnh",
+                "settingsError": "Không thể lưu cài đặt",
+                "paused": "Đã tạm dừng Sứ mệnh",
+                "pauseError": "Không thể tạm dừng",
+                "resumed": "Đã tiếp tục Sứ mệnh",
+                "resumeError": "Không thể tiếp tục",
+                "completed": "Đã đánh dấu Sứ mệnh là hoàn thành",
+                "completeError": "Không thể hoàn thành",
+                "deleted": "Đã xóa Sứ mệnh",
+                "deleteError": "Không thể xóa",
+                "runNowError": "Không thể chạy ngay",
+                "cloned": "Đã nhân bản: mang theo {ideasCloned} Ý tưởng, bỏ qua {ideasSkipped} Ý tưởng đã loại bỏ.",
+                "cloneError": "Không thể nhân bản Sứ mệnh",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "Đã xếp lệnh chạy ngay vào hàng đợi (phần giữ chỗ)",
+                    "queued": "Đã xếp tick vào hàng đợi",
+                    "spawned": "Đã tạo Ý tưởng mới",
+                    "cap-hit": "Đã đạt giới hạn Ý tưởng chờ xử lý; không tạo thêm gì",
+                    "no-ideas": "Tick đã chạy nhưng không tạo Ý tưởng nào",
+                    "failed": "Chạy ngay thất bại",
+                    "cron-no-match": "Tick đã chạy (bỏ qua cron)",
                     "tasks-filed": "Đã ghi các tác vụ vào App Works hoặc Repository Works của Nhiệm vụ.",
                     "no-tasks": "Không có gì mới để ghi vào App Works hoặc Repository Works của Nhiệm vụ.",
                     "spawned-and-tasks-filed": "Đã tạo Ý tưởng mới và ghi các tác vụ vào App Works hoặc Repository Works của Nhiệm vụ."
@@ -3641,19 +3641,19 @@
                 "next": "Tiếp"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "Nhóm và Agent",
+                "loading": "Đang tải…",
+                "unavailable": "Không thể tải danh sách những ai làm việc cho Sứ mệnh này.",
+                "empty": "Chưa có Nhóm nào phụ trách Sứ mệnh này, và cũng không có Agent nào được giới hạn trong Sứ mệnh này hoặc các Works đính kèm của nó.",
+                "teamNoAgents": "Không có Agent nào trong Nhóm này mà bạn có thể xem.",
+                "otherAgents": "Các Agent khác",
+                "agents": "Các Agent",
+                "viaMission": "Giới hạn trong Sứ mệnh này",
+                "viaWork": "Làm việc trên {name}",
+                "viaWorkUnnamed": "Làm việc trên một Work đính kèm",
+                "neverRan": "Chưa từng chạy",
+                "viaStandingTasks": "Task định kỳ trên {name}",
+                "viaStandingTasksUnnamed": "Task định kỳ trên một Work đính kèm"
             }
         },
         "ideasPage": {

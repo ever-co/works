@@ -3460,15 +3460,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "מוצגים 100 ה-Works האחרונים שלך. פתח את עמוד ה-Works לרשימה המלאה.",
+                "title": "Works מחוברים",
+                "empty": "עדיין לא חוברו Works ליוזמה הזו. חבר אחד למטה.",
+                "attachTitle": "חיבור Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "בחר Work",
+                "relationLabel": "קשר",
+                "attach": "חבר",
+                "detach": "נתק",
                 "detachDialog": {
                     "title": "לנתק את העבודה הזו?",
                     "body": "{title} תוסר מהמשימה הזו. העבודה עצמה לא מושפעת כלל — הפעולה מסירה רק את הקישור.",
@@ -3477,59 +3477,59 @@
                     "detaching": "מנתק…",
                     "error": "ניתוק העבודה נכשל"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "אין לך עדיין Works לחבר.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "יצר",
+                    "improves": "משפר",
+                    "operates": "מפעיל",
+                    "markets": "משווק",
+                    "researches": "חוקר",
+                    "retires": "מוציא משימוש"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "ה-Work חובר",
+                    "attachError": "לא ניתן היה לחבר את ה-Work",
+                    "detached": "ה-Work נותק",
+                    "detachError": "לא ניתן היה לנתק את ה-Work"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "חזרה ליוזמות",
             "tabs": {
                 "overview": "סקירה כללית",
                 "tasks": "משימות",
                 "agents": "סוכנים"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "מתוזמנת",
+                "oneShot": "חד-פעמית",
+                "cloned": "משוכפלת",
+                "clonedTooltip": "היוזמה הזו היא פורק מלא של יוזמה אחרת"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "הגדרות היוזמה",
+                "guardrails": "עקיפת מעקות בטיחות",
+                "liveRuns": "הרצות חיות",
+                "ideas": "רעיונות",
+                "relatedWorks": "Works קשורים",
+                "inheritedWorks": "Works קשורים (בירושה)",
+                "activity": "פעילות",
+                "spend": "הוצאות לאורך זמן"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "תזמון (cron, UTC)",
+                "autoBuildWorks": "בנייה אוטומטית של Works מרעיונות שנוצרו",
+                "capInherit": "ירושת מכסת ברירת המחדל ברמת המשתמש",
+                "outstandingCap": "מכסת רעיונות ממתינים (-1 = ללא הגבלה)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "עריכה",
+                "saveSettings": "שמור הגדרות",
+                "pause": "השהה",
+                "resume": "המשך",
+                "complete": "סיים",
+                "delete": "מחק",
+                "runNow": "הרץ עכשיו",
+                "clone": "שכפל"
             },
             "deleteDialog": {
                 "title": "למחוק את המשימה הזו?",
@@ -3540,79 +3540,79 @@
                 "error": "מחיקת המשימה נכשלה"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "עריכת יוזמה",
                 "description": "שנו את הכותרת ואת התיאור. התיאור נשמר כ-Markdown: השתמשו במתג טקסט מעוצב / Markdown כדי לבחור עורך, וגררו את התיבה כדי לשנות את גודלה.",
-                "saved": "Mission updated"
+                "saved": "היוזמה עודכנה"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "עקיפות מותאמות של מעקות הבטיחות פעילות ביוזמה הזו.",
+                "inheriting": "לא הוגדרו עקיפות: נעשה שימוש במעקות הבטיחות הגלובליים שלך לסוכני Work."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "אין הרצות פעילות."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "היוזמה הזו עדיין לא יצרה רעיונות."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "עדיין לא נבנו Works מהרעיונות של היוזמה הזו."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "בירושה מהיוזמה",
+                "empty": "ליוזמת המקור אין Works לרשת."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "ציר הזמן של הפעילות יופיע כאן ברגע שהפעימות של היוזמה יתחילו לרוץ."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "תרשים ההוצאות יופיע כאן ברגע שיוגדרו תקציבים."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "שכפול היוזמה הזו",
+                "description": "פורק מלא: מעתיק את המטא-נתונים ואת הרעיונות שלא נדחו (במצב בהמתנה). ה-Works לא משוכפלים: הם נשארים מחוברים ליוזמת המקור.",
+                "titleLabel": "כותרת ליוזמה החדשה (לא חובה)",
+                "cancel": "ביטול",
+                "confirm": "שכפל יוזמה"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "סיום היוזמה הזו",
+                "description": "אפשר לתעד פסק דין מסכם ליוזמה הזו. „ללא פסק דין” מסיים אותה בלי לתעד תוצאה.",
+                "outcomeLabel": "תוצאה (לא חובה)",
+                "noVerdict": "ללא פסק דין",
+                "cancel": "ביטול",
+                "confirm": "סיים יוזמה"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "הצליחה",
+                "partially_succeeded": "הצליחה חלקית",
+                "failed": "נכשלה",
+                "cancelled": "בוטלה",
+                "superseded": "הוחלפה"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "התוצאה שתועדה כשהיוזמה הזו הושלמה",
+            "completedAtLabel": "הושלמה",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "הגדרות היוזמה נשמרו",
+                "settingsError": "לא ניתן היה לשמור את ההגדרות",
+                "paused": "היוזמה הושהתה",
+                "pauseError": "לא ניתן היה להשהות",
+                "resumed": "היוזמה חודשה",
+                "resumeError": "לא ניתן היה לחדש",
+                "completed": "היוזמה סומנה כהושלמה",
+                "completeError": "לא ניתן היה לסיים",
+                "deleted": "היוזמה נמחקה",
+                "deleteError": "לא ניתן היה למחוק",
+                "runNowError": "לא ניתן היה להריץ עכשיו",
+                "cloned": "שוכפל: הועברו {ideasCloned} רעיונות, ודולגו {ideasSkipped} רעיונות שנדחו.",
+                "cloneError": "לא ניתן היה לשכפל את היוזמה",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "הרצה מיידית נכנסה לתור (מציין מקום)",
+                    "queued": "הפעימה נכנסה לתור",
+                    "spawned": "נוצרו רעיונות חדשים",
+                    "cap-hit": "מכסת הרעיונות הממתינים מלאה; לא נוצר דבר",
+                    "no-ideas": "הפעימה רצה אך לא יצרה רעיונות",
+                    "failed": "ההרצה המיידית נכשלה",
+                    "cron-no-match": "הפעימה רצה (cron דולג)",
                     "tasks-filed": "משימות תויקו ב-App Works או ב-Repository Works של המשימה.",
                     "no-tasks": "אין שום דבר חדש לתייק ב-App Works או ב-Repository Works של המשימה.",
                     "spawned-and-tasks-filed": "נוצרו רעיונות חדשים ומשימות תויקו ב-App Works או ב-Repository Works של המשימה."
@@ -3672,19 +3672,19 @@
                 "next": "הבא"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "צוות וסוכנים",
+                "loading": "טוען…",
+                "unavailable": "לא ניתן היה לטעון מי עובד על היוזמה הזו.",
+                "empty": "עדיין אף צוות לא מחזיק ביוזמה הזו, ואף סוכן לא משויך אליה או ל-Works המחוברים אליה.",
+                "teamNoAgents": "אין בצוות הזה סוכנים שאתה יכול לראות.",
+                "otherAgents": "סוכנים אחרים",
+                "agents": "סוכנים",
+                "viaMission": "משויך ליוזמה הזו",
+                "viaWork": "עובד על {name}",
+                "viaWorkUnnamed": "עובד על Work מחובר",
+                "neverRan": "מעולם לא רץ",
+                "viaStandingTasks": "משימות קבועות ב-{name}",
+                "viaStandingTasksUnnamed": "משימות קבועות ב-Work מחובר"
             }
         },
         "ideasPage": {

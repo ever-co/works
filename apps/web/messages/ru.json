@@ -3429,15 +3429,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "Показаны 100 последних Works - откройте страницу Works, чтобы увидеть полный список.",
+                "title": "Прикреплённые Works",
+                "empty": "К этой Миссии пока не прикреплено ни одного Work. Прикрепите Work ниже.",
+                "attachTitle": "Прикрепить Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "Выберите Work",
+                "relationLabel": "Связь",
+                "attach": "Прикрепить",
+                "detach": "Открепить",
                 "detachDialog": {
                     "title": "Открепить эту Работу?",
                     "body": "{title} будет удалена из этой Миссии. Сама Работа не изменяется — удаляется только связь.",
@@ -3446,59 +3446,59 @@
                     "detaching": "Открепление…",
                     "error": "Не удалось открепить Работу"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "У вас пока нет Works для прикрепления.",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "Создала",
+                    "improves": "Улучшает",
+                    "operates": "Эксплуатирует",
+                    "markets": "Продвигает",
+                    "researches": "Исследует",
+                    "retires": "Выводит из эксплуатации"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "Work прикреплён",
+                    "attachError": "Не удалось прикрепить Work",
+                    "detached": "Work откреплён",
+                    "detachError": "Не удалось открепить Work"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "Назад к Миссиям",
             "tabs": {
                 "overview": "Обзор",
                 "tasks": "Задачи",
                 "agents": "Агенты"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "По расписанию",
+                "oneShot": "Разовая",
+                "cloned": "Клонирована",
+                "clonedTooltip": "Эта Миссия является полным форком другой Миссии"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "Настройки Миссии",
+                "guardrails": "Переопределение ограничителей",
+                "liveRuns": "Текущие запуски",
+                "ideas": "Идеи",
+                "relatedWorks": "Связанные Works",
+                "inheritedWorks": "Связанные Works (унаследованные)",
+                "activity": "Активность",
+                "spend": "Динамика расходов"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "Расписание (cron, UTC)",
+                "autoBuildWorks": "Автоматически собирать Works из созданных Идей",
+                "capInherit": "Наследовать лимит пользователя по умолчанию",
+                "outstandingCap": "Лимит ожидающих Идей (-1 = без ограничений)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "Редактировать",
+                "saveSettings": "Сохранить настройки",
+                "pause": "Приостановить",
+                "resume": "Возобновить",
+                "complete": "Завершить",
+                "delete": "Удалить",
+                "runNow": "Запустить сейчас",
+                "clone": "Клонировать"
             },
             "deleteDialog": {
                 "title": "Удалить эту Миссию?",
@@ -3509,79 +3509,79 @@
                 "error": "Не удалось удалить Миссию"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "Редактировать Миссию",
                 "description": "Измените заголовок и описание. Описание сохраняется как Markdown: переключатель «Форматированный текст / Markdown» выбирает редактор, а перетаскивание поля меняет его размер.",
-                "saved": "Mission updated"
+                "saved": "Миссия обновлена"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "Для этой Миссии действуют собственные переопределения ограничителей.",
+                "inheriting": "Переопределения не заданы: используются ваши глобальные ограничители для агентов Work."
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "Нет текущих запусков."
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "Эта Миссия пока не создала ни одной Идеи."
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "Из Идей этой Миссии пока не собрано ни одного Work."
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "Унаследовано от",
+                "empty": "У исходной Миссии нет Works для наследования."
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "Хронология активности появится здесь, когда начнут выполняться тики Миссии."
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "График расходов появится здесь, когда будут настроены бюджеты."
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "Клонировать эту Миссию",
+                "description": "Полный форк: копирует метаданные и неотклонённые Идеи (как ожидающие). Works НЕ клонируются: они остаются прикреплёнными к исходной Миссии.",
+                "titleLabel": "Заголовок новой Миссии (необязательно)",
+                "cancel": "Отмена",
+                "confirm": "Клонировать Миссию"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "Завершить эту Миссию",
+                "description": "При желании зафиксируйте итоговый вердикт для этой Миссии. «Без вердикта» завершает её без фиксации результата.",
+                "outcomeLabel": "Результат (необязательно)",
+                "noVerdict": "Без вердикта",
+                "cancel": "Отмена",
+                "confirm": "Завершить Миссию"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "Выполнена успешно",
+                "partially_succeeded": "Выполнена частично",
+                "failed": "Провалена",
+                "cancelled": "Отменена",
+                "superseded": "Заменена"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "Результат, зафиксированный при завершении этой Миссии",
+            "completedAtLabel": "Завершена",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "Настройки Миссии сохранены",
+                "settingsError": "Не удалось сохранить настройки",
+                "paused": "Миссия приостановлена",
+                "pauseError": "Не удалось приостановить",
+                "resumed": "Миссия возобновлена",
+                "resumeError": "Не удалось возобновить",
+                "completed": "Миссия отмечена как завершённая",
+                "completeError": "Не удалось завершить",
+                "deleted": "Миссия удалена",
+                "deleteError": "Не удалось удалить",
+                "runNowError": "Не удалось запустить сейчас",
+                "cloned": "Клонировано: перенесено идей: {ideasCloned}, пропущено отклонённых: {ideasSkipped}.",
+                "cloneError": "Не удалось клонировать Миссию",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "«Запустить сейчас» поставлено в очередь (заглушка)",
+                    "queued": "Тик поставлен в очередь",
+                    "spawned": "Созданы новые Идеи",
+                    "cap-hit": "Достигнут лимит ожидающих Идей; ничего не создано",
+                    "no-ideas": "Тик выполнен, но Идеи не созданы",
+                    "failed": "Немедленный запуск не удался",
+                    "cron-no-match": "Тик выполнен (cron пропущен)",
                     "tasks-filed": "Задачи созданы в App Works или Repository Works миссии.",
                     "no-tasks": "Нечего нового создать в App Works или Repository Works миссии.",
                     "spawned-and-tasks-filed": "Созданы новые идеи и задачи в App Works или Repository Works миссии."
@@ -3641,19 +3641,19 @@
                 "next": "Далее"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "Команда и агенты",
+                "loading": "Загрузка…",
+                "unavailable": "Не удалось загрузить, кто работает над этой Миссией.",
+                "empty": "Эта Миссия пока не закреплена ни за одной Командой, и ни один Агент не привязан к ней или к прикреплённым к ней Works.",
+                "teamNoAgents": "В этой Команде нет агентов, которых вы можете видеть.",
+                "otherAgents": "Другие агенты",
+                "agents": "Агенты",
+                "viaMission": "Привязан к этой Миссии",
+                "viaWork": "Работает над {name}",
+                "viaWorkUnnamed": "Работает над прикреплённым Work",
+                "neverRan": "Ни разу не запускался",
+                "viaStandingTasks": "Постоянные задачи в {name}",
+                "viaStandingTasksUnnamed": "Постоянные задачи в прикреплённом Work"
             }
         },
         "ideasPage": {

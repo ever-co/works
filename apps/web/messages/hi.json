@@ -3429,15 +3429,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "आपके 100 सबसे नए Works दिखाए जा रहे हैं। पूरी सूची के लिए Works पृष्ठ खोलें।",
+                "title": "जुड़े Works",
+                "empty": "इस मिशन से अभी तक कोई Works नहीं जुड़ा है। नीचे एक जोड़ें।",
+                "attachTitle": "एक Work जोड़ें",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "कोई Work चुनें",
+                "relationLabel": "संबंध",
+                "attach": "जोड़ें",
+                "detach": "अलग करें",
                 "detachDialog": {
                     "title": "इस कार्य को अलग करें?",
                     "body": "{title} को इस मिशन से हटा दिया जाएगा। कार्य स्वयं कभी नहीं बदला जाता — इससे केवल संदर्भ हटता है।",
@@ -3446,59 +3446,59 @@
                     "detaching": "अलग किया जा रहा है…",
                     "error": "कार्य अलग नहीं किया जा सका"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "आपके पास अभी जोड़ने के लिए कोई Works नहीं है।",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "बनाया",
+                    "improves": "सुधारता है",
+                    "operates": "चलाता है",
+                    "markets": "मार्केटिंग करता है",
+                    "researches": "शोध करता है",
+                    "retires": "बंद करता है"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "Work जोड़ा गया",
+                    "attachError": "Work जोड़ा नहीं जा सका",
+                    "detached": "Work अलग किया गया",
+                    "detachError": "Work अलग नहीं किया जा सका"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "मिशन पर वापस जाएँ",
             "tabs": {
                 "overview": "अवलोकन",
                 "tasks": "टास्क",
                 "agents": "एजेंट"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "निर्धारित",
+                "oneShot": "एक बार",
+                "cloned": "क्लोन किया गया",
+                "clonedTooltip": "यह मिशन किसी दूसरे मिशन का पूर्ण फ़ोर्क है"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "मिशन सेटिंग्स",
+                "guardrails": "गार्डरेल ओवरराइड",
+                "liveRuns": "लाइव रन",
+                "ideas": "आइडिया",
+                "relatedWorks": "संबंधित Works",
+                "inheritedWorks": "संबंधित Works (विरासत में मिले)",
+                "activity": "गतिविधि",
+                "spend": "समय के साथ खर्च"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "शेड्यूल (cron, UTC)",
+                "autoBuildWorks": "बनाए गए आइडिया से Works ऑटो-बिल्ड करें",
+                "capInherit": "उपयोगकर्ता-स्तर की डिफ़ॉल्ट सीमा विरासत में लें",
+                "outstandingCap": "लंबित आइडिया की सीमा (-1 = असीमित)"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "संपादित करें",
+                "saveSettings": "सेटिंग्स सहेजें",
+                "pause": "रोकें",
+                "resume": "फिर शुरू करें",
+                "complete": "पूरा करें",
+                "delete": "हटाएँ",
+                "runNow": "अभी चलाएँ",
+                "clone": "क्लोन करें"
             },
             "deleteDialog": {
                 "title": "इस मिशन को हटाएँ?",
@@ -3509,79 +3509,79 @@
                 "error": "मिशन हटाया नहीं जा सका"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "मिशन संपादित करें",
                 "description": "शीर्षक और विवरण बदलें। विवरण Markdown के रूप में सहेजा जाता है: संपादक चुनने के लिए रिच टेक्स्ट / Markdown टॉगल का उपयोग करें, और आकार बदलने के लिए बॉक्स को खींचें।",
-                "saved": "Mission updated"
+                "saved": "मिशन अपडेट किया गया"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "इस मिशन पर कस्टम गार्डरेल ओवरराइड सक्रिय हैं।",
+                "inheriting": "कोई ओवरराइड सेट नहीं है: आपके वैश्विक Work-एजेंट गार्डरेल इस्तेमाल हो रहे हैं।"
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "कोई सक्रिय रन नहीं।"
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "इस मिशन ने अभी तक कोई आइडिया नहीं बनाया है।"
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "इस मिशन के आइडिया से अभी तक कोई Works नहीं बना है।"
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "विरासत में मिला, स्रोत:",
+                "empty": "स्रोत मिशन में विरासत में लेने के लिए कोई Works नहीं है।"
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "मिशन के टिक चलना शुरू होते ही गतिविधि की टाइमलाइन यहाँ दिखाई देगी।"
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "बजट सेट होते ही खर्च का चार्ट यहाँ दिखाई देगा।"
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "इस मिशन को क्लोन करें",
+                "description": "पूर्ण फ़ोर्क: मेटाडेटा और खारिज न किए गए आइडिया (लंबित के रूप में) कॉपी करता है। Works क्लोन नहीं किए जाते: वे स्रोत मिशन से जुड़े रहते हैं।",
+                "titleLabel": "नए मिशन का शीर्षक (वैकल्पिक)",
+                "cancel": "रद्द करें",
+                "confirm": "मिशन क्लोन करें"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "इस मिशन को पूरा करें",
+                "description": "चाहें तो इस मिशन के लिए एक निष्कर्ष निर्णय दर्ज करें। “कोई निर्णय नहीं” चुनने पर मिशन बिना कोई परिणाम दर्ज किए पूरा हो जाता है।",
+                "outcomeLabel": "परिणाम (वैकल्पिक)",
+                "noVerdict": "कोई निर्णय नहीं",
+                "cancel": "रद्द करें",
+                "confirm": "मिशन पूरा करें"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "सफल",
+                "partially_succeeded": "आंशिक रूप से सफल",
+                "failed": "विफल",
+                "cancelled": "रद्द",
+                "superseded": "प्रतिस्थापित"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "इस मिशन के पूरा होने पर दर्ज किया गया परिणाम",
+            "completedAtLabel": "पूरा हुआ",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "मिशन सेटिंग्स सहेजी गईं",
+                "settingsError": "सेटिंग्स सहेजी नहीं जा सकीं",
+                "paused": "मिशन रोका गया",
+                "pauseError": "रोका नहीं जा सका",
+                "resumed": "मिशन फिर शुरू किया गया",
+                "resumeError": "फिर शुरू नहीं किया जा सका",
+                "completed": "मिशन को पूरा चिह्नित किया गया",
+                "completeError": "पूरा नहीं किया जा सका",
+                "deleted": "मिशन हटाया गया",
+                "deleteError": "हटाया नहीं जा सका",
+                "runNowError": "अभी चलाया नहीं जा सका",
+                "cloned": "क्लोन किया गया: {ideasCloned} आइडिया ले जाए गए, {ideasSkipped} खारिज आइडिया छोड़े गए।",
+                "cloneError": "मिशन क्लोन नहीं किया जा सका",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "अभी चलाने का अनुरोध कतार में डाला गया (प्लेसहोल्डर)",
+                    "queued": "टिक कतार में डाला गया",
+                    "spawned": "नए आइडिया बनाए गए",
+                    "cap-hit": "लंबित आइडिया की सीमा पूरी हो गई; कुछ नहीं बनाया गया",
+                    "no-ideas": "टिक चला, लेकिन कोई आइडिया नहीं बना",
+                    "failed": "अभी चलाना विफल रहा",
+                    "cron-no-match": "टिक चला (cron छोड़ा गया)",
                     "tasks-filed": "Mission के App या Repository Works पर Tasks दर्ज किए गए।",
                     "no-tasks": "Mission के App या Repository Works पर दर्ज करने के लिए कुछ नया नहीं है।",
                     "spawned-and-tasks-filed": "नए Ideas बनाए गए और Mission के App या Repository Works पर Tasks दर्ज किए गए।"
@@ -3619,7 +3619,7 @@
             },
             "output": {
                 "title": "आउटपुट",
-                "ideas": "Ideas",
+                "ideas": "आइडिया",
                 "tasks": "जुड़े App या Repository Works पर Tasks",
                 "both": "दोनों",
                 "tasksPerTick": "प्रति tick Tasks",
@@ -3641,19 +3641,19 @@
                 "next": "अगला"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "टीम और एजेंट",
+                "loading": "लोड हो रहा है…",
+                "unavailable": "यह लोड नहीं हो सका कि इस मिशन पर कौन काम करता है।",
+                "empty": "अभी कोई टीम इस मिशन को नहीं संभालती, और कोई एजेंट इस मिशन या इससे जुड़े Works तक सीमित नहीं है।",
+                "teamNoAgents": "इस टीम में ऐसे कोई एजेंट नहीं हैं जिन्हें आप देख सकें।",
+                "otherAgents": "अन्य एजेंट",
+                "agents": "एजेंट",
+                "viaMission": "इस मिशन तक सीमित",
+                "viaWork": "{name} पर काम करता है",
+                "viaWorkUnnamed": "किसी जुड़े Work पर काम करता है",
+                "neverRan": "कभी नहीं चला",
+                "viaStandingTasks": "{name} पर स्थायी कार्य",
+                "viaStandingTasksUnnamed": "किसी जुड़े Work पर स्थायी कार्य"
             }
         },
         "ideasPage": {

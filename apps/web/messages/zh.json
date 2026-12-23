@@ -3429,15 +3429,15 @@
         },
         "missionDetail": {
             "attachedWorks": {
-                "pickerTruncated": "Showing your 100 most recent Works - open the Works page for the full list.",
-                "title": "Attached Works",
-                "empty": "No Works attached to this Mission yet. Attach one below.",
-                "attachTitle": "Attach a Work",
+                "pickerTruncated": "正在显示最近的 100 个 Works。打开 Works 页面查看完整列表。",
+                "title": "已关联的 Works",
+                "empty": "此使命尚未关联任何 Work。请在下方关联一个。",
+                "attachTitle": "关联 Work",
                 "workLabel": "Work",
-                "workPlaceholder": "Select a Work",
-                "relationLabel": "Relation",
-                "attach": "Attach",
-                "detach": "Detach",
+                "workPlaceholder": "选择一个 Work",
+                "relationLabel": "关系",
+                "attach": "关联",
+                "detach": "解除关联",
                 "detachDialog": {
                     "title": "解除关联此作品？",
                     "body": "{title} 将从此任务中移除。作品本身不会受到任何影响 — 此操作仅移除关联引用。",
@@ -3446,59 +3446,59 @@
                     "detaching": "正在解除关联…",
                     "error": "解除作品关联失败"
                 },
-                "noWorksToAttach": "You have no Works to attach yet.",
+                "noWorksToAttach": "您还没有可关联的 Work。",
                 "relations": {
-                    "created": "Created",
-                    "improves": "Improves",
-                    "operates": "Operates",
-                    "markets": "Markets",
-                    "researches": "Researches",
-                    "retires": "Retires"
+                    "created": "创建",
+                    "improves": "改进",
+                    "operates": "运营",
+                    "markets": "营销",
+                    "researches": "研究",
+                    "retires": "停用"
                 },
                 "toasts": {
-                    "attached": "Work attached",
-                    "attachError": "Couldn't attach Work",
-                    "detached": "Work detached",
-                    "detachError": "Couldn't detach Work"
+                    "attached": "已关联 Work",
+                    "attachError": "无法关联 Work",
+                    "detached": "已解除 Work 关联",
+                    "detachError": "无法解除 Work 关联"
                 }
             },
-            "backToMissions": "Back to Missions",
+            "backToMissions": "返回使命",
             "tabs": {
                 "overview": "概览",
                 "tasks": "任务",
                 "agents": "代理"
             },
             "badges": {
-                "scheduled": "Scheduled",
-                "oneShot": "One-shot",
-                "cloned": "Cloned",
-                "clonedTooltip": "This Mission is a Full Fork of another"
+                "scheduled": "定时",
+                "oneShot": "一次性",
+                "cloned": "已复制",
+                "clonedTooltip": "此使命是另一个使命的完整复刻"
             },
             "sections": {
-                "settings": "Mission settings",
-                "guardrails": "Guardrails override",
-                "liveRuns": "Live runs",
-                "ideas": "Ideas",
-                "relatedWorks": "Related Works",
-                "inheritedWorks": "Related Works (inherited)",
-                "activity": "Activity",
-                "spend": "Spend over time"
+                "settings": "使命设置",
+                "guardrails": "护栏覆盖",
+                "liveRuns": "进行中的运行",
+                "ideas": "想法",
+                "relatedWorks": "相关 Works",
+                "inheritedWorks": "相关 Works（继承）",
+                "activity": "活动",
+                "spend": "支出趋势"
             },
             "fields": {
-                "schedule": "Schedule (cron, UTC)",
-                "autoBuildWorks": "Auto-build Works from spawned Ideas",
-                "capInherit": "Inherit user-level default cap",
-                "outstandingCap": "Outstanding-Ideas cap (-1 = unlimited)"
+                "schedule": "计划（cron，UTC）",
+                "autoBuildWorks": "根据生成的想法自动构建 Works",
+                "capInherit": "继承用户级默认上限",
+                "outstandingCap": "未处理想法上限（-1 = 无限制）"
             },
             "actions": {
-                "edit": "Edit",
-                "saveSettings": "Save settings",
-                "pause": "Pause",
-                "resume": "Resume",
-                "complete": "Complete",
-                "delete": "Delete",
-                "runNow": "Run now",
-                "clone": "Clone"
+                "edit": "编辑",
+                "saveSettings": "保存设置",
+                "pause": "暂停",
+                "resume": "恢复",
+                "complete": "完成",
+                "delete": "删除",
+                "runNow": "立即运行",
+                "clone": "复制"
             },
             "deleteDialog": {
                 "title": "删除此任务？",
@@ -3509,79 +3509,79 @@
                 "error": "删除任务失败"
             },
             "editDialog": {
-                "title": "Edit Mission",
+                "title": "编辑使命",
                 "description": "修改标题和描述。描述以 Markdown 保存：用“富文本 / Markdown”开关选择编辑器，拖动文本框即可调整大小。",
-                "saved": "Mission updated"
+                "saved": "使命已更新"
             },
             "guardrails": {
-                "activeOverride": "Custom guardrail overrides are active on this Mission.",
-                "inheriting": "No overrides set — using your global Work-agent guardrails."
+                "activeOverride": "此使命已启用自定义护栏覆盖。",
+                "inheriting": "未设置覆盖，正在使用您的全局 Work 智能体护栏。"
             },
             "liveRuns": {
-                "empty": "No active runs."
+                "empty": "没有进行中的运行。"
             },
             "ideas": {
-                "empty": "No Ideas spawned by this Mission yet."
+                "empty": "此使命尚未生成任何想法。"
             },
             "works": {
-                "empty": "No Works have been built from this Mission's Ideas yet."
+                "empty": "尚未根据此使命的想法构建任何 Works。"
             },
             "inherited": {
-                "fromSource": "Inherited from",
-                "empty": "The source Mission has no Works to inherit."
+                "fromSource": "继承自",
+                "empty": "源使命没有可继承的 Works。"
             },
             "activity": {
-                "empty": "Activity timeline will appear here once Mission ticks start running."
+                "empty": "使命的各轮运行开始后，活动时间线将显示在这里。"
             },
             "spend": {
-                "empty": "Spend chart will appear here once budgets are wired."
+                "empty": "设置预算后，支出图表将显示在这里。"
             },
             "clone": {
-                "title": "Clone this Mission",
-                "description": "Full Fork: copies metadata + non-dismissed Ideas (as Pending). Works are NOT cloned — they remain attached to the source.",
-                "titleLabel": "Title for the new Mission (optional)",
-                "cancel": "Cancel",
-                "confirm": "Clone Mission"
+                "title": "复制此使命",
+                "description": "完整复刻：复制元数据和未忽略的想法（设为待定）。Works 不会被复制，仍关联在源使命上。",
+                "titleLabel": "新使命的标题（可选）",
+                "cancel": "取消",
+                "confirm": "复制使命"
             },
             "completeDialog": {
-                "title": "Complete this Mission",
-                "description": "Optionally record a conclusion verdict for this Mission. \"No verdict\" completes it without recording an outcome.",
-                "outcomeLabel": "Outcome (optional)",
-                "noVerdict": "No verdict",
-                "cancel": "Cancel",
-                "confirm": "Complete Mission"
+                "title": "完成此使命",
+                "description": "可以为此使命记录一个结论性裁决。选择“无裁决”则完成使命而不记录结果。",
+                "outcomeLabel": "结果（可选）",
+                "noVerdict": "无裁决",
+                "cancel": "取消",
+                "confirm": "完成使命"
             },
             "outcomes": {
-                "succeeded": "Succeeded",
-                "partially_succeeded": "Partially succeeded",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "superseded": "Superseded"
+                "succeeded": "成功",
+                "partially_succeeded": "部分成功",
+                "failed": "失败",
+                "cancelled": "已取消",
+                "superseded": "已被取代"
             },
-            "outcomeTooltip": "Outcome recorded when this Mission was completed",
-            "completedAtLabel": "Completed",
+            "outcomeTooltip": "此使命完成时记录的结果",
+            "completedAtLabel": "完成于",
             "toasts": {
-                "settingsSaved": "Mission settings saved",
-                "settingsError": "Couldn't save settings",
-                "paused": "Mission paused",
-                "pauseError": "Couldn't pause",
-                "resumed": "Mission resumed",
-                "resumeError": "Couldn't resume",
-                "completed": "Mission marked complete",
-                "completeError": "Couldn't complete",
-                "deleted": "Mission deleted",
-                "deleteError": "Couldn't delete",
-                "runNowError": "Couldn't run now",
-                "cloned": "Cloned: {ideasCloned} idea(s) carried, {ideasSkipped} dismissed skipped.",
-                "cloneError": "Couldn't clone Mission",
+                "settingsSaved": "使命设置已保存",
+                "settingsError": "无法保存设置",
+                "paused": "使命已暂停",
+                "pauseError": "无法暂停",
+                "resumed": "使命已恢复",
+                "resumeError": "无法恢复",
+                "completed": "使命已标记为完成",
+                "completeError": "无法完成",
+                "deleted": "使命已删除",
+                "deleteError": "无法删除",
+                "runNowError": "无法立即运行",
+                "cloned": "已复制：带入 {ideasCloned} 个想法，跳过 {ideasSkipped} 个已忽略的想法。",
+                "cloneError": "无法复制使命",
                 "runNow": {
-                    "noop-placeholder": "Run-now queued (placeholder)",
-                    "queued": "Tick queued",
-                    "spawned": "New Ideas spawned",
-                    "cap-hit": "Outstanding-Ideas cap reached; nothing spawned",
-                    "no-ideas": "Tick ran but generated no Ideas",
-                    "failed": "Run now failed",
-                    "cron-no-match": "Tick ran (cron skipped)",
+                    "noop-placeholder": "立即运行已加入队列（占位）",
+                    "queued": "本轮运行已加入队列",
+                    "spawned": "已生成新的想法",
+                    "cap-hit": "已达到未处理想法上限，未生成任何内容",
+                    "no-ideas": "本轮已运行，但未生成任何想法",
+                    "failed": "立即运行失败",
+                    "cron-no-match": "本轮已运行（cron 已跳过）",
                     "tasks-filed": "已在该任务的 App Works 或 Repository Works 上录入任务。",
                     "no-tasks": "该任务的 App Works 或 Repository Works 上没有可录入的新内容。",
                     "spawned-and-tasks-filed": "已生成新的创意，并在该任务的 App Works 或 Repository Works 上录入任务。"
@@ -3641,19 +3641,19 @@
                 "next": "下一页"
             },
             "team": {
-                "title": "Team and agents",
-                "loading": "Loading…",
-                "unavailable": "Could not load who works on this Mission.",
-                "empty": "No Team holds this Mission yet, and no Agent is scoped to it or to its attached Works.",
-                "teamNoAgents": "No agents on this Team that you can see.",
-                "otherAgents": "Other agents",
-                "agents": "Agents",
-                "viaMission": "Scoped to this Mission",
-                "viaWork": "Works on {name}",
-                "viaWorkUnnamed": "Works on an attached Work",
-                "neverRan": "Never ran",
-                "viaStandingTasks": "Standing tasks on {name}",
-                "viaStandingTasksUnnamed": "Standing tasks on an attached Work"
+                "title": "团队和代理",
+                "loading": "加载中…",
+                "unavailable": "无法加载负责此使命的成员。",
+                "empty": "尚无团队负责此使命，也没有限定于此使命或其关联 Works 的代理。",
+                "teamNoAgents": "此团队中没有您可以查看的代理。",
+                "otherAgents": "其他代理",
+                "agents": "代理",
+                "viaMission": "限定于此使命",
+                "viaWork": "负责 {name}",
+                "viaWorkUnnamed": "负责一个已关联的 Work",
+                "neverRan": "从未运行",
+                "viaStandingTasks": "{name} 上的定期任务",
+                "viaStandingTasksUnnamed": "已关联 Work 上的定期任务"
             }
         },
         "ideasPage": {
