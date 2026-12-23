@@ -12243,7 +12243,7 @@
                 "success": "Repository als Work registriert",
                 "createFailed": "Repository konnte nicht registriert werden",
                 "noteTitle": "Hinweis:",
-                "noteText": "Für ein Repository-Work werden weder Website-Vorlage noch Provider-Repository noch Deployment angelegt. Verbinden Sie GitHub als Git-Provider, damit Agenten es klonen können."
+                "noteText": "Für ein Repository-Work werden weder Website-Vorlage noch Provider-Repository noch Bereitstellung angelegt. Verbinden Sie GitHub als Git-Provider, damit Agenten es klonen können."
             },
             "manual": {
                 "title": "Manuell erstellen",
