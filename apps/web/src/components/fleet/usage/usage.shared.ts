@@ -23,13 +23,15 @@ export function usageMoney(cents: number | null | undefined, locale: string): st
     return formatMoneyCents(cents, 'usd', locale);
 }
 
-/** `61 k` — one token class, compact; in German `61.000`, in Japanese `6万`. */
+/**
+ * `61 k` — one token class, compact; in German `61.000`, in Japanese `6.1万`. The steps differ per
+ * language (10,000 in Japanese), so what stays the same is the number of digits, not of decimals.
+ */
 export function usageTokens(value: number, locale: string): string {
     if (locale === 'en') return formatFleetUsageTokens(value);
-    const belowOneMillion = value < 1_000_000;
     return new Intl.NumberFormat(locale, {
         notation: 'compact',
-        maximumFractionDigits: belowOneMillion ? 0 : 1,
+        maximumSignificantDigits: 3,
     }).format(value);
 }
 

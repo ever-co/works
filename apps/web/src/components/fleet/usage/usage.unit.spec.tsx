@@ -123,11 +123,19 @@ describe('usage.shared', () => {
     it.each([
         ['en', '61 k', '18.4 M', '12,120'],
         ['de', '61.000', '18,4\u00a0Mio.', '12.120'],
-        ['ja', '6万', '1840万', '12,120'],
+        ['ja', '6.1万', '1840万', '12,120'],
     ])('writes the counts the way %s does it', (locale, thousands, millions, requests) => {
         expect(usageTokens(61_000, locale)).toBe(thousands);
         expect(usageTokens(18_400_000, locale)).toBe(millions);
         expect(usageCount(12_120, locale)).toBe(requests);
+    });
+
+    it.each([
+        ['ja', 14_900, '1.49万'],
+        ['hi', 153_400, '1.53\u00a0लाख'],
+        ['de', 153_400, '153.000'],
+    ])('keeps three digits where %s counts in larger steps', (locale, tokens, expected) => {
+        expect(usageTokens(tokens, locale)).toBe(expected);
     });
 
     it('reads the scan age and the three Overview states', () => {
