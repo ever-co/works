@@ -2,9 +2,14 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { AgentExportService } from '../agents/agent-export.service';
 import { SkillsService } from '../skills/skills.service';
 import { SkillFilesService } from '../skills/skill-files.service';
-import { TasksService } from '../tasks-domain/tasks.service';
+import {
+    TasksService,
+    type CreateTaskInput,
+    type CreateTaskOptions,
+} from '../tasks-domain/tasks.service';
 import { UserUploadRepository } from '../database/repositories/user-upload.repository';
 import { RepoConnectionRepository } from '../database/repositories/repo-connection.repository';
+import { TaskRepository } from '../database/repositories/task.repository';
 import type { TaskAcceptanceCheck, TaskExtraRepo } from '@ever-works/contracts';
 import {
     type AccountExportV2Tail,
@@ -12,8 +17,9 @@ import {
     type ExportedSkillFile,
     type ExportedTask,
 } from './agents-skills-tasks-types';
-import { taskLossLines, type ImportedTask } from './imported-task-losses';
-import { inOldNumberOrder } from './restored-task';
+import { NOTHING_RESTORED, taskLossLines, type ImportedTask } from './imported-task-losses';
+import { inOldNumberOrder, restoredStatus, restoredTime } from './restored-task';
+import type { TaskStatus } from '../entities/task.entity';
 
 /** Per-Task isolation override values (drop-if-unrecognized on import). */
 const TASK_ISOLATION_MODES: readonly string[] = ['on', 'off'];
@@ -172,6 +178,10 @@ export class AgentsSkillsTasksImportService {
         // calls keep working; unbound → extraRepos import as absent, which
         // is exactly what happened before this field round-tripped at all.
         @Optional() private readonly repoConnections?: RepoConnectionRepository,
+        // Restoring a finished Task: its finish time is written with it. Trailing +
+        // @Optional() like the two above; unbound → every Task starts in the backlog, as
+        // it did before.
+        @Optional() private readonly taskRows?: TaskRepository,
     ) {}
 
     async importTail(
@@ -288,6 +298,7 @@ export class AgentsSkillsTasksImportService {
         // The importer creates each Task at tenant scope (no
         // missionId/ideaId/workId).
         const importedTasks: ImportedTask[] = [];
+        const now = new Date();
         for (const task of inOldNumberOrder(tasks)) {
             try {
                 // User-authored Task settings round-trip with the same
@@ -305,7 +316,8 @@ export class AgentsSkillsTasksImportService {
                     userId,
                     this.repoConnections,
                 );
-                const created = await this.tasksService.create(userId, {
+                const keptStatus = this.keptStatus(task);
+                const input: CreateTaskInput = {
                     title: task.title,
                     description: task.description ?? null,
                     priority: task.priority as any,
@@ -321,15 +333,64 @@ export class AgentsSkillsTasksImportService {
                     ...(acceptanceChecks !== undefined ? { acceptanceChecks } : {}),
                     ...(maxGateAttempts !== undefined ? { maxGateAttempts } : {}),
                     ...(extraRepos !== undefined ? { extraRepos } : {}),
-                });
+                };
+                if (keptStatus) {
+                    input.status = keptStatus;
+                }
+                const created = await this.createTask(
+                    userId,
+                    input,
+                    this.finishTimeOptions(keptStatus, restoredTime(task.completedAt, now)),
+                );
                 summary.tasks.imported += 1;
-                importedTasks.push({ task, importedSlug: created?.slug });
+                importedTasks.push({
+                    task,
+                    importedSlug: created?.slug,
+                    restored: { ...NOTHING_RESTORED, status: keptStatus !== undefined },
+                });
             } catch (err) {
                 const msg = err instanceof Error ? err.message : String(err);
                 summary.tasks.errors.push(`${task.slug}: ${msg}`);
             }
         }
         summary.tasks.leftBehind = taskLossLines(importedTasks);
+    }
+
+    /** A done or cancelled status the Task keeps, when its finish time can be written too. */
+    private keptStatus(task: ExportedTask): TaskStatus | undefined {
+        if (!this.taskRows) {
+            return undefined;
+        }
+        return restoredStatus(task.status);
+    }
+
+    /**
+     * Writes a finished Task's finish time, also as its last change, in the transaction that
+     * creates it, so its first event carries it.
+     */
+    private finishTimeOptions(
+        keptStatus: TaskStatus | undefined,
+        finishedAt: Date,
+    ): CreateTaskOptions | undefined {
+        const taskRows = this.taskRows;
+        if (!keptStatus || !taskRows) {
+            return undefined;
+        }
+        return {
+            withinCreate: (row, manager) => taskRows.restoreFinishTime(row.id, finishedAt, manager),
+        };
+    }
+
+    /** Creates the Task as before, with the finish-time step only when one is written. */
+    private createTask(
+        userId: string,
+        input: CreateTaskInput,
+        options: CreateTaskOptions | undefined,
+    ) {
+        if (!options) {
+            return this.tasksService.create(userId, input);
+        }
+        return this.tasksService.create(userId, input, undefined, options);
     }
 
     /**

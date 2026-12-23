@@ -1,24 +1,48 @@
+import type { Task } from '../entities/task.entity';
+import type { CreateTaskInput, CreateTaskOptions } from '../tasks-domain/tasks.service';
 import { AgentsSkillsTasksImportService } from './agents-skills-tasks-import.service';
 import type { AccountExportV2Tail, ExportedTask } from './agents-skills-tasks-types';
 
 /** An import that gives back what a Task of the file carried. */
 describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
-    function makeSvc() {
+    interface Bound {
+        taskRows?: boolean;
+    }
+
+    function makeSvc(bound: Bound = { taskRows: true }) {
         const agentExport = { importOne: jest.fn() };
         const skillsService = { create: jest.fn() };
         let created = 0;
         const tasksService = {
-            create: jest.fn(async (_userId: string, input: { title: string }) => {
-                created += 1;
-                return { id: `t-new-${created}`, slug: `T-${created}`, title: input.title };
-            }),
+            create: jest.fn(
+                async (
+                    _userId: string,
+                    input: CreateTaskInput,
+                    _scope?: unknown,
+                    options?: CreateTaskOptions,
+                ) => {
+                    created += 1;
+                    const row = {
+                        id: `t-new-${created}`,
+                        slug: `T-${created}`,
+                        title: input.title,
+                    };
+                    await options?.withinCreate?.(row as Task, undefined);
+                    return row;
+                },
+            ),
         };
+        const taskRows = { restoreFinishTime: jest.fn(async () => undefined) };
         const svc = new AgentsSkillsTasksImportService(
             agentExport as any,
             skillsService as any,
             tasksService as any,
+            undefined,
+            undefined,
+            undefined,
+            bound.taskRows ? (taskRows as any) : undefined,
         );
-        return { svc, tasksService };
+        return { svc, tasksService, taskRows };
     }
 
     function makeTask(overrides: Partial<ExportedTask> = {}): ExportedTask {
@@ -68,5 +92,72 @@ describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
 
         const titles = tasksService.create.mock.calls.map((call) => call[1].title);
         expect(titles).toEqual(['Three', 'Seven', 'Twelve']);
+    });
+
+    it('keeps a done Task done, with its finish time written as its last change too', async () => {
+        const { svc, tasksService, taskRows } = makeSvc();
+
+        const summary = await svc.importTail(
+            'u1',
+            tailOf([makeTask({ status: 'done', completedAt: '2026-11-20T09:00:00.000Z' })]),
+            { importTasks: true },
+        );
+
+        expect(tasksService.create.mock.calls[0][1].status).toBe('done');
+        expect(taskRows.restoreFinishTime).toHaveBeenCalledWith(
+            't-new-1',
+            new Date('2026-11-20T09:00:00.000Z'),
+            undefined,
+        );
+        expect(summary.tasks.leftBehind).toEqual([]);
+    });
+
+    it('gives a cancelled Task without a valid finish time the time of the import', async () => {
+        const { svc, taskRows } = makeSvc();
+        const before = Date.now();
+
+        await svc.importTail(
+            'u1',
+            tailOf([
+                makeTask({ slug: 'T-1', status: 'cancelled', completedAt: null }),
+                makeTask({ slug: 'T-2', status: 'done', completedAt: '2999-01-01T00:00:00.000Z' }),
+            ]),
+            { importTasks: true },
+        );
+
+        for (const call of taskRows.restoreFinishTime.mock.calls as unknown as Array<
+            [string, Date]
+        >) {
+            expect(call[1].getTime()).toBeGreaterThanOrEqual(before);
+            expect(call[1].getTime()).toBeLessThanOrEqual(Date.now());
+        }
+        expect(taskRows.restoreFinishTime).toHaveBeenCalledTimes(2);
+    });
+
+    it('starts an open Task in the backlog and says so', async () => {
+        const { svc, tasksService, taskRows } = makeSvc();
+
+        const summary = await svc.importTail('u1', tailOf([makeTask({ status: 'in_progress' })]), {
+            importTasks: true,
+        });
+
+        expect(tasksService.create.mock.calls[0][1].status).toBeUndefined();
+        expect(taskRows.restoreFinishTime).not.toHaveBeenCalled();
+        expect(summary.tasks.leftBehind).toEqual([
+            '1 Task starts in the backlog: an import does not carry its status',
+        ]);
+    });
+
+    it('starts a done Task in the backlog when its finish time cannot be written', async () => {
+        const { svc, tasksService } = makeSvc({});
+
+        const summary = await svc.importTail('u1', tailOf([makeTask({ status: 'done' })]), {
+            importTasks: true,
+        });
+
+        expect(tasksService.create.mock.calls[0][1].status).toBeUndefined();
+        expect(summary.tasks.leftBehind).toEqual([
+            '1 Task starts in the backlog: an import does not carry its status',
+        ]);
     });
 });
