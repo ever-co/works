@@ -229,7 +229,7 @@ export class OrganizationInvitationFlowService {
             email,
             invitedName,
         });
-        await this.mailInvitation(organization, actorUserId, issued);
+        await this.mailInvitation(organization, actorUserId, issued, existing?.locale ?? null);
         return issued;
     }
 
@@ -322,7 +322,7 @@ export class OrganizationInvitationFlowService {
             }
             throw error;
         }
-        await this.mailInvitation(organization, actorUserId, issued);
+        await this.mailInvitation(organization, actorUserId, issued, existing?.locale ?? null);
         return { status: 'invited', invitation: issued.invitation, userId: null };
     }
 
@@ -351,6 +351,8 @@ export class OrganizationInvitationFlowService {
         organization: Organization,
         actorUserId: string,
         issued: IssuedOrganizationInvitation,
+        /** The language stored for the account at the invited address, if one exists. */
+        inviteeLocale: string | null,
     ): Promise<void> {
         // 🛑 The raw token leaves this method exactly once, into the email
         // body. It is not returned to the caller by the controller, not
@@ -360,9 +362,10 @@ export class OrganizationInvitationFlowService {
             await this.mail.sendOrganizationInvitation({
                 recipientEmail: issued.invitation.email,
                 organizationName: organization.displayName ?? organization.slug,
-                inviterName: inviter?.username ?? 'A teammate',
+                inviterName: inviter?.username ?? null,
                 acceptUrl: `${config.webAppUrl()}/org-invite/${issued.token}`,
                 expiresAt: issued.invitation.tokenExpiresAt,
+                locale: inviteeLocale,
             });
         } catch (error) {
             // 🛑 The row is committed but the token only ever existed in the

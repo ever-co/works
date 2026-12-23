@@ -54,6 +54,14 @@ export function pickEmailLocale(...candidates: unknown[]): EmailLocale {
     return DEFAULT_EMAIL_LOCALE;
 }
 
+/** The locale dates and amounts are written in: English keeps the American forms it always had. */
+export function intlLocaleOf(locale: EmailLocale): string {
+    if (locale === DEFAULT_EMAIL_LOCALE) {
+        return 'en-US';
+    }
+    return locale;
+}
+
 export function isRightToLeft(locale: EmailLocale): boolean {
     return RIGHT_TO_LEFT_LOCALES.has(locale);
 }
