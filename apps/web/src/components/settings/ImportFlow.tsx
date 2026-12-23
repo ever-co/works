@@ -417,7 +417,7 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                             {counts.map(({ key, count }) => (
                                 <div
                                     key={key}
-                                    className="px-5 py-2.5 flex items-center justify-between text-sm"
+                                    className="px-5 py-2.5 flex items-center justify-between gap-3 text-sm"
                                 >
                                     <span className="text-text-muted dark:text-text-muted-dark">
                                         {t(key)}
