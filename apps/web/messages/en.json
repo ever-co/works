@@ -3822,7 +3822,7 @@
             "taskTitle": "Task",
             "refusal": {
                 "blockersOpen": "This Task still has open blockers. Finish or remove them, then move it again.",
-                "moveNotAllowed": "This Task can't go straight to that status. Move it to the step in between first.",
+                "moveNotAllowed": "This Task has changed since the page loaded. Reload the page, then move it again.",
                 "notPermitted": "Only the owner, assignees, approvers and reviewers of this Task can move it. Ask one of them."
             }
         },

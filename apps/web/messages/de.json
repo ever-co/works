@@ -3607,7 +3607,7 @@
             "taskTitle": "Aufgabe",
             "refusal": {
                 "blockersOpen": "Diese Aufgabe hat noch offene Blocker. Erledige oder entferne sie und verschiebe die Aufgabe dann erneut.",
-                "moveNotAllowed": "Diese Aufgabe kann nicht direkt in diesen Status wechseln. Verschiebe sie zuerst in den Schritt dazwischen.",
+                "moveNotAllowed": "Diese Aufgabe hat sich geändert, seit die Seite geladen wurde. Lade die Seite neu und verschiebe die Aufgabe dann erneut.",
                 "notPermitted": "Nur Eigentümer, Zuständige, Freigebende und Prüfende dieser Aufgabe können sie verschieben. Bitte eine dieser Personen darum."
             }
         },

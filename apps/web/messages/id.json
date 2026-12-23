@@ -3576,7 +3576,7 @@
             "taskTitle": "Tugas",
             "refusal": {
                 "blockersOpen": "Tugas ini masih memiliki pemblokir yang terbuka. Selesaikan atau hapus pemblokir itu, lalu pindahkan lagi.",
-                "moveNotAllowed": "Tugas ini tidak dapat langsung berpindah ke status itu. Pindahkan dulu ke langkah di antaranya.",
+                "moveNotAllowed": "Tugas ini sudah berubah sejak halaman dimuat. Muat ulang halaman, lalu pindahkan lagi.",
                 "notPermitted": "Hanya pemilik, penerima tugas, pemberi persetujuan, dan peninjau Tugas ini yang dapat memindahkannya. Mintalah kepada salah satu dari mereka."
             }
         },

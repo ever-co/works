@@ -3576,7 +3576,7 @@
             "taskTitle": "Taak",
             "refusal": {
                 "blockersOpen": "Deze Taak heeft nog open blokkades. Rond ze af of verwijder ze en verplaats de Taak dan opnieuw.",
-                "moveNotAllowed": "Deze Taak kan niet rechtstreeks naar die status. Verplaats hem eerst naar de stap ertussen.",
+                "moveNotAllowed": "Deze Taak is gewijzigd sinds de pagina is geladen. Laad de pagina opnieuw en verplaats de Taak dan nog een keer.",
                 "notPermitted": "Alleen de eigenaar, de toegewezen personen, de goedkeurders en de reviewers van deze Taak kunnen hem verplaatsen. Vraag het een van hen."
             }
         },

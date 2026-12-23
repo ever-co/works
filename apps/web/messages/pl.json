@@ -3576,7 +3576,7 @@
             "taskTitle": "Zadanie",
             "refusal": {
                 "blockersOpen": "To zadanie ma jeszcze otwarte blokady. Zakończ je lub usuń, a potem przenieś zadanie ponownie.",
-                "moveNotAllowed": "Tego zadania nie można przenieść bezpośrednio do tego statusu. Najpierw przenieś je do etapu pośredniego.",
+                "moveNotAllowed": "To zadanie zmieniło się od załadowania strony. Odśwież stronę, a potem przenieś zadanie ponownie.",
                 "notPermitted": "Tylko właściciel, osoby przypisane, zatwierdzający i recenzenci tego zadania mogą je przenosić. Poproś jedną z tych osób."
             }
         },

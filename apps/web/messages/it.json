@@ -3576,7 +3576,7 @@
             "taskTitle": "Task",
             "refusal": {
                 "blockersOpen": "Questo Task ha ancora dei blocchi aperti. Completali o rimuovili, poi spostalo di nuovo.",
-                "moveNotAllowed": "Questo Task non può passare direttamente a quello stato. Spostalo prima al passaggio intermedio.",
+                "moveNotAllowed": "Questo Task è cambiato da quando la pagina è stata caricata. Ricarica la pagina, poi spostalo di nuovo.",
                 "notPermitted": "Solo il proprietario, gli assegnatari, gli approvatori e i revisori di questo Task possono spostarlo. Chiedi a uno di loro."
             }
         },

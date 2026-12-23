@@ -3607,7 +3607,7 @@
             "taskTitle": "Tâche",
             "refusal": {
                 "blockersOpen": "Cette Tâche a encore des blocages ouverts. Terminez-les ou retirez-les, puis déplacez-la de nouveau.",
-                "moveNotAllowed": "Cette Tâche ne peut pas passer directement à ce statut. Déplacez-la d'abord à l'étape intermédiaire.",
+                "moveNotAllowed": "Cette Tâche a changé depuis le chargement de la page. Rechargez la page, puis déplacez-la de nouveau.",
                 "notPermitted": "Seuls le propriétaire, les assignés, les approbateurs et les relecteurs de cette Tâche peuvent la déplacer. Demandez à l'un d'eux."
             }
         },
