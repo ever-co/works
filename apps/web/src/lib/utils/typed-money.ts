@@ -64,13 +64,13 @@ function withPlainDigits(value: string): string {
         .replace(/\u066c/g, ',');
 }
 
+/** Takes off one sign on each side, in small or capital letters: `$12.50 usd`. */
 function withoutCurrencySign(typed: string, currency: string, locale: string): string {
-    const signs = currencySigns(currency, locale);
-    const inFront = signs.find((sign) => typed.startsWith(sign));
-    if (inFront) return typed.slice(inFront.length);
-    const behind = signs.find((sign) => typed.endsWith(sign));
-    if (behind) return typed.slice(0, -behind.length);
-    return typed;
+    const signs = currencySigns(currency, locale).map((sign) => sign.toUpperCase());
+    const inFront = signs.find((sign) => typed.toUpperCase().startsWith(sign)) ?? '';
+    const rest = typed.slice(inFront.length);
+    const behind = signs.find((sign) => rest.toUpperCase().endsWith(sign)) ?? '';
+    return rest.slice(0, rest.length - behind.length);
 }
 
 function isAmount(cents: number | null | undefined): cents is number {

@@ -149,6 +149,26 @@ describe('readTypedMoney with an amount copied from the page', () => {
         }
     });
 
+    it.each(['12.50 usd', '$12.50 USD', 'USD $12.50', 'US$12.50', 'us$ 12.50', '12.50 US$'])(
+        'reads %s in a dollar budget in every language',
+        (typed) => {
+            for (const locale of localeNames()) {
+                expect(readTypedMoney(typed, locale, usdInputToCents), locale).toEqual({
+                    kind: 'amount',
+                    cents: 1250,
+                });
+            }
+        },
+    );
+
+    it.each(['$', 'usd', '$ USD'])('refuses %s without an amount', (typed) => {
+        expect(readTypedMoney(typed, 'en', usdInputToCents)).toEqual({ kind: 'invalid' });
+    });
+
+    it.each(['€12.50', '12,50 EUR', '$12.50 €'])('refuses %s in a dollar budget', (typed) => {
+        expect(readTypedMoney(typed, 'de', usdInputToCents)).toEqual({ kind: 'invalid' });
+    });
+
     it('refuses the sign of another currency', () => {
         expect(readTypedMoney('12,50 €', 'de', usdInputToCents, 'usd')).toEqual({
             kind: 'invalid',

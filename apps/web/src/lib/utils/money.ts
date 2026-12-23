@@ -52,7 +52,10 @@ export function formatMoneyCents(
     return formatMoney(cents / 100, currency, locale, digits);
 }
 
-/** What the page writes next to an amount in this currency, the longest first: `EUR`, `€`. */
+/** Some languages write US dollars this way, so people type it on every page. */
+const LONG_DOLLAR_SIGN = 'US$';
+
+/** What a person writes next to an amount in this currency, the longest first: `EUR`, `€`. */
 export function currencySigns(currency: string, locale: string): string[] {
     const code = currency.toUpperCase();
     try {
@@ -65,6 +68,7 @@ export function currencySigns(currency: string, locale: string): string[] {
             const sign = format.formatToParts(0).find((part) => part.type === 'currency');
             return sign?.value ?? code;
         });
+        if (code === 'USD') signs.push(LONG_DOLLAR_SIGN);
         return [code, ...signs].sort((a, b) => b.length - a.length);
     } catch {
         return [code];
