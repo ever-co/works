@@ -8856,7 +8856,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "Điều gì xảy ra với ứng dụng đang chạy",
                 "deleteAppPreviewLoading": "Đang kiểm tra những gì đang chạy…",
-                "deleteAppPreviewUnavailable": "Hiện không thể kiểm tra những gì đang chạy. Khi xóa, ứng dụng vẫn được gỡ trước khỏi nơi nó đang chạy; nếu không gỡ được thì không có gì bị xóa.",
+                "deleteAppPreviewUnavailable": "Hiện không thể kiểm tra những gì đang chạy. Nếu không thể bắt đầu gỡ ứng dụng thì không có gì bị xóa. Nếu việc gỡ đã bắt đầu nhưng thất bại, Work vẫn bị xóa và ứng dụng có thể tiếp tục chạy.",
                 "deleteAppPreviewNothingDeployed": "Chưa có gì được triển khai, nên không có gì để gỡ khỏi cụm.",
                 "deleteAppPreviewDeleting": "Việc xóa đang diễn ra. Xóa lần nữa sẽ kiểm tra lại việc xóa đó.",
                 "deleteAppPreviewDeployInProgress": "Một Lượt triển khai đang chạy. Trước khi xóa, hãy hủy nó trong tab \"Triển khai\" hoặc chờ nó hoàn tất.",

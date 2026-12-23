@@ -9097,7 +9097,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "Ce qui arrive à l'app en cours d'exécution",
                 "deleteAppPreviewLoading": "Vérification de ce qui est en cours d'exécution…",
-                "deleteAppPreviewUnavailable": "Impossible de vérifier pour le moment ce qui est en cours d'exécution. La suppression retire quand même d'abord l'app de l'endroit où elle s'exécute ; si c'est impossible, rien n'est supprimé.",
+                "deleteAppPreviewUnavailable": "Impossible de vérifier pour le moment ce qui est en cours d'exécution. Si le retrait de l'app ne peut pas démarrer, rien n'est supprimé. S'il démarre mais échoue, le Work est quand même supprimé et l'app peut continuer à s'exécuter.",
                 "deleteAppPreviewNothingDeployed": "Rien n'est déployé, il n'y a donc rien à retirer d'un cluster.",
                 "deleteAppPreviewDeleting": "Une suppression est déjà en cours. Supprimer à nouveau la vérifie une nouvelle fois.",
                 "deleteAppPreviewDeployInProgress": "Un Déploiement est en cours. Annulez-le depuis l'onglet « Déploiement » ou attendez qu'il se termine avant de supprimer.",

@@ -8856,7 +8856,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "Cosa succede all'app in esecuzione",
                 "deleteAppPreviewLoading": "Controllo di cosa è in esecuzione…",
-                "deleteAppPreviewUnavailable": "Al momento non è stato possibile controllare cosa è in esecuzione. L'eliminazione rimuove comunque prima l'app da dove è in esecuzione; se non è possibile, non viene eliminato nulla.",
+                "deleteAppPreviewUnavailable": "Al momento non è stato possibile controllare cosa è in esecuzione. Se la rimozione dell'app non può essere avviata, non viene eliminato nulla. Se la rimozione viene avviata ma non riesce, il Work viene eliminato comunque e l'app potrebbe restare in esecuzione.",
                 "deleteAppPreviewNothingDeployed": "Non c'è nulla di distribuito, quindi non c'è nulla da rimuovere da un cluster.",
                 "deleteAppPreviewDeleting": "Un'eliminazione è già in corso. Eliminando di nuovo viene ricontrollata.",
                 "deleteAppPreviewDeployInProgress": "È in corso una distribuzione. Annullala dalla scheda «Distribuzione» o attendi che termini prima di eliminare.",

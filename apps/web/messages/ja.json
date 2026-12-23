@@ -8856,7 +8856,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "実行中のアプリはどうなるか",
                 "deleteAppPreviewLoading": "実行中のものを確認しています…",
-                "deleteAppPreviewUnavailable": "現在、実行中のものを確認できませんでした。その場合も、削除ではまず実行場所からアプリが削除されます。それができないときは、何も削除されません。",
+                "deleteAppPreviewUnavailable": "現在、実行中のものを確認できませんでした。アプリの削除を開始できない場合、何も削除されません。開始後に失敗した場合でも Work は削除され、アプリは動き続けることがあります。",
                 "deleteAppPreviewNothingDeployed": "何もデプロイされていないため、クラスターから削除するものはありません。",
                 "deleteAppPreviewDeleting": "削除はすでに進行中です。もう一度削除すると、再確認されます。",
                 "deleteAppPreviewDeployInProgress": "デプロイが実行中です。削除する前に「デプロイ」タブからキャンセルするか、完了するまでお待ちください。",

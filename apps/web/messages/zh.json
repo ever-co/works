@@ -8856,7 +8856,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "正在运行的应用会怎样",
                 "deleteAppPreviewLoading": "正在检查哪些内容在运行…",
-                "deleteAppPreviewUnavailable": "目前无法检查哪些内容在运行。删除时仍会先将应用从其运行位置移除；如果无法移除，则不会删除任何内容。",
+                "deleteAppPreviewUnavailable": "目前无法检查哪些内容在运行。如果无法开始移除应用，则不会删除任何内容。如果移除已开始但失败，Work 仍会被删除，应用可能会继续运行。",
                 "deleteAppPreviewNothingDeployed": "尚未部署任何内容，因此无需从集群移除任何内容。",
                 "deleteAppPreviewDeleting": "删除已在进行中。再次删除会重新检查该删除操作。",
                 "deleteAppPreviewDeployInProgress": "有一个部署正在运行。请先在“部署”标签页中取消它，或等待其完成，然后再删除。",

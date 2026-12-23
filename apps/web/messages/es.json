@@ -9097,7 +9097,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "Qué ocurre con la app en ejecución",
                 "deleteAppPreviewLoading": "Comprobando qué está en ejecución…",
-                "deleteAppPreviewUnavailable": "Ahora mismo no se pudo comprobar qué está en ejecución. Aun así, al eliminar se quita primero la app del lugar donde se ejecuta; si no es posible, no se elimina nada.",
+                "deleteAppPreviewUnavailable": "Ahora mismo no se pudo comprobar qué está en ejecución. Si no se puede iniciar la eliminación de la app, no se elimina nada. Si la eliminación se inicia pero falla, el Work se elimina igualmente y la app puede seguir ejecutándose.",
                 "deleteAppPreviewNothingDeployed": "No hay nada desplegado, así que no hay nada que quitar de un clúster.",
                 "deleteAppPreviewDeleting": "Ya hay una eliminación en curso. Si vuelves a eliminar, se comprueba de nuevo.",
                 "deleteAppPreviewDeployInProgress": "Hay un despliegue en curso. Cancélalo en la pestaña «Implementar» o espera a que termine antes de eliminar.",

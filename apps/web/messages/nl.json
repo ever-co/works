@@ -8856,7 +8856,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "Wat er met de draaiende app gebeurt",
                 "deleteAppPreviewLoading": "Controleren wat er draait…",
-                "deleteAppPreviewUnavailable": "Wat er draait, kon nu niet worden gecontroleerd. Bij het verwijderen wordt de app toch eerst weggehaald van de plek waar die draait; lukt dat niet, dan wordt er niets verwijderd.",
+                "deleteAppPreviewUnavailable": "Wat er draait, kon nu niet worden gecontroleerd. Als het verwijderen van de app niet kan worden gestart, wordt er niets verwijderd. Als het wel start maar mislukt, wordt het Work toch verwijderd en kan de app blijven draaien.",
                 "deleteAppPreviewNothingDeployed": "Er is niets gedeployd, dus er hoeft niets uit een cluster te worden verwijderd.",
                 "deleteAppPreviewDeleting": "Er loopt al een verwijdering. Opnieuw verwijderen controleert die nog een keer.",
                 "deleteAppPreviewDeployInProgress": "Er loopt een deployment. Annuleer die op het tabblad ‘Deployen’ of wacht tot die klaar is voordat je verwijdert.",

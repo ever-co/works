@@ -9097,7 +9097,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "Was mit der laufenden App geschieht",
                 "deleteAppPreviewLoading": "Es wird geprüft, was läuft…",
-                "deleteAppPreviewUnavailable": "Was läuft, konnte gerade nicht geprüft werden. Beim Löschen wird die App trotzdem zuerst von dort entfernt, wo sie läuft; ist das nicht möglich, wird nichts gelöscht.",
+                "deleteAppPreviewUnavailable": "Was läuft, konnte gerade nicht geprüft werden. Kann das Entfernen der App nicht gestartet werden, wird nichts gelöscht. Startet es, schlägt dann aber fehl, wird das Work trotzdem gelöscht, und die App läuft möglicherweise weiter.",
                 "deleteAppPreviewNothingDeployed": "Es ist nichts bereitgestellt, daher gibt es in keinem Cluster etwas zu entfernen.",
                 "deleteAppPreviewDeleting": "Eine Löschung läuft bereits. Erneutes Löschen prüft sie noch einmal.",
                 "deleteAppPreviewDeployInProgress": "Eine Bereitstellung läuft. Brechen Sie sie im Tab „Bereitstellen“ ab oder warten Sie, bis sie abgeschlossen ist, bevor Sie löschen.",

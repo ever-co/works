@@ -9097,7 +9097,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "מה קורה לאפליקציה הפועלת",
                 "deleteAppPreviewLoading": "בודק מה פועל…",
-                "deleteAppPreviewUnavailable": "לא ניתן היה לבדוק כרגע מה פועל. המחיקה בכל זאת מסירה קודם את האפליקציה מהמקום שבו היא פועלת; אם זה לא אפשרי, דבר אינו נמחק.",
+                "deleteAppPreviewUnavailable": "לא ניתן היה לבדוק כרגע מה פועל. אם אי אפשר להתחיל את הסרת האפליקציה, דבר אינו נמחק. אם ההסרה מתחילה אך נכשלת, ה-Work נמחק בכל זאת, והאפליקציה עשויה להמשיך לפעול.",
                 "deleteAppPreviewNothingDeployed": "שום דבר לא נפרס, ולכן אין מה להסיר מאשכול כלשהו.",
                 "deleteAppPreviewDeleting": "מחיקה כבר מתבצעת. מחיקה נוספת בודקת אותה שוב.",
                 "deleteAppPreviewDeployInProgress": "פריסה רצה כעת. לפני המחיקה, בטל אותה מהלשונית \"פריסה\" או המתן לסיומה.",

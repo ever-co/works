@@ -8856,7 +8856,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "Apa yang terjadi pada aplikasi yang sedang berjalan",
                 "deleteAppPreviewLoading": "Memeriksa apa yang sedang berjalan…",
-                "deleteAppPreviewUnavailable": "Apa yang sedang berjalan tidak dapat diperiksa saat ini. Penghapusan tetap lebih dulu menghapus aplikasi dari tempatnya berjalan; jika itu tidak bisa dilakukan, tidak ada yang dihapus.",
+                "deleteAppPreviewUnavailable": "Apa yang sedang berjalan tidak dapat diperiksa saat ini. Jika penghapusan aplikasi tidak dapat dimulai, tidak ada yang dihapus. Jika penghapusan dimulai tetapi gagal, Work tetap dihapus dan aplikasi mungkin tetap berjalan.",
                 "deleteAppPreviewNothingDeployed": "Tidak ada yang diterapkan, jadi tidak ada yang perlu dihapus dari kluster.",
                 "deleteAppPreviewDeleting": "Penghapusan sudah berlangsung. Menghapus lagi akan memeriksanya kembali.",
                 "deleteAppPreviewDeployInProgress": "Sebuah Penerapan sedang berjalan. Batalkan dari tab \"Penerapan\", atau tunggu hingga selesai, sebelum menghapus.",

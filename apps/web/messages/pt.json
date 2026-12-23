@@ -8856,7 +8856,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "O que acontece com o app em execução",
                 "deleteAppPreviewLoading": "Verificando o que está em execução…",
-                "deleteAppPreviewUnavailable": "Não foi possível verificar agora o que está em execução. Mesmo assim, a exclusão primeiro remove o app de onde ele é executado; se isso não for possível, nada é excluído.",
+                "deleteAppPreviewUnavailable": "Não foi possível verificar agora o que está em execução. Se a remoção do app não puder ser iniciada, nada é excluído. Se ela começar, mas falhar, o Work é excluído mesmo assim e o app pode continuar em execução.",
                 "deleteAppPreviewNothingDeployed": "Nada está implantado, então não há nada a remover de um cluster.",
                 "deleteAppPreviewDeleting": "Já há uma exclusão em andamento. Excluir de novo faz uma nova verificação.",
                 "deleteAppPreviewDeployInProgress": "Há uma Implantação em andamento. Cancele-a na aba \"Implantar\" ou aguarde a conclusão antes de excluir.",

@@ -8856,7 +8856,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "Co się stanie z działającą aplikacją",
                 "deleteAppPreviewLoading": "Sprawdzanie, co jest uruchomione…",
-                "deleteAppPreviewUnavailable": "Nie udało się teraz sprawdzić, co jest uruchomione. Usuwanie i tak najpierw usuwa aplikację z miejsca, w którym działa; jeśli to niemożliwe, nic nie zostaje usunięte.",
+                "deleteAppPreviewUnavailable": "Nie udało się teraz sprawdzić, co jest uruchomione. Jeśli usuwania aplikacji nie można rozpocząć, nic nie zostaje usunięte. Jeśli się rozpocznie, ale się nie powiedzie, Work i tak zostaje usunięty, a aplikacja może nadal działać.",
                 "deleteAppPreviewNothingDeployed": "Nic nie jest wdrożone, więc nie ma czego usuwać z klastra.",
                 "deleteAppPreviewDeleting": "Usuwanie już trwa. Ponowne usunięcie sprawdza je jeszcze raz.",
                 "deleteAppPreviewDeployInProgress": "Trwa Wdrożenie. Przed usunięciem anuluj je na karcie „Wdrożenie” albo poczekaj na jego zakończenie.",
