@@ -72,4 +72,54 @@ describe('TaskChatService.withAuthorNames', () => {
 
         expect(await service.withAuthorNames(messages)).toEqual(messages);
     });
+
+    it('names the author in what list, post and edit answer', async () => {
+        const stored = {
+            id: 'm-1',
+            taskId: 't-1',
+            authorType: 'user',
+            authorId: 'u-lena',
+            body: 'Booked the room.',
+            createdAt: new Date(),
+        };
+        const tasks = { findByIdAndUser: jest.fn(async () => ({ id: 't-1', userId: 'u-lena' })) };
+        const messages = {
+            findByTaskId: jest.fn(async () => [stored]),
+            findById: jest.fn(async () => stored),
+            create: jest.fn(async () => stored),
+            updateBodyAndMentions: jest.fn(async () => undefined),
+        };
+        const users = {
+            findById: jest.fn(async () => ({ displayName: 'Lena Hart', username: 'lena.hart' })),
+        };
+        const service = new TaskChatService(
+            tasks as any,
+            messages as any,
+            { add: jest.fn() } as any,
+            { log: jest.fn(async () => undefined) } as any,
+            undefined, // runs
+            undefined, // chatDispatcher
+            undefined, // steering
+            undefined, // dispatchGate
+            undefined, // domainEvents
+            undefined, // accessPolicy
+            undefined, // missionRows
+            undefined, // questionAnswers
+            users as any,
+            undefined, // agents
+        );
+
+        const listed = await service.list('u-lena', 't-1');
+        const posted = await service.post('u-lena', {
+            taskId: 't-1',
+            authorType: 'user',
+            authorId: 'u-lena',
+            body: 'Booked the room.',
+        });
+        const edited = await service.edit('u-lena', 'm-1', 'Booked the big room.');
+
+        expect(listed[0].authorName).toBe('Lena Hart');
+        expect(posted.authorName).toBe('Lena Hart');
+        expect(edited.authorName).toBe('Lena Hart');
+    });
 });

@@ -177,9 +177,14 @@ export class TaskChatService {
         taskId: string,
         opts: { limit?: number; offset?: number } = {},
         ownershipScope?: OwnershipScope,
-    ): Promise<TaskChatMessage[]> {
+    ): Promise<NamedTaskChatMessage[]> {
         await this.requireReadableTask(userId, taskId, ownershipScope);
-        return this.messages.findByTaskId(taskId, opts.limit ?? 50, opts.offset ?? 0);
+        const messages = await this.messages.findByTaskId(
+            taskId,
+            opts.limit ?? 50,
+            opts.offset ?? 0,
+        );
+        return this.withAuthorNames(messages);
     }
 
     /**
@@ -193,6 +198,11 @@ export class TaskChatService {
         for (const message of messages) {
             named.push(await this.withAuthorName(message, names));
         }
+        return named;
+    }
+
+    private async withOwnAuthorName(message: TaskChatMessage): Promise<NamedTaskChatMessage> {
+        const [named] = await this.withAuthorNames([message]);
         return named;
     }
 
@@ -216,7 +226,7 @@ export class TaskChatService {
         input: PostChatInput,
         lookups: MentionLookups = {},
         ownershipScope?: OwnershipScope,
-    ): Promise<TaskChatMessage> {
+    ): Promise<NamedTaskChatMessage> {
         const { task, owned } = await this.resolveReadableTask(
             userId,
             input.taskId,
@@ -483,7 +493,7 @@ export class TaskChatService {
                 );
             }
         }
-        return row;
+        return this.withOwnAuthorName(row);
     }
 
     async edit(
@@ -496,7 +506,7 @@ export class TaskChatService {
         // wrote (`authorType: 'integration'`, author = its key) with no edit
         // window. Appended LAST; absent, the rules below are unchanged.
         integrationAuthorId?: string,
-    ): Promise<TaskChatMessage> {
+    ): Promise<NamedTaskChatMessage> {
         const msg = await this.messages.findById(messageId);
         if (!msg) throw new NotFoundException(`Chat message ${messageId} not found.`);
 
@@ -528,7 +538,7 @@ export class TaskChatService {
         ownedTask: Task,
         newBody: string,
         lookups: MentionLookups,
-    ): Promise<TaskChatMessage> {
+    ): Promise<NamedTaskChatMessage> {
         const messageId = msg.id;
         const body = optionalTextWithoutNul(newBody);
         this.assertBody(body);
@@ -581,7 +591,7 @@ export class TaskChatService {
 
         const refreshed = await this.messages.findById(messageId);
         if (!refreshed) throw new NotFoundException(`Chat message ${messageId} vanished.`);
-        return refreshed;
+        return this.withOwnAuthorName(refreshed);
     }
 
     /**
