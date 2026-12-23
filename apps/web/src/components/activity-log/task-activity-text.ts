@@ -3,7 +3,9 @@
  *
  * The stored summary names the Task by its id and the kind by its code. It stays as the API writes
  * it, since other readers get it too; the web shows a sentence instead for the kinds below. A kind
- * or a shape this file does not know answers `null`, and the row keeps showing its stored summary.
+ * this file does not know, or a row with a detail its sentence would leave out (the reason a
+ * schedule cancelled an occurrence, the template a Task was made from), answers `null`, and the
+ * row keeps showing its stored summary.
  */
 
 /** The fields a Task update records, in the order the API compares them. */
@@ -47,20 +49,36 @@ export interface TaskActivityRowInput {
     details?: Record<string, unknown> | null;
 }
 
-const PLAIN_KINDS: Record<string, PlainPhraseKey> = {
-    task_created: 'created',
-    task_deleted: 'deleted',
-    task_assignee_added: 'assigneeAdded',
-    task_assignee_removed: 'assigneeRemoved',
-    task_blocker_added: 'blockerAdded',
-    task_blocker_removed: 'blockerRemoved',
-    task_commented: 'commented',
-};
-
 /** Details every Task row may carry: the Task it is about, and its title. */
 const ROW_DETAILS = ['resourceType', 'resourceId', 'title'];
 
+interface PlainKind {
+    key: PlainPhraseKey;
+    /** The details its writer stores, all of which the sentence may leave out. */
+    details: readonly string[];
+}
+
+const PLAIN_KINDS: Record<string, PlainKind> = {
+    task_created: { key: 'created', details: ['slug'] },
+    task_deleted: { key: 'deleted', details: ['slug'] },
+    task_assignee_added: { key: 'assigneeAdded', details: ['assigneeType', 'assigneeId'] },
+    task_assignee_removed: { key: 'assigneeRemoved', details: ['assigneeId'] },
+    task_blocker_added: { key: 'blockerAdded', details: ['blockedByTaskId'] },
+    task_blocker_removed: { key: 'blockerRemoved', details: ['blockId', 'blockedByTaskId'] },
+    task_commented: { key: 'commented', details: ['messageId', 'mentions'] },
+};
+
+const MOVE_DETAILS = ['from', 'to', 'force', 'mode'];
 const RUN_DETAILS = ['action', 'agentId', 'runId', 'dispatched', 'parked'];
+const RUN_NOW_DETAILS = [
+    'source',
+    'scheduleId',
+    'instanceId',
+    'runIds',
+    'maxOpenInstances',
+    'openInstances',
+    'forced',
+];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -95,15 +113,26 @@ function changesValue(value: unknown): boolean {
     return JSON.stringify(change.before) !== JSON.stringify(change.after);
 }
 
-function updatePhrase(details: Record<string, unknown>): TaskActivityPhrase {
-    if ('scheduledAt' in details) {
-        const scheduledAt = details.scheduledAt;
-        if (typeof scheduledAt === 'string') {
-            return { key: 'scheduled', time: scheduledAt };
-        }
-        return { key: 'unscheduled' };
+function schedulePhrase(details: Record<string, unknown>): TaskActivityPhrase | null {
+    if (!hasOnlyDetails(details, ['scheduledAt'])) {
+        return null;
     }
-    const changed = Object.keys(details).filter((name) => changesValue(details[name]));
+    const scheduledAt = details.scheduledAt;
+    if (typeof scheduledAt === 'string') {
+        return { key: 'scheduled', time: scheduledAt };
+    }
+    return { key: 'unscheduled' };
+}
+
+function updatePhrase(details: Record<string, unknown>): TaskActivityPhrase | null {
+    if ('scheduledAt' in details) {
+        return schedulePhrase(details);
+    }
+    const fieldChanges = Object.keys(details).filter((name) => isFieldChange(details[name]));
+    if (!hasOnlyDetails(details, fieldChanges)) {
+        return null;
+    }
+    const changed = fieldChanges.filter((name) => changesValue(details[name]));
     const unknownChange = changed.some((name) => !isKnownField(name));
     if (changed.length === 0 || unknownChange) {
         return { key: 'edited' };
@@ -130,9 +159,19 @@ function runPhrase(details: Record<string, unknown>): TaskActivityPhrase | null 
     return { key: 'runNotStarted' };
 }
 
+function plainPhrase(kind: PlainKind, details: Record<string, unknown>): TaskActivityPhrase | null {
+    if (!hasOnlyDetails(details, kind.details)) {
+        return null;
+    }
+    return { key: kind.key };
+}
+
 function transitionPhrase(details: Record<string, unknown>): TaskActivityPhrase | null {
     if (details.action === 'run') {
         return runPhrase(details);
+    }
+    if (!hasOnlyDetails(details, MOVE_DETAILS)) {
+        return null;
     }
     const from = details.from;
     const to = details.to;
@@ -163,9 +202,9 @@ export function taskActivityPhrase(row: TaskActivityRowInput): TaskActivityPhras
         return null;
     }
     const details = row.details as Record<string, unknown>;
-    const plainKey = PLAIN_KINDS[row.actionType];
-    if (plainKey) {
-        return { key: plainKey };
+    const plainKind = PLAIN_KINDS[row.actionType];
+    if (plainKind) {
+        return plainPhrase(plainKind, details);
     }
     if (row.actionType === 'task_updated') {
         return updatePhrase(details);
@@ -173,11 +212,15 @@ export function taskActivityPhrase(row: TaskActivityRowInput): TaskActivityPhras
     if (row.actionType === 'task_transitioned') {
         return transitionPhrase(details);
     }
-    const startedByRunNow = row.actionType === 'schedule_executed' && details.source === 'run-now';
-    if (startedByRunNow) {
-        return { key: 'instanceCreated' };
+    const isScheduleRow = row.actionType === 'schedule_executed';
+    const startedByRunNow = isScheduleRow && details.source === 'run-now';
+    if (!startedByRunNow) {
+        return null;
     }
-    return null;
+    if (!hasOnlyDetails(details, RUN_NOW_DETAILS)) {
+        return null;
+    }
+    return { key: 'instanceCreated' };
 }
 
 /**
@@ -202,3 +245,4 @@ export function taskTitleOf(row: TaskActivityRowInput): string | null {
     }
     return null;
 }
+

@@ -131,6 +131,32 @@ describe('Task activity rows', () => {
         expect(taskActivityPhrase(unknownOutcome)).toBeNull();
     });
 
+    it('keeps the stored summary of a move a schedule made for a reason', () => {
+        const freedSlot = taskRow('task_transitioned', {
+            from: 'todo',
+            to: 'cancelled',
+            force: false,
+            source: 'schedule',
+            reason: 'failed-run-slot-freed',
+            reasonCode: 'no-eligible-machine',
+            scheduleId: 'recurring_task:t0',
+            runId: 'r1',
+        });
+
+        expect(taskActivityPhrase(freedSlot)).toBeNull();
+    });
+
+    it('reads a move a person walked one status at a time', () => {
+        const hop = taskRow('task_transitioned', {
+            from: 'backlog',
+            to: 'todo',
+            force: false,
+            mode: 'sync',
+        });
+
+        expect(taskActivityPhrase(hop)).toEqual({ key: 'moved', from: 'backlog', to: 'todo' });
+    });
+
     it('reads an occurrence a person started with Run now', () => {
         const row = taskRow('schedule_executed', {
             source: 'run-now',
@@ -139,6 +165,56 @@ describe('Task activity rows', () => {
         });
         expect(taskActivityPhrase(row)).toEqual({ key: 'instanceCreated' });
         expect(taskActivityPhrase(taskRow('schedule_executed', { source: 'cron' }))).toBeNull();
+    });
+
+    it('keeps the stored summary of a Task made from a template', () => {
+        const fromTemplate = taskRow('task_created', {
+            templateId: 'tpl-1',
+            templateSlug: 'weekly-report',
+            subtaskCount: 5,
+        });
+
+        expect(taskActivityPhrase(fromTemplate)).toBeNull();
+    });
+
+    it('reads the rows as the API writes them, with the title on every row', () => {
+        const named = (actionType: string, details: Record<string, unknown>) =>
+            taskRow(actionType, { ...details, title: 'Fix login' });
+
+        expect(taskActivityPhrase(named('task_deleted', { slug: 'fix-login' }))).toEqual({
+            key: 'deleted',
+        });
+        expect(
+            taskActivityPhrase(
+                named('task_blocker_removed', { blockId: 'b1', blockedByTaskId: 't2' }),
+            ),
+        ).toEqual({ key: 'blockerRemoved' });
+        expect(taskActivityPhrase(named('task_updated', { scheduledAt: null }))).toEqual({
+            key: 'unscheduled',
+        });
+        expect(
+            taskActivityPhrase(
+                named('task_updated', { priority: { before: 'low', after: 'high' } }),
+            ),
+        ).toEqual({ key: 'changed', fields: ['priority'] });
+        const runNow = named('schedule_executed', {
+            source: 'run-now',
+            scheduleId: 'recurring_task:t0',
+            instanceId: 'i1',
+            runIds: ['r1'],
+            maxOpenInstances: 3,
+            openInstances: 1,
+            forced: false,
+        });
+        expect(taskActivityPhrase(runNow)).toEqual({ key: 'instanceCreated' });
+    });
+
+    it('keeps the stored summary of a known kind with a detail its sentence would leave out', () => {
+        expect(
+            taskActivityPhrase(
+                taskRow('task_commented', { messageId: 'm1', mentions: [], via: 'mail' }),
+            ),
+        ).toBeNull();
     });
 
     it('keeps the stored summary for a Task kind it does not know', () => {
