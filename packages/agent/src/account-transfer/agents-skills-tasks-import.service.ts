@@ -10,6 +10,7 @@ import {
     type AccountExportV2Tail,
     type AgentsSkillsTasksImportOptions,
     type ExportedSkillFile,
+    type ExportedTask,
 } from './agents-skills-tasks-types';
 import { taskLossLines, type ImportedTask } from './imported-task-losses';
 
@@ -270,58 +271,64 @@ export class AgentsSkillsTasksImportService {
         }
 
         if (options.importTasks && tail.tasks?.length) {
-            // v1: ignore scope cross-refs; ignore parent-task pointers
-            // (resolved post-import once the rest of the payload exists).
-            // The importer creates each Task at tenant scope (no
-            // missionId/ideaId/workId).
-            const importedTasks: ImportedTask[] = [];
-            for (const task of tail.tasks) {
-                try {
-                    // User-authored Task settings round-trip with the same
-                    // posture as every other imported field: `null` means
-                    // "inherit" and is preserved, arrays only apply when
-                    // they really are arrays, and unrecognized enum / out
-                    // of range values are DROPPED (never defaulted, never
-                    // clamped) so a hand-edited payload cannot reset an
-                    // isolation or gate setting into something plausible.
-                    const isolationMode = normalizeImportedIsolationMode(task.isolationMode);
-                    const acceptanceChecks = normalizeImportedAcceptanceChecks(
-                        task.acceptanceChecks,
-                    );
-                    const maxGateAttempts = normalizeImportedMaxGateAttempts(task.maxGateAttempts);
-                    const extraRepos = await resolveImportedExtraRepos(
-                        task.extraRepos,
-                        userId,
-                        this.repoConnections,
-                    );
-                    const created = await this.tasksService.create(userId, {
-                        title: task.title,
-                        description: task.description ?? null,
-                        priority: task.priority as any,
-                        labels: task.labels ?? null,
-                        missionId: null,
-                        ideaId: null,
-                        workId: null,
-                        parentTaskId: null,
-                        createdByType: 'user',
-                        createdById: userId,
-                        requireAllApprovers: task.requireAllApprovers,
-                        ...(isolationMode !== undefined ? { isolationMode } : {}),
-                        ...(acceptanceChecks !== undefined ? { acceptanceChecks } : {}),
-                        ...(maxGateAttempts !== undefined ? { maxGateAttempts } : {}),
-                        ...(extraRepos !== undefined ? { extraRepos } : {}),
-                    });
-                    summary.tasks.imported += 1;
-                    importedTasks.push({ task, importedSlug: created?.slug });
-                } catch (err) {
-                    const msg = err instanceof Error ? err.message : String(err);
-                    summary.tasks.errors.push(`${task.slug}: ${msg}`);
-                }
-            }
-            summary.tasks.leftBehind = taskLossLines(importedTasks);
+            await this.importTasks(userId, tail.tasks, summary);
         }
 
         return summary;
+    }
+
+    private async importTasks(
+        userId: string,
+        tasks: ExportedTask[],
+        summary: AgentsSkillsTasksImportSummary,
+    ): Promise<void> {
+        // v1: ignore scope cross-refs; ignore parent-task pointers
+        // (resolved post-import once the rest of the payload exists).
+        // The importer creates each Task at tenant scope (no
+        // missionId/ideaId/workId).
+        const importedTasks: ImportedTask[] = [];
+        for (const task of tasks) {
+            try {
+                // User-authored Task settings round-trip with the same
+                // posture as every other imported field: `null` means
+                // "inherit" and is preserved, arrays only apply when
+                // they really are arrays, and unrecognized enum / out
+                // of range values are DROPPED (never defaulted, never
+                // clamped) so a hand-edited payload cannot reset an
+                // isolation or gate setting into something plausible.
+                const isolationMode = normalizeImportedIsolationMode(task.isolationMode);
+                const acceptanceChecks = normalizeImportedAcceptanceChecks(task.acceptanceChecks);
+                const maxGateAttempts = normalizeImportedMaxGateAttempts(task.maxGateAttempts);
+                const extraRepos = await resolveImportedExtraRepos(
+                    task.extraRepos,
+                    userId,
+                    this.repoConnections,
+                );
+                const created = await this.tasksService.create(userId, {
+                    title: task.title,
+                    description: task.description ?? null,
+                    priority: task.priority as any,
+                    labels: task.labels ?? null,
+                    missionId: null,
+                    ideaId: null,
+                    workId: null,
+                    parentTaskId: null,
+                    createdByType: 'user',
+                    createdById: userId,
+                    requireAllApprovers: task.requireAllApprovers,
+                    ...(isolationMode !== undefined ? { isolationMode } : {}),
+                    ...(acceptanceChecks !== undefined ? { acceptanceChecks } : {}),
+                    ...(maxGateAttempts !== undefined ? { maxGateAttempts } : {}),
+                    ...(extraRepos !== undefined ? { extraRepos } : {}),
+                });
+                summary.tasks.imported += 1;
+                importedTasks.push({ task, importedSlug: created?.slug });
+            } catch (err) {
+                const msg = err instanceof Error ? err.message : String(err);
+                summary.tasks.errors.push(`${task.slug}: ${msg}`);
+            }
+        }
+        summary.tasks.leftBehind = taskLossLines(importedTasks);
     }
 
     /**
