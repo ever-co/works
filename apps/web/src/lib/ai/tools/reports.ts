@@ -20,6 +20,7 @@ import {
     type ReportSubject,
     type ReportTexts,
 } from './report-texts';
+import { reportRows, type ReportField, type ReportPath } from './report-rows';
 import type { CanvasArtifact } from '@/components/ai/canvas/types';
 
 /**
@@ -72,9 +73,7 @@ const SUBJECTS = {
     '/api/works/{id}/kb/tags': 'kbTags',
     '/api/deploy/works/{id}/domains': 'domains',
     '/api/deploy/works/{id}/deployments': 'deployments',
-} as const satisfies Record<string, ReportSubject>;
-
-type ReportPath = keyof typeof SUBJECTS;
+} as const satisfies Record<ReportPath, ReportSubject>;
 
 /** Figures of the API that have a name of their own on the cards. */
 const FIGURE_LABELS: Record<string, ReportLabel> = {
@@ -110,7 +109,7 @@ async function fetchArray(
         pathParams: workId ? { workId } : undefined,
     });
     if (!res.success) return { error: res.error ?? texts.problem('failed') };
-    return toArray(res.data);
+    return reportRows(path, res.data);
 }
 
 // ── report definitions ───────────────────────────────────────────
@@ -499,12 +498,12 @@ const REPORTS: ReportDef[] = [
 
 type ReportScope = 'id' | 'workId';
 
-function groupReport(
+function groupReport<P extends ReportPath>(
     id: string,
     title: string,
     description: string,
-    path: ReportPath,
-    field: string,
+    path: P,
+    field: ReportField<P>,
     viz: 'bar' | 'pie',
     scope?: ReportScope,
 ): ReportDef {
@@ -521,7 +520,13 @@ function groupReport(
             });
             if (!res.success) return { error: res.error ?? texts.problem('failed') };
             return {
-                artifact: groupCountChart(texts, SUBJECTS[path], toArray(res.data), field, viz),
+                artifact: groupCountChart(
+                    texts,
+                    SUBJECTS[path],
+                    reportRows(path, res.data),
+                    field,
+                    viz,
+                ),
             };
         },
     };
@@ -552,11 +557,12 @@ function countReport(
 }
 
 /** Per-day count trend (line chart) of the rows a list endpoint created. */
-function timeseriesReport(
+function timeseriesReport<P extends ReportPath>(
     id: string,
     title: string,
     description: string,
-    path: ReportPath,
+    path: P,
+    timeField: ReportField<P>,
     how: 'perDay' | 'createdPerDay',
     scope?: ReportScope,
 ): ReportDef {
@@ -574,7 +580,7 @@ function timeseriesReport(
             if (!res.success) return { error: res.error ?? texts.problem('failed') };
             const perDay = new Map<string, number>();
             for (const row of toArray(res.data)) {
-                const day = String(row.createdAt ?? '').slice(0, 10);
+                const day = String(row[timeField] ?? '').slice(0, 10);
                 if (!day) continue;
                 perDay.set(day, (perDay.get(day) ?? 0) + 1);
             }
@@ -604,15 +610,15 @@ REPORTS.push(
         'Notifications: read vs unread',
         'Breakdown of your notifications by read state.',
         '/api/notifications',
-        'read',
+        'isRead',
         'pie',
     ),
     groupReport(
         'notification_channels_by_type',
         'Notification channels by type',
-        'Your notification channels grouped by type.',
+        'Your notification channels grouped by the plugin that delivers them.',
         '/api/notification-channels',
-        'type',
+        'pluginId',
         'pie',
     ),
     groupReport(
@@ -642,17 +648,17 @@ REPORTS.push(
     groupReport(
         'organizations_by_status',
         'Organizations by status',
-        'Your organizations grouped by status.',
+        'Your organizations grouped by registration status.',
         '/api/organizations',
-        'status',
+        'registrationStatus',
         'bar',
     ),
     groupReport(
         'email_addresses_by_type',
         'Email addresses by type',
-        'Your configured email addresses grouped by type/direction.',
+        'Your configured email addresses grouped by direction (sending, receiving or both).',
         '/api/email/addresses',
-        'type',
+        'direction',
         'pie',
     ),
     groupReport(
@@ -660,7 +666,7 @@ REPORTS.push(
         'Email addresses by status',
         'Your email addresses grouped by verification status.',
         '/api/email/addresses',
-        'status',
+        'verified',
         'bar',
     ),
     groupReport(
@@ -676,7 +682,7 @@ REPORTS.push(
         'Activity by type',
         'Recent activity-log entries grouped by type.',
         '/api/activity-log',
-        'type',
+        'actionType',
         'bar',
     ),
     groupReport(
@@ -684,15 +690,15 @@ REPORTS.push(
         'Skills by scope',
         'Your installed skills grouped by owner scope.',
         '/api/skills',
-        'scope',
+        'ownerType',
         'pie',
     ),
     groupReport(
         'templates_by_type',
         'Templates by type',
-        'Website templates grouped by type/source.',
+        'Website templates grouped by source (built-in or custom).',
         '/api/templates',
-        'type',
+        'sourceType',
         'bar',
     ),
     groupReport(
@@ -700,7 +706,7 @@ REPORTS.push(
         'KB documents by class',
         'A work’s KB documents grouped by class. Needs a workId.',
         '/api/works/{id}/kb/documents',
-        'className',
+        'class',
         'pie',
         'id',
     ),
@@ -723,11 +729,11 @@ REPORTS.push(
         'id',
     ),
     groupReport(
-        'comparisons_by_status',
-        'Comparisons by status',
-        'A work’s comparisons grouped by status. Needs a workId.',
+        'comparisons_by_category',
+        'Comparisons by category',
+        'A work’s comparisons grouped by category. Needs a workId.',
         '/api/works/{id}/comparisons',
-        'status',
+        'category',
         'pie',
         'id',
     ),
@@ -842,23 +848,23 @@ REPORTS.push(
         'Agents by AI provider',
         'Your agents grouped by AI provider.',
         '/api/agents',
-        'aiProvider',
+        'aiProviderId',
         'bar',
     ),
     groupReport(
-        'skills_catalog_by_category',
-        'Skill catalog by category',
-        'Catalog skills grouped by category.',
+        'skills_catalog_by_tag',
+        'Skill catalog by tag',
+        'Catalog skills grouped by tag. A skill with several tags counts once for each.',
         '/api/skills/catalog',
-        'category',
+        'tags',
         'bar',
     ),
     groupReport(
-        'notifications_by_priority',
-        'Notifications by priority',
-        'Your notifications grouped by priority.',
+        'notifications_by_category',
+        'Notifications by category',
+        'Your notifications grouped by category.',
         '/api/notifications',
-        'priority',
+        'category',
         'bar',
     ),
     groupReport(
@@ -916,6 +922,7 @@ REPORTS.push(
         'Notifications per day',
         'How many notifications arrived per day.',
         '/api/notifications',
+        'createdAt',
         'perDay',
     ),
     timeseriesReport(
@@ -923,6 +930,7 @@ REPORTS.push(
         'Organizations created per day',
         'New organizations created per day.',
         '/api/organizations',
+        'createdAt',
         'createdPerDay',
     ),
     timeseriesReport(
@@ -930,6 +938,7 @@ REPORTS.push(
         'Tasks created per day',
         'New tasks created per day.',
         '/api/tasks',
+        'createdAt',
         'createdPerDay',
     ),
     timeseriesReport(
@@ -937,6 +946,7 @@ REPORTS.push(
         'Agents created per day',
         'New agents created per day.',
         '/api/agents',
+        'createdAt',
         'createdPerDay',
     ),
     timeseriesReport(
@@ -944,6 +954,7 @@ REPORTS.push(
         'Missions created per day',
         'New missions created per day.',
         '/api/me/missions',
+        'createdAt',
         'createdPerDay',
     ),
     timeseriesReport(
@@ -951,6 +962,7 @@ REPORTS.push(
         'Ideas created per day',
         'New ideas (proposals) created per day.',
         '/api/me/work-proposals',
+        'generatedAt',
         'createdPerDay',
     ),
     timeseriesReport(
@@ -958,6 +970,7 @@ REPORTS.push(
         'Email messages per day',
         'Email message volume per day.',
         '/api/email/messages',
+        'createdAt',
         'perDay',
     ),
     timeseriesReport(
@@ -965,6 +978,7 @@ REPORTS.push(
         'Webhook deliveries per day',
         'Webhook delivery volume per day.',
         '/api/webhooks/deliveries',
+        'createdAt',
         'perDay',
     ),
     timeseriesReport(
@@ -972,6 +986,7 @@ REPORTS.push(
         'KB documents created per day',
         'New KB documents per day for a work. Needs a workId.',
         '/api/works/{id}/kb/documents',
+        'createdAt',
         'createdPerDay',
         'id',
     ),
@@ -980,6 +995,7 @@ REPORTS.push(
         'Comparisons created per day',
         'New comparisons per day for a work. Needs a workId.',
         '/api/works/{id}/comparisons',
+        'generated_at',
         'createdPerDay',
         'id',
     ),
@@ -989,9 +1005,9 @@ REPORTS.push(
     groupReport(
         'skills_by_status',
         'Skills by status',
-        'Your skills grouped by status.',
+        'Your skills grouped by status (ready, switched off, needs setup and so on).',
         '/api/skills',
-        'status',
+        'cardState',
         'pie',
     ),
     groupReport(
@@ -999,7 +1015,7 @@ REPORTS.push(
         'Works by website template',
         'Your works grouped by selected website template.',
         '/api/works',
-        'websiteTemplate',
+        'websiteTemplateId',
         'bar',
     ),
     groupReport(
@@ -1011,11 +1027,11 @@ REPORTS.push(
         'bar',
     ),
     groupReport(
-        'webhooks_by_enabled',
-        'Webhooks by enabled state',
-        'Your webhooks grouped by enabled state.',
+        'webhooks_by_status',
+        'Webhooks by status',
+        'Your webhooks grouped by status (active, paused, failed or disabled).',
         '/api/webhooks',
-        'enabled',
+        'status',
         'pie',
     ),
     groupReport(
@@ -1039,7 +1055,7 @@ REPORTS.push(
         'Agents by model',
         'Your agents grouped by model.',
         '/api/agents',
-        'model',
+        'modelId',
         'bar',
     ),
     countReport(
@@ -1059,12 +1075,13 @@ REPORTS.push(
         'Deployments per day',
         'Deployment volume per day for a work. Needs a workId.',
         '/api/deploy/works/{id}/deployments',
+        'createdAt',
         'perDay',
         'id',
     ),
 );
 
-const REPORT_IDS = REPORTS.map((r) => r.id);
+export const REPORT_IDS = REPORTS.map((r) => r.id);
 
 /** `error` is shown in the chat. `hint` tells the model what to do and is not shown. */
 function needsWork(texts: ReportTexts) {
@@ -1194,7 +1211,7 @@ const createBuildReport = (loadTexts: LoadTexts) =>
             });
             if (!res.success)
                 return { success: false, error: res.error ?? texts.problem('failed') };
-            const rows = toArray(res.data);
+            const rows = reportRows(src.path, res.data);
             if (!rows.length) return { success: false, error: texts.problem('noData') };
             const artifact = groupCountChart(
                 texts,

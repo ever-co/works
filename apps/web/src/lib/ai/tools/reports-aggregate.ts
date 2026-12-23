@@ -50,6 +50,13 @@ export function money(cents: unknown): number {
     return Number.isFinite(n) ? Math.round(n) / 100 : 0;
 }
 
+/** A row with several values, such as tags, counts once for each of them. */
+function valuesOf(raw: unknown): unknown[] {
+    if (!Array.isArray(raw)) return [raw];
+    if (raw.length === 0) return [undefined];
+    return raw;
+}
+
 export function groupCountChart(
     texts: ReportTexts,
     subject: ReportSubject,
@@ -59,8 +66,10 @@ export function groupCountChart(
 ): CanvasArtifact {
     const counts = new Map<string, number>();
     for (const row of rows) {
-        const key = texts.value(subject, field, row[field]);
-        counts.set(key, (counts.get(key) ?? 0) + 1);
+        for (const raw of valuesOf(row[field])) {
+            const key = texts.value(subject, field, raw);
+            counts.set(key, (counts.get(key) ?? 0) + 1);
+        }
     }
     const data = [...counts.entries()].map(([label, count]) => ({ label, count }));
     return {

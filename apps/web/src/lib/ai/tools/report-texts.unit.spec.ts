@@ -37,7 +37,7 @@ describe('createReportTexts', () => {
         ['deployments', 'state', 'READY', 'Bereit'],
         ['deployments', 'state', 'ROLLED_BACK', 'Zurückgesetzt'],
         ['emailMessages', 'status', 'escalated', 'An eine Person übergeben'],
-        ['notifications', 'read', false, 'Nein'],
+        ['notifications', 'isRead', false, 'Nein'],
         ['works', 'domainType', 'services', 'Dienstleistungen'],
         ['works', 'domainType', undefined, 'Unbekannt'],
     ])('names %s.%s = %s the way the page does', (subject, field, raw, word) => {
@@ -62,7 +62,7 @@ describe('createReportTexts', () => {
     });
 
     it('leaves a value without a word readable', () => {
-        expect(german.value('agents', 'model', 'gpt-5_mini')).toBe('Gpt 5 Mini');
+        expect(german.value('agents', 'modelId', 'gpt-5_mini')).toBe('Gpt 5 Mini');
         expect(german.value('agents', 'status', 'constructor')).toBe('Constructor');
     });
 

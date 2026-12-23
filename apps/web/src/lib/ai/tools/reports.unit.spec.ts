@@ -60,8 +60,8 @@ describe('the report tools', () => {
         expect((await run(tools, 'webhook_deliveries_per_day')).artifact?.title).toMatch(
             / pro Tag$/,
         );
-        expect((await build(tools, 'webhooks', 'enabled')).artifact).toMatchObject({
-            title: 'Webhooks nach Aktivierung',
+        expect((await build(tools, 'plugins', 'enabled')).artifact).toMatchObject({
+            title: 'Plugins nach Aktivierung',
             data: [{ label: 'Ja', count: 1 }],
         });
     });
