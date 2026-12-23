@@ -6686,7 +6686,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "Credentials JSON (reference only)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference."
+                    "jsonHelper": "Per-provider schema-driven forms land in a follow-up sub-story. For now, paste the JSON shape from providers.md as a free-form reference.",
+                    "noTenantCredentialsTitle": "No tenant-supplied credentials",
+                    "noTenantCredentialsDescription": "Only the operator configures this provider: it does not accept credentials from a tenant.",
+                    "noSchema": "No credential fields are known for the provider <code>{provider}</code>. Only the operator may be able to configure it.",
+                    "required": "required",
+                    "revealSecret": "Reveal secret",
+                    "hideSecret": "Hide secret"
                 },
                 "trigger": {
                     "banner": {
@@ -6703,6 +6709,53 @@
                         "projectRefHelper": "Trigger.dev project reference (e.g. proj_abc123). Required for BYO / Override.",
                         "apiUrlLabel": "API URL (self-hosted only)",
                         "apiUrlHelper": "Override the Trigger.dev API endpoint for a self-hosted instance. Leave blank to use https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "BullMQ Redis connection string. Required for BYO / Override.",
+                        "queuePrefixLabel": "Queue prefix",
+                        "queuePrefixHelper": "Redis key prefix that keeps this tenant's queues apart. Leave blank to use a default derived from the tenant."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres connection string",
+                        "connectionStringHelper": "pg-boss connection string. Required for BYO / Override.",
+                        "schemaLabel": "pg-boss schema",
+                        "schemaHelper": "Postgres schema that keeps this tenant's queues apart. Leave blank to use the instance default."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Temporal namespace of this tenant: each tenant has its own.",
+                        "addressLabel": "Temporal address",
+                        "addressHelper": "gRPC endpoint of the tenant's Temporal cluster.",
+                        "tlsCertLabel": "TLS client certificate (PEM)",
+                        "tlsCertHelper": "mTLS client certificate used to connect to the tenant's cluster. Paste the whole PEM block.",
+                        "tlsKeyLabel": "TLS client key (PEM)",
+                        "tlsKeyHelper": "mTLS client key that goes with the certificate above."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Publishes events to the tenant's Inngest project. Hosted Inngest only.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Verifies the webhook requests Inngest sends. Hosted Inngest only."
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet nodes",
+                    "fields": {
+                        "apiUrlLabel": "Platform API URL",
+                        "apiUrlHelper": "Address the nodes ask for work, for example https://api.ever.works. Nodes only connect out: no port is opened on the machine.",
+                        "leaseTtlSecondsLabel": "Lease TTL (seconds)",
+                        "leaseTtlSecondsHelper": "How long a node keeps a job before it must renew its claim. When a node stops in the middle of a job, the job is offered again after this time.",
+                        "requiredCapabilitiesLabel": "Required capability tags",
+                        "requiredCapabilitiesHelper": "Comma-separated tags a node must have to take this work, for example workspace,git. Leave blank to allow any enrolled node."
                     }
                 },
                 "actions": {

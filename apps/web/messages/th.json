@@ -6373,7 +6373,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON ข้อมูลรับรอง (ใช้อ้างอิงเท่านั้น)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "ฟอร์มตามสคีมาของผู้ให้บริการแต่ละรายจะมาในเรื่องย่อยถัดไป ตอนนี้ให้วางโครงสร้าง JSON จาก providers.md ไว้เป็นข้อมูลอ้างอิงแบบอิสระ"
+                    "jsonHelper": "ฟอร์มตามสคีมาของผู้ให้บริการแต่ละรายจะมาในเรื่องย่อยถัดไป ตอนนี้ให้วางโครงสร้าง JSON จาก providers.md ไว้เป็นข้อมูลอ้างอิงแบบอิสระ",
+                    "noTenantCredentialsTitle": "ไม่มีข้อมูลรับรองจากผู้เช่า",
+                    "noTenantCredentialsDescription": "มีเพียงผู้ดูแลระบบที่ตั้งค่าผู้ให้บริการนี้ได้ ผู้ให้บริการนี้ไม่รับข้อมูลรับรองจากผู้เช่า",
+                    "noSchema": "ไม่รู้จักช่องข้อมูลรับรองของผู้ให้บริการ <code>{provider}</code> อาจมีเพียงผู้ดูแลระบบที่ตั้งค่าได้",
+                    "required": "จำเป็น",
+                    "revealSecret": "แสดงรหัสลับ",
+                    "hideSecret": "ซ่อนรหัสลับ"
                 },
                 "trigger": {
                     "banner": {
@@ -6390,6 +6396,53 @@
                         "projectRefHelper": "รหัสอ้างอิงโปรเจกต์ Trigger.dev (เช่น proj_abc123) จำเป็นสำหรับ BYO / แทนที่",
                         "apiUrlLabel": "API URL (เฉพาะแบบโฮสต์เอง)",
                         "apiUrlHelper": "แทนที่ปลายทาง API ของ Trigger.dev สำหรับอินสแตนซ์แบบโฮสต์เอง เว้นว่างไว้เพื่อใช้ https://api.trigger.dev"
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "สตริงการเชื่อมต่อ Redis สำหรับ BullMQ จำเป็นสำหรับ BYO / แทนที่",
+                        "queuePrefixLabel": "คำนำหน้าคิว",
+                        "queuePrefixHelper": "คำนำหน้าคีย์ Redis ที่แยกคิวของผู้เช่ารายนี้ออกจากรายอื่น เว้นว่างไว้เพื่อใช้ค่าเริ่มต้นที่สร้างจากผู้เช่า"
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "สตริงการเชื่อมต่อ Postgres",
+                        "connectionStringHelper": "สตริงการเชื่อมต่อของ pg-boss จำเป็นสำหรับ BYO / แทนที่",
+                        "schemaLabel": "สคีมาของ pg-boss",
+                        "schemaHelper": "สคีมา Postgres ที่แยกคิวของผู้เช่ารายนี้ออกจากรายอื่น เว้นว่างไว้เพื่อใช้สคีมาเริ่มต้นของอินสแตนซ์"
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "namespace ของผู้เช่ารายนี้ใน Temporal ผู้เช่าแต่ละรายมีของตัวเอง",
+                        "addressLabel": "ที่อยู่ Temporal",
+                        "addressHelper": "ปลายทาง gRPC ของคลัสเตอร์ Temporal ของผู้เช่า",
+                        "tlsCertLabel": "ใบรับรองไคลเอ็นต์ TLS (PEM)",
+                        "tlsCertHelper": "ใบรับรองไคลเอ็นต์ mTLS สำหรับเชื่อมต่อกับคลัสเตอร์ของผู้เช่า วางบล็อก PEM ทั้งหมด",
+                        "tlsKeyLabel": "คีย์ไคลเอ็นต์ TLS (PEM)",
+                        "tlsKeyHelper": "คีย์ไคลเอ็นต์ mTLS ที่คู่กับใบรับรองด้านบน"
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "เผยแพร่อีเวนต์ไปยังโปรเจกต์ Inngest ของผู้เช่า เฉพาะ Inngest แบบโฮสต์",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "ตรวจสอบคำขอ webhook ที่ Inngest ส่งมา เฉพาะ Inngest แบบโฮสต์"
+                    }
+                },
+                "node": {
+                    "providerName": "โหนด Fleet",
+                    "fields": {
+                        "apiUrlLabel": "API URL ของแพลตฟอร์ม",
+                        "apiUrlHelper": "ที่อยู่ที่โหนดใช้ของาน เช่น https://api.ever.works โหนดเชื่อมต่อออกไปข้างนอกเท่านั้น ไม่มีการเปิดพอร์ตบนเครื่อง",
+                        "leaseTtlSecondsLabel": "ระยะเวลาการจอง (วินาที)",
+                        "leaseTtlSecondsHelper": "ระยะเวลาที่โหนดถือจ็อบไว้ก่อนต้องต่ออายุการจอง หากโหนดหยุดระหว่างจ็อบ จ็อบจะถูกเสนอใหม่หลังจากเวลานี้",
+                        "requiredCapabilitiesLabel": "แท็กความสามารถที่จำเป็น",
+                        "requiredCapabilitiesHelper": "แท็กคั่นด้วยจุลภาคที่โหนดต้องมีจึงจะรับงานนี้ได้ เช่น workspace,git เว้นว่างไว้เพื่อให้โหนดที่ลงทะเบียนแล้วรายใดก็ได้รับงาน"
                     }
                 },
                 "actions": {

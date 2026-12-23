@@ -6614,7 +6614,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON с удостоверения (само за справка)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Формите по схема за всеки доставчик ще бъдат добавени в следваща подзадача. Засега поставете JSON структурата от providers.md като справка в свободна форма."
+                    "jsonHelper": "Формите по схема за всеки доставчик ще бъдат добавени в следваща подзадача. Засега поставете JSON структурата от providers.md като справка в свободна форма.",
+                    "noTenantCredentialsTitle": "Няма удостоверения от клиента",
+                    "noTenantCredentialsDescription": "Само операторът настройва този доставчик: той не приема удостоверения от клиент.",
+                    "noSchema": "Не са известни полета за удостоверения за доставчика <code>{provider}</code>. Може би само операторът може да го настрои.",
+                    "required": "задължително",
+                    "revealSecret": "Показване на тайната",
+                    "hideSecret": "Скриване на тайната"
                 },
                 "trigger": {
                     "banner": {
@@ -6631,6 +6637,53 @@
                         "projectRefHelper": "Идентификатор на проекта в Trigger.dev (напр. proj_abc123). Задължителен за BYO / Презаписване.",
                         "apiUrlLabel": "API URL (само при собствен хостинг)",
                         "apiUrlHelper": "Презапишете крайната точка на API на Trigger.dev за инсталация със собствен хостинг. Оставете празно, за да използвате https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Низ за връзка с Redis за BullMQ. Задължителен за BYO / Презаписване.",
+                        "queuePrefixLabel": "Префикс на опашките",
+                        "queuePrefixHelper": "Префикс на ключовете в Redis, който държи опашките на този клиент отделно. Оставете празно, за да се използва стойност по подразбиране, изведена от клиента."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Низ за връзка с Postgres",
+                        "connectionStringHelper": "Низ за връзка за pg-boss. Задължителен за BYO / Презаписване.",
+                        "schemaLabel": "Схема на pg-boss",
+                        "schemaHelper": "Схема в Postgres, която държи опашките на този клиент отделно. Оставете празно, за да се използва схемата по подразбиране на инстанцията."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace в Temporal на този клиент: всеки клиент има собствен.",
+                        "addressLabel": "Адрес на Temporal",
+                        "addressHelper": "gRPC крайна точка на клъстера Temporal на клиента.",
+                        "tlsCertLabel": "Клиентски TLS сертификат (PEM)",
+                        "tlsCertHelper": "Клиентски mTLS сертификат за връзка с клъстера на клиента. Поставете целия PEM блок.",
+                        "tlsKeyLabel": "Клиентски TLS ключ (PEM)",
+                        "tlsKeyHelper": "Клиентски mTLS ключ, който е в двойка със сертификата по-горе."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Публикува събития в проекта в Inngest на клиента. Само за хостваната услуга Inngest.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Проверява webhook заявките, които Inngest изпраща. Само за хостваната услуга Inngest."
+                    }
+                },
+                "node": {
+                    "providerName": "Възли на Fleet",
+                    "fields": {
+                        "apiUrlLabel": "API URL на платформата",
+                        "apiUrlHelper": "Адресът, от който възлите искат работа, например https://api.ever.works. Възлите само се свързват навън: на машината не се отваря порт.",
+                        "leaseTtlSecondsLabel": "Срок на резервацията (секунди)",
+                        "leaseTtlSecondsHelper": "Колко дълго възелът държи задача, преди да трябва да поднови резервацията си. Когато възел спре по средата на задача, тя се предлага отново след това време.",
+                        "requiredCapabilitiesLabel": "Задължителни етикети на възможности",
+                        "requiredCapabilitiesHelper": "Етикети, разделени със запетаи, които възелът трябва да има, за да поеме тази работа, например workspace,git. Оставете празно, за да се допусне всеки регистриран възел."
                     }
                 },
                 "actions": {

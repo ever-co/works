@@ -6373,7 +6373,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "JSON delle credenziali (solo informativo)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "I moduli per provider basati su schema arriveranno in una sotto-story successiva. Per ora incolla la struttura JSON da providers.md come indicazione in formato libero."
+                    "jsonHelper": "I moduli per provider basati su schema arriveranno in una sotto-story successiva. Per ora incolla la struttura JSON da providers.md come indicazione in formato libero.",
+                    "noTenantCredentialsTitle": "Nessuna credenziale dal tenant",
+                    "noTenantCredentialsDescription": "Solo l’operatore configura questo provider: non accetta credenziali da un tenant.",
+                    "noSchema": "Non sono noti campi di credenziali per il provider <code>{provider}</code>. Forse solo l’operatore può configurarlo.",
+                    "required": "obbligatorio",
+                    "revealSecret": "Mostra il segreto",
+                    "hideSecret": "Nascondi il segreto"
                 },
                 "trigger": {
                     "banner": {
@@ -6390,6 +6396,53 @@
                         "projectRefHelper": "Riferimento del progetto Trigger.dev (ad es. proj_abc123). Obbligatorio per BYO / Sostituisci.",
                         "apiUrlLabel": "URL dell’API (solo self-hosted)",
                         "apiUrlHelper": "Sostituisce l’endpoint dell’API di Trigger.dev per un’istanza self-hosted. Lascia vuoto per usare https://api.trigger.dev."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Stringa di connessione Redis per BullMQ. Obbligatoria per BYO / Sostituisci.",
+                        "queuePrefixLabel": "Prefisso delle code",
+                        "queuePrefixHelper": "Prefisso delle chiavi Redis che separa le code di questo tenant. Lascia vuoto per usare un valore predefinito ricavato dal tenant."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Stringa di connessione Postgres",
+                        "connectionStringHelper": "Stringa di connessione di pg-boss. Obbligatoria per BYO / Sostituisci.",
+                        "schemaLabel": "Schema pg-boss",
+                        "schemaHelper": "Schema Postgres che separa le code di questo tenant. Lascia vuoto per usare lo schema predefinito dell’istanza."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Namespace Temporal di questo tenant: ogni tenant ha il suo.",
+                        "addressLabel": "Indirizzo Temporal",
+                        "addressHelper": "Endpoint gRPC del cluster Temporal del tenant.",
+                        "tlsCertLabel": "Certificato client TLS (PEM)",
+                        "tlsCertHelper": "Certificato client mTLS per connettersi al cluster del tenant. Incolla l’intero blocco PEM.",
+                        "tlsKeyLabel": "Chiave client TLS (PEM)",
+                        "tlsKeyHelper": "Chiave client mTLS abbinata al certificato qui sopra."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Pubblica eventi nel progetto Inngest del tenant. Solo per Inngest ospitato.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Verifica le richieste webhook inviate da Inngest. Solo per Inngest ospitato."
+                    }
+                },
+                "node": {
+                    "providerName": "Nodi Fleet",
+                    "fields": {
+                        "apiUrlLabel": "URL dell’API della piattaforma",
+                        "apiUrlHelper": "Indirizzo a cui i nodi chiedono lavoro, ad esempio https://api.ever.works. I nodi si connettono solo verso l’esterno: sulla macchina non si apre nessuna porta.",
+                        "leaseTtlSecondsLabel": "Durata della prenotazione (secondi)",
+                        "leaseTtlSecondsHelper": "Per quanto tempo un nodo tiene un job prima di dover rinnovare la prenotazione. Se un nodo si ferma a metà di un job, il job viene offerto di nuovo dopo questo tempo.",
+                        "requiredCapabilitiesLabel": "Tag di capacità richiesti",
+                        "requiredCapabilitiesHelper": "Tag separati da virgole che un nodo deve avere per prendere questo lavoro, ad esempio workspace,git. Lascia vuoto per consentire qualsiasi nodo registrato."
                     }
                 },
                 "actions": {

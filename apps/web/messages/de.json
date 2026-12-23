@@ -6614,7 +6614,13 @@
                     "secretRefPlaceholder": "tenant-job-runtime:42a1b8de:trigger:v3",
                     "jsonLabel": "Anmeldedaten-JSON (nur zur Information)",
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
-                    "jsonHelper": "Schemabasierte Formulare pro Anbieter folgen in einer späteren Teil-Story. Fügen Sie bis dahin die JSON-Struktur aus providers.md als formlose Vorlage ein."
+                    "jsonHelper": "Schemabasierte Formulare pro Anbieter folgen in einer späteren Teil-Story. Fügen Sie bis dahin die JSON-Struktur aus providers.md als formlose Vorlage ein.",
+                    "noTenantCredentialsTitle": "Keine Anmeldedaten vom Mandanten",
+                    "noTenantCredentialsDescription": "Nur der Betreiber richtet diesen Anbieter ein: Er nimmt keine Anmeldedaten von einem Mandanten an.",
+                    "noSchema": "Für den Anbieter <code>{provider}</code> sind keine Anmeldefelder bekannt. Möglicherweise kann nur der Betreiber ihn einrichten.",
+                    "required": "erforderlich",
+                    "revealSecret": "Geheimnis anzeigen",
+                    "hideSecret": "Geheimnis ausblenden"
                 },
                 "trigger": {
                     "banner": {
@@ -6631,6 +6637,53 @@
                         "projectRefHelper": "Referenz des Trigger.dev-Projekts (z. B. proj_abc123). Erforderlich für BYO / Überschreiben.",
                         "apiUrlLabel": "API-URL (nur selbst gehostet)",
                         "apiUrlHelper": "Überschreibt den API-Endpunkt von Trigger.dev für eine selbst gehostete Instanz. Leer lassen, um https://api.trigger.dev zu verwenden."
+                    }
+                },
+                "bullmq": {
+                    "fields": {
+                        "redisUrlLabel": "Redis URL",
+                        "redisUrlHelper": "Redis-Verbindungszeichenfolge für BullMQ. Erforderlich für BYO / Überschreiben.",
+                        "queuePrefixLabel": "Präfix der Warteschlangen",
+                        "queuePrefixHelper": "Präfix der Redis-Schlüssel, das die Warteschlangen dieses Mandanten trennt. Leer lassen, um einen aus dem Mandanten abgeleiteten Standard zu verwenden."
+                    }
+                },
+                "pgboss": {
+                    "fields": {
+                        "connectionStringLabel": "Postgres-Verbindungszeichenfolge",
+                        "connectionStringHelper": "Verbindungszeichenfolge für pg-boss. Erforderlich für BYO / Überschreiben.",
+                        "schemaLabel": "pg-boss-Schema",
+                        "schemaHelper": "Postgres-Schema, das die Warteschlangen dieses Mandanten trennt. Leer lassen, um das Standardschema der Instanz zu verwenden."
+                    }
+                },
+                "temporal": {
+                    "fields": {
+                        "namespaceLabel": "Temporal namespace",
+                        "namespaceHelper": "Temporal-Namespace dieses Mandanten: Jeder Mandant hat einen eigenen.",
+                        "addressLabel": "Temporal-Adresse",
+                        "addressHelper": "gRPC-Endpunkt des Temporal-Clusters des Mandanten.",
+                        "tlsCertLabel": "TLS-Clientzertifikat (PEM)",
+                        "tlsCertHelper": "mTLS-Clientzertifikat für die Verbindung zum Cluster des Mandanten. Fügen Sie den ganzen PEM-Block ein.",
+                        "tlsKeyLabel": "TLS-Clientschlüssel (PEM)",
+                        "tlsKeyHelper": "mTLS-Clientschlüssel, der zum Zertifikat oben gehört."
+                    }
+                },
+                "inngest": {
+                    "fields": {
+                        "eventKeyLabel": "Inngest event key",
+                        "eventKeyHelper": "Veröffentlicht Ereignisse im Inngest-Projekt des Mandanten. Nur für das gehostete Inngest.",
+                        "signingKeyLabel": "Inngest signing key",
+                        "signingKeyHelper": "Prüft die Webhook-Anfragen, die Inngest sendet. Nur für das gehostete Inngest."
+                    }
+                },
+                "node": {
+                    "providerName": "Fleet-Nodes",
+                    "fields": {
+                        "apiUrlLabel": "API-URL der Plattform",
+                        "apiUrlHelper": "Adresse, bei der die Nodes Arbeit abfragen, zum Beispiel https://api.ever.works. Nodes verbinden sich nur nach außen: Auf dem Rechner wird kein Port geöffnet.",
+                        "leaseTtlSecondsLabel": "Reservierungsdauer (Sekunden)",
+                        "leaseTtlSecondsHelper": "Wie lange ein Node einen Job hält, bevor er seine Reservierung erneuern muss. Hält ein Node mitten in einem Job an, wird der Job nach dieser Zeit erneut angeboten.",
+                        "requiredCapabilitiesLabel": "Erforderliche Funktions-Tags",
+                        "requiredCapabilitiesHelper": "Durch Kommas getrennte Tags, die ein Node haben muss, um diese Arbeit zu übernehmen, zum Beispiel workspace,git. Leer lassen, um jeden registrierten Node zuzulassen."
                     }
                 },
                 "actions": {
