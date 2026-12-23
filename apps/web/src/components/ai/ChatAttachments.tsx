@@ -62,6 +62,21 @@ const MAX_BYTES = 25 * 1024 * 1024;
 let seq = 0;
 const nextLocalId = () => `att-${Date.now()}-${(seq += 1)}`;
 
+/** A file that is uploaded already, without the bytes the browser once had. */
+function uploadedAttachment(ref: ChatAttachmentRef): ChatAttachment {
+    return {
+        kind: 'file',
+        localId: nextLocalId(),
+        file: new File([], ref.name, { type: ref.mimeType }),
+        displayName: ref.name,
+        progress: 100,
+        uploading: false,
+        url: ref.url,
+        mimeType: ref.mimeType,
+        ref,
+    };
+}
+
 export function useChatAttachments() {
     const t = useTranslations('dashboard.aiChat.attachments');
     const uploadErrorMessage = useUploadErrorMessage();
@@ -161,10 +176,23 @@ export function useChatAttachments() {
         },
         [items, releaseUrl],
     );
+
+    // The files of the last message stay at hand until the next one: that message may come back.
+    const sentRef = useRef<ReadonlyArray<ChatAttachment>>([]);
     const clear = useCallback(() => {
-        items.forEach((i) => releaseUrl(i.previewUrl));
+        sentRef.current.forEach((i) => releaseUrl(i.previewUrl));
+        sentRef.current = items;
         setItems([]);
     }, [items, releaseUrl]);
+
+    const restore = useCallback((refs: ReadonlyArray<ChatAttachmentRef>) => {
+        const sent = sentRef.current;
+        sentRef.current = [];
+        const back = refs.map(
+            (ref) => sent.find((i) => i.ref?.url === ref.url) ?? uploadedAttachment(ref),
+        );
+        setItems((prev) => [...back, ...prev]);
+    }, []);
 
     /**
      * Only fully-uploaded attachments are worth sending.
@@ -180,7 +208,7 @@ export function useChatAttachments() {
     );
     const uploading = items.some((i) => i.uploading);
 
-    return { items, addFiles, remove, clear, readyRefs, uploading };
+    return { items, addFiles, remove, clear, restore, readyRefs, uploading };
 }
 
 export function ChatAttachmentChips({
