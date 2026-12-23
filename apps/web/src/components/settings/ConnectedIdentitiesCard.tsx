@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, useTransition } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { toast } from 'sonner';
 import { AlertTriangle, Diamond, ExternalLink, Fingerprint } from 'lucide-react';
 import {
@@ -103,6 +104,7 @@ export function ConnectedIdentitiesCard({
     const tEverId = useTranslations('auth.everId');
     const tError = useTranslations('auth.error.everId');
     const format = useFormatter();
+    const relativeTimeText = useRelativeTimeText();
     const router = useRouter();
     const headingId = useId();
     const blockedId = useId();
@@ -165,7 +167,7 @@ export function ConnectedIdentitiesCard({
 
     const formatAgo = (value: string): string => {
         const date = toDate(value);
-        return date ? format.relativeTime(date) : value;
+        return date ? relativeTimeText(date) : value;
     };
 
     const connect = () => {

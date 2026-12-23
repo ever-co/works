@@ -2,7 +2,8 @@
 
 import type { ReactNode } from 'react';
 import { Bot } from 'lucide-react';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
+import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { Agent } from '@/lib/api/agents';
@@ -22,7 +23,7 @@ import { agentDriveOf, agentLastRunStatusKey } from './agent-card.shared';
  */
 export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNode }) {
     const t = useTranslations('dashboard.agentsPage.card');
-    const format = useFormatter();
+    const relativeTimeText = useRelativeTimeText();
 
     const scopeLabel: Record<Agent['scope'], string> = {
         tenant: t('scopeTenant'),
@@ -58,7 +59,7 @@ export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNod
         driveLabel = `${t('cadencePrefix')} ${drive.cadence}`;
     } else if (drive.kind === 'schedule') {
         driveLabel = drive.nextRunAt
-            ? t('runsOnScheduleNext', { time: format.relativeTime(drive.nextRunAt) })
+            ? t('runsOnScheduleNext', { time: relativeTimeText(drive.nextRunAt) })
             : t('runsOnSchedule');
     } else if (drive.kind === 'assigned') {
         driveLabel = t('runsWhenAssigned');
@@ -75,7 +76,7 @@ export function AgentCard({ agent, actions }: { agent: Agent; actions?: ReactNod
     const lastRunLabel =
         lastRunAt && !Number.isNaN(lastRunAt.getTime())
             ? t('lastRun', {
-                  time: format.relativeTime(lastRunAt),
+                  time: relativeTimeText(lastRunAt),
                   status: lastRunStatusKey
                       ? t(lastRunStatusKey)
                       : (latestRun?.status ?? t('lastRunUnknown')),
