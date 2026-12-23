@@ -8012,7 +8012,7 @@
                     "requiresGeneration": "Voer ten minste één itemgeneratie uit voordat u planningen inschakelt.",
                     "blocked": {
                         "disabled": "Geplande updates zijn momenteel uitgeschakeld.",
-                        "setupRequired": "Rond de eerste configuratie van de Work af voordat je geplande updates inschakelt.",
+                        "setupRequired": "Rond de eerste configuratie van het Work af voordat je geplande updates inschakelt.",
                         "checkFailed": "Er kon nu niet worden gecontroleerd of plannen mogelijk is. Probeer het zo meteen opnieuw."
                     }
                 },
