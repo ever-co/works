@@ -18,6 +18,7 @@ import { ConversationRepository } from './conversation.repository';
 import type { EmailConversationRepository } from './email-conversation.repository';
 import { EmailMessageRepository } from './email-message.repository';
 import { TaskChatMessageRepository } from './task-side.repositories';
+import { TaskRepository } from './task.repository';
 import type { TenantEmailAddressRepository } from './tenant-email-address.repository';
 
 /**
@@ -97,6 +98,35 @@ describe.each(agentTestDatabaseEngines())(
 
             await comments.updateBodyAndMentions(comment.id, 'Published\u0000 twice.', null);
             expect((await rows.findOneByOrFail({ id: comment.id })).body).toBe('Published twice.');
+        });
+
+        it("stores a Task's title and description, and their update, without it", async () => {
+            const rows = dataSource.getRepository(Task);
+            const tasks = new TaskRepository(rows);
+
+            const task = await tasks.create({
+                userId,
+                slug: 'T-NUL-2',
+                title: 'Rotate\u0000 the keys',
+                description: 'Every\u0000 key older than a year.',
+                createdByType: 'user',
+                createdById: userId,
+            });
+            const created = await rows.findOneByOrFail({ id: task.id });
+            await tasks.updateById(task.id, {
+                title: 'Rotate the old\u0000 keys',
+                description: 'Every key older\u0000 than a month.',
+            });
+            const updated = await rows.findOneByOrFail({ id: task.id });
+
+            expect([created.title, created.description]).toEqual([
+                'Rotate the keys',
+                'Every key older than a year.',
+            ]);
+            expect([updated.title, updated.description]).toEqual([
+                'Rotate the old keys',
+                'Every key older than a month.',
+            ]);
         });
 
         it('stores chat messages without it', async () => {
