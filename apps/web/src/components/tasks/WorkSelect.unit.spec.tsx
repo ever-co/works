@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 /**
  * The Work picker's `ownedOnly` mode (review of #3164): the Task and Goal APIs file only on a
@@ -164,5 +165,12 @@ describe('WorkSelect — ownedOnly', () => {
         renderPicker({ ownedOnly: true });
         expect(await offered()).toEqual(['', 'w-own']);
         expect(screen.getByRole('alert')).toHaveTextContent('down');
+    });
+
+    it("shows the picker's own text when a production build hides why the load failed", async () => {
+        getWorks.mockRejectedValueOnce(hiddenServerError());
+        renderPicker();
+        await offered();
+        expect(screen.getByRole('alert')).toHaveTextContent(/^Failed to load Works\.$/);
     });
 });
