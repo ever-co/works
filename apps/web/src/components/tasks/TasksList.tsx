@@ -597,13 +597,13 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
             <table className="w-full text-sm">
                 <thead className="bg-surface-secondary/50 dark:bg-surface-secondary-dark/50 text-xs text-text-secondary">
                     <tr>
-                        <th className="text-left px-4 py-2.5 font-medium">{t('columns.slug')}</th>
-                        <th className="text-left px-4 py-2.5 font-medium">{t('columns.title')}</th>
-                        <th className="text-left px-4 py-2.5 font-medium">{t('columns.status')}</th>
-                        <th className="text-left px-4 py-2.5 font-medium">
+                        <th className="text-start px-4 py-2.5 font-medium">{t('columns.slug')}</th>
+                        <th className="text-start px-4 py-2.5 font-medium">{t('columns.title')}</th>
+                        <th className="text-start px-4 py-2.5 font-medium">{t('columns.status')}</th>
+                        <th className="text-start px-4 py-2.5 font-medium">
                             {t('columns.priority')}
                         </th>
-                        <th className="text-left px-4 py-2.5 font-medium">
+                        <th className="text-start px-4 py-2.5 font-medium">
                             {t('columns.updated')}
                         </th>
                         {scope && (
