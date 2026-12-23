@@ -13213,7 +13213,7 @@
                     "items": "รายการ",
                     "activity": "กิจกรรม",
                     "channels": "ช่องทางการแจ้งเตือน",
-                    "deliveries": "การส่งเว็บฮุค",
+                    "deliveries": "การส่งเว็บฮุก",
                     "conversations": "การสนทนา",
                     "emailAddresses": "ที่อยู่อีเมล",
                     "emailMessages": "ข้อความอีเมล",
@@ -13223,7 +13223,7 @@
                     "domains": "โดเมนที่กำหนดเอง",
                     "catalogSkills": "ทักษะในแคตตาล็อก",
                     "spend": "ค่าใช้จ่าย",
-                    "deployments": "การดีพลอย"
+                    "deployments": "การปรับใช้"
                 },
                 "labels": {
                     "totalSpend": "ยอดใช้จ่ายรวม",
@@ -13303,7 +13303,7 @@
                     "byEnabled": "ตามสถานะการเปิดใช้",
                     "byRead": "ตามสถานะการอ่าน",
                     "byDomainType": "ตามประเภทธุรกิจ",
-                    "byDeployProvider": "ตามผู้ให้บริการดีพลอย",
+                    "byDeployProvider": "ตามผู้ให้บริการปรับใช้",
                     "byTemplate": "ตามเทมเพลตเว็บไซต์",
                     "byPlugin": "ตามปลั๊กอิน",
                     "byField": "ตาม {field}",

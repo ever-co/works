@@ -7,7 +7,7 @@ describeAreaStrings({
     sameAsEnglishIn: {
         'what.webhooks': ['de', 'es', 'fr', 'he', 'nl', 'pt'],
         'what.plugins': ['de', 'fr'],
-        'what.deployments': ['de'],
+        'what.deployments': ['nl'],
         'what.ideas': ['es'],
         'what.agents': ['fr'],
         'what.missions': ['fr'],

@@ -13453,7 +13453,7 @@
                     "items": "العناصر",
                     "activity": "النشاط",
                     "channels": "قنوات الإشعارات",
-                    "deliveries": "عمليات تسليم Webhook",
+                    "deliveries": "عمليات تسليم خطافات الويب",
                     "conversations": "المحادثات",
                     "emailAddresses": "عناوين البريد الإلكتروني",
                     "emailMessages": "رسائل البريد الإلكتروني",
@@ -13538,7 +13538,7 @@
                     "byModel": "حسب النموذج",
                     "byDirection": "حسب الاتجاه",
                     "byRole": "حسب الدور",
-                    "byClass": "حسب الصنف",
+                    "byClass": "حسب الفئة",
                     "byVerification": "حسب التحقق",
                     "byEnabled": "حسب حالة التفعيل",
                     "byRead": "حسب حالة القراءة",
@@ -13551,7 +13551,7 @@
                     "createdPerDay": "حسب يوم الإنشاء",
                     "generatedPerDay": "حسب يوم التوليد",
                     "overTime": "عبر الزمن",
-                    "total": "الإجمالي",
+                    "total": "إجمالاً",
                     "board": "على لوحة أعمدة"
                 },
                 "errors": {

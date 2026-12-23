@@ -13223,7 +13223,7 @@
                     "domains": "Domain kustom",
                     "catalogSkills": "Keterampilan di katalog",
                     "spend": "Pengeluaran",
-                    "deployments": "Deployment"
+                    "deployments": "Penerapan"
                 },
                 "labels": {
                     "totalSpend": "Total pengeluaran",
@@ -13303,7 +13303,7 @@
                     "byEnabled": "menurut status aktif",
                     "byRead": "menurut status baca",
                     "byDomainType": "menurut bidang",
-                    "byDeployProvider": "menurut penyedia deployment",
+                    "byDeployProvider": "menurut penyedia penerapan",
                     "byTemplate": "menurut template situs web",
                     "byPlugin": "menurut plugin",
                     "byField": "menurut {field}",

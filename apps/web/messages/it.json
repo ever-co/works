@@ -13223,7 +13223,7 @@
                     "domains": "Domini personalizzati",
                     "catalogSkills": "Competenze del catalogo",
                     "spend": "Spesa",
-                    "deployments": "Deployment"
+                    "deployments": "Distribuzioni"
                 },
                 "labels": {
                     "totalSpend": "Spesa totale",
@@ -13294,7 +13294,7 @@
                     "byType": "per tipo",
                     "byCategory": "per categoria",
                     "byScope": "per ambito",
-                    "byAiProvider": "per provider IA",
+                    "byAiProvider": "per fornitore IA",
                     "byModel": "per modello",
                     "byDirection": "per direzione",
                     "byRole": "per ruolo",
@@ -13303,7 +13303,7 @@
                     "byEnabled": "per stato di attivazione",
                     "byRead": "per stato di lettura",
                     "byDomainType": "per settore",
-                    "byDeployProvider": "per provider di deployment",
+                    "byDeployProvider": "per fornitore di distribuzione",
                     "byTemplate": "per modello di sito web",
                     "byPlugin": "per plugin",
                     "byField": "per {field}",

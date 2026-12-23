@@ -13220,10 +13220,10 @@
                     "apiKeys": "API-sleutels",
                     "kbDocuments": "Documenten in de kennisbank",
                     "kbTags": "Tags in de kennisbank",
-                    "domains": "Eigen domeinen",
+                    "domains": "Aangepaste domeinen",
                     "catalogSkills": "Vaardigheden in de catalogus",
                     "spend": "Uitgaven",
-                    "deployments": "Implementaties"
+                    "deployments": "Deployments"
                 },
                 "labels": {
                     "totalSpend": "Totale uitgaven",
@@ -13254,7 +13254,7 @@
                     "failed": "Mislukt",
                     "cancelled": "Geannuleerd",
                     "queued": "In wachtrij",
-                    "building": "Bouwen",
+                    "building": "Wordt gebouwd",
                     "accepted": "Geaccepteerd",
                     "dismissed": "Afgewezen",
                     "active": "Actief",
@@ -13303,7 +13303,7 @@
                     "byEnabled": "per activering",
                     "byRead": "per leesstatus",
                     "byDomainType": "per branche",
-                    "byDeployProvider": "per implementatieprovider",
+                    "byDeployProvider": "per deploymentprovider",
                     "byTemplate": "per websitesjabloon",
                     "byPlugin": "per plug-in",
                     "byField": "per {field}",

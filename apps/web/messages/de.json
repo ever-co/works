@@ -13463,7 +13463,7 @@
                     "domains": "Eigene Domains",
                     "catalogSkills": "Fähigkeiten im Katalog",
                     "spend": "Ausgaben",
-                    "deployments": "Deployments"
+                    "deployments": "Bereitstellungen"
                 },
                 "labels": {
                     "totalSpend": "Gesamtausgaben",
@@ -13543,7 +13543,7 @@
                     "byEnabled": "nach Aktivierung",
                     "byRead": "nach Lesestatus",
                     "byDomainType": "nach Fachgebiet",
-                    "byDeployProvider": "nach Deployment-Anbieter",
+                    "byDeployProvider": "nach Bereitstellungsanbieter",
                     "byTemplate": "nach Website-Vorlage",
                     "byPlugin": "nach Plugin",
                     "byField": "nach {field}",
