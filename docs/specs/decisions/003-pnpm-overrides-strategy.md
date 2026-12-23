@@ -152,6 +152,11 @@ replaced: one on `glob` 9 to 13 is already moved to 14 by the override.
 case: it drives the tokenizer of `parse5` 7 by internal state numbers, so the second override moves it to 9.2.2, the
 release written for `parse5` 8. Never raise one of the two without the other.
 
+**`plist` 3 → 6 (added 2026-12-23).** Only the macOS packaging of the desktop apps uses it: `app-builder-lib` (which
+pins 3.1.0 exactly, its newest release included), `@electron/osx-sign` and `@electron/universal`, through `parse` and
+`build`. Version 6 is an ES module that Node loads through `require`, and it writes the same `Info.plist`. The one
+difference is a key whose value is undefined: 6 leaves it out, 3 wrote the key without a value.
+
 ### When there is no patched version at all
 
 An override can only move a dependency to a version that exists. Some

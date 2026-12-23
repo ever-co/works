@@ -122,6 +122,7 @@ overrides:
   postcss-selector-parser@>=7.0.0 <7.1.8: '>=7.2.1 <8.0.0'
   parse5@>=7.0.0 <8.1.1: '>=8.1.1 <9.0.0'
   hast-util-raw@>=9.0.0 <9.2.2: '>=9.2.2 <10.0.0'
+  plist@<5.0.1: '>=6.0.1 <7.0.0'
   '@hono/node-server@>=2.0.0 <2.0.10': '>=2.1.5 <3.0.0'
   uuid@<11.0.0: '>=11.1.1 <12.0.0'
   inngest>@opentelemetry/auto-instrumentations-node: '>=0.81.2 <0.85.0'
@@ -19486,13 +19487,9 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  plist@3.1.0:
-    resolution: {integrity: sha512-uysumyrvkUX0rX/dEVqt8gC3sTBzd4zoWfLeS29nb53imdaXVvLINYXTI2GNqzaMuvacNx4uJQ8+b3zXR0pkgQ==}
-    engines: {node: '>=10.4.0'}
-
-  plist@3.1.1:
-    resolution: {integrity: sha512-ZIfcLJC+7E7FBFnDxm9MPmt7D+DidyQ26lewieO75AdhA2ayMtsJSES0iWzqJQbcVRSrTufQoy0DR94xHue0oA==}
-    engines: {node: '>=10.4.0'}
+  plist@6.0.1:
+    resolution: {integrity: sha512-01p7Z5oPD1DIsq2AXakAyvSMdY/7ey74trTKnSZ2TgCQNsPANTDgrM+ly/gf3Iof/IBwsfUnb1xXol3IxqXTJg==}
+    engines: {node: '>=18'}
 
   pluralize@8.0.0:
     resolution: {integrity: sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==}
@@ -26319,7 +26316,7 @@ snapshots:
       fs-extra: 10.1.0
       isbinaryfile: 4.0.10
       minimist: 1.2.8
-      plist: 3.1.1
+      plist: 6.0.1
     transitivePeerDependencies:
       - supports-color
 
@@ -26342,7 +26339,7 @@ snapshots:
       dir-compare: 4.2.0
       fs-extra: 11.4.1
       minimatch: 11.0.10
-      plist: 3.1.1
+      plist: 6.0.1
     transitivePeerDependencies:
       - supports-color
 
@@ -33360,7 +33357,7 @@ snapshots:
       lazy-val: 1.0.5
       minimatch: 11.0.10
       pkijs: 3.4.0
-      plist: 3.1.0
+      plist: 6.0.1
       proper-lockfile: 4.1.2
       resedit: 1.7.2
       semver: 7.8.6
@@ -40957,16 +40954,9 @@ snapshots:
     dependencies:
       playwright-core: 1.65.2
 
-  plist@3.1.0:
-    dependencies:
-      '@xmldom/xmldom': 0.8.15
-      base64-js: 1.5.1
-      xmlbuilder: 15.1.1
-
-  plist@3.1.1:
+  plist@6.0.1:
     dependencies:
       '@xmldom/xmldom': 0.9.12
-      base64-js: 1.5.1
       xmlbuilder: 15.1.1
 
   pluralize@8.0.0: {}
