@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import type { EmailMessageDetail } from '@/lib/api/email-addresses';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 
@@ -12,11 +13,12 @@ interface Props {
  * plain-text body.
  */
 export function MessageDetail({ agentId, message }: Props) {
+    const t = useTranslations('dashboard.agentsPage.agentInbox');
     const when = message.receivedAt ?? message.sentAt ?? message.createdAt;
     return (
         <div className="space-y-4">
             <a href={`/agents/${agentId}/inbox`} className="text-sm text-muted-foreground">
-                ← Back to inbox
+                ← {t('back')}
             </a>
 
             <header className="space-y-1 border-b pb-4">
@@ -27,22 +29,24 @@ export function MessageDetail({ agentId, message }: Props) {
                             message.direction === 'inbound' ? 'text-green-700' : 'text-blue-700'
                         }
                     >
-                        {message.direction === 'inbound' ? '↓ inbound' : '↑ outbound'}
+                        {message.direction === 'inbound'
+                            ? `↓ ${t('inbound')}`
+                            : `↑ ${t('outbound')}`}
                     </span>{' '}
-                    · <ShowDateTime value={when} /> · via {message.pluginId}
+                    · <ShowDateTime value={when} /> · {t('via', { provider: message.pluginId })}
                     {message.deliveryStatus ? ` · ${message.deliveryStatus}` : ''}
                 </div>
                 <div className="text-sm">
                     <div>
-                        <span className="text-muted-foreground">From:</span> {message.from}
+                        <span className="text-muted-foreground">{t('from')}:</span> {message.from}
                     </div>
                     <div>
-                        <span className="text-muted-foreground">To:</span>{' '}
+                        <span className="text-muted-foreground">{t('to')}:</span>{' '}
                         {message.toAddresses.join(', ')}
                     </div>
                     {message.ccAddresses?.length ? (
                         <div>
-                            <span className="text-muted-foreground">Cc:</span>{' '}
+                            <span className="text-muted-foreground">{t('cc')}:</span>{' '}
                             {message.ccAddresses.join(', ')}
                         </div>
                     ) : null}
@@ -51,7 +55,7 @@ export function MessageDetail({ agentId, message }: Props) {
 
             {message.bodyHtml ? (
                 <iframe
-                    title="Message body"
+                    title={t('bodyTitle')}
                     sandbox=""
                     srcDoc={message.bodyHtml}
                     className="h-[60vh] w-full rounded-md border"

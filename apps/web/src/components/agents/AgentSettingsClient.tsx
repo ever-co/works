@@ -36,6 +36,8 @@ import { AgentScorecardCard } from '@/components/agents/AgentScorecardCard';
 import { ArchiveAgentDialog } from '@/components/agents/ArchiveAgentDialog';
 import { DeleteAgentDialog } from '@/components/agents/DeleteAgentDialog';
 import { RunAgentNowButton } from '@/components/agents/RunAgentNowButton';
+import { AGENT_STATUS_KEY } from '@/components/agents/agent-card.shared';
+import { AGENT_PERMISSION_KEYS } from '@/components/agents/agent-permissions.shared';
 import { canPauseAgent, canResumeAgent } from '@/components/agents/agent-status-actions';
 import { MergePolicyCard } from '@/components/policy/MergePolicyCard';
 import type { MergePolicyOverride } from '@ever-works/contracts';
@@ -47,17 +49,6 @@ import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote'
 
 /** `UpdateAgentDto.capabilities` @MaxLength. */
 const CAPABILITIES_MAX_LENGTH = 5000;
-
-const permissionLabels: Array<{ key: keyof AgentPermissions; label: string }> = [
-    { key: 'canCreateAgents', label: 'Create agents' },
-    { key: 'canAssignTasks', label: 'Assign tasks' },
-    { key: 'canEditSkills', label: 'Edit skills' },
-    { key: 'canEditAgentFiles', label: 'Edit instructions' },
-    { key: 'canSpend', label: 'Spend budget' },
-    { key: 'canCommitToRepo', label: 'Commit to repo' },
-    { key: 'canOpenPullRequests', label: 'Open pull requests' },
-    { key: 'canCallExternalTools', label: 'Call external tools' },
-];
 
 /**
  * A stored value the API does not accept (one an imported envelope carried)
@@ -84,19 +75,28 @@ export interface AgentSettingsOrganization {
 }
 
 /**
- * Common heartbeat cadences, offered as presets.
+ * Common heartbeat cadences, offered as presets, with their key under
+ * `dashboard.agentsPage.settings.cadence`.
  *
  * The field accepts any cron expression, so this is a shortcut list rather
  * than an enumeration — `allowCustom` keeps arbitrary crons reachable.
  */
-const heartbeatCadenceOptions: SearchableSelectOption[] = [
-    { value: 'manual', label: 'Manual', description: 'Only runs when you trigger it' },
-    { value: '0 * * * *', label: 'Hourly', description: '0 * * * *' },
-    { value: '0 */6 * * *', label: 'Every 6 hours', description: '0 */6 * * *' },
-    { value: '0 9 * * *', label: 'Daily at 09:00', description: '0 9 * * *' },
-    { value: '0 9 * * 1', label: 'Weekly on Monday', description: '0 9 * * 1' },
-    { value: '0 9 1 * *', label: 'Monthly on the 1st', description: '0 9 1 * *' },
-];
+const CRON_PRESETS = [
+    { cron: '0 * * * *', key: 'hourly' },
+    { cron: '0 */6 * * *', key: 'everySixHours' },
+    { cron: '0 9 * * *', key: 'daily' },
+    { cron: '0 9 * * 1', key: 'weekly' },
+    { cron: '0 9 1 * *', key: 'monthly' },
+] as const;
+
+type StatusToastKey = 'paused' | 'pausedDuringRun' | 'activated';
+
+/** A pause lets the run in progress finish, so it says so when there is one. */
+function statusToastKey(action: 'pause' | 'resume', previous: Agent['status']): StatusToastKey {
+    if (action === 'resume') return 'activated';
+    if (previous === 'running') return 'pausedDuringRun';
+    return 'paused';
+}
 
 interface AgentSettingsClientProps {
     agent: Agent;
@@ -155,6 +155,22 @@ export function AgentSettingsClient({
     const [heartbeatCadence, setHeartbeatCadence] = useState(agent.heartbeatCadence ?? 'manual');
     const [idleBehavior, setIdleBehavior] = useState<string>(agent.idleBehavior);
     const tIdleBehavior = useTranslations('dashboard.agentsPage.settings.idleBehavior');
+    const t = useTranslations('dashboard.agentsPage.settings.form');
+    const tToast = useTranslations('dashboard.agentsPage.settings.toast');
+    const tPermissions = useTranslations('dashboard.agentsPage.permissions');
+    const tCard = useTranslations('dashboard.agentsPage.card');
+    const tCadence = useTranslations('dashboard.agentsPage.settings.cadence');
+    const heartbeatCadenceOptions = useMemo<SearchableSelectOption[]>(
+        () => [
+            { value: 'manual', label: tCadence('manual'), description: tCadence('manualHint') },
+            ...CRON_PRESETS.map(({ cron, key }) => ({
+                value: cron,
+                label: tCadence(key),
+                description: cron,
+            })),
+        ],
+        [tCadence],
+    );
     const [maxSkillContextTokens, setMaxSkillContextTokens] = useState(
         String(agent.maxSkillContextTokens),
     );
@@ -218,12 +234,10 @@ export function AgentSettingsClient({
                 }
                 setSavedTeamIds(teamId ? [teamId] : []);
             }
-            toast.success('Organization settings saved');
+            toast.success(tToast('organizationSaved'));
             router.refresh();
-        } catch (error) {
-            toast.error(
-                error instanceof Error ? error.message : 'Could not save organization settings',
-            );
+        } catch {
+            toast.error(tToast('organizationSaveFailed'));
         } finally {
             setIsOrgSaving(false);
         }
@@ -252,10 +266,10 @@ export function AgentSettingsClient({
                     permissions,
                 });
                 setAgent(updated);
-                toast.success('Agent settings saved');
+                toast.success(tToast('saved'));
                 router.refresh();
-            } catch (error) {
-                toast.error(error instanceof Error ? error.message : 'Could not save settings');
+            } catch {
+                toast.error(tToast('saveFailed'));
             }
         });
     };
@@ -272,14 +286,16 @@ export function AgentSettingsClient({
             const updated = await updateAgentAction(agent.id, { mergePolicy: next });
             setAgent(updated);
             return { success: true };
-        } catch (error) {
+        } catch {
             return {
                 success: false,
-                error: error instanceof Error ? error.message : 'Could not save the merge policy',
+                error: tToast('mergePolicySaveFailed'),
             };
         }
     };
 
+    // A production build hides the message of a refused server action, so the
+    // refusals on this page are said in the words of the page.
     const changeStatus = (action: 'pause' | 'resume') => {
         startChangingStatus(async () => {
             try {
@@ -288,10 +304,10 @@ export function AgentSettingsClient({
                         ? await pauseAgentAction(agent.id)
                         : await resumeAgentAction(agent.id);
                 setAgent(updated);
-                toast.success(action === 'pause' ? 'Agent paused' : 'Agent activated');
+                toast.success(tToast(statusToastKey(action, agent.status)));
                 router.refresh();
-            } catch (error) {
-                toast.error(error instanceof Error ? error.message : 'Could not update status');
+            } catch {
+                toast.error(tToast('statusFailed'));
             }
         });
     };
@@ -308,8 +324,8 @@ export function AgentSettingsClient({
                 setAgent(updated);
                 toast.success(tArchived('unarchiveSuccess', { name: updated.name }));
                 router.refresh();
-            } catch (error) {
-                toast.error(error instanceof Error ? error.message : tArchived('unarchiveError'));
+            } catch {
+                toast.error(tArchived('unarchiveError'));
             }
         });
     };
@@ -338,7 +354,7 @@ export function AgentSettingsClient({
                         </div>
                         <div>
                             <h2 className="text-sm font-medium text-text dark:text-text-dark">
-                                Identity
+                                {t('identity')}
                             </h2>
                             <p className="text-xs text-text-muted dark:text-text-muted-dark font-mono">
                                 {agent.slug}
@@ -346,8 +362,8 @@ export function AgentSettingsClient({
                         </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full border border-border/60 px-2.5 py-1 text-xs capitalize text-text-secondary dark:border-border-dark/60 dark:text-text-secondary-dark">
-                            {agent.status}
+                        <span className="rounded-full border border-border/60 px-2.5 py-1 text-xs text-text-secondary dark:border-border-dark/60 dark:text-text-secondary-dark">
+                            {tCard(AGENT_STATUS_KEY[agent.status])}
                         </span>
                         {canPause ? (
                             <Button
@@ -424,13 +440,13 @@ export function AgentSettingsClient({
 
                 <div className="grid gap-4 md:grid-cols-2">
                     <Input
-                        label="Name"
+                        label={t('name')}
                         variant="form"
                         value={name}
                         onChange={(event) => setName(event.target.value)}
                     />
                     <Input
-                        label="Title"
+                        label={t('jobTitle')}
                         variant="form"
                         value={title}
                         onChange={(event) => setTitle(event.target.value)}
@@ -440,7 +456,7 @@ export function AgentSettingsClient({
                     5000 = `UpdateAgentDto.capabilities` @MaxLength. */}
                 <MarkdownField
                     id="agent-settings-capabilities"
-                    label="Capabilities"
+                    label={t('capabilities')}
                     rows={6}
                     maxLength={CAPABILITIES_MAX_LENGTH}
                     value={capabilities}
@@ -457,10 +473,10 @@ export function AgentSettingsClient({
                     </div>
                     <div>
                         <h2 className="text-sm font-medium text-text dark:text-text-dark">
-                            Runtime
+                            {t('runtime')}
                         </h2>
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                            Model, cadence, and idle behavior for this Agent.
+                            {t('runtimeHint')}
                         </p>
                     </div>
                 </div>
@@ -470,7 +486,7 @@ export function AgentSettingsClient({
                         Both are pickers now; both still accept a typed value
                         so an id this build doesn't know about stays reachable. */}
                     <SearchableSelect
-                        label="AI provider"
+                        label={t('aiProvider')}
                         value={aiProviderId}
                         onChange={(value) => {
                             setAiProviderId(value);
@@ -490,16 +506,16 @@ export function AgentSettingsClient({
                             }
                         }}
                         options={aiProviderOptions}
-                        emptyOptionLabel="Account default"
-                        placeholder="Account default"
+                        emptyOptionLabel={t('accountDefault')}
+                        placeholder={t('accountDefault')}
                         allowCustom
-                        customLabel="Enter a provider id…"
-                        customPlaceholder="e.g. openrouter"
+                        customLabel={t('customProvider')}
+                        customPlaceholder={t('customProviderExample')}
                         testId="agent-ai-provider"
                     />
                     <div>
                         <label className="block text-xs font-medium text-text dark:text-text-dark mb-2">
-                            Model
+                            {t('model')}
                         </label>
                         <PluginModelSelect
                             pluginId={aiProviderId}
@@ -513,9 +529,7 @@ export function AgentSettingsClient({
                             disabled={!aiProviderId && !modelId}
                         />
                         <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
-                            {aiProviderId || modelId
-                                ? 'Leave empty to use the provider default.'
-                                : 'Pick an AI provider first.'}
+                            {aiProviderId || modelId ? t('modelHint') : t('modelNeedsProvider')}
                         </p>
                     </div>
                     {/* Environments — published Environments only (the
@@ -523,22 +537,22 @@ export function AgentSettingsClient({
                         the matching UI affordance). "None (default)"
                         clears back to the platform default runtime. */}
                     <SearchableSelect
-                        label="Environment"
+                        label={t('environment')}
                         value={environmentId}
                         onChange={setEnvironmentId}
                         options={environmentOptions}
-                        emptyOptionLabel="None (default)"
-                        placeholder="None (default)"
+                        emptyOptionLabel={t('environmentNone')}
+                        placeholder={t('environmentNone')}
                         testId="agent-environment"
                     />
                     <SearchableSelect
-                        label="Heartbeat cadence"
+                        label={t('heartbeatCadence')}
                         value={heartbeatCadence}
                         onChange={setHeartbeatCadence}
                         options={heartbeatCadenceOptions}
-                        placeholder="manual or cron expression"
+                        placeholder={t('heartbeatCadencePlaceholder')}
                         allowCustom
-                        customLabel="Enter a cron expression…"
+                        customLabel={t('customCadence')}
                         customPlaceholder="0 9 * * *"
                         testId="agent-heartbeat-cadence"
                     />
@@ -547,7 +561,7 @@ export function AgentSettingsClient({
                     )}
                     <div>
                         <label className="block text-xs font-medium text-text dark:text-text-dark mb-2">
-                            Idle behavior
+                            {t('idleBehavior')}
                         </label>
                         {/* The placeholder shows a stored value none of the
                             options match, rather than an empty trigger. */}
@@ -564,7 +578,7 @@ export function AgentSettingsClient({
                         </Select>
                     </div>
                     <Input
-                        label="Skill context tokens"
+                        label={t('skillContextTokens')}
                         variant="form"
                         type="number"
                         min={500}
@@ -573,7 +587,7 @@ export function AgentSettingsClient({
                         onChange={(event) => setMaxSkillContextTokens(event.target.value)}
                     />
                     <Input
-                        label="Pause after failures"
+                        label={t('pauseAfterFailures')}
                         variant="form"
                         type="number"
                         min={1}
@@ -592,27 +606,27 @@ export function AgentSettingsClient({
                     </div>
                     <div>
                         <h2 className="text-sm font-medium text-text dark:text-text-dark">
-                            Permissions
+                            {t('permissions')}
                         </h2>
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
-                            Control what this Agent is allowed to do on its own.
+                            {t('permissionsHint')}
                         </p>
                     </div>
                 </div>
                 <div className="grid gap-3 md:grid-cols-2">
-                    {permissionLabels.map((permission) => (
+                    {AGENT_PERMISSION_KEYS.map((permission) => (
                         <div
-                            key={permission.key}
+                            key={permission}
                             className="flex items-center justify-between gap-3 rounded-lg border border-border/50 px-3 py-2.5 text-sm text-text-secondary dark:border-border-dark/50 dark:text-text-secondary-dark"
                         >
-                            <span>{permission.label}</span>
+                            <span>{tPermissions(permission)}</span>
                             <Switch
                                 className="mt-0"
-                                checked={permissions[permission.key]}
+                                checked={permissions[permission]}
                                 onChange={(checked) =>
                                     setPermissions((current) => ({
                                         ...current,
-                                        [permission.key]: checked,
+                                        [permission]: checked,
                                     }))
                                 }
                             />
@@ -627,7 +641,7 @@ export function AgentSettingsClient({
                         className="gap-1.5 px-2.5 py-1 text-xs"
                     >
                         <Save className="h-3.5 w-3.5" />
-                        Save settings
+                        {t('save')}
                     </Button>
                 </div>
             </section>
@@ -718,8 +732,8 @@ export function AgentSettingsClient({
                 agentId={agent.id}
                 storedOverride={agent.mergePolicy ?? null}
                 onSave={saveMergePolicy}
-                title="Merge policy"
-                subtitle="Whether this Agent may land the pull requests it opens, and under what conditions."
+                title={t('mergePolicy')}
+                subtitle={t('mergePolicyHint')}
                 testIdPrefix="agent-merge-policy"
             />
 

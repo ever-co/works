@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { writeAgentFileAction } from '@/app/actions/agents';
 import type { AgentFileBody, AgentFileName } from '@/lib/api/agents';
 import { AgentFleetActionsSection } from './AgentFleetActionsSection';
@@ -30,6 +31,7 @@ export function AgentInstructionsEditor({
     /** FL-06 P3: show the Fleet actions section under agent.yml (while sessions are on). */
     fleetActions?: boolean;
 }) {
+    const t = useTranslations('dashboard.agentsPage.instructions');
     const initialMap = useMemo(() => {
         const map: Record<AgentFileName, AgentFileBody> = {} as Record<
             AgentFileName,
@@ -140,8 +142,7 @@ export function AgentInstructionsEditor({
                     role="alert"
                     className="rounded-md border border-warning/40 bg-warning/10 text-warning text-xs px-3 py-2"
                 >
-                    Another edit happened in parallel. Refresh to load the latest version, then
-                    re-apply your change.
+                    {t('conflict')}
                 </div>
             )}
             {activeStatus === 'error' && (
@@ -149,7 +150,7 @@ export function AgentInstructionsEditor({
                     role="alert"
                     className="rounded-md border border-danger/40 bg-danger/10 text-danger text-xs px-3 py-2"
                 >
-                    Save failed. Check your secret-scan, size cap (64 KB), or network and try again.
+                    {t('saveFailed')}
                 </div>
             )}
 

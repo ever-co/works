@@ -9,6 +9,21 @@ describeAreaStrings({
     name: 'Agents',
     root: 'dashboard.agentsPage',
     sameInEveryLocale: ['card.scopeWork', 'capabilities.accessLevels.scopes.work'],
+    // `agent-pages-messages.unit.spec.ts` checks these, with their plural forms.
+    leftOut: [
+        'overview',
+        'permissions',
+        'settings.form',
+        'settings.cadence',
+        'settings.toast',
+        'activity',
+        'agentInbox',
+        'skillBindings',
+        'instructions',
+        'createAgent',
+        'scorecardEditor',
+        'templatesPage',
+    ],
     sameAsEnglishIn: {
         title: ['fr'],
         'scorecard.fields.target': ['id'],
@@ -38,7 +53,6 @@ describeAreaStrings({
         'sessions.viewToggle.sessions': ['fr'],
         'capabilities.repositories.title': ['nl'],
         'capabilities.accessLevels.scopes.default': ['id', 'nl', 'tr'],
-        'capabilities.accessLevels.scopes.tenant': ['id', 'it', 'nl', 'vi'],
         'capabilities.accessLevels.scopes.agent': ['fr', 'nl', 'pl'],
         'capabilities.initScript.bytes': [
             'de',
