@@ -2727,12 +2727,12 @@
                 "dayOfMonth": "День місяця",
                 "timezone": "Часовий пояс",
                 "save": "Зберегти розклад",
-                "cron": "Cron expression",
-                "cronHint": "Five fields: minute hour day-of-month month day-of-week, evaluated in UTC. Examples: “0 9 * * 1” Mondays at 09:00, “*/15 * * * *” every 15 minutes, “0 0 1 * *” the 1st of each month.",
-                "errorPickWeekday": "Pick at least one weekday.",
-                "errorTimeRequired": "Pick a time of day: the schedule runs at that time in its time zone.",
-                "errorInvalidRule": "A valid recurrence rule is required.",
-                "errorInvalidCron": "A cron expression needs exactly 5 fields.",
+                "cron": "Вираз Cron",
+                "cronHint": "П’ять полів: хвилина, година, день місяця, місяць, день тижня, час в UTC. Приклади: «0 9 * * 1» щопонеділка о 09:00, «*/15 * * * *» кожні 15 хвилин, «0 0 1 * *» 1-го числа кожного місяця.",
+                "errorPickWeekday": "Виберіть щонайменше один день тижня.",
+                "errorTimeRequired": "Виберіть час доби: розклад спрацьовує в цей час у своєму часовому поясі.",
+                "errorInvalidRule": "Потрібне дійсне правило повторення.",
+                "errorInvalidCron": "Вираз cron має містити рівно 5 полів.",
                 "frequency": "Частота",
                 "endsAt": "Завершення (необов’язково)",
                 "maxOccurrences": "Макс. повторень (необов’язково)",
@@ -2753,7 +2753,7 @@
                 "saveError": "Не вдалося зберегти розклад"
             },
             "status": {
-                "backlog": "Чернетки",
+                "backlog": "Беклог",
                 "todo": "До виконання",
                 "in_progress": "Виконується",
                 "in_review": "На розгляді",
@@ -2792,8 +2792,8 @@
                 "diffUnknown": "± зміни",
                 "priorityTooltip": "Пріоритет: {label}",
                 "emptyBoardTitle": "Ще немає завдань.",
-                "emptyBoardBody": "Завдання описує роботу, яку ви доручаєте агенту або берете на себе. Створіть завдання, і воно потрапить у колонку «Чернетки», готове до запуску.",
-                "emptyBacklog": "Чернеток немає.",
+                "emptyBoardBody": "Завдання описує роботу, яку ви доручаєте агенту або берете на себе. Створіть завдання, і воно потрапить у колонку «Беклог», готове до запуску.",
+                "emptyBacklog": "У беклозі порожньо.",
                 "emptyTodo": "У черзі нічого немає.",
                 "emptyInProgress": "Нічого не виконується.",
                 "emptyInReview": "Перевіряти нічого.",
@@ -2808,46 +2808,46 @@
                 "errorOpenTable": "Відкрити замість дошки таблицю",
                 "columnErrorTitle": "Не вдалося завантажити цю колонку.",
                 "transitionFailed": "Не вдалося перемістити це завдання.",
-                "dropRefusedCancelled": "Скасоване завдання можна відкрити знову лише в колонці «Чернетки» або «До виконання»."
+                "dropRefusedCancelled": "Скасоване завдання можна відкрити знову лише в колонці «Беклог» або «До виконання»."
             },
             "runChip": {
-                "queued": "Queued",
-                "running": "Running",
-                "completed": "Completed",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "tokens": "{count} tokens"
+                "queued": "У черзі",
+                "running": "Виконується",
+                "completed": "Завершено",
+                "failed": "Помилка",
+                "cancelled": "Скасовано",
+                "tokens": "Токени: {count}"
             },
             "branch": {
-                "section": "Branch",
-                "branch": "Branch",
-                "copy": "Copy branch name",
-                "copied": "Copied",
-                "baseSha": "Base",
-                "state": "State",
-                "pullRequest": "Pull request",
-                "openPr": "Open PR",
-                "conflictTitle": "This branch has merge conflicts",
-                "resolve": "Resolve conflicts",
-                "resolving": "Resolving…",
-                "resolveError": "Failed to resolve conflicts",
-                "discard": "Discard branch",
-                "discardConfirm": "Discard this Task's branch? All unmerged changes on the branch will be permanently lost. This cannot be undone.",
-                "discardConfirmMultiRepo": "Discard this Task's branches in {count} repositories? Every unmerged change is permanently lost, and any pull request still open on those branches is closed. This cannot be undone.",
-                "discardError": "Failed to discard branch",
-                "isolationLabel": "Task isolation",
-                "isolationDescription": "Override the Work-level isolation setting for this Task. When off, agents work directly against the Work's repositories.",
-                "isolationInherit": "Inherit from Work",
-                "isolationOn": "On — isolated branch",
-                "isolationOff": "Off — work directly",
-                "isolationSaveError": "Failed to update isolation override",
-                "linkedPullRequests": "Also in",
-                "linkedPrPushed": "branch pushed, no pull request yet",
-                "linkedPrFailed": "branch pushed; opening the pull request failed",
-                "linkedPrRefused": "refused by an App Work's change rules",
-                "linkedPrRefusedDoNotMerge": "This pull request now carries a change those rules refuse. Do not merge it as it stands.",
-                "linkedPrNeedsAttention": "needs attention",
-                "guardRefusalTitle": "An App Work's change guard blocked this branch"
+                "section": "Гілка",
+                "branch": "Гілка",
+                "copy": "Скопіювати назву гілки",
+                "copied": "Скопійовано",
+                "baseSha": "Початковий коміт",
+                "state": "Стан",
+                "pullRequest": "Пул-реквест",
+                "openPr": "Відкрити PR",
+                "conflictTitle": "Ця гілка має конфлікти злиття",
+                "resolve": "Розв’язати конфлікти",
+                "resolving": "Розв’язання…",
+                "resolveError": "Не вдалося розв’язати конфлікти",
+                "discard": "Відкинути гілку",
+                "discardConfirm": "Відкинути гілку цього завдання? Усі незлиті зміни в цій гілці буде назавжди втрачено. Цю дію не можна скасувати.",
+                "discardConfirmMultiRepo": "Відкинути гілки цього завдання в усіх репозиторіях ({count})? Усі незлиті зміни буде назавжди втрачено, а всі ще відкриті пул-реквести цих гілок буде закрито. Цю дію не можна скасувати.",
+                "discardError": "Не вдалося відкинути гілку",
+                "isolationLabel": "Ізоляція завдань",
+                "isolationDescription": "Перевизначте для цього завдання налаштування ізоляції, задане на рівні Work. Коли ізоляцію вимкнено, агенти працюють безпосередньо в репозиторіях Work.",
+                "isolationInherit": "Успадкувати від Work",
+                "isolationOn": "Увімкнено: окрема гілка",
+                "isolationOff": "Вимкнено: працювати безпосередньо",
+                "isolationSaveError": "Не вдалося оновити налаштування ізоляції цього завдання",
+                "linkedPullRequests": "Також у",
+                "linkedPrPushed": "гілку надіслано, пул-реквесту ще немає",
+                "linkedPrFailed": "гілку надіслано; не вдалося відкрити пул-реквест",
+                "linkedPrRefused": "відхилено правилами змін в App Work",
+                "linkedPrRefusedDoNotMerge": "Цей пул-реквест тепер містить зміну, яку ці правила відхиляють. Не зливайте його в поточному вигляді.",
+                "linkedPrNeedsAttention": "потребує уваги",
+                "guardRefusalTitle": "Захист змін в App Work заблокував цю гілку"
             },
             "gateChip": {
                 "green": "Шлюз пройдено",
@@ -2856,58 +2856,58 @@
                 "none": "Немає перевірок"
             },
             "decisionConflicts": {
-                "title": "This may re-open {count} settled decision(s)",
-                "subtitle": "Your organization already recorded a call on this subject.",
-                "overlap": "Shared terms: {terms}",
-                "advisory": "Advisory only — nothing is blocked. Open a decision to read the rationale, or supersede it if the call has changed.",
+                "title": "Це може знову відкрити вже ухвалені рішення: {count}",
+                "subtitle": "Ваша організація вже записала рішення з цієї теми.",
+                "overlap": "Спільні терміни: {terms}",
+                "advisory": "Це лише попередження, нічого не заблоковано. Відкрийте рішення, щоб прочитати обґрунтування, або замініть його новим, якщо позиція змінилася.",
                 "signal": {
-                    "strong": "Strong match",
-                    "moderate": "Possible match"
+                    "strong": "Сильний збіг",
+                    "moderate": "Можливий збіг"
                 }
             },
             "checks": {
-                "title": "Checks",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save",
-                "saveError": "Failed to save checks",
-                "empty": "No acceptance checks declared. This Task inherits the Work's default checks, if any.",
-                "optional": "optional",
-                "notRun": "not run yet",
-                "exit": "exit {code}",
-                "attempts": "Attempt {count}",
-                "attemptsOf": "Attempt {count} of {max}",
-                "maxAttempts": "Max gate attempts",
-                "maxAttemptsInherit": "Inherit from Work",
+                "title": "Перевірки",
+                "edit": "Редагувати",
+                "cancel": "Скасувати",
+                "save": "Зберегти",
+                "saveError": "Не вдалося зберегти перевірки",
+                "empty": "Приймальних перевірок не задано. Це завдання успадковує типові перевірки Work, якщо вони є.",
+                "optional": "необов’язкова",
+                "notRun": "ще не запускалася",
+                "exit": "код виходу {code}",
+                "attempts": "Спроба {count}",
+                "attemptsOf": "Спроба {count} з {max}",
+                "maxAttempts": "Максимум спроб шлюзу",
+                "maxAttemptsInherit": "Успадкувати від Work",
                 "result": {
-                    "green": "Passed",
-                    "red": "Failed",
-                    "timeout": "Timeout",
-                    "error": "Error",
-                    "notAdmitted": "Not admitted",
-                    "missingTool": "Error — a tool this check needs is missing on this machine"
+                    "green": "Пройдено",
+                    "red": "Не пройдено",
+                    "timeout": "Час вичерпано",
+                    "error": "Помилка",
+                    "notAdmitted": "Не допущено",
+                    "missingTool": "Помилка: на цій машині бракує інструмента, потрібного для цієї перевірки"
                 }
             },
             "checksEditor": {
-                "empty": "No checks yet. Add a command whose exit code decides green or red.",
-                "name": "Name",
-                "namePlaceholder": "e.g. Build",
-                "id": "Id",
-                "kind": "Kind",
-                "command": "Command",
-                "commandPlaceholder": "e.g. pnpm build",
-                "timeout": "Timeout (s)",
-                "required": "Required",
-                "remove": "Remove",
-                "addCheck": "Add check",
-                "tooManyChecks": "A Task can have at most {max} checks; this one has {count}. Remove some, then save.",
-                "commandTooLong": "The command of the check “{name}” is {length} characters long; a check command can be at most {max} characters.",
+                "empty": "Перевірок ще немає. Додайте команду, код виходу якої визначає зелений або червоний результат.",
+                "name": "Назва",
+                "namePlaceholder": "напр. Збірка",
+                "id": "ID",
+                "kind": "Тип",
+                "command": "Команда",
+                "commandPlaceholder": "напр. pnpm build",
+                "timeout": "Ліміт часу (с)",
+                "required": "Обов’язкова",
+                "remove": "Видалити",
+                "addCheck": "Додати перевірку",
+                "tooManyChecks": "Максимум перевірок в одному завданні: {max}, а в цьому: {count}. Видаліть зайві та збережіть.",
+                "commandTooLong": "Довжина команди перевірки «{name}» у символах: {length}. Максимум для команди перевірки: {max}.",
                 "kinds": {
-                    "build": "Build",
-                    "test": "Test",
-                    "lint": "Lint",
-                    "typecheck": "Type check",
-                    "custom": "Custom"
+                    "build": "Збірка",
+                    "test": "Тест",
+                    "lint": "Лінтинг",
+                    "typecheck": "Перевірка типів",
+                    "custom": "Власна"
                 }
             },
             "planning": {
@@ -2925,34 +2925,34 @@
                 "overdue": "Прострочено · {date}"
             },
             "schedule": {
-                "section": "Schedule",
-                "modeOnce": "Run once",
-                "modeScheduled": "Scheduled",
-                "modeRecurring": "Recurring",
-                "onceHint": "This Task runs when it is dispatched — there is no schedule.",
-                "scheduledHint": "Run this Task once, automatically, at the time you pick.",
-                "recurringHint": "Spawn a fresh instance of this Task on a repeating cadence.",
-                "runAt": "Run at",
-                "save": "Schedule",
-                "unschedule": "Remove schedule",
-                "scheduleError": "Failed to schedule this Task",
-                "unscheduleError": "Failed to remove the schedule",
-                "errorInvalidDate": "Pick a valid date and time.",
-                "errorPastDate": "Pick a time in the future.",
-                "armedFor": "Armed for {at}",
-                "firedAt": "Dispatched at {at}",
-                "stillScheduled": "Still scheduled for {at}",
-                "recurringConflict": "This Task is a recurring template. Stop the recurrence before scheduling a one-shot run."
+                "section": "Розклад",
+                "modeOnce": "Запустити один раз",
+                "modeScheduled": "Заплановане",
+                "modeRecurring": "Повторюване",
+                "onceHint": "Це завдання виконується, коли його запускають. Розкладу немає.",
+                "scheduledHint": "Запустіть це завдання один раз, автоматично, у вибраний час.",
+                "recurringHint": "Створюйте новий екземпляр цього завдання із заданою періодичністю.",
+                "runAt": "Час запуску",
+                "save": "Запланувати",
+                "unschedule": "Видалити розклад",
+                "scheduleError": "Не вдалося запланувати це завдання",
+                "unscheduleError": "Не вдалося видалити розклад",
+                "errorInvalidDate": "Виберіть дійсні дату й час.",
+                "errorPastDate": "Виберіть час у майбутньому.",
+                "armedFor": "Запуск призначено на {at}",
+                "firedAt": "Запущено: {at}",
+                "stillScheduled": "Досі заплановано на {at}",
+                "recurringConflict": "Це завдання є повторюваним шаблоном. Зупиніть повторення, перш ніж планувати одноразовий запуск."
             },
             "subtasks": {
-                "section": "Sub-tasks",
-                "empty": "No sub-tasks yet.",
-                "add": "Add",
-                "addPlaceholder": "Add a sub-task…",
-                "addError": "Failed to add the sub-task",
-                "approvalPending": "Approval",
-                "approvalCleared": "Approved",
-                "approvalCount": "{approved} of {total} approvers signed off"
+                "section": "Підзавдання",
+                "empty": "Підзавдань ще немає.",
+                "add": "Додати",
+                "addPlaceholder": "Додати підзавдання…",
+                "addError": "Не вдалося додати підзавдання",
+                "approvalPending": "Схвалення",
+                "approvalCleared": "Схвалено",
+                "approvalCount": "Схвалень: {approved} з {total}"
             },
             "activity": {
                 "section": "Активність",
@@ -2961,14 +2961,14 @@
                 "truncated": "Показано записів: {shown} з {total}"
             },
             "templates": {
-                "workflowsSection": "My workflows",
-                "workflowsEmpty": "No workflow templates yet.",
-                "useInNewTask": "Use in a new Task",
-                "stepCount": "{count} steps",
-                "delete": "Delete template",
-                "deleteConfirm": "Delete the workflow template “{name}”? Tasks already created from it are kept.",
-                "deleteError": "Failed to delete the template",
-                "requiresApproval": "Requires approval"
+                "workflowsSection": "Мої робочі процеси",
+                "workflowsEmpty": "Шаблонів робочих процесів ще немає.",
+                "useInNewTask": "Використати в новому завданні",
+                "stepCount": "Кроків: {count}",
+                "delete": "Видалити шаблон",
+                "deleteConfirm": "Видалити шаблон робочого процесу «{name}»? Уже створені за ним завдання збережуться.",
+                "deleteError": "Не вдалося видалити шаблон",
+                "requiresApproval": "Потребує схвалення"
             },
             "extraRepos": {
                 "loading": "Завантаження репозиторіїв…",
@@ -2977,16 +2977,16 @@
                 "emptyLink": "Додайте його в розділі «Налаштування → Репозиторії»"
             },
             "proposeUpstream": {
-                "action": "Propose upstream",
-                "theUpstream": "the upstream project",
-                "yourFork": "your fork",
-                "notAvailableYet": "This change can be proposed upstream, but preparing an upstream pull request isn't available yet.",
-                "unavailable": "This Task can't be proposed upstream right now.",
-                "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
+                "action": "Запропонувати у вихідний проєкт",
+                "theUpstream": "вихідний проєкт",
+                "yourFork": "ваш форк",
+                "notAvailableYet": "Цю зміну можна запропонувати у вихідний проєкт, але підготовка пул-реквесту до нього ще недоступна.",
+                "unavailable": "Зараз це завдання не можна запропонувати у вихідний проєкт.",
+                "privateCopy": "Приватна копія не пов’язана на GitHub з оригіналом ({upstream}), тому не може пропонувати туди пул-реквести. Щоб зробити внесок, використайте форк.",
+                "activeProposal": "Це завдання вже має пропозицію. Відкрийте її, а не починайте нову.",
                 "limits": {
                     "openPerUpstream": "У вас уже є {count, plural, one {# відкритий пул-реквест} few {# відкриті пул-реквести} many {# відкритих пул-реквестів} other {# відкритого пул-реквесту}} у {upstream}.",
-                    "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
+                    "window": "Поки що цей ліміт вичерпано (ліміт: {count} на 24 години). Наступна можливість: {time}."
                 }
             },
             "delivery": {
@@ -3098,8 +3098,8 @@
                 }
             },
             "appRules": {
-                "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox.",
-                "allowOnThisMachine": "Allow on this machine"
+                "containmentDowngrade": "Ця машина виконує зміни застосунку без ізольованого домашнього каталогу. Дозвольте це один раз або запустіть завдання в ізольованій пісочниці.",
+                "allowOnThisMachine": "Дозволити на цій машині"
             },
             "runMenu": {
                 "run": "Запустити",
@@ -3122,32 +3122,32 @@
                 "refusedFallback": "Запуск не розпочався."
             },
             "deliveryPosts": {
-                "runStarted": "Run started.",
-                "prOpened": "Opened pull request #{number}.",
-                "checksPassed": "Checks passed.",
-                "checksFailed": "Checks failed: {names}.",
-                "checksFailedUnnamed": "Checks failed.",
-                "merged": "Merged into {branch}.",
-                "mergedNoBranch": "Merged.",
-                "buildStarted": "Build #{number} started.",
-                "buildStartedUnnumbered": "Build started.",
-                "buildSucceeded": "Build #{number} succeeded.",
-                "buildSucceededUnnumbered": "Build succeeded.",
-                "buildFailed": "Build #{number} failed: {reason}.",
-                "buildFailedUnnumbered": "Build failed: {reason}.",
-                "buildFailedNoReason": "Build #{number} failed.",
-                "buildFailedUnnumberedNoReason": "Build failed.",
-                "deploying": "Deploying.",
-                "live": "Live at {url}.",
-                "liveNoUrl": "Live.",
-                "deployFailed": "Deployment failed: {outcome}.",
-                "followUpOpened": "Opened follow-up {taskSlug}.",
-                "closedWithoutDeploy": "Closed without deploying.",
-                "answerSent": "Sent to @{slug} as the answer to its question.",
-                "answerSentUnnamed": "Sent to the agent as the answer to its question.",
-                "answerRecorded": "Recorded as your answer to the question, but it did not reach a run. Resume the run to continue.",
-                "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
-                "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox."
+                "runStarted": "Запуск розпочато.",
+                "prOpened": "Відкрито пул-реквест #{number}.",
+                "checksPassed": "Перевірки пройдено.",
+                "checksFailed": "Перевірки не пройдено: {names}.",
+                "checksFailedUnnamed": "Перевірки не пройдено.",
+                "merged": "Злито в {branch}.",
+                "mergedNoBranch": "Злито.",
+                "buildStarted": "Збірку #{number} розпочато.",
+                "buildStartedUnnumbered": "Збірку розпочато.",
+                "buildSucceeded": "Збірка #{number} успішна.",
+                "buildSucceededUnnumbered": "Збірка успішна.",
+                "buildFailed": "Збірка #{number} не вдалася: {reason}.",
+                "buildFailedUnnumbered": "Збірка не вдалася: {reason}.",
+                "buildFailedNoReason": "Збірка #{number} не вдалася.",
+                "buildFailedUnnumberedNoReason": "Збірка не вдалася.",
+                "deploying": "Триває розгортання.",
+                "live": "Працює за адресою {url}.",
+                "liveNoUrl": "Працює.",
+                "deployFailed": "Розгортання не вдалося: {outcome}.",
+                "followUpOpened": "Відкрито подальше завдання {taskSlug}.",
+                "closedWithoutDeploy": "Закрито без розгортання.",
+                "answerSent": "Надіслано @{slug} як відповідь на поставлене запитання.",
+                "answerSentUnnamed": "Надіслано агенту як відповідь на його запитання.",
+                "answerRecorded": "Записано як вашу відповідь на запитання, але до запуску вона не дійшла. Відновіть запуск, щоб продовжити.",
+                "answerRoutingFailed": "Збережено, але надіслати це в запуск як відповідь на запитання не вдалося. Перевірте запитання у «Вхідних» і дайте відповідь там, якщо воно ще відкрите.",
+                "answerTooLong": "Збережено, але не надіслано як відповідь на запитання: довжина перевищує ліміт у символах ({limit}). Скоротіть текст і надішліть ще раз або дайте відповідь у «Вхідних»."
             }
         },
         "skillsPage": {
@@ -4702,7 +4702,7 @@
                 "taskAssigned": "<b>{actor}</b>: завдання призначено",
                 "taskBlockerAdded": "<b>{actor}</b>: додано блокування завдання",
                 "taskBlockerRemoved": "<b>{actor}</b>: знято блокування завдання",
-                "taskTransitioned": "<b>{actor}</b>: статус завдання змінено на {to, select, backlog {«Чернетки»} todo {«До виконання»} in_progress {«Виконується»} in_review {«На розгляді»} blocked {«Заблоковано»} done {«Виконано»} cancelled {«Скасовано»} other {новий}}",
+                "taskTransitioned": "<b>{actor}</b>: статус завдання змінено на {to, select, backlog {«Беклог»} todo {«До виконання»} in_progress {«Виконується»} in_review {«На розгляді»} blocked {«Заблоковано»} done {«Виконано»} cancelled {«Скасовано»} other {новий}}",
                 "taskCommented": "<b>{actor}</b>: додано коментар до завдання",
                 "taskCompleted": "<b>{actor}</b>: завдання завершено",
                 "taskMerged": "<b>{actor}</b>: злито {hasPrNumber, select, yes {пул-реквест #{prNumber}} other {пул-реквест}} для завдання",
@@ -7121,7 +7121,7 @@
                     "buildFailed": "Запущено, бо зі злитим Spec застосунок не зібрався або не запустився."
                 },
                 "status": {
-                    "backlog": "Чернетки",
+                    "backlog": "Беклог",
                     "todo": "До виконання",
                     "inProgress": "Виконується",
                     "inReview": "На розгляді",
@@ -13539,7 +13539,7 @@
             },
             "autoStart": {
                 "always": "Запускати автоматично",
-                "manual": "Залишати в чернетках"
+                "manual": "Залишати в беклозі"
             },
             "detail": {
                 "title": "Тригер",
@@ -13790,17 +13790,17 @@
             "cadence": "інтервал: {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Завдання",
+            "add": "Додати",
+            "viewAll": "Переглянути всі ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "Ще немає завдань.",
+                "subtitle": "Створіть перше, щоб почати відстежувати роботу."
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "Перемкнути вигляд завдань",
+                "list": "Вигляд списком",
+                "cards": "Вигляд картками"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13847,35 +13847,35 @@
             "dismiss": "Закрити"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "Раннер",
+            "ariaLabel": "Локальні раннери: онлайн {online} з {total}",
+            "count": "Онлайн {online} з {total}",
+            "popoverTitle": "Локальні раннери",
+            "refreshNow": "Оновити зараз",
+            "refreshCaption": "Оновлюється кожні {seconds} с",
+            "manage": "Керувати раннерами",
+            "staleWarning": "Не вдалося оновити. Показано останній відомий стан.",
+            "loadUnavailable": "Дані про активність завдань тимчасово недоступні.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "Працює",
+                "busy": "Зайнятий",
+                "offline": "Офлайн",
+                "none": "Немає"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "Онлайн",
+                "busy": "Зайнятий",
+                "offline": "Офлайн",
+                "paused": "Призупинено",
+                "disabled": "Вимкнено",
+                "enrolling": "Реєструється"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "Останній сигнал активності",
+                "daemonVersion": "Демон",
+                "cliVersion": "CLI агента",
+                "diskFree": "Вільно на диску",
+                "notInstalled": "Не встановлено"
             },
             "relative": {
                 "second": "{value} с тому",
@@ -15344,7 +15344,7 @@
         "githubTrigger": {
             "preset": {
                 "button": "GitHub: усе для мене",
-                "created": "Тригер створено: запити на перевірку, призначення та ваші пул-реквести тепер стають завданнями у списку «Чернетки».",
+                "created": "Тригер створено: запити на перевірку, призначення та ваші пул-реквести тепер стають завданнями у списку «Беклог».",
                 "failed": "Не вдалося створити тригер GitHub."
             },
             "aboutMe": {

@@ -1185,7 +1185,7 @@
                 "appWorkPlaceholder": "Bir App Work seçin",
                 "noAppWorks": "Henüz bir App Work’ünüz yok. Önce Works’ten bir tane ekleyin.",
                 "summary": "Her pazartesi 08:00 UTC · haftada en fazla {count} iş · çalıştırma başına {amount}",
-                "backlogNote": "Yeni işler Backlog’da onayınızı bekler.",
+                "backlogNote": "Yeni Görevler Bekleyenler’de onayınızı bekler.",
                 "suggestedGoals": "Önerilen hedefler (taslak olarak oluşturulur):",
                 "rules": "Önerilen uygulama kuralları: şema değişikliklerini bir kişi birleştirir, en fazla {lines} satırlık PR’lar",
                 "proposeRules": "Bu kuralları öner",
@@ -2515,7 +2515,7 @@
                 "addExisting": "Mevcut olanı ekle",
                 "newTask": "Yeni Görev",
                 "assignTitle": "Mevcut bir Görev ekle",
-                "assignSubtitle": "Yenisini oluşturmak yerine biriktirme listenizden bir Görev seçin.",
+                "assignSubtitle": "Yenisini oluşturmak yerine Bekleyenler’den bir Görev seçin.",
                 "assignSearchPlaceholder": "Görev ara…",
                 "assignSearchLabel": "Görev ara",
                 "assignLoading": "Görevler yükleniyor…",
@@ -2727,12 +2727,12 @@
                 "dayOfMonth": "Ayın günü",
                 "timezone": "Zaman dilimi",
                 "save": "Zamanlamayı kaydet",
-                "cron": "Cron expression",
-                "cronHint": "Five fields: minute hour day-of-month month day-of-week, evaluated in UTC. Examples: “0 9 * * 1” Mondays at 09:00, “*/15 * * * *” every 15 minutes, “0 0 1 * *” the 1st of each month.",
-                "errorPickWeekday": "Pick at least one weekday.",
-                "errorTimeRequired": "Pick a time of day: the schedule runs at that time in its time zone.",
-                "errorInvalidRule": "A valid recurrence rule is required.",
-                "errorInvalidCron": "A cron expression needs exactly 5 fields.",
+                "cron": "Cron ifadesi",
+                "cronHint": "Beş alan: dakika, saat, ayın günü, ay, haftanın günü. UTC saatine göre değerlendirilir. Örnekler: “0 9 * * 1” pazartesileri 09:00’da, “*/15 * * * *” 15 dakikada bir, “0 0 1 * *” her ayın 1’inde.",
+                "errorPickWeekday": "Haftanın en az bir gününü seçin.",
+                "errorTimeRequired": "Bir saat seçin: zamanlama, kendi saat dilimine göre o saatte çalışır.",
+                "errorInvalidRule": "Geçerli bir yineleme kuralı gerekli.",
+                "errorInvalidCron": "Bir cron ifadesinde tam olarak 5 alan olmalıdır.",
                 "frequency": "Sıklık",
                 "endsAt": "Bitiş (isteğe bağlı)",
                 "maxOccurrences": "Maks. tekrar (isteğe bağlı)",
@@ -2753,7 +2753,7 @@
                 "saveError": "Zamanlama kaydedilemedi"
             },
             "status": {
-                "backlog": "Yapılacaklar",
+                "backlog": "Bekleyenler",
                 "todo": "Yapılacak",
                 "in_progress": "Devam ediyor",
                 "in_review": "İncelemede",
@@ -2792,8 +2792,8 @@
                 "diffUnknown": "± değişiklikler",
                 "priorityTooltip": "Öncelik: {label}",
                 "emptyBoardTitle": "Henüz hiç Görev yok.",
-                "emptyBoardBody": "Görev, bir Ajana verdiğiniz veya kendiniz üstlendiğiniz bir iştir. Oluşturduğunuz Görev “Yapılacaklar” sütununa düşer ve çalıştırılmaya hazır bekler.",
-                "emptyBacklog": "Yapılacaklar sütunu boş.",
+                "emptyBoardBody": "Görev, bir Ajana verdiğiniz veya kendiniz üstlendiğiniz bir iştir. Oluşturduğunuz Görev “Bekleyenler” sütununa düşer ve çalıştırılmaya hazır bekler.",
+                "emptyBacklog": "Bekleyenler sütunu boş.",
                 "emptyTodo": "Sırada Görev yok.",
                 "emptyInProgress": "Devam eden Görev yok.",
                 "emptyInReview": "İncelenecek Görev yok.",
@@ -2808,46 +2808,46 @@
                 "errorOpenTable": "Bunun yerine Tablo görünümünü aç",
                 "columnErrorTitle": "Bu sütun yüklenemedi.",
                 "transitionFailed": "Bu Görev taşınamadı.",
-                "dropRefusedCancelled": "İptal edilen bir Görev yalnızca “Yapılacaklar” veya “Yapılacak” sütununda yeniden açılabilir."
+                "dropRefusedCancelled": "İptal edilen bir Görev yalnızca “Bekleyenler” veya “Yapılacak” sütununda yeniden açılabilir."
             },
             "runChip": {
-                "queued": "Queued",
-                "running": "Running",
-                "completed": "Completed",
-                "failed": "Failed",
-                "cancelled": "Cancelled",
-                "tokens": "{count} tokens"
+                "queued": "Sırada",
+                "running": "Çalışıyor",
+                "completed": "Tamamlandı",
+                "failed": "Başarısız",
+                "cancelled": "İptal edildi",
+                "tokens": "Token: {count}"
             },
             "branch": {
-                "section": "Branch",
-                "branch": "Branch",
-                "copy": "Copy branch name",
-                "copied": "Copied",
-                "baseSha": "Base",
-                "state": "State",
+                "section": "Dal",
+                "branch": "Dal",
+                "copy": "Dal adını kopyala",
+                "copied": "Kopyalandı",
+                "baseSha": "Temel",
+                "state": "Durum",
                 "pullRequest": "Pull request",
-                "openPr": "Open PR",
-                "conflictTitle": "This branch has merge conflicts",
-                "resolve": "Resolve conflicts",
-                "resolving": "Resolving…",
-                "resolveError": "Failed to resolve conflicts",
-                "discard": "Discard branch",
-                "discardConfirm": "Discard this Task's branch? All unmerged changes on the branch will be permanently lost. This cannot be undone.",
-                "discardConfirmMultiRepo": "Discard this Task's branches in {count} repositories? Every unmerged change is permanently lost, and any pull request still open on those branches is closed. This cannot be undone.",
-                "discardError": "Failed to discard branch",
-                "isolationLabel": "Task isolation",
-                "isolationDescription": "Override the Work-level isolation setting for this Task. When off, agents work directly against the Work's repositories.",
-                "isolationInherit": "Inherit from Work",
-                "isolationOn": "On — isolated branch",
-                "isolationOff": "Off — work directly",
-                "isolationSaveError": "Failed to update isolation override",
-                "linkedPullRequests": "Also in",
-                "linkedPrPushed": "branch pushed, no pull request yet",
-                "linkedPrFailed": "branch pushed; opening the pull request failed",
-                "linkedPrRefused": "refused by an App Work's change rules",
-                "linkedPrRefusedDoNotMerge": "This pull request now carries a change those rules refuse. Do not merge it as it stands.",
-                "linkedPrNeedsAttention": "needs attention",
-                "guardRefusalTitle": "An App Work's change guard blocked this branch"
+                "openPr": "Pull request’i aç",
+                "conflictTitle": "Bu dalda birleştirme çakışmaları var",
+                "resolve": "Çakışmaları çöz",
+                "resolving": "Çözülüyor…",
+                "resolveError": "Çakışmalar çözülemedi",
+                "discard": "Dalı at",
+                "discardConfirm": "Bu Görevin dalı atılsın mı? Daldaki birleştirilmemiş tüm değişiklikler kalıcı olarak kaybolur. Bu işlem geri alınamaz.",
+                "discardConfirmMultiRepo": "Bu Görevin {count} depodaki dalları atılsın mı? Birleştirilmemiş her değişiklik kalıcı olarak kaybolur ve bu dallarda hâlâ açık olan tüm pull request’ler kapatılır. Bu işlem geri alınamaz.",
+                "discardError": "Dal atılamadı",
+                "isolationLabel": "Görev yalıtımı",
+                "isolationDescription": "Bu Görev için Work düzeyindeki yalıtım ayarını geçersiz kılın. Kapalıyken ajanlar doğrudan Work’ün depoları üzerinde çalışır.",
+                "isolationInherit": "Work’ten devral",
+                "isolationOn": "Açık: yalıtılmış dal",
+                "isolationOff": "Kapalı: doğrudan çalışma",
+                "isolationSaveError": "Yalıtım ayarı güncellenemedi",
+                "linkedPullRequests": "Şu depolarda da",
+                "linkedPrPushed": "dal push edildi, henüz pull request yok",
+                "linkedPrFailed": "dal push edildi; pull request açılamadı",
+                "linkedPrRefused": "bir App Work’ün değişiklik kuralları reddetti",
+                "linkedPrRefusedDoNotMerge": "Bu pull request artık o kuralların reddettiği bir değişiklik içeriyor. Bu hâliyle birleştirmeyin.",
+                "linkedPrNeedsAttention": "ilgi gerekiyor",
+                "guardRefusalTitle": "Bir App Work’ün değişiklik koruması bu dalı engelledi"
             },
             "gateChip": {
                 "green": "Kapı geçildi",
@@ -2856,58 +2856,58 @@
                 "none": "Kontrol yok"
             },
             "decisionConflicts": {
-                "title": "This may re-open {count} settled decision(s)",
-                "subtitle": "Your organization already recorded a call on this subject.",
-                "overlap": "Shared terms: {terms}",
-                "advisory": "Advisory only — nothing is blocked. Open a decision to read the rationale, or supersede it if the call has changed.",
+                "title": "Bu, kesinleşmiş {count} kararı yeniden açabilir",
+                "subtitle": "Kuruluşunuz bu konuda daha önce bir karar kaydetmiş.",
+                "overlap": "Ortak terimler: {terms}",
+                "advisory": "Yalnızca bilgi amaçlıdır, hiçbir şey engellenmez. Gerekçesini okumak için bir kararı açın veya görüş değiştiyse yerine yeni bir karar koyun.",
                 "signal": {
-                    "strong": "Strong match",
-                    "moderate": "Possible match"
+                    "strong": "Güçlü eşleşme",
+                    "moderate": "Olası eşleşme"
                 }
             },
             "checks": {
-                "title": "Checks",
-                "edit": "Edit",
-                "cancel": "Cancel",
-                "save": "Save",
-                "saveError": "Failed to save checks",
-                "empty": "No acceptance checks declared. This Task inherits the Work's default checks, if any.",
-                "optional": "optional",
-                "notRun": "not run yet",
-                "exit": "exit {code}",
-                "attempts": "Attempt {count}",
-                "attemptsOf": "Attempt {count} of {max}",
-                "maxAttempts": "Max gate attempts",
-                "maxAttemptsInherit": "Inherit from Work",
+                "title": "Kontroller",
+                "edit": "Düzenle",
+                "cancel": "İptal",
+                "save": "Kaydet",
+                "saveError": "Kontroller kaydedilemedi",
+                "empty": "Kabul kontrolü tanımlanmamış. Bu Görev, varsa Work’ün varsayılan kontrollerini devralır.",
+                "optional": "isteğe bağlı",
+                "notRun": "henüz çalışmadı",
+                "exit": "çıkış kodu {code}",
+                "attempts": "Deneme {count}",
+                "attemptsOf": "Deneme {count} / {max}",
+                "maxAttempts": "En fazla kapı denemesi",
+                "maxAttemptsInherit": "Work’ten devral",
                 "result": {
-                    "green": "Passed",
-                    "red": "Failed",
-                    "timeout": "Timeout",
-                    "error": "Error",
-                    "notAdmitted": "Not admitted",
-                    "missingTool": "Error — a tool this check needs is missing on this machine"
+                    "green": "Geçti",
+                    "red": "Başarısız",
+                    "timeout": "Zaman aşımı",
+                    "error": "Hata",
+                    "notAdmitted": "Kabul edilmedi",
+                    "missingTool": "Hata: bu kontrol için gereken bir araç bu makinede yok"
                 }
             },
             "checksEditor": {
-                "empty": "No checks yet. Add a command whose exit code decides green or red.",
-                "name": "Name",
-                "namePlaceholder": "e.g. Build",
-                "id": "Id",
-                "kind": "Kind",
-                "command": "Command",
-                "commandPlaceholder": "e.g. pnpm build",
-                "timeout": "Timeout (s)",
-                "required": "Required",
-                "remove": "Remove",
-                "addCheck": "Add check",
-                "tooManyChecks": "A Task can have at most {max} checks; this one has {count}. Remove some, then save.",
-                "commandTooLong": "The command of the check “{name}” is {length} characters long; a check command can be at most {max} characters.",
+                "empty": "Henüz kontrol yok. Çıkış kodu sonucun yeşil mi kırmızı mı olacağını belirleyen bir komut ekleyin.",
+                "name": "Ad",
+                "namePlaceholder": "örn. Derleme",
+                "id": "Kimlik",
+                "kind": "Tür",
+                "command": "Komut",
+                "commandPlaceholder": "örn. pnpm build",
+                "timeout": "Zaman aşımı (sn)",
+                "required": "Zorunlu",
+                "remove": "Kaldır",
+                "addCheck": "Kontrol ekle",
+                "tooManyChecks": "Bir Görevde en fazla {max} kontrol olabilir; bu Görevde {count} kontrol var. Bazılarını kaldırıp kaydedin.",
+                "commandTooLong": "“{name}” kontrolünün komutu {length} karakter uzunluğunda; bir kontrol komutu en fazla {max} karakter olabilir.",
                 "kinds": {
-                    "build": "Build",
+                    "build": "Derleme",
                     "test": "Test",
                     "lint": "Lint",
-                    "typecheck": "Type check",
-                    "custom": "Custom"
+                    "typecheck": "Tür denetimi",
+                    "custom": "Özel"
                 }
             },
             "planning": {
@@ -2925,34 +2925,34 @@
                 "overdue": "Gecikti · {date}"
             },
             "schedule": {
-                "section": "Schedule",
-                "modeOnce": "Run once",
-                "modeScheduled": "Scheduled",
-                "modeRecurring": "Recurring",
-                "onceHint": "This Task runs when it is dispatched — there is no schedule.",
-                "scheduledHint": "Run this Task once, automatically, at the time you pick.",
-                "recurringHint": "Spawn a fresh instance of this Task on a repeating cadence.",
-                "runAt": "Run at",
-                "save": "Schedule",
-                "unschedule": "Remove schedule",
-                "scheduleError": "Failed to schedule this Task",
-                "unscheduleError": "Failed to remove the schedule",
-                "errorInvalidDate": "Pick a valid date and time.",
-                "errorPastDate": "Pick a time in the future.",
-                "armedFor": "Armed for {at}",
-                "firedAt": "Dispatched at {at}",
-                "stillScheduled": "Still scheduled for {at}",
-                "recurringConflict": "This Task is a recurring template. Stop the recurrence before scheduling a one-shot run."
+                "section": "Zamanlama",
+                "modeOnce": "Bir kez çalıştır",
+                "modeScheduled": "Zamanlanmış",
+                "modeRecurring": "Tekrarlayan",
+                "onceHint": "Bu Görev başlatıldığında çalışır. Zamanlaması yoktur.",
+                "scheduledHint": "Bu Görevi seçtiğiniz zamanda bir kez, otomatik olarak çalıştırın.",
+                "recurringHint": "Düzenli aralıklarla bu Görevin yeni bir kopyasını oluşturun.",
+                "runAt": "Çalışma zamanı",
+                "save": "Zamanla",
+                "unschedule": "Zamanlamayı kaldır",
+                "scheduleError": "Bu Görev zamanlanamadı",
+                "unscheduleError": "Zamanlama kaldırılamadı",
+                "errorInvalidDate": "Geçerli bir tarih ve saat seçin.",
+                "errorPastDate": "Gelecekte bir zaman seçin.",
+                "armedFor": "Başlangıç zamanı: {at}",
+                "firedAt": "Başlatıldı: {at}",
+                "stillScheduled": "Hâlâ zamanlanmış: {at}",
+                "recurringConflict": "Bu Görev tekrarlayan bir şablon. Tek seferlik bir çalıştırma zamanlamadan önce tekrarlamayı durdurun."
             },
             "subtasks": {
-                "section": "Sub-tasks",
-                "empty": "No sub-tasks yet.",
-                "add": "Add",
-                "addPlaceholder": "Add a sub-task…",
-                "addError": "Failed to add the sub-task",
-                "approvalPending": "Approval",
-                "approvalCleared": "Approved",
-                "approvalCount": "{approved} of {total} approvers signed off"
+                "section": "Alt görevler",
+                "empty": "Henüz alt görev yok.",
+                "add": "Ekle",
+                "addPlaceholder": "Alt görev ekle…",
+                "addError": "Alt görev eklenemedi",
+                "approvalPending": "Onay bekliyor",
+                "approvalCleared": "Onaylandı",
+                "approvalCount": "{total} onaylayandan {approved} kişi onay verdi"
             },
             "activity": {
                 "section": "Aktivite",
@@ -2961,14 +2961,14 @@
                 "truncated": "{total} girdiden {shown} tanesi gösteriliyor"
             },
             "templates": {
-                "workflowsSection": "My workflows",
-                "workflowsEmpty": "No workflow templates yet.",
-                "useInNewTask": "Use in a new Task",
-                "stepCount": "{count} steps",
-                "delete": "Delete template",
-                "deleteConfirm": "Delete the workflow template “{name}”? Tasks already created from it are kept.",
-                "deleteError": "Failed to delete the template",
-                "requiresApproval": "Requires approval"
+                "workflowsSection": "İş akışlarım",
+                "workflowsEmpty": "Henüz iş akışı şablonu yok.",
+                "useInNewTask": "Yeni bir Görevde kullan",
+                "stepCount": "{count} adım",
+                "delete": "Şablonu sil",
+                "deleteConfirm": "“{name}” iş akışı şablonu silinsin mi? Bu şablondan oluşturulmuş Görevler korunur.",
+                "deleteError": "Şablon silinemedi",
+                "requiresApproval": "Onay gerektirir"
             },
             "extraRepos": {
                 "loading": "Depolar yükleniyor…",
@@ -2977,16 +2977,16 @@
                 "emptyLink": "Ayarlar → Depolar bölümünden bir tane ekleyin"
             },
             "proposeUpstream": {
-                "action": "Propose upstream",
-                "theUpstream": "the upstream project",
-                "yourFork": "your fork",
-                "notAvailableYet": "This change can be proposed upstream, but preparing an upstream pull request isn't available yet.",
-                "unavailable": "This Task can't be proposed upstream right now.",
-                "privateCopy": "A private copy isn't connected to {upstream} on GitHub, so it can't propose pull requests there. Use a fork to contribute.",
-                "activeProposal": "This Task already has a proposal. Open it instead of starting another.",
+                "action": "Kaynak projeye öner",
+                "theUpstream": "kaynak proje",
+                "yourFork": "çatalınız",
+                "notAvailableYet": "Bu değişiklik kaynak projeye önerilebilir, ancak kaynak proje için pull request hazırlama henüz kullanılamıyor.",
+                "unavailable": "Bu Görev şu anda kaynak projeye önerilemiyor.",
+                "privateCopy": "Özel kopya, GitHub’da {upstream} ile bağlantılı değildir, bu yüzden oraya pull request öneremez. Katkıda bulunmak için bir çatal kullanın.",
+                "activeProposal": "Bu Görevin zaten bir önerisi var. Yeni bir tane başlatmak yerine onu açın.",
                 "limits": {
-                    "openPerUpstream": "{upstream} üzerinde zaten {count, plural, one {# açık pull request} other {# açık pull request}} var.",
-                    "window": "You've reached this limit for now (limit: {count} per 24 hours). Next one available at {time}."
+                    "openPerUpstream": "{upstream} üzerinde zaten {count, plural, one {# açık pull request’iniz} other {# açık pull request’iniz}} var.",
+                    "window": "Şimdilik bu sınıra ulaştınız (sınır: 24 saatte {count}). Bir sonraki şu zamanda açılabilir: {time}."
                 }
             },
             "delivery": {
@@ -3098,8 +3098,8 @@
                 }
             },
             "appRules": {
-                "containmentDowngrade": "This machine runs app changes without an isolated home. Allow it once, or run this Task in an isolated sandbox.",
-                "allowOnThisMachine": "Allow on this machine"
+                "containmentDowngrade": "Bu makine, uygulama değişikliklerini yalıtılmış bir ana dizin olmadan çalıştırıyor. Buna bir kez izin verin veya bu Görevi yalıtılmış bir ortamda çalıştırın.",
+                "allowOnThisMachine": "Bu makinede izin ver"
             },
             "runMenu": {
                 "run": "Çalıştır",
@@ -3122,32 +3122,32 @@
                 "refusedFallback": "Çalıştırma başlamadı."
             },
             "deliveryPosts": {
-                "runStarted": "Run started.",
-                "prOpened": "Opened pull request #{number}.",
-                "checksPassed": "Checks passed.",
-                "checksFailed": "Checks failed: {names}.",
-                "checksFailedUnnamed": "Checks failed.",
-                "merged": "Merged into {branch}.",
-                "mergedNoBranch": "Merged.",
-                "buildStarted": "Build #{number} started.",
-                "buildStartedUnnumbered": "Build started.",
-                "buildSucceeded": "Build #{number} succeeded.",
-                "buildSucceededUnnumbered": "Build succeeded.",
-                "buildFailed": "Build #{number} failed: {reason}.",
-                "buildFailedUnnumbered": "Build failed: {reason}.",
-                "buildFailedNoReason": "Build #{number} failed.",
-                "buildFailedUnnumberedNoReason": "Build failed.",
-                "deploying": "Deploying.",
-                "live": "Live at {url}.",
-                "liveNoUrl": "Live.",
-                "deployFailed": "Deployment failed: {outcome}.",
-                "followUpOpened": "Opened follow-up {taskSlug}.",
-                "closedWithoutDeploy": "Closed without deploying.",
-                "answerSent": "Sent to @{slug} as the answer to its question.",
-                "answerSentUnnamed": "Sent to the agent as the answer to its question.",
-                "answerRecorded": "Recorded as your answer to the question, but it did not reach a run. Resume the run to continue.",
-                "answerRoutingFailed": "Saved, but it could not be sent to the run as the answer to the question. Check the question in the Inbox and answer there if it is still open.",
-                "answerTooLong": "Saved, but not sent as the answer to the question: it is longer than {limit} characters. Shorten it and send it again, or answer in the Inbox."
+                "runStarted": "Çalıştırma başladı.",
+                "prOpened": "Pull request #{number} açıldı.",
+                "checksPassed": "Kontroller geçti.",
+                "checksFailed": "Kontroller başarısız oldu: {names}.",
+                "checksFailedUnnamed": "Kontroller başarısız oldu.",
+                "merged": "{branch} dalına birleştirildi.",
+                "mergedNoBranch": "Birleştirildi.",
+                "buildStarted": "Derleme #{number} başladı.",
+                "buildStartedUnnumbered": "Derleme başladı.",
+                "buildSucceeded": "Derleme #{number} başarılı oldu.",
+                "buildSucceededUnnumbered": "Derleme başarılı oldu.",
+                "buildFailed": "Derleme #{number} başarısız oldu: {reason}.",
+                "buildFailedUnnumbered": "Derleme başarısız oldu: {reason}.",
+                "buildFailedNoReason": "Derleme #{number} başarısız oldu.",
+                "buildFailedUnnumberedNoReason": "Derleme başarısız oldu.",
+                "deploying": "Dağıtılıyor.",
+                "live": "{url} adresinde canlı.",
+                "liveNoUrl": "Canlı.",
+                "deployFailed": "Dağıtım başarısız oldu: {outcome}.",
+                "followUpOpened": "Takip görevi {taskSlug} açıldı.",
+                "closedWithoutDeploy": "Dağıtılmadan kapatıldı.",
+                "answerSent": "Sorusunun yanıtı olarak @{slug} ajanına gönderildi.",
+                "answerSentUnnamed": "Sorusunun yanıtı olarak ajana gönderildi.",
+                "answerRecorded": "Soruya yanıtınız olarak kaydedildi, ancak bir çalıştırmaya ulaşmadı. Devam etmek için çalıştırmayı sürdürün.",
+                "answerRoutingFailed": "Kaydedildi, ancak sorunun yanıtı olarak çalıştırmaya gönderilemedi. Soruyu gelen kutusunda kontrol edin ve hâlâ açıksa orada yanıtlayın.",
+                "answerTooLong": "Kaydedildi, ancak sorunun yanıtı olarak gönderilmedi: {limit} karakterden uzun. Kısaltıp yeniden gönderin veya gelen kutusunda yanıtlayın."
             }
         },
         "skillsPage": {
@@ -4702,7 +4702,7 @@
                 "taskAssigned": "<b>{actor}</b> · bir görev atandı",
                 "taskBlockerAdded": "<b>{actor}</b> · bir göreve engel eklendi",
                 "taskBlockerRemoved": "<b>{actor}</b> · bir görevden engel kaldırıldı",
-                "taskTransitioned": "<b>{actor}</b> · bir görev şu duruma taşındı: {to, select, backlog {Yapılacaklar} todo {Yapılacak} in_progress {Devam ediyor} in_review {İncelemede} blocked {Engellendi} done {Tamamlandı} cancelled {İptal edildi} other {yeni bir durum}}",
+                "taskTransitioned": "<b>{actor}</b> · bir görev şu duruma taşındı: {to, select, backlog {Bekleyenler} todo {Yapılacak} in_progress {Devam ediyor} in_review {İncelemede} blocked {Engellendi} done {Tamamlandı} cancelled {İptal edildi} other {yeni bir durum}}",
                 "taskCommented": "<b>{actor}</b> · bir göreve yorum yapıldı",
                 "taskCompleted": "<b>{actor}</b> · bir görev tamamlandı",
                 "taskMerged": "<b>{actor}</b> · bir görev için {hasPrNumber, select, yes {#{prNumber} numaralı pull request} other {bir pull request}} birleştirildi",
@@ -7121,7 +7121,7 @@
                     "buildFailed": "Birleştirilen uygulama belirtimi derlenemediği veya başlatılamadığı için başladı."
                 },
                 "status": {
-                    "backlog": "Yapılacaklar",
+                    "backlog": "Bekleyenler",
                     "todo": "Yapılacak",
                     "inProgress": "Devam ediyor",
                     "inReview": "İncelemede",
@@ -13539,7 +13539,7 @@
             },
             "autoStart": {
                 "always": "Otomatik başlat",
-                "manual": "Yapılacaklar’da bırak"
+                "manual": "Bekleyenler’de bırak"
             },
             "detail": {
                 "title": "Tetikleyici",
@@ -13790,17 +13790,17 @@
             "cadence": "her {cadence}"
         },
         "recentTasks": {
-            "title": "Tasks",
-            "add": "Add",
-            "viewAll": "View all ({n}) →",
+            "title": "Görevler",
+            "add": "Ekle",
+            "viewAll": "Tümünü görüntüle ({n}) →",
             "empty": {
-                "title": "No Tasks yet.",
-                "subtitle": "Create one to start tracking work."
+                "title": "Henüz hiç Görev yok.",
+                "subtitle": "İşlerinizi takip etmeye başlamak için bir tane oluşturun."
             },
             "view": {
-                "label": "Switch task view",
-                "list": "List view",
-                "cards": "Card view"
+                "label": "Görev görünümünü değiştir",
+                "list": "Liste görünümü",
+                "cards": "Kart görünümü"
             }
         },
         "adminTenantRuntimeAllowlist": {
@@ -13847,35 +13847,35 @@
             "dismiss": "Kapat"
         },
         "runner": {
-            "label": "Runner",
-            "ariaLabel": "Local runners: {online} of {total} online",
-            "count": "{online} of {total} online",
-            "popoverTitle": "Local runners",
-            "refreshNow": "Refresh now",
-            "refreshCaption": "Refreshes every {seconds}s",
-            "manage": "Manage runners",
-            "staleWarning": "Could not refresh — showing the last known status.",
-            "loadUnavailable": "Job activity is temporarily unavailable.",
+            "label": "Çalıştırıcı",
+            "ariaLabel": "Yerel çalıştırıcılar: {online} / {total} çevrimiçi",
+            "count": "{online} / {total} çevrimiçi",
+            "popoverTitle": "Yerel çalıştırıcılar",
+            "refreshNow": "Şimdi yenile",
+            "refreshCaption": "{seconds} saniyede bir yenilenir",
+            "manage": "Çalıştırıcıları yönet",
+            "staleWarning": "Yenilenemedi. Bilinen son durum gösteriliyor.",
+            "loadUnavailable": "İş etkinliği geçici olarak kullanılamıyor.",
             "summary": {
-                "online": "Running",
-                "busy": "Busy",
-                "offline": "Offline",
-                "none": "None"
+                "online": "Çalışıyor",
+                "busy": "Meşgul",
+                "offline": "Çevrimdışı",
+                "none": "Yok"
             },
             "nodeState": {
-                "online": "Online",
-                "busy": "Busy",
-                "offline": "Offline",
-                "paused": "Paused",
-                "disabled": "Disabled",
-                "enrolling": "Enrolling"
+                "online": "Çevrimiçi",
+                "busy": "Meşgul",
+                "offline": "Çevrimdışı",
+                "paused": "Duraklatıldı",
+                "disabled": "Devre dışı",
+                "enrolling": "Kaydediliyor"
             },
             "fields": {
-                "lastSeen": "Last heartbeat",
-                "daemonVersion": "Daemon",
-                "cliVersion": "Agent CLI",
-                "diskFree": "Disk free",
-                "notInstalled": "Not installed"
+                "lastSeen": "Son yaşam sinyali",
+                "daemonVersion": "Arka plan hizmeti",
+                "cliVersion": "Ajan CLI",
+                "diskFree": "Boş disk",
+                "notInstalled": "Yüklü değil"
             },
             "relative": {
                 "second": "{value} sn önce",
@@ -15344,7 +15344,7 @@
         "githubTrigger": {
             "preset": {
                 "button": "GitHub: beni ilgilendirenler",
-                "created": "Tetikleyici oluşturuldu: inceleme istekleri, atamalar ve Pull Request’leriniz artık \"Yapılacaklar\" listesinde göreve dönüşüyor.",
+                "created": "Tetikleyici oluşturuldu: inceleme istekleri, atamalar ve Pull Request’leriniz artık \"Bekleyenler\" listesinde göreve dönüşüyor.",
                 "failed": "GitHub tetikleyicisi oluşturulamadı."
             },
             "aboutMe": {
