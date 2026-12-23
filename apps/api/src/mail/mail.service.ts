@@ -17,6 +17,9 @@ import { stripHtmlTags as stripTagsToText } from '../common/strip-html-tags';
 
 const OWNER_CLAIM_ROLE = 'owner-claim';
 
+/** The account e-mails keep the person's address out of every log line. */
+const PERSONAL_MAIL = { redactRecipient: true };
+
 @Injectable()
 export class MailService {
     private readonly logger = new Logger(MailService.name);
@@ -115,20 +118,23 @@ export class MailService {
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `Confirm your ${appName} account`,
-                template: 'signup-confirmation',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    confirmationUrl: data.confirmationUrl,
-                    confirmationToken: data.confirmationToken,
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: `Confirm your ${appName} account`,
+                    template: 'signup-confirmation',
+                    context: {
+                        ...this.getBrandingContext(),
+                        firstName: data.user.username,
+                        confirmationUrl: data.confirmationUrl,
+                        confirmationToken: data.confirmationToken,
+                    },
                 },
-            });
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send signup confirmation to ${data.user.email}`,
+                `Failed to send signup confirmation to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -147,21 +153,24 @@ export class MailService {
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `Reset your ${appName} password`,
-                template: 'forgot-password',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    resetUrl,
-                    resetToken: data.resetToken,
-                    expiresIn: data.expiresIn || '1 hour',
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: `Reset your ${appName} password`,
+                    template: 'forgot-password',
+                    context: {
+                        ...this.getBrandingContext(),
+                        firstName: data.user.username,
+                        resetUrl,
+                        resetToken: data.resetToken,
+                        expiresIn: data.expiresIn || '1 hour',
+                    },
                 },
-            });
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send forgot-password email to ${data.user.email}`,
+                `Failed to send forgot-password email to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -183,20 +192,23 @@ export class MailService {
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `Sign in to ${appName}`,
-                template: 'magic-link',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    magicLinkUrl: data.magicLinkUrl,
-                    expiresIn: data.expiresIn || '15 minutes',
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: `Sign in to ${appName}`,
+                    template: 'magic-link',
+                    context: {
+                        ...this.getBrandingContext(),
+                        firstName: data.user.username,
+                        magicLinkUrl: data.magicLinkUrl,
+                        expiresIn: data.expiresIn || '15 minutes',
+                    },
                 },
-            });
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send magic-link email to ${data.user.email}`,
+                `Failed to send magic-link email to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
@@ -253,19 +265,22 @@ export class MailService {
             if (!recipient) {
                 return;
             }
-            await this.mailerService.sendMail({
-                to: recipient,
-                subject: `Welcome to ${appName}!`,
-                template: 'welcome',
-                context: {
-                    ...this.getBrandingContext(),
-                    firstName: data.user.username,
-                    dashboardUrl,
+            await this.mailerService.sendMail(
+                {
+                    to: recipient,
+                    subject: `Welcome to ${appName}!`,
+                    template: 'welcome',
+                    context: {
+                        ...this.getBrandingContext(),
+                        firstName: data.user.username,
+                        dashboardUrl,
+                    },
                 },
-            });
+                PERSONAL_MAIL,
+            );
         } catch (error) {
             this.logger.error(
-                `Failed to send welcome email to ${data.user.email}`,
+                `Failed to send welcome email to user ${data.user.id}`,
                 error?.stack ?? error,
             );
         }
