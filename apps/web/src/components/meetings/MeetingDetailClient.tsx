@@ -38,6 +38,7 @@ import {
 } from '@/components/ui/dialog';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import {
     MEETING_PARTICIPANTS_MAX,
     MEETING_SOURCE_URL_MAX_CHARS,
@@ -213,6 +214,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
  */
 export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDetailClientProps) {
     const t = useTranslations('dashboard.meetingDetail');
+    const unitText = useDurationUnitText();
     const router = useRouter();
 
     const [meeting, setMeeting] = useState<Meeting>(initial);
@@ -542,7 +544,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                             {minutes !== null ? (
                                 <>
                                     <span aria-hidden="true">·</span>
-                                    <span>{formatDuration(minutes)}</span>
+                                    <span>{formatDuration(minutes, unitText)}</span>
                                 </>
                             ) : null}
                         </p>
@@ -684,7 +686,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                                 )}
                             </DetailRow>
                             <DetailRow label={t('details.duration')}>
-                                {formatDuration(minutes)}
+                                {formatDuration(minutes, unitText)}
                             </DetailRow>
                             <DetailRow label={t('details.work')}>
                                 {meeting.workId ? (

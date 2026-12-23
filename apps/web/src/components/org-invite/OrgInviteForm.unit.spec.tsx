@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { NextIntlClientProvider } from 'next-intl';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 
 const { acceptMock, rememberMock, pushMock } = vi.hoisted(() => ({
     acceptMock: vi.fn(),
@@ -43,13 +45,15 @@ import { OrgInviteForm } from './OrgInviteForm';
  */
 const TOKEN = 'a'.repeat(64);
 
-function renderForm() {
+function renderForm(locale = 'en') {
     return render(
-        <OrgInviteForm
-            token={TOKEN}
-            organizationName="Acme Inc"
-            invitedEmailMasked="n***@example.com"
-        />,
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)}>
+            <OrgInviteForm
+                token={TOKEN}
+                organizationName="Acme Inc"
+                invitedEmailMasked="n***@example.com"
+            />
+        </NextIntlClientProvider>,
     );
 }
 
@@ -157,5 +161,43 @@ describe('OrgInviteForm', () => {
 
         expect(rememberMock).toHaveBeenCalledWith(TOKEN, 'register');
         expect(pushMock).toHaveBeenCalledWith('/register');
+    });
+
+    it('offers the three routes in the language of the page', () => {
+        renderForm('de');
+
+        expect(screen.getByTestId('org-invite-accept')).toHaveTextContent('Einladung annehmen');
+        expect(screen.getByTestId('org-invite-signin')).toHaveTextContent('Anmelden');
+        expect(screen.getByTestId('org-invite-register')).toHaveTextContent('Konto erstellen');
+        expect(screen.getByText('oder')).toBeInTheDocument();
+    });
+
+    it('welcomes a new member in the language of the page', async () => {
+        acceptMock.mockResolvedValue({ status: 'joined', organizationSlug: 'acme' });
+        renderForm('de');
+
+        await userEvent.click(screen.getByTestId('org-invite-accept'));
+
+        const box = await screen.findByTestId('org-invite-success');
+        expect(box).toHaveTextContent('Sie sind Acme Inc beigetreten');
+        expect(screen.getByRole('button', { name: 'Zum Dashboard' })).toBeInTheDocument();
+    });
+
+    it.each([
+        ['invitation_email_mismatch', 'Diese Einladung gilt für n***@example.com.'],
+        ['user_already_in_another_tenant', 'Ihr Konto gehört bereits zu einer anderen'],
+        ['account_has_no_email', 'Ihr Konto hat keine E-Mail-Adresse.'],
+        ['invitation_expired', 'Diese Einladung ist abgelaufen.'],
+        ['invitation_revoked', 'Diese Einladung wurde von der Organisation zurückgezogen.'],
+        ['invitation_already_accepted', 'Diese Einladung wurde bereits verwendet.'],
+        ['invitation_not_found', 'Diese Einladung wurde nicht gefunden.'],
+        ['unknown', 'Die Einladung konnte nicht angenommen werden.'],
+    ])('explains %s in the language of the page', async (error, text) => {
+        acceptMock.mockResolvedValue({ status: 'error', error });
+        renderForm('de');
+
+        await userEvent.click(screen.getByTestId('org-invite-accept'));
+
+        expect(await screen.findByTestId('org-invite-accept-error')).toHaveTextContent(text);
     });
 });

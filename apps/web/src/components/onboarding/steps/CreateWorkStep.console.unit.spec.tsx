@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, screen, waitFor } from '@testing-library/react';
+import { renderInEnglish as render } from '@/lib/__tests__/english-texts';
 import userEvent from '@testing-library/user-event';
 import type { GenerateStatus } from '@/lib/api/types-only';
 

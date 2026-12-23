@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { EverWorksOnboardingWizard } from '@/components/onboarding/EverWorksOnboardingWizard';
@@ -33,6 +34,7 @@ interface Props {
 type Leaving = { readonly to: 'dashboard' } | { readonly to: 'work'; readonly name: string };
 
 export function OnboardingPageClient(props: Props) {
+    const t = useTranslations('onboarding.setup.leaving');
     const router = useRouter();
     // The wizard is forced open regardless of works count / prior dismissal.
     // This standalone page is an explicit "start onboarding" surface — that is
@@ -60,13 +62,13 @@ export function OnboardingPageClient(props: Props) {
             <main className="min-h-screen bg-surface dark:bg-surface-dark">
                 {leaving.to === 'work' ? (
                     <OnboardingTransition
-                        title={`Opening ${leaving.name}…`}
-                        description="Your Work is being generated — its progress and log continue on the Work page. The first load can take a few seconds."
+                        title={t('workTitle', { name: leaving.name })}
+                        description={t('workDescription')}
                     />
                 ) : (
                     <OnboardingTransition
-                        title="Opening your dashboard…"
-                        description="Loading your account. The first load can take a few seconds."
+                        title={t('dashboardTitle')}
+                        description={t('dashboardDescription')}
                     />
                 )}
             </main>

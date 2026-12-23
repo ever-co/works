@@ -13,8 +13,8 @@ import type {
 /**
  * Schedules — "can this ever fire?" (the NEVER RUNS verdict).
  *
- * SATISFIABILITY, never look-ahead. `computeNextCronFire` walks at most 31
- * days and legitimately returns null for a yearly or a 29-February cadence;
+ * SATISFIABILITY, never look-ahead. `computeNextCronFire` looks a bounded
+ * window ahead and can legitimately return null for a rare cadence;
  * deriving a defect from that null would flag healthy, merely infrequent
  * Schedules. Every reason below is a structural fact about the cadence, its
  * bounds or its owner — never "nothing in the window".

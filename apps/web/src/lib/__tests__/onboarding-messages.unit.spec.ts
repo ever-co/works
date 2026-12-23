@@ -27,4 +27,6 @@ describeAreaStrings({
         'provisioning.skillWarning',
         'introduction.openAgents',
     ],
+    // The setup wizard, checked by `setup-wizard-messages`.
+    leftOut: ['setup'],
 });

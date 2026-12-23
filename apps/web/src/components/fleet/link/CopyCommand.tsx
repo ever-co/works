@@ -39,6 +39,7 @@ export function CopyCommand({
         <span className="block space-y-1" data-testid={testId}>
             <span className="flex items-center gap-2">
                 <code
+                    dir="ltr"
                     className="min-w-0 flex-1 truncate rounded bg-surface-hover px-2 py-1 font-mono text-xs dark:bg-surface-hover-dark"
                     title={command}
                     data-testid={testId ? `${testId}-text` : undefined}

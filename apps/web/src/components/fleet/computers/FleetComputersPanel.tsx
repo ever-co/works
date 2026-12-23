@@ -117,7 +117,7 @@ export function FleetComputersPanel({
                 className="inline-flex items-center justify-center w-9 h-9 rounded-md text-text-muted dark:text-text-muted-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
                 data-testid={`fleet-node-open-page-${node.id}`}
             >
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" aria-hidden="true" />
             </Link>
         ),
         renderName: (node) => (

@@ -180,9 +180,11 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                 {parts.memory ? (
                                     <span>
                                         ·{' '}
-                                        {parts.shared
-                                            ? t('gpu.shared', { memory: parts.memory })
-                                            : parts.memory}
+                                        {parts.shared ? (
+                                            t('gpu.shared', { memory: parts.memory })
+                                        ) : (
+                                            <bdi dir="ltr">{parts.memory}</bdi>
+                                        )}
                                     </span>
                                 ) : null}
                                 <span>
@@ -222,7 +224,7 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                         <option value="mem">{t('columns.memory')}</option>
                     </select>
                 </label>
-                <span className="ml-auto text-xs text-text-muted dark:text-text-muted-dark">
+                <span className="ms-auto text-xs text-text-muted dark:text-text-muted-dark">
                     {t('every5s')}
                 </span>
             </div>
@@ -236,12 +238,12 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
             ) : null}
             <div className="relative overflow-x-auto rounded-xl border border-border dark:border-border-dark">
                 <table className="w-full text-sm break-keep" data-testid="fleet-processes-table">
-                    <thead className="text-left text-xs uppercase text-text-muted dark:text-text-muted-dark">
+                    <thead className="text-left rtl:text-right text-xs uppercase text-text-muted dark:text-text-muted-dark">
                         <tr>
                             <th className="px-3 py-2">{t('columns.pid')}</th>
                             <th className="px-3 py-2">{t('columns.name')}</th>
-                            <th className="px-3 py-2 text-right">{t('columns.cpu')}</th>
-                            <th className="px-3 py-2 text-right">{t('columns.memory')}</th>
+                            <th className="px-3 py-2 text-end">{t('columns.cpu')}</th>
+                            <th className="px-3 py-2 text-end">{t('columns.memory')}</th>
                             <th className="px-3 py-2">{t('columns.owner')}</th>
                             <th className="px-3 py-2">{t('columns.runtime')}</th>
                             <th className="px-3 py-2">{t('columns.command')}</th>
@@ -270,10 +272,10 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                     <td className="px-3 py-1.5 font-medium whitespace-nowrap">
                                         {process.name}
                                     </td>
-                                    <td className="px-3 py-1.5 text-right tabular-nums">
+                                    <td className="px-3 py-1.5 text-end tabular-nums">
                                         {formatPercent(process.cpuPercent)}
                                     </td>
-                                    <td className="px-3 py-1.5 text-right tabular-nums">
+                                    <td className="px-3 py-1.5 text-end tabular-nums">
                                         {formatBytes(process.memBytes)}
                                     </td>
                                     <td className="px-3 py-1.5">{process.owner ?? '—'}</td>
@@ -281,7 +283,8 @@ export default function ProcessesTab({ node }: FleetComputerTabProps) {
                                         {formatRuntime(process.runtimeSec)}
                                     </td>
                                     <td
-                                        className="px-3 py-1.5 w-full min-w-[9rem] max-w-0 truncate font-mono text-xs"
+                                        dir="ltr"
+                                        className="px-3 py-1.5 w-full min-w-[9rem] max-w-0 truncate font-mono text-xs rtl:text-right"
                                         title={process.command}
                                     >
                                         {process.command}

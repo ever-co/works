@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/dialog';
 import type { FleetJobView, FleetNodeDetailView, FleetNodeView } from '@/lib/api/fleet';
 import { formatBytes } from '@/components/dashboard/runner-status.shared';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { AgentReadinessList } from '@/components/fleet/agents/AgentReadinessList';
 import { summarizeNodeAgents } from '@/components/fleet/agents/agent-readiness.shared';
 import {
@@ -129,6 +130,7 @@ export function FleetNodeDrawer({
 }: FleetNodeDrawerProps) {
     const t = useTranslations('dashboard.settings.fleet');
     const dateTimeText = useDateTimeText();
+    const unitText = useDurationUnitText();
     const formatMoment = (value: string | null) => dateTimeText(value, DAY_AND_TIME);
     // Fleet agent readiness: the Agents block.
     const tAgents = useTranslations('fleet.agents');
@@ -395,7 +397,7 @@ export function FleetNodeDrawer({
                                                     type="button"
                                                     variant="ghost"
                                                     size="sm"
-                                                    className="ml-2"
+                                                    className="ms-2"
                                                     disabled={isPending}
                                                     onClick={() =>
                                                         onClearModelThrottle(throttle.provider)
@@ -901,7 +903,7 @@ export function FleetNodeDrawer({
                                     const failed = outcome === 'failed';
                                     const outcomeText = fleetJobOutcomeText(job);
                                     const durationMs = fleetJobDurationMs(job, now);
-                                    const duration = formatFleetJobDuration(durationMs);
+                                    const duration = formatFleetJobDuration(durationMs, unitText);
                                     return (
                                         <li
                                             key={job.id}

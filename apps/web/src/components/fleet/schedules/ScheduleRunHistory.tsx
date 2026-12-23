@@ -109,7 +109,7 @@ export function ScheduleRunHistory({
                                     {hasOutput ? (
                                         <button
                                             type="button"
-                                            className="ml-2 underline"
+                                            className="ms-2 underline"
                                             onClick={() => setOpen(open === run.id ? null : run.id)}
                                         >
                                             {t('output')}
@@ -118,7 +118,7 @@ export function ScheduleRunHistory({
                                     {run.hasFullOutput && schedule.linkUp ? (
                                         <button
                                             type="button"
-                                            className="ml-2 underline"
+                                            className="ms-2 underline"
                                             onClick={() => void download(run)}
                                         >
                                             {t('fullOutput')}
@@ -127,7 +127,10 @@ export function ScheduleRunHistory({
                                 </>
                             )}
                             {open === run.id ? (
-                                <pre className="mt-1 max-h-64 overflow-auto whitespace-pre-wrap rounded bg-surface-secondary p-2 font-mono text-[11px] dark:bg-surface-secondary-dark">
+                                <pre
+                                    dir="ltr"
+                                    className="mt-1 max-h-64 overflow-auto whitespace-pre-wrap rounded bg-surface-secondary p-2 font-mono text-[11px] dark:bg-surface-secondary-dark"
+                                >
                                     {run.outputHead}
                                     {run.truncated ? `\n… ${t('truncated')} …\n` : ''}
                                     {run.outputTail}

@@ -79,7 +79,7 @@ export function DesktopRecordings({ nodeId, nodeName }: { nodeId: string; nodeNa
                             type="button"
                             size="sm"
                             variant="secondary"
-                            className="ml-auto"
+                            className="ms-auto"
                             onClick={() => setOpenId(openId === item.viewId ? null : item.viewId)}
                         >
                             {openId === item.viewId ? t('close') : t('watch')}
@@ -352,7 +352,7 @@ export function DesktopRecordingPlayer({
                     className="self-start"
                     onClick={() => setConfirming(true)}
                 >
-                    <Trash2 className="mr-1 h-4 w-4" aria-hidden="true" />
+                    <Trash2 className="me-1 h-4 w-4" aria-hidden="true" />
                     {t('delete')}
                 </Button>
             )}

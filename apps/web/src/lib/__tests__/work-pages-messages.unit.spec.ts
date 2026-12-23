@@ -50,6 +50,7 @@ describeAreaStrings({
         'deploy.domains.placeholder',
         'deploy.subdomain.placeholder',
         'deploy.subdomain.helperSuffix',
+        'deploy.runtimeEnv.sharedTitle',
         'builds.detail.notAvailable',
     ],
     sameAsEnglishIn: {

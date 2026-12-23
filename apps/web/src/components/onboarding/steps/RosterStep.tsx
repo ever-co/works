@@ -287,7 +287,7 @@ export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps
                     data-testid="onboarding-roster-add"
                     onClick={() => setAddOpen((open) => !open)}
                 >
-                    <Plus className="mr-1.5 h-3.5 w-3.5" />
+                    <Plus className="me-1.5 h-3.5 w-3.5" />
                     {t('addLane')}
                 </Button>
                 {lanes.length >= maxLanes ? (
@@ -308,7 +308,7 @@ export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps
                                 <button
                                     type="button"
                                     className={cn(
-                                        'w-full rounded-md px-2 py-1.5 text-left text-sm',
+                                        'w-full rounded-md px-2 py-1.5 text-start text-sm',
                                         'hover:bg-surface-secondary/60 dark:hover:bg-white/5',
                                     )}
                                     data-testid={`onboarding-roster-add-${option.laneKey}`}
@@ -347,9 +347,9 @@ export function RosterStep({ initialBlueprints, onProvisioned }: RosterStepProps
                     onClick={() => void submit()}
                 >
                     {submitting ? (
-                        <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                        <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />
                     ) : (
-                        <Check className="mr-1.5 h-3.5 w-3.5" />
+                        <Check className="me-1.5 h-3.5 w-3.5" />
                     )}
                     {t('primary')}
                 </Button>

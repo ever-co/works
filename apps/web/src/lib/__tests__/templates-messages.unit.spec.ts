@@ -1,4 +1,6 @@
+import { describe, expect, it } from 'vitest';
 import { describeAreaStrings } from './area-strings';
+import { rawText } from './locale-messages';
 
 /**
  * The Templates page (`dashboard.templates`) was partly English in every translated locale: the
@@ -27,4 +29,10 @@ describeAreaStrings({
         'dialog.frameworkLabel': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr', 'vi'],
     },
     leafCount: 183,
+});
+
+describe('Templates: the catalog badge', () => {
+    it('says no "only" in Arabic, as the English "Catalog item" no longer does', () => {
+        expect(rawText('ar', 'dashboard.templates.card.catalogOnly')).not.toContain('فقط');
+    });
 });

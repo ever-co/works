@@ -75,6 +75,14 @@ describe('recurrence.computeNextTemplateOccurrence', () => {
         expect(next!.getUTCMinutes()).toBe(0);
     });
 
+    it('finds the next date of a yearly cron template', () => {
+        const next = computeNextTemplateOccurrence({
+            cron: '0 9 1 6 *',
+            from: new Date('2026-12-23T03:00:00Z'),
+        });
+        expect(next?.toISOString()).toBe('2027-06-01T09:00:00.000Z');
+    });
+
     it('honors the max-occurrences cap for cron templates', () => {
         const next = computeNextTemplateOccurrence({
             cron: '0 9 * * *',

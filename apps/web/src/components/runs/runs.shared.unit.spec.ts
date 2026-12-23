@@ -1,5 +1,7 @@
+import { createFormatter } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import type { RunLedgerRow } from '@ever-works/contracts';
+import { durationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import {
     buildRunsSearch,
     calendarDateIn,
@@ -26,6 +28,9 @@ import {
  * a refresh never reorders what is on screen, and "not measured" never
  * formats as zero.
  */
+
+const english = durationUnitText(createFormatter({ locale: 'en' }));
+const german = durationUnitText(createFormatter({ locale: 'de' }));
 
 const AGENT = '0b7e7c1e-6f6a-4c55-9a4c-1f2b3c4d5e6f';
 const RUN = '9f9f9f9f-6f6a-4c55-9a4c-1f2b3c4d5e6f';
@@ -243,11 +248,16 @@ describe('runs.shared', () => {
         });
 
         it('formats run durations and refuses nonsense', () => {
-            expect(formatRunDuration(31_000)).toBe('31s');
-            expect(formatRunDuration(295_000)).toBe('4m 55s');
-            expect(formatRunDuration(3_840_000)).toBe('1h 04m');
-            expect(formatRunDuration(null)).toBeNull();
-            expect(formatRunDuration(-1)).toBeNull();
+            expect(formatRunDuration(31_000, english)).toBe('31s');
+            expect(formatRunDuration(295_000, english)).toBe('4m 55s');
+            expect(formatRunDuration(3_840_000, english)).toBe('1h 04m');
+            expect(formatRunDuration(null, english)).toBeNull();
+            expect(formatRunDuration(-1, english)).toBeNull();
+        });
+
+        it('writes a run duration with the units of the page', () => {
+            expect(formatRunDuration(295_000, german)).toBe('4 Min. 55 Sek.');
+            expect(formatRunDuration(3_840_000, german)).toBe('1h 04 Min.');
         });
 
         it('derives a live elapsed time for a run without a recorded duration', () => {
