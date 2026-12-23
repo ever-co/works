@@ -174,75 +174,139 @@ describe('loadNpmPackageClient', () => {
         ]);
     });
 
-    it('writes nothing when the download does not match its checksum', async () => {
-        const announced = await pack(pluginFiles());
-        const served = await pack([...pluginFiles(), file('package/extra.js', '')]);
-        const registry = await startRegistry(served, announced);
-        const dest = await emptyDir();
-        const client = await loadNpmPackageClient();
+    describe('unpacking', () => {
+        async function unpack(entries: WriteEntry[]): Promise<string> {
+            const registry = await startRegistry(await pack(entries));
+            const dest = await emptyDir();
+            const client = await loadNpmPackageClient();
+            await client.extract(SPEC, dest, { registry });
+            return dest;
+        }
 
-        await expect(client.extract(SPEC, dest, { registry })).rejects.toThrow('EINTEGRITY');
-        expect(await filesIn(dest)).toEqual([]);
-    });
+        it('writes nothing when the download does not match its checksum', async () => {
+            const announced = await pack(pluginFiles());
+            const served = await pack([...pluginFiles(), file('package/extra.js', '')]);
+            const registry = await startRegistry(served, announced);
+            const dest = await emptyDir();
+            const client = await loadNpmPackageClient();
 
-    it('replaces what was in the folder', async () => {
-        const registry = await startRegistry(await pack([file('package/new.js', '')]));
-        const dest = await emptyDir();
-        await fs.writeFile(path.join(dest, 'old.js'), '');
-        const client = await loadNpmPackageClient();
+            const extraction = client.extract(SPEC, dest, { registry });
 
-        await client.extract(SPEC, dest, { registry });
+            await expect(extraction).rejects.toThrow('EINTEGRITY');
+            expect(await filesIn(dest)).toEqual([]);
+        });
 
-        expect(await filesIn(dest)).toEqual(['new.js']);
-    });
+        it('replaces what was in the folder', async () => {
+            const registry = await startRegistry(await pack([file('package/new.js', '')]));
+            const dest = await emptyDir();
+            await fs.writeFile(path.join(dest, 'old.js'), '');
+            const client = await loadNpmPackageClient();
 
-    it('leaves out links and files outside the package', async () => {
-        const tarball = await pack([
-            ...pluginFiles(),
-            new WriteEntry({ path: 'package/link', type: 'SymbolicLink', linkpath: 'dist' }),
-            new WriteEntry({ path: 'package/hard', type: 'Link', linkpath: 'package/.gitignore' }),
-            file('package/../../outside.js', ''),
-        ]);
-        const registry = await startRegistry(tarball);
-        const dest = await emptyDir();
-        const client = await loadNpmPackageClient();
+            await client.extract(SPEC, dest, { registry });
 
-        await client.extract(SPEC, dest, { registry });
+            expect(await filesIn(dest)).toEqual(['new.js']);
+        });
 
-        expect(await filesIn(dest)).toEqual([
-            '.npmignore',
-            'bin/demo.js',
-            'dist/index.js',
-            'package.json',
-        ]);
-        await expect(fs.access(path.join(root, 'outside.js'))).rejects.toThrow();
-    });
+        it('leaves out a file above the folder', async () => {
+            const dest = await unpack([
+                file('package/index.js', ''),
+                file('package/../../outside.js', ''),
+                file('package/dist/../../../outside.js', ''),
+            ]);
 
-    it('keeps the .npmignore a package brings itself', async () => {
-        const tarball = await pack([
-            file('package/.npmignore', 'own'),
-            file('package/.gitignore', 'other'),
-        ]);
-        const registry = await startRegistry(tarball);
-        const dest = await emptyDir();
-        const client = await loadNpmPackageClient();
+            expect(await filesIn(dest)).toEqual(['index.js']);
+            expect(await fs.readdir(root)).not.toContain('outside.js');
+        });
 
-        await client.extract(SPEC, dest, { registry });
+        it('keeps a file with an absolute path inside the folder', async () => {
+            const outside = path.join(root, 'outside.js').split(path.sep).join('/');
 
-        expect(await filesIn(dest)).toEqual(['.npmignore']);
-        expect(await fs.readFile(path.join(dest, '.npmignore'), 'utf8')).toBe('own');
-    });
+            const dest = await unpack([file(outside, ''), file(`package/${outside}`, '')]);
 
-    itOnPosix('makes only the programs of the package executable', async () => {
-        const registry = await startRegistry(await pack(pluginFiles()));
-        const dest = await emptyDir();
-        const client = await loadNpmPackageClient();
+            const files = await filesIn(dest);
+            expect(files.length).toBeGreaterThan(0);
+            expect(files.every((name) => name.endsWith('/outside.js'))).toBe(true);
+            expect(await fs.readdir(root)).not.toContain('outside.js');
+        });
 
-        await client.extract(SPEC, dest, { registry });
+        it('creates no links, and writes no file through one', async () => {
+            const other = path.join(root, 'other');
+            await fs.mkdir(other);
 
-        const program = await fs.stat(path.join(dest, 'bin/demo.js'));
-        const library = await fs.stat(path.join(dest, 'dist/index.js'));
-        expect(program.mode & 0o100).toBe(0o100);
-        expect(library.mode & 0o111).toBe(0);
+            const dest = await unpack([
+                file('package/index.js', ''),
+                new WriteEntry({ path: 'package/linked', type: 'SymbolicLink', linkpath: other }),
+                file('package/linked/file.js', ''),
+                new WriteEntry({
+                    path: 'package/copy.js',
+                    type: 'Link',
+                    linkpath: 'package/index.js',
+                }),
+            ]);
+
+            expect(await filesIn(dest)).toEqual(['index.js', 'linked/file.js']);
+            expect(await fs.readdir(other)).toEqual([]);
+        });
+
+        it('creates no devices and no pipes', async () => {
+            const dest = await unpack([
+                file('package/index.js', ''),
+                new WriteEntry({ path: 'package/char', type: 'CharacterDevice' }),
+                new WriteEntry({ path: 'package/block', type: 'BlockDevice' }),
+                new WriteEntry({ path: 'package/pipe', type: 'FIFO' }),
+            ]);
+
+            expect(await filesIn(dest)).toEqual(['index.js']);
+        });
+
+        it('stops a package that grows far beyond its download', async () => {
+            const zeros = '\0'.repeat(20 * 1024 * 1024);
+
+            const extraction = unpack([file('package/zeros.bin', zeros)]);
+
+            await expect(extraction).rejects.toThrow(/ratio/i);
+        });
+
+        it('unpacks a package with many files', async () => {
+            const names = Array.from(
+                { length: 200 },
+                (_, index) => `dist/${index % 10}/${index}.js`,
+            );
+
+            const dest = await unpack(names.map((name) => file(`package/${name}`, name)));
+
+            expect(await filesIn(dest)).toEqual(names.sort());
+        });
+
+        it('stores a .gitignore as .npmignore', async () => {
+            const dest = await unpack([file('package/.gitignore', 'node_modules')]);
+
+            expect(await filesIn(dest)).toEqual(['.npmignore']);
+        });
+
+        it('keeps the .npmignore a package brings itself', async () => {
+            const dest = await unpack([
+                file('package/.npmignore', 'own'),
+                file('package/.gitignore', 'other'),
+            ]);
+
+            expect(await filesIn(dest)).toEqual(['.npmignore']);
+            expect(await fs.readFile(path.join(dest, '.npmignore'), 'utf8')).toBe('own');
+        });
+
+        itOnPosix('makes only programs executable and sets no special mode', async () => {
+            const dest = await unpack([
+                file('package/bin/demo.js', '#!/usr/bin/env node'),
+                file('package/index.js', '', 0o600),
+                file('package/special.js', '', 0o6644),
+            ]);
+
+            const program = await fs.stat(path.join(dest, 'bin/demo.js'));
+            const library = await fs.stat(path.join(dest, 'index.js'));
+            const special = await fs.stat(path.join(dest, 'special.js'));
+            expect(program.mode & 0o700).toBe(0o700);
+            expect(library.mode & 0o7111).toBe(0);
+            expect(special.mode & 0o7111).toBe(0);
+        });
     });
 });
