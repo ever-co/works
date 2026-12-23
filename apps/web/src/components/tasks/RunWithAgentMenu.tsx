@@ -254,9 +254,11 @@ export function RunWithAgentMenu({
                                                 disabled={busy}
                                                 onClick={() => void dispatch(agent.id)}
                                                 data-testid="task-run-agent-option"
-                                                className="w-full flex items-center justify-between gap-2 text-left text-[11px] px-2 py-1 rounded hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark hover:text-primary disabled:opacity-50"
+                                                className="w-full flex items-center justify-between gap-2 text-start text-[11px] px-2 py-1 rounded hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark hover:text-primary disabled:opacity-50"
                                             >
-                                                <span className="truncate">{agent.name}</span>
+                                                <span dir="auto" className="truncate">
+                                                    {agent.name}
+                                                </span>
                                                 <span className="text-[9px] text-text-muted shrink-0">
                                                     {t(SOURCE_LABEL_KEYS[agent.source])}
                                                 </span>

@@ -515,7 +515,7 @@ export function ComparisonsPageClient({
                             )}
                         </p>
                         <Button size="sm" variant="secondary" onClick={handleStopGenerateAll}>
-                            <Square className="w-3 h-3 mr-1 fill-current" />
+                            <Square className="w-3 h-3 me-1 fill-current" />
                             {t('actions.stop')}
                         </Button>
                     </div>
@@ -561,7 +561,7 @@ export function ComparisonsPageClient({
                                     >
                                         <ComboboxInput
                                             className={cn(
-                                                'w-full bg-transparent border-none outline-none px-3 py-2 pr-8',
+                                                'w-full bg-transparent border-none outline-none px-3 py-2 pe-8',
                                                 'text-sm text-text dark:text-text-dark',
                                                 'placeholder:text-text-muted dark:placeholder:text-text-muted-dark',
                                             )}
@@ -571,7 +571,7 @@ export function ComparisonsPageClient({
                                             onChange={(e) => setQueryA(e.target.value)}
                                             placeholder={t('manualForm.searchPlaceholder')}
                                         />
-                                        <ComboboxButton className="absolute inset-y-0 right-0 flex items-center pr-3">
+                                        <ComboboxButton className="absolute inset-y-0 end-0 flex items-center pe-3">
                                             {({ open }) => (
                                                 <ChevronDown
                                                     className={cn(
@@ -602,7 +602,7 @@ export function ComparisonsPageClient({
                                                     value={item}
                                                     className={({ active, selected }) =>
                                                         cn(
-                                                            'relative cursor-pointer select-none py-2 pl-10 pr-4',
+                                                            'relative cursor-pointer select-none py-2 ps-10 pe-4',
                                                             'text-text dark:text-text-dark',
                                                             active &&
                                                                 'bg-surface-hover dark:bg-surface-hover-dark',
@@ -614,6 +614,7 @@ export function ComparisonsPageClient({
                                                     {({ selected }) => (
                                                         <>
                                                             <span
+                                                                dir="auto"
                                                                 className={cn(
                                                                     'block truncate',
                                                                     selected && 'font-medium',
@@ -624,14 +625,17 @@ export function ComparisonsPageClient({
                                                             {(Array.isArray(item.category)
                                                                 ? item.category.length > 0
                                                                 : item.category) && (
-                                                                <span className="block truncate text-xs text-text-secondary dark:text-text-secondary-dark">
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="block truncate text-xs text-text-secondary dark:text-text-secondary-dark"
+                                                                >
                                                                     {Array.isArray(item.category)
                                                                         ? item.category.join(', ')
                                                                         : item.category}
                                                                 </span>
                                                             )}
                                                             {selected && (
-                                                                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-primary dark:text-primary-dark">
+                                                                <span className="absolute inset-y-0 start-0 flex items-center ps-3 text-primary dark:text-primary-dark">
                                                                     <Check className="h-4 w-4" />
                                                                 </span>
                                                             )}
@@ -671,7 +675,7 @@ export function ComparisonsPageClient({
                                     >
                                         <ComboboxInput
                                             className={cn(
-                                                'w-full bg-transparent border-none outline-none px-3 py-2 pr-8',
+                                                'w-full bg-transparent border-none outline-none px-3 py-2 pe-8',
                                                 'text-sm text-text dark:text-text-dark',
                                                 'placeholder:text-text-muted dark:placeholder:text-text-muted-dark',
                                             )}
@@ -681,7 +685,7 @@ export function ComparisonsPageClient({
                                             onChange={(e) => setQueryB(e.target.value)}
                                             placeholder={t('manualForm.searchPlaceholder')}
                                         />
-                                        <ComboboxButton className="absolute inset-y-0 right-0 flex items-center pr-3">
+                                        <ComboboxButton className="absolute inset-y-0 end-0 flex items-center pe-3">
                                             {({ open }) => (
                                                 <ChevronDown
                                                     className={cn(
@@ -712,7 +716,7 @@ export function ComparisonsPageClient({
                                                     value={item}
                                                     className={({ active, selected }) =>
                                                         cn(
-                                                            'relative cursor-pointer select-none py-2 pl-10 pr-4',
+                                                            'relative cursor-pointer select-none py-2 ps-10 pe-4',
                                                             'text-text dark:text-text-dark',
                                                             active &&
                                                                 'bg-surface-hover dark:bg-surface-hover-dark',
@@ -724,6 +728,7 @@ export function ComparisonsPageClient({
                                                     {({ selected }) => (
                                                         <>
                                                             <span
+                                                                dir="auto"
                                                                 className={cn(
                                                                     'block truncate',
                                                                     selected && 'font-medium',
@@ -734,14 +739,17 @@ export function ComparisonsPageClient({
                                                             {(Array.isArray(item.category)
                                                                 ? item.category.length > 0
                                                                 : item.category) && (
-                                                                <span className="block truncate text-xs text-text-secondary dark:text-text-secondary-dark">
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="block truncate text-xs text-text-secondary dark:text-text-secondary-dark"
+                                                                >
                                                                     {Array.isArray(item.category)
                                                                         ? item.category.join(', ')
                                                                         : item.category}
                                                                 </span>
                                                             )}
                                                             {selected && (
-                                                                <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-primary dark:text-primary-dark">
+                                                                <span className="absolute inset-y-0 start-0 flex items-center ps-3 text-primary dark:text-primary-dark">
                                                                     <Check className="h-4 w-4" />
                                                                 </span>
                                                             )}
@@ -791,7 +799,7 @@ export function ComparisonsPageClient({
 
             {/* Comparisons list */}
             {comparisons.length === 0 ? (
-                <div className="text-center py-12 rounded-lg border border-dashed border-border dark:border-border-dark">
+                <div className="text-center px-4 py-12 rounded-lg border border-dashed border-border dark:border-border-dark">
                     <svg
                         className="mx-auto h-12 w-12 text-text-secondary dark:text-text-secondary-dark"
                         fill="none"
@@ -838,7 +846,10 @@ export function ComparisonsPageClient({
                             >
                                 <div className={viewMode === 'grid' ? '' : 'flex-1 min-w-0'}>
                                     <div className="flex items-start justify-between">
-                                        <h3 className="font-medium text-text dark:text-text-dark truncate">
+                                        <h3
+                                            dir="auto"
+                                            className="font-medium text-text dark:text-text-dark truncate"
+                                        >
                                             {comparison.title}
                                         </h3>
                                         <div className="relative z-10 ml-2 flex shrink-0 items-center gap-1">
@@ -892,7 +903,10 @@ export function ComparisonsPageClient({
                                             {formatComparisonDate(comparison.generated_at, locale)}
                                         </span>
                                     </div>
-                                    <p className="mt-2 text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2 leading-relaxed">
+                                    <p
+                                        dir="auto"
+                                        className="mt-2 text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2 leading-relaxed"
+                                    >
                                         {comparison.summary}
                                     </p>
                                     {comparison.verdict_winner && (
@@ -933,7 +947,7 @@ export function ComparisonsPageClient({
                             onClick={() => setCurrentPage((p) => p - 1)}
                             disabled={currentPage <= 1}
                         >
-                            <ChevronLeft className="w-4 h-4" />
+                            <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
                         </Button>
                         <span className="text-sm text-text-secondary dark:text-text-secondary-dark">
                             <bdi dir="ltr">
@@ -946,7 +960,7 @@ export function ComparisonsPageClient({
                             onClick={() => setCurrentPage((p) => p + 1)}
                             disabled={currentPage >= totalPages}
                         >
-                            <ChevronRight className="w-4 h-4" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                         </Button>
                     </div>
                 </div>

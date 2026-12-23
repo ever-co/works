@@ -324,6 +324,7 @@ export function InboxClient({
                                         )}
                                         <Icon className="shrink-0 w-4 h-4 text-text-secondary dark:text-text-secondary-dark" />
                                         <span
+                                            dir="auto"
                                             className={cn(
                                                 'truncate text-sm',
                                                 item.unread
@@ -334,7 +335,10 @@ export function InboxClient({
                                             {item.title}
                                         </span>
                                     </div>
-                                    <p className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2">
+                                    <p
+                                        dir="auto"
+                                        className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2"
+                                    >
                                         {snippet(item.body)}
                                     </p>
                                     <div className="mt-1.5 flex items-center gap-2 text-[11px] text-text-secondary dark:text-text-secondary-dark">
@@ -446,7 +450,10 @@ export function InboxClient({
                                 </div>
                             )}
 
-                            <p className="whitespace-pre-wrap text-sm text-text dark:text-text-dark">
+                            <p
+                                dir="auto"
+                                className="whitespace-pre-wrap text-sm text-text dark:text-text-dark"
+                            >
                                 {active.body}
                             </p>
 

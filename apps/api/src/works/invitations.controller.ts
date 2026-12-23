@@ -88,6 +88,7 @@ export class InvitationsController {
         });
 
         const claimUrl = `${config.webAppUrl()}/claim/${token}`;
+        const recipientLocale = await this.recipientLocale(invitation.email);
 
         this.eventEmitter.emit(
             WorkInvitationIssuedEvent.EVENT_NAME,
@@ -99,6 +100,7 @@ export class InvitationsController {
                 invitation.email,
                 invitation.tokenExpiresAt,
                 expectedProviderUsername ?? null,
+                recipientLocale,
             ),
         );
 
@@ -141,6 +143,15 @@ export class InvitationsController {
 
         await this.invitations.revoke(invitationId, user.id);
         return { status: 'success' };
+    }
+
+    /** The language of the account behind the invited address, if there is one. */
+    private async recipientLocale(email: string | null): Promise<string | null> {
+        if (!email) {
+            return null;
+        }
+        // A failed lookup leaves the invitation in English rather than stopping it.
+        return this.authService.storedLocaleOf(email).catch(() => null);
     }
 
     private toResponse(invitation: WorkInvitation, claimUrl?: string): InvitationResponseDto {

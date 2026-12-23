@@ -217,7 +217,10 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                                         )}
                                     </div>
                                     {toolkit.description && (
-                                        <p className="text-sm text-text-muted dark:text-text-muted-dark mt-1 line-clamp-2">
+                                        <p
+                                            dir="auto"
+                                            className="text-sm text-text-muted dark:text-text-muted-dark mt-1 line-clamp-2"
+                                        >
                                             {toolkit.description}
                                         </p>
                                     )}
@@ -247,7 +250,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                                             t('waiting')
                                         ) : (
                                             <>
-                                                <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
+                                                <ExternalLink className="w-3.5 h-3.5 me-1.5" />
                                                 {isActive ? t('reconnect') : t('connect')}
                                             </>
                                         )}

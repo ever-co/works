@@ -169,7 +169,7 @@ export function SkillsPageClient({
                 </label>
                 <div className="relative flex-1">
                     <Search
-                        className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                        className="pointer-events-none absolute start-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                         aria-hidden="true"
                     />
                     <input
@@ -179,7 +179,7 @@ export function SkillsPageClient({
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder={t('search.placeholder')}
-                        className="h-9 w-full rounded-md border border-border/60 bg-card pl-8 pr-3 text-sm text-text outline-none focus:border-primary dark:border-border-dark/60 dark:bg-card-primary-dark dark:text-text-dark"
+                        className="h-9 w-full rounded-md border border-border/60 bg-card ps-8 pe-3 text-sm text-text outline-none focus:border-primary dark:border-border-dark/60 dark:bg-card-primary-dark dark:text-text-dark"
                     />
                 </div>
                 <div className="flex gap-2">
@@ -380,18 +380,26 @@ function CatalogCard({
     return (
         <div className="flex flex-col rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-4 hover:border-border dark:hover:border-border-dark transition-colors">
             <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-text dark:text-text-dark truncate">
+                <h3
+                    dir="auto"
+                    className="text-sm font-semibold text-text dark:text-text-dark truncate"
+                >
                     {entry.title}
                 </h3>
                 <span className="shrink-0 text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark">
                     v{entry.version}
                 </span>
             </div>
-            <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1.5 line-clamp-2 min-h-8">
+            <p
+                dir="auto"
+                className="text-xs text-text-muted dark:text-text-muted-dark mt-1.5 line-clamp-2 min-h-8"
+            >
                 {entry.description}
             </p>
             <div className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-border/40 dark:border-border-dark/40 text-[11px] text-text-secondary dark:text-text-secondary-dark">
-                <span className="min-w-0 truncate font-mono">{entry.slug}</span>
+                <span dir="auto" className="min-w-0 truncate font-mono">
+                    {entry.slug}
+                </span>
                 <Button
                     size="sm"
                     variant={done ? 'ghost' : 'primary'}

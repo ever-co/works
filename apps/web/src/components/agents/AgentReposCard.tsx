@@ -88,10 +88,16 @@ export function AgentReposCard({ agentId, repos: initialRepos }: AgentReposCardP
                             className="flex items-center justify-between gap-3 rounded-lg border border-border/50 px-3 py-2.5 dark:border-border-dark/50"
                         >
                             <div className="min-w-0">
-                                <p className="truncate text-sm font-medium text-text dark:text-text-dark">
+                                <p
+                                    dir="auto"
+                                    className="truncate text-sm font-medium text-text dark:text-text-dark"
+                                >
                                     {repo.name}
                                 </p>
-                                <p className="truncate text-xs text-text-muted dark:text-text-muted-dark">
+                                <p
+                                    dir="auto"
+                                    className="truncate text-xs text-text-muted dark:text-text-muted-dark"
+                                >
                                     {repo.url}
                                 </p>
                             </div>

@@ -87,7 +87,7 @@ export function ConversationListPanel() {
                 type="button"
                 onClick={startNew}
                 data-testid="conversation-new"
-                className="flex shrink-0 cursor-pointer items-center gap-1.5 border-b border-border px-4 py-2.5 text-left text-xs font-medium text-text hover:bg-surface-secondary dark:border-white/6 dark:text-white dark:hover:bg-white/5"
+                className="flex shrink-0 cursor-pointer items-center gap-1.5 border-b border-border px-4 py-2.5 text-start text-xs font-medium text-text hover:bg-surface-secondary dark:border-white/6 dark:text-white dark:hover:bg-white/5"
             >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 {t('newConversation')}
@@ -164,18 +164,22 @@ export function ConversationListPanel() {
                                             })
                                         }
                                         className={cn(
-                                            'flex w-full cursor-pointer gap-2 border-b border-border px-4 py-2.5 text-left dark:border-white/6',
+                                            'flex w-full cursor-pointer gap-2 border-b border-border px-4 py-2.5 text-start dark:border-white/6',
                                             'hover:bg-surface-secondary dark:hover:bg-white/5',
                                             active && 'bg-surface-secondary dark:bg-white/5',
                                         )}
                                     >
                                         <span className="min-w-0 flex-1">
                                             {name && (
-                                                <span className="block truncate text-sm font-semibold text-text dark:text-white">
+                                                <span
+                                                    dir="auto"
+                                                    className="block truncate text-sm font-semibold text-text dark:text-white"
+                                                >
                                                     {name}
                                                 </span>
                                             )}
                                             <span
+                                                dir="auto"
                                                 className={cn(
                                                     'block truncate text-xs',
                                                     name

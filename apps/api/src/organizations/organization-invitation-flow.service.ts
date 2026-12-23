@@ -203,8 +203,12 @@ export class OrganizationInvitationFlowService {
         // Better to say so now than to send an email that leads nowhere.
         const existing = await this.users.findByEmail(normalized).catch(() => null);
         if (existing?.tenantId && existing.tenantId === organization.tenantId) {
-            const alreadyOnRoster = await this.members.findByOrgAndUser(orgId, existing.id);
-            if (alreadyOnRoster) {
+            const alreadyMember = await this.belongsToOrganization(
+                orgId,
+                organization.tenantId,
+                existing.id,
+            );
+            if (alreadyMember) {
                 throw new BadRequestException('user_already_a_member');
             }
             // In the Tenant but not on this Org's roster: adopt them directly
@@ -229,7 +233,7 @@ export class OrganizationInvitationFlowService {
             email,
             invitedName,
         });
-        await this.mailInvitation(organization, actorUserId, issued);
+        await this.mailInvitation(organization, actorUserId, issued, existing?.locale ?? null);
         return issued;
     }
 
@@ -268,11 +272,12 @@ export class OrganizationInvitationFlowService {
         const existing = await this.users.findByEmail(normalized).catch(() => null);
         const inTenant = !!existing?.tenantId && existing.tenantId === tenantId;
         if (existing && inTenant) {
-            const tenant = await this.tenants.findById(tenantId).catch(() => null);
-            if (
-                tenant?.ownerUserId === existing.id ||
-                (await this.members.findByOrgAndUser(organization.id, existing.id))
-            ) {
+            const alreadyMember = await this.belongsToOrganization(
+                organization.id,
+                tenantId,
+                existing.id,
+            );
+            if (alreadyMember) {
                 return { status: 'already_member', invitation: null, userId: existing.id };
             }
         }
@@ -322,8 +327,25 @@ export class OrganizationInvitationFlowService {
             }
             throw error;
         }
-        await this.mailInvitation(organization, actorUserId, issued);
+        await this.mailInvitation(organization, actorUserId, issued, existing?.locale ?? null);
         return { status: 'invited', invitation: issued.invitation, userId: null };
+    }
+
+    /**
+     * Whether a person of the Tenant already belongs to the Organization: the Tenant owner, who
+     * holds no roster row anywhere in their own Tenant, or a person on its roster.
+     */
+    private async belongsToOrganization(
+        organizationId: string,
+        tenantId: string,
+        userId: string,
+    ): Promise<boolean> {
+        const tenant = await this.tenants.findById(tenantId).catch(() => null);
+        if (tenant?.ownerUserId === userId) {
+            return true;
+        }
+        const rosterRow = await this.members.findByOrgAndUser(organizationId, userId);
+        return Boolean(rosterRow);
     }
 
     /** The live (pending, unexpired) invitation of `emailNormalized` in an Organization, or `null`. */
@@ -351,6 +373,8 @@ export class OrganizationInvitationFlowService {
         organization: Organization,
         actorUserId: string,
         issued: IssuedOrganizationInvitation,
+        /** The language stored for the account at the invited address, if one exists. */
+        inviteeLocale: string | null,
     ): Promise<void> {
         // 🛑 The raw token leaves this method exactly once, into the email
         // body. It is not returned to the caller by the controller, not
@@ -360,9 +384,10 @@ export class OrganizationInvitationFlowService {
             await this.mail.sendOrganizationInvitation({
                 recipientEmail: issued.invitation.email,
                 organizationName: organization.displayName ?? organization.slug,
-                inviterName: inviter?.username ?? 'A teammate',
+                inviterName: inviter?.username ?? null,
                 acceptUrl: `${config.webAppUrl()}/org-invite/${issued.token}`,
                 expiresAt: issued.invitation.tokenExpiresAt,
+                locale: inviteeLocale,
             });
         } catch (error) {
             // 🛑 The row is committed but the token only ever existed in the

@@ -687,7 +687,7 @@ export function DashboardLayoutClient({
                                                                 onClick={() => setChatOpen(false)}
                                                                 className="w-8 h-8 flex items-center justify-center rounded-md hover:bg-surface-secondary"
                                                             >
-                                                                <ChevronRight className="w-4 h-4 rotate-180" />
+                                                                <ChevronRight className="w-4 h-4 rotate-180 rtl:rotate-0" />
                                                             </button>
                                                         </div>
                                                     </div>

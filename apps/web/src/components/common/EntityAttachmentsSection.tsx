@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useWorkspaceScope } from '@/lib/hooks/use-workspace-scope';
 import { withUploadServeScope } from '@/lib/api/upload-serve-url';
 import Image from 'next/image';
@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils/cn';
 import { uploadFile, UploadError } from '@/lib/api/uploads';
 import { useUploadErrorMessage } from '@/lib/hooks/use-upload-error-message';
 import { readableErrorMessage } from '@/lib/readable-error-message';
+import { sizeText } from '@/lib/utils/size-text';
 
 /**
  * Generic per-entity attachment panel — shared by the Mission, Idea,
@@ -215,6 +216,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
     // workspace rides on the serve URL at render time.
     const workspace = useWorkspaceScope();
     const tComposer = useTranslations('common.promptComposer');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
     // The panel started on the Task page, whose bundle group still holds its labels.
     const tPanel = useTranslations('dashboard.tasksPage.detail');
@@ -296,9 +298,9 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
     }
 
     const formatSize = (bytes: number): string => {
-        if (bytes < 1024) return `${bytes} B`;
-        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+        if (bytes < 1024) return sizeText(bytes, 'B', locale);
+        if (bytes < 1024 * 1024) return sizeText(bytes / 1024, 'KB', locale, 1);
+        return sizeText(bytes / (1024 * 1024), 'MB', locale, 1);
     };
 
     return (
@@ -475,6 +477,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                                     />
                                     <div className="min-w-0 flex-1">
                                         <span
+                                            dir="auto"
                                             className="block truncate text-xs font-medium text-text dark:text-text-dark"
                                             title={filename}
                                         >

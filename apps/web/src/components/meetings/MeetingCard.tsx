@@ -46,16 +46,22 @@ export function MeetingCard({ meeting }: { meeting: Meeting }) {
                     <Video strokeWidth={1.4} className="h-4 w-4 text-info" />
                 </div>
                 <div className="min-w-0 flex-1">
-                    <h3 className="line-clamp-2 text-sm font-semibold leading-snug text-text dark:text-text-dark">
+                    <h3
+                        dir="auto"
+                        className="line-clamp-2 text-sm font-semibold leading-snug text-text dark:text-text-dark"
+                    >
                         {meeting.title}
                     </h3>
                     {summaryLine ? (
-                        <p className="mt-1 line-clamp-2 text-xs text-text-muted dark:text-text-muted-dark">
+                        <p
+                            dir="auto"
+                            className="mt-1 line-clamp-2 text-xs text-text-muted dark:text-text-muted-dark"
+                        >
                             {summaryLine}
                         </p>
                     ) : null}
                 </div>
-                <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-text-muted opacity-0 transition-opacity group-hover:opacity-100 dark:text-text-muted-dark" />
+                <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-text-muted opacity-0 transition-opacity group-hover:opacity-100 dark:text-text-muted-dark rtl:rotate-180" />
             </div>
 
             <div className="mb-3 flex items-center gap-2 rounded-lg border border-border/50 bg-surface/40 px-3 py-2 dark:border-border-dark/50 dark:bg-surface-dark/30">

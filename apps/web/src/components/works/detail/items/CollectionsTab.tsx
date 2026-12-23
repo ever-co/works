@@ -158,14 +158,14 @@ export function CollectionsTab({
             {/* Header with search and add button */}
             <div className="flex flex-col @sm/main:flex-row gap-4 items-start @sm/main:items-center justify-between">
                 <div className="relative flex-1 max-w-md">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary dark:text-text-secondary-dark" />
+                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary dark:text-text-secondary-dark" />
                     <Input
                         type="text"
                         placeholder={t('collections.searchPlaceholder')}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         variant="form"
-                        className="pl-10"
+                        className="ps-10"
                     />
                 </div>
                 {canEdit && (
@@ -211,10 +211,10 @@ export function CollectionsTab({
                     <table className="w-full">
                         <thead>
                             <tr className="bg-muted/40 dark:bg-muted/10 border-b border-border dark:border-border-dark">
-                                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                                <th className="text-start px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                     {t('collections.columns.name')}
                                 </th>
-                                <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
+                                <th className="text-start px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark hidden @sm/main:table-cell">
                                     {t('collections.columns.description')}
                                 </th>
                                 <th className="text-center px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark w-24">
@@ -224,7 +224,7 @@ export function CollectionsTab({
                                     {t('collections.columns.priority')}
                                 </th>
                                 {canEdit && (
-                                    <th className="text-right px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark w-24">
+                                    <th className="text-end px-4 py-3 text-xs font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark w-24">
                                         {t('collections.columns.actions')}
                                     </th>
                                 )}
@@ -261,7 +261,10 @@ export function CollectionsTab({
                                             </div>
                                         </td>
                                         <td className="px-4 py-3 hidden @sm/main:table-cell">
-                                            <span className="text-sm text-text-secondary dark:text-text-secondary-dark line-clamp-1">
+                                            <span
+                                                dir="auto"
+                                                className="text-sm text-text-secondary dark:text-text-secondary-dark line-clamp-1"
+                                            >
                                                 {collection.description || '—'}
                                             </span>
                                         </td>

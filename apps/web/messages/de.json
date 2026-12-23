@@ -1304,7 +1304,7 @@
                     "blockingRunParked": "Lauf pausiert",
                     "blockingTaskBlocked": "Aufgabe blockiert",
                     "dormant": "Seit über 30 Tagen offen",
-                    "confidence": "{percent} % sicher",
+                    "confidence": "{percent} % sicher",
                     "notScored": "nicht bewertet"
                 },
                 "detail": {
@@ -1558,14 +1558,14 @@
                 "appWork": "App Work",
                 "appWorkPlaceholder": "App Work auswählen",
                 "noAppWorks": "Sie haben noch kein App Work. Fügen Sie zuerst eines unter Works hinzu.",
-                "summary": "Jeden Montag 08:00 UTC · bis zu {count} Tasks pro Woche · {amount} pro Ausführung",
-                "backlogNote": "Neue Tasks warten im Backlog auf Ihre Freigabe.",
+                "summary": "Jeden Montag 08:00 UTC · bis zu {count} Aufgaben pro Woche · {amount} pro Ausführung",
+                "backlogNote": "Neue Aufgaben warten im Backlog auf Ihre Freigabe.",
                 "suggestedGoals": "Vorgeschlagene Ziele (als Entwürfe angelegt):",
                 "rules": "Empfohlene App-Regeln: Schemaänderungen werden von einer Person gemergt, PRs mit höchstens {lines} Zeilen",
                 "proposeRules": "Diese Regeln vorschlagen",
                 "proposeNeedsAppWork": "Wählen Sie zuerst ein App Work aus.",
-                "rulesProposed": "Für das App Work wurde ein Task zur Änderung der App-Regeln eröffnet.",
-                "rulesFailed": "Der Task konnte nicht eröffnet werden. Versuchen Sie es erneut.",
+                "rulesProposed": "Für das App Work wurde eine Aufgabe zur Änderung der App-Regeln eröffnet.",
+                "rulesFailed": "Die Aufgabe konnte nicht eröffnet werden. Versuchen Sie es erneut.",
                 "create": "Mission erstellen",
                 "templateUnreadable": "Die Vorlage konnte nicht gelesen werden, daher wurden nur Ihre Eingaben verwendet.",
                 "templatePartial": "Die Mission wurde erstellt, aber ein Teil ihrer Vorlage konnte nicht angewendet werden."
@@ -1573,7 +1573,13 @@
             "menu": {
                 "chat": "Darüber chatten"
             },
-            "loadFailed": "Die Missionen konnten nicht geladen werden."
+            "loadFailed": "Die Missionen konnten nicht geladen werden.",
+            "statuses": {
+                "active": "Aktiv",
+                "paused": "Pausiert",
+                "completed": "Abgeschlossen",
+                "failed": "Fehlgeschlagen"
+            }
         },
         "memoryPage": {
             "files": {
@@ -2123,15 +2129,15 @@
             "settings": {
                 "identity": {
                     "runNow": "Jetzt ausführen",
-                    "runStarted": "Lauf gestartet. Verfolge ihn im Tab Aktivität.",
+                    "runStarted": "Lauf gestartet. Verfolgen Sie ihn im Tab Aktivität.",
                     "runAlreadyStarting": "Ein Lauf dieses Agenten startet bereits.",
-                    "runBusy": "Gerade laufen zu viele Läufe. Versuche es gleich noch einmal.",
-                    "runFailed": "Der Lauf konnte nicht gestartet werden. Versuche es erneut.",
-                    "runRefused": "Der Lauf konnte nicht gestartet werden. Prüfe, ob der Agent aktiv ist, und lies die Hinweise oben auf der Seite.",
-                    "runReasonPaused": "Setze den Agenten fort, um ihn jetzt auszuführen.",
-                    "runReasonDraft": "Aktiviere den Agenten, um ihn jetzt auszuführen.",
-                    "runReasonRunning": "Ein Lauf ist im Gange. Verfolge ihn im Tab Aktivität.",
-                    "runReasonArchived": "Stelle den Agenten wieder her, um ihn jetzt auszuführen.",
+                    "runBusy": "Gerade laufen zu viele Läufe. Versuchen Sie es gleich noch einmal.",
+                    "runFailed": "Der Lauf konnte nicht gestartet werden. Versuchen Sie es erneut.",
+                    "runRefused": "Der Lauf konnte nicht gestartet werden. Prüfen Sie, ob der Agent aktiv ist, und lesen Sie die Hinweise oben auf der Seite.",
+                    "runReasonPaused": "Setzen Sie den Agenten fort, um ihn jetzt auszuführen.",
+                    "runReasonDraft": "Aktivieren Sie den Agenten, um ihn jetzt auszuführen.",
+                    "runReasonRunning": "Ein Lauf ist im Gange. Verfolgen Sie ihn im Tab Aktivität.",
+                    "runReasonArchived": "Stellen Sie den Agenten wieder her, um ihn jetzt auszuführen.",
                     "pause": "Pausieren",
                     "resume": "Fortsetzen",
                     "activate": "Aktivieren",
@@ -2239,10 +2245,10 @@
                 "capHint": "Läufe, die starten, nachdem die Ausgaben dieses Agenten das Limit erreicht haben, werden bis zum Beginn des nächsten Zeitraums gestoppt.",
                 "saveCap": "Limit speichern",
                 "removeCap": "Limit entfernen",
-                "capInvalid": "Gib einen Betrag von 0 oder mehr ein, zum Beispiel 50.00.",
+                "capInvalid": "Geben Sie einen Betrag von 0 oder mehr ein, zum Beispiel 50.00.",
                 "capSaved": "Ausgabenlimit gespeichert",
                 "capRemoved": "Ausgabenlimit entfernt",
-                "capSaveFailed": "Das Ausgabenlimit konnte nicht gespeichert werden. Versuche es erneut.",
+                "capSaveFailed": "Das Ausgabenlimit konnte nicht gespeichert werden. Versuchen Sie es erneut.",
                 "readError": {
                     "title": "Das Budget dieses Agenten konnte nicht geladen werden.",
                     "retry": "Erneut versuchen",
@@ -2939,7 +2945,7 @@
                 "labels": "Labels",
                 "labelsPlaceholder": "durch Komma getrennt",
                 "labelsTooLong": "Labels mit mehr als {max} Zeichen werden auf die ersten {max} gekürzt.",
-                "descriptionTooLong": "Mit einer Workflow-Vorlage darf die Beschreibung höchstens {max} Zeichen lang sein (derzeit {count}). Kürze sie.",
+                "descriptionTooLong": "Mit einer Workflow-Vorlage darf die Beschreibung höchstens {max} Zeichen lang sein (derzeit {count}). Kürzen Sie sie.",
                 "dueDate": "Fälligkeitsdatum",
                 "startDate": "Startdatum",
                 "estimateMinutes": "Schätzung (Minuten)",
@@ -2954,9 +2960,9 @@
                 "workHint": "Optional. Dateien können nur an Work-bezogene Aufgaben angehängt werden.",
                 "workScopedTask": "Auf einen Work begrenzte Aufgabe",
                 "missionScopedTask": "Auf eine Mission begrenzte Aufgabe",
-                "ideaScopedTask": "Auf eine Idea begrenzte Aufgabe",
-                "prefillPromptNotice": "Dieses Formular wurde aus einem URL-Link vorausgefüllt. Überprüfe den Inhalt, bevor du die Aufgabe erstellst.",
-                "prefillTemplateNotice": "Aus Vorlage <name>{slug}</name> vorausgefüllt. Überprüfe den Inhalt, bevor du die Aufgabe erstellst.",
+                "ideaScopedTask": "Auf eine Idee begrenzte Aufgabe",
+                "prefillPromptNotice": "Dieses Formular wurde aus einem URL-Link vorausgefüllt. Überprüfen Sie den Inhalt, bevor Sie die Aufgabe erstellen.",
+                "prefillTemplateNotice": "Aus Vorlage <name>{slug}</name> vorausgefüllt. Überprüfen Sie den Inhalt, bevor Sie die Aufgabe erstellen.",
                 "priorityP0": "P0 — dringend",
                 "priorityP1": "P1",
                 "priorityP2": "P2",
@@ -3003,7 +3009,7 @@
                 "openFile": "{filename} öffnen",
                 "detachFile": "{filename} trennen",
                 "detachFailed": "Trennen fehlgeschlagen",
-                "attachmentsWorkOnly": "Anhänge sind nur bei Work-bezogenen Aufgaben verfügbar. Wähle im Details-Panel ein Work aus, um Dateien anzuhängen.",
+                "attachmentsWorkOnly": "Anhänge sind nur bei Work-bezogenen Aufgaben verfügbar. Wählen Sie im Details-Panel ein Work aus, um Dateien anzuhängen.",
                 "workNone": "Kein Work (Workspace)",
                 "workPlaceholder": "Work auswählen…",
                 "workUpdateError": "Work konnte nicht aktualisiert werden",
@@ -3604,43 +3610,48 @@
                 "title": "Aufgabenvorlagen",
                 "description": "Fertige Aufgabenformen (Fehlersichtung, Wochenrückblick, Release-Checkliste), bei denen Status, Labels und Unteraufgaben schon eingerichtet sind."
             },
-            "taskTitle": "Aufgabe"
+            "taskTitle": "Aufgabe",
+            "refusal": {
+                "blockersOpen": "Diese Aufgabe hat noch offene Blocker. Erledigen oder entfernen Sie diese und verschieben Sie die Aufgabe dann erneut.",
+                "moveNotAllowed": "Diese Aufgabe hat sich geändert, seit die Seite geladen wurde. Laden Sie die Seite neu und verschieben Sie die Aufgabe dann erneut.",
+                "notPermitted": "Nur Eigentümer, Zuständige, Freigebende und Prüfende dieser Aufgabe können sie verschieben. Bitten Sie eine dieser Personen darum."
+            }
         },
         "skillsPage": {
             "title": "Fähigkeiten",
             "subtitle": "Wiederverwendbare, versionierte Anweisungen, die Agenten bei Bedarf in einen Lauf einbinden können.",
             "tabs": {
-                "label": "Skill-Bereiche",
+                "label": "Fähigkeiten-Bereiche",
                 "installed": "Installiert",
                 "available": "Verfügbar",
                 "custom": "Benutzerdefiniert"
             },
             "search": {
-                "label": "Skills suchen",
-                "placeholder": "Skills nach Titel, Slug oder Beschreibung suchen",
+                "label": "Fähigkeiten suchen",
+                "placeholder": "Fähigkeiten nach Titel, Slug oder Beschreibung suchen",
                 "submit": "Suchen",
                 "clear": "Löschen"
             },
             "errors": {
-                "installed": "Installierte Skills konnten nicht geladen werden. Versuchen Sie, die Seite zu aktualisieren.",
-                "catalog": "Der Skills-Katalog konnte nicht geladen werden. Installierte und benutzerdefinierte Skills sind weiterhin verfügbar."
+                "installed": "Installierte Fähigkeiten konnten nicht geladen werden. Versuchen Sie, die Seite zu aktualisieren.",
+                "catalog": "Der Fähigkeiten-Katalog konnte nicht geladen werden. Installierte und benutzerdefinierte Fähigkeiten sind weiterhin verfügbar."
             },
             "empty": {
                 "title": "Noch keine Fähigkeiten.",
                 "subtitle": "Installieren Sie eine aus dem Katalog oder erstellen Sie eine benutzerdefinierte Fähigkeit für Ihren Arbeitsbereich."
             },
             "catalog": {
-                "emptyTitle": "Keine Katalog-Skills verfügbar.",
-                "emptySubtitle": "Aktivieren Sie ein Skills-Provider-Plugin oder passen Sie die Suche an.",
+                "emptyTitle": "Keine Fähigkeiten im Katalog verfügbar.",
+                "emptySubtitle": "Aktivieren Sie ein Plugin, das Fähigkeiten bereitstellt, oder passen Sie die Suche an.",
                 "install": "Installieren",
                 "installing": "Wird installiert...",
                 "installed": "Installiert",
                 "installFailed": "Installation fehlgeschlagen"
             },
             "custom": {
-                "summary": "{count, plural, =0 {Noch keine manuell erstellten Skills.} =1 {1 manuell erstellter Skill.} other {# manuell erstellte Skills.}}",
-                "new": "Neuer Skill",
-                "formTitle": "Neuer benutzerdefinierter Skill",
+                "summary": "{count, plural, =0 {Noch keine manuell erstellten Fähigkeiten.} =1 {1 manuell erstellte Fähigkeit.} other {# manuell erstellte Fähigkeiten.}}",
+                "new": "Neue Fähigkeit",
+                "formTitle": "Neue benutzerdefinierte Fähigkeit",
                 "title": "Titel",
                 "titlePlaceholder": "z.B. Code-Review-Checkliste",
                 "description": "Beschreibung (optional)",
@@ -3649,7 +3660,7 @@
                 "creating": "Erstellen...",
                 "cancel": "Abbrechen",
                 "titleRequired": "Titel ist erforderlich.",
-                "createFailed": "Skill konnte nicht erstellt werden"
+                "createFailed": "Fähigkeit konnte nicht erstellt werden"
             },
             "card": {
                 "fromCatalog": "aus dem Katalog"
@@ -3752,41 +3763,41 @@
                 "unbindFailed": "Bindung konnte nicht gelöst werden"
             },
             "newPage": {
-                "title": "Neuer Skill",
+                "title": "Neue Fähigkeit",
                 "templateStepTitle": "Mit einer Vorlage starten (optional)",
                 "startFromScratch": "Von Grund auf neu beginnen",
-                "scopeStepTitle": "Wo soll dieser Skill leben?",
+                "scopeStepTitle": "Wo soll diese Fähigkeit leben?",
                 "scopeTenantLabel": "Arbeitsbereich",
                 "scopeTenantDesc": "Im gesamten Arbeitsbereich verfügbar.",
                 "scopeMissionDesc": "Auf eine einzelne Mission beschränkt.",
                 "scopeWorkDesc": "Auf ein einzelnes Work beschränkt.",
                 "scopeIdeaDesc": "Auf eine einzelne Idee beschränkt.",
                 "scopeAgentDesc": "Gehört einem einzelnen Agent.",
-                "noMissions": "Noch keine Missionen — erstelle zuerst eine oder wähle einen anderen Bereich.",
+                "noMissions": "Noch keine Missionen. Erstellen Sie zuerst eine oder wählen Sie einen anderen Bereich.",
                 "noWorks": "Noch keine Works. Erstellen Sie zuerst eines oder wählen Sie einen anderen Bereich.",
-                "noIdeas": "Noch keine Ideen — erstelle zuerst eine oder wähle einen anderen Bereich.",
-                "noAgents": "Noch keine Agents — erstelle zuerst einen oder wähle einen anderen Bereich.",
+                "noIdeas": "Noch keine Ideen. Erstellen Sie zuerst eine oder wählen Sie einen anderen Bereich.",
+                "noAgents": "Noch keine Agenten. Erstellen Sie zuerst einen oder wählen Sie einen anderen Bereich.",
                 "parentLabel": "Auswählen: {scope}",
                 "parentPlaceholder": "Auswählen…",
                 "pickParentHint": "Treffen Sie eine Auswahl, um fortzufahren ({scope}), oder wählen Sie den Bereich „Arbeitsbereich“.",
-                "nextDisabledReason": "Wähle ein übergeordnetes Element, um fortzufahren",
+                "nextDisabledReason": "Wählen Sie ein übergeordnetes Element, um fortzufahren",
                 "scopeSuffix": "Bereich:",
-                "detailsStepTitle": "Beschreibe den Skill",
+                "detailsStepTitle": "Beschreiben Sie die Fähigkeit",
                 "titleLabel": "Titel",
                 "titlePlaceholder": "z. B. Code-Review-Checkliste",
                 "descriptionLabel": "Beschreibung (optional)",
-                "descriptionPlaceholder": "Einzeiler, den Agents sehen, wenn sie diesen Skill laden.",
+                "descriptionPlaceholder": "Einzeiler, den Agenten sehen, wenn sie diese Fähigkeit laden.",
                 "instructionsLabel": "Anweisungen (Markdown, optional)",
-                "instructionsPlaceholder": "# Mein Skill\n\nWas soll der Agent wissen oder tun?",
-                "instructionsHint": "Du kannst den Inhalt später auf der Skill-Detailseite verfeinern.",
+                "instructionsPlaceholder": "# Meine Fähigkeit\n\nWas soll der Agent wissen oder tun?",
+                "instructionsHint": "Sie können den Inhalt später auf der Detailseite der Fähigkeit verfeinern.",
                 "back": "Zurück",
                 "next": "Weiter",
                 "cancel": "Abbrechen",
-                "create": "Skill erstellen",
+                "create": "Fähigkeit erstellen",
                 "creating": "Wird erstellt...",
                 "titleRequired": "Titel ist erforderlich.",
-                "parentRequired": "Wähle ein übergeordnetes Element für diesen Bereich.",
-                "createFailed": "Skill konnte nicht erstellt werden",
+                "parentRequired": "Wählen Sie ein übergeordnetes Element für diesen Bereich.",
+                "createFailed": "Fähigkeit konnte nicht erstellt werden",
                 "invocationLabel": "Aufruf-Slug (optional)",
                 "invocationPlaceholder": "plan",
                 "invocationHint": "Ein Slash-Befehl wie /plan, der diese Fähigkeit in eine Chat-Nachricht einfügt."
@@ -4110,7 +4121,7 @@
             "currentSpend": "Aktuelle Ausgaben",
             "cap": "Monatliches Limit",
             "noCap": "Kein Limit festgelegt",
-            "percentUsed": "{percent}% genutzt",
+            "percentUsed": "{percent} % genutzt",
             "blocked": "Über dem Limit: blockiert",
             "overCap": "Über dem Limit",
             "loading": "Loading budget…",
@@ -4199,7 +4210,7 @@
             },
             "editDialog": {
                 "title": "Mission bearbeiten",
-                "description": "Ändere den Titel und die Beschreibung. Die Beschreibung wird als Markdown gespeichert: Wähle mit dem Umschalter Formatiert / Markdown den Editor und ziehe am Feld, um die Größe zu ändern.",
+                "description": "Ändern Sie den Titel und die Beschreibung. Die Beschreibung wird als Markdown gespeichert: Wählen Sie mit dem Umschalter Formatiert / Markdown den Editor und ziehen Sie am Feld, um die Größe zu ändern.",
                 "saved": "Mission aktualisiert"
             },
             "guardrails": {
@@ -4272,9 +4283,9 @@
                     "no-ideas": "Durchlauf ausgeführt, aber keine Ideen erzeugt",
                     "failed": "Sofortausführung fehlgeschlagen",
                     "cron-no-match": "Durchlauf ausgeführt (Cron übersprungen)",
-                    "tasks-filed": "Tasks in den App oder Repository Works der Mission angelegt.",
+                    "tasks-filed": "Aufgaben in den App oder Repository Works der Mission angelegt.",
                     "no-tasks": "Nichts Neues für die App oder Repository Works der Mission.",
-                    "spawned-and-tasks-filed": "Neue Ideen erzeugt und Tasks in den App oder Repository Works der Mission angelegt."
+                    "spawned-and-tasks-filed": "Neue Ideen erzeugt und Aufgaben in den App oder Repository Works der Mission angelegt."
                 },
                 "runNowStatus": "Jetzt ausführen: {status}"
             },
@@ -4311,23 +4322,23 @@
             "output": {
                 "title": "Ausgabe",
                 "ideas": "Ideen",
-                "tasks": "Tasks in angehängten App oder Repository Works",
+                "tasks": "Aufgaben in angehängten App oder Repository Works",
                 "both": "Beides",
-                "tasksPerTick": "Tasks pro Durchlauf",
-                "openCap": "Max. offene Tasks pro Work",
+                "tasksPerTick": "Aufgaben pro Durchlauf",
+                "openCap": "Max. offene Aufgaben pro Work",
                 "appliesTo": "Gilt für Works, die als „Verbessert“ oder „Betreibt“ angehängt sind.",
-                "noAppWork": "Hängen Sie ein App oder Repository Work als „Verbessert“ oder „Betreibt“ an, um darin Tasks anzulegen.",
-                "repoIsolationOff": "„Aufgabenisolierung“ ist für ein angehängtes Repository Work ausgeschaltet, daher werden darin keine Tasks angelegt. Schalten Sie „Aufgabenisolierung“ in den Einstellungen dieses Works ein.",
-                "repoAgentCannotOpenPullRequests": "Der Agent, der Tasks in einem angehängten Repository Work ausführen würde, darf nicht committen und Pull Requests öffnen, daher werden darin keine Tasks angelegt. Wählen Sie für die Task-Ausgabe dieser Mission einen Agenten mit beiden Berechtigungen, oder erteilen Sie sie dem Agenten des Works.",
-                "repoAllowsAgentMerge": "Die Merge-Richtlinie eines angehängten Repository Works erlaubt Agenten, ihre eigenen Pull Requests zu mergen, daher legt diese Mission darin keine Tasks an. Deaktivieren Sie Agenten-Merges für dieses Work, damit die Mission dort Tasks anlegen kann.",
-                "tasksOnWorks": "Tasks in angehängten Works",
-                "nothingToFile": "Kein angehängtes App oder Repository Work, in dem Tasks angelegt werden können.",
-                "tasksOnWorksEmpty": "Noch keine Tasks angelegt.",
+                "noAppWork": "Hängen Sie ein App oder Repository Work als „Verbessert“ oder „Betreibt“ an, um darin Aufgaben anzulegen.",
+                "repoIsolationOff": "„Aufgabenisolierung“ ist für ein angehängtes Repository Work ausgeschaltet, daher werden darin keine Aufgaben angelegt. Schalten Sie „Aufgabenisolierung“ in den Einstellungen dieses Works ein.",
+                "repoAgentCannotOpenPullRequests": "Der Agent, der Aufgaben in einem angehängten Repository Work ausführen würde, darf nicht committen und Pull Requests öffnen, daher werden darin keine Aufgaben angelegt. Wählen Sie für die Aufgaben dieser Mission einen Agenten mit beiden Berechtigungen, oder erteilen Sie sie dem Agenten des Works.",
+                "repoAllowsAgentMerge": "Die Merge-Richtlinie eines angehängten Repository Works erlaubt Agenten, ihre eigenen Pull Requests zu mergen, daher legt diese Mission darin keine Aufgaben an. Deaktivieren Sie Agenten-Merges für dieses Work, damit die Mission dort Aufgaben anlegen kann.",
+                "tasksOnWorks": "Aufgaben in angehängten Works",
+                "nothingToFile": "Kein angehängtes App oder Repository Work, in dem Aufgaben angelegt werden können.",
+                "tasksOnWorksEmpty": "Noch keine Aufgaben angelegt.",
                 "save": "Speichern",
                 "saved": "Ausgabe gespeichert",
                 "saveError": "Ausgabe konnte nicht gespeichert werden",
                 "loading": "Wird geladen…",
-                "unavailable": "Tasks konnten nicht geladen werden.",
+                "unavailable": "Aufgaben konnten nicht geladen werden.",
                 "previous": "Zurück",
                 "next": "Weiter"
             },
@@ -4422,18 +4433,18 @@
             "newPage": {
                 "link": "Manuell erstellen",
                 "or": "Oder",
-                "title": "Neue Idea",
-                "subtitle": "Schreibe deine eigene Idea. Beschreibe das Work, das du erstellen möchtest — du kannst es anschließend zur Generierung einreihen.",
+                "title": "Neue Idee",
+                "subtitle": "Schreiben Sie Ihre eigene Idee. Beschreiben Sie das Work, das Sie erstellen möchten. Danach können Sie es zur Generierung einreihen.",
                 "nameLabel": "Titel",
                 "namePlaceholder": "Optional — leer lassen, um ihn aus der Beschreibung abzuleiten",
                 "descriptionLabel": "Beschreibung",
-                "descriptionPlaceholder": "Beschreibe das Work, das aus dieser Idea werden soll — z. B. „Ein kuratiertes Verzeichnis quelloffener KI-Agenten-Frameworks, geordnet nach Framework-Typ und Lizenz.“",
+                "descriptionPlaceholder": "Beschreiben Sie das Work, das aus dieser Idee werden soll, z. B. „Ein kuratiertes Verzeichnis quelloffener KI-Agenten-Frameworks, geordnet nach Framework-Typ und Lizenz.“",
                 "descriptionHint": "Mindestens 10 Zeichen.",
                 "cancel": "Abbrechen",
-                "create": "Idea erstellen",
+                "create": "Idee erstellen",
                 "creating": "Wird erstellt…",
                 "minLength": "Die Beschreibung muss mindestens 10 Zeichen lang sein.",
-                "error": "Die Idea konnte nicht erstellt werden. Bitte versuche es erneut."
+                "error": "Die Idee konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
             },
             "linkedWorks": {
                 "title": "Verknüpfte Works",
@@ -4459,15 +4470,15 @@
                     "label": "Work-Typ",
                     "suggested": "Empfohlen",
                     "soon": "Bald",
-                    "repositoryNote": "Das Repository wählst du im nächsten Schritt. Diese Idee wird nicht mit dem Work verknüpft."
+                    "repositoryNote": "Das Repository wählen Sie im nächsten Schritt. Diese Idee wird nicht mit dem Work verknüpft."
                 },
                 "work": {
                     "label": "Zu verbesserndes Work",
                     "hint": "Sein Inhalt wird mit dieser Idee aktualisiert. Es muss mindestens einmal generiert worden sein.",
-                    "empty": "Du hast noch kein Work, das diese Idee verbessern kann.",
+                    "empty": "Sie haben noch kein Work, das diese Idee verbessern kann.",
                     "search": "Works suchen…",
                     "noMatch": "Kein Work passt zu dieser Suche.",
-                    "more": "Nur deine zuletzt geänderten Works werden angezeigt."
+                    "more": "Nur Ihre zuletzt geänderten Works werden angezeigt."
                 },
                 "plugins": {
                     "label": "Plugins",
@@ -4484,7 +4495,7 @@
                 "build": "Bauen",
                 "improve": "Dieses Work verbessern",
                 "improving": "{name} wird mit dieser Idee aktualisiert",
-                "failed": "Der Build wurde nicht gestartet. Bitte versuche es erneut."
+                "failed": "Der Build wurde nicht gestartet. Bitte versuchen Sie es erneut."
             },
             "detail": {
                 "live": "Live",
@@ -4646,19 +4657,19 @@
                     "title": "Häufige Fragen",
                     "q1": "Wie funktioniert die KI-Generierung?",
                     "a1": "Es läuft als kurze, geführte Pipeline ab:",
-                    "a1s1": "Beschreibe deinen Work – Thema, Zielgruppe und Ziel.",
+                    "a1s1": "Beschreiben Sie Ihr Work: Thema, Zielgruppe und Ziel.",
                     "a1s2": "Die KI recherchiert Quellen und erstellt Einträge, Kategorien und Tags.",
-                    "a1s3": "Prüfe und bearbeite oder regeneriere alles vor dem Veröffentlichen.",
+                    "a1s3": "Prüfen und bearbeiten Sie alles vor dem Veröffentlichen oder lassen Sie es neu generieren.",
                     "q2": "Wie verbinde ich GitHub?",
-                    "a2": "Verbinde ihn, um deine Works als Repositorys zu synchronisieren und bereitzustellen:",
-                    "a2s1": "Öffne Einstellungen → Integrationen und klicke bei GitHub auf Verbinden.",
-                    "a2s2": "Autorisiere Ever Works und wähle ein Konto oder eine Organisation.",
-                    "a2s3": "Wähle das Repository zum Synchronisieren oder Bereitstellen aus deinem Work.",
+                    "a2": "Verbinden Sie Ihr GitHub-Konto, um Ihre Works als Repositorys zu synchronisieren und bereitzustellen:",
+                    "a2s1": "Öffnen Sie Einstellungen → Integrationen und klicken Sie bei GitHub auf Verbinden.",
+                    "a2s2": "Autorisieren Sie Ever Works und wählen Sie ein Konto oder eine Organisation.",
+                    "a2s3": "Wählen Sie in Ihrem Work das Repository, das synchronisiert oder bereitgestellt werden soll.",
                     "q3": "Kann ich Elemente nach der Generierung bearbeiten?",
                     "a3": "Ja – jeder Eintrag bleibt jederzeit bearbeitbar:",
-                    "a3s1": "Öffne den Eintrag, um Titel, Inhalt oder Metadaten zu bearbeiten.",
-                    "a3s2": "Oder regeneriere einen einzelnen Eintrag für einen neuen KI-Entwurf.",
-                    "a3s3": "Speichere und deine Änderungen werden sofort übernommen.",
+                    "a3s1": "Öffnen Sie den Eintrag, um Titel, Inhalt oder Metadaten zu bearbeiten.",
+                    "a3s2": "Oder lassen Sie für einen einzelnen Eintrag einen neuen KI-Entwurf generieren.",
+                    "a3s3": "Speichern Sie, und Ihre Änderungen werden sofort übernommen.",
                     "learnMore": "Mehr erfahren"
                 },
                 "system": {
@@ -5228,7 +5239,7 @@
                     "inProgress": "In Bearbeitung",
                     "completed": "Abgeschlossen",
                     "failed": "Fehlgeschlagen",
-                    "cancelled": "Storniert"
+                    "cancelled": "Abgebrochen"
                 }
             },
             "actions": {
@@ -5262,6 +5273,37 @@
                 "generation": {
                     "withChanges": "Hinzugefügt {added}. Geändert {changed}. Gesamt: {total}",
                     "noChanges": "Keine Änderungen an Elementen. Gesamt: {total}"
+                },
+                "account": {
+                    "signedIn": "Angemeldet",
+                    "signedInWith": "Mit {provider} angemeldet",
+                    "signedInFromTerminal": "Über ein Terminal mit {provider} angemeldet",
+                    "accountCreated": "Konto erstellt",
+                    "accountCreatedWith": "Konto mit {provider} erstellt",
+                    "passwordChanged": "Passwort geändert",
+                    "signedOutEverywhere": "Auf allen Geräten abgemeldet",
+                    "connected": "{provider} verbunden",
+                    "disconnected": "Verbindung zu {provider} getrennt",
+                    "signedOutElsewhere": "An anderer Stelle von {provider} abgemeldet",
+                    "signedInWithEmail": "Mit E-Mail angemeldet",
+                    "temporaryAccountCreated": "Temporäres Konto erstellt",
+                    "accountSaved": "Konto gespeichert",
+                    "accountSavedWith": "Konto mit {provider} gespeichert",
+                    "signInRefused": "Anmeldung mit {provider} abgelehnt",
+                    "appReadAppWorks": "{app} hat Ihre App Works gelesen",
+                    "providerSettingsChanged": "Einstellungen von {provider} geändert"
+                },
+                "knowledge": {
+                    "moved": "{title}: Verschoben von {from} nach {to}",
+                    "edited": "{title}: Bearbeitet",
+                    "archived": "{title}: Archiviert",
+                    "unarchived": "{title}: Aus dem Archiv geholt",
+                    "deleted": "{title}: Gelöscht",
+                    "createdFromUpload": "{title}: Aus einer hochgeladenen Datei erstellt",
+                    "filed": "{title}: In einem Ordner abgelegt",
+                    "unfiled": "{title}: Aus dem Ordner entfernt",
+                    "exported": "{title}: Exportiert",
+                    "linksUpdated": "{title}: Links in {count, plural, one {# Dokument} other {# Dokumenten}} aktualisiert"
                 }
             },
             "pagination": {
@@ -5665,6 +5707,20 @@
                     "goalError": "Build-Anfrage konnte nicht in die Warteschlange eingereiht werden",
                     "goalCanceled": "Build-Anfrage des Work-Agenten abgebrochen",
                     "cancelError": "Build-Anfrage konnte nicht abgebrochen werden"
+                },
+                "statuses": {
+                    "pending": "Ausstehend",
+                    "queued": "In Warteschlange",
+                    "planning": "Wird geplant",
+                    "researching": "Wird recherchiert",
+                    "generating": "Wird generiert",
+                    "writing": "Wird geschrieben",
+                    "running": "Läuft",
+                    "waiting-for-approval": "Wartet auf Genehmigung",
+                    "completed": "Abgeschlossen",
+                    "canceled": "Abgebrochen",
+                    "rejected": "Abgelehnt",
+                    "failed": "Fehlgeschlagen"
                 }
             },
             "data": {
@@ -5679,7 +5735,8 @@
                     "skills": "Fähigkeiten und ihre Bindungen",
                     "tasks": "Aufgaben",
                     "taskChat": "Chatverläufe der Aufgaben",
-                    "taskChatNote": "Chatverläufe können den Umfang stark vergrößern. Aktivieren Sie sie nur, wenn Sie sie brauchen."
+                    "taskChatNote": "Chatverläufe können den Umfang stark vergrößern. Aktivieren Sie sie nur, wenn Sie sie brauchen.",
+                    "knowledgeBaseNote": "Dokumente der Wissensdatenbank sind nicht Teil des Exports."
                 },
                 "exportButton": "Daten exportieren",
                 "exporting": "Exportiere…",
@@ -5701,6 +5758,9 @@
                     "works": "Works",
                     "items": "Einträge",
                     "userPlugins": "Benutzer-Plugins",
+                    "agents": "Agenten",
+                    "skills": "Fähigkeiten",
+                    "tasks": "Aufgaben",
                     "version": "Formatversion",
                     "missingPlugins": "Diese Plugins sind nicht installiert und werden übersprungen",
                     "conflicts": "Slug-Konflikte",
@@ -5821,7 +5881,7 @@
                 "subtitle": "Aktualisieren Sie Ihre Profilinformationen und Avatar",
                 "budgetAlerts": {
                     "title": "E-Mail-Benachrichtigungen für Budgets",
-                    "description": "Sie erhalten eine E-Mail, wenn die monatlichen Ausgaben eines Works 75 %, 90 % oder 100 % des Limits überschreiten oder das Budget überziehen. Die Benachrichtigung in der App wird unabhängig von dieser Einstellung immer ausgelöst.",
+                    "description": "Sie erhalten eine E-Mail, wenn die monatlichen Ausgaben eines Works 75 %, 90 % oder 100 % des Limits überschreiten oder das Budget überziehen. Die Benachrichtigung in der App wird unabhängig von dieser Einstellung immer ausgelöst.",
                     "toggleLabel": "Sende mir E-Mail-Benachrichtigungen für Budgets"
                 },
                 "fields": {
@@ -6189,7 +6249,7 @@
                     "comingSoon": "Zahlungen sind bald verfügbar",
                     "comingSoonBody": "Aufladungen per Karte sind in dieser Umgebung noch nicht verfügbar. Ihr Guthaben erfasst weiterhin Zuteilungen und Nutzung.",
                     "packPrice": "{price} einmalig",
-                    "packBonus": "+{percent}% Bonus",
+                    "packBonus": "+{percent} % Bonus",
                     "redirecting": "Weiterleitung…",
                     "checkoutError": "Der Bezahlvorgang konnte nicht gestartet werden"
                 },
@@ -6348,8 +6408,8 @@
                     "agentRuns": "Agent-Ausführungen",
                     "periodNote": "Angezeigter Zeitraum: {period}",
                     "expired": "Abgelaufene Credits",
-                    "pricingNote": "{perDollar} Credits = 1 USD an Nutzung, die über die Plattform abgerechnet wird.",
-                    "pricingNoteWithMargin": "{perDollar} Credits = 1 USD an Nutzung, die über die Plattform abgerechnet wird. Der Plattformtarif enthält eine Servicemarge von {margin} % auf die Listenpreise der Anbieter."
+                    "pricingNote": "{perDollar} Credits = {amount} an Nutzung, die über die Plattform abgerechnet wird.",
+                    "pricingNoteWithMargin": "{perDollar} Credits = {amount} an Nutzung, die über die Plattform abgerechnet wird. Der Plattformtarif enthält eine Servicemarge von {margin} % auf die Listenpreise der Anbieter."
                 },
                 "charts": {
                     "byDay": "Nutzung pro Tag",
@@ -6618,12 +6678,13 @@
                     "trippedOn": "Zuletzt ausgelöst",
                     "inputLabel": "Fleet-weite Obergrenze pro Tag (USD)",
                     "inputPlaceholder": "z. B. 25.00, leer lassen für keine Obergrenze",
-                    "hint": "Ganze Cent, höchstens 100.000 $ pro Tag. Ein leeres Feld löscht Ihren Wert und greift auf den Standard der Bereitstellung zurück.",
+                    "hint": "Ganze Cent, höchstens {max} pro Tag. Ein leeres Feld löscht Ihren Wert und greift auf den Standard der Bereitstellung zurück.",
                     "save": "Speichern",
                     "clear": "Löschen",
                     "saved": "Fleet-Kostenobergrenze gespeichert",
                     "cleared": "Fleet-Kostenobergrenze gelöscht",
                     "invalid": "Geben Sie einen positiven Dollarbetrag bis 100000 ein oder lassen Sie das Feld leer",
+                    "whichAmount": "Welchen Betrag meinen Sie?",
                     "nodeTitle": "Tägliche Kostenobergrenze für diesen Node",
                     "nodeHint": "Modellausgaben, die dieser Node pro UTC-Tag melden darf, in USD. Wird sie überschritten, wird dieser Node für den Rest des Tages entleert; nach Mitternacht UTC geht er von selbst wieder in Betrieb, sofern Sie ihn nicht selbst deaktiviert haben. Ein leeres Feld übernimmt den Standard der Bereitstellung. Eine Obergrenze auf einem Node, dessen CLI keinen Preis meldet (Codex), wirkt restriktiv: Bereits der erste Abschluss entleert ihn.",
                     "nodeInherit": "Übernimmt den Standard der Bereitstellung",
@@ -6736,7 +6797,7 @@
             },
             "jobRuntime": {
                 "title": "Job-Laufzeitumgebung",
-                "subtitle": "Überschreiben Sie den Standardanbieter der Plattform für die Job-Laufzeitumgebung mit Ihren eigenen Anmeldedaten. Erben greift auf den Plattformstandard zurück; BYO behält denselben Anbieter mit Anmeldedaten des Mandanten bei; Überschreiben wechselt sowohl Anbieter als auch Anmeldedaten.",
+                "subtitle": "Überschreiben Sie den Standardanbieter der Plattform für die Job-Laufzeitumgebung mit Ihren eigenen Anmeldedaten. Erben greift auf den Plattformstandard zurück; mit eigenen Anmeldedaten bleibt der Anbieter derselbe; Überschreiben wechselt sowohl Anbieter als auch Anmeldedaten.",
                 "mode": {
                     "inherit": "Erben (Plattformstandard)",
                     "byo": "Eigene Anmeldedaten mitbringen",
@@ -6786,15 +6847,15 @@
                     "banner": {
                         "inherit": "Das gemeinsame Trigger.dev-Projekt der Plattform wird verwendet. Es sind keine Anmeldedaten des Mandanten erforderlich: Jobs werden über das Standardprojekt des Betreibers verteilt.",
                         "byo": "Eigenes Trigger.dev-Konto und -Projekt mitbringen. Fügen Sie den PAT, den geheimen Projektschlüssel und die Projektreferenz aus Ihrem Trigger.dev-Dashboard ein.",
-                        "override": "Überschreiben Sie den Plattformstandard mit Ihrem eigenen Trigger.dev-Projekt. Gleiche Anmeldedaten wie bei BYO: Wählen Sie diese Option, wenn Sie sich ausdrücklich gegen den Plattformstandard entscheiden, statt ihn zu ergänzen."
+                        "override": "Überschreiben Sie den Plattformstandard mit Ihrem eigenen Trigger.dev-Projekt. Dieselben Anmeldedaten wie im Modus „Eigene Anmeldedaten mitbringen“: Wählen Sie diese Option, wenn Sie sich ausdrücklich gegen den Plattformstandard entscheiden, statt ihn zu ergänzen."
                     },
                     "fields": {
                         "accessTokenLabel": "Persönliches Zugriffstoken (PAT)",
-                        "accessTokenHelper": "Verwaltungs-PAT von Trigger.dev (tr_pat_…) aus Ihrem Trigger.dev-Konto. Erforderlich für BYO / Überschreiben, im Modus Erben nicht verwendet.",
+                        "accessTokenHelper": "Verwaltungs-PAT von Trigger.dev (tr_pat_…) aus Ihrem Trigger.dev-Konto. Erforderlich, wenn Sie eigene Anmeldedaten mitbringen oder den Anbieter überschreiben; im Modus Erben nicht verwendet.",
                         "secretKeyLabel": "Geheimer Projektschlüssel",
-                        "secretKeyHelper": "Server-Geheimnis auf Projektebene (tr_dev_… oder tr_prod_…), mit dem das SDK tasks.trigger-Aufrufe authentifiziert. Erforderlich für BYO / Überschreiben.",
+                        "secretKeyHelper": "Server-Geheimnis auf Projektebene (tr_dev_… oder tr_prod_…), mit dem das SDK tasks.trigger-Aufrufe authentifiziert. Erforderlich, wenn Sie eigene Anmeldedaten mitbringen oder den Anbieter überschreiben.",
                         "projectRefLabel": "Projektreferenz",
-                        "projectRefHelper": "Referenz des Trigger.dev-Projekts (z. B. proj_abc123). Erforderlich für BYO / Überschreiben.",
+                        "projectRefHelper": "Referenz des Trigger.dev-Projekts (z. B. proj_abc123). Erforderlich, wenn Sie eigene Anmeldedaten mitbringen oder den Anbieter überschreiben.",
                         "apiUrlLabel": "API-URL (nur selbst gehostet)",
                         "apiUrlHelper": "Überschreibt den API-Endpunkt von Trigger.dev für eine selbst gehostete Instanz. Leer lassen, um https://api.trigger.dev zu verwenden."
                     }
@@ -6802,7 +6863,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Redis-Verbindungszeichenfolge für BullMQ. Erforderlich für BYO / Überschreiben.",
+                        "redisUrlHelper": "Redis-Verbindungszeichenfolge für BullMQ. Erforderlich, wenn Sie eigene Anmeldedaten mitbringen oder den Anbieter überschreiben.",
                         "queuePrefixLabel": "Präfix der Warteschlangen",
                         "queuePrefixHelper": "Präfix der Redis-Schlüssel, das die Warteschlangen dieses Mandanten trennt. Leer lassen, um einen aus dem Mandanten abgeleiteten Standard zu verwenden."
                     }
@@ -6810,7 +6871,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres-Verbindungszeichenfolge",
-                        "connectionStringHelper": "Verbindungszeichenfolge für pg-boss. Erforderlich für BYO / Überschreiben.",
+                        "connectionStringHelper": "Verbindungszeichenfolge für pg-boss. Erforderlich, wenn Sie eigene Anmeldedaten mitbringen oder den Anbieter überschreiben.",
                         "schemaLabel": "pg-boss-Schema",
                         "schemaHelper": "Postgres-Schema, das die Warteschlangen dieses Mandanten trennt. Leer lassen, um das Standardschema der Instanz zu verwenden."
                     }
@@ -7163,15 +7224,15 @@
             },
             "agentPlugins": {
                 "title": "Agent-Plugins",
-                "description": "Pakete im offenen Agent-Plugins-Format steuern Skills und MCP-Server zu diesem Workspace bei. Sie funktionieren in jedem Client, der den Standard unterstützt.",
+                "description": "Pakete im offenen Agent-Plugins-Format steuern Fähigkeiten und MCP-Server zu diesem Workspace bei. Sie funktionieren in jedem Client, der den Standard unterstützt.",
                 "disabled": "Die Unterstützung für Agent-Plugins ist in dieser Umgebung deaktiviert. Ein Betreiber kann sie aktivieren mit:",
                 "loadFailed": "Installierte Pakete konnten nicht geladen werden. Das ist ein Verbindungsproblem und kein Hinweis darauf, dass nichts installiert ist.",
                 "scanning": "Durchsucht {roots}",
-                "searchPlaceholder": "Pakete und Skills durchsuchen",
+                "searchPlaceholder": "Pakete und Fähigkeiten durchsuchen",
                 "empty": "Noch keine Pakete installiert.",
                 "noMatches": "Keine Pakete entsprechen Ihrer Suche.",
                 "specVersion": "Spez. {version}",
-                "skills": "{count, plural, =0 {Skills} one {# Skill} other {# Skills}}",
+                "skills": "{count, plural, =0 {Fähigkeiten} one {# Fähigkeit} other {# Fähigkeiten}}",
                 "mcpServers": "{count, plural, =0 {MCP-Server} one {# MCP-Server} other {# MCP-Server}}",
                 "none": "Keine",
                 "rejected": "abgelehnt",
@@ -7187,7 +7248,7 @@
                 "scopes": {
                     "package": "Paket",
                     "manifest": "Manifest",
-                    "skills": "Skills",
+                    "skills": "Fähigkeiten",
                     "mcp": "MCP-Server"
                 }
             },
@@ -7330,7 +7391,7 @@
                     "copyAddress": "Adresse {address} kopieren",
                     "addressCopied": "Adresse kopiert",
                     "addressNotCopied": "Kopieren nicht möglich. Markieren Sie die Adresse, um sie zu kopieren.",
-                    "licenceHint": "Sie nutzen es für Ihr Unternehmen? Eine Lizenz umfasst {included, number} Mitglieder, dazu {price, number} $ pro zusätzlichem Mitglied und Monat.",
+                    "licenceHint": "Sie nutzen es für Ihr Unternehmen? Eine Lizenz umfasst {included, number} Mitglieder, dazu {price} pro zusätzlichem Mitglied und Monat.",
                     "connect": "Mit Ever Platform verbinden",
                     "enableModule": "Das Verbinden ist auf dieser Installation deaktiviert. Der Betreiber setzt <code>EVER_CONNECT_ENABLED=true</code> für die API und startet sie neu. Danach erscheint auf dieser Seite das Formular für einen Verbindungscode.",
                     "askAdmin": "Ein Plattformadministrator dieser Installation verbindet sie auf dieser Seite mit Ever Platform.",
@@ -7790,7 +7851,7 @@
         },
         "budgets": {
             "overviewTitle": "Ausgaben im {period}",
-            "overviewProgressLabel": "{percent}% des {cap}-Limits",
+            "overviewProgressLabel": "{percent} % des {cap}-Limits",
             "overviewOverageSuffix": " (Überziehung erlaubt)",
             "overviewEmpty": "Kein monatliches Limit festgelegt. Fügen Sie eines in Budgets & Usage hinzu, um Benachrichtigungen zu aktivieren.",
             "topPluginsTitle": "Top-Plugins nach Ausgaben",
@@ -7803,12 +7864,12 @@
             "status": {
                 "active": "Aktiv",
                 "notStarted": "Nicht gestartet",
-                "generating": "Generiere",
+                "generating": "Wird generiert",
                 "generated": "Generiert",
                 "error": "Fehler",
                 "cancelled": "Abgebrochen",
                 "idle": "Leerlauf",
-                "opening": "Öffne"
+                "opening": "Wird geöffnet"
             },
             "role": {
                 "owner": "Besitzer",
@@ -7870,8 +7931,8 @@
                 "untitledTask": "Aufgabe ohne Titel",
                 "openTaskCost": "Abschnitt „Kosten“ von {title} öffnen",
                 "alert": {
-                    "75": "75 % des Budgets verbraucht",
-                    "90": "90 % des Budgets verbraucht",
+                    "75": "75 % des Budgets verbraucht",
+                    "90": "90 % des Budgets verbraucht",
                     "100": "Budget erreicht",
                     "none": "Im Rahmen des Budgets",
                     "overage": "Über dem Budget (Überziehung ist erlaubt)"
@@ -8095,6 +8156,7 @@
                         "emailPlaceholder": "leer lassen für manuelle Übergabe"
                     },
                     "errors": {
+                        "notPermitted": "Ihre Rolle in diesem Work erlaubt diese Einladung nicht. Bitten Sie einen Eigentümer des Works, sie zu senden.",
                         "emailRequired": "E-Mail-Adresse ist erforderlich.",
                         "providerUsernameRequired": "Für Einladungen zur Eigentümerübernahme ist der Benutzername beim Anbieter erforderlich.",
                         "failed": "Fehler beim Einladen des Mitglieds. Bitte versuchen Sie es erneut."
@@ -8229,7 +8291,12 @@
                         "description": "Schließen Sie einen erfolgreichen manuellen Lauf ab, um automatisches Scheduling freizuschalten. Sobald Ihr Work Daten hat, halten wir es für Sie frisch.",
                         "refresh": "Status aktualisieren"
                     },
-                    "requiresGeneration": "Mindestens eine Elementgenerierung ausführen, bevor Zeitpläne aktiviert werden."
+                    "requiresGeneration": "Mindestens eine Elementgenerierung ausführen, bevor Zeitpläne aktiviert werden.",
+                    "blocked": {
+                        "disabled": "Geplante Updates sind derzeit deaktiviert.",
+                        "setupRequired": "Schließen Sie zuerst die Ersteinrichtung des Works ab, bevor Sie geplante Updates aktivieren.",
+                        "checkFailed": "Ob ein Zeitplan möglich ist, konnte gerade nicht geprüft werden. Versuchen Sie es gleich noch einmal."
+                    }
                 },
                 "actions": {
                     "invalid": "Ungültige Daten",
@@ -9503,16 +9570,16 @@
                 },
                 "budgets": {
                     "title": "Budgets & Nutzung",
-                    "description": "Legen Sie monatliche Ausgabenobergrenzen für dieses Work fest. Benachrichtigungen werden bei 75 %, 90 % und 100 % ausgelöst; bei 100 % werden neue Plugin-Aufrufe blockiert, es sei denn, eine Überziehung ist erlaubt.",
+                    "description": "Legen Sie monatliche Ausgabenobergrenzen für dieses Work fest. Benachrichtigungen werden bei 75 %, 90 % und 100 % ausgelöst; bei 100 % werden neue Plugin-Aufrufe blockiert, es sei denn, eine Überziehung ist erlaubt.",
                     "periodLabel": "{period} · ausgegeben {spent}",
                     "globalCap": {
                         "heading": "Globales Limit",
                         "capLabel": "Monatliches Limit ({currency})",
-                        "allowOverageLabel": "Überziehung erlauben (warnt, blockiert aber nicht bei 100 %)",
+                        "allowOverageLabel": "Überziehung erlauben (warnt, blockiert aber nicht bei 100 %)",
                         "createButton": "Globales Limit erstellen",
                         "saveButton": "Speichern",
                         "removeButton": "Entfernen",
-                        "rowSpend": "Ausgegeben {spent} von {cap} ({percent}%)",
+                        "rowSpend": "Ausgegeben {spent} von {cap} ({percent} %)",
                         "overageSuffix": " · Überziehung erlaubt",
                         "errorPositive": "Geben Sie einen positiven Limitwert ein (z. B. 50,00).",
                         "createSuccess": "Erstellung des globalen Budgets erfolgreich",
@@ -9526,7 +9593,7 @@
                         "heading": "Plugin-spezifische Limits",
                         "subheading": "Optional. Legt ein Limit für ein einzelnes Plugin fest, zusätzlich zum globalen Limit.",
                         "empty": "Keine plugin-spezifischen Limits. Fügen Sie eines hinzu.",
-                        "rowSpend": "Ausgegeben {spent} von {cap} ({percent}%)",
+                        "rowSpend": "Ausgegeben {spent} von {cap} ({percent} %)",
                         "overageSuffix": " · Überziehung erlaubt",
                         "addHeading": "Plugin-Limit hinzufügen",
                         "pluginIdLabel": "Plugin",
@@ -10228,7 +10295,7 @@
                     },
                     "updateRepository": {
                         "title": "Work-Repository aktualisieren",
-                        "description": "Synchronisieren Sie die neuesten Änderungen aus dem Template mit dem",
+                        "description": "Synchronisieren Sie die neuesten Änderungen aus der Vorlage mit dem",
                         "websiteRepository": "Work-Repository",
                         "updateButton": "Repository aktualisieren",
                         "updatingButton": "Wird aktualisiert…"
@@ -10249,7 +10316,7 @@
                         "updateInfo": "Updates synchronisieren den Inhalt Ihres Works mit dem Work-Repository für die nächste Bereitstellung."
                     },
                     "websiteTemplate": {
-                        "title": "Automatische Template-Updates",
+                        "title": "Automatische Vorlagen-Updates",
                         "description": "Halten Sie Ihr Work automatisch mit den neuesten Vorlagenänderungen synchron.",
                         "selectorLabel": "Work-Vorlage",
                         "currentTemplateLabel": "Aktuelle Vorlage",
@@ -10263,11 +10330,11 @@
                         "switchConfirmButton": "Vorlage wechseln",
                         "switchCancel": "Abbrechen",
                         "autoUpdate": "Automatisch aktualisieren",
-                        "autoUpdateDescription": "Stündlich nach Template-Updates prüfen und automatisch anwenden.",
-                        "useBeta": "Beta-Version des Templates verwenden",
+                        "autoUpdateDescription": "Stündlich nach Vorlagen-Updates prüfen und automatisch anwenden.",
+                        "useBeta": "Beta-Version der Vorlage verwenden",
                         "useBetaDescription": "Den Stage-Branch anstelle des stabilen Main-Branchs verwenden.",
-                        "redeploy": "Nach Template-Updates neu bereitstellen",
-                        "redeployDescription": "Jedes Template-Update stellt diese Website dann neu bereit. Dabei werden GitHub-Aufrufe gemacht, die auf das Stundenlimit des GitHub-Kontos des Work-Eigentümers angerechnet werden. Solange die Option aus ist, erhält die Website das neue Template mit der nächsten Bereitstellung.",
+                        "redeploy": "Nach Vorlagen-Updates neu bereitstellen",
+                        "redeployDescription": "Jedes Vorlagen-Update stellt diese Website dann neu bereit. Dabei werden GitHub-Aufrufe gemacht, die auf das Stundenlimit des GitHub-Kontos des Work-Eigentümers angerechnet werden. Solange die Option aus ist, erhält die Website die neue Vorlage mit der nächsten Bereitstellung.",
                         "lastUpdated": "Zuletzt aktualisiert",
                         "lastChecked": "Zuletzt geprüft",
                         "lastError": "Letzter Fehler",
@@ -10856,7 +10923,7 @@
                         "label": "Trefferquote beim Abruf",
                         "explainer": "Wie viele der Dokumente, die wir einem Agenten vorlegen, er tatsächlich genutzt hat. Ein niedriger Wert bedeutet, dass wir das Falsche einspeisen.",
                         "detail": "{cited} von {retrieved} eingespeisten Dokumenten wurden zitiert.",
-                        "noSignal": "Bisher wurde kein Dokument zitiert, daher lässt sich das nicht messen: 0 % wäre hier eine Vermutung, keine Tatsache."
+                        "noSignal": "Bisher wurde kein Dokument zitiert, daher lässt sich das nicht messen: 0 % wäre hier eine Vermutung, keine Tatsache."
                     },
                     "stale": {
                         "label": "Veraltete Entscheidungen",
@@ -11914,7 +11981,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "Bereitstellen",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -12072,6 +12139,99 @@
                     "title": "Vorhandenes Work importieren",
                     "subtitle": "Übernehmen Sie ein Work, das Sie bereits haben: Repository, Einträge und Anbietereinstellungen.",
                     "cta": "Jetzt importieren"
+                }
+            },
+            "exampleHint": "z. B. „{example}“",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Die besten KI-Coding-Assistenten auswählen und die Liste jede Woche aktualisieren",
+                    "climateTech": "Ein Verzeichnis von Klimatech-Unternehmen pflegen, die Remote-Arbeit ermöglichen",
+                    "mcpServers": "Jede Woche neue MCP-Server erfassen und die herausragenden markieren",
+                    "observability": "Jeden Monat einen neuen Vergleich von Open-Source-Observability-Tools für Investoren veröffentlichen",
+                    "eslintRules": "Eine Awesome-Liste mit TypeScript-ESLint-Regeln auf dem Stand der neuesten Releases halten"
+                },
+                "idea": {
+                    "aiCodingAgents": "Eine kuratierte Liste der besten KI-Coding-Agenten, die dieses Jahr erschienen sind",
+                    "reactState": "Awesome-Liste: die besten State-Management-Bibliotheken für React mit Benchmarks",
+                    "mcpDirectory": "Verzeichnis von MCP-Servern: Funktionen, Sprache, Installationsbefehl, Quell-Repository",
+                    "sdkKnowledgeBase": "Wissensdatenbank für unser Open-Source-SDK mit Suche und Versionierung",
+                    "indieGameBlog": "Blog über Indie-Spieleentwicklung mit Kategorien für Postmortems und Tools"
+                },
+                "agent": {
+                    "safetyPapers": "Recherche-Assistent, der Paper zur KI-Sicherheit abruft und jede Woche zusammenfasst",
+                    "directoryEditor": "Redakteur, der unsere Verzeichnisbeschreibungen in einem einheitlichen Ton umschreibt",
+                    "releaseNotes": "Verfasser für Release Notes, der ein Repository beobachtet und Entwürfe vorschlägt",
+                    "pullRequestTriage": "Agent, der neue Pull Requests aus der Community mit Labels versieht und Reviewer vorschlägt"
+                },
+                "task": {
+                    "missionBacklog": "Den Missions-Backlog prüfen und veraltete Einträge zur Durchsicht markieren",
+                    "weeklyRefresh": "Die wöchentliche Datenaktualisierung für das KI-Tools-Verzeichnis ausführen",
+                    "launchChecklist": "Die Checkliste für den Start der neuen Website-Vorlage entwerfen",
+                    "pricingSync": "Die Website-Texte an die neuesten Preisänderungen anpassen"
+                },
+                "website": {
+                    "designStudio": "Moderne Website für ein kleines Designstudio mit Fallstudien und Kontaktformular",
+                    "saasMarketing": "Marketing-Website für ein B2B-SaaS mit Preisen, Integrationen und Dokumentation",
+                    "photographer": "Portfolio für eine freie Fotografin mit Galerien nach Genre und Kundenstimmen",
+                    "dentist": "Website mit fünf Seiten für meine Zahnarztpraxis mit Leistungen, Team und Online-Terminen",
+                    "nonProfit": "Website für einen Verein mit Spenden, Projekten, Wirkungszahlen und Anmeldung für Freiwillige"
+                },
+                "landing-page": {
+                    "waitlist": "Landingpage mit Warteliste für einen KI-Copiloten im Kundensupport, mit Demo und FAQ",
+                    "earbuds": "Produktseite zum Start von Ohrhörern mit Geräuschunterdrückung: Daten, Video und Vorbestellung",
+                    "pricingBenchmark": "Landingpage für einen kostenlosen Benchmark-Bericht zu SaaS-Preisen",
+                    "webinar": "Anmeldeseite für ein Webinar mit Kurzbiografien, Agenda und Countdown",
+                    "comparison": "Vergleichsseite: wir gegen '<Mitbewerber>' mit Funktionsübersicht und Umzugsanleitung"
+                },
+                "blog": {
+                    "indieGames": "Persönlicher Blog über Indie-Spieleentwicklung mit Rückblicken und Tags für Werkzeuge",
+                    "engineering": "Engineering-Blog mit RSS, Code-Hervorhebung, Autorenseiten und Link-Vorschauen",
+                    "aiResearch": "Blog mit KI-Forschung: täglich ein Paper in 200 Wörtern, mit Quellenangaben",
+                    "founderJournal": "Gründertagebuch: wöchentliche Fortschritte mit Tags für Umsatz, Personal und Produkt",
+                    "recipes": "Rezeptblog mit strukturierten Daten, Mengenrechner und Kategoriefiltern"
+                },
+                "directory": {
+                    "codingAssistants": "Verzeichnis von KI-Coding-Assistenten mit Bewertungen, Preisstufen und unterstützten Editoren",
+                    "agentSkills": "Verzeichnis von Agentenfähigkeiten für Claude Code: Kategorien, Installation, Demos",
+                    "remoteCompanies": "Verzeichnis von Remote-First-Unternehmen mit Zeitzonen, Vorteilen und Tech-Stack",
+                    "climateTech": "Verzeichnis von Climate-Tech-Start-ups nach Bereich, mit Finanzierungsphase und Teamgröße",
+                    "mcpServers": "Verzeichnis von MCP-Servern: Funktionen, Sprache, Installationsbefehl, Quell-Repository"
+                },
+                "awesome-repo": {
+                    "reactState": "Awesome-Liste von React-Bibliotheken für State-Management mit Benchmarks und Vor- und Nachteilen",
+                    "eslintRules": "Awesome-Liste von TypeScript-ESLint-Regeln mit Beispielen und Hinweisen zum Abschalten",
+                    "selfHostable": "Awesome-Liste selbst hostbarer Open-Source-Alternativen zu SaaS, nach Kategorien und mit Docker",
+                    "agentFrameworks": "Awesome-Liste von Agent-Frameworks (LangChain, AutoGen, CrewAI…) mit Vor- und Nachteilen",
+                    "designResources": "Awesome-Liste kostenloser Design-Ressourcen für Indie-Gründer: Icons, Illustrationen, Schriften"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Hilfezentrum für eine Projektmanagement-App: erste Schritte, Abrechnung, Integrationen, Fehlerbehebung",
+                    "sdk": "Wissensdatenbank für unser Open-Source-SDK: Installation, Konfiguration, API-Referenz, FAQ",
+                    "smartThermostat": "Support-Artikel für ein smartes Thermostat: Einrichtung, WLAN, Zeitpläne, Fehlercodes",
+                    "remoteTeam": "Handbuch für ein Remote-Team: Einarbeitung, Werkzeuge, Spesen, Bereitschaft"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — das Monorepo der Plattform",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — die Verzeichnis-Vorlage",
+                    "service": "https://github.com/my-org/my-service — ein Service-Repository, in dem Agenten arbeiten sollen",
+                    "anyRepository": "https://github.com/my-org/.github — jedes GitHub-Repository, auf das Sie Zugriff haben"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — eine Open-Source-App, von der Sie eine eigene Kopie möchten",
+                    "scheduling": "https://github.com/calcom/cal.com — Terminplanung, die ich auf meinem eigenen Cluster betreiben will",
+                    "analytics": "https://github.com/umami-software/umami — Analysen, die ich selbst hosten und weiterentwickeln will"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — eine Organisation für unsere Beratung",
+                    "productLines": "Globex Holdings — die Dachgesellschaft für unsere Produktlinien",
+                    "research": "Soylent Labs — Forschungseinheit für KI-Experimente",
+                    "billing": "Initech LLC — Rechnungseinheit für unsere SaaS-Kunden"
+                },
+                "store": {
+                    "ceramics": "Katalog handgemachter Keramik: Tassen, Schalen und Teller mit Preisen und Pflegehinweisen",
+                    "coffee": "Spezialitätenkaffee nach Herkunft und Röstung, mit Geschmacksnotizen und Preisen",
+                    "refurbishedLaptops": "Generalüberholte Laptops mit Daten, Zustand und Preisen",
+                    "bakery": "Brot, Gebäck und Kuchen aus der Bäckerei nebenan, mit Preisen und Allergenen"
                 }
             }
         },
@@ -12243,7 +12403,7 @@
                 "success": "Repository als Work registriert",
                 "createFailed": "Repository konnte nicht registriert werden",
                 "noteTitle": "Hinweis:",
-                "noteText": "Für ein Repository-Work werden weder Website-Template noch Provider-Repository noch Deployment angelegt. Verbinden Sie GitHub als Git-Provider, damit Agents es klonen können."
+                "noteText": "Für ein Repository-Work werden weder Website-Vorlage noch Provider-Repository noch Bereitstellung angelegt. Verbinden Sie GitHub als Git-Provider, damit Agenten es klonen können."
             },
             "manual": {
                 "title": "Manuell erstellen",
@@ -12879,7 +13039,7 @@
             },
             "fields": {
                 "title": "Titel",
-                "titlePlaceholder": "z. B. monatliche Stripe-Einnahmen von 1.000 $",
+                "titlePlaceholder": "z. B. Stripe: {amount}/Monat",
                 "description": "Beschreibung",
                 "descriptionPlaceholder": "Optionaler Kontext zu diesem Ziel",
                 "goalKind": "Art des Ziels",
@@ -12952,7 +13112,7 @@
             },
             "editDialog": {
                 "title": "Ziel bearbeiten",
-                "description": "Ändere den Titel und die Beschreibung. Die Beschreibung wird als Markdown gespeichert: Wähle mit dem Umschalter Formatiert / Markdown den Editor und ziehe am Feld, um die Größe zu ändern.",
+                "description": "Ändern Sie den Titel und die Beschreibung. Die Beschreibung wird als Markdown gespeichert: Wählen Sie mit dem Umschalter Formatiert / Markdown den Editor und ziehen Sie am Feld, um die Größe zu ändern.",
                 "saved": "Ziel aktualisiert"
             },
             "sections": {
@@ -13540,6 +13700,187 @@
                 "copied": "Kopiert",
                 "copyNow": "Kopieren Sie ihn jetzt: Er wird nur hier und nur einmal angezeigt. Er wird nicht in dieser Unterhaltung gespeichert, und Ever SI kann ihn nicht sehen.",
                 "shownOnce": "Beim Ausführen wurde einmal ein Geheimnis angezeigt. Es wird nicht in der Unterhaltung gespeichert; erstellen Sie in den Einstellungen ein neues, wenn Sie es nicht mehr haben."
+            },
+            "canvas": {
+                "yes": "Ja",
+                "no": "Nein",
+                "region": "Canvas",
+                "close": "Canvas schließen",
+                "image": "Bild {number}",
+                "unreadable": "Diese Karte kann nicht angezeigt werden",
+                "empty": {
+                    "chart": "Keine Daten für ein Diagramm",
+                    "rows": "Keine Zeilen",
+                    "columns": "Keine Spalten",
+                    "values": "Keine Werte",
+                    "events": "Keine Ereignisse",
+                    "sides": "Für einen Vergleich sind zwei Seiten nötig",
+                    "content": "Kein Inhalt",
+                    "images": "Keine Bilder",
+                    "stages": "Keine Phasen",
+                    "metrics": "Keine Kennzahlen",
+                    "data": "Keine Daten",
+                    "points": "Nicht genug Punkte",
+                    "items": "Keine Einträge",
+                    "steps": "Keine Schritte",
+                    "badges": "Keine Badges",
+                    "days": "Keine Tage"
+                },
+                "question": {
+                    "unreadable": "Diese Frage kann nicht angezeigt werden",
+                    "freeText": "Freitextantwort",
+                    "yesNo": "{prompt} (Ja/Nein)",
+                    "pickAny": "{prompt} (beliebig viele: {options})",
+                    "inOwnWords": "{prompt} (Freitext)",
+                    "approve": "{prompt} (zu genehmigen: {action})"
+                },
+                "answer": {
+                    "unreadable": "Diese Antwort kann nicht angezeigt werden",
+                    "confirmed": "Bestätigt",
+                    "declined": "Abgelehnt",
+                    "nothingSelected": "Nichts ausgewählt",
+                    "empty": "(leer)",
+                    "approved": "Genehmigt",
+                    "rejected": "Zurückgewiesen",
+                    "to": "Antwort auf {question}"
+                }
+            },
+            "reports": {
+                "what": {
+                    "tasks": "Aufgaben",
+                    "agents": "Agenten",
+                    "missions": "Missionen",
+                    "ideas": "Ideen",
+                    "works": "Works",
+                    "skills": "Fähigkeiten",
+                    "notifications": "Benachrichtigungen",
+                    "webhooks": "Webhooks",
+                    "plugins": "Plugins",
+                    "organizations": "Organisationen",
+                    "templates": "Vorlagen",
+                    "comparisons": "Vergleiche",
+                    "members": "Mitglieder",
+                    "items": "Elemente",
+                    "activity": "Aktivität",
+                    "channels": "Benachrichtigungskanäle",
+                    "deliveries": "Webhook-Zustellungen",
+                    "conversations": "Unterhaltungen",
+                    "emailAddresses": "E-Mail-Adressen",
+                    "emailMessages": "E-Mails",
+                    "apiKeys": "API-Schlüssel",
+                    "kbDocuments": "Dokumente der Wissensdatenbank",
+                    "kbTags": "Tags der Wissensdatenbank",
+                    "domains": "Eigene Domains",
+                    "catalogSkills": "Fähigkeiten im Katalog",
+                    "spend": "Ausgaben",
+                    "deployments": "Bereitstellungen"
+                },
+                "labels": {
+                    "totalSpend": "Gesamtausgaben",
+                    "period": "Zeitraum",
+                    "items": "Elemente",
+                    "categories": "Kategorien",
+                    "tags": "Tags",
+                    "comparisons": "Vergleiche",
+                    "count": "Anzahl",
+                    "events": "Ereignisse",
+                    "newItems": "Neue Elemente",
+                    "spend": "Ausgaben ($)",
+                    "pluginsBilled": "Abgerechnete Plugins",
+                    "budgetUsed": "Verbrauchtes Budget",
+                    "currentSpend": "Aktuelle Ausgaben",
+                    "cap": "Monatslimit",
+                    "percentUsed": "Verbraucht in Prozent",
+                    "currency": "Währung",
+                    "periodStart": "Beginn des Zeitraums",
+                    "periodEnd": "Ende des Zeitraums"
+                },
+                "values": {
+                    "true": "Ja",
+                    "false": "Nein",
+                    "pending": "Ausstehend",
+                    "in_progress": "In Bearbeitung",
+                    "completed": "Abgeschlossen",
+                    "failed": "Fehlgeschlagen",
+                    "cancelled": "Abgebrochen",
+                    "queued": "In Warteschlange",
+                    "building": "Wird gebaut",
+                    "accepted": "Angenommen",
+                    "dismissed": "Verworfen",
+                    "active": "Aktiv",
+                    "paused": "Pausiert",
+                    "draft": "Entwurf",
+                    "archived": "Archiviert",
+                    "running": "Läuft",
+                    "error": "Fehler",
+                    "ready": "Bereit",
+                    "success": "Erfolg",
+                    "warning": "Warnung",
+                    "info": "Info",
+                    "delivered": "Zugestellt",
+                    "retrying": "Neuer Versuch läuft",
+                    "sent": "Gesendet",
+                    "received": "Empfangen",
+                    "scheduled": "Geplant",
+                    "initializing": "Wird vorbereitet",
+                    "deploying": "Wird bereitgestellt",
+                    "verifying": "Wird überprüft",
+                    "timeout": "Zeitüberschreitung",
+                    "rolled_back": "Zurückgesetzt",
+                    "superseded": "Ersetzt",
+                    "disabled": "Deaktiviert",
+                    "registered": "Registriert",
+                    "missing_requirements": "Fehlende Voraussetzungen",
+                    "system": "System",
+                    "no_template": "Ohne Vorlage",
+                    "unknown": "Unbekannt"
+                },
+                "domainTypes": {
+                    "software": "Software",
+                    "ecommerce": "E-Commerce",
+                    "services": "Dienstleistungen",
+                    "general": "Allgemein"
+                },
+                "title": "{what} {how}",
+                "usageOverview": "Nutzungsübersicht",
+                "accountSpend": "Kontoausgaben",
+                "grouped": "{count, plural, one {# Eintrag} other {# Einträge}} {how}",
+                "items": "{count, plural, one {# Eintrag} other {# Einträge}}",
+                "runs": "{count, plural, one {# Generierungslauf} other {# Generierungsläufe}}",
+                "untitled": "Ohne Titel",
+                "priority": "Priorität: {priority}",
+                "how": {
+                    "byStatus": "nach Status",
+                    "byPriority": "nach Priorität",
+                    "byType": "nach Typ",
+                    "byCategory": "nach Kategorie",
+                    "byScope": "nach Geltungsbereich",
+                    "byAiProvider": "nach KI-Anbieter",
+                    "byModel": "nach Modell",
+                    "byDirection": "nach Richtung",
+                    "byRole": "nach Rolle",
+                    "byClass": "nach Klasse",
+                    "byVerification": "nach Verifizierung",
+                    "byEnabled": "nach Aktivierung",
+                    "byRead": "nach Lesestatus",
+                    "byDomainType": "nach Fachgebiet",
+                    "byDeployProvider": "nach Bereitstellungsanbieter",
+                    "byTemplate": "nach Website-Vorlage",
+                    "byTag": "nach Tags",
+                    "byPlugin": "nach Plugin",
+                    "byField": "nach {field}",
+                    "perDay": "pro Tag",
+                    "createdPerDay": "nach Erstellungstag",
+                    "generatedPerDay": "nach Tag der Generierung",
+                    "overTime": "im Zeitverlauf",
+                    "total": "insgesamt",
+                    "board": "als Board"
+                },
+                "errors": {
+                    "failed": "Anfrage fehlgeschlagen",
+                    "noData": "Für diesen Bericht gibt es noch keine Daten.",
+                    "needsWork": "Für welches Work soll dieser Bericht sein?"
+                }
             }
         },
         "plugins": {
@@ -13584,7 +13925,68 @@
                 "content": "Inhalt",
                 "dataSource": "Datenquelle",
                 "ai": "KI",
+                "mcp": "MCP",
                 "pipeline": "Pipeline"
+            },
+            "capabilities": {
+                "ai-provider": "KI-Anbieter",
+                "search": "Suche",
+                "search-research": "Recherche",
+                "screenshot": "Screenshot",
+                "content-extractor": "Inhalts-Extraktor",
+                "data-source": "Datenquelle",
+                "pipeline": "Pipeline",
+                "code-edit": "Code-Bearbeitung",
+                "deployment": "Bereitstellung",
+                "git-provider": "Git",
+                "storage": "Speicher",
+                "put-object": "Objekt hochladen",
+                "get-object": "Objekt abrufen",
+                "presigned-put": "Upload mit signierter URL",
+                "put-object-stream": "Objekt als Stream hochladen",
+                "get-object-stream": "Objekt als Stream abrufen",
+                "lfs": "LFS",
+                "database": "Datenbank",
+                "datastore": "Datenspeicher",
+                "vector-store": "Vektorspeicher",
+                "dns": "DNS",
+                "dns-ensure-record": "DNS: Eintrag anlegen oder aktualisieren",
+                "dns-record-exists": "DNS: Eintrag prüfen",
+                "dns-remove-record": "DNS: Eintrag entfernen",
+                "dns-root-domain": "DNS: Stammdomain",
+                "email-inbound": "Eingehende E-Mails",
+                "email-outbound": "Ausgehende E-Mails",
+                "event-source": "Ereignisquelle",
+                "connector": "Konnektor",
+                "notification-channel": "Benachrichtigungskanal",
+                "job-runtime-bind-tenant": "Jobs: Mandant zuordnen",
+                "job-runtime-cancel": "Jobs: Abbrechen",
+                "job-runtime-enqueue": "Jobs: Einreihen",
+                "job-runtime-schedule": "Jobs: Zeitplan",
+                "job-runtime-status": "Jobs: Status",
+                "job-runtime-worker-host": "Jobs: Worker-Host",
+                "secret-store-resolve": "Geheimnisse auslesen",
+                "skills-provider": "Anbieter für Fähigkeiten",
+                "prompt-provider": "Prompt-Anbieter",
+                "task-tracker": "Aufgabenverwaltung",
+                "agent-memory": "Agenten-Gedächtnis",
+                "metrics-provider": "Metrik-Anbieter",
+                "stats-sink": "Statistik-Empfänger",
+                "terminal-stream": "Terminal-Stream",
+                "workspace": "Arbeitsbereich",
+                "browser-automation": "Browser-Automatisierung",
+                "playbook-provider": "Playbook-Anbieter",
+                "connection-scopes": "Verbindungsberechtigungen",
+                "app-dependency": "App-Abhängigkeit",
+                "apps-tier": "App-Hosting-Stufe",
+                "build": "Build",
+                "identity-provider": "Identitätsanbieter",
+                "machine-provider": "Maschinenanbieter",
+                "actions-runners": "Actions-Runner",
+                "domain-event-subscriber": "Abonnent für Domänenereignisse",
+                "upstream-contribution": "Beitrag zum Original-Repository",
+                "connectorFor": "Konnektor {service}",
+                "notificationChannelFor": "Benachrichtigungskanal {service}"
             },
             "alwaysEnabled": "Immer aktiviert",
             "disableWarning": "Das Deaktivieren dieses Plugins deaktiviert es auch in allen Ihren Works",
@@ -14939,7 +15341,7 @@
                 "organizationScope": "dieser Organisation",
                 "runs": "{count, plural, one {# Ausführung} other {# Ausführungen}} · durchschnittlich {avg} pro Ausführung",
                 "noAverage": "—",
-                "capBar": "{percent} % Ihres kontoweiten Limits in diesem Abrechnungszeitraum",
+                "capBar": "{percent} % Ihres kontoweiten Limits in diesem Abrechnungszeitraum",
                 "capScopeNote": "Das Limit gilt für alle Ihre Organisationen zusammen.",
                 "manageDescription": "Öffnet die kontoweiten Ausgaben",
                 "blocked": "Neue Ausführungen sind blockiert.",
@@ -15224,9 +15626,9 @@
         },
         "licenceNotice": {
             "overLicence": "Sie haben {used, number} Mitglieder. Ihre Lizenz umfasst {covered, number}.",
-            "overLicenceDetail": "{gap, plural, one {# Mitglied} other {# Mitglieder}} hinzufügen: {price, number} $ pro Mitglied und Monat.",
+            "overLicenceDetail": "{gap, plural, one {# Mitglied} other {# Mitglieder}} hinzufügen: {price} pro Mitglied und Monat.",
             "noLicence": "Sie haben {used, number} Mitglieder. Kostenlos unter der AGPL.",
-            "noLicenceDetail": "Sie nutzen es für Ihr Unternehmen? Eine Lizenz umfasst {included, number} Mitglieder, dazu {price, number} $ pro zusätzlichem Mitglied und Monat.",
+            "noLicenceDetail": "Sie nutzen es für Ihr Unternehmen? Eine Lizenz umfasst {included, number} Mitglieder, dazu {price} pro zusätzlichem Mitglied und Monat.",
             "addMembers": "Mitglieder hinzufügen",
             "seeLicences": "Lizenzen ansehen",
             "opensInNewTab": "(öffnet in einem neuen Tab)",
@@ -15365,7 +15767,7 @@
             "resetPasswordFailed": "Passwort konnte nicht zurückgesetzt werden",
             "magicLinkFailed": "Der Anmeldelink konnte nicht gesendet werden",
             "magicLinkInvalid": "Anmeldelink ungültig oder abgelaufen",
-            "resendVerificationFailed": "Die Bestätigungs-E-Mail konnte nicht gesendet werden"
+            "resendVerificationFailed": "Die Verifizierungs-E-Mail konnte nicht gesendet werden"
         }
     },
     "actions": {
@@ -15373,7 +15775,7 @@
             "slug": {
                 "required": "Slug ist erforderlich",
                 "format": "Slug darf nur Kleinbuchstaben, Zahlen und Bindestriche enthalten",
-                "maxLength": "Der Slug darf höchstens {max} Zeichen lang sein. Kürze ihn."
+                "maxLength": "Der Slug darf höchstens {max} Zeichen lang sein. Kürzen Sie ihn."
             },
             "name": {
                 "required": "Name ist erforderlich",
@@ -15477,8 +15879,8 @@
             },
             "emailVerification": {
                 "notAuthenticated": "Nicht authentifiziert",
-                "sent": "Bestätigungs-E-Mail gesendet",
-                "sendFailed": "Bestätigungs-E-Mail konnte nicht gesendet werden"
+                "sent": "Verifizierungs-E-Mail gesendet",
+                "sendFailed": "Verifizierungs-E-Mail konnte nicht gesendet werden"
             }
         },
         "deploy": {
@@ -15556,7 +15958,7 @@
             "modeRich": "Formatiert",
             "modeMarkdown": "Markdown",
             "loading": "Editor wird geladen…",
-            "hintRich": "Wird als Markdown gespeichert. Nutze die Symbolleiste oder schreibe Markdown: ## Überschrift, - Liste, **fett**.",
+            "hintRich": "Wird als Markdown gespeichert. Nutzen Sie die Symbolleiste oder schreiben Sie Markdown: ## Überschrift, - Liste, **fett**.",
             "hintInline": "Wird als Markdown in einer Zeile gespeichert: **fett**, *kursiv*, `Code` und Links.",
             "richUnavailable": "Als Markdown angezeigt: Dieser Text enthält Formatierungen, die der formatierte Editor nicht erhalten kann (Bild, Fußnote, Aufgabenliste oder HTML).",
             "richUnavailableComplex": "Als Markdown angezeigt: Dieser Text ist für den formatierten Editor zu lang oder zu tief verschachtelt.",
@@ -15564,7 +15966,7 @@
             "resizeHint": "Ziehen oder Pfeiltasten verwenden, um die Größe zu ändern; Doppelklick passt sie wieder an den Text an.",
             "toolbarLabel": "Formatierung",
             "linkPrompt": "Linkadresse (https://…)",
-            "tooLong": "Zu lang: {count} von {max} Zeichen. Kürze den Text, um zu speichern.",
+            "tooLong": "Zu lang: {count} von {max} Zeichen. Kürzen Sie den Text, um zu speichern.",
             "toolbar": {
                 "bold": "Fett",
                 "italic": "Kursiv",
@@ -15587,6 +15989,7 @@
             },
             "uploadingPercent": "Wird hochgeladen: {progress} Prozent",
             "uploadFailed": "Upload fehlgeschlagen",
+            "tooLarge": "Die Datei ist größer als das Limit von {size}",
             "attachButton": "Anhang hinzufügen",
             "attachTitle": "Bilder, Dateien oder Ordner hinzufügen",
             "attachTitleWithRepo": "Bilder, Dateien, Ordner oder ein GitHub-Repository hinzufügen",
@@ -15640,7 +16043,7 @@
                 "collapseTitle": "{name}: zum Zuklappen klicken",
                 "remove": "Ordner {name} entfernen",
                 "failed": "{failed} von {count} fehlgeschlagen",
-                "uploading": "{progress} % · {count, plural, one {# Datei} other {# Dateien}}",
+                "uploading": "{progress} % · {count, plural, one {# Datei} other {# Dateien}}",
                 "ready": "{count, plural, one {# Datei} other {# Dateien}} · {size}"
             },
             "preview": {
@@ -15800,6 +16203,8 @@
                     "user_already_a_member": "Diese Person ist bereits Mitglied dieser Organisation.",
                     "invalid_email": "Das sieht nicht nach einer gültigen E-Mail-Adresse aus.",
                     "organization_has_no_tenant": "Diese Organisation ist noch nicht vollständig eingerichtet und kann daher keine Mitglieder aufnehmen.",
+                    "seat_limit_reached": "Alle Plätze Ihres Plans sind belegt. Fügen Sie unter Abrechnung Plätze hinzu oder geben Sie einen frei, indem Sie ein Mitglied entfernen oder einen Agenten archivieren, und senden Sie die Einladung dann erneut.",
+                    "forbidden": "Nur ein Admin dieser Organisation kann Personen einladen. Bitten Sie einen Admin, die Einladung zu senden.",
                     "unknown": "Die Einladung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
                     "removeFailed": "Das Mitglied konnte nicht entfernt werden. Bitte versuchen Sie es erneut.",
                     "revokeFailed": "Die Einladung konnte nicht widerrufen werden. Bitte versuchen Sie es erneut."
@@ -15985,13 +16390,44 @@
             },
             "actions": {
                 "test": "Testen",
+                "testing": "Wird getestet…",
                 "edit": "Bearbeiten",
                 "disable": "Deaktivieren",
-                "remove": "Entfernen"
+                "remove": "Entfernen",
+                "removing": "Wird entfernt…"
             },
             "testResult": {
                 "delivered": "Test zugestellt ✓",
-                "failed": "Test fehlgeschlagen"
+                "failed": "Test fehlgeschlagen",
+                "sent": "Gesendet",
+                "sentDelivered": "Gesendet (zugestellt)",
+                "sentQueued": "Gesendet (in der Warteschlange)"
+            },
+            "errors": {
+                "fieldRequired": "Füllen Sie „{field}“ aus.",
+                "createFailed": "Der Kanal konnte nicht erstellt werden.",
+                "removeFailed": "Der Kanal konnte nicht entfernt werden"
+            },
+            "dialog": {
+                "label": "Benachrichtigungskanal hinzufügen",
+                "description": "Wählen Sie einen Anbieter und geben Sie seine Zustelldaten ein. Nach dem Speichern können Sie einen Test senden.",
+                "namePlaceholder": "Mein {provider}-Kanal",
+                "cancel": "Abbrechen",
+                "create": "Kanal erstellen",
+                "creating": "Wird erstellt…"
+            },
+            "fields": {
+                "webhookUrl": "Webhook-URL",
+                "incomingWebhookUrl": "URL des eingehenden Webhooks",
+                "botToken": "Bot-Token",
+                "chatId": "Chat-ID",
+                "chatIdPlaceholder": "@kanal oder numerische ID",
+                "accessToken": "Zugriffstoken",
+                "phoneNumberId": "Telefonnummern-ID",
+                "recipient": "Empfänger",
+                "apiKey": "API-Schlüssel",
+                "workflowId": "Workflow-ID",
+                "subscriberId": "Abonnenten-ID"
             }
         },
         "preferences": {
@@ -16899,7 +17335,7 @@
             "draining": "Beendet seine Jobs und nimmt keine neuen an",
             "quarantined": "Hat sich selbst gestoppt: {reason}",
             "quarantinedNoReason": "Hat sich selbst gestoppt",
-            "throttledCpu": "Neue Arbeit pausiert: CPU über der Obergrenze ({value} % von {limit} %)",
+            "throttledCpu": "Neue Arbeit pausiert: CPU über der Obergrenze ({value} % von {limit} %)",
             "throttledMemory": "Neue Arbeit pausiert: Arbeitsspeicher über der Obergrenze ({value} MB von {limit} MB)",
             "throttledDisk": "Neue Arbeit pausiert: freier Festplattenplatz unter der Untergrenze ({value} von {limit})",
             "throttled": "Neue Arbeit pausiert: {reason}",
@@ -16931,13 +17367,13 @@
             "gpu": "GPU",
             "load": "Systemlast",
             "services": "Dienste",
-            "percentValue": "{value} %",
+            "percentValue": "{value} %",
             "memoryUsed": "{used} von {total}",
             "diskFree": "{free} frei",
             "diskFloor": "Minimum des Nodes: {floor}",
             "diskNoFloor": "Kein Minimum für freien Speicher festgelegt",
             "gpuNone": "Keine GPU",
-            "gpuUsage": "{util}% ausgelastet",
+            "gpuUsage": "{util} % ausgelastet",
             "gpuMemory": "{used} von {total}",
             "gpuMore": "+{count} weitere",
             "loadCores": "{count, plural, one {# Kern} other {# Kerne}}",
@@ -17036,9 +17472,9 @@
             "loading": "Verlauf wird geladen…",
             "error": "Der Verlauf konnte nicht geladen werden.",
             "tryAgain": "Erneut versuchen",
-            "valuePercent": "{value} %",
-            "summary": "{metric}: durchschnittlich {mean} % in {range}, Spitze {peak} % am {time}.",
-            "summaryNoPeak": "{metric}: durchschnittlich {mean} % in {range}.",
+            "valuePercent": "{value} %",
+            "summary": "{metric}: durchschnittlich {mean} % in {range}, Spitze {peak} % am {time}.",
+            "summaryNoPeak": "{metric}: durchschnittlich {mean} % in {range}.",
             "summaryNone": "{metric}: keine Messwerte in {range}.",
             "gapNote": "Lücken in einer Linie sind Zeiten, in denen sich der Computer nicht gemeldet hat.",
             "sparklineLabel": "CPU in der letzten Stunde"
@@ -18650,7 +19086,7 @@
                 "download": "⬇ {label} → Ihr Browser",
                 "upload": "⬆ {label} → {node}",
                 "copy": "⇄ {label} · {from} → {to}",
-                "running": "{percent}% · {speed}/s",
+                "running": "{percent} % · {speed}/s",
                 "runningNoTotal": "{moved} · {speed}/s",
                 "cancel": "Abbrechen",
                 "done": "Fertig: {size} in {seconds} s",
@@ -19034,7 +19470,7 @@
                 "hours": "Stunden",
                 "hoursLabel": "Stunden im Leerlauf für „{mode}“",
                 "range": "Geben Sie eine ganze Zahl von {min} bis {max} Stunden ein.",
-                "meaning": "Leerlauf bedeutet: Keine Sitzung arbeitet, kein Job läuft und die CPU liegt die ganze Zeit unter 5 %.",
+                "meaning": "Leerlauf bedeutet: Keine Sitzung arbeitet, kein Job läuft und die CPU liegt die ganze Zeit unter 5 %.",
                 "neverDestroys": "Ever Works vernichtet einen Cloud-Computer nie von sich aus.",
                 "save": "Speichern",
                 "cancel": "Abbrechen",
@@ -19085,7 +19521,7 @@
                 "lineNoScan": "Nutzung 7 Tg. · {cost} · Scan ein · noch kein Scan",
                 "tokensOnly": "nur Tokens",
                 "offline": "offline",
-                "catchingUp": "holt auf · {pct} % gescannt",
+                "catchingUp": "holt auf · {pct} % gescannt",
                 "open": "Nutzung öffnen",
                 "off": "Der Nutzungsscan ist aus: Führen Sie `ever-works-node start --usage-scan` auf {computer} aus",
                 "unsupported": "Aktualisieren Sie den Node auf {computer}, um die Nutzung zu melden",
@@ -19107,7 +19543,7 @@
                 "otherHidden": "Nicht angezeigt: nicht aus Ever Works gestartete Sitzungen auf Computern, die Ihnen nicht gehören",
                 "priceList": "Berechnet zu den Modell-Listenpreisen v{version}.",
                 "priceListMixed": "Berechnet zu den Modell-Listenpreisen {versions}; v{version} gilt seit {since}.",
-                "catchingUp": "holt auf · {pct} % gescannt auf {computer}",
+                "catchingUp": "holt auf · {pct} % gescannt auf {computer}",
                 "byModel": "Nach Modell",
                 "nothingYet": "In diesem Zeitraum wurde noch nichts gezählt.",
                 "unknownModel": "(unbekannt) {model}",
@@ -19413,7 +19849,7 @@
                 "secondary": "Sekundäres Limit",
                 "usage": "Nutzungslimit"
             },
-            "usage": "{window}: {percent} % genutzt",
+            "usage": "{window}: {percent} % genutzt",
             "usageLimited": "{window}: erreicht",
             "lastSuccess": "Letzte erfolgreiche Ausführung {when}",
             "lastSuccessNever": "Noch keine erfolgreiche Ausführung erfasst",

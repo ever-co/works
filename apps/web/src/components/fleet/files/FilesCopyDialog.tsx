@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { CornerLeftUp, Folder } from 'lucide-react';
 import {
     normalizeFleetFileRelativePath,
@@ -62,6 +62,7 @@ export function FilesCopyDialog({
     onSubmit(target: FilesCopyTarget): void;
 }) {
     const t = useTranslations('fleet.files.copy');
+    const locale = useLocale();
     const [nodes, setNodes] = useState<FleetNodeView[] | null>(null);
     const [nodeId, setNodeId] = useState<string>('');
     const [roots, setRoots] = useState<FleetFileRootsResponse | null>(null);
@@ -152,7 +153,7 @@ export function FilesCopyDialog({
                     <DialogTitle className="text-base font-semibold text-text dark:text-text-dark">
                         {t('title', {
                             count: names.length,
-                            size: formatFileBytes(bytes),
+                            size: formatFileBytes(bytes, locale),
                             node: source.name,
                         })}
                     </DialogTitle>

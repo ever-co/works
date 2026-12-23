@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import { useLatestRef } from '@/lib/hooks/use-latest-ref';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { CheckCircle2, Loader2, XCircle } from 'lucide-react';
 import { isFleetOperationTerminal, type FleetOperationView } from '@ever-works/contracts';
 import { cancelFleetOperationAction, getFleetOperationAction } from '@/app/actions/fleet/machine';
 import { Button } from '@/components/ui/button';
+import { percentText } from '@/lib/utils/number-text';
 
 /** How often a running operation is re-read. */
 const POLL_MS = 1_000;
@@ -39,6 +40,7 @@ export function OperationCard({
     onDismiss?: () => void;
 }) {
     const t = useTranslations('fleet.operations');
+    const locale = useLocale();
     const [operation, setOperation] = useState<FleetOperationView | null>(null);
     const [reconnecting, setReconnecting] = useState(false);
     const [lines, setLines] = useState<string[]>([]);
@@ -109,7 +111,7 @@ export function OperationCard({
                 </span>
                 {state === 'running' && typeof percent === 'number' ? (
                     <span className="tabular-nums text-text-muted dark:text-text-muted-dark">
-                        {percent}%
+                        {percentText(percent, locale)}
                     </span>
                 ) : null}
                 {reconnecting ? (

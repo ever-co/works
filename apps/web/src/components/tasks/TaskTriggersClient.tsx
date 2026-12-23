@@ -468,23 +468,23 @@ export function TaskTriggersClient({
                         disabled={presetBusy}
                         data-testid="task-triggers-github-for-me"
                     >
-                        {presetBusy ? <Loader2 className="mr-1 h-4 w-4 animate-spin" /> : null}
+                        {presetBusy ? <Loader2 className="me-1 h-4 w-4 animate-spin" /> : null}
                         {tGithub('preset.button')}
                     </Button>
                     <Button size="sm" onClick={openCreate} data-testid="task-triggers-new">
-                        <Plus className="mr-1 h-4 w-4" />
+                        <Plus className="me-1 h-4 w-4" />
                         {t('new')}
                     </Button>
                 </div>
             </div>
 
             {triggers.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-border py-10 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
+                <p className="rounded-lg border border-dashed border-border px-4 py-10 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
                     {t('empty')}
                 </p>
             ) : (
                 <div className="overflow-x-auto rounded-lg border border-border dark:border-border-dark">
-                    <table className="w-full text-left text-sm">
+                    <table className="w-full text-start text-sm">
                         <thead>
                             <tr className="border-b border-border bg-surface text-xs text-text-muted dark:border-border-dark dark:bg-surface-dark dark:text-text-muted-dark">
                                 <th className="px-4 py-2.5 font-medium">{t('columns.name')}</th>
@@ -494,7 +494,7 @@ export function TaskTriggersClient({
                                 <th className="px-4 py-2.5 font-medium">
                                     {t('columns.lastFired')}
                                 </th>
-                                <th className="px-4 py-2.5 font-medium text-right">
+                                <th className="px-4 py-2.5 font-medium text-end">
                                     {t('columns.fires')}
                                 </th>
                                 <th className="px-4 py-2.5" />
@@ -531,7 +531,10 @@ export function TaskTriggersClient({
                                             ) : null}
                                         </div>
                                         {row.description ? (
-                                            <p className="mt-0.5 max-w-72 truncate text-xs text-text-muted dark:text-text-muted-dark">
+                                            <p
+                                                dir="auto"
+                                                className="mt-0.5 max-w-72 truncate text-xs text-text-muted dark:text-text-muted-dark"
+                                            >
                                                 {row.description}
                                             </p>
                                         ) : null}
@@ -549,7 +552,10 @@ export function TaskTriggersClient({
                                                 : t('mode.task')}
                                         </span>
                                     </td>
-                                    <td className="max-w-56 truncate px-4 py-3 text-xs text-text-secondary dark:text-text-secondary-dark">
+                                    <td
+                                        dir="auto"
+                                        className="max-w-56 truncate px-4 py-3 text-xs text-text-secondary dark:text-text-secondary-dark"
+                                    >
                                         {row.taskTemplateSlug ??
                                             row.taskTitleTemplate ??
                                             t('target.default')}
@@ -570,10 +576,10 @@ export function TaskTriggersClient({
                                             t('neverFired')
                                         )}
                                     </td>
-                                    <td className="px-4 py-3 text-right text-xs tabular-nums text-text dark:text-text-dark">
+                                    <td className="px-4 py-3 text-end text-xs tabular-nums text-text dark:text-text-dark">
                                         {row.fireCount}
                                     </td>
-                                    <td className="px-4 py-3 text-right">
+                                    <td className="px-4 py-3 text-end">
                                         <DropdownMenu>
                                             <DropdownMenuTrigger
                                                 aria-label={t('actions.menu')}
@@ -594,30 +600,30 @@ export function TaskTriggersClient({
                                                 <DropdownMenuItem
                                                     onClick={() => handleFireNow(row)}
                                                 >
-                                                    <Play className="mr-2 h-4 w-4" />
+                                                    <Play className="me-2 h-4 w-4" />
                                                     {t('actions.fireNow')}
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem
                                                     onClick={() => handleTestFire(row)}
                                                 >
-                                                    <FlaskConical className="mr-2 h-4 w-4" />
+                                                    <FlaskConical className="me-2 h-4 w-4" />
                                                     {t('actions.testFire')}
                                                 </DropdownMenuItem>
                                                 <DropdownMenuItem onClick={() => openEdit(row)}>
-                                                    <Pencil className="mr-2 h-4 w-4" />
+                                                    <Pencil className="me-2 h-4 w-4" />
                                                     {t('actions.edit')}
                                                 </DropdownMenuItem>
                                                 {row.sourceType === 'webhook' ? (
                                                     <DropdownMenuItem
                                                         onClick={() => handleRotate(row)}
                                                     >
-                                                        <RefreshCw className="mr-2 h-4 w-4" />
+                                                        <RefreshCw className="me-2 h-4 w-4" />
                                                         {t('actions.rotate')}
                                                     </DropdownMenuItem>
                                                 ) : null}
                                                 <DropdownMenuSeparator />
                                                 <DropdownMenuItem onClick={() => handleDelete(row)}>
-                                                    <Trash2 className="mr-2 h-4 w-4 text-danger" />
+                                                    <Trash2 className="me-2 h-4 w-4 text-danger" />
                                                     {t('actions.delete')}
                                                 </DropdownMenuItem>
                                             </DropdownMenuContent>
@@ -874,6 +880,7 @@ export function TaskTriggersClient({
                                 {t('form.variables')}
                             </label>
                             <Textarea
+                                dir="ltr"
                                 value={form.variables}
                                 onChange={(e) => patch({ variables: e.target.value })}
                                 rows={3}
@@ -974,7 +981,7 @@ export function TaskTriggersClient({
                             data-testid="task-trigger-form-submit"
                         >
                             {isSubmitting ? (
-                                <Loader2 className="mr-1 h-4 w-4 animate-spin" />
+                                <Loader2 className="me-1 h-4 w-4 animate-spin" />
                             ) : null}
                             {editing ? t('actions.save') : t('actions.create')}
                         </Button>

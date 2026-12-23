@@ -266,13 +266,13 @@ export function GoalDodPanel({ goal, onGoalChange }: GoalDodPanelProps) {
                                         {criterion.evidence ? (
                                             <span className="truncate">
                                                 · {t('evidenceLabel')}:{' '}
-                                                {markdownToPlainText(criterion.evidence)}
+                                                <bdi>{markdownToPlainText(criterion.evidence)}</bdi>
                                             </span>
                                         ) : null}
                                         {criterion.note ? (
                                             <span className="truncate">
                                                 · {t('noteLabel')}:{' '}
-                                                {markdownToPlainText(criterion.note)}
+                                                <bdi>{markdownToPlainText(criterion.note)}</bdi>
                                             </span>
                                         ) : null}
                                     </div>

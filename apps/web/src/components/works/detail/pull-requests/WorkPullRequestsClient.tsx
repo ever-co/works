@@ -181,17 +181,21 @@ export function WorkPullRequestsClient({
                                                 onClick={() =>
                                                     setSelected(isSelected ? null : selection)
                                                 }
-                                                className="min-w-0 flex-1 text-left"
+                                                className="min-w-0 flex-1 text-start"
                                                 aria-expanded={isSelected}
                                                 data-testid={`pull-request-open-${pr.number}`}
                                             >
-                                                <span className="block truncate text-sm font-medium text-text dark:text-text-dark">
+                                                <span
+                                                    dir="auto"
+                                                    className="block truncate text-sm font-medium text-text rtl:text-right dark:text-text-dark"
+                                                >
                                                     #{pr.number} {pr.title}
                                                 </span>
-                                                <span className="mt-0.5 block truncate font-mono text-xs text-text-secondary dark:text-text-secondary-dark">
-                                                    <bdi dir="ltr">
-                                                        {pr.head} → {pr.base}
-                                                    </bdi>
+                                                <span
+                                                    dir="ltr"
+                                                    className="mt-0.5 block truncate font-mono text-xs text-text-secondary rtl:text-right dark:text-text-secondary-dark"
+                                                >
+                                                    {pr.head} → {pr.base}
                                                     {pr.author ? ` · ${pr.author.username}` : ''}
                                                 </span>
                                             </button>

@@ -647,7 +647,7 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
                             <div className="flex flex-wrap items-center gap-2">
                                 <div className="relative min-w-[12rem] flex-1">
                                     <Search
-                                        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                                        className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                                         strokeWidth={1.5}
                                         aria-hidden="true"
                                     />
@@ -660,7 +660,7 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
                                         aria-label={t('searchPlaceholder')}
                                         maxLength={128}
                                         className={cn(
-                                            'w-full rounded-lg border py-2 pl-9 pr-9 text-sm outline-none transition-colors',
+                                            'w-full rounded-lg border py-2 ps-9 pe-9 text-sm outline-none transition-colors',
                                             'border-card-border bg-card dark:border-white/9 dark:bg-card-primary-dark',
                                             'text-text placeholder-text-muted dark:text-text-dark dark:placeholder-text-muted-dark',
                                             'focus:border-primary dark:focus:border-white/20',
@@ -671,13 +671,13 @@ export function LibraryPanel({ initial, works = [] }: LibraryPanelProps) {
                                             type="button"
                                             onClick={clearSearch}
                                             aria-label={t('clearSearch')}
-                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                                            className="absolute end-3 top-1/2 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                                         >
                                             <X className="h-4 w-4" aria-hidden="true" />
                                         </button>
                                     ) : listState === 'loading' ? (
                                         <Loader2
-                                            className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-text-muted dark:text-text-muted-dark"
+                                            className="absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-text-muted dark:text-text-muted-dark"
                                             aria-hidden="true"
                                         />
                                     ) : null}

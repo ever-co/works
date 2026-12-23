@@ -7,6 +7,9 @@ export type MoneyDigits = Pick<
 /** For the axis of a chart, which has room for whole amounts only. */
 export const WHOLE_AMOUNT: MoneyDigits = { maximumFractionDigits: 0 };
 
+/** For a price inside a sentence: `$5`, and `$5.5` when it has cents. */
+export const WITHOUT_EMPTY_CENTS: MoneyDigits = { minimumFractionDigits: 0 };
+
 /**
  * An amount of money, written the way the language of the page writes it. The currency is the one
  * it is charged in and never changes.

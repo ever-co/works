@@ -19,7 +19,7 @@ const AREAS = [
     'proposals.header',
     'sidebar.navigation',
 ];
-const ENGLISH_LEAF_COUNT = 268;
+const ENGLISH_LEAF_COUNT = 272;
 
 /** A cron example, product names and the Memory page title read the same everywhere. */
 const SAME_IN_EVERY_LOCALE = new Set([
@@ -99,19 +99,18 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'missionsPage.title': ['fr'],
     'missionsPreview.counters.ideas': ['es'],
     'missionsPreview.counters.sites': ['fr', 'nl', 'pt'],
+    'missionsPage.statuses.active': ['fr'],
     'missionsPreview.title': ['fr'],
     'proposals.header.title': ['es'],
     'proposals.header.titleWithName': ['es'],
-    'sidebar.navigation.agents': ['fr', 'vi'],
+    'sidebar.navigation.agents': ['fr'],
     'sidebar.navigation.dashboard': ['de', 'it', 'nl'],
     'sidebar.navigation.ideas': ['es'],
     'sidebar.navigation.inbox': ['it', 'nl'],
     'sidebar.navigation.meetings': ['de'],
     'sidebar.navigation.missions': ['fr'],
-    'sidebar.navigation.plugins': ['de', 'fr'],
+    'sidebar.navigation.plugins': ['de', 'fr', 'pt'],
     'sidebar.navigation.runs': ['nl'],
-    'sidebar.navigation.skills': ['vi'],
-    'sidebar.navigation.tasks': ['vi'],
     'sidebar.navigation.teams': ['de', 'nl'],
 };
 

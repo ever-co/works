@@ -95,7 +95,7 @@ function FindingList({ findings }: { findings: AgentPluginFinding[] }) {
                                     {t(`severity.${finding.severity}`)}
                                 </span>
                                 <span className="mx-1.5 text-muted-foreground">·</span>
-                                <span>{finding.message}</span>
+                                <span dir="auto">{finding.message}</span>
                                 {finding.subject ? (
                                     <span className="ml-1.5 text-muted-foreground">
                                         ({finding.subject})
@@ -227,12 +227,12 @@ export function AgentPluginsSettings({ data, loadFailed }: Props) {
             ) : null}
 
             <div className="relative">
-                <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Search className="absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder={t('searchPlaceholder')}
-                    className="pl-9"
+                    className="ps-9"
                     aria-label={t('searchPlaceholder')}
                 />
             </div>

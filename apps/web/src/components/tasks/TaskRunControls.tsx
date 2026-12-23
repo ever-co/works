@@ -301,7 +301,7 @@ export function TaskRunControls({
                                     disabled={pending || !draft.trim()}
                                     data-testid="task-run-steer-submit"
                                 >
-                                    <SendHorizontal className="w-3.5 h-3.5" />
+                                    <SendHorizontal className="w-3.5 h-3.5 rtl:rotate-180" />
                                     {t('steer')}
                                 </Button>
                             )}

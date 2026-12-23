@@ -99,13 +99,16 @@ function CheckRow({
                         {logOpen ? (
                             <ChevronDown className="w-3.5 h-3.5" />
                         ) : (
-                            <ChevronRight className="w-3.5 h-3.5" />
+                            <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                         )}
                     </button>
                 ) : (
                     <span className="w-3.5 shrink-0" aria-hidden="true" />
                 )}
-                <span className="text-xs font-medium text-text dark:text-text-dark truncate">
+                <span
+                    dir="auto"
+                    className="text-xs font-medium text-text dark:text-text-dark truncate"
+                >
                     {check.name || check.id}
                 </span>
                 <span className="text-[10px] uppercase tracking-wide px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-muted shrink-0">
@@ -124,7 +127,7 @@ function CheckRow({
                                 // narrow Task view, so the exit code and duration stay visible
                                 // (CodeRabbit on #3045). Every other label keeps its single word.
                                 result.status === 'error' && result.reason === 'missingTool'
-                                    ? 'min-w-0 break-words text-right normal-case tracking-normal'
+                                    ? 'min-w-0 break-words text-end normal-case tracking-normal'
                                     : 'shrink-0',
                                 RESULT_TONES[result.status] ?? 'text-text-muted',
                             )}

@@ -131,6 +131,7 @@ export function LibraryDocumentRow({
                 <div className="flex flex-wrap items-center gap-2">
                     {href ? (
                         <Link
+                            dir="auto"
                             href={href}
                             data-row-link
                             data-testid={`library-doc-title-${document.id}`}
@@ -140,6 +141,7 @@ export function LibraryDocumentRow({
                         </Link>
                     ) : (
                         <span
+                            dir="auto"
                             data-testid={`library-doc-title-${document.id}`}
                             className="truncate text-sm font-medium text-text dark:text-text-dark"
                         >
@@ -151,7 +153,10 @@ export function LibraryDocumentRow({
                     </span>
                 </div>
                 {document.description ? (
-                    <p className="mt-0.5 line-clamp-1 text-xs text-text-muted dark:text-text-muted-dark">
+                    <p
+                        dir="auto"
+                        className="mt-0.5 line-clamp-1 text-xs text-text-muted dark:text-text-muted-dark"
+                    >
                         {document.description}
                     </p>
                 ) : null}
@@ -161,11 +166,13 @@ export function LibraryDocumentRow({
                         className="inline-flex items-center gap-1"
                     >
                         <FolderClosed className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
-                        <span className="max-w-[14rem] truncate">{folder}</span>
+                        <span dir="auto" className="max-w-[14rem] truncate">
+                            {folder}
+                        </span>
                     </span>
                     <span className="inline-flex items-center gap-1">
                         <Building2 className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
-                        <span className="max-w-[14rem] truncate">
+                        <span dir="auto" className="max-w-[14rem] truncate">
                             {document.workName ?? t('orgScoped')}
                         </span>
                     </span>
@@ -276,7 +283,7 @@ export function RowMenuItem({
                 if (!disabled) onClick();
             }}
             className={cn(
-                'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-text dark:text-text-dark',
+                'flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-start text-text dark:text-text-dark',
                 'hover:bg-surface-hover dark:hover:bg-surface-hover-dark',
                 disabled && 'cursor-not-allowed opacity-50',
             )}

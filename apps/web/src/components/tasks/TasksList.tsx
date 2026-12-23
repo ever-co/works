@@ -536,11 +536,17 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
                     {task.priority}
                 </span>
             </div>
-            <h3 className="text-sm font-semibold text-text dark:text-text-dark mt-2 truncate">
+            <h3
+                dir="auto"
+                className="text-sm font-semibold text-text dark:text-text-dark mt-2 truncate"
+            >
                 {task.title}
             </h3>
             {task.description ? (
-                <p className="text-xs text-text-muted dark:text-text-muted-dark mt-1 line-clamp-2">
+                <p
+                    dir="auto"
+                    className="text-xs text-text-muted dark:text-text-muted-dark mt-1 line-clamp-2"
+                >
                     {markdownExcerpt(task.description)}
                 </p>
             ) : (

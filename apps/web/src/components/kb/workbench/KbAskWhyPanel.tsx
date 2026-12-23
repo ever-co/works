@@ -85,12 +85,12 @@ export function KbAskWhyPanel({
                 aria-expanded={open}
                 data-testid="kb-ask-why-toggle"
                 className={cn(
-                    'flex w-full items-center gap-1.5 rounded-md px-3 py-2 text-left text-xs font-medium',
+                    'flex w-full items-center gap-1.5 rounded-md px-3 py-2 text-start text-xs font-medium',
                     'text-text-secondary transition-colors hover:bg-card-hover',
                     'dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
                 )}
             >
-                <Chevron className="h-3.5 w-3.5" aria-hidden="true" />
+                <Chevron className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
                 <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{t('trigger')}</span>
             </button>

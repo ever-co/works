@@ -25,7 +25,12 @@ import type {
     TaskSubtasksMeta,
 } from '@/lib/api/tasks';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
-import { postTaskChatAction, transitionTaskAction, updateTaskAction } from '@/app/actions/tasks';
+import {
+    postTaskChatAction,
+    transitionTaskBoardAction,
+    updateTaskAction,
+} from '@/app/actions/tasks';
+import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { TaskScheduleSection } from './TaskScheduleSection';
 import { TaskChatMessageText } from './TaskChatMessageText';
 import { TaskPlanningSection } from './TaskPlanningSection';
@@ -187,6 +192,7 @@ export function TaskDetailClient({
     initialRuns?: AgentRunSession[];
 }) {
     const t = useTranslations('dashboard.tasksPage.detail');
+    const tRefusal = useTranslations('dashboard.tasksPage.refusal');
     const dateTimeText = useDateTimeText();
     const tTasks = useTranslations('dashboard.tasksPage');
     const tStatus = useTranslations('dashboard.tasksPage.status');
@@ -257,8 +263,12 @@ export function TaskDetailClient({
         startTransition(() => {
             void (async () => {
                 try {
-                    const updated = await transitionTaskAction(task.id, to);
-                    setCurrentStatus(updated.status);
+                    const result = await transitionTaskBoardAction(task.id, to);
+                    if (!result.ok) {
+                        setTransitionError(taskRefusalText(result, tRefusal, 'Transition failed'));
+                        return;
+                    }
+                    setCurrentStatus(result.task.status);
                 } catch (err) {
                     setTransitionError(readableErrorMessage(err, 'Transition failed'));
                 }
@@ -395,7 +405,7 @@ export function TaskDetailClient({
                     href={ROUTES.DASHBOARD_TASKS}
                     className="inline-flex items-center gap-1.5 text-xs text-text-muted hover:text-text dark:hover:text-text-dark transition-colors"
                 >
-                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
                     {tTasks('title')}
                 </Link>
             </div>
@@ -408,13 +418,20 @@ export function TaskDetailClient({
                         <div className="text-[11px] font-mono text-text-muted mb-1.5">
                             {task.slug}
                         </div>
-                        {/* The title keeps 22rem, so buttons without room beside it take the next line.
-                            They fill that line, but beside the title nearly all free room is the
-                            title's (999 to 1), so they stay at the end. */}
+                        {/* The title asks for the smaller of its own width and 22rem, so buttons
+                            without room beside it take the next line. Its width comes from the
+                            invisible copy: the heading itself would ask for the whole of a long
+                            title. Buttons fill that line, but beside the title nearly all free
+                            room is the title's (999 to 1), so they stay at the end. */}
                         <div className="flex flex-wrap items-start justify-between gap-3">
-                            <h1 className="min-w-0 flex-[999_1_22rem] text-2xl font-semibold leading-tight text-text dark:text-text-dark">
-                                {task.title}
-                            </h1>
+                            <div
+                                data-title={task.title}
+                                className="min-w-0 flex-[999_1_auto] text-2xl font-semibold leading-tight before:invisible before:block before:h-0 before:max-w-[22rem] before:overflow-hidden before:whitespace-nowrap before:content-[attr(data-title)]"
+                            >
+                                <h1 className="w-0 min-w-full text-text dark:text-text-dark">
+                                    {task.title}
+                                </h1>
+                            </div>
                             <div className="relative flex grow flex-wrap items-center gap-1.5">
                                 {/* Keyed on the assignment: the picker
                                     caches its candidate list on first open,
@@ -468,7 +485,7 @@ export function TaskDetailClient({
                                 );
                             })}
                             {pendingTransition && (
-                                <Loader2 className="w-4 h-4 animate-spin text-text-muted ml-1" />
+                                <Loader2 className="w-4 h-4 animate-spin text-text-muted ms-1" />
                             )}
                         </div>
                         {transitionError && (

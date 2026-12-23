@@ -168,7 +168,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                     </p>
                 </div>
                 <Button size="sm" onClick={() => setCreateOpen(true)}>
-                    <Plus className="mr-1 h-4 w-4" />
+                    <Plus className="me-1 h-4 w-4" />
                     {t('new')}
                 </Button>
             </div>
@@ -180,7 +180,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                     <Loader2 className="h-5 w-5 animate-spin" />
                 </div>
             ) : triggers.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-border py-8 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
+                <p className="rounded-lg border border-dashed border-border px-4 py-8 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
                     {t('empty')}
                 </p>
             ) : (
@@ -335,7 +335,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                             disabled={isSubmitting || name.trim().length === 0}
                         >
                             {isSubmitting ? (
-                                <Loader2 className="mr-1 h-4 w-4 animate-spin" />
+                                <Loader2 className="me-1 h-4 w-4 animate-spin" />
                             ) : null}
                             {t('actions.create')}
                         </Button>

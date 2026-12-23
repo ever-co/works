@@ -20,3 +20,16 @@ describeAreaStrings({
         'mute.until',
     ],
 });
+
+/** The page of the notification channels was written in English in the code, for every language. */
+describeAreaStrings({
+    name: 'Notification channels',
+    root: 'notifications-v2.channels',
+    sameAsEnglishIn: {
+        'columns.name': ['de'],
+        'columns.provider': ['nl'],
+        'fields.webhookUrl': ['ja', 'zh'],
+    },
+    notRendered: ['actions.edit', 'actions.disable', 'testResult.delivered'],
+    leafCount: 35,
+});

@@ -30,7 +30,7 @@ import { GitHubOrganizationsSettings } from '@/components/settings/GitHubOrganiz
 import { PluginOnboardingWizard } from '@/components/settings/PluginOnboardingWizard';
 import { ComposioConnectionsPanel } from './composio/ComposioConnectionsPanel';
 import { ComposioTriggersPanel } from './composio/ComposioTriggersPanel';
-import { getCategoryLabel, getCapabilityLabel } from '@/lib/utils/plugin-category-icons';
+import { usePluginNames } from './use-plugin-names';
 import { usePluginSettings } from '@/lib/hooks/use-plugin-settings';
 import { usePluginToggle } from '@/lib/hooks/use-plugin-toggle';
 import type { PluginDeviceAuthStatus } from '@/lib/api/plugins-capabilities/device-auth';
@@ -66,6 +66,7 @@ function isSafeSetupLinkUrl(value: string | undefined | null): boolean {
 export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: PluginSettingsProps) {
     const t = useTranslations('dashboard.plugins');
     const tOnboarding = useTranslations('onboarding.plugins');
+    const { categoryName, capabilityName } = usePluginNames();
     const byokTrigger = plugin.uiHints?.byok?.triggerField;
     const displaySettings = plugin.resolvedSettings || plugin.settings || {};
     const [byokRevealed, setByokRevealed] = useState(
@@ -164,7 +165,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                 href={ROUTES.DASHBOARD_PLUGINS}
                 className="inline-flex items-center gap-1.5 text-sm text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark transition-colors"
             >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
                 {t('backToPlugins')}
             </Link>
 
@@ -184,6 +185,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                 <div>
                                     <div className="flex items-center gap-2.5 flex-wrap">
                                         <h1
+                                            dir="auto"
                                             className="text-xl font-semibold text-text dark:text-text-dark truncate"
                                             title={plugin.name}
                                         >
@@ -205,7 +207,10 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                     </div>
 
                                     {plugin.description && (
-                                        <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed">
+                                        <p
+                                            dir="auto"
+                                            className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed"
+                                        >
                                             {plugin.description}
                                         </p>
                                     )}
@@ -226,12 +231,12 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                     >
                                         {optimisticEnabled ? (
                                             <>
-                                                <PowerOff className="w-4 h-4 mr-2" />
+                                                <PowerOff className="w-4 h-4 me-2" />
                                                 {t('disable')}
                                             </>
                                         ) : (
                                             <>
-                                                <Power className="w-4 h-4 mr-2" />
+                                                <Power className="w-4 h-4 me-2" />
                                                 {t('enable')}
                                             </>
                                         )}
@@ -248,7 +253,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                             key={cap}
                                             className="text-xs px-2 py-0.5 rounded-full bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark"
                                         >
-                                            {getCapabilityLabel(cap)}
+                                            {capabilityName(cap)}
                                         </span>
                                     ))}
                             </div>
@@ -280,7 +285,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                 </a>
                             )}
                             <span className="text-border dark:text-border-dark">|</span>
-                            <span>{getCategoryLabel(plugin.category)}</span>
+                            <span>{categoryName(plugin.category)}</span>
                         </div>
                     </div>
                 )}
@@ -430,7 +435,7 @@ export function PluginSettings({ plugin, oauthConnection, deviceAuthStatus }: Pl
                                 disabled={!hasChanges || isSaving || saveBlockedByEnableState}
                                 loading={isSaving}
                             >
-                                <Save className="w-4 h-4 mr-2" />
+                                <Save className="w-4 h-4 me-2" />
                                 {t('saveSettings')}
                             </Button>
 

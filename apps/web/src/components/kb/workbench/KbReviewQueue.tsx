@@ -164,7 +164,7 @@ export function KbReviewQueue({
                 >
                     {documents.length}
                 </span>
-                <p className="ml-auto max-w-md text-right text-[11px] text-text-muted dark:text-text-muted-dark/60">
+                <p className="ms-auto max-w-md text-end text-[11px] text-text-muted dark:text-text-muted-dark/60">
                     {t('review.subtitle')}
                 </p>
             </header>
@@ -276,7 +276,7 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                     {expanded ? (
                         <ChevronDown className="h-4 w-4" aria-hidden="true" />
                     ) : (
-                        <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                        <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                     )}
                 </button>
 
@@ -284,7 +284,8 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                     <Link
                         href={`${ROUTES.DASHBOARD_WORK_KB(workId)}/${doc.path}`}
                         data-testid={`kb-review-row-${doc.id}-title`}
-                        className="block truncate text-sm font-medium text-text hover:underline dark:text-text-dark"
+                        dir="auto"
+                        className="block truncate text-sm rtl:text-right font-medium text-text hover:underline dark:text-text-dark"
                     >
                         {doc.title || doc.path}
                     </Link>
@@ -301,7 +302,10 @@ function KbReviewRow({ workId, document: doc, onResolved }: KbReviewRowProps) {
                         <span data-testid={`kb-review-row-${doc.id}-created`}>{createdAt}</span>
                     </div>
                     {doc.description ? (
-                        <p className="mt-1 line-clamp-2 text-xs text-text-secondary dark:text-text-secondary-dark/80">
+                        <p
+                            dir="auto"
+                            className="mt-1 line-clamp-2 text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                        >
                             {doc.description}
                         </p>
                     ) : null}

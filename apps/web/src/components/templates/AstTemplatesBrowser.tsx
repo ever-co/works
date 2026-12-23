@@ -60,7 +60,7 @@ export function AstTemplatesBrowser({
                 <button
                     type="button"
                     onClick={() => setFilter(null)}
-                    className={`block w-full text-left text-xs px-2 py-1.5 rounded ${
+                    className={`block w-full text-start text-xs px-2 py-1.5 rounded ${
                         !filter
                             ? 'bg-primary/10 text-primary'
                             : 'text-text-secondary dark:text-text-secondary-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark'
@@ -75,7 +75,7 @@ export function AstTemplatesBrowser({
                             key={cat}
                             type="button"
                             onClick={() => setFilter(cat)}
-                            className={`block w-full text-left text-xs px-2 py-1.5 rounded ${
+                            className={`block w-full text-start text-xs px-2 py-1.5 rounded ${
                                 filter === cat
                                     ? 'bg-primary/10 text-primary'
                                     : 'text-text-secondary dark:text-text-secondary-dark hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark'
@@ -131,7 +131,10 @@ function TemplateCard({
                     {iconNode}
                 </div>
                 <div className="min-w-0 flex-1">
-                    <h3 className="text-sm font-semibold text-text dark:text-text-dark truncate">
+                    <h3
+                        dir="auto"
+                        className="text-sm font-semibold text-text dark:text-text-dark truncate"
+                    >
                         {entry.title}
                     </h3>
                     {entry.category && (
@@ -141,7 +144,10 @@ function TemplateCard({
                     )}
                 </div>
             </div>
-            <p className="text-xs text-text-muted dark:text-text-muted-dark mt-2 leading-relaxed flex-1">
+            <p
+                dir="auto"
+                className="text-xs text-text-muted dark:text-text-muted-dark mt-2 leading-relaxed flex-1"
+            >
                 {entry.description}
             </p>
             {entry.tags && entry.tags.length > 0 && (
@@ -157,7 +163,9 @@ function TemplateCard({
                 </div>
             )}
             <div className="mt-3 flex items-center justify-between text-[11px] text-text-secondary dark:text-text-secondary-dark">
-                <span className="font-mono truncate">{entry.slug}</span>
+                <span dir="auto" className="font-mono truncate">
+                    {entry.slug}
+                </span>
                 {newHref ? (
                     <Link href={newHref}>
                         <Button size="sm" variant="primary">

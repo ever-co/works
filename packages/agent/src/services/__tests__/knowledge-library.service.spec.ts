@@ -352,6 +352,7 @@ describe('KnowledgeLibraryService', () => {
                     actionType: ActivityActionType.KB_DOCUMENT_FILED,
                     details: expect.objectContaining({
                         documentId: 'a',
+                        title: 'Voice guide',
                         fromFolderId: null,
                         toFolderId: 'folder-playbooks',
                     }),
@@ -572,7 +573,10 @@ describe('KnowledgeLibraryService', () => {
             expect(file.content).toContain('work: Marketing');
             expect(file.content).toContain('\n---\n\n# Voice\n\nWarm, direct.\n');
             expect(activityLog.log).toHaveBeenCalledWith(
-                expect.objectContaining({ actionType: ActivityActionType.KB_DOCUMENT_EXPORTED }),
+                expect.objectContaining({
+                    actionType: ActivityActionType.KB_DOCUMENT_EXPORTED,
+                    details: expect.objectContaining({ title: 'Voice guide' }),
+                }),
             );
         });
 

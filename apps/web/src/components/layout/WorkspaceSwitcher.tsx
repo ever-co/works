@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Building2, Check, ChevronsUpDown, Loader2, Plus } from 'lucide-react';
 import { toast } from 'sonner';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import {
     DropdownMenu,
@@ -109,7 +110,7 @@ function sameWorkspace(left: WorkspaceScope, right: WorkspaceScope): boolean {
 const PERSONAL: WorkspaceScope = { kind: 'personal' };
 
 const CHECK_ICON_CLASS = 'w-4 h-4 shrink-0 text-text-muted dark:text-text-muted-dark';
-const ROW_LABEL_CLASS = 'flex-1 min-w-0 truncate text-left text-text dark:text-text-dark';
+const ROW_LABEL_CLASS = 'flex-1 min-w-0 truncate text-text dark:text-text-dark';
 
 type SwitcherTranslate = ReturnType<typeof useTranslations<'organizations.switcher'>>;
 
@@ -226,7 +227,7 @@ function CreateOrganizationTrigger({
                     aria-hidden="true"
                 />
             </span>
-            {!isCollapsed && <span className="min-w-0 flex-1 truncate text-left">{label}</span>}
+            {!isCollapsed && <span className="min-w-0 flex-1 truncate text-start">{label}</span>}
         </button>
     );
 }
@@ -282,8 +283,9 @@ function TriggerText({
     heading: string;
 }) {
     return (
-        <span className="flex flex-1 min-w-0 flex-col text-left">
+        <span className="flex flex-1 min-w-0 flex-col text-start">
             <span
+                dir={directionOfText(label)}
                 className="truncate text-sm font-semibold text-text dark:text-text-dark"
                 data-testid="workspace-switcher-label"
             >
@@ -293,6 +295,7 @@ function TriggerText({
                 flex column does not render them. */}{' '}
             {address !== null && (
                 <span
+                    dir="auto"
                     className="truncate text-xs text-text-muted dark:text-text-muted-dark"
                     data-testid="workspace-switcher-address"
                 >
@@ -327,9 +330,11 @@ function WorkspaceRow({
             // with the check mark.
             aria-current={isCurrent ? 'true' : undefined}
         >
-            <div className="flex items-center gap-2 w-full" data-testid={testId}>
+            <div className="flex items-center gap-2 w-full text-start" data-testid={testId}>
                 <WorkspaceTile label={label} size="xs" />
-                <span className={ROW_LABEL_CLASS}>{label}</span>
+                <span dir={directionOfText(label)} className={ROW_LABEL_CLASS}>
+                    {label}
+                </span>
                 {isCurrent && (
                     <Check className={CHECK_ICON_CLASS} strokeWidth={1.5} aria-hidden="true" />
                 )}
@@ -506,7 +511,7 @@ function SwitcherMenu({
                 </DropdownMenuItem>
             )}
             <DropdownMenuItem onClick={onCreate} className="cursor-pointer">
-                <div className="flex items-center gap-2 w-full">
+                <div className="flex items-center gap-2 w-full text-start">
                     <span className="w-5 h-5 inline-flex items-center justify-center shrink-0">
                         <Plus
                             className="w-4 h-4 text-text-muted dark:text-text-muted-dark"

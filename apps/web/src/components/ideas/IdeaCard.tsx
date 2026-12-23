@@ -171,11 +171,16 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                 )}
             </div>
 
-            <h3 className="mb-2 pe-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2">
-                {proposal.title}
+            <h3 className="mb-2 pe-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug">
+                <span dir="auto" className="line-clamp-2">
+                    {proposal.title}
+                </span>
             </h3>
 
-            <p className="text-xs leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-3 min-h-[3lh] mb-3">
+            <p
+                dir="auto"
+                className="text-xs leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-3 min-h-[3lh] mb-3"
+            >
                 {markdownExcerpt(proposal.description)}
             </p>
 
@@ -203,7 +208,7 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
 
             {proposal.reasoning && (
                 <p className="text-[10px] italic text-text-secondary dark:text-text-secondary-dark line-clamp-2 mb-2 border-s-2 border-border/60 dark:border-white/10 ps-2.5">
-                    &quot;{proposal.reasoning}&quot;
+                    <bdi>&quot;{proposal.reasoning}&quot;</bdi>
                 </p>
             )}
 
@@ -232,7 +237,10 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                                 </div>
                             )}
                             {proposal.failureMessage && (
-                                <p className="line-clamp-3 mt-0.5 text-text-secondary dark:text-text-secondary-dark">
+                                <p
+                                    dir="auto"
+                                    className="line-clamp-3 mt-0.5 text-text-secondary dark:text-text-secondary-dark"
+                                >
                                     {proposal.failureMessage}
                                 </p>
                             )}
@@ -267,22 +275,25 @@ export function IdeaCard({ proposal, onDismissed, matchedWorkId = null }: IdeaCa
                     {hasWork ? (
                         <>
                             {t('actions.viewWork')}
-                            <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            <ChevronRight
+                                className="w-3.5 h-3.5 rtl:rotate-180"
+                                aria-hidden="true"
+                            />
                         </>
                     ) : isBuilding ? (
                         <>
                             {tPage('filters.building')}
-                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                         </>
                     ) : isQueued ? (
                         <>
                             {tPage('filters.queued')}
-                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                         </>
                     ) : (
                         <>
                             {t('actions.accept')}
-                            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                         </>
                     )}
                 </button>

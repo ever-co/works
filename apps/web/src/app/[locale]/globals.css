@@ -577,11 +577,35 @@ select:-webkit-autofill:focus {
     body {
         @apply bg-background text-foreground;
     }
-    /* A command, an address or a schedule reads from the left in every language. */
+    /* A command, an address, a schedule or a block of data reads from the left in every language.
+       A <pre> that shows what a person or an Agent wrote says dir="auto". */
     code,
-    kbd {
+    kbd,
+    pre:not([dir]) {
         direction: ltr;
         unicode-bidi: isolate;
+    }
+    /* A browser centres the heading of a column while its row has no side, and "start" counts
+       as none. */
+    .text-start th {
+        text-align: inherit;
+    }
+    /* A name chooses its reading order, so it is cut at its end, and stays on the side of the
+       text around it. A <pre> and a field stand on the side of their own language. */
+    [dir='auto']:not(pre, input, textarea),
+    .truncate[dir] {
+        text-align: -webkit-match-parent;
+        text-align: match-parent;
+    }
+    /* In a Markdown text every paragraph chooses its reading order. The sides of the page stay,
+       so the marker of a list does not leave its place. */
+    .prose :is(p, li, h1, h2, h3, h4, h5, h6) {
+        unicode-bidi: plaintext;
+    }
+    /* The README of a plugin may centre a heading with the attribute align. */
+    .prose :is(p, li, h1, h2, h3, h4, h5, h6):not([align]) {
+        text-align: -webkit-match-parent;
+        text-align: match-parent;
     }
 }
 
@@ -713,6 +737,9 @@ select:-webkit-autofill:focus {
     inset: 0;
     background: linear-gradient(90deg, transparent 0%, var(--gp-bar-shimmer) 50%, transparent 100%);
     animation: gp-shimmer 2.4s ease-in-out infinite;
+}
+[dir='rtl'] .gp-shimmer {
+    animation-direction: reverse;
 }
 
 /* Entrance animation for progress sections */

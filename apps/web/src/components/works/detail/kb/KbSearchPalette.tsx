@@ -295,13 +295,13 @@ export function KbSearchPalette({
                                                     onMouseEnter={() => setActiveIndex(index)}
                                                     onClick={() => navigateToDoc(doc)}
                                                     className={cn(
-                                                        'flex w-full items-center gap-2 rounded px-3 py-2 text-left text-sm',
+                                                        'flex w-full items-center gap-2 rounded px-3 py-2 text-start text-sm',
                                                         isActive
                                                             ? 'bg-primary/10 text-primary dark:bg-primary/20'
                                                             : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
                                                     )}
                                                 >
-                                                    <span className="grow truncate">
+                                                    <span dir="auto" className="grow truncate">
                                                         {doc.title || doc.path}
                                                     </span>
                                                     <span

@@ -75,7 +75,7 @@ function isEscapeForPanel(target: EventTarget | null, panel: HTMLElement | null)
 }
 
 const ROW_BUTTON =
-    'flex w-full min-h-11 items-start gap-2 rounded-lg px-2 py-2 text-left transition-colors md:min-h-0 hover:bg-surface dark:hover:bg-surface-secondary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+    'flex w-full min-h-11 items-start gap-2 rounded-lg px-2 py-2 text-start transition-colors md:min-h-0 hover:bg-surface dark:hover:bg-surface-secondary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
 const GROUP_HEADING =
     'mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-text-secondary dark:text-text-secondary-dark';
 
@@ -258,7 +258,7 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                 className={ROW_BUTTON}
             >
                 <ChevronRight
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-text-muted"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-text-muted rtl:rotate-180"
                     aria-hidden="true"
                 />
                 <span className="min-w-0">
@@ -266,7 +266,10 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                         {article.title}
                     </span>
                     {withSummary && (
-                        <span className="mt-0.5 block text-xs text-text-secondary dark:text-text-secondary-dark">
+                        <span
+                            dir="auto"
+                            className="mt-0.5 block text-xs text-text-secondary dark:text-text-secondary-dark"
+                        >
                             {article.summary}
                         </span>
                     )}
@@ -287,7 +290,7 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
             {view !== 'article' && (
                 <div className="relative">
                     <Search
-                        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
+                        className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
                         aria-hidden="true"
                     />
                     <input
@@ -311,7 +314,7 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                             setActiveIndex(0);
                         }}
                         onKeyDown={onInputKeyDown}
-                        className="w-full min-h-11 rounded-lg border border-border bg-white py-2 pl-9 pr-9 text-sm text-text placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 md:min-h-0 dark:border-border-dark dark:bg-surface-dark dark:text-text-dark"
+                        className="w-full min-h-11 rounded-lg border border-border bg-white py-2 ps-9 pe-9 text-sm text-text placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30 md:min-h-0 dark:border-border-dark dark:bg-surface-dark dark:text-text-dark"
                     />
                     {query && (
                         <button
@@ -322,7 +325,7 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                                 inputRef.current?.focus();
                             }}
                             aria-label={t('clearSearch')}
-                            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-text-muted hover:text-text"
+                            className="absolute end-2 top-1/2 -translate-y-1/2 rounded p-1 text-text-muted hover:text-text"
                         >
                             <X className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -397,7 +400,10 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                                                             <TextArrow /> {result.heading.text}
                                                         </span>
                                                     ) : (
-                                                        <span className="mt-0.5 block text-xs text-text-secondary dark:text-text-secondary-dark">
+                                                        <span
+                                                            dir="auto"
+                                                            className="mt-0.5 block text-xs text-text-secondary dark:text-text-secondary-dark"
+                                                        >
                                                             {result.article.summary}
                                                         </span>
                                                     )}
@@ -460,7 +466,7 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                                     <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-3 py-2.5 md:min-h-0 [&::-webkit-details-marker]:hidden">
                                         <span className="flex items-center gap-2 text-sm font-medium text-text dark:text-text-dark">
                                             <ChevronRight
-                                                className="h-3.5 w-3.5 text-text-muted transition-transform group-open:rotate-90"
+                                                className="h-3.5 w-3.5 text-text-muted transition-transform group-open:rotate-90 rtl:rotate-180 rtl:group-open:rotate-90"
                                                 aria-hidden="true"
                                             />
                                             {t(helpSectionMessageKey(group.section))}

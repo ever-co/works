@@ -1,5 +1,6 @@
 import type { TaskAcceptanceCheck, TaskExtraRepo } from '@ever-works/contracts';
 import type { AgentExportEnvelope } from '../agents/agent-export.service';
+import type { TaskChatAuthorType } from '../entities/task-chat-message.entity';
 
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 19 (ADR-008 v1 requirement).
@@ -76,7 +77,8 @@ export interface ExportedSkill {
 }
 
 export interface ExportedTaskChatMessage {
-    authorType: 'user' | 'agent';
+    /** The message's author type as stored: system and integration lines are exported too. */
+    authorType: TaskChatAuthorType;
     authorIdentifier: string;
     body: string;
     createdAt: string;
@@ -155,6 +157,11 @@ export interface ExportedTask {
     startedAt?: string | null;
     completedAt?: string | null;
     chat?: ExportedTaskChatMessage[];
+    /**
+     * How many older chat messages the export left out: it writes the newest 500 of a Task.
+     * Absent when none were left out, and in exports written before the count existed.
+     */
+    chatMessagesLeftOut?: number;
     // NOTE — the Task BRANCH columns (`branchRef`, `branchState`,
     // `baseSha`, `prNumber`, `prUrl`, `conflictPaths`), the PR-status
     // cache (`prState`, `ciState`, `ciCheckedAt`, `prChecks` — kanban M5,

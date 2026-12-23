@@ -258,7 +258,10 @@ function HistoryBody({
                     >
                         <div className="flex items-start justify-between gap-2">
                             <div className="flex min-w-0 flex-col gap-0.5">
-                                <span className="truncate text-sm font-medium">
+                                <span
+                                    dir="auto"
+                                    className="truncate text-sm font-medium rtl:text-right"
+                                >
                                     {commit.message}
                                 </span>
                                 <span className="text-[11px] text-text-muted">
@@ -276,7 +279,7 @@ function HistoryBody({
                                 onClick={() => onRestore(commit.sha)}
                             >
                                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span className="ml-1">
+                                <span className="ms-1">
                                     {wasRestored ? labels.restored : labels.restore}
                                 </span>
                             </Button>

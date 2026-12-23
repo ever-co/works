@@ -8,6 +8,7 @@ import {
     type FleetLinkErrorCode,
     type FleetNodeView,
 } from '@ever-works/contracts';
+import { fleetDuration } from '../fleet-duration.shared';
 
 /**
  * Commands on computers (FL-12, spec FR-15 … FR-18, §5) — the pure half of the
@@ -124,9 +125,14 @@ export function formatCommandClock(ms: number): string {
 }
 
 /** `0.8 s` under a minute, else the clock. */
-export function formatCommandDuration(ms: number | null | undefined): string {
+export function formatCommandDuration(ms: number | null | undefined, locale: string): string {
     if (typeof ms !== 'number' || !Number.isFinite(ms)) return '';
-    if (ms < 60_000) return `${(Math.max(0, ms) / 1000).toFixed(1)} s`;
+    if (ms < 60_000) {
+        return fleetDuration(Math.max(0, ms) / 1000, 'second', locale, {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+        });
+    }
     return formatCommandClock(ms);
 }
 
@@ -150,8 +156,8 @@ export interface CommandCardEnd {
     values: Record<string, string | number>;
 }
 
-export function commandCardEnd(run: FleetCommandRunView): CommandCardEnd {
-    const duration = formatCommandDuration(run.durationMs);
+export function commandCardEnd(run: FleetCommandRunView, locale: string): CommandCardEnd {
+    const duration = formatCommandDuration(run.durationMs, locale);
     if (run.status === 'running') {
         return run.linkDown
             ? { key: 'linkDown', tone: 'warning', values: { name: run.nodeName ?? '' } }
@@ -195,11 +201,14 @@ export function commandCardEnd(run: FleetCommandRunView): CommandCardEnd {
 }
 
 /** The summary line (spec S1, FR-16) as a key under `fleet.commands.summary` and its values. */
-export function commandSummaryLine(summary: FleetCommandSummary): {
+export function commandSummaryLine(
+    summary: FleetCommandSummary,
+    locale: string,
+): {
     key: 'running' | 'allDone' | 'someFailed';
     values: Record<string, string | number>;
 } {
-    const longest = formatCommandDuration(summary.longestMs);
+    const longest = formatCommandDuration(summary.longestMs, locale);
     if (summary.running > 0) {
         return { key: 'running', values: { running: summary.running, total: summary.total } };
     }

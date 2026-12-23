@@ -18,7 +18,7 @@ describeAreaStrings({
         'cluster.roles': ['es'],
         'handoff.downloadsTitle': ['nl', 'pt'],
         'jobs.summaryAgent': ['de', 'fr', 'nl', 'pl', 'vi'],
-        'jobs.summaryTask': ['it'],
+        'jobs.summaryTask': ['it', 'vi'],
         'kinds.k8s': ['de', 'fr', 'it', 'nl', 'pt'],
         'routing.modes.cloud.label': ['de', 'fr', 'id', 'it', 'nl'],
         'routing.scopes.user': ['it', 'nl'],
@@ -29,7 +29,7 @@ describeAreaStrings({
         'table.status': ['de', 'id', 'nl', 'pl', 'pt'],
         'table.worker': ['de', 'es', 'fr', 'it', 'nl', 'pl', 'pt', 'ru'],
     },
-    leafCount: 274,
+    leafCount: 275,
     /** Placeholders that select a plural form. */
     numericValues: { count: 3, nodes: 2, jobs: 4 },
 });

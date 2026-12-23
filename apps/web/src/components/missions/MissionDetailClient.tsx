@@ -28,7 +28,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
-import { StatusPill } from '@/components/work-agent';
+import { MissionStatusPill } from './MissionStatusPill';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
     attachUploadToMissionAction,
@@ -417,7 +417,7 @@ export function MissionDetailClient({
                         href={ROUTES.DASHBOARD_MISSIONS}
                         className="inline-flex min-w-0 items-center gap-1 text-xs text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark transition-colors"
                     >
-                        <ChevronLeft className="w-3.5 h-3.5 shrink-0" />
+                        <ChevronLeft className="w-3.5 h-3.5 shrink-0 rtl:rotate-180" />
                         <span className="truncate">{t('backToMissions')}</span>
                     </Link>
 
@@ -529,7 +529,7 @@ export function MissionDetailClient({
                             {mission.title}
                         </h1>
                         <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                            <StatusPill status={mission.status} />
+                            <MissionStatusPill status={mission.status} />
                             {mission.outcome && (
                                 <span
                                     title={t('outcomeTooltip')}
@@ -660,10 +660,13 @@ export function MissionDetailClient({
                                             href={ROUTES.DASHBOARD_WORK(w.workId)}
                                             className="flex items-center gap-3 p-3 rounded-lg border border-border/60 dark:border-border-dark/60 hover:border-border dark:hover:border-border-dark bg-surface/30 dark:bg-surface-dark/30 hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark transition-colors group"
                                         >
-                                            <span className="text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate flex-1">
+                                            <span
+                                                dir="auto"
+                                                className="text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate flex-1"
+                                            >
                                                 {w.ideaTitle}
                                             </span>
-                                            <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0" />
+                                            <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 rtl:rotate-180" />
                                         </Link>
                                     </li>
                                 ))}
@@ -702,10 +705,13 @@ export function MissionDetailClient({
                                                 href={ROUTES.DASHBOARD_WORK(w.workId)}
                                                 className="flex items-center gap-3 p-3 rounded-lg border border-border/60 dark:border-border-dark/60 hover:border-border dark:hover:border-border-dark bg-surface/30 dark:bg-surface-dark/30 hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark transition-colors group"
                                             >
-                                                <span className="text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate flex-1">
+                                                <span
+                                                    dir="auto"
+                                                    className="text-sm font-medium text-text dark:text-text-dark group-hover:text-primary transition-colors truncate flex-1"
+                                                >
                                                     {w.ideaTitle}
                                                 </span>
-                                                <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0" />
+                                                <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 rtl:rotate-180" />
                                             </Link>
                                         </li>
                                     ))}
@@ -805,6 +811,7 @@ export function MissionDetailClient({
                                             {t('fields.schedule')}
                                         </span>
                                         <Textarea
+                                            dir="ltr"
                                             value={scheduleDraft}
                                             onChange={(e) => setScheduleDraft(e.target.value)}
                                             rows={1}

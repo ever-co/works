@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     ArrowLeft,
     Bot,
@@ -45,6 +45,7 @@ import {
     loadBindingTargetOptionsAction,
     updateSkillAction,
 } from '@/app/actions/skills';
+import { sizeText } from '@/lib/utils/size-text';
 
 const AUTOSAVE_DELAY_MS = 800;
 
@@ -81,7 +82,7 @@ export function SkillDetailClient({
                 href={ROUTES.DASHBOARD_AGENTS_SKILLS}
                 className="inline-flex items-center gap-1.5 text-sm text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark transition-colors"
             >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
                 {t('backToSkills')}
             </Link>
             <header className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark p-6">
@@ -92,6 +93,7 @@ export function SkillDetailClient({
                     <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2.5 flex-wrap">
                             <h1
+                                dir="auto"
                                 className="text-xl font-semibold text-text dark:text-text-dark truncate"
                                 title={skill.title}
                             >
@@ -106,7 +108,10 @@ export function SkillDetailClient({
                             </span>
                         </div>
                         {skill.description && (
-                            <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed">
+                            <p
+                                dir="auto"
+                                className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2 leading-relaxed"
+                            >
                                 {skill.description}
                             </p>
                         )}
@@ -254,10 +259,10 @@ function InvocationSlugSection({ skill }: { skill: Skill }) {
                 {t('helper')}
             </p>
             <form onSubmit={handleSave} className="flex items-center gap-2">
-                <div className="relative flex-1 max-w-xs">
+                <div dir="ltr" className="relative flex-1 max-w-xs">
                     <span
                         aria-hidden="true"
-                        className="absolute left-2 top-1/2 -translate-y-1/2 text-xs font-mono text-text-muted pointer-events-none"
+                        className="absolute start-2 top-1/2 -translate-y-1/2 text-xs font-mono text-text-muted pointer-events-none"
                     >
                         /
                     </span>
@@ -271,7 +276,7 @@ function InvocationSlugSection({ skill }: { skill: Skill }) {
                         autoComplete="off"
                         spellCheck={false}
                         maxLength={64}
-                        className="h-8 pl-5 pr-2 text-xs font-mono"
+                        className="h-8 ps-5 pe-2 text-xs font-mono"
                         data-testid="skill-invocation-slug"
                     />
                 </div>
@@ -297,10 +302,10 @@ const FILE_KINDS: SkillFileKind[] = ['script', 'reference', 'config', 'asset'];
  */
 const MAX_SKILL_FILES = 20;
 
-function formatFileSize(sizeBytes: number): string {
-    if (sizeBytes >= 1024 * 1024) return `${(sizeBytes / (1024 * 1024)).toFixed(1)} MB`;
-    if (sizeBytes >= 1024) return `${(sizeBytes / 1024).toFixed(1)} KB`;
-    return `${sizeBytes} B`;
+function formatFileSize(sizeBytes: number, locale: string): string {
+    if (sizeBytes >= 1024 * 1024) return sizeText(sizeBytes / (1024 * 1024), 'MB', locale, 1);
+    if (sizeBytes >= 1024) return sizeText(sizeBytes / 1024, 'KB', locale, 1);
+    return sizeText(sizeBytes, 'B', locale);
 }
 
 function defaultKindForFilename(filename: string): SkillFileKind {
@@ -326,6 +331,7 @@ const KIND_BADGE_CLASS: Record<SkillFileKind, string> = {
  */
 function FilesSection({ skillId, initialFiles }: { skillId: string; initialFiles: SkillFile[] }) {
     const t = useTranslations('dashboard.skillsPage.detail.files');
+    const locale = useLocale();
     const [files, setFiles] = useState(initialFiles);
     const [kindOverride, setKindOverride] = useState<'' | SkillFileKind>('');
     const [uploading, setUploading] = useState(false);
@@ -437,7 +443,10 @@ function FilesSection({ skillId, initialFiles }: { skillId: string; initialFiles
                             className="flex items-center justify-between gap-3 rounded-lg border border-border/40 dark:border-border-dark/40 bg-surface-secondary/30 dark:bg-surface-secondary-dark/30 px-3 py-2 text-xs"
                         >
                             <span className="flex items-center gap-2 min-w-0 flex-wrap">
-                                <span className="font-mono text-[11px] text-text dark:text-text-dark truncate">
+                                <span
+                                    dir="auto"
+                                    className="font-mono text-[11px] text-text dark:text-text-dark truncate"
+                                >
                                     {f.filename}
                                 </span>
                                 <span
@@ -446,7 +455,7 @@ function FilesSection({ skillId, initialFiles }: { skillId: string; initialFiles
                                     {t(`kind.${f.kind}`)}
                                 </span>
                                 <span className="text-[11px] text-text-muted">
-                                    {formatFileSize(f.sizeBytes)}
+                                    {formatFileSize(f.sizeBytes, locale)}
                                 </span>
                             </span>
                             <button
@@ -662,13 +671,13 @@ function BindingsPanel({
                             {t('targetType')}
                         </label>
                         <div className="relative w-32">
-                            <TargetTypeIcon className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
+                            <TargetTypeIcon className="absolute start-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
                             <Select
                                 id="skill-binding-target-type"
                                 size="xs"
                                 value={targetType}
                                 onValueChange={(v) => setTargetType(v as SkillBindingTargetType)}
-                                className="w-32 [&>button]:pl-7"
+                                className="w-32 [&>button]:ps-7"
                             >
                                 <option value="tenant">{t('tenant')}</option>
                                 <option value="agent">{t('agent')}</option>
@@ -712,7 +721,7 @@ function BindingsPanel({
                         />
                     </div>
                     <Button type="submit" size="sm" disabled={pending}>
-                        <Plus className="w-3.5 h-3.5 mr-1" />
+                        <Plus className="w-3.5 h-3.5 me-1" />
                         {pending ? t('adding') : t('add')}
                     </Button>
                 </form>
@@ -870,7 +879,7 @@ function SkillBindingTargetPicker({
                 if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
             }}
         >
-            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
+            <Search className="absolute start-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
             <Input
                 id="skill-binding-target"
                 variant="form"
@@ -894,11 +903,11 @@ function SkillBindingTargetPicker({
                 }}
                 onKeyDown={handleKeyDown}
                 placeholder={selected ? selected.label : t('searchPlaceholder')}
-                className="h-8 pl-7 pr-7 text-xs"
+                className="h-8 ps-7 pe-7 text-xs"
                 data-testid="skill-binding-target-picker"
             />
             <ChevronDown
-                className={`absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none transition-transform ${open ? 'rotate-180' : ''}`}
+                className={`absolute end-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none transition-transform ${open ? 'rotate-180' : ''}`}
             />
             {open && (
                 <ul
@@ -920,13 +929,15 @@ function SkillBindingTargetPicker({
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => select(o)}
                                     onMouseEnter={() => setActiveIndex(i)}
-                                    className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-left text-xs transition-colors ${
+                                    className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-md text-start text-xs transition-colors ${
                                         i === activeIndex
                                             ? 'bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark'
                                             : 'text-text-secondary dark:text-text-secondary-dark'
                                     }`}
                                 >
-                                    <span className="truncate">{o.label}</span>
+                                    <span dir="auto" className="truncate">
+                                        {o.label}
+                                    </span>
                                     {o.id === value && (
                                         <Check className="w-3.5 h-3.5 shrink-0 text-success" />
                                     )}

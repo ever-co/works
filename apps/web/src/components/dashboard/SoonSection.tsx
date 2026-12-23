@@ -130,7 +130,10 @@ function SoonUpcoming({ items, total }: { items: SoonRunItem[]; total: number })
                                 className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-card-hover dark:hover:bg-white/3 transition-colors no-underline"
                             >
                                 <div className="min-w-0 flex-1 flex items-center gap-2.5">
-                                    <span className="text-xs text-text dark:text-text-dark truncate">
+                                    <span
+                                        dir="auto"
+                                        className="text-xs text-text dark:text-text-dark truncate"
+                                    >
                                         {run.title}
                                     </span>
                                     <span
@@ -297,7 +300,7 @@ function TodayRow({ row, timeZone }: { row: HomeScheduleRow; timeZone?: string }
                         time
                     )}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-text dark:text-text-dark">
+                <span dir="auto" className="min-w-0 flex-1 truncate text-text dark:text-text-dark">
                     {row.name}
                 </span>
                 {row.status !== 'active' ? (

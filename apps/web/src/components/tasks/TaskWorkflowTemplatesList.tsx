@@ -83,7 +83,10 @@ export function TaskWorkflowTemplatesList({
                         >
                             <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">
-                                    <h3 className="text-sm font-medium text-text dark:text-text-dark truncate">
+                                    <h3
+                                        dir="auto"
+                                        className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                    >
                                         {template.name}
                                     </h3>
                                     <p className="text-[11px] font-mono text-text-muted">
@@ -103,7 +106,10 @@ export function TaskWorkflowTemplatesList({
                                 </Button>
                             </div>
                             {template.description && (
-                                <p className="text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-3">
+                                <p
+                                    dir="auto"
+                                    className="text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-3"
+                                >
                                     {template.description}
                                 </p>
                             )}
@@ -116,14 +122,14 @@ export function TaskWorkflowTemplatesList({
                                         {step.title}
                                         {step.requiresApproval && (
                                             <ShieldCheck
-                                                className="inline-block w-3 h-3 ml-1 text-warning align-text-bottom"
+                                                className="inline-block w-3 h-3 ms-1 text-warning align-text-bottom"
                                                 aria-label={t('requiresApproval')}
                                             />
                                         )}
                                         {step.agentTemplateSlug && (
                                             <span className="ml-1.5 font-mono text-[10px] text-text-muted">
                                                 <GitBranch
-                                                    className="inline-block w-3 h-3 mr-0.5 align-text-bottom"
+                                                    className="inline-block w-3 h-3 me-0.5 align-text-bottom"
                                                     aria-hidden
                                                 />
                                                 {step.agentTemplateSlug}

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { TextArrow } from '@/components/ui/text-arrow';
 import { Link } from '@/i18n/navigation';
 import { useRelativeTimeText } from '@/components/ui/show-datetime';
 import { ROUTES } from '@/lib/constants';
@@ -90,7 +91,7 @@ export function WorkActivity({ workId }: WorkActivityProps) {
                     href={ROUTES.DASHBOARD_WORK_ACTIVITY(workId)}
                     className="text-xs font-medium text-primary hover:underline"
                 >
-                    {t('actions.viewAll')} &rarr;
+                    {t('actions.viewAll')} <TextArrow />
                 </Link>
             </header>
 
@@ -143,7 +144,10 @@ export function WorkActivity({ workId }: WorkActivityProps) {
                                 </svg>
                             </span>
                             <div className="flex-1 min-w-0">
-                                <p className="text-sm font-medium text-text dark:text-text-dark truncate">
+                                <p
+                                    dir="auto"
+                                    className="text-sm font-medium text-text dark:text-text-dark truncate"
+                                >
                                     {entry.summary}
                                 </p>
                                 <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5">

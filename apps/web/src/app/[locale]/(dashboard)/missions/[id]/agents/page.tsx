@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
+import { AGENT_STATUS_KEYS } from '@/components/agents/agent-status-keys';
 import { Link } from '@/i18n/navigation';
 import { Bot, Plus } from 'lucide-react';
 import { ROUTES } from '@/lib/constants';
@@ -29,6 +30,7 @@ export default async function MissionAgentsListPage({ params }: { params: Params
     if (!mission) notFound();
 
     const t = await getTranslations('dashboard.missionDetail.agentsTab');
+    const tAgent = await getTranslations('dashboard.agentsPage.card');
 
     const { data: agents } = await agentsAPI
         .list({ scope: 'mission', missionId: id, limit: 100 })
@@ -82,7 +84,7 @@ export default async function MissionAgentsListPage({ params }: { params: Params
                                     </div>
                                 )}
                                 <div className="text-[10px] uppercase tracking-wide text-text-muted mt-2">
-                                    {a.status}
+                                    {tAgent(AGENT_STATUS_KEYS[a.status])}
                                 </div>
                             </Link>
                         </li>

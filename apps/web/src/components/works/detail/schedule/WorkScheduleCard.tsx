@@ -23,6 +23,28 @@ import { AccountRequiredNote } from '@/components/anonymous/AccountRequiredNote'
 
 export type { ResolvedProvider };
 
+/** The text for each reason the API gives, under `dashboard.workDetail.schedule.card.blocked`. */
+const BLOCKED_KEYS = {
+    SCHEDULED_UPDATES_DISABLED: 'disabled',
+    INITIAL_WORK_SETUP_REQUIRED: 'setupRequired',
+    CONFIG_UNAVAILABLE: 'checkFailed',
+} as const;
+
+function isNamedReason(code: string | undefined): code is keyof typeof BLOCKED_KEYS {
+    return code !== undefined && Object.hasOwn(BLOCKED_KEYS, code);
+}
+
+/** Why a schedule cannot be enabled. A reason without a text of its own is shown as the API words it. */
+function useBlockedText(schedule: WorkScheduleDto | null): string | null {
+    const t = useTranslations('dashboard.workDetail.schedule.card.blocked');
+    const code = schedule?.blockingCode;
+    if (isNamedReason(code)) {
+        return t(BLOCKED_KEYS[code]);
+    }
+
+    return schedule?.blockingReason ?? null;
+}
+
 type WorkScheduleCardProps = {
     schedule: WorkScheduleDto | null;
     errorMessage?: string | null;
@@ -53,6 +75,7 @@ export function WorkScheduleCard({
 }: WorkScheduleCardProps) {
     const { work } = useWorkDetail();
     const t = useTranslations('dashboard.workDetail.schedule.card');
+    const blockedText = useBlockedText(schedule);
     const router = useRouter();
 
     if (errorMessage) {
@@ -84,7 +107,7 @@ export function WorkScheduleCard({
         return (
             <ScheduleStateCard
                 title={t('summary.statusMap.disabled')}
-                description={schedule.blockingReason ?? t('empty.description')}
+                description={blockedText ?? t('empty.description')}
                 actionLabel={t('empty.refresh')}
                 onAction={() => router.refresh()}
             />
@@ -99,7 +122,7 @@ export function WorkScheduleCard({
                         ? t('empty.title')
                         : t('title')
                 }
-                description={schedule.blockingReason ?? t('empty.description')}
+                description={blockedText ?? t('empty.description')}
                 actionLabel={t('empty.refresh')}
                 onAction={() => router.refresh()}
             />
@@ -242,7 +265,8 @@ function ScheduleFormContent({
     const generatorStartingRoute = `${ROUTES.DASHBOARD_WORK_GENERATOR(workId)}?starting=1`;
 
     const subscriptionsEnabled = schedule.subscriptionsEnabled;
-    const readOnlyReason = readOnly ? schedule.blockingReason : null;
+    const blockedText = useBlockedText(schedule);
+    const readOnlyReason = readOnly ? blockedText : null;
     const cadenceInfo = allowances.find((item) => item.cadence === form.cadence);
     const requiresUsage = subscriptionsEnabled && cadenceInfo ? !cadenceInfo.allowed : false;
 

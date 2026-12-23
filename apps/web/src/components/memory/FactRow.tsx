@@ -1,10 +1,11 @@
 'use client';
 
 import { forwardRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Check, Copy, Pin, PinOff, RotateCcw, Trash2, Pencil, X } from 'lucide-react';
 import { SHORT_DATE, useDateTimeText, useRelativeTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { fixedText } from '@/lib/utils/number-text';
 import type { MemoryFactDto } from '@/lib/api/memory-facts-types';
 import { FactComposer, type FactComposerResult } from './FactComposer';
 
@@ -51,6 +52,7 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
     ref,
 ) {
     const t = useTranslations('dashboard.memoryPage.facts');
+    const locale = useLocale();
     const dateTimeText = useDateTimeText();
     const relativeTimeText = useRelativeTimeText();
     const [editing, setEditing] = useState(false);
@@ -126,7 +128,7 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
                 }
             }}
             className={cn(
-                'group flex items-start gap-3 rounded-lg border p-3 transition-colors outline-none',
+                'group relative flex flex-wrap items-start gap-x-3 gap-y-2 rounded-lg border p-3 ps-7 transition-colors outline-none',
                 'bg-card dark:bg-card-primary-dark border-card-border dark:border-white/9',
                 'hover:border-border-secondary dark:hover:border-white/20',
                 'focus-visible:ring-2 focus-visible:ring-primary/50',
@@ -136,12 +138,13 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
             <span
                 aria-hidden
                 className={cn(
-                    'mt-1 w-1 self-stretch rounded-full shrink-0',
+                    'absolute start-3 top-4 bottom-3 w-1 rounded-full',
                     fact.pinned ? 'bg-primary' : 'bg-surface-secondary dark:bg-white/10',
                 )}
             />
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 basis-60">
                 <p
+                    dir="auto"
                     data-testid={`fact-body-${fact.id}`}
                     className={cn(
                         'text-sm text-text dark:text-text-dark whitespace-pre-wrap break-words',
@@ -168,7 +171,7 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
                             />
                         </span>
                         <span className="text-[11px] tabular-nums text-text-muted dark:text-text-muted-dark">
-                            {t('relevance', { score: fact.score.toFixed(2) })}
+                            {t('relevance', { score: fixedText(fact.score, 2, locale) })}
                         </span>
                     </div>
                 )}
@@ -215,7 +218,7 @@ export const FactRow = forwardRef<HTMLDivElement, FactRowProps>(function FactRow
                 </div>
             </div>
 
-            <div className="flex items-center gap-0.5 shrink-0 flex-wrap justify-end">
+            <div className="ms-auto flex flex-wrap items-center justify-end gap-0.5">
                 {isLive && (
                     <>
                         <button

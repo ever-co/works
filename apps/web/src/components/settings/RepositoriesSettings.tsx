@@ -288,7 +288,7 @@ export function RepositoriesSettings({
                 <div className="overflow-x-auto rounded-xl border border-border/60 dark:border-border-dark/60">
                     <table className="w-full text-sm">
                         <thead>
-                            <tr className="border-b border-border/60 bg-surface/40 text-left text-xs uppercase tracking-wide text-text-muted dark:border-border-dark/60 dark:bg-surface-dark/20 dark:text-text-muted-dark">
+                            <tr className="border-b border-border/60 bg-surface/40 text-start text-xs uppercase tracking-wide text-text-muted dark:border-border-dark/60 dark:bg-surface-dark/20 dark:text-text-muted-dark">
                                 <th className="px-4 py-2.5 font-medium">{t('columns.name')}</th>
                                 <th className="px-4 py-2.5 font-medium">{t('columns.url')}</th>
                                 <th className="px-4 py-2.5 font-medium">
@@ -309,7 +309,10 @@ export function RepositoriesSettings({
                                     <td className="px-4 py-3 font-medium text-text dark:text-text-dark">
                                         {repo.name}
                                     </td>
-                                    <td className="max-w-[280px] truncate px-4 py-3 text-text-muted dark:text-text-muted-dark">
+                                    <td
+                                        dir="auto"
+                                        className="max-w-[280px] truncate px-4 py-3 text-text-muted dark:text-text-muted-dark"
+                                    >
                                         {repo.url}
                                     </td>
                                     <td className="px-4 py-3 text-text-muted dark:text-text-muted-dark">
@@ -374,7 +377,10 @@ export function RepositoriesSettings({
                                 key={repo.id}
                                 className="flex items-center justify-between gap-3 rounded-lg border border-border/50 px-3 py-2 dark:border-border-dark/50"
                             >
-                                <span className="truncate text-sm text-text dark:text-text-dark">
+                                <span
+                                    dir="auto"
+                                    className="truncate text-sm text-text dark:text-text-dark"
+                                >
                                     {repo.fullName}
                                 </span>
                                 <Button

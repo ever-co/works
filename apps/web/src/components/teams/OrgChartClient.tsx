@@ -187,7 +187,7 @@ function ChartNodeCard({ placed, onNodeClick }: ChartNodeCardProps) {
 
     const cardClass =
         'absolute flex items-center gap-2.5 rounded-lg border border-border/60 dark:border-border-dark/60 ' +
-        'bg-card dark:bg-card-primary-dark px-3 text-left shadow-sm' +
+        'bg-card dark:bg-card-primary-dark px-3 text-start shadow-sm' +
         (interactive ? ' cursor-pointer transition-colors hover:border-primary' : '');
 
     const inner = (
@@ -199,7 +199,10 @@ function ChartNodeCard({ placed, onNodeClick }: ChartNodeCardProps) {
             </span>
             <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5">
-                    <span className="truncate text-sm font-medium text-text dark:text-text-dark">
+                    <span
+                        dir="auto"
+                        className="truncate text-sm font-medium text-text dark:text-text-dark"
+                    >
                         {node.label}
                     </span>
                     {node.kind === 'agent' && (
@@ -210,7 +213,10 @@ function ChartNodeCard({ placed, onNodeClick }: ChartNodeCardProps) {
                     )}
                 </span>
                 {node.sublabel && (
-                    <span className="block truncate text-xs text-text-muted dark:text-text-muted-dark">
+                    <span
+                        dir="auto"
+                        className="block truncate text-xs text-text-muted dark:text-text-muted-dark"
+                    >
                         {node.sublabel}
                     </span>
                 )}

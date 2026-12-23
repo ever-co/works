@@ -127,7 +127,7 @@ export const ComputerNodePicker = forwardRef<ComputerNodePickerHandle, Props>(
                                                 setOpen(false);
                                                 onSelect(node.id);
                                             }}
-                                            className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
+                                            className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-start text-xs hover:bg-surface-hover dark:hover:bg-surface-hover-dark"
                                         >
                                             <span
                                                 className={cn(
@@ -137,7 +137,10 @@ export const ComputerNodePicker = forwardRef<ComputerNodePickerHandle, Props>(
                                                 aria-hidden
                                             />
                                             <span className="min-w-0 flex-1">
-                                                <span className="block truncate font-medium text-text dark:text-text-dark">
+                                                <span
+                                                    dir="auto"
+                                                    className="block truncate font-medium text-text dark:text-text-dark"
+                                                >
                                                     {node.name}
                                                 </span>
                                                 <span className="block truncate text-text-muted dark:text-text-muted-dark">

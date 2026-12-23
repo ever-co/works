@@ -91,7 +91,10 @@ export async function EmbeddedKbViewer({ workId, idOrPath, className }: Embedded
                             🔒 {t(`lock.${doc.lockMode ?? 'full'}`)}
                         </span>
                     ) : null}
-                    <span className="ml-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60 truncate max-w-[60%]">
+                    <span
+                        dir="auto"
+                        className="ml-auto font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60 truncate max-w-[60%]"
+                    >
                         {doc.path}
                     </span>
                 </div>
@@ -102,7 +105,10 @@ export async function EmbeddedKbViewer({ workId, idOrPath, className }: Embedded
                     {doc.title || doc.path}
                 </h3>
                 {doc.description ? (
-                    <p className="text-xs text-text-secondary dark:text-text-secondary-dark/80">
+                    <p
+                        dir="auto"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark/80"
+                    >
                         {doc.description}
                     </p>
                 ) : null}

@@ -252,7 +252,10 @@ export function WorkAgentsDropdown({
                                                 </span>
                                                 <span className="min-w-0 flex-1">
                                                     <span className="flex items-center gap-2">
-                                                        <span className="truncate text-sm font-medium text-text dark:text-text-dark">
+                                                        <span
+                                                            dir="auto"
+                                                            className="truncate text-sm font-medium text-text dark:text-text-dark"
+                                                        >
                                                             {agent.name}
                                                         </span>
                                                         <span
@@ -271,7 +274,7 @@ export function WorkAgentsDropdown({
                                                         </span>
                                                     </span>
                                                     <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-text-muted dark:text-text-muted-dark">
-                                                        <span className="truncate">
+                                                        <span dir="auto" className="truncate">
                                                             {agent.title ?? t('noTitle')}
                                                         </span>
                                                         {isAssigned && (

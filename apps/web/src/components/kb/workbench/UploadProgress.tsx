@@ -112,7 +112,10 @@ export function UploadProgress({ uploads, onAutoDismiss, dismissMs = 3000 }: Upl
                                 aria-hidden="true"
                             />
                         )}
-                        <span className="truncate text-xs font-medium text-text dark:text-text-dark">
+                        <span
+                            dir="auto"
+                            className="truncate text-xs font-medium text-text dark:text-text-dark"
+                        >
                             {entry.filename}
                         </span>
                         <span className="ml-auto text-[10px] uppercase tracking-wider text-text-muted dark:text-text-muted-dark/70">

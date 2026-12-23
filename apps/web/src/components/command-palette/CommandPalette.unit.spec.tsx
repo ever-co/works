@@ -9,6 +9,10 @@ const mocks = vi.hoisted(() => ({
     sendMessage: vi.fn(),
     fetch: vi.fn(),
     pathname: '/dashboard',
+    organizations: [] as { slug: string; displayName: string }[],
+    persist: vi.fn(),
+    toastInfo: vi.fn(),
+    toastError: vi.fn(),
 }));
 
 vi.mock('next-intl', async () => {
@@ -41,19 +45,26 @@ vi.mock('@/lib/hooks/use-theme', () => ({
     useTheme: () => ({ theme: 'light', isDark: false, toggleTheme: vi.fn(), mounted: true }),
 }));
 vi.mock('@/lib/hooks/use-organizations', () => ({
-    useOrganizations: () => ({ organizations: [], isLoading: false, error: null, mutate: vi.fn() }),
+    useOrganizations: () => ({
+        organizations: mocks.organizations,
+        isLoading: false,
+        error: null,
+        mutate: vi.fn(),
+    }),
 }));
 vi.mock('@/lib/hooks/use-active-scope', () => ({
     useActiveScope: () => ({ slug: null, activeOrganization: null }),
 }));
 vi.mock('@/lib/workspace-navigation', () => ({
-    persistActiveOrganization: vi.fn(),
+    persistActiveOrganization: mocks.persist,
     navigateToWorkspaceDashboard: vi.fn(),
 }));
 vi.mock('@/lib/api/browser-api', () => ({
     browserApiFetch: (input: string, init: RequestInit) => mocks.fetch(input, init),
 }));
-vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
+vi.mock('sonner', () => ({
+    toast: { success: vi.fn(), error: mocks.toastError, info: mocks.toastInfo },
+}));
 
 import {
     __resetShortcutRegistryForTests,
@@ -419,6 +430,42 @@ describe('CommandPalette', () => {
         fireEvent.keyDown(input(), { key: 'Enter' });
         expect(onOpenHelp).toHaveBeenCalledTimes(1);
         expect(mocks.push).not.toHaveBeenCalled();
+    });
+
+    it('says at once that it switches to another workspace', async () => {
+        mocks.organizations = [{ slug: 'globex', displayName: 'Globex LLC' }];
+        mocks.persist.mockReturnValue(new Promise(() => {}));
+        renderShell();
+        pressCtrlK();
+        await screen.findByTestId('command-palette');
+
+        fireEvent.change(screen.getByRole('combobox'), { target: { value: 'globex' } });
+        fireEvent.click(await screen.findByText('Switch workspace → Globex LLC'));
+
+        expect(mocks.persist).toHaveBeenCalledWith('globex');
+        const [notice, options] = mocks.toastInfo.mock.lastCall ?? [];
+        expect(notice).toBe('Switching to Globex LLC…');
+        // The page waits up to five seconds for its saves before it goes.
+        expect(options.duration).toBeGreaterThan(5000);
+        mocks.organizations = [];
+    });
+
+    it('replaces the notice when the switch fails', async () => {
+        mocks.organizations = [{ slug: 'globex', displayName: 'Globex LLC' }];
+        mocks.persist.mockRejectedValue(new Error('refused'));
+        renderShell();
+        pressCtrlK();
+        await screen.findByTestId('command-palette');
+
+        fireEvent.change(screen.getByRole('combobox'), { target: { value: 'globex' } });
+        fireEvent.click(await screen.findByText('Switch workspace → Globex LLC'));
+
+        await waitFor(() => expect(mocks.toastError).toHaveBeenCalled());
+        const [, notice] = mocks.toastInfo.mock.lastCall ?? [];
+        const [failure, replaced] = mocks.toastError.mock.lastCall ?? [];
+        expect(failure).toBe("Couldn't switch workspace. Please try again.");
+        expect(replaced.id).toBe(notice.id);
+        mocks.organizations = [];
     });
 
     it('closes when the route changes', async () => {

@@ -85,7 +85,7 @@ function ScoreBar({ score, max = 10, side }: { score: number; max?: number; side
                     style={{ width: `${width}%` }}
                 />
             </div>
-            <span className="text-xs font-semibold tabular-nums text-text-secondary dark:text-text-secondary-dark shrink-0 w-8 text-right">
+            <span className="text-xs font-semibold tabular-nums text-text-secondary dark:text-text-secondary-dark shrink-0 w-8 text-end">
                 {score}
                 <span className="font-normal opacity-40">/10</span>
             </span>
@@ -193,7 +193,10 @@ export function ComparisonDetailClient({
                             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-sky-500 dark:text-sky-400">
                                 A
                             </p>
-                            <h2 className="truncate text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl">
+                            <h2
+                                dir="auto"
+                                className="truncate text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl"
+                            >
                                 {comparison.item_a_name}
                             </h2>
                         </div>
@@ -208,11 +211,14 @@ export function ComparisonDetailClient({
                         </div>
 
                         {/* Item B */}
-                        <div className="min-w-0 flex-1 text-right">
+                        <div className="min-w-0 flex-1 text-end">
                             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-violet-500 dark:text-violet-400">
                                 B
                             </p>
-                            <h2 className="truncate text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl">
+                            <h2
+                                dir="auto"
+                                className="truncate text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl"
+                            >
                                 {comparison.item_b_name}
                             </h2>
                         </div>
@@ -237,7 +243,10 @@ export function ComparisonDetailClient({
                 <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-text-secondary dark:text-text-secondary-dark opacity-50">
                     {t('detail.summary')}
                 </p>
-                <p className="text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark">
+                <p
+                    dir="auto"
+                    className="text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark"
+                >
                     {comparison.summary}
                 </p>
             </div>

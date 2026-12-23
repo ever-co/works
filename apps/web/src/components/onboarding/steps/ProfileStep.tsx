@@ -246,13 +246,19 @@ function SuggestedAgents({ roles }: { readonly roles: readonly string[] }) {
                         >
                             <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0 flex-1">
-                                    <p className="text-sm font-semibold text-text dark:text-text-dark truncate">
+                                    <p
+                                        dir="auto"
+                                        className="text-sm font-semibold text-text dark:text-text-dark truncate"
+                                    >
                                         {template.name}
                                         <span className="ms-2 font-normal text-xs text-text-muted dark:text-text-muted-dark">
                                             {template.title}
                                         </span>
                                     </p>
-                                    <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark leading-relaxed line-clamp-2">
+                                    <p
+                                        dir="auto"
+                                        className="mt-1 text-xs text-text-muted dark:text-text-muted-dark leading-relaxed line-clamp-2"
+                                    >
                                         {template.description}
                                     </p>
                                 </div>

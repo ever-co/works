@@ -8,7 +8,11 @@ vi.mock('@/i18n/navigation', () => ({ Link: () => null, useRouter: () => ({}) })
 
 import { HistoryTable } from './HistoryTable';
 
-function renderEntry(locale: string, durationInSeconds: number) {
+function renderEntry(
+    locale: string,
+    durationInSeconds: number,
+    metrics: WorkGenerationHistoryEntry['metrics'] = undefined,
+) {
     const entry = {
         id: 'entry-1',
         status: 'generated',
@@ -16,6 +20,7 @@ function renderEntry(locale: string, durationInSeconds: number) {
         startedAt: '2026-08-01T12:00:00.000Z',
         createdAt: '2026-08-01T12:00:00.000Z',
         durationInSeconds,
+        metrics,
     } as unknown as WorkGenerationHistoryEntry;
 
     render(
@@ -36,5 +41,18 @@ describe('the duration of a generation', () => {
         renderEntry(locale, durationInSeconds);
 
         expect(screen.getByText(text)).toBeInTheDocument();
+    });
+});
+
+describe('the tokens of a generation', () => {
+    it.each([
+        ['en', '48.2K'],
+        ['de', '48.200'],
+        ['ru', '48,2\u00a0тыс.'],
+    ])('are shortened in %s the way the language does', (locale, text) => {
+        renderEntry(locale, 45, { total_tokens_used: 48_200 });
+
+        const cells = screen.getAllByRole('cell').map((cell) => cell.textContent);
+        expect(cells).toContain(text);
     });
 });

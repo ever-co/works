@@ -568,7 +568,7 @@ export function AgentActivityClient({
                                                     />
                                                 ) : (
                                                     <ChevronRight
-                                                        className="w-4 h-4 text-text-muted dark:text-text-muted-dark"
+                                                        className="w-4 h-4 text-text-muted dark:text-text-muted-dark rtl:rotate-180"
                                                         aria-hidden="true"
                                                     />
                                                 )}
@@ -588,13 +588,19 @@ export function AgentActivityClient({
                                             <td className="px-4 py-3 text-xs text-text dark:text-text-dark max-w-md">
                                                 <div className="flex items-start justify-between gap-3">
                                                     <div className="min-w-0 flex-1">
-                                                        <div className="line-clamp-2 break-words">
+                                                        <div
+                                                            dir="auto"
+                                                            className="line-clamp-2 break-words"
+                                                        >
                                                             {r.summary ??
                                                                 r.errorMessage ??
                                                                 t('noSummary')}
                                                         </div>
                                                         {r.errorMessage && r.summary ? (
-                                                            <div className="mt-0.5 line-clamp-1 break-words text-red-600 dark:text-red-400">
+                                                            <div
+                                                                dir="auto"
+                                                                className="mt-0.5 line-clamp-1 break-words text-red-600 dark:text-red-400"
+                                                            >
                                                                 {r.errorMessage}
                                                             </div>
                                                         ) : null}
@@ -762,7 +768,10 @@ export function AgentActivityClient({
                                                                             <h5 className="text-xs font-semibold uppercase tracking-wide text-text-secondary dark:text-text-secondary-dark">
                                                                                 {t('summary')}
                                                                             </h5>
-                                                                            <p className="text-xs text-text dark:text-text-dark whitespace-pre-wrap">
+                                                                            <p
+                                                                                dir="auto"
+                                                                                className="text-xs text-text dark:text-text-dark whitespace-pre-wrap"
+                                                                            >
                                                                                 {detail.summary}
                                                                             </p>
                                                                         </section>
@@ -772,7 +781,10 @@ export function AgentActivityClient({
                                                                             <h5 className="text-xs font-semibold uppercase tracking-wide text-red-600 dark:text-red-400">
                                                                                 {t('error')}
                                                                             </h5>
-                                                                            <p className="text-xs text-red-600 dark:text-red-400 whitespace-pre-wrap break-all">
+                                                                            <p
+                                                                                dir="auto"
+                                                                                className="text-xs text-red-600 dark:text-red-400 whitespace-pre-wrap break-all"
+                                                                            >
                                                                                 {
                                                                                     detail.errorMessage
                                                                                 }
@@ -820,7 +832,10 @@ export function AgentActivityClient({
                                                                                                 }
                                                                                             </span>
                                                                                             <div className="min-w-0 flex-1">
-                                                                                                <p className="text-text dark:text-text-dark whitespace-pre-wrap break-words">
+                                                                                                <p
+                                                                                                    dir="auto"
+                                                                                                    className="text-text dark:text-text-dark whitespace-pre-wrap break-words"
+                                                                                                >
                                                                                                     {
                                                                                                         log.message
                                                                                                     }

@@ -1,5 +1,6 @@
 'use client';
 
+import { TextArrow } from '@/components/ui/text-arrow';
 import { useRouter } from '@/i18n/navigation';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslations } from 'next-intl';
@@ -111,7 +112,10 @@ function NotificationItem({
                             </button>
                         )}
                     </div>
-                    <p className="text-xs text-text-secondary dark:text-text-secondary-dark mt-1 line-clamp-2">
+                    <p
+                        dir="auto"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark mt-1 line-clamp-2"
+                    >
                         {notification.message}
                     </p>
                     <div className="flex items-center justify-between mt-2">
@@ -120,7 +124,7 @@ function NotificationItem({
                         </span>
                         {notification.actionUrl && notification.actionLabel && (
                             <span className="text-xs font-medium text-primary dark:text-primary-dark">
-                                {notification.actionLabel} &rarr;
+                                {notification.actionLabel} <TextArrow />
                             </span>
                         )}
                     </div>

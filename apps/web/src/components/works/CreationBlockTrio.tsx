@@ -88,7 +88,7 @@ export function CreationBlockTrio({ onSelect, labelSet = 'legacy' }: CreationBlo
             <button
                 onClick={() => onSelect('ai')}
                 className={cn(
-                    'rounded-lg p-4 text-left transition-all shadow-sm',
+                    'rounded-lg p-4 text-start transition-all shadow-sm',
                     'bg-white dark:bg-card-primary-dark',
                     'border border-card-border dark:border-white/9',
                     'hover:border-primary-500/50 dark:hover:border-white/20',
@@ -117,7 +117,7 @@ export function CreationBlockTrio({ onSelect, labelSet = 'legacy' }: CreationBlo
                 <div className="flex items-center gap-2 bg-button-primary dark:bg-button-primary-dark hover:bg-button-primary-hover dark:hover:bg-button-primary-hover-dark text-white dark:text-black rounded-full px-3 py-1 text-sm font-medium w-fit">
                     <span>{labels.ai.cta}</span>
                     <ArrowRight
-                        className="w-4 h-4 group-hover:translate-x-1 transition-transform"
+                        className="w-4 h-4 group-hover:translate-x-1 transition-transform rtl:rotate-180 rtl:group-hover:-translate-x-1"
                         strokeWidth={2}
                     />
                 </div>
@@ -127,7 +127,7 @@ export function CreationBlockTrio({ onSelect, labelSet = 'legacy' }: CreationBlo
             <button
                 onClick={() => onSelect('manual')}
                 className={cn(
-                    'rounded-lg p-4 text-left transition-all shadow-sm',
+                    'rounded-lg p-4 text-start transition-all shadow-sm',
                     'bg-white dark:bg-card-primary-dark',
                     'border border-card-border dark:border-white/9',
                     'hover:border-primary-500/50 dark:hover:border-white/20',
@@ -156,7 +156,7 @@ export function CreationBlockTrio({ onSelect, labelSet = 'legacy' }: CreationBlo
                 <div className="flex items-center gap-2 bg-button-primary dark:bg-button-primary-dark hover:bg-button-primary-hover dark:hover:bg-button-primary-hover-dark text-white dark:text-black rounded-full px-3 py-1 text-sm font-medium w-fit">
                     <span>{labels.manual.cta}</span>
                     <ArrowRight
-                        className="w-4 h-4 group-hover:translate-x-1 transition-transform"
+                        className="w-4 h-4 group-hover:translate-x-1 transition-transform rtl:rotate-180 rtl:group-hover:-translate-x-1"
                         strokeWidth={2}
                     />
                 </div>
@@ -166,7 +166,7 @@ export function CreationBlockTrio({ onSelect, labelSet = 'legacy' }: CreationBlo
             <button
                 onClick={() => onSelect('import')}
                 className={cn(
-                    'rounded-lg p-4 text-left transition-all shadow-sm',
+                    'rounded-lg p-4 text-start transition-all shadow-sm',
                     'bg-white dark:bg-card-primary-dark',
                     'border border-card-border dark:border-white/9',
                     'hover:border-primary-500/50 dark:hover:border-white/20',
@@ -195,7 +195,7 @@ export function CreationBlockTrio({ onSelect, labelSet = 'legacy' }: CreationBlo
                 <div className="flex items-center gap-2 bg-button-primary dark:bg-button-primary-dark hover:bg-button-primary-hover dark:hover:bg-button-primary-hover-dark text-white dark:text-black rounded-full px-3 py-1 text-sm font-medium w-fit">
                     <span>{labels.import.cta}</span>
                     <ArrowRight
-                        className="w-4 h-4 group-hover:translate-x-1 transition-transform"
+                        className="w-4 h-4 group-hover:translate-x-1 transition-transform rtl:rotate-180 rtl:group-hover:-translate-x-1"
                         strokeWidth={2}
                     />
                 </div>

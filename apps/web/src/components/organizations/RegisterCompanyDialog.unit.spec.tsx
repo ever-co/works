@@ -17,6 +17,9 @@ vi.mock('next-intl', () => ({
     },
 }));
 
+const { toastInfoMock } = vi.hoisted(() => ({ toastInfoMock: vi.fn() }));
+vi.mock('sonner', () => ({ toast: { info: toastInfoMock } }));
+
 const routerPushMock = vi.fn();
 vi.mock('@/i18n/navigation', () => ({
     Link: ({ children, ...rest }: { children: React.ReactNode; href?: string }) =>
@@ -226,6 +229,10 @@ describe('RegisterCompanyDialog — EW-662 Phase 10', () => {
             });
         });
 
+        expect(toastInfoMock).toHaveBeenCalledWith(
+            `organizations.switcher.switching name=${newOrg.displayName}`,
+            expect.any(Object),
+        );
         expect(routerPushMock).not.toHaveBeenCalled();
         expect(events).toEqual(['register', 'persist', 'navigate']);
         const registerCall = upstreamCalls.find((call) => call.kind === 'register');

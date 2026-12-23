@@ -223,7 +223,7 @@ export function SlashCommandPopup({
                     onClick={() => state.pick(option)}
                     onMouseEnter={() => state.setActiveIndex(i)}
                     className={cn(
-                        'flex w-full items-baseline gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] transition-colors',
+                        'flex w-full items-baseline gap-2 rounded-lg px-2 py-1.5 text-start text-[13px] transition-colors',
                         i === state.activeIndex
                             ? 'bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark'
                             : 'text-text-secondary dark:text-text-secondary-dark',
@@ -232,7 +232,10 @@ export function SlashCommandPopup({
                     <span className="font-mono text-primary shrink-0">
                         /{option.invocationSlug}
                     </span>
-                    <span className="truncate text-text-muted dark:text-text-muted-dark text-xs">
+                    <span
+                        dir="auto"
+                        className="truncate text-text-muted dark:text-text-muted-dark text-xs"
+                    >
                         {option.title}
                     </span>
                 </button>

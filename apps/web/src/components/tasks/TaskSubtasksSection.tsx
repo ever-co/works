@@ -153,6 +153,7 @@ export function TaskSubtasksSection({
                                     aria-hidden
                                 />
                                 <Link
+                                    dir="auto"
                                     href={ROUTES.DASHBOARD_TASK(row.id)}
                                     className={cn(
                                         'min-w-0 flex-1 truncate text-xs text-text dark:text-text-dark hover:underline',

@@ -112,13 +112,15 @@ export function WikiLinkSuggestionList({
                                     onMouseEnter={() => setActiveIndex(index)}
                                     onClick={() => onSelect(item)}
                                     className={cn(
-                                        'flex w-full items-center gap-2 rounded px-3 py-1.5 text-left text-sm',
+                                        'flex w-full items-center gap-2 rounded px-3 py-1.5 text-start text-sm',
                                         isActive
                                             ? 'bg-primary/10 text-primary dark:bg-primary/20'
                                             : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
                                     )}
                                 >
-                                    <span className="grow truncate">{item.title || item.path}</span>
+                                    <span dir="auto" className="grow truncate">
+                                        {item.title || item.path}
+                                    </span>
                                     <span
                                         className={cn(
                                             'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide',

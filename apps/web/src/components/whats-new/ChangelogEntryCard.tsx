@@ -162,7 +162,10 @@ export function ChangelogEntryCard({
             >
                 {entry.title}
             </h3>
-            <p className="mt-1 whitespace-pre-line text-sm text-text-secondary dark:text-text-secondary-dark">
+            <p
+                dir="auto"
+                className="mt-1 whitespace-pre-line text-sm text-text-secondary dark:text-text-secondary-dark"
+            >
                 {entry.body}
             </p>
 
@@ -178,7 +181,7 @@ export function ChangelogEntryCard({
                     )}
                 >
                     {cta.label}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
                 </button>
             )}
         </article>

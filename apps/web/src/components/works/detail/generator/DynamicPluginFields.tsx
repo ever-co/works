@@ -165,7 +165,7 @@ export function DynamicPluginFields({
                             <label className="block text-sm font-medium text-text dark:text-text-dark mb-1">
                                 {field.label}
                                 {field.validation?.required && (
-                                    <span className="text-danger ml-1">*</span>
+                                    <span className="text-danger ms-1">*</span>
                                 )}
                             </label>
                             <textarea
@@ -184,7 +184,10 @@ export function DynamicPluginFields({
                                 maxLength={field.validation?.max}
                             />
                             {field.description && (
-                                <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
+                                <p
+                                    dir="auto"
+                                    className="mt-1 text-xs text-text-muted dark:text-text-muted-dark"
+                                >
                                     {field.description}
                                 </p>
                             )}
@@ -209,7 +212,7 @@ export function DynamicPluginFields({
                                 <label className="block text-sm font-medium text-text dark:text-text-dark mb-2">
                                     {field.label}
                                     {field.validation?.required && (
-                                        <span className="text-danger ml-1">*</span>
+                                        <span className="text-danger ms-1">*</span>
                                     )}
                                 </label>
                             )}
@@ -231,7 +234,10 @@ export function DynamicPluginFields({
                                 ))}
                             </Select>
                             {field.description && (
-                                <p className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark">
+                                <p
+                                    dir="auto"
+                                    className="mt-1.5 text-xs text-text-muted dark:text-text-muted-dark"
+                                >
                                     {field.description}
                                 </p>
                             )}
@@ -312,7 +318,10 @@ export function DynamicPluginFields({
                                         {group.title}
                                     </h3>
                                     {group.description && (
-                                        <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 font-normal">
+                                        <p
+                                            dir="auto"
+                                            className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 font-normal"
+                                        >
                                             {group.description}
                                         </p>
                                     )}
@@ -336,7 +345,10 @@ export function DynamicPluginFields({
                                     {group.title}
                                 </h3>
                                 {group.description && (
-                                    <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5">
+                                    <p
+                                        dir="auto"
+                                        className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5"
+                                    >
                                         {group.description}
                                     </p>
                                 )}
@@ -394,7 +406,7 @@ function JsonField({ field, value, onChange }: JsonFieldProps) {
         <div>
             <label className="block text-sm font-medium text-text dark:text-text-dark mb-1">
                 {field.label}
-                {field.validation?.required && <span className="text-danger ml-1">*</span>}
+                {field.validation?.required && <span className="text-danger ms-1">*</span>}
             </label>
             <textarea
                 value={rawText}
@@ -411,7 +423,7 @@ function JsonField({ field, value, onChange }: JsonFieldProps) {
             />
             {error && <p className="mt-1 text-xs text-danger">{error}</p>}
             {!error && field.description && (
-                <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
+                <p dir="auto" className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                     {field.description}
                 </p>
             )}
@@ -454,7 +466,7 @@ function TagsField({ field, value, onChange }: TagsFieldProps) {
         <div>
             <label className="block text-sm font-medium text-text dark:text-text-dark mb-1">
                 {field.label}
-                {field.validation?.required && <span className="text-danger ml-1">*</span>}
+                {field.validation?.required && <span className="text-danger ms-1">*</span>}
             </label>
             <div
                 className={cn(
@@ -507,7 +519,7 @@ function TagsField({ field, value, onChange }: TagsFieldProps) {
                 </div>
             </div>
             {field.description && (
-                <p className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
+                <p dir="auto" className="mt-1 text-xs text-text-muted dark:text-text-muted-dark">
                     {field.description}
                 </p>
             )}

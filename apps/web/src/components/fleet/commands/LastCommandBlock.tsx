@@ -2,24 +2,25 @@
 
 import { Link } from '@/i18n/navigation';
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import type { FleetCommandLastRunResponse } from '@ever-works/contracts';
 import { ROUTES } from '@/lib/constants';
+import { fleetDuration } from '../fleet-duration.shared';
 import type { FleetOverviewBlockProps } from '../registry';
 import { commandsClient } from './commands.client';
 import { commandCardEnd } from './commands.shared';
 
-function agoLabel(iso: string | null, now: number): string {
+function agoLabel(iso: string | null, now: number, locale: string): string {
     if (!iso) return '';
     const at = Date.parse(iso);
     if (!Number.isFinite(at)) return '';
     const seconds = Math.max(0, Math.round((now - at) / 1000));
-    if (seconds < 90) return `${seconds} s`;
+    if (seconds < 90) return fleetDuration(seconds, 'second', locale);
     const minutes = Math.round(seconds / 60);
-    if (minutes < 90) return `${minutes} min`;
+    if (minutes < 90) return fleetDuration(minutes, 'minute', locale);
     const hours = Math.round(minutes / 60);
-    if (hours < 36) return `${hours} h`;
-    return `${Math.round(hours / 24)} d`;
+    if (hours < 36) return fleetDuration(hours, 'hour', locale);
+    return fleetDuration(Math.round(hours / 24), 'day', locale);
 }
 
 /**
@@ -32,6 +33,7 @@ function agoLabel(iso: string | null, now: number): string {
 export default function LastCommandBlock({ nodes }: FleetOverviewBlockProps) {
     const t = useTranslations('fleet.commands.last');
     const tCard = useTranslations('fleet.commands.card');
+    const locale = useLocale();
     const node = nodes[0];
     const [last, setLast] = useState<FleetCommandLastRunResponse['last'] | undefined>(undefined);
     const [now] = useState(() => Date.now());
@@ -49,7 +51,7 @@ export default function LastCommandBlock({ nodes }: FleetOverviewBlockProps) {
     }, [nodeId]);
 
     if (!node || !last) return null;
-    const end = commandCardEnd(last.run);
+    const end = commandCardEnd(last.run, locale);
     return (
         <section
             className="flex flex-wrap items-baseline gap-2 rounded-lg border border-border px-3 py-2 text-sm dark:border-border-dark"
@@ -67,7 +69,7 @@ export default function LastCommandBlock({ nodes }: FleetOverviewBlockProps) {
             <span>{tCard(end.key, end.values)}</span>
             <span>·</span>
             <span className="text-text-muted dark:text-text-muted-dark">
-                {t('ago', { time: agoLabel(last.run.endedAt ?? last.run.startedAt, now) })}
+                {t('ago', { time: agoLabel(last.run.endedAt ?? last.run.startedAt, now, locale) })}
             </span>
             <Link
                 href={`${ROUTES.DASHBOARD_FLEET_COMMANDS}?node=${encodeURIComponent(node.id)}`}

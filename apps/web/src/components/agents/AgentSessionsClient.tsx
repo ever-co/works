@@ -147,17 +147,24 @@ function SessionRow({
                     )}
 
                     {/* Agent + Work */}
-                    <span className="text-xs font-medium text-text dark:text-text-dark truncate shrink-0 max-w-40">
+                    <span
+                        dir="auto"
+                        className="text-xs font-medium text-text dark:text-text-dark truncate shrink-0 max-w-40"
+                    >
                         {agentName}
                     </span>
                     {workName && (
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark truncate shrink-0 max-w-40">
+                        <span
+                            dir="auto"
+                            className="text-[10px] px-1.5 py-0.5 rounded bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark truncate shrink-0 max-w-40"
+                        >
                             {workName}
                         </span>
                     )}
 
                     {/* Current activity — plain text by contract, never markup. */}
                     <span
+                        dir="auto"
                         className="text-xs text-text-secondary dark:text-text-secondary-dark truncate flex-1 min-w-0"
                         title={session.currentActivity ?? undefined}
                     >
@@ -182,7 +189,7 @@ function SessionRow({
                             className="text-[10px] font-mono text-text-muted shrink-0"
                             title={t('tokens', { count: session.totalTokens })}
                         >
-                            {formatCompactTokens(session.totalTokens)}
+                            {formatCompactTokens(session.totalTokens, locale)}
                         </span>
                     )}
                     {session.costCents != null && (

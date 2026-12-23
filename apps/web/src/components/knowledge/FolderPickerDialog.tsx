@@ -165,7 +165,7 @@ export function FolderPickerDialog({
                     <div className="px-4 pt-3">
                         <div className="relative">
                             <Search
-                                className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
+                                className="absolute start-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted dark:text-text-muted-dark"
                                 strokeWidth={1.5}
                                 aria-hidden="true"
                             />
@@ -188,7 +188,7 @@ export function FolderPickerDialog({
                                 placeholder={t('fileIntoSearch')}
                                 aria-label={t('fileIntoSearch')}
                                 className={cn(
-                                    'w-full rounded-lg border py-2 pl-8 pr-3 text-sm outline-none',
+                                    'w-full rounded-lg border py-2 ps-8 pe-3 text-sm outline-none',
                                     'border-card-border bg-card dark:border-white/9 dark:bg-card-primary-dark',
                                     'text-text dark:text-text-dark focus:border-primary',
                                 )}
@@ -239,7 +239,7 @@ export function FolderPickerDialog({
                                                 : undefined
                                         }
                                         className={cn(
-                                            'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm',
+                                            'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm',
                                             'text-text dark:text-text-dark',
                                             isActive && 'bg-surface-secondary dark:bg-white/5',
                                             selected && 'ring-1 ring-primary/50 bg-primary/10',
@@ -252,9 +252,11 @@ export function FolderPickerDialog({
                                                     strokeWidth={1.5}
                                                     aria-hidden="true"
                                                 />
-                                                <span className="truncate">{option.name}</span>
+                                                <span dir="auto" className="truncate">
+                                                    {option.name}
+                                                </span>
                                                 {currentFolderId === option.id ? (
-                                                    <span className="ml-auto text-[10px] uppercase text-text-muted dark:text-text-muted-dark">
+                                                    <span className="ms-auto text-[10px] uppercase text-text-muted dark:text-text-muted-dark">
                                                         {t('fileIntoCurrent')}
                                                     </span>
                                                 ) : null}

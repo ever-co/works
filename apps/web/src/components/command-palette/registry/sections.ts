@@ -70,6 +70,8 @@ export interface PaletteRow {
     key: string;
     icon: LucideIcon;
     title: string;
+    /** The name a title starts with when a translated text follows it: it sets the reading order. */
+    name?: string;
     subtitle: string | null;
     badge: string | null;
     action: PaletteRowAction;
@@ -135,6 +137,7 @@ function sessionSections(
         key: `${prefix}:${entry.id}`,
         icon: waiting ? MessageCircleQuestionMark : CircleCheck,
         title: `${entry.title} · ${entry.detail}`,
+        name: entry.title,
         subtitle: entry.computer,
         badge: null,
         action: { type: 'screen', href: `/fleet/sessions/${encodeURIComponent(entry.id)}` },

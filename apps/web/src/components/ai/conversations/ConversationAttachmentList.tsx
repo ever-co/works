@@ -107,7 +107,9 @@ export function ConversationAttachmentList({
                                 )}
                             >
                                 <FileText className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                <span className="truncate">{name}</span>
+                                <span dir="auto" className="truncate">
+                                    {name}
+                                </span>
                             </a>
                         ) : (
                             <span
@@ -115,7 +117,9 @@ export function ConversationAttachmentList({
                                 className={cn(chip, 'text-text-muted dark:text-text-muted-dark')}
                             >
                                 <FileText className="h-3 w-3 shrink-0" aria-hidden="true" />
-                                <span className="truncate">{name}</span>
+                                <span dir="auto" className="truncate">
+                                    {name}
+                                </span>
                             </span>
                         )}
                     </li>

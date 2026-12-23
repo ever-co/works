@@ -62,7 +62,7 @@ export function MessageDetail({ agentId, message }: Props) {
                     className="h-[60vh] w-full rounded-md border"
                 />
             ) : (
-                <pre className="whitespace-pre-wrap break-words text-sm leading-relaxed">
+                <pre dir="auto" className="whitespace-pre-wrap break-words text-sm leading-relaxed">
                     {message.bodyText}
                 </pre>
             )}

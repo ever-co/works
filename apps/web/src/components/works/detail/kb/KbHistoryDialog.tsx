@@ -187,7 +187,7 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                                             aria-selected={isActive}
                                             onClick={() => setActiveSha(commit.sha)}
                                             className={cn(
-                                                'flex w-full flex-col items-start gap-1 rounded px-3 py-2 text-left text-sm',
+                                                'flex w-full flex-col items-start gap-1 rounded px-3 py-2 text-start text-sm',
                                                 isActive
                                                     ? 'bg-primary/10 text-primary dark:bg-primary/20'
                                                     : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
@@ -197,7 +197,7 @@ export function KbHistoryDialog({ workId, docId, path, open, onClose }: KbHistor
                                                 <span className="font-mono text-[11px] text-text-muted dark:text-text-muted-dark/60">
                                                     {shortSha}
                                                 </span>
-                                                <span className="grow truncate">
+                                                <span dir="auto" className="grow truncate">
                                                     {commit.message}
                                                 </span>
                                             </div>

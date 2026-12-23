@@ -18,7 +18,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Select } from '@/components/ui/select';
-import { StatusPill } from '@/components/work-agent';
+import { GoalStatusPill } from '@/components/goals/GoalStatusPill';
 // Direct module path (not the `@/components/goals` barrel) so this
 // client panel pulls in only the presentational helpers.
 import { COMPARATOR_GLYPH, formatMetricValue } from '@/components/goals/goal-ui';
@@ -210,10 +210,13 @@ export function MissionGoalsPanel({
                                     hierarchy. */}
                                 <span className="min-w-0 flex-1">
                                     <span className="flex items-center gap-1.5">
-                                        <span className="truncate text-sm text-text dark:text-text-dark group-hover:text-primary transition-colors">
+                                        <span
+                                            dir="auto"
+                                            className="truncate text-sm text-text dark:text-text-dark group-hover:text-primary transition-colors"
+                                        >
                                             {l.goal?.title ?? l.goalId}
                                         </span>
-                                        <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                        <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 opacity-0 group-hover:opacity-100 transition-opacity rtl:rotate-180" />
                                     </span>
                                     {/* The current/target readout used to be a
                                         right-hand column that `sm:` hid — on a
@@ -258,7 +261,7 @@ export function MissionGoalsPanel({
                                     {t('primaryBadge')}
                                 </span>
                             )}
-                            {l.goal && <StatusPill status={l.goal.status} />}
+                            {l.goal && <GoalStatusPill status={l.goal.status} />}
                             <button
                                 type="button"
                                 onClick={() => {

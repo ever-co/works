@@ -2,7 +2,10 @@ import { expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import type { FleetCommandRunView } from '@ever-works/contracts';
 
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({
+    useTranslations: () => (key: string) => key,
+    useLocale: () => 'en',
+}));
 vi.mock('@/i18n/navigation', () => ({ Link: () => null }));
 vi.mock('./commands.client', () => ({ commandsClient: { fullOutput: vi.fn() } }));
 

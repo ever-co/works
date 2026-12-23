@@ -59,6 +59,18 @@ describe('FactRow', () => {
         expect(screen.queryByTestId('fact-accept-button-f-1')).toBeNull();
     });
 
+    it('puts the actions under the text where both have no room in one line', () => {
+        render(<FactRow fact={fact()} {...actions()} />);
+        const row = screen.getByTestId('fact-row-f-1');
+        const text = screen.getByTestId('fact-body-f-1').parentElement;
+        const buttons = screen.getByTestId('fact-edit-button-f-1').parentElement;
+
+        expect(row).toHaveClass('flex-wrap');
+        expect(text).toHaveClass('basis-60');
+        expect(buttons).toHaveClass('flex-wrap');
+        expect(buttons).not.toHaveClass('shrink-0');
+    });
+
     it('offers accept / discard on a proposal, labelled as proposed', () => {
         const handlers = actions();
         render(<FactRow fact={fact({ status: 'proposed', origin: 'agent' })} {...handlers} />);

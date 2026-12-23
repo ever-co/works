@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { Folder } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -147,6 +148,10 @@ export function SaveAccountForm({
                 username: trimmedUsername,
                 terms: termsClaims(),
             });
+            if (result?.reason === 'left_page') {
+                toast.error(result.error);
+                return;
+            }
             if (result?.reason === 'session_ended') {
                 setSessionEnded(true);
                 return;
@@ -203,7 +208,9 @@ export function SaveAccountForm({
                                     className="h-4 w-4 shrink-0 text-text-muted dark:text-text-muted-dark"
                                     aria-hidden="true"
                                 />
-                                <span className="truncate">{name}</span>
+                                <span dir="auto" className="truncate">
+                                    {name}
+                                </span>
                             </li>
                         ))}
                     </ul>

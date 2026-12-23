@@ -1,8 +1,8 @@
-<html lang='en'>
+<html lang='{{lang}}'{{#if rtl}} dir='rtl'{{/if}}>
     <head>
         <meta charset='UTF-8' />
         <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-        <title>{{#if isOwnerClaim}}Claim ownership of {{workName}}{{else}}You've been invited to {{workName}}{{/if}}</title>
+        <title>{{{text.title}}}</title>
         <style>
             body {
                 margin: 0;
@@ -54,68 +54,67 @@
         </style>
     </head>
     <body>
-        <div class='container'>
+        <div class='container'{{#if rtl}} dir='rtl'{{/if}}>
             <div class='logo-section'>
                 <h1 class='logo-title'>{{appName}}</h1>
-                <p class='logo-subtitle'>by {{companyOwner}}</p>
+                <p class='logo-subtitle'>{{{text.byline}}}</p>
             </div>
 
             <div class='main-card'>
                 <div class='icon'>{{#if isOwnerClaim}}🔑{{else}}👥{{/if}}</div>
 
                 <h2 class='title'>
-                    {{#if isOwnerClaim}}Claim ownership of {{workName}}{{else}}You've been invited!{{/if}}
+                    {{#if isOwnerClaim}}{{{text.headingOwner}}}{{else}}{{{text.heading}}}{{/if}}
                 </h2>
 
                 <p class='subtitle'>
                     {{#if isOwnerClaim}}
-                        {{inviterName}} prepared a Work on Ever Works based on your repository
-                        and is offering you full ownership of the generated repos.
+                        {{{text.introOwner}}}
                     {{else}}
-                        {{inviterName}} has invited you to collaborate on a Work.
+                        {{{text.intro}}}
                     {{/if}}
                 </p>
 
                 <table width='100%' cellpadding='0' cellspacing='0' style='border-collapse: collapse; background:#f8fafc; border-radius:6px; padding:0; margin-bottom:25px;'>
                     <tr>
-                        <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8; width: 110px;'>Work</td>
+                        <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8; width: 110px;'>{{{text.workLabel}}}</td>
                         <td style='padding: 12px 16px; font-size: 14px; color: #1e293b; font-weight: 500;'>{{workName}}</td>
                     </tr>
                     <tr>
-                        <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8;'>{{#if isOwnerClaim}}Role on accept{{else}}Your Role{{/if}}</td>
+                        <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8;'>{{#if isOwnerClaim}}{{{text.roleLabelOwner}}}{{else}}{{{text.roleLabel}}}{{/if}}</td>
                         <td style='padding: 12px 16px;'>
                             <span class='role-badge {{#if isOwnerClaim}}owner-badge{{/if}}'>{{roleName}}</span>
                         </td>
                     </tr>
                     {{#if expectedProviderUsername}}
                     <tr>
-                        <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8;'>Recipient</td>
-                        <td style='padding: 12px 16px; font-size: 14px; color: #1e293b; font-weight: 500;'>@{{expectedProviderUsername}}</td>
+                        <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8;'>{{{text.recipientLabel}}}</td>
+                        <td style='padding: 12px 16px; font-size: 14px; color: #1e293b; font-weight: 500;'>{{#if rtl}}<bdi>@{{expectedProviderUsername}}</bdi>{{else}}@{{expectedProviderUsername}}{{/if}}</td>
                     </tr>
                     {{/if}}
                     <tr>
-                        <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8;'>Invited by</td>
+                        <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8;'>{{{text.invitedByLabel}}}</td>
                         <td style='padding: 12px 16px; font-size: 14px; color: #1e293b; font-weight: 500;'>{{inviterName}}</td>
                     </tr>
                     <tr>
-                        <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8;'>Expires</td>
+                        <td style='padding: 12px 16px; font-size: 14px; color: #94a3b8;'>{{{text.expiresLabel}}}</td>
                         <td style='padding: 12px 16px; font-size: 14px; color: #1e293b;'>{{expiresAtFormatted}}</td>
                     </tr>
                 </table>
 
                 <div class='button-container'>
                     <a href='{{claimUrl}}' class='button'>
-                        {{#if isOwnerClaim}}Claim ownership{{else}}Accept invitation{{/if}}
+                        {{#if isOwnerClaim}}{{{text.buttonOwner}}}{{else}}{{{text.button}}}{{/if}}
                     </a>
                 </div>
 
-                <p class='meta'>This link is single-use and expires on {{expiresAtFormatted}}.</p>
+                <p class='meta'>{{{text.singleUse}}}</p>
             </div>
 
             <div class='footer'>
                 <p class='footer-text'>
-                    If you didn't expect this email, you can safely ignore it.<br /><br />
-                    © {{currentYear}} {{companyOwner}}. All rights reserved.
+                    {{{text.ignore}}}<br /><br />
+                    {{{text.copyright}}}
                 </p>
             </div>
         </div>

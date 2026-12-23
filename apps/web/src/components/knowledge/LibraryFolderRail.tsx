@@ -22,6 +22,7 @@ import {
 } from '@ever-works/contracts';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import type { KbLibraryFolderNodeDto, KbLibraryTreeDto } from '@/lib/api/knowledge-library-types';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 import { folderErrorKey } from './library-client';
 import { RowMenuItem } from './LibraryDocumentRow';
@@ -158,7 +159,7 @@ export function LibraryFolderRail({
                             onClick={() => toggle(node.id)}
                             className="inline-flex h-6 w-5 shrink-0 items-center justify-center text-text-muted dark:text-text-muted-dark"
                         >
-                            <Chevron className="h-3 w-3" aria-hidden="true" />
+                            <Chevron className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                         </button>
                     ) : (
                         <span className="w-5 shrink-0" aria-hidden="true" />
@@ -325,7 +326,7 @@ export function LibraryFolderRail({
                             setNameDialog({ mode: 'create', parent: null });
                         }}
                         className={cn(
-                            'mt-3 inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-sm text-text dark:text-text-dark',
+                            'mt-3 inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-start text-sm text-text dark:text-text-dark',
                             'hover:bg-surface-secondary dark:hover:bg-white/5',
                             (!canManage || atFolderLimit) && 'cursor-not-allowed opacity-50',
                         )}
@@ -438,15 +439,17 @@ function RailButton({
             aria-current={active ? 'true' : undefined}
             onClick={onClick}
             className={cn(
-                'flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors',
+                'flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-start transition-colors',
                 active
                     ? 'bg-primary/10 text-text dark:bg-primary/20 dark:text-text-dark'
                     : 'text-text-secondary hover:bg-surface-secondary dark:text-text-secondary-dark/80 dark:hover:bg-white/5',
             )}
         >
             <span className="shrink-0 text-text-muted dark:text-text-muted-dark">{icon}</span>
-            <span className="truncate">{label}</span>
-            <span className="ml-auto shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
+            <span dir={directionOfText(label)} className="truncate">
+                {label}
+            </span>
+            <span className="ms-auto shrink-0 text-xs text-text-muted dark:text-text-muted-dark">
                 {count}
             </span>
         </button>

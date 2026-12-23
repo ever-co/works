@@ -101,23 +101,28 @@ describe('the picker (spec S2, FR-15, U4)', () => {
 
 describe('a card end line', () => {
     it('reads ✓ and the duration, Exit N, a timeout and the stops', () => {
-        expect(commandCardEnd(run())).toMatchObject({ key: 'done', values: { duration: '0.8 s' } });
+        expect(commandCardEnd(run(), 'en')).toMatchObject({
+            key: 'done',
+            values: { duration: '0.8 s' },
+        });
         expect(
-            commandCardEnd(run({ status: 'failed', exitCode: 128, durationMs: 1200 })),
+            commandCardEnd(run({ status: 'failed', exitCode: 128, durationMs: 1200 }), 'en'),
         ).toMatchObject({
             key: 'exit',
             values: { code: 128, duration: '1.2 s' },
         });
         expect(
-            commandCardEnd(run({ status: 'timeout', exitCode: 124, durationMs: 600_000 })),
+            commandCardEnd(run({ status: 'timeout', exitCode: 124, durationMs: 600_000 }), 'en'),
         ).toMatchObject({
             key: 'timedOut',
             values: { clock: '10:00' },
         });
-        expect(commandCardEnd(run({ status: 'failed', failedReason: 'kill-switch' })).key).toBe(
-            'killSwitch',
+        expect(
+            commandCardEnd(run({ status: 'failed', failedReason: 'kill-switch' }), 'en').key,
+        ).toBe('killSwitch');
+        expect(commandCardEnd(run({ status: 'failed', failedReason: 'drain' }), 'en').key).toBe(
+            'drain',
         );
-        expect(commandCardEnd(run({ status: 'failed', failedReason: 'drain' })).key).toBe('drain');
     });
 
     it('names a refusal by its hint and a lost connection while running', () => {
@@ -128,46 +133,58 @@ describe('a card end line', () => {
                     exitCode: null,
                     error: { code: 'unreachable', hint: 'build-01 is offline — last seen 2 h ago' },
                 }),
+                'en',
             ),
         ).toMatchObject({
             key: 'refused',
             values: { hint: 'build-01 is offline — last seen 2 h ago' },
         });
-        expect(commandCardEnd(run({ status: 'running', linkDown: true })).key).toBe('linkDown');
+        expect(commandCardEnd(run({ status: 'running', linkDown: true }), 'en').key).toBe(
+            'linkDown',
+        );
     });
 });
 
 describe('the summary line (spec S1)', () => {
     it('says all done, n of m failed, or how many still run', () => {
         expect(
-            commandSummaryLine({
-                total: 2,
-                running: 0,
-                succeeded: 2,
-                failed: 0,
-                timedOut: 0,
-                longestMs: 900,
-            }),
+            commandSummaryLine(
+                {
+                    total: 2,
+                    running: 0,
+                    succeeded: 2,
+                    failed: 0,
+                    timedOut: 0,
+                    longestMs: 900,
+                },
+                'en',
+            ),
         ).toEqual({ key: 'allDone', values: { duration: '0.9 s' } });
         expect(
-            commandSummaryLine({
-                total: 2,
-                running: 0,
-                succeeded: 1,
-                failed: 1,
-                timedOut: 0,
-                longestMs: 1200,
-            }),
+            commandSummaryLine(
+                {
+                    total: 2,
+                    running: 0,
+                    succeeded: 1,
+                    failed: 1,
+                    timedOut: 0,
+                    longestMs: 1200,
+                },
+                'en',
+            ),
         ).toEqual({ key: 'someFailed', values: { failed: 1, total: 2, duration: '1.2 s' } });
         expect(
-            commandSummaryLine({
-                total: 2,
-                running: 1,
-                succeeded: 1,
-                failed: 0,
-                timedOut: 0,
-                longestMs: 1200,
-            }).key,
+            commandSummaryLine(
+                {
+                    total: 2,
+                    running: 1,
+                    succeeded: 1,
+                    failed: 0,
+                    timedOut: 0,
+                    longestMs: 1200,
+                },
+                'en',
+            ).key,
         ).toBe('running');
     });
 });
@@ -176,8 +193,8 @@ describe('formats and the confirmation', () => {
     it('formats clocks and durations', () => {
         expect(formatCommandClock(61_000)).toBe('1:01');
         expect(formatCommandClock(3_661_000)).toBe('1:01:01');
-        expect(formatCommandDuration(59_000)).toBe('59.0 s');
-        expect(formatCommandDuration(null)).toBe('');
+        expect(formatCommandDuration(59_000, 'en')).toBe('59.0 s');
+        expect(formatCommandDuration(null, 'en')).toBe('');
     });
 
     it('reads only a confirm-class summary', () => {

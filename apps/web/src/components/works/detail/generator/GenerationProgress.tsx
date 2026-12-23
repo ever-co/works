@@ -2,8 +2,9 @@
 
 import { Work } from '@/lib/api/types-only';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { getStepProgress, getStepText, getItemsProcessedText } from '@/lib/utils/generator-steps';
 import { Terminal, Info, ChevronDown, ChevronUp } from 'lucide-react';
 import { TerminalLogViewer } from '../shared/TerminalLogViewer';
@@ -110,7 +111,7 @@ function ProgressBar({ percentage }: { percentage: number }) {
             style={{ background: 'var(--gp-bar-track)' }}
         >
             <div
-                className="absolute inset-y-0 left-0 rounded-full overflow-hidden transition-[width] duration-700 ease-out"
+                className="absolute inset-y-0 start-0 rounded-full overflow-hidden transition-[width] duration-700 ease-out"
                 style={{ width: `${percentage}%`, background: 'var(--gp-bar-fill)' }}
             >
                 <div className="gp-shimmer" aria-hidden />
@@ -125,6 +126,7 @@ interface GenerationProgressProps {
 
 export function GenerationProgress({ work }: GenerationProgressProps) {
     const t = useTranslations('dashboard.workDetail.progress');
+    const locale = useLocale();
     const router = useRouter();
     const { work: syncedWork } = useWorkDetail();
     const [dots, setDots] = useState('');
@@ -191,7 +193,7 @@ export function GenerationProgress({ work }: GenerationProgressProps) {
                             {t('progress')}
                         </span>
                         <span className="text-xs font-semibold tabular-nums text-text dark:text-text-dark">
-                            {progressPercentage}%
+                            {percentText(progressPercentage, locale)}
                         </span>
                     </div>
                     <ProgressBar percentage={progressPercentage} />
@@ -212,9 +214,9 @@ export function GenerationProgress({ work }: GenerationProgressProps) {
                             <Terminal className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110" />
                             {showLogs ? t('hideLogs') : t('showLogs')}
                             {showLogs ? (
-                                <ChevronUp className="h-3 w-3 ml-0.5 opacity-40" />
+                                <ChevronUp className="h-3 w-3 ms-0.5 opacity-40" />
                             ) : (
-                                <ChevronDown className="h-3 w-3 ml-0.5 opacity-40" />
+                                <ChevronDown className="h-3 w-3 ms-0.5 opacity-40" />
                             )}
                         </button>
 

@@ -51,6 +51,21 @@ describe('SubdomainManagement', () => {
         expect(screen.queryByText('.ever.works')).toBeNull();
     });
 
+    it.each([
+        ['a live', true],
+        ['a waiting', false],
+    ])('%s address of digits keeps its order on a page from right to left', async (_, recordOk) => {
+        await renderCard({
+            subdomain: '2026',
+            fqdn: '2026.ever.works',
+            url: 'https://2026.ever.works',
+            recordOk,
+            editable: true,
+        });
+
+        expect(screen.getByText('2026.ever.works')).toHaveAttribute('dir', 'ltr');
+    });
+
     it('a Work on the platform zone keeps the platform suffix', async () => {
         await renderCard({
             subdomain: 'my-site',
@@ -61,6 +76,35 @@ describe('SubdomainManagement', () => {
         });
 
         expect(screen.getByText('.ever.works')).toBeInTheDocument();
+    });
+
+    it('keeps the label in front of its zone on a page from right to left', async () => {
+        const field = await renderCard({
+            subdomain: 'my-site',
+            fqdn: 'my-site.ever.works',
+            url: 'https://my-site.ever.works',
+            recordOk: true,
+            editable: true,
+        });
+
+        const address = field.closest('[dir="ltr"]');
+        expect(address).toContainElement(screen.getByText('.ever.works'));
+    });
+
+    it('gives the address its own line when the button does not fit beside it', async () => {
+        const field = await renderCard({
+            subdomain: 'crm',
+            fqdn: 'crm.customers.harbour-lights.example',
+            url: 'https://crm.customers.harbour-lights.example',
+            recordOk: true,
+            editable: true,
+        });
+
+        const address = field.closest('[dir="ltr"]');
+        expect(address).toHaveClass('min-w-0', 'flex-1', 'basis-60');
+        expect(address?.parentElement).toHaveClass('flex-wrap');
+        const zone = screen.getByText('.customers.harbour-lights.example');
+        expect(zone).toHaveClass('max-w-1/2', 'wrap-anywhere');
     });
 
     it('before a label is allocated the suffix is the platform one', async () => {

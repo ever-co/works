@@ -124,7 +124,7 @@ export function FaviconEverWork({
             href={siteConfig.website || '/'}
             className={cn('relative flex items-center', className)}
         >
-            <FaviconEverWorkImage config={configProps} className="ml-[10.5px]" />
+            <FaviconEverWorkImage config={configProps} className="ms-[10.5px]" />
         </Link>
     );
 }

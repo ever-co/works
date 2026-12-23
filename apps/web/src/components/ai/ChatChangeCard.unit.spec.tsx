@@ -198,6 +198,17 @@ describe('ChatChangeCard — reply and chain (spec §6.4)', () => {
         );
     });
 
+    it('lets the title choose the reading order, not the number before it', async () => {
+        vi.useFakeTimers();
+        getChain.mockResolvedValue({ ok: true, chain: chain({ title: 'إضافة تذكير' }) });
+        show(answer);
+        await flush();
+
+        const line = screen.getByText('إضافة تذكير');
+        expect(line).toHaveAttribute('dir', 'auto');
+        expect(line.querySelector('bdi')).toHaveTextContent('T-118');
+    });
+
     it.each([
         [
             chain({ runStatus: 'completed', prNumber: 7, prState: 'open' }),

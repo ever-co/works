@@ -194,13 +194,13 @@ export function MissionsList({
                         {t('filterBar.search')}
                     </span>
                     <div className="relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted dark:text-text-muted-dark pointer-events-none" />
+                        <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-text-muted dark:text-text-muted-dark pointer-events-none" />
                         <input
                             name="search"
                             defaultValue={filters?.search ?? ''}
                             placeholder={t('filterBar.searchPlaceholder')}
                             maxLength={500}
-                            className="w-full rounded-lg border border-card-border dark:border-white/9 bg-card dark:bg-card-primary-dark pl-9 pr-4 py-2 h-9 text-xs text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20 transition-colors outline-none"
+                            className="w-full rounded-lg border border-card-border dark:border-white/9 bg-card dark:bg-card-primary-dark ps-9 pe-4 py-2 h-9 text-xs text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark hover:border-border-secondary dark:hover:border-border-secondary-dark focus:border-primary dark:focus:border-white/9 focus:ring-2 focus:ring-primary-800/20 transition-colors outline-none"
                         />
                     </div>
                 </label>
@@ -218,7 +218,7 @@ export function MissionsList({
                         <option value="">{t('filterBar.anyStatus')}</option>
                         {MISSION_STATUSES.map((status) => (
                             <option key={status} value={status}>
-                                {status}
+                                {t(`statuses.${status}`)}
                             </option>
                         ))}
                     </Select>

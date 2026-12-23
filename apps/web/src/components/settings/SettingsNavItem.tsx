@@ -29,7 +29,7 @@ export function SettingsNavItem({
     indicator,
 }: SettingsNavItemProps) {
     const baseClasses = cn(
-        'w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-colors',
+        'w-full flex items-center gap-3 px-4 py-3 rounded-lg text-start transition-colors',
         isActive
             ? 'bg-surface-secondary dark:bg-surface-secondary-dark text-text dark:text-text-dark font-medium'
             : 'text-text-muted dark:text-text-muted-dark hover:bg-surface dark:hover:bg-surface-dark hover:text-text dark:hover:text-text-dark',
@@ -44,7 +44,7 @@ export function SettingsNavItem({
                 (isExpanded ? (
                     <ChevronDown className="w-4 h-4" />
                 ) : (
-                    <ChevronRight className="w-4 h-4" />
+                    <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                 ))}
         </>
     );

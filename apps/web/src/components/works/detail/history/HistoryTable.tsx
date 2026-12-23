@@ -5,6 +5,7 @@ import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
 import { cn } from '@/lib/utils/cn';
+import { compactCount } from '@/lib/utils/number-text';
 import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { ShowDateTime } from '@/components/ui/show-datetime';
 import { ChevronDown, ChevronRight, ExternalLink, Info } from 'lucide-react';
@@ -49,9 +50,13 @@ function formatDuration(seconds: number | null | undefined, unitText: DurationUn
     return unitText(secs, 'second');
 }
 
-function formatTokens(tokens?: number | null) {
+function formatTokens(tokens: number | null | undefined, locale: string) {
     if (!tokens || tokens <= 0) {
         return '—';
+    }
+
+    if (locale !== 'en') {
+        return compactCount(tokens, locale);
     }
 
     if (tokens >= 1_000_000) {
@@ -195,7 +200,7 @@ function GenerationInfoButton({
         },
         {
             label: t('generationInfo.tokensUsed'),
-            value: formatTokens(entry.metrics?.total_tokens_used),
+            value: formatTokens(entry.metrics?.total_tokens_used, locale),
         },
         existingReferencesUsed !== null
             ? {
@@ -218,7 +223,7 @@ function GenerationInfoButton({
                 transition
                 portal
                 anchor={{ to: 'bottom start', gap: 8, padding: 12 }}
-                className="z-50 w-72 overflow-hidden rounded-lg border border-border bg-surface text-left shadow-lg transition duration-100 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0 data-[leave]:duration-75 data-[leave]:ease-in dark:border-border-dark dark:bg-surface-dark"
+                className="z-50 w-72 overflow-hidden rounded-lg border border-border bg-surface text-start shadow-lg transition duration-100 ease-out focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0 data-[leave]:duration-75 data-[leave]:ease-in dark:border-border-dark dark:bg-surface-dark"
             >
                 <span className="block border-b border-border px-3 py-2 text-xs font-semibold text-text dark:border-border-dark dark:text-text-dark">
                     {t('generationInfo.label')}
@@ -261,28 +266,28 @@ export function HistoryTable({ entries, locale }: HistoryTableProps) {
                 <table className="min-w-[700px] w-full divide-y divide-border dark:divide-border-dark">
                     <thead className="bg-muted/50 dark:bg-muted/20">
                         <tr>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.run')}
                             </th>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.startedAt')}
                             </th>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.duration')}
                             </th>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.newItems')}
                             </th>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.updatedItems')}
                             </th>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.totalItems')}
                             </th>
-                            <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                                 {t('table.tokens')}
                             </th>
-                            {/* <th className="px-3 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
+                            {/* <th className="px-3 py-3 text-start text-[11px] font-semibold uppercase tracking-wider text-text-muted dark:text-text-muted-dark">
                             {t('table.cost')}
                         </th> */}
                         </tr>
@@ -336,7 +341,7 @@ export function HistoryTable({ entries, locale }: HistoryTableProps) {
                                                             {isExpanded ? (
                                                                 <ChevronDown className="h-4 w-4" />
                                                             ) : (
-                                                                <ChevronRight className="h-4 w-4" />
+                                                                <ChevronRight className="h-4 w-4 rtl:rotate-180" />
                                                             )}
                                                         </button>
                                                     ) : (
@@ -371,13 +376,19 @@ export function HistoryTable({ entries, locale }: HistoryTableProps) {
                                                         </span>
                                                         {entry.activityType !== 'generation' &&
                                                         entry.changelog?.summary ? (
-                                                            <p className="max-w-sm text-xs text-text-secondary dark:text-text-secondary-dark">
+                                                            <p
+                                                                dir="auto"
+                                                                className="max-w-sm text-xs text-text-secondary dark:text-text-secondary-dark"
+                                                            >
                                                                 {entry.changelog.summary}
                                                             </p>
                                                         ) : null}
                                                         {entry.errorMessage &&
                                                             statusKey === 'error' && (
-                                                                <p className="max-w-sm text-xs text-red-600 dark:text-red-400">
+                                                                <p
+                                                                    dir="auto"
+                                                                    className="max-w-sm text-xs text-red-600 dark:text-red-400"
+                                                                >
                                                                     {entry.errorMessage}
                                                                 </p>
                                                             )}
@@ -439,7 +450,7 @@ export function HistoryTable({ entries, locale }: HistoryTableProps) {
                                             )}
                                         </td>
                                         <td className={tdClass}>
-                                            {formatTokens(entry.metrics?.total_tokens_used)}
+                                            {formatTokens(entry.metrics?.total_tokens_used, locale)}
                                         </td>
                                         {/* <td className={tdClass}>{formatCost(entry.metrics?.total_cost)}</td> */}
                                     </tr>

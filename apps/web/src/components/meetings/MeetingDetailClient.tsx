@@ -176,7 +176,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
             {/* One step below the label: the value is the denser column
                 (timestamps, ids, the source pill), and `text-[11px]`
                 matches the chips it sits alongside. */}
-            <span className="min-w-0 truncate text-right text-[11px] font-medium text-text dark:text-text-dark">
+            <span className="min-w-0 truncate text-end text-[11px] font-medium text-text dark:text-text-dark">
                 {children}
             </span>
         </div>
@@ -479,7 +479,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                         href={ROUTES.DASHBOARD_MEMORY_MEETINGS}
                         className="inline-flex min-w-0 items-center gap-1 text-xs text-text-muted transition-colors hover:text-text dark:text-text-muted-dark dark:hover:text-text-dark"
                     >
-                        <ChevronLeft className="h-3.5 w-3.5 shrink-0" />
+                        <ChevronLeft className="h-3.5 w-3.5 shrink-0 rtl:rotate-180" />
                         <span className="truncate">{t('backToMeetings')}</span>
                     </Link>
 
@@ -611,6 +611,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
 
                         {hasTranscript && !editingTranscript ? (
                             <pre
+                                dir="auto"
                                 data-testid="meeting-transcript-body"
                                 className="max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-lg border border-border/50 bg-surface p-4 font-mono text-xs leading-relaxed text-text dark:border-border-dark/50 dark:bg-surface-dark dark:text-text-dark"
                             >
@@ -730,6 +731,7 @@ export function MeetingDetailClient({ meeting: initial, works = [] }: MeetingDet
                                 <ul className="space-y-1" data-testid="meeting-participants">
                                     {meeting.participants.map((p, i) => (
                                         <li
+                                            dir="auto"
                                             key={`${p.name}-${p.email ?? ''}-${i}`}
                                             className="truncate text-xs text-text dark:text-text-dark"
                                         >

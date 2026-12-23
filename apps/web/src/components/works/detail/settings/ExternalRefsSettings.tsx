@@ -156,7 +156,10 @@ export function ExternalRefsSettings() {
                                                 'border-border dark:border-border-dark',
                                             )}
                                         >
-                                            <span className="truncate font-mono text-xs text-text dark:text-text-dark">
+                                            <span
+                                                dir="auto"
+                                                className="truncate font-mono text-xs text-text dark:text-text-dark"
+                                            >
                                                 {entry}
                                             </span>
                                             <button
@@ -220,7 +223,7 @@ export function ExternalRefsSettings() {
                         disabled={pending || !dirty}
                         data-testid="external-refs-save"
                     >
-                        {pending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
+                        {pending && <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />}
                         {t('save')}
                     </Button>
                 </div>

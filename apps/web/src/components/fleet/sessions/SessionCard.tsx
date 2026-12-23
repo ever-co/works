@@ -105,7 +105,7 @@ export function SessionCard({
     const tint = sessionTint(session);
     const unread = isSessionUnread(session);
     const body = sessionCardBody(session);
-    const elapsed = sessionElapsedSlot(session, now);
+    const elapsed = sessionElapsedSlot(session, now, locale);
     const source = statusSourceNote(session);
     const providerName = t(`providers.${providerKey(session.provider)}`);
     const who =
@@ -192,7 +192,7 @@ export function SessionCard({
                         className="rounded-md border border-warning/50 bg-warning/10 px-2.5 py-1.5 text-text dark:text-text-dark space-y-1.5"
                         data-testid="fleet-session-card-attention"
                     >
-                        <p className="line-clamp-2 break-words">
+                        <p dir="auto" className="line-clamp-2 break-words">
                             {body.attention.prompt || t('card.needsYouNoPrompt')}
                         </p>
                         {answerBox}

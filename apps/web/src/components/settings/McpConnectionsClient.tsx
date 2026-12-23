@@ -333,7 +333,10 @@ export function McpConnectionsClient({ initial }: Props) {
                             <article key={row.id} className="p-4 flex items-start gap-3">
                                 <Plug className="w-4 h-4 mt-0.5 text-primary shrink-0" />
                                 <div className="min-w-0 flex-1">
-                                    <div className="text-sm text-text dark:text-text-dark truncate">
+                                    <div
+                                        dir="auto"
+                                        className="text-sm text-text dark:text-text-dark truncate"
+                                    >
                                         {row.name}{' '}
                                         {isResearchProviderId(row.source) && (
                                             <span className="text-xs text-text-muted dark:text-text-muted-dark">
@@ -351,7 +354,10 @@ export function McpConnectionsClient({ initial }: Props) {
                                             {t(`health.${healthLabelKey(health)}`)}
                                         </span>
                                     </div>
-                                    <div className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate">
+                                    <div
+                                        dir="auto"
+                                        className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate"
+                                    >
                                         {row.url}
                                     </div>
                                     <div className="mt-1 flex flex-wrap items-center gap-3 text-[11px] text-text-muted dark:text-text-muted-dark">

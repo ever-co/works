@@ -3,12 +3,14 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { browserApiFetch } from '@/lib/api/browser-api';
+import { useRunTriggerLabel } from '@/components/runs/RunOutcomeBadge';
+import type { AgentRunSessionStatus } from '@/lib/api/agents.shared';
 import { TerminalPane } from './TerminalPane';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 
 interface RunRow {
     id: string;
-    status: string;
+    status: AgentRunSessionStatus;
     triggerKind: string;
     createdAt: string;
     summary: string | null;
@@ -30,6 +32,8 @@ export function AgentTerminalClient({
     initialRunId: string | null;
 }) {
     const t = useTranslations('dashboard.terminal');
+    const tStatus = useTranslations('dashboard.agentsPage.sessions.status');
+    const triggerLabel = useRunTriggerLabel();
     const dateTimeText = useDateTimeText();
     const defaultRun = useMemo(() => {
         if (initialRunId && runs.some((r) => r.id === initialRunId)) return initialRunId;
@@ -95,7 +99,8 @@ export function AgentTerminalClient({
                 >
                     {runs.map((run) => (
                         <option key={run.id} value={run.id}>
-                            {dateTimeText(run.createdAt)} · {run.triggerKind} · {run.status}
+                            {dateTimeText(run.createdAt)} · {triggerLabel(run.triggerKind)} ·{' '}
+                            {tStatus(run.status)}
                         </option>
                     ))}
                 </select>
