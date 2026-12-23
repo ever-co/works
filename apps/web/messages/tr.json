@@ -1404,8 +1404,8 @@
             "actions": {
                 "accept": "Yap",
                 "viewWork": "Work’ü görüntüle",
-                "dismiss": "Kapat",
-                "dismissAria": "Bu fikri kapat",
+                "dismiss": "Reddet",
+                "dismissAria": "Bu fikri reddet",
                 "createAgent": "Fikir kapsamında yeni bir Ajan oluştur",
                 "refresh": "Daha fazla öner"
             },

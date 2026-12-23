@@ -11996,7 +11996,7 @@
                 "directory": "Um site de diretório com itens selecionados, busca, filtros e dados estruturados.",
                 "awesome-repo": "Um repositório do tipo awesome-list: índice em Markdown, links por categoria e metadados que podem ser atualizados.",
                 "knowledge-base": "Uma central de ajuda com guias práticos e artigos de referência, agrupados em seções.",
-                "repo": "Um repositório de código existente como Work — tarefas, metas e execuções da frota se vinculam a ele. Nada é gerado ou implantado.",
+                "repo": "Um repositório de código existente como Work: tarefas, objetivos e execuções da frota se vinculam a ele. Nada é gerado ou implantado.",
                 "app": "Execute e evolua qualquer repositório do GitHub — vincule-o ou faça um fork e depois escolha onde ele será executado.",
                 "store": "Um catálogo de produtos com preços, categorias e tags, em que cada produto leva à sua própria página. Ainda sem finalização de compra."
             },
