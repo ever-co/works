@@ -192,6 +192,41 @@ function importedParentId(
     return idsByOldSlug.get(parentSlug);
 }
 
+/** Remembers the new id of an imported Agent under its id in the account it came from. */
+function rememberImportedAgent(
+    agentIdsBySource: Map<string, string>,
+    envelope: { meta?: { sourceAgentId?: unknown } },
+    imported: { created?: { id?: unknown } } | undefined,
+): void {
+    const sourceId = envelope.meta?.sourceAgentId;
+    const newId = imported?.created?.id;
+    if (typeof sourceId !== 'string' || typeof newId !== 'string') {
+        return;
+    }
+    agentIdsBySource.set(sourceId, newId);
+}
+
+/** The new ids of a Task's Agent assignees that came in with the same file, each once. */
+function importedAgentAssignees(
+    task: ExportedTask,
+    agentIdsBySource: Map<string, string>,
+): string[] {
+    if (!Array.isArray(task.assignees)) {
+        return [];
+    }
+    const agentIds = new Set<string>();
+    for (const assignee of task.assignees) {
+        if (assignee?.type !== 'agent') {
+            continue;
+        }
+        const agentId = agentIdsBySource.get(assignee.identifier);
+        if (agentId) {
+            agentIds.add(agentId);
+        }
+    }
+    return [...agentIds];
+}
+
 @Injectable()
 export class AgentsSkillsTasksImportService {
     private readonly logger = new Logger(AgentsSkillsTasksImportService.name);
@@ -237,6 +272,9 @@ export class AgentsSkillsTasksImportService {
             tasks: { imported: 0, skipped: 0, errors: [] },
         };
 
+        // The Agents this file brought, by their id in the account they came from, so its
+        // Tasks can be assigned to them again.
+        const agentIdsBySource = new Map<string, string>();
         if (options.importAgents && tail.agents?.length) {
             for (const envelope of tail.agents) {
                 try {
@@ -244,6 +282,7 @@ export class AgentsSkillsTasksImportService {
                         onConflict: options.onConflictAgent ?? 'rename',
                     });
                     summary.agents.imported += 1;
+                    rememberImportedAgent(agentIdsBySource, envelope, imported);
                     // A part the Agent import left out is listed the way a Skill's
                     // unrestored invocation slug is: the Agent itself counts as imported.
                     for (const warning of imported.warnings) {
@@ -324,7 +363,7 @@ export class AgentsSkillsTasksImportService {
         }
 
         if (options.importTasks && tail.tasks?.length) {
-            await this.importTasks(userId, tail.tasks, summary);
+            await this.importTasks(userId, tail.tasks, summary, agentIdsBySource);
         }
 
         return summary;
@@ -334,6 +373,7 @@ export class AgentsSkillsTasksImportService {
         userId: string,
         tasks: ExportedTask[],
         summary: AgentsSkillsTasksImportSummary,
+        agentIdsBySource: Map<string, string>,
     ): Promise<void> {
         // v1: ignore scope cross-refs. The importer creates each Task at
         // tenant scope (no missionId/ideaId/workId); parent-task pointers
@@ -404,6 +444,7 @@ export class AgentsSkillsTasksImportService {
             }
         }
         await this.linkParents(userId, createdTasks);
+        await this.assignImportedAgents(userId, createdTasks, agentIdsBySource);
         await this.keepFinishTimes(createdTasks);
         summary.tasks.leftBehind = taskLossLines(createdTasks.map((created) => created.imported));
     }
@@ -432,6 +473,35 @@ export class AgentsSkillsTasksImportService {
                 this.logger.warn(
                     `Imported Task ${created.id} was not put under its parent: ${msg}`,
                 );
+            }
+        }
+    }
+
+    /**
+     * Assigns each imported Task to the Agents it had that came in with the same file,
+     * through the usual assignment, which notifies no one for an Agent and starts no run: a
+     * Task in the backlog or finished is not picked up. A person assignee stays listed.
+     */
+    private async assignImportedAgents(
+        userId: string,
+        createdTasks: CreatedTask[],
+        agentIdsBySource: Map<string, string>,
+    ): Promise<void> {
+        if (agentIdsBySource.size === 0) {
+            return;
+        }
+        for (const created of createdTasks) {
+            for (const agentId of importedAgentAssignees(created.imported.task, agentIdsBySource)) {
+                created.changedAfterCreate = true;
+                try {
+                    await this.tasksService.addAssignee(userId, created.id, 'agent', agentId);
+                    created.restored.assignees += 1;
+                } catch (err) {
+                    const msg = err instanceof Error ? err.message : String(err);
+                    this.logger.warn(
+                        `Imported Task ${created.id} was not assigned to ${agentId}: ${msg}`,
+                    );
+                }
             }
         }
     }

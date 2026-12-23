@@ -8,7 +8,7 @@ import type {
 } from './agents-skills-tasks-types';
 
 /** An import that gives back what a Task of the file carried. */
-describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
+describe('AgentsSkillsTasksImportService: restoring Tasks', () => {
     interface Bound {
         taskRows?: boolean;
         taskChat?: boolean;
@@ -37,6 +37,7 @@ describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
                 },
             ),
             update: jest.fn(async () => ({})),
+            addAssignee: jest.fn(async () => ({})),
         };
         const taskRows = { restoreFinishTime: jest.fn(async () => undefined) };
         const taskChat = { insertMany: jest.fn(async (rows: unknown[]) => rows.length) };
@@ -50,7 +51,7 @@ describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
             bound.taskRows ? (taskRows as any) : undefined,
             bound.taskChat ? (taskChat as any) : undefined,
         );
-        return { svc, tasksService, taskRows, taskChat };
+        return { svc, agentExport, tasksService, taskRows, taskChat };
     }
 
     function makeTask(overrides: Partial<ExportedTask> = {}): ExportedTask {
@@ -277,6 +278,43 @@ describe('AgentsSkillsTasksImportService — restoring Tasks', () => {
 
         expect(tasksService.update).not.toHaveBeenCalled();
         expect(summary.tasks.leftBehind).toEqual(['Task T-1: imported without its parent Task']);
+    });
+
+    it('assigns a Task again to an Agent that came in with the same file', async () => {
+        const { svc, agentExport, tasksService } = makeSvc();
+        agentExport.importOne.mockResolvedValue({ created: { id: 'a-new-1' }, warnings: [] });
+        const tail = {
+            agents: [{ meta: { sourceAgentId: 'a-old-1' }, identity: { slug: 'scout' } }],
+            tasks: [
+                makeTask({
+                    assignees: [
+                        { type: 'agent', identifier: 'a-old-1' },
+                        { type: 'user', identifier: 'u-old-2' },
+                    ],
+                }),
+            ],
+        } as unknown as AccountExportV2Tail;
+
+        const summary = await svc.importTail('u1', tail, { importAgents: true, importTasks: true });
+
+        expect(tasksService.addAssignee).toHaveBeenCalledTimes(1);
+        expect(tasksService.addAssignee).toHaveBeenCalledWith('u1', 't-new-1', 'agent', 'a-new-1');
+        expect(summary.tasks.leftBehind).toEqual([
+            'Task T-1: imported without 1 of its 2 assignees',
+        ]);
+    });
+
+    it('assigns no Agent the file did not bring', async () => {
+        const { svc, tasksService } = makeSvc();
+
+        const summary = await svc.importTail(
+            'u1',
+            tailOf([makeTask({ assignees: [{ type: 'agent', identifier: 'a-old-9' }] })]),
+            { importTasks: true },
+        );
+
+        expect(tasksService.addAssignee).not.toHaveBeenCalled();
+        expect(summary.tasks.leftBehind).toEqual(['Task T-1: imported without its assignee']);
     });
 
     it('starts a done Task in the backlog when its finish time cannot be written', async () => {
