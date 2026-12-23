@@ -12,7 +12,6 @@ const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f
 // this result shape stays module-private (the client consumes it structurally).
 interface StartAnonymousResult {
     success: boolean;
-    error?: string;
     reason?: 'throttled' | 'captcha' | 'error';
     userId?: string;
 }
@@ -39,21 +38,18 @@ export async function startAnonymousOnboarding(input: {
                 return {
                     success: false,
                     reason: 'throttled',
-                    error: 'Too many attempts — please try again shortly.',
                 };
             }
             if (error.statusCode === 400) {
                 return {
                     success: false,
                     reason: 'captcha',
-                    error: 'We couldn’t verify your browser. Please sign up to continue.',
                 };
             }
         }
         return {
             success: false,
             reason: 'error',
-            error: 'Could not start a guest session. Please sign up to continue.',
         };
     }
 }

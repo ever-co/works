@@ -216,6 +216,7 @@ describeAreaStrings({
         'ports.live': ['de', 'nl'],
         'ports.preview.live': ['de', 'nl'],
         'ports.servers.title': ['nl'],
+        'docker.internalPort': ['id'],
         'docker.tabs.containers': ['nl'],
         'docker.tabs.images': ['de', 'fr', 'nl'],
         'docker.logs': ['nl', 'pt'],

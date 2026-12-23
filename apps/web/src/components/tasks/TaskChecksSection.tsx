@@ -7,6 +7,7 @@ import type { TaskAcceptanceCheck, TaskCheckResult } from '@ever-works/contracts
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { cn } from '@/lib/utils/cn';
+import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import type { Task } from '@/lib/api/tasks';
 import type { AgentRunSession } from '@/lib/api/agents.shared';
 import { updateTaskAction } from '@/app/actions/tasks';
@@ -59,13 +60,13 @@ export function countFailedRequired(
     ).length;
 }
 
-function formatDuration(ms: number): string {
+function formatDuration(ms: number, unitText: DurationUnitText): string {
     if (!Number.isFinite(ms) || ms < 0) return '—';
-    if (ms < 1000) return `${Math.round(ms)}ms`;
+    if (ms < 1000) return unitText(ms, 'millisecond');
     const seconds = ms / 1000;
-    if (seconds < 60) return `${seconds.toFixed(1)}s`;
+    if (seconds < 60) return unitText(seconds, 'second', { fraction: 1 });
     const minutes = Math.floor(seconds / 60);
-    return `${minutes}m ${Math.round(seconds % 60)}s`;
+    return `${unitText(minutes, 'minute')} ${unitText(seconds % 60, 'second')}`;
 }
 
 function CheckRow({
@@ -77,6 +78,7 @@ function CheckRow({
 }) {
     const t = useTranslations('dashboard.tasksPage.checks');
     const tEditor = useTranslations('dashboard.tasksPage.checksEditor');
+    const unitText = useDurationUnitText();
     const [logOpen, setLogOpen] = useState(false);
     const hasLog = Boolean(result?.logTail);
 
@@ -136,7 +138,7 @@ function CheckRow({
                             {t('exit', { code: result.exitCode ?? '—' })}
                         </span>
                         <span className="text-[10px] font-mono text-text-muted shrink-0">
-                            {formatDuration(result.durationMs)}
+                            {formatDuration(result.durationMs, unitText)}
                         </span>
                     </>
                 ) : (

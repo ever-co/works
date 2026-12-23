@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useTransition } from 'react';
 import { ArrowRight, Gauge, Star, Trash2, TriangleAlertIcon } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
@@ -92,6 +92,7 @@ export function MissionGoalsPanel({
     attachableGoals,
 }: MissionGoalsPanelProps) {
     const t = useTranslations('dashboard.missionDetail.goals');
+    const locale = useLocale();
 
     const [links, setLinks] = useState<ReadonlyArray<MissionGoalLinkDto>>(initialLinks);
     const [pending, startTransition] = useTransition();
@@ -231,6 +232,7 @@ export function MissionGoalsPanel({
                                         <span className="block truncate text-[11px] text-text-muted dark:text-text-muted-dark tabular-nums">
                                             {formatMetricValue(
                                                 l.goal.currentValue,
+                                                locale,
                                                 l.goal.unit ?? undefined,
                                             )}
                                             {' / '}
@@ -239,6 +241,7 @@ export function MissionGoalsPanel({
                                                 : '—'}{' '}
                                             {formatMetricValue(
                                                 l.goal.targetValue,
+                                                locale,
                                                 l.goal.unit ?? undefined,
                                             )}
                                         </span>

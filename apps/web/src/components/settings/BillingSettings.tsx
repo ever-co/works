@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useState, useTransition } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
     AlertCircle,
@@ -261,6 +261,8 @@ export function BillingSettings({
 }: BillingSettingsProps) {
     const t = useTranslations('dashboard.settings.billing');
     const dateTimeText = useDateTimeText();
+    const locale = useLocale();
+    const countText = useCallback((count: number) => count.toLocaleString(locale), [locale]);
     const [isPending, startTransition] = useTransition();
 
     const subscriptionsEnabled = initialPlans?.enabled ?? initialPlan?.enabled ?? false;
@@ -385,7 +387,7 @@ export function BillingSettings({
         // The input's `max` only bounds its spinner (it is in no form), so a
         // typed 15000 reached the API, whose `@Max` answered a generic 400.
         if (Math.round(wanted) > MAX_SEATS) {
-            toast.error(t('seats.tooMany', { max: MAX_SEATS.toLocaleString('en-US') }));
+            toast.error(t('seats.tooMany', { max: countText(MAX_SEATS) }));
             return;
         }
         setSeatsSaving(true);
@@ -401,7 +403,7 @@ export function BillingSettings({
         } finally {
             setSeatsSaving(false);
         }
-    }, [seatsInput, t]);
+    }, [seatsInput, countText, t]);
 
     const invoices = initialInvoices?.invoices ?? [];
     const paymentMethodLabel = formatPaymentMethod(overview?.paymentMethod ?? null);
@@ -1138,7 +1140,7 @@ export function BillingSettings({
                                         )}
                                     >
                                         <p className="text-sm font-semibold text-text dark:text-text-dark">
-                                            {pack.credits.toLocaleString('en-US')}
+                                            {countText(pack.credits)}
                                         </p>
                                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                                             {t('credits.packPrice', {
@@ -1261,7 +1263,7 @@ export function BillingSettings({
                                 >
                                     {packs.map((pack) => (
                                         <option key={pack.id} value={pack.id}>
-                                            {pack.credits.toLocaleString('en-US')} —{' '}
+                                            {countText(pack.credits)} —{' '}
                                             {formatCreditsAsDollars(pack.priceCents, pack.currency)}
                                         </option>
                                     ))}
@@ -1300,21 +1302,21 @@ export function BillingSettings({
                             data-testid="billing-seats-usage"
                         >
                             {seats.allowance === null
-                                ? t('seats.unlimited', { used: seats.used.toLocaleString('en-US') })
+                                ? t('seats.unlimited', { used: countText(seats.used) })
                                 : t('seats.usage', {
-                                      used: seats.used.toLocaleString('en-US'),
-                                      allowance: seats.allowance.toLocaleString('en-US'),
+                                      used: countText(seats.used),
+                                      allowance: countText(seats.allowance),
                                   })}
                         </p>
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                             {t('seats.breakdown', {
-                                members: seats.members.toLocaleString('en-US'),
-                                agents: seats.agents.toLocaleString('en-US'),
+                                members: countText(seats.members),
+                                agents: countText(seats.agents),
                             })}
                             {seats.included !== null
                                 ? ` · ${t('seats.included', {
-                                      included: seats.included.toLocaleString('en-US'),
-                                      purchased: seats.purchased.toLocaleString('en-US'),
+                                      included: countText(seats.included),
+                                      purchased: countText(seats.purchased),
                                   })}`
                                 : ''}
                         </p>
@@ -1415,8 +1417,8 @@ export function BillingSettings({
                                 data-testid="billing-payg-cycle"
                             >
                                 {t('payg.thisCycle', {
-                                    used: payg.cycleUsedCredits.toLocaleString('en-US'),
-                                    cap: payg.monthlyCapCredits.toLocaleString('en-US'),
+                                    used: countText(payg.cycleUsedCredits),
+                                    cap: countText(payg.monthlyCapCredits),
                                     estimate: formatCreditsAsDollars(payg.cycleEstimateCents),
                                 })}
                                 {paygPeriodEndLabel
@@ -1451,8 +1453,8 @@ export function BillingSettings({
                         <p className="text-xs text-text-muted dark:text-text-muted-dark">
                             {t('payg.capHint')}{' '}
                             {t('payg.capRange', {
-                                min: payg.minMonthlyCapCredits.toLocaleString('en-US'),
-                                max: payg.maxMonthlyCapCredits.toLocaleString('en-US'),
+                                min: countText(payg.minMonthlyCapCredits),
+                                max: countText(payg.maxMonthlyCapCredits),
                             })}
                         </p>
                         <div>
@@ -1470,11 +1472,11 @@ export function BillingSettings({
                                         <li key={`${tier.upTo ?? 'inf'}-${tier.centsPerCredit}`}>
                                             {tier.upTo === null
                                                 ? t('payg.tierRowOpen', {
-                                                      from: from.toLocaleString('en-US'),
+                                                      from: countText(from),
                                                   })
                                                 : t('payg.tierRow', {
-                                                      from: from.toLocaleString('en-US'),
-                                                      to: tier.upTo.toLocaleString('en-US'),
+                                                      from: countText(from),
+                                                      to: countText(tier.upTo),
                                                   })}
                                             {' — '}
                                             {t('payg.perCredit', {

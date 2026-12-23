@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import type { OnboardingCardBadge } from '@ever-works/contracts/api';
@@ -14,15 +15,8 @@ export interface ChoiceCardProps {
     readonly onSelect: () => void;
 }
 
-const BADGE_LABEL: Record<OnboardingCardBadge, string> = {
-    default: 'Default',
-    byok: 'BYOK',
-    planned: 'Coming soon',
-};
-
 const BADGE_CLASSES: Record<OnboardingCardBadge, string> = {
-    default:
-        'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-foreground border-primary/30',
+    default: 'bg-primary/10 text-primary dark:bg-primary/20 border-primary/30',
     byok: 'bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark border-border dark:border-border-dark',
     planned: 'bg-warning/10 text-warning border-warning/30 dark:bg-warning/20',
 };
@@ -42,6 +36,7 @@ export function ChoiceCard({
     icon,
     onSelect,
 }: ChoiceCardProps) {
+    const t = useTranslations('onboarding.setup.badges');
     const disabled = !available;
 
     return (
@@ -51,7 +46,7 @@ export function ChoiceCard({
             disabled={disabled}
             aria-pressed={selected}
             className={cn(
-                'group relative w-full text-left rounded-xl border bg-surface dark:bg-surface-dark p-4 transition-all',
+                'group relative w-full text-start rounded-xl border bg-surface dark:bg-surface-dark p-4 transition-all',
                 'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                 disabled
                     ? 'opacity-60 cursor-not-allowed border-border dark:border-border-dark'
@@ -67,9 +62,9 @@ export function ChoiceCard({
                         {icon}
                     </div>
                 ) : null}
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 break-words">
                     <div className="flex items-center justify-between gap-2">
-                        <h4 className="text-sm font-semibold text-text dark:text-text-dark truncate">
+                        <h4 className="min-w-0 text-sm font-semibold text-text dark:text-text-dark">
                             {title}
                         </h4>
                         {selected ? (
@@ -91,7 +86,7 @@ export function ChoiceCard({
                                         BADGE_CLASSES[badge],
                                     )}
                                 >
-                                    {BADGE_LABEL[badge]}
+                                    {t(badge)}
                                 </span>
                             ))}
                         </div>

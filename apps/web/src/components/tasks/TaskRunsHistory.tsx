@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { ScrollText } from 'lucide-react';
 import { useDateTimeText } from '@/components/ui/show-datetime';
 import { cn } from '@/lib/utils/cn';
+import { useDurationUnitText, type DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import {
@@ -45,13 +46,16 @@ export function formatTokens(total: number | null | undefined): string | null {
 }
 
 /** "1m 12s" / "820ms" — compact, never a bare millisecond count in the UI. */
-export function formatDuration(ms: number | null | undefined): string | null {
+export function formatDuration(
+    ms: number | null | undefined,
+    unitText: DurationUnitText,
+): string | null {
     if (ms == null || !Number.isFinite(ms) || ms < 0) return null;
-    if (ms < 1000) return `${Math.round(ms)}ms`;
+    if (ms < 1000) return unitText(ms, 'millisecond');
     const seconds = Math.round(ms / 1000);
-    if (seconds < 60) return `${seconds}s`;
+    if (seconds < 60) return unitText(seconds, 'second');
     const minutes = Math.floor(seconds / 60);
-    return `${minutes}m ${seconds % 60}s`;
+    return `${unitText(minutes, 'minute')} ${unitText(seconds % 60, 'second')}`;
 }
 
 /**
@@ -77,8 +81,9 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
     // Slice AU (review): the parked chip reuses the run controls' own strings.
     const t = useTranslations('dashboard.tasksPage.detail.runControls');
     const dateTimeText = useDateTimeText();
+    const unitText = useDurationUnitText();
     const tokens = formatTokens(run.totalTokens);
-    const duration = formatDuration(run.durationMs);
+    const duration = formatDuration(run.durationMs, unitText);
     const started = run.startedAt ?? run.createdAt;
 
     return (

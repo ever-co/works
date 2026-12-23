@@ -90,7 +90,7 @@ export function SessionHeader({
                 className="inline-flex items-center gap-1 text-sm text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                 data-testid="fleet-session-back"
             >
-                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+                <ArrowLeft className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
                 {nodeName} · {t('detail.back')}
             </Link>
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -101,6 +101,7 @@ export function SessionHeader({
                             <span
                                 className="truncate"
                                 title={session.title}
+                                dir="auto"
                                 data-testid="fleet-session-title"
                             >
                                 {session.title}
@@ -127,7 +128,7 @@ export function SessionHeader({
                         <span>{t(`providers.${providerKey(session.provider)}`)}</span>
                         <span className="inline-flex items-center gap-1 min-w-0">
                             <Folder className="w-3 h-3" aria-hidden="true" />
-                            <span className="truncate font-mono" title={session.cwd}>
+                            <span dir="ltr" className="truncate font-mono" title={session.cwd}>
                                 {session.cwd}
                             </span>
                         </span>

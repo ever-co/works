@@ -165,7 +165,7 @@ export function SessionActionsMenu({
                 data-testid="fleet-session-actions-button"
             >
                 {t('button')}
-                <ChevronDown className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
+                <ChevronDown className="w-3.5 h-3.5 ms-1" aria-hidden="true" />
             </Button>
             {open ? (
                 <div
@@ -206,7 +206,7 @@ export function SessionActionsMenu({
                             disabled={disabled !== null}
                             onClick={() => pick(action)}
                             className={cn(
-                                'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm',
+                                'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm',
                                 'hover:bg-card-hover dark:hover:bg-card-hover-dark',
                                 disabled && 'opacity-50 cursor-not-allowed',
                             )}

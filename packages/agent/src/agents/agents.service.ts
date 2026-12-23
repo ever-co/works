@@ -80,6 +80,13 @@ import { ActivityActionType, ActivityStatus } from '../entities/activity-log.typ
 const SHA256_RE = /^[0-9a-f]{64}$/i;
 const SUPPORTED_AGENT_TARGET_TYPES = new Set(['mission', 'idea', 'work', 'wildcard']);
 
+/** What a pause answers: the Agent, marked when it was paused already. */
+export type AgentPauseResult = AgentDto & { alreadyPaused?: boolean };
+
+function alreadyPausedResult(agent: Agent): AgentPauseResult {
+    return { ...toAgentDto(agent), alreadyPaused: true };
+}
+
 /**
  * Create-Agent input — writable subset of the entity. Validation
  * lives at the controller DTO layer (`CreateAgentDto` in apps/api).
@@ -1348,8 +1355,31 @@ export class AgentsService {
         return this.agents.findStatusRows(userId, ids, ownershipScope);
     }
 
-    async pause(userId: string, id: string, ownershipScope?: OwnershipScope): Promise<AgentDto> {
-        return this.transition(userId, id, AgentStatus.PAUSED, ownershipScope);
+    /**
+     * Pausing an Agent that is already paused, from a stale tab or a double
+     * click, changes nothing and is no error: the Agent comes back as it is,
+     * marked `alreadyPaused`, with the first pause's reason and note.
+     */
+    async pause(
+        userId: string,
+        id: string,
+        ownershipScope?: OwnershipScope,
+    ): Promise<AgentPauseResult> {
+        const agent = await this.requireOwned(userId, id, ownershipScope);
+        if (agent.status === AgentStatus.PAUSED) {
+            return alreadyPausedResult(agent);
+        }
+        try {
+            return await this.transition(userId, id, AgentStatus.PAUSED, ownershipScope);
+        } catch (err) {
+            // Another pause landed between this one's read and its write.
+            const lostTheRace =
+                err instanceof BadRequestException || err instanceof ConflictException;
+            if (!lostTheRace) throw err;
+            const current = await this.requireOwned(userId, id, ownershipScope);
+            if (current.status !== AgentStatus.PAUSED) throw err;
+            return alreadyPausedResult(current);
+        }
     }
 
     async resume(userId: string, id: string, ownershipScope?: OwnershipScope): Promise<AgentDto> {

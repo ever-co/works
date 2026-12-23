@@ -955,7 +955,9 @@ export class AgentsController {
     @ApiOperation({
         summary:
             'Pause an Agent (ACTIVE, RUNNING or ERROR → PAUSED). A run in progress ' +
-            'finishes first. Optional body records why. A paused Agent picks up ' +
+            'finishes first. Optional body records why. Pausing an Agent that is already ' +
+            'paused changes nothing and answers 200 with `alreadyPaused: true`. ' +
+            'A paused Agent picks up ' +
             'nothing new: scheduled runs, assigned tasks, chat replies and delegated ' +
             'work are all held until it resumes.',
     })
@@ -965,7 +967,7 @@ export class AgentsController {
         @CurrentUser() auth: AuthenticatedUser,
         @Param('id', ParseUUIDPipe) id: string,
         @Body() body?: PauseAgentDto,
-    ): Promise<AgentDto & { heldCount?: number; inFlightCount?: number }> {
+    ): Promise<AgentDto & { alreadyPaused?: boolean; heldCount?: number; inFlightCount?: number }> {
         const note = typeof body?.note === 'string' ? body.note.trim() : '';
         if (note && containsSecret(note)) {
             // 🛑 The value is never echoed back — naming the field is
@@ -977,12 +979,13 @@ export class AgentsController {
         }
 
         const dto = await this.service.pause(auth.userId, id, this.scopeContext?.getScope());
+        const alreadyPaused = dto.alreadyPaused === true;
 
         // Record WHY. A second pause on an already-paused agent (a stale
         // tab, a double click) is a no-op that preserves the first note,
         // time and author — and writes no second activity row.
-        let wrote = true;
-        if (this.halt) {
+        let wrote = !alreadyPaused;
+        if (this.halt && !alreadyPaused) {
             const result = await this.halt.halt(id, AgentHaltReason.USER, {
                 note: note || null,
                 byUserId: auth.userId,

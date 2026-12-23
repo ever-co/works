@@ -61,7 +61,11 @@ export default function ServersBlock({ nodes }: FleetOverviewBlockProps) {
             {web.slice(0, SERVERS_SHOWN).map((port, index) => (
                 <span key={port.port} className="flex items-center gap-1">
                     {index > 0 && <span aria-hidden>·</span>}
-                    <Link href={`${portsTab}&port=${port.port}`} className="hover:underline">
+                    <Link
+                        href={`${portsTab}&port=${port.port}`}
+                        dir="ltr"
+                        className="hover:underline"
+                    >
                         {index === 0 ? `localhost:${port.port}` : port.port}
                         {port.web?.title ? ` "${port.web.title}"` : ''} {port.web?.status}
                     </Link>
@@ -73,8 +77,8 @@ export default function ServersBlock({ nodes }: FleetOverviewBlockProps) {
                     {t('otherPorts', { count: groups.other.length })}
                 </span>
             )}
-            <Link href={portsTab} className="ml-auto" aria-label={t('open')}>
-                <ArrowRight className="h-4 w-4" aria-hidden />
+            <Link href={portsTab} className="ms-auto" aria-label={t('open')}>
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
             </Link>
         </section>
     );
