@@ -87,13 +87,18 @@ describe('the report tools', () => {
         });
     });
 
-    it('tell the model which fields a list has when it asks for another one', async () => {
-        answerWith([{ id: 'n-1', userId: 'u-1', isRead: true, category: 'task' }]);
-        const answer = await build(buildReportTools('de'), 'notifications', 'priority');
-        expect(answer.artifact).toBeUndefined();
-        expect(answer.error).toBe('Anfrage fehlgeschlagen');
-        expect(answer.hint).toBe('The list has no "priority". Group by one of: isRead, category.');
-    });
+    it.each(['priority', 'constructor'])(
+        'tell the model which fields a list has when it asks for %s',
+        async (field) => {
+            answerWith([{ id: 'n-1', userId: 'u-1', isRead: true, category: 'task' }]);
+            const answer = await build(buildReportTools('de'), 'notifications', field);
+            expect(answer.artifact).toBeUndefined();
+            expect(answer.error).toBe('Anfrage fehlgeschlagen');
+            expect(answer.hint).toBe(
+                `The list has no "${field}". Group by one of: isRead, category.`,
+            );
+        },
+    );
 
     it('ask for the Work in the language of the page and tell the model what is missing', async () => {
         const tools = buildReportTools('de');

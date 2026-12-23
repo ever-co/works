@@ -1214,7 +1214,7 @@ const createBuildReport = (loadTexts: LoadTexts) =>
                 return { success: false, error: res.error ?? texts.problem('failed') };
             const rows = reportRows(src.path, res.data);
             if (!rows.length) return { success: false, error: texts.problem('noData') };
-            const isSent = rows.some((row) => row[groupBy] !== undefined);
+            const isSent = rows.some((row) => Object.hasOwn(row, groupBy));
             if (!isSent) {
                 return {
                     success: false,

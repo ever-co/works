@@ -61,6 +61,16 @@ describe('createReportTexts', () => {
         }
     });
 
+    it.each(LOCALES)('has a word for every value and every way of grouping in %s', (locale) => {
+        const wordsOf = (language: string) => {
+            const { values, how } = localeMessages(language).dashboard.aiChat.reports;
+            return { ...values, ...how };
+        };
+        const words = wordsOf(locale);
+        expect(Object.keys(words)).toEqual(Object.keys(wordsOf('en')));
+        expect(Object.values(words)).not.toContain('');
+    });
+
     it('leaves a value without a word readable', () => {
         expect(german.value('agents', 'modelId', 'gpt-5_mini')).toBe('Gpt 5 Mini');
         expect(german.value('agents', 'status', 'constructor')).toBe('Constructor');
