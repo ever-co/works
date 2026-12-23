@@ -62,7 +62,7 @@
         "@nestjs/typeorm": "^11.0.3",
         "@scalar/nestjs-api-reference": "^1.2.47",
         "@trigger.dev/sdk": "^4.9.3",
-        "axios": "^1.22.0",
+        "axios": "^1.23.0",
         "bcrypt": "^6.0.0",
         "better-auth": "^1.7.29",
         "better-sqlite3": "^13.2.0",
