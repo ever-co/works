@@ -37,6 +37,7 @@ import { TaskDeliveryChips } from './TaskDeliveryChips';
 import { TaskPrPill } from './TaskPrPill';
 import { TaskDueChip } from './TaskDueChip';
 import { TaskDiffSheet } from './TaskDiffSheet';
+import { MoveTaskMenu } from './MoveTaskMenu';
 import { RunWithAgentMenu } from './RunWithAgentMenu';
 import { isRunRefused } from './run-refusal';
 import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
@@ -228,7 +229,6 @@ function TaskKanbanCard({
 }) {
     const t = useTranslations('dashboard.tasksPage');
     const dateTimeText = useDateTimeText();
-    const [menuOpen, setMenuOpen] = useState(false);
     const [pending, startTransition] = useTransition();
     const [dragging, setDragging] = useState(false);
     // Kanban M6 — diff sheet, one per card, opened from the ± affordance.
@@ -264,6 +264,8 @@ function TaskKanbanCard({
                 const target = e.target as HTMLElement | null;
                 const tag = target?.tagName;
                 if (tag === 'INPUT' || tag === 'TEXTAREA' || target?.isContentEditable) return;
+                // A letter typed in the open move menu looks for a status there.
+                if (target?.closest('[role="menu"]')) return;
                 e.preventDefault();
                 runButtonRef.current
                     ?.querySelector<HTMLButtonElement>('[data-testid="task-run-button"]')
@@ -375,35 +377,12 @@ function TaskKanbanCard({
                 line of its own; the move menu counts as wide as its longest word before that. */}
             <div className="relative flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pt-2 border-t border-border dark:border-border-dark mt-auto">
                 {targets.length > 0 ? (
-                    <div className="relative grow basis-[min-content]">
-                        <button
-                            type="button"
-                            onClick={() => setMenuOpen((v) => !v)}
-                            className="text-[10px] text-text-muted hover:text-primary underline"
-                            aria-expanded={menuOpen}
-                        >
-                            {t('board.moveTo')}
-                        </button>
-                        {menuOpen && (
-                            <ul className="absolute bottom-full start-0 mb-1 flex flex-col gap-0.5 z-10 bg-card dark:bg-card-primary-dark border border-border/60 dark:border-border-dark/60 rounded-md p-1 shadow-sm min-w-[110px]">
-                                {targets.map((to) => (
-                                    <li key={to}>
-                                        <button
-                                            type="button"
-                                            disabled={pending}
-                                            data-status={to}
-                                            onClick={() => {
-                                                startTransition(() => onMove(to));
-                                                setMenuOpen(false);
-                                            }}
-                                            className="w-full text-left text-[10px] px-2 py-1 rounded hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark hover:text-primary disabled:opacity-50"
-                                        >
-                                            {t(`status.${to}`)}
-                                        </button>
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
+                    <div className="grow basis-[min-content]">
+                        <MoveTaskMenu
+                            targets={targets}
+                            disabled={pending}
+                            onMove={(to) => startTransition(() => onMove(to))}
+                        />
                     </div>
                 ) : (
                     <span />

@@ -58,7 +58,10 @@ export function GoalResultsPanel({ sessions }: { sessions: GoalSession[] }) {
                     </Link>
                 </div>
             </div>
-            <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark">
+            <pre
+                dir="auto"
+                className="mt-3 whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-text-secondary dark:text-text-secondary-dark"
+            >
                 {latest.summary}
             </pre>
         </section>

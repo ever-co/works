@@ -380,7 +380,7 @@ export function AgentComputerClient({
                     href={ROUTES.DASHBOARD_AGENT(agentId)}
                     className="inline-flex items-center gap-1 text-sm text-text-secondary hover:text-text dark:text-text-secondary-dark"
                 >
-                    <ArrowLeft className="h-4 w-4" aria-hidden />
+                    <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden />
                     {t('backToAgent', { agent: agentName })}
                 </Link>
                 <h2 className="inline-flex items-center gap-2 text-lg font-semibold text-text dark:text-text-dark">

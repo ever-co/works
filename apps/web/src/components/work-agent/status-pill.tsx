@@ -20,16 +20,23 @@ export const STATUS_STYLES: Record<string, string> = {
     failed: 'bg-danger/10 text-danger border-danger/20',
 };
 
-export function StatusPill({ status }: { status: string }) {
+/** The translated word for each status a pill can show. */
+export type StatusLabels = Partial<Record<string, string>>;
+
+/** A status without a word in `labels` is shown as it is stored. */
+export function StatusPill({ status, labels = {} }: { status: string; labels?: StatusLabels }) {
+    const label = labels[status];
+
     return (
         <span
             className={cn(
-                'shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-normal capitalize',
+                'shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-normal',
+                !label && 'capitalize',
                 STATUS_STYLES[status] ??
                     'bg-surface-secondary dark:bg-surface-secondary/4 text-text-muted border-border/70',
             )}
         >
-            {status.replaceAll('-', ' ')}
+            {label ?? status.replaceAll('-', ' ')}
         </span>
     );
 }

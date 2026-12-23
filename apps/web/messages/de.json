@@ -1573,7 +1573,13 @@
             "menu": {
                 "chat": "Darüber chatten"
             },
-            "loadFailed": "Die Missionen konnten nicht geladen werden."
+            "loadFailed": "Die Missionen konnten nicht geladen werden.",
+            "statuses": {
+                "active": "Aktiv",
+                "paused": "Pausiert",
+                "completed": "Abgeschlossen",
+                "failed": "Fehlgeschlagen"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5233,7 +5239,7 @@
                     "inProgress": "In Bearbeitung",
                     "completed": "Abgeschlossen",
                     "failed": "Fehlgeschlagen",
-                    "cancelled": "Storniert"
+                    "cancelled": "Abgebrochen"
                 }
             },
             "actions": {
@@ -5670,6 +5676,20 @@
                     "goalError": "Build-Anfrage konnte nicht in die Warteschlange eingereiht werden",
                     "goalCanceled": "Build-Anfrage des Work-Agenten abgebrochen",
                     "cancelError": "Build-Anfrage konnte nicht abgebrochen werden"
+                },
+                "statuses": {
+                    "pending": "Ausstehend",
+                    "queued": "In Warteschlange",
+                    "planning": "Wird geplant",
+                    "researching": "Wird recherchiert",
+                    "generating": "Wird generiert",
+                    "writing": "Wird geschrieben",
+                    "running": "Läuft",
+                    "waiting-for-approval": "Wartet auf Genehmigung",
+                    "completed": "Abgeschlossen",
+                    "canceled": "Abgebrochen",
+                    "rejected": "Abgelehnt",
+                    "failed": "Fehlgeschlagen"
                 }
             },
             "data": {
@@ -6629,6 +6649,7 @@
                     "saved": "Fleet-Kostenobergrenze gespeichert",
                     "cleared": "Fleet-Kostenobergrenze gelöscht",
                     "invalid": "Geben Sie einen positiven Dollarbetrag bis 100000 ein oder lassen Sie das Feld leer",
+                    "whichAmount": "Welchen Betrag meinen Sie?",
                     "nodeTitle": "Tägliche Kostenobergrenze für diesen Node",
                     "nodeHint": "Modellausgaben, die dieser Node pro UTC-Tag melden darf, in USD. Wird sie überschritten, wird dieser Node für den Rest des Tages entleert; nach Mitternacht UTC geht er von selbst wieder in Betrieb, sofern Sie ihn nicht selbst deaktiviert haben. Ein leeres Feld übernimmt den Standard der Bereitstellung. Eine Obergrenze auf einem Node, dessen CLI keinen Preis meldet (Codex), wirkt restriktiv: Bereits der erste Abschluss entleert ihn.",
                     "nodeInherit": "Übernimmt den Standard der Bereitstellung",
@@ -12078,6 +12099,99 @@
                     "subtitle": "Übernehmen Sie ein Work, das Sie bereits haben: Repository, Einträge und Anbietereinstellungen.",
                     "cta": "Jetzt importieren"
                 }
+            },
+            "exampleHint": "z. B. „{example}“",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Die besten KI-Coding-Assistenten auswählen und die Liste jede Woche aktualisieren",
+                    "climateTech": "Ein Verzeichnis von Klimatech-Unternehmen pflegen, die Remote-Arbeit ermöglichen",
+                    "mcpServers": "Jede Woche neue MCP-Server erfassen und die herausragenden markieren",
+                    "observability": "Jeden Monat einen neuen Vergleich von Open-Source-Observability-Tools für Investoren veröffentlichen",
+                    "eslintRules": "Eine Awesome-Liste mit TypeScript-ESLint-Regeln auf dem Stand der neuesten Releases halten"
+                },
+                "idea": {
+                    "aiCodingAgents": "Eine kuratierte Liste der besten KI-Coding-Agenten, die dieses Jahr erschienen sind",
+                    "reactState": "Awesome-Liste: die besten State-Management-Bibliotheken für React mit Benchmarks",
+                    "mcpDirectory": "Verzeichnis von MCP-Servern: Funktionen, Sprache, Installationsbefehl, Quell-Repository",
+                    "sdkKnowledgeBase": "Wissensdatenbank für unser Open-Source-SDK mit Suche und Versionierung",
+                    "indieGameBlog": "Blog über Indie-Spieleentwicklung mit Kategorien für Postmortems und Tools"
+                },
+                "agent": {
+                    "safetyPapers": "Recherche-Assistent, der Paper zur KI-Sicherheit abruft und jede Woche zusammenfasst",
+                    "directoryEditor": "Redakteur, der unsere Verzeichnisbeschreibungen in einem einheitlichen Ton umschreibt",
+                    "releaseNotes": "Verfasser für Release Notes, der ein Repository beobachtet und Entwürfe vorschlägt",
+                    "pullRequestTriage": "Agent, der neue Pull Requests aus der Community mit Labels versieht und Reviewer vorschlägt"
+                },
+                "task": {
+                    "missionBacklog": "Den Missions-Backlog prüfen und veraltete Einträge zur Durchsicht markieren",
+                    "weeklyRefresh": "Die wöchentliche Datenaktualisierung für das KI-Tools-Verzeichnis ausführen",
+                    "launchChecklist": "Die Checkliste für den Start der neuen Website-Vorlage entwerfen",
+                    "pricingSync": "Die Website-Texte an die neuesten Preisänderungen anpassen"
+                },
+                "website": {
+                    "designStudio": "Moderne Website für ein kleines Designstudio mit Fallstudien und Kontaktformular",
+                    "saasMarketing": "Marketing-Website für ein B2B-SaaS mit Preisen, Integrationen und Dokumentation",
+                    "photographer": "Portfolio für eine freie Fotografin mit Galerien nach Genre und Kundenstimmen",
+                    "dentist": "Website mit fünf Seiten für meine Zahnarztpraxis mit Leistungen, Team und Online-Terminen",
+                    "nonProfit": "Website für einen Verein mit Spenden, Projekten, Wirkungszahlen und Anmeldung für Freiwillige"
+                },
+                "landing-page": {
+                    "waitlist": "Landingpage mit Warteliste für einen KI-Copiloten im Kundensupport, mit Demo und FAQ",
+                    "earbuds": "Produktseite zum Start von Ohrhörern mit Geräuschunterdrückung: Daten, Video und Vorbestellung",
+                    "pricingBenchmark": "Landingpage für einen kostenlosen Benchmark-Bericht zu SaaS-Preisen",
+                    "webinar": "Anmeldeseite für ein Webinar mit Kurzbiografien, Agenda und Countdown",
+                    "comparison": "Vergleichsseite: wir gegen '<Mitbewerber>' mit Funktionsübersicht und Umzugsanleitung"
+                },
+                "blog": {
+                    "indieGames": "Persönlicher Blog über Indie-Spieleentwicklung mit Rückblicken und Tags für Werkzeuge",
+                    "engineering": "Engineering-Blog mit RSS, Code-Hervorhebung, Autorenseiten und Link-Vorschauen",
+                    "aiResearch": "Blog mit KI-Forschung: täglich ein Paper in 200 Wörtern, mit Quellenangaben",
+                    "founderJournal": "Gründertagebuch: wöchentliche Fortschritte mit Tags für Umsatz, Personal und Produkt",
+                    "recipes": "Rezeptblog mit strukturierten Daten, Mengenrechner und Kategoriefiltern"
+                },
+                "directory": {
+                    "codingAssistants": "Verzeichnis von KI-Coding-Assistenten mit Bewertungen, Preisstufen und unterstützten Editoren",
+                    "agentSkills": "Verzeichnis von Agentenfähigkeiten für Claude Code: Kategorien, Installation, Demos",
+                    "remoteCompanies": "Verzeichnis von Remote-First-Unternehmen mit Zeitzonen, Vorteilen und Tech-Stack",
+                    "climateTech": "Verzeichnis von Climate-Tech-Start-ups nach Bereich, mit Finanzierungsphase und Teamgröße",
+                    "mcpServers": "Verzeichnis von MCP-Servern: Funktionen, Sprache, Installationsbefehl, Quell-Repository"
+                },
+                "awesome-repo": {
+                    "reactState": "Awesome-Liste von React-Bibliotheken für State-Management mit Benchmarks und Vor- und Nachteilen",
+                    "eslintRules": "Awesome-Liste von TypeScript-ESLint-Regeln mit Beispielen und Hinweisen zum Abschalten",
+                    "selfHostable": "Awesome-Liste selbst hostbarer Open-Source-Alternativen zu SaaS, nach Kategorien und mit Docker",
+                    "agentFrameworks": "Awesome-Liste von Agent-Frameworks (LangChain, AutoGen, CrewAI…) mit Vor- und Nachteilen",
+                    "designResources": "Awesome-Liste kostenloser Design-Ressourcen für Indie-Gründer: Icons, Illustrationen, Schriften"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Hilfezentrum für eine Projektmanagement-App: erste Schritte, Abrechnung, Integrationen, Fehlerbehebung",
+                    "sdk": "Wissensdatenbank für unser Open-Source-SDK: Installation, Konfiguration, API-Referenz, FAQ",
+                    "smartThermostat": "Support-Artikel für ein smartes Thermostat: Einrichtung, WLAN, Zeitpläne, Fehlercodes",
+                    "remoteTeam": "Handbuch für ein Remote-Team: Einarbeitung, Werkzeuge, Spesen, Bereitschaft"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — das Monorepo der Plattform",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — die Verzeichnis-Vorlage",
+                    "service": "https://github.com/my-org/my-service — ein Service-Repository, in dem Agenten arbeiten sollen",
+                    "anyRepository": "https://github.com/my-org/.github — jedes GitHub-Repository, auf das Sie Zugriff haben"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — eine Open-Source-App, von der Sie eine eigene Kopie möchten",
+                    "scheduling": "https://github.com/calcom/cal.com — Terminplanung, die ich auf meinem eigenen Cluster betreiben will",
+                    "analytics": "https://github.com/umami-software/umami — Analysen, die ich selbst hosten und weiterentwickeln will"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — eine Organisation für unsere Beratung",
+                    "productLines": "Globex Holdings — die Dachgesellschaft für unsere Produktlinien",
+                    "research": "Soylent Labs — Forschungseinheit für KI-Experimente",
+                    "billing": "Initech LLC — Rechnungseinheit für unsere SaaS-Kunden"
+                },
+                "store": {
+                    "ceramics": "Katalog handgemachter Keramik: Tassen, Schalen und Teller mit Preisen und Pflegehinweisen",
+                    "coffee": "Spezialitätenkaffee nach Herkunft und Röstung, mit Geschmacksnotizen und Preisen",
+                    "refurbishedLaptops": "Generalüberholte Laptops mit Daten, Zustand und Preisen",
+                    "bakery": "Brot, Gebäck und Kuchen aus der Bäckerei nebenan, mit Preisen und Allergenen"
+                }
             }
         },
         "workCreation": {
@@ -13545,6 +13659,181 @@
                 "copied": "Kopiert",
                 "copyNow": "Kopieren Sie ihn jetzt: Er wird nur hier und nur einmal angezeigt. Er wird nicht in dieser Unterhaltung gespeichert, und Ever SI kann ihn nicht sehen.",
                 "shownOnce": "Beim Ausführen wurde einmal ein Geheimnis angezeigt. Es wird nicht in der Unterhaltung gespeichert; erstellen Sie in den Einstellungen ein neues, wenn Sie es nicht mehr haben."
+            },
+            "canvas": {
+                "yes": "Ja",
+                "no": "Nein",
+                "region": "Canvas",
+                "close": "Canvas schließen",
+                "image": "Bild {number}",
+                "unreadable": "Diese Karte kann nicht angezeigt werden",
+                "empty": {
+                    "chart": "Keine Daten für ein Diagramm",
+                    "rows": "Keine Zeilen",
+                    "columns": "Keine Spalten",
+                    "values": "Keine Werte",
+                    "events": "Keine Ereignisse",
+                    "sides": "Für einen Vergleich sind zwei Seiten nötig",
+                    "content": "Kein Inhalt",
+                    "images": "Keine Bilder",
+                    "stages": "Keine Phasen",
+                    "metrics": "Keine Kennzahlen",
+                    "data": "Keine Daten",
+                    "points": "Nicht genug Punkte",
+                    "items": "Keine Einträge",
+                    "steps": "Keine Schritte",
+                    "badges": "Keine Badges",
+                    "days": "Keine Tage"
+                },
+                "question": {
+                    "unreadable": "Diese Frage kann nicht angezeigt werden",
+                    "freeText": "Freitextantwort",
+                    "yesNo": "{prompt} (Ja/Nein)",
+                    "pickAny": "{prompt} (beliebig viele: {options})",
+                    "inOwnWords": "{prompt} (Freitext)",
+                    "approve": "{prompt} (zu genehmigen: {action})"
+                },
+                "answer": {
+                    "unreadable": "Diese Antwort kann nicht angezeigt werden",
+                    "confirmed": "Bestätigt",
+                    "declined": "Abgelehnt",
+                    "nothingSelected": "Nichts ausgewählt",
+                    "empty": "(leer)",
+                    "approved": "Genehmigt",
+                    "rejected": "Zurückgewiesen",
+                    "to": "Antwort auf {question}"
+                }
+            },
+            "reports": {
+                "what": {
+                    "tasks": "Aufgaben",
+                    "agents": "Agenten",
+                    "missions": "Missionen",
+                    "ideas": "Ideen",
+                    "works": "Works",
+                    "skills": "Fähigkeiten",
+                    "notifications": "Benachrichtigungen",
+                    "webhooks": "Webhooks",
+                    "plugins": "Plugins",
+                    "organizations": "Organisationen",
+                    "templates": "Vorlagen",
+                    "comparisons": "Vergleiche",
+                    "members": "Mitglieder",
+                    "items": "Elemente",
+                    "activity": "Aktivität",
+                    "channels": "Benachrichtigungskanäle",
+                    "deliveries": "Webhook-Zustellungen",
+                    "conversations": "Unterhaltungen",
+                    "emailAddresses": "E-Mail-Adressen",
+                    "emailMessages": "E-Mails",
+                    "apiKeys": "API-Schlüssel",
+                    "kbDocuments": "Dokumente der Wissensdatenbank",
+                    "kbTags": "Tags der Wissensdatenbank",
+                    "domains": "Eigene Domains",
+                    "catalogSkills": "Fähigkeiten im Katalog",
+                    "spend": "Ausgaben",
+                    "deployments": "Bereitstellungen"
+                },
+                "labels": {
+                    "totalSpend": "Gesamtausgaben",
+                    "period": "Zeitraum",
+                    "items": "Elemente",
+                    "categories": "Kategorien",
+                    "tags": "Tags",
+                    "comparisons": "Vergleiche",
+                    "count": "Anzahl",
+                    "events": "Ereignisse",
+                    "newItems": "Neue Elemente",
+                    "spend": "Ausgaben ($)",
+                    "pluginsBilled": "Abgerechnete Plugins",
+                    "budgetUsed": "Verbrauchtes Budget",
+                    "currentSpend": "Aktuelle Ausgaben",
+                    "cap": "Monatslimit",
+                    "percentUsed": "Verbraucht in Prozent",
+                    "currency": "Währung",
+                    "periodStart": "Beginn des Zeitraums",
+                    "periodEnd": "Ende des Zeitraums"
+                },
+                "values": {
+                    "true": "Ja",
+                    "false": "Nein",
+                    "pending": "Ausstehend",
+                    "in_progress": "In Bearbeitung",
+                    "completed": "Abgeschlossen",
+                    "failed": "Fehlgeschlagen",
+                    "cancelled": "Abgebrochen",
+                    "queued": "In Warteschlange",
+                    "building": "Wird gebaut",
+                    "accepted": "Angenommen",
+                    "dismissed": "Verworfen",
+                    "active": "Aktiv",
+                    "paused": "Pausiert",
+                    "draft": "Entwurf",
+                    "archived": "Archiviert",
+                    "running": "Läuft",
+                    "error": "Fehler",
+                    "ready": "Bereit",
+                    "success": "Erfolg",
+                    "warning": "Warnung",
+                    "info": "Info",
+                    "delivered": "Zugestellt",
+                    "retrying": "Neuer Versuch läuft",
+                    "sent": "Gesendet",
+                    "received": "Empfangen",
+                    "scheduled": "Geplant",
+                    "initializing": "Wird vorbereitet",
+                    "deploying": "Wird bereitgestellt",
+                    "verifying": "Wird überprüft",
+                    "timeout": "Zeitüberschreitung",
+                    "rolled_back": "Zurückgesetzt",
+                    "superseded": "Ersetzt",
+                    "unknown": "Unbekannt"
+                },
+                "domainTypes": {
+                    "software": "Software",
+                    "ecommerce": "E-Commerce",
+                    "services": "Dienstleistungen",
+                    "general": "Allgemein"
+                },
+                "title": "{what} {how}",
+                "usageOverview": "Nutzungsübersicht",
+                "accountSpend": "Kontoausgaben",
+                "grouped": "{count, plural, one {# Eintrag} other {# Einträge}} {how}",
+                "items": "{count, plural, one {# Eintrag} other {# Einträge}}",
+                "runs": "{count, plural, one {# Generierungslauf} other {# Generierungsläufe}}",
+                "untitled": "Ohne Titel",
+                "priority": "Priorität: {priority}",
+                "how": {
+                    "byStatus": "nach Status",
+                    "byPriority": "nach Priorität",
+                    "byType": "nach Typ",
+                    "byCategory": "nach Kategorie",
+                    "byScope": "nach Geltungsbereich",
+                    "byAiProvider": "nach KI-Anbieter",
+                    "byModel": "nach Modell",
+                    "byDirection": "nach Richtung",
+                    "byRole": "nach Rolle",
+                    "byClass": "nach Klasse",
+                    "byVerification": "nach Verifizierung",
+                    "byEnabled": "nach Aktivierung",
+                    "byRead": "nach Lesestatus",
+                    "byDomainType": "nach Fachgebiet",
+                    "byDeployProvider": "nach Bereitstellungsanbieter",
+                    "byTemplate": "nach Website-Vorlage",
+                    "byPlugin": "nach Plugin",
+                    "byField": "nach {field}",
+                    "perDay": "pro Tag",
+                    "createdPerDay": "nach Erstellungstag",
+                    "generatedPerDay": "nach Tag der Generierung",
+                    "overTime": "im Zeitverlauf",
+                    "total": "insgesamt",
+                    "board": "als Board"
+                },
+                "errors": {
+                    "failed": "Anfrage fehlgeschlagen",
+                    "noData": "Für diesen Bericht gibt es noch keine Daten.",
+                    "needsWork": "Für welches Work soll dieser Bericht sein?"
+                }
             }
         },
         "plugins": {

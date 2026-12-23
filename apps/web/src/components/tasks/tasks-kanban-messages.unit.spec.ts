@@ -20,7 +20,7 @@ const tasksPage = (messages as { dashboard: { tasksPage: Record<string, unknown>
     .tasksPage;
 const board = tasksPage.board as Record<string, unknown>;
 
-const BOARD_SOURCES = ['TasksKanbanView.tsx', 'TasksList.tsx'].map((file) =>
+const BOARD_SOURCES = ['TasksKanbanView.tsx', 'MoveTaskMenu.tsx', 'TasksList.tsx'].map((file) =>
     readFileSync(path.join(__dirname, file), 'utf8'),
 );
 

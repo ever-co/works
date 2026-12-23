@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { Loader2, CheckCircle2, XCircle, Clock, OctagonMinus } from 'lucide-react';
 import { ShinyText } from '@/components/ui/ShinyText';
 
@@ -31,11 +32,26 @@ const STATUS_CONFIG: Record<string, { icon: typeof Clock; color: string; bg: str
     },
 };
 
+/** The text for each status, under `dashboard.activity.filters.statuses`. */
+const STATUS_KEYS = {
+    pending: 'pending',
+    in_progress: 'inProgress',
+    completed: 'completed',
+    failed: 'failed',
+    cancelled: 'cancelled',
+} as const;
+
+function isKnownStatus(status: string): status is keyof typeof STATUS_KEYS {
+    return Object.hasOwn(STATUS_KEYS, status);
+}
+
 export function ActivityStatusBadge({ status }: { status: string }) {
+    const t = useTranslations('dashboard.activity.filters.statuses');
     const config = STATUS_CONFIG[status] || STATUS_CONFIG.pending;
     const Icon = config.icon;
     const isActive = status === 'in_progress' || status === 'pending';
-    const label = status.replaceAll('_', ' ');
+    let label = status.replaceAll('_', ' ');
+    if (isKnownStatus(status)) label = t(STATUS_KEYS[status]);
 
     return (
         <span

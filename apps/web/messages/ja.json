@@ -1542,7 +1542,13 @@
                 "created": "ミッションを作成しました",
                 "error": "ミッションを作成できませんでした。もう一度お試しください。"
             },
-            "loadFailed": "ミッションを読み込めませんでした。"
+            "loadFailed": "ミッションを読み込めませんでした。",
+            "statuses": {
+                "active": "アクティブ",
+                "paused": "一時停止中",
+                "completed": "完了",
+                "failed": "失敗"
+            }
         },
         "memoryPage": {
             "files": {
@@ -5429,6 +5435,20 @@
                     "goalError": "ビルドリクエストをキューに追加できませんでした",
                     "goalCanceled": "Work エージェントのビルドリクエストをキャンセルしました",
                     "cancelError": "ビルドリクエストをキャンセルできませんでした"
+                },
+                "statuses": {
+                    "pending": "保留中",
+                    "queued": "待機中",
+                    "planning": "計画中",
+                    "researching": "調査中",
+                    "generating": "生成中",
+                    "writing": "執筆中",
+                    "running": "実行中",
+                    "waiting-for-approval": "承認待ち",
+                    "completed": "完了",
+                    "canceled": "キャンセル済み",
+                    "rejected": "拒否",
+                    "failed": "失敗"
                 }
             },
             "data": {
@@ -6388,6 +6408,7 @@
                     "saved": "Fleet のコスト上限を保存しました",
                     "cleared": "Fleet のコスト上限をクリアしました",
                     "invalid": "100000 以下の正のドル金額を入力するか、空欄のままにしてください",
+                    "whichAmount": "どちらの金額ですか？",
                     "nodeTitle": "このノードの 1 日のコスト上限",
                     "nodeHint": "このノードが UTC の 1 日ごとに報告できるモデル支出（USD）です。超えると、その日の残りの時間このノードはドレインされます。UTC の午前 0 時を過ぎると、ご自身で無効にした場合を除き自動的に稼働に戻ります。空欄の場合はデプロイのデフォルトを引き継ぎます。CLI が価格を報告しないノード（Codex）に上限を設定すると安全側に倒れ、最初の完了時点でドレインされます。",
                     "nodeInherit": "デプロイのデフォルトを継承",
@@ -11838,7 +11859,100 @@
                     "cta": "今すぐインポート"
                 }
             },
-            "submitTitle": "作成"
+            "submitTitle": "作成",
+            "exampleHint": "例: 「{example}」",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "最高のAIコーディングアシスタントを厳選し、毎週リストを更新する",
+                    "climateTech": "リモートワークができる気候テック企業のディレクトリを管理する",
+                    "mcpServers": "毎週リリースされる新しいMCPサーバーを追跡し、注目のものにタグを付ける",
+                    "observability": "投資家向けに、オープンソースのオブザーバビリティツールの最新比較を毎月公開する",
+                    "eslintRules": "TypeScript向けESLintルールのawesomeリストを最新リリースに合わせて更新し続ける"
+                },
+                "idea": {
+                    "aiCodingAgents": "今年リリースされた最高のAIコーディングエージェントを厳選したリスト",
+                    "reactState": "Awesomeリスト：ベンチマーク付きのReact状態管理ライブラリのおすすめ",
+                    "mcpDirectory": "MCPサーバーのディレクトリ：機能、言語、インストールコマンド、ソースリポジトリ",
+                    "sdkKnowledgeBase": "検索とバージョン管理を備えた、オープンソースSDKのナレッジベース",
+                    "indieGameBlog": "ポストモーテムとツールのカテゴリを設けたインディーゲーム開発のブログ"
+                },
+                "agent": {
+                    "safetyPapers": "AI の安全性に関する論文を集め、毎週要約するリサーチアシスタント",
+                    "directoryEditor": "ディレクトリの説明文を統一した文体に書き直す編集者",
+                    "releaseNotes": "リポジトリを監視してリリースノートの下書きを提案するライター",
+                    "pullRequestTriage": "コミュニティの新しいプルリクエストにラベルを付け、レビュアーを提案するエージェント"
+                },
+                "task": {
+                    "missionBacklog": "ミッションのバックログを確認し、古い項目に印を付ける",
+                    "weeklyRefresh": "AI ツールディレクトリの週次データ更新を実行する",
+                    "launchChecklist": "新しいウェブサイトテンプレートの公開チェックリストを作成する",
+                    "pricingSync": "サイトの文章を最新の価格変更に合わせる"
+                },
+                "website": {
+                    "designStudio": "制作事例と問い合わせフォームのある、小さなデザインスタジオのモダンなウェブサイト",
+                    "saasMarketing": "料金、連携、ドキュメントを備えた B2B SaaS のマーケティングサイト",
+                    "photographer": "ジャンル別ギャラリーとお客様の声があるフリーランス写真家のポートフォリオ",
+                    "dentist": "診療内容、スタッフ、オンライン予約を載せた歯科医院の 5 ページのサイト",
+                    "nonProfit": "寄付、活動、成果の数字、ボランティア登録がある非営利団体のサイト"
+                },
+                "landing-page": {
+                    "waitlist": "デモと FAQ のある、カスタマーサポート向け AI アシスタントの事前登録ページ",
+                    "earbuds": "ノイズキャンセリングイヤホンの発売ページ: 仕様、動画、予約注文",
+                    "pricingBenchmark": "SaaS 料金の無料レポートを配布するページ",
+                    "webinar": "登壇者、プログラム、カウントダウンのあるウェビナー申し込みページ",
+                    "comparison": "比較ページ: 当社と'<競合他社>'、機能表と移行ガイド付き"
+                },
+                "blog": {
+                    "indieGames": "振り返りとツールのタグがある、インディーゲーム開発の個人ブログ",
+                    "engineering": "RSS、コードハイライト、著者ページ、リンクプレビューを備えた技術ブログ",
+                    "aiResearch": "AI 研究ブログ: 毎日 1 本の論文を出典付きで 200 語に要約",
+                    "founderJournal": "創業日記: 売上、採用、プロダクトのタグを付けた毎週の進捗",
+                    "recipes": "構造化データ、分量計算、カテゴリ絞り込みのあるレシピブログ"
+                },
+                "directory": {
+                    "codingAssistants": "レビュー、料金、対応エディターを載せた AI コーディングアシスタントのディレクトリ",
+                    "agentSkills": "Claude Code 向けエージェントスキルのディレクトリ: カテゴリ、導入方法、デモ",
+                    "remoteCompanies": "タイムゾーン、福利厚生、技術を載せたリモート企業のディレクトリ",
+                    "climateTech": "資金調達の段階とチーム規模を載せた、分野別の気候テック企業ディレクトリ",
+                    "mcpServers": "MCP サーバーのディレクトリ: 機能、言語、インストールコマンド、ソースリポジトリ"
+                },
+                "awesome-repo": {
+                    "reactState": "ベンチマークと長所短所を載せた React 状態管理ライブラリの awesome リスト",
+                    "eslintRules": "例と無効にする目安を載せた TypeScript ESLint ルールの awesome リスト",
+                    "selfHostable": "自分でホストできるオープンソース SaaS 代替の awesome リスト。カテゴリ別、Docker 対応",
+                    "agentFrameworks": "長所と短所を載せたエージェントフレームワークの awesome リスト (LangChain、AutoGen、CrewAI…)",
+                    "designResources": "インディー創業者向けの無料デザイン素材の awesome リスト: アイコン、イラスト、フォント"
+                },
+                "knowledge-base": {
+                    "helpCentre": "プロジェクト管理アプリのヘルプセンター: はじめに、請求、連携、トラブル対応",
+                    "sdk": "自社オープンソース SDK のナレッジベース: インストール、設定、API リファレンス、FAQ",
+                    "smartThermostat": "スマートサーモスタットのサポート記事: 設定、Wi-Fi、スケジュール、エラーコード",
+                    "remoteTeam": "リモートチームのハンドブック: 入社手続き、ツール、経費、当番"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — プラットフォームのモノレポ",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — ディレクトリのテンプレート",
+                    "service": "https://github.com/my-org/my-service — エージェントに作業させたいサービスのリポジトリ",
+                    "anyRepository": "https://github.com/my-org/.github — アクセスできる任意の GitHub リポジトリ"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — 自分専用のコピーが欲しいオープンソースアプリ",
+                    "scheduling": "https://github.com/calcom/cal.com — 自分のクラスターで動かしたい予約管理",
+                    "analytics": "https://github.com/umami-software/umami — 自分でホストして育てたいアナリティクス"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — 私たちのコンサルティング会社の組織",
+                    "productLines": "Globex Holdings — 製品ラインをまとめる親会社",
+                    "research": "Soylent Labs — AI 実験のための研究組織",
+                    "billing": "Initech LLC — SaaS 顧客への請求を行う組織"
+                },
+                "store": {
+                    "ceramics": "手作りの陶器のマグ、ボウル、皿のカタログ。価格とお手入れ方法付き",
+                    "coffee": "産地と焙煎別のスペシャルティコーヒー。味の説明と価格付き",
+                    "refurbishedLaptops": "仕様、状態、価格を載せた整備済みノートパソコン",
+                    "bakery": "近所のベーカリーのパン、焼き菓子、ケーキ。価格とアレルゲン付き"
+                }
+            }
         },
         "workCreation": {
             "title": "新しい Work",
@@ -13305,6 +13419,181 @@
                 "copied": "コピーしました",
                 "copyNow": "今すぐコピーしてください。ここに一度だけ表示されます。この会話には保存されず、Ever SI も見ることはできません。",
                 "shownOnce": "実行時にシークレットが一度だけ表示されました。会話には保存されません。手元にない場合は設定で新しく作成してください。"
+            },
+            "canvas": {
+                "yes": "はい",
+                "no": "いいえ",
+                "region": "キャンバス",
+                "close": "キャンバスを閉じる",
+                "image": "画像 {number}",
+                "unreadable": "このカードは表示できません",
+                "empty": {
+                    "chart": "グラフにするデータがありません",
+                    "rows": "行がありません",
+                    "columns": "列がありません",
+                    "values": "値がありません",
+                    "events": "イベントがありません",
+                    "sides": "比較するには 2 つの対象が必要です",
+                    "content": "内容がありません",
+                    "images": "画像がありません",
+                    "stages": "段階がありません",
+                    "metrics": "指標がありません",
+                    "data": "データがありません",
+                    "points": "データ点が足りません",
+                    "items": "項目がありません",
+                    "steps": "手順がありません",
+                    "badges": "バッジがありません",
+                    "days": "日付がありません"
+                },
+                "question": {
+                    "unreadable": "この質問は表示できません",
+                    "freeText": "自由記述の回答",
+                    "yesNo": "{prompt}（はい/いいえ）",
+                    "pickAny": "{prompt}（複数選択可: {options}）",
+                    "inOwnWords": "{prompt}（自由記述）",
+                    "approve": "{prompt}（承認対象: {action}）"
+                },
+                "answer": {
+                    "unreadable": "この回答は表示できません",
+                    "confirmed": "確認済み",
+                    "declined": "拒否",
+                    "nothingSelected": "選択なし",
+                    "empty": "（空）",
+                    "approved": "承認済み",
+                    "rejected": "却下",
+                    "to": "{question} への回答"
+                }
+            },
+            "reports": {
+                "what": {
+                    "tasks": "タスク",
+                    "agents": "エージェント",
+                    "missions": "ミッション",
+                    "ideas": "アイデア",
+                    "works": "Works",
+                    "skills": "スキル",
+                    "notifications": "通知",
+                    "webhooks": "Webhook",
+                    "plugins": "プラグイン",
+                    "organizations": "組織",
+                    "templates": "テンプレート",
+                    "comparisons": "比較",
+                    "members": "メンバー",
+                    "items": "アイテム",
+                    "activity": "アクティビティ",
+                    "channels": "通知チャンネル",
+                    "deliveries": "Webhook の配信",
+                    "conversations": "会話",
+                    "emailAddresses": "メールアドレス",
+                    "emailMessages": "メールメッセージ",
+                    "apiKeys": "API キー",
+                    "kbDocuments": "ナレッジベースのドキュメント",
+                    "kbTags": "ナレッジベースのタグ",
+                    "domains": "カスタムドメイン",
+                    "catalogSkills": "カタログのスキル",
+                    "spend": "支出",
+                    "deployments": "デプロイ"
+                },
+                "labels": {
+                    "totalSpend": "合計支出",
+                    "period": "期間",
+                    "items": "アイテム",
+                    "categories": "カテゴリ",
+                    "tags": "タグ",
+                    "comparisons": "比較",
+                    "count": "件数",
+                    "events": "イベント",
+                    "newItems": "新しいアイテム",
+                    "spend": "支出 ($)",
+                    "pluginsBilled": "課金されたプラグイン",
+                    "budgetUsed": "使用済みの予算",
+                    "currentSpend": "現在の支出",
+                    "cap": "月の上限",
+                    "percentUsed": "使用率",
+                    "currency": "通貨",
+                    "periodStart": "期間の開始",
+                    "periodEnd": "期間の終了"
+                },
+                "values": {
+                    "true": "はい",
+                    "false": "いいえ",
+                    "pending": "保留中",
+                    "in_progress": "進行中",
+                    "completed": "完了",
+                    "failed": "失敗",
+                    "cancelled": "キャンセル",
+                    "queued": "待機中",
+                    "building": "ビルド中",
+                    "accepted": "承認済み",
+                    "dismissed": "却下",
+                    "active": "有効",
+                    "paused": "一時停止中",
+                    "draft": "下書き",
+                    "archived": "アーカイブ済み",
+                    "running": "実行中",
+                    "error": "エラー",
+                    "ready": "準備完了",
+                    "success": "成功",
+                    "warning": "警告",
+                    "info": "情報",
+                    "delivered": "配信済み",
+                    "retrying": "再試行中",
+                    "sent": "送信済み",
+                    "received": "受信済み",
+                    "scheduled": "予定",
+                    "initializing": "初期化中",
+                    "deploying": "デプロイ中",
+                    "verifying": "検証中",
+                    "timeout": "タイムアウト",
+                    "rolled_back": "ロールバック済み",
+                    "superseded": "置き換え済み",
+                    "unknown": "不明"
+                },
+                "domainTypes": {
+                    "software": "ソフトウェア",
+                    "ecommerce": "EC",
+                    "services": "サービス",
+                    "general": "一般"
+                },
+                "title": "{what}（{how}）",
+                "usageOverview": "利用状況の概要",
+                "accountSpend": "アカウントの支出",
+                "grouped": "{count, plural, other {# 件}}（{how}）",
+                "items": "{count, plural, other {# 件}}",
+                "runs": "{count, plural, other {生成 # 回}}",
+                "untitled": "無題",
+                "priority": "優先度: {priority}",
+                "how": {
+                    "byStatus": "ステータス別",
+                    "byPriority": "優先度別",
+                    "byType": "種類別",
+                    "byCategory": "カテゴリ別",
+                    "byScope": "範囲別",
+                    "byAiProvider": "AI プロバイダー別",
+                    "byModel": "モデル別",
+                    "byDirection": "送受信の方向別",
+                    "byRole": "役割別",
+                    "byClass": "クラス別",
+                    "byVerification": "検証状態別",
+                    "byEnabled": "有効状態別",
+                    "byRead": "既読状態別",
+                    "byDomainType": "分野別",
+                    "byDeployProvider": "デプロイプロバイダー別",
+                    "byTemplate": "ウェブサイトのテンプレート別",
+                    "byPlugin": "プラグイン別",
+                    "byField": "{field} 別",
+                    "perDay": "日別",
+                    "createdPerDay": "作成日別",
+                    "generatedPerDay": "生成日別",
+                    "overTime": "推移",
+                    "total": "合計",
+                    "board": "ボード"
+                },
+                "errors": {
+                    "failed": "リクエストに失敗しました",
+                    "noData": "このレポートのデータはまだありません。",
+                    "needsWork": "どの Work のレポートにしますか？"
+                }
             }
         },
         "plugins": {

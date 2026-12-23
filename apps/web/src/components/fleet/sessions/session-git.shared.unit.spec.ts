@@ -5,6 +5,7 @@ import {
     changedFileStatusKey,
     diffLineTone,
     formatBytes,
+    ledgerCostText,
     gitLineAgeTone,
     minutesSince,
     prChecksGlyph,
@@ -75,6 +76,14 @@ describe('FL-06 session git — shared rules', () => {
                 gitLine: null,
             }),
         ).toBe('missing');
+    });
+
+    it.each([
+        ['en', '14.9k', '$0.12'],
+        ['de', '14.900', '0,12\u00a0$'],
+    ])('writes what an action cost the way %s does it', (locale, tokens, cost) => {
+        const entry = { tokens: 14_900, costCents: 12, costScope: 'action' as const };
+        expect(ledgerCostText(entry, locale)).toEqual({ kind: 'known', tokens, cost });
     });
 
     it('formats the Changes footer and file rows as text', () => {

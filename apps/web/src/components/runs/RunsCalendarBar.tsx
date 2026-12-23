@@ -69,7 +69,7 @@ export function RunsCalendarBar({
                         aria-label={t('previousWindow')}
                         data-testid="runs-previous-window"
                     >
-                        <ChevronLeft className="w-4 h-4" aria-hidden />
+                        <ChevronLeft className="w-4 h-4 rtl:rotate-180" aria-hidden />
                     </Button>
                     <h2
                         className="min-w-48 text-center text-sm font-medium text-text dark:text-text-dark"
@@ -85,7 +85,7 @@ export function RunsCalendarBar({
                         aria-label={t('nextWindow')}
                         data-testid="runs-next-window"
                     >
-                        <ChevronRight className="w-4 h-4" aria-hidden />
+                        <ChevronRight className="w-4 h-4 rtl:rotate-180" aria-hidden />
                     </Button>
                 </div>
 

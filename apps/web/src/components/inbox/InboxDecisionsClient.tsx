@@ -624,6 +624,7 @@ function DecisionCard({
                     />
                 )}
                 <span
+                    dir="auto"
                     className={cn(
                         'truncate text-sm',
                         decision.unread

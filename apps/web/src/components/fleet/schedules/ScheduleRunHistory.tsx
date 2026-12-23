@@ -97,7 +97,7 @@ export function ScheduleRunHistory({
                             ) : (
                                 <>
                                     {' · '}
-                                    {formatRunDuration(run.durationMs)}
+                                    {formatRunDuration(run.durationMs, locale)}
                                     {' · '}
                                     {run.status === 'running'
                                         ? t('running')

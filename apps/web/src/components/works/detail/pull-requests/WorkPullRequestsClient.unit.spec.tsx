@@ -82,6 +82,17 @@ describe('WorkPullRequestsClient', () => {
         expect(external).toHaveAttribute('rel', expect.stringContaining('noopener'));
     });
 
+    it('keeps the start of a long title and a long branch name in sight on an Arabic page', () => {
+        render(<WorkPullRequestsClient workId="work-1" initialRepos={[REPO]} />);
+        const title = screen.getByText(/Add the landing page/);
+        const branches = screen.getByText(/feat\/landing → /);
+
+        expect(title).toHaveAttribute('dir', 'auto');
+        expect(title).toHaveClass('truncate', 'rtl:text-right');
+        expect(branches).toHaveAttribute('dir', 'ltr');
+        expect(branches).toHaveClass('truncate', 'rtl:text-right');
+    });
+
     it('drives the review pill from the recorded review count, NOT from selection', async () => {
         const user = userEvent.setup();
         render(<WorkPullRequestsClient workId="work-1" initialRepos={[REPO]} />);

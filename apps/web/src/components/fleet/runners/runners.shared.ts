@@ -29,6 +29,7 @@ import {
     fleetActionsRunnerUpdateAvailable,
 } from '@ever-works/contracts';
 import { ROUTES } from '@/lib/constants';
+import { fleetDuration } from '../fleet-duration.shared';
 import type { ConfirmDialogModel } from '../machine/machine-actions.shared';
 
 /**
@@ -627,15 +628,16 @@ export function jobDiagnosisLine(
 /** `7 min`, `2 h`, `3 d` since an instant (at least `1 min`), or null when unknown. */
 export function formatWaited(
     iso: string | null | undefined,
+    locale: string,
     nowMs: number = Date.now(),
 ): string | null {
     const at = iso ? Date.parse(iso) : NaN;
     if (!Number.isFinite(at)) return null;
     const minutes = Math.floor(Math.max(0, nowMs - at) / 60_000);
-    if (minutes < 60) return `${Math.max(1, minutes)} min`;
+    if (minutes < 60) return fleetDuration(Math.max(1, minutes), 'minute', locale);
     const hours = Math.floor(minutes / 60);
-    if (hours < 48) return `${hours} h`;
-    return `${Math.floor(hours / 24)} d`;
+    if (hours < 48) return fleetDuration(hours, 'hour', locale);
+    return fleetDuration(Math.floor(hours / 24), 'day', locale);
 }
 
 /** How many of the listed jobs are queued and how many running. */

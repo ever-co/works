@@ -147,7 +147,10 @@ export function ParticipantSwitcher() {
                                 {t('panel.assistantHint')}
                             </span>
                         </span>
-                        <ChevronRight className="h-3.5 w-3.5 text-text-muted" aria-hidden="true" />
+                        <ChevronRight
+                            className="h-3.5 w-3.5 text-text-muted rtl:rotate-180"
+                            aria-hidden="true"
+                        />
                     </button>
                 )}
 

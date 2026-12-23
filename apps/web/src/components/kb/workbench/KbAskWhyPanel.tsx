@@ -90,7 +90,7 @@ export function KbAskWhyPanel({
                     'dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
                 )}
             >
-                <Chevron className="h-3.5 w-3.5" aria-hidden="true" />
+                <Chevron className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
                 <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{t('trigger')}</span>
             </button>

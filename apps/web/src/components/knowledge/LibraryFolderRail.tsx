@@ -158,7 +158,7 @@ export function LibraryFolderRail({
                             onClick={() => toggle(node.id)}
                             className="inline-flex h-6 w-5 shrink-0 items-center justify-center text-text-muted dark:text-text-muted-dark"
                         >
-                            <Chevron className="h-3 w-3" aria-hidden="true" />
+                            <Chevron className="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" />
                         </button>
                     ) : (
                         <span className="w-5 shrink-0" aria-hidden="true" />
