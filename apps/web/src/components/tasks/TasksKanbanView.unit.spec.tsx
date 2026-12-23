@@ -280,6 +280,25 @@ describe('TasksKanbanView', () => {
             );
         });
 
+        it('shows the translated text of a refusal the server gave a code', async () => {
+            transitionTaskBoardAction.mockResolvedValue({
+                ok: false,
+                code: 'TASK_BLOCKERS_OPEN',
+                message: 'Task cannot transition to in_progress — has 2 open blocker(s).',
+            });
+            renderBoard({ tasks: [task({ title: 'Blocked by two' })], loadColumn: vi.fn() });
+
+            const card = cardsIn('todo')[0];
+            fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));
+            fireEvent.click(within(card).getByRole('button', { name: 'In progress' }));
+
+            await waitFor(() =>
+                expect(within(cardsIn('todo')[0]).getByRole('alert').textContent).toBe(
+                    'This Task still has open blockers. Finish or remove them, then move it again.',
+                ),
+            );
+        });
+
         const moveCard = (status: TaskStatus, title: string, to: string) => {
             const card = cardsIn(status).find((element) => within(element).queryByText(title))!;
             fireEvent.click(within(card).getByRole('button', { name: 'Move →' }));

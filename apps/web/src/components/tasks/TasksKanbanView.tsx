@@ -39,6 +39,7 @@ import { TaskDueChip } from './TaskDueChip';
 import { TaskDiffSheet } from './TaskDiffSheet';
 import { RunWithAgentMenu } from './RunWithAgentMenu';
 import { isRunRefused } from './run-refusal';
+import { taskRefusalText } from '@/lib/tasks/task-refusal-text.shared';
 import { FixOnComputerButton } from './FixOnComputerButton';
 import { useFleetTaskHandoffEnabled } from '@/components/fleet/tasks/handoff-context';
 import {
@@ -810,6 +811,7 @@ export function TasksKanbanView({
     view = 'mine',
 }: TasksKanbanViewProps) {
     const t = useTranslations('dashboard.tasksPage');
+    const tRefusal = useTranslations('dashboard.tasksPage.refusal');
     const [tasks, setTasks] = useState(initialTasks);
     const [totals, setTotals] = useState<TasksKanbanTotals | undefined>(initialTotals);
     const [errors, setErrors] = useState<Record<string, string | null>>({});
@@ -941,7 +943,7 @@ export function TasksKanbanView({
                     ...e,
                     // The server's own reason when it gave one (an open
                     // blocker, an unmet approval) — never a generic "failed".
-                    [taskId]: result?.message || t('board.transitionFailed'),
+                    [taskId]: taskRefusalText(result, tRefusal, t('board.transitionFailed')),
                 }));
                 return;
             }
