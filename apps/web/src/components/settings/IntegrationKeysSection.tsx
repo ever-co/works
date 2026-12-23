@@ -267,7 +267,7 @@ export function IntegrationKeysSection({
             </div>
 
             {keys.length === 0 ? (
-                <div className="text-center py-8 text-sm text-text-muted dark:text-text-muted-dark border border-dashed border-border dark:border-border-dark rounded-lg">
+                <div className="text-center px-4 py-8 text-sm text-text-muted dark:text-text-muted-dark border border-dashed border-border dark:border-border-dark rounded-lg">
                     <p>{t('empty')}</p>
                     <p className="mt-1 text-xs">{t('ownerOnly')}</p>
                 </div>

@@ -791,7 +791,7 @@ export function ComparisonsPageClient({
 
             {/* Comparisons list */}
             {comparisons.length === 0 ? (
-                <div className="text-center py-12 rounded-lg border border-dashed border-border dark:border-border-dark">
+                <div className="text-center px-4 py-12 rounded-lg border border-dashed border-border dark:border-border-dark">
                     <svg
                         className="mx-auto h-12 w-12 text-text-secondary dark:text-text-secondary-dark"
                         fill="none"

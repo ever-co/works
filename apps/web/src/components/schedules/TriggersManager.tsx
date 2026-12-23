@@ -180,7 +180,7 @@ export function TriggersManager({ createRef }: { createRef?: RefObject<(() => vo
                     <Loader2 className="h-5 w-5 animate-spin" />
                 </div>
             ) : triggers.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-border py-8 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
+                <p className="rounded-lg border border-dashed border-border px-4 py-8 text-center text-sm text-text-muted dark:border-border-dark dark:text-text-muted-dark">
                     {t('empty')}
                 </p>
             ) : (

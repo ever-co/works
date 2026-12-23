@@ -266,6 +266,11 @@ describe('EverGauzyIntegrationCard', () => {
         expect(card.textContent).toContain('Ever Gauzy — Acme');
     });
 
+    it('keeps the text of an empty key list off the border of its box', () => {
+        render(<IntegrationKeysSection initialKeys={[]} organizations={ORGS} />);
+        expect(screen.getByText('empty').parentElement).toHaveClass('border-dashed', 'px-4');
+    });
+
     it('shows the empty state when Ever Gauzy is not connected', () => {
         render(<EverGauzyIntegrationCard initialKeys={[]} apiUrl="https://api.ever.works/api" />);
         expect(screen.getByText('noKeys')).toBeInTheDocument();
