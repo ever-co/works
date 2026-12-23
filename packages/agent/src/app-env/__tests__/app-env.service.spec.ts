@@ -770,6 +770,60 @@ describe('AppEnvService (T13, plan §4.2:361-370)', () => {
      * apply — set / unset / reset
      * ---------------------------------------------------------------------- */
 
+    describe('a pattern that is too large to check a value with', () => {
+        const LARGE = '\\w{0,1000}'.repeat(6);
+
+        it('refuses that value like one that breaks a rule, and stores the others', async () => {
+            const service = makeService({
+                spec: specSource(
+                    specWithEnv(
+                        { name: 'APP_LABEL', validate: { pattern: LARGE } },
+                        { name: 'APP_REGION', validate: { pattern: '^[a-z]+$' } },
+                        { name: 'APP_ZONE', validate: { pattern: '^[a-z]+$' } },
+                    ),
+                ),
+            });
+
+            const result = await service.apply(WORK, actor(), {
+                set: [
+                    { name: 'APP_LABEL', value: SECRET_A },
+                    { name: 'APP_REGION', value: 'north' },
+                    { name: 'APP_ZONE', value: '42' },
+                ],
+            });
+
+            expect(result.changed).toEqual(['APP_REGION']);
+            const answers = result.results.map((item) => [item.name, item.action, item.code]);
+            expect(answers).toEqual(
+                expect.arrayContaining([
+                    ['APP_LABEL', 'refused', 'patternUnsupported'],
+                    ['APP_ZONE', 'refused', 'patternMismatch'],
+                ]),
+            );
+            expect(JSON.stringify(result)).not.toContain(SECRET_A);
+        });
+
+        it('skips that generated value and generates the others', async () => {
+            const service = makeService({
+                spec: specSource(
+                    specWithEnv(
+                        {
+                            name: 'APP_KEY',
+                            generate: { kind: 'hex' },
+                            validate: { pattern: LARGE },
+                        },
+                        { name: 'APP_ID', generate: { kind: 'uuid' } },
+                    ),
+                ),
+            });
+
+            const result = await service.ensureGenerated(WORK);
+
+            expect(result.created.map((created) => created.name)).toEqual(['APP_ID']);
+            expect(result.skipped).toEqual([{ name: 'APP_KEY', code: 'invalidGeneratedValue' }]);
+        });
+    });
+
     describe('apply — set, unset and reset', () => {
         it('stores a prompted value as prompted and reports it with its version', async () => {
             const service = makeService();

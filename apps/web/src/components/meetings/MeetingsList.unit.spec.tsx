@@ -123,3 +123,13 @@ describe('MeetingsList — page variant (default)', () => {
         );
     });
 });
+
+describe('MeetingsList: the head of the panel on a phone', () => {
+    it('moves the button under the text instead of squeezing the text', () => {
+        render(<MeetingsList meetings={[]} variant="panel" basePath="/memory" hash="#meetings" />);
+        const text = screen.getByRole('heading', { level: 2, name: 'title' }).parentElement
+            ?.parentElement;
+        expect(text).toHaveClass('min-w-0', 'flex-1', 'basis-60');
+        expect(text?.parentElement).toHaveClass('flex-wrap');
+    });
+});
