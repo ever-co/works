@@ -3572,8 +3572,7 @@
                     "pasteUuid": "Opcje niedostępne: wklej UUID",
                     "noOptionsPasteUuid": "Nie ma jeszcze z czego wybierać: wklej UUID",
                     "loading": "Wczytywanie…",
-                    "noMatches": "Brak wyników",
-                    "loadFailed": "Nie udało się wczytać opcji"
+                    "noMatches": "Brak wyników"
                 },
                 "agentOff": "Agent: wył.",
                 "generatorOn": "Generator: wł.",

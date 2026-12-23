@@ -3572,8 +3572,7 @@
                     "pasteUuid": "Opções indisponíveis: cole um UUID",
                     "noOptionsPasteUuid": "Ainda não há nada para escolher: cole um UUID",
                     "loading": "Carregando…",
-                    "noMatches": "Nenhum resultado",
-                    "loadFailed": "Não foi possível carregar as opções"
+                    "noMatches": "Nenhum resultado"
                 },
                 "agentOff": "Agente: desativado",
                 "generatorOn": "Gerador: ativado",

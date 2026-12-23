@@ -3860,8 +3860,7 @@
                     "pasteUuid": "Options unavailable — paste a UUID",
                     "noOptionsPasteUuid": "Nothing to pick yet — paste a UUID",
                     "loading": "Loading…",
-                    "noMatches": "No matches",
-                    "loadFailed": "Failed to load options"
+                    "noMatches": "No matches"
                 },
                 "agentOff": "Agent: off",
                 "generatorOn": "Generator: on",

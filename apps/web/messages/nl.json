@@ -3572,8 +3572,7 @@
                     "pasteUuid": "Opties niet beschikbaar: plak een UUID",
                     "noOptionsPasteUuid": "Nog niets om te kiezen: plak een UUID",
                     "loading": "Laden…",
-                    "noMatches": "Geen resultaten",
-                    "loadFailed": "De opties konden niet worden geladen"
+                    "noMatches": "Geen resultaten"
                 },
                 "agentOff": "Agent: uit",
                 "generatorOn": "Generator: aan",

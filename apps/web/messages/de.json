@@ -3650,8 +3650,7 @@
                     "pasteUuid": "Optionen nicht verfügbar: UUID einfügen",
                     "noOptionsPasteUuid": "Noch nichts zur Auswahl: UUID einfügen",
                     "loading": "Wird geladen…",
-                    "noMatches": "Keine Treffer",
-                    "loadFailed": "Die Optionen konnten nicht geladen werden"
+                    "noMatches": "Keine Treffer"
                 },
                 "agentOff": "Agent: aus",
                 "generatorOn": "Generator: ein",

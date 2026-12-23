@@ -3572,8 +3572,7 @@
                     "pasteUuid": "選択肢を利用できません。UUID を貼り付けてください",
                     "noOptionsPasteUuid": "選択できる項目がまだありません。UUID を貼り付けてください",
                     "loading": "読み込み中…",
-                    "noMatches": "一致する項目がありません",
-                    "loadFailed": "選択肢を読み込めませんでした"
+                    "noMatches": "一致する項目がありません"
                 },
                 "agentOff": "エージェント: オフ",
                 "generatorOn": "ジェネレーター: オン",

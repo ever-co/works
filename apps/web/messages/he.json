@@ -3650,8 +3650,7 @@
                     "pasteUuid": "האפשרויות אינן זמינות. הדבק UUID",
                     "noOptionsPasteUuid": "אין עדיין מה לבחור. הדבק UUID",
                     "loading": "טוען…",
-                    "noMatches": "אין תוצאות תואמות",
-                    "loadFailed": "לא ניתן היה לטעון את האפשרויות"
+                    "noMatches": "אין תוצאות תואמות"
                 },
                 "agentOff": "סוכן: כבוי",
                 "generatorOn": "מחולל: פעיל",

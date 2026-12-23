@@ -3572,8 +3572,7 @@
                     "pasteUuid": "Seçenekler kullanılamıyor. Bir UUID yapıştırın",
                     "noOptionsPasteUuid": "Henüz seçilecek bir şey yok. Bir UUID yapıştırın",
                     "loading": "Yükleniyor…",
-                    "noMatches": "Eşleşme yok",
-                    "loadFailed": "Seçenekler yüklenemedi"
+                    "noMatches": "Eşleşme yok"
                 },
                 "agentOff": "Ajan: kapalı",
                 "generatorOn": "Oluşturucu: açık",

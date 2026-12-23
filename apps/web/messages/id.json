@@ -3572,8 +3572,7 @@
                     "pasteUuid": "Opsi tidak tersedia. Tempel UUID",
                     "noOptionsPasteUuid": "Belum ada yang bisa dipilih. Tempel UUID",
                     "loading": "Memuat…",
-                    "noMatches": "Tidak ada yang cocok",
-                    "loadFailed": "Opsi tidak dapat dimuat"
+                    "noMatches": "Tidak ada yang cocok"
                 },
                 "agentOff": "Agen: dimatikan",
                 "generatorOn": "Generator: dihidupkan",

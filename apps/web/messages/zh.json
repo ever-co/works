@@ -3572,8 +3572,7 @@
                     "pasteUuid": "选项不可用，请粘贴 UUID",
                     "noOptionsPasteUuid": "暂无可选项，请粘贴 UUID",
                     "loading": "加载中…",
-                    "noMatches": "没有匹配项",
-                    "loadFailed": "无法加载选项"
+                    "noMatches": "没有匹配项"
                 },
                 "agentOff": "代理：关闭",
                 "generatorOn": "生成器：开启",

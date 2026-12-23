@@ -3572,8 +3572,7 @@
                     "pasteUuid": "Tùy chọn không khả dụng, hãy dán UUID",
                     "noOptionsPasteUuid": "Chưa có gì để chọn, hãy dán UUID",
                     "loading": "Đang tải…",
-                    "noMatches": "Không có mục nào khớp",
-                    "loadFailed": "Không tải được các lựa chọn"
+                    "noMatches": "Không có mục nào khớp"
                 },
                 "agentOff": "Tác nhân: tắt",
                 "generatorOn": "Trình tạo: bật",
