@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
 import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
+import { formatMoneyCents } from '@/lib/utils/money';
 import type { GoalDoDSummary, GoalEventKind, GoalLoopStatus } from '@/lib/api/goals';
 
 /**
@@ -32,13 +33,13 @@ const EVENT_STYLES: Record<GoalEventKind, string> = {
 };
 
 /**
- * Cents → `$12.34`. The API speaks cents end to end (agent run costs are
+ * Cents → `$12.34`, in German `12,34 $`. The API speaks cents end to end (agent run costs are
  * cents), so this is the ONLY place dollars are produced — a second
  * conversion site is how a spend figure ends up off by a factor of 100.
  */
-export function formatCents(cents: number | null | undefined): string {
+export function formatCents(cents: number | null | undefined, locale: string): string {
     if (cents === null || cents === undefined || !Number.isFinite(cents)) return '—';
-    return `$${(cents / 100).toFixed(2)}`;
+    return formatMoneyCents(cents, 'usd', locale);
 }
 
 /** Milliseconds → `4m 12s`, or `—` when the run never started. */
