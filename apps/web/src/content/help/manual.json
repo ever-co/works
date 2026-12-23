@@ -89,8 +89,23 @@
                 "DASHBOARD_TASK",
                 "DASHBOARD_TASK_TRIGGERS"
             ],
-            "related": ["agents", "sessions-and-steering", "approvals-and-escalations"],
+            "related": [
+                "recurring-tasks",
+                "agents",
+                "sessions-and-steering",
+                "approvals-and-escalations"
+            ],
             "reviewedAt": "2026-09-14"
+        },
+        {
+            "source": "docs/features/recurring-tasks.md",
+            "section": "running-the-loop",
+            "order": 45,
+            "summary": "Tasks that repeat on a schedule: set one up, see what each copy inherits, and limit how many are open at a time.",
+            "keywords": ["recurring", "repeat", "schedule", "cron", "daily", "weekly", "template"],
+            "documents": ["DASHBOARD_TASK"],
+            "related": ["tasks", "activity", "missions"],
+            "reviewedAt": "2026-12-23"
         },
         {
             "source": "docs/features/inbox.md",

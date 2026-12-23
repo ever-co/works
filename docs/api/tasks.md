@@ -114,7 +114,7 @@ does not, `recurrenceSkippedAt` is stamped and a `schedule_skipped`
 activity row names the open instances. The rule is
 `recurrenceOpenInstancesWhere` in
 `packages/agent/src/tasks-domain/recurrence-overlap.ts`; see
-[Recurring Tasks](../features/tasks.md#at-most-n-open-at-a-time).
+[Recurring Tasks](../features/recurring-tasks.md#at-most-n-open-at-a-time).
 
 ## Spend
 
