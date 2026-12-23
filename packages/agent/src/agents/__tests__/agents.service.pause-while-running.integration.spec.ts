@@ -279,5 +279,45 @@ describe.each(agentTestDatabaseEngines())(
 
             expect(resumed.status).toBe(AgentStatus.ACTIVE);
         });
+
+        it('answers a second pause with the paused Agent and changes nothing', async () => {
+            const agent = await dueAgent();
+            const first = await service.pause(userId, agent.id);
+            const before = await agents.findOneByOrFail({ id: agent.id });
+
+            const second = await service.pause(userId, agent.id);
+
+            expect(first.alreadyPaused).toBeUndefined();
+            expect(second.status).toBe(AgentStatus.PAUSED);
+            expect(second.alreadyPaused).toBe(true);
+            const after = await agents.findOneByOrFail({ id: agent.id });
+            expect(after.updatedAt).toEqual(before.updatedAt);
+            expect(after.nextHeartbeatAt).toEqual(before.nextHeartbeatAt);
+        });
+
+        it('answers as a pause when another pause lands between its read and its write', async () => {
+            const agent = await dueAgent();
+            const writeStatus = repository.transitionStatus.bind(repository);
+            jest.spyOn(repository, 'transitionStatus').mockImplementationOnce(
+                async (id, from, to) => {
+                    await agents.update(agent.id, { status: AgentStatus.PAUSED });
+                    return writeStatus(id, from, to);
+                },
+            );
+
+            const paused = await service.pause(userId, agent.id);
+
+            expect(paused.status).toBe(AgentStatus.PAUSED);
+            expect(paused.alreadyPaused).toBe(true);
+        });
+
+        it('still refuses to pause a draft Agent', async () => {
+            const agent = await dueAgent();
+            await agents.update(agent.id, { status: AgentStatus.DRAFT });
+
+            await expect(service.pause(userId, agent.id)).rejects.toThrow(
+                'Cannot transition Agent from draft to paused.',
+            );
+        });
     },
 );
