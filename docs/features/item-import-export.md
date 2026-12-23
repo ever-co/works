@@ -263,7 +263,7 @@ Use Work Import to bring an existing directory or awesome-list repository onto t
 - **Markdown bodies are not part of the contract.** Import creates and updates item YAML only; long-form content is added per item afterwards.
 - **The column set is fixed.** Per-directory custom fields are not wired into the mapper yet.
 - **Large files are synchronous.** An import runs inside the HTTP request, which is why the ceiling is 2000 rows; there is no background pathway for bigger files yet.
-- **The wizard's strings are English-only.** Unlike the rest of the dashboard, this UI is not translated yet.
+- **Row errors are English-only.** The wizard follows the page language, but the reason next to a row that cannot be imported comes from the API in English.
 - **No CLI or MCP surface.** Import and export are dashboard plus REST only today — see [MCP Server](./mcp-server.md) for what is exposed to machines.
 
 ## Related
