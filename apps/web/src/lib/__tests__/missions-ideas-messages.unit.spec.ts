@@ -102,7 +102,7 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'missionsPreview.title': ['fr'],
     'proposals.header.title': ['es'],
     'proposals.header.titleWithName': ['es'],
-    'sidebar.navigation.agents': ['fr', 'vi'],
+    'sidebar.navigation.agents': ['fr'],
     'sidebar.navigation.dashboard': ['de', 'it', 'nl'],
     'sidebar.navigation.ideas': ['es'],
     'sidebar.navigation.inbox': ['it', 'nl'],
@@ -110,8 +110,6 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'sidebar.navigation.missions': ['fr'],
     'sidebar.navigation.plugins': ['de', 'fr'],
     'sidebar.navigation.runs': ['nl'],
-    'sidebar.navigation.skills': ['vi'],
-    'sidebar.navigation.tasks': ['vi'],
     'sidebar.navigation.teams': ['de', 'nl'],
 };
 

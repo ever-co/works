@@ -18,10 +18,10 @@ describeAreaStrings({
     sameAsEnglishIn: {
         'agentMemory.open': ['nl'],
         'facts.originImport': ['de', 'pl'],
-        'files.agentBadge': ['de', 'fr', 'nl', 'pl'],
+        'files.agentBadge': ['de', 'fr', 'nl', 'pl', 'vi'],
         'files.columnActions': ['fr'],
         'files.columnName': ['de'],
-        'files.provenanceAgent': ['de', 'fr', 'nl', 'pl'],
+        'files.provenanceAgent': ['de', 'fr', 'nl', 'pl', 'vi'],
         'files.provenanceChat': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pt'],
         'files.provenanceIdea': ['es', 'it'],
         'files.provenanceMission': ['de', 'fr'],

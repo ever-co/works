@@ -7,7 +7,6 @@ describeAreaStrings({
     name: 'Task triggers',
     root: 'dashboard.taskTriggers',
     sameAsEnglishIn: {
-        'tabs.tasks': ['vi'],
         'tabs.triggers': ['nl'],
         'columns.name': ['de'],
         'columns.mode': ['fr', 'id'],
