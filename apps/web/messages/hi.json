@@ -3457,7 +3457,7 @@
                 "live": "{url} पर लाइव है।",
                 "liveNoUrl": "लाइव है।",
                 "deployFailed": "डिप्लॉयमेंट विफल रहा: {outcome}।",
-                "followUpOpened": "फ़ॉलो-अप कार्य {taskSlug} खोला गया।",
+                "followUpOpened": "फ़ॉलो-अप टास्क {taskSlug} खोला गया।",
                 "closedWithoutDeploy": "डिप्लॉय किए बिना बंद किया गया।",
                 "answerSent": "@{slug} को उसके सवाल के जवाब के रूप में भेजा गया।",
                 "answerSentUnnamed": "एजेंट को उसके सवाल के जवाब के रूप में भेजा गया।",
