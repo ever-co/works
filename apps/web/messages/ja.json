@@ -5032,6 +5032,18 @@
                 "generation": {
                     "withChanges": "追加 {added}。変更 {changed}。合計: {total}",
                     "noChanges": "アイテムの変更なし。合計: {total}"
+                },
+                "account": {
+                    "signedIn": "サインインしました",
+                    "signedInWith": "{provider} でサインインしました",
+                    "signedInFromTerminal": "ターミナルから {provider} でサインインしました",
+                    "accountCreated": "アカウントを作成しました",
+                    "accountCreatedWith": "{provider} でアカウントを作成しました",
+                    "passwordChanged": "パスワードを変更しました",
+                    "signedOutEverywhere": "すべてのデバイスからサインアウトしました",
+                    "connected": "{provider} を接続しました",
+                    "disconnected": "{provider} の接続を解除しました",
+                    "signedOutElsewhere": "別の場所で {provider} からサインアウトしました"
                 }
             },
             "pagination": {

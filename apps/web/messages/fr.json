@@ -5273,6 +5273,18 @@
                 "generation": {
                     "withChanges": "Ajouté {added}. Modifié {changed}. Total : {total}",
                     "noChanges": "Aucun changement d'élément. Total : {total}"
+                },
+                "account": {
+                    "signedIn": "Connecté",
+                    "signedInWith": "Connecté avec {provider}",
+                    "signedInFromTerminal": "Connecté depuis un terminal avec {provider}",
+                    "accountCreated": "Compte créé",
+                    "accountCreatedWith": "Compte créé avec {provider}",
+                    "passwordChanged": "Mot de passe modifié",
+                    "signedOutEverywhere": "Déconnecté de tous les appareils",
+                    "connected": "{provider} connecté",
+                    "disconnected": "{provider} déconnecté",
+                    "signedOutElsewhere": "Déconnecté de {provider} ailleurs"
                 }
             },
             "pagination": {

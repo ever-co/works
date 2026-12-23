@@ -5032,6 +5032,18 @@
                 "generation": {
                     "withChanges": "Adicionados {added}. Alterados {changed}. Total: {total}",
                     "noChanges": "Sem alterações nos itens. Total: {total}"
+                },
+                "account": {
+                    "signedIn": "Sessão iniciada",
+                    "signedInWith": "Sessão iniciada com {provider}",
+                    "signedInFromTerminal": "Sessão iniciada em um terminal com {provider}",
+                    "accountCreated": "Conta criada",
+                    "accountCreatedWith": "Conta criada com {provider}",
+                    "passwordChanged": "Senha alterada",
+                    "signedOutEverywhere": "Sessão encerrada em todos os dispositivos",
+                    "connected": "{provider} conectado",
+                    "disconnected": "{provider} desconectado",
+                    "signedOutElsewhere": "Sessão do {provider} encerrada em outro lugar"
                 }
             },
             "pagination": {

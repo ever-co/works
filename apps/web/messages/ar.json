@@ -5273,6 +5273,18 @@
                 "generation": {
                     "withChanges": "تم إضافة {added}. تم تعديل {changed}. الإجمالي: {total}",
                     "noChanges": "لا توجد تغييرات في العناصر. الإجمالي: {total}"
+                },
+                "account": {
+                    "signedIn": "تم تسجيل الدخول",
+                    "signedInWith": "تم تسجيل الدخول باستخدام {provider}",
+                    "signedInFromTerminal": "تم تسجيل الدخول من طرفية باستخدام {provider}",
+                    "accountCreated": "تم إنشاء الحساب",
+                    "accountCreatedWith": "تم إنشاء حساب باستخدام {provider}",
+                    "passwordChanged": "تم تغيير كلمة المرور",
+                    "signedOutEverywhere": "تم تسجيل الخروج من جميع الأجهزة",
+                    "connected": "تم ربط {provider}",
+                    "disconnected": "تم فصل {provider}",
+                    "signedOutElsewhere": "تم تسجيل الخروج من {provider} في مكان آخر"
                 }
             },
             "pagination": {

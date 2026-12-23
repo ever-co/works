@@ -5032,6 +5032,18 @@
                 "generation": {
                     "withChanges": "Đã thêm {added}. Đã thay đổi {changed}. Tổng cộng: {total}",
                     "noChanges": "Không có thay đổi mục nào. Tổng cộng: {total}"
+                },
+                "account": {
+                    "signedIn": "Đã đăng nhập",
+                    "signedInWith": "Đã đăng nhập bằng {provider}",
+                    "signedInFromTerminal": "Đã đăng nhập từ terminal bằng {provider}",
+                    "accountCreated": "Đã tạo tài khoản",
+                    "accountCreatedWith": "Đã tạo tài khoản bằng {provider}",
+                    "passwordChanged": "Đã đổi mật khẩu",
+                    "signedOutEverywhere": "Đã đăng xuất khỏi mọi thiết bị",
+                    "connected": "Đã kết nối {provider}",
+                    "disconnected": "Đã ngắt kết nối {provider}",
+                    "signedOutElsewhere": "Đã đăng xuất khỏi {provider} ở nơi khác"
                 }
             },
             "pagination": {

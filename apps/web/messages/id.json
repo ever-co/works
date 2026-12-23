@@ -5032,6 +5032,18 @@
                 "generation": {
                     "withChanges": "Ditambahkan {added}. Diubah {changed}. Total: {total}",
                     "noChanges": "Tidak ada perubahan item. Total: {total}"
+                },
+                "account": {
+                    "signedIn": "Masuk",
+                    "signedInWith": "Masuk dengan {provider}",
+                    "signedInFromTerminal": "Masuk dari terminal dengan {provider}",
+                    "accountCreated": "Akun dibuat",
+                    "accountCreatedWith": "Akun dibuat dengan {provider}",
+                    "passwordChanged": "Kata sandi diubah",
+                    "signedOutEverywhere": "Keluar dari semua perangkat",
+                    "connected": "{provider} terhubung",
+                    "disconnected": "{provider} diputus",
+                    "signedOutElsewhere": "Keluar dari {provider} di tempat lain"
                 }
             },
             "pagination": {

@@ -5273,6 +5273,18 @@
                 "generation": {
                     "withChanges": "Добавени {added}. Променени {changed}. Общо: {total}",
                     "noChanges": "Няма промени в елементите. Общо: {total}"
+                },
+                "account": {
+                    "signedIn": "Влизане",
+                    "signedInWith": "Влизане с {provider}",
+                    "signedInFromTerminal": "Влизане от терминал с {provider}",
+                    "accountCreated": "Акаунтът е създаден",
+                    "accountCreatedWith": "Акаунт, създаден с {provider}",
+                    "passwordChanged": "Паролата е сменена",
+                    "signedOutEverywhere": "Излизане от всички устройства",
+                    "connected": "{provider} е свързан",
+                    "disconnected": "{provider} е изключен",
+                    "signedOutElsewhere": "Излизане от {provider} на друго място"
                 }
             },
             "pagination": {

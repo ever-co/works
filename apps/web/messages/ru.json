@@ -5032,6 +5032,18 @@
                 "generation": {
                     "withChanges": "Добавлено {added}. Изменено {changed}. Всего: {total}",
                     "noChanges": "Изменений нет. Всего: {total}"
+                },
+                "account": {
+                    "signedIn": "Выполнен вход",
+                    "signedInWith": "Выполнен вход через {provider}",
+                    "signedInFromTerminal": "Выполнен вход из терминала через {provider}",
+                    "accountCreated": "Аккаунт создан",
+                    "accountCreatedWith": "Аккаунт создан через {provider}",
+                    "passwordChanged": "Пароль изменён",
+                    "signedOutEverywhere": "Выполнен выход на всех устройствах",
+                    "connected": "{provider} подключён",
+                    "disconnected": "{provider} отключён",
+                    "signedOutElsewhere": "Выполнен выход из {provider} в другом месте"
                 }
             },
             "pagination": {

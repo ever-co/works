@@ -5032,6 +5032,18 @@
                 "generation": {
                     "withChanges": "{added} eklendi. {changed} değiştirildi. Toplam: {total}",
                     "noChanges": "Öğe değişikliği yok. Toplam: {total}"
+                },
+                "account": {
+                    "signedIn": "Oturum açıldı",
+                    "signedInWith": "{provider} ile oturum açıldı",
+                    "signedInFromTerminal": "Bir terminalden {provider} ile oturum açıldı",
+                    "accountCreated": "Hesap oluşturuldu",
+                    "accountCreatedWith": "{provider} ile hesap oluşturuldu",
+                    "passwordChanged": "Şifre değiştirildi",
+                    "signedOutEverywhere": "Tüm cihazlarda oturum kapatıldı",
+                    "connected": "{provider} bağlandı",
+                    "disconnected": "{provider} bağlantısı kesildi",
+                    "signedOutElsewhere": "Başka bir yerde {provider} oturumu kapatıldı"
                 }
             },
             "pagination": {
