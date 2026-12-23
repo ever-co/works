@@ -113,9 +113,15 @@ describe('computeNextHeartbeat: the next run of a schedule', () => {
         (cadence) => {
             const differences = STARTS.filter((from) => {
                 const expected = minuteByMinute(cadence, from, DEFAULT_LOOKAHEAD_MINUTES);
-                const found = computeNextHeartbeat(cadence, from);
+                const found = computeNextHeartbeat(cadence, from, DEFAULT_LOOKAHEAD_MINUTES);
                 return !sameTime(expected, found);
-            }).map((from) => describeCase(cadence, from, computeNextHeartbeat(cadence, from)));
+            }).map((from) =>
+                describeCase(
+                    cadence,
+                    from,
+                    computeNextHeartbeat(cadence, from, DEFAULT_LOOKAHEAD_MINUTES),
+                ),
+            );
 
             expect(differences).toEqual([]);
         },
