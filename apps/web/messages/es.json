@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "Crea tu primer trabajo",
+                "title": "Crea tu primer Work",
                 "description": "Un trabajo es tu centro de contenido. Agrega elementos, configura el diseño y publícalo con un clic.",
                 "detail": "¡Todo listo! Crea tu primer trabajo para comenzar a construir y publicar contenido.",
-                "action": "Crear un trabajo"
+                "action": "Crear un Work"
             },
             "publish": {
                 "title": "Publicar en vivo",
@@ -2691,7 +2691,7 @@
                 "scope": "Ámbito",
                 "created": "Creado",
                 "updated": "Actualizado",
-                "scopeWork": "Trabajo",
+                "scopeWork": "Work",
                 "scopeMission": "Misión",
                 "scopeIdea": "Idea",
                 "delete": {
@@ -3687,10 +3687,10 @@
                 "detachDialog": {
                     "title": "¿Desvincular este Trabajo?",
                     "body": "{title} se eliminará de esta Misión. El Trabajo en sí nunca se modifica — esto solo elimina la referencia.",
-                    "confirm": "Desvincular Trabajo",
+                    "confirm": "Desvincular Work",
                     "cancel": "Cancelar",
                     "detaching": "Desvinculando…",
-                    "error": "No se pudo desvincular el Trabajo"
+                    "error": "No se pudo desvincular el Work"
                 },
                 "noWorksToAttach": "Todavía no tienes Works que adjuntar.",
                 "relations": {
@@ -4165,7 +4165,7 @@
                 "shortcuts": {
                     "title": "Atajos de teclado",
                     "search": "Buscar trabajos",
-                    "newWork": "Crear nuevo trabajo",
+                    "newWork": "Crear nuevo Work",
                     "help": "Abrir ayuda",
                     "hint": "Usa Cmd en Mac o Ctrl en Windows/Linux",
                     "palette": "Abrir búsqueda y comandos",
@@ -4531,7 +4531,7 @@
             "columns": {
                 "status": "Estado",
                 "dateTime": "Fecha / Hora",
-                "work": "Trabajo",
+                "work": "Work",
                 "type": "Tipo",
                 "summary": "Resumen"
             },
@@ -4546,9 +4546,9 @@
                     "appFork": "Fork",
                     "appActions": "Flujos de trabajo heredados",
                     "appUpstream": "Repositorio original",
-                    "workCreated": "Trabajo creado",
-                    "workUpdated": "Trabajo actualizado",
-                    "workDeleted": "Trabajo eliminado",
+                    "workCreated": "Work creado",
+                    "workUpdated": "Work actualizado",
+                    "workDeleted": "Work eliminado",
                     "pluginEnabled": "Plugin activado",
                     "pluginDisabled": "Plugin desactivado",
                     "pluginConfigured": "Plugin configurado",
@@ -4592,7 +4592,7 @@
                     "settingsUpdated": "Configuración actualizada",
                     "websiteSettingsUpdated": "Configuración del sitio actualizada",
                     "promptsUpdated": "Prompts actualizados",
-                    "worksConfigSync": "Configuración de trabajos sincronizada",
+                    "worksConfigSync": "Configuración de Works sincronizada",
                     "providerConnected": "Proveedor conectado",
                     "relayTokenIssued": "Token de retransmisión emitido",
                     "chatConversation": "Conversación de chat",
@@ -4975,10 +4975,10 @@
             }
         },
         "works": {
-            "title": "Trabajos",
+            "title": "Works",
             "subtitle": "Gestiona y organiza tus trabajos impulsados por IA",
             "summary": {
-                "totalWorks": "Total de trabajos",
+                "totalWorks": "Total de Works",
                 "generating": "Generando",
                 "totalItems": "Total de elementos"
             },
@@ -4986,7 +4986,7 @@
             "add": "Agregar",
             "viewAll": "Ver todos ({count})",
             "search": "Buscar trabajos...",
-            "create": "Crear trabajo",
+            "create": "Crear Work",
             "showing": "Mostrando {current} de {total} trabajos",
             "searchFailed": "Error al buscar trabajos. Por favor, inténtalo de nuevo.",
             "pagination": {
@@ -4996,7 +4996,7 @@
             "empty": {
                 "title": "Aún no hay trabajos",
                 "description": "Crea tu primer trabajo impulsado por IA para comenzar a organizar y mostrar tu contenido.",
-                "action": "Crea tu primer trabajo",
+                "action": "Crea tu primer Work",
                 "notFound": {
                     "title": "No se encontraron trabajos",
                     "withSearch": "Intenta ajustar tus términos de búsqueda",
@@ -5042,7 +5042,7 @@
                 "apiKeys": "Claves API",
                 "data": "Datos",
                 "githubApp": "GitHub App",
-                "workAgent": "Agente de trabajo",
+                "workAgent": "Agente de Work",
                 "gitProviders": "Proveedores de Git",
                 "dangerZone": "Zona de peligro",
                 "billing": "Facturación",
@@ -5119,7 +5119,7 @@
             "workAgent": {
                 "sections": {
                     "agent": {
-                        "title": "Agente de trabajo autónomo",
+                        "title": "Planificación del agente de Work",
                         "description": "Permite que el agente planifique, investigue y prepare trabajos a partir de solicitudes de build de alto nivel."
                     },
                     "guardrails": {
@@ -5156,15 +5156,15 @@
                     }
                 },
                 "fields": {
-                    "enabled": "Habilitar agente de trabajo",
+                    "enabled": "Habilitar agente de Work",
                     "autoApproveLowImpact": "Aprobar automáticamente cambios de bajo impacto",
                     "dailySuggestions": "Sugerencias diarias",
                     "dryRunByDefault": "Ejecución de prueba por defecto",
-                    "maxWorksPerRun": "Máximo de trabajos por ejecución",
-                    "maxItemsPerWork": "Máximo de elementos por trabajo",
+                    "maxWorksPerRun": "Máximo de Works por ejecución",
+                    "maxItemsPerWork": "Máximo de elementos por Work",
                     "maxBudgetPerRun": "Máximo de presupuesto por ejecución",
                     "approvalThreshold": "Umbral de aprobación",
-                    "confirmBeforeCreate": "Confirmar antes de crear trabajos",
+                    "confirmBeforeCreate": "Confirmar antes de crear Works",
                     "confirmBeforeDelete": "Confirmar antes de eliminar elementos",
                     "dryRunThisGoal": "Ejecución de prueba para esta solicitud de build",
                     "autoGenerateCadenceMinutes": "Ejecutar cada N minutos",
@@ -5190,7 +5190,7 @@
                     "placeholder": "Crear un trabajo de las 50 startups de IA en salud más importantes"
                 },
                 "metrics": {
-                    "works": "Trabajos",
+                    "works": "Works",
                     "items": "Elementos"
                 },
                 "labels": {
@@ -5203,9 +5203,9 @@
                     "waitingForUpdate": "Esperando la primera actualización de ejecución."
                 },
                 "toasts": {
-                    "settingsSaved": "Configuración del agente de trabajo guardada",
+                    "settingsSaved": "Configuración del agente de Work guardada",
                     "settingsError": "Error al guardar la configuración",
-                    "goalQueued": "Solicitud de build del agente de trabajo en cola",
+                    "goalQueued": "Plan del agente de Work preparado",
                     "goalError": "Error al encolar la solicitud de build",
                     "goalCanceled": "Solicitud de build del agente de trabajo cancelada",
                     "cancelError": "Error al cancelar la solicitud de build"
@@ -5242,7 +5242,7 @@
                     "invalidJson": "Archivo JSON inválido",
                     "previewError": "Error al analizar el archivo de importación",
                     "summary": "Resumen de importación",
-                    "works": "Trabajos",
+                    "works": "Works",
                     "items": "Elementos",
                     "userPlugins": "Plugins de usuario",
                     "version": "Versión del formato",
@@ -5265,9 +5265,9 @@
                     "validationErrors": "Errores de validación",
                     "resultSuccess": "Importación completada correctamente",
                     "resultFailed": "Importación fallida",
-                    "worksCreated": "Trabajos creados",
-                    "worksUpdated": "Trabajos actualizados",
-                    "worksSkipped": "Trabajos omitidos",
+                    "worksCreated": "Works creados",
+                    "worksUpdated": "Works actualizados",
+                    "worksSkipped": "Works omitidos",
                     "pluginsImported": "Plugins importados",
                     "warnings": "Advertencias",
                     "errors": "Errores"
@@ -7170,7 +7170,7 @@
         "stats": {
             "totalMissions": "Total de misiones",
             "totalIdeas": "Total de ideas",
-            "totalWorks": "Total de trabajos",
+            "totalWorks": "Total de Works",
             "totalItems": "Total de elementos",
             "activeWebsites": "Sitios web activos",
             "monthSpend": "Gasto del mes",
@@ -7297,8 +7297,8 @@
             }
         },
         "workList": {
-            "title": "Tus trabajos",
-            "createButton": "Crear trabajo"
+            "title": "Tus Works",
+            "createButton": "Crear Work"
         },
         "workDetail": {
             "pause": {
@@ -7428,7 +7428,7 @@
             },
             "agentsDropdown": {
                 "trigger": "Agentes",
-                "heading": "Agentes de este Trabajo",
+                "heading": "Agentes de este Work",
                 "emptyTitle": "Aún no hay Agentes",
                 "emptySubtitle": "Crea un Agente para automatizar este Trabajo.",
                 "pause": "Pausar Agente",
@@ -7451,7 +7451,7 @@
                 "assignCancel": "Cancelar",
                 "assignedLabel": "Asignado",
                 "assignedHint": "Asignado a este Trabajo — no se creó aquí",
-                "unassign": "Quitar de este Trabajo",
+                "unassign": "Quitar de este Work",
                 "unassignedToast": "{name} quitado de este Trabajo",
                 "unassignFailed": "No se pudo quitar el Agente"
             },
@@ -7587,7 +7587,7 @@
                 "page": {
                     "title": "Actualizaciones programadas",
                     "subtitle": "Automatiza las actualizaciones para {name} con una cadencia dedicada y manejo de fallos.",
-                    "fallbackName": "este trabajo",
+                    "fallbackName": "este Work",
                     "loadFailed": "No se pudieron cargar la configuración de programación.",
                     "providerCategories": {
                         "pipeline": "Pipeline",
@@ -7750,7 +7750,7 @@
                 "teamMembers": "Miembros del equipo",
                 "agents": "Agentes",
                 "openTasks": "Tareas abiertas",
-                "worksOwned": "Trabajos",
+                "worksOwned": "Works",
                 "pageViews": "Páginas vistas",
                 "sessions": "Sesiones",
                 "conversions": "Conversiones",
@@ -7928,7 +7928,7 @@
                 }
             },
             "info": {
-                "title": "Información del trabajo",
+                "title": "Información del Work",
                 "yourRole": "Tu rol",
                 "role": {
                     "owner": "Propietario",
@@ -7939,7 +7939,7 @@
                 "slug": "Slug",
                 "repositories": "Repositorios",
                 "dataRepo": "Repositorio de datos",
-                "websiteRepo": "Repositorio del trabajo",
+                "websiteRepo": "Repositorio del Work",
                 "mainRepo": "Repositorio de {provider}",
                 "gitProvider": "Proveedor de Git",
                 "organization": "Organización",
@@ -7965,7 +7965,7 @@
                         "body": "Una versión legible y navegable de tu trabajo que la IA genera a partir del repositorio de datos. Se publica en {provider}, pero nunca se despliega en ninguna parte: la gente la lee directamente en {provider}. En una lista awesome eso significa un README curado; en otros tipos de trabajo es la vista equivalente en Markdown del mismo contenido. Puedes desactivar su generación en Configuración."
                     },
                     "work": {
-                        "title": "Repositorio del trabajo",
+                        "title": "Repositorio del Work",
                         "body": "El resultado principal de tu trabajo. La plataforma toma el repositorio de datos, aplica la plantilla de trabajo que hayas elegido y genera este repositorio: normalmente un sitio web o una aplicación web desplegable, aunque según la plantilla puede ser una aplicación móvil, un sitio de documentación o cualquier otro proyecto. Este es el repositorio que se despliega."
                     },
                     "ariaLabel": "¿Qué es este repositorio?"
@@ -7994,8 +7994,8 @@
                 "title": "Feed de actividad",
                 "subtitle": "Todo lo que está pasando en este trabajo",
                 "noActivity": "Aún no hay actividad",
-                "created": "Trabajo creado",
-                "workCreated": "El trabajo se creó exitosamente",
+                "created": "Work creado",
+                "workCreated": "El Work se creó exitosamente",
                 "justNow": "Ahora mismo",
                 "empty": {
                     "title": "Aún no hay actividad",
@@ -8048,7 +8048,7 @@
                 }
             },
             "items": {
-                "title": "Elementos del trabajo",
+                "title": "Elementos del Work",
                 "subtitle": "Administrar y organizar los elementos de tu trabajo",
                 "noItemsTitle": "Aún no hay elementos",
                 "noItemsDescription": "Tu trabajo aún no tiene elementos. Genera elementos para poblar tu trabajo con contenido.",
@@ -8360,7 +8360,7 @@
                 "loadingFormSchema": "Cargando configuración del formulario...",
                 "failedToLoadFormSchema": "Error al cargar la configuración del formulario",
                 "selectOption": "Selecciona una opción",
-                "workName": "Nombre del trabajo",
+                "workName": "Nombre del Work",
                 "generationPrompt": "Prompt de Worker",
                 "modelOverride": "Anulación de modelo de IA",
                 "modelOverridePlaceholder": "p. ej. openai/gpt-6.1-sol o openrouter/openai/gpt-6.1-sol",
@@ -8376,13 +8376,13 @@
                 "startGeneration": "Iniciar Work",
                 "regenerateItems": "Regenerar elementos",
                 "updateItems": "Ejecutar generación",
-                "recreateWork": "Recrear trabajo",
+                "recreateWork": "Recrear Work",
                 "showAdvancedOptions": "Mostrar opciones avanzadas",
                 "hideAdvancedOptions": "Ocultar opciones avanzadas",
                 "offTopicTitle": "Este prompt parece tratar otro tema",
                 "offTopicDescription": "No parece corresponder a «{name}». Puedes actualizar este trabajo de todos modos o crear un nuevo trabajo a partir de este prompt.",
                 "offTopicUpdateAnyway": "Actualizar de todos modos",
-                "offTopicCreateNew": "Crear un nuevo trabajo",
+                "offTopicCreateNew": "Crear un nuevo Work",
                 "cancel": "Cancelar",
                 "companyInformation": "Información de la empresa",
                 "companyInfoDescription": "Detalles opcionales de la empresa para contenido de marca",
@@ -8415,10 +8415,10 @@
                 "enableBadgeEvaluationDescription": "Evaluar y agregar insignias de calidad a los elementos",
                 "captureScreenshots": "Capturar capturas de pantalla de elementos",
                 "captureScreenshotsDescription": "Capturar automáticamente capturas de pantalla o imágenes de productos para cada elemento durante la generación",
-                "websiteRepositoryCreationMethod": "Método de creación del repositorio del trabajo",
+                "websiteRepositoryCreationMethod": "Método de creación del repositorio del Work",
                 "methodDuplicate": "Duplicar",
                 "methodFork": "Fork",
-                "workNamePlaceholder": "Ingresa el nombre del trabajo",
+                "workNamePlaceholder": "Ingresa el nombre del Work",
                 "methodCreateFromTemplate": "Crear desde plantilla",
                 "aiProcessingConfiguration": "Configuración de procesamiento de IA",
                 "maxSearchQueries": "Máx. consultas de búsqueda",
@@ -8473,7 +8473,7 @@
                 "aiProviderDescription": "Proveedor de modelo de IA para generación y extracción de contenido",
                 "contentExtractorProvider": "Extractor de contenido",
                 "contentExtractorProviderDescription": "Proveedor para extraer contenido de páginas web",
-                "useWorkDefault": "Usar predeterminado del trabajo",
+                "useWorkDefault": "Usar predeterminado del Work",
                 "default": "Predeterminado",
                 "notConfigured": "No configurado",
                 "notConfiguredTooltip": "Este proveedor requiere configuración. Visita Configuración → Plugins para configurarlo.",
@@ -8942,7 +8942,7 @@
                         "model": "Modelo",
                         "schedule": "Programación",
                         "providers": "Proveedores",
-                        "websiteRepo": "Repo del trabajo"
+                        "websiteRepo": "Repo del Work"
                     },
                     "sourceTypes": {
                         "dataRepo": "Repositorio de datos",
@@ -8963,7 +8963,7 @@
                     "saveFailed": "No se pudo guardar. Inténtalo de nuevo."
                 },
                 "generalTitle": "Configuración general",
-                "workName": "Nombre del trabajo",
+                "workName": "Nombre del Work",
                 "description": "Descripción",
                 "organizationRepository": "Repositorio de organización",
                 "organizationHelp": "Crear repositorios bajo una organización en lugar de tu cuenta personal",
@@ -8987,17 +8987,17 @@
                 "deleteDataRepositoryDescription": "Eliminar el repositorio de datos JSON de GitHub",
                 "deleteMarkdownRepository": "Eliminar repositorio de markdown",
                 "deleteMarkdownRepositoryDescription": "Eliminar el repositorio de markdown que contiene el README",
-                "deleteWebsiteRepository": "Eliminar repositorio del trabajo",
+                "deleteWebsiteRepository": "Eliminar repositorio del Work",
                 "deleteWebsiteRepositoryDescription": "Eliminar el repositorio del trabajo desplegado",
                 "deleteConfirm": "¿Estás absolutamente seguro?",
                 "deleteConfirmDetail": "Esta acción no se puede deshacer. El trabajo y los repositorios seleccionados se eliminarán permanentemente.",
                 "confirmWorkName": "Escribe el nombre del trabajo para confirmar",
                 "confirmWorkNameDescription": "Escribe \"{name}\" para confirmar la eliminación",
                 "deleteNameMismatch": "El nombre del trabajo no coincide",
-                "deleteButton": "Eliminar trabajo",
+                "deleteButton": "Eliminar Work",
                 "deleteConfirmButton": "Sí, eliminar",
-                "deleteSuccess": "Trabajo eliminado exitosamente",
-                "deleteFailed": "Error al eliminar el trabajo",
+                "deleteSuccess": "Work eliminado exitosamente",
+                "deleteFailed": "Error al eliminar el Work",
                 "yesDelete": "Sí, eliminar",
                 "cancel": "Cancelar",
                 "saveChanges": "Guardar cambios",
@@ -9109,7 +9109,7 @@
                         "siteName": {
                             "title": "Identidad del sitio",
                             "label": "Nombre del sitio",
-                            "placeholder": "Mi Trabajo",
+                            "placeholder": "Mi Work",
                             "helper": "El nombre mostrado en el encabezado del sitio web y la pestaña del navegador"
                         },
                         "siteUrl": {
@@ -9530,7 +9530,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "Desplegar Trabajo",
+                        "title": "Desplegar Work",
                         "description": "Despliega el repositorio de tu trabajo.",
                         "deployButton": "Desplegar en {provider}",
                         "unknownProvider": "el proveedor",
@@ -9547,9 +9547,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "Actualizar Repositorio del Trabajo",
+                        "title": "Actualizar Repositorio del Work",
                         "description": "Sincroniza los últimos cambios de la plantilla con el",
-                        "websiteRepository": "repositorio del trabajo",
+                        "websiteRepository": "repositorio del Work",
                         "updateButton": "Actualizar Repositorio",
                         "updatingButton": "Actualizando..."
                     },
@@ -9571,7 +9571,7 @@
                     "websiteTemplate": {
                         "title": "Actualizaciones Automáticas de Plantilla",
                         "description": "Mantén tu trabajo sincronizado automáticamente con los últimos cambios de la plantilla.",
-                        "selectorLabel": "Plantilla de trabajo",
+                        "selectorLabel": "Plantilla de Work",
                         "currentTemplateLabel": "Plantilla actual",
                         "unknownTemplate": "Predeterminado heredado",
                         "currentHelperText": "La plantilla seleccionada controla cómo se inicializa y actualiza el repositorio del trabajo.",
@@ -9604,7 +9604,7 @@
                         "title": "Configurar Antes de Desplegar",
                         "description": "Revisa y personaliza la configuración de tu sitio web antes del despliegue",
                         "siteName": "Nombre del Sitio",
-                        "siteNamePlaceholder": "Mi Trabajo",
+                        "siteNamePlaceholder": "Mi Work",
                         "siteNameHelper": "El nombre mostrado en tu sitio web (predeterminado: Acme)",
                         "tabGeneral": "General",
                         "tabHeader": "Encabezado",
@@ -10297,7 +10297,7 @@
                 "overview": {
                     "changesPaused": "El operador ha pausado los cambios en las aplicaciones.",
                     "title": "App",
-                    "repository": "Repositorio del Trabajo",
+                    "repository": "Repositorio del Work",
                     "upstream": "Repositorio original",
                     "relationLabel": "Relación",
                     "readinessLabel": "Preparación",
@@ -11371,7 +11371,7 @@
             }
         },
         "workCreation": {
-            "title": "Crear Nuevo Trabajo",
+            "title": "Crear Nuevo Work",
             "subtitle": "Describe lo que quieres construir, o pasa directamente a la configuración manual o a importar un repositorio existente.",
             "backToOptions": "Volver a opciones",
             "promptLabel": "¿Qué tipo de Trabajo quieres construir?",
@@ -11403,8 +11403,8 @@
                 "submitTitle": "Crear con IA"
             },
             "buttons": {
-                "manual": "Crear Trabajo Manualmente",
-                "import": "Importar Trabajo Existente"
+                "manual": "Crear Work Manualmente",
+                "import": "Importar Work Existente"
             },
             "sidebar": {
                 "selectedProvider": "Proveedor de Git",
@@ -11435,11 +11435,11 @@
                 "getStarted": "Comenzar",
                 "formTitle": "Crear Trabajo con IA",
                 "formSubtitle": "Describe tu Work y deja que la IA se encargue de la configuración y de la generación del contenido inicial",
-                "workNameLabel": "Nombre del Trabajo",
+                "workNameLabel": "Nombre del Work",
                 "workNamePlaceholder": "p. ej., Herramientas de IA Geniales",
                 "workNameHelp": "La IA sugerirá un nombre si lo dejas vacío",
-                "promptLabel": "Describe Tu Trabajo",
-                "slugLabel": "Slug del Trabajo",
+                "promptLabel": "Describe Tu Work",
+                "slugLabel": "Slug del Work",
                 "slugPlaceholder": "herramientas-ai-geniales",
                 "slugHelp": "Identificador amigable para URL. Generado automáticamente a partir del nombre — editar para anular.",
                 "slugChecking": "Comprobando disponibilidad…",
@@ -11499,13 +11499,13 @@
                 "errors": {
                     "promptRequired": "Por favor, describe qué tipo de trabajo quieres crear",
                     "unconfiguredProviders": "{providers} no configurado. Visita Configuración → Plugins para configurarlo antes de generar.",
-                    "nameRequired": "El nombre del trabajo es requerido",
-                    "slugRequired": "El slug del trabajo es requerido",
+                    "nameRequired": "El nombre del Work es requerido",
+                    "slugRequired": "El slug del Work es requerido",
                     "slugTaken": "Este slug ya existe en tus trabajos. Elige otro.",
                     "slugTooLong": "El slug puede tener como máximo {max} caracteres. Acórtalo.",
-                    "descriptionRequired": "La descripción del trabajo es requerida",
+                    "descriptionRequired": "La descripción del Work es requerida",
                     "githubRequired": "Por favor, conecta tu cuenta de GitHub primero.",
-                    "createFailed": "Error al crear el trabajo"
+                    "createFailed": "Error al crear el Work"
                 },
                 "success": {
                     "started": "Work creado, generando contenido…",
@@ -11551,9 +11551,9 @@
                     "subtitle": "Ajusta lo que quieras antes de crear."
                 },
                 "basicInfo": "Información Básica",
-                "nameLabel": "Nombre del Trabajo *",
+                "nameLabel": "Nombre del Work *",
                 "namePlaceholder": "p. ej., Herramientas de IA Geniales",
-                "slugLabel": "Slug del Trabajo *",
+                "slugLabel": "Slug del Work *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "Por favor, conecta tu cuenta de GitHub primero.",
                 "slugHelp": "Identificador compatible con URL (solo letras minúsculas, números y guiones)",
@@ -11572,13 +11572,13 @@
                 "footerLabel": "Pie de Página Personalizado de README",
                 "footerPlaceholder": "Agregar contenido personalizado al final de tu archivo README",
                 "footerOverwrite": "Reemplazar el pie de página predeterminado completamente",
-                "createButton": "Crear Trabajo",
+                "createButton": "Crear Work",
                 "creatingButton": "Creando Trabajo...",
                 "cancelButton": "Cancelar",
-                "nameRequired": "El nombre del trabajo es requerido",
-                "slugRequired": "El slug del trabajo es requerido",
-                "descriptionRequired": "La descripción del trabajo es requerida",
-                "createFailed": "Error al crear el trabajo",
+                "nameRequired": "El nombre del Work es requerido",
+                "slugRequired": "El slug del Work es requerido",
+                "descriptionRequired": "La descripción del Work es requerida",
+                "createFailed": "Error al crear el Work",
                 "success": {
                     "created": "¡Trabajo creado exitosamente!"
                 }
@@ -11589,7 +11589,7 @@
                 "importNow": "Importar ahora",
                 "aiProviderSettings": "Proveedor de IA",
                 "aiProviderSettingsDescription": "Elige qué proveedor de IA usar para analizar el README",
-                "formTitle": "Importar Trabajo desde GitHub",
+                "formTitle": "Importar Work desde GitHub",
                 "formSubtitle": "Importar elementos desde un repositorio de GitHub existente para crear tu trabajo",
                 "sync": {
                     "title": "Mantener sincronizado",
@@ -11643,8 +11643,8 @@
                     "schedule": "Programación: {cadence}",
                     "providers": "Proveedores: {providers}"
                 },
-                "nameLabel": "Nombre del Trabajo",
-                "namePlaceholder": "p. ej., Mi Trabajo Awesome",
+                "nameLabel": "Nombre del Work",
+                "namePlaceholder": "p. ej., Mi Work Increíble",
                 "advancedSettings": "Configuraciones Avanzadas",
                 "advancedSubtitle": "Configura la organización y configuraciones del repositorio",
                 "attribution": {
@@ -11684,12 +11684,12 @@
                     }
                 },
                 "analyzeButton": "Analizar Repositorio",
-                "importButton": "Importar Trabajo",
+                "importButton": "Importar Work",
                 "importingButton": "Importando...",
                 "backButton": "Atrás",
                 "cancelButton": "Cancelar",
                 "importing": {
-                    "title": "Importando Trabajo",
+                    "title": "Importando Work",
                     "subtitle": "Configurando tu trabajo desde el repositorio fuente..."
                 },
                 "repositorySelector": {
@@ -11740,7 +11740,7 @@
                     "descriptionReady": "Todos los repositorios encontrados. Listo para vincular.",
                     "dataRepo": "Repositorio de Datos",
                     "markdownRepo": "Repositorio Markdown",
-                    "websiteRepo": "Repositorio del Trabajo",
+                    "websiteRepo": "Repositorio del Work",
                     "found": "Encontrado",
                     "notFound": "No encontrado",
                     "cancel": "Cancelar",
@@ -11757,17 +11757,17 @@
                     "unsupportedFormat": "Este formato de repositorio no está soportado. Por favor, usa un formato de Repositorio de Datos o Lista Awesome.",
                     "analyzeFailed": "Error al analizar repositorio",
                     "analyzeForLinkingFailed": "Error al analizar para vincular",
-                    "nameRequired": "El nombre del trabajo es requerido",
+                    "nameRequired": "El nombre del Work es requerido",
                     "noAnalysis": "Por favor, analiza un repositorio primero",
                     "githubRequired": "Por favor, conecta tu cuenta de GitHub primero",
                     "providerRequired": "Por favor, selecciona un proveedor de Git primero",
-                    "importFailed": "Error al importar trabajo",
-                    "linkFailed": "Error al vincular trabajo",
+                    "importFailed": "Error al importar el Work",
+                    "linkFailed": "Error al vincular el Work",
                     "providerNotConfigured": "{provider} no está configurado. Visita Configuración → Plugins para configurarlo antes de importar."
                 },
                 "success": {
                     "started": "¡Importación iniciada! Redirigiendo a tu trabajo...",
-                    "linked": "¡Trabajo vinculado exitosamente!"
+                    "linked": "¡Work vinculado exitosamente!"
                 },
                 "slugConflict": {
                     "title": "Conflicto de nombre de repositorio",
@@ -11805,7 +11805,7 @@
             },
             "app": {
                 "composerPlaceholder": "p. ej. «https://github.com/owner/repo — una app de código abierto de la que quieres tu propia copia»",
-                "formTitle": "Nuevo Trabajo de App",
+                "formTitle": "Nuevo App Work",
                 "formSubtitle": "Empieza desde cualquier repositorio de GitHub. Ever Works lo vincula o crea tu propia copia, y luego te ayuda a ejecutarlo y a seguir cambiándolo.",
                 "urlLabel": "URL del repositorio",
                 "urlPlaceholder": "https://github.com/owner/repo",
@@ -12052,7 +12052,7 @@
             "email": {
                 "title": "Notificaciones por Email",
                 "workUpdates": {
-                    "label": "Actualizaciones de Trabajos",
+                    "label": "Actualizaciones de Works",
                     "description": "Recibe notificaciones sobre actualizaciones importantes en tus trabajos"
                 },
                 "newItems": {
@@ -12499,11 +12499,11 @@
         "sidebar": {
             "menu": "Menú",
             "aiChat": "Ever SI",
-            "newWork": "Nuevo Trabajo",
+            "newWork": "Nuevo Work",
             "new": "Nuevo",
             "create": "Crear",
             "createMore": "Más…",
-            "activityIndicator": "Generando trabajo",
+            "activityIndicator": "Generando Work",
             "inboxUnread": "Mensajes sin leer: {count}",
             "navigation": {
                 "dashboard": "Panel",
@@ -12513,7 +12513,7 @@
                 "missions": "Misiones",
                 "goals": "Objetivos",
                 "ideas": "Ideas",
-                "works": "Trabajos",
+                "works": "Works",
                 "tasks": "Tareas",
                 "agents": "Agentes",
                 "memory": "Memory",
@@ -12592,7 +12592,7 @@
             "disclosureTemporary": "Estás chateando con el asistente SI de Ever. Puede equivocarse. Esta conversación se elimina junto con esta cuenta temporal.",
             "welcomeMessage": "¡Hola! Puedo ayudarte a crear trabajos usando lenguaje natural. Pregunta algo como \"Crea un trabajo para herramientas de IA\" o describe lo que necesitas.",
             "capabilities": {
-                "workCreation": "Creación de Trabajos",
+                "workCreation": "Creación de Works",
                 "workCreationDesc": "Construye trabajos a partir de descripciones en lenguaje natural",
                 "webResearch": "Investigación Web",
                 "webResearchDesc": "Busca y recopila datos de toda la web",
@@ -12694,7 +12694,7 @@
             },
             "inCanvas": "en el lienzo",
             "stats": {
-                "works": "Trabajos",
+                "works": "Works",
                 "items": "Elementos",
                 "websites": "Sitios web"
             },
@@ -12758,7 +12758,7 @@
                 "contextTypes": {
                     "mission": "Misión",
                     "task": "Tarea",
-                    "work": "Trabajo",
+                    "work": "Work",
                     "idea": "Idea",
                     "agent": "Agente"
                 },
@@ -13235,19 +13235,19 @@
             "noBlueprintsForKind": "Todavía no hay blueprints para este tipo de trabajo."
         },
         "workPlugins": {
-            "title": "Complementos de trabajo",
+            "title": "Complementos del Work",
             "subtitle": "Configurar complementos para este trabajo",
             "active": "Activo",
             "enable": "Habilitar",
             "disable": "Deshabilitar",
-            "enableForWork": "Habilitar para este trabajo",
-            "disableForWork": "Deshabilitar para este trabajo",
+            "enableForWork": "Habilitar para este Work",
+            "disableForWork": "Deshabilitar para este Work",
             "enableAtUserLevelFirst": "Habilita este complemento en tu configuración primero",
             "disabledByUser": "Deshabilitado a nivel de usuario",
             "systemAlwaysEnabled": "Complemento del sistema - siempre habilitado",
             "showSettings": "Mostrar configuración",
             "hideSettings": "Ocultar configuración",
-            "workSettingsInfo": "Configura aquí la configuración específica del trabajo",
+            "workSettingsInfo": "Configura aquí la configuración específica del Work",
             "save": "Guardar",
             "saved": "Guardado",
             "showInstalledOnly": "Mostrar solo instalados",
@@ -13273,7 +13273,7 @@
             "errors": {
                 "unableToSend": "No se pudo enviar el mensaje."
             },
-            "settingsModalTitle": "Configuración de trabajo",
+            "settingsModalTitle": "Configuración del Work",
             "settingsModalDescription": "Anular configuración para este trabajo. Los campos no establecidos heredan de tu configuración de usuario.",
             "inheritedFrom": "Heredado: {value}",
             "inheritedSecret": "Heredado: ••••••••",
@@ -13640,8 +13640,8 @@
             "filterBar": {
                 "source": "Origen",
                 "anySource": "Cualquier origen",
-                "work": "Trabajo",
-                "anyWork": "Cualquier Trabajo",
+                "work": "Work",
+                "anyWork": "Cualquier Work",
                 "apply": "Aplicar",
                 "reset": "Restablecer"
             },
@@ -13687,8 +13687,8 @@
                 "startedAtHint": "Déjalo vacío para usar la hora actual.",
                 "endedAt": "Fin (opcional)",
                 "source": "Origen",
-                "work": "Trabajo",
-                "workNone": "Toda la organización (sin Trabajo)",
+                "work": "Work",
+                "workNone": "Toda la organización (sin Work)",
                 "workHint": "Asigna la reunión a un Trabajo o déjala para toda la organización.",
                 "sourceUrl": "Enlace de la grabación (opcional)",
                 "externalId": "ID de la reunión en el proveedor (opcional)",
@@ -13750,7 +13750,7 @@
                 "endedAt": "Fin",
                 "openEnded": "Todavía abierta",
                 "duration": "Duración",
-                "work": "Trabajo",
+                "work": "Work",
                 "orgWide": "Toda la organización",
                 "externalId": "ID del proveedor",
                 "createdAt": "Registrada",
@@ -13765,8 +13765,8 @@
                 "startedAt": "Inicio",
                 "endedAt": "Fin",
                 "sourceUrl": "Enlace de la grabación",
-                "work": "Trabajo",
-                "workNone": "Toda la organización (sin Trabajo)",
+                "work": "Work",
+                "workNone": "Toda la organización (sin Work)",
                 "participants": "Participantes",
                 "participantName": "Nombre",
                 "participantEmail": "Correo electrónico (opcional)",
@@ -14238,8 +14238,8 @@
             "footerHelper": "Es posible que tengas que iniciar sesión.",
             "manageLink": "Gestionar apps",
             "emptyWorks": "Las apps que despliegues aparecerán aquí.",
-            "emptyWorksCreateApp": "Crear un trabajo de app",
-            "emptyWorksGoToWorks": "Ir a Trabajos",
+            "emptyWorksCreateApp": "Crear un App Work",
+            "emptyWorksGoToWorks": "Ir a Works",
             "allHidden": "Has ocultado todas tus apps.",
             "catalogError": "No se pudo cargar Ever apps.",
             "worksError": "No se pudieron cargar tus apps.",
@@ -14344,7 +14344,7 @@
                 "missions": "Misiones",
                 "tasks": "Tareas",
                 "agents": "Agentes",
-                "works": "Trabajos",
+                "works": "Works",
                 "ideas": "Ideas",
                 "skills": "Habilidades",
                 "teams": "Equipos",
@@ -14366,7 +14366,7 @@
             "commands": {
                 "newMission": "Nueva misión",
                 "newIdea": "Nueva idea",
-                "newWork": "Nuevo trabajo",
+                "newWork": "Nuevo Work",
                 "newTask": "Nueva tarea",
                 "newAgent": "Nuevo agente",
                 "newTeam": "Nuevo equipo",
@@ -14451,7 +14451,7 @@
         "auth": {
             "backToHome": "Volver al inicio",
             "feature": {
-                "title": "Crea trabajos con IA",
+                "title": "Crea Works con IA",
                 "subtitle": "Crea trabajos hermosos y buscables en minutos usando lenguaje natural. No se requiere programación.",
                 "badge": "Potenciado por IA",
                 "benefits": {
@@ -14514,9 +14514,9 @@
             "authError": "Error de autenticación",
             "dashboard": "Panel",
             "activity": "Actividad",
-            "works": "Trabajos",
-            "newWork": "Nuevo trabajo",
-            "work": "Trabajo",
+            "works": "Works",
+            "newWork": "Nuevo Work",
+            "work": "Work",
             "overview": "Resumen",
             "items": "Elementos",
             "generator": "Worker",
@@ -14585,16 +14585,16 @@
             "oauthRequired": "Conexión OAuth requerida. Por favor, conecta tu cuenta {provider} primero.",
             "githubRequired": "Conexión de GitHub requerida. Por favor, conecta tu cuenta de GitHub primero.",
             "createSuccess": "¡Trabajo creado exitosamente!",
-            "createFailed": "Fallo al crear trabajo",
+            "createFailed": "Fallo al crear el Work",
             "updateSuccess": "¡Trabajo actualizado exitosamente!",
-            "updateFailed": "Fallo al actualizar trabajo",
+            "updateFailed": "Fallo al actualizar el Work",
             "invalidGeneratedData": "Fallo al generar datos válidos del trabajo",
             "aiGenerationStarted": "¡Creación de trabajo iniciada! La IA está generando contenido...",
             "generationNotStarted": "El Work se creó, pero su generación no se inició: {reason}. Ábrelo para volver a intentarlo.",
-            "invalidId": "ID de trabajo inválido",
-            "deleteSuccess": "Trabajo eliminado exitosamente",
+            "invalidId": "ID de Work inválido",
+            "deleteSuccess": "Work eliminado exitosamente",
             "deletePending": "Eliminando… La App se está quitando del lugar donde se ejecuta. El Work desaparecerá cuando termine.",
-            "deleteFailed": "Fallo al eliminar trabajo",
+            "deleteFailed": "Fallo al eliminar el Work",
             "fetchFailed": "Fallo al obtener trabajos",
             "organization": {
                 "requiredWhenOwnerProvided": "La organización debe estar habilitada cuando se proporciona el propietario"
@@ -14603,7 +14603,7 @@
                 "invalidUrl": "Por favor, ingresa una URL válida",
                 "analyzeFailed": "Fallo al analizar repositorio",
                 "started": "Importación iniciada exitosamente",
-                "failed": "Fallo al importar trabajo",
+                "failed": "Fallo al importar el Work",
                 "fetchReposFailed": "Fallo al obtener repositorios"
             },
             "app": {
@@ -18733,7 +18733,7 @@
             "descriptionWithProvider": "Tus trabajos se quedan contigo. A partir de ahora, inicia sesión con {provider}."
         },
         "reminder": {
-            "ready": "Tu trabajo está listo",
+            "ready": "Tu Work está listo",
             "kept": "Este trabajo está en una cuenta temporal",
             "description": "Guarda tu cuenta para conservarlo. Las cuentas temporales se eliminan al cabo de unos días.",
             "action": "Guardar mi cuenta"

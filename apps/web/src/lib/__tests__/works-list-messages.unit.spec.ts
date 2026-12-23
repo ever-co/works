@@ -12,6 +12,7 @@ describeAreaStrings({
     /** Locales whose own word is spelled like the English one. */
     sameAsEnglishIn: {
         'kanban.items': ['nl'],
+        'summary.totalWorks': ['id'],
         'viewMode.kanban': ['de', 'es', 'fr', 'id', 'it', 'nl', 'pl', 'pt', 'tr', 'vi'],
     },
     leafCount: 39,

@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "अपना पहला कार्य बनाएं",
+                "title": "अपना पहला Work बनाएं",
                 "description": "कार्य आपका सामग्री हब है। आइटम जोड़ें, लेआउट कॉन्फ़िगर करें, और एक क्लिक में इसे प्रकाशित करें।",
                 "detail": "आप तैयार हैं! सामग्री बनाने और प्रकाशित करने के लिए अपना पहला कार्य बनाएं।",
-                "action": "कार्य बनाएं"
+                "action": "Work बनाएं"
             },
             "publish": {
                 "title": "लाइव जाएं",
@@ -2660,7 +2660,7 @@
                 "scope": "स्कोप",
                 "created": "बनाया गया",
                 "updated": "अपडेट किया गया",
-                "scopeWork": "काम",
+                "scopeWork": "Work",
                 "scopeMission": "मिशन",
                 "scopeIdea": "विचार",
                 "delete": {
@@ -3656,10 +3656,10 @@
                 "detachDialog": {
                     "title": "इस कार्य को अलग करें?",
                     "body": "{title} को इस मिशन से हटा दिया जाएगा। कार्य स्वयं कभी नहीं बदला जाता — इससे केवल संदर्भ हटता है।",
-                    "confirm": "कार्य अलग करें",
+                    "confirm": "Work अलग करें",
                     "cancel": "रद्द करें",
                     "detaching": "अलग किया जा रहा है…",
-                    "error": "कार्य अलग नहीं किया जा सका"
+                    "error": "Work अलग नहीं किया जा सका"
                 },
                 "noWorksToAttach": "आपके पास अभी जोड़ने के लिए कोई Works नहीं है।",
                 "relations": {
@@ -4134,7 +4134,7 @@
                 "shortcuts": {
                     "title": "कीबोर्ड शॉर्टकट",
                     "search": "कार्य खोजें",
-                    "newWork": "नया कार्य बनाएं",
+                    "newWork": "नया Work बनाएं",
                     "help": "सहायता खोलें",
                     "hint": "Mac पर Cmd या Windows/Linux पर Ctrl का उपयोग करें",
                     "palette": "खोज और कमांड खोलें",
@@ -4291,7 +4291,7 @@
             "columns": {
                 "status": "स्थिति",
                 "dateTime": "तारीख / समय",
-                "work": "कार्य",
+                "work": "Work",
                 "type": "प्रकार",
                 "summary": "सारांश"
             },
@@ -4306,9 +4306,9 @@
                     "appFork": "फ़ोर्क",
                     "appActions": "विरासत में मिले वर्कफ़्लो",
                     "appUpstream": "स्रोत रिपॉज़िटरी",
-                    "workCreated": "कार्य बनाया गया",
-                    "workUpdated": "कार्य अपडेट किया गया",
-                    "workDeleted": "कार्य हटाया गया",
+                    "workCreated": "Work बनाया गया",
+                    "workUpdated": "Work अपडेट किया गया",
+                    "workDeleted": "Work हटाया गया",
                     "pluginEnabled": "प्लगइन सक्षम किया गया",
                     "pluginDisabled": "प्लगइन अक्षम किया गया",
                     "pluginConfigured": "प्लगइन कॉन्फ़िगर किया गया",
@@ -4352,7 +4352,7 @@
                     "settingsUpdated": "सेटिंग्स अपडेट की गईं",
                     "websiteSettingsUpdated": "वेबसाइट सेटिंग्स अपडेट की गईं",
                     "promptsUpdated": "प्रॉम्प्ट अपडेट किए गए",
-                    "worksConfigSync": "कार्य कॉन्फ़िगरेशन सिंक किया गया",
+                    "worksConfigSync": "Works कॉन्फ़िगरेशन सिंक किया गया",
                     "providerConnected": "प्रदाता कनेक्ट किया गया",
                     "relayTokenIssued": "रिले टोकन जारी किया गया",
                     "chatConversation": "चैट बातचीत",
@@ -4735,17 +4735,17 @@
             }
         },
         "works": {
-            "title": "कार्य",
+            "title": "Works",
             "subtitle": "अपने AI-संचालित कार्य प्रबंधित और व्यवस्थित करें",
             "summary": {
-                "totalWorks": "कुल कार्य",
+                "totalWorks": "कुल Works",
                 "generating": "जनरेट हो रही",
                 "totalItems": "कुल आइटम"
             },
             "recent": "Works",
             "viewAll": "सभी देखें ({count})",
             "search": "कार्य खोजें...",
-            "create": "कार्य बनाएं",
+            "create": "नया Work",
             "showing": "{total} कार्यों में से {current} दिखा रहे हैं",
             "searchFailed": "कार्य खोजने में विफल। कृपया पुनः प्रयास करें।",
             "pagination": {
@@ -4755,7 +4755,7 @@
             "empty": {
                 "title": "अभी कोई कार्य नहीं",
                 "description": "अपने कंटेंट को व्यवस्थित और प्रदर्शित करने के लिए अपना पहला AI-संचालित कार्य बनाएं।",
-                "action": "अपना पहला कार्य बनाएं",
+                "action": "अपना पहला Work बनाएं",
                 "notFound": {
                     "title": "कोई कार्य नहीं मिला",
                     "withSearch": "अपने खोज शब्दों को समायोजित करने का प्रयास करें",
@@ -5002,7 +5002,7 @@
                     "invalidJson": "अमान्य JSON फ़ाइल",
                     "previewError": "आयात फ़ाइल का विश्लेषण करने में विफल",
                     "summary": "आयात सारांश",
-                    "works": "कार्य",
+                    "works": "Works",
                     "items": "आइटम",
                     "userPlugins": "उपयोगकर्ता प्लगइन",
                     "version": "फ़ॉर्मेट संस्करण",
@@ -5025,9 +5025,9 @@
                     "validationErrors": "सत्यापन त्रुटियाँ",
                     "resultSuccess": "आयात सफलतापूर्वक पूरा हुआ",
                     "resultFailed": "आयात विफल",
-                    "worksCreated": "कार्य बनाए गए",
-                    "worksUpdated": "कार्य अपडेट किए गए",
-                    "worksSkipped": "कार्य छोड़ दिए गए",
+                    "worksCreated": "Works बनाए गए",
+                    "worksUpdated": "Works अपडेट किए गए",
+                    "worksSkipped": "Works छोड़ दिए गए",
                     "pluginsImported": "प्लगइन आयात किए गए",
                     "warnings": "चेतावनियाँ",
                     "errors": "त्रुटियाँ"
@@ -6930,7 +6930,7 @@
         "stats": {
             "totalMissions": "कुल मिशन",
             "totalIdeas": "कुल आइडिया",
-            "totalWorks": "कुल कार्य",
+            "totalWorks": "कुल Works",
             "totalItems": "कुल आइटम",
             "activeWebsites": "सक्रिय वेबसाइटें",
             "monthSpend": "इस माह का खर्च",
@@ -7057,8 +7057,8 @@
             }
         },
         "workList": {
-            "title": "आपके कार्य",
-            "createButton": "कार्य बनाएँ"
+            "title": "आपके Works",
+            "createButton": "नया Work"
         },
         "workDetail": {
             "pause": {
@@ -7188,7 +7188,7 @@
             },
             "agentsDropdown": {
                 "trigger": "एजेंट",
-                "heading": "इस काम के एजेंट",
+                "heading": "इस Work के एजेंट",
                 "emptyTitle": "अभी तक कोई एजेंट नहीं",
                 "emptySubtitle": "इस काम को स्वचालित करने के लिए एक एजेंट बनाएं।",
                 "pause": "एजेंट रोकें",
@@ -7211,7 +7211,7 @@
                 "assignCancel": "रद्द करें",
                 "assignedLabel": "असाइन किया गया",
                 "assignedHint": "इस काम को असाइन किया गया — यहाँ नहीं बनाया गया",
-                "unassign": "इस काम से हटाएं",
+                "unassign": "इस Work से हटाएं",
                 "unassignedToast": "{name} इस काम से हटाया गया",
                 "unassignFailed": "एजेंट हटाया नहीं जा सका"
             },
@@ -7347,7 +7347,7 @@
                 "page": {
                     "title": "अनुसूचित अपडेट",
                     "subtitle": "{name} के लिए समर्पित कैडेंस और विफलता हैंडलिंग के साथ ताज़ा करने को स्वचालित करें।",
-                    "fallbackName": "यह कार्य",
+                    "fallbackName": "इस Work",
                     "loadFailed": "अनुसूची सेटिंग्स लोड करने में विफल।",
                     "providerCategories": {
                         "pipeline": "पाइपलाइन",
@@ -7510,7 +7510,7 @@
                 "teamMembers": "टीम सदस्य",
                 "agents": "एजेंट",
                 "openTasks": "खुले कार्य",
-                "worksOwned": "वर्क",
+                "worksOwned": "Works",
                 "pageViews": "पेज व्यू",
                 "sessions": "सत्र",
                 "conversions": "रूपांतरण",
@@ -7688,7 +7688,7 @@
                 }
             },
             "info": {
-                "title": "कार्य जानकारी",
+                "title": "Work की जानकारी",
                 "yourRole": "आपकी भूमिका",
                 "role": {
                     "owner": "मालिक",
@@ -7699,7 +7699,7 @@
                 "slug": "स्लग",
                 "repositories": "रिपॉजिटरीज़",
                 "dataRepo": "डेटा रिपॉजिटरी",
-                "websiteRepo": "कार्य रिपॉजिटरी",
+                "websiteRepo": "Work रिपॉजिटरी",
                 "mainRepo": "{provider} रिपॉजिटरी",
                 "repoHelp": {
                     "data": {
@@ -7711,7 +7711,7 @@
                         "body": "आपके कार्य का एक पठनीय, ब्राउज़ करने योग्य संस्करण, जिसे AI डेटा रिपॉजिटरी से जनरेट करता है। इसे {provider} पर प्रकाशित किया जाता है, लेकिन कहीं भी तैनात नहीं किया जाता — लोग इसे सीधे {provider} पर पढ़ते हैं। किसी अद्भुत सूची के लिए इसका अर्थ है एक क्यूरेट किया गया README; अन्य कार्य प्रकारों के लिए यह उसी सामग्री का समकक्ष Markdown दृश्य है। आप सेटिंग्स में इसका जनरेशन बंद कर सकते हैं।"
                     },
                     "work": {
-                        "title": "कार्य रिपॉजिटरी",
+                        "title": "Work रिपॉजिटरी",
                         "body": "आपके कार्य का मुख्य आउटपुट। प्लेटफ़ॉर्म डेटा रिपॉजिटरी लेता है, आपके चुने हुए कार्य टेम्प्लेट को लागू करता है, और यह रिपॉजिटरी तैयार करता है — आमतौर पर एक तैनात करने योग्य वेबसाइट या वेब ऐप, लेकिन टेम्प्लेट के आधार पर यह एक मोबाइल ऐप, डॉक्स साइट या कोई अन्य प्रोजेक्ट भी हो सकता है। यही वह रिपॉजिटरी है जिसे तैनात किया जाता है।"
                     },
                     "ariaLabel": "यह रिपॉजिटरी क्या है?"
@@ -7754,8 +7754,8 @@
                 "title": "गतिविधि फ़ीड",
                 "subtitle": "इस कार्य में जो कुछ भी हो रहा है",
                 "noActivity": "अभी तक कोई गतिविधि नहीं",
-                "created": "कार्य बनाया गया",
-                "workCreated": "कार्य सफलतापूर्वक बनाया गया",
+                "created": "Work बनाया गया",
+                "workCreated": "Work सफलतापूर्वक बनाया गया",
                 "justNow": "अभी",
                 "empty": {
                     "title": "अभी तक कोई गतिविधि नहीं",
@@ -7808,7 +7808,7 @@
                 }
             },
             "items": {
-                "title": "कार्य आइटम",
+                "title": "Work आइटम",
                 "subtitle": "अपने कार्य में आइटम प्रबंधित और व्यवस्थित करें",
                 "noItemsTitle": "अभी कोई आइटम नहीं",
                 "noItemsDescription": "आपके कार्य में अभी कोई आइटम नहीं हैं। अपने कार्य को सामग्री से भरने के लिए आइटम उत्पन्न करें।",
@@ -8120,7 +8120,7 @@
                 "loadingFormSchema": "फ़ॉर्म कॉन्फ़िगरेशन लोड हो रहा है...",
                 "failedToLoadFormSchema": "फ़ॉर्म कॉन्फ़िगरेशन लोड करने में विफल",
                 "selectOption": "एक विकल्प चुनें",
-                "workName": "कार्य का नाम",
+                "workName": "Work का नाम",
                 "generationPrompt": "Worker प्रॉम्प्ट",
                 "modelOverride": "एआई मॉडल ओवरराइड",
                 "modelOverridePlaceholder": "जैसे openai/gpt-6.1-sol या openrouter/openai/gpt-6.1-sol",
@@ -8136,13 +8136,13 @@
                 "startGeneration": "Work शुरू करें",
                 "regenerateItems": "आइटम पुनःउत्पन्न करें",
                 "updateItems": "उत्पादन चलाएँ",
-                "recreateWork": "कार्य पुनःबनाएँ",
+                "recreateWork": "Work पुनः बनाएँ",
                 "showAdvancedOptions": "उन्नत विकल्प दिखाएँ",
                 "hideAdvancedOptions": "उन्नत विकल्प छिपाएँ",
                 "offTopicTitle": "यह प्रॉम्प्ट किसी दूसरे विषय का लगता है",
                 "offTopicDescription": "यह “{name}” से मेल खाता नहीं लगता। आप फिर भी इस कार्य को अपडेट कर सकते हैं, या इस प्रॉम्प्ट से नया कार्य बना सकते हैं।",
                 "offTopicUpdateAnyway": "फिर भी अपडेट करें",
-                "offTopicCreateNew": "नया कार्य बनाएं",
+                "offTopicCreateNew": "नया Work बनाएं",
                 "cancel": "रद्द करें",
                 "companyInformation": "कंपनी जानकारी",
                 "companyInfoDescription": "ब्रांडेड कंटेंट के लिए वैकल्पिक कंपनी विवरण",
@@ -8175,10 +8175,10 @@
                 "enableBadgeEvaluationDescription": "आइटमों को गुणवत्ता बैज मूल्यांकन और जोड़ें",
                 "captureScreenshots": "आइटम स्क्रीनशॉट कैप्चर करें",
                 "captureScreenshotsDescription": "उत्पादन के दौरान प्रत्येक आइटम के लिए स्वचालित रूप से स्क्रीनशॉट या उत्पाद छवियाँ कैप्चर करें",
-                "websiteRepositoryCreationMethod": "कार्य रिपॉजिटरी निर्माण विधि",
+                "websiteRepositoryCreationMethod": "Work रिपॉजिटरी निर्माण विधि",
                 "methodDuplicate": "डुप्लिकेट करें",
                 "methodFork": "फ़ोर्क करें",
-                "workNamePlaceholder": "कार्य का नाम दर्ज करें",
+                "workNamePlaceholder": "Work का नाम दर्ज करें",
                 "methodCreateFromTemplate": "टेम्पलेट से बनाएँ",
                 "aiProcessingConfiguration": "AI प्रसंस्करण कॉन्फ़िगरेशन",
                 "maxSearchQueries": "अधिकतम खोज क्वेरी",
@@ -8233,7 +8233,7 @@
                 "aiProviderDescription": "कंटेंट उत्पादन और निकासी के लिए AI मॉडल प्रदाता",
                 "contentExtractorProvider": "कंटेंट एक्सट्रैक्टर",
                 "contentExtractorProviderDescription": "वेब पृष्ठों से कंटेंट निकालने के लिए प्रदाता",
-                "useWorkDefault": "कार्य डिफ़ॉल्ट का उपयोग करें",
+                "useWorkDefault": "Work डिफ़ॉल्ट का उपयोग करें",
                 "default": "डिफ़ॉल्ट",
                 "notConfigured": "कॉन्फ़िगर नहीं किया गया",
                 "notConfiguredTooltip": "इस प्रदाता को कॉन्फ़िगरेशन की आवश्यकता है। इसे सेटअप करने के लिए Settings → Plugins पर जाएँ।",
@@ -8702,7 +8702,7 @@
                         "model": "मॉडल",
                         "schedule": "अनुसूची",
                         "providers": "प्रदाता",
-                        "websiteRepo": "कार्य रिपो"
+                        "websiteRepo": "Work रिपो"
                     },
                     "sourceTypes": {
                         "dataRepo": "डेटा रिपॉजिटरी",
@@ -8723,7 +8723,7 @@
                     "saveFailed": "सहेजा नहीं जा सका। फिर से प्रयास करें।"
                 },
                 "generalTitle": "सामान्य सेटिंग्स",
-                "workName": "कार्य का नाम",
+                "workName": "Work का नाम",
                 "description": "विवरण",
                 "organizationRepository": "संगठन रिपॉजिटरी",
                 "organizationHelp": "अपने व्यक्तिगत खाते के बजाय संगठन के तहत रिपॉजिटरी बनाएं",
@@ -8747,17 +8747,17 @@
                 "deleteDataRepositoryDescription": "GitHub से JSON डेटा रिपॉजिटरी हटाएं",
                 "deleteMarkdownRepository": "मार्कडाउन रिपॉजिटरी हटाएं",
                 "deleteMarkdownRepositoryDescription": "README युक्त मार्कडाउन रिपॉजिटरी हटाएं",
-                "deleteWebsiteRepository": "कार्य रिपॉजिटरी हटाएं",
+                "deleteWebsiteRepository": "Work रिपॉजिटरी हटाएं",
                 "deleteWebsiteRepositoryDescription": "डिप्लॉय की गई कार्य रिपॉजिटरी हटाएं",
                 "deleteConfirm": "क्या आप बिल्कुल सुनिश्चित हैं?",
                 "deleteConfirmDetail": "यह क्रिया पूर्ववत नहीं की जा सकती। कार्य और चयनित रिपॉजिटरी स्थायी रूप से हटा दी जाएंगी।",
                 "confirmWorkName": "पुष्टि के लिए कार्य का नाम टाइप करें",
                 "confirmWorkNameDescription": "हटाने की पुष्टि के लिए \"{name}\" टाइप करें",
                 "deleteNameMismatch": "कार्य का नाम मेल नहीं खाता",
-                "deleteButton": "कार्य हटाएं",
+                "deleteButton": "Work हटाएं",
                 "deleteConfirmButton": "हाँ, हटाएं",
-                "deleteSuccess": "कार्य सफलतापूर्वक हटा दिया गया",
-                "deleteFailed": "कार्य हटाने में विफल",
+                "deleteSuccess": "Work सफलतापूर्वक हटा दिया गया",
+                "deleteFailed": "Work हटाने में विफल",
                 "yesDelete": "हाँ, हटाएं",
                 "cancel": "रद्द करें",
                 "saveChanges": "परिवर्तन सहेजें",
@@ -8869,7 +8869,7 @@
                         "siteName": {
                             "title": "साइट पहचान",
                             "label": "साइट का नाम",
-                            "placeholder": "मेरा कार्य",
+                            "placeholder": "मेरा Work",
                             "helper": "आपकी वेबसाइट हेडर और ब्राउज़र टैब पर प्रदर्शित नाम"
                         },
                         "siteUrl": {
@@ -9290,7 +9290,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "कार्य तैनात करें",
+                        "title": "Work तैनात करें",
                         "description": "अपनी कार्य रिपॉजिटरी तैनात करें।",
                         "deployButton": "{provider} पर तैनात करें",
                         "unknownProvider": "प्रदाता",
@@ -9307,9 +9307,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "कार्य रिपॉजिटरी अपडेट करें",
+                        "title": "Work रिपॉजिटरी अपडेट करें",
                         "description": "टेम्पलेट से नवीनतम परिवर्तनों को सिंक करें",
-                        "websiteRepository": "कार्य रिपॉजिटरी",
+                        "websiteRepository": "Work रिपॉजिटरी",
                         "updateButton": "रिपॉजिटरी अपडेट करें",
                         "updatingButton": "अपडेट कर रहे हैं..."
                     },
@@ -9331,7 +9331,7 @@
                     "websiteTemplate": {
                         "title": "स्वचालित टेम्पलेट अपडेट",
                         "description": "अपने कार्य को नवीनतम टेम्प्लेट परिवर्तनों के साथ स्वचालित रूप से सिंक रखें।",
-                        "selectorLabel": "कार्य टेम्प्लेट",
+                        "selectorLabel": "Work टेम्प्लेट",
                         "currentTemplateLabel": "वर्तमान टेम्प्लेट",
                         "unknownTemplate": "वरासत में मिला डिफ़ॉल्ट",
                         "currentHelperText": "चयनित टेम्प्लेट कार्य रिपॉज़िटरी को कैसे प्रारंभ और अपडेट किया जाता है, इसका नियंत्रण करता है।",
@@ -9364,7 +9364,7 @@
                         "title": "तैनात करने से पहले कॉन्फ़िगर करें",
                         "description": "तैनाती से पहले अपनी वेबसाइट सेटिंग्स की समीक्षा और अनुकूलित करें",
                         "siteName": "साइट नाम",
-                        "siteNamePlaceholder": "मेरा कार्य",
+                        "siteNamePlaceholder": "मेरा Work",
                         "siteNameHelper": "आपकी वेबसाइट पर प्रदर्शित नाम (पूर्वनिर्धारित: Acme)",
                         "tabGeneral": "सामान्य",
                         "tabHeader": "हेडर",
@@ -10057,7 +10057,7 @@
                 "overview": {
                     "changesPaused": "ऑपरेटर ने ऐप्स में बदलाव रोक दिए हैं।",
                     "title": "ऐप",
-                    "repository": "कार्य रिपॉज़िटरी",
+                    "repository": "Work रिपॉज़िटरी",
                     "upstream": "अपस्ट्रीम",
                     "relationLabel": "संबंध",
                     "readinessLabel": "तैयारी",
@@ -11813,7 +11813,7 @@
             "email": {
                 "title": "ईमेल सूचनाएँ",
                 "workUpdates": {
-                    "label": "कार्य अपडेट",
+                    "label": "Work अपडेट",
                     "description": "अपने कार्यों के महत्वपूर्ण अपडेट के बारे में सूचित प्राप्त करें"
                 },
                 "newItems": {
@@ -12260,11 +12260,11 @@
         "sidebar": {
             "menu": "मेनू",
             "aiChat": "Ever SI",
-            "newWork": "नया कार्य",
+            "newWork": "नया Work",
             "new": "नया",
             "create": "बनाएँ",
             "createMore": "और…",
-            "activityIndicator": "कार्य जेनरेट हो रहा है",
+            "activityIndicator": "Work जनरेट हो रहा है",
             "inboxUnread": "{count} अपठित संदेश",
             "navigation": {
                 "dashboard": "डैशबोर्ड",
@@ -12274,7 +12274,7 @@
                 "missions": "मिशन",
                 "goals": "लक्ष्य",
                 "ideas": "आइडिया",
-                "works": "कार्य",
+                "works": "Works",
                 "tasks": "टास्क",
                 "agents": "एजेंट",
                 "memory": "Memory",
@@ -12353,7 +12353,7 @@
             "disclosureTemporary": "आप Ever के SI सहायक से बात कर रहे हैं। यह गलतियाँ कर सकता है। यह बातचीत इस अस्थायी खाते के साथ हटा दी जाती है।",
             "welcomeMessage": "नमस्ते! मैं प्राकृतिक भाषा का उपयोग करके कार्य बनाने में आपकी सहायता कर सकता हूँ। कुछ ऐसा पूछें जैसे \"AI टूल्स के लिए एक कार्य बनाएँ\" या बताएँ कि आपको क्या चाहिए।",
             "capabilities": {
-                "workCreation": "कार्य निर्माण",
+                "workCreation": "Work निर्माण",
                 "workCreationDesc": "प्राकृतिक भाषा विवरणों से कार्य बनाएँ",
                 "webResearch": "वेब अनुसंधान",
                 "webResearchDesc": "वेब भर से डेटा खोजें और एकत्र करें",
@@ -12455,7 +12455,7 @@
             },
             "inCanvas": "कैनवास में",
             "stats": {
-                "works": "कार्य",
+                "works": "Works",
                 "items": "आइटम",
                 "websites": "वेबसाइटें"
             },
@@ -12519,7 +12519,7 @@
                 "contextTypes": {
                     "mission": "मिशन",
                     "task": "टास्क",
-                    "work": "कार्य",
+                    "work": "Work",
                     "idea": "विचार",
                     "agent": "एजेंट"
                 },
@@ -12996,19 +12996,19 @@
             "noBlueprintsForKind": "इस प्रकार के Work के लिए अभी कोई ब्लूप्रिंट नहीं है।"
         },
         "workPlugins": {
-            "title": "कार्य प्लगइन्स",
+            "title": "Work प्लगइन्स",
             "subtitle": "इस कार्य के लिए प्लगइन्स कॉन्फ़िगर करें",
             "active": "सक्रिय",
             "enable": "सक्षम करें",
             "disable": "अक्षम करें",
-            "enableForWork": "इस कार्य के लिए सक्षम करें",
-            "disableForWork": "इस कार्य के लिए अक्षम करें",
+            "enableForWork": "इस Work के लिए सक्षम करें",
+            "disableForWork": "इस Work के लिए अक्षम करें",
             "enableAtUserLevelFirst": "पहले अपनी सेटिंग्स में इस प्लगइन को सक्षम करें",
             "disabledByUser": "उपयोगकर्ता स्तर पर अक्षम",
             "systemAlwaysEnabled": "सिस्टम प्लगइन - हमेशा सक्षम",
             "showSettings": "सेटिंग्स दिखाएँ",
             "hideSettings": "सेटिंग्स छिपाएँ",
-            "workSettingsInfo": "यहाँ कार्य-विशिष्ट सेटिंग्स कॉन्फ़िगर करें",
+            "workSettingsInfo": "यहाँ Work-विशिष्ट सेटिंग्स कॉन्फ़िगर करें",
             "save": "सहेजें",
             "saved": "सहेजा गया",
             "showInstalledOnly": "केवल स्थापित दिखाएँ",
@@ -13034,7 +13034,7 @@
             "errors": {
                 "unableToSend": "संदेश भेजने में असमर्थ।"
             },
-            "settingsModalTitle": "कार्य सेटिंग्स",
+            "settingsModalTitle": "Work सेटिंग्स",
             "settingsModalDescription": "इस कार्य के लिए सेटिंग्स ओवरराइड करें। असेट फ़ील्ड्स आपके उपयोगकर्ता सेटिंग्स से विरासत में मिलती हैं।",
             "inheritedFrom": "विरासित: {value}",
             "inheritedSecret": "विरासित: ••••••••",
@@ -13610,8 +13610,8 @@
             "filterBar": {
                 "source": "स्रोत",
                 "anySource": "कोई भी स्रोत",
-                "work": "कार्य",
-                "anyWork": "कोई भी कार्य",
+                "work": "Work",
+                "anyWork": "कोई भी Work",
                 "apply": "लागू करें",
                 "reset": "रीसेट करें"
             },
@@ -13657,8 +13657,8 @@
                 "startedAtHint": "वर्तमान समय का उपयोग करने के लिए खाली छोड़ें।",
                 "endedAt": "समाप्ति समय (वैकल्पिक)",
                 "source": "स्रोत",
-                "work": "कार्य",
-                "workNone": "पूरे संगठन में (कोई कार्य नहीं)",
+                "work": "Work",
+                "workNone": "पूरे संगठन के लिए (कोई Work नहीं)",
                 "workHint": "मीटिंग को किसी एक कार्य से जोड़ें, या इसे पूरे संगठन के लिए रहने दें।",
                 "sourceUrl": "रिकॉर्डिंग लिंक (वैकल्पिक)",
                 "externalId": "प्रदाता की मीटिंग आईडी (वैकल्पिक)",
@@ -13720,7 +13720,7 @@
                 "endedAt": "समाप्त हुई",
                 "openEnded": "अभी भी चल रही है",
                 "duration": "अवधि",
-                "work": "कार्य",
+                "work": "Work",
                 "orgWide": "पूरे संगठन में",
                 "externalId": "प्रदाता आईडी",
                 "createdAt": "दर्ज की गई",
@@ -13735,8 +13735,8 @@
                 "startedAt": "प्रारंभ समय",
                 "endedAt": "समाप्ति समय",
                 "sourceUrl": "रिकॉर्डिंग लिंक",
-                "work": "कार्य",
-                "workNone": "पूरे संगठन में (कोई कार्य नहीं)",
+                "work": "Work",
+                "workNone": "पूरे संगठन के लिए (कोई Work नहीं)",
                 "participants": "प्रतिभागी",
                 "participantName": "नाम",
                 "participantEmail": "ईमेल (वैकल्पिक)",
@@ -14239,8 +14239,8 @@
             "footerHelper": "आपको साइन इन करना पड़ सकता है।",
             "manageLink": "ऐप्स प्रबंधित करें",
             "emptyWorks": "आपके द्वारा तैनात किए गए ऐप्स यहाँ दिखाई देंगे।",
-            "emptyWorksCreateApp": "ऐप कार्य बनाएं",
-            "emptyWorksGoToWorks": "कार्यों पर जाएं",
+            "emptyWorksCreateApp": "App Work बनाएं",
+            "emptyWorksGoToWorks": "Works पर जाएं",
             "allHidden": "आपने अपने सभी ऐप्स छिपा दिए हैं।",
             "catalogError": "Ever apps लोड नहीं हो सके।",
             "worksError": "आपके ऐप्स लोड नहीं हो सके।",
@@ -14345,7 +14345,7 @@
                 "missions": "मिशन",
                 "tasks": "टास्क",
                 "agents": "एजेंट",
-                "works": "कार्य",
+                "works": "Works",
                 "ideas": "आइडिया",
                 "skills": "कौशल",
                 "teams": "टीमें",
@@ -14367,7 +14367,7 @@
             "commands": {
                 "newMission": "नया मिशन",
                 "newIdea": "नया आइडिया",
-                "newWork": "नया कार्य",
+                "newWork": "नया Work",
                 "newTask": "नया टास्क",
                 "newAgent": "नया एजेंट",
                 "newTeam": "नई टीम",
@@ -14452,7 +14452,7 @@
         "auth": {
             "backToHome": "होम पर वापस जाएं",
             "feature": {
-                "title": "AI के साथ कार्य बनाएं",
+                "title": "AI के साथ Works बनाएं",
                 "subtitle": "प्राकृतिक भाषा का उपयोग करके मिनटों में सुंदर, खोजने योग्य कार्य बनाएं। कोडिंग की आवश्यकता नहीं।",
                 "badge": "AI-संचालित",
                 "benefits": {
@@ -14515,9 +14515,9 @@
             "authError": "प्रमाणीकरण त्रुटि",
             "dashboard": "डैशबोर्ड",
             "activity": "गतिविधि लॉग",
-            "works": "कार्य",
-            "newWork": "नया कार्य",
-            "work": "कार्य",
+            "works": "Works",
+            "newWork": "नया Work",
+            "work": "Work",
             "overview": "अवलोकन",
             "items": "आइटम्स",
             "generator": "Worker",
@@ -14586,16 +14586,16 @@
             "oauthRequired": "OAuth कनेक्शन आवश्यक। कृपया पहले अपना {provider} खाता कनेक्ट करें।",
             "githubRequired": "GitHub कनेक्शन आवश्यक। कृपया पहले अपना GitHub खाता कनेक्ट करें।",
             "createSuccess": "कार्य सफलतापूर्वक बनाया गया!",
-            "createFailed": "कार्य बनाने में विफल",
+            "createFailed": "Work बनाने में विफल",
             "updateSuccess": "कार्य सफलतापूर्वक अपडेट किया गया!",
-            "updateFailed": "कार्य अपडेट करने में विफल",
+            "updateFailed": "Work अपडेट करने में विफल",
             "invalidGeneratedData": "वैध कार्य डेटा उत्पन्न करने में विफल",
             "aiGenerationStarted": "कार्य निर्माण शुरू! AI सामग्री उत्पन्न कर रहा है...",
             "generationNotStarted": "Work बन गया, लेकिन उसका जनरेशन शुरू नहीं हुआ: {reason}। पुनः प्रयास करने के लिए उसे खोलें।",
-            "invalidId": "अवैध कार्य आईडी",
-            "deleteSuccess": "कार्य सफलतापूर्वक हटाया गया",
+            "invalidId": "अमान्य Work आईडी",
+            "deleteSuccess": "Work सफलतापूर्वक हटाया गया",
             "deletePending": "हटाया जा रहा है… ऐप जहाँ चल रहा है, उसे वहाँ से हटाया जा रहा है। यह पूरा होते ही Work दिखना बंद हो जाएगा।",
-            "deleteFailed": "कार्य हटाने में विफल",
+            "deleteFailed": "Work हटाने में विफल",
             "fetchFailed": "कार्य लाने में विफल",
             "organization": {
                 "requiredWhenOwnerProvided": "जब मालिक प्रदान किया जाता है तो संगठन सक्षम होना चाहिए"
@@ -14604,7 +14604,7 @@
                 "invalidUrl": "कृपया एक वैध URL दर्ज करें",
                 "analyzeFailed": "रिपॉजिटरी विश्लेषण करने में विफल",
                 "started": "आयात सफलतापूर्वक शुरू हुआ",
-                "failed": "कार्य आयात करने में विफल",
+                "failed": "Work आयात करने में विफल",
                 "fetchReposFailed": "रिपॉजिटरीज़ लाने में विफल"
             },
             "app": {
@@ -18734,7 +18734,7 @@
             "descriptionWithProvider": "आपके कार्य आपके पास ही रहेंगे। अब से {provider} से साइन इन करें।"
         },
         "reminder": {
-            "ready": "आपका कार्य तैयार है",
+            "ready": "आपका Work तैयार है",
             "kept": "यह कार्य एक अस्थायी खाते में है",
             "description": "इसे रखने के लिए अपना खाता सहेजें। अस्थायी खाते कुछ दिनों बाद हटा दिए जाते हैं।",
             "action": "मेरा खाता सहेजें"

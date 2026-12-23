@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "สร้างงานแรกของคุณ",
+                "title": "สร้าง Work แรกของคุณ",
                 "description": "งานคือศูนย์กลางเนื้อหาของคุณ เพิ่มไอเท็ม ตั้งค่าหน้าตา และเผยแพร่ด้วยคลิกเดียว",
                 "detail": "คุณพร้อมแล้ว! สร้างงานแรกเพื่อเริ่มสร้างและเผยแพร่เนื้อหา",
-                "action": "สร้างงาน"
+                "action": "สร้าง Work"
             },
             "publish": {
                 "title": "ออนไลน์",
@@ -2660,7 +2660,7 @@
                 "scope": "ขอบเขต",
                 "created": "สร้างเมื่อ",
                 "updated": "อัปเดตเมื่อ",
-                "scopeWork": "งาน",
+                "scopeWork": "Work",
                 "scopeMission": "ภารกิจ",
                 "scopeIdea": "ความคิด",
                 "delete": {
@@ -3656,10 +3656,10 @@
                 "detachDialog": {
                     "title": "ยกเลิกการแนบงานนี้?",
                     "body": "{title} จะถูกนำออกจากภารกิจนี้ ตัวงานเองจะไม่ถูกแตะต้อง — การดำเนินการนี้เพียงลบการอ้างอิงเท่านั้น",
-                    "confirm": "ยกเลิกการแนบงาน",
+                    "confirm": "ยกเลิกการแนบ Work",
                     "cancel": "ยกเลิก",
                     "detaching": "กำลังยกเลิกการแนบ…",
-                    "error": "ไม่สามารถยกเลิกการแนบงานได้"
+                    "error": "ไม่สามารถยกเลิกการแนบ Work ได้"
                 },
                 "noWorksToAttach": "คุณยังไม่มี Work ให้แนบ",
                 "relations": {
@@ -4134,7 +4134,7 @@
                 "shortcuts": {
                     "title": "ทางลัดคีย์บอร์ด",
                     "search": "ค้นหางาน",
-                    "newWork": "สร้างงานใหม่",
+                    "newWork": "สร้าง Work ใหม่",
                     "help": "เปิดช่วยเหลือ",
                     "hint": "ใช้ Cmd บน Mac หรือ Ctrl บน Windows/Linux",
                     "palette": "เปิดการค้นหาและคำสั่ง",
@@ -4291,7 +4291,7 @@
             "columns": {
                 "status": "สถานะ",
                 "dateTime": "วันที่ / เวลา",
-                "work": "งาน",
+                "work": "Work",
                 "type": "ประเภท",
                 "summary": "สรุป"
             },
@@ -4306,9 +4306,9 @@
                     "appFork": "ฟอร์ก",
                     "appActions": "เวิร์กโฟลว์ที่สืบทอดมา",
                     "appUpstream": "ที่เก็บต้นทาง",
-                    "workCreated": "งานถูกสร้าง",
-                    "workUpdated": "งานถูกอัปเดต",
-                    "workDeleted": "งานถูกลบ",
+                    "workCreated": "สร้าง Work แล้ว",
+                    "workUpdated": "อัปเดต Work แล้ว",
+                    "workDeleted": "ลบ Work แล้ว",
                     "pluginEnabled": "เปิดใช้งานส่วนเสริม",
                     "pluginDisabled": "ปิดใช้งานส่วนเสริม",
                     "pluginConfigured": "ตั้งค่าหน่วยเสริม",
@@ -4352,7 +4352,7 @@
                     "settingsUpdated": "อัปเดตการตั้งค่าแล้ว",
                     "websiteSettingsUpdated": "อัปเดตการตั้งค่าเว็บไซต์แล้ว",
                     "promptsUpdated": "อัปเดตพรอมต์แล้ว",
-                    "worksConfigSync": "ซิงค์การตั้งค่างานแล้ว",
+                    "worksConfigSync": "ซิงค์การตั้งค่า Works แล้ว",
                     "providerConnected": "เชื่อมต่อผู้ให้บริการแล้ว",
                     "relayTokenIssued": "ออกโทเค็นรีเลย์แล้ว",
                     "chatConversation": "บทสนทนาในแชต",
@@ -4735,17 +4735,17 @@
             }
         },
         "works": {
-            "title": "งาน",
+            "title": "Works",
             "subtitle": "จัดการและจัดระเบียบงานที่ใช้ AI ของคุณ",
             "summary": {
-                "totalWorks": "งานทั้งหมด",
+                "totalWorks": "Works ทั้งหมด",
                 "generating": "กำลังสร้าง",
                 "totalItems": "รายการทั้งหมด"
             },
             "recent": "Works",
             "viewAll": "ดูทั้งหมด ({count})",
             "search": "ค้นหางาน...",
-            "create": "สร้างงาน",
+            "create": "สร้าง Work",
             "showing": "แสดง {current} จาก {total} งาน",
             "searchFailed": "ค้นหางานล้มเหลว กรุณาลองใหม่อีกครั้ง",
             "pagination": {
@@ -4755,7 +4755,7 @@
             "empty": {
                 "title": "ยังไม่มีงาน",
                 "description": "สร้างงานที่ใช้ AI ตัวแรกเพื่อเริ่มจัดระเบียบและแสดงเนื้อหาของคุณ",
-                "action": "สร้างงานตัวแรกของคุณ",
+                "action": "สร้าง Work แรกของคุณ",
                 "notFound": {
                     "title": "ไม่พบงาน",
                     "withSearch": "ลองปรับคำค้นหา",
@@ -5002,7 +5002,7 @@
                     "invalidJson": "ไฟล์ JSON ไม่ถูกต้อง",
                     "previewError": "ล้มเหลวในการวิเคราะห์ไฟล์นำเข้า",
                     "summary": "สรุปการนำเข้า",
-                    "works": "งาน",
+                    "works": "Works",
                     "items": "รายการ",
                     "userPlugins": "พลักอินผู้ใช้",
                     "version": "เวอร์ชันรูปแบบ",
@@ -5025,9 +5025,9 @@
                     "validationErrors": "ข้อผิดพลาดการตรวจสอบความถูกต้อง",
                     "resultSuccess": "นำเข้าสำเร็จ",
                     "resultFailed": "นำเข้าล้มเหลว",
-                    "worksCreated": "งานที่สร้าง",
-                    "worksUpdated": "งานที่อัปเดต",
-                    "worksSkipped": "งานที่ข้าม",
+                    "worksCreated": "Works ที่สร้าง",
+                    "worksUpdated": "Works ที่อัปเดต",
+                    "worksSkipped": "Works ที่ข้าม",
                     "pluginsImported": "พลักอินที่นำเข้า",
                     "warnings": "คำเตือน",
                     "errors": "ข้อผิดพลาด"
@@ -6930,7 +6930,7 @@
         "stats": {
             "totalMissions": "ภารกิจทั้งหมด",
             "totalIdeas": "ไอเดียทั้งหมด",
-            "totalWorks": "งานทั้งหมด",
+            "totalWorks": "Works ทั้งหมด",
             "totalItems": "รายการทั้งหมด",
             "activeWebsites": "เว็บไซต์ที่ใช้งานอยู่",
             "monthSpend": "ค่าใช้จ่ายเดือนนี้",
@@ -7057,8 +7057,8 @@
             }
         },
         "workList": {
-            "title": "งานของคุณ",
-            "createButton": "สร้างงาน"
+            "title": "Works ของคุณ",
+            "createButton": "สร้าง Work"
         },
         "workDetail": {
             "pause": {
@@ -7188,7 +7188,7 @@
             },
             "agentsDropdown": {
                 "trigger": "เอเจนต์",
-                "heading": "เอเจนต์สำหรับงานนี้",
+                "heading": "เอเจนต์สำหรับ Work นี้",
                 "emptyTitle": "ยังไม่มีเอเจนต์",
                 "emptySubtitle": "สร้างเอเจนต์เพื่อทำให้งานนี้เป็นอัตโนมัติ",
                 "pause": "หยุดเอเจนต์ชั่วคราว",
@@ -7211,7 +7211,7 @@
                 "assignCancel": "ยกเลิก",
                 "assignedLabel": "กำหนดแล้ว",
                 "assignedHint": "กำหนดให้งานนี้ — ไม่ได้สร้างที่นี่",
-                "unassign": "นำออกจากงานนี้",
+                "unassign": "นำออกจาก Work นี้",
                 "unassignedToast": "นำ {name} ออกจากงานนี้แล้ว",
                 "unassignFailed": "ไม่สามารถนำเอเจนต์ออกได้"
             },
@@ -7347,7 +7347,7 @@
                 "page": {
                     "title": "การอัปเดตตามกำหนดการ",
                     "subtitle": "ทำให้การรีเฟรชของ {name} เป็นอัตโนมัติด้วยรอบการทำงานและการจัดการข้อผิดพลาดที่กำหนดไว้",
-                    "fallbackName": "งานนี้",
+                    "fallbackName": "Work นี้",
                     "loadFailed": "ไม่สามารถโหลดการตั้งค่ากำหนดการได้",
                     "providerCategories": {
                         "pipeline": "Pipeline",
@@ -7510,7 +7510,7 @@
                 "teamMembers": "สมาชิกทีม",
                 "agents": "เอเจนต์",
                 "openTasks": "งานที่ยังไม่เสร็จ",
-                "worksOwned": "งาน",
+                "worksOwned": "Works",
                 "pageViews": "การดูหน้า",
                 "sessions": "เซสชัน",
                 "conversions": "คอนเวอร์ชัน",
@@ -7688,7 +7688,7 @@
                 }
             },
             "info": {
-                "title": "ข้อมูลงาน",
+                "title": "ข้อมูล Work",
                 "yourRole": "บทบาทของคุณ",
                 "role": {
                     "owner": "เจ้าของ",
@@ -7699,7 +7699,7 @@
                 "slug": "Slug",
                 "repositories": "คลังข้อมูล",
                 "dataRepo": "คลังข้อมูล",
-                "websiteRepo": "คลังงาน",
+                "websiteRepo": "คลัง Work",
                 "mainRepo": "คลัง {provider}",
                 "gitProvider": "ผู้ให้บริการ Git",
                 "organization": "องค์กร",
@@ -7725,7 +7725,7 @@
                         "body": "เวอร์ชันของงานของคุณที่อ่านและเรียกดูได้ สร้างโดย AI จากคลังข้อมูล คลังนี้ถูกเผยแพร่ไปยัง {provider} แต่ไม่ถูกปรับใช้ที่ใดเลย — ผู้คนอ่านมันได้โดยตรงบน {provider} สำหรับ awesome list นั่นก็คือ README ที่คัดสรรมาแล้ว ส่วนงานประเภทอื่นก็คือมุมมอง Markdown ที่เทียบเท่าของเนื้อหาเดียวกัน คุณสามารถปิดการสร้างคลังนี้ได้ในการตั้งค่า"
                     },
                     "work": {
-                        "title": "คลังงาน",
+                        "title": "คลัง Work",
                         "body": "ผลลัพธ์หลักของงานของคุณ แพลตฟอร์มจะนำคลังข้อมูลมาใช้ร่วมกับเทมเพลตงานที่คุณเลือก แล้วสร้างคลังนี้ขึ้นมา — โดยทั่วไปคือเว็บไซต์หรือเว็บแอปที่ปรับใช้ได้ แต่ขึ้นอยู่กับเทมเพลต อาจเป็นแอปมือถือ เว็บไซต์เอกสาร หรือโปรเจกต์รูปแบบอื่นก็ได้ คลังนี้คือคลังที่จะถูกปรับใช้"
                     },
                     "ariaLabel": "คลังนี้คืออะไร?"
@@ -7754,8 +7754,8 @@
                 "title": "ฟีดกิจกรรม",
                 "subtitle": "ทุกอย่างที่เกิดขึ้นในงานนี้",
                 "noActivity": "ยังไม่มีกิจกรรม",
-                "created": "สร้างงาน",
-                "workCreated": "สร้างงานเรียบร้อยแล้ว",
+                "created": "สร้าง Work แล้ว",
+                "workCreated": "สร้าง Work เรียบร้อยแล้ว",
                 "justNow": "เมื่อครู่นี้",
                 "empty": {
                     "title": "ยังไม่มีกิจกรรม",
@@ -7808,7 +7808,7 @@
                 }
             },
             "items": {
-                "title": "รายการงาน",
+                "title": "รายการใน Work",
                 "subtitle": "จัดการและจัดระเบียบรายการในงานของคุณ",
                 "noItemsTitle": "ยังไม่มีรายการ",
                 "noItemsDescription": "งานของคุณยังไม่มีรายการ สร้างรายการเพื่อเพิ่มเนื้อหาในงาน",
@@ -8120,7 +8120,7 @@
                 "loadingFormSchema": "กำลังโหลดการตั้งค่าฟอร์ม...",
                 "failedToLoadFormSchema": "ไม่สามารถโหลดการตั้งค่าฟอร์มได้",
                 "selectOption": "เลือกตัวเลือก",
-                "workName": "ชื่องาน",
+                "workName": "ชื่อ Work",
                 "generationPrompt": "พรอมต์ Worker",
                 "modelOverride": "แทนที่โมเดล AI",
                 "modelOverridePlaceholder": "เช่น openai/gpt-6.1-sol หรือ openrouter/openai/gpt-6.1-sol",
@@ -8136,13 +8136,13 @@
                 "startGeneration": "เริ่ม Work",
                 "regenerateItems": "สร้างรายการใหม่",
                 "updateItems": "เรียกใช้การสร้าง",
-                "recreateWork": "สร้างงานใหม่",
+                "recreateWork": "สร้าง Work นี้ใหม่ทั้งหมด",
                 "showAdvancedOptions": "แสดงตัวเลือกขั้นสูง",
                 "hideAdvancedOptions": "ซ่อนตัวเลือกขั้นสูง",
                 "offTopicTitle": "พรอมต์นี้ดูเหมือนจะเป็นหัวข้ออื่น",
                 "offTopicDescription": "ดูเหมือนจะไม่ตรงกับ “{name}” คุณยังอัปเดตงานนี้ต่อได้ หรือสร้างงานใหม่จากพรอมต์นี้",
                 "offTopicUpdateAnyway": "อัปเดตต่อไป",
-                "offTopicCreateNew": "สร้างงานใหม่",
+                "offTopicCreateNew": "สร้าง Work ใหม่",
                 "cancel": "ยกเลิก",
                 "companyInformation": "ข้อมูลบริษัท",
                 "companyInfoDescription": "รายละเอียดบริษัทที่เลือกได้สำหรับเนื้อหาที่มีแบรนด์",
@@ -8175,10 +8175,10 @@
                 "enableBadgeEvaluationDescription": "ประเมินและเพิ่มเครื่องหมายคุณภาพให้รายการ",
                 "captureScreenshots": "บันทึกภาพหน้าจอรายการ",
                 "captureScreenshotsDescription": "บันทึกภาพหน้าจอหรือภาพสินค้าอัตโนมัติสำหรับแต่ละรายการระหว่างการสร้าง",
-                "websiteRepositoryCreationMethod": "วิธีการสร้างคลังงาน",
+                "websiteRepositoryCreationMethod": "วิธีการสร้างคลัง Work",
                 "methodDuplicate": "คัดลอก",
                 "methodFork": "Fork",
-                "workNamePlaceholder": "ป้อนชื่องาน",
+                "workNamePlaceholder": "ป้อนชื่อ Work",
                 "methodCreateFromTemplate": "สร้างจากเทมเพลต",
                 "aiProcessingConfiguration": "การตั้งค่าการประมวลผล AI",
                 "maxSearchQueries": "จำนวนการค้นหาสูงสุด",
@@ -8233,7 +8233,7 @@
                 "aiProviderDescription": "ผู้ให้บริการโมเดล AI สำหรับการสร้างและดึงเนื้อหา",
                 "contentExtractorProvider": "ตัวดึงเนื้อหา",
                 "contentExtractorProviderDescription": "ผู้ให้บริการสำหรับดึงเนื้อหาจากหน้าว็บ",
-                "useWorkDefault": "ใช้ค่าเริ่มต้นของงาน",
+                "useWorkDefault": "ใช้ค่าเริ่มต้นของ Work",
                 "default": "ค่าเริ่มต้น",
                 "notConfigured": "ยังไม่ได้ตั้งค่า",
                 "notConfiguredTooltip": "ผู้ให้บริการนี้ต้องตั้งค่า ไปที่การตั้งค่า → ปลั๊กอิน เพื่อตั้งค่า",
@@ -8702,7 +8702,7 @@
                         "model": "โมเดล",
                         "schedule": "กำหนดการ",
                         "providers": "ผู้ให้บริการ",
-                        "websiteRepo": "คลังงาน"
+                        "websiteRepo": "คลัง Work"
                     },
                     "sourceTypes": {
                         "dataRepo": "คลังข้อมูล",
@@ -8723,7 +8723,7 @@
                     "saveFailed": "บันทึกไม่สำเร็จ ลองอีกครั้ง"
                 },
                 "generalTitle": "การตั้งค่าทั่วไป",
-                "workName": "ชื่องาน",
+                "workName": "ชื่อ Work",
                 "description": "คำอธิบาย",
                 "organizationRepository": "คลังขององค์กร",
                 "organizationHelp": "สร้างคลังภายใต้องค์กรแทนที่จะเป็นบัญชีส่วนตัวของคุณ",
@@ -8747,17 +8747,17 @@
                 "deleteDataRepositoryDescription": "ลบคลังข้อมูล JSON ออกจาก GitHub",
                 "deleteMarkdownRepository": "ลบคลัง Markdown",
                 "deleteMarkdownRepositoryDescription": "ลบคลัง Markdown ที่มี README",
-                "deleteWebsiteRepository": "ลบคลังงาน",
+                "deleteWebsiteRepository": "ลบคลัง Work",
                 "deleteWebsiteRepositoryDescription": "ลบคลังงานที่ถูก deploy",
                 "deleteConfirm": "คุณแน่ใจหรือไม่?",
                 "deleteConfirmDetail": "การดำเนินการนี้ไม่สามารถย้อนกลับได้ งานและคลังที่เลือกจะถูกลบอย่างถาวร",
                 "confirmWorkName": "พิมพ์ชื่องานเพื่อยืนยัน",
                 "confirmWorkNameDescription": "พิมพ์ \"{name}\" เพื่อยืนยันการลบ",
                 "deleteNameMismatch": "ชื่องานไม่ตรงกัน",
-                "deleteButton": "ลบงาน",
+                "deleteButton": "ลบ Work",
                 "deleteConfirmButton": "ใช่ ลบ",
-                "deleteSuccess": "ลบงานเรียบร้อยแล้ว",
-                "deleteFailed": "ไม่สามารถลบงานได้",
+                "deleteSuccess": "ลบ Work เรียบร้อยแล้ว",
+                "deleteFailed": "ไม่สามารถลบ Work ได้",
                 "yesDelete": "ใช่ ลบ",
                 "cancel": "ยกเลิก",
                 "saveChanges": "บันทึกการเปลี่ยนแปลง",
@@ -8869,7 +8869,7 @@
                         "siteName": {
                             "title": "อัตลักษณ์เว็บไซต์",
                             "label": "ชื่อเว็บไซต์",
-                            "placeholder": "งานของฉัน",
+                            "placeholder": "Work ของฉัน",
                             "helper": "ชื่อที่แสดงในส่วนหัวเว็บไซต์และแท็บเบราว์เซอร์"
                         },
                         "siteUrl": {
@@ -9290,7 +9290,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "ปรับใช้งาน",
+                        "title": "ปรับใช้ Work",
                         "description": "ปรับใช้คลังงานของคุณ",
                         "deployButton": "ปรับใช้ไปยัง {provider}",
                         "unknownProvider": "ผู้ให้บริการ",
@@ -9307,9 +9307,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "อัปเดตคลังงาน",
+                        "title": "อัปเดตคลัง Work",
                         "description": "ซิงค์การเปลี่ยนแปลงล่าสุดจากเทมเพลตไปยัง",
-                        "websiteRepository": "คลังงาน",
+                        "websiteRepository": "คลัง Work",
                         "updateButton": "อัปเดตคลัง",
                         "updatingButton": "กำลังอัปเดต..."
                     },
@@ -9331,7 +9331,7 @@
                     "websiteTemplate": {
                         "title": "อัปเดตเทมเพลตอัตโนมัติ",
                         "description": "ทำให้งานของคุณซิงค์อัตโนมัติกับการเปลี่ยนแปลงเทมเพลตล่าสุด",
-                        "selectorLabel": "เทมเพลตงาน",
+                        "selectorLabel": "เทมเพลต Work",
                         "currentTemplateLabel": "เทมเพลตปัจจุบัน",
                         "unknownTemplate": "ค่าเริ่มต้นที่สืบทอด",
                         "currentHelperText": "เทมเพลตที่เลือกควบคุมวิธีการเริ่มต้นและอัปเดตคลังงาน",
@@ -9364,7 +9364,7 @@
                         "title": "กำหนดค่าก่อนปรับใช้",
                         "description": "ตรวจสอบและปรับแต่งการตั้งค่าเว็บไซต์ของคุณก่อนปรับใช้",
                         "siteName": "ชื่อไซต์",
-                        "siteNamePlaceholder": "งานของฉัน",
+                        "siteNamePlaceholder": "Work ของฉัน",
                         "siteNameHelper": "ชื่อที่แสดงบนเว็บไซต์ของคุณ (ค่าเริ่มต้น: Acme)",
                         "tabGeneral": "ทั่วไป",
                         "tabHeader": "ส่วนหัว",
@@ -11132,7 +11132,7 @@
             "submitTitle": "สร้าง"
         },
         "workCreation": {
-            "title": "สร้างงานใหม่",
+            "title": "สร้าง Work ใหม่",
             "subtitle": "อธิบายสิ่งที่คุณต้องการสร้าง หรือเริ่มตั้งค่าด้วยตนเอง หรือนำเข้ารีโพซิทอรีที่มีอยู่",
             "backToOptions": "กลับไปที่ตัวเลือก",
             "sidebar": {
@@ -11164,10 +11164,10 @@
                 "getStarted": "เริ่มต้น",
                 "formTitle": "สร้างงานด้วย AI",
                 "formSubtitle": "อธิบายไอเดียงานของคุณและให้ AI จัดการการตั้งค่าและการสร้างเนื้อหาเริ่มต้น",
-                "workNameLabel": "ชื่องาน",
+                "workNameLabel": "ชื่อ Work",
                 "workNamePlaceholder": "เช่น Awesome AI Tools",
                 "workNameHelp": "AI จะแนะนำชื่อหากคุณปล่อยว่างไว้",
-                "promptLabel": "อธิบายงานของคุณ",
+                "promptLabel": "อธิบาย Work ของคุณ",
                 "slugChecking": "กำลังตรวจสอบความพร้อมใช้งาน…",
                 "slugAvailable": "{slug} พร้อมใช้งาน",
                 "slugTakenName": "{slug} มีอยู่แล้วในงานของคุณ",
@@ -11225,13 +11225,13 @@
                 "errors": {
                     "promptRequired": "กรุณาอธิบายประเภทของงานที่คุณต้องการสร้าง",
                     "unconfiguredProviders": "{providers} ยังไม่ได้ตั้งค่า ไปที่ การตั้งค่า → ปลั๊กอิน เพื่อตั้งค่าก่อนสร้าง",
-                    "nameRequired": "ชื่องานจำเป็นต้องมี",
-                    "slugRequired": "Slug ของงานจำเป็นต้องมี",
+                    "nameRequired": "ต้องระบุชื่อ Work",
+                    "slugRequired": "ต้องระบุ slug ของ Work",
                     "slugTaken": "slug นี้มีอยู่แล้วในงานของคุณ โปรดเลือกอันอื่น",
                     "slugTooLong": "slug ยาวได้ไม่เกิน {max} อักขระ โปรดย่อให้สั้นลง",
-                    "descriptionRequired": "คำอธิบายงานจำเป็นต้องมี",
+                    "descriptionRequired": "ต้องระบุคำอธิบาย Work",
                     "githubRequired": "กรุณาเชื่อมต่อบัญชี GitHub ของคุณก่อน",
-                    "createFailed": "ไม่สามารถสร้างงานได้"
+                    "createFailed": "ไม่สามารถสร้าง Work ได้"
                 },
                 "success": {
                     "started": "สร้าง Work แล้ว กำลังสร้างเนื้อหา…",
@@ -11280,9 +11280,9 @@
                     "subtitle": "ปรับแก้สิ่งใดก็ได้ก่อนสร้าง"
                 },
                 "basicInfo": "ข้อมูลพื้นฐาน",
-                "nameLabel": "ชื่องาน *",
+                "nameLabel": "ชื่อ Work *",
                 "namePlaceholder": "เช่น Awesome AI Tools",
-                "slugLabel": "Slug ของงาน *",
+                "slugLabel": "Slug ของ Work *",
                 "slugPlaceholder": "awesome-ai-tools",
                 "githubRequired": "กรุณาเชื่อมต่อบัญชี GitHub ของคุณก่อน",
                 "slugHelp": "ตัวระบุที่เป็นมิตรกับ URL (ตัวอักษรพิมพ์เล็ก ตัวเลข และเครื่องหมายขีดกลางเท่านั้น)",
@@ -11301,13 +11301,13 @@
                 "footerLabel": "ท้าย README กำหนดเอง",
                 "footerPlaceholder": "เพิ่มเนื้อหากำหนดเองที่ด้านล่างของไฟล์ README",
                 "footerOverwrite": "แทนที่ท้ายเริ่มต้นทั้งหมด",
-                "createButton": "สร้างงาน",
+                "createButton": "สร้าง Work",
                 "creatingButton": "กำลังสร้างงาน...",
                 "cancelButton": "ยกเลิก",
-                "nameRequired": "ชื่องานจำเป็นต้องมี",
-                "slugRequired": "Slug ของงานจำเป็นต้องมี",
-                "descriptionRequired": "คำอธิบายงานจำเป็นต้องมี",
-                "createFailed": "ไม่สามารถสร้างงานได้",
+                "nameRequired": "ต้องระบุชื่อ Work",
+                "slugRequired": "ต้องระบุ slug ของ Work",
+                "descriptionRequired": "ต้องระบุคำอธิบาย Work",
+                "createFailed": "ไม่สามารถสร้าง Work ได้",
                 "success": {
                     "created": "สร้างงานสำเร็จ!"
                 }
@@ -11318,7 +11318,7 @@
                 "importNow": "นำเข้าตอนนี้",
                 "aiProviderSettings": "ผู้ให้บริการ AI",
                 "aiProviderSettingsDescription": "เลือกผู้ให้บริการ AI ที่จะใช้สำหรับการแยกวิเคราะห์ README",
-                "formTitle": "นำเข้างานจาก GitHub",
+                "formTitle": "นำเข้า Work จาก GitHub",
                 "formSubtitle": "นำเข้าไอเท็มจากรีโพซิทอรี GitHub ที่มีอยู่เพื่อสร้าง Work ของคุณ",
                 "sync": {
                     "title": "ซิงค์อัตโนมัติ",
@@ -11372,7 +11372,7 @@
                     "schedule": "กำหนดการ: {cadence}",
                     "providers": "ผู้ให้บริการ: {providers}"
                 },
-                "nameLabel": "ชื่องาน",
+                "nameLabel": "ชื่อ Work",
                 "namePlaceholder": "เช่น My Awesome Work",
                 "advancedSettings": "การตั้งค่าขั้นสูง",
                 "advancedSubtitle": "ตั้งค่าองค์กรและรีโพซิทอรี",
@@ -11413,12 +11413,12 @@
                     }
                 },
                 "analyzeButton": "วิเคราะห์รีโพซิทอรี",
-                "importButton": "นำเข้างาน",
+                "importButton": "นำเข้า Work",
                 "importingButton": "กำลังนำเข้า...",
                 "backButton": "กลับ",
                 "cancelButton": "ยกเลิก",
                 "importing": {
-                    "title": "กำลังนำเข้างาน",
+                    "title": "กำลังนำเข้า Work",
                     "subtitle": "กำลังตั้งค่า Work ของคุณจากรีโพซิทอรีต้นทาง..."
                 },
                 "repositorySelector": {
@@ -11469,7 +11469,7 @@
                     "descriptionReady": "พบรีโพซิทอรีทั้งหมดแล้ว พร้อมลิงก์",
                     "dataRepo": "คลังข้อมูล",
                     "markdownRepo": "รีโพซิทอรี Markdown",
-                    "websiteRepo": "คลังงาน",
+                    "websiteRepo": "คลัง Work",
                     "found": "พบ",
                     "notFound": "ไม่พบ",
                     "cancel": "ยกเลิก",
@@ -11486,17 +11486,17 @@
                     "unsupportedFormat": "ไม่รองรับรูปแบบรีโพซิทอรีนี้ กรุณาใช้รูปแบบคลังข้อมูลหรือ Awesome List",
                     "analyzeFailed": "ไม่สามารถวิเคราะห์รีโพซิทอรีได้",
                     "analyzeForLinkingFailed": "ไม่สามารถวิเคราะห์สำหรับลิงก์ได้",
-                    "nameRequired": "ชื่องานจำเป็นต้องมี",
+                    "nameRequired": "ต้องระบุชื่อ Work",
                     "noAnalysis": "กรุณาวิเคราะห์รีโพซิทอรีก่อน",
                     "githubRequired": "กรุณาเชื่อมต่อบัญชี GitHub ของคุณก่อน",
                     "providerRequired": "กรุณาเลือกผู้ให้บริการ Git ก่อน",
-                    "importFailed": "ไม่สามารถนำเข้างานได้",
-                    "linkFailed": "ไม่สามารถลิงก์งานได้",
+                    "importFailed": "ไม่สามารถนำเข้า Work ได้",
+                    "linkFailed": "ไม่สามารถลิงก์ Work ได้",
                     "providerNotConfigured": "{provider} ยังไม่ได้ตั้งค่า ไปที่ การตั้งค่า → ปลั๊กอิน เพื่อตั้งค่าก่อนนำเข้า"
                 },
                 "success": {
                     "started": "เริ่มนำเข้าแล้ว! กำลังเปลี่ยนเส้นทางไปยังงานของคุณ...",
-                    "linked": "ลิงก์งานสำเร็จ"
+                    "linked": "ลิงก์ Work สำเร็จ"
                 },
                 "slugConflict": {
                     "title": "ชื่อรีโพซิทอรีซ้ำ",
@@ -11813,7 +11813,7 @@
             "email": {
                 "title": "การแจ้งเตือนทางอีเมล",
                 "workUpdates": {
-                    "label": "การอัปเดตงาน",
+                    "label": "การอัปเดต Work",
                     "description": "รับการแจ้งเตือนเกี่ยวกับการอัปเดตที่สำคัญของงานของคุณ"
                 },
                 "newItems": {
@@ -12260,11 +12260,11 @@
         "sidebar": {
             "menu": "เมนู",
             "aiChat": "Ever SI",
-            "newWork": "งานใหม่",
+            "newWork": "Work ใหม่",
             "new": "ใหม่",
             "create": "สร้าง",
             "createMore": "เพิ่มเติม…",
-            "activityIndicator": "กำลังสร้างงาน",
+            "activityIndicator": "กำลังสร้าง Work",
             "inboxUnread": "ข้อความที่ยังไม่ได้อ่าน {count} รายการ",
             "navigation": {
                 "dashboard": "แดชบอร์ด",
@@ -12274,7 +12274,7 @@
                 "missions": "ภารกิจ",
                 "goals": "เป้าหมาย",
                 "ideas": "ไอเดีย",
-                "works": "งาน",
+                "works": "Works",
                 "tasks": "งาน",
                 "agents": "เอเจนต์",
                 "memory": "Memory",
@@ -12353,7 +12353,7 @@
             "disclosureTemporary": "คุณกำลังแชตกับผู้ช่วย SI ของ Ever ผู้ช่วยอาจผิดพลาดได้ บทสนทนานี้จะถูกลบพร้อมกับบัญชีชั่วคราวนี้",
             "welcomeMessage": "สวัสดี! ฉันสามารถช่วยคุณสร้างงานโดยใช้ภาษาธรรมชาติ ถามบางอย่างเช่น \"สร้างงานสำหรับเครื่องมือ AI\" หรืออธิบายสิ่งที่คุณต้องการ",
             "capabilities": {
-                "workCreation": "การสร้างงาน",
+                "workCreation": "การสร้าง Work",
                 "workCreationDesc": "สร้างงานจากคำอธิบายภาษาธรรมชาติ",
                 "webResearch": "การวิจัยเว็บ",
                 "webResearchDesc": "ค้นหาและรวบรวมข้อมูลจากทั่วเว็บ",
@@ -12455,7 +12455,7 @@
             },
             "inCanvas": "ในแคนวาส",
             "stats": {
-                "works": "งาน",
+                "works": "Works",
                 "items": "รายการ",
                 "websites": "เว็บไซต์"
             },
@@ -12519,7 +12519,7 @@
                 "contextTypes": {
                     "mission": "ภารกิจ",
                     "task": "งาน",
-                    "work": "ผลงาน",
+                    "work": "Work",
                     "idea": "ความคิด",
                     "agent": "เอเจนต์"
                 },
@@ -12996,19 +12996,19 @@
             "noBlueprintsForKind": "ยังไม่มี Blueprint สำหรับ Work ประเภทนี้"
         },
         "workPlugins": {
-            "title": "ส่วนเสริมงาน",
+            "title": "ส่วนเสริม Work",
             "subtitle": "กำหนดค่าส่วนเสริมสำหรับงานนี้",
             "active": "ใช้งานอยู่",
             "enable": "เปิดใช้งาน",
             "disable": "ปิดใช้งาน",
-            "enableForWork": "เปิดใช้งานสำหรับงานนี้",
-            "disableForWork": "ปิดใช้งานสำหรับงานนี้",
+            "enableForWork": "เปิดใช้งานสำหรับ Work นี้",
+            "disableForWork": "ปิดใช้งานสำหรับ Work นี้",
             "enableAtUserLevelFirst": "เปิดใช้งานส่วนเสริมนี้ในตั้งค่าของคุณก่อน",
             "disabledByUser": "ปิดใช้งานที่ระดับผู้ใช้",
             "systemAlwaysEnabled": "ส่วนเสริมระบบ - เปิดใช้งานเสมอ",
             "showSettings": "แสดงการตั้งค่า",
             "hideSettings": "ซ่อนการตั้งค่า",
-            "workSettingsInfo": "กำหนดการตั้งค่าเฉพาะงานที่นี่",
+            "workSettingsInfo": "กำหนดการตั้งค่าเฉพาะ Work ที่นี่",
             "save": "บันทึก",
             "saved": "บันทึกแล้ว",
             "showInstalledOnly": "แสดงเฉพาะที่ติดตั้ง",
@@ -13034,7 +13034,7 @@
             "errors": {
                 "unableToSend": "ไม่สามารถส่งข้อความได้"
             },
-            "settingsModalTitle": "การตั้งค่างาน",
+            "settingsModalTitle": "การตั้งค่า Work",
             "settingsModalDescription": "แทนที่การตั้งค่าสำหรับงานนี้ ฟิลด์ที่ไม่ได้ตั้งค่าจะสืบทอดจากตั้งค่าผู้ใช้",
             "inheritedFrom": "สืบทอด: {value}",
             "inheritedSecret": "สืบทอด: ••••••••",
@@ -13610,8 +13610,8 @@
             "filterBar": {
                 "source": "แหล่งที่มา",
                 "anySource": "แหล่งที่มาใดก็ได้",
-                "work": "งาน",
-                "anyWork": "งานใดก็ได้",
+                "work": "Work",
+                "anyWork": "Work ใดก็ได้",
                 "apply": "นำไปใช้",
                 "reset": "รีเซ็ต"
             },
@@ -13657,8 +13657,8 @@
                 "startedAtHint": "เว้นว่างไว้เพื่อใช้เวลาปัจจุบัน",
                 "endedAt": "เวลาสิ้นสุด (ไม่บังคับ)",
                 "source": "แหล่งที่มา",
-                "work": "งาน",
-                "workNone": "ทั้งองค์กร (ไม่มีงาน)",
+                "work": "Work",
+                "workNone": "ทั้งองค์กร (ไม่มี Work)",
                 "workHint": "กำหนดการประชุมให้กับงานเดียว หรือปล่อยไว้เป็นทั้งองค์กร",
                 "sourceUrl": "ลิงก์ไฟล์บันทึก (ไม่บังคับ)",
                 "externalId": "รหัสการประชุมจากผู้ให้บริการ (ไม่บังคับ)",
@@ -13720,7 +13720,7 @@
                 "endedAt": "สิ้นสุด",
                 "openEnded": "ยังดำเนินอยู่",
                 "duration": "ระยะเวลา",
-                "work": "งาน",
+                "work": "Work",
                 "orgWide": "ทั้งองค์กร",
                 "externalId": "รหัสจากผู้ให้บริการ",
                 "createdAt": "บันทึกเมื่อ",
@@ -13735,8 +13735,8 @@
                 "startedAt": "เวลาเริ่ม",
                 "endedAt": "เวลาสิ้นสุด",
                 "sourceUrl": "ลิงก์ไฟล์บันทึก",
-                "work": "งาน",
-                "workNone": "ทั้งองค์กร (ไม่มีงาน)",
+                "work": "Work",
+                "workNone": "ทั้งองค์กร (ไม่มี Work)",
                 "participants": "ผู้เข้าร่วม",
                 "participantName": "ชื่อ",
                 "participantEmail": "อีเมล (ไม่บังคับ)",
@@ -14239,8 +14239,8 @@
             "footerHelper": "คุณอาจต้องลงชื่อเข้าใช้",
             "manageLink": "จัดการแอป",
             "emptyWorks": "แอปที่คุณปรับใช้จะแสดงที่นี่",
-            "emptyWorksCreateApp": "สร้างงานแอป",
-            "emptyWorksGoToWorks": "ไปที่งาน",
+            "emptyWorksCreateApp": "สร้าง App Work",
+            "emptyWorksGoToWorks": "ไปที่ Works",
             "allHidden": "คุณซ่อนแอปทั้งหมดแล้ว",
             "catalogError": "ไม่สามารถโหลด Ever apps ได้",
             "worksError": "ไม่สามารถโหลดแอปของคุณได้",
@@ -14345,7 +14345,7 @@
                 "missions": "ภารกิจ",
                 "tasks": "งาน",
                 "agents": "เอเจนต์",
-                "works": "งาน",
+                "works": "Works",
                 "ideas": "ไอเดีย",
                 "skills": "ทักษะ",
                 "teams": "ทีม",
@@ -14367,7 +14367,7 @@
             "commands": {
                 "newMission": "ภารกิจใหม่",
                 "newIdea": "ไอเดียใหม่",
-                "newWork": "งานใหม่",
+                "newWork": "Work ใหม่",
                 "newTask": "งานใหม่",
                 "newAgent": "เอเจนต์ใหม่",
                 "newTeam": "ทีมใหม่",
@@ -14452,7 +14452,7 @@
         "auth": {
             "backToHome": "กลับไปหน้าหลัก",
             "feature": {
-                "title": "สร้างงานด้วย AI",
+                "title": "สร้าง Works ด้วย AI",
                 "subtitle": "สร้างงานที่สวยงาม ค้นหาได้ ในเวลาไม่กี่นาที ด้วยภาษาธรรมชาติ ไม่ต้องเขียนโค้ด",
                 "badge": "ขับเคลื่อนด้วย AI",
                 "benefits": {
@@ -14515,9 +14515,9 @@
             "authError": "ข้อผิดพลาดการรับรองตัวตน",
             "dashboard": "แดชบอร์ด",
             "activity": "บันทึกกิจกรรม",
-            "works": "งาน",
-            "newWork": "งานใหม่",
-            "work": "งาน",
+            "works": "Works",
+            "newWork": "Work ใหม่",
+            "work": "Work",
             "overview": "ภาพรวม",
             "items": "รายการ",
             "generator": "Worker",
@@ -14586,16 +14586,16 @@
             "oauthRequired": "ต้องเชื่อมต่อ OAuth กรุณาเชื่อมต่อบัญชี {provider} ก่อน",
             "githubRequired": "ต้องเชื่อมต่อ GitHub กรุณาเชื่อมต่อบัญชี GitHub ก่อน",
             "createSuccess": "สร้างงานสำเร็จ!",
-            "createFailed": "สร้างงานล้มเหลว",
+            "createFailed": "สร้าง Work ล้มเหลว",
             "updateSuccess": "อัปเดตงานสำเร็จ!",
-            "updateFailed": "อัปเดตงานล้มเหลว",
+            "updateFailed": "อัปเดต Work ล้มเหลว",
             "invalidGeneratedData": "สร้างข้อมูลงานที่ถูกต้องล้มเหลว",
             "aiGenerationStarted": "เริ่มสร้างงานแล้ว! AI กำลังสร้างเนื้อหา...",
             "generationNotStarted": "สร้าง Work แล้ว แต่กระบวนการสร้างเนื้อหาไม่ได้เริ่มขึ้น: {reason} เปิด Work เพื่อลองอีกครั้ง",
-            "invalidId": "ID งานไม่ถูกต้อง",
-            "deleteSuccess": "ลบงานสำเร็จ",
+            "invalidId": "ID ของ Work ไม่ถูกต้อง",
+            "deleteSuccess": "ลบ Work สำเร็จ",
             "deletePending": "กำลังลบ… กำลังนำแอปออกจากที่ที่แอปทำงานอยู่ เมื่อเสร็จแล้ว Work จะหายไป",
-            "deleteFailed": "ลบงานล้มเหลว",
+            "deleteFailed": "ลบ Work ล้มเหลว",
             "fetchFailed": "ดึงงานล้มเหลว",
             "organization": {
                 "requiredWhenOwnerProvided": "ต้องเปิดใช้งานองค์กรเมื่อระบุเจ้าของ"
@@ -14604,7 +14604,7 @@
                 "invalidUrl": "กรุณาใส่ URL ที่ถูกต้อง",
                 "analyzeFailed": "วิเคราะห์คลังล้มเหลว",
                 "started": "เริ่มนำเข้าสำเร็จ",
-                "failed": "นำเข้างานล้มเหลว",
+                "failed": "นำเข้า Work ล้มเหลว",
                 "fetchReposFailed": "ดึงคลังล้มเหลว"
             },
             "app": {
@@ -18734,7 +18734,7 @@
             "descriptionWithProvider": "งานของคุณยังอยู่กับคุณ จากนี้ไปให้เข้าสู่ระบบด้วย {provider}"
         },
         "reminder": {
-            "ready": "งานของคุณพร้อมแล้ว",
+            "ready": "Work ของคุณพร้อมแล้ว",
             "kept": "งานนี้อยู่ในบัญชีชั่วคราว",
             "description": "บันทึกบัญชีของคุณเพื่อเก็บงานนี้ไว้ บัญชีชั่วคราวจะถูกลบหลังจากผ่านไปสองสามวัน",
             "action": "บันทึกบัญชีของฉัน"

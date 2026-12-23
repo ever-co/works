@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "Buat karya pertama Anda",
+                "title": "Buat Work pertama Anda",
                 "description": "Karya adalah pusat konten Anda. Tambahkan item, konfigurasikan tata letak, dan terbitkan dengan satu klik.",
                 "detail": "Anda sudah siap! Buat karya pertama Anda untuk mulai membangun dan menerbitkan konten.",
-                "action": "Buat karya"
+                "action": "Buat Work"
             },
             "publish": {
                 "title": "Hidupkan",
@@ -2660,7 +2660,7 @@
                 "scope": "Cakupan",
                 "created": "Dibuat",
                 "updated": "Diperbarui",
-                "scopeWork": "Karya",
+                "scopeWork": "Work",
                 "scopeMission": "Misi",
                 "scopeIdea": "Ide",
                 "delete": {
@@ -3656,10 +3656,10 @@
                 "detachDialog": {
                     "title": "Lepaskan Karya ini?",
                     "body": "{title} akan dihapus dari Misi ini. Karya itu sendiri tidak pernah diubah — tindakan ini hanya menghapus referensinya.",
-                    "confirm": "Lepaskan Karya",
+                    "confirm": "Lepaskan Work",
                     "cancel": "Batal",
                     "detaching": "Melepaskan…",
-                    "error": "Gagal melepaskan Karya"
+                    "error": "Gagal melepaskan Work"
                 },
                 "noWorksToAttach": "Anda belum memiliki Works untuk dilampirkan.",
                 "relations": {
@@ -4134,7 +4134,7 @@
                 "shortcuts": {
                     "title": "Pintasan Keyboard",
                     "search": "Cari karya",
-                    "newWork": "Buat karya baru",
+                    "newWork": "Buat Work baru",
                     "help": "Buka bantuan",
                     "hint": "Gunakan Cmd di Mac atau Ctrl di Windows/Linux",
                     "palette": "Buka pencarian & perintah",
@@ -4291,7 +4291,7 @@
             "columns": {
                 "status": "Status",
                 "dateTime": "Tanggal / Waktu",
-                "work": "Karya",
+                "work": "Work",
                 "type": "Tipe",
                 "summary": "Ringkasan"
             },
@@ -4306,9 +4306,9 @@
                     "appFork": "Fork",
                     "appActions": "Alur kerja warisan",
                     "appUpstream": "Repositori sumber",
-                    "workCreated": "Karya Dibuat",
-                    "workUpdated": "Karya Diperbarui",
-                    "workDeleted": "Karya Dihapus",
+                    "workCreated": "Work Dibuat",
+                    "workUpdated": "Work Diperbarui",
+                    "workDeleted": "Work Dihapus",
                     "pluginEnabled": "Plugin Diaktifkan",
                     "pluginDisabled": "Plugin Dinonaktifkan",
                     "pluginConfigured": "Plugin Dikonfigurasi",
@@ -4352,7 +4352,7 @@
                     "settingsUpdated": "Pengaturan Diperbarui",
                     "websiteSettingsUpdated": "Pengaturan Situs Web Diperbarui",
                     "promptsUpdated": "Prompt Diperbarui",
-                    "worksConfigSync": "Konfigurasi Karya Disinkronkan",
+                    "worksConfigSync": "Konfigurasi Works Disinkronkan",
                     "providerConnected": "Penyedia Terhubung",
                     "relayTokenIssued": "Token Relay Diterbitkan",
                     "chatConversation": "Percakapan Chat",
@@ -4735,17 +4735,17 @@
             }
         },
         "works": {
-            "title": "Karya",
+            "title": "Works",
             "subtitle": "Kelola dan atur karya bertenaga AI Anda",
             "summary": {
-                "totalWorks": "Total Karya",
+                "totalWorks": "Total Works",
                 "generating": "Membuat",
                 "totalItems": "Total Item"
             },
             "recent": "Works",
             "viewAll": "Lihat semua ({count})",
             "search": "Cari karya...",
-            "create": "Buat Karya",
+            "create": "Buat Work",
             "showing": "Menampilkan {current} dari {total} karya",
             "searchFailed": "Gagal mencari karya. Silakan coba lagi.",
             "pagination": {
@@ -4755,7 +4755,7 @@
             "empty": {
                 "title": "Belum ada karya",
                 "description": "Buat karya bertenaga AI pertama Anda untuk mulai mengatur dan memamerkan konten Anda.",
-                "action": "Buat Karya Pertama Anda",
+                "action": "Buat Work Pertama Anda",
                 "notFound": {
                     "title": "Tidak ditemukan karya",
                     "withSearch": "Coba sesuaikan istilah pencarian Anda",
@@ -5002,7 +5002,7 @@
                     "invalidJson": "File JSON tidak valid",
                     "previewError": "Gagal menganalisis file impor",
                     "summary": "Ringkasan Impor",
-                    "works": "Karya",
+                    "works": "Works",
                     "items": "Item",
                     "userPlugins": "Plugin Pengguna",
                     "version": "Versi Format",
@@ -5025,9 +5025,9 @@
                     "validationErrors": "Kesalahan Validasi",
                     "resultSuccess": "Impor Selesai dengan Sukses",
                     "resultFailed": "Impor Gagal",
-                    "worksCreated": "Karya dibuat",
-                    "worksUpdated": "Karya diperbarui",
-                    "worksSkipped": "Karya dilewati",
+                    "worksCreated": "Works dibuat",
+                    "worksUpdated": "Works diperbarui",
+                    "worksSkipped": "Works dilewati",
                     "pluginsImported": "Plugin diimpor",
                     "warnings": "Peringatan",
                     "errors": "Kesalahan"
@@ -6930,7 +6930,7 @@
         "stats": {
             "totalMissions": "Total Misi",
             "totalIdeas": "Total Ide",
-            "totalWorks": "Total Karya",
+            "totalWorks": "Total Works",
             "totalItems": "Total Item",
             "activeWebsites": "Situs Web Aktif",
             "monthSpend": "Pengeluaran Bulan Ini",
@@ -7057,8 +7057,8 @@
             }
         },
         "workList": {
-            "title": "Karya Anda",
-            "createButton": "Buat Karya"
+            "title": "Works Anda",
+            "createButton": "Buat Work"
         },
         "workDetail": {
             "pause": {
@@ -7188,7 +7188,7 @@
             },
             "agentsDropdown": {
                 "trigger": "Agen",
-                "heading": "Agen untuk Karya ini",
+                "heading": "Agen untuk Work ini",
                 "emptyTitle": "Belum ada Agen",
                 "emptySubtitle": "Buat Agen untuk mengotomatiskan Karya ini.",
                 "pause": "Jeda Agen",
@@ -7211,7 +7211,7 @@
                 "assignCancel": "Batal",
                 "assignedLabel": "Ditetapkan",
                 "assignedHint": "Ditetapkan ke Karya ini — bukan dibuat di sini",
-                "unassign": "Hapus dari Karya ini",
+                "unassign": "Hapus dari Work ini",
                 "unassignedToast": "{name} dihapus dari Karya ini",
                 "unassignFailed": "Tidak dapat menghapus Agen"
             },
@@ -7347,7 +7347,7 @@
                 "page": {
                     "title": "Pembaruan Terjadwal",
                     "subtitle": "Otomatiskan penyegaran untuk {name} dengan frekuensi khusus dan penanganan kegagalan.",
-                    "fallbackName": "karya ini",
+                    "fallbackName": "Work ini",
                     "loadFailed": "Gagal memuat pengaturan jadwal.",
                     "providerCategories": {
                         "pipeline": "Pipeline",
@@ -7510,7 +7510,7 @@
                 "teamMembers": "Anggota Tim",
                 "agents": "Agen",
                 "openTasks": "Tugas Terbuka",
-                "worksOwned": "Karya",
+                "worksOwned": "Works",
                 "pageViews": "Tayangan Halaman",
                 "sessions": "Sesi",
                 "conversions": "Konversi",
@@ -7688,7 +7688,7 @@
                 }
             },
             "info": {
-                "title": "Informasi Karya",
+                "title": "Informasi Work",
                 "yourRole": "Peran Anda",
                 "role": {
                     "owner": "Pemilik",
@@ -7699,7 +7699,7 @@
                 "slug": "Slug",
                 "repositories": "Repositori",
                 "dataRepo": "Repositori Data",
-                "websiteRepo": "Repositori Karya",
+                "websiteRepo": "Repositori Work",
                 "mainRepo": "Repositori {provider}",
                 "gitProvider": "Penyedia Git",
                 "organization": "Organisasi",
@@ -7725,7 +7725,7 @@
                         "body": "Versi karya Anda yang mudah dibaca dan dijelajahi, dihasilkan oleh AI dari Repositori Data. Versi ini dipublikasikan ke {provider} tetapi tidak pernah disebarkan ke mana pun — orang membacanya langsung di {provider}. Untuk sebuah daftar hebat, itu berarti README yang terkurasi; untuk jenis karya lain, itu adalah tampilan Markdown yang setara dari konten yang sama. Anda dapat menonaktifkan pembuatannya di Pengaturan."
                     },
                     "work": {
-                        "title": "Repositori Karya",
+                        "title": "Repositori Work",
                         "body": "Keluaran utama dari karya Anda. Platform mengambil Repositori Data, menerapkan template Karya yang Anda pilih, lalu menghasilkan repositori ini — biasanya berupa situs web atau aplikasi web yang siap disebarkan, tetapi tergantung templatenya bisa juga berupa aplikasi seluler, situs dokumentasi, atau proyek jenis lain. Inilah repositori yang disebarkan."
                     },
                     "ariaLabel": "Apa itu repositori ini?"
@@ -7754,8 +7754,8 @@
                 "title": "Umpan Aktivitas",
                 "subtitle": "Semua yang terjadi pada karya ini",
                 "noActivity": "Belum ada aktivitas",
-                "created": "Karya Dibuat",
-                "workCreated": "Karya berhasil dibuat",
+                "created": "Work Dibuat",
+                "workCreated": "Work berhasil dibuat",
                 "justNow": "Baru saja",
                 "empty": {
                     "title": "Belum ada aktivitas",
@@ -7808,7 +7808,7 @@
                 }
             },
             "items": {
-                "title": "Item Karya",
+                "title": "Item Work",
                 "subtitle": "Kelola dan atur item di karya Anda",
                 "noItemsTitle": "Belum Ada Item",
                 "noItemsDescription": "Karya Anda belum memiliki item apa pun. Buat item untuk mengisi karya Anda dengan konten.",
@@ -8120,7 +8120,7 @@
                 "loadingFormSchema": "Memuat konfigurasi formulir...",
                 "failedToLoadFormSchema": "Gagal memuat konfigurasi formulir",
                 "selectOption": "Pilih opsi",
-                "workName": "Nama Karya",
+                "workName": "Nama Work",
                 "generationPrompt": "Prompt Worker",
                 "modelOverride": "Penggantian Model AI",
                 "modelOverridePlaceholder": "misalnya openai/gpt-6.1-sol atau openrouter/openai/gpt-6.1-sol",
@@ -8136,13 +8136,13 @@
                 "startGeneration": "Mulai Work",
                 "regenerateItems": "Regenerasi Item",
                 "updateItems": "Jalankan Generasi",
-                "recreateWork": "Buat Ulang Karya",
+                "recreateWork": "Buat Ulang Work",
                 "showAdvancedOptions": "Tampilkan Opsi Lanjutan",
                 "hideAdvancedOptions": "Sembunyikan Opsi Lanjutan",
                 "offTopicTitle": "Prompt ini tampaknya membahas topik lain",
                 "offTopicDescription": "Prompt ini tampaknya tidak sesuai dengan “{name}”. Anda tetap dapat memperbarui karya ini, atau membuat karya baru dari prompt ini.",
                 "offTopicUpdateAnyway": "Tetap perbarui",
-                "offTopicCreateNew": "Buat karya baru",
+                "offTopicCreateNew": "Buat Work baru",
                 "cancel": "Batal",
                 "companyInformation": "Informasi Perusahaan",
                 "companyInfoDescription": "Detail perusahaan opsional untuk konten bermerek",
@@ -8175,10 +8175,10 @@
                 "enableBadgeEvaluationDescription": "Evaluasi dan tambahkan lencana kualitas ke item",
                 "captureScreenshots": "Tangkap Tangkapan Layar Item",
                 "captureScreenshotsDescription": "Secara otomatis tangkap tangkapan layar atau gambar produk untuk setiap item selama generasi",
-                "websiteRepositoryCreationMethod": "Metode Pembuatan Repositori Karya",
+                "websiteRepositoryCreationMethod": "Metode Pembuatan Repositori Work",
                 "methodDuplicate": "Duplikat",
                 "methodFork": "Fork",
-                "workNamePlaceholder": "Masukkan nama karya",
+                "workNamePlaceholder": "Masukkan nama Work",
                 "methodCreateFromTemplate": "Buat dari Template",
                 "aiProcessingConfiguration": "Konfigurasi Pemrosesan AI",
                 "maxSearchQueries": "Maksimum Kueri Pencarian",
@@ -8233,7 +8233,7 @@
                 "aiProviderDescription": "Penyedia model AI untuk generasi dan ekstraksi konten",
                 "contentExtractorProvider": "Penyedia Ekstraktor Konten",
                 "contentExtractorProviderDescription": "Penyedia untuk mengekstrak konten dari halaman web",
-                "useWorkDefault": "Gunakan Default Karya",
+                "useWorkDefault": "Gunakan Default Work",
                 "default": "Default",
                 "notConfigured": "Belum Dikonfigurasi",
                 "notConfiguredTooltip": "Penyedia ini memerlukan konfigurasi. Kunjungi Pengaturan → Plugin untuk menyiapkannya.",
@@ -8702,7 +8702,7 @@
                         "model": "Model",
                         "schedule": "Jadwal",
                         "providers": "Penyedia",
-                        "websiteRepo": "Repo Karya"
+                        "websiteRepo": "Repo Work"
                     },
                     "sourceTypes": {
                         "dataRepo": "Repositori Data",
@@ -8723,7 +8723,7 @@
                     "saveFailed": "Gagal menyimpan. Coba lagi."
                 },
                 "generalTitle": "Pengaturan Umum",
-                "workName": "Nama Karya",
+                "workName": "Nama Work",
                 "description": "Deskripsi",
                 "organizationRepository": "Repositori Organisasi",
                 "organizationHelp": "Buat repositori di bawah organisasi daripada akun pribadi Anda",
@@ -8747,17 +8747,17 @@
                 "deleteDataRepositoryDescription": "Hapus repositori data JSON dari GitHub",
                 "deleteMarkdownRepository": "Hapus repositori markdown",
                 "deleteMarkdownRepositoryDescription": "Hapus repositori markdown yang berisi README",
-                "deleteWebsiteRepository": "Hapus repositori Karya",
+                "deleteWebsiteRepository": "Hapus repositori Work",
                 "deleteWebsiteRepositoryDescription": "Hapus repositori Karya yang dideploy",
                 "deleteConfirm": "Apakah Anda benar-benar yakin?",
                 "deleteConfirmDetail": "Tindakan ini tidak dapat dibatalkan. Karya dan repositori yang dipilih akan dihapus secara permanen.",
                 "confirmWorkName": "Ketik nama karya untuk konfirmasi",
                 "confirmWorkNameDescription": "Ketik \"{name}\" untuk mengonfirmasi penghapusan",
                 "deleteNameMismatch": "Nama karya tidak cocok",
-                "deleteButton": "Hapus Karya",
+                "deleteButton": "Hapus Work",
                 "deleteConfirmButton": "Ya, Hapus",
-                "deleteSuccess": "Karya berhasil dihapus",
-                "deleteFailed": "Gagal menghapus karya",
+                "deleteSuccess": "Work berhasil dihapus",
+                "deleteFailed": "Gagal menghapus Work",
                 "yesDelete": "Ya, Hapus",
                 "cancel": "Batal",
                 "saveChanges": "Simpan Perubahan",
@@ -8869,7 +8869,7 @@
                         "siteName": {
                             "title": "Identitas Situs",
                             "label": "Nama Situs",
-                            "placeholder": "Karya Saya",
+                            "placeholder": "Work Saya",
                             "helper": "Nama yang ditampilkan di header situs web dan tab browser Anda"
                         },
                         "siteUrl": {
@@ -9290,7 +9290,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "Sebarkan Karya",
+                        "title": "Sebarkan Work",
                         "description": "Sebarkan repositori Karya Anda.",
                         "deployButton": "Sebarkan ke {provider}",
                         "unknownProvider": "Penyedia",
@@ -9307,9 +9307,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "Perbarui Repositori Karya",
+                        "title": "Perbarui Repositori Work",
                         "description": "Sinkronkan perubahan terbaru dari template ke",
-                        "websiteRepository": "repositori Karya",
+                        "websiteRepository": "repositori Work",
                         "updateButton": "Perbarui Repositori",
                         "updatingButton": "Memperbarui..."
                     },
@@ -9331,7 +9331,7 @@
                     "websiteTemplate": {
                         "title": "Pembaruan Template Otomatis",
                         "description": "Jaga karya Anda tetap sinkron secara otomatis dengan perubahan template terbaru.",
-                        "selectorLabel": "Template Karya",
+                        "selectorLabel": "Template Work",
                         "currentTemplateLabel": "Template saat ini",
                         "unknownTemplate": "Default yang diwarisi",
                         "currentHelperText": "Template yang dipilih mengontrol cara repositori Karya diinisialisasi dan diperbarui.",
@@ -9364,7 +9364,7 @@
                         "title": "Konfigurasi Sebelum Sebarkan",
                         "description": "Tinjau dan sesuaikan pengaturan situs web Anda sebelum penyebaran",
                         "siteName": "Nama Situs",
-                        "siteNamePlaceholder": "Karya Saya",
+                        "siteNamePlaceholder": "Work Saya",
                         "siteNameHelper": "Nama yang ditampilkan di situs web Anda (default: Acme)",
                         "tabGeneral": "Umum",
                         "tabHeader": "Header",
@@ -10057,7 +10057,7 @@
                 "overview": {
                     "changesPaused": "Perubahan pada aplikasi dijeda oleh operator.",
                     "title": "Aplikasi",
-                    "repository": "Repositori Karya",
+                    "repository": "Repositori Work",
                     "upstream": "Repositori sumber",
                     "relationLabel": "Relasi",
                     "readinessLabel": "Kesiapan",
@@ -11813,7 +11813,7 @@
             "email": {
                 "title": "Notifikasi Email",
                 "workUpdates": {
-                    "label": "Pembaruan Karya",
+                    "label": "Pembaruan Work",
                     "description": "Diberi tahu tentang pembaruan penting pada karya Anda"
                 },
                 "newItems": {
@@ -12260,11 +12260,11 @@
         "sidebar": {
             "menu": "Menu",
             "aiChat": "Ever SI",
-            "newWork": "Karya Baru",
+            "newWork": "Work Baru",
             "new": "Baru",
             "create": "Buat",
             "createMore": "Lainnya…",
-            "activityIndicator": "Karya sedang dibuat",
+            "activityIndicator": "Work sedang dibuat",
             "inboxUnread": "{count} pesan belum dibaca",
             "navigation": {
                 "dashboard": "Dasbor",
@@ -12274,7 +12274,7 @@
                 "missions": "Misi",
                 "goals": "Sasaran",
                 "ideas": "Ide",
-                "works": "Karya",
+                "works": "Works",
                 "tasks": "Tugas",
                 "agents": "Agen",
                 "memory": "Memory",
@@ -12353,7 +12353,7 @@
             "disclosureTemporary": "Anda sedang mengobrol dengan asisten SI Ever. Asisten ini bisa keliru. Percakapan ini dihapus bersama akun sementara ini.",
             "welcomeMessage": "Hai! Saya dapat membantu Anda membuat karya menggunakan bahasa alami. Tanyakan seperti \"Buat karya untuk alat AI\" atau jelaskan apa yang Anda butuhkan.",
             "capabilities": {
-                "workCreation": "Pembuatan Karya",
+                "workCreation": "Pembuatan Work",
                 "workCreationDesc": "Bangun karya dari deskripsi bahasa alami",
                 "webResearch": "Riset Web",
                 "webResearchDesc": "Cari dan kumpulkan data dari seluruh web",
@@ -12455,7 +12455,7 @@
             },
             "inCanvas": "di kanvas",
             "stats": {
-                "works": "Karya",
+                "works": "Works",
                 "items": "Item",
                 "websites": "Situs web"
             },
@@ -12519,7 +12519,7 @@
                 "contextTypes": {
                     "mission": "Misi",
                     "task": "Tugas",
-                    "work": "Karya",
+                    "work": "Work",
                     "idea": "Ide",
                     "agent": "Agen"
                 },
@@ -12996,19 +12996,19 @@
             "noBlueprintsForKind": "Belum ada Blueprint untuk jenis Work ini."
         },
         "workPlugins": {
-            "title": "Plugin Karya",
+            "title": "Plugin Work",
             "subtitle": "Konfigurasikan plugin untuk karya ini",
             "active": "Aktif",
             "enable": "Aktifkan",
             "disable": "Nonaktifkan",
-            "enableForWork": "Aktifkan untuk karya ini",
-            "disableForWork": "Nonaktifkan untuk karya ini",
+            "enableForWork": "Aktifkan untuk Work ini",
+            "disableForWork": "Nonaktifkan untuk Work ini",
             "enableAtUserLevelFirst": "Aktifkan plugin ini di pengaturan Anda terlebih dahulu",
             "disabledByUser": "Dinonaktifkan di tingkat pengguna",
             "systemAlwaysEnabled": "Plugin sistem - selalu diaktifkan",
             "showSettings": "Tampilkan Pengaturan",
             "hideSettings": "Sembunyikan Pengaturan",
-            "workSettingsInfo": "Konfigurasikan pengaturan khusus karya di sini",
+            "workSettingsInfo": "Konfigurasikan pengaturan khusus Work di sini",
             "save": "Simpan",
             "saved": "Tersimpan",
             "showInstalledOnly": "Tampilkan yang terinstal saja",
@@ -13034,7 +13034,7 @@
             "errors": {
                 "unableToSend": "Tidak dapat mengirim pesan."
             },
-            "settingsModalTitle": "Pengaturan Karya",
+            "settingsModalTitle": "Pengaturan Work",
             "settingsModalDescription": "Timpa pengaturan untuk karya ini. Field yang tidak diset akan mewarisi dari pengaturan pengguna Anda.",
             "inheritedFrom": "Diwarisi: {value}",
             "inheritedSecret": "Diwarisi: ••••••••",
@@ -13610,8 +13610,8 @@
             "filterBar": {
                 "source": "Sumber",
                 "anySource": "Semua sumber",
-                "work": "Karya",
-                "anyWork": "Semua Karya",
+                "work": "Work",
+                "anyWork": "Semua Work",
                 "apply": "Terapkan",
                 "reset": "Atur ulang"
             },
@@ -13657,8 +13657,8 @@
                 "startedAtHint": "Kosongkan untuk menggunakan waktu saat ini.",
                 "endedAt": "Selesai (opsional)",
                 "source": "Sumber",
-                "work": "Karya",
-                "workNone": "Seluruh organisasi (tanpa Karya)",
+                "work": "Work",
+                "workNone": "Seluruh organisasi (tanpa Work)",
                 "workHint": "Arahkan rapat ke satu Karya, atau biarkan berlaku untuk seluruh organisasi.",
                 "sourceUrl": "Tautan rekaman (opsional)",
                 "externalId": "ID rapat dari penyedia (opsional)",
@@ -13720,7 +13720,7 @@
                 "endedAt": "Selesai",
                 "openEnded": "Masih berlangsung",
                 "duration": "Durasi",
-                "work": "Karya",
+                "work": "Work",
                 "orgWide": "Seluruh organisasi",
                 "externalId": "ID penyedia",
                 "createdAt": "Dicatat",
@@ -13735,8 +13735,8 @@
                 "startedAt": "Mulai",
                 "endedAt": "Selesai",
                 "sourceUrl": "Tautan rekaman",
-                "work": "Karya",
-                "workNone": "Seluruh organisasi (tanpa Karya)",
+                "work": "Work",
+                "workNone": "Seluruh organisasi (tanpa Work)",
                 "participants": "Peserta",
                 "participantName": "Nama",
                 "participantEmail": "Email (opsional)",
@@ -14239,8 +14239,8 @@
             "footerHelper": "Anda mungkin perlu masuk.",
             "manageLink": "Kelola aplikasi",
             "emptyWorks": "Aplikasi yang Anda sebarkan akan muncul di sini.",
-            "emptyWorksCreateApp": "Buat Karya Aplikasi",
-            "emptyWorksGoToWorks": "Buka Karya",
+            "emptyWorksCreateApp": "Buat App Work",
+            "emptyWorksGoToWorks": "Buka Works",
             "allHidden": "Anda telah menyembunyikan semua aplikasi Anda.",
             "catalogError": "Ever apps tidak dapat dimuat.",
             "worksError": "Aplikasi Anda tidak dapat dimuat.",
@@ -14345,7 +14345,7 @@
                 "missions": "Misi",
                 "tasks": "Tugas",
                 "agents": "Agen",
-                "works": "Karya",
+                "works": "Works",
                 "ideas": "Ide",
                 "skills": "Keterampilan",
                 "teams": "Tim",
@@ -14367,7 +14367,7 @@
             "commands": {
                 "newMission": "Misi Baru",
                 "newIdea": "Ide Baru",
-                "newWork": "Karya Baru",
+                "newWork": "Work Baru",
                 "newTask": "Tugas Baru",
                 "newAgent": "Agen Baru",
                 "newTeam": "Tim Baru",
@@ -14452,7 +14452,7 @@
         "auth": {
             "backToHome": "Kembali ke beranda",
             "feature": {
-                "title": "Bangun Karya dengan AI",
+                "title": "Bangun Works dengan AI",
                 "subtitle": "Buat karya indah dan dapat dicari dalam hitungan menit menggunakan bahasa alami. Tidak diperlukan pengkodean.",
                 "badge": "Bertenaga AI",
                 "benefits": {
@@ -14515,9 +14515,9 @@
             "authError": "Kesalahan Autentikasi",
             "dashboard": "Dasbor",
             "activity": "Log Aktivitas",
-            "works": "Karya",
-            "newWork": "Karya Baru",
-            "work": "Karya",
+            "works": "Works",
+            "newWork": "Work Baru",
+            "work": "Work",
             "overview": "Ikhtisar",
             "items": "Item",
             "generator": "Worker",
@@ -14586,16 +14586,16 @@
             "oauthRequired": "Koneksi OAuth diperlukan. Silakan hubungkan akun {provider} Anda terlebih dahulu.",
             "githubRequired": "Koneksi GitHub diperlukan. Silakan hubungkan akun GitHub Anda terlebih dahulu.",
             "createSuccess": "Karya berhasil dibuat!",
-            "createFailed": "Gagal membuat karya",
+            "createFailed": "Gagal membuat Work",
             "updateSuccess": "Karya berhasil diperbarui!",
-            "updateFailed": "Gagal memperbarui karya",
+            "updateFailed": "Gagal memperbarui Work",
             "invalidGeneratedData": "Gagal menghasilkan data karya yang valid",
             "aiGenerationStarted": "Pembuatan karya dimulai! AI sedang menghasilkan konten...",
             "generationNotStarted": "Work telah dibuat, tetapi pembuatan isinya tidak dimulai: {reason}. Buka Work tersebut untuk mencoba lagi.",
-            "invalidId": "ID karya tidak valid",
-            "deleteSuccess": "Karya berhasil dihapus",
+            "invalidId": "ID Work tidak valid",
+            "deleteSuccess": "Work berhasil dihapus",
             "deletePending": "Menghapus… Aplikasi sedang dihapus dari tempatnya berjalan. Work akan hilang setelah proses itu selesai.",
-            "deleteFailed": "Gagal menghapus karya",
+            "deleteFailed": "Gagal menghapus Work",
             "fetchFailed": "Gagal mengambil karya",
             "organization": {
                 "requiredWhenOwnerProvided": "Organisasi harus diaktifkan ketika pemilik disediakan"
@@ -14604,7 +14604,7 @@
                 "invalidUrl": "Masukkan URL yang valid",
                 "analyzeFailed": "Gagal menganalisis repositori",
                 "started": "Impor dimulai dengan sukses",
-                "failed": "Gagal mengimpor karya",
+                "failed": "Gagal mengimpor Work",
                 "fetchReposFailed": "Gagal mengambil repositori"
             },
             "app": {
@@ -18734,7 +18734,7 @@
             "descriptionWithProvider": "Karya Anda tetap bersama Anda. Mulai sekarang, masuk dengan {provider}."
         },
         "reminder": {
-            "ready": "Karya Anda sudah siap",
+            "ready": "Work Anda sudah siap",
             "kept": "Karya ini ada di akun sementara",
             "description": "Simpan akun Anda agar karya ini tidak hilang. Akun sementara dihapus setelah beberapa hari.",
             "action": "Simpan akun saya"

@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "İlk işinizi oluşturun",
+                "title": "İlk Work'ünüzü oluşturun",
                 "description": "Bir iş, içerik merkezinizdir. Öğeler ekleyin, düzeni yapılandırın ve bir tıkla yayınlayın.",
                 "detail": "Tamam hazır! İçerik oluşturmaya ve yayınlamaya başlamak için ilk işinizi oluşturun.",
-                "action": "İş oluştur"
+                "action": "Work oluştur"
             },
             "publish": {
                 "title": "Canlıya al",
@@ -2660,7 +2660,7 @@
                 "scope": "Kapsam",
                 "created": "Oluşturulma",
                 "updated": "Güncellenme",
-                "scopeWork": "İş",
+                "scopeWork": "Work",
                 "scopeMission": "Misyon",
                 "scopeIdea": "Fikir",
                 "delete": {
@@ -3656,10 +3656,10 @@
                 "detachDialog": {
                     "title": "Bu İş ayrılsın mı?",
                     "body": "{title} bu Görevden kaldırılacak. İşin kendisine asla dokunulmaz — bu işlem yalnızca bağlantıyı kaldırır.",
-                    "confirm": "İşi Ayır",
+                    "confirm": "Work'ü Ayır",
                     "cancel": "İptal",
                     "detaching": "Ayrılıyor…",
-                    "error": "İş ayrılamadı"
+                    "error": "Work ayrılamadı"
                 },
                 "noWorksToAttach": "Henüz ekleyebileceğiniz Works yok.",
                 "relations": {
@@ -4134,7 +4134,7 @@
                 "shortcuts": {
                     "title": "Klavye Kısayolları",
                     "search": "İşleri ara",
-                    "newWork": "Yeni iş oluştur",
+                    "newWork": "Yeni Work oluştur",
                     "help": "Yardımı aç",
                     "hint": "Mac'te Cmd veya Windows/Linux'ta Ctrl kullanın",
                     "palette": "Arama ve komutları aç",
@@ -4291,7 +4291,7 @@
             "columns": {
                 "status": "Durum",
                 "dateTime": "Tarih / Saat",
-                "work": "İş",
+                "work": "Work",
                 "type": "Tür",
                 "summary": "Özet"
             },
@@ -4306,9 +4306,9 @@
                     "appFork": "Çatal",
                     "appActions": "Devralınan iş akışları",
                     "appUpstream": "Kaynak depo",
-                    "workCreated": "İş Oluşturuldu",
-                    "workUpdated": "İş Güncellendi",
-                    "workDeleted": "İş Silindi",
+                    "workCreated": "Work Oluşturuldu",
+                    "workUpdated": "Work Güncellendi",
+                    "workDeleted": "Work Silindi",
                     "pluginEnabled": "Eklenti Etkinleştirildi",
                     "pluginDisabled": "Eklenti Devre Dışı",
                     "pluginConfigured": "Eklenti Yapılandırıldı",
@@ -4352,7 +4352,7 @@
                     "settingsUpdated": "Ayarlar Güncellendi",
                     "websiteSettingsUpdated": "Web Sitesi Ayarları Güncellendi",
                     "promptsUpdated": "İstemler Güncellendi",
-                    "worksConfigSync": "İş Yapılandırması Senkronize Edildi",
+                    "worksConfigSync": "Works Yapılandırması Senkronize Edildi",
                     "providerConnected": "Sağlayıcı Bağlandı",
                     "relayTokenIssued": "Röle Belirteci Verildi",
                     "chatConversation": "Sohbet Konuşması",
@@ -4735,17 +4735,17 @@
             }
         },
         "works": {
-            "title": "İşler",
+            "title": "Works",
             "subtitle": "AI destekli işlerinizi yönetin ve düzenleyin",
             "summary": {
-                "totalWorks": "Toplam İş",
+                "totalWorks": "Toplam Works",
                 "generating": "Üretiliyor",
                 "totalItems": "Toplam Öğe"
             },
             "recent": "Works",
             "viewAll": "Tümünü görüntüle ({count})",
             "search": "İşleri ara...",
-            "create": "İş Oluştur",
+            "create": "Work Oluştur",
             "showing": "{total} işin {current}'i gösteriliyor",
             "searchFailed": "İşler aranamadı. Lütfen tekrar deneyin.",
             "pagination": {
@@ -4755,7 +4755,7 @@
             "empty": {
                 "title": "Henüz iş yok",
                 "description": "İçeriğinizi düzenlemeye ve sergilemeye başlamak için ilk AI destekli işinizi oluşturun.",
-                "action": "İlk İşinizi Oluşturun",
+                "action": "İlk Work'ünüzü Oluşturun",
                 "notFound": {
                     "title": "İş bulunamadı",
                     "withSearch": "Arama terimlerinizi ayarlamayı deneyin",
@@ -5002,7 +5002,7 @@
                     "invalidJson": "Geçersiz JSON dosyası",
                     "previewError": "İçe aktarma dosyası analiz edilemedi",
                     "summary": "İçe Aktarma Özeti",
-                    "works": "İşler",
+                    "works": "Works",
                     "items": "Öğeler",
                     "userPlugins": "Kullanıcı Eklentileri",
                     "version": "Biçim Sürümü",
@@ -5025,9 +5025,9 @@
                     "validationErrors": "Doğrulama Hataları",
                     "resultSuccess": "İçe Aktarma Başarıyla Tamamlandı",
                     "resultFailed": "İçe Aktarma Başarısız",
-                    "worksCreated": "İşler oluşturuldu",
-                    "worksUpdated": "İşler güncellendi",
-                    "worksSkipped": "İşler atlandı",
+                    "worksCreated": "Works oluşturuldu",
+                    "worksUpdated": "Works güncellendi",
+                    "worksSkipped": "Works atlandı",
                     "pluginsImported": "Eklentiler içe aktarıldı",
                     "warnings": "Uyarılar",
                     "errors": "Hatalar"
@@ -6930,7 +6930,7 @@
         "stats": {
             "totalMissions": "Toplam Misyon",
             "totalIdeas": "Toplam Fikir",
-            "totalWorks": "Toplam İş",
+            "totalWorks": "Toplam Works",
             "totalItems": "Toplam Öğe",
             "activeWebsites": "Aktif Web Siteleri",
             "monthSpend": "Bu Ayki Harcama",
@@ -7057,8 +7057,8 @@
             }
         },
         "workList": {
-            "title": "İşleriniz",
-            "createButton": "İş Oluştur"
+            "title": "Works'ünüz",
+            "createButton": "Work Oluştur"
         },
         "workDetail": {
             "pause": {
@@ -7188,7 +7188,7 @@
             },
             "agentsDropdown": {
                 "trigger": "Ajanlar",
-                "heading": "Bu İşin Ajanları",
+                "heading": "Bu Work'ün Ajanları",
                 "emptyTitle": "Henüz hiç Ajan yok",
                 "emptySubtitle": "Bu İşi otomatikleştirmek için bir Ajan oluşturun.",
                 "pause": "Ajanı duraklat",
@@ -7211,7 +7211,7 @@
                 "assignCancel": "İptal",
                 "assignedLabel": "Atandı",
                 "assignedHint": "Bu İşe atandı — burada oluşturulmadı",
-                "unassign": "Bu İşten kaldır",
+                "unassign": "Bu Work'ten kaldır",
                 "unassignedToast": "{name} bu İşten kaldırıldı",
                 "unassignFailed": "Ajan kaldırılamadı"
             },
@@ -7347,7 +7347,7 @@
                 "page": {
                     "title": "Planlanmış Güncellemeler",
                     "subtitle": "{name} için özel sıklık ve hata yönetimi ile yenilemeleri otomatikleştirin.",
-                    "fallbackName": "bu iş",
+                    "fallbackName": "bu Work",
                     "loadFailed": "Program ayarları yüklenemedi.",
                     "providerCategories": {
                         "pipeline": "İş Akışı",
@@ -7510,7 +7510,7 @@
                 "teamMembers": "Takım Üyeleri",
                 "agents": "Ajanlar",
                 "openTasks": "Açık Görevler",
-                "worksOwned": "İşler",
+                "worksOwned": "Works",
                 "pageViews": "Sayfa Görüntüleme",
                 "sessions": "Oturumlar",
                 "conversions": "Dönüşümler",
@@ -7688,7 +7688,7 @@
                 }
             },
             "info": {
-                "title": "İş Bilgileri",
+                "title": "Work Bilgileri",
                 "yourRole": "Rolünüz",
                 "role": {
                     "owner": "Sahip",
@@ -7699,7 +7699,7 @@
                 "slug": "Kısa Ad",
                 "repositories": "Depolar",
                 "dataRepo": "Veri Deposu",
-                "websiteRepo": "İş Deposu",
+                "websiteRepo": "Work Deposu",
                 "mainRepo": "{provider} Deposu",
                 "repoHelp": {
                     "data": {
@@ -7711,7 +7711,7 @@
                         "body": "İşinizin, Veri Deposu'ndan AI tarafından üretilen okunabilir ve göz atılabilir sürümü. {provider} üzerinde yayımlanır ancak hiçbir yere dağıtılmaz — insanlar doğrudan {provider} üzerinde okur. Bir Harika Liste için bu, özenle hazırlanmış bir README demektir; diğer iş türlerinde ise aynı içeriğin Markdown karşılığıdır. Üretilmesini Ayarlar'dan kapatabilirsiniz."
                     },
                     "work": {
-                        "title": "İş Deposu",
+                        "title": "Work Deposu",
                         "body": "İşinizin ana çıktısı. Platform, Veri Deposu'nu alır, seçtiğiniz iş şablonunu uygular ve bu depoyu üretir — genellikle dağıtılabilir bir web sitesi veya web uygulaması, ancak şablona bağlı olarak bir mobil uygulama, bir dokümantasyon sitesi ya da başka herhangi bir proje de olabilir. Dağıtılan depo budur."
                     },
                     "ariaLabel": "Bu depo nedir?"
@@ -7754,8 +7754,8 @@
                 "title": "Etkinlik Akışı",
                 "subtitle": "Bu işte olan her şey",
                 "noActivity": "Henüz etkinlik yok",
-                "created": "İş Oluşturuldu",
-                "workCreated": "İş başarıyla oluşturuldu",
+                "created": "Work Oluşturuldu",
+                "workCreated": "Work başarıyla oluşturuldu",
                 "justNow": "Az önce",
                 "empty": {
                     "title": "Henüz etkinlik yok",
@@ -7808,7 +7808,7 @@
                 }
             },
             "items": {
-                "title": "İş Öğeleri",
+                "title": "Work Öğeleri",
                 "subtitle": "İşinizdeki öğeleri yönetin ve düzenleyin",
                 "noItemsTitle": "Henüz Öğeler Yok",
                 "noItemsDescription": "İşinizde henüz öğe yok. İşinizi içerikle doldurmak için öğe oluşturun.",
@@ -8120,7 +8120,7 @@
                 "loadingFormSchema": "Form yapılandırması yükleniyor...",
                 "failedToLoadFormSchema": "Form yapılandırması yüklenemedi",
                 "selectOption": "Bir seçenek seçin",
-                "workName": "İş Adı",
+                "workName": "Work Adı",
                 "generationPrompt": "Worker İstemi",
                 "modelOverride": "AI Modeli Geçersiz Kılma",
                 "modelOverridePlaceholder": "ör. openai/gpt-6.1-sol veya openrouter/openai/gpt-6.1-sol",
@@ -8136,13 +8136,13 @@
                 "startGeneration": "Work'i Başlat",
                 "regenerateItems": "Öğeleri Yeniden Oluştur",
                 "updateItems": "Oluşturmayı Çalıştır",
-                "recreateWork": "İşi Yeniden Oluştur",
+                "recreateWork": "Work'ü Yeniden Oluştur",
                 "showAdvancedOptions": "Gelişmiş Seçenekleri Göster",
                 "hideAdvancedOptions": "Gelişmiş Seçenekleri Gizle",
                 "offTopicTitle": "Bu istem başka bir konuyla ilgili görünüyor",
                 "offTopicDescription": "“{name}” ile eşleşmiyor gibi görünüyor. Bu işi yine de güncelleyebilir veya bu istemden yeni bir iş oluşturabilirsiniz.",
                 "offTopicUpdateAnyway": "Yine de güncelle",
-                "offTopicCreateNew": "Yeni iş oluştur",
+                "offTopicCreateNew": "Yeni Work oluştur",
                 "cancel": "İptal",
                 "companyInformation": "Şirket Bilgileri",
                 "companyInfoDescription": "Markalı içerik için isteğe bağlı şirket detayları",
@@ -8175,10 +8175,10 @@
                 "enableBadgeEvaluationDescription": "Öğelere kalite rozetleri değerlendir ve ekle",
                 "captureScreenshots": "Öğe Ekran Görüntülerini Yakala",
                 "captureScreenshotsDescription": "Oluşturma sırasında her öğe için ekran görüntülerini veya ürün görüntülerini otomatik yakala",
-                "websiteRepositoryCreationMethod": "İş Deposu Oluşturma Yöntemi",
+                "websiteRepositoryCreationMethod": "Work Deposu Oluşturma Yöntemi",
                 "methodDuplicate": "Çoğalt",
                 "methodFork": "Fork",
-                "workNamePlaceholder": "İş adını girin",
+                "workNamePlaceholder": "Work adını girin",
                 "methodCreateFromTemplate": "Şablondan Oluştur",
                 "aiProcessingConfiguration": "AI İşleme Yapılandırması",
                 "maxSearchQueries": "Maks. Arama Sorguları",
@@ -8233,7 +8233,7 @@
                 "aiProviderDescription": "İçerik oluşturma ve çıkarma için AI model sağlayıcısı",
                 "contentExtractorProvider": "İçerik Çıkarıcı",
                 "contentExtractorProviderDescription": "Web sayfalarından içerik çıkarmak için sağlayıcı",
-                "useWorkDefault": "İş Varsayılanını Kullan",
+                "useWorkDefault": "Work Varsayılanını Kullan",
                 "default": "Varsayılan",
                 "notConfigured": "Yapılandırılmamış",
                 "notConfiguredTooltip": "Bu sağlayıcı yapılandırma gerektirir. Ayarlar → Eklentiler'e giderek ayarlayın.",
@@ -8702,7 +8702,7 @@
                         "model": "Model",
                         "schedule": "Zamanlama",
                         "providers": "Sağlayıcılar",
-                        "websiteRepo": "İş Deposu"
+                        "websiteRepo": "Work Deposu"
                     },
                     "sourceTypes": {
                         "dataRepo": "Veri Deposu",
@@ -8723,7 +8723,7 @@
                     "saveFailed": "Kaydedilemedi. Yeniden deneyin."
                 },
                 "generalTitle": "Genel Ayarlar",
-                "workName": "İş Adı",
+                "workName": "Work Adı",
                 "description": "Açıklama",
                 "organizationRepository": "Organizasyon Deposu",
                 "organizationHelp": "Kişisel hesabınız yerine bir organizasyon altında depolar oluşturun",
@@ -8747,17 +8747,17 @@
                 "deleteDataRepositoryDescription": "GitHub'dan JSON veri deposunu kaldırın",
                 "deleteMarkdownRepository": "Markdown deposunu sil",
                 "deleteMarkdownRepositoryDescription": "README içeren markdown deposunu kaldırın",
-                "deleteWebsiteRepository": "İş deposunu sil",
+                "deleteWebsiteRepository": "Work deposunu sil",
                 "deleteWebsiteRepositoryDescription": "Dağıtılmış iş deposunu kaldırın",
                 "deleteConfirm": "Tamamen emin misiniz?",
                 "deleteConfirmDetail": "Bu işlem geri alınamaz. İş ve seçilen depolar kalıcı olarak silinecek.",
                 "confirmWorkName": "Onaylamak için iş adını yazın",
                 "confirmWorkNameDescription": "Silme işlemini onaylamak için \"{name}\" yazın",
                 "deleteNameMismatch": "İş adı eşleşmiyor",
-                "deleteButton": "İşi Sil",
+                "deleteButton": "Work'ü Sil",
                 "deleteConfirmButton": "Evet, Sil",
-                "deleteSuccess": "İş başarıyla silindi",
-                "deleteFailed": "İş silinemedi",
+                "deleteSuccess": "Work başarıyla silindi",
+                "deleteFailed": "Work silinemedi",
                 "yesDelete": "Evet, Sil",
                 "cancel": "İptal",
                 "saveChanges": "Değişiklikleri Kaydet",
@@ -8869,7 +8869,7 @@
                         "siteName": {
                             "title": "Site Kimliği",
                             "label": "Site Adı",
-                            "placeholder": "Dizim",
+                            "placeholder": "Work'üm",
                             "helper": "Web sitesi üst kısmında ve tarayıcı sekmesinde görüntülenen ad"
                         },
                         "siteUrl": {
@@ -9290,7 +9290,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "İşi Dağıt",
+                        "title": "Work'ü Dağıt",
                         "description": "İş deponuzu dağıtın.",
                         "deployButton": "{provider}'a Dağıt",
                         "unknownProvider": "Sağlayıcı",
@@ -9307,9 +9307,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "İş Deposunu Güncelle",
+                        "title": "Work Deposunu Güncelle",
                         "description": "Şablondan en son değişiklikleri şu adrese senkronize edin:",
-                        "websiteRepository": "iş deposu",
+                        "websiteRepository": "Work deposu",
                         "updateButton": "Depoyu Güncelle",
                         "updatingButton": "Güncelleniyor..."
                     },
@@ -9331,7 +9331,7 @@
                     "websiteTemplate": {
                         "title": "Otomatik Şablon Güncellemeleri",
                         "description": "İşinizi en son şablon değişiklikleriyle otomatik olarak senkronize tutun.",
-                        "selectorLabel": "İş şablonu",
+                        "selectorLabel": "Work şablonu",
                         "currentTemplateLabel": "Geçerli şablon",
                         "unknownTemplate": "Devralınan varsayılan",
                         "currentHelperText": "Seçilen şablon, iş deposunun nasıl başlatılacağını ve güncelleneceğini kontrol eder.",
@@ -9364,7 +9364,7 @@
                         "title": "Dağıtmadan Önce Yapılandır",
                         "description": "Dağıtımdan önce web sitesi ayarlarınızı gözden geçirin ve özelleştirin",
                         "siteName": "Site Adı",
-                        "siteNamePlaceholder": "Dizim",
+                        "siteNamePlaceholder": "Work'üm",
                         "siteNameHelper": "Web sitenizde görüntülenen ad (varsayılan: Acme)",
                         "tabGeneral": "Genel",
                         "tabHeader": "Üst Bilgi",
@@ -11813,7 +11813,7 @@
             "email": {
                 "title": "E-posta Bildirimleri",
                 "workUpdates": {
-                    "label": "İş Güncellemeleri",
+                    "label": "Work Güncellemeleri",
                     "description": "İşlerinizdeki önemli güncellemeler hakkında bildirim alın"
                 },
                 "newItems": {
@@ -12260,11 +12260,11 @@
         "sidebar": {
             "menu": "Menü",
             "aiChat": "Ever SI",
-            "newWork": "Yeni İş",
+            "newWork": "Yeni Work",
             "new": "Yeni",
             "create": "Oluştur",
             "createMore": "Diğer…",
-            "activityIndicator": "İş oluşturuluyor",
+            "activityIndicator": "Work oluşturuluyor",
             "inboxUnread": "{count} okunmamış mesaj",
             "navigation": {
                 "dashboard": "Pano",
@@ -12274,7 +12274,7 @@
                 "missions": "Misyonlar",
                 "goals": "Hedefler",
                 "ideas": "Fikirler",
-                "works": "İşler",
+                "works": "Works",
                 "tasks": "Görevler",
                 "agents": "Ajanlar",
                 "memory": "Memory",
@@ -12353,7 +12353,7 @@
             "disclosureTemporary": "Ever'ın SI asistanıyla sohbet ediyorsunuz. Hata yapabilir. Bu sohbet, bu geçici hesapla birlikte silinir.",
             "welcomeMessage": "Merhaba! Doğal dil kullanarak işler oluşturmanıza yardımcı olabilirim. \"AI araçları için bir iş oluştur\" gibi bir şey sorun veya ihtiyacınızı tarif edin.",
             "capabilities": {
-                "workCreation": "İş Oluşturma",
+                "workCreation": "Work Oluşturma",
                 "workCreationDesc": "Doğal dil açıklamalarından işler oluşturun",
                 "webResearch": "Web Araştırması",
                 "webResearchDesc": "Web'den veri arayın ve toplayın",
@@ -12455,7 +12455,7 @@
             },
             "inCanvas": "tuvalde",
             "stats": {
-                "works": "İşler",
+                "works": "Works",
                 "items": "Öğeler",
                 "websites": "Web siteleri"
             },
@@ -12519,7 +12519,7 @@
                 "contextTypes": {
                     "mission": "Misyon",
                     "task": "Görev",
-                    "work": "İş",
+                    "work": "Work",
                     "idea": "Fikir",
                     "agent": "Ajan"
                 },
@@ -12996,19 +12996,19 @@
             "noBlueprintsForKind": "Bu Work türü için henüz Blueprint yok."
         },
         "workPlugins": {
-            "title": "İş Eklentileri",
+            "title": "Work Eklentileri",
             "subtitle": "Bu iş için eklentileri yapılandırın",
             "active": "Etkin",
             "enable": "Etkinleştir",
             "disable": "Devre dışı bırak",
-            "enableForWork": "Bu iş için etkinleştir",
-            "disableForWork": "Bu iş için devre dışı bırak",
+            "enableForWork": "Bu Work için etkinleştir",
+            "disableForWork": "Bu Work için devre dışı bırak",
             "enableAtUserLevelFirst": "Önce ayarlarınızda bu eklentiyi etkinleştirin",
             "disabledByUser": "Kullanıcı düzeyinde devre dışı",
             "systemAlwaysEnabled": "Sistem eklentisi - her zaman etkin",
             "showSettings": "Ayarları Göster",
             "hideSettings": "Ayarları Gizle",
-            "workSettingsInfo": "İş özel ayarlarını burada yapılandırın",
+            "workSettingsInfo": "Work'e özel ayarları burada yapılandırın",
             "save": "Kaydet",
             "saved": "Kaydedildi",
             "showInstalledOnly": "Yalnızca yüklenenleri göster",
@@ -13034,7 +13034,7 @@
             "errors": {
                 "unableToSend": "Mesaj gönderilemedi."
             },
-            "settingsModalTitle": "İş Ayarları",
+            "settingsModalTitle": "Work Ayarları",
             "settingsModalDescription": "Bu iş için ayarları geçersiz kılın. Ayarlanmamış alanlar kullanıcı ayarlarınızdan devralır.",
             "inheritedFrom": "Devralınan: {value}",
             "inheritedSecret": "Devralınan: ••••••••",
@@ -13610,8 +13610,8 @@
             "filterBar": {
                 "source": "Kaynak",
                 "anySource": "Herhangi bir kaynak",
-                "work": "İş",
-                "anyWork": "Herhangi bir İş",
+                "work": "Work",
+                "anyWork": "Herhangi bir Work",
                 "apply": "Uygula",
                 "reset": "Sıfırla"
             },
@@ -13657,8 +13657,8 @@
                 "startedAtHint": "Şu anki saati kullanmak için boş bırakın.",
                 "endedAt": "Bitiş (isteğe bağlı)",
                 "source": "Kaynak",
-                "work": "İş",
-                "workNone": "Kuruluş genelinde (İş yok)",
+                "work": "Work",
+                "workNone": "Kuruluş genelinde (Work yok)",
                 "workHint": "Toplantıyı tek bir İşe yönlendirin veya kuruluş genelinde bırakın.",
                 "sourceUrl": "Kayıt bağlantısı (isteğe bağlı)",
                 "externalId": "Sağlayıcıdaki toplantı kimliği (isteğe bağlı)",
@@ -13720,7 +13720,7 @@
                 "endedAt": "Bitiş",
                 "openEnded": "Hâlâ sürüyor",
                 "duration": "Süre",
-                "work": "İş",
+                "work": "Work",
                 "orgWide": "Kuruluş genelinde",
                 "externalId": "Sağlayıcı kimliği",
                 "createdAt": "Kaydedildi",
@@ -13735,8 +13735,8 @@
                 "startedAt": "Başlangıç",
                 "endedAt": "Bitiş",
                 "sourceUrl": "Kayıt bağlantısı",
-                "work": "İş",
-                "workNone": "Kuruluş genelinde (İş yok)",
+                "work": "Work",
+                "workNone": "Kuruluş genelinde (Work yok)",
                 "participants": "Katılımcılar",
                 "participantName": "Ad",
                 "participantEmail": "E-posta (isteğe bağlı)",
@@ -14239,8 +14239,8 @@
             "footerHelper": "Giriş yapmanız gerekebilir.",
             "manageLink": "Uygulamaları yönet",
             "emptyWorks": "Dağıttığınız uygulamalar burada görünür.",
-            "emptyWorksCreateApp": "Uygulama İşi oluştur",
-            "emptyWorksGoToWorks": "İşler’e git",
+            "emptyWorksCreateApp": "App Work oluştur",
+            "emptyWorksGoToWorks": "Works’e git",
             "allHidden": "Tüm uygulamalarınızı gizlediniz.",
             "catalogError": "Ever apps yüklenemedi.",
             "worksError": "Uygulamalarınız yüklenemedi.",
@@ -14345,7 +14345,7 @@
                 "missions": "Misyonlar",
                 "tasks": "Görevler",
                 "agents": "Ajanlar",
-                "works": "İşler",
+                "works": "Works",
                 "ideas": "Fikirler",
                 "skills": "Yetenekler",
                 "teams": "Ekipler",
@@ -14367,7 +14367,7 @@
             "commands": {
                 "newMission": "Yeni Misyon",
                 "newIdea": "Yeni Fikir",
-                "newWork": "Yeni İş",
+                "newWork": "Yeni Work",
                 "newTask": "Yeni Görev",
                 "newAgent": "Yeni Ajan",
                 "newTeam": "Yeni Ekip",
@@ -14452,7 +14452,7 @@
         "auth": {
             "backToHome": "Ana sayfaya dön",
             "feature": {
-                "title": "AI ile İşler Oluşturun",
+                "title": "AI ile Works Oluşturun",
                 "subtitle": "Doğal dil kullanarak dakikalar içinde güzel, aranabilir işler oluşturun. Kodlama gerekmez.",
                 "badge": "AI Destekli",
                 "benefits": {
@@ -14515,9 +14515,9 @@
             "authError": "Kimlik Doğrulama Hatası",
             "dashboard": "Panel",
             "activity": "Etkinlik Günlüğü",
-            "works": "İşler",
-            "newWork": "Yeni İş",
-            "work": "İş",
+            "works": "Works",
+            "newWork": "Yeni Work",
+            "work": "Work",
             "overview": "Genel Bakış",
             "items": "Öğeler",
             "generator": "Worker",
@@ -14586,16 +14586,16 @@
             "oauthRequired": "OAuth bağlantısı gerekli. Lütfen önce {provider} hesabınızı bağlayın.",
             "githubRequired": "GitHub bağlantısı gerekli. Lütfen önce GitHub hesabınızı bağlayın.",
             "createSuccess": "İş başarıyla oluşturuldu!",
-            "createFailed": "İş oluşturulamadı",
+            "createFailed": "Work oluşturulamadı",
             "updateSuccess": "İş başarıyla güncellendi!",
-            "updateFailed": "İş güncellenemedi",
+            "updateFailed": "Work güncellenemedi",
             "invalidGeneratedData": "Geçerli iş verisi üretilemedi",
             "aiGenerationStarted": "İş oluşturma başladı! AI içerik üretiyor...",
             "generationNotStarted": "Work oluşturuldu, ancak üretimi başlamadı: {reason}. Tekrar denemek için açın.",
-            "invalidId": "Geçersiz iş kimliği",
-            "deleteSuccess": "İş başarıyla silindi",
+            "invalidId": "Geçersiz Work kimliği",
+            "deleteSuccess": "Work başarıyla silindi",
             "deletePending": "Siliniyor… Uygulama çalıştığı yerden kaldırılıyor. Bu tamamlandığında Work kaybolur.",
-            "deleteFailed": "İş silinemedi",
+            "deleteFailed": "Work silinemedi",
             "fetchFailed": "İşler getirilemedi",
             "organization": {
                 "requiredWhenOwnerProvided": "Sahip sağlandığında organizasyon etkinleştirilmelidir"
@@ -14604,7 +14604,7 @@
                 "invalidUrl": "Lütfen geçerli bir URL girin",
                 "analyzeFailed": "Depo analiz edilemedi",
                 "started": "İçe aktarma başarıyla başladı",
-                "failed": "İş içe aktarılamadı",
+                "failed": "Work içe aktarılamadı",
                 "fetchReposFailed": "Depolar getirilemedi"
             },
             "app": {
@@ -18734,7 +18734,7 @@
             "descriptionWithProvider": "İşleriniz sizinle kalır. Bundan sonra {provider} ile giriş yapın."
         },
         "reminder": {
-            "ready": "İşiniz hazır",
+            "ready": "Work'ünüz hazır",
             "kept": "Bu iş geçici bir hesapta",
             "description": "Bu işi korumak için hesabınızı kaydedin. Geçici hesaplar birkaç gün sonra silinir.",
             "action": "Hesabımı kaydet"
