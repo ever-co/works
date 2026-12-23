@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { Folder } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { toast } from 'sonner';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -60,6 +61,13 @@ export function SaveAccountForm({
     const router = useRouter();
     const [isPending, startTransition] = useTransition();
     const [isRetrying, startRetry] = useTransition();
+    const isShown = useRef(true);
+    useEffect(() => {
+        isShown.current = true;
+        return () => {
+            isShown.current = false;
+        };
+    }, []);
     const [email, setEmail] = useState('');
     const [username, setUsername] = useState('');
     // The temporary session ended mid-form: nothing is left to save, so the form gives way to
@@ -147,6 +155,11 @@ export function SaveAccountForm({
                 username: trimmedUsername,
                 terms: termsClaims(),
             });
+            const hasLeft = !isShown.current;
+            if (result && hasLeft) {
+                toast.error(result.error);
+                return;
+            }
             if (result?.reason === 'session_ended') {
                 setSessionEnded(true);
                 return;

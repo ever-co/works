@@ -1,11 +1,12 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import messages from '../../../messages/en.json';
 
-const mocks = vi.hoisted(() => ({ save: vi.fn() }));
+const mocks = vi.hoisted(() => ({ save: vi.fn(), toastError: vi.fn() }));
 
+vi.mock('sonner', () => ({ toast: { error: mocks.toastError } }));
 vi.mock('@/app/actions/save-account', () => ({ saveAnonymousAccount: mocks.save }));
 vi.mock('@/i18n/navigation', () => ({
     useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }),
@@ -27,7 +28,7 @@ const TERMS = [
 ];
 
 function renderForm() {
-    render(
+    return render(
         <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
             <SaveAccountForm
                 expiresAt={null}
@@ -101,6 +102,22 @@ describe('SaveAccountForm', () => {
         expect(
             await screen.findByText('This username is taken. Try jane-doe-2, or leave it empty.'),
         ).toBeInTheDocument();
+    });
+
+    it('says so on the next page when the person has left before the answer', async () => {
+        let answer: (result: { success: false; error: string }) => void = () => {};
+        mocks.save.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+        const page = renderForm();
+        await fillAndSubmit();
+
+        page.unmount();
+        answer({ success: false, error: 'The account could not be saved. Try again.' });
+
+        await waitFor(() =>
+            expect(mocks.toastError).toHaveBeenCalledWith(
+                'The account could not be saved. Try again.',
+            ),
+        );
     });
 
     it('swaps the form for "start again / sign in" once the temporary session has ended', async () => {
