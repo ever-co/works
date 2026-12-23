@@ -25,6 +25,7 @@ import {
     navigateToWorkspaceDashboard,
     persistActiveOrganization,
 } from '@/lib/workspace-navigation';
+import { directionOfText } from '@/lib/utils/bidi';
 
 /**
  * Mirror of `User.deriveSlugIfMissing` (and the server-side
@@ -542,7 +543,10 @@ function TemplateCard({
             }`}
         >
             <div className="text-sm font-medium text-text dark:text-text-dark">{title}</div>
-            <div className="mt-0.5 line-clamp-2 text-xs text-text-muted dark:text-text-muted-dark">
+            <div
+                dir={directionOfText(description)}
+                className="mt-0.5 line-clamp-2 text-xs text-text-muted dark:text-text-muted-dark"
+            >
                 {description}
             </div>
             {meta && (

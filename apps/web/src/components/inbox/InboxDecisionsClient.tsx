@@ -636,7 +636,10 @@ function DecisionCard({
                 </span>
             </div>
             {byline && (
-                <p className="mt-1 truncate text-xs text-text-secondary dark:text-text-secondary-dark">
+                <p
+                    dir="auto"
+                    className="mt-1 truncate text-xs text-text-secondary dark:text-text-secondary-dark"
+                >
                     {byline}
                 </p>
             )}

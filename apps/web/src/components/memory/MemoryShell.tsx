@@ -38,6 +38,7 @@ import {
     type MemoryFilters,
     type MemoryResponse,
 } from '@/lib/api/memory-types';
+import { directionOfText } from '@/lib/utils/bidi';
 import { TextArrow } from '@/components/ui/text-arrow';
 
 interface MemoryShellProps {
@@ -752,6 +753,7 @@ function FacetRow({
             <div className="flex items-center gap-1.5 flex-wrap">
                 {facets.map((facet) => {
                     const isActive = selected.includes(facet.value);
+                    const facetLabel = renderLabel?.(facet.label) ?? facet.label;
                     return (
                         <button
                             key={facet.value}
@@ -766,8 +768,11 @@ function FacetRow({
                                     : 'bg-card dark:bg-card-primary-dark border-card-border dark:border-white/9 text-text dark:text-text-secondary-dark/80 hover:border-border-secondary dark:hover:border-white/20',
                             )}
                         >
-                            <span className="truncate max-w-[12rem]">
-                                {renderLabel ? renderLabel(facet.label) : facet.label}
+                            <span
+                                dir={directionOfText(facetLabel)}
+                                className="truncate max-w-[12rem]"
+                            >
+                                {facetLabel}
                             </span>
                             <span
                                 className={cn(
