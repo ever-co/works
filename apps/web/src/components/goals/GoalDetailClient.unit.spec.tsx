@@ -116,6 +116,14 @@ describe('GoalDetailClient — a Goal shared with the viewer is read-only', () =
         expect(screen.queryByText('actions.edit')).toBeNull();
     });
 
+    it('lets the owner buttons take a second line instead of widening a narrow page', () => {
+        renderPage();
+        const buttons = screen.getByTestId('goal-edit-button').parentElement;
+        expect(buttons).toHaveClass('flex-wrap');
+        expect(buttons).not.toHaveClass('shrink-0');
+        expect(buttons?.closest('.wrap-break-word')).not.toBeNull();
+    });
+
     it('disables the Definition of Done controls', () => {
         renderPage(false);
         expect(screen.getByTestId('goal-dod-edit').matches(':disabled')).toBe(true);
