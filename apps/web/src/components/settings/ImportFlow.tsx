@@ -10,7 +10,7 @@ import { applyPull } from '@/app/actions/account-transfer';
 // Route handlers, not server actions: Next caps a server action body at 1 MB,
 // so an export over 1 MB could not be imported back.
 import { applyAccountImport, previewAccountImport } from '@/lib/account/account-import.client';
-import { importPreviewCounts } from '@/lib/account/import-preview-counts';
+import { anyImportSkipped, importPreviewCounts } from '@/lib/account/import-preview-counts';
 import { importResultCounts } from '@/lib/account/import-result-counts';
 import type {
     AccountExportPayload,
@@ -213,6 +213,7 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
     // Preview step
     if (step === 'preview' && preview) {
         const fileCounts = importPreviewCounts(preview);
+        const someSkipped = anyImportSkipped(fileCounts);
         return (
             <div className="space-y-5">
                 {!preview.valid ? (
@@ -262,10 +263,10 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                                         {preview.userPluginCount}
                                     </span>
                                 </div>
-                                {fileCounts.map(({ key, count }) => (
+                                {fileCounts.map(({ key, count, skipped }) => (
                                     <div
                                         key={key}
-                                        className="px-4 py-2.5 flex items-center justify-between text-sm"
+                                        className="px-4 py-2.5 flex flex-wrap items-center justify-between text-sm"
                                     >
                                         <span className="text-text-muted dark:text-text-muted-dark">
                                             {t(key)}
@@ -273,6 +274,11 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                                         <span className="font-semibold text-text dark:text-text-dark tabular-nums">
                                             {count}
                                         </span>
+                                        {skipped !== undefined && (
+                                            <span className="basis-full mt-0.5 text-xs text-text-muted dark:text-text-muted-dark">
+                                                {t('willBeSkipped', { count: skipped })}
+                                            </span>
+                                        )}
                                     </div>
                                 ))}
                                 <div className="px-4 py-2.5 flex items-center justify-between text-sm">
@@ -285,6 +291,12 @@ export function ImportFlow({ onClose, initialPreview, isPullMode }: ImportFlowPr
                                 </div>
                             </div>
                         </div>
+
+                        {someSkipped && (
+                            <p className="-mt-2 px-1 text-xs text-text-muted dark:text-text-muted-dark leading-relaxed">
+                                {t('skippedReason')}
+                            </p>
+                        )}
 
                         {/* Missing plugins warning */}
                         {preview.missingPlugins.length > 0 && (
