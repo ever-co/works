@@ -23,6 +23,7 @@ import {
     type TaskExtraRepo,
 } from '@ever-works/contracts';
 import { normalizeTaskExtraRepos } from './task-extra-repos';
+import { taskRefusal } from './task-refusal';
 import {
     Task,
     TaskPriority,
@@ -814,7 +815,9 @@ export class TasksService {
                 'reviewer',
             ]);
             if (!participant) {
-                throw new ForbiddenException(
+                throw taskRefusal(
+                    ForbiddenException,
+                    'TASK_NOT_PERMITTED',
                     'Only the owner and the assignees, approvers and reviewers of a Task can move it.',
                 );
             }
