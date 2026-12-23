@@ -12798,7 +12798,7 @@
             "loop": {
                 "archived": "เก็บถาวรแล้ว",
                 "iteration": "รอบที่ {n}",
-                "spent": "ใช้ไป {spent} จาก {cap}",
+                "spent": "ใช้ไป {spent} / {cap}",
                 "uncapped": "ไม่จำกัด",
                 "nudgeLabel": "ชี้แนะเซสชันที่กำลังทำงาน",
                 "nudgePlaceholder": "เน้นข้อความในหน้าราคาก่อน…",

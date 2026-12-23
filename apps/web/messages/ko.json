@@ -12798,7 +12798,7 @@
             "loop": {
                 "archived": "보관됨",
                 "iteration": "{n}번째 반복",
-                "spent": "{cap} 중 {spent} 지출",
+                "spent": "지출 {spent} / {cap}",
                 "uncapped": "한도 없음",
                 "nudgeLabel": "실행 중인 세션에 방향 제시",
                 "nudgePlaceholder": "먼저 요금제 페이지 문구에 집중해 주세요…",

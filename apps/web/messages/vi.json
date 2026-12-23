@@ -12798,7 +12798,7 @@
             "loop": {
                 "archived": "Đã lưu trữ",
                 "iteration": "Lượt lặp {n}",
-                "spent": "Đã chi {spent} trên {cap}",
+                "spent": "Đã chi {spent} / {cap}",
                 "uncapped": "Không giới hạn",
                 "nudgeLabel": "Định hướng phiên đang chạy",
                 "nudgePlaceholder": "Tập trung vào nội dung trang giá trước…",
