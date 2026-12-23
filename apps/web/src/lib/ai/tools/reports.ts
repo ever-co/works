@@ -103,9 +103,14 @@ function figureLabel(texts: ReportTexts, key: string): string {
 }
 
 /** What a tile of the spend card shows, or null for a field that is no figure, such as `userId`. */
-function spendFigure(texts: ReportTexts, key: string, value: unknown): string | number | null {
+function spendFigure(
+    texts: ReportTexts,
+    key: string,
+    value: unknown,
+    currency: string | undefined,
+): string | number | null {
     if (typeof value === 'number') {
-        if (/cents/i.test(key)) return `$${money(value).toFixed(2)}`;
+        if (/cents/i.test(key)) return texts.amount(value, currency);
         if (key === 'percentUsed') return Math.round(value);
         return value;
     }
@@ -254,6 +259,7 @@ const REPORTS: ReportDef[] = [
             if (!res.success) return { error: res.error ?? texts.problem('failed') };
             const s = res.data as {
                 totalSpendCents?: number;
+                currency?: string;
                 periodStart?: string;
                 perPlugin?: unknown[];
                 globalBudget?: { percentUsed?: number } | null;
@@ -261,7 +267,7 @@ const REPORTS: ReportDef[] = [
             const stats: Array<{ label: string; value: string | number; hint?: string }> = [
                 {
                     label: texts.label('totalSpend'),
-                    value: `$${money(s.totalSpendCents).toFixed(2)}`,
+                    value: texts.amount(s.totalSpendCents, s.currency),
                 },
                 { label: texts.label('period'), value: texts.month(s.periodStart) },
                 {
@@ -272,7 +278,7 @@ const REPORTS: ReportDef[] = [
             if (s.globalBudget && typeof s.globalBudget.percentUsed === 'number') {
                 stats.push({
                     label: texts.label('budgetUsed'),
-                    value: `${Math.round(s.globalBudget.percentUsed)}%`,
+                    value: texts.percent(s.globalBudget.percentUsed),
                 });
             }
             return {
@@ -287,10 +293,10 @@ const REPORTS: ReportDef[] = [
         run: async ({ texts }) => {
             const res = await callApi({ method: 'GET', path: '/api/me/usage/account-wide' });
             if (!res.success) return { error: res.error ?? texts.problem('failed') };
-            const obj = (res.data ?? {}) as Record<string, unknown>;
+            const obj = (res.data ?? {}) as Record<string, unknown> & { currency?: string };
             const stats: Array<{ label: string; value: string | number; hint?: string }> = [];
             for (const [key, value] of Object.entries(obj)) {
-                const figure = spendFigure(texts, key, value);
+                const figure = spendFigure(texts, key, value, obj.currency);
                 if (figure !== null) stats.push({ label: figureLabel(texts, key), value: figure });
             }
             if (!stats.length) return { error: texts.problem('noData') };

@@ -91,7 +91,7 @@ export function AppModeCards({
                         }}
                         onKeyDown={(event) => onKeyDown(event, mode)}
                         className={cn(
-                            'w-full text-left rounded-lg border p-3 transition-colors',
+                            'w-full text-start rounded-lg border p-3 transition-colors',
                             checked
                                 ? 'border-primary bg-primary/5 dark:border-gray-100'
                                 : 'border-card-border dark:border-border-secondary-dark',

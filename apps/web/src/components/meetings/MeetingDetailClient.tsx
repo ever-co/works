@@ -176,7 +176,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
             {/* One step below the label: the value is the denser column
                 (timestamps, ids, the source pill), and `text-[11px]`
                 matches the chips it sits alongside. */}
-            <span className="min-w-0 truncate text-right text-[11px] font-medium text-text dark:text-text-dark">
+            <span className="min-w-0 truncate text-end text-[11px] font-medium text-text dark:text-text-dark">
                 {children}
             </span>
         </div>

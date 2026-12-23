@@ -181,7 +181,7 @@ export function WorkPullRequestsClient({
                                                 onClick={() =>
                                                     setSelected(isSelected ? null : selection)
                                                 }
-                                                className="min-w-0 flex-1 text-left"
+                                                className="min-w-0 flex-1 text-start"
                                                 aria-expanded={isSelected}
                                                 data-testid={`pull-request-open-${pr.number}`}
                                             >

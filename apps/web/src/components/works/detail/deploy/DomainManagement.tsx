@@ -188,7 +188,7 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                             ) : (
                                 <Plus className="w-4 h-4" />
                             )}
-                            <span className="ml-1">{t('addButton')}</span>
+                            <span className="ms-1">{t('addButton')}</span>
                         </Button>
                     </div>
 

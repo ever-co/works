@@ -85,7 +85,7 @@ function ScoreBar({ score, max = 10, side }: { score: number; max?: number; side
                     style={{ width: `${width}%` }}
                 />
             </div>
-            <span className="text-xs font-semibold tabular-nums text-text-secondary dark:text-text-secondary-dark shrink-0 w-8 text-right">
+            <span className="text-xs font-semibold tabular-nums text-text-secondary dark:text-text-secondary-dark shrink-0 w-8 text-end">
                 {score}
                 <span className="font-normal opacity-40">/10</span>
             </span>
@@ -211,7 +211,7 @@ export function ComparisonDetailClient({
                         </div>
 
                         {/* Item B */}
-                        <div className="min-w-0 flex-1 text-right">
+                        <div className="min-w-0 flex-1 text-end">
                             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-violet-500 dark:text-violet-400">
                                 B
                             </p>

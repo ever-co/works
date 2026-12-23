@@ -256,7 +256,7 @@ export function WorkPluginSettingsModal({
                                 size="sm"
                                 onClick={() => setShowResetConfirm(true)}
                             >
-                                <RotateCcw className="w-3.5 h-3.5 mr-1" />
+                                <RotateCcw className="w-3.5 h-3.5 me-1" />
                                 {t('resetToDefaults')}
                             </Button>
                         )}
@@ -278,7 +278,7 @@ export function WorkPluginSettingsModal({
                             loading={isSaving}
                             className="bg-primary-600"
                         >
-                            <Save className="w-3.5 h-3.5 mr-1" />
+                            <Save className="w-3.5 h-3.5 me-1" />
                             {t('save')}
                         </Button>
                     </div>

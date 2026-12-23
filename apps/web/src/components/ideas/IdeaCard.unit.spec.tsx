@@ -504,10 +504,14 @@ describe('IdeaCard (Phase 5 PR M)', () => {
               </span>
             </div>
             <h3
-              class="mb-2 pe-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
-              dir="auto"
+              class="mb-2 pe-1 min-w-0 text-sm font-semibold text-text dark:text-text-dark leading-snug"
             >
-              Top AI coding assistants
+              <span
+                class="line-clamp-2"
+                dir="auto"
+              >
+                Top AI coding assistants
+              </span>
             </h3>
             <p
               class="text-xs leading-4.5 text-text-secondary dark:text-text-secondary-dark line-clamp-3 min-h-[3lh] mb-3"

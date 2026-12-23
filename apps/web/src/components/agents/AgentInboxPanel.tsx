@@ -84,7 +84,7 @@ export function AgentInboxPanel({ agentId, initialMessages }: Props) {
                 </div>
             ) : (
                 <table className="w-full text-sm">
-                    <thead className="border-b text-left text-muted-foreground">
+                    <thead className="border-b text-start text-muted-foreground">
                         <tr>
                             <th className="py-2">{tInbox('direction')}</th>
                             <th className="py-2">{tInbox('from')}</th>

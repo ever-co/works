@@ -121,7 +121,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
             <span className="text-xs text-text-muted dark:text-text-muted-dark shrink-0">
                 {label}
             </span>
-            <span className="text-xs font-medium text-text dark:text-text-dark text-right min-w-0 truncate">
+            <span className="text-xs font-medium text-text dark:text-text-dark text-end min-w-0 truncate">
                 {children}
             </span>
         </div>

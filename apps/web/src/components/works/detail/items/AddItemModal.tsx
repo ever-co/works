@@ -152,12 +152,12 @@ export const AddItemModal = memo(function AddItemModal({
                         <Button type="submit" variant="primary" disabled={isPending}>
                             {isPending ? (
                                 <>
-                                    <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                                    <Loader2 className="w-4 h-4 animate-spin me-2" />
                                     {t('adding')}
                                 </>
                             ) : (
                                 <>
-                                    <Plus className="w-4 h-4 mr-2" />
+                                    <Plus className="w-4 h-4 me-2" />
                                     {t('addItem')}
                                 </>
                             )}

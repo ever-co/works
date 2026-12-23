@@ -596,7 +596,7 @@ export function RunsClient({
                                     >
                                         {loadingMore && (
                                             <Loader2
-                                                className="w-3.5 h-3.5 mr-1 animate-spin"
+                                                className="w-3.5 h-3.5 me-1 animate-spin"
                                                 aria-hidden
                                             />
                                         )}

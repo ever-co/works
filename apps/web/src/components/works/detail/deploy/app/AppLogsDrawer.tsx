@@ -289,7 +289,7 @@ export function AppLogsDrawer({
                                 disabled={state.phase === 'loading' || !target}
                                 data-testid="app-logs-refresh"
                             >
-                                <RefreshCw className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
+                                <RefreshCw className="me-1 h-3.5 w-3.5" aria-hidden="true" />
                                 {t('refresh')}
                             </Button>
                         </div>

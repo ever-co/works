@@ -89,7 +89,7 @@ export function PluginSettingsField({
             <div className="space-y-1.5">
                 <label className="block text-sm font-medium text-text dark:text-text-dark">
                     {label}
-                    {required && <span className="text-danger ml-1">*</span>}
+                    {required && <span className="text-danger ms-1">*</span>}
                 </label>
                 <div className="px-3 py-2 rounded-lg border border-border dark:border-border-dark bg-surface-tertiary/50 dark:bg-surface-tertiary-dark/50 text-text-muted dark:text-text-muted-dark text-sm">
                     {t('nullValue')}
@@ -374,13 +374,13 @@ export function PluginSettingsField({
                         autoFocus={isEffectivelyEditing}
                         placeholder={isEffectivelyEditing ? t('enterNewValue') : undefined}
                         variant="form"
-                        className={cn(isSecret && 'pr-10')}
+                        className={cn(isSecret && 'pe-10')}
                     />
                     {isSecret && (
                         <button
                             type="button"
                             onClick={() => setShowSecret(!showSecret)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
+                            className="absolute end-3 top-1/2 -translate-y-1/2 text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark"
                         >
                             {showSecret ? (
                                 <EyeOff className="w-4 h-4" />
@@ -418,7 +418,7 @@ export function PluginSettingsField({
         <div className="space-y-1.5">
             <label className="block text-sm font-medium text-text dark:text-text-dark">
                 {label}
-                {required && <span className="text-danger ml-1">*</span>}
+                {required && <span className="text-danger ms-1">*</span>}
             </label>
 
             {schema.widget === 'github-packages-oauth' && pluginId && (

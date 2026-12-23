@@ -111,7 +111,7 @@ function ProgressBar({ percentage }: { percentage: number }) {
             style={{ background: 'var(--gp-bar-track)' }}
         >
             <div
-                className="absolute inset-y-0 left-0 rounded-full overflow-hidden transition-[width] duration-700 ease-out"
+                className="absolute inset-y-0 start-0 rounded-full overflow-hidden transition-[width] duration-700 ease-out"
                 style={{ width: `${percentage}%`, background: 'var(--gp-bar-fill)' }}
             >
                 <div className="gp-shimmer" aria-hidden />
@@ -214,9 +214,9 @@ export function GenerationProgress({ work }: GenerationProgressProps) {
                             <Terminal className="h-3.5 w-3.5 transition-transform duration-200 group-hover:scale-110" />
                             {showLogs ? t('hideLogs') : t('showLogs')}
                             {showLogs ? (
-                                <ChevronUp className="h-3 w-3 ml-0.5 opacity-40" />
+                                <ChevronUp className="h-3 w-3 ms-0.5 opacity-40" />
                             ) : (
-                                <ChevronDown className="h-3 w-3 ml-0.5 opacity-40" />
+                                <ChevronDown className="h-3 w-3 ms-0.5 opacity-40" />
                             )}
                         </button>
 
