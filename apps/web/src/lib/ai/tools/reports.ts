@@ -14,6 +14,7 @@ import {
     boardArtifact,
     countStat,
     isInstant,
+    isRecordId,
 } from './reports-aggregate';
 import {
     createReportTexts,
@@ -1204,6 +1205,13 @@ const createBuildReport = (loadTexts: LoadTexts) =>
                 return { success: false, error: res.error ?? texts.problem('failed') };
             const rows = toArray(res.data);
             if (!rows.length) return { success: false, error: texts.problem('noData') };
+            const holdsIds = rows.some((row) => isRecordId(row[groupBy]));
+            if (holdsIds) {
+                return {
+                    success: false,
+                    error: `"${groupBy}" holds ids, which say nothing to a person. Group by another field, such as status.`,
+                };
+            }
             const artifact = groupCountChart(
                 texts,
                 SUBJECTS[src.path],

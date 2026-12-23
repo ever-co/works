@@ -37,6 +37,13 @@ export function toArray(data: unknown): Record<string, unknown>[] {
     return [];
 }
 
+const RECORD_ID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+/** The id of a record. An id with a meaning, such as `openrouter`, is not one. */
+export function isRecordId(value: unknown): boolean {
+    return typeof value === 'string' && RECORD_ID.test(value);
+}
+
 const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/;
 
 /** A point in time the way the API sends it: `2026-12-01T00:00:00.000Z`. */
