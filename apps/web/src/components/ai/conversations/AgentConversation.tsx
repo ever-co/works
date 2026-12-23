@@ -10,6 +10,7 @@ import {
     markConversationRead,
     type ConversationActionResult,
 } from '@/app/actions/dashboard/conversations';
+import { isOnlyStorageNames } from '@/lib/ai/attachments';
 import { useChatPanelVisible } from '@/lib/hooks/use-chat-panel';
 import { useConversationOutbox, type OutboxRow } from '@/lib/hooks/use-conversation-outbox';
 import { useConversationStream } from '@/lib/hooks/use-conversation-stream';
@@ -33,10 +34,14 @@ export function outboxRowToUiMessage(row: OutboxRow): UIMessage {
             parts: [{ type: 'text', text: row.entry.body }],
         };
     }
+    const { content, attachments } = row.message;
+    const hasFiles = Boolean(attachments?.length);
+    const isOnlyFiles = hasFiles && isOnlyStorageNames(content);
+    const text = isOnlyFiles ? '' : content;
     return {
         id: row.message.id,
         role: row.message.authorType === 'user' ? 'user' : 'assistant',
-        parts: [{ type: 'text', text: row.message.content }],
+        parts: [{ type: 'text', text }],
     };
 }
 

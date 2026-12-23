@@ -106,6 +106,11 @@ export function readableFileName(name: string): string | null {
     return STORAGE_NAME.test(name) ? null : name;
 }
 
+/** An Agent chat stores the names as the text when somebody sends files alone. */
+export function isOnlyStorageNames(text: string): boolean {
+    return text.split(', ').every((name) => STORAGE_NAME.test(name));
+}
+
 function startOfLabel(title: string): number {
     const whole = Math.max(
         title.lastIndexOf(BLOCK_LABEL),

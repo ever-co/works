@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
     attachmentUploadIds,
     formatAttachmentsBlock,
+    isOnlyStorageNames,
     readableFileName,
     readableTitle,
     splitAttachmentsBlock,
@@ -148,6 +149,12 @@ describe('the name of the storage', () => {
     it('is no name for a person', () => {
         expect(readableFileName(`${SHA}.png`)).toBeNull();
         expect(readableFileName('garden-plan.png')).toBe('garden-plan.png');
+    });
+
+    it('is found when it is all the text there is', () => {
+        expect(isOnlyStorageNames(`${SHA}.png, ${SHA}.pdf`)).toBe(true);
+        expect(isOnlyStorageNames(`${SHA}.png, what is this?`)).toBe(false);
+        expect(isOnlyStorageNames('')).toBe(false);
     });
 });
 
