@@ -18,6 +18,7 @@ import { DEFAULT_EMAIL_LOCALE, pickEmailLocale, type EmailLocale } from './email
 import {
     formatDuration,
     writtenEmail,
+    type EmailTextOptions,
     type TextValues,
     type TranslatedEmailTemplate,
     type WrittenEmail,
@@ -127,8 +128,9 @@ export class MailService {
         template: TranslatedEmailTemplate,
         locale: EmailLocale,
         values: TextValues,
+        options: EmailTextOptions = {},
     ): WrittenEmail {
-        return writtenEmail(template, locale, { ...this.getBrandingContext(), ...values });
+        return writtenEmail(template, locale, { ...this.getBrandingContext(), ...values }, options);
     }
 
     /** English keeps the words it always used; another language writes the same length its own way. */

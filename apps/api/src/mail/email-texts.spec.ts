@@ -6,6 +6,7 @@ import {
     TRANSLATED_EMAIL_TEMPLATES,
     emailText,
     formatDuration,
+    writeSentences,
 } from './email-texts';
 import { TEMPLATES_DIR } from './templates';
 
@@ -98,7 +99,7 @@ describe('e-mail texts', () => {
             const source = fs.readFileSync(path.join(TEMPLATES_DIR, `${template}.hbs`), 'utf8');
             const used = [...source.matchAll(/\{\{\{text\.(\w+)\}\}\}/g)].map((match) => match[1]);
             const sentences = Object.keys(english[template]).filter(
-                (key) => !key.endsWith('NoName') && key !== 'subject',
+                (key) => !key.endsWith('NoName') && !key.startsWith('subject') && key !== 'title',
             );
             expect([...new Set(used)].sort()).toEqual([...sentences, 'title'].sort());
         },
@@ -156,6 +157,60 @@ describe('e-mail texts', () => {
             expect(() =>
                 emailText('forgot-password', 'de', { ...VALUES, expiresIn: undefined }),
             ).toThrow('E-mail text needs a value for {expiresIn}');
+        });
+    });
+
+    describe('writeSentences', () => {
+        const SENTENCES = {
+            subject: 'You have been invited to {organizationName}',
+            subjectOwner: 'Claim {organizationName}',
+            intro: 'Join {organizationName} on {appName}.',
+        };
+
+        it('takes the subject line the sender names, and uses it as the page title', () => {
+            const written = writeSentences(
+                SENTENCES,
+                'en',
+                { ...VALUES, organizationName: 'A & B' },
+                {
+                    subject: 'subjectOwner',
+                },
+            );
+            expect(written.subject).toBe('Claim A & B');
+            expect(written.text.title).toBe('Claim A &amp; B');
+            expect(written.text).not.toHaveProperty('subjectOwner');
+        });
+
+        it('uses a page title of its own when the e-mail has one', () => {
+            const written = writeSentences(
+                { ...SENTENCES, title: 'Invitation from {appName}' },
+                'en',
+                {
+                    ...VALUES,
+                    organizationName: 'Harbor',
+                },
+            );
+            expect(written.subject).toBe('You have been invited to Harbor');
+            expect(written.text.title).toBe('Invitation from Ever Works');
+        });
+
+        it('sets a value in bold where the sentence puts it, never in the title', () => {
+            const values = { ...VALUES, organizationName: 'A & B' };
+            const strong = ['organizationName'];
+            const english = writeSentences(SENTENCES, 'en', values, { strong });
+            const arabic = writeSentences(SENTENCES, 'ar', values, { strong });
+            expect(english.text.intro).toBe('Join <strong>A &amp; B</strong> on Ever Works.');
+            expect(arabic.text.intro).toBe(
+                'Join <bdi><strong>A &amp; B</strong></bdi> on <bdi>Ever Works</bdi>.',
+            );
+            expect(english.text.title).toBe('You have been invited to A &amp; B');
+            expect(english.subject).toBe('You have been invited to A & B');
+        });
+
+        it('refuses a subject line it does not have', () => {
+            expect(() =>
+                writeSentences(SENTENCES, 'en', VALUES, { subject: 'subjectMissing' }),
+            ).toThrow('E-mail text has no sentence subjectMissing');
         });
     });
 

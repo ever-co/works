@@ -19,9 +19,22 @@ export const EMAIL_TEXTS_DIR = path.join(TEMPLATES_DIR, 'texts');
 /** A sentence that names the person has a twin without the name, used when there is none. */
 const WITHOUT_NAME_SUFFIX = 'NoName';
 
+/** `subject` and its variants (`subjectOwner`) are subject lines, never sentences of the page. */
+const SUBJECT_PREFIX = 'subject';
+
+/** A page title of its own, for an e-mail whose browser title is not its subject line. */
+const TITLE_KEY = 'title';
+
 type Sentences = Record<string, string>;
 type TextsFile = Record<string, Sentences>;
 export type TextValues = Record<string, string | number | null | undefined>;
+
+export interface EmailTextOptions {
+    /** The sentence that becomes the subject line when an e-mail has more than one. */
+    subject?: string;
+    /** Values set in bold wherever the sentence puts them. */
+    strong?: readonly string[];
+}
 
 export interface EmailText {
     /** Plain text: a subject line is not HTML, so its values are not escaped. */
@@ -65,7 +78,12 @@ interface FillOptions {
      * own punctuation in place only when it is isolated from the sentence around it.
      */
     isolate: boolean;
+    strong: ReadonlySet<string>;
 }
+
+const NOTHING_STRONG: ReadonlySet<string> = new Set();
+
+const PLAIN: FillOptions = { escape: false, isolate: false, strong: NOTHING_STRONG };
 
 function fill(sentence: string, values: TextValues, options: FillOptions): string {
     return sentence.replace(/\{(\w+)\}/g, (_match, key: string) => {
@@ -78,10 +96,11 @@ function fill(sentence: string, values: TextValues, options: FillOptions): strin
             return text;
         }
         const escaped = Handlebars.escapeExpression(text);
+        const marked = options.strong.has(key) ? `<strong>${escaped}</strong>` : escaped;
         if (!options.isolate) {
-            return escaped;
+            return marked;
         }
-        return `<bdi>${escaped}</bdi>`;
+        return `<bdi>${marked}</bdi>`;
     });
 }
 
@@ -97,6 +116,54 @@ function sentenceToUse(sentences: Sentences, key: string, named: boolean): strin
     return withoutName;
 }
 
+function isPageSentence(key: string): boolean {
+    const isVariant = key.endsWith(WITHOUT_NAME_SUFFIX);
+    const isSubject = key.startsWith(SUBJECT_PREFIX);
+    const isTitle = key === TITLE_KEY;
+    return !isVariant && !isSubject && !isTitle;
+}
+
+function sentenceNamed(sentences: Sentences, key: string): string {
+    const sentence = sentences[key];
+    if (sentence === undefined) {
+        throw new Error(`E-mail text has no sentence ${key}`);
+    }
+    return sentence;
+}
+
+/**
+ * The finished sentences of one e-mail from its sentences in one language. Exported
+ * for its tests; senders use `emailText`.
+ */
+export function writeSentences(
+    sentences: Sentences,
+    locale: EmailLocale,
+    values: TextValues,
+    options: EmailTextOptions = {},
+): EmailText {
+    const rtl = isRightToLeft(locale);
+    const named = hasName(values);
+    const strong = new Set(options.strong ?? []);
+    const subjectLine = sentenceNamed(sentences, options.subject ?? SUBJECT_PREFIX);
+    const text: Record<string, string> = {};
+    for (const key of Object.keys(sentences)) {
+        if (!isPageSentence(key)) {
+            continue;
+        }
+        const chosen = sentenceToUse(sentences, key, named);
+        text[key] = fill(chosen, values, { escape: true, isolate: rtl, strong });
+    }
+    // The page title is text only: markup there would be shown as it is.
+    const pageTitle = sentences[TITLE_KEY] ?? subjectLine;
+    text.title = fill(pageTitle, values, { escape: true, isolate: false, strong: NOTHING_STRONG });
+    return {
+        subject: fill(subjectLine, values, PLAIN),
+        text,
+        lang: locale,
+        rtl,
+    };
+}
+
 /**
  * The finished sentences of one e-mail in one language. Values are escaped exactly
  * as a `{{value}}` in the template escaped them, so a sentence can carry markup of
@@ -106,28 +173,9 @@ export function emailText(
     template: TranslatedEmailTemplate,
     locale: EmailLocale,
     values: TextValues,
+    options: EmailTextOptions = {},
 ): EmailText {
-    const sentences = sentencesFor(template, locale);
-    const rtl = isRightToLeft(locale);
-    const named = hasName(values);
-    const text: Record<string, string> = {};
-    for (const key of Object.keys(sentences)) {
-        const isVariant = key.endsWith(WITHOUT_NAME_SUFFIX);
-        const isSubject = key === 'subject';
-        if (isVariant || isSubject) {
-            continue;
-        }
-        const chosen = sentenceToUse(sentences, key, named);
-        text[key] = fill(chosen, values, { escape: true, isolate: rtl });
-    }
-    // The page title is text only: markup there would be shown as it is.
-    text.title = fill(sentences.subject, values, { escape: true, isolate: false });
-    return {
-        subject: fill(sentences.subject, values, { escape: false, isolate: false }),
-        text,
-        lang: locale,
-        rtl,
-    };
+    return writeSentences(sentencesFor(template, locale), locale, values, options);
 }
 
 /** The subject and the template values of a translated e-mail: its values, its sentences and its language. */
@@ -135,8 +183,9 @@ export function writtenEmail(
     template: TranslatedEmailTemplate,
     locale: EmailLocale,
     values: TextValues,
+    options: EmailTextOptions = {},
 ): WrittenEmail {
-    const written = emailText(template, locale, values);
+    const written = emailText(template, locale, values, options);
     return {
         subject: written.subject,
         context: { ...values, text: written.text, lang: written.lang, rtl: written.rtl },
