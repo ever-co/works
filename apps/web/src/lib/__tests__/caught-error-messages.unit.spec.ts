@@ -143,8 +143,15 @@ function instanceofErrorSubject(node: ts.ConditionalExpression): ts.Identifier |
     return ts.isIdentifier(subject) ? subject : null;
 }
 
+/** Parsing takes nearly all the time of this check, so a file that cannot hold a place is not parsed. */
+function mayReadCaughtMessage(source: string): boolean {
+    const catchesAnError = source.includes('catch') || source.includes('instanceof');
+    return catchesAnError && source.includes('message');
+}
+
 /** The 1-based lines where `source` reads `.message` on a caught error. */
 function caughtErrorMessageLines(source: string, fileName: string): number[] {
+    if (!mayReadCaughtMessage(source)) return [];
     const kind = fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
     const file = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true, kind);
     const places = new Map<number, number>();
