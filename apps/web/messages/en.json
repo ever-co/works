@@ -13539,7 +13539,7 @@
             "loop": {
                 "archived": "Archived",
                 "iteration": "Iteration {n}",
-                "spent": "Spent {spent} of {cap}",
+                "spent": "Spent: {spent} / {cap}",
                 "uncapped": "No limit",
                 "nudgeLabel": "Steer the running session",
                 "nudgePlaceholder": "Focus on the pricing page copy first…",
