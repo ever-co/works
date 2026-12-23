@@ -17818,6 +17818,7 @@
             "removeUnusedCount": "Remove unused ({count} · {size})",
             "logs": "Logs",
             "working": "working…",
+            "internalPort": "(internal {port})",
             "ownerOnly": "Only the owner of {name} can change its containers and images.",
             "notInstalled": "Docker is not installed on {name}.",
             "installLink": "How to install Docker",

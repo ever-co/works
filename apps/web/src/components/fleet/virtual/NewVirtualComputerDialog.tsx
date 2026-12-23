@@ -289,7 +289,7 @@ export function NewVirtualComputerDialog({
                             className="text-xs text-text-muted dark:text-text-muted-dark"
                             data-testid="fleet-virtual-summary"
                         >
-                            {summary}
+                            <bdi>{summary}</bdi>
                         </p>
                     ) : null}
                     {error ? (

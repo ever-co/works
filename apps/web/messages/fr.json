@@ -17556,6 +17556,7 @@
             "removeUnusedCount": "Retirer les images inutilisées ({count} · {size})",
             "logs": "Journaux",
             "working": "opération en cours…",
+            "internalPort": "(interne {port})",
             "ownerOnly": "Seul le propriétaire de {name} peut modifier ses conteneurs et ses images.",
             "notInstalled": "Docker n’est pas installé sur {name}.",
             "installLink": "Comment installer Docker",

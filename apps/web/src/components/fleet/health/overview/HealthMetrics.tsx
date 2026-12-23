@@ -447,7 +447,10 @@ export function HealthMetrics({
                     {refreshReason}
                 </span>
                 {refresh?.reason === 'no-link' ? (
-                    <code className="rounded bg-surface-secondary px-1.5 py-0.5 text-xs dark:bg-surface-secondary-dark">
+                    <code
+                        dir="ltr"
+                        className="rounded bg-surface-secondary px-1.5 py-0.5 text-xs dark:bg-surface-secondary-dark"
+                    >
                         {t('refreshCommand')}
                     </code>
                 ) : null}

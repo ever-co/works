@@ -57,6 +57,7 @@ export default function LastCommandBlock({ nodes }: FleetOverviewBlockProps) {
         >
             <span className="text-text-muted dark:text-text-muted-dark">{t('label')}</span>
             <code
+                dir="ltr"
                 className="max-w-[24rem] truncate font-mono text-text dark:text-text-dark"
                 title={last.command}
             >
@@ -70,7 +71,7 @@ export default function LastCommandBlock({ nodes }: FleetOverviewBlockProps) {
             </span>
             <Link
                 href={`${ROUTES.DASHBOARD_FLEET_COMMANDS}?node=${encodeURIComponent(node.id)}`}
-                className="ml-auto text-xs text-primary hover:underline"
+                className="ms-auto text-xs text-primary hover:underline"
             >
                 {t('open')}
             </Link>

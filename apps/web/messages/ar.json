@@ -15496,7 +15496,7 @@
                 "retry": "إعادة المحاولة",
                 "empty": "ليس لديك حواسيب بعد.",
                 "addComputer": "إضافة حاسوب",
-                "stopped": "كل الحواسيب متوقفة: يُرفض كل إجراء حتى يُلغى الإيقاف من الإعدادات → Fleet. تبقى القراءة متاحة.",
+                "stopped": "كل الحواسيب متوقفة: يُرفض كل إجراء حتى يُلغى الإيقاف من الإعدادات ← Fleet. تبقى القراءة متاحة.",
                 "comingSoon": "قريبًا",
                 "change": "تغيير",
                 "computerRefuses": "هذا الحاسوب يرفض",
@@ -15616,7 +15616,7 @@
             "dialog": {
                 "title": "إصلاح بواسطة وكيل على هذا الحاسوب",
                 "subtitle": "{slug} · {title}",
-                "killSwitch": "كل الحواسيب متوقفة. ألغِ الإيقاف من الإعدادات → Fleet لبدء الجلسات.",
+                "killSwitch": "كل الحواسيب متوقفة. ألغِ الإيقاف من الإعدادات ← Fleet لبدء الجلسات.",
                 "loadFailed": "تعذّرت قراءة قائمة حواسيبك.",
                 "computer": "الحاسوب",
                 "agent": "الوكيل",
@@ -15662,9 +15662,9 @@
             },
             "checkout": {
                 "label": "نسخة العمل",
-                "worktree": "worktree جديد من {path} على {branch}",
-                "worktreeNoBranch": "worktree جديد من {path}",
-                "existing": "{path} نفسه",
+                "worktree": "worktree جديد من ‎{path}‎ على {branch}",
+                "worktreeNoBranch": "worktree جديد من ‎{path}‎",
+                "existing": "‎{path}‎ نفسه",
                 "clone": "نسخة مستنسخة جديدة من {repository}",
                 "noMatching": "لا توجد على {node} نسخة عمل من {repository} بعد، والاستنساخ الجديد ينشئ واحدة.",
                 "noRepository": "ليس للـ Work الخاص بهذه المهمة مستودع: ابدأ في نسخة عمل على الحاسوب أو في المجلد الرئيسي.",
@@ -15696,7 +15696,7 @@
         "sessionGit": {
             "gitLine": {
                 "noCheckout": "ليست في نسخة عمل",
-                "worktreeOf": "worktree تابع لـ {folder}",
+                "worktreeOf": "worktree تابع لـ ‎{folder}‎",
                 "folderGone": "المجلد لم يعد موجودًا",
                 "worktreeRemoved": "أُزيل الـ worktree · بقي الفرع {branch}"
             },
@@ -16052,8 +16052,8 @@
                 "lostFiles": "{count, plural, zero {# ملف غير مودع} one {ملف واحد غير مودع} two {ملفان غير مودعين} few {# ملفات غير مودعة} many {# ملفًا غير مودع} other {# ملف غير مودع}}",
                 "lostCommits": "{count, plural, zero {# إيداع غير موجود في أي مستودع بعيد} one {إيداع واحد غير موجود في أي مستودع بعيد} two {إيداعان غير موجودين في أي مستودع بعيد} few {# إيداعات غير موجودة في أي مستودع بعيد} many {# إيداعًا غير موجود في أي مستودع بعيد} other {# إيداع غير موجود في أي مستودع بعيد}}",
                 "and": " و",
-                "cleanSummary": "هل تريد حذف {path}؟ لن يُفقد شيء.",
-                "forgetSummary": "هل تريد إزالة {path} من القائمة؟ لن يُمسّ المجلد.",
+                "cleanSummary": "هل تريد حذف ‎{path}‎؟ لن يُفقد شيء.",
+                "forgetSummary": "هل تريد إزالة ‎{path}‎ من القائمة؟ لن يُمسّ المجلد.",
                 "typeName": "اكتب {name} للتأكيد.",
                 "cancel": "إلغاء",
                 "delete": "حذف",
@@ -16371,8 +16371,8 @@
                 "unsupportedKind": "غير متاح لهذا النوع من الحواسيب بعد"
             },
             "bytes": "{bytes} عبر هذا الاتصال",
-            "missing": "غير مفعّل: ‎{flags}",
-            "missingTooltip": "للتفعيل، يُرجى تشغيل هذا الأمر على {name}: {command}",
+            "missing": "غير مفعّل: ‎{flags}‎",
+            "missingTooltip": "للتفعيل، يُرجى تشغيل هذا الأمر على {name}: ‎{command}‎",
             "since": "متصل منذ {time}"
         },
         "consents": {
@@ -16388,7 +16388,7 @@
             "granted": "مسموح به",
             "notGranted": "غير مسموح به",
             "missingHint": "إذن {consent} غير مفعّل. لتفعيله، يُرجى تشغيل هذا الأمر على {name}:",
-            "missingHintShared": "إذن {consent} غير مفعّل. يُرجى الطلب من مالك {name} بدء تشغيله بالخيار ‎{flag}.",
+            "missingHintShared": "إذن {consent} غير مفعّل. يُرجى الطلب من مالك {name} بدء تشغيله بالخيار ‎{flag}‎.",
             "allGranted": "كل ما يمكن لهذا الحاسوب السماح به مفعّل.",
             "inferred": "يشغّل {name} عقدة لا تُبلغ عن أذوناتها بعد؛ لذلك استُخلصت هذه الأذونات مما تعلن عنه. يُرجى ترقية العقدة كي تُبلغ عنها.",
             "kindCannot": "إذن {consent} غير متاح على هذا النوع من الحواسيب بعد.",
@@ -16499,7 +16499,7 @@
             "placeholder": {
                 "notShipped": "{tabId, select, desktop {سيتوفر {tab}} docker {سيتوفر {tab}} other {ستتوفر {tab}}} مع {epic}.",
                 "switchedOff": "{tabId, select, desktop {{tab} غير مفعّل} docker {{tab} غير مفعّل} other {{tab} غير مفعّلة}} في هذا النشر.",
-                "consentMissing": "لاستخدام {tab}، يلزم بدء العقدة بالخيار ‎{flag} على {node}.",
+                "consentMissing": "لاستخدام {tab}، يلزم بدء العقدة بالخيار ‎{flag}‎ على {node}.",
                 "kindCannot": "غير متاح على هذا النوع من الحواسيب بعد.",
                 "copy": "نسخ",
                 "copied": "تم النسخ",
@@ -16527,7 +16527,7 @@
             },
             "settings": {
                 "moreSettings": "وسوم القدرات والحدود وسقف التكلفة وتدوير بيانات الاعتماد موجودة ضمن",
-                "moreSettingsLink": "الحواسيب → التفاصيل",
+                "moreSettingsLink": "الحواسيب ← التفاصيل",
                 "machine": {
                     "title": "إعدادات الآلة",
                     "body": "وسوم القدرات وحدود الموارد وسقف التكلفة اليومي ودورة حياة العقدة وبيانات اعتمادها: اللوحة نفسها المتاحة عبر «التفاصيل» في علامة التبويب «الحواسيب».",
@@ -16729,7 +16729,7 @@
                 "createConfirmed": "إنشاء الجدولة",
                 "saveConfirmed": "حفظ الجدولة",
                 "failed": "تعذّر حفظ هذه الجدولة. لم يتغير أي شيء.",
-                "confirmRunsAs": "يعمل في {shell} باسم مالك الحاسوب، من {folder}، دون أي إدخال.",
+                "confirmRunsAs": "يعمل في {shell} باسم مالك الحاسوب، من ‎{folder}‎، دون أي إدخال.",
                 "confirmWhen": "الموعد: {cadence}، حسب ساعة الحاسوب.",
                 "confirm": {
                     "create": "هل تريد جدولة «{name}» على {computer}؟",
@@ -16814,8 +16814,8 @@
                 "title": "هل تريد التشغيل على الحواسيب المحددة ({count})؟",
                 "titleOne": "هل تريد التشغيل على {name}؟",
                 "description": "تحقق من الأمر ومكان تشغيله.",
-                "line": "{name} · {os} · {shell} باسم مالك الحاسوب، من {folder}",
-                "lineNoOs": "{name} · {shell} باسم مالك الحاسوب، من {folder}",
+                "line": "{name} · {os} · {shell} باسم مالك الحاسوب، من ‎{folder}‎",
+                "lineNoOs": "{name} · {shell} باسم مالك الحاسوب، من ‎{folder}‎",
                 "refusedLine": "{name}: {hint}",
                 "timeout": "المهلة {minutes} د · لا يمكن إدخال أي شيء (تفشل أسئلة التأكيد: أضف -y)",
                 "nothingRunnable": "لا يمكن لأي من هذه الحواسيب تشغيله.",
@@ -16881,7 +16881,7 @@
             },
             "rerun": {
                 "action": "إعادة التشغيل",
-                "label": "إعادة تشغيل {command}",
+                "label": "إعادة تشغيل ‎{command}‎",
                 "redacted": "حُجب جزء من الأمر المحفوظ: اكتبه من جديد لتشغيله.",
                 "none": "لا يمكن لأي من هذه الحواسيب استقبال أمر الآن."
             }
@@ -16963,7 +16963,7 @@
                 "cancel": "إلغاء",
                 "costOwner": "تستخدم هذه الجلسة تسجيل دخولك الخاص إلى {provider} على {node}. لا تحتسب Ever Works أي رموز مقابلها.",
                 "costShell": "جلسة shell على {node} ضمن تسجيل دخولك الخاص. لا تُحتسب عليها أي رسوم.",
-                "costAgent": "يعمل {agent} معزولًا على {node}: بإعداداته الخاصة، لا بإعداداتك أبدًا. يظهر التشغيل في النشاط → التشغيلات مع تكلفته.",
+                "costAgent": "يعمل {agent} معزولًا على {node}: بإعداداته الخاصة، لا بإعداداتك أبدًا. يظهر التشغيل في النشاط ← التشغيلات مع تكلفته.",
                 "noConsent": "تتطلب جلسات المالك الخيار --manage على {node}.",
                 "failed": "تعذّر بدء الجلسة.",
                 "agentPick": "الوكيل",
@@ -17193,7 +17193,7 @@
                 "sessions": "{count, plural, zero {لا جلسات} one {جلسة واحدة} two {جلستان} few {# جلسات} many {# جلسة} other {# جلسة}}",
                 "manageOnly": "يحتاج الوكلاء إلى تفعيل العمل هنا",
                 "newSession": "جلسة جديدة",
-                "noComputers": "لا توجد حواسيب بعد: أضف حاسوبًا من Fleet → الحواسيب."
+                "noComputers": "لا توجد حواسيب بعد: أضف حاسوبًا من Fleet ← الحواسيب."
             },
             "palette": {
                 "needsYou": "تحتاج إليك",
@@ -17220,7 +17220,7 @@
                 "offline": "{name} غير متصل. حاول مرة أخرى عندما يعود.",
                 "consentMissing": "إدارة الجهاز غير مفعّلة على {name}، لذا لا يمكن عرض {family}. شغّل هذا الأمر هناك:",
                 "permissionDenied": "وحده مالك {name} يمكنه عرض {family} أو تغييرها.",
-                "killSwitch": "كل الحواسيب متوقفة. الإجراءات المباشرة متوقفة مؤقتًا حتى يُلغى الإيقاف من الإعدادات → Fleet.",
+                "killSwitch": "كل الحواسيب متوقفة. الإجراءات المباشرة متوقفة مؤقتًا حتى يُلغى الإيقاف من الإعدادات ← Fleet.",
                 "killSwitchLastKnown": "كل الحواسيب متوقفة: يُعرض آخر رد. الإجراءات متوقفة مؤقتًا.",
                 "lastKnown": "لم يستجب {name} لآخر تحديث: يُعرض آخر رد.",
                 "unsupported": "لا يمكن لـ {name} فعل ذلك بعد.",
@@ -17369,12 +17369,12 @@
             "copied": "تم نسخ العنوان",
             "showInProcesses": "عرض في العمليات",
             "showInDocker": "عرض في Docker",
-            "openedDesktop": "تم فتح {url} في المتصفح الافتراضي على {name}.",
+            "openedDesktop": "تم فتح ‎{url}‎ في المتصفح الافتراضي على {name}.",
             "watchDesktop": "مشاهدة سطح المكتب",
             "openFailed": "تعذّر فتح ‎:{port}",
             "noOpen": "مالك {name} وحده يمكنه فتح خوادمه",
             "reasons": {
-                "attendMissing": "المشاهدة المباشرة غير مفعّلة: يُرجى تشغيل ‎{command} هناك",
+                "attendMissing": "المشاهدة المباشرة غير مفعّلة: يُرجى تشغيل ‎{command}‎ هناك",
                 "desktopFamily": "لا يحق لك التحكم بسطح مكتب {name}",
                 "noDesktop": "لا يوجد على {name} سطح مكتب يمكن للعقدة فتح متصفح عليه",
                 "previewOff": "متصفح المعاينة غير مفعّل على {name}: يمكن تفعيله من الإعدادات",
@@ -17556,6 +17556,7 @@
             "removeUnusedCount": "إزالة غير المستخدمة ({count} · {size})",
             "logs": "السجلات",
             "working": "جارٍ التنفيذ…",
+            "internalPort": "(داخلي {port})",
             "ownerOnly": "مالك {name} وحده يمكنه تغيير حاوياته وصوره.",
             "notInstalled": "Docker غير مثبّت على {name}.",
             "installLink": "كيفية تثبيت Docker",
@@ -17615,7 +17616,7 @@
                 "pullsNote": "تُسحب الصورة إذا لم تكن موجودة على {name} بعد.",
                 "image": "الصورة",
                 "name": "الاسم",
-                "ports": "المنافذ (المضيف → الحاوية)",
+                "ports": "المنافذ (المضيف ← الحاوية)",
                 "hostPort": "منفذ المضيف",
                 "containerPort": "منفذ الحاوية",
                 "addPort": "إضافة منفذ",
@@ -17861,13 +17862,13 @@
             },
             "breadcrumb": {
                 "label": "المجلد",
-                "top": "أعلى {root}"
+                "top": "أعلى ‎{root}‎"
             },
             "hidden": "الملفات المخفية",
             "refresh": "تحديث",
-            "loading": "جارٍ سرد محتوى {folder}…",
+            "loading": "جارٍ سرد محتوى ‎{folder}‎…",
             "grid": {
-                "label": "الملفات في {folder}",
+                "label": "الملفات في ‎{folder}‎",
                 "name": "الاسم",
                 "size": "الحجم",
                 "modified": "تاريخ التعديل",
@@ -17901,10 +17902,10 @@
                 "delete": "حذف",
                 "tooMany": "حدّد أقل من 5,000 عنصر",
                 "checking": "جارٍ التحقق…",
-                "dropHint": "أفلت الملفات هنا لرفعها إلى {folder}"
+                "dropHint": "أفلت الملفات هنا لرفعها إلى ‎{folder}‎"
             },
             "conflicts": {
-                "title": "عناصر موجودة بالفعل في {folder}: {count} من {total}",
+                "title": "عناصر موجودة بالفعل في ‎{folder}‎: {count} من {total}",
                 "line": "{size} · عُدّل {when} على {node}",
                 "replace": "استبدال",
                 "skip": "تخطٍّ",
@@ -17917,7 +17918,7 @@
             },
             "delete": {
                 "titleOne": "هل تريد حذف {name} من {node}؟",
-                "titleMany": "هل تريد حذف العناصر المحددة ({count}) من {folder} على {node}؟",
+                "titleMany": "هل تريد حذف العناصر المحددة ({count}) من ‎{folder}‎ على {node}؟",
                 "body": "لا يمكن التراجع عن هذا.",
                 "typeOne": "اكتب اسمه للتأكيد:",
                 "typeMany": "اكتب اسم المجلد ({name}) للتأكيد:",
@@ -17936,9 +17937,9 @@
             },
             "operations": {
                 "title": "العمليات",
-                "download": "⬇ {label} → متصفحك",
-                "upload": "⬆ {label} → {node}",
-                "copy": "⇄ {label} · {from} → {to}",
+                "download": "⬇ {label} ← متصفحك",
+                "upload": "⬆ {label} ‏← {node}",
+                "copy": "⇄ {label} ‏· {from} ‏← {to}",
                 "running": "{percent}% · {speed}/s",
                 "runningNoTotal": "{moved} · {speed}/s",
                 "cancel": "إلغاء",
@@ -18069,7 +18070,7 @@
             "unavailable": {
                 "killSwitch": {
                     "title": "كل الحواسيب متوقفة",
-                    "body": "إيقاف Fleet مفعّل. لعرض أسطح المكتب من جديد، يُرجى إلغاؤه من الإعدادات → Fleet."
+                    "body": "إيقاف Fleet مفعّل. لعرض أسطح المكتب من جديد، يُرجى إلغاؤه من الإعدادات ← Fleet."
                 },
                 "kindUnsupported": {
                     "title": "غير متاح لهذا النوع من الحواسيب بعد",
@@ -18115,7 +18116,7 @@
                     "title": "{name} غير متصل حاليًا",
                     "body": "يعاود الاتصال تلقائيًا؛ يُرجى إعادة المحاولة بعد لحظات."
                 },
-                "settingsOn": "على {name}: {path} → السماح لـ ever-works-screen.",
+                "settingsOn": "على {name}: ‎{path}‎ ← السماح لـ ever-works-screen.",
                 "browserStill": "لا يزال بإمكانك مشاهدة متصفح الوكيل على هذا الحاسوب.",
                 "copy": "نسخ",
                 "copied": "تم النسخ",
@@ -18501,7 +18502,7 @@
                     "docker": "معزول في حاوية"
                 },
                 "sourceGithub": "وفق ما يفيد به GitHub",
-                "acceptPermission": "يفتقر تطبيق GitHub الخاص بـ Ever Works إلى الصلاحية «{permission}» هنا. يُرجى قبول الصلاحيات المحدَّثة للتطبيق على GitHub (إعدادات التثبيت → «Review request» → «Accept new permissions»)، ثم الضغط على «إعادة التثبيت».",
+                "acceptPermission": "يفتقر تطبيق GitHub الخاص بـ Ever Works إلى الصلاحية «{permission}» هنا. يُرجى قبول الصلاحيات المحدَّثة للتطبيق على GitHub (إعدادات التثبيت ← «Review request» ‏← «Accept new permissions»)، ثم الضغط على «إعادة التثبيت».",
                 "sourceNode": "وفق ما يفيد به {name}",
                 "job": "«{job}»",
                 "jobRun": "«{job}» التشغيل #{run}",
@@ -18574,7 +18575,7 @@
                 "failed": "تعذّر تثبيت المشغّلات.",
                 "choose": "اختر مستودعًا أو منظمة",
                 "checkingPermission": "جارٍ التحقق من صلاحية تطبيق GitHub على {target}…",
-                "repoPermissionHint": "تتطلب مشغّلات المستودعات أن تكون لتطبيق GitHub الخاص بـ Ever Works الصلاحية «Administration: Read and write» على المستودع. إذا كان تثبيته أقدم من هذه الصلاحية، فيُرجى أولًا قبول الصلاحيات المحدَّثة للتطبيق على GitHub: إعدادات التثبيت → «Review request» → «Accept new permissions».",
+                "repoPermissionHint": "تتطلب مشغّلات المستودعات أن تكون لتطبيق GitHub الخاص بـ Ever Works الصلاحية «Administration: Read and write» على المستودع. إذا كان تثبيته أقدم من هذه الصلاحية، فيُرجى أولًا قبول الصلاحيات المحدَّثة للتطبيق على GitHub: إعدادات التثبيت ← «Review request» ‏← «Accept new permissions».",
                 "shareWarning": "عند تحديد هذا الخيار، يمكن لهذه المشغّلات التحكم بكل حاوية على {name} وتشغيل أي شيء هناك بصلاحيات root. اتركه غير محدَّد ما لم تكن وظائفك بحاجة إليه."
             },
             "palette": {

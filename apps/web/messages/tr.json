@@ -17557,6 +17557,7 @@
             "removeUnusedCount": "Kullanılmayanları kaldır ({count} · {size})",
             "logs": "Günlükler",
             "working": "işleniyor…",
+            "internalPort": "(dahili {port})",
             "ownerOnly": "{name} bilgisayarının container'larını ve imajlarını yalnızca sahibi değiştirebilir.",
             "notInstalled": "{name} bilgisayarında Docker kurulu değil.",
             "installLink": "Docker nasıl kurulur",

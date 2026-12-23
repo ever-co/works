@@ -17557,6 +17557,7 @@
             "removeUnusedCount": "移除未使用的镜像（{count} · {size}）",
             "logs": "日志",
             "working": "正在处理…",
+            "internalPort": "(内部 {port})",
             "ownerOnly": "只有 {name} 的所有者才能更改其容器和镜像。",
             "notInstalled": "{name} 上未安装 Docker。",
             "installLink": "如何安装 Docker",

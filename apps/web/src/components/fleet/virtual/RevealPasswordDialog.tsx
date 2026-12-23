@@ -96,7 +96,10 @@ export function RevealPasswordDialog({
                 {password ? (
                     <div className="flex flex-col gap-2 text-sm">
                         <div className="flex items-center gap-2">
-                            <code className="rounded bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 font-mono">
+                            <code
+                                dir="ltr"
+                                className="rounded bg-surface-secondary dark:bg-surface-secondary-dark px-2 py-1 font-mono"
+                            >
                                 {shown ? password : '•'.repeat(password.length)}
                             </code>
                             <Button

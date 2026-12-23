@@ -17557,6 +17557,7 @@
             "removeUnusedCount": "미사용 항목 제거({count} · {size})",
             "logs": "로그",
             "working": "처리 중…",
+            "internalPort": "(내부 {port})",
             "ownerOnly": "{name}의 소유자만 컨테이너와 이미지를 변경할 수 있습니다.",
             "notInstalled": "{name}에 Docker가 설치되어 있지 않습니다.",
             "installLink": "Docker 설치 방법",

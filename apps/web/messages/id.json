@@ -17557,6 +17557,7 @@
             "removeUnusedCount": "Hapus yang tidak dipakai ({count} · {size})",
             "logs": "Log",
             "working": "memproses…",
+            "internalPort": "(internal {port})",
             "ownerOnly": "Hanya pemilik {name} yang dapat mengubah kontainer dan image di dalamnya.",
             "notInstalled": "Docker belum terinstal di {name}.",
             "installLink": "Cara menginstal Docker",

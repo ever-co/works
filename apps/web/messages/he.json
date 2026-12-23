@@ -15496,7 +15496,7 @@
                 "retry": "נסה שוב",
                 "empty": "אין לכם עדיין מחשבים.",
                 "addComputer": "הוסף מחשב",
-                "stopped": "כל המחשבים נעצרו: כל פעולה נדחית עד לביטול העצירה תחת הגדרות → Fleet. הקריאה ממשיכה לעבוד.",
+                "stopped": "כל המחשבים נעצרו: כל פעולה נדחית עד לביטול העצירה תחת הגדרות ← Fleet. הקריאה ממשיכה לעבוד.",
                 "comingSoon": "בקרוב",
                 "change": "שנה",
                 "computerRefuses": "המחשב הזה מסרב",
@@ -15616,7 +15616,7 @@
             "dialog": {
                 "title": "תיקון עם סוכן במחשב הזה",
                 "subtitle": "{slug} · {title}",
-                "killSwitch": "כל המחשבים נעצרו. בטלו את העצירה תחת הגדרות → Fleet כדי להתחיל הפעלות.",
+                "killSwitch": "כל המחשבים נעצרו. בטלו את העצירה תחת הגדרות ← Fleet כדי להתחיל הפעלות.",
                 "loadFailed": "לא ניתן היה לקרוא את רשימת המחשבים שלכם.",
                 "computer": "מחשב",
                 "agent": "סוכן",
@@ -15662,9 +15662,9 @@
             },
             "checkout": {
                 "label": "עותק עבודה",
-                "worktree": "worktree חדש של {path} על {branch}",
-                "worktreeNoBranch": "worktree חדש של {path}",
-                "existing": "{path} עצמו",
+                "worktree": "worktree חדש של ‎{path}‎ על {branch}",
+                "worktreeNoBranch": "worktree חדש של ‎{path}‎",
+                "existing": "‎{path}‎ עצמו",
                 "clone": "שכפול חדש של {repository}",
                 "noMatching": "ב-{node} אין עדיין עותק עבודה של {repository}. שכפול חדש ייצור אחד.",
                 "noRepository": "ל-Work של המשימה הזו אין מאגר: התחילו בעותק עבודה במחשב או בתיקיית הבית.",
@@ -15696,7 +15696,7 @@
         "sessionGit": {
             "gitLine": {
                 "noCheckout": "לא בעותק עבודה",
-                "worktreeOf": "worktree של {folder}",
+                "worktreeOf": "worktree של ‎{folder}‎",
                 "folderGone": "התיקייה כבר לא קיימת",
                 "worktreeRemoved": "ה-worktree הוסר · הענף {branch} נשמר"
             },
@@ -16052,8 +16052,8 @@
                 "lostFiles": "{count, plural, one {קובץ אחד ללא קומיט} two {שני קבצים ללא קומיט} other {# קבצים ללא קומיט}}",
                 "lostCommits": "{count, plural, one {קומיט אחד שלא נמצא באף מאגר מרוחק} two {שני קומיטים שלא נמצאים באף מאגר מרוחק} other {# קומיטים שלא נמצאים באף מאגר מרוחק}}",
                 "and": " וגם ",
-                "cleanSummary": "למחוק את {path}? שום דבר לא יאבד.",
-                "forgetSummary": "להסיר את {path} מהרשימה? התיקייה עצמה לא תשתנה.",
+                "cleanSummary": "למחוק את ‎{path}‎? שום דבר לא יאבד.",
+                "forgetSummary": "להסיר את ‎{path}‎ מהרשימה? התיקייה עצמה לא תשתנה.",
                 "typeName": "הקלידו {name} לאישור.",
                 "cancel": "ביטול",
                 "delete": "מחק",
@@ -16371,8 +16371,8 @@
                 "unsupportedKind": "עוד לא זמין לסוג הזה של מחשב"
             },
             "bytes": "{bytes} בחיבור הזה",
-            "missing": "כבוי: ‎{flags}",
-            "missingTooltip": "כדי להפעיל, הריצו את הפקודה הזו ב-{name}: {command}",
+            "missing": "כבוי: ‎{flags}‎",
+            "missingTooltip": "כדי להפעיל, הריצו את הפקודה הזו ב-{name}: ‎{command}‎",
             "since": "מחובר מאז {time}"
         },
         "consents": {
@@ -16388,7 +16388,7 @@
             "granted": "מותר",
             "notGranted": "לא מותר",
             "missingHint": "האפשרות {consent} כבויה. כדי להפעיל אותה, הריצו את הפקודה הזו ב-{name}:",
-            "missingHintShared": "האפשרות {consent} כבויה. בקשו מהבעלים של {name} להפעיל אותו עם ‎{flag}.",
+            "missingHintShared": "האפשרות {consent} כבויה. בקשו מהבעלים של {name} להפעיל אותו עם ‎{flag}‎.",
             "allGranted": "כל מה שהמחשב הזה יכול לאפשר מופעל.",
             "inferred": "ב-{name} רץ צומת שעדיין אינו מדווח על ההסכמות שלו; הן נלמדו ממה שהוא מפרסם. שדרגו את הצומת כדי שידווח עליהן.",
             "kindCannot": "האפשרות {consent} עדיין לא זמינה בסוג המחשב הזה.",
@@ -16499,7 +16499,7 @@
             "placeholder": {
                 "notShipped": "{tabId, select, desktop {{tab} יגיע} docker {{tab} יגיע} other {{tab} יגיעו}} עם {epic}.",
                 "switchedOff": "{tabId, select, desktop {הלשונית {tab}} docker {הלשונית {tab}} other {הלשונית {tab}}} כבויה בפריסה הזו.",
-                "consentMissing": "כדי להשתמש בלשונית {tab}, הפעילו את הצומת עם ‎{flag} ב-{node}.",
+                "consentMissing": "כדי להשתמש בלשונית {tab}, הפעילו את הצומת עם ‎{flag}‎ ב-{node}.",
                 "kindCannot": "עדיין לא זמין בסוג המחשב הזה.",
                 "copy": "העתק",
                 "copied": "הועתק",
@@ -16527,7 +16527,7 @@
             },
             "settings": {
                 "moreSettings": "תגיות היכולות, המגבלות, תקרת העלות והחלפת פרטי הגישה נמצאות תחת",
-                "moreSettingsLink": "מחשבים → פרטים",
+                "moreSettingsLink": "מחשבים ← פרטים",
                 "machine": {
                     "title": "הגדרות המכונה",
                     "body": "תגיות היכולות, מגבלות המשאבים, תקרת העלות היומית, מחזור החיים של הצומת ופרטי הגישה שלו: אותה חלונית כמו \"פרטים\" בלשונית \"מחשבים\".",
@@ -16729,7 +16729,7 @@
                 "createConfirmed": "צור את התזמון",
                 "saveConfirmed": "שמור את התזמון",
                 "failed": "לא ניתן היה לשמור את התזמון הזה. שום דבר לא השתנה.",
-                "confirmRunsAs": "רץ ב-{shell} בשם הבעלים של המכונה, מתוך {folder}, ללא קלט.",
+                "confirmRunsAs": "רץ ב-{shell} בשם הבעלים של המכונה, מתוך ‎{folder}‎, ללא קלט.",
                 "confirmWhen": "מתי: {cadence}, לפי השעון של המחשב.",
                 "confirm": {
                     "create": "לתזמן את “{name}” ב-{computer}?",
@@ -16814,8 +16814,8 @@
                 "title": "להריץ ב-{count} מחשבים?",
                 "titleOne": "להריץ ב-{name}?",
                 "description": "בדקו את הפקודה והיכן היא תרוץ.",
-                "line": "{name} · {os} · {shell} בשם הבעלים של המכונה, מתוך {folder}",
-                "lineNoOs": "{name} · {shell} בשם הבעלים של המכונה, מתוך {folder}",
+                "line": "{name} · {os} · {shell} בשם הבעלים של המכונה, מתוך ‎{folder}‎",
+                "lineNoOs": "{name} · {shell} בשם הבעלים של המכונה, מתוך ‎{folder}‎",
                 "refusedLine": "{name}: {hint}",
                 "timeout": "מגבלת זמן {minutes} דק׳ · אי אפשר להזין קלט (שאלות אישור ייכשלו: הוסיפו -y)",
                 "nothingRunnable": "אף אחד מהמחשבים האלה לא יכול להריץ אותה.",
@@ -16881,7 +16881,7 @@
             },
             "rerun": {
                 "action": "הרץ שוב",
-                "label": "הרץ שוב את {command}",
+                "label": "הרץ שוב את ‎{command}‎",
                 "redacted": "חלק מהפקודה השמורה הוסתר: הקלידו אותה שוב כדי להריץ.",
                 "none": "אף אחד מהמחשבים האלה לא יכול לקבל פקודה כרגע."
             }
@@ -16963,7 +16963,7 @@
                 "cancel": "ביטול",
                 "costOwner": "ההפעלה הזו משתמשת בהתחברות שלכם ל-{provider} ב-{node}. Ever Works לא מחייבת עליה אסימונים.",
                 "costShell": "shell ב-{node}, עם ההתחברות שלכם. אין עליו שום חיוב.",
-                "costAgent": "{agent} רץ מבודד ב-{node}: עם הגדרות משלו, אף פעם לא שלכם. ההרצה מופיעה תחת פעילות → הרצות עם העלות שלה.",
+                "costAgent": "{agent} רץ מבודד ב-{node}: עם הגדרות משלו, אף פעם לא שלכם. ההרצה מופיעה תחת פעילות ← הרצות עם העלות שלה.",
                 "noConsent": "הפעלות הבעלים דורשות --manage ב-{node}.",
                 "failed": "לא ניתן היה להתחיל את ההפעלה.",
                 "agentPick": "סוכן",
@@ -17193,7 +17193,7 @@
                 "sessions": "{count, plural, one {הפעלה אחת} two {שתי הפעלות} other {# הפעלות}}",
                 "manageOnly": "סוכנים צריכים שקבלת עבודה תופעל כאן",
                 "newSession": "הפעלה חדשה",
-                "noComputers": "עדיין אין מחשבים: הוסיפו מחשב תחת Fleet → מחשבים."
+                "noComputers": "עדיין אין מחשבים: הוסיפו מחשב תחת Fleet ← מחשבים."
             },
             "palette": {
                 "needsYou": "צריכות אתכם",
@@ -17220,7 +17220,7 @@
                 "offline": "{name} מנותק. נסו שוב כשיחזור.",
                 "consentMissing": "ניהול המכונה כבוי ב-{name}, ולכן אי אפשר להציג {family}. הריצו שם את זה:",
                 "permissionDenied": "רק הבעלים של {name} יכולים לראות או לשנות בו {family}.",
-                "killSwitch": "כל המחשבים נעצרו. פעולות חיות מושהות עד לביטול העצירה תחת הגדרות → Fleet.",
+                "killSwitch": "כל המחשבים נעצרו. פעולות חיות מושהות עד לביטול העצירה תחת הגדרות ← Fleet.",
                 "killSwitchLastKnown": "כל המחשבים נעצרו: מוצגת התשובה האחרונה. הפעולות מושהות.",
                 "lastKnown": "{name} לא ענה לרענון האחרון: מוצגת התשובה האחרונה.",
                 "unsupported": "{name} עוד לא יכול לעשות את זה.",
@@ -17369,12 +17369,12 @@
             "copied": "הכתובת הועתקה",
             "showInProcesses": "הצג בתהליכים",
             "showInDocker": "הצג ב-Docker",
-            "openedDesktop": "{url} נפתח בדפדפן ברירת המחדל ב-{name}.",
+            "openedDesktop": "‎{url}‎ נפתח בדפדפן ברירת המחדל ב-{name}.",
             "watchDesktop": "צפה בשולחן העבודה",
             "openFailed": "לא ניתן היה לפתוח את ‎:{port}",
             "noOpen": "רק הבעלים של {name} יכול לפתוח את השרתים שלו",
             "reasons": {
-                "attendMissing": "הצפייה החיה כבויה: הריצו שם ‎{command}",
+                "attendMissing": "הצפייה החיה כבויה: הריצו שם ‎{command}‎",
                 "desktopFamily": "אין לכם הרשאה לשלוט בשולחן העבודה של {name}",
                 "noDesktop": "ב-{name} אין שולחן עבודה שהצומת יכול לפתוח בו דפדפן",
                 "previewOff": "דפדפן התצוגה המקדימה כבוי עבור {name}: הפעילו אותו בהגדרות",
@@ -17556,6 +17556,7 @@
             "removeUnusedCount": "הסר אימג׳ים שאינם בשימוש ({count} · {size})",
             "logs": "יומנים",
             "working": "בביצוע…",
+            "internalPort": "(פנימי {port})",
             "ownerOnly": "רק הבעלים של {name} יכול לשנות את הקונטיינרים והאימג׳ים שלו.",
             "notInstalled": "Docker אינו מותקן ב-{name}.",
             "installLink": "איך מתקינים את Docker",
@@ -17615,7 +17616,7 @@
                 "pullsNote": "האימג׳ יימשך אם הוא עדיין לא נמצא ב-{name}.",
                 "image": "אימג׳",
                 "name": "שם",
-                "ports": "פורטים (מארח → קונטיינר)",
+                "ports": "פורטים (מארח ← קונטיינר)",
                 "hostPort": "פורט במארח",
                 "containerPort": "פורט בקונטיינר",
                 "addPort": "הוסף פורט",
@@ -17861,13 +17862,13 @@
             },
             "breadcrumb": {
                 "label": "תיקייה",
-                "top": "הרמה העליונה של {root}"
+                "top": "הרמה העליונה של ‎{root}‎"
             },
             "hidden": "קבצים מוסתרים",
             "refresh": "רענן",
-            "loading": "קורא את התוכן של {folder}…",
+            "loading": "קורא את התוכן של ‎{folder}‎…",
             "grid": {
-                "label": "קבצים ב-{folder}",
+                "label": "קבצים ב-‎{folder}‎",
                 "name": "שם",
                 "size": "גודל",
                 "modified": "שונה",
@@ -17901,10 +17902,10 @@
                 "delete": "מחק",
                 "tooMany": "בחרו פחות מ-5,000 פריטים",
                 "checking": "בודק…",
-                "dropHint": "גררו קבצים לכאן כדי להעלות אותם אל {folder}"
+                "dropHint": "גררו קבצים לכאן כדי להעלות אותם אל ‎{folder}‎"
             },
             "conflicts": {
-                "title": "{count} מתוך {total} פריטים כבר קיימים ב-{folder}",
+                "title": "{count} מתוך {total} פריטים כבר קיימים ב-‎{folder}‎",
                 "line": "{size} · שונה {when} ב-{node}",
                 "replace": "החלף",
                 "skip": "דלג",
@@ -17917,7 +17918,7 @@
             },
             "delete": {
                 "titleOne": "למחוק את {name} מ-{node}?",
-                "titleMany": "למחוק {count} פריטים מ-{folder} ב-{node}?",
+                "titleMany": "למחוק {count} פריטים מ-‎{folder}‎ ב-{node}?",
                 "body": "לא ניתן לבטל פעולה זו.",
                 "typeOne": "הקלידו את השם לאישור:",
                 "typeMany": "הקלידו את שם התיקייה ({name}) לאישור:",
@@ -17936,9 +17937,9 @@
             },
             "operations": {
                 "title": "פעולות",
-                "download": "⬇ {label} → הדפדפן שלכם",
-                "upload": "⬆ {label} → {node}",
-                "copy": "⇄ {label} · {from} → {to}",
+                "download": "⬇ {label} ← הדפדפן שלכם",
+                "upload": "⬆ {label} ‏← {node}",
+                "copy": "⇄ {label} ‏· {from} ‏← {to}",
                 "running": "{percent}% · {speed}/s",
                 "runningNoTotal": "{moved} · {speed}/s",
                 "cancel": "ביטול",
@@ -18069,7 +18070,7 @@
             "unavailable": {
                 "killSwitch": {
                     "title": "כל המחשבים נעצרו",
-                    "body": "עצירת ה-Fleet מופעלת. בטלו אותה תחת הגדרות → Fleet כדי להציג שוב שולחנות עבודה."
+                    "body": "עצירת ה-Fleet מופעלת. בטלו אותה תחת הגדרות ← Fleet כדי להציג שוב שולחנות עבודה."
                 },
                 "kindUnsupported": {
                     "title": "עוד לא זמין לסוג הזה של מחשב",
@@ -18115,7 +18116,7 @@
                     "title": "{name} אינו מחובר כרגע",
                     "body": "הוא מתחבר מחדש בעצמו; נסו שוב בעוד רגע."
                 },
-                "settingsOn": "ב-{name}: {path} → אשרו את ever-works-screen.",
+                "settingsOn": "ב-{name}: ‎{path}‎ ← אשרו את ever-works-screen.",
                 "browserStill": "עדיין אפשר לצפות בדפדפן של הסוכן במחשב הזה.",
                 "copy": "העתק",
                 "copied": "הועתק",
@@ -18501,7 +18502,7 @@
                     "docker": "מבודד בקונטיינר"
                 },
                 "sourceGithub": "לפי הדיווח של GitHub",
-                "acceptPermission": "לאפליקציית GitHub של Ever Works חסרה כאן ההרשאה “{permission}”. אשרו את ההרשאות המעודכנות של האפליקציה ב-GitHub (הגדרות ההתקנה → “Review request” → “Accept new permissions”), ואז לחצו על “התקן מחדש”.",
+                "acceptPermission": "לאפליקציית GitHub של Ever Works חסרה כאן ההרשאה “{permission}”. אשרו את ההרשאות המעודכנות של האפליקציה ב-GitHub (הגדרות ההתקנה ← “Review request” ‏← “Accept new permissions”), ואז לחצו על “התקן מחדש”.",
                 "sourceNode": "לפי הדיווח של {name}",
                 "job": "“{job}”",
                 "jobRun": "“{job}” הרצה #{run}",
@@ -18574,7 +18575,7 @@
                 "failed": "לא ניתן היה להתקין את ה-runners.",
                 "choose": "בחרו מאגר או ארגון",
                 "checkingPermission": "בודק את ההרשאה של אפליקציית GitHub ב-{target}…",
-                "repoPermissionHint": "כדי להשתמש ב-runners של מאגר, לאפליקציית GitHub של Ever Works צריכה להיות ההרשאה “Administration: Read and write” במאגר. אם ההתקנה שלה קדמה להרשאה הזו, אשרו תחילה את ההרשאות המעודכנות של האפליקציה ב-GitHub: הגדרות ההתקנה → “Review request” → “Accept new permissions”.",
+                "repoPermissionHint": "כדי להשתמש ב-runners של מאגר, לאפליקציית GitHub של Ever Works צריכה להיות ההרשאה “Administration: Read and write” במאגר. אם ההתקנה שלה קדמה להרשאה הזו, אשרו תחילה את ההרשאות המעודכנות של האפליקציה ב-GitHub: הגדרות ההתקנה ← “Review request” ‏← “Accept new permissions”.",
                 "shareWarning": "אם האפשרות מסומנת, ה-runners האלה יכולים לשלוט בכל קונטיינר ב-{name} ולהריץ שם כל דבר כ-root. השאירו אותה לא מסומנת, אלא אם ה-Jobs שלכם זקוקים לה."
             },
             "palette": {

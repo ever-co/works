@@ -17557,6 +17557,7 @@
             "removeUnusedCount": "Gỡ image không dùng ({count} · {size})",
             "logs": "Nhật ký",
             "working": "đang xử lý…",
+            "internalPort": "(nội bộ {port})",
             "ownerOnly": "Chỉ chủ sở hữu của {name} mới thay đổi được container và image của máy này.",
             "notInstalled": "Docker chưa được cài đặt trên {name}.",
             "installLink": "Cách cài đặt Docker",

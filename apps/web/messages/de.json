@@ -17556,6 +17556,7 @@
             "removeUnusedCount": "Ungenutzte entfernen ({count} · {size})",
             "logs": "Protokolle",
             "working": "in Arbeit…",
+            "internalPort": "(intern {port})",
             "ownerOnly": "Nur der Besitzer von {name} kann die Container und Images dort ändern.",
             "notInstalled": "Docker ist auf {name} nicht installiert.",
             "installLink": "So installieren Sie Docker",

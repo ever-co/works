@@ -292,7 +292,7 @@ export function FixOnComputerDialog({
                         )}
                     </DialogHeader>
 
-                    <div className="space-y-4 max-h-[65vh] overflow-y-auto pr-1">
+                    <div className="space-y-4 max-h-[65vh] overflow-y-auto pe-1">
                         {options?.killSwitch && (
                             <p
                                 role="status"

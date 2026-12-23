@@ -395,7 +395,7 @@ export function FleetNodeDrawer({
                                                     type="button"
                                                     variant="ghost"
                                                     size="sm"
-                                                    className="ml-2"
+                                                    className="ms-2"
                                                     disabled={isPending}
                                                     onClick={() =>
                                                         onClearModelThrottle(throttle.provider)
