@@ -738,6 +738,9 @@ select:-webkit-autofill:focus {
     background: linear-gradient(90deg, transparent 0%, var(--gp-bar-shimmer) 50%, transparent 100%);
     animation: gp-shimmer 2.4s ease-in-out infinite;
 }
+[dir='rtl'] .gp-shimmer {
+    animation-direction: reverse;
+}
 
 /* Entrance animation for progress sections */
 .gp-enter {

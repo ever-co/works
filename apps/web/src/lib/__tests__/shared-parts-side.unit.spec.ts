@@ -18,6 +18,9 @@ const FIELD_PART =
 /** An icon beside a text: `<Plus className="me-1 h-4 w-4" />`. */
 const ICON = /<(?:svg|[A-Z]\w*)\b(?:=>|[^>])*[\s'"](?:[wh]|size)-\d(?:=>|[^>])*>/g;
 
+/** The filled part of a bar, or a check mark over the whole height of a row. */
+const FULL_HEIGHT_PART = /<\w+\b(?:=>|[^>])*\babsolute inset-y-0\b(?:=>|[^>])*>/g;
+
 const TABLE_PART = /<(?:table|caption|thead|tbody|tfoot|tr|th|td)\b(?:=>|[^>])*>/g;
 
 /** The text of a row, a menu entry or a card, also when its classes stand in a constant. */
@@ -60,6 +63,10 @@ describe('the parts every page is built from', () => {
 
     it('keeps the gap between an icon and its text', () => {
         expect(files.flatMap((file) => fixedSides(file, ICON))).toEqual([]);
+    });
+
+    it('fills a progress bar from the side the page starts', () => {
+        expect(files.flatMap((file) => fixedSides(file, FULL_HEIGHT_PART))).toEqual([]);
     });
 
     it('has no fixed side in the components every page shares', () => {
