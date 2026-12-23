@@ -51,6 +51,13 @@ export interface ImportPreview {
     userPluginCount: number;
     conflicts: ImportConflict[];
     missingPlugins: string[];
+    /**
+     * How many Agents, Skills and Tasks the file holds. Present only when a version 2 file
+     * carries some, so every other preview reads exactly as before.
+     */
+    agentCount?: number;
+    skillCount?: number;
+    taskCount?: number;
 }
 
 export interface ConflictResolution {
