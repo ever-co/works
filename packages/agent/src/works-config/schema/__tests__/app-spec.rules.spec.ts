@@ -935,9 +935,15 @@ describe('R9 — generated samples against `validate.pattern`', () => {
     it.each([
         ['has a repeat the engine does not take', '^.{0,2000}[!]$'],
         ['an editor may read in another way', '^[^\\p{L}]+$'],
-        ['is far larger than a sample', `^${'\\w{0,1000}'.repeat(40)}[!]$`],
     ])('leaves out a pattern that %s', (_, pattern) => {
         expect(evaluatePattern(pattern)).toEqual([]);
+    });
+
+    it('only warns about a pattern that is too large to check a value with', () => {
+        const findings = evaluatePattern(`^${'\\w{0,1000}'.repeat(40)}[!]$`);
+        expect(findings.map(({ code, severity }) => [code, severity])).toEqual([
+            ['pattern_unsupported', 'warning'],
+        ]);
     });
 });
 

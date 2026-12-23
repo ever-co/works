@@ -888,11 +888,12 @@ const READ_IN_TWO_WAYS = /\\[ACEQazpP]|\\x\{|\[:|\[\^?\]/;
 
 /**
  * The engine a value is checked with later (`app-env/validation.ts`), for the
- * samples of R9. `null` for a pattern it cannot compile or an editor may have
- * read in another way: R9 does not judge those.
+ * samples of R9. `null` for a pattern it cannot compile, that is too large to
+ * check a value with, or that an editor may have read in another way: R9 does
+ * not judge those.
  */
 function samplePatternEngine(pattern: string): RE2JS | null {
-    if (READ_IN_TWO_WAYS.test(pattern)) return null;
+    if (READ_IN_TWO_WAYS.test(pattern) || isAppSpecPatternTooLarge(pattern)) return null;
     try {
         return RE2JS.compile(pattern);
     } catch {
