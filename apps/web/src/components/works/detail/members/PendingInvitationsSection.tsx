@@ -99,9 +99,13 @@ export function PendingInvitationsSection({
                                         {roleLabel}
                                     </span>
                                     {invitation.email ? (
-                                        <span className="truncate">{invitation.email}</span>
+                                        <span dir="auto" className="truncate">
+                                            {invitation.email}
+                                        </span>
                                     ) : username ? (
-                                        <span className="truncate">@{username}</span>
+                                        <span dir="auto" className="truncate">
+                                            @{username}
+                                        </span>
                                     ) : (
                                         <span className="text-text-secondary">
                                             {t('pendingInvitations.linkOnly')}

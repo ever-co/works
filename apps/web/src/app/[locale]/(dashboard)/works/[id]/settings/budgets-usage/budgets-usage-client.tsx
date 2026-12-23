@@ -506,7 +506,9 @@ function PluginBudgetRow({
     return (
         <li className="py-3 flex flex-wrap items-center gap-3">
             <div className="flex-1 min-w-0">
-                <p className="text-sm text-text dark:text-text-dark truncate">{budget.pluginId}</p>
+                <p dir="auto" className="text-sm text-text dark:text-text-dark truncate">
+                    {budget.pluginId}
+                </p>
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
                     {tPlugin('rowSpend', {
                         spent: formatMoneyCents(spendCents, currency, locale),
@@ -739,10 +741,16 @@ function PluginBudgetForm({
                                                     {({ selected }) => (
                                                         <>
                                                             <div className="min-w-0 flex-1">
-                                                                <div className="truncate font-medium">
+                                                                <div
+                                                                    dir="auto"
+                                                                    className="truncate font-medium"
+                                                                >
                                                                     {p.name}
                                                                 </div>
-                                                                <div className="truncate text-xs text-text-muted dark:text-text-muted-dark">
+                                                                <div
+                                                                    dir="auto"
+                                                                    className="truncate text-xs text-text-muted dark:text-text-muted-dark"
+                                                                >
                                                                     {p.pluginId}
                                                                 </div>
                                                             </div>

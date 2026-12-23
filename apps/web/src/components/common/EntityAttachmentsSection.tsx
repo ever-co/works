@@ -475,6 +475,7 @@ export function EntityAttachmentsSection<TRow extends EntityAttachmentRow>({
                                     />
                                     <div className="min-w-0 flex-1">
                                         <span
+                                            dir="auto"
                                             className="block truncate text-xs font-medium text-text dark:text-text-dark"
                                             title={filename}
                                         >

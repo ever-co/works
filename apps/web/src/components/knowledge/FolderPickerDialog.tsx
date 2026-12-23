@@ -252,7 +252,9 @@ export function FolderPickerDialog({
                                                     strokeWidth={1.5}
                                                     aria-hidden="true"
                                                 />
-                                                <span className="truncate">{option.name}</span>
+                                                <span dir="auto" className="truncate">
+                                                    {option.name}
+                                                </span>
                                                 {currentFolderId === option.id ? (
                                                     <span className="ml-auto text-[10px] uppercase text-text-muted dark:text-text-muted-dark">
                                                         {t('fileIntoCurrent')}

@@ -531,7 +531,10 @@ export function TaskTriggersClient({
                                             ) : null}
                                         </div>
                                         {row.description ? (
-                                            <p className="mt-0.5 max-w-72 truncate text-xs text-text-muted dark:text-text-muted-dark">
+                                            <p
+                                                dir="auto"
+                                                className="mt-0.5 max-w-72 truncate text-xs text-text-muted dark:text-text-muted-dark"
+                                            >
                                                 {row.description}
                                             </p>
                                         ) : null}
@@ -549,7 +552,10 @@ export function TaskTriggersClient({
                                                 : t('mode.task')}
                                         </span>
                                     </td>
-                                    <td className="max-w-56 truncate px-4 py-3 text-xs text-text-secondary dark:text-text-secondary-dark">
+                                    <td
+                                        dir="auto"
+                                        className="max-w-56 truncate px-4 py-3 text-xs text-text-secondary dark:text-text-secondary-dark"
+                                    >
                                         {row.taskTemplateSlug ??
                                             row.taskTitleTemplate ??
                                             t('target.default')}

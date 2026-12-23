@@ -154,6 +154,7 @@ export function PluginSettingsInline({
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
                     <span
+                        dir="auto"
                         className="text-sm font-semibold text-text dark:text-text-dark truncate"
                         title={plugin.name}
                     >
@@ -181,7 +182,10 @@ export function PluginSettingsInline({
                         ))}
                 </div>
                 {plugin.description && (
-                    <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 line-clamp-1">
+                    <p
+                        dir="auto"
+                        className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 line-clamp-1"
+                    >
                         {plugin.description}
                     </p>
                 )}

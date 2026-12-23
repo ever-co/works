@@ -58,7 +58,10 @@ function Member({ orgId, name, className }: { orgId: string; name: string; class
                 <Building2 className="size-4 shrink-0 text-primary" aria-hidden="true" />
                 <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{t('title')}</span>
-                    <span className="block truncate text-[11px] text-text-muted dark:text-text-muted-dark">
+                    <span
+                        dir="auto"
+                        className="block truncate text-[11px] text-text-muted dark:text-text-muted-dark"
+                    >
                         {name}
                     </span>
                 </span>

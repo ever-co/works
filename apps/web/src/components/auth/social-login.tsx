@@ -99,7 +99,9 @@ export function SocialLoginButtons({
                         className="h-10 gap-2 text-sm"
                     >
                         <Icon className="w-4 h-4 shrink-0" />
-                        <span className="truncate">{providerLabels[provider]}</span>
+                        <span dir="auto" className="truncate">
+                            {providerLabels[provider]}
+                        </span>
                     </Button>
                 );
             })}

@@ -375,7 +375,10 @@ function ChangeChain({ answer, workId }: { answer: AnswerShape['data']; workId: 
                 </p>
             )}
             {chain?.title && (
-                <p className="text-[11px] font-medium text-text dark:text-text-dark truncate">
+                <p
+                    dir="auto"
+                    className="text-[11px] font-medium text-text dark:text-text-dark truncate"
+                >
                     <span className="font-mono text-text-muted dark:text-text-muted-dark me-1">
                         {chain.slug}
                     </span>

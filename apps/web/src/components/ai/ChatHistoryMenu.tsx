@@ -137,7 +137,10 @@ export function ChatHistoryMenu({
                                             if (!isCurrent) onSelectConversation(conversation.id);
                                         }}
                                     >
-                                        <span className="min-w-0 flex-1 truncate text-left">
+                                        <span
+                                            dir="auto"
+                                            className="min-w-0 flex-1 truncate text-left"
+                                        >
                                             {conversation.title || t('historyUntitled')}
                                         </span>
                                         <span className="shrink-0 text-xs tabular-nums text-text-muted dark:text-text-muted-dark">

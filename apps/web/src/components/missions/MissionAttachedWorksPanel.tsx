@@ -246,13 +246,19 @@ export function MissionAttachedWorksPanel({
                                         bolding every name flattened it. */}
                                     <span className="min-w-0 flex-1">
                                         <span className="flex items-center gap-1.5">
-                                            <span className="truncate text-sm text-text dark:text-text-dark group-hover:text-primary transition-colors">
+                                            <span
+                                                dir="auto"
+                                                className="truncate text-sm text-text dark:text-text-dark group-hover:text-primary transition-colors"
+                                            >
                                                 {primaryLabel}
                                             </span>
                                             <ArrowRight className="w-3.5 h-3.5 text-text-muted shrink-0 opacity-0 group-hover:opacity-100 transition-opacity rtl:rotate-180" />
                                         </span>
                                         {secondaryLabel && (
-                                            <span className="block truncate text-[11px] text-text-muted dark:text-text-muted-dark">
+                                            <span
+                                                dir="auto"
+                                                className="block truncate text-[11px] text-text-muted dark:text-text-muted-dark"
+                                            >
                                                 {secondaryLabel}
                                             </span>
                                         )}

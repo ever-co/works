@@ -195,7 +195,9 @@ function ComputerCard({
                             aria-hidden="true"
                         />
                     )}
-                    <span className="truncate">{node.name}</span>
+                    <span dir="auto" className="truncate">
+                        {node.name}
+                    </span>
                 </span>
                 <span className="flex items-center gap-1.5 text-xs font-medium text-text dark:text-text-dark">
                     <span

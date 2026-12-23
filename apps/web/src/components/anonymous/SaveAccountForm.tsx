@@ -203,7 +203,9 @@ export function SaveAccountForm({
                                     className="h-4 w-4 shrink-0 text-text-muted dark:text-text-muted-dark"
                                     aria-hidden="true"
                                 />
-                                <span className="truncate">{name}</span>
+                                <span dir="auto" className="truncate">
+                                    {name}
+                                </span>
                             </li>
                         ))}
                     </ul>

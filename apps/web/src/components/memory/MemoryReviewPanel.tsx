@@ -144,7 +144,10 @@ export function MemoryReviewPanel() {
                         className="flex items-center justify-between gap-3 py-2"
                     >
                         <div className="min-w-0">
-                            <p className="truncate text-sm text-text dark:text-text-dark">
+                            <p
+                                dir="auto"
+                                className="truncate text-sm text-text dark:text-text-dark"
+                            >
                                 {doc.title}
                             </p>
                             <p

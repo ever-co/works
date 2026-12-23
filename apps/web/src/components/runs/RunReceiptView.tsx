@@ -219,7 +219,7 @@ export function RunReceiptView({
                         </p>
                         <ul className="space-y-0.5 font-mono text-[11px] text-text-secondary dark:text-text-secondary-dark">
                             {filesTouched.map((path) => (
-                                <li key={path} className="truncate" title={path}>
+                                <li dir="auto" key={path} className="truncate" title={path}>
                                     {path}
                                 </li>
                             ))}
@@ -244,6 +244,7 @@ export function RunReceiptView({
                             >
                                 <FileText className="w-3.5 h-3.5 text-text-muted" aria-hidden />
                                 <Link
+                                    dir="auto"
                                     href={ROUTES.DASHBOARD_WORK_KB(citation.workId)}
                                     className="text-primary hover:underline font-mono truncate"
                                     title={t('openDocument')}

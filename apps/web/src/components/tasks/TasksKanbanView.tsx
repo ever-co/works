@@ -310,6 +310,7 @@ function TaskKanbanCard({
 
             {/* Title */}
             <Link
+                dir="auto"
                 href={ROUTES.DASHBOARD_TASK(task.id)}
                 className="text-xs font-semibold text-text dark:text-text-dark leading-snug line-clamp-2 hover:text-primary"
             >

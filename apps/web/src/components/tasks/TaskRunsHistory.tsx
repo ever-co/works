@@ -125,6 +125,7 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                     </span>
                 )}
                 <Link
+                    dir="auto"
                     href={ROUTES.DASHBOARD_AGENT(run.agentId)}
                     className="text-[11px] font-mono text-text-muted hover:text-primary truncate"
                 >
@@ -160,7 +161,10 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                     {/* Agent-authored text — rendered strictly as a text node. */}
                     {run.errorMessage && (
-                        <p className="text-[11px] text-danger line-clamp-2 min-w-0 flex-1">
+                        <p
+                            dir="auto"
+                            className="text-[11px] text-danger line-clamp-2 min-w-0 flex-1"
+                        >
                             {run.errorMessage}
                         </p>
                     )}
@@ -175,7 +179,10 @@ function RunRow({ run, isLatest }: { run: AgentRunSession; isLatest: boolean }) 
                 </div>
             )}
             {run.status !== 'failed' && run.summary && (
-                <p className="text-[11px] text-text-secondary dark:text-text-secondary-dark line-clamp-2">
+                <p
+                    dir="auto"
+                    className="text-[11px] text-text-secondary dark:text-text-secondary-dark line-clamp-2"
+                >
                     {run.summary}
                 </p>
             )}

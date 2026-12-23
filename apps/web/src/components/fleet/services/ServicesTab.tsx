@@ -292,7 +292,10 @@ export default function ServicesTab({ node }: FleetComputerTabProps) {
                                                 </span>
                                             ) : null}
                                             {service.description ? (
-                                                <span className="block truncate text-xs text-text-muted dark:text-text-muted-dark">
+                                                <span
+                                                    dir="auto"
+                                                    className="block truncate text-xs text-text-muted dark:text-text-muted-dark"
+                                                >
                                                     {service.description}
                                                 </span>
                                             ) : null}

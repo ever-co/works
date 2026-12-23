@@ -139,7 +139,10 @@ export function WorkPluginCard({ workId, plugin }: WorkPluginCardProps) {
 
                 {/* Description */}
                 {plugin.description && (
-                    <p className="text-xs text-text-secondary dark:text-text-secondary-dark leading-relaxed line-clamp-2 mb-3">
+                    <p
+                        dir="auto"
+                        className="text-xs text-text-secondary dark:text-text-secondary-dark leading-relaxed line-clamp-2 mb-3"
+                    >
                         {plugin.description}
                     </p>
                 )}

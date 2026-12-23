@@ -82,11 +82,17 @@ export function MemberRow({ workId, member, canManage, onRemoved, onUpdated }: M
                 </div>
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                        <span className="font-medium text-text dark:text-text-dark truncate">
+                        <span
+                            dir="auto"
+                            className="font-medium text-text dark:text-text-dark truncate"
+                        >
                             {member.username}
                         </span>
                     </div>
-                    <p className="text-sm text-text-secondary dark:text-text-secondary-dark truncate">
+                    <p
+                        dir="auto"
+                        className="text-sm text-text-secondary dark:text-text-secondary-dark truncate"
+                    >
                         {member.email}
                     </p>
                 </div>

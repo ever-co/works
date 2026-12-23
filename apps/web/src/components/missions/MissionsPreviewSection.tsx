@@ -171,7 +171,10 @@ function MissionPreviewCard({
         >
             {/* Title + icon */}
             <div className="flex items-start justify-between gap-3">
-                <h3 className="text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2">
+                <h3
+                    dir="auto"
+                    className="text-sm font-semibold text-text dark:text-text-dark leading-snug line-clamp-2"
+                >
                     {mission.title}
                 </h3>
             </div>

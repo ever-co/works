@@ -335,7 +335,10 @@ export function InboxClient({
                                             {item.title}
                                         </span>
                                     </div>
-                                    <p className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2">
+                                    <p
+                                        dir="auto"
+                                        className="mt-1 text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2"
+                                    >
                                         {snippet(item.body)}
                                     </p>
                                     <div className="mt-1.5 flex items-center gap-2 text-[11px] text-text-secondary dark:text-text-secondary-dark">

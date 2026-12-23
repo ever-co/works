@@ -113,7 +113,9 @@ function ToolCallRow({ entry }: { entry: AgentRunTimelineEntry }) {
                         {t('toolError')}
                     </span>
                 )}
-                <span className="truncate flex-1 min-w-0 opacity-70">{summaryPreview}</span>
+                <span dir="auto" className="truncate flex-1 min-w-0 opacity-70">
+                    {summaryPreview}
+                </span>
                 {entry.durationMs != null && (
                     <span className="shrink-0 tabular-nums text-text-muted">
                         {durationText.toolCall(entry.durationMs)}
@@ -500,7 +502,7 @@ export function SessionDetailClient({
                         {filesTouched.length > 0 ? (
                             <ul className="space-y-0.5 font-mono text-[11px] text-text-secondary dark:text-text-secondary-dark">
                                 {filesTouched.map((path) => (
-                                    <li key={path} className="truncate" title={path}>
+                                    <li dir="auto" key={path} className="truncate" title={path}>
                                         {path}
                                     </li>
                                 ))}

@@ -182,7 +182,7 @@ export function PluginModelSelect({
                                 )}
                             >
                                 <div className="flex items-center justify-between">
-                                    <span className="font-medium truncate">
+                                    <span dir="auto" className="font-medium truncate">
                                         {model.name || model.id}
                                     </span>
                                     {model.capabilities?.maxContextLength && (
@@ -196,7 +196,10 @@ export function PluginModelSelect({
                                     )}
                                 </div>
                                 {model.id !== model.name && (
-                                    <div className="text-xs text-text-muted dark:text-text-muted-dark truncate">
+                                    <div
+                                        dir="auto"
+                                        className="text-xs text-text-muted dark:text-text-muted-dark truncate"
+                                    >
                                         {model.id}
                                     </div>
                                 )}

@@ -310,7 +310,10 @@ function TemplateCard({
 
             <div className="flex flex-col flex-1 p-4">
                 <div className="flex items-start justify-between gap-2 mb-1.5">
-                    <h3 className="text-sm font-semibold text-text dark:text-text-dark line-clamp-1">
+                    <h3
+                        dir="auto"
+                        className="text-sm font-semibold text-text dark:text-text-dark line-clamp-1"
+                    >
                         {template.name}
                     </h3>
                     {template.framework ? (
@@ -323,7 +326,10 @@ function TemplateCard({
                 {template.repositoryOwner && template.repositoryName ? (
                     <div className="inline-flex items-center gap-1 mb-2 bg-primary-400/10 dark:bg-white/10 self-start max-w-full px-1.5 py-0.5 rounded-full">
                         <Github className="w-3 h-3 shrink-0 text-gray-600 dark:text-gray-200" />
-                        <span className="text-[11px] text-gray-600 dark:text-gray-200 truncate">
+                        <span
+                            dir="auto"
+                            className="text-[11px] text-gray-600 dark:text-gray-200 truncate"
+                        >
                             <span className="text-gray-400 dark:text-gray-400">
                                 {template.repositoryOwner}/
                             </span>
@@ -332,7 +338,7 @@ function TemplateCard({
                     </div>
                 ) : null}
 
-                <p className="text-xs leading-4.5 line-clamp-2 mb-3">
+                <p dir="auto" className="text-xs leading-4.5 line-clamp-2 mb-3">
                     {template.description ? (
                         <span className="text-text-secondary dark:text-text-secondary-dark">
                             {template.description}
@@ -354,7 +360,9 @@ function TemplateCard({
                             title={t('card.openRepository')}
                         >
                             <ExternalLink className="h-3.5 w-3.5" />
-                            <span className="truncate">{template.branch}</span>
+                            <span dir="auto" className="truncate">
+                                {template.branch}
+                            </span>
                         </a>
                     ) : (
                         <span className="text-[11px] text-text-muted dark:text-text-muted-dark">
@@ -979,7 +987,7 @@ export function TemplatesCatalog({
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-primary/10 text-primary border border-primary/20 max-w-[260px]">
                         <Star className="w-3 h-3 fill-current shrink-0" />
-                        <span className="truncate">
+                        <span dir="auto" className="truncate">
                             {activeDefaultTemplate?.name || t('stats.none')}
                         </span>
                     </span>

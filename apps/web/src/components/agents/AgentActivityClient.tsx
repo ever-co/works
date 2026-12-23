@@ -588,13 +588,19 @@ export function AgentActivityClient({
                                             <td className="px-4 py-3 text-xs text-text dark:text-text-dark max-w-md">
                                                 <div className="flex items-start justify-between gap-3">
                                                     <div className="min-w-0 flex-1">
-                                                        <div className="line-clamp-2 break-words">
+                                                        <div
+                                                            dir="auto"
+                                                            className="line-clamp-2 break-words"
+                                                        >
                                                             {r.summary ??
                                                                 r.errorMessage ??
                                                                 t('noSummary')}
                                                         </div>
                                                         {r.errorMessage && r.summary ? (
-                                                            <div className="mt-0.5 line-clamp-1 break-words text-red-600 dark:text-red-400">
+                                                            <div
+                                                                dir="auto"
+                                                                className="mt-0.5 line-clamp-1 break-words text-red-600 dark:text-red-400"
+                                                            >
                                                                 {r.errorMessage}
                                                             </div>
                                                         ) : null}

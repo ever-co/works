@@ -214,7 +214,10 @@ function Gallery({ props }: { props: Record<string, unknown> }) {
                         className="h-28 w-full object-cover"
                     />
                     {img.caption ? (
-                        <figcaption className="truncate px-2 py-1 text-[10px] text-text-muted dark:text-text-muted-dark">
+                        <figcaption
+                            dir="auto"
+                            className="truncate px-2 py-1 text-[10px] text-text-muted dark:text-text-muted-dark"
+                        >
                             {img.caption}
                         </figcaption>
                     ) : null}
@@ -390,7 +393,10 @@ function Bars({ props }: { props: Record<string, unknown> }) {
         <div className="space-y-1.5">
             {items.map((it, i) => (
                 <div key={i} className="flex items-center gap-2 text-[11px]">
-                    <span className="w-28 shrink-0 truncate text-text dark:text-text-dark">
+                    <span
+                        dir="auto"
+                        className="w-28 shrink-0 truncate text-text dark:text-text-dark"
+                    >
                         {it.label}
                     </span>
                     <div className="h-3 flex-1 overflow-hidden rounded bg-surface-secondary dark:bg-white/[0.06]">

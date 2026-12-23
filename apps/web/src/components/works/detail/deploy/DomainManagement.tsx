@@ -213,7 +213,10 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                 >
                                     <div className="flex items-center justify-between p-3">
                                         <div className="flex items-center gap-2 min-w-0">
-                                            <span className="text-sm text-text dark:text-text-dark font-medium truncate">
+                                            <span
+                                                dir="auto"
+                                                className="text-sm text-text dark:text-text-dark font-medium truncate"
+                                            >
                                                 {domain.name}
                                             </span>
                                             {isVercelAutoAssigned(domain.name) ? (
@@ -307,7 +310,10 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                                 <span className="text-text-muted dark:text-text-muted-dark">
                                                                     {t('dnsName')}
                                                                 </span>
-                                                                <span className="truncate">
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="truncate"
+                                                                >
                                                                     {v.domain}
                                                                 </span>
                                                                 <button
@@ -322,7 +328,10 @@ function DomainManagementContent({ work }: DomainManagementProps) {
                                                                 <span className="text-text-muted dark:text-text-muted-dark">
                                                                     {t('dnsValue')}
                                                                 </span>
-                                                                <span className="truncate">
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="truncate"
+                                                                >
                                                                     {v.value}
                                                                 </span>
                                                                 <button

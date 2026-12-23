@@ -115,7 +115,10 @@ function RunningRow({ row }: { row: HomeRunningRow }) {
                 <span className="shrink-0 font-medium text-text dark:text-text-dark">
                     {row.agentName ?? t('unknownAgent')}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-text-secondary dark:text-text-secondary-dark">
+                <span
+                    dir="auto"
+                    className="min-w-0 flex-1 truncate text-text-secondary dark:text-text-secondary-dark"
+                >
                     {row.activity ?? t('fallback')}
                 </span>
                 <span className="shrink-0 tabular-nums text-text-secondary dark:text-text-secondary-dark">

@@ -333,7 +333,10 @@ export function CatalogShell({ data }: { data: CatalogIndexData }) {
                                 <span className="text-sm font-medium text-text dark:text-text-dark">
                                     {skill.title}
                                 </span>
-                                <span className="line-clamp-2 text-xs text-text-muted dark:text-text-muted-dark">
+                                <span
+                                    dir="auto"
+                                    className="line-clamp-2 text-xs text-text-muted dark:text-text-muted-dark"
+                                >
                                     {skill.description}
                                 </span>
                                 <span

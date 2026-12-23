@@ -193,7 +193,10 @@ export function ComparisonDetailClient({
                             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-sky-500 dark:text-sky-400">
                                 A
                             </p>
-                            <h2 className="truncate text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl">
+                            <h2
+                                dir="auto"
+                                className="truncate text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl"
+                            >
                                 {comparison.item_a_name}
                             </h2>
                         </div>
@@ -212,7 +215,10 @@ export function ComparisonDetailClient({
                             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-violet-500 dark:text-violet-400">
                                 B
                             </p>
-                            <h2 className="truncate text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl">
+                            <h2
+                                dir="auto"
+                                className="truncate text-xl font-bold leading-tight text-text dark:text-text-dark sm:text-2xl"
+                            >
                                 {comparison.item_b_name}
                             </h2>
                         </div>

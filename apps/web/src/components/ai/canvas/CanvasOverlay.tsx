@@ -37,7 +37,10 @@ export function CanvasOverlay() {
                 aria-label={t('region')}
             >
                 <header className="flex items-center justify-between border-b border-border px-4 py-3 dark:border-border-dark">
-                    <h2 className="truncate text-sm font-semibold text-text dark:text-text-dark">
+                    <h2
+                        dir="auto"
+                        className="truncate text-sm font-semibold text-text dark:text-text-dark"
+                    >
                         {active.title}
                     </h2>
                     <button

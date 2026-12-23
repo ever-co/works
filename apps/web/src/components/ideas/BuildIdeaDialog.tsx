@@ -150,7 +150,7 @@ export function BuildIdeaDialog({ idea, open, onOpenChange, onQueued }: BuildIde
                         {t('title')}
                     </DialogTitle>
                     <DialogDescription className="line-clamp-2 text-xs">
-                        {idea.title}
+                        <bdi>{idea.title}</bdi>
                     </DialogDescription>
                 </DialogHeader>
 
@@ -526,7 +526,10 @@ function WorkPicker({
                             onChange={() => onChange(work.id)}
                             className="h-3.5 w-3.5 shrink-0 accent-primary dark:scheme-dark"
                         />
-                        <span className="min-w-0 flex-1 truncate text-xs font-medium text-text dark:text-text-dark">
+                        <span
+                            dir="auto"
+                            className="min-w-0 flex-1 truncate text-xs font-medium text-text dark:text-text-dark"
+                        >
                             {work.name}
                         </span>
                         <WorkKindBadge kind={work.kind} />

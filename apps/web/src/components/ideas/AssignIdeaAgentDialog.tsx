@@ -177,10 +177,16 @@ export function AssignIdeaAgentDialog({
                                                 <Bot className="h-3.5 w-3.5" />
                                             </span>
                                             <span className="min-w-0 flex-1">
-                                                <span className="block truncate text-sm font-medium text-text dark:text-text-dark">
+                                                <span
+                                                    dir="auto"
+                                                    className="block truncate text-sm font-medium text-text dark:text-text-dark"
+                                                >
                                                     {agent.name}
                                                 </span>
-                                                <span className="mt-0.5 block truncate text-[11px] text-text-muted dark:text-text-muted-dark">
+                                                <span
+                                                    dir="auto"
+                                                    className="mt-0.5 block truncate text-[11px] text-text-muted dark:text-text-muted-dark"
+                                                >
                                                     {agent.title ?? agent.slug}
                                                 </span>
                                             </span>

@@ -151,7 +151,10 @@ function ActivityCard({ entry, col, onSelect }: ActivityCardProps) {
 
             {/* Work name */}
             {entry.work?.name ? (
-                <p className="text-xs font-semibold text-text dark:text-text-dark leading-snug line-clamp-1">
+                <p
+                    dir="auto"
+                    className="text-xs font-semibold text-text dark:text-text-dark leading-snug line-clamp-1"
+                >
                     {entry.work.name}
                 </p>
             ) : (

@@ -543,7 +543,10 @@ export function AgentCapabilitiesClient({
                                                     </span>
                                                 )}
                                             </div>
-                                            <p className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 line-clamp-2">
+                                            <p
+                                                dir="auto"
+                                                className="text-xs text-text-muted dark:text-text-muted-dark mt-0.5 line-clamp-2"
+                                            >
                                                 {tool.description}
                                             </p>
                                         </div>
@@ -660,7 +663,10 @@ export function AgentCapabilitiesClient({
                             data-testid={`capabilities-skill-${row.skill.slug}`}
                         >
                             <div className="min-w-0 flex-1">
-                                <div className="text-sm text-text dark:text-text-dark truncate">
+                                <div
+                                    dir="auto"
+                                    className="text-sm text-text dark:text-text-dark truncate"
+                                >
                                     {row.skill.title}{' '}
                                     <span className="text-text-muted dark:text-text-muted-dark text-xs font-mono">
                                         {row.skill.slug} · v{row.skill.version}
@@ -686,7 +692,10 @@ export function AgentCapabilitiesClient({
                             data-testid={`capabilities-skill-inherited-${row.skill.slug}`}
                         >
                             <div className="min-w-0 flex-1">
-                                <div className="text-sm text-text dark:text-text-dark truncate">
+                                <div
+                                    dir="auto"
+                                    className="text-sm text-text dark:text-text-dark truncate"
+                                >
                                     {row.skill.title}{' '}
                                     <span className="text-text-muted dark:text-text-muted-dark text-xs font-mono">
                                         {row.skill.slug} · v{row.skill.version}
@@ -741,7 +750,10 @@ export function AgentCapabilitiesClient({
                         >
                             <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                    <span className="text-sm text-text dark:text-text-dark truncate">
+                                    <span
+                                        dir="auto"
+                                        className="text-sm text-text dark:text-text-dark truncate"
+                                    >
                                         {row.connection.name}
                                     </span>
                                     <span className="text-text-muted dark:text-text-muted-dark text-xs font-mono">
@@ -766,7 +778,10 @@ export function AgentCapabilitiesClient({
                                         </span>
                                     )}
                                 </div>
-                                <div className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate">
+                                <div
+                                    dir="auto"
+                                    className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate"
+                                >
                                     {row.connection.url}
                                 </div>
                             </div>
@@ -853,7 +868,10 @@ export function AgentCapabilitiesClient({
                             >
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-2 flex-wrap">
-                                        <span className="text-sm text-text dark:text-text-dark truncate">
+                                        <span
+                                            dir="auto"
+                                            className="text-sm text-text dark:text-text-dark truncate"
+                                        >
                                             {repo.name}
                                         </span>
                                         {readOnly && (
@@ -867,7 +885,10 @@ export function AgentCapabilitiesClient({
                                             </span>
                                         )}
                                     </div>
-                                    <div className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate">
+                                    <div
+                                        dir="auto"
+                                        className="mt-0.5 text-[11px] font-mono text-text-muted dark:text-text-muted-dark truncate"
+                                    >
                                         {repo.url}
                                     </div>
                                 </div>
