@@ -394,6 +394,7 @@ export function KbDocumentContextMenu({
             );
             setPending(false);
             if (!res.ok) {
+                console.error(`Failed to duplicate the document: HTTP ${res.status}`);
                 setError(tMenu('duplicateFailed'));
                 return;
             }
@@ -401,7 +402,8 @@ export function KbDocumentContextMenu({
             router.refresh();
             router.push(`${ROUTES.DASHBOARD_WORK_KB(workId)}/${data.path}`);
             closeMenu();
-        } catch {
+        } catch (err) {
+            console.error('Failed to duplicate the document:', err);
             setPending(false);
             setError(tMenu('duplicateFailed'));
         }

@@ -149,8 +149,9 @@ export function KbTreePanel({ workId, currentDocPath, refreshKey }: KbTreePanelP
                 if (cancelled) return;
                 setDocuments(data.items ?? []);
             })
-            .catch(() => {
+            .catch((err: unknown) => {
                 if (cancelled) return;
+                console.error('Failed to load the Knowledge Base documents:', err);
                 setLoadFailed(true);
             })
             .finally(() => {
