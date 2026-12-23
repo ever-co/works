@@ -17,6 +17,31 @@ const IN_THEIR_OWN_PLACE = [
         file: 'works/detail/shared/WebsiteSettingsForm.tsx',
         place: /dir="ltr"\s+placeholder=\{tSettings\('sections\.customMenu\.pathPlaceholder'\)\}/,
     },
+    {
+        key: 'dashboard.missionsPage.newPage.schedulePlaceholder',
+        file: 'missions/NewMissionForm.tsx',
+        place: /id="new-mission-schedule"\s+type="text"\s+dir="ltr"/,
+    },
+    {
+        key: 'dashboard.taskTriggers.form.variablesPlaceholder',
+        file: 'tasks/TaskTriggersClient.tsx',
+        place: /dir="ltr"\s+value=\{form\.variables\}/,
+    },
+    {
+        key: 'dashboard.agentsPage.capabilities.initScript.placeholder',
+        file: 'agents/AgentCapabilitiesClient.tsx',
+        place: /dir="ltr"\s+value=\{script\}/,
+    },
+];
+
+/** Schedules such as `0 9 * * *`: from right to left their five fields change their order. */
+const SCHEDULES = [
+    { file: 'missions/MissionCard.tsx', place: /<code dir="ltr"[^>]*>\s*\{mission\.schedule\}/ },
+    { file: 'missions/MissionDetailClient.tsx', place: /dir="ltr"\s+value=\{scheduleDraft\}/ },
+    {
+        file: 'tasks/TaskRecurringSection.tsx',
+        place: /id="task-recurring-cron"\s+type="text"\s+dir="ltr"/,
+    },
 ];
 
 /** The names under which a text receives a path, a command or a flag. */
@@ -37,6 +62,37 @@ describe('Signs that move in right-to-left text', () => {
         expect(movingSigns('+{count} נוספים')).toEqual(['+']);
         expect(movingSigns('{count, plural, one {+# نتيجة} other {+# نتائج}}')).toEqual(['+', '+']);
         expect(movingSigns('\u200e+{added} −{removed} · {files} קבצים')).toEqual([]);
+    });
+
+    it('finds a number with a hyphen or a tilde and a flag of one letter', () => {
+        expect(movingSigns('מכסה (-1 = ללא הגבלה)')).toEqual(['-1']);
+        expect(movingSigns('הוסיפו -y)')).toEqual(['-y']);
+        expect(movingSigns('توليد (~10 عناصر)')).toEqual(['~']);
+        expect(movingSigns('ב-Work, ב-24 שעות')).toEqual([]);
+    });
+
+    it('finds a number sign and a currency sign only behind Arabic text', () => {
+        expect(movingSigns('طلب السحب #{number}')).toEqual(['#']);
+        expect(movingSigns('{gap, plural, other {# عضو}}: ${price, number}')).toEqual(['$']);
+        expect(movingSigns('طلب السحب \u200e#{number}')).toEqual([]);
+        expect(movingSigns('طلب PR #{number}')).toEqual([]);
+        expect(movingSigns('خطة Pro، $20')).toEqual([]);
+        expect(movingSigns('בקשת משיכה #{number}')).toEqual([]);
+    });
+
+    it('finds a name behind its tag, a sign at the end of a word and a schedule', () => {
+        expect(movingSigns('אל <account>@{username}</account> כדי')).toEqual(['@{username}']);
+        expect(movingSigns('ומבנה תיקיית data/')).toEqual(['data/']);
+        expect(movingSigns('\u200edata/ כאן')).toEqual(['data/']);
+        expect(movingSigns('מזהה \u200e(ac_*) של')).toEqual(['ac_*']);
+        expect(movingSigns('לדוגמה: 0 9 * * * רץ')).toEqual(['0 9 * * *']);
+        expect(movingSigns('לדוגמה: \u200e0 9 * * *\u200e רץ')).toEqual([]);
+    });
+
+    it('leaves a slash between two words, a footnote and plain numbers alone', () => {
+        expect(movingSigns('API/ממשק')).toEqual([]);
+        expect(movingSigns('ראו 10* למטה')).toEqual([]);
+        expect(movingSigns('שלבים 1 2 3 4 5 לפי הסדר')).toEqual([]);
     });
 
     it('leaves a command, a marked word and a plain slash alone', () => {
@@ -75,6 +131,12 @@ describe('Signs that move in right-to-left text', () => {
 
 describe('A value that is shown alone', () => {
     it.each(IN_THEIR_OWN_PLACE)('is read from left to right: $key', ({ file, place }) => {
+        const source = readFileSync(join(process.cwd(), 'src/components', file), 'utf8');
+
+        expect(source).toMatch(place);
+    });
+
+    it.each(SCHEDULES)('is read from left to right: the schedule in $file', ({ file, place }) => {
         const source = readFileSync(join(process.cwd(), 'src/components', file), 'utf8');
 
         expect(source).toMatch(place);

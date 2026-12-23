@@ -1542,7 +1542,7 @@
                 "typeScheduled": "مجدولة — تشغيل متكرر",
                 "scheduleLabel": "الجدولة",
                 "schedulePlaceholder": "0 9 * * *",
-                "scheduleHint": "تعبير cron من خمسة حقول. مثال: 0 9 * * * يعمل يوميًا في الساعة 09:00.",
+                "scheduleHint": "تعبير cron من خمسة حقول. مثال: ‎0 9 * * *‎ يعمل يوميًا في الساعة 09:00.",
                 "scheduleRequired": "المبادرة المجدولة تحتاج إلى تعبير cron.",
                 "cancel": "إلغاء",
                 "create": "إنشاء مبادرة",
@@ -3396,12 +3396,12 @@
                 "sectionTitle": "التسليم",
                 "loading": "جارٍ تحميل التسليم…",
                 "unavailable": "تعذّرت قراءة حالة التسليم.",
-                "merged": "دُمج طلب السحب #{number} في {branch}",
-                "mergedNoBranch": "دُمج طلب السحب #{number}",
-                "build": "عملية البناء #{number} لـ {shortSha}",
+                "merged": "دُمج طلب السحب ‎#{number} في {branch}",
+                "mergedNoBranch": "دُمج طلب السحب ‎#{number}",
+                "build": "عملية البناء ‎#{number} لـ {shortSha}",
                 "buildUnnumbered": "عملية بناء لـ {shortSha}",
                 "buildLogs": "سجلات البناء",
-                "deployment": "عملية النشر #{number}",
+                "deployment": "عملية النشر ‎#{number}",
                 "deploymentUnnumbered": "عملية النشر",
                 "openBuilds": "عمليات البناء",
                 "openDeployments": "عمليات النشر",
@@ -3539,19 +3539,19 @@
             },
             "deliveryPosts": {
                 "runStarted": "بدأ التشغيل.",
-                "prOpened": "تم فتح طلب السحب #{number}.",
+                "prOpened": "تم فتح طلب السحب ‎#{number}.",
                 "checksPassed": "نجحت الفحوصات.",
                 "checksFailed": "فشلت الفحوصات: {names}.",
                 "checksFailedUnnamed": "فشلت الفحوصات.",
                 "merged": "تم الدمج في {branch}.",
                 "mergedNoBranch": "تم الدمج.",
-                "buildStarted": "بدأت عملية البناء #{number}.",
+                "buildStarted": "بدأت عملية البناء ‎#{number}.",
                 "buildStartedUnnumbered": "بدأت عملية البناء.",
-                "buildSucceeded": "نجحت عملية البناء #{number}.",
+                "buildSucceeded": "نجحت عملية البناء ‎#{number}.",
                 "buildSucceededUnnumbered": "نجحت عملية البناء.",
-                "buildFailed": "فشلت عملية البناء #{number}: {reason}.",
+                "buildFailed": "فشلت عملية البناء ‎#{number}: {reason}.",
                 "buildFailedUnnumbered": "فشلت عملية البناء: {reason}.",
-                "buildFailedNoReason": "فشلت عملية البناء #{number}.",
+                "buildFailedNoReason": "فشلت عملية البناء ‎#{number}.",
                 "buildFailedUnnumberedNoReason": "فشلت عملية البناء.",
                 "deploying": "قيد النشر.",
                 "live": "الموقع متاح الآن على {url}.",
@@ -3587,7 +3587,7 @@
                 "viewLogs": "عرض السجلات"
             },
             "prPill": {
-                "title": "طلب السحب #{number}: {state}",
+                "title": "طلب السحب ‎#{number}: {state}",
                 "notFoundLong": "غير موجود لدى مزوّد Git (محذوف أو لم يعد ظاهرًا لهذا الاتصال)",
                 "blocked": "محظور بسبب حماية التغييرات في App Work، لا تدمجه على حالته هذه",
                 "states": {
@@ -4188,7 +4188,7 @@
                 "schedule": "الجدولة (cron، UTC)",
                 "autoBuildWorks": "بناء الـ Works تلقائيًا من الأفكار المُنشأة",
                 "capInherit": "وراثة الحد الافتراضي على مستوى المستخدم",
-                "outstandingCap": "حدّ الأفكار المعلّقة (-1 = غير محدود)"
+                "outstandingCap": "حدّ الأفكار المعلّقة (‎-1 = غير محدود)"
             },
             "actions": {
                 "edit": "تعديل",
@@ -5431,8 +5431,8 @@
                 "taskTransitioned": "<b>{actor}</b> · نُقلت مهمة إلى: {to, select, backlog {قائمة الانتظار} todo {المطلوب إنجازه} in_progress {قيد التنفيذ} in_review {قيد المراجعة} blocked {مُعطَّل} done {مكتمل} cancelled {ملغى} other {حالة جديدة}}",
                 "taskCommented": "<b>{actor}</b> · أُضيف تعليق على مهمة",
                 "taskCompleted": "<b>{actor}</b> · اكتملت مهمة",
-                "taskMerged": "<b>{actor}</b> · تم دمج {hasPrNumber, select, yes {طلب السحب #{prNumber}} other {طلب سحب}} لإحدى المهام",
-                "taskMergeRefused": "<b>{actor}</b> · لم يُسمح بدمج {hasPrNumber, select, yes {طلب السحب #{prNumber}} other {طلب سحب}}",
+                "taskMerged": "<b>{actor}</b> · تم دمج {hasPrNumber, select, yes {طلب السحب ‎#{prNumber}} other {طلب سحب}} لإحدى المهام",
+                "taskMergeRefused": "<b>{actor}</b> · لم يُسمح بدمج {hasPrNumber, select, yes {طلب السحب ‎#{prNumber}} other {طلب سحب}}",
                 "taskRecurrenceFired": "<b>{actor}</b> · تم إنشاء النسخة التالية من مهمة متكررة",
                 "goalLoopStarted": "<b>{actor}</b> · بدأ العمل نحو تحقيق هدف",
                 "goalLoopCompleted": "<b>{actor}</b> · تم تحقيق هدف",
@@ -5591,7 +5591,7 @@
                 "onboardError": "فشل ترحيل المستودع",
                 "active": "نشط",
                 "suspended": "معلق",
-                "installationMeta": "التثبيت #{installationId} · حساب {accountType} · هدف {targetType}",
+                "installationMeta": "التثبيت ‎#{installationId} · حساب {accountType} · هدف {targetType}",
                 "repoCount": "المستودعات",
                 "updatedAt": "آخر مزامنة",
                 "appSlug": "Slug التطبيق",
@@ -5656,7 +5656,7 @@
                     "autoGenerateCadenceMinutes": "التشغيل كل N دقيقة",
                     "autoGenerateBatchSize": "عدد الأفكار في كل دورة",
                     "autoBuildThrottlePerDay": "الحد اليومي للبناء التلقائي",
-                    "missionDefaultOutstandingCap": "الحد الافتراضي للأفكار المعلّقة لكل مبادرة (-1 = بلا حد)",
+                    "missionDefaultOutstandingCap": "الحد الافتراضي للأفكار المعلّقة لكل مبادرة (‎-1 = بلا حد)",
                     "maxAutoRetries": "الحد الأقصى لإعادة المحاولة (0 إلى 5)",
                     "backoffSeconds": "مهلة الانتظار الأولية (بالثواني، 10 إلى 3600)",
                     "exponentialBackoffFactor": "معامل مضاعفة مهلة الانتظار (1.0 إلى 4.0)",
@@ -9144,7 +9144,7 @@
                 "dataVolumeModeReal": "حقيقي",
                 "dataVolumeModeRealDescription": "توليد بيانات جاهزة للإنتاج الكامل",
                 "dataVolumeModeSample": "عينة",
-                "dataVolumeModeSampleDescription": "توليد بيانات عينة دنيا (~10 عناصر)",
+                "dataVolumeModeSampleDescription": "توليد بيانات عينة دنيا (‎~10 عناصر)",
                 "entityGeneration": "توليد الكيانات",
                 "generateCategories": "توليد الفئات",
                 "generateCategoriesDescription": "إنشاء هيكل الفئات لتنظيم العناصر",
@@ -9431,7 +9431,7 @@
                         "referenceSyntax": "`{reference}` ليس مرجعًا يعرفه هذا التنسيق.",
                         "templateCycle": "دورة قوالب بين `{entries}`.",
                         "templateTooDeep": "`{entry}` يحل {depth} مستويات عمقًا؛ الحد {max}.",
-                        "blueprintRepoOutsideOrg": "`blueprint.repo` خارج منظمة `ever-works/`.",
+                        "blueprintRepoOutsideOrg": "`blueprint.repo` خارج منظمة `‎ever-works/‎`.",
                         "webComponentNeedsPort": "مكونات الويب يجب أن تُعلن المنفذ الذي تستمع عليه.",
                         "strategyRequiresComponents": "`build.strategy: {strategy}` يبني صورة، لذا يحتاج المواصفات إلى مكون.",
                         "componentsRequireStrategy": "مواصفات تحتوي مكونات يجب أن تُعلن `build.strategy`.",
@@ -10959,7 +10959,7 @@
                 "loading": "جارٍ تحميل طلبات السحب…",
                 "noOpen": "لا توجد طلبات سحب مفتوحة في هذا المستودع.",
                 "repoError": "تعذّر سرد طلبات السحب: {message}",
-                "openExternal": "فتح طلب السحب #{number} لدى مزود Git",
+                "openExternal": "فتح طلب السحب ‎#{number} لدى مزود Git",
                 "empty": {
                     "title": "لا توجد طلبات سحب مفتوحة",
                     "body": "تظهر هنا طلبات السحب المفتوحة على مستودعات هذا الـ Work، مع مراجعة الوكيل."
@@ -11144,7 +11144,7 @@
                 },
                 "trigger": {
                     "push": "دفع (push)",
-                    "pullRequest": "طلب السحب #{number}",
+                    "pullRequest": "طلب السحب ‎#{number}",
                     "manual": "يدوي",
                     "verification": "تحقق"
                 },
@@ -12465,7 +12465,7 @@
                     "title": "صيغ المستودعات المدعومة",
                     "dataRepo": {
                         "title": "مستودع بيانات",
-                        "description": "مستودعات مع ‎.works/works.yml‎ وهيكل مجلد data/"
+                        "description": "مستودعات مع ‎.works/works.yml‎ وهيكل مجلد ‎data/‎"
                     },
                     "awesomeReadme": {
                         "title": "قائمة Awesome",
@@ -12503,11 +12503,11 @@
                 "research": {
                     "title": "وضع الاستيراد والبحث",
                     "description": "ستُستخدم العناصر من المستودع المصدر كبذور بحث. سيكتشف خط أنابيب الذكاء الاصطناعي عناصر جديدة، ويعيد كتابة الأوصاف، ويوسع التصنيف.",
-                    "seedDetected": "~{count} عنصر بذرة مكتشف",
+                    "seedDetected": "‎~{count} عنصر بذرة مكتشف",
                     "expansionFactor": "هدف التوسع",
                     "expansionDescription": "كم مرة يجب أن تكون المجموعة النهائية أكبر من المصدر؟",
                     "recommendedMultiplier": "{value} (موصى به)",
-                    "preview": "~{seedCount} عنصر بذرة ← هدف ~{targetCount} عنصر نهائي (~{newItems} عناصر جديدة للاكتشاف)",
+                    "preview": "‎~{seedCount} عنصر بذرة ← هدف ‎~{targetCount} عنصر نهائي (‎~{newItems} عناصر جديدة للاكتشاف)",
                     "enrichmentOptions": "خيارات الإثراء",
                     "enrichDescriptions": "إعادة كتابة الأوصاف",
                     "enrichDescriptionsHint": "سيعيد الذكاء الاصطناعي كتابة جميع الأوصاف المستوردة وتوسيعها",
@@ -14016,7 +14016,7 @@
                     "loading": "جارٍ تحميل مجموعات أدوات Composio…",
                     "loadAccountsFailed": "تعذّر تحميل الحسابات المتصلة",
                     "loadToolkitsFailed": "تعذّر تحميل مجموعات الأدوات",
-                    "authConfigMissing": "أدخل معرّف authConfig (بصيغة ac_*) الخاص بـ {toolkit} قبل الاتصال. يمكنك إنشاؤه في لوحة تحكم Composio.",
+                    "authConfigMissing": "أدخل معرّف authConfig (بصيغة ‎ac_*‎) الخاص بـ {toolkit} قبل الاتصال. يمكنك إنشاؤه في لوحة تحكم Composio.",
                     "connectFailed": "تعذّر بدء الاتصال",
                     "unsafeRedirect": "أعاد Composio رابط إعادة توجيه غير آمن. أُلغي الاتصال.",
                     "empty": "لم تُستلم أي مجموعات أدوات. اضبط مفتاح API الخاص بـ Composio في إعدادات الإضافة أولًا.",
@@ -16739,7 +16739,7 @@
                 "title": "المهمة {slug}: {title}"
             },
             "pr": {
-                "head": "طلب السحب #{number} · يُستخدم فرعه {branch}",
+                "head": "طلب السحب ‎#{number} · يُستخدم فرعه {branch}",
                 "forkReadOnly": "من نسخة متفرعة: يمكن لـ {agent} المراجعة والتعليق، لكن لا يمكنه الدفع"
             }
         },
@@ -16871,7 +16871,7 @@
                     "commit": "إيداع",
                     "commitPush": "إيداع ودفع",
                     "pullRequest": "فتح طلب سحب",
-                    "update": "تحديث طلب السحب #{number}",
+                    "update": "تحديث طلب السحب ‎#{number}",
                     "review": "مراجعة التغييرات",
                     "fixComments": "معالجة تعليقات المراجعة",
                     "resolveConflicts": "حل التعارضات",
@@ -16910,7 +16910,7 @@
             },
             "pullRequestDialog": {
                 "titleOpen": "فتح طلب سحب",
-                "titleUpdate": "تحديث طلب السحب #{number}",
+                "titleUpdate": "تحديث طلب السحب ‎#{number}",
                 "branchLine": "من {branch} إلى {base}",
                 "notPushed": "لم يُدفع الفرع بعد: ادفعه أولًا وإلا فلن يمكن فتح طلب السحب.",
                 "titleLabel": "العنوان",
@@ -16921,8 +16921,8 @@
                 "submitOpen": "فتح طلب السحب",
                 "submitUpdate": "تحديثه",
                 "working": "جارٍ التنفيذ…",
-                "opened": "تم فتح طلب السحب #{number}",
-                "updated": "تم تحديث طلب السحب #{number}"
+                "opened": "تم فتح طلب السحب ‎#{number}",
+                "updated": "تم تحديث طلب السحب ‎#{number}"
             },
             "ledger": {
                 "title": "الإجراءات السابقة",
@@ -17080,7 +17080,7 @@
                 "chooseParent": "اختر نسخة عمل…",
                 "branch": "الفرع",
                 "branchPlaceholder": "سيُقترح لك",
-                "branchNote": "إذا كان الاسم مستخدمًا في المستودع البعيد أو في نسخة عمل أخرى، يُضاف إليه -2 أو -3 …",
+                "branchNote": "إذا كان الاسم مستخدمًا في المستودع البعيد أو في نسخة عمل أخرى، يُضاف إليه ‎-2 أو ‎-3 …",
                 "branchPlaceholderClone": "الفرع الافتراضي للمستودع",
                 "branchNoteClone": "اتركه فارغًا للبقاء على الفرع الافتراضي للمستودع.",
                 "container": "تشغيل الجلسات في حاوية (يُركَّب المجلد في ‎/workspace‎)",
@@ -17886,7 +17886,7 @@
                 "line": "{name} · {os} · {shell} باسم مالك الحاسوب، من ‎{folder}‎",
                 "lineNoOs": "{name} · {shell} باسم مالك الحاسوب، من ‎{folder}‎",
                 "refusedLine": "{name}: {hint}",
-                "timeout": "المهلة {minutes} د · لا يمكن إدخال أي شيء (تفشل أسئلة التأكيد: أضف -y)",
+                "timeout": "المهلة {minutes} د · لا يمكن إدخال أي شيء (تفشل أسئلة التأكيد: أضف ‎-y)",
                 "nothingRunnable": "لا يمكن لأي من هذه الحواسيب تشغيله.",
                 "cancel": "إلغاء",
                 "run": "تشغيل على الحواسيب ({count})",
@@ -19574,7 +19574,7 @@
                 "acceptPermission": "يفتقر تطبيق GitHub الخاص بـ Ever Works إلى الصلاحية «{permission}» هنا. يُرجى قبول الصلاحيات المحدَّثة للتطبيق على GitHub (إعدادات التثبيت ← «Review request» ‏← «Accept new permissions»)، ثم الضغط على «إعادة التثبيت».",
                 "sourceNode": "وفق ما يفيد به {name}",
                 "job": "«{job}»",
-                "jobRun": "«{job}» التشغيل #{run}",
+                "jobRun": "«{job}» التشغيل ‎#{run}",
                 "labels": "العلامات",
                 "version": "المشغّل {version}",
                 "checked": "آخر فحص {time}",
@@ -19682,7 +19682,7 @@
                 "cancel": "إلغاء تشغيل سير العمل…",
                 "cancelConfirm": "إلغاء تشغيل سير العمل",
                 "cancelPaused": "متوقف مؤقتًا ما دامت كل الحواسيب متوقفة",
-                "cancelling": "جارٍ إلغاء تشغيل سير العمل #{number} في {repository}…",
+                "cancelling": "جارٍ إلغاء تشغيل سير العمل ‎#{number} في {repository}…",
                 "cancellingNoNumber": "جارٍ إلغاء تشغيل سير العمل في {repository}…",
                 "cancelFailed": "تعذّر إلغاء تشغيل سير العمل.",
                 "watched": {
@@ -19994,7 +19994,7 @@
             "unavailableTitle": "الدعوة غير متاحة",
             "ownerClaimTitle": "المطالبة بملكية {workName}",
             "inviteTitle": "تمت دعوتك إلى {workName}",
-            "signInAs": "سجّل الدخول بالحساب المرتبط بـ <account>@{username}</account> للقبول.",
+            "signInAs": "سجّل الدخول بالحساب المرتبط بـ <account>‎@{username}</account> للقبول.",
             "roleOnAccept": "الدور عند القبول: <value>{role}</value>",
             "upstream": "المصدر الأصلي: <link>{url}</link>",
             "expires": "تنتهي في {date}"

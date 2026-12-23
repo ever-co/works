@@ -431,6 +431,7 @@ function InactivePanel({ task }: { task: Task }) {
                         <Input
                             id="task-recurring-cron"
                             type="text"
+                            dir="ltr"
                             value={cronExpr}
                             onChange={(e) => setCronExpr(e.target.value)}
                             placeholder="0 9 * * 1"
