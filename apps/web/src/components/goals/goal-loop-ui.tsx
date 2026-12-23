@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
+import type { DurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import type { GoalDoDSummary, GoalEventKind, GoalLoopStatus } from '@/lib/api/goals';
 
 /**
@@ -41,12 +42,13 @@ export function formatCents(cents: number | null | undefined): string {
 }
 
 /** Milliseconds → `4m 12s`, or `—` when the run never started. */
-export function formatDuration(ms: number | null | undefined): string {
+export function formatDuration(ms: number | null | undefined, unitText: DurationUnitText): string {
     if (ms === null || ms === undefined || !Number.isFinite(ms) || ms < 0) return '—';
     const totalSeconds = Math.round(ms / 1000);
     const minutes = Math.floor(totalSeconds / 60);
     const seconds = totalSeconds % 60;
-    return minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
+    if (minutes === 0) return unitText(seconds, 'second');
+    return `${unitText(minutes, 'minute')} ${unitText(seconds, 'second')}`;
 }
 
 export function LoopStatusBadge({
