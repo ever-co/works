@@ -8,6 +8,8 @@
  * client bundle — same split as `credits.shared.ts`.
  */
 
+import { percentText } from '@/lib/utils/number-text';
+
 // ── Window vocabulary ───────────────────────────────────────────────
 
 /**
@@ -235,10 +237,7 @@ export function shareBarWidth(sharePercent: number): string {
 export function formatSharePercent(sharePercent: number, locale: string): string {
     const share = Number.isFinite(sharePercent) ? sharePercent : 0;
     const rounded = Math.round(share * 10) / 10;
-    return new Intl.NumberFormat(locale, {
-        style: 'percent',
-        maximumFractionDigits: 1,
-    }).format(rounded / 100);
+    return percentText(rounded, locale);
 }
 
 /** `2026-08-14` → `08-14` for a dense chart axis. */
