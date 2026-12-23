@@ -8713,7 +8713,7 @@
                 },
                 "budgets": {
                     "title": "Bütçeler ve Kullanım",
-                    "description": "Bu iş için aylık harcama limitleri belirleyin. Uyarılar %75, %90 ve %100'de tetiklenir; %100'de, limit aşımına izin verilmedikçe yeni eklenti çağrıları engellenir.",
+                    "description": "Bu Work için aylık harcama limitleri belirleyin. Uyarılar %75, %90 ve %100'de tetiklenir; %100'de, limit aşımına izin verilmedikçe yeni eklenti çağrıları engellenir.",
                     "periodLabel": "{period} · harcanan {spent}",
                     "globalCap": {
                         "heading": "Genel limit",
@@ -8742,7 +8742,7 @@
                         "pluginIdLabel": "Eklenti",
                         "pluginIdPlaceholder": "örn. openai",
                         "pluginSelectPlaceholder": "Bir eklenti seçin…",
-                        "noEligiblePlugins": "Eklenti başına limit belirlemek için bu iş için bir yapay zekâ, arama, ekran görüntüsü veya içerik çıkarıcı eklentisini etkinleştirin.",
+                        "noEligiblePlugins": "Eklenti başına limit belirlemek için bu Work için bir yapay zekâ, arama, ekran görüntüsü veya içerik çıkarıcı eklentisini etkinleştirin.",
                         "allPluginsCapped": "Uygun tüm eklentilerin zaten bir limiti var.",
                         "noMatchingPlugins": "Bu aramayla eşleşen eklenti yok.",
                         "capLabel": "Aylık limit ({currency})",
@@ -8805,8 +8805,8 @@
                 "generalSettings": "Genel Ayarlar",
                 "appLauncher": {
                     "title": "Uygulama başlatıcıda göster",
-                    "description": "Bu İş’in yayındaki adresini üyelerin Uygulama başlatıcısında listeler. Siteyi yayımlamaz ve kimseye erişim vermez.",
-                    "disabledNotLive": "Bu İş’in yayında bir adresi olduğunda kullanılabilir.",
+                    "description": "Bu Work’ün yayındaki adresini üyelerin Uygulama başlatıcısında listeler. Siteyi yayımlamaz ve kimseye erişim vermez.",
+                    "disabledNotLive": "Bu Work’ün yayında bir adresi olduğunda kullanılabilir.",
                     "viewerReadOnly": "Bunu yalnızca editörler değiştirebilir.",
                     "resetToDefault": "Varsayılana sıfırla",
                     "switchLabel": "Uygulama başlatıcıda göster",
@@ -8826,25 +8826,25 @@
                 "customHeaderPlaceholder": "README üst kısmına özel içerik ekleyin",
                 "overwriteDefaultHeader": "Varsayılan üst kısmı üzerine yaz",
                 "customFooter": "Özel Alt Kısım",
-                "cantDeleteWhileGenerating": "Öğeler oluşturulurken işi silemezsiniz.",
+                "cantDeleteWhileGenerating": "Öğeler oluşturulurken Work'ü silemezsiniz.",
                 "customFooterPlaceholder": "README alt kısmına özel içerik ekleyin",
                 "overwriteDefaultFooter": "Varsayılan alt kısmı üzerine yaz",
                 "dangerZone": "Tehlike Alanı",
                 "dangerTitle": "Tehlike Alanı",
-                "deleteWarning": "Bir işi sildikten sonra geri dönüş yoktur. Lütfen emin olun.",
-                "dangerDescription": "Bir işi sildikten sonra geri dönüş yoktur. Lütfen emin olun.",
+                "deleteWarning": "Bir Work'ü sildikten sonra geri dönüş yoktur. Lütfen emin olun.",
+                "dangerDescription": "Bir Work'ü sildikten sonra geri dönüş yoktur. Lütfen emin olun.",
                 "deleteOptions": "Neyi sileceğinizi seçin:",
                 "deleteDataRepository": "Veri deposunu sil",
                 "deleteDataRepositoryDescription": "GitHub'dan JSON veri deposunu kaldırın",
                 "deleteMarkdownRepository": "Markdown deposunu sil",
                 "deleteMarkdownRepositoryDescription": "README içeren markdown deposunu kaldırın",
                 "deleteWebsiteRepository": "Work deposunu sil",
-                "deleteWebsiteRepositoryDescription": "Dağıtılmış iş deposunu kaldırın",
+                "deleteWebsiteRepositoryDescription": "Dağıtılmış Work deposunu kaldırın",
                 "deleteConfirm": "Tamamen emin misiniz?",
-                "deleteConfirmDetail": "Bu işlem geri alınamaz. İş ve seçilen depolar kalıcı olarak silinecek.",
-                "confirmWorkName": "Onaylamak için iş adını yazın",
+                "deleteConfirmDetail": "Bu işlem geri alınamaz. Work ve seçilen depolar kalıcı olarak silinecek.",
+                "confirmWorkName": "Onaylamak için Work adını yazın",
                 "confirmWorkNameDescription": "Silme işlemini onaylamak için \"{name}\" yazın",
-                "deleteNameMismatch": "İş adı eşleşmiyor",
+                "deleteNameMismatch": "Work adı eşleşmiyor",
                 "deleteButton": "Work'ü Sil",
                 "deleteConfirmButton": "Evet, Sil",
                 "deleteSuccess": "Work başarıyla silindi",
@@ -8857,7 +8857,7 @@
                 "updateFailed": "Ayarlar güncellenemedi",
                 "deployProvider": {
                     "title": "Dağıtım Sağlayıcısı",
-                    "description": "İşinizi nereye dağıtacağınızı seçin",
+                    "description": "Work'ünüzü nereye dağıtacağınızı seçin",
                     "configure": "Yapılandır",
                     "ready": "Dağıtıma hazır",
                     "notConfigured": "Yapılandırılmamış",
@@ -8894,7 +8894,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "Alaka Değerlendirmesi",
-                            "description": "İş konunuza alaka düzeyine göre web sayfalarını filtrelemek için ek talimatlar.",
+                            "description": "Web sayfalarını Work'ünüzün konusuyla alaka düzeyine göre filtrelemek için ek talimatlar.",
                             "placeholder": "ör., Yalnızca açık kaynak projelerine odaklanan sayfaları dahil edin..."
                         },
                         "itemGeneration": {
@@ -8945,7 +8945,7 @@
                 "communityPrUpdateFailed": "Topluluk PR ayarları güncellenemedi",
                 "websiteConfig": {
                     "title": "Web Sitesi Yapılandırması",
-                    "subtitle": "İş web sitenizin görünümünü ve davranışını özelleştirin",
+                    "subtitle": "Work'ünüzün web sitesinin görünümünü ve davranışını özelleştirin",
                     "loadFailed": "Web sitesi ayarları yüklenemedi",
                     "saveSuccess": "Web sitesi ayarları başarıyla kaydedildi",
                     "saveFailed": "Web sitesi ayarları kaydedilemedi",
@@ -8966,7 +8966,7 @@
                         "siteUrl": {
                             "label": "Site URL'si",
                             "placeholder": "https://example.com",
-                            "helper": "Şirketiniz veya iş web sitenizin URL'si"
+                            "helper": "Şirketinizin veya Work'ünüzün web sitesinin URL'si"
                         },
                         "global": {
                             "title": "Küresel Özellikler",
@@ -9048,7 +9048,7 @@
                 },
                 "committer": {
                     "title": "Git Committer",
-                    "description": "Bu işteki git commit'leri için commit yapan adı ve e-postasını geçersiz kılın. Kullanıcı düzeyindeki ayarlarınızı veya hesap varsayılanlarınızı kullanmak için boş bırakın.",
+                    "description": "Bu Work'teki git commit'leri için commit yapan adı ve e-postasını geçersiz kılın. Kullanıcı düzeyindeki ayarlarınızı veya hesap varsayılanlarınızı kullanmak için boş bırakın.",
                     "nameLabel": "Commit Yapan Adı",
                     "emailLabel": "Commit Yapan E-posta",
                     "save": "Committer'ı Kaydet",
@@ -9091,7 +9091,7 @@
                 },
                 "providerRepoTitle": "{provider} Deposu",
                 "providerRepoEnableLabel": "{provider} deposunu oluştur",
-                "providerRepoEnableDescription": "Bu İşin yapay zekâ tarafından üretilen, {provider} üzerinde yayımlanan okunabilir sürümü. Hiçbir yere dağıtılmaz — doğrudan {provider} üzerinde okunur.",
+                "providerRepoEnableDescription": "Bu Work'ün yapay zekâ tarafından üretilen, {provider} üzerinde yayımlanan okunabilir sürümü. Hiçbir yere dağıtılmaz — doğrudan {provider} üzerinde okunur.",
                 "providerRepoEnabled": "{provider} deposu oluşturma açıldı",
                 "providerRepoDisabled": "{provider} deposu oluşturma kapatıldı",
                 "providerRepoUpdateFailed": "Depo ayarı güncellenemedi",
@@ -9369,13 +9369,13 @@
                 },
                 "noProviderAlert": {
                     "title": "Dağıtım Sağlayıcısı Yok",
-                    "description": "İşinizi dağıtmak için bir dağıtım sağlayıcısı seçin.",
+                    "description": "Work'ünüzü dağıtmak için bir dağıtım sağlayıcısı seçin.",
                     "selectButton": "Seç & Devam Et",
                     "noProviders": "Kullanılabilir dağıtım sağlayıcısı yok. Önce bir dağıtım eklentisi yükleyin"
                 },
                 "noTokenAlert": {
                     "title": "{provider} Token Gerekli",
-                    "description": "İşini dağıtmak için {provider} API token'ınızı Eklenti Ayarlarında yapılandırmanız gerekir.",
+                    "description": "Work'ünüzü dağıtmak için {provider} API token'ınızı Eklenti Ayarlarında yapılandırmanız gerekir.",
                     "unknownProvider": "Dağıtım sağlayıcısı",
                     "configureButton": "Eklenti Ayarlarında Yapılandır",
                     "getTokenButton": "API Token Al",
@@ -9384,18 +9384,18 @@
                         "step1": "'API Token Al'a tıklayarak sağlayıcı panonuzu açın",
                         "step2": "Dağıtım izinleriyle yeni bir token oluşturun",
                         "step3": "{provider} API token'ınızı Eklenti Ayarları > {provider} içinde yapılandırın",
-                        "step4": "İşini dağıtmak için buraya dönün"
+                        "step4": "Work'ünüzü dağıtmak için buraya dönün"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "Dağıtım Kullanılabilir Değil",
-                    "description": "İş sahibi dağıtımı yapılandırmamış. Dağıtımı ayarlamak için iş sahibiyle iletişime geçin.",
+                    "description": "Work sahibi dağıtımı yapılandırmamış. Dağıtımı ayarlamak için Work sahibiyle iletişime geçin.",
                     "hint": "İşbirlikçi olarak, sahip dağıtım sağlayıcısını yapılandırdığında dağıtımları tetikleyebilirsiniz"
                 },
                 "form": {
                     "deployment": {
                         "title": "Work'ü Dağıt",
-                        "description": "İş deponuzu dağıtın.",
+                        "description": "Work deponuzu dağıtın.",
                         "deployButton": "{provider}'a Dağıt",
                         "unknownProvider": "Sağlayıcı",
                         "deployingButton": "Dağıtılıyor...",
@@ -9403,7 +9403,7 @@
                         "successMessage": "Web siteniz başarıyla dağıtıldı!",
                         "teamSelection": {
                             "title": "Takım Seç",
-                            "description": "Bu işi dağıtmak için takımı seçin.",
+                            "description": "Bu Work'ü dağıtmak için takımı seçin.",
                             "label": "Takım",
                             "placeholder": "Bir takım seçin",
                             "confirmButton": "Takıma dağıt",
@@ -9430,20 +9430,20 @@
                     },
                     "info": {
                         "deployInfo": "Dağıtım genellikle 1-3 dakika sürer. Tamamlandığında bir URL alacaksınız.",
-                        "updateInfo": "Güncellemeler, işinizin içeriğini bir sonraki dağıtım için iş deposuna senkronize eder."
+                        "updateInfo": "Güncellemeler, Work'ünüzün içeriğini bir sonraki dağıtım için Work deposuna senkronize eder."
                     },
                     "websiteTemplate": {
                         "title": "Otomatik Şablon Güncellemeleri",
-                        "description": "İşinizi en son şablon değişiklikleriyle otomatik olarak senkronize tutun.",
+                        "description": "Work'ünüzü en son şablon değişiklikleriyle otomatik olarak senkronize tutun.",
                         "selectorLabel": "Work şablonu",
                         "currentTemplateLabel": "Geçerli şablon",
                         "unknownTemplate": "Devralınan varsayılan",
-                        "currentHelperText": "Seçilen şablon, iş deposunun nasıl başlatılacağını ve güncelleneceğini kontrol eder.",
-                        "switchHelperText": "Yeni bir şablon uygulamak, mevcut iş deposunu (zaten varsa) seçilen şablondan sıfırlar.",
-                        "switchAction": "Şablonu iş deposuna uygula",
+                        "currentHelperText": "Seçilen şablon, Work deposunun nasıl başlatılacağını ve güncelleneceğini kontrol eder.",
+                        "switchHelperText": "Yeni bir şablon uygulamak, mevcut Work deposunu (zaten varsa) seçilen şablondan sıfırlar.",
+                        "switchAction": "Şablonu Work deposuna uygula",
                         "switchActionIdle": "Şablon güncel",
-                        "switchConfirmTitle": "İş şablonu değiştirilsin mi?",
-                        "switchConfirmDescription": "İş deposu zaten varsa, içeriği seçilen şablondan değiştirilecektir. O depodaki tüm özel kodlar kaybolacaktır.",
+                        "switchConfirmTitle": "Work şablonu değiştirilsin mi?",
+                        "switchConfirmDescription": "Work deposu zaten varsa, içeriği seçilen şablondan değiştirilecektir. O depodaki tüm özel kodlar kaybolacaktır.",
                         "switchConfirmButton": "Şablonu Değiştir",
                         "switchCancel": "İptal",
                         "autoUpdate": "Otomatik güncelle",
@@ -9451,7 +9451,7 @@
                         "useBeta": "Şablonun beta sürümünü kullan",
                         "useBetaDescription": "Kararlı ana dal yerine stage dalını kullanın.",
                         "redeploy": "Şablon güncellemelerinden sonra yeniden dağıt",
-                        "redeployDescription": "Açık olduğunda her şablon güncellemesi bu siteyi yeniden dağıtır. Yeniden dağıtım GitHub çağrıları yapar ve bunlar, sahibin GitHub hesabının saatlik sınırından düşülür. Kapalıyken site yeni şablonu bir sonraki dağıtımında alır.",
+                        "redeployDescription": "Açık olduğunda her şablon güncellemesi bu siteyi yeniden dağıtır. Yeniden dağıtım GitHub çağrıları yapar ve bunlar, Work sahibinin GitHub hesabının saatlik sınırından düşülür. Kapalıyken site yeni şablonu bir sonraki dağıtımında alır.",
                         "lastUpdated": "Son güncelleme",
                         "lastChecked": "Son kontrol",
                         "lastError": "Son hata",
@@ -10546,7 +10546,7 @@
                     "saveFailed": "Hedef kaydedilemedi: {reason}",
                     "changeNote": "Hedefi değiştirmek, zaten çalışan hiçbir şeyi kaldırmaz.",
                     "routeUnavailable": "Hedef değiştirme bu örnekte henüz kullanılamıyor.",
-                    "ownerOnly": "Uygulamanın nerede çalışacağını değiştirmeyi veya yeni bir küme bağlamayı yalnızca iş sahibi yapabilir."
+                    "ownerOnly": "Uygulamanın nerede çalışacağını değiştirmeyi veya yeni bir küme bağlamayı yalnızca Work sahibi yapabilir."
                 },
                 "connect": {
                     "title": "Kümenizi bağlayın",
@@ -10588,7 +10588,7 @@
                     "saveBlocked": "Kontrol gerekli tüm izinlerle geçtiğinde kaydedebilirsiniz.",
                     "saved": "Küme bağlandı.",
                     "saveFailed": "Küme bağlantısı kaydedilemedi: {reason}",
-                    "ownerOnly": "Bir küme bağlamayı veya bağlamını değiştirmeyi yalnızca iş sahibi yapabilir."
+                    "ownerOnly": "Bir küme bağlamayı veya bağlamını değiştirmeyi yalnızca Work sahibi yapabilir."
                 },
                 "check": {
                     "ok": "Bağlı",
@@ -10731,7 +10731,7 @@
                         "remove": "Kaldırma istendi.",
                         "cancelDeploy": "İptal istendi."
                     },
-                    "deleteDataOwnerOnly": "Depolanan verileri yalnızca iş sahibi silebilir."
+                    "deleteDataOwnerOnly": "Depolanan verileri yalnızca Work sahibi silebilir."
                 },
                 "environment": {
                     "title": "Ortam",
@@ -10873,7 +10873,7 @@
                         "requested": "{kind} verileri siliniyor.",
                         "failed": "Veriler silinemedi. {reason}"
                     },
-                    "deleteDataOwnerOnly": "Bu verileri yalnızca iş sahibi silebilir.",
+                    "deleteDataOwnerOnly": "Bu verileri yalnızca Work sahibi silebilir.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -10902,8 +10902,8 @@
                         }
                     }
                 },
-                "ownerRequired": "Bunu yalnızca iş sahibi yapabilir.",
-                "ownerConfirmCluster": "Bu küme bağlantısını başka bir üye kaydetti; bu yüzden iş sahibinin onaylamak için bir kez dağıtım yapması gerekir.",
+                "ownerRequired": "Bunu yalnızca Work sahibi yapabilir.",
+                "ownerConfirmCluster": "Bu küme bağlantısını başka bir üye kaydetti; bu yüzden Work sahibinin onaylamak için bir kez dağıtım yapması gerekir.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -13101,7 +13101,7 @@
         },
         "workPlugins": {
             "title": "Work Eklentileri",
-            "subtitle": "Bu iş için eklentileri yapılandırın",
+            "subtitle": "Bu Work için eklentileri yapılandırın",
             "active": "Etkin",
             "enable": "Etkinleştir",
             "disable": "Devre dışı bırak",
@@ -13120,7 +13120,7 @@
             "noPlugins": "Kullanılabilir eklenti yok",
             "showAllPlugins": "Tüm eklentileri göster",
             "capabilityProviders": "Yetenek Sağlayıcıları",
-            "capabilityProvidersDescription": "Bu iş için her yeteneği hangi eklentinin sağladığını seçin",
+            "capabilityProvidersDescription": "Bu Work için her yeteneği hangi eklentinin sağladığını seçin",
             "noProvidersAvailable": "Kullanılabilir sağlayıcı yok",
             "categories": {
                 "git": "Git",
@@ -13139,11 +13139,11 @@
                 "unableToSend": "Mesaj gönderilemedi."
             },
             "settingsModalTitle": "Work Ayarları",
-            "settingsModalDescription": "Bu iş için ayarları geçersiz kılın. Ayarlanmamış alanlar kullanıcı ayarlarınızdan devralır.",
+            "settingsModalDescription": "Bu Work için ayarları geçersiz kılın. Ayarlanmamış alanlar kullanıcı ayarlarınızdan devralır.",
             "inheritedFrom": "Devralınan: {value}",
             "inheritedSecret": "Devralınan: ••••••••",
             "resetToDefaults": "Varsayılana Sıfırla",
-            "resetConfirm": "Bu, tüm iş özel geçersiz kılmaları temizleyecektir. Ayarlar kullanıcı düzeyindeki değerlere geri dönecektir.",
+            "resetConfirm": "Bu, Work'e özel tüm geçersiz kılmaları temizleyecektir. Ayarlar kullanıcı düzeyindeki değerlere geri dönecektir.",
             "resetSuccess": "Ayarlar varsayılana sıfırlandı",
             "cancel": "İptal",
             "clickToConfigure": "Yapılandırmak için tıklayın",

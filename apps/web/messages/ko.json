@@ -8713,7 +8713,7 @@
                 },
                 "budgets": {
                     "title": "예산 및 사용량",
-                    "description": "이 워크의 월간 지출 한도를 설정하세요. 알림은 75%, 90%, 100%에서 발송되며, 100%에서는 초과 사용이 허용되지 않는 한 새 플러그인 호출이 차단됩니다.",
+                    "description": "이 Work의 월간 지출 한도를 설정하세요. 알림은 75%, 90%, 100%에서 발송되며, 100%에서는 초과 사용이 허용되지 않는 한 새 플러그인 호출이 차단됩니다.",
                     "periodLabel": "{period} · 지출 {spent}",
                     "globalCap": {
                         "heading": "전체 한도",
@@ -8742,7 +8742,7 @@
                         "pluginIdLabel": "플러그인",
                         "pluginIdPlaceholder": "예: openai",
                         "pluginSelectPlaceholder": "플러그인 선택…",
-                        "noEligiblePlugins": "플러그인별 한도를 설정하려면 이 워크에서 AI, 검색, 스크린샷 또는 콘텐츠 추출 플러그인을 활성화하세요.",
+                        "noEligiblePlugins": "플러그인별 한도를 설정하려면 이 Work에서 AI, 검색, 스크린샷 또는 콘텐츠 추출 플러그인을 활성화하세요.",
                         "allPluginsCapped": "대상 플러그인 모두에 이미 한도가 있습니다.",
                         "noMatchingPlugins": "이 검색과 일치하는 플러그인이 없습니다.",
                         "capLabel": "월간 한도({currency})",
@@ -8805,8 +8805,8 @@
                 "generalSettings": "일반 설정",
                 "appLauncher": {
                     "title": "앱 런처에 표시",
-                    "description": "이 워크의 라이브 주소를 멤버의 앱 런처에 표시합니다. 사이트를 공개하거나 누구에게도 접근 권한을 주지 않습니다.",
-                    "disabledNotLive": "이 워크에 라이브 주소가 있으면 사용할 수 있습니다.",
+                    "description": "이 Work의 라이브 주소를 멤버의 앱 런처에 표시합니다. 사이트를 공개하거나 누구에게도 접근 권한을 주지 않습니다.",
+                    "disabledNotLive": "이 Work에 라이브 주소가 있으면 사용할 수 있습니다.",
                     "viewerReadOnly": "편집자만 변경할 수 있습니다.",
                     "resetToDefault": "기본값으로 초기화",
                     "switchLabel": "앱 런처에 표시",
@@ -8826,25 +8826,25 @@
                 "customHeaderPlaceholder": "README 헤더에 사용자 지정 콘텐츠 추가",
                 "overwriteDefaultHeader": "기본 헤더 덮어쓰기",
                 "customFooter": "사용자 지정 푸터",
-                "cantDeleteWhileGenerating": "항목이 생성되는 동안 워크를 삭제할 수 없습니다.",
+                "cantDeleteWhileGenerating": "항목이 생성되는 동안 Work를 삭제할 수 없습니다.",
                 "customFooterPlaceholder": "README 푸터에 사용자 지정 콘텐츠 추가",
                 "overwriteDefaultFooter": "기본 푸터 덮어쓰기",
                 "dangerZone": "위험 구역",
                 "dangerTitle": "위험 구역",
-                "deleteWarning": "워크를 삭제하면 되돌릴 수 없습니다. 확실한지 확인하세요.",
-                "dangerDescription": "워크를 삭제하면 되돌릴 수 없습니다. 확실한지 확인하세요.",
+                "deleteWarning": "Work를 삭제하면 되돌릴 수 없습니다. 확실한지 확인하세요.",
+                "dangerDescription": "Work를 삭제하면 되돌릴 수 없습니다. 확실한지 확인하세요.",
                 "deleteOptions": "삭제할 항목 선택:",
                 "deleteDataRepository": "데이터 저장소 삭제",
                 "deleteDataRepositoryDescription": "GitHub에서 JSON 데이터 저장소 제거",
                 "deleteMarkdownRepository": "마크다운 저장소 삭제",
                 "deleteMarkdownRepositoryDescription": "README가 포함된 마크다운 저장소 제거",
                 "deleteWebsiteRepository": "Work 저장소 삭제",
-                "deleteWebsiteRepositoryDescription": "배포된 워크 저장소 제거",
+                "deleteWebsiteRepositoryDescription": "배포된 Work 저장소 제거",
                 "deleteConfirm": "정말 확실한가요?",
-                "deleteConfirmDetail": "이 작업은 취소할 수 없습니다. 워크와 선택된 저장소가 영구적으로 삭제됩니다.",
-                "confirmWorkName": "확인을 위해 워크 이름 입력",
+                "deleteConfirmDetail": "이 작업은 취소할 수 없습니다. Work와 선택된 저장소가 영구적으로 삭제됩니다.",
+                "confirmWorkName": "확인을 위해 Work 이름 입력",
                 "confirmWorkNameDescription": "삭제를 확인하려면 \"{name}\" 입력",
-                "deleteNameMismatch": "워크 이름이 일치하지 않습니다",
+                "deleteNameMismatch": "Work 이름이 일치하지 않습니다",
                 "deleteButton": "Work 삭제",
                 "deleteConfirmButton": "예, 삭제",
                 "deleteSuccess": "Work가 성공적으로 삭제되었습니다",
@@ -8857,7 +8857,7 @@
                 "updateFailed": "설정 업데이트 실패",
                 "deployProvider": {
                     "title": "배포 제공자",
-                    "description": "워크를 배포할 위치 선택",
+                    "description": "Work를 배포할 위치 선택",
                     "configure": "설정",
                     "ready": "배포 준비 완료",
                     "notConfigured": "설정되지 않음",
@@ -8894,7 +8894,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "관련성 평가",
-                            "description": "워크 주제와의 관련성에 따라 웹 페이지를 필터링하기 위한 추가 지침입니다.",
+                            "description": "Work 주제와의 관련성에 따라 웹 페이지를 필터링하기 위한 추가 지침입니다.",
                             "placeholder": "예: 오픈 소스 프로젝트에 중점을 둔 페이지만 포함..."
                         },
                         "itemGeneration": {
@@ -8945,7 +8945,7 @@
                 "communityPrUpdateFailed": "커뮤니티 PR 설정 업데이트 실패",
                 "websiteConfig": {
                     "title": "웹사이트 구성",
-                    "subtitle": "워크 웹사이트의 모양과 동작을 사용자 지정하세요",
+                    "subtitle": "Work 웹사이트의 모양과 동작을 사용자 지정하세요",
                     "loadFailed": "웹사이트 설정 로드 실패",
                     "saveSuccess": "웹사이트 설정이 성공적으로 저장되었습니다",
                     "saveFailed": "웹사이트 설정 저장 실패",
@@ -8966,7 +8966,7 @@
                         "siteUrl": {
                             "label": "사이트 URL",
                             "placeholder": "https://example.com",
-                            "helper": "회사 또는 워크 웹사이트의 URL"
+                            "helper": "회사 또는 Work 웹사이트의 URL"
                         },
                         "global": {
                             "title": "전역 기능",
@@ -9048,7 +9048,7 @@
                 },
                 "committer": {
                     "title": "Git 커미터",
-                    "description": "이 워크의 git 커밋에 대한 커미터 이름과 이메일을 재정의합니다. 사용자 수준 설정이나 계정 기본값을 사용하려면 비워 두세요.",
+                    "description": "이 Work의 git 커밋에 대한 커미터 이름과 이메일을 재정의합니다. 사용자 수준 설정이나 계정 기본값을 사용하려면 비워 두세요.",
                     "nameLabel": "커미터 이름",
                     "emailLabel": "커미터 이메일",
                     "save": "커미터 저장",
@@ -9091,7 +9091,7 @@
                 },
                 "providerRepoTitle": "{provider} 리포지토리",
                 "providerRepoEnableLabel": "{provider} 리포지토리 생성",
-                "providerRepoEnableDescription": "이 워크를 AI가 생성한 열람용 버전으로 {provider}에 게시됩니다. 배포되지 않으며 {provider}에서 바로 읽습니다.",
+                "providerRepoEnableDescription": "이 Work를 AI가 생성한 열람용 버전으로 {provider}에 게시됩니다. 배포되지 않으며 {provider}에서 바로 읽습니다.",
                 "providerRepoEnabled": "{provider} 리포지토리 생성을 켰습니다",
                 "providerRepoDisabled": "{provider} 리포지토리 생성을 껐습니다",
                 "providerRepoUpdateFailed": "리포지토리 설정을 업데이트하지 못했습니다",
@@ -9369,13 +9369,13 @@
                 },
                 "noProviderAlert": {
                     "title": "배포 제공자 없음",
-                    "description": "워크를 배포하려면 배포 제공자를 선택하세요.",
+                    "description": "Work를 배포하려면 배포 제공자를 선택하세요.",
                     "selectButton": "선택 & 계속",
                     "noProviders": "사용 가능한 배포 제공자가 없습니다. 먼저 배포 플러그인을 설치하세요."
                 },
                 "noTokenAlert": {
                     "title": "{provider} 토큰 필요",
-                    "description": "워크를 배포하려면 플러그인 설정에서 {provider} API 토큰을 구성해야 합니다.",
+                    "description": "Work를 배포하려면 플러그인 설정에서 {provider} API 토큰을 구성해야 합니다.",
                     "unknownProvider": "배포 제공자",
                     "configureButton": "플러그인 설정에서 구성",
                     "getTokenButton": "API 토큰 가져오기",
@@ -9384,18 +9384,18 @@
                         "step1": "'API 토큰 가져오기'를 클릭하여 제공자 대시보드를 열기",
                         "step2": "배포 권한이 있는 새 토큰 생성",
                         "step3": "플러그인 설정 > {provider}에서 {provider} API 토큰 구성",
-                        "step4": "여기로 돌아와 워크 배포"
+                        "step4": "여기로 돌아와 Work 배포"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "배포 사용 불가",
-                    "description": "워크 소유자가 배포를 구성하지 않았습니다. 워크 소유자에게 배포 설정을 요청하세요.",
+                    "description": "Work 소유자가 배포를 구성하지 않았습니다. Work 소유자에게 배포 설정을 요청하세요.",
                     "hint": "협력자로서, 소유자가 배포 제공자를 구성하면 배포를 시작할 수 있습니다."
                 },
                 "form": {
                     "deployment": {
                         "title": "Work 배포",
-                        "description": "워크 저장소를 배포하세요.",
+                        "description": "Work 저장소를 배포하세요.",
                         "deployButton": "{provider}로 배포",
                         "unknownProvider": "제공자",
                         "deployingButton": "배포 중...",
@@ -9403,7 +9403,7 @@
                         "successMessage": "웹사이트가 성공적으로 배포되었습니다!",
                         "teamSelection": {
                             "title": "팀 선택",
-                            "description": "이 워크를 배포할 팀을 선택하세요.",
+                            "description": "이 Work를 배포할 팀을 선택하세요.",
                             "label": "팀",
                             "placeholder": "팀 선택",
                             "confirmButton": "팀으로 배포",
@@ -9430,20 +9430,20 @@
                     },
                     "info": {
                         "deployInfo": "배포는 일반적으로 1-3분이 걸립니다. 완료되면 URL을 받게 됩니다.",
-                        "updateInfo": "업데이트는 다음 배포를 위해 워크 콘텐츠를 워크 저장소에 동기화합니다."
+                        "updateInfo": "업데이트는 다음 배포를 위해 Work 콘텐츠를 Work 저장소에 동기화합니다."
                     },
                     "websiteTemplate": {
                         "title": "자동 템플릿 업데이트",
-                        "description": "워크를 최신 템플릿 변경 사항과 자동으로 동기화하세요.",
+                        "description": "Work를 최신 템플릿 변경 사항과 자동으로 동기화하세요.",
                         "selectorLabel": "Work 템플릿",
                         "currentTemplateLabel": "현재 템플릿",
                         "unknownTemplate": "상속된 기본값",
-                        "currentHelperText": "선택된 템플릿은 워크 저장소가 어떻게 초기화되고 업데이트되는지를 제어합니다.",
-                        "switchHelperText": "새 템플릿을 적용하면 기존 워크 저장소가 이미 존재하는 경우 선택된 템플릿으로 재설정됩니다.",
-                        "switchAction": "워크 저장소에 템플릿 적용",
+                        "currentHelperText": "선택된 템플릿은 Work 저장소가 어떻게 초기화되고 업데이트되는지를 제어합니다.",
+                        "switchHelperText": "새 템플릿을 적용하면 기존 Work 저장소가 이미 존재하는 경우 선택된 템플릿으로 재설정됩니다.",
+                        "switchAction": "Work 저장소에 템플릿 적용",
                         "switchActionIdle": "템플릿이 최신 상태입니다",
-                        "switchConfirmTitle": "워크 템플릿을 전환하시겠습니까?",
-                        "switchConfirmDescription": "워크 저장소가 이미 존재하는 경우, 선택된 템플릿의 내용으로 대체됩니다. 해당 저장소의 사용자 정의 코드는 손실됩니다.",
+                        "switchConfirmTitle": "Work 템플릿을 전환하시겠습니까?",
+                        "switchConfirmDescription": "Work 저장소가 이미 존재하는 경우, 선택된 템플릿의 내용으로 대체됩니다. 해당 저장소의 사용자 정의 코드는 손실됩니다.",
                         "switchConfirmButton": "템플릿 전환",
                         "switchCancel": "취소",
                         "autoUpdate": "자동 업데이트",
@@ -9451,7 +9451,7 @@
                         "useBeta": "템플릿 베타 버전 사용",
                         "useBetaDescription": "안정적인 main 브랜치 대신 stage 브랜치를 사용",
                         "redeploy": "템플릿 업데이트 후 다시 배포",
-                        "redeployDescription": "켜면 템플릿이 업데이트될 때마다 이 사이트를 다시 배포합니다. 다시 배포하면 GitHub 호출이 발생하며, 소유자 GitHub 계정의 시간당 한도에 포함됩니다. 꺼져 있는 동안에는 다음 배포 때 새 템플릿이 사이트에 적용됩니다.",
+                        "redeployDescription": "켜면 템플릿이 업데이트될 때마다 이 사이트를 다시 배포합니다. 다시 배포하면 GitHub 호출이 발생하며, Work 소유자 GitHub 계정의 시간당 한도에 포함됩니다. 꺼져 있는 동안에는 다음 배포 때 새 템플릿이 사이트에 적용됩니다.",
                         "lastUpdated": "마지막 업데이트",
                         "lastChecked": "마지막 확인",
                         "lastError": "마지막 오류",
@@ -10546,7 +10546,7 @@
                     "saveFailed": "대상을 저장할 수 없습니다: {reason}",
                     "changeNote": "대상을 변경해도 이미 실행 중인 항목은 제거되지 않습니다.",
                     "routeUnavailable": "이 인스턴스에서는 아직 대상을 변경할 수 없습니다.",
-                    "ownerOnly": "앱이 실행되는 위치를 변경하거나 새 클러스터를 연결하는 것은 워크 소유자만 할 수 있습니다."
+                    "ownerOnly": "앱이 실행되는 위치를 변경하거나 새 클러스터를 연결하는 것은 Work 소유자만 할 수 있습니다."
                 },
                 "connect": {
                     "title": "클러스터 연결",
@@ -10588,7 +10588,7 @@
                     "saveBlocked": "필요한 모든 권한으로 검사를 통과하면 저장할 수 있습니다.",
                     "saved": "클러스터가 연결되었습니다.",
                     "saveFailed": "클러스터 연결을 저장할 수 없습니다: {reason}",
-                    "ownerOnly": "클러스터를 연결하거나 컨텍스트를 변경하는 것은 워크 소유자만 할 수 있습니다."
+                    "ownerOnly": "클러스터를 연결하거나 컨텍스트를 변경하는 것은 Work 소유자만 할 수 있습니다."
                 },
                 "check": {
                     "ok": "연결됨",
@@ -10731,7 +10731,7 @@
                         "remove": "제거를 요청했습니다.",
                         "cancelDeploy": "취소를 요청했습니다."
                     },
-                    "deleteDataOwnerOnly": "저장된 데이터는 워크 소유자만 삭제할 수 있습니다."
+                    "deleteDataOwnerOnly": "저장된 데이터는 Work 소유자만 삭제할 수 있습니다."
                 },
                 "environment": {
                     "title": "환경",
@@ -10873,7 +10873,7 @@
                         "requested": "{kind} 데이터를 삭제하는 중입니다.",
                         "failed": "데이터를 삭제할 수 없습니다. {reason}"
                     },
-                    "deleteDataOwnerOnly": "이 데이터는 워크 소유자만 삭제할 수 있습니다.",
+                    "deleteDataOwnerOnly": "이 데이터는 Work 소유자만 삭제할 수 있습니다.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -10902,8 +10902,8 @@
                         }
                     }
                 },
-                "ownerRequired": "워크 소유자만 이 작업을 할 수 있습니다.",
-                "ownerConfirmCluster": "다른 멤버가 이 클러스터 연결을 저장했으므로, 워크 소유자가 한 번 배포해 확인해야 합니다.",
+                "ownerRequired": "Work 소유자만 이 작업을 할 수 있습니다.",
+                "ownerConfirmCluster": "다른 멤버가 이 클러스터 연결을 저장했으므로, Work 소유자가 한 번 배포해 확인해야 합니다.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -13101,7 +13101,7 @@
         },
         "workPlugins": {
             "title": "Work 플러그인",
-            "subtitle": "이 워크에 대한 플러그인 구성",
+            "subtitle": "이 Work에 대한 플러그인 구성",
             "active": "활성",
             "enable": "활성화",
             "disable": "비활성화",
@@ -13120,7 +13120,7 @@
             "noPlugins": "사용 가능한 플러그인이 없습니다",
             "showAllPlugins": "모든 플러그인 표시",
             "capabilityProviders": "기능 제공자",
-            "capabilityProvidersDescription": "이 워크에 대한 각 기능을 어떤 플러그인이 제공할지 선택하세요",
+            "capabilityProvidersDescription": "이 Work에 대한 각 기능을 어떤 플러그인이 제공할지 선택하세요",
             "noProvidersAvailable": "사용 가능한 제공자가 없습니다",
             "categories": {
                 "git": "Git",
@@ -13139,11 +13139,11 @@
                 "unableToSend": "메시지 보내기 불가."
             },
             "settingsModalTitle": "Work 설정",
-            "settingsModalDescription": "이 워크에 대한 설정 재정의. 설정되지 않은 필드는 사용자 설정을 상속합니다.",
+            "settingsModalDescription": "이 Work에 대한 설정 재정의. 설정되지 않은 필드는 사용자 설정을 상속합니다.",
             "inheritedFrom": "상속됨: {value}",
             "inheritedSecret": "상속됨: ••••••••",
             "resetToDefaults": "기본값으로 재설정",
-            "resetConfirm": "이 작업은 모든 워크별 재정의를 지웁니다. 설정은 사용자 수준 값으로 되돌아갑니다.",
+            "resetConfirm": "이 작업은 모든 Work별 재정의를 지웁니다. 설정은 사용자 수준 값으로 되돌아갑니다.",
             "resetSuccess": "설정이 기본값으로 재설정되었습니다",
             "cancel": "취소",
             "clickToConfigure": "구성 클릭",

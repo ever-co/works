@@ -8713,7 +8713,7 @@
                 },
                 "budgets": {
                     "title": "予算と使用量",
-                    "description": "このワークの月間支出上限を設定します。アラートは 75%、90%、100% で送信されます。100% に達すると、超過が許可されていない限り新しいプラグイン呼び出しはブロックされます。",
+                    "description": "この Work の月間支出上限を設定します。アラートは 75%、90%、100% で送信されます。100% に達すると、超過が許可されていない限り新しいプラグイン呼び出しはブロックされます。",
                     "periodLabel": "{period} · 支出 {spent}",
                     "globalCap": {
                         "heading": "全体の上限",
@@ -8742,7 +8742,7 @@
                         "pluginIdLabel": "プラグイン",
                         "pluginIdPlaceholder": "例: openai",
                         "pluginSelectPlaceholder": "プラグインを選択…",
-                        "noEligiblePlugins": "プラグインごとの上限を設定するには、このワークで AI、検索、スクリーンショット、またはコンテンツ抽出のプラグインを有効にしてください。",
+                        "noEligiblePlugins": "プラグインごとの上限を設定するには、この Work で AI、検索、スクリーンショット、またはコンテンツ抽出のプラグインを有効にしてください。",
                         "allPluginsCapped": "対象のプラグインにはすべて上限が設定済みです。",
                         "noMatchingPlugins": "この検索に一致するプラグインはありません。",
                         "capLabel": "月間上限 ({currency})",
@@ -8805,8 +8805,8 @@
                 "generalSettings": "一般設定",
                 "appLauncher": {
                     "title": "アプリランチャーに表示",
-                    "description": "このワークの公開アドレスをメンバーのアプリランチャーに表示します。サイトが公開されたり、誰かにアクセス権が付与されたりすることはありません。",
-                    "disabledNotLive": "このワークに公開アドレスが設定されると利用できます。",
+                    "description": "この Work の公開アドレスをメンバーのアプリランチャーに表示します。サイトが公開されたり、誰かにアクセス権が付与されたりすることはありません。",
+                    "disabledNotLive": "この Work に公開アドレスが設定されると利用できます。",
                     "viewerReadOnly": "変更できるのは編集者のみです。",
                     "resetToDefault": "既定値に戻す",
                     "switchLabel": "アプリランチャーに表示",
@@ -8826,25 +8826,25 @@
                 "customHeaderPlaceholder": "README ヘッダーにカスタム コンテンツを追加",
                 "overwriteDefaultHeader": "デフォルト ヘッダーを上書き",
                 "customFooter": "カスタム フッター",
-                "cantDeleteWhileGenerating": "アイテムが生成中はワークを削除できません。",
+                "cantDeleteWhileGenerating": "アイテムが生成中は Work を削除できません。",
                 "customFooterPlaceholder": "README フッターにカスタム コンテンツを追加",
                 "overwriteDefaultFooter": "デフォルト フッターを上書き",
                 "dangerZone": "危険領域",
                 "dangerTitle": "危険領域",
-                "deleteWarning": "ワークを削除すると元に戻せません。確実に実行してください。",
-                "dangerDescription": "ワークを削除すると元に戻せません。確実に実行してください。",
+                "deleteWarning": "Work を削除すると元に戻せません。確実に実行してください。",
+                "dangerDescription": "Work を削除すると元に戻せません。確実に実行してください。",
                 "deleteOptions": "削除するものを選択：",
                 "deleteDataRepository": "データ リポジトリを削除",
                 "deleteDataRepositoryDescription": "GitHub から JSON データ リポジトリを削除",
                 "deleteMarkdownRepository": "Markdown リポジトリを削除",
                 "deleteMarkdownRepositoryDescription": "README を含む Markdown リポジトリを削除",
                 "deleteWebsiteRepository": "Work リポジトリを削除",
-                "deleteWebsiteRepositoryDescription": "デプロイされたワーク リポジトリを削除",
+                "deleteWebsiteRepositoryDescription": "デプロイされた Work リポジトリを削除",
                 "deleteConfirm": "本当に削除しますか？",
-                "deleteConfirmDetail": "この操作は元に戻せません。ワークと選択したリポジトリが永久に削除されます。",
-                "confirmWorkName": "削除確認のためワーク名を入力",
+                "deleteConfirmDetail": "この操作は元に戻せません。Work と選択したリポジトリが永久に削除されます。",
+                "confirmWorkName": "削除確認のため Work 名を入力",
                 "confirmWorkNameDescription": "削除を確認するには「{name}」と入力してください",
-                "deleteNameMismatch": "ワーク名が一致しません",
+                "deleteNameMismatch": "Work 名が一致しません",
                 "deleteButton": "Work を削除",
                 "deleteConfirmButton": "はい、削除",
                 "deleteSuccess": "Work が正常に削除されました",
@@ -8857,7 +8857,7 @@
                 "updateFailed": "設定の更新に失敗しました",
                 "deployProvider": {
                     "title": "デプロイ プロバイダー",
-                    "description": "ワークをデプロイする場所を選択",
+                    "description": "Work をデプロイする場所を選択",
                     "configure": "設定",
                     "ready": "デプロイの準備完了",
                     "notConfigured": "未設定",
@@ -8894,7 +8894,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "関連性評価",
-                            "description": "ワーク トピックとの関連性でウェブページをフィルタリングするための追加指示。",
+                            "description": "Work のトピックとの関連性でウェブページをフィルタリングするための追加指示。",
                             "placeholder": "例: オープンソース プロジェクトに焦点を当てたページのみを含める..."
                         },
                         "itemGeneration": {
@@ -8945,7 +8945,7 @@
                 "communityPrUpdateFailed": "コミュニティ PR 設定の更新に失敗しました",
                 "websiteConfig": {
                     "title": "ウェブサイト設定",
-                    "subtitle": "ワーク ウェブサイトの外観と動作をカスタマイズ",
+                    "subtitle": "Work のウェブサイトの外観と動作をカスタマイズ",
                     "loadFailed": "ウェブサイト設定の読み込みに失敗しました",
                     "saveSuccess": "ウェブサイト設定が正常に保存されました",
                     "saveFailed": "ウェブサイト設定の保存に失敗しました",
@@ -8966,7 +8966,7 @@
                         "siteUrl": {
                             "label": "サイト URL",
                             "placeholder": "https://example.com",
-                            "helper": "会社またはワーク ウェブサイトの URL"
+                            "helper": "会社または Work のウェブサイトの URL"
                         },
                         "global": {
                             "title": "グローバル機能",
@@ -9048,7 +9048,7 @@
                 },
                 "committer": {
                     "title": "Git コミッター",
-                    "description": "このワークの git コミットでコミッター名とメールを上書き。ユーザー設定またはアカウント デフォルトを使用する場合は空のままに。",
+                    "description": "この Work の git コミットでコミッター名とメールを上書き。ユーザー設定またはアカウント デフォルトを使用する場合は空のままに。",
                     "nameLabel": "コミッター名",
                     "emailLabel": "コミッター メール",
                     "save": "コミッターを保存",
@@ -9091,7 +9091,7 @@
                 },
                 "providerRepoTitle": "{provider} リポジトリ",
                 "providerRepoEnableLabel": "{provider} リポジトリを生成する",
-                "providerRepoEnableDescription": "このワークを AI が生成した閲覧用のバージョンで、{provider} に公開されます。デプロイはされず、{provider} 上で直接読まれます。",
+                "providerRepoEnableDescription": "この Work を AI が生成した閲覧用のバージョンで、{provider} に公開されます。デプロイはされず、{provider} 上で直接読まれます。",
                 "providerRepoEnabled": "{provider} リポジトリの生成を有効にしました",
                 "providerRepoDisabled": "{provider} リポジトリの生成を無効にしました",
                 "providerRepoUpdateFailed": "リポジトリ設定を更新できませんでした",
@@ -9369,13 +9369,13 @@
                 },
                 "noProviderAlert": {
                     "title": "デプロイプロバイダーがありません",
-                    "description": "ワークをデプロイするには、デプロイプロバイダーを選択してください。",
+                    "description": "Work をデプロイするには、デプロイプロバイダーを選択してください。",
                     "selectButton": "選択して続行",
                     "noProviders": "利用可能なデプロイプロバイダーがありません。まずデプロイプラグインをインストールしてください。"
                 },
                 "noTokenAlert": {
                     "title": "{provider} トークンが必要です",
-                    "description": "ワークをデプロイするには、プラグイン設定で {provider} API トークンを設定する必要があります。",
+                    "description": "Work をデプロイするには、プラグイン設定で {provider} API トークンを設定する必要があります。",
                     "unknownProvider": "デプロイプロバイダー",
                     "configureButton": "プラグイン設定で設定",
                     "getTokenButton": "API トークンを取得",
@@ -9384,18 +9384,18 @@
                         "step1": "「API トークンを取得」をクリックしてプロバイダーダッシュボードを開きます",
                         "step2": "デプロイ権限を持つ新しいトークンを作成します",
                         "step3": "プラグイン設定 > {provider} で {provider} API トークンを設定します",
-                        "step4": "ここに戻ってワークをデプロイします"
+                        "step4": "ここに戻って Work をデプロイします"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "デプロイが利用できません",
-                    "description": "ワークオーナーがデプロイを設定していません。ワークオーナーにデプロイの設定を依頼してください。",
+                    "description": "Work オーナーがデプロイを設定していません。Work オーナーにデプロイの設定を依頼してください。",
                     "hint": "コラボレーターとして、オーナーがデプロイプロバイダーを設定したら、デプロイをトリガーできます。"
                 },
                 "form": {
                     "deployment": {
                         "title": "Work をデプロイ",
-                        "description": "ワークリポジトリをデプロイします。",
+                        "description": "Work リポジトリをデプロイします。",
                         "deployButton": "{provider} にデプロイ",
                         "unknownProvider": "プロバイダー",
                         "deployingButton": "デプロイ中...",
@@ -9403,7 +9403,7 @@
                         "successMessage": "ウェブサイトが正常にデプロイされました！",
                         "teamSelection": {
                             "title": "チームを選択",
-                            "description": "このワークをデプロイするチームを選択してください。",
+                            "description": "この Work をデプロイするチームを選択してください。",
                             "label": "チーム",
                             "placeholder": "チームを選択",
                             "confirmButton": "チームにデプロイ",
@@ -9430,20 +9430,20 @@
                     },
                     "info": {
                         "deployInfo": "デプロイには通常1〜3分かかります。完了したらURLが通知されます。",
-                        "updateInfo": "更新により、ワークのコンテンツが次のデプロイのためにワークリポジトリに同期されます。"
+                        "updateInfo": "更新により、Work のコンテンツが次のデプロイのために Work リポジトリに同期されます。"
                     },
                     "websiteTemplate": {
                         "title": "自動テンプレート更新",
-                        "description": "ワークを最新のテンプレート変更と自動的に同期します。",
+                        "description": "Work を最新のテンプレート変更と自動的に同期します。",
                         "selectorLabel": "Work テンプレート",
                         "currentTemplateLabel": "現在のテンプレート",
                         "unknownTemplate": "継承されたデフォルト",
-                        "currentHelperText": "選択されたテンプレートは、ワークリポジトリの初期化と更新方法を制御します。",
-                        "switchHelperText": "新しいテンプレートを適用すると、既存のワークリポジトリが選択されたテンプレートからリセットされます（すでに存在する場合）。",
-                        "switchAction": "ワークリポジトリにテンプレートを適用",
+                        "currentHelperText": "選択されたテンプレートは、Work リポジトリの初期化と更新方法を制御します。",
+                        "switchHelperText": "新しいテンプレートを適用すると、既存の Work リポジトリが選択されたテンプレートからリセットされます（すでに存在する場合）。",
+                        "switchAction": "Work リポジトリにテンプレートを適用",
                         "switchActionIdle": "テンプレートは最新です",
-                        "switchConfirmTitle": "ワークテンプレートを切り替えますか？",
-                        "switchConfirmDescription": "ワークリポジトリが既に存在する場合、その内容は選択されたテンプレートから置き換えられます。そのリポジトリ内のカスタムコードはすべて失われます。",
+                        "switchConfirmTitle": "Work テンプレートを切り替えますか？",
+                        "switchConfirmDescription": "Work リポジトリが既に存在する場合、その内容は選択されたテンプレートから置き換えられます。そのリポジトリ内のカスタムコードはすべて失われます。",
                         "switchConfirmButton": "テンプレートを切り替える",
                         "switchCancel": "キャンセル",
                         "autoUpdate": "自動更新",
@@ -9451,7 +9451,7 @@
                         "useBeta": "テンプレートのベータ版を使用",
                         "useBetaDescription": "安定したメインbranchの代わりにstage branchを使用します。",
                         "redeploy": "テンプレート更新後に再デプロイ",
-                        "redeployDescription": "オンにすると、テンプレートが更新されるたびにこのサイトを再デプロイします。再デプロイではGitHubへの呼び出しが発生し、所有者のGitHubアカウントの1時間あたりの上限に加算されます。オフの間は、次回のデプロイ時に新しいテンプレートがサイトに反映されます。",
+                        "redeployDescription": "オンにすると、テンプレートが更新されるたびにこのサイトを再デプロイします。再デプロイではGitHubへの呼び出しが発生し、Work オーナーのGitHubアカウントの1時間あたりの上限に加算されます。オフの間は、次回のデプロイ時に新しいテンプレートがサイトに反映されます。",
                         "lastUpdated": "最終更新",
                         "lastChecked": "最終チェック",
                         "lastError": "最終エラー",
@@ -10546,7 +10546,7 @@
                     "saveFailed": "ターゲットを保存できませんでした: {reason}",
                     "changeNote": "ターゲットを変更しても、すでに実行中のものは削除されません。",
                     "routeUnavailable": "このインスタンスではまだターゲットを変更できません。",
-                    "ownerOnly": "アプリの実行先の変更や新しいクラスターの接続は、ワークオーナーのみが行えます。"
+                    "ownerOnly": "アプリの実行先の変更や新しいクラスターの接続は、Work オーナーのみが行えます。"
                 },
                 "connect": {
                     "title": "クラスターを接続",
@@ -10588,7 +10588,7 @@
                     "saveBlocked": "必要な権限がすべて揃った状態で確認に合格すると、保存できます。",
                     "saved": "クラスターを接続しました。",
                     "saveFailed": "クラスター接続を保存できませんでした: {reason}",
-                    "ownerOnly": "クラスターの接続やコンテキストの変更は、ワークオーナーのみが行えます。"
+                    "ownerOnly": "クラスターの接続やコンテキストの変更は、Work オーナーのみが行えます。"
                 },
                 "check": {
                     "ok": "接続済み",
@@ -10731,7 +10731,7 @@
                         "remove": "削除をリクエストしました。",
                         "cancelDeploy": "キャンセルをリクエストしました。"
                     },
-                    "deleteDataOwnerOnly": "保存データを削除できるのはワークオーナーのみです。"
+                    "deleteDataOwnerOnly": "保存データを削除できるのは Work オーナーのみです。"
                 },
                 "environment": {
                     "title": "環境",
@@ -10873,7 +10873,7 @@
                         "requested": "{kind} のデータを削除しています。",
                         "failed": "データを削除できませんでした。{reason}"
                     },
-                    "deleteDataOwnerOnly": "このデータを削除できるのはワークオーナーのみです。",
+                    "deleteDataOwnerOnly": "このデータを削除できるのは Work オーナーのみです。",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -10902,8 +10902,8 @@
                         }
                     }
                 },
-                "ownerRequired": "この操作はワークオーナーのみが行えます。",
-                "ownerConfirmCluster": "このクラスター接続は別のメンバーが保存したため、確認するにはワークオーナーが一度デプロイする必要があります。",
+                "ownerRequired": "この操作は Work オーナーのみが行えます。",
+                "ownerConfirmCluster": "このクラスター接続は別のメンバーが保存したため、確認するには Work オーナーが一度デプロイする必要があります。",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -13101,7 +13101,7 @@
         },
         "workPlugins": {
             "title": "Work プラグイン",
-            "subtitle": "このワークのプラグインを設定",
+            "subtitle": "この Work のプラグインを設定",
             "active": "アクティブ",
             "enable": "有効化",
             "disable": "無効化",
@@ -13120,7 +13120,7 @@
             "noPlugins": "利用可能なプラグインがありません",
             "showAllPlugins": "すべてのプラグインを表示",
             "capabilityProviders": "機能プロバイダー",
-            "capabilityProvidersDescription": "このワークの各機能を提供するプラグインを選択",
+            "capabilityProvidersDescription": "この Work の各機能を提供するプラグインを選択",
             "noProvidersAvailable": "利用可能なプロバイダーがありません",
             "categories": {
                 "git": "Git",
@@ -13139,11 +13139,11 @@
                 "unableToSend": "メッセージの送信ができません。"
             },
             "settingsModalTitle": "Work 設定",
-            "settingsModalDescription": "このワークの設定を上書きします。未設定のフィールドはユーザー設定から継承されます。",
+            "settingsModalDescription": "この Work の設定を上書きします。未設定のフィールドはユーザー設定から継承されます。",
             "inheritedFrom": "継承元: {value}",
             "inheritedSecret": "継承元: ••••••••",
             "resetToDefaults": "既定値にリセット",
-            "resetConfirm": "これにより、すべてのワーク固有の上書きがクリアされます。設定はユーザー レベルの値に戻ります。",
+            "resetConfirm": "これにより、すべての Work 固有の上書きがクリアされます。設定はユーザー レベルの値に戻ります。",
             "resetSuccess": "設定を既定値にリセットしました",
             "cancel": "キャンセル",
             "clickToConfigure": "構成するためにクリック",

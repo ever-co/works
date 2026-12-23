@@ -8713,7 +8713,7 @@
                 },
                 "budgets": {
                     "title": "Budżety i użycie",
-                    "description": "Ustaw miesięczne limity wydatków dla tej pracy. Alerty są wysyłane przy 75%, 90% i 100%; przy 100% nowe wywołania wtyczek są blokowane, chyba że przekroczenie jest dozwolone.",
+                    "description": "Ustaw miesięczne limity wydatków dla tego Work. Alerty są wysyłane przy 75%, 90% i 100%; przy 100% nowe wywołania wtyczek są blokowane, chyba że przekroczenie jest dozwolone.",
                     "periodLabel": "{period} · wydano {spent}",
                     "globalCap": {
                         "heading": "Limit globalny",
@@ -8742,7 +8742,7 @@
                         "pluginIdLabel": "Wtyczka",
                         "pluginIdPlaceholder": "np. openai",
                         "pluginSelectPlaceholder": "Wybierz wtyczkę…",
-                        "noEligiblePlugins": "Włącz wtyczkę AI, wyszukiwania, zrzutów ekranu lub ekstrakcji treści dla tej pracy, aby ustawić limit dla wtyczki.",
+                        "noEligiblePlugins": "Włącz wtyczkę AI, wyszukiwania, zrzutów ekranu lub ekstrakcji treści dla tego Work, aby ustawić limit dla wtyczki.",
                         "allPluginsCapped": "Wszystkie kwalifikujące się wtyczki mają już limit.",
                         "noMatchingPlugins": "Żadna wtyczka nie pasuje do tego wyszukiwania.",
                         "capLabel": "Limit miesięczny ({currency})",
@@ -8805,8 +8805,8 @@
                 "generalSettings": "Ustawienia ogólne",
                 "appLauncher": {
                     "title": "Pokaż w Programie uruchamiającym aplikacje",
-                    "description": "Dodaje aktywny adres tej Pracy do Programu uruchamiającego aplikacje u członków. Nie publikuje strony ani nie przyznaje nikomu dostępu.",
-                    "disabledNotLive": "Dostępne, gdy ta Praca będzie miała aktywny adres.",
+                    "description": "Dodaje aktywny adres tego Work do Programu uruchamiającego aplikacje u członków. Nie publikuje strony ani nie przyznaje nikomu dostępu.",
+                    "disabledNotLive": "Dostępne, gdy ten Work będzie miał aktywny adres.",
                     "viewerReadOnly": "Tylko redaktorzy mogą to zmienić.",
                     "resetToDefault": "Przywróć domyślne",
                     "switchLabel": "Pokaż w Programie uruchamiającym aplikacje",
@@ -8826,25 +8826,25 @@
                 "customHeaderPlaceholder": "Dodaj niestandardową zawartość do nagłówka README",
                 "overwriteDefaultHeader": "Nadpisz domyślny nagłówek",
                 "customFooter": "Niestandardowa stopka",
-                "cantDeleteWhileGenerating": "Nie można usunąć pracy podczas generowania elementów.",
+                "cantDeleteWhileGenerating": "Nie można usunąć Work podczas generowania elementów.",
                 "customFooterPlaceholder": "Dodaj niestandardową zawartość do stopki README",
                 "overwriteDefaultFooter": "Nadpisz domyślną stopkę",
                 "dangerZone": "Strefa niebezpieczeństwa",
                 "dangerTitle": "Strefa niebezpieczeństwa",
-                "deleteWarning": "Po usunięciu pracy nie ma powrotu. Upewnij się.",
-                "dangerDescription": "Po usunięciu pracy nie ma powrotu. Upewnij się.",
+                "deleteWarning": "Po usunięciu Work nie ma powrotu. Upewnij się.",
+                "dangerDescription": "Po usunięciu Work nie ma powrotu. Upewnij się.",
                 "deleteOptions": "Wybierz, co usunąć:",
                 "deleteDataRepository": "Usuń repozytorium danych",
                 "deleteDataRepositoryDescription": "Usuń repozytorium danych JSON z GitHub",
                 "deleteMarkdownRepository": "Usuń repozytorium markdown",
                 "deleteMarkdownRepositoryDescription": "Usuń repozytorium markdown zawierające README",
                 "deleteWebsiteRepository": "Usuń repozytorium Work",
-                "deleteWebsiteRepositoryDescription": "Usuń wdrożone repozytorium Pracy",
+                "deleteWebsiteRepositoryDescription": "Usuń wdrożone repozytorium Work",
                 "deleteConfirm": "Czy na pewno?",
-                "deleteConfirmDetail": "Ta akcja jest nieodwracalna. Praca i wybrane repozytoria zostaną trwale usunięte.",
-                "confirmWorkName": "Wpisz nazwę pracy, aby potwierdzić",
+                "deleteConfirmDetail": "Ta akcja jest nieodwracalna. Work i wybrane repozytoria zostaną trwale usunięte.",
+                "confirmWorkName": "Wpisz nazwę Work, aby potwierdzić",
                 "confirmWorkNameDescription": "Wpisz \"{name}\", aby potwierdzić usunięcie",
-                "deleteNameMismatch": "Nazwa pracy nie pasuje",
+                "deleteNameMismatch": "Nazwa Work nie pasuje",
                 "deleteButton": "Usuń Work",
                 "deleteConfirmButton": "Tak, usuń",
                 "deleteSuccess": "Work usunięty pomyślnie",
@@ -8857,7 +8857,7 @@
                 "updateFailed": "Nie udało się zaktualizować ustawień",
                 "deployProvider": {
                     "title": "Dostawca wdrożenia",
-                    "description": "Wybierz, gdzie wdrożyć swoją Pracę",
+                    "description": "Wybierz, gdzie wdrożyć swój Work",
                     "configure": "Konfiguruj",
                     "ready": "Gotowy do wdrożenia",
                     "notConfigured": "Nieskonfigurowany",
@@ -8894,7 +8894,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "Ocena trafności",
-                            "description": "Dodatkowe instrukcje do filtrowania stron internetowych pod kątem trafności do tematu pracy.",
+                            "description": "Dodatkowe instrukcje do filtrowania stron internetowych pod kątem trafności do tematu Twojego Work.",
                             "placeholder": "np. Dołącz tylko strony skupiające się na projektach open-source..."
                         },
                         "itemGeneration": {
@@ -8945,7 +8945,7 @@
                 "communityPrUpdateFailed": "Nie udało się zaktualizować ustawień PR społeczności",
                 "websiteConfig": {
                     "title": "Konfiguracja strony internetowej",
-                    "subtitle": "Dostosuj wygląd i zachowanie strony pracy",
+                    "subtitle": "Dostosuj wygląd i zachowanie strony swojego Work",
                     "loadFailed": "Nie udało się załadować ustawień strony",
                     "saveSuccess": "Ustawienia strony zapisane pomyślnie",
                     "saveFailed": "Nie udało się zapisać ustawień strony",
@@ -8966,7 +8966,7 @@
                         "siteUrl": {
                             "label": "URL strony",
                             "placeholder": "https://example.com",
-                            "helper": "URL Twojej firmy lub strony pracy"
+                            "helper": "URL strony Twojej firmy lub Work"
                         },
                         "global": {
                             "title": "Funkcje globalne",
@@ -9048,7 +9048,7 @@
                 },
                 "committer": {
                     "title": "Autor komita Git",
-                    "description": "Nadpisz nazwę i e-mail autora komita dla komitów Git w tej pracy. Pozostaw puste, aby użyć ustawień użytkownika lub domyślnych konta.",
+                    "description": "Nadpisz nazwę i e-mail autora komita dla komitów Git w tym Work. Pozostaw puste, aby użyć ustawień użytkownika lub domyślnych konta.",
                     "nameLabel": "Nazwa autora",
                     "emailLabel": "E-mail autora",
                     "save": "Zapisz autora",
@@ -9091,7 +9091,7 @@
                 },
                 "providerRepoTitle": "Repozytorium {provider}",
                 "providerRepoEnableLabel": "Generuj repozytorium {provider}",
-                "providerRepoEnableDescription": "Wygenerowana przez AI, czytelna wersja tej Pracy publikowana w {provider}. Nigdy nie jest wdrażana — czyta się ją bezpośrednio w {provider}.",
+                "providerRepoEnableDescription": "Wygenerowana przez AI, czytelna wersja tego Work publikowana w {provider}. Nigdy nie jest wdrażana — czyta się ją bezpośrednio w {provider}.",
                 "providerRepoEnabled": "Generowanie repozytorium {provider} włączone",
                 "providerRepoDisabled": "Generowanie repozytorium {provider} wyłączone",
                 "providerRepoUpdateFailed": "Nie udało się zaktualizować ustawienia repozytorium",
@@ -9369,13 +9369,13 @@
                 },
                 "noProviderAlert": {
                     "title": "Brak dostawcy wdrożenia",
-                    "description": "Wybierz dostawcę wdrożenia, aby wdrożyć swoją Pracę.",
+                    "description": "Wybierz dostawcę wdrożenia, aby wdrożyć swój Work.",
                     "selectButton": "Wybierz i kontynuuj",
                     "noProviders": "Brak dostępnych dostawców wdrożenia. Najpierw zainstaluj wtyczkę wdrożenia"
                 },
                 "noTokenAlert": {
                     "title": "{provider} Token wymagany",
-                    "description": "Aby wdrożyć pracę, musisz skonfigurować token API {provider} w Ustawieniach wtyczek.",
+                    "description": "Aby wdrożyć swój Work, musisz skonfigurować token API {provider} w Ustawieniach wtyczek.",
                     "unknownProvider": "Dostawca wdrożenia",
                     "configureButton": "Konfiguruj w ustawieniach wtyczek",
                     "getTokenButton": "Pobierz token API",
@@ -9384,18 +9384,18 @@
                         "step1": "Kliknij „Pobierz token API”, aby otworzyć panel dostawcy",
                         "step2": "Utwórz nowy token z uprawnieniami do wdrożenia",
                         "step3": "Skonfiguruj token API {provider} w Ustawieniach wtyczek > {provider}",
-                        "step4": "Wróć tutaj, aby wdrożyć pracę"
+                        "step4": "Wróć tutaj, aby wdrożyć swój Work"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "Wdrożenie niedostępne",
-                    "description": "Właściciel pracy nie skonfigurował wdrożenia. Skontaktuj się z właścicielem pracy, aby skonfigurować wdrożenie.",
+                    "description": "Właściciel Work nie skonfigurował wdrożenia. Skontaktuj się z właścicielem Work, aby skonfigurować wdrożenie.",
                     "hint": "Jako współpracownik możesz uruchamiać wdrożenia, gdy właściciel skonfiguruje dostawcę wdrożenia"
                 },
                 "form": {
                     "deployment": {
                         "title": "Wdróż Work",
-                        "description": "Wdróż repozytorium swojej Pracy.",
+                        "description": "Wdróż repozytorium swojego Work.",
                         "deployButton": "Wdróż do {provider}",
                         "unknownProvider": "Dostawca",
                         "deployingButton": "Wdróż...",
@@ -9403,7 +9403,7 @@
                         "successMessage": "Twoja strona została pomyślnie wdrożona!",
                         "teamSelection": {
                             "title": "Wybierz zespół",
-                            "description": "Wybierz zespół, do którego wdrożyć tę pracę.",
+                            "description": "Wybierz zespół, do którego wdrożyć ten Work.",
                             "label": "Zespół",
                             "placeholder": "Wybierz zespół",
                             "confirmButton": "Wdróż do zespołu",
@@ -9430,20 +9430,20 @@
                     },
                     "info": {
                         "deployInfo": "Wdrożenie zazwyczaj trwa 1-3 minuty. Otrzymasz URL po zakończeniu.",
-                        "updateInfo": "Aktualizacje synchronizują treść Twojej Pracy z repozytorium Pracy na potrzeby następnego wdrożenia."
+                        "updateInfo": "Aktualizacje synchronizują treść Twojego Work z repozytorium Work na potrzeby następnego wdrożenia."
                     },
                     "websiteTemplate": {
                         "title": "Automatyczne aktualizacje szablonu",
-                        "description": "Utrzymuj swoją Pracę automatycznie zsynchronizowaną z najnowszymi zmianami szablonu.",
+                        "description": "Utrzymuj swój Work automatycznie zsynchronizowany z najnowszymi zmianami szablonu.",
                         "selectorLabel": "Szablon Work",
                         "currentTemplateLabel": "Bieżący szablon",
                         "unknownTemplate": "Dziedziczony domyślny",
-                        "currentHelperText": "Wybrany szablon określa, jak inicjalizowane i aktualizowane jest repozytorium Pracy.",
-                        "switchHelperText": "Zastosowanie nowego szablonu zresetuje istniejące repozytorium Pracy na podstawie wybranego szablonu, jeśli już istnieje.",
-                        "switchAction": "Zastosuj szablon do repozytorium Pracy",
+                        "currentHelperText": "Wybrany szablon określa, jak inicjalizowane i aktualizowane jest repozytorium Work.",
+                        "switchHelperText": "Zastosowanie nowego szablonu zresetuje istniejące repozytorium Work na podstawie wybranego szablonu, jeśli już istnieje.",
+                        "switchAction": "Zastosuj szablon do repozytorium Work",
                         "switchActionIdle": "Szablon jest aktualny",
-                        "switchConfirmTitle": "Przełączyć szablon Pracy?",
-                        "switchConfirmDescription": "Jeśli repozytorium Pracy już istnieje, jego zawartość zostanie zastąpiona zawartością wybranego szablonu. Cały niestandardowy kod w tym repozytorium zostanie utracony.",
+                        "switchConfirmTitle": "Przełączyć szablon Work?",
+                        "switchConfirmDescription": "Jeśli repozytorium Work już istnieje, jego zawartość zostanie zastąpiona zawartością wybranego szablonu. Cały niestandardowy kod w tym repozytorium zostanie utracony.",
                         "switchConfirmButton": "Przełącz szablon",
                         "switchCancel": "Anuluj",
                         "autoUpdate": "Aktualizuj automatycznie",
@@ -9451,7 +9451,7 @@
                         "useBeta": "Używaj wersji beta szablonu",
                         "useBetaDescription": "Używaj gałęzi stage zamiast stabilnej gałęzi main.",
                         "redeploy": "Wdrażaj ponownie po aktualizacji szablonu",
-                        "redeployDescription": "Każda aktualizacja szablonu ponownie wdraża wtedy tę stronę. Ponowne wdrożenie wykonuje wywołania GitHub, które wliczają się do godzinnego limitu konta GitHub właściciela. Gdy opcja jest wyłączona, strona otrzymuje nowy szablon przy następnym wdrożeniu.",
+                        "redeployDescription": "Każda aktualizacja szablonu ponownie wdraża wtedy tę stronę. Ponowne wdrożenie wykonuje wywołania GitHub, które wliczają się do godzinnego limitu konta GitHub właściciela Work. Gdy opcja jest wyłączona, strona otrzymuje nowy szablon przy następnym wdrożeniu.",
                         "lastUpdated": "Ostatnia aktualizacja",
                         "lastChecked": "Ostatnio sprawdzono",
                         "lastError": "Ostatni błąd",
@@ -10150,7 +10150,7 @@
                 "retryFailed": "Nie udało się rozpocząć kolejnej próby. Spróbuj ponownie.",
                 "failedReasons": {
                     "works_yml_unparseable": "Plik .works/works.yml w gałęzi domyślnej nie jest poprawnym YAML-em. Popraw lub usuń plik, a następnie spróbuj ponownie.",
-                    "works_yml_not_writable": "Ever Works nie mógł zaktualizować pliku .works/works.yml bez przepisania go w całości, więc pozostawił go bez zmian. Aktywność tego Worka podaje zmianę, którą trzeba wprowadzić ręcznie: wprowadź ją w pliku, a następnie spróbuj ponownie.",
+                    "works_yml_not_writable": "Ever Works nie mógł zaktualizować pliku .works/works.yml bez przepisania go w całości, więc pozostawił go bez zmian. Aktywność tego Work podaje zmianę, którą trzeba wprowadzić ręcznie: wprowadź ją w pliku, a następnie spróbuj ponownie.",
                     "works_yml_other_kind": "Plik .works/works.yml deklaruje już inny rodzaj Work. Ustaw kind: app lub usuń plik, a następnie spróbuj ponownie.",
                     "push_rejected": "GitHub wciąż odrzucał commit dodający .works/works.yml.",
                     "provider_unsupported": "Dostawcy Git tego repozytorium nie można skonfigurować automatycznie.",
@@ -10546,7 +10546,7 @@
                     "saveFailed": "Nie udało się zapisać celu: {reason}",
                     "changeNote": "Zmiana celu nie usuwa niczego, co już działa.",
                     "routeUnavailable": "Zmiana celu nie jest jeszcze dostępna w tej instancji.",
-                    "ownerOnly": "Tylko właściciel pracy może zmienić, gdzie działa aplikacja, lub połączyć nowy klaster."
+                    "ownerOnly": "Tylko właściciel Work może zmienić, gdzie działa aplikacja, lub połączyć nowy klaster."
                 },
                 "connect": {
                     "title": "Połącz swój klaster",
@@ -10588,7 +10588,7 @@
                     "saveBlocked": "Zapis będzie możliwy, gdy sprawdzenie przejdzie ze wszystkimi wymaganymi uprawnieniami.",
                     "saved": "Klaster połączony.",
                     "saveFailed": "Nie udało się zapisać połączenia z klastrem: {reason}",
-                    "ownerOnly": "Tylko właściciel pracy może połączyć klaster lub zmienić jego kontekst."
+                    "ownerOnly": "Tylko właściciel Work może połączyć klaster lub zmienić jego kontekst."
                 },
                 "check": {
                     "ok": "Połączono",
@@ -10731,7 +10731,7 @@
                         "remove": "Zażądano usunięcia.",
                         "cancelDeploy": "Zażądano anulowania."
                     },
-                    "deleteDataOwnerOnly": "Tylko właściciel pracy może usunąć zapisane dane."
+                    "deleteDataOwnerOnly": "Tylko właściciel Work może usunąć zapisane dane."
                 },
                 "environment": {
                     "title": "Środowisko",
@@ -10873,7 +10873,7 @@
                         "requested": "Usuwanie danych: {kind}.",
                         "failed": "Nie udało się usunąć danych. {reason}"
                     },
-                    "deleteDataOwnerOnly": "Tylko właściciel pracy może usunąć te dane.",
+                    "deleteDataOwnerOnly": "Tylko właściciel Work może usunąć te dane.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -10902,8 +10902,8 @@
                         }
                     }
                 },
-                "ownerRequired": "Tylko właściciel pracy może to zrobić.",
-                "ownerConfirmCluster": "Inny członek zapisał to połączenie z klastrem, więc właściciel pracy musi raz wykonać wdrożenie, aby je potwierdzić.",
+                "ownerRequired": "Tylko właściciel Work może to zrobić.",
+                "ownerConfirmCluster": "Inny członek zapisał to połączenie z klastrem, więc właściciel Work musi raz wykonać wdrożenie, aby je potwierdzić.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -13101,7 +13101,7 @@
         },
         "workPlugins": {
             "title": "Wtyczki Work",
-            "subtitle": "Skonfiguruj wtyczki dla tej pracy",
+            "subtitle": "Skonfiguruj wtyczki dla tego Work",
             "active": "Aktywne",
             "enable": "Włącz",
             "disable": "Wyłącz",
@@ -13120,7 +13120,7 @@
             "noPlugins": "Brak dostępnych wtyczek",
             "showAllPlugins": "Pokaż wszystkie wtyczki",
             "capabilityProviders": "Dostawcy możliwości",
-            "capabilityProvidersDescription": "Wybierz, która wtyczka dostarcza każdą możliwość dla tej pracy",
+            "capabilityProvidersDescription": "Wybierz, która wtyczka dostarcza każdą możliwość dla tego Work",
             "noProvidersAvailable": "Brak dostępnych dostawców",
             "categories": {
                 "git": "Git",
@@ -13139,11 +13139,11 @@
                 "unableToSend": "Nie można wysłać wiadomości."
             },
             "settingsModalTitle": "Ustawienia Work",
-            "settingsModalDescription": "Nadpisz ustawienia dla tej pracy. Nieustawione pola dziedziczą z ustawień użytkownika.",
+            "settingsModalDescription": "Nadpisz ustawienia dla tego Work. Nieustawione pola dziedziczą z ustawień użytkownika.",
             "inheritedFrom": "Dziedziczone: {value}",
             "inheritedSecret": "Dziedziczone: ••••••••",
             "resetToDefaults": "Resetuj do domyślnych",
-            "resetConfirm": "To wyczyści wszystkie nadpisania specyficzne dla pracy. Ustawienia wrócą do wartości na poziomie użytkownika.",
+            "resetConfirm": "To wyczyści wszystkie nadpisania specyficzne dla tego Work. Ustawienia wrócą do wartości na poziomie użytkownika.",
             "resetSuccess": "Ustawienia zresetowane do domyślnych",
             "cancel": "Anuluj",
             "clickToConfigure": "Kliknij, aby skonfigurować",

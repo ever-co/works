@@ -8713,7 +8713,7 @@
                 },
                 "budgets": {
                     "title": "Ngân sách và mức sử dụng",
-                    "description": "Đặt hạn mức chi tiêu hàng tháng cho công việc này. Cảnh báo được gửi ở mức 75%, 90%, 100%; ở mức 100%, các lệnh gọi plugin mới bị chặn trừ khi cho phép vượt hạn mức.",
+                    "description": "Đặt hạn mức chi tiêu hàng tháng cho Work này. Cảnh báo được gửi ở mức 75%, 90%, 100%; ở mức 100%, các lệnh gọi plugin mới bị chặn trừ khi cho phép vượt hạn mức.",
                     "periodLabel": "{period} · đã chi {spent}",
                     "globalCap": {
                         "heading": "Hạn mức chung",
@@ -8742,7 +8742,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "vd. openai",
                         "pluginSelectPlaceholder": "Chọn một plugin…",
-                        "noEligiblePlugins": "Bật một plugin AI, tìm kiếm, chụp màn hình hoặc trích xuất nội dung cho công việc này để đặt hạn mức cho từng plugin.",
+                        "noEligiblePlugins": "Bật một plugin AI, tìm kiếm, chụp màn hình hoặc trích xuất nội dung cho Work này để đặt hạn mức cho từng plugin.",
                         "allPluginsCapped": "Tất cả plugin đủ điều kiện đều đã có hạn mức.",
                         "noMatchingPlugins": "Không có plugin nào khớp với tìm kiếm này.",
                         "capLabel": "Hạn mức hàng tháng ({currency})",
@@ -8805,8 +8805,8 @@
                 "generalSettings": "Cài đặt chung",
                 "appLauncher": {
                     "title": "Hiển thị trong Trình khởi chạy ứng dụng",
-                    "description": "Liệt kê địa chỉ đang hoạt động của Công việc này trong Trình khởi chạy ứng dụng của thành viên. Thao tác này không xuất bản trang web và không cấp quyền truy cập cho bất kỳ ai.",
-                    "disabledNotLive": "Khả dụng khi Công việc này có địa chỉ đang hoạt động.",
+                    "description": "Liệt kê địa chỉ đang hoạt động của Work này trong Trình khởi chạy ứng dụng của thành viên. Thao tác này không xuất bản trang web và không cấp quyền truy cập cho bất kỳ ai.",
+                    "disabledNotLive": "Khả dụng khi Work này có địa chỉ đang hoạt động.",
                     "viewerReadOnly": "Chỉ người chỉnh sửa mới có thể thay đổi mục này.",
                     "resetToDefault": "Đặt lại về mặc định",
                     "switchLabel": "Hiển thị trong Trình khởi chạy ứng dụng",
@@ -8826,25 +8826,25 @@
                 "customHeaderPlaceholder": "Thêm nội dung tùy chỉnh vào tiêu đề README",
                 "overwriteDefaultHeader": "Ghi đè tiêu đề mặc định",
                 "customFooter": "Chân trang tùy chỉnh",
-                "cantDeleteWhileGenerating": "Không thể xóa công việc trong khi các mục đang được tạo.",
+                "cantDeleteWhileGenerating": "Không thể xóa Work trong khi các mục đang được tạo.",
                 "customFooterPlaceholder": "Thêm nội dung tùy chỉnh vào chân trang README",
                 "overwriteDefaultFooter": "Ghi đè chân trang mặc định",
                 "dangerZone": "Vùng nguy hiểm",
                 "dangerTitle": "Vùng nguy hiểm",
-                "deleteWarning": "Một khi bạn xóa công việc, không thể khôi phục. Vui lòng chắc chắn.",
-                "dangerDescription": "Một khi bạn xóa công việc, không thể khôi phục. Vui lòng chắc chắn.",
+                "deleteWarning": "Sau khi xóa, Work không thể khôi phục được. Hãy chắc chắn trước khi tiếp tục.",
+                "dangerDescription": "Sau khi xóa, Work không thể khôi phục được. Hãy chắc chắn trước khi tiếp tục.",
                 "deleteOptions": "Chọn những gì để xóa:",
                 "deleteDataRepository": "Xóa kho lưu trữ dữ liệu",
                 "deleteDataRepositoryDescription": "Xóa kho lưu trữ dữ liệu JSON khỏi GitHub",
                 "deleteMarkdownRepository": "Xóa kho lưu trữ markdown",
                 "deleteMarkdownRepositoryDescription": "Xóa kho lưu trữ markdown chứa README",
                 "deleteWebsiteRepository": "Xóa kho lưu trữ Work",
-                "deleteWebsiteRepositoryDescription": "Xóa kho lưu trữ Công việc đã triển khai",
+                "deleteWebsiteRepositoryDescription": "Xóa kho lưu trữ Work đã triển khai",
                 "deleteConfirm": "Bạn có chắc chắn không?",
-                "deleteConfirmDetail": "Hành động này không thể hoàn tác. Công việc và các kho lưu trữ được chọn sẽ bị xóa vĩnh viễn.",
-                "confirmWorkName": "Nhập tên công việc để xác nhận",
+                "deleteConfirmDetail": "Hành động này không thể hoàn tác. Work và các kho lưu trữ được chọn sẽ bị xóa vĩnh viễn.",
+                "confirmWorkName": "Nhập tên Work để xác nhận",
                 "confirmWorkNameDescription": "Nhập \"{name}\" để xác nhận xóa",
-                "deleteNameMismatch": "Tên công việc không khớp",
+                "deleteNameMismatch": "Tên Work không khớp",
                 "deleteButton": "Xóa Work",
                 "deleteConfirmButton": "Có, Xóa",
                 "deleteSuccess": "Đã xóa Work thành công",
@@ -8857,7 +8857,7 @@
                 "updateFailed": "Cập nhật cài đặt thất bại",
                 "deployProvider": {
                     "title": "Nhà cung cấp triển khai",
-                    "description": "Chọn nơi triển khai Công việc của bạn",
+                    "description": "Chọn nơi triển khai Work của bạn",
                     "configure": "Cấu hình",
                     "ready": "Sẵn sàng triển khai",
                     "notConfigured": "Chưa cấu hình",
@@ -8894,7 +8894,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "Đánh giá độ liên quan",
-                            "description": "Hướng dẫn bổ sung để lọc các trang web theo độ liên quan đến chủ đề công việc của bạn.",
+                            "description": "Hướng dẫn bổ sung để lọc các trang web theo độ liên quan đến chủ đề Work của bạn.",
                             "placeholder": "ví dụ, Chỉ bao gồm các trang tập trung vào dự án mã nguồn mở..."
                         },
                         "itemGeneration": {
@@ -8945,7 +8945,7 @@
                 "communityPrUpdateFailed": "Cập nhật cài đặt PR cộng đồng thất bại",
                 "websiteConfig": {
                     "title": "Cấu hình Trang web",
-                    "subtitle": "Tùy chỉnh giao diện và hành vi của trang web công việc",
+                    "subtitle": "Tùy chỉnh giao diện và hành vi của trang web Work của bạn",
                     "loadFailed": "Tải cài đặt trang web thất bại",
                     "saveSuccess": "Cài đặt trang web lưu thành công",
                     "saveFailed": "Lưu cài đặt trang web thất bại",
@@ -8966,7 +8966,7 @@
                         "siteUrl": {
                             "label": "URL Trang web",
                             "placeholder": "https://example.com",
-                            "helper": "URL của công ty hoặc trang web công việc của bạn"
+                            "helper": "URL trang web của công ty hoặc Work của bạn"
                         },
                         "global": {
                             "title": "Tính năng Toàn cục",
@@ -9048,7 +9048,7 @@
                 },
                 "committer": {
                     "title": "Người cam kết Git",
-                    "description": "Ghi đè tên và email người cam kết cho các commit git trong công việc này. Để trống để sử dụng cài đặt cấp người dùng hoặc mặc định tài khoản.",
+                    "description": "Ghi đè tên và email của người commit cho các commit git trong Work này. Để trống để sử dụng cài đặt cấp người dùng hoặc mặc định của tài khoản.",
                     "nameLabel": "Tên Người cam kết",
                     "emailLabel": "Email Người cam kết",
                     "save": "Lưu Người cam kết",
@@ -9091,7 +9091,7 @@
                 },
                 "providerRepoTitle": "Kho {provider}",
                 "providerRepoEnableLabel": "Tạo kho {provider}",
-                "providerRepoEnableDescription": "Phiên bản có thể đọc của Công việc này do AI tạo và xuất bản trên {provider}. Nó không bao giờ được triển khai — mọi người đọc trực tiếp trên {provider}.",
+                "providerRepoEnableDescription": "Phiên bản dễ duyệt của Work này, do AI tạo ra và được xuất bản lên {provider}. Phiên bản này không bao giờ được triển khai — mọi người đọc trực tiếp trên {provider}.",
                 "providerRepoEnabled": "Đã bật tạo kho {provider}",
                 "providerRepoDisabled": "Đã tắt tạo kho {provider}",
                 "providerRepoUpdateFailed": "Không thể cập nhật cài đặt kho",
@@ -9369,13 +9369,13 @@
                 },
                 "noProviderAlert": {
                     "title": "Không có Nhà cung cấp Triển khai",
-                    "description": "Chọn nhà cung cấp triển khai để triển khai Công việc của bạn.",
+                    "description": "Chọn nhà cung cấp triển khai để triển khai Work của bạn.",
                     "selectButton": "Chọn & Tiếp tục",
                     "noProviders": "Không có nhà cung cấp triển khai nào khả dụng. Cài đặt plugin triển khai trước."
                 },
                 "noTokenAlert": {
                     "title": "Cần Token {provider}",
-                    "description": "Để triển khai công việc của bạn, bạn cần cấu hình token API {provider} trong Cài đặt Plugin.",
+                    "description": "Để triển khai Work của bạn, bạn cần cấu hình token API {provider} trong Cài đặt Plugin.",
                     "unknownProvider": "Nhà cung cấp triển khai",
                     "configureButton": "Cấu hình trong Cài đặt Plugin",
                     "getTokenButton": "Lấy Token API",
@@ -9384,18 +9384,18 @@
                         "step1": "Nhấp 'Lấy Token API' để mở bảng điều khiển nhà cung cấp của bạn",
                         "step2": "Tạo token mới với quyền triển khai",
                         "step3": "Cấu hình token API {provider} của bạn trong Cài đặt Plugin > {provider}",
-                        "step4": "Quay lại đây để triển khai công việc của bạn"
+                        "step4": "Quay lại đây để triển khai Work của bạn"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "Triển khai Không Khả dụng",
-                    "description": "Chủ sở hữu công việc chưa cấu hình triển khai. Vui lòng liên hệ chủ sở hữu công việc để thiết lập triển khai.",
+                    "description": "Chủ sở hữu Work chưa cấu hình triển khai. Vui lòng liên hệ chủ sở hữu Work để thiết lập triển khai.",
                     "hint": "Là cộng tác viên, bạn có thể kích hoạt triển khai sau khi chủ sở hữu cấu hình nhà cung cấp triển khai của họ."
                 },
                 "form": {
                     "deployment": {
                         "title": "Triển khai Work",
-                        "description": "Triển khai kho lưu trữ Công việc của bạn.",
+                        "description": "Triển khai kho lưu trữ Work của bạn.",
                         "deployButton": "Triển khai đến {provider}",
                         "unknownProvider": "Nhà cung cấp",
                         "deployingButton": "Đang triển khai...",
@@ -9403,7 +9403,7 @@
                         "successMessage": "Trang web của bạn đã được triển khai thành công!",
                         "teamSelection": {
                             "title": "Chọn Nhóm",
-                            "description": "Chọn nhóm để triển khai công việc này.",
+                            "description": "Chọn nhóm đích để triển khai Work này.",
                             "label": "Nhóm",
                             "placeholder": "Chọn một nhóm",
                             "confirmButton": "Triển khai đến nhóm",
@@ -9430,20 +9430,20 @@
                     },
                     "info": {
                         "deployInfo": "Triển khai thường mất 1-3 phút. Bạn sẽ nhận được URL khi hoàn tất.",
-                        "updateInfo": "Cập nhật sẽ đồng bộ nội dung Công việc của bạn sang kho lưu trữ Công việc cho lần triển khai tiếp theo."
+                        "updateInfo": "Cập nhật sẽ đồng bộ nội dung Work của bạn sang kho lưu trữ Work cho lần triển khai tiếp theo."
                     },
                     "websiteTemplate": {
                         "title": "Cập nhật Tự động Mẫu",
-                        "description": "Giữ Công việc của bạn tự động đồng bộ với các thay đổi mẫu mới nhất.",
+                        "description": "Luôn tự động đồng bộ Work của bạn với những thay đổi mới nhất của mẫu.",
                         "selectorLabel": "Mẫu Work",
                         "currentTemplateLabel": "Mẫu hiện tại",
                         "unknownTemplate": "Mặc định được thừa kế",
-                        "currentHelperText": "Mẫu đã chọn kiểm soát cách khởi tạo và cập nhật kho Công việc.",
-                        "switchHelperText": "Áp dụng một mẫu mới sẽ đặt lại kho Công việc hiện có từ mẫu đã chọn nếu kho đó đã tồn tại.",
-                        "switchAction": "Áp dụng mẫu cho kho Công việc",
+                        "currentHelperText": "Mẫu đã chọn quyết định cách khởi tạo và cập nhật kho lưu trữ Work.",
+                        "switchHelperText": "Nếu kho lưu trữ Work đã tồn tại, việc áp dụng mẫu mới sẽ đặt lại kho đó theo mẫu đã chọn.",
+                        "switchAction": "Áp dụng mẫu cho kho lưu trữ Work",
                         "switchActionIdle": "Mẫu đã được cập nhật",
-                        "switchConfirmTitle": "Chuyển đổi mẫu Công việc?",
-                        "switchConfirmDescription": "Nếu kho Công việc đã tồn tại, nội dung của nó sẽ được thay thế bằng mẫu đã chọn. Mã tùy chỉnh trong kho đó sẽ bị mất.",
+                        "switchConfirmTitle": "Đổi sang mẫu Work khác?",
+                        "switchConfirmDescription": "Nếu kho lưu trữ Work đã tồn tại, nội dung của kho sẽ được thay thế bằng mẫu đã chọn. Mọi mã tùy chỉnh trong kho đó sẽ bị mất.",
                         "switchConfirmButton": "Chuyển đổi mẫu",
                         "switchCancel": "Hủy",
                         "autoUpdate": "Cập nhật tự động",
@@ -9451,7 +9451,7 @@
                         "useBeta": "Sử dụng phiên bản beta của mẫu",
                         "useBetaDescription": "Sử dụng nhánh stage thay vì nhánh chính ổn định.",
                         "redeploy": "Triển khai lại sau khi mẫu được cập nhật",
-                        "redeployDescription": "Khi bật, mỗi lần mẫu được cập nhật, trang web này sẽ được triển khai lại. Mỗi lần triển khai lại thực hiện các lệnh gọi đến GitHub, được tính vào giới hạn theo giờ của tài khoản GitHub của chủ sở hữu. Khi tắt, trang web nhận mẫu mới trong lần triển khai tiếp theo.",
+                        "redeployDescription": "Khi bật, mỗi lần mẫu được cập nhật, trang web này sẽ được triển khai lại. Mỗi lần triển khai lại thực hiện các lệnh gọi đến GitHub, được tính vào giới hạn theo giờ của tài khoản GitHub của chủ sở hữu Work. Khi tắt, trang web nhận mẫu mới trong lần triển khai tiếp theo.",
                         "lastUpdated": "Cập nhật lần cuối",
                         "lastChecked": "Kiểm tra lần cuối",
                         "lastError": "Lỗi lần cuối",
@@ -10546,7 +10546,7 @@
                     "saveFailed": "Không thể lưu đích: {reason}",
                     "changeNote": "Thay đổi đích không gỡ bỏ bất cứ thứ gì đang chạy.",
                     "routeUnavailable": "Thay đổi đích chưa khả dụng trên phiên bản này.",
-                    "ownerOnly": "Chỉ chủ sở hữu công việc mới có thể thay đổi nơi ứng dụng chạy hoặc kết nối cụm mới."
+                    "ownerOnly": "Chỉ chủ sở hữu Work mới có thể thay đổi nơi ứng dụng chạy hoặc kết nối cụm mới."
                 },
                 "connect": {
                     "title": "Kết nối cụm của bạn",
@@ -10588,7 +10588,7 @@
                     "saveBlocked": "Có thể lưu khi việc kiểm tra đạt với đầy đủ quyền bắt buộc.",
                     "saved": "Đã kết nối cụm.",
                     "saveFailed": "Không thể lưu kết nối cụm: {reason}",
-                    "ownerOnly": "Chỉ chủ sở hữu công việc mới có thể kết nối cụm hoặc thay đổi Context của cụm."
+                    "ownerOnly": "Chỉ chủ sở hữu Work mới có thể kết nối cụm hoặc thay đổi Context của cụm."
                 },
                 "check": {
                     "ok": "Đã kết nối",
@@ -10731,7 +10731,7 @@
                         "remove": "Đã yêu cầu gỡ.",
                         "cancelDeploy": "Đã yêu cầu hủy."
                     },
-                    "deleteDataOwnerOnly": "Chỉ chủ sở hữu công việc mới có thể xóa dữ liệu đã lưu."
+                    "deleteDataOwnerOnly": "Chỉ chủ sở hữu Work mới có thể xóa dữ liệu đã lưu."
                 },
                 "environment": {
                     "title": "Môi trường",
@@ -10873,7 +10873,7 @@
                         "requested": "Đang xóa dữ liệu của {kind}.",
                         "failed": "Không thể xóa dữ liệu. {reason}"
                     },
-                    "deleteDataOwnerOnly": "Chỉ chủ sở hữu công việc mới có thể xóa dữ liệu này.",
+                    "deleteDataOwnerOnly": "Chỉ chủ sở hữu Work mới có thể xóa dữ liệu này.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -10902,8 +10902,8 @@
                         }
                     }
                 },
-                "ownerRequired": "Chỉ chủ sở hữu công việc mới có thể làm việc này.",
-                "ownerConfirmCluster": "Một thành viên khác đã lưu kết nối cụm này, nên chủ sở hữu công việc cần triển khai một lần để xác nhận.",
+                "ownerRequired": "Chỉ chủ sở hữu Work mới có thể làm việc này.",
+                "ownerConfirmCluster": "Một thành viên khác đã lưu kết nối cụm này, nên chủ sở hữu Work cần triển khai một lần để xác nhận.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -13101,7 +13101,7 @@
         },
         "workPlugins": {
             "title": "Plugin của Work",
-            "subtitle": "Cấu hình plugin cho công việc này",
+            "subtitle": "Cấu hình plugin cho Work này",
             "active": "Hoạt động",
             "enable": "Bật",
             "disable": "Tắt",
@@ -13120,7 +13120,7 @@
             "noPlugins": "Không có plugin nào khả dụng",
             "showAllPlugins": "Hiển thị tất cả plugin",
             "capabilityProviders": "Nhà cung cấp khả năng",
-            "capabilityProvidersDescription": "Chọn plugin nào cung cấp từng khả năng cho công việc này",
+            "capabilityProvidersDescription": "Chọn plugin nào cung cấp từng khả năng cho Work này",
             "noProvidersAvailable": "Không có nhà cung cấp nào khả dụng",
             "categories": {
                 "git": "Git",
@@ -13139,11 +13139,11 @@
                 "unableToSend": "Không thể gửi tin nhắn."
             },
             "settingsModalTitle": "Cài đặt Work",
-            "settingsModalDescription": "Ghi đè cài đặt cho công việc này. Các trường chưa đặt sẽ kế thừa từ cài đặt người dùng của bạn.",
+            "settingsModalDescription": "Ghi đè cài đặt cho Work này. Các trường chưa đặt sẽ kế thừa từ cài đặt người dùng của bạn.",
             "inheritedFrom": "Kế thừa: {value}",
             "inheritedSecret": "Kế thừa: ••••••••",
             "resetToDefaults": "Đặt lại mặc định",
-            "resetConfirm": "Thao tác này sẽ xóa tất cả ghi đè cụ thể cho công việc. Cài đặt sẽ quay về giá trị cấp người dùng.",
+            "resetConfirm": "Thao tác này sẽ xóa tất cả các ghi đè dành riêng cho Work. Cài đặt sẽ quay về giá trị cấp người dùng của bạn.",
             "resetSuccess": "Đã đặt lại cài đặt về mặc định",
             "cancel": "Hủy",
             "clickToConfigure": "Nhấp để cấu hình",

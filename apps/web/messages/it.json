@@ -8713,7 +8713,7 @@
                 },
                 "budgets": {
                     "title": "Budget e utilizzo",
-                    "description": "Imposta limiti di spesa mensili per questo lavoro. Gli avvisi scattano al 75%, 90%, 100%; al 100% le nuove chiamate ai plugin vengono bloccate, a meno che l'eccedenza non sia consentita.",
+                    "description": "Imposta limiti di spesa mensili per questo Work. Gli avvisi scattano al 75%, 90%, 100%; al 100% le nuove chiamate ai plugin vengono bloccate, a meno che l'eccedenza non sia consentita.",
                     "periodLabel": "{period} · spesi {spent}",
                     "globalCap": {
                         "heading": "Limite globale",
@@ -8742,7 +8742,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "es. openai",
                         "pluginSelectPlaceholder": "Seleziona un plugin…",
-                        "noEligiblePlugins": "Abilita un plugin di IA, ricerca, screenshot o estrazione dei contenuti per questo lavoro per impostare un limite per plugin.",
+                        "noEligiblePlugins": "Abilita un plugin di IA, ricerca, screenshot o estrazione dei contenuti per questo Work per impostare un limite per plugin.",
                         "allPluginsCapped": "Tutti i plugin idonei hanno già un limite.",
                         "noMatchingPlugins": "Nessun plugin corrisponde a questa ricerca.",
                         "capLabel": "Limite mensile ({currency})",
@@ -8805,8 +8805,8 @@
                 "generalSettings": "Impostazioni generali",
                 "appLauncher": {
                     "title": "Mostra in Avvio app",
-                    "description": "Elenca l’indirizzo attivo di questo Lavoro nell’Avvio app dei membri. Non pubblica il sito e non dà a nessuno la possibilità di aprirlo.",
-                    "disabledNotLive": "Disponibile quando questo Lavoro avrà un indirizzo attivo.",
+                    "description": "Elenca l’indirizzo attivo di questo Work nell’Avvio app dei membri. Non pubblica il sito e non dà a nessuno la possibilità di aprirlo.",
+                    "disabledNotLive": "Disponibile quando questo Work avrà un indirizzo attivo.",
                     "viewerReadOnly": "La modifica è riservata agli editor.",
                     "resetToDefault": "Ripristina il valore predefinito",
                     "switchLabel": "Mostra in Avvio app",
@@ -8826,25 +8826,25 @@
                 "customHeaderPlaceholder": "Aggiungi contenuto personalizzato all'intestazione del README",
                 "overwriteDefaultHeader": "Sovrascrivi intestazione predefinita",
                 "customFooter": "Piè di pagina personalizzato",
-                "cantDeleteWhileGenerating": "Impossibile eliminare il lavoro mentre gli elementi vengono generati.",
+                "cantDeleteWhileGenerating": "Impossibile eliminare il Work mentre gli elementi vengono generati.",
                 "customFooterPlaceholder": "Aggiungi contenuto personalizzato al piè di pagina del README",
                 "overwriteDefaultFooter": "Sovrascrivi piè di pagina predefinito",
                 "dangerZone": "Zona di pericolo",
                 "dangerTitle": "Zona di pericolo",
-                "deleteWarning": "Una volta eliminato un lavoro, non si può tornare indietro. Sii certo.",
-                "dangerDescription": "Una volta eliminato un lavoro, non si può tornare indietro. Sii certo.",
+                "deleteWarning": "Una volta eliminato un Work, non si può tornare indietro. Sii certo.",
+                "dangerDescription": "Una volta eliminato un Work, non si può tornare indietro. Sii certo.",
                 "deleteOptions": "Seleziona cosa eliminare:",
                 "deleteDataRepository": "Elimina repository dati",
                 "deleteDataRepositoryDescription": "Rimuovi il repository dati JSON da GitHub",
                 "deleteMarkdownRepository": "Elimina repository markdown",
                 "deleteMarkdownRepositoryDescription": "Rimuovi il repository markdown contenente il README",
                 "deleteWebsiteRepository": "Elimina repository del Work",
-                "deleteWebsiteRepositoryDescription": "Rimuovi il repository Lavori distribuito",
+                "deleteWebsiteRepositoryDescription": "Rimuovi il repository distribuito del Work",
                 "deleteConfirm": "Sei assolutamente sicuro?",
-                "deleteConfirmDetail": "Questa azione non può essere annullata. Il lavoro e i repository selezionati verranno eliminati permanentemente.",
-                "confirmWorkName": "Digita il nome del lavoro per confermare",
+                "deleteConfirmDetail": "Questa azione non può essere annullata. Il Work e i repository selezionati verranno eliminati permanentemente.",
+                "confirmWorkName": "Digita il nome del Work per confermare",
                 "confirmWorkNameDescription": "Digita \"{name}\" per confermare l'eliminazione",
-                "deleteNameMismatch": "Il nome del lavoro non corrisponde",
+                "deleteNameMismatch": "Il nome del Work non corrisponde",
                 "deleteButton": "Elimina Work",
                 "deleteConfirmButton": "Sì, Elimina",
                 "deleteSuccess": "Work eliminato con successo",
@@ -8857,7 +8857,7 @@
                 "updateFailed": "Impossibile aggiornare le impostazioni",
                 "deployProvider": {
                     "title": "Fornitore di deploy",
-                    "description": "Seleziona dove distribuire il tuo lavoro",
+                    "description": "Seleziona dove distribuire il tuo Work",
                     "configure": "Configura",
                     "ready": "Pronto per il deploy",
                     "notConfigured": "Non configurato",
@@ -8894,7 +8894,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "Valutazione di Rilevanza",
-                            "description": "Istruzioni aggiuntive per filtrare le pagine web in base alla rilevanza per il topic del tuo lavoro.",
+                            "description": "Istruzioni aggiuntive per filtrare le pagine web in base alla rilevanza per il topic del tuo Work.",
                             "placeholder": "ad es., Includi solo pagine che si concentrano su progetti open-source..."
                         },
                         "itemGeneration": {
@@ -8945,7 +8945,7 @@
                 "communityPrUpdateFailed": "Impossibile aggiornare le impostazioni PR Community",
                 "websiteConfig": {
                     "title": "Configurazione Sito Web",
-                    "subtitle": "Personalizza l'aspetto e il comportamento del tuo sito web lavori",
+                    "subtitle": "Personalizza l'aspetto e il comportamento del sito web del tuo Work",
                     "loadFailed": "Impossibile caricare le impostazioni del sito web",
                     "saveSuccess": "Impostazioni sito web salvate con successo",
                     "saveFailed": "Impossibile salvare le impostazioni del sito web",
@@ -8966,7 +8966,7 @@
                         "siteUrl": {
                             "label": "URL Sito",
                             "placeholder": "https://example.com",
-                            "helper": "L'URL del tuo sito web aziendale o lavori"
+                            "helper": "L'URL del sito web della tua azienda o del tuo Work"
                         },
                         "global": {
                             "title": "Funzionalità Globali",
@@ -9048,7 +9048,7 @@
                 },
                 "committer": {
                     "title": "Commit Git",
-                    "description": "Sovrascrivi nome e email del committer per i commit git in questo lavoro. Lascia vuoto per usare le impostazioni a livello utente o predefinite dell'account.",
+                    "description": "Sovrascrivi nome e email del committer per i commit git in questo Work. Lascia vuoto per usare le impostazioni a livello utente o predefinite dell'account.",
                     "nameLabel": "Nome Committer",
                     "emailLabel": "Email Committer",
                     "save": "Salva Committer",
@@ -9091,7 +9091,7 @@
                 },
                 "providerRepoTitle": "Repository {provider}",
                 "providerRepoEnableLabel": "Genera il repository {provider}",
-                "providerRepoEnableDescription": "Una versione consultabile di questo Lavoro generata dall’IA e pubblicata su {provider}. Non viene mai distribuita: la si legge direttamente su {provider}.",
+                "providerRepoEnableDescription": "Una versione consultabile di questo Work generata dall’IA e pubblicata su {provider}. Non viene mai distribuita: la si legge direttamente su {provider}.",
                 "providerRepoEnabled": "Generazione del repository {provider} attivata",
                 "providerRepoDisabled": "Generazione del repository {provider} disattivata",
                 "providerRepoUpdateFailed": "Impossibile aggiornare l’impostazione del repository",
@@ -9369,13 +9369,13 @@
                 },
                 "noProviderAlert": {
                     "title": "Nessun Provider di Distribuzione",
-                    "description": "Seleziona un provider di distribuzione per distribuire il tuo lavoro.",
+                    "description": "Seleziona un provider di distribuzione per distribuire il tuo Work.",
                     "selectButton": "Seleziona e Continua",
                     "noProviders": "Nessun provider di distribuzione disponibile. Installa prima un plugin di distribuzione"
                 },
                 "noTokenAlert": {
                     "title": "Token {provider} Richiesto",
-                    "description": "Per distribuire il tuo lavoro, devi configurare il tuo token API {provider} in Impostazioni Plugin.",
+                    "description": "Per distribuire il tuo Work, devi configurare il tuo token API {provider} in Impostazioni Plugin.",
                     "unknownProvider": "fornitore di distribuzione",
                     "configureButton": "Configura in Impostazioni Plugin",
                     "getTokenButton": "Ottieni Token API",
@@ -9384,18 +9384,18 @@
                         "step1": "Clicca 'Ottieni Token API' per aprire il dashboard del tuo provider",
                         "step2": "Crea un nuovo token con permessi di distribuzione",
                         "step3": "Configura il tuo token API {provider} in Impostazioni Plugin > {provider}",
-                        "step4": "Torna qui per distribuire il tuo lavoro"
+                        "step4": "Torna qui per distribuire il tuo Work"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "Distribuzione Non Disponibile",
-                    "description": "Il proprietario del lavoro non ha configurato la distribuzione. Contatta il proprietario del lavoro per impostare la distribuzione.",
+                    "description": "Il proprietario del Work non ha configurato la distribuzione. Contatta il proprietario del Work per impostare la distribuzione.",
                     "hint": "Come collaboratore, puoi attivare distribuzioni una volta che il proprietario configura il suo provider di distribuzione"
                 },
                 "form": {
                     "deployment": {
                         "title": "Distribuisci Work",
-                        "description": "Distribuisci il tuo repository Lavori.",
+                        "description": "Distribuisci il repository del tuo Work.",
                         "deployButton": "Distribuisci su {provider}",
                         "unknownProvider": "fornitore",
                         "deployingButton": "Distribuzione in corso...",
@@ -9403,7 +9403,7 @@
                         "successMessage": "Il tuo sito web è stato distribuito con successo!",
                         "teamSelection": {
                             "title": "Seleziona Team",
-                            "description": "Scegli il team su cui distribuire questo lavoro.",
+                            "description": "Scegli il team su cui distribuire questo Work.",
                             "label": "Team",
                             "placeholder": "Seleziona un team",
                             "confirmButton": "Distribuisci sul team",
@@ -9430,20 +9430,20 @@
                     },
                     "info": {
                         "deployInfo": "La distribuzione richiede tipicamente 1-3 minuti. Riceverai un URL una volta completata.",
-                        "updateInfo": "Gli aggiornamenti sincronizzano il contenuto del tuo lavoro con il repository Lavori per la prossima distribuzione."
+                        "updateInfo": "Gli aggiornamenti sincronizzano il contenuto del tuo Work con il repository del Work per la prossima distribuzione."
                     },
                     "websiteTemplate": {
                         "title": "Aggiornamenti Automatici del Template",
-                        "description": "Mantieni il tuo lavoro automaticamente sincronizzato con le ultime modifiche del template.",
+                        "description": "Mantieni il tuo Work automaticamente sincronizzato con le ultime modifiche del template.",
                         "selectorLabel": "Modello di Work",
                         "currentTemplateLabel": "Modello corrente",
                         "unknownTemplate": "Predefinito ereditato",
-                        "currentHelperText": "Il modello selezionato controlla come il repository Lavori viene inizializzato e aggiornato.",
-                        "switchHelperText": "L'applicazione di un nuovo modello reimposterà il repository Lavori esistente dal modello selezionato, se esiste già.",
-                        "switchAction": "Applica modello al repository Lavori",
+                        "currentHelperText": "Il modello selezionato controlla come il repository del Work viene inizializzato e aggiornato.",
+                        "switchHelperText": "L'applicazione di un nuovo modello reimposterà il repository del Work esistente dal modello selezionato, se esiste già.",
+                        "switchAction": "Applica modello al repository del Work",
                         "switchActionIdle": "Il modello è aggiornato",
-                        "switchConfirmTitle": "Cambiare modello Lavori?",
-                        "switchConfirmDescription": "Se il repository Lavori esiste già, il suo contenuto verrà sostituito dal modello selezionato. Eventuale codice personalizzato in quel repository verrà perso.",
+                        "switchConfirmTitle": "Cambiare modello di Work?",
+                        "switchConfirmDescription": "Se il repository del Work esiste già, il suo contenuto verrà sostituito dal modello selezionato. Eventuale codice personalizzato in quel repository verrà perso.",
                         "switchConfirmButton": "Cambia modello",
                         "switchCancel": "Annulla",
                         "autoUpdate": "Aggiorna automaticamente",
@@ -9451,7 +9451,7 @@
                         "useBeta": "Usa versione beta del template",
                         "useBetaDescription": "Usa il branch stage invece del branch main stabile.",
                         "redeploy": "Ridistribuisci dopo gli aggiornamenti del template",
-                        "redeployDescription": "Ogni aggiornamento del template ridistribuisce questo sito. Una ridistribuzione effettua chiamate a GitHub, che contano nel limite orario dell'account GitHub del proprietario. Finché è disattivato, il sito riceve il nuovo template alla prossima distribuzione.",
+                        "redeployDescription": "Ogni aggiornamento del template ridistribuisce questo sito. Una ridistribuzione effettua chiamate a GitHub, che contano nel limite orario dell'account GitHub del proprietario del Work. Finché è disattivato, il sito riceve il nuovo template alla prossima distribuzione.",
                         "lastUpdated": "Ultimo aggiornamento",
                         "lastChecked": "Ultimo controllo",
                         "lastError": "Ultimo errore",
@@ -10546,7 +10546,7 @@
                     "saveFailed": "Impossibile salvare la destinazione: {reason}",
                     "changeNote": "Cambiare la destinazione non rimuove nulla di ciò che è già in esecuzione.",
                     "routeUnavailable": "Il cambio di destinazione non è ancora disponibile su questa istanza.",
-                    "ownerOnly": "Solo il proprietario del lavoro può cambiare dove viene eseguita l'app o collegare un nuovo cluster."
+                    "ownerOnly": "Solo il proprietario del Work può cambiare dove viene eseguita l'app o collegare un nuovo cluster."
                 },
                 "connect": {
                     "title": "Collega il tuo cluster",
@@ -10588,7 +10588,7 @@
                     "saveBlocked": "Il salvataggio è disponibile quando la verifica viene superata con tutti i permessi richiesti.",
                     "saved": "Cluster collegato.",
                     "saveFailed": "Impossibile salvare la connessione al cluster: {reason}",
-                    "ownerOnly": "Solo il proprietario del lavoro può collegare un cluster o cambiarne il contesto."
+                    "ownerOnly": "Solo il proprietario del Work può collegare un cluster o cambiarne il contesto."
                 },
                 "check": {
                     "ok": "Connesso",
@@ -10731,7 +10731,7 @@
                         "remove": "Rimozione richiesta.",
                         "cancelDeploy": "Annullamento richiesto."
                     },
-                    "deleteDataOwnerOnly": "Solo il proprietario del lavoro può eliminare i dati archiviati."
+                    "deleteDataOwnerOnly": "Solo il proprietario del Work può eliminare i dati archiviati."
                 },
                 "environment": {
                     "title": "Ambiente",
@@ -10873,7 +10873,7 @@
                         "requested": "Eliminazione dei dati di {kind} in corso.",
                         "failed": "Impossibile eliminare i dati. {reason}"
                     },
-                    "deleteDataOwnerOnly": "Solo il proprietario del lavoro può eliminare questi dati.",
+                    "deleteDataOwnerOnly": "Solo il proprietario del Work può eliminare questi dati.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -10902,8 +10902,8 @@
                         }
                     }
                 },
-                "ownerRequired": "Solo il proprietario del lavoro può farlo.",
-                "ownerConfirmCluster": "Un altro membro ha salvato questa connessione al cluster, quindi il proprietario del lavoro deve eseguire un deploy una volta per confermarla.",
+                "ownerRequired": "Solo il proprietario del Work può farlo.",
+                "ownerConfirmCluster": "Un altro membro ha salvato questa connessione al cluster, quindi il proprietario del Work deve eseguire un deploy una volta per confermarla.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -13101,7 +13101,7 @@
         },
         "workPlugins": {
             "title": "Plugin del Work",
-            "subtitle": "Configura plugin per questo lavoro",
+            "subtitle": "Configura plugin per questo Work",
             "active": "Attivo",
             "enable": "Abilita",
             "disable": "Disabilita",
@@ -13120,7 +13120,7 @@
             "noPlugins": "Nessun plugin disponibile",
             "showAllPlugins": "Mostra tutti i plugin",
             "capabilityProviders": "Fornitori di capacità",
-            "capabilityProvidersDescription": "Seleziona quale plugin fornisce ogni capacità per questo lavoro",
+            "capabilityProvidersDescription": "Seleziona quale plugin fornisce ogni capacità per questo Work",
             "noProvidersAvailable": "Nessun fornitore disponibile",
             "categories": {
                 "git": "Git",
@@ -13139,11 +13139,11 @@
                 "unableToSend": "Impossibile inviare messaggio."
             },
             "settingsModalTitle": "Impostazioni del Work",
-            "settingsModalDescription": "Sovrascrivi le impostazioni per questo lavoro. I campi non impostati ereditano dalle tue impostazioni utente.",
+            "settingsModalDescription": "Sovrascrivi le impostazioni per questo Work. I campi non impostati ereditano dalle tue impostazioni utente.",
             "inheritedFrom": "Ereditato: {value}",
             "inheritedSecret": "Ereditato: ••••••••",
             "resetToDefaults": "Reimposta sui valori predefiniti",
-            "resetConfirm": "Questo cancellerà tutte le sovrascritture specifiche del lavoro. Le impostazioni torneranno ai valori a livello utente.",
+            "resetConfirm": "Questo cancellerà tutte le sovrascritture specifiche del Work. Le impostazioni torneranno ai valori a livello utente.",
             "resetSuccess": "Impostazioni reimpostate sui valori predefiniti",
             "cancel": "Annulla",
             "clickToConfigure": "Clicca per configurare",

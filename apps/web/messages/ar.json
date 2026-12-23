@@ -8728,7 +8728,7 @@
                     "openOnGitHub": "افتح على GitHub",
                     "enableBuildWorkflow": "فعّل سير عمل البناء"
                 },
-                "editAccessRequired": "تحتاج إلى صلاحية التعديل على عمل App هذا للقيام بذلك.",
+                "editAccessRequired": "تحتاج إلى صلاحية التعديل على هذا الـ App Work للقيام بذلك.",
                 "resultPullRequestMerged": "{count, plural, zero {تم دمج طلب السحب الخاص بالمزامنة (# تغيير)} one {تم دمج طلب السحب الخاص بالمزامنة (تغيير واحد)} two {تم دمج طلب السحب الخاص بالمزامنة (تغييران)} few {تم دمج طلب السحب الخاص بالمزامنة (# تغييرات)} many {تم دمج طلب السحب الخاص بالمزامنة (# تغييرًا)} other {تم دمج طلب السحب الخاص بالمزامنة (# تغيير)}}",
                 "workflowHold": {
                     "title": "غيّر المصدر الأصلي {count, plural, zero {# ملف سير عمل} one {ملف سير عمل واحدًا} two {ملفَّي سير عمل} few {# ملفات سير عمل} many {# ملف سير عمل} other {# ملف سير عمل}}. لم تتم مزامنة أي شيء.",
@@ -8954,7 +8954,7 @@
                 },
                 "budgets": {
                     "title": "الميزانيات والاستخدام",
-                    "description": "عيّن حدود الإنفاق الشهرية لهذا العمل. تُرسل التنبيهات عند 75% و90% و100%؛ وعند 100% تُحظر استدعاءات الإضافات الجديدة ما لم يُسمح بالتجاوز.",
+                    "description": "عيّن حدود الإنفاق الشهرية لهذا الـ Work. تُرسل التنبيهات عند 75% و90% و100%؛ وعند 100% تُحظر أي استدعاءات جديدة للإضافات ما لم يُسمح بالتجاوز.",
                     "periodLabel": "{period} · أنفق {spent}",
                     "globalCap": {
                         "heading": "الحد الأقصى العام",
@@ -8983,7 +8983,7 @@
                         "pluginIdLabel": "الإضافة",
                         "pluginIdPlaceholder": "مثال: openai",
                         "pluginSelectPlaceholder": "اختر إضافة...",
-                        "noEligiblePlugins": "فعّل إضافة ذكاء اصطناعي أو بحث أو لقطة شاشة أو مستخرج محتوى لهذا العمل لتحديد حد لكل إضافة.",
+                        "noEligiblePlugins": "فعّل إضافة ذكاء اصطناعي أو بحث أو لقطة شاشة أو مستخرج محتوى لهذا الـ Work لتحديد حد لكل إضافة.",
                         "allPluginsCapped": "جميع الإضافات المؤهلة لديها بالفعل حد.",
                         "noMatchingPlugins": "لا توجد إضافات تتطابق مع هذا البحث.",
                         "capLabel": "الحد الشهري ({currency})",
@@ -9046,8 +9046,8 @@
                 "generalSettings": "الإعدادات العامة",
                 "appLauncher": {
                     "title": "إظهار في مشغّل التطبيقات",
-                    "description": "يُدرج عنوان هذا العمل المباشر في مشغّل التطبيقات لدى الأعضاء. لا ينشر الموقع ولا يمنح أي شخص صلاحية الوصول إليه.",
-                    "disabledNotLive": "يتوفّر بمجرد أن يصبح لهذا العمل عنوان مباشر.",
+                    "description": "يُدرج عنوان الموقع المنشور لهذا الـ Work في مشغّل التطبيقات لدى الأعضاء. لا ينشر الموقع ولا يمنح أي شخص صلاحية الوصول إليه.",
+                    "disabledNotLive": "يتوفّر بمجرد أن يصبح لهذا الـ Work عنوان منشور.",
                     "viewerReadOnly": "المحرّرون فقط يمكنهم تغيير هذا.",
                     "resetToDefault": "إعادة التعيين إلى الافتراضي",
                     "switchLabel": "إظهار في مشغّل التطبيقات",
@@ -9067,25 +9067,25 @@
                 "customHeaderPlaceholder": "إضافة محتوى مخصص إلى رأس README",
                 "overwriteDefaultHeader": "استبدال الرأس الافتراضي",
                 "customFooter": "تذييل مخصص",
-                "cantDeleteWhileGenerating": "لا يمكن حذف العمل أثناء توليد العناصر.",
+                "cantDeleteWhileGenerating": "لا يمكن حذف الـ Work أثناء توليد العناصر.",
                 "customFooterPlaceholder": "إضافة محتوى مخصص إلى تذييل README",
                 "overwriteDefaultFooter": "استبدال التذييل الافتراضي",
                 "dangerZone": "منطقة الخطر",
                 "dangerTitle": "منطقة الخطر",
-                "deleteWarning": "بمجرد حذف العمل، لا يمكن التراجع. يرجى التأكد.",
-                "dangerDescription": "بمجرد حذف العمل، لا يمكن التراجع. يرجى التأكد.",
+                "deleteWarning": "بمجرد حذف الـ Work، لا يمكن التراجع. يرجى التأكد.",
+                "dangerDescription": "بمجرد حذف الـ Work، لا يمكن التراجع. يرجى التأكد.",
                 "deleteOptions": "حدد ما يتم حذفه:",
                 "deleteDataRepository": "حذف مستودع البيانات",
                 "deleteDataRepositoryDescription": "إزالة مستودع بيانات JSON من GitHub",
                 "deleteMarkdownRepository": "حذف مستودع Markdown",
                 "deleteMarkdownRepositoryDescription": "إزالة مستودع Markdown الذي يحتوي على README",
                 "deleteWebsiteRepository": "حذف مستودع الـ Work",
-                "deleteWebsiteRepositoryDescription": "إزالة مستودع العمل المنشور",
+                "deleteWebsiteRepositoryDescription": "إزالة مستودع الـ Work المنشور",
                 "deleteConfirm": "هل أنت متأكد تمامًا؟",
-                "deleteConfirmDetail": "هذا الإجراء لا يمكن التراجع عنه. سيتم حذف العمل والمستودعات المحددة نهائيًا.",
-                "confirmWorkName": "اكتب اسم العمل للتأكيد",
+                "deleteConfirmDetail": "هذا الإجراء لا يمكن التراجع عنه. سيتم حذف الـ Work والمستودعات المحددة نهائيًا.",
+                "confirmWorkName": "اكتب اسم الـ Work للتأكيد",
                 "confirmWorkNameDescription": "اكتب \"{name}\" لتأكيد الحذف",
-                "deleteNameMismatch": "اسم العمل غير متطابق",
+                "deleteNameMismatch": "اسم الـ Work غير متطابق",
                 "deleteButton": "حذف الـ Work",
                 "deleteConfirmButton": "نعم، احذف",
                 "deleteSuccess": "تم حذف الـ Work بنجاح",
@@ -9098,7 +9098,7 @@
                 "updateFailed": "فشل في تحديث الإعدادات",
                 "deployProvider": {
                     "title": "مزود النشر",
-                    "description": "حدد مكان نشر عملك",
+                    "description": "حدد مكان نشر الـ Work الخاص بك",
                     "configure": "تكوين",
                     "ready": "جاهز للنشر",
                     "notConfigured": "غير مُكوّن",
@@ -9135,7 +9135,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "تقييم الصلة",
-                            "description": "تعليمات إضافية لتصفية صفحات الويب حسب الصلة بموضوع عملك.",
+                            "description": "تعليمات إضافية لتصفية صفحات الويب حسب الصلة بموضوع الـ Work الخاص بك.",
                             "placeholder": "مثال: تضمين الصفحات التي تركز على المشاريع مفتوحة المصدر فقط..."
                         },
                         "itemGeneration": {
@@ -9186,7 +9186,7 @@
                 "communityPrUpdateFailed": "فشل في تحديث إعدادات طلبات السحب المجتمعية",
                 "websiteConfig": {
                     "title": "تكوين الموقع",
-                    "subtitle": "تخصيص مظهر وسلوك موقع عملك",
+                    "subtitle": "تخصيص مظهر وسلوك موقع الـ Work الخاص بك",
                     "loadFailed": "فشل في تحميل إعدادات الموقع",
                     "saveSuccess": "تم حفظ إعدادات الموقع بنجاح",
                     "saveFailed": "فشل في حفظ إعدادات الموقع",
@@ -9207,7 +9207,7 @@
                         "siteUrl": {
                             "label": "رابط الموقع",
                             "placeholder": "https://example.com",
-                            "helper": "رابط موقع شركتك أو عملك"
+                            "helper": "رابط موقع شركتك أو موقع الـ Work الخاص بك"
                         },
                         "global": {
                             "title": "الميزات العامة",
@@ -9289,7 +9289,7 @@
                 },
                 "committer": {
                     "title": "ملتزم Git",
-                    "description": "تجاوز اسم وبريد الملتزم لالتزامات Git في هذا العمل. اتركه فارغًا لاستخدام إعدادات مستوى المستخدم أو الافتراضيات.",
+                    "description": "عيّن اسمًا وبريدًا إلكترونيًا مختلفين لصاحب الإيداع (committer) في إيداعات Git لهذا الـ Work. اترك الحقول فارغة لاستخدام إعداداتك على مستوى المستخدم أو الإعدادات الافتراضية للحساب.",
                     "nameLabel": "اسم الملتزم",
                     "emailLabel": "بريد الملتزم",
                     "save": "حفظ الملتزم",
@@ -9332,7 +9332,7 @@
                 },
                 "providerRepoTitle": "مستودع {provider}",
                 "providerRepoEnableLabel": "إنشاء مستودع {provider}",
-                "providerRepoEnableDescription": "نسخة قابلة للتصفح من هذا العمل يولّدها الذكاء الاصطناعي وتُنشر على {provider}. لا تُنشر في أي بيئة — يقرأها الناس مباشرة على {provider}.",
+                "providerRepoEnableDescription": "نسخة قابلة للتصفح من هذا الـ Work يولّدها الذكاء الاصطناعي وتُرفع إلى {provider}. لا تُنشر على أي استضافة، بل يقرأها الناس مباشرةً على {provider}.",
                 "providerRepoEnabled": "تم تفعيل إنشاء مستودع {provider}",
                 "providerRepoDisabled": "تم إيقاف إنشاء مستودع {provider}",
                 "providerRepoUpdateFailed": "تعذّر تحديث إعداد المستودع",
@@ -9610,13 +9610,13 @@
                 },
                 "noProviderAlert": {
                     "title": "لا يوجد مزود نشر",
-                    "description": "حدد مزود نشر لنشر عملك.",
+                    "description": "حدد مزود نشر لنشر الـ Work الخاص بك.",
                     "selectButton": "حدد وتابع",
                     "noProviders": "لا توجد مزودات نشر متاحة. قم بتثبيت إضافة نشر أولاً."
                 },
                 "noTokenAlert": {
                     "title": "مطلوب رمز {provider}",
-                    "description": "لنشر عملك، تحتاج إلى تكوين رمز واجهة برمجة التطبيقات {provider} في إعدادات الإضافة.",
+                    "description": "لنشر الـ Work الخاص بك، تحتاج إلى تكوين رمز API الخاص بـ {provider} في إعدادات الإضافة.",
                     "unknownProvider": "مزود النشر",
                     "configureButton": "تكوين في إعدادات الإضافة",
                     "getTokenButton": "احصل على رمز API",
@@ -9625,18 +9625,18 @@
                         "step1": "انقر على 'احصل على رمز API' لفتح لوحة تحكم المزود",
                         "step2": "أنشئ رمزًا جديدًا بصلاحيات النشر",
                         "step3": "قم بتكوين رمز واجهة برمجة التطبيقات {provider} في إعدادات الإضافة > {provider}",
-                        "step4": "عد هنا لنشر عملك"
+                        "step4": "عُد إلى هنا لنشر الـ Work الخاص بك"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "النشر غير متاح",
-                    "description": "لم يقم مالك العمل بتكوين النشر. يرجى الاتصال بمالك العمل لإعداد النشر.",
+                    "description": "لم يقم مالك الـ Work بتكوين النشر. يرجى الاتصال بمالك الـ Work لإعداد النشر.",
                     "hint": "كمتعاون، يمكنك تشغيل عمليات النشر بمجرد أن يقوم المالك بتكوين مزود النشر الخاص به."
                 },
                 "form": {
                     "deployment": {
                         "title": "نشر الـ Work",
-                        "description": "انشر مستودع عملك.",
+                        "description": "انشر مستودع الـ Work الخاص بك.",
                         "deployButton": "نشر إلى {provider}",
                         "unknownProvider": "المزود",
                         "deployingButton": "جاري النشر...",
@@ -9644,7 +9644,7 @@
                         "successMessage": "تم نشر موقعك بنجاح!",
                         "teamSelection": {
                             "title": "حدد الفريق",
-                            "description": "اختر الفريق لنشر هذا العمل إليه.",
+                            "description": "اختر الفريق لنشر هذا الـ Work إليه.",
                             "label": "الفريق",
                             "placeholder": "حدد فريقًا",
                             "confirmButton": "نشر إلى الفريق",
@@ -9671,20 +9671,20 @@
                     },
                     "info": {
                         "deployInfo": "يستغرق النشر عادةً 1-3 دقائق. ستتلقى رابطًا بمجرد الانتهاء.",
-                        "updateInfo": "تقوم التحديثات بمزامنة محتوى عملك إلى مستودع العمل استعدادًا للنشر التالي."
+                        "updateInfo": "تقوم التحديثات بمزامنة محتوى الـ Work الخاص بك إلى مستودع الـ Work استعدادًا للنشر التالي."
                     },
                     "websiteTemplate": {
                         "title": "تحديثات القالب التلقائية",
-                        "description": "حافظ على مزامنة عملك تلقائيًا مع أحدث تغييرات القالب.",
+                        "description": "حافظ على مزامنة الـ Work الخاص بك تلقائيًا مع أحدث تغييرات القالب.",
                         "selectorLabel": "قالب الـ Work",
                         "currentTemplateLabel": "القالب الحالي",
                         "unknownTemplate": "الافتراضي الموروث",
-                        "currentHelperText": "القالب المختار يتحكم في كيفية تهيئة مستودع العمل وتحديثه.",
-                        "switchHelperText": "تطبيق قالب جديد سيُعيد ضبط مستودع العمل الحالي من القالب المختار إذا كان موجودًا مسبقًا.",
-                        "switchAction": "تطبيق القالب على مستودع العمل",
+                        "currentHelperText": "القالب المختار يتحكم في كيفية تهيئة مستودع الـ Work وتحديثه.",
+                        "switchHelperText": "يؤدي تطبيق قالب جديد إلى إعادة تعيين مستودع الـ Work الحالي وفق القالب المختار إذا كان المستودع موجودًا بالفعل.",
+                        "switchAction": "تطبيق القالب على مستودع الـ Work",
                         "switchActionIdle": "القالب محدث",
-                        "switchConfirmTitle": "تبديل قالب العمل؟",
-                        "switchConfirmDescription": "إذا كان مستودع العمل موجودًا بالفعل، سيتم استبدال محتوياته من القالب المختار. سيُفقد أي كود مخصص في ذلك المستودع.",
+                        "switchConfirmTitle": "تبديل قالب الـ Work؟",
+                        "switchConfirmDescription": "إذا كان مستودع الـ Work موجودًا بالفعل، فستُستبدل محتوياته بمحتويات القالب المختار. سيُفقد أي كود مخصص في ذلك المستودع.",
                         "switchConfirmButton": "تبديل القالب",
                         "switchCancel": "إلغاء",
                         "autoUpdate": "تحديث تلقائيًا",
@@ -9692,7 +9692,7 @@
                         "useBeta": "استخدم إصدار بيتا للقالب",
                         "useBetaDescription": "استخدم فرع المرحلة بدلاً من الفرع الرئيسي المستقر.",
                         "redeploy": "إعادة النشر بعد تحديثات القالب",
-                        "redeployDescription": "بعد تفعيله، يعيد كل تحديث للقالب نشر هذا الموقع. تُجري كل إعادة نشر طلبات إلى GitHub تُحتسب من الحد المسموح به في الساعة لحساب GitHub الخاص بمالك العمل. ما دام الخيار معطلاً، يحصل الموقع على القالب الجديد مع عملية النشر التالية.",
+                        "redeployDescription": "بعد تفعيله، يعيد كل تحديث للقالب نشر هذا الموقع. تُجري كل إعادة نشر طلبات إلى GitHub تُحتسب من الحد المسموح به في الساعة لحساب GitHub الخاص بمالك الـ Work. ما دام الخيار معطلاً، يحصل الموقع على القالب الجديد مع عملية النشر التالية.",
                         "lastUpdated": "آخر تحديث",
                         "lastChecked": "آخر فحص",
                         "lastError": "آخر خطأ",
@@ -9831,7 +9831,7 @@
                 "inherited": {
                     "bannerLabel": "إشعار مستند موروث",
                     "bannerTitle": "موروث من المنظمة",
-                    "bannerDescription": "هذا المستند مملوك لمنظمتك وللقراءة فقط هنا. قم بتجاوزه محليًا لإنشاء نسخة قابلة للتحرير في هذا العمل.",
+                    "bannerDescription": "هذا المستند مملوك لمنظمتك وللقراءة فقط هنا. استخدم «تجاوز محليًا» لإنشاء نسخة قابلة للتحرير في هذا الـ Work.",
                     "overrideCta": "تجاوز محليًا",
                     "overrideCtaBusy": "جارٍ التفريع…",
                     "overrideCtaPendingTooltip": "متاح بمجرد شحن إجراء التجاوز في الصف 38d",
@@ -10375,12 +10375,12 @@
                     "linkTitle": "جارٍ إنهاء الإعداد",
                     "linkBody": "جارٍ فتح طلب سحب يضيف .works/works.yml إلى {fullName}.",
                     "blueprintTitle": "جارٍ تطبيق الـBlueprint ‏{name}",
-                    "blueprintBody": "يجهّز Ever Works عمل App الخاص بك وسيكتب .works/works.yml مع ملفات الـBlueprint."
+                    "blueprintBody": "يجهّز Ever Works الـ App Work الخاص بك، وسيكتب الملف .works/works.yml مع ملفات الـ Blueprint."
                 },
                 "setupPrClosed": "أُغلق طلب سحب الإعداد دون دمجه.",
                 "timedOut": "تستغرق نسختك المتفرعة أكثر من 15 دقيقة.",
-                "failedAccess": "فقد Ever Works الوصول إلى GitHub أثناء تجهيز عمل App هذا.",
-                "failedOther": "فشل تجهيز عمل App هذا: {reason}",
+                "failedAccess": "فقد Ever Works الوصول إلى GitHub أثناء تجهيز هذا الـ App Work.",
+                "failedOther": "فشل تجهيز هذا الـ App Work: {reason}",
                 "waitingForSetupPr": "ادمج طلب سحب الإعداد لإنهاء الإعداد.",
                 "tryAgain": "حاول مرة أخرى",
                 "openOnGitHub": "فتح على GitHub",
@@ -10391,8 +10391,8 @@
                 "retryFailed": "تعذّر بدء محاولة أخرى. حاول مرة أخرى.",
                 "failedReasons": {
                     "works_yml_unparseable": "الملف .works/works.yml في الفرع الافتراضي ليس YAML صالحًا. أصلح الملف أو احذفه، ثم حاول مرة أخرى.",
-                    "works_yml_not_writable": "تعذّر على Ever Works تحديث الملف .works/works.yml دون إعادة كتابته بالكامل، لذا تركه كما هو. يذكر النشاط في هذا العمل التغيير الذي يجب إجراؤه يدويًا: أجرِه في الملف، ثم حاول مرة أخرى.",
-                    "works_yml_other_kind": "يُعلن الملف .works/works.yml بالفعل عن نوع مختلف من الأعمال. اضبط kind: app أو احذف الملف، ثم حاول مرة أخرى.",
+                    "works_yml_not_writable": "تعذّر على Ever Works تحديث الملف .works/works.yml دون إعادة كتابته بالكامل، لذا تركه كما هو. يذكر النشاط في هذا الـ Work التغيير الذي يجب إجراؤه يدويًا: أجرِه في الملف، ثم حاول مرة أخرى.",
+                    "works_yml_other_kind": "يُعلن الملف .works/works.yml بالفعل عن نوع مختلف من الـ Works. اضبط kind: app أو احذف الملف، ثم حاول مرة أخرى.",
                     "push_rejected": "واصل GitHub رفض الـcommit الذي يضيف .works/works.yml.",
                     "provider_unsupported": "لا يمكن إعداد مزوّد Git الخاص بهذا المستودع تلقائيًا.",
                     "too_large_for_private_copy": "المستودع كبير جدًا على النسخة الخاصة. أنشئ نسخة متفرعة بدلًا من ذلك.",
@@ -10439,10 +10439,10 @@
                 },
                 "chat": {
                     "title": "طوّره مع وكيله",
-                    "body": "اطلب من وكيل العمل تغيير التطبيق — إضافة ميزة، أو إصلاح خلل، أو ترقية تبعية. يعمل الوكيل في مستودع العمل ويفتح طلبات سحب.",
+                    "body": "اطلب من وكيل الـ Work تغيير التطبيق — إضافة ميزة، أو إصلاح خلل، أو ترقية تبعية. يعمل الوكيل في مستودع الـ Work ويفتح طلبات سحب.",
                     "button": "الدردشة حول هذا التطبيق"
                 },
-                "editAccessRequired": "تحتاج إلى صلاحية التعديل على عمل App هذا لإعادة المحاولة."
+                "editAccessRequired": "تحتاج إلى صلاحية التعديل على هذا الـ App Work لإعادة المحاولة."
             },
             "appChange": {
                 "button": "طلب تغيير",
@@ -10472,7 +10472,7 @@
                 "title": "عمليات البناء",
                 "subtitle": "يُبنى على مشغّلات مستضافة لدى GitHub في {repository} · الصورة {imageRepository}",
                 "subtitleNoImage": "يُبنى على مشغّلات مستضافة لدى GitHub في {repository}",
-                "subtitleGeneric": "صور حاويات مبنية من مستودع عمل App هذا.",
+                "subtitleGeneric": "صور حاويات مبنية من مستودع هذا الـ App Work.",
                 "startBuild": "بدء البناء",
                 "starting": "جارٍ البدء…",
                 "refresh": "تحديث",
@@ -10482,7 +10482,7 @@
                 "deployable": "قابل للنشر",
                 "notDeployableLine": "غير قابل للنشر — {reason}",
                 "pagination": "عرض {start} إلى {end} من {total}",
-                "listLabel": "عمليات بناء عمل App هذا",
+                "listLabel": "عمليات بناء هذا الـ App Work",
                 "openDetails": "فتح البناء رقم {number}",
                 "status": {
                     "queued": "في قائمة الانتظار",
@@ -10652,7 +10652,7 @@
                     "loadFailed": "تعذّر تحميل عمليات البناء. جرّب تحديث الصفحة.",
                     "rebuildRateLimited": "بدأت عددًا كبيرًا جدًا من عمليات البناء خلال هذه الساعة. حاول مرة أخرى بعد {minutes, plural, zero {# دقيقة} =1 {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}.",
                     "commitNotReachable": "هذا الـcommit غير موجود في الفرع المتتبَّع.",
-                    "nothingToBuild": "يشغّل عمل App هذا صورة منشورة، لذا لا يوجد ما يُبنى.",
+                    "nothingToBuild": "يشغّل هذا الـ App Work صورة حاوية منشورة، لذا لا يوجد ما يُبنى.",
                     "notCancellable": "انتهى هذا البناء بالفعل، لذا لا يمكن إلغاؤه.",
                     "providerUnavailable": "لا يتوفر مزوّد بناء حاليًا. حاول مرة أخرى لاحقًا.",
                     "startFailed": "تعذّر بدء البناء. حاول مرة أخرى.",
@@ -10787,7 +10787,7 @@
                     "saveFailed": "تعذّر حفظ الوجهة: {reason}",
                     "changeNote": "تغيير الوجهة لا يزيل أي شيء يعمل بالفعل.",
                     "routeUnavailable": "تغيير الوجهة غير متاح على هذه النسخة بعد.",
-                    "ownerOnly": "لا يستطيع تغيير مكان تشغيل التطبيق أو ربط مجموعة جديدة إلا مالك العمل."
+                    "ownerOnly": "لا يستطيع تغيير مكان تشغيل التطبيق أو ربط مجموعة جديدة إلا مالك الـ Work."
                 },
                 "connect": {
                     "title": "ربط مجموعتك (cluster)",
@@ -10829,7 +10829,7 @@
                     "saveBlocked": "يتاح الحفظ بعد نجاح الفحص مع توفر كل الصلاحيات المطلوبة.",
                     "saved": "رُبطت المجموعة.",
                     "saveFailed": "تعذّر حفظ اتصال المجموعة: {reason}",
-                    "ownerOnly": "لا يستطيع ربط مجموعة أو تغيير سياقها إلا مالك العمل."
+                    "ownerOnly": "لا يستطيع ربط مجموعة أو تغيير سياقها إلا مالك الـ Work."
                 },
                 "check": {
                     "ok": "متصل",
@@ -10851,7 +10851,7 @@
                     "inProgress": "توجد عملية نشر أخرى جارية ({id}). انتظر حتى تنتهي، ثم انشر مرة أخرى.",
                     "preconditionsHeader": "أصلح ما يلي قبل النشر:",
                     "workerNotIsolated": "لا يمكن بدء عمليات النشر بعد: لا يوجد في هذه النسخة عامل (worker) معزول لمجموعة التطبيقات.",
-                    "notAppWork": "هذا العمل ليس عمل App، لذا لا يمكن نشره بهذه الطريقة.",
+                    "notAppWork": "هذا الـ Work ليس App Work، لذا لا يمكن نشره بهذه الطريقة.",
                     "failed": "تعذّر طلب النشر: {reason}",
                     "targetNone": "اختر أولًا مكان تشغيل التطبيق — الخيار «لا شيء» لا ينشر أي شيء.",
                     "deploymentId": "عملية النشر {id}",
@@ -10880,7 +10880,7 @@
                     "quotaExceeded": "بلغت الحد الأقصى لعدد التطبيقات التي يمكنك تشغيلها على Ever Works Apps.",
                     "managedIneligible": "لا يمكن تشغيل هذا التطبيق على Ever Works Apps.",
                     "managedSandboxUnavailable": "لا يستطيع Ever Works Apps استقبال تطبيقات جديدة حاليًا.",
-                    "appWorkDeleting": "يجري حذف عمل App هذا.",
+                    "appWorkDeleting": "يجري حذف هذا الـ App Work.",
                     "paused": "التطبيق متوقف مؤقتًا. استأنفه للنشر.",
                     "deployInProgress": "توجد عملية نشر أخرى جارية.",
                     "cronAuthEnvUnset": "يحتاج استدعاء مجدول إلى قيمة مصادقة لم تُعيَّن.",
@@ -10931,7 +10931,7 @@
                     "cancel": "إلغاء",
                     "confirm": "تأكيد",
                     "refusals": {
-                        "ownerOnly": "لا يستطيع الإقرار إلا مالك عمل App.",
+                        "ownerOnly": "لا يستطيع الإقرار إلا مالك الـ App Work.",
                         "licenseChanged": "تغيّر الترخيص أثناء مراجعتك له. راجع الشروط الجديدة وأكّد مرة أخرى.",
                         "attestationNotRequired": "لم يعد هذا الترخيص يحتاج إلى تأكيد.",
                         "licenseUnavailable": "تأكيد الترخيص غير متاح على هذه النسخة بعد.",
@@ -10958,21 +10958,21 @@
                     "resume": "استئناف",
                     "remove": "إزالة من العنقود",
                     "removeTitle": "إزالة هذا التطبيق من عنقوده",
-                    "removeDescription": "يتوقف التطبيق قيد التشغيل وتُحذف كائنات Kubernetes الخاصة به. يبقى عمل التطبيق وعمليات البناء الخاصة به.",
+                    "removeDescription": "يتوقف التطبيق قيد التشغيل وتُحذف كائنات Kubernetes الخاصة به. يبقى الـ App Work وعمليات البناء الخاصة به.",
                     "deleteData": "احذف البيانات المخزنة أيضًا (وحدات التخزين وقواعد بيانات التبعيات)",
                     "deleteDataWarning": "لا يمكن التراجع عن هذا.",
                     "confirmSlugLabel": "اكتب {slug} للتأكيد",
                     "confirmRemove": "إزالة",
                     "cancel": "إلغاء",
                     "failed": "تعذّر تنفيذ ذلك: {reason}",
-                    "slugMismatch": "المعرّف الذي كتبته لا يطابق عمل التطبيق هذا.",
+                    "slugMismatch": "المعرّف الذي كتبته لا يطابق هذا الـ App Work.",
                     "accepted": {
                         "pause": "تم طلب الإيقاف المؤقت.",
                         "resume": "تم طلب الاستئناف.",
                         "remove": "تم طلب الإزالة.",
                         "cancelDeploy": "تم طلب الإلغاء."
                     },
-                    "deleteDataOwnerOnly": "لا يستطيع حذف البيانات المخزنة إلا مالك العمل."
+                    "deleteDataOwnerOnly": "لا يستطيع حذف البيانات المخزنة إلا مالك الـ Work."
                 },
                 "environment": {
                     "title": "البيئة",
@@ -11114,7 +11114,7 @@
                         "requested": "جارٍ حذف بيانات {kind}.",
                         "failed": "تعذّر حذف البيانات. {reason}"
                     },
-                    "deleteDataOwnerOnly": "لا يستطيع حذف هذه البيانات إلا مالك العمل.",
+                    "deleteDataOwnerOnly": "لا يستطيع حذف هذه البيانات إلا مالك الـ Work.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -11143,8 +11143,8 @@
                         }
                     }
                 },
-                "ownerRequired": "لا يستطيع القيام بذلك إلا مالك العمل.",
-                "ownerConfirmCluster": "حفظ عضو آخر اتصال المجموعة هذا، لذا يجب على مالك العمل النشر مرة واحدة لتأكيده.",
+                "ownerRequired": "لا يستطيع القيام بذلك إلا مالك الـ Work.",
+                "ownerConfirmCluster": "حفظ عضو آخر اتصال المجموعة هذا، لذا يجب على مالك الـ Work النشر مرة واحدة لتأكيده.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -11392,7 +11392,7 @@
                     "confirmationMismatch": "الاسم الذي كتبته غير مطابق.",
                     "deleteInProgress": "يجري حذف بيانات هذه التبعية بالفعل.",
                     "notGenerated": "هذه القيمة غير مولّدة، لذا لا يوجد ما يُدوَّر.",
-                    "notAppWork": "هذا العمل ليس تطبيقًا.",
+                    "notAppWork": "هذا الـ Work ليس تطبيقًا.",
                     "targetNone": "لم يُضبط هذا التطبيق للنشر في أي مكان بعد. اختر وجهة نشر لتجهيز تبعياته.",
                     "targetNotChecked": "لم تجتز مجموعتك (cluster) الفحص بعد. افحص الاتصال، ثم حاول مرة أخرى."
                 }
@@ -13341,7 +13341,7 @@
         },
         "workPlugins": {
             "title": "ملحقات الـ Work",
-            "subtitle": "تكوين الملحقات لهذا العمل",
+            "subtitle": "تكوين الملحقات لهذا الـ Work",
             "active": "نشط",
             "enable": "تفعيل",
             "disable": "إلغاء التفعيل",
@@ -13360,7 +13360,7 @@
             "noPlugins": "لا توجد ملحقات متاحة",
             "showAllPlugins": "عرض جميع الملحقات",
             "capabilityProviders": "مزودو القدرات",
-            "capabilityProvidersDescription": "اختر أي ملحقة توفر كل قدرة لهذا العمل",
+            "capabilityProvidersDescription": "اختر الملحقة التي توفّر كل قدرة من القدرات لهذا الـ Work",
             "noProvidersAvailable": "لا توجد مزودات متاحة",
             "categories": {
                 "git": "جيت",
@@ -13379,11 +13379,11 @@
                 "unableToSend": "غير قادر على إرسال الرسالة."
             },
             "settingsModalTitle": "إعدادات الـ Work",
-            "settingsModalDescription": "تجاوز الإعدادات لهذا العمل. الحقول غير المعينة ترث من إعدادات المستخدم الخاصة بك.",
+            "settingsModalDescription": "خصّص الإعدادات لهذا الـ Work. الحقول التي تتركها دون تعيين ترث قيمها من إعدادات المستخدم الخاصة بك.",
             "inheritedFrom": "موروث: {value}",
             "inheritedSecret": "موروث: ••••••••",
             "resetToDefaults": "إعادة تعيين إلى الافتراضيات",
-            "resetConfirm": "سيؤدي هذا إلى مسح جميع التجاوزات الخاصة بالعمل. ستعود الإعدادات إلى قيم مستوى المستخدم.",
+            "resetConfirm": "سيؤدي هذا إلى مسح جميع الإعدادات المخصصة لهذا الـ Work. ستعود الإعدادات إلى القيم المحددة على مستوى المستخدم.",
             "resetSuccess": "تم إعادة تعيين الإعدادات إلى الافتراضيات",
             "cancel": "إلغاء",
             "clickToConfigure": "انقر للتكوين",

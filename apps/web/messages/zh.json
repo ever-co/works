@@ -8713,7 +8713,7 @@
                 },
                 "budgets": {
                     "title": "预算与用量",
-                    "description": "为此作品设置每月支出上限。在 75%、90%、100% 时发送提醒；达到 100% 时，除非允许超额，否则新的插件调用将被阻止。",
+                    "description": "为此 Work 设置每月支出上限。在 75%、90%、100% 时发送提醒；达到 100% 时，除非允许超额，否则新的插件调用将被阻止。",
                     "periodLabel": "{period} · 已支出 {spent}",
                     "globalCap": {
                         "heading": "全局上限",
@@ -8742,7 +8742,7 @@
                         "pluginIdLabel": "插件",
                         "pluginIdPlaceholder": "例如 openai",
                         "pluginSelectPlaceholder": "选择插件…",
-                        "noEligiblePlugins": "为此作品启用 AI、搜索、截图或内容提取插件，即可设置单个插件的上限。",
+                        "noEligiblePlugins": "为此 Work 启用 AI、搜索、截图或内容提取插件，即可设置单个插件的上限。",
                         "allPluginsCapped": "所有符合条件的插件都已设置上限。",
                         "noMatchingPlugins": "没有与此搜索匹配的插件。",
                         "capLabel": "每月上限（{currency}）",
@@ -8805,8 +8805,8 @@
                 "generalSettings": "通用设置",
                 "appLauncher": {
                     "title": "在应用启动器中显示",
-                    "description": "将本作品的线上地址列入成员的应用启动器。这不会发布网站，也不会授予任何人访问权限。",
-                    "disabledNotLive": "本作品有线上地址后即可使用。",
+                    "description": "将本 Work 的线上地址列入成员的应用启动器。这不会发布网站，也不会授予任何人访问权限。",
+                    "disabledNotLive": "本 Work 有线上地址后即可使用。",
                     "viewerReadOnly": "只有编辑者可以更改此项。",
                     "resetToDefault": "重置为默认",
                     "switchLabel": "在应用启动器中显示",
@@ -8826,25 +8826,25 @@
                 "customHeaderPlaceholder": "向 README 头部添加自定义内容",
                 "overwriteDefaultHeader": "覆盖默认头部",
                 "customFooter": "自定义底部",
-                "cantDeleteWhileGenerating": "项目生成中无法删除作品。",
+                "cantDeleteWhileGenerating": "项目生成中无法删除 Work。",
                 "customFooterPlaceholder": "向 README 底部添加自定义内容",
                 "overwriteDefaultFooter": "覆盖默认底部",
                 "dangerZone": "危险区域",
                 "dangerTitle": "危险区域",
-                "deleteWarning": "删除作品后无法恢复。请确认。",
-                "dangerDescription": "删除作品后无法恢复。请确认。",
+                "deleteWarning": "删除 Work 后无法恢复。请确认。",
+                "dangerDescription": "删除 Work 后无法恢复。请确认。",
                 "deleteOptions": "选择要删除的内容：",
                 "deleteDataRepository": "删除数据仓库",
                 "deleteDataRepositoryDescription": "从 GitHub 删除 JSON 数据仓库",
                 "deleteMarkdownRepository": "删除 Markdown 仓库",
                 "deleteMarkdownRepositoryDescription": "删除包含 README 的 Markdown 仓库",
                 "deleteWebsiteRepository": "删除 Work 仓库",
-                "deleteWebsiteRepositoryDescription": "移除已部署的作品仓库",
+                "deleteWebsiteRepositoryDescription": "移除已部署的 Work 仓库",
                 "deleteConfirm": "您确定吗？",
-                "deleteConfirmDetail": "此操作无法撤销。作品和选定的仓库将被永久删除。",
-                "confirmWorkName": "输入作品名称以确认",
+                "deleteConfirmDetail": "此操作无法撤销。Work 和选定的仓库将被永久删除。",
+                "confirmWorkName": "输入 Work 名称以确认",
                 "confirmWorkNameDescription": "输入“{name}”以确认删除",
-                "deleteNameMismatch": "作品名称不匹配",
+                "deleteNameMismatch": "Work 名称不匹配",
                 "deleteButton": "删除 Work",
                 "deleteConfirmButton": "是的，删除",
                 "deleteSuccess": "Work 删除成功",
@@ -8857,7 +8857,7 @@
                 "updateFailed": "更新设置失败",
                 "deployProvider": {
                     "title": "部署提供商",
-                    "description": "选择部署您作品的位置",
+                    "description": "选择部署您 Work 的位置",
                     "configure": "配置",
                     "ready": "准备部署",
                     "notConfigured": "未配置",
@@ -8894,7 +8894,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "相关性评估",
-                            "description": "用于根据作品主题相关性过滤网页的附加说明。",
+                            "description": "用于根据 Work 主题相关性过滤网页的附加说明。",
                             "placeholder": "例如，仅包括关注开源项目的页面..."
                         },
                         "itemGeneration": {
@@ -8945,7 +8945,7 @@
                 "communityPrUpdateFailed": "更新社区 PR 设置失败",
                 "websiteConfig": {
                     "title": "网站配置",
-                    "subtitle": "自定义作品网站的外观和行为",
+                    "subtitle": "自定义 Work 网站的外观和行为",
                     "loadFailed": "加载网站设置失败",
                     "saveSuccess": "网站设置保存成功",
                     "saveFailed": "保存网站设置失败",
@@ -8966,7 +8966,7 @@
                         "siteUrl": {
                             "label": "网站 URL",
                             "placeholder": "https://example.com",
-                            "helper": "公司或作品网站的 URL"
+                            "helper": "公司或 Work 网站的 URL"
                         },
                         "global": {
                             "title": "全局功能",
@@ -9048,7 +9048,7 @@
                 },
                 "committer": {
                     "title": "Git 提交者",
-                    "description": "覆盖此作品中 git 提交的提交者名称和电子邮件。留空以使用用户级设置或账户默认值。",
+                    "description": "覆盖此 Work 中 git 提交的提交者名称和电子邮件。留空以使用用户级设置或账户默认值。",
                     "nameLabel": "提交者名称",
                     "emailLabel": "提交者电子邮件",
                     "save": "保存提交者",
@@ -9091,7 +9091,7 @@
                 },
                 "providerRepoTitle": "{provider} 仓库",
                 "providerRepoEnableLabel": "生成 {provider} 仓库",
-                "providerRepoEnableDescription": "由 AI 生成、可浏览的作品版本，发布到 {provider}。它不会被部署——人们直接在 {provider} 上阅读。",
+                "providerRepoEnableDescription": "由 AI 生成、可浏览的 Work 版本，发布到 {provider}。它不会被部署——人们直接在 {provider} 上阅读。",
                 "providerRepoEnabled": "已开启 {provider} 仓库生成",
                 "providerRepoDisabled": "已关闭 {provider} 仓库生成",
                 "providerRepoUpdateFailed": "更新仓库设置失败",
@@ -9369,13 +9369,13 @@
                 },
                 "noProviderAlert": {
                     "title": "无部署提供商",
-                    "description": "选择部署提供商来部署您的作品。",
+                    "description": "选择部署提供商来部署您的 Work。",
                     "selectButton": "选择并继续",
                     "noProviders": "没有可用的部署提供商。请先安装部署插件。"
                 },
                 "noTokenAlert": {
                     "title": "{provider} 令牌必需",
-                    "description": "要部署您的作品，您需要在插件设置中配置 {provider} API 令牌。",
+                    "description": "要部署您的 Work，您需要在插件设置中配置 {provider} API 令牌。",
                     "unknownProvider": "部署提供商",
                     "configureButton": "在插件设置中配置",
                     "getTokenButton": "获取 API 令牌",
@@ -9384,18 +9384,18 @@
                         "step1": "点击“获取 API 令牌”打开您的提供商仪表板",
                         "step2": "创建具有部署权限的新令牌",
                         "step3": "在插件设置 > {provider} 中配置您的 {provider} API 令牌",
-                        "step4": "返回此处部署您的作品"
+                        "step4": "返回此处部署您的 Work"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "部署不可用",
-                    "description": "作品所有者尚未配置部署。请联系作品所有者设置部署。",
+                    "description": "Work 所有者尚未配置部署。请联系 Work 所有者设置部署。",
                     "hint": "作为协作者，一旦所有者配置了他们的部署提供商，您就可以触发部署。"
                 },
                 "form": {
                     "deployment": {
                         "title": "部署 Work",
-                        "description": "部署您的作品仓库。",
+                        "description": "部署您的 Work 仓库。",
                         "deployButton": "部署到 {provider}",
                         "unknownProvider": "提供商",
                         "deployingButton": "正在部署...",
@@ -9403,7 +9403,7 @@
                         "successMessage": "您的网站已成功部署！",
                         "teamSelection": {
                             "title": "选择团队",
-                            "description": "选择部署此作品的团队。",
+                            "description": "选择部署此 Work 的团队。",
                             "label": "团队",
                             "placeholder": "选择团队",
                             "confirmButton": "部署到团队",
@@ -9430,20 +9430,20 @@
                     },
                     "info": {
                         "deployInfo": "部署通常需要 1-3 分钟。完成后您将收到 URL。",
-                        "updateInfo": "更新会将您的作品内容同步到作品仓库，以供下次部署使用。"
+                        "updateInfo": "更新会将您的 Work 内容同步到 Work 仓库，以供下次部署使用。"
                     },
                     "websiteTemplate": {
                         "title": "自动模板更新",
-                        "description": "让您的作品自动与最新的模板更改保持同步。",
+                        "description": "让您的 Work 自动与最新的模板更改保持同步。",
                         "selectorLabel": "Work 模板",
                         "currentTemplateLabel": "当前模板",
                         "unknownTemplate": "继承的默认值",
-                        "currentHelperText": "所选模板控制作品仓库的初始化和更新方式。",
-                        "switchHelperText": "应用新模板会在作品仓库已存在时，用所选模板重置该仓库。",
-                        "switchAction": "将模板应用到作品仓库",
+                        "currentHelperText": "所选模板控制 Work 仓库的初始化和更新方式。",
+                        "switchHelperText": "应用新模板会在 Work 仓库已存在时，用所选模板重置该仓库。",
+                        "switchAction": "将模板应用到 Work 仓库",
                         "switchActionIdle": "模板已是最新",
-                        "switchConfirmTitle": "切换作品模板？",
-                        "switchConfirmDescription": "如果作品仓库已存在，其内容将被所选模板替换。该仓库中的任何自定义代码都将丢失。",
+                        "switchConfirmTitle": "切换 Work 模板？",
+                        "switchConfirmDescription": "如果 Work 仓库已存在，其内容将被所选模板替换。该仓库中的任何自定义代码都将丢失。",
                         "switchConfirmButton": "切换模板",
                         "switchCancel": "取消",
                         "autoUpdate": "自动更新",
@@ -9451,7 +9451,7 @@
                         "useBeta": "使用模板的 beta 版本",
                         "useBetaDescription": "使用 stage 分支而不是稳定的 main 分支。",
                         "redeploy": "模板更新后重新部署",
-                        "redeployDescription": "开启后，每次模板更新都会重新部署此网站。重新部署会调用 GitHub，并计入所有者 GitHub 账户的每小时限额。关闭时，网站会在下次部署时使用新模板。",
+                        "redeployDescription": "开启后，每次模板更新都会重新部署此网站。重新部署会调用 GitHub，并计入 Work 所有者 GitHub 账户的每小时限额。关闭时，网站会在下次部署时使用新模板。",
                         "lastUpdated": "最后更新",
                         "lastChecked": "最后检查",
                         "lastError": "最后错误",
@@ -10546,7 +10546,7 @@
                     "saveFailed": "无法保存目标：{reason}",
                     "changeNote": "更改目标不会移除任何已在运行的内容。",
                     "routeUnavailable": "此实例暂不支持更改目标。",
-                    "ownerOnly": "只有作品所有者可以更改应用的运行位置或连接新集群。"
+                    "ownerOnly": "只有 Work 所有者可以更改应用的运行位置或连接新集群。"
                 },
                 "connect": {
                     "title": "连接您的集群",
@@ -10588,7 +10588,7 @@
                     "saveBlocked": "检查通过且具备所有必需权限后即可保存。",
                     "saved": "集群已连接。",
                     "saveFailed": "无法保存集群连接：{reason}",
-                    "ownerOnly": "只有作品所有者可以连接集群或更改其上下文。"
+                    "ownerOnly": "只有 Work 所有者可以连接集群或更改其上下文。"
                 },
                 "check": {
                     "ok": "已连接",
@@ -10731,7 +10731,7 @@
                         "remove": "已请求移除。",
                         "cancelDeploy": "已请求取消。"
                     },
-                    "deleteDataOwnerOnly": "只有作品所有者可以删除已存储的数据。"
+                    "deleteDataOwnerOnly": "只有 Work 所有者可以删除已存储的数据。"
                 },
                 "environment": {
                     "title": "环境",
@@ -10873,7 +10873,7 @@
                         "requested": "正在删除 {kind} 的数据。",
                         "failed": "无法删除数据。{reason}"
                     },
-                    "deleteDataOwnerOnly": "只有作品所有者可以删除这些数据。",
+                    "deleteDataOwnerOnly": "只有 Work 所有者可以删除这些数据。",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -10902,8 +10902,8 @@
                         }
                     }
                 },
-                "ownerRequired": "只有作品所有者可以执行此操作。",
-                "ownerConfirmCluster": "此集群连接由其他成员保存，因此作品所有者需要部署一次以进行确认。",
+                "ownerRequired": "只有 Work 所有者可以执行此操作。",
+                "ownerConfirmCluster": "此集群连接由其他成员保存，因此 Work 所有者需要部署一次以进行确认。",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -13101,7 +13101,7 @@
         },
         "workPlugins": {
             "title": "Work 插件",
-            "subtitle": "为该作品配置插件",
+            "subtitle": "为该 Work 配置插件",
             "active": "已激活",
             "enable": "启用",
             "disable": "禁用",
@@ -13120,7 +13120,7 @@
             "noPlugins": "没有可用的插件",
             "showAllPlugins": "显示所有插件",
             "capabilityProviders": "能力提供者",
-            "capabilityProvidersDescription": "选择为该作品提供每个能力的插件",
+            "capabilityProvidersDescription": "选择为该 Work 提供每个能力的插件",
             "noProvidersAvailable": "没有可用的提供者",
             "categories": {
                 "git": "Git",
@@ -13139,11 +13139,11 @@
                 "unableToSend": "无法发送消息。"
             },
             "settingsModalTitle": "Work 设置",
-            "settingsModalDescription": "覆盖此作品的设置。未设置字段将继承自用户设置。",
+            "settingsModalDescription": "覆盖此 Work 的设置。未设置字段将继承自用户设置。",
             "inheritedFrom": "继承：{value}",
             "inheritedSecret": "继承：••••••••",
             "resetToDefaults": "重置为默认值",
-            "resetConfirm": "这将清除所有作品特定覆盖。设置将回退到用户级值。",
+            "resetConfirm": "这将清除所有 Work 特定覆盖。设置将回退到用户级值。",
             "resetSuccess": "设置已重置为默认值",
             "cancel": "取消",
             "clickToConfigure": "点击配置",

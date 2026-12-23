@@ -8728,7 +8728,7 @@
                     "openOnGitHub": "Ouvrir sur GitHub",
                     "enableBuildWorkflow": "Activer le workflow de build"
                 },
-                "editAccessRequired": "Vous avez besoin d'un accès en modification à ce Travail App pour faire cela.",
+                "editAccessRequired": "Vous avez besoin d'un accès en modification à cet App Work pour faire cela.",
                 "resultPullRequestMerged": "{count, plural, =1 {Pull request de synchronisation fusionnée (1 commit)} one {Pull request de synchronisation fusionnée (# commit)} other {Pull request de synchronisation fusionnée (# commits)}}",
                 "workflowHold": {
                     "title": "Le dépôt d'origine a modifié {count, plural, =1 {1 fichier de workflow} one {# fichier de workflow} other {# fichiers de workflow}}. Rien n'a été synchronisé.",
@@ -8954,7 +8954,7 @@
                 },
                 "budgets": {
                     "title": "Budgets et utilisation",
-                    "description": "Définissez des plafonds de dépenses mensuels pour ce travail. Les alertes se déclenchent à 75 %, 90 %, 100 % ; à 100 %, les nouveaux appels de plugin sont bloqués sauf si le dépassement est autorisé.",
+                    "description": "Définissez des plafonds de dépenses mensuels pour ce Work. Les alertes se déclenchent à 75 %, 90 %, 100 % ; à 100 %, les nouveaux appels de plugin sont bloqués sauf si le dépassement est autorisé.",
                     "periodLabel": "{period} · dépensé {spent}",
                     "globalCap": {
                         "heading": "Plafond global",
@@ -8983,7 +8983,7 @@
                         "pluginIdLabel": "Plugin",
                         "pluginIdPlaceholder": "par ex. openai",
                         "pluginSelectPlaceholder": "Sélectionner un plugin…",
-                        "noEligiblePlugins": "Activez un plugin IA, de recherche, de capture d'écran ou d'extraction de contenu pour ce travail pour définir un plafond par plugin.",
+                        "noEligiblePlugins": "Activez un plugin IA, de recherche, de capture d'écran ou d'extraction de contenu pour ce Work pour définir un plafond par plugin.",
                         "allPluginsCapped": "Tous les plugins éligibles ont déjà un plafond.",
                         "noMatchingPlugins": "Aucun plugin ne correspond à cette recherche.",
                         "capLabel": "Plafond mensuel ({currency})",
@@ -9046,8 +9046,8 @@
                 "generalSettings": "Paramètres généraux",
                 "appLauncher": {
                     "title": "Afficher dans le Lanceur d’applis",
-                    "description": "Ajoute l’adresse en ligne de ce Travail au Lanceur d’applis des membres. Cela ne publie pas le site et ne donne accès à personne.",
-                    "disabledNotLive": "Disponible dès que ce Travail dispose d’une adresse en ligne.",
+                    "description": "Ajoute l’adresse en ligne de ce Work au Lanceur d’applis des membres. Cela ne publie pas le site et ne donne accès à personne.",
+                    "disabledNotLive": "Disponible dès que ce Work dispose d’une adresse en ligne.",
                     "viewerReadOnly": "Seuls les éditeurs peuvent modifier ceci.",
                     "resetToDefault": "Réinitialiser par défaut",
                     "switchLabel": "Afficher dans le Lanceur d’applis",
@@ -9067,25 +9067,25 @@
                 "customHeaderPlaceholder": "Ajouter du contenu personnalisé à l'en-tête du README",
                 "overwriteDefaultHeader": "Remplacer l'en-tête par défaut",
                 "customFooter": "Pied de page personnalisé",
-                "cantDeleteWhileGenerating": "Impossible de supprimer le travail pendant la génération d'éléments.",
+                "cantDeleteWhileGenerating": "Impossible de supprimer le Work pendant la génération d'éléments.",
                 "customFooterPlaceholder": "Ajouter du contenu personnalisé au pied de page du README",
                 "overwriteDefaultFooter": "Remplacer le pied de page par défaut",
                 "dangerZone": "Zone de danger",
                 "dangerTitle": "Zone de danger",
-                "deleteWarning": "Une fois le travail supprimé, il n'y a pas de retour en arrière. Veuillez être certain.",
-                "dangerDescription": "Une fois le travail supprimé, il n'y a pas de retour en arrière. Veuillez être certain.",
+                "deleteWarning": "Une fois le Work supprimé, il n'y a pas de retour en arrière. Veuillez être certain.",
+                "dangerDescription": "Une fois le Work supprimé, il n'y a pas de retour en arrière. Veuillez être certain.",
                 "deleteOptions": "Sélectionnez ce qu'il faut supprimer :",
                 "deleteDataRepository": "Supprimer le dépôt de données",
                 "deleteDataRepositoryDescription": "Supprimer le dépôt de données JSON de GitHub",
                 "deleteMarkdownRepository": "Supprimer le dépôt markdown",
                 "deleteMarkdownRepositoryDescription": "Supprimer le dépôt markdown contenant le README",
                 "deleteWebsiteRepository": "Supprimer le dépôt du Work",
-                "deleteWebsiteRepositoryDescription": "Supprimer le dépôt du travail déployé",
+                "deleteWebsiteRepositoryDescription": "Supprimer le dépôt du Work déployé",
                 "deleteConfirm": "Êtes-vous absolument sûr ?",
-                "deleteConfirmDetail": "Cette action ne peut pas être annulée. Le travail et les dépôts sélectionnés seront définitivement supprimés.",
-                "confirmWorkName": "Saisir le nom du travail pour confirmer",
+                "deleteConfirmDetail": "Cette action ne peut pas être annulée. Le Work et les dépôts sélectionnés seront définitivement supprimés.",
+                "confirmWorkName": "Saisir le nom du Work pour confirmer",
                 "confirmWorkNameDescription": "Saisir \"{name}\" pour confirmer la suppression",
-                "deleteNameMismatch": "Le nom du travail ne correspond pas",
+                "deleteNameMismatch": "Le nom du Work ne correspond pas",
                 "deleteButton": "Supprimer le Work",
                 "deleteConfirmButton": "Oui, supprimer",
                 "deleteSuccess": "Work supprimé avec succès",
@@ -9098,7 +9098,7 @@
                 "updateFailed": "Échec de la mise à jour des paramètres",
                 "deployProvider": {
                     "title": "Fournisseur de déploiement",
-                    "description": "Sélectionnez où déployer votre travail",
+                    "description": "Sélectionnez où déployer votre Work",
                     "configure": "Configurer",
                     "ready": "Prêt à déployer",
                     "notConfigured": "Non configuré",
@@ -9135,7 +9135,7 @@
                     "prompts": {
                         "relevanceAssessment": {
                             "title": "Évaluation de la pertinence",
-                            "description": "Instructions supplémentaires pour filtrer les pages web par pertinence par rapport au sujet de votre travail.",
+                            "description": "Instructions supplémentaires pour filtrer les pages web par pertinence par rapport au sujet de votre Work.",
                             "placeholder": "p. ex., N'inclure que les pages axées sur des projets open-source..."
                         },
                         "itemGeneration": {
@@ -9186,7 +9186,7 @@
                 "communityPrUpdateFailed": "Échec de la mise à jour des paramètres des PR communautaires",
                 "websiteConfig": {
                     "title": "Configuration du site web",
-                    "subtitle": "Personnaliser l'apparence et le comportement de votre site web de travail",
+                    "subtitle": "Personnaliser l'apparence et le comportement du site web de votre Work",
                     "loadFailed": "Échec du chargement des paramètres du site web",
                     "saveSuccess": "Paramètres du site web enregistrés avec succès",
                     "saveFailed": "Échec de l'enregistrement des paramètres du site web",
@@ -9207,7 +9207,7 @@
                         "siteUrl": {
                             "label": "URL du site",
                             "placeholder": "https://example.com",
-                            "helper": "L'URL de votre site web d'entreprise ou de travail"
+                            "helper": "L'URL du site web de votre entreprise ou de votre Work"
                         },
                         "global": {
                             "title": "Fonctionnalités globales",
@@ -9289,7 +9289,7 @@
                 },
                 "committer": {
                     "title": "Committeur Git",
-                    "description": "Remplacer le nom et l'email du commiteur pour les commits git dans ce travail. Laisser vide pour utiliser les paramètres au niveau utilisateur ou les valeurs par défaut du compte.",
+                    "description": "Remplacer le nom et l'email du commiteur pour les commits git dans ce Work. Laisser vide pour utiliser les paramètres au niveau utilisateur ou les valeurs par défaut du compte.",
                     "nameLabel": "Nom du commiteur",
                     "emailLabel": "Email du commiteur",
                     "save": "Enregistrer le commiteur",
@@ -9332,7 +9332,7 @@
                 },
                 "providerRepoTitle": "Dépôt {provider}",
                 "providerRepoEnableLabel": "Générer le dépôt {provider}",
-                "providerRepoEnableDescription": "Une version consultable de ce travail, générée par IA et publiée sur {provider}. Elle n’est jamais déployée — on la lit directement sur {provider}.",
+                "providerRepoEnableDescription": "Une version consultable de ce Work, générée par IA et publiée sur {provider}. Elle n’est jamais déployée — on la lit directement sur {provider}.",
                 "providerRepoEnabled": "Génération du dépôt {provider} activée",
                 "providerRepoDisabled": "Génération du dépôt {provider} désactivée",
                 "providerRepoUpdateFailed": "Impossible de mettre à jour le paramètre du dépôt",
@@ -9610,13 +9610,13 @@
                 },
                 "noProviderAlert": {
                     "title": "Aucun fournisseur de déploiement",
-                    "description": "Sélectionnez un fournisseur de déploiement pour déployer votre travail.",
+                    "description": "Sélectionnez un fournisseur de déploiement pour déployer votre Work.",
                     "selectButton": "Sélectionner & Continuer",
                     "noProviders": "Aucun fournisseur de déploiement disponible. Installez d'abord un plugin de déploiement."
                 },
                 "noTokenAlert": {
                     "title": "Jeton {provider} requis",
-                    "description": "Pour déployer votre travail, vous devez configurer votre jeton API {provider} dans les Paramètres du plugin.",
+                    "description": "Pour déployer votre Work, vous devez configurer votre jeton API {provider} dans les Paramètres du plugin.",
                     "unknownProvider": "fournisseur de déploiement",
                     "configureButton": "Configurer dans les Paramètres du plugin",
                     "getTokenButton": "Obtenir le jeton API",
@@ -9625,18 +9625,18 @@
                         "step1": "Cliquez sur « Obtenir le jeton API » pour ouvrir le tableau de bord de votre fournisseur",
                         "step2": "Créez un nouveau jeton avec les permissions de déploiement",
                         "step3": "Configurez votre jeton API {provider} dans Paramètres du plugin > {provider}",
-                        "step4": "Revenez ici pour déployer votre travail"
+                        "step4": "Revenez ici pour déployer votre Work"
                     }
                 },
                 "sharedNoTokenAlert": {
                     "title": "Déploiement non disponible",
-                    "description": "Le propriétaire du travail n'a pas configuré le déploiement. Veuillez contacter le propriétaire du travail pour configurer le déploiement.",
+                    "description": "Le propriétaire du Work n'a pas configuré le déploiement. Veuillez contacter le propriétaire du Work pour configurer le déploiement.",
                     "hint": "En tant que collaborateur, vous pouvez déclencher des déploiements une fois que le propriétaire aura configuré son fournisseur de déploiement."
                 },
                 "form": {
                     "deployment": {
                         "title": "Déployer le Work",
-                        "description": "Déployez le dépôt de votre travail.",
+                        "description": "Déployez le dépôt de votre Work.",
                         "deployButton": "Déployer sur {provider}",
                         "unknownProvider": "le fournisseur",
                         "deployingButton": "Déploiement en cours...",
@@ -9644,7 +9644,7 @@
                         "successMessage": "Votre site web a été déployé avec succès !",
                         "teamSelection": {
                             "title": "Sélectionner l'équipe",
-                            "description": "Choisissez l'équipe pour déployer ce travail.",
+                            "description": "Choisissez l'équipe pour déployer ce Work.",
                             "label": "Équipe",
                             "placeholder": "Sélectionner une équipe",
                             "confirmButton": "Déployer vers l'équipe",
@@ -9671,20 +9671,20 @@
                     },
                     "info": {
                         "deployInfo": "Le déploiement prend généralement 1 à 3 minutes. Vous recevrez une URL une fois terminé.",
-                        "updateInfo": "Les mises à jour synchronisent le contenu de votre travail vers le dépôt du travail pour le prochain déploiement."
+                        "updateInfo": "Les mises à jour synchronisent le contenu de votre Work vers le dépôt du Work pour le prochain déploiement."
                     },
                     "websiteTemplate": {
                         "title": "Mises à jour automatiques du modèle",
-                        "description": "Gardez votre travail automatiquement synchronisé avec les dernières modifications du modèle.",
+                        "description": "Gardez votre Work automatiquement synchronisé avec les dernières modifications du modèle.",
                         "selectorLabel": "Modèle de Work",
                         "currentTemplateLabel": "Modèle actuel",
                         "unknownTemplate": "Par défaut hérité",
-                        "currentHelperText": "Le modèle sélectionné contrôle la façon dont le dépôt du travail est initialisé et mis à jour.",
-                        "switchHelperText": "L'application d'un nouveau modèle réinitialisera le dépôt du travail existant à partir du modèle sélectionné s'il existe déjà.",
-                        "switchAction": "Appliquer le modèle au dépôt du travail",
+                        "currentHelperText": "Le modèle sélectionné contrôle la façon dont le dépôt du Work est initialisé et mis à jour.",
+                        "switchHelperText": "L'application d'un nouveau modèle réinitialisera le dépôt du Work existant à partir du modèle sélectionné s'il existe déjà.",
+                        "switchAction": "Appliquer le modèle au dépôt du Work",
                         "switchActionIdle": "Le modèle est à jour",
-                        "switchConfirmTitle": "Changer le modèle de travail ?",
-                        "switchConfirmDescription": "Si le dépôt du travail existe déjà, son contenu sera remplacé par celui du modèle sélectionné. Tout code personnalisé dans ce dépôt sera perdu.",
+                        "switchConfirmTitle": "Changer le modèle de Work ?",
+                        "switchConfirmDescription": "Si le dépôt du Work existe déjà, son contenu sera remplacé par celui du modèle sélectionné. Tout code personnalisé dans ce dépôt sera perdu.",
                         "switchConfirmButton": "Changer de modèle",
                         "switchCancel": "Annuler",
                         "autoUpdate": "Mettre à jour automatiquement",
@@ -9692,7 +9692,7 @@
                         "useBeta": "Utiliser la version bêta du modèle",
                         "useBetaDescription": "Utiliser la branche stage au lieu de la branche principale stable.",
                         "redeploy": "Redéployer après les mises à jour du modèle",
-                        "redeployDescription": "Chaque mise à jour du modèle redéploie alors ce site. Un redéploiement effectue des appels à GitHub, décomptés de la limite horaire du compte GitHub du propriétaire. Tant que l'option est désactivée, le site reçoit le nouveau modèle à son prochain déploiement.",
+                        "redeployDescription": "Chaque mise à jour du modèle redéploie alors ce site. Un redéploiement effectue des appels à GitHub, décomptés de la limite horaire du compte GitHub du propriétaire du Work. Tant que l'option est désactivée, le site reçoit le nouveau modèle à son prochain déploiement.",
                         "lastUpdated": "Dernière mise à jour",
                         "lastChecked": "Dernière vérification",
                         "lastError": "Dernière erreur",
@@ -10375,12 +10375,12 @@
                     "linkTitle": "Finalisation de la configuration",
                     "linkBody": "Ouverture d'une pull request qui ajoute .works/works.yml à {fullName}.",
                     "blueprintTitle": "Application du Blueprint {name}",
-                    "blueprintBody": "Ever Works prépare votre Travail App et écrira .works/works.yml avec les fichiers du Blueprint."
+                    "blueprintBody": "Ever Works prépare votre App Work et écrira .works/works.yml avec les fichiers du Blueprint."
                 },
                 "setupPrClosed": "La pull request de configuration a été fermée sans être fusionnée.",
                 "timedOut": "Votre fork prend plus de 15 minutes.",
-                "failedAccess": "Ever Works a perdu l'accès à GitHub pendant la préparation de ce Travail App.",
-                "failedOther": "La préparation de ce Travail App a échoué : {reason}",
+                "failedAccess": "Ever Works a perdu l'accès à GitHub pendant la préparation de cet App Work.",
+                "failedOther": "La préparation de cet App Work a échoué : {reason}",
                 "waitingForSetupPr": "Fusionnez la pull request de configuration pour terminer.",
                 "tryAgain": "Réessayer",
                 "openOnGitHub": "Ouvrir sur GitHub",
@@ -10392,7 +10392,7 @@
                 "failedReasons": {
                     "works_yml_unparseable": "Le fichier .works/works.yml de la branche par défaut n'est pas un YAML valide. Corrigez ou supprimez le fichier, puis réessayez.",
                     "works_yml_not_writable": "Ever Works n'a pas pu mettre à jour .works/works.yml sans réécrire tout le fichier ; il l'a donc laissé tel quel. L'Activité de ce Work indique la modification à faire à la main : faites-la dans le fichier, puis réessayez.",
-                    "works_yml_other_kind": "Le fichier .works/works.yml déclare déjà un autre type de Travail. Définissez kind: app ou supprimez le fichier, puis réessayez.",
+                    "works_yml_other_kind": "Le fichier .works/works.yml déclare déjà un autre type de Work. Définissez kind: app ou supprimez le fichier, puis réessayez.",
                     "push_rejected": "GitHub a rejeté à plusieurs reprises le commit qui ajoute .works/works.yml.",
                     "provider_unsupported": "Le fournisseur Git de ce dépôt ne peut pas être configuré automatiquement.",
                     "too_large_for_private_copy": "Le dépôt est trop volumineux pour une copie privée. Créez plutôt un fork.",
@@ -10439,10 +10439,10 @@
                 },
                 "chat": {
                     "title": "Faites-la évoluer avec son agent",
-                    "body": "Demandez à l'agent du Travail de modifier l'app — ajouter une fonctionnalité, corriger un bug, mettre à jour une dépendance. Il travaille dans le Dépôt du Travail et ouvre des pull requests.",
+                    "body": "Demandez à l'agent du Work de modifier l'app — ajouter une fonctionnalité, corriger un bug, mettre à jour une dépendance. Il travaille dans le Dépôt du Work et ouvre des pull requests.",
                     "button": "Discuter de cette App"
                 },
-                "editAccessRequired": "Vous avez besoin d'un accès en modification à ce Travail App pour réessayer."
+                "editAccessRequired": "Vous avez besoin d'un accès en modification à cet App Work pour réessayer."
             },
             "appChange": {
                 "button": "Demander une modification",
@@ -10472,7 +10472,7 @@
                 "title": "Builds",
                 "subtitle": "Construit sur des runners hébergés par GitHub dans {repository} · image {imageRepository}",
                 "subtitleNoImage": "Construit sur des runners hébergés par GitHub dans {repository}",
-                "subtitleGeneric": "Images de conteneur construites à partir du dépôt de ce Travail App.",
+                "subtitleGeneric": "Images de conteneur construites à partir du dépôt de cet App Work.",
                 "startBuild": "Lancer un build",
                 "starting": "Démarrage…",
                 "refresh": "Actualiser",
@@ -10482,7 +10482,7 @@
                 "deployable": "Déployable",
                 "notDeployableLine": "Non déployable — {reason}",
                 "pagination": "Affichage de {start}–{end} sur {total}",
-                "listLabel": "Builds de ce Travail App",
+                "listLabel": "Builds de cet App Work",
                 "openDetails": "Ouvrir le build n° {number}",
                 "status": {
                     "queued": "En file d'attente",
@@ -10652,7 +10652,7 @@
                     "loadFailed": "Les builds n'ont pas pu être chargés. Essayez d'actualiser la page.",
                     "rebuildRateLimited": "Vous avez lancé trop de builds cette heure-ci. Réessayez dans {minutes, plural, =1 {1 minute} one {# minute} other {# minutes}}.",
                     "commitNotReachable": "Ce commit n'est pas sur la branche suivie.",
-                    "nothingToBuild": "Ce Travail App exécute une image publiée : il n'y a donc rien à construire.",
+                    "nothingToBuild": "Cet App Work exécute une image publiée : il n'y a donc rien à construire.",
                     "notCancellable": "Ce build est déjà terminé : il ne peut donc pas être annulé.",
                     "providerUnavailable": "Aucun fournisseur de build n'est disponible pour le moment. Réessayez plus tard.",
                     "startFailed": "Impossible de lancer un build. Réessayez.",
@@ -10787,7 +10787,7 @@
                     "saveFailed": "Impossible d'enregistrer la cible : {reason}",
                     "changeNote": "Changer de cible ne supprime rien de ce qui s'exécute déjà.",
                     "routeUnavailable": "Le changement de cible n'est pas encore disponible sur cette instance.",
-                    "ownerOnly": "Seul le propriétaire du travail peut changer l'endroit où l'app s'exécute ou connecter un nouveau cluster."
+                    "ownerOnly": "Seul le propriétaire du Work peut changer l'endroit où l'app s'exécute ou connecter un nouveau cluster."
                 },
                 "connect": {
                     "title": "Connecter votre cluster",
@@ -10829,7 +10829,7 @@
                     "saveBlocked": "L'enregistrement est possible une fois que la vérification réussit avec toutes les autorisations requises.",
                     "saved": "Cluster connecté.",
                     "saveFailed": "Impossible d'enregistrer la connexion au cluster : {reason}",
-                    "ownerOnly": "Seul le propriétaire du travail peut connecter un cluster ou changer son contexte."
+                    "ownerOnly": "Seul le propriétaire du Work peut connecter un cluster ou changer son contexte."
                 },
                 "check": {
                     "ok": "Connecté",
@@ -10851,7 +10851,7 @@
                     "inProgress": "Un autre Déploiement est en cours ({id}). Attendez qu'il se termine, puis déployez à nouveau.",
                     "preconditionsHeader": "Corrigez ces points avant de déployer :",
                     "workerNotIsolated": "Les déploiements ne peuvent pas encore démarrer : cette instance n'a pas de worker de cluster App isolé.",
-                    "notAppWork": "Ce Travail n'est pas un Travail App : il ne peut donc pas être déployé de cette façon.",
+                    "notAppWork": "Ce Work n'est pas un App Work : il ne peut donc pas être déployé de cette façon.",
                     "failed": "Impossible de demander le Déploiement : {reason}",
                     "targetNone": "Choisissez d'abord où l'app doit s'exécuter — Aucune ne déploie rien.",
                     "deploymentId": "Déploiement {id}",
@@ -10880,7 +10880,7 @@
                     "quotaExceeded": "Vous avez atteint le nombre d'apps que vous pouvez exécuter sur Ever Works Apps.",
                     "managedIneligible": "Cette app ne peut pas s'exécuter sur Ever Works Apps.",
                     "managedSandboxUnavailable": "Ever Works Apps ne peut pas accueillir de nouvelles apps pour le moment.",
-                    "appWorkDeleting": "Ce Travail App est en cours de suppression.",
+                    "appWorkDeleting": "Cet App Work est en cours de suppression.",
                     "paused": "L'app est en pause. Reprenez-la pour déployer.",
                     "deployInProgress": "Un autre Déploiement est en cours.",
                     "cronAuthEnvUnset": "Un appel planifié a besoin d'une valeur d'authentification qui n'est pas définie.",
@@ -10931,7 +10931,7 @@
                     "cancel": "Annuler",
                     "confirm": "Confirmer",
                     "refusals": {
-                        "ownerOnly": "Seul le propriétaire du Travail App peut attester.",
+                        "ownerOnly": "Seul le propriétaire de l'App Work peut attester.",
                         "licenseChanged": "La licence a changé pendant que vous l'examiniez. Examinez les nouvelles conditions et confirmez à nouveau.",
                         "attestationNotRequired": "Cette licence ne nécessite plus de confirmation.",
                         "licenseUnavailable": "La confirmation de licence n'est pas encore disponible sur cette instance.",
@@ -10972,7 +10972,7 @@
                         "remove": "Retrait demandé.",
                         "cancelDeploy": "Annulation demandée."
                     },
-                    "deleteDataOwnerOnly": "Seul le propriétaire du travail peut supprimer les données stockées."
+                    "deleteDataOwnerOnly": "Seul le propriétaire du Work peut supprimer les données stockées."
                 },
                 "environment": {
                     "title": "Environnement",
@@ -11114,7 +11114,7 @@
                         "requested": "Suppression des données de {kind} en cours.",
                         "failed": "Les données n'ont pas pu être supprimées. {reason}"
                     },
-                    "deleteDataOwnerOnly": "Seul le propriétaire du travail peut supprimer ces données.",
+                    "deleteDataOwnerOnly": "Seul le propriétaire du Work peut supprimer ces données.",
                     "configure": {
                         "open": "Configure",
                         "aria": "Configure {kind}",
@@ -11143,8 +11143,8 @@
                         }
                     }
                 },
-                "ownerRequired": "Seul le propriétaire du travail peut faire cela.",
-                "ownerConfirmCluster": "Un autre membre a enregistré cette connexion au cluster ; le propriétaire du travail doit donc déployer une fois pour la confirmer.",
+                "ownerRequired": "Seul le propriétaire du Work peut faire cela.",
+                "ownerConfirmCluster": "Un autre membre a enregistré cette connexion au cluster ; le propriétaire du Work doit donc déployer une fois pour la confirmer.",
                 "live": {
                     "title": "Running now",
                     "notObserved": "The cluster hasn't been observed yet. Refresh to read it.",
@@ -11392,7 +11392,7 @@
                     "confirmationMismatch": "Le nom saisi ne correspond pas.",
                     "deleteInProgress": "Les données de cette dépendance sont déjà en cours de suppression.",
                     "notGenerated": "Cette valeur n'est pas générée : il n'y a donc rien à faire pivoter.",
-                    "notAppWork": "Ce Travail n'est pas une app.",
+                    "notAppWork": "Ce Work n'est pas une app.",
                     "targetNone": "Cette app n'est encore configurée pour être déployée nulle part. Choisissez une cible de déploiement pour provisionner ses dépendances.",
                     "targetNotChecked": "Votre cluster n'a pas encore réussi sa vérification. Vérifiez la connexion, puis réessayez."
                 }
@@ -13341,7 +13341,7 @@
         },
         "workPlugins": {
             "title": "Greffons du Work",
-            "subtitle": "Configurez les greffons pour ce travail",
+            "subtitle": "Configurez les greffons pour ce Work",
             "active": "Actif",
             "enable": "Activer",
             "disable": "Désactiver",
@@ -13360,7 +13360,7 @@
             "noPlugins": "Aucun greffon disponible",
             "showAllPlugins": "Afficher tous les greffons",
             "capabilityProviders": "Fournisseurs de capacités",
-            "capabilityProvidersDescription": "Sélectionnez quel greffon fournit chaque capacité pour ce travail",
+            "capabilityProvidersDescription": "Sélectionnez quel greffon fournit chaque capacité pour ce Work",
             "noProvidersAvailable": "Aucun fournisseur disponible",
             "categories": {
                 "git": "Git",
@@ -13379,11 +13379,11 @@
                 "unableToSend": "Impossible d'envoyer le message."
             },
             "settingsModalTitle": "Paramètres du Work",
-            "settingsModalDescription": "Surchargez les paramètres pour ce travail. Les champs non définis héritent de vos paramètres utilisateur.",
+            "settingsModalDescription": "Surchargez les paramètres pour ce Work. Les champs non définis héritent de vos paramètres utilisateur.",
             "inheritedFrom": "Hérité : {value}",
             "inheritedSecret": "Hérité : ••••••••",
             "resetToDefaults": "Réinitialiser par défaut",
-            "resetConfirm": "Cela effacera toutes les surcharges spécifiques au travail. Les paramètres reviendront à vos valeurs au niveau utilisateur.",
+            "resetConfirm": "Cela effacera toutes les surcharges spécifiques au Work. Les paramètres reviendront à vos valeurs au niveau utilisateur.",
             "resetSuccess": "Paramètres réinitialisés par défaut",
             "cancel": "Annuler",
             "clickToConfigure": "Cliquez pour configurer",
