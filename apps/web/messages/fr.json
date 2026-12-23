@@ -13534,8 +13534,8 @@
             "composio": {
                 "connections": {
                     "connected": "Connecté",
-                    "connect": "Se connecter",
-                    "reconnect": "Se reconnecter",
+                    "connect": "Connecter",
+                    "reconnect": "Reconnecter",
                     "title": "Connexions Composio",
                     "refresh": "Actualiser les connexions",
                     "loading": "Chargement des toolkits Composio…",

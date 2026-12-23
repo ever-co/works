@@ -13310,7 +13310,7 @@
                 },
                 "triggers": {
                     "enabled": "Włączone",
-                    "disabled": "Wyłączona",
+                    "disabled": "Wyłączone",
                     "title": "Wyzwalacze Composio",
                     "refresh": "Odśwież wyzwalacze",
                     "loading": "Wczytywanie wyzwalaczy Composio…",
@@ -15039,7 +15039,7 @@
             "source": "Źródło",
             "saving": "Zapisywanie…",
             "enabled": "Włączone",
-            "disabled": "Wyłączona",
+            "disabled": "Wyłączone",
             "actions": "Akcje",
             "remove": "Usuń",
             "title": "Lista dozwolonych wtyczek",

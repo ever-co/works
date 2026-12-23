@@ -13309,7 +13309,7 @@
                     "waiting": "대기 중…"
                 },
                 "triggers": {
-                    "enabled": "활성화",
+                    "enabled": "활성화됨",
                     "disabled": "비활성화됨",
                     "title": "Composio 트리거",
                     "refresh": "트리거 새로 고침",
@@ -15038,7 +15038,7 @@
             "package": "패키지",
             "source": "출처",
             "saving": "저장 중…",
-            "enabled": "활성화",
+            "enabled": "활성화됨",
             "disabled": "비활성화됨",
             "actions": "작업",
             "remove": "제거",

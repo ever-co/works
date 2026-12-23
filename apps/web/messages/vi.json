@@ -15041,7 +15041,7 @@
             "enabled": "Đã bật",
             "disabled": "Đã tắt",
             "actions": "Thao tác",
-            "remove": "Gỡ",
+            "remove": "Xóa",
             "title": "Danh sách plugin được phép",
             "subtitle": "Các gói của bên thứ ba được phép cài đặt khi đang chạy (EW-693). Plugin của chính chúng tôi, <code>@ever-works/*</code>, luôn được phép và không có trong danh sách này.",
             "addTitle": "Thêm gói",

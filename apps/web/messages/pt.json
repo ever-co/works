@@ -13293,9 +13293,9 @@
             "enableFailed": "Falha ao ativar o plugin",
             "composio": {
                 "connections": {
-                    "connected": "Ligado",
-                    "connect": "Ligar",
-                    "reconnect": "Ligar novamente",
+                    "connected": "Conectado",
+                    "connect": "Conectar",
+                    "reconnect": "Reconectar",
                     "title": "Conexões do Composio",
                     "refresh": "Atualizar conexões",
                     "loading": "Carregando os toolkits do Composio…",
