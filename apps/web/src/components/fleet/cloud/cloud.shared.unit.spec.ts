@@ -213,10 +213,10 @@ describe('cloud.shared (FL-17)', () => {
     });
 
     it('formats how long ago', () => {
-        expect(formatSince('2026-10-21T11:48:00.000Z', NOW)).toBe('12 min');
-        expect(formatSince('2026-10-21T08:00:00.000Z', NOW)).toBe('4 h');
-        expect(formatSince('2026-10-18T05:00:00.000Z', NOW)).toBe('3 d 7 h');
-        expect(formatSince(null, NOW)).toBeNull();
+        expect(formatSince('2026-10-21T11:48:00.000Z', 'en', NOW)).toBe('12 min');
+        expect(formatSince('2026-10-21T08:00:00.000Z', 'en', NOW)).toBe('4 h');
+        expect(formatSince('2026-10-18T05:00:00.000Z', 'en', NOW)).toBe('3 d 7 h');
+        expect(formatSince(null, 'en', NOW)).toBeNull();
     });
 });
 

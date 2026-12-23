@@ -11,6 +11,7 @@ import {
     type FleetScheduleConfirmationDetails,
     type FleetScheduleView,
 } from '@ever-works/contracts';
+import { fleetDuration } from '../fleet-duration.shared';
 
 /**
  * Schedules on computers (FL-13, spec §5) — the pure half of the computer's
@@ -105,15 +106,26 @@ export function runSkipText(
     return describeFleetScheduleSkip(run.status, computer);
 }
 
-/** `14 m 02 s` · `3.1 s` · `—`. */
-export function formatRunDuration(ms: number | null): string {
+/** `14 min 02 s` · `3.1 s` · `—`. */
+export function formatRunDuration(ms: number | null, locale: string): string {
     if (ms === null || !Number.isFinite(ms) || ms < 0) return '—';
-    if (ms < 60_000) return `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)} s`;
+    if (ms < 60_000) {
+        const fraction = ms < 10_000 ? 1 : 0;
+        return fleetDuration(ms / 1000, 'second', locale, {
+            minimumFractionDigits: fraction,
+            maximumFractionDigits: fraction,
+        });
+    }
+    const twoDigits = { minimumIntegerDigits: 2 };
     const minutes = Math.floor(ms / 60_000);
     const seconds = Math.floor((ms % 60_000) / 1000);
-    if (minutes < 60) return `${minutes} m ${String(seconds).padStart(2, '0')} s`;
+    if (minutes < 60) {
+        const rest = fleetDuration(seconds, 'second', locale, twoDigits);
+        return `${fleetDuration(minutes, 'minute', locale)} ${rest}`;
+    }
     const hours = Math.floor(minutes / 60);
-    return `${hours} h ${String(minutes % 60).padStart(2, '0')} m`;
+    const rest = fleetDuration(minutes % 60, 'minute', locale, twoDigits);
+    return `${fleetDuration(hours, 'hour', locale)} ${rest}`;
 }
 
 /** The dialog's editable cadence state: one of the six forms, with every field kept while switching. */
