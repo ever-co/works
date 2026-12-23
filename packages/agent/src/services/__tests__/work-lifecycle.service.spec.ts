@@ -1044,6 +1044,69 @@ describe('WorkLifecycleService', () => {
         expect(result.switchMode).toBe('repository_recreated');
     });
 
+    describe('a template update that fails with a "not found" text', () => {
+        const switchingWork = () =>
+            ({
+                id: 'dir-1',
+                slug: 'test-work',
+                name: 'Test Work',
+                owner: 'ever-works',
+                organization: false,
+                readmeConfig: {},
+                gitProvider: 'github',
+                userId: user.id,
+                website: 'https://example.com',
+                websiteTemplateId: 'classic',
+                websiteTemplateLastCommit: 'abc123',
+                websiteTemplateLastError: 'old error',
+                getRepoOwner: jest.fn().mockReturnValue('ever-works'),
+                getWebsiteRepo: jest.fn().mockReturnValue('test-work-website'),
+            }) as any;
+        const templateBranchGone = () =>
+            new Error('All update methods failed. Last error: HTTP Error: 404 Not Found');
+
+        it('does not re-create a website the provider still has, and keeps the real error', async () => {
+            const work = switchingWork();
+            ownershipService.ensureCanEdit.mockResolvedValue({ work });
+            websiteRepositoryState.isInitialized.mockResolvedValue(true);
+            websiteUpdateService.updateRepository.mockRejectedValueOnce(templateBranchGone());
+            gitFacade.repositoryExists.mockResolvedValue(true);
+
+            await expect(service.switchWebsiteTemplate(work.id, 'minimal', user)).rejects.toThrow(
+                '404 Not Found',
+            );
+
+            expect(gitFacade.repositoryExists).toHaveBeenCalledWith(
+                'ever-works',
+                'test-work-website',
+                { userId: user.id, providerId: 'github', workId: 'dir-1' },
+            );
+            expect(websiteGenerator.initialize).not.toHaveBeenCalled();
+            expect(workRepository.update).not.toHaveBeenCalled();
+            expect(work.getRepoOwner).toHaveBeenCalledWith('website');
+            expect(work.websiteTemplateId).toBe('classic');
+            expect(work.websiteTemplateLastCommit).toBe('abc123');
+            expect(work.websiteTemplateLastError).toBe('old error');
+        });
+
+        it('still re-creates the website when the provider cannot say whether it exists', async () => {
+            const work = switchingWork();
+            ownershipService.ensureCanEdit.mockResolvedValue({ work });
+            websiteRepositoryState.isInitialized.mockResolvedValue(true);
+            websiteUpdateService.updateRepository.mockRejectedValueOnce(templateBranchGone());
+            gitFacade.repositoryExists.mockRejectedValue(new Error('provider unavailable'));
+
+            const result = await service.switchWebsiteTemplate(work.id, 'minimal', user);
+
+            expect(websiteGenerator.initialize).toHaveBeenCalledWith(
+                work,
+                user,
+                'create-using-template',
+            );
+            expect(result.switchMode).toBe('repository_recreated');
+        });
+    });
+
     it('does not persist the template switch when updating the existing website repo fails', async () => {
         const work = {
             id: 'dir-1',
