@@ -18824,5 +18824,54 @@
             "stateChanged": "Başka biri bu daveti az önce kabul etti veya iptal etti.",
             "claimFailed": "Talep tamamlanamadı. Lütfen tekrar deneyin."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Kuruluş daveti",
+        "page": {
+            "title": "{organizationName} kuruluşuna davet edildiniz",
+            "sentTo": "Bu davet <address>{email}</address> adresine gönderildi. Kabul etmek için o adresle giriş yapın.",
+            "expires": "Son geçerlilik: {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "Bu davetin süresi doldu",
+                "body": "Davetler sınırlı bir süre geçerlidir. Sizi davet eden kişiden yenisini göndermesini isteyin."
+            },
+            "revoked": {
+                "title": "Bu davet iptal edildi",
+                "body": "Kuruluş bu daveti geri çekti. Bunun bir hata olduğunu düşünüyorsanız doğrudan kuruluşla iletişime geçin."
+            },
+            "alreadyAccepted": {
+                "title": "Bu davet zaten kullanılmış",
+                "body": "Her davet bir kez kabul edilebilir. Zaten katıldıysanız giriş yapmanız yeterli."
+            },
+            "notFound": {
+                "title": "Bu daveti bulamadık",
+                "body": "Bağlantı eksik olabilir. E-postanızdan yeniden kopyalayın ve adresin tamamını aldığınızdan emin olun."
+            },
+            "other": {
+                "title": "Bu davet kullanılamıyor",
+                "body": "Yüklenirken bir sorun oluştu. Bağlantıyı biraz sonra yeniden deneyin."
+            }
+        },
+        "form": {
+            "joined": "{organizationName} kuruluşuna katıldınız",
+            "alreadyMember": "Zaten {organizationName} üyesisiniz",
+            "goToDashboard": "Panele git",
+            "accept": "Daveti kabul et",
+            "signIn": "Giriş yap",
+            "or": "veya",
+            "createAccount": "hesap oluştur"
+        },
+        "failures": {
+            "emailMismatch": "Bu davet {email} için. Farklı bir hesapla giriş yaptınız. Çıkış yapın, ardından o adresle giriş yapın.",
+            "otherOrganization": "Hesabınız zaten başka bir kuruluşa ait. Hesaplar kuruluşlar arasında taşınamaz; gönderenden henüz kullanılmayan bir adresi davet etmesini isteyin.",
+            "noEmail": "Hesabınızın e-posta adresi yok; bu nedenle bir e-postaya bağlı davet hesabınızla eşleştirilemiyor.",
+            "expired": "Bu davetin süresi doldu. Sizi davet eden kişiden yenisini göndermesini isteyin.",
+            "revoked": "Bu davet kuruluş tarafından iptal edildi.",
+            "alreadyAccepted": "Bu davet zaten kullanılmış. Kullanan sizseniz giriş yapmanız yeterli.",
+            "notFound": "Bu daveti bulamadık. Bağlantıyı e-postanızdan yeniden kopyalayın.",
+            "other": "Bu daveti kabul edemedik. Henüz giriş yapmadıysanız aşağıdaki seçeneklerden birini kullanın."
+        }
     }
 }

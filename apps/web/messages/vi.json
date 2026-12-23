@@ -18824,5 +18824,54 @@
             "stateChanged": "Người khác vừa chấp nhận hoặc thu hồi lời mời này.",
             "claimFailed": "Không thể hoàn tất việc nhận quyền sở hữu. Vui lòng thử lại."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Lời mời tham gia tổ chức",
+        "page": {
+            "title": "Bạn được mời tham gia {organizationName}",
+            "sentTo": "Lời mời này đã được gửi tới <address>{email}</address>. Hãy đăng nhập bằng địa chỉ đó để chấp nhận.",
+            "expires": "Hết hạn {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "Lời mời này đã hết hạn",
+                "body": "Lời mời chỉ có hiệu lực trong thời gian giới hạn. Hãy nhờ người đã mời bạn gửi lời mời mới."
+            },
+            "revoked": {
+                "title": "Lời mời này đã bị hủy",
+                "body": "Tổ chức đã rút lại lời mời này. Nếu bạn cho rằng đó là nhầm lẫn, hãy liên hệ trực tiếp với họ."
+            },
+            "alreadyAccepted": {
+                "title": "Lời mời này đã được sử dụng",
+                "body": "Mỗi lời mời chỉ có thể được chấp nhận một lần. Nếu bạn đã tham gia, chỉ cần đăng nhập."
+            },
+            "notFound": {
+                "title": "Chúng tôi không tìm thấy lời mời này",
+                "body": "Liên kết có thể không đầy đủ. Hãy sao chép lại từ email của bạn và kiểm tra xem đã lấy trọn địa chỉ chưa."
+            },
+            "other": {
+                "title": "Lời mời này không khả dụng",
+                "body": "Đã xảy ra lỗi khi tải. Hãy thử lại liên kết sau giây lát."
+            }
+        },
+        "form": {
+            "joined": "Bạn đã tham gia {organizationName}",
+            "alreadyMember": "Bạn đã là thành viên của {organizationName}",
+            "goToDashboard": "Đi tới bảng điều khiển",
+            "accept": "Chấp nhận lời mời",
+            "signIn": "Đăng nhập",
+            "or": "hoặc",
+            "createAccount": "tạo tài khoản"
+        },
+        "failures": {
+            "emailMismatch": "Lời mời này dành cho {email}. Bạn đang đăng nhập bằng tài khoản khác. Hãy đăng xuất rồi đăng nhập bằng địa chỉ đó.",
+            "otherOrganization": "Tài khoản của bạn đã thuộc về một tổ chức khác. Không thể chuyển tài khoản giữa các tổ chức; hãy nhờ người gửi mời một địa chỉ chưa được sử dụng.",
+            "noEmail": "Tài khoản của bạn không có địa chỉ email nên không thể khớp với lời mời gắn với email.",
+            "expired": "Lời mời này đã hết hạn. Hãy nhờ người đã mời bạn gửi lời mời mới.",
+            "revoked": "Tổ chức đã hủy lời mời này.",
+            "alreadyAccepted": "Lời mời này đã được sử dụng. Nếu đó là bạn, chỉ cần đăng nhập.",
+            "notFound": "Chúng tôi không tìm thấy lời mời này. Hãy sao chép lại liên kết từ email của bạn.",
+            "other": "Chúng tôi không thể chấp nhận lời mời này. Nếu bạn chưa đăng nhập, hãy dùng một trong các lựa chọn bên dưới."
+        }
     }
 }

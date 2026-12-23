@@ -18823,5 +18823,54 @@
             "stateChanged": "Otra persona acaba de aceptar o revocar esta invitación.",
             "claimFailed": "No pudimos canjear la invitación. Inténtalo de nuevo."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Invitación a una organización",
+        "page": {
+            "title": "Te han invitado a {organizationName}",
+            "sentTo": "Esta invitación se envió a <address>{email}</address>. Inicia sesión con esa dirección para aceptarla.",
+            "expires": "Caduca el {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "Esta invitación ha caducado",
+                "body": "Las invitaciones son válidas durante un tiempo limitado. Pide a quien te invitó que envíe una nueva."
+            },
+            "revoked": {
+                "title": "Esta invitación se canceló",
+                "body": "La organización retiró esta invitación. Si crees que es un error, ponte en contacto directamente con ella."
+            },
+            "alreadyAccepted": {
+                "title": "Esta invitación ya se ha usado",
+                "body": "Cada invitación se puede aceptar una sola vez. Si ya te uniste, simplemente inicia sesión."
+            },
+            "notFound": {
+                "title": "No encontramos esta invitación",
+                "body": "Es posible que el enlace esté incompleto. Vuelve a copiarlo de tu correo y comprueba que está la dirección entera."
+            },
+            "other": {
+                "title": "Esta invitación no está disponible",
+                "body": "Algo falló al cargarla. Vuelve a probar el enlace en un momento."
+            }
+        },
+        "form": {
+            "joined": "Te has unido a {organizationName}",
+            "alreadyMember": "Ya eres miembro de {organizationName}",
+            "goToDashboard": "Ir al panel",
+            "accept": "Aceptar invitación",
+            "signIn": "Iniciar sesión",
+            "or": "o",
+            "createAccount": "crear una cuenta"
+        },
+        "failures": {
+            "emailMismatch": "Esta invitación es para {email}. Has iniciado sesión con otra cuenta. Cierra la sesión y vuelve a entrar con esa dirección.",
+            "otherOrganization": "Tu cuenta ya pertenece a otra organización. Las cuentas no se pueden mover de una organización a otra; pide a quien te invitó que use una dirección que aún no esté en uso.",
+            "noEmail": "Tu cuenta no tiene dirección de correo electrónico, así que no se le puede asociar una invitación vinculada a una.",
+            "expired": "Esta invitación ha caducado. Pide a quien te invitó que envíe una nueva.",
+            "revoked": "La organización canceló esta invitación.",
+            "alreadyAccepted": "Esta invitación ya se ha usado. Si fuiste tú, simplemente inicia sesión.",
+            "notFound": "No encontramos esta invitación. Vuelve a copiar el enlace de tu correo.",
+            "other": "No pudimos aceptar esta invitación. Si aún no has iniciado sesión, usa una de las opciones de abajo."
+        }
     }
 }

@@ -18971,5 +18971,54 @@
             "stateChanged": "Someone else just accepted or revoked this invitation.",
             "claimFailed": "We could not complete the claim. Please try again."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Organization invitation",
+        "page": {
+            "title": "You've been invited to {organizationName}",
+            "sentTo": "This invitation was sent to <address>{email}</address>. Sign in with that address to accept it.",
+            "expires": "Expires {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "This invitation has expired",
+                "body": "Invitations are valid for a limited time. Ask whoever invited you to send a new one."
+            },
+            "revoked": {
+                "title": "This invitation was cancelled",
+                "body": "The organization withdrew this invitation. If you think that is a mistake, contact them directly."
+            },
+            "alreadyAccepted": {
+                "title": "This invitation has already been used",
+                "body": "Each invitation can be accepted once. If you already joined, simply sign in."
+            },
+            "notFound": {
+                "title": "We could not find this invitation",
+                "body": "The link may be incomplete. Copy it from your email again, making sure you got the whole address."
+            },
+            "other": {
+                "title": "This invitation is unavailable",
+                "body": "Something went wrong loading it. Try the link again in a moment."
+            }
+        },
+        "form": {
+            "joined": "You've joined {organizationName}",
+            "alreadyMember": "You're already a member of {organizationName}",
+            "goToDashboard": "Go to dashboard",
+            "accept": "Accept invitation",
+            "signIn": "Sign in",
+            "or": "or",
+            "createAccount": "create an account"
+        },
+        "failures": {
+            "emailMismatch": "This invitation is for {email}. You're signed in as a different account. Sign out, then sign in with that address.",
+            "otherOrganization": "Your account already belongs to another organization. Accounts cannot be moved between organizations; ask the sender to invite an address that is not in use yet.",
+            "noEmail": "Your account has no email address, so an email-bound invitation cannot be matched to it.",
+            "expired": "This invitation has expired. Ask whoever invited you to send a new one.",
+            "revoked": "This invitation was cancelled by the organization.",
+            "alreadyAccepted": "This invitation has already been used. If that was you, just sign in.",
+            "notFound": "We could not find this invitation. Copy the link from your email again.",
+            "other": "We could not accept this invitation. If you are not signed in yet, use one of the options below."
+        }
     }
 }

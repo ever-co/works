@@ -18823,5 +18823,54 @@
             "stateChanged": "Jemand anderes hat diese Einladung gerade angenommen oder widerrufen.",
             "claimFailed": "Die Einladung konnte nicht eingelöst werden. Bitte versuchen Sie es erneut."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Einladung zur Organisation",
+        "page": {
+            "title": "Sie wurden zu {organizationName} eingeladen",
+            "sentTo": "Diese Einladung ging an <address>{email}</address>. Melden Sie sich mit dieser Adresse an, um sie anzunehmen.",
+            "expires": "Läuft ab am {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "Diese Einladung ist abgelaufen",
+                "body": "Einladungen gelten nur für begrenzte Zeit. Bitten Sie die Person, die Sie eingeladen hat, um eine neue."
+            },
+            "revoked": {
+                "title": "Diese Einladung wurde zurückgezogen",
+                "body": "Die Organisation hat diese Einladung zurückgezogen. Wenn Sie das für einen Irrtum halten, wenden Sie sich direkt an sie."
+            },
+            "alreadyAccepted": {
+                "title": "Diese Einladung wurde bereits verwendet",
+                "body": "Jede Einladung kann nur einmal angenommen werden. Wenn Sie schon beigetreten sind, melden Sie sich einfach an."
+            },
+            "notFound": {
+                "title": "Diese Einladung wurde nicht gefunden",
+                "body": "Der Link ist vielleicht unvollständig. Kopieren Sie ihn noch einmal aus Ihrer E-Mail und achten Sie darauf, dass die ganze Adresse dabei ist."
+            },
+            "other": {
+                "title": "Diese Einladung ist nicht verfügbar",
+                "body": "Beim Laden ist etwas schiefgegangen. Öffnen Sie den Link gleich noch einmal."
+            }
+        },
+        "form": {
+            "joined": "Sie sind {organizationName} beigetreten",
+            "alreadyMember": "Sie sind bereits Mitglied von {organizationName}",
+            "goToDashboard": "Zum Dashboard",
+            "accept": "Einladung annehmen",
+            "signIn": "Anmelden",
+            "or": "oder",
+            "createAccount": "Konto erstellen"
+        },
+        "failures": {
+            "emailMismatch": "Diese Einladung gilt für {email}. Sie sind mit einem anderen Konto angemeldet. Melden Sie sich ab und dann mit dieser Adresse wieder an.",
+            "otherOrganization": "Ihr Konto gehört bereits zu einer anderen Organisation. Konten können nicht zwischen Organisationen verschoben werden. Bitten Sie die einladende Person, eine Adresse einzuladen, die noch nicht verwendet wird.",
+            "noEmail": "Ihr Konto hat keine E-Mail-Adresse. Eine Einladung, die an eine E-Mail-Adresse gebunden ist, lässt sich ihm deshalb nicht zuordnen.",
+            "expired": "Diese Einladung ist abgelaufen. Bitten Sie die Person, die Sie eingeladen hat, um eine neue.",
+            "revoked": "Diese Einladung wurde von der Organisation zurückgezogen.",
+            "alreadyAccepted": "Diese Einladung wurde bereits verwendet. Wenn Sie das waren, melden Sie sich einfach an.",
+            "notFound": "Diese Einladung wurde nicht gefunden. Kopieren Sie den Link noch einmal aus Ihrer E-Mail.",
+            "other": "Die Einladung konnte nicht angenommen werden. Wenn Sie noch nicht angemeldet sind, nutzen Sie eine der Möglichkeiten unten."
+        }
     }
 }

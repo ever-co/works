@@ -18824,5 +18824,54 @@
             "stateChanged": "Orang lain baru saja menerima atau mencabut undangan ini.",
             "claimFailed": "Kami tidak dapat menyelesaikan klaim. Harap coba lagi."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Undangan organisasi",
+        "page": {
+            "title": "Anda diundang ke {organizationName}",
+            "sentTo": "Undangan ini dikirim ke <address>{email}</address>. Masuk dengan alamat itu untuk menerimanya.",
+            "expires": "Kedaluwarsa {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "Undangan ini sudah kedaluwarsa",
+                "body": "Undangan hanya berlaku untuk waktu terbatas. Minta orang yang mengundang Anda untuk mengirim yang baru."
+            },
+            "revoked": {
+                "title": "Undangan ini dibatalkan",
+                "body": "Organisasi menarik undangan ini. Jika menurut Anda itu keliru, hubungi mereka langsung."
+            },
+            "alreadyAccepted": {
+                "title": "Undangan ini sudah digunakan",
+                "body": "Setiap undangan hanya bisa diterima satu kali. Jika Anda sudah bergabung, cukup masuk."
+            },
+            "notFound": {
+                "title": "Kami tidak menemukan undangan ini",
+                "body": "Tautannya mungkin tidak lengkap. Salin lagi dari email Anda dan pastikan seluruh alamatnya ikut."
+            },
+            "other": {
+                "title": "Undangan ini tidak tersedia",
+                "body": "Terjadi masalah saat memuatnya. Coba lagi tautannya sebentar lagi."
+            }
+        },
+        "form": {
+            "joined": "Anda telah bergabung dengan {organizationName}",
+            "alreadyMember": "Anda sudah menjadi anggota {organizationName}",
+            "goToDashboard": "Buka dasbor",
+            "accept": "Terima undangan",
+            "signIn": "Masuk",
+            "or": "atau",
+            "createAccount": "buat akun"
+        },
+        "failures": {
+            "emailMismatch": "Undangan ini untuk {email}. Anda masuk dengan akun lain. Keluar, lalu masuk dengan alamat itu.",
+            "otherOrganization": "Akun Anda sudah menjadi bagian dari organisasi lain. Akun tidak bisa dipindahkan antarorganisasi; minta pengirim mengundang alamat yang belum digunakan.",
+            "noEmail": "Akun Anda tidak memiliki alamat email, jadi undangan yang terikat pada email tidak bisa dicocokkan dengannya.",
+            "expired": "Undangan ini sudah kedaluwarsa. Minta orang yang mengundang Anda untuk mengirim yang baru.",
+            "revoked": "Undangan ini dibatalkan oleh organisasi.",
+            "alreadyAccepted": "Undangan ini sudah digunakan. Jika itu Anda, cukup masuk.",
+            "notFound": "Kami tidak menemukan undangan ini. Salin lagi tautannya dari email Anda.",
+            "other": "Kami tidak dapat menerima undangan ini. Jika Anda belum masuk, gunakan salah satu pilihan di bawah."
+        }
     }
 }

@@ -1,13 +1,18 @@
 import type { Metadata } from 'next';
+import { getLocale, getTranslations } from 'next-intl/server';
 import {
     classifyOrgInviteError,
     orgInviteAPI,
     type OrgInviteError,
     type OrgInvitePreview,
 } from '@/lib/api/org-invite';
+import { formatClaimExpiry } from '@/components/claim/claim-expiry';
 import { OrgInviteForm } from '@/components/org-invite/OrgInviteForm';
 
-export const metadata: Metadata = { title: 'Organization invitation' };
+export async function generateMetadata(): Promise<Metadata> {
+    const t = await getTranslations('orgInvite');
+    return { title: t('metaTitle') };
+}
 
 type Params = { params: Promise<{ token: string }> };
 
@@ -41,57 +46,40 @@ async function loadPreview(token: string): Promise<LoadOutcome> {
     }
 }
 
-/** Every failure a visitor can actually land on, in words they can act on. */
-function explain(error: OrgInviteError): { title: string; body: string } {
-    switch (error) {
-        case 'invitation_expired':
-            return {
-                title: 'This invitation has expired',
-                body: 'Invitations are valid for a limited time. Ask whoever invited you to send a new one.',
-            };
-        case 'invitation_revoked':
-            return {
-                title: 'This invitation was cancelled',
-                body: 'The organization withdrew this invitation. If you think that is a mistake, contact them directly.',
-            };
-        case 'invitation_already_accepted':
-            return {
-                title: 'This invitation has already been used',
-                body: 'Each invitation can be accepted once. If you already joined, simply sign in.',
-            };
-        case 'invitation_not_found':
-            return {
-                title: 'We could not find this invitation',
-                body: 'The link may be incomplete. Copy it from your email again, making sure you got the whole address.',
-            };
-        default:
-            return {
-                title: 'This invitation is unavailable',
-                body: 'Something went wrong loading it. Try the link again in a moment.',
-            };
-    }
-}
+type UnavailableReason = 'expired' | 'revoked' | 'alreadyAccepted' | 'notFound' | 'other';
+
+/** Every failure a visitor can actually land on, by the text that explains it. */
+const UNAVAILABLE_REASONS: Readonly<Partial<Record<OrgInviteError, UnavailableReason>>> = {
+    invitation_expired: 'expired',
+    invitation_revoked: 'revoked',
+    invitation_already_accepted: 'alreadyAccepted',
+    invitation_not_found: 'notFound',
+};
 
 export default async function OrgInvitePage({ params }: Params) {
     const { token } = await params;
     const outcome = await loadPreview(token);
+    const t = await getTranslations('orgInvite');
 
     if (!outcome.ok) {
-        const { title, body } = explain(outcome.error);
+        const reason = UNAVAILABLE_REASONS[outcome.error] ?? 'other';
         return (
             <div className="min-h-screen flex items-center justify-center p-6">
                 <div
                     className="max-w-md w-full rounded-lg border border-border bg-card p-6 text-center"
                     data-testid="org-invite-error"
                 >
-                    <h1 className="text-2xl font-semibold mb-2">{title}</h1>
-                    <p className="text-sm text-text-secondary">{body}</p>
+                    <h1 className="text-2xl font-semibold mb-2">
+                        {t(`unavailable.${reason}.title`)}
+                    </h1>
+                    <p className="text-sm text-text-secondary">{t(`unavailable.${reason}.body`)}</p>
                 </div>
             </div>
         );
     }
 
     const { preview } = outcome;
+    const locale = await getLocale();
 
     return (
         <div className="min-h-screen flex items-center justify-center p-6">
@@ -101,12 +89,13 @@ export default async function OrgInvitePage({ params }: Params) {
             >
                 <div className="text-center space-y-2">
                     <h1 className="text-2xl font-semibold">
-                        You&apos;ve been invited to {preview.organizationName}
+                        {t('page.title', { organizationName: preview.organizationName })}
                     </h1>
                     <p className="text-sm text-text-secondary">
-                        This invitation was sent to{' '}
-                        <span className="font-medium">{preview.invitedEmailMasked}</span>. Sign in
-                        with that address to accept it.
+                        {t.rich('page.sentTo', {
+                            email: preview.invitedEmailMasked,
+                            address: (chunks) => <span className="font-medium">{chunks}</span>,
+                        })}
                     </p>
                 </div>
 
@@ -117,7 +106,7 @@ export default async function OrgInvitePage({ params }: Params) {
                 />
 
                 <p className="text-xs text-text-secondary text-center">
-                    Expires {new Date(preview.expiresAt).toLocaleDateString()}
+                    {t('page.expires', { date: formatClaimExpiry(preview.expiresAt, locale) })}
                 </p>
             </div>
         </div>
