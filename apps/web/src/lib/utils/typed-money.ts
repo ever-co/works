@@ -8,6 +8,12 @@ export type TypedMoney =
 /** Reads a plain number such as `12.50`. No answer means that the field does not take this amount. */
 export type PlainAmountReader = (plain: string) => number | null | undefined;
 
+/** `１２` from a Japanese or Chinese keyboard, `١٢` from an Arabic one: a number field takes them too. */
+const WIDE_SIGNS = /[\uff01-\uff5e]/g;
+const WIDE_TO_PLAIN = 0xfee0;
+const ARABIC_DIGITS = /[\u0660-\u0669]/g;
+const ARABIC_ZERO = 0x0660;
+
 /** A copied amount brings its dollar sign, spaces and invisible direction marks. */
 const AROUND_THE_AMOUNT = /^[\s$\u200e\u200f]+|[\s$\u200e\u200f]+$/g;
 
@@ -36,6 +42,14 @@ function plainAmount(typed: string): string {
     return decimals ? `${whole}.${decimals}` : whole;
 }
 
+function withPlainDigits(value: string): string {
+    return value
+        .replace(WIDE_SIGNS, (sign) => String.fromCharCode(sign.charCodeAt(0) - WIDE_TO_PLAIN))
+        .replace(ARABIC_DIGITS, (digit) => String(digit.charCodeAt(0) - ARABIC_ZERO))
+        .replace(/\u066b/g, '.')
+        .replace(/\u066c/g, ',');
+}
+
 function isAmount(cents: number | null | undefined): cents is number {
     return typeof cents === 'number';
 }
@@ -53,7 +67,7 @@ export function readTypedMoney(
     const isEmpty = value.trim() === '';
     if (isEmpty) return { kind: 'empty' };
 
-    const typed = value.replace(AROUND_THE_AMOUNT, '');
+    const typed = withPlainDigits(value).replace(AROUND_THE_AMOUNT, '');
     const oneSign = ONE_SIGN_THREE_DIGITS.exec(typed);
     if (oneSign && writesDecimalsWithComma(locale)) {
         const [, left, right] = oneSign;
@@ -66,4 +80,28 @@ export function readTypedMoney(
     const cents = readPlain(typed) ?? readPlain(plainAmount(typed));
     if (!isAmount(cents)) return { kind: 'invalid' };
     return { kind: 'amount', cents };
+}
+
+/** The amount a field shows for stored cents, with the decimal sign of the page: `12.50`, `12,50`. */
+export function moneyDraftText(cents: number, locale: string, minimumDecimals = 2): string {
+    return new Intl.NumberFormat(locale, {
+        minimumFractionDigits: minimumDecimals,
+        maximumFractionDigits: 2,
+        useGrouping: false,
+        numberingSystem: 'latn',
+    }).format(cents / 100);
+}
+
+/**
+ * The amount one step up or down from the typed one, the way a number field counts: an empty
+ * field starts at zero and nothing goes below the smallest amount. No answer means no step.
+ */
+export function steppedCents(typed: TypedMoney, step: 1 | -1, minCents: number): number | null {
+    if (typed.kind === 'invalid' || typed.kind === 'unclear') return null;
+    let from = 0;
+    if (typed.kind === 'amount') from = typed.cents;
+    const next = Math.max(minCents, from + step);
+    const goesUpInstead = step < 0 && next > from;
+    if (goesUpInstead) return null;
+    return next;
 }

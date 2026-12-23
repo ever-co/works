@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { formatMoneyCents } from '@/lib/utils/money';
@@ -15,10 +16,16 @@ interface AmountChoiceProps {
 export function AmountChoice({ choices, currency, disabled, onChoose }: AmountChoiceProps) {
     const t = useTranslations('dashboard.settings.fleet.costCeiling');
     const locale = useLocale();
+    const questionRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        questionRef.current?.scrollIntoView?.({ block: 'nearest' });
+    }, [choices]);
+
     if (choices.length === 0) return null;
 
     return (
-        <div role="alert" className="space-y-2" data-testid="amount-choice">
+        <div ref={questionRef} role="alert" className="space-y-2" data-testid="amount-choice">
             <p className="text-sm text-text dark:text-text-dark">{t('whichAmount')}</p>
             <div className="flex flex-wrap gap-2">
                 {choices.map((cents) => (
