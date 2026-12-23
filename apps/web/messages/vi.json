@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "Tạo công việc đầu tiên của bạn",
+                "title": "Tạo Work đầu tiên của bạn",
                 "description": "Công việc là trung tâm nội dung của bạn. Thêm các mục, cấu hình bố cục và xuất bản chỉ với một cú nhấp chuột.",
                 "detail": "Bạn đã sẵn sàng! Tạo công việc đầu tiên của bạn để bắt đầu xây dựng và xuất bản nội dung.",
-                "action": "Tạo công việc"
+                "action": "Tạo Work"
             },
             "publish": {
                 "title": "Đưa lên trực tuyến",
@@ -2660,7 +2660,7 @@
                 "scope": "Phạm vi",
                 "created": "Đã tạo",
                 "updated": "Đã cập nhật",
-                "scopeWork": "Công việc",
+                "scopeWork": "Work",
                 "scopeMission": "Nhiệm vụ",
                 "scopeIdea": "Ý tưởng",
                 "delete": {
@@ -3656,10 +3656,10 @@
                 "detachDialog": {
                     "title": "Gỡ Công việc này?",
                     "body": "{title} sẽ được gỡ khỏi Nhiệm vụ này. Bản thân Công việc không bao giờ bị thay đổi — thao tác này chỉ xóa liên kết.",
-                    "confirm": "Gỡ Công việc",
+                    "confirm": "Gỡ Work",
                     "cancel": "Hủy",
                     "detaching": "Đang gỡ…",
-                    "error": "Không thể gỡ Công việc"
+                    "error": "Không thể gỡ Work"
                 },
                 "noWorksToAttach": "Bạn chưa có Work nào để đính kèm.",
                 "relations": {
@@ -4134,7 +4134,7 @@
                 "shortcuts": {
                     "title": "Phím Tắt Bàn Phím",
                     "search": "Tìm kiếm công việc",
-                    "newWork": "Tạo công việc mới",
+                    "newWork": "Tạo Work mới",
                     "help": "Mở trợ giúp",
                     "hint": "Sử dụng Cmd trên Mac hoặc Ctrl trên Windows/Linux",
                     "palette": "Mở tìm kiếm và lệnh",
@@ -4291,7 +4291,7 @@
             "columns": {
                 "status": "Trạng thái",
                 "dateTime": "Ngày / Giờ",
-                "work": "Công việc",
+                "work": "Work",
                 "type": "Loại",
                 "summary": "Tóm tắt"
             },
@@ -4306,9 +4306,9 @@
                     "appFork": "Bản fork",
                     "appActions": "Quy trình làm việc kế thừa",
                     "appUpstream": "Kho nguồn",
-                    "workCreated": "Công việc Đã Tạo",
-                    "workUpdated": "Công việc Đã Cập nhật",
-                    "workDeleted": "Công việc Đã Xóa",
+                    "workCreated": "Đã tạo Work",
+                    "workUpdated": "Đã cập nhật Work",
+                    "workDeleted": "Đã xóa Work",
                     "pluginEnabled": "Plugin Đã Bật",
                     "pluginDisabled": "Plugin Đã Tắt",
                     "pluginConfigured": "Plugin Đã Cấu hình",
@@ -4352,7 +4352,7 @@
                     "settingsUpdated": "Cài đặt Đã Cập nhật",
                     "websiteSettingsUpdated": "Cài đặt Trang web Đã Cập nhật",
                     "promptsUpdated": "Lời nhắc Đã Cập nhật",
-                    "worksConfigSync": "Cấu hình Công việc Đã Đồng bộ",
+                    "worksConfigSync": "Đã đồng bộ cấu hình Works",
                     "providerConnected": "Nhà cung cấp Đã Kết nối",
                     "relayTokenIssued": "Token Chuyển tiếp Đã Cấp",
                     "chatConversation": "Cuộc trò chuyện",
@@ -4735,17 +4735,17 @@
             }
         },
         "works": {
-            "title": "Công việc",
+            "title": "Works",
             "subtitle": "Quản lý và tổ chức các công việc được hỗ trợ bởi AI của bạn",
             "summary": {
-                "totalWorks": "Tổng Công việc",
+                "totalWorks": "Tổng số Works",
                 "generating": "Đang tạo",
                 "totalItems": "Tổng Số Mục"
             },
             "recent": "Works",
             "viewAll": "Xem tất cả ({count})",
             "search": "Tìm kiếm công việc...",
-            "create": "Tạo Công việc",
+            "create": "Tạo Work",
             "showing": "Hiển thị {current} trong {total} công việc",
             "searchFailed": "Không tìm kiếm được công việc. Vui lòng thử lại.",
             "pagination": {
@@ -4755,7 +4755,7 @@
             "empty": {
                 "title": "Chưa có công việc nào",
                 "description": "Tạo công việc được hỗ trợ bởi AI đầu tiên để bắt đầu tổ chức và trưng bày nội dung của bạn.",
-                "action": "Tạo Công việc Đầu tiên Của Bạn",
+                "action": "Tạo Work đầu tiên của bạn",
                 "notFound": {
                     "title": "Không tìm thấy công việc nào",
                     "withSearch": "Hãy thử điều chỉnh từ khóa tìm kiếm",
@@ -5002,7 +5002,7 @@
                     "invalidJson": "Tệp JSON không hợp lệ",
                     "previewError": "Không thể phân tích tệp nhập",
                     "summary": "Tóm tắt nhập",
-                    "works": "Công việc",
+                    "works": "Works",
                     "items": "Mục",
                     "userPlugins": "Plugin người dùng",
                     "version": "Phiên bản định dạng",
@@ -5025,9 +5025,9 @@
                     "validationErrors": "Lỗi xác thực",
                     "resultSuccess": "Nhập hoàn tất thành công",
                     "resultFailed": "Nhập thất bại",
-                    "worksCreated": "Công việc được tạo",
-                    "worksUpdated": "Công việc được cập nhật",
-                    "worksSkipped": "Công việc bị bỏ qua",
+                    "worksCreated": "Works được tạo",
+                    "worksUpdated": "Works được cập nhật",
+                    "worksSkipped": "Works bị bỏ qua",
                     "pluginsImported": "Plugin được nhập",
                     "warnings": "Cảnh báo",
                     "errors": "Lỗi"
@@ -6930,7 +6930,7 @@
         "stats": {
             "totalMissions": "Tổng số Sứ mệnh",
             "totalIdeas": "Tổng số Ý tưởng",
-            "totalWorks": "Tổng công việc",
+            "totalWorks": "Tổng số Works",
             "totalItems": "Tổng mục",
             "activeWebsites": "Trang web hoạt động",
             "monthSpend": "Chi tiêu tháng này",
@@ -7057,8 +7057,8 @@
             }
         },
         "workList": {
-            "title": "Công việc của bạn",
-            "createButton": "Tạo công việc"
+            "title": "Works của bạn",
+            "createButton": "Tạo Work"
         },
         "workDetail": {
             "pause": {
@@ -7188,7 +7188,7 @@
             },
             "agentsDropdown": {
                 "trigger": "Tác nhân",
-                "heading": "Agents của Công việc này",
+                "heading": "Agents của Work này",
                 "emptyTitle": "Chưa có Agent nào",
                 "emptySubtitle": "Tạo một Agent để tự động hóa Công việc này.",
                 "pause": "Tạm dừng Agent",
@@ -7211,7 +7211,7 @@
                 "assignCancel": "Hủy",
                 "assignedLabel": "Đã gán",
                 "assignedHint": "Được gán cho Công việc này — không được tạo ở đây",
-                "unassign": "Gỡ khỏi Công việc này",
+                "unassign": "Gỡ khỏi Work này",
                 "unassignedToast": "Đã gỡ {name} khỏi Công việc này",
                 "unassignFailed": "Không thể gỡ Agent"
             },
@@ -7347,7 +7347,7 @@
                 "page": {
                     "title": "Cập nhật theo lịch",
                     "subtitle": "Tự động làm mới cho {name} với chu kỳ chuyên dụng và xử lý lỗi.",
-                    "fallbackName": "công việc này",
+                    "fallbackName": "Work này",
                     "loadFailed": "Không thể tải cài đặt lịch trình.",
                     "providerCategories": {
                         "pipeline": "Pipeline",
@@ -7510,7 +7510,7 @@
                 "teamMembers": "Thành viên nhóm",
                 "agents": "Tác nhân",
                 "openTasks": "Nhiệm vụ đang mở",
-                "worksOwned": "Công việc",
+                "worksOwned": "Works",
                 "pageViews": "Lượt xem trang",
                 "sessions": "Phiên",
                 "conversions": "Chuyển đổi",
@@ -7688,7 +7688,7 @@
                 }
             },
             "info": {
-                "title": "Thông tin công việc",
+                "title": "Thông tin Work",
                 "yourRole": "Vai trò của bạn",
                 "role": {
                     "owner": "Chủ sở hữu",
@@ -7699,7 +7699,7 @@
                 "slug": "Slug",
                 "repositories": "Kho lưu trữ",
                 "dataRepo": "Kho dữ liệu",
-                "websiteRepo": "Kho Công việc",
+                "websiteRepo": "Kho Work",
                 "mainRepo": "Kho {provider}",
                 "gitProvider": "Nhà cung cấp Git",
                 "organization": "Tổ chức",
@@ -7725,7 +7725,7 @@
                         "body": "Phiên bản dễ đọc, dễ duyệt của Công việc của bạn, được AI tạo ra từ Kho dữ liệu. Kho này được xuất bản lên {provider} nhưng không bao giờ được triển khai ở đâu cả — mọi người đọc trực tiếp trên {provider}. Với một danh sách Awesome, đó là một README được biên tập; với các loại Công việc khác, đó là bản Markdown tương đương của cùng nội dung. Bạn có thể tắt việc tạo kho này trong Cài đặt."
                     },
                     "work": {
-                        "title": "Kho Công việc",
+                        "title": "Kho Work",
                         "body": "Đầu ra chính của Công việc của bạn. Nền tảng lấy Kho dữ liệu, áp dụng mẫu Công việc bạn đã chọn và tạo ra kho lưu trữ này — thường là một trang web hoặc ứng dụng web có thể triển khai, nhưng tùy theo mẫu, nó cũng có thể là ứng dụng di động, trang tài liệu hoặc bất kỳ loại dự án nào khác. Đây chính là kho lưu trữ được đem đi triển khai."
                     },
                     "ariaLabel": "Kho lưu trữ này là gì?"
@@ -7754,8 +7754,8 @@
                 "title": "Bảng tin hoạt động",
                 "subtitle": "Mọi thứ đang diễn ra trong công việc này",
                 "noActivity": "Chưa có hoạt động",
-                "created": "Đã tạo công việc",
-                "workCreated": "Công việc đã được tạo thành công",
+                "created": "Đã tạo Work",
+                "workCreated": "Work đã được tạo thành công",
                 "justNow": "Vừa xong",
                 "empty": {
                     "title": "Chưa có hoạt động",
@@ -7808,7 +7808,7 @@
                 }
             },
             "items": {
-                "title": "Các Mục Danh Mục",
+                "title": "Các mục trong Work",
                 "subtitle": "Quản lý và sắp xếp các mục trong danh mục của bạn",
                 "noItemsTitle": "Chưa Có Mục Nào",
                 "noItemsDescription": "Danh mục của bạn chưa có mục nào. Tạo mục để điền nội dung vào danh mục của bạn.",
@@ -8120,7 +8120,7 @@
                 "loadingFormSchema": "Đang tải cấu hình biểu mẫu...",
                 "failedToLoadFormSchema": "Không thể tải cấu hình biểu mẫu",
                 "selectOption": "Chọn một tùy chọn",
-                "workName": "Tên Công việc",
+                "workName": "Tên Work",
                 "generationPrompt": "Prompt Worker",
                 "modelOverride": "Ghi đè mô hình AI",
                 "modelOverridePlaceholder": "ví dụ: openai/gpt-6.1-sol hoặc openrouter/openai/gpt-6.1-sol",
@@ -8136,13 +8136,13 @@
                 "startGeneration": "Bắt đầu Work",
                 "regenerateItems": "Tái tạo Mục",
                 "updateItems": "Chạy Tạo",
-                "recreateWork": "Tái tạo Công việc",
+                "recreateWork": "Tạo lại Work",
                 "showAdvancedOptions": "Hiển thị Tùy chọn Nâng cao",
                 "hideAdvancedOptions": "Ẩn Tùy chọn Nâng cao",
                 "offTopicTitle": "Prompt này có vẻ thuộc chủ đề khác",
                 "offTopicDescription": "Prompt này có vẻ không khớp với “{name}”. Bạn vẫn có thể cập nhật công việc này, hoặc tạo công việc mới từ prompt này.",
                 "offTopicUpdateAnyway": "Vẫn cập nhật",
-                "offTopicCreateNew": "Tạo công việc mới",
+                "offTopicCreateNew": "Tạo Work mới",
                 "cancel": "Hủy",
                 "companyInformation": "Thông tin Công ty",
                 "companyInfoDescription": "Chi tiết công ty tùy chọn cho nội dung có thương hiệu",
@@ -8175,10 +8175,10 @@
                 "enableBadgeEvaluationDescription": "Đánh giá và thêm huy hiệu chất lượng vào các mục",
                 "captureScreenshots": "Chụp Ảnh màn hình Mục",
                 "captureScreenshotsDescription": "Tự động chụp ảnh màn hình hoặc hình ảnh sản phẩm cho mỗi mục trong quá trình tạo",
-                "websiteRepositoryCreationMethod": "Phương thức Tạo Kho Công việc",
+                "websiteRepositoryCreationMethod": "Phương thức tạo kho Work",
                 "methodDuplicate": "Nhân bản",
                 "methodFork": "Fork",
-                "workNamePlaceholder": "Nhập tên công việc",
+                "workNamePlaceholder": "Nhập tên Work",
                 "methodCreateFromTemplate": "Tạo từ Mẫu",
                 "aiProcessingConfiguration": "Cấu hình Xử lý AI",
                 "maxSearchQueries": "Số truy vấn Tìm kiếm Tối đa",
@@ -8233,7 +8233,7 @@
                 "aiProviderDescription": "Nhà cung cấp mô hình AI cho tạo và trích xuất nội dung",
                 "contentExtractorProvider": "Trích xuất Nội dung",
                 "contentExtractorProviderDescription": "Nhà cung cấp trích xuất nội dung từ trang web",
-                "useWorkDefault": "Sử dụng Mặc định Công việc",
+                "useWorkDefault": "Dùng mặc định của Work",
                 "default": "Mặc định",
                 "notConfigured": "Chưa cấu hình",
                 "notConfiguredTooltip": "Nhà cung cấp này yêu cầu cấu hình. Truy cập Cài đặt → Plugins để thiết lập.",
@@ -8702,7 +8702,7 @@
                         "model": "Mô hình",
                         "schedule": "Lịch trình",
                         "providers": "Nhà cung cấp",
-                        "websiteRepo": "Kho Công việc"
+                        "websiteRepo": "Kho Work"
                     },
                     "sourceTypes": {
                         "dataRepo": "Kho dữ liệu",
@@ -8723,7 +8723,7 @@
                     "saveFailed": "Không thể lưu. Hãy thử lại."
                 },
                 "generalTitle": "Cài đặt chung",
-                "workName": "Tên công việc",
+                "workName": "Tên Work",
                 "description": "Mô tả",
                 "organizationRepository": "Kho lưu trữ tổ chức",
                 "organizationHelp": "Tạo kho lưu trữ dưới một tổ chức thay vì tài khoản cá nhân của bạn",
@@ -8747,17 +8747,17 @@
                 "deleteDataRepositoryDescription": "Xóa kho lưu trữ dữ liệu JSON khỏi GitHub",
                 "deleteMarkdownRepository": "Xóa kho lưu trữ markdown",
                 "deleteMarkdownRepositoryDescription": "Xóa kho lưu trữ markdown chứa README",
-                "deleteWebsiteRepository": "Xóa kho lưu trữ Công việc",
+                "deleteWebsiteRepository": "Xóa kho lưu trữ Work",
                 "deleteWebsiteRepositoryDescription": "Xóa kho lưu trữ Công việc đã triển khai",
                 "deleteConfirm": "Bạn có chắc chắn không?",
                 "deleteConfirmDetail": "Hành động này không thể hoàn tác. Công việc và các kho lưu trữ được chọn sẽ bị xóa vĩnh viễn.",
                 "confirmWorkName": "Nhập tên công việc để xác nhận",
                 "confirmWorkNameDescription": "Nhập \"{name}\" để xác nhận xóa",
                 "deleteNameMismatch": "Tên công việc không khớp",
-                "deleteButton": "Xóa Công việc",
+                "deleteButton": "Xóa Work",
                 "deleteConfirmButton": "Có, Xóa",
-                "deleteSuccess": "Công việc đã xóa thành công",
-                "deleteFailed": "Xóa công việc thất bại",
+                "deleteSuccess": "Đã xóa Work thành công",
+                "deleteFailed": "Xóa Work thất bại",
                 "yesDelete": "Có, Xóa",
                 "cancel": "Hủy",
                 "saveChanges": "Lưu thay đổi",
@@ -8869,7 +8869,7 @@
                         "siteName": {
                             "title": "Danh tính Trang web",
                             "label": "Tên Trang web",
-                            "placeholder": "Công việc của tôi",
+                            "placeholder": "Work của tôi",
                             "helper": "Tên hiển thị trên tiêu đề trang web và tab trình duyệt"
                         },
                         "siteUrl": {
@@ -9290,7 +9290,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "Triển khai Công việc",
+                        "title": "Triển khai Work",
                         "description": "Triển khai kho lưu trữ Công việc của bạn.",
                         "deployButton": "Triển khai đến {provider}",
                         "unknownProvider": "Nhà cung cấp",
@@ -9307,9 +9307,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "Cập nhật Kho lưu trữ Công việc",
+                        "title": "Cập nhật Kho lưu trữ Work",
                         "description": "Đồng bộ các thay đổi mới nhất từ mẫu đến",
-                        "websiteRepository": "kho lưu trữ Công việc",
+                        "websiteRepository": "kho lưu trữ Work",
                         "updateButton": "Cập nhật Kho lưu trữ",
                         "updatingButton": "Đang cập nhật..."
                     },
@@ -9331,7 +9331,7 @@
                     "websiteTemplate": {
                         "title": "Cập nhật Tự động Mẫu",
                         "description": "Giữ Công việc của bạn tự động đồng bộ với các thay đổi mẫu mới nhất.",
-                        "selectorLabel": "Mẫu Công việc",
+                        "selectorLabel": "Mẫu Work",
                         "currentTemplateLabel": "Mẫu hiện tại",
                         "unknownTemplate": "Mặc định được thừa kế",
                         "currentHelperText": "Mẫu đã chọn kiểm soát cách khởi tạo và cập nhật kho Công việc.",
@@ -9364,7 +9364,7 @@
                         "title": "Cấu hình Trước Triển khai",
                         "description": "Xem xét và tùy chỉnh cài đặt trang web trước triển khai",
                         "siteName": "Tên Trang web",
-                        "siteNamePlaceholder": "Công Việc Của Tôi",
+                        "siteNamePlaceholder": "Work của tôi",
                         "siteNameHelper": "Tên hiển thị trên trang web của bạn (mặc định: Acme)",
                         "tabGeneral": "Chung",
                         "tabHeader": "Đầu trang",
@@ -11809,7 +11809,7 @@
             "email": {
                 "title": "Thông báo Email",
                 "workUpdates": {
-                    "label": "Cập nhật Công việc",
+                    "label": "Cập nhật Work",
                     "description": "Nhận thông báo về các cập nhật quan trọng cho công việc của bạn"
                 },
                 "newItems": {
@@ -12256,11 +12256,11 @@
         "sidebar": {
             "menu": "Menu",
             "aiChat": "Ever SI",
-            "newWork": "Công việc Mới",
+            "newWork": "Work mới",
             "new": "Mới",
             "create": "Tạo",
             "createMore": "Thêm…",
-            "activityIndicator": "Đang tạo công việc",
+            "activityIndicator": "Đang tạo Work",
             "inboxUnread": "{count} tin nhắn chưa đọc",
             "navigation": {
                 "dashboard": "Bảng điều khiển",
@@ -12270,7 +12270,7 @@
                 "missions": "Sứ mệnh",
                 "goals": "Mục tiêu",
                 "ideas": "Ý tưởng",
-                "works": "Công việc",
+                "works": "Works",
                 "tasks": "Tasks",
                 "agents": "Agents",
                 "memory": "Memory",
@@ -12349,7 +12349,7 @@
             "disclosureTemporary": "Bạn đang trò chuyện với trợ lý SI của Ever. Trợ lý có thể mắc lỗi. Cuộc trò chuyện này bị xóa cùng tài khoản tạm thời này.",
             "welcomeMessage": "Chào! Tôi có thể giúp bạn tạo công việc bằng ngôn ngữ tự nhiên. Hỏi điều gì đó như \"Tạo công việc cho công cụ AI\" hoặc mô tả những gì bạn cần.",
             "capabilities": {
-                "workCreation": "Tạo Công việc",
+                "workCreation": "Tạo Work",
                 "workCreationDesc": "Xây dựng công việc từ mô tả ngôn ngữ tự nhiên",
                 "webResearch": "Nghiên cứu Web",
                 "webResearchDesc": "Tìm kiếm và thu thập dữ liệu từ khắp web",
@@ -12451,7 +12451,7 @@
             },
             "inCanvas": "trong canvas",
             "stats": {
-                "works": "Công việc",
+                "works": "Works",
                 "items": "Mục",
                 "websites": "Trang web"
             },
@@ -12515,7 +12515,7 @@
                 "contextTypes": {
                     "mission": "Nhiệm vụ",
                     "task": "Task",
-                    "work": "Công việc",
+                    "work": "Work",
                     "idea": "Ý tưởng",
                     "agent": "Tác nhân"
                 },
@@ -12992,19 +12992,19 @@
             "noBlueprintsForKind": "Chưa có blueprint nào cho loại Công việc này."
         },
         "workPlugins": {
-            "title": "Plugin công việc",
+            "title": "Plugin của Work",
             "subtitle": "Cấu hình plugin cho công việc này",
             "active": "Hoạt động",
             "enable": "Bật",
             "disable": "Tắt",
-            "enableForWork": "Bật cho công việc này",
-            "disableForWork": "Tắt cho công việc này",
+            "enableForWork": "Bật cho Work này",
+            "disableForWork": "Tắt cho Work này",
             "enableAtUserLevelFirst": "Bật plugin này trong cài đặt của bạn trước",
             "disabledByUser": "Đã tắt ở cấp người dùng",
             "systemAlwaysEnabled": "Plugin hệ thống - luôn bật",
             "showSettings": "Hiển thị cài đặt",
             "hideSettings": "Ẩn cài đặt",
-            "workSettingsInfo": "Cấu hình cài đặt cụ thể cho công việc tại đây",
+            "workSettingsInfo": "Cấu hình các cài đặt dành riêng cho Work tại đây",
             "save": "Lưu",
             "saved": "Đã lưu",
             "showInstalledOnly": "Chỉ hiển thị đã cài đặt",
@@ -13030,7 +13030,7 @@
             "errors": {
                 "unableToSend": "Không thể gửi tin nhắn."
             },
-            "settingsModalTitle": "Cài đặt công việc",
+            "settingsModalTitle": "Cài đặt Work",
             "settingsModalDescription": "Ghi đè cài đặt cho công việc này. Các trường chưa đặt sẽ kế thừa từ cài đặt người dùng của bạn.",
             "inheritedFrom": "Kế thừa: {value}",
             "inheritedSecret": "Kế thừa: ••••••••",
@@ -13606,8 +13606,8 @@
             "filterBar": {
                 "source": "Nguồn",
                 "anySource": "Bất kỳ nguồn nào",
-                "work": "Công việc",
-                "anyWork": "Bất kỳ Công việc nào",
+                "work": "Work",
+                "anyWork": "Bất kỳ Work nào",
                 "apply": "Áp dụng",
                 "reset": "Đặt lại"
             },
@@ -13653,8 +13653,8 @@
                 "startedAtHint": "Để trống để dùng thời gian hiện tại.",
                 "endedAt": "Kết thúc (tùy chọn)",
                 "source": "Nguồn",
-                "work": "Công việc",
-                "workNone": "Toàn tổ chức (không có Công việc)",
+                "work": "Work",
+                "workNone": "Toàn tổ chức (không có Work)",
                 "workHint": "Chuyển cuộc họp đến một Công việc, hoặc để ở phạm vi toàn tổ chức.",
                 "sourceUrl": "Liên kết bản ghi hình (tùy chọn)",
                 "externalId": "ID cuộc họp của nhà cung cấp (tùy chọn)",
@@ -13716,7 +13716,7 @@
                 "endedAt": "Kết thúc",
                 "openEnded": "Vẫn đang diễn ra",
                 "duration": "Thời lượng",
-                "work": "Công việc",
+                "work": "Work",
                 "orgWide": "Toàn tổ chức",
                 "externalId": "ID nhà cung cấp",
                 "createdAt": "Đã ghi nhận",
@@ -13731,8 +13731,8 @@
                 "startedAt": "Bắt đầu",
                 "endedAt": "Kết thúc",
                 "sourceUrl": "Liên kết bản ghi hình",
-                "work": "Công việc",
-                "workNone": "Toàn tổ chức (không có Công việc)",
+                "work": "Work",
+                "workNone": "Toàn tổ chức (không có Work)",
                 "participants": "Người tham dự",
                 "participantName": "Tên",
                 "participantEmail": "Email (tùy chọn)",
@@ -14235,8 +14235,8 @@
             "footerHelper": "Bạn có thể cần đăng nhập.",
             "manageLink": "Quản lý ứng dụng",
             "emptyWorks": "Ứng dụng bạn triển khai sẽ xuất hiện ở đây.",
-            "emptyWorksCreateApp": "Tạo Công việc Ứng dụng",
-            "emptyWorksGoToWorks": "Đi tới Công việc",
+            "emptyWorksCreateApp": "Tạo App Work",
+            "emptyWorksGoToWorks": "Đi tới Works",
             "allHidden": "Bạn đã ẩn tất cả ứng dụng của mình.",
             "catalogError": "Không thể tải Ever apps.",
             "worksError": "Không thể tải ứng dụng của bạn.",
@@ -14341,7 +14341,7 @@
                 "missions": "Sứ mệnh",
                 "tasks": "Tasks",
                 "agents": "Agents",
-                "works": "Công việc",
+                "works": "Works",
                 "ideas": "Ý tưởng",
                 "skills": "Skills",
                 "teams": "Nhóm",
@@ -14363,7 +14363,7 @@
             "commands": {
                 "newMission": "Sứ mệnh mới",
                 "newIdea": "Ý tưởng mới",
-                "newWork": "Công việc mới",
+                "newWork": "Work mới",
                 "newTask": "Task mới",
                 "newAgent": "Agent mới",
                 "newTeam": "Nhóm mới",
@@ -14448,7 +14448,7 @@
         "auth": {
             "backToHome": "Quay về trang chủ",
             "feature": {
-                "title": "Xây dựng Công việc với AI",
+                "title": "Xây dựng Works với AI",
                 "subtitle": "Tạo công việc đẹp, có thể tìm kiếm trong vài phút bằng ngôn ngữ tự nhiên. Không cần mã hóa.",
                 "badge": "Được hỗ trợ bởi AI",
                 "benefits": {
@@ -14511,9 +14511,9 @@
             "authError": "Lỗi Xác thực",
             "dashboard": "Bảng điều khiển",
             "activity": "Nhật ký Hoạt động",
-            "works": "Công việc",
-            "newWork": "Công việc Mới",
-            "work": "Công việc",
+            "works": "Works",
+            "newWork": "Work mới",
+            "work": "Work",
             "overview": "Tổng quan",
             "items": "Mục",
             "generator": "Worker",
@@ -14582,16 +14582,16 @@
             "oauthRequired": "Yêu cầu kết nối OAuth. Vui lòng kết nối tài khoản {provider} trước.",
             "githubRequired": "Yêu cầu kết nối GitHub. Vui lòng kết nối tài khoản GitHub trước.",
             "createSuccess": "Tạo công việc thành công!",
-            "createFailed": "Tạo công việc thất bại",
+            "createFailed": "Tạo Work thất bại",
             "updateSuccess": "Cập nhật công việc thành công!",
-            "updateFailed": "Cập nhật công việc thất bại",
+            "updateFailed": "Cập nhật Work thất bại",
             "invalidGeneratedData": "Tạo dữ liệu công việc hợp lệ thất bại",
             "aiGenerationStarted": "Tạo công việc đã bắt đầu! AI đang tạo nội dung...",
             "generationNotStarted": "Work đã được tạo, nhưng quá trình tạo nội dung không khởi động: {reason}. Hãy mở Work để thử lại.",
-            "invalidId": "ID công việc không hợp lệ",
-            "deleteSuccess": "Xóa công việc thành công",
+            "invalidId": "ID Work không hợp lệ",
+            "deleteSuccess": "Xóa Work thành công",
             "deletePending": "Đang xóa… Ứng dụng đang được gỡ khỏi nơi nó chạy. Work sẽ biến mất khi việc đó hoàn tất.",
-            "deleteFailed": "Xóa công việc thất bại",
+            "deleteFailed": "Xóa Work thất bại",
             "fetchFailed": "Lấy công việc thất bại",
             "organization": {
                 "requiredWhenOwnerProvided": "Tổ chức phải được kích hoạt khi chủ sở hữu được cung cấp"
@@ -14600,7 +14600,7 @@
                 "invalidUrl": "Vui lòng nhập URL hợp lệ",
                 "analyzeFailed": "Phân tích kho lưu trữ thất bại",
                 "started": "Nhập đã bắt đầu thành công",
-                "failed": "Nhập công việc thất bại",
+                "failed": "Nhập Work thất bại",
                 "fetchReposFailed": "Lấy kho lưu trữ thất bại"
             },
             "app": {
@@ -18730,7 +18730,7 @@
             "descriptionWithProvider": "Các công việc vẫn ở lại với bạn. Từ giờ, hãy đăng nhập bằng {provider}."
         },
         "reminder": {
-            "ready": "Công việc của bạn đã sẵn sàng",
+            "ready": "Work của bạn đã sẵn sàng",
             "kept": "Công việc này nằm trong một tài khoản tạm thời",
             "description": "Hãy lưu tài khoản để giữ lại công việc này. Tài khoản tạm thời sẽ bị xóa sau vài ngày.",
             "action": "Lưu tài khoản của tôi"

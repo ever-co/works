@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "最初のワークを作成",
+                "title": "最初の Work を作成",
                 "description": "ワークはコンテンツのハブです。項目を追加し、レイアウトを設定し、1 クリックで公開できます。",
                 "detail": "準備完了です！最初のワークを作成して、コンテンツの構築と公開を始めましょう。",
-                "action": "ワークを作成"
+                "action": "Work を作成"
             },
             "publish": {
                 "title": "公開する",
@@ -2660,7 +2660,7 @@
                 "scope": "スコープ",
                 "created": "作成日",
                 "updated": "更新日",
-                "scopeWork": "作業",
+                "scopeWork": "Work",
                 "scopeMission": "ミッション",
                 "scopeIdea": "アイデア",
                 "delete": {
@@ -3656,10 +3656,10 @@
                 "detachDialog": {
                     "title": "このワークを切り離しますか？",
                     "body": "{title} はこのミッションから削除されます。ワーク自体には一切影響しません — 参照が解除されるだけです。",
-                    "confirm": "ワークを切り離す",
+                    "confirm": "Work を切り離す",
                     "cancel": "キャンセル",
                     "detaching": "切り離しています…",
-                    "error": "ワークを切り離せませんでした"
+                    "error": "Work を切り離せませんでした"
                 },
                 "noWorksToAttach": "紐付けられる Work がまだありません。",
                 "relations": {
@@ -4134,7 +4134,7 @@
                 "shortcuts": {
                     "title": "キーボードショートカット",
                     "search": "ワークを検索",
-                    "newWork": "新しいワークを作成",
+                    "newWork": "新しい Work を作成",
                     "help": "ヘルプを開く",
                     "hint": "Mac では Cmd、Windows/Linux では Ctrl を使用",
                     "palette": "検索とコマンドを開く",
@@ -4291,7 +4291,7 @@
             "columns": {
                 "status": "ステータス",
                 "dateTime": "日時",
-                "work": "ワーク",
+                "work": "Work",
                 "type": "タイプ",
                 "summary": "概要"
             },
@@ -4306,9 +4306,9 @@
                     "appFork": "フォーク",
                     "appActions": "継承されたワークフロー",
                     "appUpstream": "上流リポジトリ",
-                    "workCreated": "ワーク作成",
-                    "workUpdated": "ワーク更新",
-                    "workDeleted": "ワーク削除",
+                    "workCreated": "Work 作成",
+                    "workUpdated": "Work 更新",
+                    "workDeleted": "Work 削除",
                     "pluginEnabled": "プラグイン有効",
                     "pluginDisabled": "プラグイン無効",
                     "pluginConfigured": "プラグイン設定",
@@ -4352,7 +4352,7 @@
                     "settingsUpdated": "設定更新",
                     "websiteSettingsUpdated": "ウェブサイト設定更新",
                     "promptsUpdated": "プロンプト更新",
-                    "worksConfigSync": "ワーク設定の同期",
+                    "worksConfigSync": "Works 設定の同期",
                     "providerConnected": "プロバイダー接続",
                     "relayTokenIssued": "リレートークン発行",
                     "chatConversation": "チャット会話",
@@ -4735,17 +4735,17 @@
             }
         },
         "works": {
-            "title": "ワーク",
+            "title": "Works",
             "subtitle": "AI 駆動のワークを管理・整理",
             "summary": {
-                "totalWorks": "ワーク合計",
+                "totalWorks": "Works 合計",
                 "generating": "生成中",
                 "totalItems": "アイテム合計"
             },
             "recent": "Works",
             "viewAll": "すべて表示 ({count})",
             "search": "ワークを検索...",
-            "create": "ワークを作成",
+            "create": "Work を作成",
             "showing": "{total} ワーク中 {current} を表示中",
             "searchFailed": "ワークの検索に失敗しました。もう一度お試しください。",
             "pagination": {
@@ -4755,7 +4755,7 @@
             "empty": {
                 "title": "まだワークはありません",
                 "description": "コンテンツの整理と表示を開始するために、最初の AI 駆動ワークを作成してください。",
-                "action": "最初のワークを作成",
+                "action": "最初の Work を作成",
                 "notFound": {
                     "title": "ワークが見つかりません",
                     "withSearch": "検索語を調整してみてください",
@@ -5002,7 +5002,7 @@
                     "invalidJson": "無効な JSON ファイルです",
                     "previewError": "インポートファイルの解析に失敗しました",
                     "summary": "インポート要約",
-                    "works": "ワーク",
+                    "works": "Works",
                     "items": "項目",
                     "userPlugins": "ユーザー プラグイン",
                     "version": "フォーマット バージョン",
@@ -5025,9 +5025,9 @@
                     "validationErrors": "検証エラー",
                     "resultSuccess": "インポートが正常に完了しました",
                     "resultFailed": "インポートに失敗しました",
-                    "worksCreated": "ワークが作成されました",
-                    "worksUpdated": "ワークが更新されました",
-                    "worksSkipped": "ワークがスキップされました",
+                    "worksCreated": "Works が作成されました",
+                    "worksUpdated": "Works が更新されました",
+                    "worksSkipped": "Works がスキップされました",
                     "pluginsImported": "プラグインがインポートされました",
                     "warnings": "警告",
                     "errors": "エラー"
@@ -6930,7 +6930,7 @@
         "stats": {
             "totalMissions": "ミッションの合計",
             "totalIdeas": "アイデアの合計",
-            "totalWorks": "ワークの合計",
+            "totalWorks": "Works の合計",
             "totalItems": "項目の合計",
             "activeWebsites": "アクティブなウェブサイト",
             "monthSpend": "今月の支出",
@@ -7057,8 +7057,8 @@
             }
         },
         "workList": {
-            "title": "ワーク",
-            "createButton": "ワークを作成"
+            "title": "Works",
+            "createButton": "Work を作成"
         },
         "workDetail": {
             "pause": {
@@ -7188,7 +7188,7 @@
             },
             "agentsDropdown": {
                 "trigger": "エージェント",
-                "heading": "この作業のエージェント",
+                "heading": "この Work のエージェント",
                 "emptyTitle": "まだエージェントがありません",
                 "emptySubtitle": "エージェントを作成してこの作業を自動化しましょう。",
                 "pause": "エージェントを一時停止",
@@ -7211,7 +7211,7 @@
                 "assignCancel": "キャンセル",
                 "assignedLabel": "割り当て済み",
                 "assignedHint": "この作業に割り当て済み — ここで作成されたものではありません",
-                "unassign": "この作業から外す",
+                "unassign": "この Work から外す",
                 "unassignedToast": "{name} をこの作業から外しました",
                 "unassignFailed": "エージェントを外せませんでした"
             },
@@ -7253,7 +7253,7 @@
                     "kb": "ナレッジベース",
                     "generator": "Work を 1 回またはスケジュールで生成",
                     "deploy": "Work をデプロイ",
-                    "tasks": "このワークのタスク",
+                    "tasks": "この Work のタスク",
                     "pullRequests": "このワークのリポジトリで開いているプルリクエストと、エージェントのレビュー",
                     "builds": "リポジトリからビルドされたコンテナイメージ"
                 },
@@ -7347,7 +7347,7 @@
                 "page": {
                     "title": "スケジュールされた更新",
                     "subtitle": "専用の間隔と障害処理で {name} の更新を自動化します。",
-                    "fallbackName": "このワーク",
+                    "fallbackName": "この Work",
                     "loadFailed": "スケジュール設定の読み込みに失敗しました。",
                     "providerCategories": {
                         "pipeline": "パイプライン",
@@ -7510,7 +7510,7 @@
                 "teamMembers": "チームメンバー",
                 "agents": "エージェント",
                 "openTasks": "未完了タスク",
-                "worksOwned": "ワーク",
+                "worksOwned": "Works",
                 "pageViews": "ページビュー",
                 "sessions": "セッション",
                 "conversions": "コンバージョン",
@@ -7688,7 +7688,7 @@
                 }
             },
             "info": {
-                "title": "ワーク情報",
+                "title": "Work 情報",
                 "yourRole": "あなたの役割",
                 "role": {
                     "owner": "オーナー",
@@ -7699,7 +7699,7 @@
                 "slug": "スラッグ",
                 "repositories": "リポジトリ",
                 "dataRepo": "データリポジトリ",
-                "websiteRepo": "ワークリポジトリ",
+                "websiteRepo": "Work リポジトリ",
                 "mainRepo": "{provider} リポジトリ",
                 "gitProvider": "Gitプロバイダー",
                 "organization": "組織",
@@ -7725,7 +7725,7 @@
                         "body": "データリポジトリから AI が生成した、読みやすく閲覧しやすいバージョンのワークです。{provider} に公開されますが、どこにもデプロイされることはありません。閲覧者は {provider} 上で直接読みます。awesome リストの場合は厳選された README がこれにあたり、その他の種類のワークでは同じコンテンツを Markdown で表現したものになります。生成は設定でオフにできます。"
                     },
                     "work": {
-                        "title": "ワークリポジトリ",
+                        "title": "Work リポジトリ",
                         "body": "ワークの主要な成果物です。プラットフォームがデータリポジトリを取得し、選択したワークテンプレートを適用して、このリポジトリを生成します。通常はデプロイ可能なウェブサイトやウェブアプリですが、テンプレートによってはモバイルアプリ、ドキュメントサイト、その他のプロジェクトになることもあります。デプロイされるのはこのリポジトリです。"
                     },
                     "ariaLabel": "このリポジトリとは？"
@@ -7754,8 +7754,8 @@
                 "title": "アクティビティフィード",
                 "subtitle": "このワークで起きていることのすべて",
                 "noActivity": "まだアクティビティなし",
-                "created": "ワーク作成",
-                "workCreated": "ワークが正常に作成されました",
+                "created": "Work 作成",
+                "workCreated": "Work が正常に作成されました",
                 "justNow": "たった今",
                 "empty": {
                     "title": "まだアクティビティがありません",
@@ -7808,7 +7808,7 @@
                 }
             },
             "items": {
-                "title": "ワーク項目",
+                "title": "Work 項目",
                 "subtitle": "ワークの項目を管理および整理",
                 "noItemsTitle": "まだ項目がありません",
                 "noItemsDescription": "ワークにまだ項目がありません。項目を生成してワークにコンテンツを追加してください。",
@@ -8120,7 +8120,7 @@
                 "loadingFormSchema": "フォーム構成を読み込み中...",
                 "failedToLoadFormSchema": "フォーム構成の読み込みに失敗しました",
                 "selectOption": "オプションを選択",
-                "workName": "ワーク名",
+                "workName": "Work 名",
                 "generationPrompt": "Worker プロンプト",
                 "modelOverride": "AI モデル上書き",
                 "modelOverridePlaceholder": "例: openai/gpt-6.1-sol または openrouter/openai/gpt-6.1-sol",
@@ -8136,13 +8136,13 @@
                 "startGeneration": "Work を開始",
                 "regenerateItems": "アイテムを再生成",
                 "updateItems": "生成を実行",
-                "recreateWork": "ワークを再作成",
+                "recreateWork": "Work を再作成",
                 "showAdvancedOptions": "詳細オプションを表示",
                 "hideAdvancedOptions": "詳細オプションを非表示",
                 "offTopicTitle": "このプロンプトは別のテーマのようです",
                 "offTopicDescription": "「{name}」の内容と合っていないようです。このままこのワークを更新するか、このプロンプトから新しいワークを作成できます。",
                 "offTopicUpdateAnyway": "このまま更新",
-                "offTopicCreateNew": "新しいワークを作成",
+                "offTopicCreateNew": "新しい Work を作成",
                 "cancel": "キャンセル",
                 "companyInformation": "会社情報",
                 "companyInfoDescription": "ブランドコンテンツ用のオプションの会社詳細",
@@ -8175,10 +8175,10 @@
                 "enableBadgeEvaluationDescription": "アイテムに品質バッジを評価して追加",
                 "captureScreenshots": "アイテムのスクリーンショットをキャプチャ",
                 "captureScreenshotsDescription": "生成中に各アイテムのスクリーンショットまたは商品画像を自動的にキャプチャ",
-                "websiteRepositoryCreationMethod": "ワーク リポジトリ作成方法",
+                "websiteRepositoryCreationMethod": "Work リポジトリ作成方法",
                 "methodDuplicate": "複製",
                 "methodFork": "フォーク",
-                "workNamePlaceholder": "ワーク名を入力",
+                "workNamePlaceholder": "Work 名を入力",
                 "methodCreateFromTemplate": "テンプレートから作成",
                 "aiProcessingConfiguration": "AI 処理構成",
                 "maxSearchQueries": "最大検索クエリ数",
@@ -8233,7 +8233,7 @@
                 "aiProviderDescription": "コンテンツ生成と抽出のための AI モデルプロバイダ",
                 "contentExtractorProvider": "コンテンツ抽出",
                 "contentExtractorProviderDescription": "ウェブページからコンテンツを抽出するプロバイダ",
-                "useWorkDefault": "ワーク既定を使用",
+                "useWorkDefault": "Work の既定を使用",
                 "default": "既定",
                 "notConfigured": "未設定",
                 "notConfiguredTooltip": "このプロバイダは設定が必要です。Settings → Plugins を訪れて設定してください。",
@@ -8702,7 +8702,7 @@
                         "model": "モデル",
                         "schedule": "スケジュール",
                         "providers": "プロバイダー",
-                        "websiteRepo": "ワークリポジトリ"
+                        "websiteRepo": "Work リポジトリ"
                     },
                     "sourceTypes": {
                         "dataRepo": "データリポジトリ",
@@ -8723,7 +8723,7 @@
                     "saveFailed": "保存できませんでした。もう一度お試しください。"
                 },
                 "generalTitle": "一般設定",
-                "workName": "ワーク名",
+                "workName": "Work 名",
                 "description": "説明",
                 "organizationRepository": "組織リポジトリ",
                 "organizationHelp": "個人アカウントではなく組織の下にリポジトリを作成",
@@ -8747,17 +8747,17 @@
                 "deleteDataRepositoryDescription": "GitHub から JSON データ リポジトリを削除",
                 "deleteMarkdownRepository": "Markdown リポジトリを削除",
                 "deleteMarkdownRepositoryDescription": "README を含む Markdown リポジトリを削除",
-                "deleteWebsiteRepository": "ワーク リポジトリを削除",
+                "deleteWebsiteRepository": "Work リポジトリを削除",
                 "deleteWebsiteRepositoryDescription": "デプロイされたワーク リポジトリを削除",
                 "deleteConfirm": "本当に削除しますか？",
                 "deleteConfirmDetail": "この操作は元に戻せません。ワークと選択したリポジトリが永久に削除されます。",
                 "confirmWorkName": "削除確認のためワーク名を入力",
                 "confirmWorkNameDescription": "削除を確認するには「{name}」と入力してください",
                 "deleteNameMismatch": "ワーク名が一致しません",
-                "deleteButton": "ワークを削除",
+                "deleteButton": "Work を削除",
                 "deleteConfirmButton": "はい、削除",
-                "deleteSuccess": "ワークが正常に削除されました",
-                "deleteFailed": "ワークの削除に失敗しました",
+                "deleteSuccess": "Work が正常に削除されました",
+                "deleteFailed": "Work の削除に失敗しました",
                 "yesDelete": "はい、削除",
                 "cancel": "キャンセル",
                 "saveChanges": "変更を保存",
@@ -8869,7 +8869,7 @@
                         "siteName": {
                             "title": "サイト ID",
                             "label": "サイト名",
-                            "placeholder": "マイ ワーク",
+                            "placeholder": "マイ Work",
                             "helper": "ウェブサイト ヘッダーとブラウザ タブに表示される名前"
                         },
                         "siteUrl": {
@@ -9290,7 +9290,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "ワークをデプロイ",
+                        "title": "Work をデプロイ",
                         "description": "ワークリポジトリをデプロイします。",
                         "deployButton": "{provider} にデプロイ",
                         "unknownProvider": "プロバイダー",
@@ -9307,9 +9307,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "ワークリポジトリを更新",
+                        "title": "Work リポジトリを更新",
                         "description": "テンプレートからの最新の変更を",
-                        "websiteRepository": "ワークリポジトリに同期",
+                        "websiteRepository": "Work リポジトリに同期",
                         "updateButton": "リポジトリを更新",
                         "updatingButton": "更新中..."
                     },
@@ -9331,7 +9331,7 @@
                     "websiteTemplate": {
                         "title": "自動テンプレート更新",
                         "description": "ワークを最新のテンプレート変更と自動的に同期します。",
-                        "selectorLabel": "ワークテンプレート",
+                        "selectorLabel": "Work テンプレート",
                         "currentTemplateLabel": "現在のテンプレート",
                         "unknownTemplate": "継承されたデフォルト",
                         "currentHelperText": "選択されたテンプレートは、ワークリポジトリの初期化と更新方法を制御します。",
@@ -9364,7 +9364,7 @@
                         "title": "デプロイ前に設定",
                         "description": "デプロイ前にウェブサイト設定を確認・カスタマイズします",
                         "siteName": "サイト名",
-                        "siteNamePlaceholder": "マイワーク",
+                        "siteNamePlaceholder": "マイ Work",
                         "siteNameHelper": "ウェブサイトに表示される名前（デフォルト: Acme）",
                         "tabGeneral": "全般",
                         "tabHeader": "ヘッダー",
@@ -11809,7 +11809,7 @@
             "email": {
                 "title": "メール通知",
                 "workUpdates": {
-                    "label": "ワーク更新",
+                    "label": "Work の更新",
                     "description": "ワークの重要な更新に関する通知を受け取る"
                 },
                 "newItems": {
@@ -12256,11 +12256,11 @@
         "sidebar": {
             "menu": "メニュー",
             "aiChat": "Ever SI",
-            "newWork": "新規ワーク",
+            "newWork": "新規 Work",
             "new": "新規",
             "create": "作成",
             "createMore": "その他…",
-            "activityIndicator": "ワーク生成中",
+            "activityIndicator": "Work 生成中",
             "inboxUnread": "未読メッセージ {count} 件",
             "navigation": {
                 "dashboard": "ダッシュボード",
@@ -12270,7 +12270,7 @@
                 "missions": "ミッション",
                 "goals": "ゴール",
                 "ideas": "アイデア",
-                "works": "ワーク",
+                "works": "Works",
                 "tasks": "タスク",
                 "agents": "エージェント",
                 "memory": "Memory",
@@ -12349,7 +12349,7 @@
             "disclosureTemporary": "Ever の SI アシスタントとチャットしています。誤りを含むことがあります。この会話は一時アカウントと一緒に削除されます。",
             "welcomeMessage": "こんにちは！自然言語を使ってワークを作成するお手伝いをします。「AI ツールのワークを作成」などのように尋ねたり、必要なものを説明してください。",
             "capabilities": {
-                "workCreation": "ワーク作成",
+                "workCreation": "Work 作成",
                 "workCreationDesc": "自然言語の説明からワークを構築",
                 "webResearch": "ウェブリサーチ",
                 "webResearchDesc": "ウェブ全体からデータを検索・収集",
@@ -12451,7 +12451,7 @@
             },
             "inCanvas": "キャンバス内",
             "stats": {
-                "works": "ワーク",
+                "works": "Works",
                 "items": "アイテム",
                 "websites": "ウェブサイト"
             },
@@ -12515,7 +12515,7 @@
                 "contextTypes": {
                     "mission": "ミッション",
                     "task": "タスク",
-                    "work": "ワーク",
+                    "work": "Work",
                     "idea": "アイデア",
                     "agent": "エージェント"
                 },
@@ -12992,19 +12992,19 @@
             "noBlueprintsForKind": "この種類のワークにはまだブループリントがありません。"
         },
         "workPlugins": {
-            "title": "ワークプラグイン",
+            "title": "Work プラグイン",
             "subtitle": "このワークのプラグインを設定",
             "active": "アクティブ",
             "enable": "有効化",
             "disable": "無効化",
-            "enableForWork": "このワークで有効化",
-            "disableForWork": "このワークで無効化",
+            "enableForWork": "この Work で有効化",
+            "disableForWork": "この Work で無効化",
             "enableAtUserLevelFirst": "まず設定でこのプラグインを有効にしてください",
             "disabledByUser": "ユーザー レベルで無効",
             "systemAlwaysEnabled": "システムプラグイン - 常に有効",
             "showSettings": "設定を表示",
             "hideSettings": "設定を非表示",
-            "workSettingsInfo": "ここでワーク固有の設定を構成します",
+            "workSettingsInfo": "ここで Work 固有の設定を構成します",
             "save": "保存",
             "saved": "保存済み",
             "showInstalledOnly": "インストール済みのみ表示",
@@ -13030,7 +13030,7 @@
             "errors": {
                 "unableToSend": "メッセージの送信ができません。"
             },
-            "settingsModalTitle": "ワーク設定",
+            "settingsModalTitle": "Work 設定",
             "settingsModalDescription": "このワークの設定を上書きします。未設定のフィールドはユーザー設定から継承されます。",
             "inheritedFrom": "継承元: {value}",
             "inheritedSecret": "継承元: ••••••••",
@@ -13606,8 +13606,8 @@
             "filterBar": {
                 "source": "ソース",
                 "anySource": "すべてのソース",
-                "work": "ワーク",
-                "anyWork": "すべてのワーク",
+                "work": "Work",
+                "anyWork": "すべての Work",
                 "apply": "適用",
                 "reset": "リセット"
             },
@@ -13653,8 +13653,8 @@
                 "startedAtHint": "空欄のままにすると、現在の日時が使用されます。",
                 "endedAt": "終了日時（任意）",
                 "source": "ソース",
-                "work": "ワーク",
-                "workNone": "組織全体（ワークなし）",
+                "work": "Work",
+                "workNone": "組織全体（Work なし）",
                 "workHint": "ミーティングを 1 つのワークに割り当てるか、組織全体のままにします。",
                 "sourceUrl": "録画のリンク（任意）",
                 "externalId": "プロバイダーのミーティング ID（任意）",
@@ -13716,7 +13716,7 @@
                 "endedAt": "終了",
                 "openEnded": "進行中",
                 "duration": "所要時間",
-                "work": "ワーク",
+                "work": "Work",
                 "orgWide": "組織全体",
                 "externalId": "プロバイダー ID",
                 "createdAt": "記録日時",
@@ -13731,8 +13731,8 @@
                 "startedAt": "開始日時",
                 "endedAt": "終了日時",
                 "sourceUrl": "録画のリンク",
-                "work": "ワーク",
-                "workNone": "組織全体（ワークなし）",
+                "work": "Work",
+                "workNone": "組織全体（Work なし）",
                 "participants": "参加者",
                 "participantName": "名前",
                 "participantEmail": "メールアドレス（任意）",
@@ -14235,8 +14235,8 @@
             "footerHelper": "サインインが必要な場合があります。",
             "manageLink": "アプリを管理",
             "emptyWorks": "デプロイしたアプリがここに表示されます。",
-            "emptyWorksCreateApp": "アプリワークを作成",
-            "emptyWorksGoToWorks": "ワークへ移動",
+            "emptyWorksCreateApp": "App Work を作成",
+            "emptyWorksGoToWorks": "Works へ移動",
             "allHidden": "すべてのアプリを非表示にしました。",
             "catalogError": "Ever apps を読み込めませんでした。",
             "worksError": "アプリを読み込めませんでした。",
@@ -14341,7 +14341,7 @@
                 "missions": "ミッション",
                 "tasks": "タスク",
                 "agents": "エージェント",
-                "works": "ワーク",
+                "works": "Works",
                 "ideas": "アイデア",
                 "skills": "スキル",
                 "teams": "チーム",
@@ -14363,7 +14363,7 @@
             "commands": {
                 "newMission": "新しいミッション",
                 "newIdea": "新しいアイデア",
-                "newWork": "新規ワーク",
+                "newWork": "新規 Work",
                 "newTask": "新しいタスク",
                 "newAgent": "新しいエージェント",
                 "newTeam": "新しいチーム",
@@ -14448,7 +14448,7 @@
         "auth": {
             "backToHome": "ホームに戻る",
             "feature": {
-                "title": "AIでワークを構築",
+                "title": "AI で Works を構築",
                 "subtitle": "自然言語を使って数分で美しい検索可能なワークを作成。コーディング不要。",
                 "badge": "AI搭載",
                 "benefits": {
@@ -14511,9 +14511,9 @@
             "authError": "認証エラー",
             "dashboard": "ダッシュボード",
             "activity": "アクティビティログ",
-            "works": "ワーク",
-            "newWork": "新規ワーク",
-            "work": "ワーク",
+            "works": "Works",
+            "newWork": "新規 Work",
+            "work": "Work",
             "overview": "概要",
             "items": "アイテム",
             "generator": "Worker",
@@ -14582,16 +14582,16 @@
             "oauthRequired": "OAuth接続が必要です。まず{provider}アカウントを接続してください。",
             "githubRequired": "GitHub接続が必要です。まずGitHubアカウントを接続してください。",
             "createSuccess": "ワークが正常に作成されました！",
-            "createFailed": "ワークの作成に失敗しました",
+            "createFailed": "Work の作成に失敗しました",
             "updateSuccess": "ワークが正常に更新されました！",
-            "updateFailed": "ワークの更新に失敗しました",
+            "updateFailed": "Work の更新に失敗しました",
             "invalidGeneratedData": "有効なワークデータを生成できませんでした",
             "aiGenerationStarted": "ワークの作成が開始されました！AIがコンテンツを生成中です...",
             "generationNotStarted": "Work は作成されましたが、生成は開始されませんでした：{reason}。Work を開いてもう一度お試しください。",
-            "invalidId": "無効なワークIDです",
-            "deleteSuccess": "ワークが正常に削除されました",
+            "invalidId": "無効な Work ID です",
+            "deleteSuccess": "Work が正常に削除されました",
             "deletePending": "削除しています… アプリを実行環境から取り除いています。完了すると、この Work は表示されなくなります。",
-            "deleteFailed": "ワークの削除に失敗しました",
+            "deleteFailed": "Work の削除に失敗しました",
             "fetchFailed": "ワークの取得に失敗しました",
             "organization": {
                 "requiredWhenOwnerProvided": "オーナーが指定されている場合、組織を有効にする必要があります"
@@ -14600,7 +14600,7 @@
                 "invalidUrl": "有効なURLを入力してください",
                 "analyzeFailed": "リポジトリの解析に失敗しました",
                 "started": "インポートが正常に開始されました",
-                "failed": "ワークのインポートに失敗しました",
+                "failed": "Work のインポートに失敗しました",
                 "fetchReposFailed": "リポジトリの取得に失敗しました"
             },
             "app": {
@@ -18730,7 +18730,7 @@
             "descriptionWithProvider": "ワークはそのまま残ります。今後は {provider} でサインインしてください。"
         },
         "reminder": {
-            "ready": "ワークの準備ができました",
+            "ready": "Work の準備ができました",
             "kept": "このワークは一時アカウントにあります",
             "description": "ワークを残すにはアカウントを保存してください。一時アカウントは数日後に削除されます。",
             "action": "アカウントを保存"

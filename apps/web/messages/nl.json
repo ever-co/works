@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "Maak je eerste werk",
+                "title": "Maak je eerste Work",
                 "description": "Een werk is je contenthub. Voeg items toe, configureer de lay-out en publiceer met één klik.",
                 "detail": "Je bent klaar! Maak je eerste werk om te beginnen met bouwen en publiceren van content.",
-                "action": "Werk maken"
+                "action": "Work maken"
             },
             "publish": {
                 "title": "Live gaan",
@@ -2660,7 +2660,7 @@
                 "scope": "Scope",
                 "created": "Aangemaakt",
                 "updated": "Bijgewerkt",
-                "scopeWork": "Werk",
+                "scopeWork": "Work",
                 "scopeMission": "Missie",
                 "scopeIdea": "Idee",
                 "delete": {
@@ -3656,10 +3656,10 @@
                 "detachDialog": {
                     "title": "Dit Werk loskoppelen?",
                     "body": "{title} wordt verwijderd uit deze Missie. Het Werk zelf wordt nooit aangepast — dit verwijdert alleen de verwijzing.",
-                    "confirm": "Werk loskoppelen",
+                    "confirm": "Work loskoppelen",
                     "cancel": "Annuleren",
                     "detaching": "Loskoppelen…",
-                    "error": "Loskoppelen van Werk mislukt"
+                    "error": "Loskoppelen van Work mislukt"
                 },
                 "noWorksToAttach": "Je hebt nog geen Works om te koppelen.",
                 "relations": {
@@ -4134,7 +4134,7 @@
                 "shortcuts": {
                     "title": "Toetsenbord-snelkoppelingen",
                     "search": "Werken doorzoeken",
-                    "newWork": "Nieuw werk maken",
+                    "newWork": "Nieuw Work maken",
                     "help": "Help openen",
                     "hint": "Gebruik Cmd op Mac of Ctrl op Windows/Linux",
                     "palette": "Zoeken en opdrachten openen",
@@ -4291,7 +4291,7 @@
             "columns": {
                 "status": "Status",
                 "dateTime": "Datum / tijd",
-                "work": "Werk",
+                "work": "Work",
                 "type": "Type",
                 "summary": "Samenvatting"
             },
@@ -4306,9 +4306,9 @@
                     "appFork": "Fork",
                     "appActions": "Geërfde workflows",
                     "appUpstream": "Upstream",
-                    "workCreated": "Werk gemaakt",
-                    "workUpdated": "Werk bijgewerkt",
-                    "workDeleted": "Werk verwijderd",
+                    "workCreated": "Work gemaakt",
+                    "workUpdated": "Work bijgewerkt",
+                    "workDeleted": "Work verwijderd",
                     "pluginEnabled": "Plugin ingeschakeld",
                     "pluginDisabled": "Plugin uitgeschakeld",
                     "pluginConfigured": "Plugin geconfigureerd",
@@ -4352,7 +4352,7 @@
                     "settingsUpdated": "Instellingen bijgewerkt",
                     "websiteSettingsUpdated": "Website-instellingen bijgewerkt",
                     "promptsUpdated": "Prompts bijgewerkt",
-                    "worksConfigSync": "Werkconfiguratie gesynchroniseerd",
+                    "worksConfigSync": "Works-configuratie gesynchroniseerd",
                     "providerConnected": "Provider gekoppeld",
                     "relayTokenIssued": "Relaytoken uitgegeven",
                     "chatConversation": "Chatgesprek",
@@ -4735,17 +4735,17 @@
             }
         },
         "works": {
-            "title": "Werken",
+            "title": "Works",
             "subtitle": "Beheer en organiseer je AI-aangedreven werken",
             "summary": {
-                "totalWorks": "Totaal werken",
+                "totalWorks": "Totaal Works",
                 "generating": "Genereren",
                 "totalItems": "Totaal items"
             },
             "recent": "Works",
             "viewAll": "Alle bekijken ({count})",
             "search": "Werken doorzoeken...",
-            "create": "Werk maken",
+            "create": "Work maken",
             "showing": "Weergeven van {current} van {total} werken",
             "searchFailed": "Kon werken niet doorzoeken. Probeer het opnieuw.",
             "pagination": {
@@ -4755,7 +4755,7 @@
             "empty": {
                 "title": "Nog geen werken",
                 "description": "Maak je eerste AI-aangedreven werk om te beginnen met organiseren en tonen van je inhoud.",
-                "action": "Maak je eerste werk",
+                "action": "Maak je eerste Work",
                 "notFound": {
                     "title": "Geen werken gevonden",
                     "withSearch": "Pas je zoektermen aan",
@@ -5002,7 +5002,7 @@
                     "invalidJson": "Ongeldig JSON-bestand",
                     "previewError": "Kon importbestand niet analyseren",
                     "summary": "Importoverzicht",
-                    "works": "Werken",
+                    "works": "Works",
                     "items": "Items",
                     "userPlugins": "Gebruikersplugins",
                     "version": "Formaatversie",
@@ -5025,9 +5025,9 @@
                     "validationErrors": "Validatiefouten",
                     "resultSuccess": "Import succesvol voltooid",
                     "resultFailed": "Import mislukt",
-                    "worksCreated": "Werken aangemaakt",
-                    "worksUpdated": "Werken bijgewerkt",
-                    "worksSkipped": "Werken overgeslagen",
+                    "worksCreated": "Works aangemaakt",
+                    "worksUpdated": "Works bijgewerkt",
+                    "worksSkipped": "Works overgeslagen",
                     "pluginsImported": "Plugins geïmporteerd",
                     "warnings": "Waarschuwingen",
                     "errors": "Fouten"
@@ -6930,7 +6930,7 @@
         "stats": {
             "totalMissions": "Totaal missies",
             "totalIdeas": "Totaal ideeën",
-            "totalWorks": "Totaal werken",
+            "totalWorks": "Totaal Works",
             "totalItems": "Totaal items",
             "activeWebsites": "Actieve websites",
             "monthSpend": "Uitgaven deze maand",
@@ -7057,8 +7057,8 @@
             }
         },
         "workList": {
-            "title": "Jouw werken",
-            "createButton": "Werk aanmaken"
+            "title": "Jouw Works",
+            "createButton": "Work aanmaken"
         },
         "workDetail": {
             "pause": {
@@ -7347,7 +7347,7 @@
                 "page": {
                     "title": "Geplande updates",
                     "subtitle": "Automatiseer bijwerkingen voor {name} met een specifieke frequentie en foutbehandeling.",
-                    "fallbackName": "dit werk",
+                    "fallbackName": "dit Work",
                     "loadFailed": "Kon planninginstellingen niet laden.",
                     "providerCategories": {
                         "pipeline": "Pipeline",
@@ -7688,7 +7688,7 @@
                 }
             },
             "info": {
-                "title": "Werkinformatie",
+                "title": "Work-informatie",
                 "yourRole": "Uw rol",
                 "role": {
                     "owner": "Eigenaar",
@@ -7754,8 +7754,8 @@
                 "title": "Activiteitenfeed",
                 "subtitle": "Alles wat er gebeurt in dit werk",
                 "noActivity": "Nog geen activiteit",
-                "created": "Werk aangemaakt",
-                "workCreated": "Werk is succesvol aangemaakt",
+                "created": "Work aangemaakt",
+                "workCreated": "Work is succesvol aangemaakt",
                 "justNow": "Zojuist",
                 "empty": {
                     "title": "Nog geen activiteit",
@@ -7808,7 +7808,7 @@
                 }
             },
             "items": {
-                "title": "Werk-items",
+                "title": "Work-items",
                 "subtitle": "Beheer en organiseer de items in je werk",
                 "noItemsTitle": "Nog geen items",
                 "noItemsDescription": "Je werk heeft nog geen items. Genereer items om je werk met inhoud te vullen.",
@@ -8120,7 +8120,7 @@
                 "loadingFormSchema": "Laden formulierconfiguratie...",
                 "failedToLoadFormSchema": "Kon formulierconfiguratie niet laden",
                 "selectOption": "Selecteer een optie",
-                "workName": "Werk-naam",
+                "workName": "Work-naam",
                 "generationPrompt": "Worker-prompt",
                 "modelOverride": "AI-model overschrijven",
                 "modelOverridePlaceholder": "bijv. openai/gpt-6.1-sol of openrouter/openai/gpt-6.1-sol",
@@ -8136,13 +8136,13 @@
                 "startGeneration": "Work starten",
                 "regenerateItems": "Items opnieuw genereren",
                 "updateItems": "Generatie uitvoeren",
-                "recreateWork": "Werk opnieuw aanmaken",
+                "recreateWork": "Work opnieuw aanmaken",
                 "showAdvancedOptions": "Geavanceerde opties tonen",
                 "hideAdvancedOptions": "Geavanceerde opties verbergen",
                 "offTopicTitle": "Deze prompt lijkt over een ander onderwerp te gaan",
                 "offTopicDescription": "Hij lijkt niet bij ‘{name}’ te passen. Je kunt dit werk toch bijwerken of met deze prompt een nieuw werk maken.",
                 "offTopicUpdateAnyway": "Toch bijwerken",
-                "offTopicCreateNew": "Nieuw werk maken",
+                "offTopicCreateNew": "Nieuw Work maken",
                 "cancel": "Annuleren",
                 "companyInformation": "Bedrijfsgegevens",
                 "companyInfoDescription": "Optionele bedrijfsdetails voor gebrandeerde content",
@@ -8178,7 +8178,7 @@
                 "websiteRepositoryCreationMethod": "Aanmaakmethode Work-repository",
                 "methodDuplicate": "Dupliceren",
                 "methodFork": "Fork",
-                "workNamePlaceholder": "Voer werk-naam in",
+                "workNamePlaceholder": "Voer Work-naam in",
                 "methodCreateFromTemplate": "Aanmaken vanuit sjabloon",
                 "aiProcessingConfiguration": "AI-verwerkingsconfiguratie",
                 "maxSearchQueries": "Max zoekopdrachten",
@@ -8233,7 +8233,7 @@
                 "aiProviderDescription": "AI-modelprovider voor contentgeneratie en -extractie",
                 "contentExtractorProvider": "Content Extractor",
                 "contentExtractorProviderDescription": "Provider voor het extraheren van content uit webpagina's",
-                "useWorkDefault": "Gebruik werk-standaard",
+                "useWorkDefault": "Gebruik Work-standaard",
                 "default": "Standaard",
                 "notConfigured": "Niet geconfigureerd",
                 "notConfiguredTooltip": "Deze provider vereist configuratie. Ga naar Instellingen → Plugins om in te stellen.",
@@ -8723,7 +8723,7 @@
                     "saveFailed": "Opslaan mislukt. Probeer het opnieuw."
                 },
                 "generalTitle": "Algemene instellingen",
-                "workName": "Werk-naam",
+                "workName": "Work-naam",
                 "description": "Beschrijving",
                 "organizationRepository": "Organisatie-repository",
                 "organizationHelp": "Maak repositories onder een organisatie in plaats van je persoonlijke account",
@@ -8754,10 +8754,10 @@
                 "confirmWorkName": "Typ werk-naam om te bevestigen",
                 "confirmWorkNameDescription": "Typ \"{name}\" om verwijdering te bevestigen",
                 "deleteNameMismatch": "Werk-naam komt niet overeen",
-                "deleteButton": "Werk verwijderen",
+                "deleteButton": "Work verwijderen",
                 "deleteConfirmButton": "Ja, verwijderen",
-                "deleteSuccess": "Werk succesvol verwijderd",
-                "deleteFailed": "Kon werk niet verwijderen",
+                "deleteSuccess": "Work succesvol verwijderd",
+                "deleteFailed": "Kon Work niet verwijderen",
                 "yesDelete": "Ja, verwijderen",
                 "cancel": "Annuleren",
                 "saveChanges": "Wijzigingen opslaan",
@@ -8869,7 +8869,7 @@
                         "siteName": {
                             "title": "Site-identiteit",
                             "label": "Sitenaam",
-                            "placeholder": "Mijn Werk",
+                            "placeholder": "Mijn Work",
                             "helper": "De naam die wordt weergegeven in de websitekop en het browservenster"
                         },
                         "siteUrl": {
@@ -9364,7 +9364,7 @@
                         "title": "Configureren voor uitrol",
                         "description": "Bekijk en pas uw website-instellingen aan voor uitrol",
                         "siteName": "Sitenaam",
-                        "siteNamePlaceholder": "Mijn werk",
+                        "siteNamePlaceholder": "Mijn Work",
                         "siteNameHelper": "De naam die op uw website wordt weergegeven (standaard: Acme)",
                         "tabGeneral": "Algemeen",
                         "tabHeader": "Kop",
@@ -11809,7 +11809,7 @@
             "email": {
                 "title": "E-mailmeldingen",
                 "workUpdates": {
-                    "label": "Werk-updates",
+                    "label": "Work-updates",
                     "description": "Ontvang meldingen over belangrijke updates van je werken"
                 },
                 "newItems": {
@@ -12256,11 +12256,11 @@
         "sidebar": {
             "menu": "Menu",
             "aiChat": "Ever SI",
-            "newWork": "Nieuw werk",
+            "newWork": "Nieuw Work",
             "new": "Nieuw",
             "create": "Maken",
             "createMore": "Meer…",
-            "activityIndicator": "Werk genereren",
+            "activityIndicator": "Work wordt gegenereerd",
             "inboxUnread": "Ongelezen berichten: {count}",
             "navigation": {
                 "dashboard": "Dashboard",
@@ -12270,7 +12270,7 @@
                 "missions": "Missies",
                 "goals": "Doelen",
                 "ideas": "Ideeën",
-                "works": "Werken",
+                "works": "Works",
                 "tasks": "Taken",
                 "agents": "Agenten",
                 "memory": "Memory",
@@ -12349,7 +12349,7 @@
             "disclosureTemporary": "Je chat met de SI-assistent van Ever. Die kan fouten maken. Dit gesprek wordt samen met dit tijdelijke account verwijderd.",
             "welcomeMessage": "Hoi! Ik kan je helpen werken te maken met natuurlijke taal. Vraag iets als \"Maak een werk voor AI-tools\" of beschrijf wat je nodig hebt.",
             "capabilities": {
-                "workCreation": "Werk-aanmaak",
+                "workCreation": "Work-aanmaak",
                 "workCreationDesc": "Bouw werken op uit natuurlijke taalbeschrijvingen",
                 "webResearch": "Webonderzoek",
                 "webResearchDesc": "Zoek en verzamel gegevens van over het web",
@@ -12451,7 +12451,7 @@
             },
             "inCanvas": "in het canvas",
             "stats": {
-                "works": "Werken",
+                "works": "Works",
                 "items": "Items",
                 "websites": "Websites"
             },
@@ -12515,7 +12515,7 @@
                 "contextTypes": {
                     "mission": "Missie",
                     "task": "Taak",
-                    "work": "Werk",
+                    "work": "Work",
                     "idea": "Idee",
                     "agent": "Agent"
                 },
@@ -12992,19 +12992,19 @@
             "noBlueprintsForKind": "Er zijn nog geen blueprints voor dit soort Work."
         },
         "workPlugins": {
-            "title": "Werkplug-ins",
+            "title": "Work-plug-ins",
             "subtitle": "Configureer plug-ins voor dit werk",
             "active": "Actief",
             "enable": "Inschakelen",
             "disable": "Uitschakelen",
-            "enableForWork": "Inschakelen voor dit werk",
-            "disableForWork": "Uitschakelen voor dit werk",
+            "enableForWork": "Inschakelen voor dit Work",
+            "disableForWork": "Uitschakelen voor dit Work",
             "enableAtUserLevelFirst": "Schakel deze plug-in eerst in uw instellingen in",
             "disabledByUser": "Uitgeschakeld op gebruikersniveau",
             "systemAlwaysEnabled": "Systeemplug-in - altijd ingeschakeld",
             "showSettings": "Instellingen tonen",
             "hideSettings": "Instellingen verbergen",
-            "workSettingsInfo": "Configureer hier werk-specifieke instellingen",
+            "workSettingsInfo": "Configureer hier Work-specifieke instellingen",
             "save": "Opslaan",
             "saved": "Opgeslagen",
             "showInstalledOnly": "Alleen geïnstalleerde tonen",
@@ -13030,7 +13030,7 @@
             "errors": {
                 "unableToSend": "Kan bericht niet verzenden."
             },
-            "settingsModalTitle": "Werkinstellingen",
+            "settingsModalTitle": "Work-instellingen",
             "settingsModalDescription": "Overschrijf instellingen voor dit werk. Ongestelde velden erven van uw gebruikersinstellingen.",
             "inheritedFrom": "Geërfd: {value}",
             "inheritedSecret": "Geërfd: ••••••••",
@@ -13606,8 +13606,8 @@
             "filterBar": {
                 "source": "Bron",
                 "anySource": "Elke bron",
-                "work": "Werk",
-                "anyWork": "Elk Werk",
+                "work": "Work",
+                "anyWork": "Elk Work",
                 "apply": "Toepassen",
                 "reset": "Resetten"
             },
@@ -13653,8 +13653,8 @@
                 "startedAtHint": "Laat leeg om de huidige tijd te gebruiken.",
                 "endedAt": "Einde (optioneel)",
                 "source": "Bron",
-                "work": "Werk",
-                "workNone": "Organisatiebreed (geen Werk)",
+                "work": "Work",
+                "workNone": "Organisatiebreed (geen Work)",
                 "workHint": "Wijs de vergadering toe aan één Werk of laat haar organisatiebreed.",
                 "sourceUrl": "Link naar opname (optioneel)",
                 "externalId": "Vergader-ID bij de provider (optioneel)",
@@ -13716,7 +13716,7 @@
                 "endedAt": "Einde",
                 "openEnded": "Nog bezig",
                 "duration": "Duur",
-                "work": "Werk",
+                "work": "Work",
                 "orgWide": "Organisatiebreed",
                 "externalId": "Provider-ID",
                 "createdAt": "Vastgelegd",
@@ -13731,8 +13731,8 @@
                 "startedAt": "Begin",
                 "endedAt": "Einde",
                 "sourceUrl": "Link naar opname",
-                "work": "Werk",
-                "workNone": "Organisatiebreed (geen Werk)",
+                "work": "Work",
+                "workNone": "Organisatiebreed (geen Work)",
                 "participants": "Deelnemers",
                 "participantName": "Naam",
                 "participantEmail": "E-mail (optioneel)",
@@ -14235,8 +14235,8 @@
             "footerHelper": "Mogelijk moet je inloggen.",
             "manageLink": "Apps beheren",
             "emptyWorks": "Apps die je uitrolt verschijnen hier.",
-            "emptyWorksCreateApp": "Een app-werk maken",
-            "emptyWorksGoToWorks": "Naar Werken",
+            "emptyWorksCreateApp": "Een App Work maken",
+            "emptyWorksGoToWorks": "Naar Works",
             "allHidden": "Je hebt al je apps verborgen.",
             "catalogError": "Ever apps konden niet worden geladen.",
             "worksError": "Je apps konden niet worden geladen.",
@@ -14341,7 +14341,7 @@
                 "missions": "Missies",
                 "tasks": "Taken",
                 "agents": "Agenten",
-                "works": "Werken",
+                "works": "Works",
                 "ideas": "Ideeën",
                 "skills": "Vaardigheden",
                 "teams": "Teams",
@@ -14363,7 +14363,7 @@
             "commands": {
                 "newMission": "Nieuwe missie",
                 "newIdea": "Nieuw idee",
-                "newWork": "Nieuw werk",
+                "newWork": "Nieuw Work",
                 "newTask": "Nieuwe taak",
                 "newAgent": "Nieuwe agent",
                 "newTeam": "Nieuw team",
@@ -14448,7 +14448,7 @@
         "auth": {
             "backToHome": "Terug naar home",
             "feature": {
-                "title": "Werken bouwen met AI",
+                "title": "Works bouwen met AI",
                 "subtitle": "Creëer prachtige, doorzoekbare werken in een paar minuten met natuurlijke taal. Geen codering vereist.",
                 "badge": "AI-aangedreven",
                 "benefits": {
@@ -14511,9 +14511,9 @@
             "authError": "Authenticatiefout",
             "dashboard": "Dashboard",
             "activity": "Activiteitenlogboek",
-            "works": "Werken",
-            "newWork": "Nieuw werk",
-            "work": "Werk",
+            "works": "Works",
+            "newWork": "Nieuw Work",
+            "work": "Work",
             "overview": "Overzicht",
             "items": "Items",
             "generator": "Worker",
@@ -14582,16 +14582,16 @@
             "oauthRequired": "OAuth-verbinding vereist. Verbind eerst je {provider}-account.",
             "githubRequired": "GitHub-verbinding vereist. Verbind eerst je GitHub-account.",
             "createSuccess": "Werk succesvol aangemaakt!",
-            "createFailed": "Werk aanmaken mislukt",
+            "createFailed": "Work aanmaken mislukt",
             "updateSuccess": "Werk succesvol bijgewerkt!",
-            "updateFailed": "Werk bijwerken mislukt",
+            "updateFailed": "Work bijwerken mislukt",
             "invalidGeneratedData": "Genereren van geldige werkgegevens mislukt",
             "aiGenerationStarted": "Werk-aanmaken gestart! AI genereert inhoud...",
             "generationNotStarted": "Het Work is aangemaakt, maar de generatie is niet gestart: {reason}. Open het om het opnieuw te proberen.",
-            "invalidId": "Ongeldige werk-ID",
-            "deleteSuccess": "Werk succesvol verwijderd",
+            "invalidId": "Ongeldige Work-ID",
+            "deleteSuccess": "Work succesvol verwijderd",
             "deletePending": "Wordt verwijderd… De app wordt weggehaald van de plek waar die draait. Het Work verdwijnt zodra dat klaar is.",
-            "deleteFailed": "Werk verwijderen mislukt",
+            "deleteFailed": "Work verwijderen mislukt",
             "fetchFailed": "Werken ophalen mislukt",
             "organization": {
                 "requiredWhenOwnerProvided": "Organisatie moet ingeschakeld zijn wanneer eigenaar is opgegeven"
@@ -14600,7 +14600,7 @@
                 "invalidUrl": "Voer een geldige URL in",
                 "analyzeFailed": "Repository analyseren mislukt",
                 "started": "Importeren succesvol gestart",
-                "failed": "Werk importeren mislukt",
+                "failed": "Work importeren mislukt",
                 "fetchReposFailed": "Repositories ophalen mislukt"
             },
             "app": {
@@ -18730,7 +18730,7 @@
             "descriptionWithProvider": "Je werken blijven bij je. Log voortaan in met {provider}."
         },
         "reminder": {
-            "ready": "Je werk is klaar",
+            "ready": "Je Work is klaar",
             "kept": "Dit werk staat op een tijdelijk account",
             "description": "Sla je account op om het te behouden. Tijdelijke accounts worden na een paar dagen verwijderd.",
             "action": "Mijn account opslaan"

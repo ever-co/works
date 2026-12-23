@@ -112,9 +112,6 @@ const WRONG_BY_KEY: Record<string, Array<[key: string, broken: RegExp]>> = {
     ],
 };
 
-// Thai still says งาน for both sidebar labels; it waits for a decision on its Works label.
-const SIDEBAR_SAME_FOR_NOW = new Set(['th']);
-
 type Entry = [key: string, text: string];
 
 function childKey(prefix: string, key: string): string {
@@ -154,10 +151,7 @@ function localeOf(file: string): string {
     return file.slice(0, -'.json'.length);
 }
 
-const SIDEBAR_LOCALES = readdirSync(MESSAGES)
-    .filter(isLocaleFile)
-    .map(localeOf)
-    .filter((locale) => !SIDEBAR_SAME_FOR_NOW.has(locale));
+const SIDEBAR_LOCALES = readdirSync(MESSAGES).filter(isLocaleFile).map(localeOf);
 
 describe('the Work name after the rename', () => {
     it.each(Object.keys(LEFTOVERS))('%s keeps none of the old noun agreement', (locale) => {

@@ -436,10 +436,10 @@
                 }
             },
             "work": {
-                "title": "Створіть свою першу роботу",
+                "title": "Створіть свій перший Work",
                 "description": "Робота — це ваш хаб контенту. Додавайте елементи, налаштовуйте макет та публікуйте одним кліком.",
                 "detail": "Ви все налаштували! Створіть свою першу роботу, щоб почати створювати та публікувати контент.",
-                "action": "Створити роботу"
+                "action": "Створити Work"
             },
             "publish": {
                 "title": "Опублікувати",
@@ -2660,7 +2660,7 @@
                 "scope": "Обсяг дій",
                 "created": "Створено",
                 "updated": "Оновлено",
-                "scopeWork": "Робота",
+                "scopeWork": "Work",
                 "scopeMission": "Місія",
                 "scopeIdea": "Ідея",
                 "delete": {
@@ -3656,10 +3656,10 @@
                 "detachDialog": {
                     "title": "Від'єднати цю Роботу?",
                     "body": "{title} буде вилучено з цієї Місії. Сама Робота не змінюється — вилучається лише посилання.",
-                    "confirm": "Від'єднати Роботу",
+                    "confirm": "Від'єднати Work",
                     "cancel": "Скасувати",
                     "detaching": "Від'єднання…",
-                    "error": "Не вдалося від'єднати Роботу"
+                    "error": "Не вдалося від'єднати Work"
                 },
                 "noWorksToAttach": "У вас ще немає Works для прикріплення.",
                 "relations": {
@@ -4134,7 +4134,7 @@
                 "shortcuts": {
                     "title": "Гарячі клавіші",
                     "search": "Пошук робіт",
-                    "newWork": "Створити нову роботу",
+                    "newWork": "Створити новий Work",
                     "help": "Відкрити довідку",
                     "hint": "Використовуйте Cmd на Mac або Ctrl на Windows/Linux",
                     "palette": "Відкрити пошук і команди",
@@ -4291,7 +4291,7 @@
             "columns": {
                 "status": "Стан",
                 "dateTime": "Дата / Час",
-                "work": "Робота",
+                "work": "Work",
                 "type": "Тип",
                 "summary": "Опис"
             },
@@ -4306,9 +4306,9 @@
                     "appFork": "Форк",
                     "appActions": "Успадковані робочі процеси",
                     "appUpstream": "Вихідний репозиторій",
-                    "workCreated": "Роботу створено",
-                    "workUpdated": "Роботу оновлено",
-                    "workDeleted": "Роботу видалено",
+                    "workCreated": "Work створено",
+                    "workUpdated": "Work оновлено",
+                    "workDeleted": "Work видалено",
                     "pluginEnabled": "Плагін увімкнено",
                     "pluginDisabled": "Плагін вимкнено",
                     "pluginConfigured": "Плагін налаштовано",
@@ -4352,7 +4352,7 @@
                     "settingsUpdated": "Налаштування оновлено",
                     "websiteSettingsUpdated": "Налаштування вебсайту оновлено",
                     "promptsUpdated": "Промпти оновлено",
-                    "worksConfigSync": "Конфігурацію робіт синхронізовано",
+                    "worksConfigSync": "Конфігурацію Works синхронізовано",
                     "providerConnected": "Постачальника під'єднано",
                     "relayTokenIssued": "Токен ретранслятора видано",
                     "chatConversation": "Розмова в чаті",
@@ -4735,17 +4735,17 @@
             }
         },
         "works": {
-            "title": "Роботи",
+            "title": "Works",
             "subtitle": "Керуйте та організовуйте свої роботи на базі ШІ",
             "summary": {
-                "totalWorks": "Всього робіт",
+                "totalWorks": "Всього Works",
                 "generating": "Генерується",
                 "totalItems": "Всього елементів"
             },
             "recent": "Works",
             "viewAll": "Переглянути всі ({count})",
             "search": "Пошук робіт...",
-            "create": "Створити роботу",
+            "create": "Створити Work",
             "showing": "Показую {current} з {total} робіт",
             "searchFailed": "Не вдалося знайти роботи. Спробуйте ще раз.",
             "pagination": {
@@ -4755,7 +4755,7 @@
             "empty": {
                 "title": "Ще немає робіт",
                 "description": "Створіть свою першу роботу на базі ШІ, щоб почати організовувати та демонструвати ваш контент.",
-                "action": "Створити свою першу роботу",
+                "action": "Створити свій перший Work",
                 "notFound": {
                     "title": "Роботи не знайдено",
                     "withSearch": "Спробуйте змінити умови пошуку",
@@ -5002,7 +5002,7 @@
                     "invalidJson": "Невірний файл JSON",
                     "previewError": "Не вдалося проаналізувати файл імпорту",
                     "summary": "Резюме імпорту",
-                    "works": "Роботи",
+                    "works": "Works",
                     "items": "Елементи",
                     "userPlugins": "Плагіни користувача",
                     "version": "Версія формату",
@@ -5025,9 +5025,9 @@
                     "validationErrors": "Помилки валідації",
                     "resultSuccess": "Імпорт успішно завершено",
                     "resultFailed": "Імпорт не вдався",
-                    "worksCreated": "Роботи створено",
-                    "worksUpdated": "Роботи оновлено",
-                    "worksSkipped": "Роботи пропущено",
+                    "worksCreated": "Works створено",
+                    "worksUpdated": "Works оновлено",
+                    "worksSkipped": "Works пропущено",
                     "pluginsImported": "Плагіни імпортовано",
                     "warnings": "Попередження",
                     "errors": "Помилки"
@@ -6930,7 +6930,7 @@
         "stats": {
             "totalMissions": "Усього місій",
             "totalIdeas": "Усього ідей",
-            "totalWorks": "Всього робіт",
+            "totalWorks": "Всього Works",
             "totalItems": "Всього елементів",
             "activeWebsites": "Активні вебсайти",
             "monthSpend": "Витрати за місяць",
@@ -7057,8 +7057,8 @@
             }
         },
         "workList": {
-            "title": "Ваші роботи",
-            "createButton": "Створити роботу"
+            "title": "Ваші Works",
+            "createButton": "Створити Work"
         },
         "workDetail": {
             "pause": {
@@ -7188,7 +7188,7 @@
             },
             "agentsDropdown": {
                 "trigger": "Агенти",
-                "heading": "Агенти цієї Роботи",
+                "heading": "Агенти цього Work",
                 "emptyTitle": "Ще немає агентів",
                 "emptySubtitle": "Створіть агента, щоб автоматизувати цю Роботу.",
                 "pause": "Призупинити агента",
@@ -7211,7 +7211,7 @@
                 "assignCancel": "Скасувати",
                 "assignedLabel": "Призначено",
                 "assignedHint": "Призначено цій Роботі — створено не тут",
-                "unassign": "Прибрати з цієї Роботи",
+                "unassign": "Прибрати з цього Work",
                 "unassignedToast": "{name} прибрано з цієї Роботи",
                 "unassignFailed": "Не вдалося прибрати агента"
             },
@@ -7253,7 +7253,7 @@
                     "kb": "База знань",
                     "generator": "Згенерувати Work — разово або за розкладом",
                     "deploy": "Розгорнути Work",
-                    "tasks": "Завдання цієї роботи",
+                    "tasks": "Завдання цього Work",
                     "pullRequests": "Відкриті пул-реквести в репозиторіях цієї роботи з рев'ю агента",
                     "builds": "Образи контейнерів, зібрані з вашого репозиторію"
                 },
@@ -7347,7 +7347,7 @@
                 "page": {
                     "title": "Заплановані оновлення",
                     "subtitle": "Автоматизуйте оновлення для {name} з налаштованою періодичністю та обробкою помилок.",
-                    "fallbackName": "цієї роботи",
+                    "fallbackName": "цього Work",
                     "loadFailed": "Не вдалося завантажити налаштування розкладу.",
                     "providerCategories": {
                         "pipeline": "Конвеєр",
@@ -7510,7 +7510,7 @@
                 "teamMembers": "Учасники команди",
                 "agents": "Агенти",
                 "openTasks": "Відкриті завдання",
-                "worksOwned": "Роботи",
+                "worksOwned": "Works",
                 "pageViews": "Перегляди сторінок",
                 "sessions": "Сеанси",
                 "conversions": "Конверсії",
@@ -7688,7 +7688,7 @@
                 }
             },
             "info": {
-                "title": "Інформація про роботу",
+                "title": "Інформація про Work",
                 "yourRole": "Ваша роль",
                 "role": {
                     "owner": "Власник",
@@ -7699,7 +7699,7 @@
                 "slug": "Слаг",
                 "repositories": "Репозиторії",
                 "dataRepo": "Репозиторій даних",
-                "websiteRepo": "Репозиторій Роботи",
+                "websiteRepo": "Репозиторій Work",
                 "mainRepo": "Репозиторій {provider}",
                 "gitProvider": "Постачальник Git",
                 "organization": "Організація",
@@ -7725,7 +7725,7 @@
                         "body": "Зручна для читання та перегляду версія вашої Роботи, згенерована ШІ з Репозиторію даних. Вона публікується на {provider}, але ніде не розгортається — люди читають її безпосередньо на {provider}. Для awesome-списку це курований README; для інших типів Роботи це аналогічне подання того самого контенту в Markdown. Її генерацію можна вимкнути в Налаштуваннях."
                     },
                     "work": {
-                        "title": "Репозиторій Роботи",
+                        "title": "Репозиторій Work",
                         "body": "Головний результат вашої Роботи. Платформа бере Репозиторій даних, застосовує обраний вами шаблон Роботи й створює цей репозиторій — зазвичай це готовий до розгортання вебсайт або вебзастосунок, але залежно від шаблону це може бути мобільний застосунок, сайт документації чи будь-який інший проєкт. Саме цей репозиторій розгортається."
                     },
                     "ariaLabel": "Що це за репозиторій?"
@@ -7754,8 +7754,8 @@
                 "title": "Стрічка активності",
                 "subtitle": "Усе, що відбувається з цією роботою",
                 "noActivity": "Активності ще немає",
-                "created": "Роботу створено",
-                "workCreated": "Роботу успішно створено",
+                "created": "Work створено",
+                "workCreated": "Work успішно створено",
                 "justNow": "Щойно",
                 "empty": {
                     "title": "Активності ще немає",
@@ -7808,7 +7808,7 @@
                 }
             },
             "items": {
-                "title": "Елементи роботи",
+                "title": "Елементи Work",
                 "subtitle": "Керуйте та організовуйте елементи у вашій роботі",
                 "noItemsTitle": "Ще немає елементів",
                 "noItemsDescription": "У вашій роботі ще немає елементів. Згенеруйте елементи, щоб заповнити роботу вмістом.",
@@ -8120,7 +8120,7 @@
                 "loadingFormSchema": "Завантаження конфігурації форми...",
                 "failedToLoadFormSchema": "Не вдалося завантажити конфігурацію форми",
                 "selectOption": "Виберіть опцію",
-                "workName": "Назва роботи",
+                "workName": "Назва Work",
                 "generationPrompt": "Запит Worker",
                 "modelOverride": "Перевизначення моделі ШІ",
                 "modelOverridePlaceholder": "наприклад openai/gpt-6.1-sol або openrouter/openai/gpt-6.1-sol",
@@ -8136,13 +8136,13 @@
                 "startGeneration": "Розпочати Work",
                 "regenerateItems": "Регенерувати елементи",
                 "updateItems": "Запустити генерацію",
-                "recreateWork": "Перестворити роботу",
+                "recreateWork": "Перестворити Work",
                 "showAdvancedOptions": "Показати розширені опції",
                 "hideAdvancedOptions": "Приховати розширені опції",
                 "offTopicTitle": "Схоже, цей запит на іншу тему",
                 "offTopicDescription": "Здається, він не відповідає «{name}». Ви можете все одно оновити цю роботу або створити нову роботу з цього запиту.",
                 "offTopicUpdateAnyway": "Усе одно оновити",
-                "offTopicCreateNew": "Створити нову роботу",
+                "offTopicCreateNew": "Створити новий Work",
                 "cancel": "Скасувати",
                 "companyInformation": "Інформація про компанію",
                 "companyInfoDescription": "Необов'язкові деталі компанії для брендованого контенту",
@@ -8175,10 +8175,10 @@
                 "enableBadgeEvaluationDescription": "Оцінити та додати бейджі якості до елементів",
                 "captureScreenshots": "Захопити знімки екрану елементів",
                 "captureScreenshotsDescription": "Автоматично захоплювати знімки екрану або зображення продуктів для кожного елемента під час генерації",
-                "websiteRepositoryCreationMethod": "Метод створення Репозиторію Роботи",
+                "websiteRepositoryCreationMethod": "Метод створення репозиторію Work",
                 "methodDuplicate": "Дублювати",
                 "methodFork": "Fork",
-                "workNamePlaceholder": "Введіть назву роботи",
+                "workNamePlaceholder": "Введіть назву Work",
                 "methodCreateFromTemplate": "Створити з шаблону",
                 "aiProcessingConfiguration": "Конфігурація обробки AI",
                 "maxSearchQueries": "Макс. пошукових запитів",
@@ -8233,7 +8233,7 @@
                 "aiProviderDescription": "Постачальник моделей AI для генерації та вилучення контенту",
                 "contentExtractorProvider": "Вилучувач контенту",
                 "contentExtractorProviderDescription": "Постачальник для вилучення контенту з вебсторінок",
-                "useWorkDefault": "Використовувати за замовчуванням роботи",
+                "useWorkDefault": "Використовувати значення за замовчуванням Work",
                 "default": "За замовчуванням",
                 "notConfigured": "Не налаштовано",
                 "notConfiguredTooltip": "Цей постачальник вимагає налаштування. Відвідайте Налаштування → Плагіни, щоб налаштувати.",
@@ -8702,7 +8702,7 @@
                         "model": "Модель",
                         "schedule": "Розклад",
                         "providers": "Постачальники",
-                        "websiteRepo": "Репо Роботи"
+                        "websiteRepo": "Репо Work"
                     },
                     "sourceTypes": {
                         "dataRepo": "Репозиторій даних",
@@ -8723,7 +8723,7 @@
                     "saveFailed": "Не вдалося зберегти. Спробуйте ще раз."
                 },
                 "generalTitle": "Загальні налаштування",
-                "workName": "Назва роботи",
+                "workName": "Назва Work",
                 "description": "Опис",
                 "organizationRepository": "Репозиторій організації",
                 "organizationHelp": "Створювати репозиторії в організації замість вашого особистого облікового запису",
@@ -8747,17 +8747,17 @@
                 "deleteDataRepositoryDescription": "Видалити репозиторій JSON даних з GitHub",
                 "deleteMarkdownRepository": "Видалити репозиторій markdown",
                 "deleteMarkdownRepositoryDescription": "Видалити репозиторій markdown, що містить README",
-                "deleteWebsiteRepository": "Видалити репозиторій Роботи",
+                "deleteWebsiteRepository": "Видалити репозиторій Work",
                 "deleteWebsiteRepositoryDescription": "Видалити розгорнутий репозиторій Роботи",
                 "deleteConfirm": "Ви впевнені?",
                 "deleteConfirmDetail": "Цю дію не можна скасувати. Робота та вибрані репозиторії будуть безповоротно видалені.",
                 "confirmWorkName": "Введіть назву роботи для підтвердження",
                 "confirmWorkNameDescription": "Введіть \"{name}\" для підтвердження видалення",
                 "deleteNameMismatch": "Назва роботи не співпадає",
-                "deleteButton": "Видалити роботу",
+                "deleteButton": "Видалити Work",
                 "deleteConfirmButton": "Так, видалити",
-                "deleteSuccess": "Роботу успішно видалено",
-                "deleteFailed": "Не вдалося видалити роботу",
+                "deleteSuccess": "Work успішно видалено",
+                "deleteFailed": "Не вдалося видалити Work",
                 "yesDelete": "Так, видалити",
                 "cancel": "Скасувати",
                 "saveChanges": "Зберегти зміни",
@@ -8869,7 +8869,7 @@
                         "siteName": {
                             "title": "Ідентичність сайту",
                             "label": "Назва сайту",
-                            "placeholder": "Моя робота",
+                            "placeholder": "Мій Work",
                             "helper": "Назва, що відображається в заголовку веб-сайту та вкладці браузера"
                         },
                         "siteUrl": {
@@ -9290,7 +9290,7 @@
                 },
                 "form": {
                     "deployment": {
-                        "title": "Розгорнути Роботу",
+                        "title": "Розгорнути Work",
                         "description": "Розгорніть репозиторій вашої Роботи.",
                         "deployButton": "Розгорнути на {provider}",
                         "unknownProvider": "Провайдер",
@@ -9307,9 +9307,9 @@
                         }
                     },
                     "updateRepository": {
-                        "title": "Оновити Репозиторій Роботи",
+                        "title": "Оновити репозиторій Work",
                         "description": "Синхронізувати останні зміни з шаблону до",
-                        "websiteRepository": "репозиторію Роботи",
+                        "websiteRepository": "репозиторію Work",
                         "updateButton": "Оновити репозиторій",
                         "updatingButton": "Оновлюється..."
                     },
@@ -9331,7 +9331,7 @@
                     "websiteTemplate": {
                         "title": "Автоматичні оновлення шаблону",
                         "description": "Автоматично синхронізуйте вашу Роботу з останніми змінами шаблону.",
-                        "selectorLabel": "Шаблон Роботи",
+                        "selectorLabel": "Шаблон Work",
                         "currentTemplateLabel": "Поточний шаблон",
                         "unknownTemplate": "Успадкований за замовчуванням",
                         "currentHelperText": "Обраний шаблон визначає, як ініціалізується та оновлюється репозиторій Роботи.",
@@ -9364,7 +9364,7 @@
                         "title": "Налаштувати перед розгортанням",
                         "description": "Перегляньте та налаштуйте налаштування веб-сайту перед розгортанням",
                         "siteName": "Назва сайту",
-                        "siteNamePlaceholder": "Моя робота",
+                        "siteNamePlaceholder": "Мій Work",
                         "siteNameHelper": "Назва, що відображається на вашому веб-сайті (за замовчуванням: Acme)",
                         "tabGeneral": "Загальне",
                         "tabHeader": "Шапка",
@@ -11359,7 +11359,7 @@
                 "detectedType": {
                     "dataRepo": "Виявлено репозиторій даних",
                     "awesomeReadme": "Виявлено Awesome-список",
-                    "worksConfig": "Репозиторій конфігурації works"
+                    "worksConfig": "Репозиторій конфігурації Works"
                 },
                 "badges": {
                     "dataRepo": "Репозиторій даних",
@@ -11809,7 +11809,7 @@
             "email": {
                 "title": "Сповіщення електронною поштою",
                 "workUpdates": {
-                    "label": "Оновлення робіт",
+                    "label": "Оновлення Work",
                     "description": "Отримуйте сповіщення про важливі оновлення ваших робіт"
                 },
                 "newItems": {
@@ -12256,11 +12256,11 @@
         "sidebar": {
             "menu": "Меню",
             "aiChat": "Ever SI",
-            "newWork": "Нова робота",
+            "newWork": "Новий Work",
             "new": "Нове",
             "create": "Створити",
             "createMore": "Більше…",
-            "activityIndicator": "Робота генерується",
+            "activityIndicator": "Work генерується",
             "inboxUnread": "Непрочитані повідомлення: {count}",
             "navigation": {
                 "dashboard": "Панель приладів",
@@ -12270,7 +12270,7 @@
                 "missions": "Місії",
                 "goals": "Цілі",
                 "ideas": "Ідеї",
-                "works": "Роботи",
+                "works": "Works",
                 "tasks": "Завдання",
                 "agents": "Агенти",
                 "memory": "Memory",
@@ -12349,7 +12349,7 @@
             "disclosureTemporary": "Ви спілкуєтеся з SI-асистентом Ever. Він може помилятися. Цю розмову буде видалено разом із цим тимчасовим обліковим записом.",
             "welcomeMessage": "Привіт! Я можу допомогти вам створювати роботи природною мовою. Запитайте щось на кшталт «Створити роботу для інструментів ІІ» або опишіть, що вам потрібно.",
             "capabilities": {
-                "workCreation": "Створення робіт",
+                "workCreation": "Створення Work",
                 "workCreationDesc": "Створюйте роботи з описів природною мовою",
                 "webResearch": "Веб-дослідження",
                 "webResearchDesc": "Шукайте та збирайте дані з усього вебу",
@@ -12451,7 +12451,7 @@
             },
             "inCanvas": "на полотні",
             "stats": {
-                "works": "Роботи",
+                "works": "Works",
                 "items": "Елементи",
                 "websites": "Вебсайти"
             },
@@ -12515,7 +12515,7 @@
                 "contextTypes": {
                     "mission": "Місія",
                     "task": "Завдання",
-                    "work": "Робота",
+                    "work": "Work",
                     "idea": "Ідея",
                     "agent": "Агент"
                 },
@@ -12992,19 +12992,19 @@
             "noBlueprintsForKind": "Для цього виду Роботи ще немає заготовок."
         },
         "workPlugins": {
-            "title": "Плагіни роботи",
+            "title": "Плагіни Work",
             "subtitle": "Налаштуйте плагіни для цієї роботи",
             "active": "Активний",
             "enable": "Увімкнути",
             "disable": "Вимкнути",
-            "enableForWork": "Увімкнути для цієї роботи",
-            "disableForWork": "Вимкнути для цієї роботи",
+            "enableForWork": "Увімкнути для цього Work",
+            "disableForWork": "Вимкнути для цього Work",
             "enableAtUserLevelFirst": "Спочатку увімкніть цей плагін у ваших налаштуваннях",
             "disabledByUser": "Вимкнено на рівні користувача",
             "systemAlwaysEnabled": "Системний плагін — завжди увімкнено",
             "showSettings": "Показати налаштування",
             "hideSettings": "Приховати налаштування",
-            "workSettingsInfo": "Налаштуйте налаштування, специфічні для роботи, тут",
+            "workSettingsInfo": "Налаштуйте налаштування, специфічні для Work, тут",
             "save": "Зберегти",
             "saved": "Збережено",
             "showInstalledOnly": "Показати тільки встановлені",
@@ -13030,7 +13030,7 @@
             "errors": {
                 "unableToSend": "Не вдалося надіслати повідомлення."
             },
-            "settingsModalTitle": "Налаштування роботи",
+            "settingsModalTitle": "Налаштування Work",
             "settingsModalDescription": "Перевизначте налаштування для цієї роботи. Незадані поля успадковуються з налаштувань користувача.",
             "inheritedFrom": "Успадковано: {value}",
             "inheritedSecret": "Успадковано: ••••••••",
@@ -13606,8 +13606,8 @@
             "filterBar": {
                 "source": "Джерело",
                 "anySource": "Будь-яке джерело",
-                "work": "Робота",
-                "anyWork": "Будь-яка Робота",
+                "work": "Work",
+                "anyWork": "Будь-який Work",
                 "apply": "Застосувати",
                 "reset": "Скинути"
             },
@@ -13653,8 +13653,8 @@
                 "startedAtHint": "Залиште порожнім, щоб використати поточний час.",
                 "endedAt": "Завершення (необов’язково)",
                 "source": "Джерело",
-                "work": "Робота",
-                "workNone": "Уся організація (без Роботи)",
+                "work": "Work",
+                "workNone": "Уся організація (без Work)",
                 "workHint": "Прив’яжіть зустріч до однієї Роботи або залиште її для всієї організації.",
                 "sourceUrl": "Посилання на запис (необов’язково)",
                 "externalId": "ID зустрічі у постачальника (необов’язково)",
@@ -13716,7 +13716,7 @@
                 "endedAt": "Завершення",
                 "openEnded": "Ще триває",
                 "duration": "Тривалість",
-                "work": "Робота",
+                "work": "Work",
                 "orgWide": "Уся організація",
                 "externalId": "ID у постачальника",
                 "createdAt": "Зафіксовано",
@@ -13731,8 +13731,8 @@
                 "startedAt": "Початок",
                 "endedAt": "Завершення",
                 "sourceUrl": "Посилання на запис",
-                "work": "Робота",
-                "workNone": "Уся організація (без Роботи)",
+                "work": "Work",
+                "workNone": "Уся організація (без Work)",
                 "participants": "Учасники",
                 "participantName": "Ім’я",
                 "participantEmail": "Ел. пошта (необов’язково)",
@@ -14235,8 +14235,8 @@
             "footerHelper": "Можливо, потрібно увійти.",
             "manageLink": "Керувати застосунками",
             "emptyWorks": "Застосунки, які ви розгорнете, з’являться тут.",
-            "emptyWorksCreateApp": "Створити роботу-застосунок",
-            "emptyWorksGoToWorks": "Перейти до робіт",
+            "emptyWorksCreateApp": "Створити App Work",
+            "emptyWorksGoToWorks": "Перейти до Works",
             "allHidden": "Ви приховали всі свої застосунки.",
             "catalogError": "Не вдалося завантажити Ever apps.",
             "worksError": "Не вдалося завантажити ваші застосунки.",
@@ -14341,7 +14341,7 @@
                 "missions": "Місії",
                 "tasks": "Завдання",
                 "agents": "Агенти",
-                "works": "Роботи",
+                "works": "Works",
                 "ideas": "Ідеї",
                 "skills": "Навички",
                 "teams": "Команди",
@@ -14363,7 +14363,7 @@
             "commands": {
                 "newMission": "Нова місія",
                 "newIdea": "Нова ідея",
-                "newWork": "Нова робота",
+                "newWork": "Новий Work",
                 "newTask": "Нове завдання",
                 "newAgent": "Новий агент",
                 "newTeam": "Нова команда",
@@ -14448,7 +14448,7 @@
         "auth": {
             "backToHome": "Повернутися на головну",
             "feature": {
-                "title": "Створюйте роботи за допомогою ШІ",
+                "title": "Створюйте Works за допомогою ШІ",
                 "subtitle": "Створюйте красиві, пошукові роботи за хвилини за допомогою природної мови. Кодування не потрібне.",
                 "badge": "На основі ШІ",
                 "benefits": {
@@ -14511,9 +14511,9 @@
             "authError": "Помилка автентифікації",
             "dashboard": "Панель приладів",
             "activity": "Журнал активності",
-            "works": "Роботи",
-            "newWork": "Нова робота",
-            "work": "Робота",
+            "works": "Works",
+            "newWork": "Новий Work",
+            "work": "Work",
             "overview": "Огляд",
             "items": "Елементи",
             "generator": "Worker",
@@ -14582,16 +14582,16 @@
             "oauthRequired": "Потрібне підключення OAuth. Будь ласка, спочатку підключіть свій обліковий запис {provider}.",
             "githubRequired": "Потрібне підключення GitHub. Будь ласка, спочатку підключіть свій обліковий запис GitHub.",
             "createSuccess": "Роботу успішно створено!",
-            "createFailed": "Не вдалося створити роботу",
+            "createFailed": "Не вдалося створити Work",
             "updateSuccess": "Роботу успішно оновлено!",
-            "updateFailed": "Не вдалося оновити роботу",
+            "updateFailed": "Не вдалося оновити Work",
             "invalidGeneratedData": "Не вдалося згенерувати дійсні дані роботи",
             "aiGenerationStarted": "Створення роботи розпочато! ШІ генерує контент...",
             "generationNotStarted": "Work створено, але його генерація не почалася: {reason}. Відкрийте його, щоб спробувати ще раз.",
-            "invalidId": "Недійсний ID роботи",
-            "deleteSuccess": "Роботу успішно видалено",
+            "invalidId": "Недійсний ID Work",
+            "deleteSuccess": "Work успішно видалено",
             "deletePending": "Видалення… Застосунок видаляється звідти, де він працює. Work зникне, коли це завершиться.",
-            "deleteFailed": "Не вдалося видалити роботу",
+            "deleteFailed": "Не вдалося видалити Work",
             "fetchFailed": "Не вдалося отримати роботи",
             "organization": {
                 "requiredWhenOwnerProvided": "Організацію потрібно увімкнути, коли надано власника"
@@ -14600,7 +14600,7 @@
                 "invalidUrl": "Будь ласка, введіть дійсний URL",
                 "analyzeFailed": "Не вдалося проаналізувати репозиторій",
                 "started": "Імпорт успішно розпочато",
-                "failed": "Не вдалося імпортувати роботу",
+                "failed": "Не вдалося імпортувати Work",
                 "fetchReposFailed": "Не вдалося отримати репозиторії"
             },
             "app": {
@@ -18730,7 +18730,7 @@
             "descriptionWithProvider": "Ваші роботи залишаються з вами. Відтепер входьте через {provider}."
         },
         "reminder": {
-            "ready": "Ваша робота готова",
+            "ready": "Ваш Work готовий",
             "kept": "Ця робота зберігається в тимчасовому обліковому записі",
             "description": "Збережіть обліковий запис, щоб не втратити її. Тимчасові облікові записи видаляються через кілька днів.",
             "action": "Зберегти мій обліковий запис"
