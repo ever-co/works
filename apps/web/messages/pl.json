@@ -14684,52 +14684,6 @@
             "required": "Nazwa pakietu i zakres wersji są wymagane.",
             "empty": "Lista jest jeszcze pusta. Dodaj pakiet powyżej.",
             "confirmRemove": "Usunąć „{name}” z listy dozwolonych wtyczek?"
-        },
-        "mergePolicy": {
-            "title": "Zasady scalania",
-            "workSubtitle": "Określa, czy i na jakich warunkach agenci mogą scalać pull requesty, które otwierają dla tego Work. Każde pole jest dziedziczone z organizacji, chyba że to Work ustawi je samo.",
-            "summary": {
-                "loading": "Wczytywanie obowiązujących zasad…",
-                "noMerge": "Agenci mogą tu otwierać pull requesty, ale nie mogą ich scalać.",
-                "noMethod": "Agenci mogą tu scalać, ale żadna metoda scalania nie jest dozwolona.",
-                "merge": "Agenci mogą scalać metodą {methods}.",
-                "mergeWhenGreen": "Agenci mogą scalać metodą {methods}, gdy bramka jakości jest zielona.",
-                "mergeWhenApproved": "Agenci mogą scalać metodą {methods}, gdy człowiek wyraził zgodę.",
-                "mergeWhenGreenAndApproved": "Agenci mogą scalać metodą {methods}, gdy bramka jakości jest zielona i człowiek wyraził zgodę."
-            },
-            "origin": {
-                "here": "Ustawione tutaj",
-                "default": "Domyślne ustawienie platformy",
-                "tenant": "Dziedziczone od dzierżawcy",
-                "organization": "Dziedziczone z organizacji",
-                "work": "Dziedziczone z Work",
-                "agent": "Dziedziczone od agenta"
-            },
-            "fields": {
-                "allowAgentMerge": {
-                    "label": "Agenci mogą scalać pull requesty",
-                    "hint": "Otwieranie pull requesta to osobne uprawnienie Agenta. Tutaj decydujesz o jego scaleniu."
-                },
-                "requireGreenGate": {
-                    "label": "Wymagaj zielonej bramki jakości",
-                    "hint": "Zanim agent będzie mógł scalać, wszystkie kontrole akceptacyjne uruchomienia muszą zostać zaliczone."
-                },
-                "requireHumanApproval": {
-                    "label": "Wymagaj zgody człowieka",
-                    "hint": "To, że agent kończy własną pracę, nie jest zgodą. Pozostaw to włączone, aby człowiek brał udział w procesie."
-                },
-                "allowedMergeMethods": {
-                    "label": "Dozwolone metody scalania",
-                    "hint": "Jeśli nic nie wybierzesz, każde scalenie przez agenta zostanie odrzucone."
-                },
-                "protectedBranches": {
-                    "label": "Chronione gałęzie",
-                    "hint": "Jedna w wierszu. Agenci nigdy nie mogą scalać DO tych gałęzi (wielkość liter nie ma znaczenia)."
-                }
-            },
-            "saveFailed": "Nie udało się zapisać zasad scalania.",
-            "reset": "Przywróć dziedziczenie",
-            "saveBranches": "Zapisz gałęzie"
         }
     },
     "layout": {

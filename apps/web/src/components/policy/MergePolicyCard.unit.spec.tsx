@@ -1,7 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render as renderBare, screen, waitFor } from '@testing-library/react';
-import type { ReactElement, ReactNode } from 'react';
-import { NextIntlClientProvider } from 'next-intl';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { MergePolicyOverride, ResolvedMergePolicy } from '@ever-works/contracts';
 // `Button` pulls in `@/i18n/navigation`, whose next-intl client entry does
 // not resolve under vitest's ESM loader. Same stub the other component
@@ -14,19 +12,6 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 
 import { MergePolicyCard } from './MergePolicyCard';
-import messages from '../../../messages/en.json';
-
-function English({ children }: { children: ReactNode }) {
-    return (
-        <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
-            {children}
-        </NextIntlClientProvider>
-    );
-}
-
-function render(ui: ReactElement) {
-    return renderBare(ui, { wrapper: English });
-}
 
 /**
  * Merge-policy matrix (Wave 3, D4) — the settings card.

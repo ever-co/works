@@ -1,4 +1,3 @@
-import { createTranslator } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 import type { MergePolicyChainEntry } from '@ever-works/contracts';
 import {
@@ -13,10 +12,6 @@ import {
     summarizePolicy,
     toggleMergeMethod,
 } from './merge-policy';
-import germanMessages from '../../messages/de.json';
-import messages from '../../messages/en.json';
-
-const t = createTranslator({ locale: 'en', messages, namespace: 'dashboard.mergePolicy' });
 
 /**
  * Merge-policy matrix (Wave 3, D4) — the settings UI's pure half.
@@ -83,22 +78,20 @@ describe('resolveFieldOrigins', () => {
 
 describe('describeFieldOrigin', () => {
     it('says "Set here" only for the card’s own scope', () => {
-        expect(describeFieldOrigin({ source: 'work', ownedHere: true, id: 'w' }, t)).toBe(
-            'Set here',
-        );
+        expect(describeFieldOrigin({ source: 'work', ownedHere: true, id: 'w' })).toBe('Set here');
     });
 
     it('names the ancestor it was inherited from', () => {
-        expect(describeFieldOrigin({ source: 'organization', ownedHere: false, id: 'o' }, t)).toBe(
+        expect(describeFieldOrigin({ source: 'organization', ownedHere: false, id: 'o' })).toBe(
             'Inherited from organization',
         );
-        expect(describeFieldOrigin({ source: 'tenant', ownedHere: false, id: 't' }, t)).toBe(
+        expect(describeFieldOrigin({ source: 'tenant', ownedHere: false, id: 't' })).toBe(
             'Inherited from tenant',
         );
     });
 
     it('names the platform default rather than calling it inheritance', () => {
-        expect(describeFieldOrigin({ source: 'default', ownedHere: false, id: null }, t)).toBe(
+        expect(describeFieldOrigin({ source: 'default', ownedHere: false, id: null })).toBe(
             'Platform default',
         );
     });
@@ -181,20 +174,17 @@ describe('summarizePolicy', () => {
     };
 
     it('states the conservative default plainly', () => {
-        expect(summarizePolicy({ ...base, allowedMergeMethods: ['squash'] }, t)).toContain(
+        expect(summarizePolicy({ ...base, allowedMergeMethods: ['squash'] })).toContain(
             'may not merge them',
         );
     });
 
     it('names the conditions when agent merges are on', () => {
-        const summary = summarizePolicy(
-            {
-                ...base,
-                allowAgentMerge: true,
-                allowedMergeMethods: ['squash'],
-            },
-            t,
-        );
+        const summary = summarizePolicy({
+            ...base,
+            allowAgentMerge: true,
+            allowedMergeMethods: ['squash'],
+        });
         expect(summary).toContain('squash');
         expect(summary).toContain('quality gate is green');
         expect(summary).toContain('human has approved');
@@ -202,36 +192,14 @@ describe('summarizePolicy', () => {
 
     it('does not pretend a merge is possible with no allowed method', () => {
         expect(
-            summarizePolicy(
-                {
-                    ...base,
-                    allowAgentMerge: true,
-                    requireGreenGate: false,
-                    requireHumanApproval: false,
-                    allowedMergeMethods: [],
-                },
-                t,
-            ),
-        ).toContain('no merge method');
-    });
-
-    it('says the same in the language of the page', () => {
-        const german = createTranslator({
-            locale: 'de',
-            messages: germanMessages,
-            namespace: 'dashboard.mergePolicy',
-        });
-        const policy = { ...base, allowAgentMerge: true, allowedMergeMethods: ['squash' as const] };
-
-        expect(summarizePolicy(policy, german)).toBe(
-            germanMessages.dashboard.mergePolicy.summary.mergeWhenGreenAndApproved.replace(
-                '{methods}',
-                'squash',
-            ),
-        );
-        expect(describeFieldOrigin({ source: 'tenant', ownedHere: false, id: 't' }, german)).toBe(
-            germanMessages.dashboard.mergePolicy.origin.tenant,
-        );
+            summarizePolicy({
+                ...base,
+                allowAgentMerge: true,
+                requireGreenGate: false,
+                requireHumanApproval: false,
+                allowedMergeMethods: [],
+            }),
+        ).toContain('no method');
     });
 });
 

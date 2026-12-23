@@ -14684,52 +14684,6 @@
             "required": "Paket adı ve sürüm aralığı zorunludur.",
             "empty": "Liste henüz boş. Yukarıdan bir paket ekleyin.",
             "confirmRemove": "\"{name}\" izin verilen eklentiler listesinden kaldırılsın mı?"
-        },
-        "mergePolicy": {
-            "title": "Birleştirme politikası",
-            "workSubtitle": "Ajanların bu Work için açtıkları pull request'leri birleştirip birleştiremeyeceğini ve hangi koşullarda birleştirebileceğini belirler. Bu Work kendisi belirlemedikçe her alan kuruluştan alınır.",
-            "summary": {
-                "loading": "Geçerli politika yükleniyor…",
-                "noMerge": "Ajanlar burada pull request açabilir ama birleştiremez.",
-                "noMethod": "Ajanlar burada birleştirebilir ama izin verilen bir birleştirme yöntemi yok.",
-                "merge": "Ajanlar {methods} ile birleştirebilir.",
-                "mergeWhenGreen": "Kalite kapısı yeşil olduğunda ajanlar {methods} ile birleştirebilir.",
-                "mergeWhenApproved": "Bir insan onay verdiğinde ajanlar {methods} ile birleştirebilir.",
-                "mergeWhenGreenAndApproved": "Kalite kapısı yeşil olduğunda ve bir insan onay verdiğinde ajanlar {methods} ile birleştirebilir."
-            },
-            "origin": {
-                "here": "Burada ayarlandı",
-                "default": "Platform varsayılanı",
-                "tenant": "Kiracıdan alındı",
-                "organization": "Kuruluştan alındı",
-                "work": "Work'ten alındı",
-                "agent": "Ajandan alındı"
-            },
-            "fields": {
-                "allowAgentMerge": {
-                    "label": "Ajanlar pull request'leri birleştirebilir",
-                    "hint": "Pull request açmak ayrı bir Ajan iznidir. Bu ayar birleştirmeyle ilgilidir."
-                },
-                "requireGreenGate": {
-                    "label": "Yeşil kalite kapısı iste",
-                    "hint": "Bir ajanın birleştirebilmesi için çalıştırmanın tüm kabul kontrolleri geçmelidir."
-                },
-                "requireHumanApproval": {
-                    "label": "Bir insanın onayını iste",
-                    "hint": "Bir ajanın kendi işini bitirmesi onay sayılmaz. Bir insanın sürece dahil kalması için bunu açık bırakın."
-                },
-                "allowedMergeMethods": {
-                    "label": "İzin verilen birleştirme yöntemleri",
-                    "hint": "Hiçbiri seçilmezse ajanların her birleştirmesi reddedilir."
-                },
-                "protectedBranches": {
-                    "label": "Korumalı dallar",
-                    "hint": "Her satıra bir tane. Ajanlar bu dallara asla birleştirme yapamaz (büyük/küçük harf fark etmez)."
-                }
-            },
-            "saveFailed": "Birleştirme politikası kaydedilemedi.",
-            "reset": "Devralmaya geri dön",
-            "saveBranches": "Dalları kaydet"
         }
     },
     "layout": {
