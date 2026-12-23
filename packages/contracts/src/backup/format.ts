@@ -370,7 +370,7 @@ export const BACKUP_EXCLUSIONS: readonly BackupExclusion[] = Object.freeze([
 	Object.freeze({
 		code: 'workspace_settings' as const,
 		summary:
-			'Model accounts, autonomy, pause and cost ceiling settings, shared views, your own templates, agent plugins, Job Runtime and GitHub Sync settings, connected identities, and integration links.'
+			'Model accounts, autonomy, pause and cost ceiling settings, account-wide merge rules, shared views, your own templates, agent plugins, Job Runtime and GitHub Sync settings, connected identities, and integration links.'
 	})
 ]);
 

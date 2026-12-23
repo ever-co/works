@@ -193,6 +193,7 @@ const TABLES_WITHOUT_COLLECTOR: Readonly<
         'SharedView',
         'Template',
         'TemplateCustomization',
+        'Tenant',
         'TenantJobRuntimeAudit',
         'TenantJobRuntimeConfig',
         'TenantRuntimeProviderAllowlist',
@@ -209,7 +210,6 @@ const TABLES_WITHOUT_COLLECTOR: Readonly<
         'PluginAllowlistEntity',
         'PluginEntity',
         'SubscriptionPlan',
-        'Tenant',
     ],
 };
 

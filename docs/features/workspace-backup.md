@@ -162,8 +162,9 @@ list verbatim so the archive states its own omissions.
 12. Memory facts, events from connected tools, Fleet sessions and machine history, automatic reviews,
     safety refusals, Work SI records, idea attachment links, reading and onboarding progress, and
     backup history.
-13. Model accounts, autonomy, pause and cost ceiling settings, shared views, your own templates, agent
-    plugins, Job Runtime and GitHub Sync settings, connected identities, and integration links.
+13. Model accounts, autonomy, pause and cost ceiling settings, account-wide merge rules, shared views,
+    your own templates, agent plugins, Job Runtime and GitHub Sync settings, connected identities, and
+    integration links.
 
 Share-link tokens count as stored credentials (4). A protected reply (10) is one that can only be
 viewed in its original panel.

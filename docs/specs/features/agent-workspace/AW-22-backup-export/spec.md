@@ -373,9 +373,9 @@ Everything not in this table is exported in full regardless of age.
     12. Memory facts, events from connected tools, Fleet sessions and machine history, automatic
         reviews, safety refusals, Work SI records, idea attachment links, reading and onboarding
         progress, and backup history.
-    13. Model accounts, autonomy, pause and cost ceiling settings, shared views, your own templates,
-        agent plugins, Job Runtime and GitHub Sync settings, connected identities, and integration
-        links.
+    13. Model accounts, autonomy, pause and cost ceiling settings, account-wide merge rules, shared
+        views, your own templates, agent plugins, Job Runtime and GitHub Sync settings, connected
+        identities, and integration links.
 - **FR-19** The archive is not encrypted by Ever Works and the interface says so in one sentence
   where the download happens: "This file is not encrypted. It contains your workspace's content,
   though never your passwords, API keys or connection credentials."
