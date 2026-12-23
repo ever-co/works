@@ -25,11 +25,19 @@ interface WorkStatsProps {
 const NUMBER_SIZE = 'text-xl sm:text-2xl';
 
 /**
- * A status is a word, and a tile can be as narrow as 170px. The size follows the tile, so that a long
- * word such as the German "Abgebrochen" stays in one piece.
+ * A status is a word, and a tile can be as narrow as 170px. A word that is too long for its tile gets
+ * smaller, so that the German "Abgebrochen" stays in one piece. A bold letter is about 0.64em wide,
+ * and the padding and borders beside the text take 42px.
  */
-const STATUS_SIZE = 'text-base @[12.5rem]:text-xl sm:@[14rem]:text-2xl';
-const LONG_STATUS_SIZE = 'text-base @[15.5rem]:text-xl';
+const LONG_STATUS_SIZE =
+    '[--largest-size:1.25rem] text-[length:clamp(1rem,calc((100cqi-42px)/(var(--letters)*0.64)),var(--largest-size))] leading-[calc(4/3)]';
+const STATUS_SIZE = `${LONG_STATUS_SIZE} sm:[--largest-size:1.5rem]`;
+
+/** Marks above or below a letter take no room of their own. */
+function countLettersOfLongestWord(text: string): number {
+    const words = text.replace(/\p{M}/gu, '').split(/\s+/);
+    return Math.max(...words.map((word) => word.length));
+}
 
 interface StatCardProps {
     title: string;
@@ -38,6 +46,7 @@ interface StatCardProps {
     iconColor: string;
     className?: string;
     valueSize?: string;
+    valueStyle?: React.CSSProperties;
     /** Stable id for e2e selectors; also keys the React list. */
     metricId?: WorkMetricId;
     /** Shown under the value when the metric could not be resolved. */
@@ -51,6 +60,7 @@ function StatCard({
     iconColor,
     className,
     valueSize = NUMBER_SIZE,
+    valueStyle,
     metricId,
     hint,
 }: StatCardProps) {
@@ -83,6 +93,7 @@ function StatCard({
                         valueSize,
                         className,
                     )}
+                    style={valueStyle}
                     data-testid={metricId ? `work-stat-value-${metricId}` : undefined}
                 >
                     {value}
@@ -109,13 +120,15 @@ function getGenerationStatusStat(
     const hasWarnings = !!work.generateStatus?.warnings?.length;
     const config = getGenerationStatusConfig(work.generateStatus?.status, { hasWarnings });
     const Icon = config.icon;
+    const label = tStatus(config.labelKey);
 
     return {
         title: t('generationStatus'),
-        value: tStatus(config.labelKey),
+        value: label,
         icon: <Icon className={cn('w-3 h-3 sm:w-4 sm:h-4', config.animate && 'animate-spin')} />,
         iconColor: config.stat.iconColor,
         valueSize: config.labelKey === 'generatedWithWarnings' ? LONG_STATUS_SIZE : STATUS_SIZE,
+        valueStyle: { '--letters': countLettersOfLongestWord(label) } as React.CSSProperties,
     };
 }
 
@@ -175,6 +188,7 @@ export function WorkStats({
                             icon={generationStat.icon}
                             iconColor={generationStat.iconColor}
                             valueSize={generationStat.valueSize}
+                            valueStyle={generationStat.valueStyle}
                         />
                     );
                 }
