@@ -1,3 +1,5 @@
+import { currencySigns } from './money';
+
 /** What a written number means. An unclear one has two readings, the larger one first. */
 export type WrittenNumber =
     | { kind: 'number'; value: number }
@@ -70,6 +72,22 @@ export function withPlainDigits(value: string): string {
         .replace(/\u066c/g, ',');
 }
 
+/** Takes off one sign on each side, in small or capital letters: `$12.50 usd`. */
+export function withoutSigns(typed: string, signs: readonly string[]): string {
+    const capitals = signs.map((sign) => sign.toUpperCase());
+    const inFront = capitals.find((sign) => typed.toUpperCase().startsWith(sign)) ?? '';
+    const rest = typed.slice(inFront.length);
+    const behind = capitals.find((sign) => rest.toUpperCase().endsWith(sign)) ?? '';
+    return rest.slice(0, rest.length - behind.length);
+}
+
+/** `usd` can be written `$` too, any other unit only the way it is. */
+function signsOfUnit(unit: string, locale: string): string[] {
+    const name = unit.trim();
+    if (name === '') return [];
+    return currencySigns(name, locale);
+}
+
 function isNumber(value: number | null | undefined): value is number {
     return typeof value === 'number';
 }
@@ -125,12 +143,16 @@ function withSign(written: WrittenNumber, isNegative: boolean): WrittenNumber {
     return { kind: 'unclear', choices: [-asThousands, -asDecimals] };
 }
 
-/** Reads a number that is not an amount of money: it can be negative and have any decimals. */
-export function readTypedNumber(value: string, locale: string): TypedNumber {
+/**
+ * Reads a number that is not an amount of money: it can be negative and have any decimals. The unit
+ * may stand next to it, as in `1000 users`.
+ */
+export function readTypedNumber(value: string, locale: string, unit = ''): TypedNumber {
     const isEmpty = value.trim() === '';
     if (isEmpty) return { kind: 'empty' };
 
-    const typed = withPlainDigits(value).replace(UNIT_AROUND, '');
+    const copied = withPlainDigits(value).replace(SPACE_AROUND, '');
+    const typed = withoutSigns(copied, signsOfUnit(unit, locale)).replace(UNIT_AROUND, '');
     const isNegative = MINUS_IN_FRONT.test(typed);
     const size = typed.replace(SIGN_IN_FRONT, '').replace(UNIT_AROUND, '');
     return withSign(readWrittenNumber(size, locale, readPlainNumber, Infinity), isNegative);
