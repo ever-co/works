@@ -36,6 +36,9 @@ const comment = (body: string) => ({
     createdAt: '2026-12-02T09:00:00.000Z',
 });
 
+const chatOf = (count: number) =>
+    Array.from({ length: count }, (_, index) => comment(`Note ${index + 1}`));
+
 describe('what an imported Task leaves behind', () => {
     it('names nothing for a backlog Task with no chat, people, links or schedule', () => {
         expect(taskPartsLeftBehind(exportedTask())).toEqual([]);
@@ -89,6 +92,36 @@ describe('what an imported Task leaves behind', () => {
         });
 
         expect(taskPartsLeftBehind(task)).toEqual([]);
+    });
+
+    it('names only what the import did not give back', () => {
+        const task = exportedTask({
+            status: 'done',
+            chat: chatOf(5),
+            assignees: [
+                { type: 'agent', identifier: 'a-old-1' },
+                { type: 'user', identifier: 'u-old-2' },
+            ],
+            parentTaskSlug: 'T-4',
+            workSourceId: 'w-old-1',
+        });
+
+        expect(
+            taskPartsLeftBehind(task, {
+                status: true,
+                chatMessages: 3,
+                assignees: 1,
+                parent: true,
+            }),
+        ).toEqual(['2 of its 5 chat messages', '1 of its 2 assignees', 'its Work']);
+    });
+
+    it('names nothing for a Task the import gave back whole', () => {
+        const task = exportedTask({ status: 'cancelled', chat: chatOf(2), parentTaskSlug: 'T-4' });
+        const restored = { status: true, chatMessages: 2, assignees: 0, parent: true };
+
+        expect(taskPartsLeftBehind(task, restored)).toEqual([]);
+        expect(taskLossLines([{ task, importedSlug: 'T-9', restored }])).toEqual([]);
     });
 
     it('says what a Task lost and the number it has now, its status included', () => {

@@ -27,35 +27,73 @@ function keepsDefaultStatus(status: unknown): boolean {
     return status === TaskStatus.BACKLOG;
 }
 
+/** What an import gave back of a Task, beyond what it creates for every Task. */
+export interface RestoredParts {
+    /** It kept its status. */
+    status: boolean;
+    /** How many of its chat messages it got back. */
+    chatMessages: number;
+    /** How many of its assignees it got back. */
+    assignees: number;
+    /** It is under its parent Task again. */
+    parent: boolean;
+}
+
+export const NOTHING_RESTORED: RestoredParts = {
+    status: false,
+    chatMessages: 0,
+    assignees: 0,
+    parent: false,
+};
+
+/** `its 3 chat messages` when none came back, `2 of its 3 chat messages` when some did. */
+function partLeftOut(total: number, restored: number, noun: string): string {
+    if (restored === 0) {
+        return countedPart(total, noun);
+    }
+    return `${total - restored} of its ${total} ${noun}s`;
+}
+
+function losesItsStatus(task: ExportedTask, restored: RestoredParts): boolean {
+    if (restored.status) {
+        return false;
+    }
+    return !keepsDefaultStatus(task.status);
+}
+
 /**
- * What a Task of the file carries that the import does not create: it starts in the
- * backlog, without its chat, its people, its links or its repeat schedule.
+ * What a Task of the file carries that the import did not give back: its status when it
+ * starts in the backlog, the chat messages and people it did not write, the links it did
+ * not make, and its repeat schedule.
  */
-export function taskPartsLeftBehind(task: ExportedTask): string[] {
+export function taskPartsLeftBehind(
+    task: ExportedTask,
+    restored: RestoredParts = NOTHING_RESTORED,
+): string[] {
     const parts: string[] = [];
-    if (!keepsDefaultStatus(task.status)) {
+    if (losesItsStatus(task, restored)) {
         parts.push(`its status "${task.status}"`);
     }
-    const counted: Array<[unknown, string]> = [
-        [task.chat, 'chat message'],
-        [task.assignees, 'assignee'],
-        [task.reviewers, 'reviewer'],
-        [task.approvers, 'approver'],
+    const counted: Array<[unknown, number, string]> = [
+        [task.chat, restored.chatMessages, 'chat message'],
+        [task.assignees, restored.assignees, 'assignee'],
+        [task.reviewers, 0, 'reviewer'],
+        [task.approvers, 0, 'approver'],
     ];
-    for (const [rows, noun] of counted) {
+    for (const [rows, restoredCount, noun] of counted) {
         const count = rowCount(rows);
-        if (count > 0) {
-            parts.push(countedPart(count, noun));
+        if (count > restoredCount) {
+            parts.push(partLeftOut(count, restoredCount, noun));
         }
     }
-    const links: Array<[unknown, string]> = [
-        [task.workSourceId, 'its Work'],
-        [task.missionSourceId, 'its Mission'],
-        [task.ideaSourceId, 'its Idea'],
-        [task.parentTaskSlug, 'its parent Task'],
+    const links: Array<[unknown, boolean, string]> = [
+        [task.workSourceId, false, 'its Work'],
+        [task.missionSourceId, false, 'its Mission'],
+        [task.ideaSourceId, false, 'its Idea'],
+        [task.parentTaskSlug, restored.parent, 'its parent Task'],
     ];
-    for (const [link, part] of links) {
-        if (isLinked(link)) {
+    for (const [link, made, part] of links) {
+        if (isLinked(link) && !made) {
             parts.push(part);
         }
     }
@@ -77,13 +115,15 @@ function listedInWords(parts: string[]): string {
 export interface ImportedTask {
     task: ExportedTask;
     importedSlug: string | undefined;
+    /** What the import gave back of it. Absent: nothing beyond what every Task gets. */
+    restored?: RestoredParts;
 }
 
 /** How many Tasks get a line of their own before the rest are counted in one line. */
 export const TASK_LOSS_LINE_LIMIT = 20;
 
-function losesOnlyItsStatus(task: ExportedTask, parts: string[]): boolean {
-    return parts.length === 1 && !keepsDefaultStatus(task.status);
+function losesOnlyItsStatus(task: ExportedTask, restored: RestoredParts, parts: string[]): boolean {
+    return parts.length === 1 && losesItsStatus(task, restored);
 }
 
 function ownLine(task: ExportedTask, importedSlug: string | undefined, parts: string[]): string {
@@ -118,12 +158,12 @@ function notListedLine(count: number): string {
 export function taskLossLines(imported: ImportedTask[], limit = TASK_LOSS_LINE_LIMIT): string[] {
     let statusOnly = 0;
     const own: string[] = [];
-    for (const { task, importedSlug } of imported) {
-        const parts = taskPartsLeftBehind(task);
+    for (const { task, importedSlug, restored = NOTHING_RESTORED } of imported) {
+        const parts = taskPartsLeftBehind(task, restored);
         if (parts.length === 0) {
             continue;
         }
-        if (losesOnlyItsStatus(task, parts)) {
+        if (losesOnlyItsStatus(task, restored, parts)) {
             statusOnly += 1;
             continue;
         }
