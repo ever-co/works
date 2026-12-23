@@ -185,7 +185,10 @@ export function WorkPullRequestsClient({
                                                 aria-expanded={isSelected}
                                                 data-testid={`pull-request-open-${pr.number}`}
                                             >
-                                                <span className="block truncate text-sm font-medium text-text dark:text-text-dark">
+                                                <span
+                                                    dir="auto"
+                                                    className="block truncate text-sm font-medium text-text rtl:text-right dark:text-text-dark"
+                                                >
                                                     #{pr.number} {pr.title}
                                                 </span>
                                                 <span
