@@ -3654,8 +3654,8 @@
                 "attach": "Koppelen",
                 "detach": "Loskoppelen",
                 "detachDialog": {
-                    "title": "Dit Werk loskoppelen?",
-                    "body": "{title} wordt verwijderd uit deze Missie. Het Werk zelf wordt nooit aangepast — dit verwijdert alleen de verwijzing.",
+                    "title": "Dit Work loskoppelen?",
+                    "body": "{title} wordt verwijderd uit deze Missie. Het Work zelf wordt nooit aangepast — dit verwijdert alleen de verwijzing.",
                     "confirm": "Work loskoppelen",
                     "cancel": "Annuleren",
                     "detaching": "Loskoppelen…",
@@ -3717,7 +3717,7 @@
             },
             "deleteDialog": {
                 "title": "Deze Missie verwijderen?",
-                "body": "{title} wordt permanent verwijderd. Onderliggende Ideeën en Werken blijven behouden, maar hun koppeling terug naar deze Missie gaat verloren. Dit kan niet ongedaan worden gemaakt.",
+                "body": "{title} wordt permanent verwijderd. Onderliggende Ideeën en Works blijven behouden, maar hun koppeling terug naar deze Missie gaat verloren. Dit kan niet ongedaan worden gemaakt.",
                 "confirm": "Missie verwijderen",
                 "cancel": "Annuleren",
                 "deleting": "Verwijderen…",
@@ -4126,8 +4126,8 @@
                 },
                 "quickTips": {
                     "title": "Snelle tips",
-                    "tip1": "Maak je eerste werk door op de knop 'Werk maken' op het dashboard te klikken.",
-                    "tip2": "Gebruik de AI-generator om je werk automatisch te vullen met relevante items.",
+                    "tip1": "Maak je eerste Work door op de knop 'Work maken' op het dashboard te klikken.",
+                    "tip2": "Gebruik de AI-generator om je Work automatisch te vullen met relevante items.",
                     "tip3": "Verbind je GitHub-account om je werken te synchroniseren en als repositories te implementeren.",
                     "tip4": "Druk op elk moment op ? om dit Help & Bronnen-paneel opnieuw te openen."
                 },
@@ -12455,7 +12455,7 @@
             "welcomeSubtitle": "Vraag naar het maken van Works, het genereren van inhoud of het ordenen van je gegevens.",
             "disclosure": "Je chat met de SI-assistent van Ever. Die kan fouten maken. We bewaren dit gesprek tot je het verwijdert.",
             "disclosureTemporary": "Je chat met de SI-assistent van Ever. Die kan fouten maken. Dit gesprek wordt samen met dit tijdelijke account verwijderd.",
-            "welcomeMessage": "Hoi! Ik kan je helpen werken te maken met natuurlijke taal. Vraag iets als \"Maak een werk voor AI-tools\" of beschrijf wat je nodig hebt.",
+            "welcomeMessage": "Hoi! Ik kan je helpen Works te maken met natuurlijke taal. Vraag iets als \"Maak een Work voor AI-tools\" of beschrijf wat je nodig hebt.",
             "capabilities": {
                 "workCreation": "Work-aanmaak",
                 "workCreationDesc": "Bouw werken op uit natuurlijke taalbeschrijvingen",
@@ -12570,11 +12570,11 @@
             "historyDaysAgo": "{days}d geleden",
             "suggestions": {
                 "s1": "Toon mijn werken",
-                "s2": "Maak een werk van AI-tools",
+                "s2": "Maak een Work voor AI-tools",
                 "s3": "Controleer mijn git-verbinding",
                 "s4": "Toon mijn statistieken"
             },
-            "feelingLucky": "Stel een werk voor om te maken",
+            "feelingLucky": "Stel een Work voor om te maken",
             "errors": {
                 "unableToSend": "Bericht niet kunnen verzenden"
             },
@@ -13764,7 +13764,7 @@
                 "source": "Bron",
                 "work": "Work",
                 "workNone": "Organisatiebreed (geen Work)",
-                "workHint": "Wijs de vergadering toe aan één Werk of laat haar organisatiebreed.",
+                "workHint": "Wijs de vergadering toe aan één Work of laat haar organisatiebreed.",
                 "sourceUrl": "Link naar opname (optioneel)",
                 "externalId": "Vergader-ID bij de provider (optioneel)",
                 "externalIdHint": "Voorkomt dubbele vergaderingen als een koppeling dezelfde vergadering later synchroniseert.",
@@ -13833,7 +13833,7 @@
                 "noParticipants": "Geen deelnemers vastgelegd."
             },
             "edit": {
-                "hint": "Corrigeer de tijden, hernoem de vergadering, werk de deelnemerslijst bij, koppel een opname of wijs haar toe aan een Werk."
+                "hint": "Corrigeer de tijden, hernoem de vergadering, werk de deelnemerslijst bij, koppel een opname of wijs haar toe aan een Work."
             },
             "fields": {
                 "title": "Titel",

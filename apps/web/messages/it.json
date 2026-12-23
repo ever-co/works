@@ -3654,8 +3654,8 @@
                 "attach": "Allega",
                 "detach": "Scollega",
                 "detachDialog": {
-                    "title": "Scollegare questo Lavoro?",
-                    "body": "{title} verrà rimosso da questa Missione. Il Lavoro stesso non viene mai modificato — questa azione rimuove solo il riferimento.",
+                    "title": "Scollegare questo Work?",
+                    "body": "{title} verrà rimosso da questa Missione. Il Work stesso non viene mai modificato — questa azione rimuove solo il riferimento.",
                     "confirm": "Scollega Work",
                     "cancel": "Annulla",
                     "detaching": "Scollegamento…",
@@ -3717,7 +3717,7 @@
             },
             "deleteDialog": {
                 "title": "Eliminare questa Missione?",
-                "body": "{title} verrà eliminata definitivamente. Le Idee e i Lavori figli vengono conservati, ma il loro collegamento a questa Missione viene perso. Questa azione non può essere annullata.",
+                "body": "{title} verrà eliminata definitivamente. Le Idee e i Works figli vengono conservati, ma il loro collegamento a questa Missione viene perso. Questa azione non può essere annullata.",
                 "confirm": "Elimina Missione",
                 "cancel": "Annulla",
                 "deleting": "Eliminazione…",
@@ -4126,8 +4126,8 @@
                 },
                 "quickTips": {
                     "title": "Suggerimenti Rapidi",
-                    "tip1": "Crea il tuo primo lavoro cliccando sul pulsante 'Crea Lavoro' nel cruscotto.",
-                    "tip2": "Usa il generatore IA per popolare automaticamente il tuo lavoro con elementi rilevanti.",
+                    "tip1": "Crea il tuo primo Work cliccando sul pulsante 'Crea Work' nel cruscotto.",
+                    "tip2": "Usa il generatore IA per popolare automaticamente il tuo Work con elementi rilevanti.",
                     "tip3": "Collega il tuo account GitHub per sincronizzare e distribuire i tuoi lavori come repository.",
                     "tip4": "Premi ? in qualsiasi momento per riaprire questo pannello Aiuto e Risorse."
                 },
@@ -12455,7 +12455,7 @@
             "welcomeSubtitle": "Chiedi come creare Works, generare contenuti o organizzare i tuoi dati.",
             "disclosure": "Stai chattando con l'assistente SI di Ever. Può commettere errori. Conserviamo questa conversazione finché non la elimini.",
             "disclosureTemporary": "Stai chattando con l'assistente SI di Ever. Può commettere errori. Questa conversazione viene eliminata insieme a questo account temporaneo.",
-            "welcomeMessage": "Ciao! Posso aiutarti a creare lavori usando linguaggio naturale. Chiedi qualcosa come \"Crea un lavoro per tool AI\" o descrivi ciò di cui hai bisogno.",
+            "welcomeMessage": "Ciao! Posso aiutarti a creare Works usando linguaggio naturale. Chiedi qualcosa come \"Crea un Work per tool AI\" o descrivi ciò di cui hai bisogno.",
             "capabilities": {
                 "workCreation": "Creazione di Work",
                 "workCreationDesc": "Costruisci lavori da descrizioni in linguaggio naturale",
@@ -12570,11 +12570,11 @@
             "historyDaysAgo": "{days}g fa",
             "suggestions": {
                 "s1": "Mostra i miei lavori",
-                "s2": "Crea un lavoro di tool AI",
+                "s2": "Crea un Work per tool AI",
                 "s3": "Controlla la mia connessione git",
                 "s4": "Mostra le mie statistiche"
             },
-            "feelingLucky": "Suggerisci un lavoro da creare",
+            "feelingLucky": "Suggerisci un Work da creare",
             "errors": {
                 "unableToSend": "Impossibile inviare messaggio"
             },
@@ -13764,7 +13764,7 @@
                 "source": "Origine",
                 "work": "Work",
                 "workNone": "Tutta l'organizzazione (nessun Work)",
-                "workHint": "Assegna la riunione a un Lavoro oppure lasciala a tutta l'organizzazione.",
+                "workHint": "Assegna la riunione a un Work oppure lasciala a tutta l'organizzazione.",
                 "sourceUrl": "Link alla registrazione (facoltativo)",
                 "externalId": "ID della riunione presso il provider (facoltativo)",
                 "externalIdHint": "Evita un duplicato se in seguito un connettore sincronizza la stessa riunione.",
@@ -13833,7 +13833,7 @@
                 "noParticipants": "Nessun partecipante registrato."
             },
             "edit": {
-                "hint": "Correggi gli orari, rinomina la riunione, sistema l'elenco dei partecipanti, collega una registrazione o riassegnala a un Lavoro."
+                "hint": "Correggi gli orari, rinomina la riunione, sistema l'elenco dei partecipanti, collega una registrazione o riassegnala a un Work."
             },
             "fields": {
                 "title": "Titolo",

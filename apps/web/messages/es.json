@@ -3685,8 +3685,8 @@
                 "attach": "Adjuntar",
                 "detach": "Desvincular",
                 "detachDialog": {
-                    "title": "¿Desvincular este Trabajo?",
-                    "body": "{title} se eliminará de esta Misión. El Trabajo en sí nunca se modifica — esto solo elimina la referencia.",
+                    "title": "¿Desvincular este Work?",
+                    "body": "{title} se eliminará de esta Misión. El Work en sí nunca se modifica — esto solo elimina la referencia.",
                     "confirm": "Desvincular Work",
                     "cancel": "Cancelar",
                     "detaching": "Desvinculando…",
@@ -3748,7 +3748,7 @@
             },
             "deleteDialog": {
                 "title": "¿Eliminar esta Misión?",
-                "body": "{title} se eliminará de forma permanente. Las Ideas y los Trabajos secundarios se conservan, pero se pierde su vínculo con esta Misión. Esta acción no se puede deshacer.",
+                "body": "{title} se eliminará de forma permanente. Las Ideas y los Works secundarios se conservan, pero se pierde su vínculo con esta Misión. Esta acción no se puede deshacer.",
                 "confirm": "Eliminar Misión",
                 "cancel": "Cancelar",
                 "deleting": "Eliminando…",
@@ -4157,8 +4157,8 @@
                 },
                 "quickTips": {
                     "title": "Consejos Rápidos",
-                    "tip1": "Crea tu primer trabajo haciendo clic en el botón 'Crear trabajo' en el tablero.",
-                    "tip2": "Usa el generador de IA para poblar automáticamente tu trabajo con elementos relevantes.",
+                    "tip1": "Crea tu primer Work haciendo clic en el botón 'Crear Work' en el tablero.",
+                    "tip2": "Usa el generador de IA para poblar automáticamente tu Work con elementos relevantes.",
                     "tip3": "Conecta tu cuenta de GitHub para sincronizar y desplegar tus trabajos como repositorios.",
                     "tip4": "Pulsa ? en cualquier momento para reabrir este panel de Ayuda y Recursos."
                 },
@@ -12695,7 +12695,7 @@
             "welcomeSubtitle": "Pregunta sobre crear Works, generar contenido u organizar tus datos.",
             "disclosure": "Estás chateando con el asistente SI de Ever. Puede equivocarse. Conservamos esta conversación hasta que la elimines.",
             "disclosureTemporary": "Estás chateando con el asistente SI de Ever. Puede equivocarse. Esta conversación se elimina junto con esta cuenta temporal.",
-            "welcomeMessage": "¡Hola! Puedo ayudarte a crear trabajos usando lenguaje natural. Pregunta algo como \"Crea un trabajo para herramientas de IA\" o describe lo que necesitas.",
+            "welcomeMessage": "¡Hola! Puedo ayudarte a crear Works usando lenguaje natural. Pregunta algo como \"Crea un Work para herramientas de IA\" o describe lo que necesitas.",
             "capabilities": {
                 "workCreation": "Creación de Works",
                 "workCreationDesc": "Construye trabajos a partir de descripciones en lenguaje natural",
@@ -12810,11 +12810,11 @@
             "historyDaysAgo": "{days}d atrás",
             "suggestions": {
                 "s1": "Muestra mis trabajos",
-                "s2": "Crea un trabajo de herramientas de IA",
+                "s2": "Crea un Work de herramientas de IA",
                 "s3": "Comprueba mi conexión de git",
                 "s4": "Muestra mis estadísticas"
             },
-            "feelingLucky": "Sugiere un trabajo para crear",
+            "feelingLucky": "Sugiere un Work para crear",
             "errors": {
                 "unableToSend": "No se puede enviar el mensaje"
             },
@@ -12880,7 +12880,7 @@
                 "cancelled": "Cancelado",
                 "started": "Se inició {slug} en {work}.",
                 "startedUnnamed": "Se inició {slug}.",
-                "awaitingOwner": "Enviado al propietario del Trabajo de App, que decide cuándo empieza.",
+                "awaitingOwner": "Enviado al propietario del App Work, que decide cuándo empieza.",
                 "refused": "No se pudo iniciar el cambio.",
                 "openTask": "Abrir la tarea",
                 "stepRun": "Ejecución",
@@ -13794,7 +13794,7 @@
                 "source": "Origen",
                 "work": "Work",
                 "workNone": "Toda la organización (sin Work)",
-                "workHint": "Asigna la reunión a un Trabajo o déjala para toda la organización.",
+                "workHint": "Asigna la reunión a un Work o déjala para toda la organización.",
                 "sourceUrl": "Enlace de la grabación (opcional)",
                 "externalId": "ID de la reunión en el proveedor (opcional)",
                 "externalIdHint": "Evita un duplicado si un conector sincroniza más tarde la misma reunión.",
@@ -13863,7 +13863,7 @@
                 "noParticipants": "No se registró ningún participante."
             },
             "edit": {
-                "hint": "Corrige los horarios, renombra la reunión, ajusta la lista de participantes, enlaza una grabación o reasígnala a un Trabajo."
+                "hint": "Corrige los horarios, renombra la reunión, ajusta la lista de participantes, enlaza una grabación o reasígnala a un Work."
             },
             "fields": {
                 "title": "Título",

@@ -3654,8 +3654,8 @@
                 "attach": "Anexar",
                 "detach": "Desanexar",
                 "detachDialog": {
-                    "title": "Desanexar este Trabalho?",
-                    "body": "{title} será removido desta Missão. O Trabalho em si nunca é alterado — isso apenas remove a referência.",
+                    "title": "Desanexar este Work?",
+                    "body": "{title} será removido desta Missão. O Work em si nunca é alterado — isso apenas remove a referência.",
                     "confirm": "Desanexar Work",
                     "cancel": "Cancelar",
                     "detaching": "Desanexando…",
@@ -3717,7 +3717,7 @@
             },
             "deleteDialog": {
                 "title": "Excluir esta Missão?",
-                "body": "{title} será excluída permanentemente. As Ideias e os Trabalhos filhos são preservados, mas o vínculo de retorno com esta Missão é perdido. Esta ação não pode ser desfeita.",
+                "body": "{title} será excluída permanentemente. As Ideias e os Works filhos são preservados, mas o vínculo de retorno com esta Missão é perdido. Esta ação não pode ser desfeita.",
                 "confirm": "Excluir Missão",
                 "cancel": "Cancelar",
                 "deleting": "Excluindo…",
@@ -4126,8 +4126,8 @@
                 },
                 "quickTips": {
                     "title": "Dicas Rápidas",
-                    "tip1": "Crie seu primeiro trabalho clicando no botão 'Criar Trabalho' no painel.",
-                    "tip2": "Use o gerador de IA para popular automaticamente seu trabalho com itens relevantes.",
+                    "tip1": "Crie seu primeiro Work clicando no botão 'Criar Work' no painel.",
+                    "tip2": "Use o gerador de IA para popular automaticamente seu Work com itens relevantes.",
                     "tip3": "Conecte sua conta do GitHub para sincronizar e implantar seus trabalhos como repositórios.",
                     "tip4": "Pressione ? a qualquer momento para reabrir este painel de Ajuda e Recursos."
                 },
@@ -12455,7 +12455,7 @@
             "welcomeSubtitle": "Pergunte sobre criar Works, gerar conteúdo ou organizar seus dados.",
             "disclosure": "Você está conversando com o assistente SI da Ever. Ele pode cometer erros. Guardamos esta conversa até você excluí-la.",
             "disclosureTemporary": "Você está conversando com o assistente SI da Ever. Ele pode cometer erros. Esta conversa é excluída junto com esta conta temporária.",
-            "welcomeMessage": "Oi! Posso ajudá-lo a criar trabalhos usando linguagem natural. Pergunte algo como \"Crie um trabalho para ferramentas de IA\" ou descreva o que você precisa.",
+            "welcomeMessage": "Oi! Posso ajudá-lo a criar Works usando linguagem natural. Pergunte algo como \"Crie um Work para ferramentas de IA\" ou descreva o que você precisa.",
             "capabilities": {
                 "workCreation": "Criação de Works",
                 "workCreationDesc": "Construa trabalhos a partir de descrições em linguagem natural",
@@ -12570,11 +12570,11 @@
             "historyDaysAgo": "{days}d atrás",
             "suggestions": {
                 "s1": "Mostrar meus trabalhos",
-                "s2": "Criar um trabalho de ferramentas de IA",
+                "s2": "Criar um Work de ferramentas de IA",
                 "s3": "Verificar minha conexão git",
                 "s4": "Mostrar minhas estatísticas"
             },
-            "feelingLucky": "Sugerir um trabalho para criar",
+            "feelingLucky": "Sugerir um Work para criar",
             "errors": {
                 "unableToSend": "Não foi possível enviar a mensagem"
             },
@@ -13764,7 +13764,7 @@
                 "source": "Origem",
                 "work": "Work",
                 "workNone": "Toda a organização (sem Work)",
-                "workHint": "Direcione a reunião para um Trabalho ou deixe-a para toda a organização.",
+                "workHint": "Direcione a reunião para um Work ou deixe-a para toda a organização.",
                 "sourceUrl": "Link da gravação (opcional)",
                 "externalId": "ID da reunião no provedor (opcional)",
                 "externalIdHint": "Evita uma duplicata se um conector sincronizar a mesma reunião mais tarde.",
@@ -13833,7 +13833,7 @@
                 "noParticipants": "Nenhum participante registrado."
             },
             "edit": {
-                "hint": "Corrija os horários, renomeie a reunião, ajuste a lista de participantes, aponte para uma gravação ou redirecione-a para um Trabalho."
+                "hint": "Corrija os horários, renomeie a reunião, ajuste a lista de participantes, aponte para uma gravação ou redirecione-a para um Work."
             },
             "fields": {
                 "title": "Título",

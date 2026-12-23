@@ -3685,8 +3685,8 @@
                 "attach": "Attacher",
                 "detach": "Détacher",
                 "detachDialog": {
-                    "title": "Détacher ce Travail ?",
-                    "body": "{title} sera retiré de cette Mission. Le Travail lui-même n'est jamais modifié — cela supprime uniquement la référence.",
+                    "title": "Détacher ce Work ?",
+                    "body": "{title} sera retiré de cette Mission. Le Work lui-même n'est jamais modifié — cela supprime uniquement la référence.",
                     "confirm": "Détacher le Work",
                     "cancel": "Annuler",
                     "detaching": "Détachement…",
@@ -3748,7 +3748,7 @@
             },
             "deleteDialog": {
                 "title": "Supprimer cette Mission ?",
-                "body": "{title} sera définitivement supprimée. Les Idées et Travaux enfants sont conservés, mais leur lien de retour vers cette Mission est rompu. Cette action est irréversible.",
+                "body": "{title} sera définitivement supprimée. Les Idées et Works enfants sont conservés, mais leur lien de retour vers cette Mission est rompu. Cette action est irréversible.",
                 "confirm": "Supprimer la Mission",
                 "cancel": "Annuler",
                 "deleting": "Suppression…",
@@ -4157,8 +4157,8 @@
                 },
                 "quickTips": {
                     "title": "Conseils rapides",
-                    "tip1": "Créez votre premier travail en cliquant sur le bouton « Créer un travail » dans le tableau de bord.",
-                    "tip2": "Utilisez le générateur IA pour peupler automatiquement votre travail avec des éléments pertinents.",
+                    "tip1": "Créez votre premier Work en cliquant sur le bouton « Créer un Work » dans le tableau de bord.",
+                    "tip2": "Utilisez le générateur IA pour peupler automatiquement votre Work avec des éléments pertinents.",
                     "tip3": "Connectez votre compte GitHub pour synchroniser et déployer vos travaux en tant que référentiels.",
                     "tip4": "Appuyez sur ? à tout moment pour rouvrir ce panneau Aide & Ressources."
                 },
@@ -12695,7 +12695,7 @@
             "welcomeSubtitle": "Posez vos questions sur la création de Works, la génération de contenu ou l'organisation de vos données.",
             "disclosure": "Vous discutez avec l'assistant SI d'Ever. Il peut se tromper. Nous conservons cette conversation jusqu'à ce que vous la supprimiez.",
             "disclosureTemporary": "Vous discutez avec l'assistant SI d'Ever. Il peut se tromper. Cette conversation est supprimée avec ce compte temporaire.",
-            "welcomeMessage": "Salut ! Je peux vous aider à créer des travaux en utilisant un langage naturel. Demandez quelque chose comme « Créez un travail pour les outils IA » ou décrivez ce dont vous avez besoin.",
+            "welcomeMessage": "Salut ! Je peux vous aider à créer des Works en utilisant un langage naturel. Demandez quelque chose comme « Créez un Work pour les outils IA » ou décrivez ce dont vous avez besoin.",
             "capabilities": {
                 "workCreation": "Création de Work",
                 "workCreationDesc": "Construisez des travaux à partir de descriptions en langage naturel",
@@ -12810,11 +12810,11 @@
             "historyDaysAgo": "il y a {days}j",
             "suggestions": {
                 "s1": "Afficher mes travaux",
-                "s2": "Créer un travail d'outils IA",
+                "s2": "Créer un Work pour les outils IA",
                 "s3": "Vérifier ma connexion Git",
                 "s4": "Afficher mes statistiques"
             },
-            "feelingLucky": "Suggérer un travail à créer",
+            "feelingLucky": "Suggérer un Work à créer",
             "errors": {
                 "unableToSend": "Impossible d'envoyer le message"
             },
@@ -12880,7 +12880,7 @@
                 "cancelled": "Annulé",
                 "started": "{slug} démarré sur {work}.",
                 "startedUnnamed": "{slug} démarré.",
-                "awaitingOwner": "Transmis au propriétaire du Travail App, qui décide quand il démarre.",
+                "awaitingOwner": "Transmis au propriétaire de l'App Work, qui décide quand il démarre.",
                 "refused": "Le changement n'a pas pu être démarré.",
                 "openTask": "Ouvrir la tâche",
                 "stepRun": "Exécution",
@@ -13794,7 +13794,7 @@
                 "source": "Source",
                 "work": "Work",
                 "workNone": "Toute l’organisation (aucun Work)",
-                "workHint": "Affectez la réunion à un Travail ou gardez-la pour toute l’organisation.",
+                "workHint": "Affectez la réunion à un Work ou gardez-la pour toute l’organisation.",
                 "sourceUrl": "Lien de l’enregistrement (facultatif)",
                 "externalId": "ID de la réunion chez le fournisseur (facultatif)",
                 "externalIdHint": "Évite un doublon si un connecteur synchronise plus tard la même réunion.",
@@ -13863,7 +13863,7 @@
                 "noParticipants": "Aucun participant enregistré."
             },
             "edit": {
-                "hint": "Corrigez les horaires, renommez la réunion, ajustez la liste des participants, pointez vers un enregistrement ou réaffectez-la à un Travail."
+                "hint": "Corrigez les horaires, renommez la réunion, ajustez la liste des participants, pointez vers un enregistrement ou réaffectez-la à un Work."
             },
             "fields": {
                 "title": "Titre",

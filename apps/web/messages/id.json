@@ -3654,8 +3654,8 @@
                 "attach": "Lampirkan",
                 "detach": "Lepaskan",
                 "detachDialog": {
-                    "title": "Lepaskan Karya ini?",
-                    "body": "{title} akan dihapus dari Misi ini. Karya itu sendiri tidak pernah diubah — tindakan ini hanya menghapus referensinya.",
+                    "title": "Lepaskan Work ini?",
+                    "body": "{title} akan dihapus dari Misi ini. Work itu sendiri tidak pernah diubah — tindakan ini hanya menghapus referensinya.",
                     "confirm": "Lepaskan Work",
                     "cancel": "Batal",
                     "detaching": "Melepaskan…",
@@ -3717,7 +3717,7 @@
             },
             "deleteDialog": {
                 "title": "Hapus Misi ini?",
-                "body": "{title} akan dihapus secara permanen. Ide dan Karya turunan tetap dipertahankan, tetapi tautan baliknya ke Misi ini terputus. Tindakan ini tidak dapat dibatalkan.",
+                "body": "{title} akan dihapus secara permanen. Ide dan Works turunan tetap dipertahankan, tetapi tautan baliknya ke Misi ini terputus. Tindakan ini tidak dapat dibatalkan.",
                 "confirm": "Hapus Misi",
                 "cancel": "Batal",
                 "deleting": "Menghapus…",
@@ -4126,8 +4126,8 @@
                 },
                 "quickTips": {
                     "title": "Tips Cepat",
-                    "tip1": "Buat karya pertama Anda dengan mengklik tombol 'Buat Karya' di dasbor.",
-                    "tip2": "Gunakan generator AI untuk mengisi karya Anda secara otomatis dengan item relevan.",
+                    "tip1": "Buat Work pertama Anda dengan mengklik tombol 'Buat Work' di dasbor.",
+                    "tip2": "Gunakan generator AI untuk mengisi Work Anda secara otomatis dengan item relevan.",
                     "tip3": "Hubungkan akun GitHub Anda untuk menyinkronkan dan menerapkan karya Anda sebagai repositori.",
                     "tip4": "Tekan ? kapan saja untuk membuka kembali panel Bantuan & Sumber Daya ini."
                 },
@@ -12455,7 +12455,7 @@
             "welcomeSubtitle": "Tanyakan tentang membuat Works, menghasilkan konten, atau menata data Anda.",
             "disclosure": "Anda sedang mengobrol dengan asisten SI Ever. Asisten ini bisa keliru. Kami menyimpan percakapan ini sampai Anda menghapusnya.",
             "disclosureTemporary": "Anda sedang mengobrol dengan asisten SI Ever. Asisten ini bisa keliru. Percakapan ini dihapus bersama akun sementara ini.",
-            "welcomeMessage": "Hai! Saya dapat membantu Anda membuat karya menggunakan bahasa alami. Tanyakan seperti \"Buat karya untuk alat AI\" atau jelaskan apa yang Anda butuhkan.",
+            "welcomeMessage": "Hai! Saya dapat membantu Anda membuat Works menggunakan bahasa alami. Tanyakan seperti \"Buat Work untuk alat AI\" atau jelaskan apa yang Anda butuhkan.",
             "capabilities": {
                 "workCreation": "Pembuatan Work",
                 "workCreationDesc": "Bangun karya dari deskripsi bahasa alami",
@@ -12570,11 +12570,11 @@
             "historyDaysAgo": "{days}h lalu",
             "suggestions": {
                 "s1": "Tampilkan karya saya",
-                "s2": "Buat karya alat AI",
+                "s2": "Buat Work untuk alat AI",
                 "s3": "Periksa koneksi git saya",
                 "s4": "Tampilkan statistik saya"
             },
-            "feelingLucky": "Sarankan karya untuk dibuat",
+            "feelingLucky": "Sarankan Work untuk dibuat",
             "errors": {
                 "unableToSend": "Tidak dapat mengirim pesan"
             },
@@ -12640,7 +12640,7 @@
                 "cancelled": "Dibatalkan",
                 "started": "{slug} dimulai di {work}.",
                 "startedUnnamed": "{slug} dimulai.",
-                "awaitingOwner": "Diajukan ke pemilik Karya App, yang memutuskan kapan dimulai.",
+                "awaitingOwner": "Diajukan ke pemilik App Work, yang memutuskan kapan dimulai.",
                 "refused": "Perubahan tidak dapat dimulai.",
                 "openTask": "Buka tugas",
                 "stepRun": "Eksekusi",
@@ -13764,7 +13764,7 @@
                 "source": "Sumber",
                 "work": "Work",
                 "workNone": "Seluruh organisasi (tanpa Work)",
-                "workHint": "Arahkan rapat ke satu Karya, atau biarkan berlaku untuk seluruh organisasi.",
+                "workHint": "Arahkan rapat ke satu Work, atau biarkan berlaku untuk seluruh organisasi.",
                 "sourceUrl": "Tautan rekaman (opsional)",
                 "externalId": "ID rapat dari penyedia (opsional)",
                 "externalIdHint": "Digunakan untuk mencegah duplikat jika rapat yang sama nanti disinkronkan oleh konektor.",
@@ -13833,7 +13833,7 @@
                 "noParticipants": "Tidak ada peserta yang dicatat."
             },
             "edit": {
-                "hint": "Perbaiki waktunya, ganti nama rapat, perbarui daftar peserta, tautkan ke rekaman, atau alihkan ke sebuah Karya."
+                "hint": "Perbaiki waktunya, ganti nama rapat, perbarui daftar peserta, tautkan ke rekaman, atau alihkan ke sebuah Work."
             },
             "fields": {
                 "title": "Judul",

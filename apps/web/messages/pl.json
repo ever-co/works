@@ -3654,8 +3654,8 @@
                 "attach": "Dołącz",
                 "detach": "Odłącz",
                 "detachDialog": {
-                    "title": "Odłączyć tę Pracę?",
-                    "body": "{title} zostanie usunięta z tej Misji. Sama Praca nigdy nie jest modyfikowana — usuwane jest wyłącznie powiązanie.",
+                    "title": "Odłączyć ten Work?",
+                    "body": "{title} zostanie usunięty z tej Misji. Sam Work nigdy nie jest modyfikowany — usuwane jest wyłącznie powiązanie.",
                     "confirm": "Odłącz Work",
                     "cancel": "Anuluj",
                     "detaching": "Odłączanie…",
@@ -3717,7 +3717,7 @@
             },
             "deleteDialog": {
                 "title": "Usunąć tę Misję?",
-                "body": "{title} zostanie trwale usunięta. Podrzędne Pomysły i Prace zostaną zachowane, ale ich powiązanie zwrotne z tą Misją zostanie utracone. Tej operacji nie można cofnąć.",
+                "body": "{title} zostanie trwale usunięta. Podrzędne Pomysły i Works zostaną zachowane, ale ich powiązanie zwrotne z tą Misją zostanie utracone. Tej operacji nie można cofnąć.",
                 "confirm": "Usuń Misję",
                 "cancel": "Anuluj",
                 "deleting": "Usuwanie…",
@@ -4126,8 +4126,8 @@
                 },
                 "quickTips": {
                     "title": "Szybkie wskazówki",
-                    "tip1": "Utwórz swoją pierwszą pracę, klikając przycisk „Utwórz pracę” na pulpicie.",
-                    "tip2": "Użyj generatora AI, aby automatycznie wypełnić pracę odpowiednimi elementami.",
+                    "tip1": "Utwórz swój pierwszy Work, klikając przycisk „Utwórz Work” na pulpicie.",
+                    "tip2": "Użyj generatora AI, aby automatycznie wypełnić swój Work odpowiednimi elementami.",
                     "tip3": "Połącz konto GitHub, aby synchronizować i wdrażać prace jako repozytoria.",
                     "tip4": "Naciśnij ? w dowolnym momencie, aby ponownie otworzyć ten panel Pomoc i zasoby."
                 },
@@ -12455,7 +12455,7 @@
             "welcomeSubtitle": "Pytaj o tworzenie Works, generowanie treści lub porządkowanie danych.",
             "disclosure": "Rozmawiasz z asystentem SI firmy Ever. Może popełniać błędy. Przechowujemy tę rozmowę, dopóki jej nie usuniesz.",
             "disclosureTemporary": "Rozmawiasz z asystentem SI firmy Ever. Może popełniać błędy. Ta rozmowa zostanie usunięta razem z tym kontem tymczasowym.",
-            "welcomeMessage": "Cześć! Mogę pomóc ci tworzyć prace za pomocą języka naturalnego. Poproś np. „Stwórz pracę narzędzi AI” lub opisz, czego potrzebujesz.",
+            "welcomeMessage": "Cześć! Mogę pomóc ci tworzyć Works za pomocą języka naturalnego. Poproś np. „Stwórz Work dla narzędzi AI” lub opisz, czego potrzebujesz.",
             "capabilities": {
                 "workCreation": "Tworzenie Work",
                 "workCreationDesc": "Buduj prace na podstawie opisów w języku naturalnym",
@@ -12570,11 +12570,11 @@
             "historyDaysAgo": "{days} dni temu",
             "suggestions": {
                 "s1": "Pokaż moje prace",
-                "s2": "Stwórz pracę narzędzi AI",
+                "s2": "Stwórz Work dla narzędzi AI",
                 "s3": "Sprawdź połączenie git",
                 "s4": "Pokaż moje statystyki"
             },
-            "feelingLucky": "Zasugeruj pracę do stworzenia",
+            "feelingLucky": "Zasugeruj Work do stworzenia",
             "errors": {
                 "unableToSend": "Nie można wysłać wiadomości"
             },
@@ -13764,7 +13764,7 @@
                 "source": "Źródło",
                 "work": "Work",
                 "workNone": "Cała organizacja (bez Work)",
-                "workHint": "Przypisz spotkanie do jednej Pracy lub pozostaw je dla całej organizacji.",
+                "workHint": "Przypisz spotkanie do jednego Work lub pozostaw je dla całej organizacji.",
                 "sourceUrl": "Link do nagrania (opcjonalnie)",
                 "externalId": "Identyfikator spotkania u dostawcy (opcjonalnie)",
                 "externalIdHint": "Zapobiega duplikatom, gdy konektor później zsynchronizuje to samo spotkanie.",
@@ -13833,7 +13833,7 @@
                 "noParticipants": "Nie zapisano żadnych uczestników."
             },
             "edit": {
-                "hint": "Popraw godziny, zmień nazwę spotkania, popraw listę uczestników, wskaż nagranie lub przypisz je do Pracy."
+                "hint": "Popraw godziny, zmień nazwę spotkania, popraw listę uczestników, wskaż nagranie lub przypisz je do Work."
             },
             "fields": {
                 "title": "Tytuł",

@@ -3685,8 +3685,8 @@
                 "attach": "Anhängen",
                 "detach": "Trennen",
                 "detachDialog": {
-                    "title": "Dieses Werk trennen?",
-                    "body": "{title} wird aus dieser Mission entfernt. Das Werk selbst bleibt unverändert — nur die Verknüpfung wird aufgehoben.",
+                    "title": "Dieses Work trennen?",
+                    "body": "{title} wird aus dieser Mission entfernt. Das Work selbst bleibt unverändert — nur die Verknüpfung wird aufgehoben.",
                     "confirm": "Work trennen",
                     "cancel": "Abbrechen",
                     "detaching": "Wird getrennt…",
@@ -3748,7 +3748,7 @@
             },
             "deleteDialog": {
                 "title": "Diese Mission löschen?",
-                "body": "{title} wird dauerhaft gelöscht. Untergeordnete Ideen und Werke bleiben erhalten, aber ihre Rückverknüpfung zu dieser Mission geht verloren. Dies kann nicht rückgängig gemacht werden.",
+                "body": "{title} wird dauerhaft gelöscht. Untergeordnete Ideen und Works bleiben erhalten, aber ihre Rückverknüpfung zu dieser Mission geht verloren. Dies kann nicht rückgängig gemacht werden.",
                 "confirm": "Mission löschen",
                 "cancel": "Abbrechen",
                 "deleting": "Wird gelöscht…",
@@ -4157,8 +4157,8 @@
                 },
                 "quickTips": {
                     "title": "Schnelle Tipps",
-                    "tip1": "Erstellen Sie Ihr erstes Werk, indem Sie die Schaltfläche „Werk erstellen“ auf der Übersicht klicken.",
-                    "tip2": "Verwenden Sie den KI-Generator, um Ihr Werk automatisch mit relevanten Elementen zu füllen.",
+                    "tip1": "Erstellen Sie Ihr erstes Work, indem Sie die Schaltfläche „Work erstellen“ auf der Übersicht klicken.",
+                    "tip2": "Verwenden Sie den KI-Generator, um Ihr Work automatisch mit relevanten Elementen zu füllen.",
                     "tip3": "Verbinden Sie Ihr GitHub-Konto, um Ihre Werke als Repositories zu synchronisieren und bereitzustellen.",
                     "tip4": "Drücken Sie jederzeit ?, um dieses Hilfe- & Ressourcen-Panel erneut zu öffnen."
                 },
@@ -12695,7 +12695,7 @@
             "welcomeSubtitle": "Fragen Sie nach dem Erstellen von Works, dem Erzeugen von Inhalten oder dem Ordnen Ihrer Daten.",
             "disclosure": "Sie chatten mit dem SI-Assistenten von Ever. Er kann Fehler machen. Wir bewahren diese Unterhaltung auf, bis Sie sie löschen.",
             "disclosureTemporary": "Sie chatten mit dem SI-Assistenten von Ever. Er kann Fehler machen. Diese Unterhaltung wird zusammen mit diesem temporären Konto gelöscht.",
-            "welcomeMessage": "Hallo! Ich kann Ihnen helfen, Werke mit natürlicher Sprache zu erstellen. Fragen Sie z. B. „Erstelle ein Werk für AI-Tools“ oder beschreiben Sie, was Sie brauchen.",
+            "welcomeMessage": "Hallo! Ich kann Ihnen helfen, Works mit natürlicher Sprache zu erstellen. Fragen Sie z. B. „Erstelle ein Work für AI-Tools“ oder beschreiben Sie, was Sie brauchen.",
             "capabilities": {
                 "workCreation": "Work-Erstellung",
                 "workCreationDesc": "Werke aus natürlichen Sprachbeschreibungen erstellen",
@@ -12810,11 +12810,11 @@
             "historyDaysAgo": "{days}T vor",
             "suggestions": {
                 "s1": "Zeige meine Werke",
-                "s2": "Erstelle ein Werk von AI-Tools",
+                "s2": "Erstelle ein Work für AI-Tools",
                 "s3": "Überprüfe meine Git-Verbindung",
                 "s4": "Zeige meine Statistiken"
             },
-            "feelingLucky": "Schlage ein zu erstellendes Werk vor",
+            "feelingLucky": "Schlage ein zu erstellendes Work vor",
             "errors": {
                 "unableToSend": "Nachricht konnte nicht gesendet werden"
             },
@@ -12880,7 +12880,7 @@
                 "cancelled": "Abgebrochen",
                 "started": "{slug} für {work} gestartet.",
                 "startedUnnamed": "{slug} gestartet.",
-                "awaitingOwner": "Für den Eigentümer des App-Werks eingereicht, der entscheidet, wann es losgeht.",
+                "awaitingOwner": "Für den Eigentümer des App Works eingereicht, der entscheidet, wann es losgeht.",
                 "refused": "Die Änderung konnte nicht gestartet werden.",
                 "openTask": "Aufgabe öffnen",
                 "stepRun": "Lauf",
@@ -13794,7 +13794,7 @@
                 "source": "Quelle",
                 "work": "Work",
                 "workNone": "Organisationsweit (kein Work)",
-                "workHint": "Ordnen Sie das Meeting einem Werk zu oder lassen Sie es organisationsweit.",
+                "workHint": "Ordnen Sie das Meeting einem Work zu oder lassen Sie es organisationsweit.",
                 "sourceUrl": "Aufzeichnungslink (optional)",
                 "externalId": "Meeting-ID des Anbieters (optional)",
                 "externalIdHint": "Verhindert ein Duplikat, wenn ein Konnektor dasselbe Meeting später synchronisiert.",
@@ -13863,7 +13863,7 @@
                 "noParticipants": "Keine Teilnehmenden erfasst."
             },
             "edit": {
-                "hint": "Zeiten korrigieren, Meeting umbenennen, Teilnehmendenliste anpassen, auf eine Aufzeichnung verweisen oder es einem Werk zuordnen."
+                "hint": "Zeiten korrigieren, Meeting umbenennen, Teilnehmendenliste anpassen, auf eine Aufzeichnung verweisen oder es einem Work zuordnen."
             },
             "fields": {
                 "title": "Titel",

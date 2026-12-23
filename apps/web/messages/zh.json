@@ -3654,8 +3654,8 @@
                 "attach": "关联",
                 "detach": "解除关联",
                 "detachDialog": {
-                    "title": "解除关联此作品？",
-                    "body": "{title} 将从此任务中移除。作品本身不会受到任何影响 — 此操作仅移除关联引用。",
+                    "title": "解除关联此 Work？",
+                    "body": "{title} 将从此任务中移除。Work 本身不会受到任何影响 — 此操作仅移除关联引用。",
                     "confirm": "解除关联 Work",
                     "cancel": "取消",
                     "detaching": "正在解除关联…",
@@ -3717,7 +3717,7 @@
             },
             "deleteDialog": {
                 "title": "删除此任务？",
-                "body": "{title} 将被永久删除。子创意和作品会被保留，但它们指向此任务的反向链接将失效。此操作无法撤销。",
+                "body": "{title} 将被永久删除。子创意和 Works 会被保留，但它们指向此任务的反向链接将失效。此操作无法撤销。",
                 "confirm": "删除任务",
                 "cancel": "取消",
                 "deleting": "正在删除…",
@@ -4126,8 +4126,8 @@
                 },
                 "quickTips": {
                     "title": "快速提示",
-                    "tip1": "通过点击仪表板上的“创建作品”按钮创建您的第一个作品。",
-                    "tip2": "使用 AI 生成器自动用相关项目填充您的作品。",
+                    "tip1": "通过点击仪表板上的“创建 Work”按钮创建您的第一个 Work。",
+                    "tip2": "使用 AI 生成器自动用相关项目填充您的 Work。",
                     "tip3": "连接您的 GitHub 帐户，以将作品作为仓库同步和部署。",
                     "tip4": "随时按 ? 键即可重新打开此“帮助与资源”面板。"
                 },
@@ -12455,7 +12455,7 @@
             "welcomeSubtitle": "可以询问如何创建 Works、生成内容或整理你的数据。",
             "disclosure": "你正在与 Ever 的 SI 助手聊天。它可能会出错。我们会保留此对话，直到你将其删除。",
             "disclosureTemporary": "你正在与 Ever 的 SI 助手聊天。它可能会出错。此对话会随此临时账户一起删除。",
-            "welcomeMessage": "嗨！我可以使用自然语言帮助您创建作品。例如询问“为 AI 工具创建一个作品”或描述您的需求。",
+            "welcomeMessage": "嗨！我可以使用自然语言帮助您创建 Works。例如询问“为 AI 工具创建一个 Work”或描述您的需求。",
             "capabilities": {
                 "workCreation": "Work 创建",
                 "workCreationDesc": "从自然语言描述构建作品",
@@ -12570,11 +12570,11 @@
             "historyDaysAgo": "{days} 天前",
             "suggestions": {
                 "s1": "显示我的作品",
-                "s2": "创建一个 AI 工具作品",
+                "s2": "创建一个 AI 工具 Work",
                 "s3": "检查我的 Git 连接",
                 "s4": "显示我的统计信息"
             },
-            "feelingLucky": "建议一个要创建的作品",
+            "feelingLucky": "建议一个要创建的 Work",
             "errors": {
                 "unableToSend": "无法发送消息"
             },
@@ -13764,7 +13764,7 @@
                 "source": "来源",
                 "work": "Work",
                 "workNone": "全组织（不关联 Work）",
-                "workHint": "将会议指向某个作品，或保留为全组织。",
+                "workHint": "将会议指向某个 Work，或保留为全组织。",
                 "sourceUrl": "录制文件链接（可选）",
                 "externalId": "提供方会议 ID（可选）",
                 "externalIdHint": "用于在连接器日后同步同一会议时避免重复。",
@@ -13833,7 +13833,7 @@
                 "noParticipants": "未记录任何参与者。"
             },
             "edit": {
-                "hint": "更正时间、重命名会议、调整参与者名单、关联录制文件，或将其重新指向某个作品。"
+                "hint": "更正时间、重命名会议、调整参与者名单、关联录制文件，或将其重新指向某个 Work。"
             },
             "fields": {
                 "title": "标题",

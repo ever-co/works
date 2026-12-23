@@ -3654,8 +3654,8 @@
                 "attach": "Đính kèm",
                 "detach": "Gỡ",
                 "detachDialog": {
-                    "title": "Gỡ Công việc này?",
-                    "body": "{title} sẽ được gỡ khỏi Nhiệm vụ này. Bản thân Công việc không bao giờ bị thay đổi — thao tác này chỉ xóa liên kết.",
+                    "title": "Gỡ Work này?",
+                    "body": "{title} sẽ được gỡ khỏi Nhiệm vụ này. Bản thân Work không bao giờ bị thay đổi — thao tác này chỉ xóa liên kết.",
                     "confirm": "Gỡ Work",
                     "cancel": "Hủy",
                     "detaching": "Đang gỡ…",
@@ -3717,7 +3717,7 @@
             },
             "deleteDialog": {
                 "title": "Xóa Nhiệm vụ này?",
-                "body": "{title} sẽ bị xóa vĩnh viễn. Các Ý tưởng và Công việc con vẫn được giữ lại, nhưng liên kết ngược của chúng tới Nhiệm vụ này sẽ bị mất. Không thể hoàn tác thao tác này.",
+                "body": "{title} sẽ bị xóa vĩnh viễn. Các Ý tưởng và Works con vẫn được giữ lại, nhưng liên kết ngược của chúng tới Nhiệm vụ này sẽ bị mất. Không thể hoàn tác thao tác này.",
                 "confirm": "Xóa Nhiệm vụ",
                 "cancel": "Hủy",
                 "deleting": "Đang xóa…",
@@ -4126,8 +4126,8 @@
                 },
                 "quickTips": {
                     "title": "Mẹo Nhanh",
-                    "tip1": "Tạo công việc đầu tiên bằng cách nhấp vào nút 'Tạo Công việc' trên bảng điều khiển.",
-                    "tip2": "Sử dụng trình tạo AI để tự động điền công việc của bạn với các mục liên quan.",
+                    "tip1": "Tạo Work đầu tiên bằng cách nhấp vào nút 'Tạo Work' trên bảng điều khiển.",
+                    "tip2": "Sử dụng trình tạo AI để tự động thêm các mục liên quan vào Work của bạn.",
                     "tip3": "Kết nối tài khoản GitHub của bạn để đồng bộ và triển khai các công việc của bạn dưới dạng kho lưu trữ.",
                     "tip4": "Nhấn ? bất cứ lúc nào để mở lại bảng Trợ giúp & Tài nguyên này."
                 },
@@ -12455,7 +12455,7 @@
             "welcomeSubtitle": "Hỏi về việc tạo Works, tạo nội dung hoặc sắp xếp dữ liệu của bạn.",
             "disclosure": "Bạn đang trò chuyện với trợ lý SI của Ever. Trợ lý có thể mắc lỗi. Chúng tôi lưu cuộc trò chuyện này cho đến khi bạn xóa.",
             "disclosureTemporary": "Bạn đang trò chuyện với trợ lý SI của Ever. Trợ lý có thể mắc lỗi. Cuộc trò chuyện này bị xóa cùng tài khoản tạm thời này.",
-            "welcomeMessage": "Chào! Tôi có thể giúp bạn tạo công việc bằng ngôn ngữ tự nhiên. Hỏi điều gì đó như \"Tạo công việc cho công cụ AI\" hoặc mô tả những gì bạn cần.",
+            "welcomeMessage": "Xin chào! Tôi có thể giúp bạn tạo Works bằng ngôn ngữ tự nhiên. Hãy thử nhập \"Tạo Work cho công cụ AI\" hoặc mô tả điều bạn cần.",
             "capabilities": {
                 "workCreation": "Tạo Work",
                 "workCreationDesc": "Xây dựng công việc từ mô tả ngôn ngữ tự nhiên",
@@ -12570,11 +12570,11 @@
             "historyDaysAgo": "{days} ngày trước",
             "suggestions": {
                 "s1": "Hiển thị công việc của tôi",
-                "s2": "Tạo công việc công cụ AI",
+                "s2": "Tạo Work cho công cụ AI",
                 "s3": "Kiểm tra kết nối git của tôi",
                 "s4": "Hiển thị thống kê của tôi"
             },
-            "feelingLucky": "Gợi ý một công việc để tạo",
+            "feelingLucky": "Gợi ý một Work để tạo",
             "errors": {
                 "unableToSend": "Không thể gửi tin nhắn"
             },
@@ -13764,7 +13764,7 @@
                 "source": "Nguồn",
                 "work": "Work",
                 "workNone": "Toàn tổ chức (không có Work)",
-                "workHint": "Chuyển cuộc họp đến một Công việc, hoặc để ở phạm vi toàn tổ chức.",
+                "workHint": "Gắn cuộc họp với một Work, hoặc để ở phạm vi toàn tổ chức.",
                 "sourceUrl": "Liên kết bản ghi hình (tùy chọn)",
                 "externalId": "ID cuộc họp của nhà cung cấp (tùy chọn)",
                 "externalIdHint": "Dùng để tránh trùng lặp khi trình kết nối đồng bộ cùng cuộc họp này về sau.",
@@ -13833,7 +13833,7 @@
                 "noParticipants": "Chưa ghi nhận người tham dự nào."
             },
             "edit": {
-                "hint": "Sửa thời gian, đổi tên cuộc họp, chỉnh danh sách người tham dự, liên kết bản ghi, hoặc chuyển sang một Công việc."
+                "hint": "Sửa thời gian, đổi tên cuộc họp, chỉnh danh sách người tham dự, liên kết với bản ghi âm hoặc ghi hình, hoặc chuyển cuộc họp sang một Work khác."
             },
             "fields": {
                 "title": "Tiêu đề",

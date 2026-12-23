@@ -3654,8 +3654,8 @@
                 "attach": "Ekle",
                 "detach": "Ayır",
                 "detachDialog": {
-                    "title": "Bu İş ayrılsın mı?",
-                    "body": "{title} bu Görevden kaldırılacak. İşin kendisine asla dokunulmaz — bu işlem yalnızca bağlantıyı kaldırır.",
+                    "title": "Bu Work ayrılsın mı?",
+                    "body": "{title} bu Görevden kaldırılacak. Work'ün kendisine asla dokunulmaz — bu işlem yalnızca bağlantıyı kaldırır.",
                     "confirm": "Work'ü Ayır",
                     "cancel": "İptal",
                     "detaching": "Ayrılıyor…",
@@ -3717,7 +3717,7 @@
             },
             "deleteDialog": {
                 "title": "Bu Görev silinsin mi?",
-                "body": "{title} kalıcı olarak silinecek. Alt Fikirler ve İşler korunur, ancak bu Göreve olan geri bağlantıları kopar. Bu işlem geri alınamaz.",
+                "body": "{title} kalıcı olarak silinecek. Alt Fikirler ve Works korunur, ancak bu Göreve olan geri bağlantıları kopar. Bu işlem geri alınamaz.",
                 "confirm": "Görevi Sil",
                 "cancel": "İptal",
                 "deleting": "Siliniyor…",
@@ -4126,8 +4126,8 @@
                 },
                 "quickTips": {
                     "title": "Hızlı İpuçları",
-                    "tip1": "Panodaki 'İş Oluştur' düğmesine tıklayarak ilk işinizi oluşturun.",
-                    "tip2": "İşinizi ilgili öğelerle otomatik olarak doldurmak için AI üretecisini kullanın.",
+                    "tip1": "Panodaki 'Work Oluştur' düğmesine tıklayarak ilk Work'ünüzü oluşturun.",
+                    "tip2": "Work'ünüzü ilgili öğelerle otomatik olarak doldurmak için AI üretecisini kullanın.",
                     "tip3": "İşlerinizi depolar olarak senkronize etmek ve dağıtmak için GitHub hesabınızı bağlayın.",
                     "tip4": "Bu Yardım ve Kaynaklar panelini yeniden açmak için istediğiniz zaman ? tuşuna basın."
                 },
@@ -12455,7 +12455,7 @@
             "welcomeSubtitle": "Works oluşturma, içerik üretme veya verilerinizi düzenleme hakkında sorun.",
             "disclosure": "Ever'ın SI asistanıyla sohbet ediyorsunuz. Hata yapabilir. Bu sohbeti siz silene kadar saklarız.",
             "disclosureTemporary": "Ever'ın SI asistanıyla sohbet ediyorsunuz. Hata yapabilir. Bu sohbet, bu geçici hesapla birlikte silinir.",
-            "welcomeMessage": "Merhaba! Doğal dil kullanarak işler oluşturmanıza yardımcı olabilirim. \"AI araçları için bir iş oluştur\" gibi bir şey sorun veya ihtiyacınızı tarif edin.",
+            "welcomeMessage": "Merhaba! Doğal dil kullanarak Works oluşturmanıza yardımcı olabilirim. \"AI araçları için bir Work oluştur\" gibi bir şey sorun veya ihtiyacınızı tarif edin.",
             "capabilities": {
                 "workCreation": "Work Oluşturma",
                 "workCreationDesc": "Doğal dil açıklamalarından işler oluşturun",
@@ -12570,11 +12570,11 @@
             "historyDaysAgo": "{days}g önce",
             "suggestions": {
                 "s1": "İşlerimi göster",
-                "s2": "AI araçları işi oluştur",
+                "s2": "AI araçları için bir Work oluştur",
                 "s3": "Git bağlantımı kontrol et",
                 "s4": "İstatistiklerimi göster"
             },
-            "feelingLucky": "Oluşturulacak bir iş öner",
+            "feelingLucky": "Oluşturulacak bir Work öner",
             "errors": {
                 "unableToSend": "Mesaj gönderilemedi"
             },
@@ -13764,7 +13764,7 @@
                 "source": "Kaynak",
                 "work": "Work",
                 "workNone": "Kuruluş genelinde (Work yok)",
-                "workHint": "Toplantıyı tek bir İşe yönlendirin veya kuruluş genelinde bırakın.",
+                "workHint": "Toplantıyı tek bir Work'e yönlendirin veya kuruluş genelinde bırakın.",
                 "sourceUrl": "Kayıt bağlantısı (isteğe bağlı)",
                 "externalId": "Sağlayıcıdaki toplantı kimliği (isteğe bağlı)",
                 "externalIdHint": "Aynı toplantı daha sonra bir bağlayıcıyla eşitlenirse yinelenmesini önlemek için kullanılır.",
@@ -13833,7 +13833,7 @@
                 "noParticipants": "Kayıtlı katılımcı yok."
             },
             "edit": {
-                "hint": "Saatleri düzeltin, toplantıyı yeniden adlandırın, katılımcı listesini düzenleyin, bir kayda bağlayın veya bir İşe yeniden yönlendirin."
+                "hint": "Saatleri düzeltin, toplantıyı yeniden adlandırın, katılımcı listesini düzenleyin, bir kayda bağlayın veya bir Work'e yeniden yönlendirin."
             },
             "fields": {
                 "title": "Başlık",
