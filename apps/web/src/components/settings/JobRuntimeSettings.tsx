@@ -8,7 +8,11 @@ import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
-import { JobRuntimeCredentialsForm, validateCredentialFields } from './JobRuntimeCredentialsForm';
+import {
+    JobRuntimeCredentialsForm,
+    useCredentialFieldList,
+    validateCredentialFields,
+} from './JobRuntimeCredentialsForm';
 import {
     JOB_RUNTIME_PROVIDER_MODE_BANNERS,
     PROVIDERS_WITHOUT_CREDENTIALS,
@@ -142,6 +146,7 @@ export function JobRuntimeSettings({
                 : [],
         [needsCredentials, providerHasCredentials, providerId, mode, credentialValues],
     );
+    const credentialFieldList = useCredentialFieldList(providerId);
 
     const applyConfig = (next: TenantJobRuntimeConfigResponse) => {
         setConfig(next);
@@ -167,9 +172,8 @@ export function JobRuntimeSettings({
             return;
         }
         if (missingRequiredFields.length > 0) {
-            toast.error(
-                t('messages.requiredFieldsMissing', { fields: missingRequiredFields.join(', ') }),
-            );
+            const fields = credentialFieldList(missingRequiredFields);
+            toast.error(t('messages.requiredFieldsMissing', { fields }));
             return;
         }
 

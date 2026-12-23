@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Eye, EyeOff, Lock, AlertCircle, Info } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -83,6 +83,23 @@ export function useCredentialFieldText(providerId: TenantJobRuntimeProviderId) {
             label: text(`${prefix}Label`, field.label),
             description: text(`${prefix}Helper`, field.description),
         };
+    };
+}
+
+/**
+ * The labels a person sees for the named credential fields of a provider, listed the way the
+ * page's language lists things.
+ */
+export function useCredentialFieldList(providerId: TenantJobRuntimeProviderId) {
+    const fieldText = useCredentialFieldText(providerId);
+    const locale = useLocale();
+
+    return (names: readonly string[]): string => {
+        const fields = JOB_RUNTIME_CREDENTIAL_SCHEMAS[providerId] ?? [];
+        const named = fields.filter((field) => names.includes(field.name));
+        const labels = named.map((field) => fieldText(field).label);
+        const list = new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' });
+        return list.format(labels);
     };
 }
 

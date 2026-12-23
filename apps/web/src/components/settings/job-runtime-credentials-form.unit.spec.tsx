@@ -1,12 +1,16 @@
 import type { ReactNode } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import en from '../../../messages/en.json';
 import { localeMessages } from '@/lib/__tests__/locale-messages';
-import type { TenantJobRuntimeProviderId } from '@/lib/api/tenant-job-runtime';
-import { JobRuntimeCredentialsForm } from './JobRuntimeCredentialsForm';
+import type {
+    TenantJobRuntimeConfigResponse,
+    TenantJobRuntimeProviderId,
+} from '@/lib/api/tenant-job-runtime';
+import { JobRuntimeCredentialsForm, useCredentialFieldList } from './JobRuntimeCredentialsForm';
+import { JobRuntimeSettings } from './JobRuntimeSettings';
 import {
     JOB_RUNTIME_CREDENTIAL_SCHEMAS,
     JOB_RUNTIME_PROVIDER_MODE_BANNERS,
@@ -19,6 +23,16 @@ import {
  */
 
 vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
+
+const { toastError } = vi.hoisted(() => ({ toastError: vi.fn() }));
+
+vi.mock('sonner', () => ({ toast: { error: toastError, success: vi.fn() } }));
+vi.mock('@/app/actions/settings/job-runtime', () => ({
+    forceInvalidateJobRuntimeAction: vi.fn(),
+    revertJobRuntimeToInheritAction: vi.fn(),
+    rotateJobRuntimeAction: vi.fn(),
+    upsertJobRuntimeConfigAction: vi.fn(),
+}));
 
 type Messages = Record<string, unknown>;
 
@@ -60,8 +74,27 @@ function renderForm(providerId: TenantJobRuntimeProviderId, messages: Messages, 
     return render(withLocale(form, locale, messages));
 }
 
+function savedConfig(
+    providerId: TenantJobRuntimeProviderId,
+    mode: TenantJobRuntimeConfigResponse['mode'],
+): TenantJobRuntimeConfigResponse {
+    return {
+        tenantId: 'tenant-1',
+        providerId,
+        mode,
+        hasCredentials: false,
+        credentialsSecretRefRedacted: null,
+        credentialVersion: null,
+        enabled: true,
+        createdBy: null,
+        createdAt: null,
+        updatedAt: null,
+    };
+}
+
 afterEach(() => {
     vi.restoreAllMocks();
+    toastError.mockClear();
 });
 
 describe('Job runtime credentials form', () => {
@@ -140,5 +173,39 @@ describe('Job runtime credentials form', () => {
 
         expect(screen.getByText('Redis URL')).toBeTruthy();
         expect(screen.getByText('Queue prefix')).toBeTruthy();
+    });
+});
+
+describe('Missing credential fields', () => {
+    it.each([
+        ['de', 'Persönliches Zugriffstoken (PAT) und Projektreferenz'],
+        ['ja', '個人アクセストークン (PAT)、プロジェクト参照'],
+    ])('lists the labels a person sees in %s', (locale, expected) => {
+        const messages = localeMessages(locale);
+        const wrapper = ({ children }: { children: ReactNode }) =>
+            withLocale(children, locale, messages);
+        const { result } = renderHook(() => useCredentialFieldList('trigger'), { wrapper });
+
+        expect(result.current(['accessToken', 'projectRef'])).toBe(expected);
+    });
+
+    it('names the empty fields by their German labels when saving', async () => {
+        const user = userEvent.setup();
+        const config = savedConfig('trigger', 'byo');
+        const page = (
+            <JobRuntimeSettings
+                initialConfig={config}
+                availableProviders={['trigger']}
+                loadError={null}
+            />
+        );
+        render(withLocale(page, 'de', localeMessages('de')));
+
+        await user.type(screen.getByLabelText('Geheimnis-Verweis'), 'vault://example/runtime');
+        await user.click(screen.getByRole('button', { name: 'Speichern' }));
+
+        expect(toastError).toHaveBeenCalledWith(
+            'Erforderliche Felder der Anmeldedaten sind leer: Persönliches Zugriffstoken (PAT), Geheimer Projektschlüssel und Projektreferenz',
+        );
     });
 });
