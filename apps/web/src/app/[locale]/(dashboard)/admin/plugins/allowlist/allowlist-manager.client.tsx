@@ -191,14 +191,14 @@ export function AllowlistManager({ initial }: Props) {
                 </div>
             ) : null}
 
-            <table className="w-full divide-y divide-gray-200 text-left text-sm dark:divide-gray-700">
+            <table className="w-full divide-y divide-gray-200 text-start text-sm dark:divide-gray-700">
                 <thead className="text-xs uppercase text-gray-500 dark:text-gray-400">
                     <tr>
                         <th className="py-2">{t('package')}</th>
                         <th className="py-2">{t('versionRange')}</th>
                         <th className="py-2">{t('source')}</th>
                         <th className="py-2">{t('enabled')}</th>
-                        <th className="py-2 text-right">{t('actions')}</th>
+                        <th className="py-2 text-end">{t('actions')}</th>
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -228,7 +228,7 @@ export function AllowlistManager({ initial }: Props) {
                                         {row.enabled ? t('enabled') : t('disabled')}
                                     </button>
                                 </td>
-                                <td className="py-2 text-right">
+                                <td className="py-2 text-end">
                                     <button
                                         type="button"
                                         onClick={() => remove(row)}

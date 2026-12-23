@@ -2928,8 +2928,8 @@
                 "workPlaceholder": "Work を選択…",
                 "workHint": "任意。ファイルは Work にスコープされたタスクにのみ添付できます。",
                 "workScopedTask": "Work にスコープされたタスク",
-                "missionScopedTask": "Mission にスコープされたタスク",
-                "ideaScopedTask": "Idea にスコープされたタスク",
+                "missionScopedTask": "ミッションに限定したタスク",
+                "ideaScopedTask": "アイデアに限定したタスク",
                 "prefillPromptNotice": "このフォームは URL リンクから事前入力されました。タスクを作成する前に内容を確認してください。",
                 "prefillTemplateNotice": "テンプレート <name>{slug}</name> から事前入力されました。タスクを作成する前に内容を確認してください。",
                 "priorityP0": "P0 — 緊急",
@@ -4402,18 +4402,18 @@
             "newPage": {
                 "link": "手動で作成",
                 "or": "または",
-                "title": "新しい Idea",
-                "subtitle": "自分の Idea を書きましょう。作成したい Work を説明してください — その後、ビルドのキューに追加できます。",
+                "title": "新しいアイデア",
+                "subtitle": "自分のアイデアを書きましょう。作成したい Work を説明してください。その後、ビルドのキューに追加できます。",
                 "nameLabel": "タイトル",
                 "namePlaceholder": "任意 — 空欄にすると説明から自動生成されます",
                 "descriptionLabel": "説明",
-                "descriptionPlaceholder": "この Idea が形になる Work を説明してください — 例:「オープンソースの AI エージェントフレームワークを、フレームワークの種類とライセンスごとに整理した厳選ディレクトリ。」",
+                "descriptionPlaceholder": "このアイデアから作る Work を説明してください。例:「オープンソースの AI エージェントフレームワークを、フレームワークの種類とライセンスごとに整理した厳選ディレクトリ。」",
                 "descriptionHint": "10 文字以上。",
                 "cancel": "キャンセル",
-                "create": "Idea を作成",
+                "create": "アイデアを作成",
                 "creating": "作成中…",
                 "minLength": "説明は 10 文字以上で入力してください。",
-                "error": "Idea を作成できませんでした。もう一度お試しください。"
+                "error": "アイデアを作成できませんでした。もう一度お試しください。"
             },
             "linkedWorks": {
                 "title": "関連する Works",
@@ -4741,7 +4741,7 @@
             }
         },
         "activity": {
-            "title": "アクティビティログ",
+            "title": "アクティビティ",
             "subtitle": "Works 全体のすべての操作を追跡",
             "viewToggle": {
                 "log": "ログ",
@@ -8820,7 +8820,7 @@
                 "requiredInfo": "必須情報",
                 "updateConfiguration": "構成の更新",
                 "promptRequired": "プロンプトが必要です",
-                "unconfiguredProviders": "{providers} が設定されていません。生成前に Settings → Plugins を訪れて設定してください。",
+                "unconfiguredProviders": "{providers} が設定されていません。生成前に 設定 → プラグイン を訪れて設定してください。",
                 "operationStartedSuccessfully": "操作が正常に開始されました",
                 "failedToStartOperation": "操作の開始に失敗しました",
                 "templateSwitched": "テンプレートを変更しました。新しいテンプレートで続けるには、生成をもう一度開始してください。",
@@ -8943,7 +8943,7 @@
                 "useWorkDefault": "Work の既定を使用",
                 "default": "既定",
                 "notConfigured": "未設定",
-                "notConfiguredTooltip": "このプロバイダは設定が必要です。Settings → Plugins を訪れて設定してください。",
+                "notConfiguredTooltip": "このプロバイダは設定が必要です。設定 → プラグイン を訪れて設定してください。",
                 "changeModels": "変更",
                 "jsonObjectError": "値は JSON オブジェクトである必要があります",
                 "invalidJsonError": "無効な JSON 形式"
@@ -11740,7 +11740,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "デプロイ",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -12799,7 +12799,7 @@
             },
             "fields": {
                 "title": "タイトル",
-                "titlePlaceholder": "例: Stripe の月間収入 {amount}",
+                "titlePlaceholder": "例: Stripe で月 {amount}",
                 "description": "説明",
                 "descriptionPlaceholder": "このゴールの補足情報（任意）",
                 "goalKind": "ゴールの種類",
@@ -15720,7 +15720,7 @@
             "resetPassword": "パスワードをリセット",
             "authError": "認証エラー",
             "dashboard": "ダッシュボード",
-            "activity": "アクティビティログ",
+            "activity": "アクティビティ",
             "works": "Works",
             "newWork": "新規 Work",
             "work": "Work",

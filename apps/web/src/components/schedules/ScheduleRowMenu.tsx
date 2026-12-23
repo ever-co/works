@@ -216,7 +216,7 @@ export function ScheduleRowMenu({
                 className="items-start gap-2 text-xs"
             >
                 <span className="mt-0.5 shrink-0">{icon}</span>
-                <span className="flex flex-col items-start text-left">
+                <span className="flex flex-col items-start text-start">
                     <span data-testid={`schedule-control-${control}`}>{label}</span>
                     {reason && (
                         <span

@@ -44,7 +44,7 @@ export function PaletteRow({ row, onActivate }: PaletteRowProps) {
                 aria-hidden="true"
             />
             <span className="min-w-0 flex-1">
-                <span dir={directionOfText(row.title)} className="block truncate">
+                <span dir={directionOfText(row.name ?? row.title)} className="block truncate">
                     {row.title}
                 </span>
                 {row.subtitle ? (

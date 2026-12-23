@@ -38,6 +38,7 @@ import {
     type MemoryFilters,
     type MemoryResponse,
 } from '@/lib/api/memory-types';
+import { directionOfText } from '@/lib/utils/bidi';
 import { TextArrow } from '@/components/ui/text-arrow';
 
 interface MemoryShellProps {
@@ -461,7 +462,7 @@ export function MemoryShell({
                     {/* Search */}
                     <div className="relative">
                         <Search
-                            className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark pointer-events-none"
+                            className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark pointer-events-none"
                             strokeWidth={1.5}
                         />
                         <input
@@ -471,7 +472,7 @@ export function MemoryShell({
                             onChange={(e) => setQuery(e.target.value)}
                             placeholder={t('searchPlaceholder')}
                             className={cn(
-                                'w-full text-sm rounded-lg transition-colors outline-none pl-9 pr-9 py-2.5',
+                                'w-full text-sm rounded-lg transition-colors outline-none ps-9 pe-9 py-2.5',
                                 'bg-card dark:bg-card-primary-dark',
                                 'border border-card-border dark:border-white/9',
                                 'text-text dark:text-text-dark placeholder-text-muted dark:placeholder-text-muted-dark',
@@ -480,7 +481,7 @@ export function MemoryShell({
                         />
                         {isLoading && (
                             <Loader2
-                                className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark animate-spin"
+                                className="absolute end-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted dark:text-text-muted-dark animate-spin"
                                 strokeWidth={1.5}
                             />
                         )}
@@ -752,6 +753,7 @@ function FacetRow({
             <div className="flex items-center gap-1.5 flex-wrap">
                 {facets.map((facet) => {
                     const isActive = selected.includes(facet.value);
+                    const facetLabel = renderLabel?.(facet.label) ?? facet.label;
                     return (
                         <button
                             key={facet.value}
@@ -766,8 +768,11 @@ function FacetRow({
                                     : 'bg-card dark:bg-card-primary-dark border-card-border dark:border-white/9 text-text dark:text-text-secondary-dark/80 hover:border-border-secondary dark:hover:border-white/20',
                             )}
                         >
-                            <span className="truncate max-w-[12rem]">
-                                {renderLabel ? renderLabel(facet.label) : facet.label}
+                            <span
+                                dir={directionOfText(facetLabel)}
+                                className="truncate max-w-[12rem]"
+                            >
+                                {facetLabel}
                             </span>
                             <span
                                 className={cn(

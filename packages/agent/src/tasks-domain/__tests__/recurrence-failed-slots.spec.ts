@@ -139,6 +139,23 @@ describe('a template at its open-instance limit — node-side failed instances',
         );
     });
 
+    it('names the freed Task by its own title on the activity row', async () => {
+        const h = harness({ errorMessage: NO_INSTALLATION, endedHoursAgo: 30 });
+        h.instance.title = 'Quality loop, 30 November';
+        await h.service.dispatchDue(50, NOW);
+
+        expect(h.activityLog.log).toHaveBeenCalledWith(
+            expect.objectContaining({
+                actionType: ActivityActionType.TASK_TRANSITIONED,
+                details: expect.objectContaining({
+                    reason: 'failed-run-slot-freed',
+                    title: 'Quality loop, 30 November',
+                    resourceId: 'inst-1',
+                }),
+            }),
+        );
+    });
+
     it('a revoked-token instance older than 24 h no longer blocks the fire', async () => {
         const h = harness({ errorMessage: REVOKED, endedHoursAgo: 25 });
         const summary = await h.service.dispatchDue(50, NOW);

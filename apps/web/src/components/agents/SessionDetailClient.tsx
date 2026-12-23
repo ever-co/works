@@ -433,7 +433,7 @@ export function SessionDetailClient({
                     ) : (
                         <RefreshCw className="w-3.5 h-3.5" aria-hidden />
                     )}
-                    <span className="ml-1">{td('refresh')}</span>
+                    <span className="ms-1">{td('refresh')}</span>
                 </Button>
             </div>
 
@@ -555,7 +555,7 @@ export function SessionDetailClient({
                             data-testid="session-timeline-load-more"
                         >
                             {loadingMore && (
-                                <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" aria-hidden />
+                                <Loader2 className="w-3.5 h-3.5 animate-spin me-1" aria-hidden />
                             )}
                             {td('loadMore')}
                         </Button>
@@ -591,7 +591,7 @@ export function SessionDetailClient({
                             data-testid="session-detail-steer-send"
                         >
                             {steerBusy && (
-                                <Loader2 className="w-3.5 h-3.5 animate-spin mr-1" aria-hidden />
+                                <Loader2 className="w-3.5 h-3.5 animate-spin me-1" aria-hidden />
                             )}
                             {td('steerSend')}
                         </Button>

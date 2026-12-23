@@ -47,7 +47,7 @@ export function Toggler({
                 onClick={onClickOne}
                 aria-label={firstBtnLabel}
                 className={cn(
-                    'flex flex-row justify-center items-center p-1 w-6 h-6 rounded-full ml-[-2px]',
+                    'flex flex-row justify-center items-center p-1 w-6 h-6 rounded-full ms-[-2px]',
                     'bg-white shadow-sm dark:bg-transparent dark:shadow-none',
                     firstBtnClassName,
                 )}
@@ -60,7 +60,7 @@ export function Toggler({
                 onClick={onClickTwo}
                 aria-label={secondBtnLabel}
                 className={cn(
-                    'flex flex-row justify-center items-center p-1 w-6 h-6 rounded-full mr-[-2px]',
+                    'flex flex-row justify-center items-center p-1 w-6 h-6 rounded-full me-[-2px]',
                     'dark:bg-toggle-dark',
                     secondBtnClassName,
                 )}
@@ -86,10 +86,10 @@ export function ThemeToggle({ className }: IClassName) {
                 )}
                 aria-hidden="true"
             >
-                <div className="flex flex-row justify-center items-center p-1 w-6 h-6 rounded-full ml-[-2px] bg-white shadow-sm dark:bg-transparent dark:shadow-none">
+                <div className="flex flex-row justify-center items-center p-1 w-6 h-6 rounded-full ms-[-2px] bg-white shadow-sm dark:bg-transparent dark:shadow-none">
                     <Sun className="h-4 w-4 text-brand-indigo" />
                 </div>
-                <div className="flex flex-row justify-center items-center p-1 w-6 h-6 rounded-full mr-[-2px] dark:bg-toggle-dark">
+                <div className="flex flex-row justify-center items-center p-1 w-6 h-6 rounded-full me-[-2px] dark:bg-toggle-dark">
                     <Moon className="h-4 w-4" />
                 </div>
             </div>

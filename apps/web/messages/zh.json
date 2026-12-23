@@ -12799,7 +12799,7 @@
             },
             "fields": {
                 "title": "标题",
-                "titlePlaceholder": "例如：Stripe 月收入达到 {amount}",
+                "titlePlaceholder": "例如：Stripe 月收入 {amount}",
                 "description": "描述",
                 "descriptionPlaceholder": "此目标的补充说明（可选）",
                 "goalKind": "目标类型",

@@ -250,7 +250,7 @@ export function ComposioConnectionsPanel({ callbackUrl }: ComposioConnectionsPan
                                             t('waiting')
                                         ) : (
                                             <>
-                                                <ExternalLink className="w-3.5 h-3.5 mr-1.5" />
+                                                <ExternalLink className="w-3.5 h-3.5 me-1.5" />
                                                 {isActive ? t('reconnect') : t('connect')}
                                             </>
                                         )}

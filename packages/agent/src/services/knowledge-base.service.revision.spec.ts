@@ -172,6 +172,16 @@ describe('KnowledgeBaseService — knowledge library revisions and archive', () 
             );
         });
 
+        it('names a renamed document by its new title on the activity row', async () => {
+            await update({ title: 'Refunds' });
+            expect(activityLog.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.KB_DOCUMENT_UPDATED,
+                    details: expect.objectContaining({ title: 'Refunds' }),
+                }),
+            );
+        });
+
         it('writes the content, fingerprint and next revision in ONE update guarded by the revision it read', async () => {
             docRepo.findById.mockResolvedValue(buildDocument());
             await service.updateDocument(WORK_ID, DOC_ID, USER_ID, {
@@ -415,7 +425,10 @@ describe('KnowledgeBaseService — knowledge library revisions and archive', () 
             expect(patch.archivedById).toBe(USER_ID);
             expect(patch.metadata).toEqual({ body: BODY, archivedFromFolderId: FOLDER_ID });
             expect(activityLog.log).toHaveBeenCalledWith(
-                expect.objectContaining({ actionType: ActivityActionType.KB_DOCUMENT_ARCHIVED }),
+                expect.objectContaining({
+                    actionType: ActivityActionType.KB_DOCUMENT_ARCHIVED,
+                    details: expect.objectContaining({ title: 'Refund policy' }),
+                }),
             );
         });
 
@@ -486,7 +499,10 @@ describe('KnowledgeBaseService — knowledge library revisions and archive', () 
             expect(result.restoredToUnfiled).toBe(false);
             expect(result.changed).toBe(true);
             expect(activityLog.log).toHaveBeenCalledWith(
-                expect.objectContaining({ actionType: ActivityActionType.KB_DOCUMENT_UNARCHIVED }),
+                expect.objectContaining({
+                    actionType: ActivityActionType.KB_DOCUMENT_UNARCHIVED,
+                    details: expect.objectContaining({ title: 'Refund policy' }),
+                }),
             );
         });
 

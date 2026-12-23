@@ -278,7 +278,7 @@ export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListPr
                                         }}
                                         onClick={() => setOpenBuild(build)}
                                         aria-label={t('openDetails', { number: build.number })}
-                                        className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 rounded text-left text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                        className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 rounded text-start text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                     >
                                         <AppBuildStatusChip status={build.status} />
                                         <span className="font-medium text-text dark:text-text-dark">

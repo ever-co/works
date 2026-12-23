@@ -700,7 +700,7 @@
                 "skippedNoSeat": "요금제의 좌석이 부족합니다",
                 "pending": "시도하지 않음",
                 "working": "설정 중…",
-                "binding": "기술 연결 중…"
+                "binding": "스킬 연결 중…"
             },
             "failures": {
                 "nameUnavailable": "사용할 수 있는 이름을 찾지 못했습니다",
@@ -714,7 +714,7 @@
             "title": "에이전트를 소개합니다",
             "reportsTo": "보고 대상: {name}",
             "everyoneReportsTo": "아래의 모든 에이전트는 {name}에게 보고합니다.",
-            "skills": "기술: {list}",
+            "skills": "스킬: {list}",
             "guardrailNotice": "스스로 행동하는 에이전트는 없습니다. 에이전트가 제안하면 사용자가 승인합니다.",
             "gotIt": "확인"
         },
@@ -817,7 +817,7 @@
                 "created": "생성됨",
                 "createdToast": "에이전트를 생성했습니다. 에이전트 메뉴에서 확인할 수 있습니다.",
                 "createFailed": "에이전트를 생성하지 못했습니다. 다시 시도하세요.",
-                "skillsTitle": "함께 쓰기 좋은 기술",
+                "skillsTitle": "함께 쓰기 좋은 스킬",
                 "seedAll": "내 스타터 에이전트 설정",
                 "seeding": "설정 중…",
                 "seedDone": "스타터 에이전트 {count}개를 설정했습니다. 에이전트 메뉴에서 확인할 수 있습니다.",
@@ -1935,7 +1935,7 @@
                 "dashboard": "대시보드",
                 "activity": "활동",
                 "instructions": "지시사항",
-                "skills": "기술",
+                "skills": "스킬",
                 "budgets": "예산",
                 "settings": "설정",
                 "terminal": "터미널",
@@ -2123,7 +2123,7 @@
                     "heartbeatCadencePlaceholder": "manual 또는 cron 표현식",
                     "customCadence": "cron 표현식 입력…",
                     "idleBehavior": "유휴 시 동작",
-                    "skillContextTokens": "기술 컨텍스트 토큰 수",
+                    "skillContextTokens": "스킬 컨텍스트 토큰 수",
                     "pauseAfterFailures": "일시중지까지의 실패 횟수",
                     "permissions": "권한",
                     "permissionsHint": "이 에이전트가 스스로 할 수 있는 일을 정하세요.",
@@ -2380,7 +2380,7 @@
             },
             "capabilities": {
                 "title": "기능",
-                "subtitle": "이 에이전트가 할 수 있는 일 — 도구, 기술, 초기화 스크립트.",
+                "subtitle": "이 에이전트가 할 수 있는 일 — 도구, 스킬, 초기화 스크립트.",
                 "tools": {
                     "title": "에이전트 도구",
                     "description": "이 에이전트의 도구별 접근 권한입니다. 더 구체적인 범위는 상위 범위가 허용한 것을 좁힐 수만 있습니다. 도구를 전환하면 에이전트 수준의 제한이 기록되어 이 에이전트의 거부 목록이, 허용 목록이 설정되어 있다면 그 목록이 갱신됩니다. 상위 범위에서 거부된 도구는 이 페이지에서 다시 활성화할 수 없습니다.",
@@ -2400,12 +2400,12 @@
                     "edit": "설정에서 편집"
                 },
                 "skills": {
-                    "title": "기술",
-                    "description": "이 에이전트에 직접 연결된 기술입니다. 상속된 연결은 상위 범위에서 오며 그곳에서 관리합니다.",
-                    "attachPlaceholder": "기술 연결…",
+                    "title": "스킬",
+                    "description": "이 에이전트에 직접 연결된 스킬입니다. 상속된 연결은 상위 범위에서 오며 그곳에서 관리합니다.",
+                    "attachPlaceholder": "스킬 연결…",
                     "installAndAttach": "설치 후 연결",
                     "inherited": "상속됨",
-                    "empty": "아직 연결된 기술이 없습니다."
+                    "empty": "아직 연결된 스킬이 없습니다."
                 },
                 "mcp": {
                     "title": "MCP 연결",
@@ -2501,8 +2501,8 @@
             "subTabsLabel": "에이전트 섹션",
             "agentsChartCta": "에이전트 조직도",
             "skillsBlock": {
-                "title": "기술",
-                "subtitle": "에이전트가 사용할 수 있는 기술입니다. 설치된 기술, 카탈로그에 있는 기술, 직접 작성한 사용자 지정 기술이 포함됩니다."
+                "title": "스킬",
+                "subtitle": "에이전트가 사용할 수 있는 스킬입니다. 설치된 스킬, 카탈로그에 있는 스킬, 직접 작성한 사용자 지정 스킬이 포함됩니다."
             },
             "overview": {
                 "noTitle": "설정된 직함 없음",
@@ -2524,7 +2524,7 @@
             "permissions": {
                 "canCreateAgents": "에이전트 생성",
                 "canAssignTasks": "작업 할당",
-                "canEditSkills": "기술 편집",
+                "canEditSkills": "스킬 편집",
                 "canEditAgentFiles": "지시사항 편집",
                 "canSpend": "예산 사용",
                 "canCommitToRepo": "저장소에 커밋",
@@ -2637,9 +2637,9 @@
                 }
             },
             "skillBindings": {
-                "title": "기술",
+                "title": "스킬",
                 "count": "{count, plural, other {활성 연결 #개}}",
-                "empty": "아직 연결된 기술이 없습니다. 기술 세부 정보 페이지에서 이 에이전트에 기술을 연결하세요.",
+                "empty": "아직 연결된 스킬이 없습니다. 스킬 세부 정보 페이지에서 이 에이전트에 스킬을 연결하세요.",
                 "priority": "우선순위 {priority}",
                 "binding": "연결 대상: {target}",
                 "removeTitle": "연결 제거",
@@ -2834,7 +2834,7 @@
             "subtitle": "사람 또는 에이전트에게 할당된 추적 가능한 작업 항목입니다.",
             "empty": {
                 "title": "아직 작업이 없습니다.",
-                "subtitle": "작업은 에이전트/기술/작업 롤아웃의 후반 단계에서 제공됩니다. 페이지는 사이드바 네비게이션 경로가 해결되도록 예약되어 있습니다."
+                "subtitle": "작업은 에이전트/스킬/작업 롤아웃의 후반 단계에서 제공됩니다. 페이지는 사이드바 네비게이션 경로가 해결되도록 예약되어 있습니다."
             },
             "scopedSection": {
                 "addExisting": "기존 작업 추가",
@@ -2928,8 +2928,8 @@
                 "workPlaceholder": "Work 선택…",
                 "workHint": "선택 사항입니다. 파일은 Work 범위 작업에만 첨부할 수 있습니다.",
                 "workScopedTask": "Work 범위 작업",
-                "missionScopedTask": "Mission 범위 작업",
-                "ideaScopedTask": "Idea 범위 작업",
+                "missionScopedTask": "미션 범위 작업",
+                "ideaScopedTask": "아이디어 범위 작업",
                 "prefillPromptNotice": "이 양식은 URL 링크에서 미리 채워졌습니다. 작업을 만들기 전에 내용을 확인하세요.",
                 "prefillTemplateNotice": "템플릿 <name>{slug}</name>에서 미리 채워졌습니다. 작업을 만들기 전에 내용을 확인하세요.",
                 "priorityP0": "P0 — 긴급",
@@ -3002,7 +3002,7 @@
                 "created": "생성일",
                 "updated": "수정일",
                 "scopeWork": "Work",
-                "scopeMission": "임무",
+                "scopeMission": "미션",
                 "scopeIdea": "아이디어",
                 "delete": {
                     "action": "삭제",
@@ -3041,14 +3041,14 @@
                 "attachmentAttachAs": "첨부 유형",
                 "attachmentRoleInitial": "입력",
                 "attachmentRoleResult": "결과",
-                "missionNone": "임무 없음",
-                "missionPlaceholder": "임무 선택…",
-                "missionUpdateError": "임무를 업데이트하지 못했습니다",
+                "missionNone": "미션 없음",
+                "missionPlaceholder": "미션 선택…",
+                "missionUpdateError": "미션을 업데이트하지 못했습니다",
                 "ideaNone": "아이디어 없음",
                 "ideaPlaceholder": "아이디어 선택…",
                 "ideaUpdateError": "아이디어를 업데이트하지 못했습니다",
                 "openWork": "이 Work 열기",
-                "openMission": "이 임무 열기",
+                "openMission": "이 미션 열기",
                 "openIdea": "이 아이디어 열기",
                 "openAgent": "이 에이전트 열기",
                 "extraRepos": "추가 저장소",
@@ -3587,14 +3587,14 @@
             }
         },
         "skillsPage": {
-            "title": "기술",
+            "title": "스킬",
             "subtitle": "재사용 가능하고 버전 관리된 지시사항입니다. 관련 시점에 에이전트가 실행 중에 가져올 수 있습니다.",
             "empty": {
-                "title": "아직 기술이 없습니다.",
-                "subtitle": "카탈로그에서 설치하거나 워크스페이스용 사용자 지정 기술을 만드세요."
+                "title": "아직 스킬이 없습니다.",
+                "subtitle": "카탈로그에서 설치하거나 워크스페이스용 사용자 지정 스킬을 만드세요."
             },
             "list": {
-                "newSkill": "새 기술",
+                "newSkill": "새 스킬",
                 "filter": {
                     "scope": "범위",
                     "all": "전체"
@@ -3604,7 +3604,7 @@
             "detail": {
                 "instructions": "지시사항",
                 "bindings": "바인딩",
-                "bindingHelper": "이 기술을 에이전트, 미션, 아이디어 또는 Work에 바인딩하세요. 우선순위 1 = 가장 높은 우선순위.",
+                "bindingHelper": "이 스킬을 에이전트, 미션, 아이디어 또는 Work에 바인딩하세요. 우선순위 1 = 가장 높은 우선순위.",
                 "addBinding": "+ 바인딩 추가",
                 "removeBinding": "제거",
                 "targetType": "바인딩 대상",
@@ -3614,14 +3614,14 @@
                 "idea": "아이디어",
                 "work": "Work",
                 "tenant": "워크스페이스",
-                "backToSkills": "기술로 돌아가기",
+                "backToSkills": "스킬로 돌아가기",
                 "body": {
                     "write": "작성",
                     "preview": "미리 보기",
                     "saving": "저장 중…",
                     "saved": "저장됨",
                     "saveFailed": "저장 실패",
-                    "placeholder": "# 이 기술이 하는 일\n\n이 기술을 실행에 가져왔을 때 에이전트가 따라야 할 단계, 규칙, 예시를 설명하세요.",
+                    "placeholder": "# 이 스킬이 하는 일\n\n이 스킬을 실행에 가져왔을 때 에이전트가 따라야 할 단계, 규칙, 예시를 설명하세요.",
                     "emptyPreview": "아직 미리 볼 내용이 없습니다. 여기를 클릭하여 작성을 시작하세요.",
                     "clickToEdit": "클릭하여 편집",
                     "markdownHint": "표와 작업 목록을 포함한 Markdown(GFM)을 지원합니다.",
@@ -3629,7 +3629,7 @@
                     "characters": "{count, plural, other {문자 #개}}"
                 },
                 "addBindingTitle": "바인딩 추가",
-                "noBindings": "아직 바인딩이 없습니다. 아래에서 이 기술을 대상에 연결하세요.",
+                "noBindings": "아직 바인딩이 없습니다. 아래에서 이 스킬을 대상에 연결하세요.",
                 "target": "대상",
                 "picker": {
                     "searchPlaceholder": "이름으로 검색…",
@@ -3645,7 +3645,7 @@
                 "adding": "추가 중…",
                 "invocation": {
                     "title": "호출 슬러그",
-                    "helper": "이 기술에 슬래시 명령을 지정하세요. 채팅 메시지 맨 앞에 입력하면 기술의 전체 지시사항이 해당 턴에 삽입됩니다.",
+                    "helper": "이 스킬에 슬래시 명령을 지정하세요. 채팅 메시지 맨 앞에 입력하면 스킬의 전체 지시사항이 해당 턴에 삽입됩니다.",
                     "placeholder": "plan",
                     "save": "저장",
                     "saving": "저장 중…",
@@ -3663,7 +3663,7 @@
                     "remove": "파일 제거",
                     "kindLabel": "종류",
                     "kindAuto": "자동 (확장자 기준)",
-                    "limits": "파일당 최대 2 MB, 기술당 최대 20개 파일",
+                    "limits": "파일당 최대 2 MB, 스킬당 최대 20개 파일",
                     "kind": {
                         "script": "스크립트",
                         "reference": "참조 문서",
@@ -3685,32 +3685,32 @@
                 "unbindFailed": "바인딩을 해제하지 못했습니다"
             },
             "tabs": {
-                "label": "기술 섹션",
+                "label": "스킬 섹션",
                 "installed": "설치됨",
                 "available": "사용 가능",
                 "custom": "사용자 지정"
             },
             "search": {
-                "label": "기술 검색",
-                "placeholder": "제목, 슬러그 또는 설명으로 기술 검색",
+                "label": "스킬 검색",
+                "placeholder": "제목, 슬러그 또는 설명으로 스킬 검색",
                 "submit": "검색",
                 "clear": "지우기"
             },
             "errors": {
-                "installed": "설치된 기술을 불러오지 못했습니다. 페이지를 새로 고쳐 보세요.",
-                "catalog": "기술 카탈로그를 불러오지 못했습니다. 설치된 기술과 사용자 지정 기술은 계속 사용할 수 있습니다."
+                "installed": "설치된 스킬을 불러오지 못했습니다. 페이지를 새로 고쳐 보세요.",
+                "catalog": "스킬 카탈로그를 불러오지 못했습니다. 설치된 스킬과 사용자 지정 스킬은 계속 사용할 수 있습니다."
             },
             "catalog": {
-                "emptyTitle": "카탈로그에 사용 가능한 기술이 없습니다.",
-                "emptySubtitle": "기술 제공 플러그인을 활성화하거나 검색 조건을 조정하세요.",
+                "emptyTitle": "카탈로그에 사용 가능한 스킬이 없습니다.",
+                "emptySubtitle": "스킬 제공 플러그인을 활성화하거나 검색 조건을 조정하세요.",
                 "install": "설치",
                 "installing": "설치 중...",
                 "installed": "설치됨",
                 "installFailed": "설치 실패"
             },
             "custom": {
-                "summary": "{count, plural, =0 {직접 작성한 기술이 아직 없습니다.} other {직접 작성한 기술 #개.}}",
-                "new": "새 기술",
+                "summary": "{count, plural, =0 {직접 작성한 스킬이 아직 없습니다.} other {직접 작성한 스킬 #개.}}",
+                "new": "새 스킬",
                 "formTitle": "New custom Skill",
                 "title": "Title",
                 "titlePlaceholder": "e.g. Code review checklist",
@@ -3732,10 +3732,10 @@
                 "next": "다음"
             },
             "newPage": {
-                "title": "새 기술",
+                "title": "새 스킬",
                 "templateStepTitle": "템플릿으로 시작하기 (선택 사항)",
                 "startFromScratch": "처음부터 시작하기",
-                "scopeStepTitle": "이 기술을 어디에 둘까요?",
+                "scopeStepTitle": "이 스킬을 어디에 둘까요?",
                 "scopeTenantLabel": "워크스페이스",
                 "scopeTenantDesc": "워크스페이스 전체에서 사용할 수 있습니다.",
                 "scopeMissionDesc": "범위가 하나의 미션으로 한정됩니다.",
@@ -3751,28 +3751,28 @@
                 "pickParentHint": "계속하려면 {scope} 항목을 선택하거나 워크스페이스 범위를 선택하세요.",
                 "nextDisabledReason": "계속하려면 상위 항목을 선택하세요",
                 "scopeSuffix": "범위:",
-                "detailsStepTitle": "기술 설명",
+                "detailsStepTitle": "스킬 설명",
                 "titleLabel": "제목",
                 "titlePlaceholder": "예: 코드 리뷰 체크리스트",
                 "descriptionLabel": "설명 (선택 사항)",
-                "descriptionPlaceholder": "에이전트가 이 기술을 불러올지 결정할 때 보는 한 줄 요약입니다.",
+                "descriptionPlaceholder": "에이전트가 이 스킬을 불러올지 결정할 때 보는 한 줄 요약입니다.",
                 "instructionsLabel": "지시사항 (Markdown, 선택 사항)",
-                "instructionsPlaceholder": "# 내 기술\n\n에이전트가 무엇을 알거나 해야 하나요?",
-                "instructionsHint": "본문은 나중에 기술 상세 페이지에서 다듬을 수 있습니다.",
+                "instructionsPlaceholder": "# 내 스킬\n\n에이전트가 무엇을 알거나 해야 하나요?",
+                "instructionsHint": "본문은 나중에 스킬 상세 페이지에서 다듬을 수 있습니다.",
                 "back": "뒤로",
                 "next": "다음",
                 "cancel": "취소",
-                "create": "기술 만들기",
+                "create": "스킬 만들기",
                 "creating": "만드는 중...",
                 "titleRequired": "제목을 입력해야 합니다.",
                 "parentRequired": "이 범위의 상위 항목을 선택하세요.",
-                "createFailed": "기술을 만들지 못했습니다",
+                "createFailed": "스킬을 만들지 못했습니다",
                 "invocationLabel": "호출 슬러그 (선택 사항)",
                 "invocationPlaceholder": "plan",
-                "invocationHint": "이 기술을 채팅 메시지에 삽입하는 /plan 같은 슬래시 명령입니다."
+                "invocationHint": "이 스킬을 채팅 메시지에 삽입하는 /plan 같은 슬래시 명령입니다."
             },
             "shelf": {
-                "filtersLabel": "기술 필터링",
+                "filtersLabel": "스킬 필터링",
                 "sortLabel": "정렬",
                 "sortUpdated": "최근 업데이트순",
                 "sortName": "이름 (A–Z)",
@@ -3786,27 +3786,27 @@
                 "tagsNoMatch": "일치하는 태그가 없습니다.",
                 "tagsLimitTooltip": "필터 하나에 태그는 최대 6개까지 사용할 수 있습니다.",
                 "tagsClear": "지우기",
-                "tagCount": "{tag}, {count, plural, other {기술 #개}}",
-                "attentionSummary": "기술 {total}개 중 {count}개에 조치가 필요합니다.",
-                "attentionAllReady": "기술 {total}개가 모두 준비되었습니다.",
-                "attentionNoneNotChecked": "조치가 필요한 항목이 없습니다. {count, plural, other {기술 {total}개 중 #개는 아직 확인되지 않았습니다.}}",
-                "attentionNoneSwitchedOff": "조치가 필요한 항목이 없습니다. {count, plural, other {기술 {total}개 중 #개가 꺼져 있습니다.}}",
+                "tagCount": "{tag}, {count, plural, other {스킬 #개}}",
+                "attentionSummary": "스킬 {total}개 중 {count}개에 조치가 필요합니다.",
+                "attentionAllReady": "스킬 {total}개가 모두 준비되었습니다.",
+                "attentionNoneNotChecked": "조치가 필요한 항목이 없습니다. {count, plural, other {스킬 {total}개 중 #개는 아직 확인되지 않았습니다.}}",
+                "attentionNoneSwitchedOff": "조치가 필요한 항목이 없습니다. {count, plural, other {스킬 {total}개 중 #개가 꺼져 있습니다.}}",
                 "attentionFilterOn": "이 항목만 표시",
                 "attentionFilterOff": "모두 표시",
                 "reach": "{count, plural, =0 {연결된 곳 없음} other {#곳에 연결됨}}",
                 "toggleLabel": "“{title}” 사용",
                 "toggleHint": "다음 실행부터 적용됩니다.",
                 "toggleFailed": "저장하지 못했습니다. 다시 시도하세요.",
-                "emptyTitle": "아직 기술이 없습니다.",
-                "emptyBody": "기술은 한 번의 좋은 실행을 에이전트가 반복할 수 있는 것으로 만들어 줍니다. 카탈로그에서 설치하거나, 직접 작성하거나, 실행을 완료하고 저장하세요.",
+                "emptyTitle": "아직 스킬이 없습니다.",
+                "emptyBody": "스킬은 한 번의 좋은 실행을 에이전트가 반복할 수 있는 것으로 만들어 줍니다. 카탈로그에서 설치하거나, 직접 작성하거나, 실행을 완료하고 저장하세요.",
                 "emptyBrowse": "카탈로그 둘러보기",
-                "emptyNew": "새 기술",
+                "emptyNew": "새 스킬",
                 "emptyFromRun": "실행에서 저장",
                 "emptyFromRunTooltip": "실행이 완료되면 사용할 수 있습니다.",
-                "noResultsTagged": "“{tags}”에서 “{query}”에 일치하는 기술이 없습니다.",
-                "noResultsTagsOnly": "“{tags}”의 태그가 모두 지정된 기술이 없습니다.",
-                "noResultsPlain": "“{query}”에 일치하는 기술이 없습니다.",
-                "noResultsFilters": "이 필터에 일치하는 기술이 없습니다.",
+                "noResultsTagged": "“{tags}”에서 “{query}”에 일치하는 스킬이 없습니다.",
+                "noResultsTagsOnly": "“{tags}”의 태그가 모두 지정된 스킬이 없습니다.",
+                "noResultsPlain": "“{query}”에 일치하는 스킬이 없습니다.",
+                "noResultsFilters": "이 필터에 일치하는 스킬이 없습니다.",
                 "clearFilters": "필터 지우기",
                 "activeFiltersLabel": "추가로 적용된 필터:",
                 "filterProvenance": "출처: {source}",
@@ -3825,7 +3825,7 @@
                 "staleNote": "확인에 시간이 너무 오래 걸려 마지막 결과를 표시합니다.",
                 "panelTitle": "준비 상태",
                 "requirementsTitle": "요구 사항",
-                "requirementsEmpty": "이 기술은 도구나 자격 증명을 선언하지 않습니다.",
+                "requirementsEmpty": "이 스킬은 도구나 자격 증명을 선언하지 않습니다.",
                 "provenanceTitle": "출처",
                 "readyTitle": "준비됨",
                 "readyBody": "다음에 조건이 일치하는 실행에서 사용됩니다.",
@@ -3833,9 +3833,9 @@
                 "needsSetupBody": "바인딩된 항목이 없으므로 어떤 실행에서도 사용되지 않습니다.",
                 "needsSetupMuted": "모든 바인딩이 에이전트 실행에서 꺼져 있습니다.",
                 "missingTitle": "{count, plural, other {요구 사항 #개 누락}}",
-                "missingBody": "연결되기 전까지 이 기술은 맡은 일을 끝낼 수 없습니다.",
+                "missingBody": "연결되기 전까지 이 스킬은 맡은 일을 끝낼 수 없습니다.",
                 "blockedTitle": "액세스 규칙에 의해 차단됨",
-                "blockedBody": "이 기술이 사용하는 모든 도구가, 이 기술이 전달되는 에이전트에게 거부됩니다.",
+                "blockedBody": "이 스킬이 사용하는 모든 도구가, 이 스킬이 전달되는 에이전트에게 거부됩니다.",
                 "reviewTitle": "검토 필요",
                 "reviewBody": "실행에서 작성된 초안입니다. 수락하기 전까지 사용되지 않습니다.",
                 "disabledTitle": "꺼짐",
@@ -3843,7 +3843,7 @@
                 "unknownTitle": "확인하지 못함",
                 "unknownBody": "준비되었는지 판단하지 못했습니다.",
                 "notCheckedTitle": "아직 확인되지 않음",
-                "notCheckedBody": "이 기술은 아직 확인되지 않았습니다. 곧 자동으로 확인되며, 지금 다시 확인할 수도 있습니다.",
+                "notCheckedBody": "이 스킬은 아직 확인되지 않았습니다. 곧 자동으로 확인되며, 지금 다시 확인할 수도 있습니다.",
                 "kindTool": "도구",
                 "kindCredential": "자격 증명",
                 "kindConnection": "연결",
@@ -3882,14 +3882,14 @@
         },
         "templatesPage": {
             "title": "템플릿",
-            "subtitle": "에이전트, 기술 및 작업을 위한 미리 구축된 시작 지점입니다.",
+            "subtitle": "에이전트, 스킬 및 작업을 위한 미리 구축된 시작 지점입니다.",
             "empty": "아직 템플릿이 없습니다.",
             "all": "전체 ({count, number})",
             "useTemplate": "템플릿 사용",
             "browse": "템플릿 찾아보기",
             "entity": {
                 "agent": "에이전트",
-                "skill": "기술",
+                "skill": "스킬",
                 "task": "작업"
             }
         },
@@ -3908,14 +3908,14 @@
             "sectionCount": "{count, plural, other {결과 #개}}",
             "sections": {
                 "playbooks": "플레이북",
-                "skills": "기술",
+                "skills": "스킬",
                 "workflows": "워크플로",
                 "taskTemplates": "작업 템플릿",
                 "startingPoints": "시작점"
             },
             "empty": {
                 "playbooks": "지금은 플레이북 카탈로그를 사용할 수 없습니다. 이 페이지의 다른 기능은 정상적으로 작동합니다.",
-                "skills": "아직 설치한 기술이 없습니다.",
+                "skills": "아직 설치한 스킬이 없습니다.",
                 "skillsAction": "카탈로그 둘러보기",
                 "workflows": "저장된 워크플로가 없습니다. 워크플로는 한 번 저장해 두고 다시 실행할 수 있는 단계 그래프입니다.",
                 "taskTemplates": "아직 작업 템플릿이 없습니다. 템플릿을 사용하면 클릭 한 번으로 작업과 하위 작업을 만들 수 있습니다.",
@@ -4402,18 +4402,18 @@
             "newPage": {
                 "link": "직접 만들기",
                 "or": "또는",
-                "title": "새 Idea",
-                "subtitle": "직접 Idea를 작성하세요. 만들고 싶은 Work를 설명하면 — 이후 빌드 대기열에 추가할 수 있습니다.",
+                "title": "새 아이디어",
+                "subtitle": "직접 아이디어를 작성하세요. 만들고 싶은 Work를 설명하면 나중에 빌드 대기열에 추가할 수 있습니다.",
                 "nameLabel": "제목",
                 "namePlaceholder": "선택 사항 — 비워 두면 설명에서 자동으로 생성됩니다",
                 "descriptionLabel": "설명",
-                "descriptionPlaceholder": "이 Idea가 될 Work를 설명하세요 — 예: “프레임워크 유형과 라이선스별로 정리한 오픈소스 AI 에이전트 프레임워크 큐레이션 디렉터리.”",
+                "descriptionPlaceholder": "이 아이디어로 만들 Work를 설명하세요. 예: “프레임워크 유형과 라이선스별로 정리한 오픈소스 AI 에이전트 프레임워크 큐레이션 디렉터리.”",
                 "descriptionHint": "최소 10자 이상.",
                 "cancel": "취소",
-                "create": "Idea 만들기",
+                "create": "아이디어 만들기",
                 "creating": "만드는 중…",
                 "minLength": "설명은 최소 10자 이상이어야 합니다.",
-                "error": "Idea를 만들 수 없습니다. 다시 시도해 주세요."
+                "error": "아이디어를 만들 수 없습니다. 다시 시도해 주세요."
             },
             "linkedWorks": {
                 "title": "연결된 Works",
@@ -4741,7 +4741,7 @@
             }
         },
         "activity": {
-            "title": "활동 로그",
+            "title": "활동",
             "subtitle": "Works 전반의 모든 작업 추적",
             "viewToggle": {
                 "log": "로그",
@@ -4916,12 +4916,12 @@
                     "environmentUpdated": "환경 업데이트됨",
                     "environmentPublished": "환경 게시됨",
                     "environmentDeleted": "환경 삭제됨",
-                    "skillInstalled": "기술 설치됨",
-                    "skillAttachedToAgent": "에이전트에 기술 부여됨",
-                    "skillInvoked": "기술 사용됨",
-                    "skillFileEdited": "기술 파일 편집됨",
-                    "skillEnabled": "기술 활성화됨",
-                    "skillDisabled": "기술 비활성화됨",
+                    "skillInstalled": "스킬 설치됨",
+                    "skillAttachedToAgent": "에이전트에 스킬 부여됨",
+                    "skillInvoked": "스킬 사용됨",
+                    "skillFileEdited": "스킬 파일 편집됨",
+                    "skillEnabled": "스킬 활성화됨",
+                    "skillDisabled": "스킬 비활성화됨",
                     "repoConnectionCreated": "저장소 연결됨",
                     "repoConnectionUpdated": "저장소 연결 업데이트됨",
                     "repoConnectionDeleted": "저장소 연결 해제됨",
@@ -5212,9 +5212,9 @@
                 "ideaGenerated": "<b>{actor}</b> · {hasCount, select, yes {{count, plural, =0 {생성한 아이디어 없음} other {아이디어 #개 생성함}}} other {새 아이디어 생성함}}",
                 "ideaAccepted": "<b>{actor}</b> · 아이디어 수락함",
                 "ideaFailed": "<b>{actor}</b> · 아이디어 빌드하지 못함",
-                "skillInvoked": "<b>{actor}</b> · {hasSubject, select, yes {기술 “{subject}”} other {기술}} 사용함",
-                "skillInstalled": "<b>{actor}</b> · 기술 설치함",
-                "skillAttachedToAgent": "<b>{actor}</b> · 에이전트에 기술 부여함",
+                "skillInvoked": "<b>{actor}</b> · {hasSubject, select, yes {스킬 “{subject}”} other {스킬}} 사용함",
+                "skillInstalled": "<b>{actor}</b> · 스킬 설치함",
+                "skillAttachedToAgent": "<b>{actor}</b> · 에이전트에 스킬 부여함",
                 "inboxItemCreated": "<b>{actor}</b> · 내 결정이 필요함",
                 "inboxItemAnswered": "<b>{actor}</b> · 결정 요청에 응답함",
                 "kbDocumentCreated": "<b>{actor}</b> · 지식 베이스에 {hasSubject, select, yes {“{subject}”} other {문서}} 추가함",
@@ -5491,7 +5491,7 @@
                     "alsoExport": "함께 내보내기",
                     "alsoSync": "함께 동기화",
                     "agents": "에이전트",
-                    "skills": "기술 및 바인딩",
+                    "skills": "스킬 및 바인딩",
                     "tasks": "작업",
                     "taskChat": "작업 채팅 스레드",
                     "taskChatNote": "채팅 스레드를 포함하면 크기가 크게 늘어날 수 있습니다. 필요할 때만 켜세요.",
@@ -5518,7 +5518,7 @@
                     "items": "항목",
                     "userPlugins": "사용자 플러그인",
                     "agents": "에이전트",
-                    "skills": "기술",
+                    "skills": "스킬",
                     "tasks": "작업",
                     "version": "포맷 버전",
                     "missingPlugins": "설치되지 않은 플러그인은 건너뜁니다",
@@ -5546,8 +5546,8 @@
                     "pluginsImported": "플러그인 가져와짐",
                     "agentsImported": "에이전트 가져와짐",
                     "agentsSkipped": "에이전트 건너뜀",
-                    "skillsImported": "기술 가져와짐",
-                    "skillsSkipped": "기술 건너뜀",
+                    "skillsImported": "스킬 가져와짐",
+                    "skillsSkipped": "스킬 건너뜀",
                     "tasksImported": "작업 가져와짐",
                     "tasksSkipped": "작업 건너뜀",
                     "warnings": "경고",
@@ -6420,7 +6420,7 @@
                     },
                     "outcome": "결과",
                     "outcomeText": "{text}",
-                    "summaryTask": "태스크 {id}",
+                    "summaryTask": "작업 {id}",
                     "summaryRun": "실행 {id}",
                     "summaryAgent": "에이전트 {id}"
                 },
@@ -11740,7 +11740,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "배포",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -13144,7 +13144,7 @@
                 "agents": "에이전트",
                 "memory": "Memory",
                 "plugins": "플러그인",
-                "skills": "기술",
+                "skills": "스킬",
                 "templates": "템플릿",
                 "catalog": "카탈로그",
                 "settings": "설정",
@@ -13382,7 +13382,7 @@
                 "tryAgain": "다시 시도",
                 "contextChip": "{type}: {name}",
                 "contextTypes": {
-                    "mission": "임무",
+                    "mission": "미션",
                     "task": "작업",
                     "work": "Work",
                     "idea": "아이디어",
@@ -15535,7 +15535,7 @@
                 "agents": "에이전트",
                 "works": "Works",
                 "ideas": "아이디어",
-                "skills": "기술",
+                "skills": "스킬",
                 "teams": "팀",
                 "knowledge": "지식",
                 "runs": "실행 기록",
@@ -15559,7 +15559,7 @@
                 "newTask": "새 작업",
                 "newAgent": "새 에이전트",
                 "newTeam": "새 팀",
-                "newSkill": "새 기술",
+                "newSkill": "새 스킬",
                 "newGoal": "새 목표",
                 "newMeeting": "새 회의",
                 "openHelp": "도움말 열기",
@@ -15582,7 +15582,7 @@
                 "newTask": "작업 만들기, 작업 추가, 작업 할당, 태스크",
                 "newAgent": "에이전트 만들기, 에이전트 추가, 에이전트 고용",
                 "newTeam": "팀 만들기, 팀 추가, 팀 생성",
-                "newSkill": "기술 만들기, 기술 추가, 스킬 만들기, 스킬 추가",
+                "newSkill": "기술 만들기, 기술 추가, 스킬 만들기, 스킬 추가, 새 기술",
                 "newGoal": "목표 만들기, 목표 추가, 목표 설정",
                 "newMeeting": "회의 만들기, 회의 추가, 회의 예약, 미팅",
                 "searchWorks": "works 찾기, works 목록, works 필터, 워크 찾기, 워크 목록",
@@ -15720,7 +15720,7 @@
             "resetPassword": "비밀번호 재설정",
             "authError": "인증 오류",
             "dashboard": "대시보드",
-            "activity": "활동 로그",
+            "activity": "활동",
             "works": "Works",
             "newWork": "새 Work",
             "work": "Work",
@@ -16600,7 +16600,7 @@
         "githubTrigger": {
             "preset": {
                 "button": "GitHub: 나와 관련된 항목",
-                "created": "트리거를 만들었습니다. 이제 검토 요청, 할당, 내 풀 리퀘스트가 대기열의 태스크가 됩니다.",
+                "created": "트리거를 만들었습니다. 이제 검토 요청, 할당, 내 풀 리퀘스트가 대기열의 작업이 됩니다.",
                 "failed": "GitHub 트리거를 만들 수 없습니다."
             },
             "aboutMe": {
@@ -16665,7 +16665,7 @@
                     "commands": "명령",
                     "schedules": "일정",
                     "checkouts": "체크아웃",
-                    "tasks": "태스크",
+                    "tasks": "작업",
                     "virtual": "가상 컴퓨터",
                     "cloud": "클라우드 컴퓨터",
                     "runners": "Actions 러너",
@@ -16752,8 +16752,8 @@
                 "firstMessage": "첫 메시지",
                 "firstMessageHint": "세션이 시작되기 전에 수정하세요. 이 메시지가 세션의 첫 번째 입력이 됩니다.",
                 "noComputer": "지금 {agent}을(를) 실행할 수 있는 컴퓨터가 없습니다.",
-                "runWithAgentHint": "대신 \"에이전트로 실행\"을 사용하면 이 태스크를 클라우드에서 실행할 수 있습니다.",
-                "noAgent": "이 태스크에 할당된 에이전트가 없고, 해당 Work에도 기본 에이전트가 없습니다.",
+                "runWithAgentHint": "대신 \"에이전트로 실행\"을 사용하면 이 작업을 클라우드에서 실행할 수 있습니다.",
+                "noAgent": "이 작업에 할당된 에이전트가 없고, 해당 Work에도 기본 에이전트가 없습니다.",
                 "online": "온라인",
                 "offlineShort": "오프라인",
                 "pinned": "고정됨",
@@ -16766,8 +16766,8 @@
                 "keepWaiting": "계속 기다리기",
                 "openSession": "세션 열기",
                 "started": "{agent}이(가) {node}에서 작업 중입니다.",
-                "busy": "{agent}이(가) 이미 이 태스크를 작업 중입니다.",
-                "alreadyWorking": "{agent}이(가) 이미 세션에서 이 태스크를 작업 중입니다.",
+                "busy": "{agent}이(가) 이미 이 작업을 진행 중입니다.",
+                "alreadyWorking": "{agent}이(가) 이미 세션에서 이 작업을 진행 중입니다.",
                 "failed": "세션을 시작할 수 없습니다.",
                 "close": "닫기",
                 "cancel": "취소",
@@ -16776,7 +16776,7 @@
             },
             "sources": {
                 "assignee": "할당됨",
-                "task": "태스크 에이전트",
+                "task": "작업 에이전트",
                 "workDefault": "Work 기본값"
             },
             "reasons": {
@@ -16795,7 +16795,7 @@
                 "existing": "{path} 그대로 사용",
                 "clone": "{repository}의 새 클론",
                 "noMatching": "{node}에 아직 {repository}의 체크아웃이 없습니다. 새 클론을 선택하면 만들어집니다.",
-                "noRepository": "이 태스크의 Work에는 리포지토리가 없습니다. 컴퓨터의 체크아웃이나 홈 폴더에서 시작하세요.",
+                "noRepository": "이 작업의 Work에는 리포지토리가 없습니다. 컴퓨터의 체크아웃이나 홈 폴더에서 시작하세요.",
                 "none": "없음(홈 폴더)"
             },
             "cost": "{node}에서 {agent}의 모델({model})로 세션을 시작합니다. 비용은 세션과 {slug}에 표시됩니다.",
@@ -16814,7 +16814,7 @@
                 "noPr": "아직 PR 없음"
             },
             "chip": {
-                "title": "태스크 {slug}: {title}"
+                "title": "작업 {slug}: {title}"
             },
             "pr": {
                 "head": "풀 리퀘스트 #{number} · 해당 브랜치 {branch}을(를) 체크아웃합니다",
@@ -16917,7 +16917,7 @@
                 "checking": "브랜치를 확인하는 중…",
                 "neverUsed": "{repository}에서 사용된 적 없는 이름",
                 "suffixed": "{base}이(가) 이미 있어 {branch}을(를) 사용합니다",
-                "taskBranch": "태스크 전용 브랜치",
+                "taskBranch": "작업 전용 브랜치",
                 "edited": "직접 지정한 브랜치입니다. 워크트리를 만들 때 다시 확인합니다",
                 "invalid": "git에서 허용하지 않는 브랜치 이름입니다",
                 "remoteUnchecked": "원격에 확인할 수 없음",
@@ -17085,7 +17085,7 @@
                 "neverScanned": "스캔한 적 없음",
                 "ofCap": "{cap}개 중 {count}개",
                 "unknown": "{name}을(를) 스캔하면 등록된 폴더를 볼 수 있습니다.",
-                "none": "{name}에 아직 등록된 코드 폴더가 없어 태스크 워크트리만 표시됩니다.",
+                "none": "{name}에 아직 등록된 코드 폴더가 없어 작업 워크트리만 표시됩니다.",
                 "truncated": "{cap}개 이상입니다. {name}의 코드 폴더 범위를 좁히세요.",
                 "setOnMachine": "코드 폴더는 해당 머신에서만 설정하며, 여기에서는 설정할 수 없습니다:"
             },
@@ -17094,13 +17094,13 @@
                 "creating": "만드는 중…",
                 "folderRemoved": "폴더 제거됨",
                 "archived": "{age} 휴지통으로 이동됨",
-                "taskRunning": "태스크 실행이 여기에서 작업 중",
+                "taskRunning": "작업 실행이 여기에서 진행 중",
                 "sessionRunning": "세션이 여기에서 작업 중",
                 "lastKnown": "{age} 상태",
                 "found": "{age} 발견됨",
                 "seen": "{age} 확인됨",
                 "unknownComputer": "알 수 없는 컴퓨터",
-                "taskBadge": "태스크",
+                "taskBadge": "작업",
                 "containerBadge": "컨테이너",
                 "credentialStripped": "원격에 자격 증명이 포함되어 있어 제거했습니다",
                 "reaperNote": "{note}"
@@ -17117,7 +17117,7 @@
                 "creating": "아직 만드는 중입니다",
                 "busy": "이 체크아웃에서 작업이 진행 중입니다",
                 "folderRemoved": "폴더가 제거되어 복원할 수 없습니다",
-                "taskWorktree": "태스크 워크트리는 해당 실행이 동기화합니다",
+                "taskWorktree": "작업 워크트리는 해당 실행이 동기화합니다",
                 "discovered": "이 컴퓨터에서 발견된 체크아웃은 기록만 삭제되며, 체크아웃 자체는 삭제되지 않습니다"
             },
             "notices": {
@@ -17758,7 +17758,7 @@
                 "row": "{agent} · {cadence}",
                 "next": "다음 {when}",
                 "paused": "일시 중지됨",
-                "openTask": "태스크 열기",
+                "openTask": "작업 열기",
                 "costNote": "각 실행은 다른 실행과 마찬가지로 “실행”에 비용과 함께 표시됩니다."
             },
             "breaker": {
