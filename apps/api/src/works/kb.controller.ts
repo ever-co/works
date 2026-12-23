@@ -51,6 +51,7 @@ import {
     type MachinePrincipalRequest,
 } from '../auth/machine-principal';
 import { AuthenticatedUser } from '@src/auth/types/auth.types';
+import { contentDisposition } from '../common/content-disposition';
 import {
     KB_BASE_CONTENT_HASH_HEADER,
     KB_DOCUMENT_CLASSES,
@@ -992,12 +993,11 @@ export class KbController {
         // Security: `filename` is the raw multipart `originalFilename`
         // stored verbatim (unlike the sibling `uploads.controller.ts`
         // serve route whose filename is the validated `<hex64>.<ext>`
-        // shape). Strip `"`/CR/LF before interpolating into the quoted
-        // header value so an attacker-chosen filename containing a double
-        // quote can't terminate the quoted-string and inject additional
+        // shape). `contentDisposition` replaces `"`/CR/LF so an
+        // attacker-chosen filename containing a double quote can't
+        // terminate the quoted-string and inject additional
         // `Content-Disposition` parameters (disposition / filename spoof).
-        const safeFilename = filename.replace(/["\r\n]/g, '_');
-        res.setHeader('Content-Disposition', `inline; filename="${safeFilename}"`);
+        res.setHeader('Content-Disposition', contentDisposition('inline', filename));
         res.send(buffer);
     }
 

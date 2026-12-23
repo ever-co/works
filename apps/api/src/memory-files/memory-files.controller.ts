@@ -34,6 +34,7 @@ import {
 } from '@ever-works/agent/services';
 import { UserUploadRepository, WorkKnowledgeUploadRepository } from '@ever-works/agent/database';
 import { CurrentUser } from '../auth/decorators/user.decorator';
+import { contentDisposition } from '../common/content-disposition';
 import type { AuthenticatedUser } from '../auth/types/auth.types';
 import { ScopeContextService } from '../scope';
 import { OrganizationMembershipService } from '../organizations/organization-membership.service';
@@ -395,11 +396,11 @@ export class MemoryFilesController {
         );
         const baseMime = mimeType.split(';')[0].trim().toLowerCase();
         const safeMime = ACTIVE_MIMES.has(baseMime) ? 'application/octet-stream' : mimeType;
-        // CR/LF/quotes would allow header injection via a hostile filename.
-        const safeFilename = filename.replace(/["\r\n]/g, '_').slice(0, 200) || 'download';
+        const shortFilename = filename.slice(0, 200) || 'download';
         res.setHeader('Content-Type', safeMime);
         res.setHeader('Content-Length', buffer.length);
-        res.setHeader('Content-Disposition', `attachment; filename="${safeFilename}"`);
+        // Also keeps CR/LF/quotes of a hostile filename out of the header.
+        res.setHeader('Content-Disposition', contentDisposition('attachment', shortFilename));
         res.send(buffer);
     }
 
