@@ -3053,7 +3053,9 @@
                 "openAgent": "Deze Agent openen",
                 "extraRepos": "Ook in",
                 "extraReposUpdateError": "Bijwerken van de extra repositories mislukt",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Verwijderd account",
+                "deletedAgentAuthor": "Verwijderde agent"
             },
             "recurring": {
                 "section": "Terugkerend schema",

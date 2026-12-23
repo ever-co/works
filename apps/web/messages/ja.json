@@ -3053,7 +3053,9 @@
                 "openAgent": "このエージェントを開く",
                 "extraRepos": "追加のリポジトリ",
                 "extraReposUpdateError": "追加のリポジトリを更新できませんでした",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "削除されたアカウント",
+                "deletedAgentAuthor": "削除されたエージェント"
             },
             "recurring": {
                 "section": "定期的なスケジュール",

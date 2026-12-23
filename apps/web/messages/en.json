@@ -3307,7 +3307,9 @@
                 "openAgent": "Open this Agent",
                 "extraRepos": "Also in",
                 "extraReposUpdateError": "Failed to update the extra repositories",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Deleted account",
+                "deletedAgentAuthor": "Deleted Agent"
             },
             "recurring": {
                 "section": "Recurring schedule",

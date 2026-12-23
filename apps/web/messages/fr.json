@@ -3084,7 +3084,9 @@
                 "openAgent": "Ouvrir cet Agent",
                 "extraRepos": "Également dans",
                 "extraReposUpdateError": "Échec de la mise à jour des dépôts supplémentaires",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Compte supprimé",
+                "deletedAgentAuthor": "Agent supprimé"
             },
             "recurring": {
                 "section": "Calendrier récurrent",

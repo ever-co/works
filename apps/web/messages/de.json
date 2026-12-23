@@ -3084,7 +3084,9 @@
                 "openAgent": "Diesen Agent öffnen",
                 "extraRepos": "Auch in",
                 "extraReposUpdateError": "Die zusätzlichen Repositorys konnten nicht aktualisiert werden",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Gelöschtes Konto",
+                "deletedAgentAuthor": "Gelöschter Agent"
             },
             "recurring": {
                 "section": "Wiederkehrender Zeitplan",

@@ -3053,7 +3053,9 @@
                 "openAgent": "Abrir este Agente",
                 "extraRepos": "Também em",
                 "extraReposUpdateError": "Falha ao atualizar os repositórios adicionais",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Conta excluída",
+                "deletedAgentAuthor": "Agente excluído"
             },
             "recurring": {
                 "section": "Agenda recorrente",

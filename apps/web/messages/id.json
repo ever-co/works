@@ -3053,7 +3053,9 @@
                 "openAgent": "Buka Agen ini",
                 "extraRepos": "Juga di",
                 "extraReposUpdateError": "Gagal memperbarui repositori tambahan",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Akun yang dihapus",
+                "deletedAgentAuthor": "Agen yang dihapus"
             },
             "recurring": {
                 "section": "Jadwal berulang",

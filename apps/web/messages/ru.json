@@ -3053,7 +3053,9 @@
                 "openAgent": "Открыть этого Агента",
                 "extraRepos": "Также в",
                 "extraReposUpdateError": "Не удалось обновить дополнительные репозитории",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Удалённый аккаунт",
+                "deletedAgentAuthor": "Удалённый агент"
             },
             "recurring": {
                 "section": "Повторяющееся расписание",

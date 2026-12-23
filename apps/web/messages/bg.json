@@ -3084,7 +3084,9 @@
                 "openAgent": "Отваряне на този Агент",
                 "extraRepos": "Също в",
                 "extraReposUpdateError": "Неуспешно обновяване на допълнителните хранилища",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Изтрит акаунт",
+                "deletedAgentAuthor": "Изтрит агент"
             },
             "recurring": {
                 "section": "Повтарящ се график",

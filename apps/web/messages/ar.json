@@ -3084,7 +3084,9 @@
                 "openAgent": "فتح هذا الوكيل",
                 "extraRepos": "أيضًا في",
                 "extraReposUpdateError": "فشل تحديث المستودعات الإضافية",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "حساب محذوف",
+                "deletedAgentAuthor": "وكيل محذوف"
             },
             "recurring": {
                 "section": "جدول متكرر",

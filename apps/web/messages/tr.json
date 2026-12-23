@@ -3053,7 +3053,9 @@
                 "openAgent": "Bu Ajanı aç",
                 "extraRepos": "Ayrıca şurada",
                 "extraReposUpdateError": "Ek depolar güncellenemedi",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Silinmiş hesap",
+                "deletedAgentAuthor": "Silinmiş ajan"
             },
             "recurring": {
                 "section": "Tekrarlayan zamanlama",

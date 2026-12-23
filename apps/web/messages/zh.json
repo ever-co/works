@@ -3053,7 +3053,9 @@
                 "openAgent": "打开此智能体",
                 "extraRepos": "附加仓库",
                 "extraReposUpdateError": "更新附加仓库失败",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "已删除的账户",
+                "deletedAgentAuthor": "已删除的智能体"
             },
             "recurring": {
                 "section": "重复计划",

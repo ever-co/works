@@ -3053,7 +3053,9 @@
                 "openAgent": "เปิดเอเจนต์นี้",
                 "extraRepos": "คลังข้อมูลเพิ่มเติม",
                 "extraReposUpdateError": "อัปเดตคลังข้อมูลเพิ่มเติมไม่สำเร็จ",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "บัญชีที่ถูกลบ",
+                "deletedAgentAuthor": "เอเจนต์ที่ถูกลบ"
             },
             "recurring": {
                 "section": "กำหนดการทำซ้ำ",

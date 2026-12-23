@@ -3084,7 +3084,9 @@
                 "openAgent": "פתח את הסוכן הזה",
                 "extraRepos": "גם במאגרים",
                 "extraReposUpdateError": "עדכון המאגרים הנוספים נכשל",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "חשבון שנמחק",
+                "deletedAgentAuthor": "סוכן שנמחק"
             },
             "recurring": {
                 "section": "תדירות חוזרת",

@@ -3053,7 +3053,9 @@
                 "openAgent": "Otwórz tego Agenta",
                 "extraRepos": "Także w",
                 "extraReposUpdateError": "Nie udało się zaktualizować dodatkowych repozytoriów",
-                "systemAuthor": "Ever Works"
+                "systemAuthor": "Ever Works",
+                "deletedPersonAuthor": "Usunięte konto",
+                "deletedAgentAuthor": "Usunięty agent"
             },
             "recurring": {
                 "section": "Cykliczne harmonogramy",
