@@ -447,7 +447,7 @@ export function TasksList({
                     <p className="text-sm text-text-muted dark:text-text-muted-dark">
                         {statusFilter === 'all'
                             ? t('empty.title')
-                            : `${t('empty.title')} (${statusFilter.replace('_', ' ')})`}
+                            : `${t('empty.title')} (${t(`status.${statusFilter}`)})`}
                     </p>
                     <HelpLink
                         target="tasks#creating-a-task"
@@ -590,6 +590,7 @@ function TaskCard({ task, scope }: { task: Task; scope?: TaskScopeRef }) {
 
 function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
     const t = useTranslations('dashboard.tasksPage.scopedSection');
+    const tStatus = useTranslations('dashboard.tasksPage.status');
     const dateTimeText = useDateTimeText();
     return (
         <div className="rounded-xl border border-border/60 dark:border-border-dark/60 bg-card dark:bg-card-primary-dark overflow-hidden">
@@ -642,7 +643,7 @@ function TaskTable({ tasks, scope }: { tasks: Task[]; scope?: TaskScopeRef }) {
                                             STATUS_DOT[t.status],
                                         )}
                                     />
-                                    {t.status.replace('_', ' ')}
+                                    {tStatus(t.status)}
                                 </span>
                                 {t.delivery && (
                                     <TaskDeliveryChips delivery={t.delivery} className="ml-1.5" />
