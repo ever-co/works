@@ -1,0 +1,45 @@
+/** How many decimals an amount shows. Left out, the currency decides: two for dollars. */
+export type MoneyDigits = Pick<
+    Intl.NumberFormatOptions,
+    'minimumFractionDigits' | 'maximumFractionDigits'
+>;
+
+/** For the axis of a chart, which has room for whole amounts only. */
+export const WHOLE_AMOUNT: MoneyDigits = { maximumFractionDigits: 0 };
+
+/**
+ * An amount of money, written the way the language of the page writes it. The currency is the one
+ * it is charged in and never changes.
+ *
+ * US dollars keep the bare "$" in every language, because the texts around the amounts say "$" too.
+ * Any other currency names itself ("CA$", "$CA"), so it is never taken for US dollars.
+ */
+export function formatMoney(
+    amount: number,
+    currency: string,
+    locale: string,
+    digits: MoneyDigits = {},
+): string {
+    const code = currency.toUpperCase();
+    const currencyDisplay = code === 'USD' ? 'narrowSymbol' : 'symbol';
+    try {
+        return new Intl.NumberFormat(locale, {
+            style: 'currency',
+            currency: code,
+            currencyDisplay,
+            ...digits,
+        }).format(amount);
+    } catch {
+        return `${amount.toFixed(2)} ${code}`;
+    }
+}
+
+/** The same for an amount in cents, which is how the API sends money. */
+export function formatMoneyCents(
+    cents: number,
+    currency: string,
+    locale: string,
+    digits?: MoneyDigits,
+): string {
+    return formatMoney(cents / 100, currency, locale, digits);
+}
