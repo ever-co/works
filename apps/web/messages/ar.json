@@ -450,7 +450,7 @@
         "pluginStep": {
             "saveButton": "حفظ الإعدادات",
             "savedSuccess": "تم حفظ الإعدادات.",
-            "noSettings": "لا يتطلب هذا الملحق تكويناً.",
+            "noSettings": "لا تتطلب هذه الإضافة تكويناً.",
             "getTokenPrompt": "أنشئ رمزاً أولاً، ثم الصقه أدناه واحفظه للتحقق من الاتصال.",
             "loadingStatus": "جاري تحميل حالة الاتصال...",
             "setupGuide": "دليل الإعداد"
@@ -480,7 +480,7 @@
                         "title": "التحقق",
                         "description": "احفظ الإعدادات والتحقق من الاتصال.",
                         "cardTitle": "التحقق من الاتصال",
-                        "cardDescription": "احفظ الإعدادات الحالية وقم بتشغيل التحقق من اتصال الملحق.",
+                        "cardDescription": "احفظ الإعدادات الحالية وقم بتشغيل التحقق من اتصال الإضافة.",
                         "action": "حفظ والتحقق",
                         "successDefault": "تم التحقق من الاتصال بنجاح."
                     }
@@ -489,12 +489,12 @@
                     "apiKey": {
                         "eyebrow": "خاص بالمستخدم",
                         "title": "مفتاح API",
-                        "description": "استخدم مفتاح API خاص بالمستخدم لهذا الملحق."
+                        "description": "استخدم مفتاح API خاص بالمستخدم لهذه الإضافة."
                     },
                     "deviceAuth": {
                         "eyebrow": "خاص بالمستخدم",
                         "title": "مصادقة الجهاز",
-                        "description": "ابدأ تدفق رمز الجهاز لهذا الملحق واكمله في متصفحك."
+                        "description": "ابدأ تدفق رمز الجهاز لهذه الإضافة واكمله في متصفحك."
                     }
                 },
                 "deviceAuth": {
@@ -504,7 +504,7 @@
                     },
                     "status": {
                         "title": "حالة مصادقة الجهاز",
-                        "fallback": "ابدأ أو حدث مصادقة الجهاز لهذا الملحق.",
+                        "fallback": "ابدأ أو حدث مصادقة الجهاز لهذه الإضافة.",
                         "backendHint": "يتم تخزين مصادقة الجهاز في مساحة عمل خلفية مدارة لحساب المستخدم. يجب إكمالها واستخدامها على نفس نشر Ever Works.",
                         "deviceCode": "رمز الجهاز",
                         "verificationUrl": "رابط التحقق"
@@ -597,7 +597,7 @@
             "steps": {
                 "mode": {
                     "title": "اختر وضع المصادقة",
-                    "description": "اختر تدفق مصادقة Gemini الذي تريد أن يستخدمه هذا الملحق، وأكد النموذج في الوقت نفسه."
+                    "description": "اختر تدفق مصادقة Gemini الذي تريد أن تستخدمه هذه الإضافة، وأكد النموذج في الوقت نفسه."
                 },
                 "credentials": {
                     "title": "تكوين الوصول",
@@ -2934,8 +2934,8 @@
                 "workPlaceholder": "اختر Work…",
                 "workHint": "اختياري. لا يمكن إرفاق الملفات إلا بالمهام المرتبطة بـ Work.",
                 "workScopedTask": "مهمة مرتبطة بـ Work",
-                "missionScopedTask": "مهمة مرتبطة بـ Mission",
-                "ideaScopedTask": "مهمة مرتبطة بـ Idea",
+                "missionScopedTask": "مهمة مرتبطة بمبادرة",
+                "ideaScopedTask": "مهمة مرتبطة بفكرة",
                 "prefillPromptNotice": "تم ملء هذا النموذج مسبقًا من رابط URL. راجع المحتوى قبل إنشاء المهمة.",
                 "prefillTemplateNotice": "تم الملء المسبق من القالب <name>{slug}</name>. راجع المحتوى قبل إنشاء المهمة.",
                 "priorityP0": "P0 — عاجل",
@@ -4286,18 +4286,18 @@
             "newPage": {
                 "link": "إنشاء يدوي",
                 "or": "أو",
-                "title": "Idea جديدة",
-                "subtitle": "اكتب Idea الخاصة بك. صِف Work الذي تريد إنشاءه — يمكنك بعد ذلك إضافته إلى قائمة الانتظار للبناء.",
+                "title": "فكرة جديدة",
+                "subtitle": "اكتب فكرتك الخاصة. صِف الـ Work الذي تريد إنشاءه، ويمكنك بعد ذلك إضافته إلى قائمة انتظار البناء.",
                 "nameLabel": "العنوان",
                 "namePlaceholder": "اختياري — اتركه فارغًا ليُشتق من الوصف",
                 "descriptionLabel": "الوصف",
-                "descriptionPlaceholder": "صِف Work الذي يجب أن تصبح عليه هذه الـ Idea — مثل “دليل منسَّق لأطر عمل وكلاء الذكاء الاصطناعي مفتوحة المصدر، منظَّم حسب نوع الإطار والترخيص.”",
+                "descriptionPlaceholder": "صِف الـ Work الذي ينبغي أن تصبح عليه هذه الفكرة، مثل “دليل منسَّق لأطر عمل وكلاء الذكاء الاصطناعي مفتوحة المصدر، منظَّم حسب نوع الإطار والترخيص.”",
                 "descriptionHint": "10 أحرف على الأقل.",
                 "cancel": "إلغاء",
-                "create": "إنشاء Idea",
+                "create": "إنشاء فكرة",
                 "creating": "جارٍ الإنشاء…",
                 "minLength": "يجب ألا يقل الوصف عن 10 أحرف.",
-                "error": "تعذّر إنشاء الـ Idea. يُرجى المحاولة مرة أخرى."
+                "error": "تعذّر إنشاء الفكرة. يُرجى المحاولة مرة أخرى."
             },
             "linkedWorks": {
                 "title": "الـ Works المرتبطة",
@@ -4953,15 +4953,15 @@
                     "memoryFolderDeleted": "تم حذف مجلد Memory",
                     "memoryFolderSynced": "تمت مزامنة مجلد Memory",
                     "memoryFolderRenamed": "تمت إعادة تسمية مجلد Memory",
-                    "missionCreated": "تم إنشاء Mission",
-                    "missionPaused": "تم إيقاف Mission مؤقتًا",
-                    "missionResumed": "تم استئناف Mission",
-                    "missionCompleted": "تم إكمال Mission",
-                    "missionFailed": "فشل تنفيذ Mission",
-                    "missionDeleted": "تم حذف Mission",
-                    "missionTick": "نبضة Mission",
-                    "missionTickCapped": "توقفت نبضة Mission عند الحد",
-                    "missionNothingToFile": "لا شيء جديد لتسجيله في Mission",
+                    "missionCreated": "تم إنشاء المبادرة",
+                    "missionPaused": "تم إيقاف المبادرة مؤقتًا",
+                    "missionResumed": "تم استئناف المبادرة",
+                    "missionCompleted": "تم إكمال المبادرة",
+                    "missionFailed": "فشل تنفيذ المبادرة",
+                    "missionDeleted": "تم حذف المبادرة",
+                    "missionTick": "نبضة المبادرة",
+                    "missionTickCapped": "توقفت نبضة المبادرة عند الحد",
+                    "missionNothingToFile": "لا شيء جديد لتسجيله في المبادرة",
                     "goalLoopStarted": "تم بدء الهدف",
                     "goalLoopPaused": "تم إيقاف الهدف مؤقتًا",
                     "goalLoopResumed": "تم استئناف الهدف",
@@ -5626,7 +5626,7 @@
                 "content-extractor": "مستخرجات المحتوى",
                 "data-source": "مصادر البيانات",
                 "git-provider": "مزودو Git",
-                "pipeline": "الأنبوب"
+                "pipeline": "خط الأنابيب"
             },
             "plugins": {
                 "configure": "تكوين",
@@ -5634,13 +5634,13 @@
                 "requiredSettingsMissing": "الإعدادات المطلوبة غير مكونة",
                 "backToCategory": "العودة إلى {category}",
                 "pipelineDefault": {
-                    "title": "الأنبوب الافتراضي",
-                    "description": "اختر الأنبوب المستخدم افتراضيًا عند إنشاء عناصر العمل.",
+                    "title": "خط الأنابيب الافتراضي",
+                    "description": "اختر خط الأنابيب المستخدم افتراضيًا عند إنشاء عناصر العمل.",
                     "autoLabel": "تلقائي",
-                    "autoDescription": "استخدام الأنبوب الذي يحدده النظام لكل Work",
+                    "autoDescription": "استخدام خط الأنابيب الذي يحدده النظام لكل Work",
                     "enforceLabel": "فرض هذا الافتراضي",
-                    "enforceDescription": "تحديد هذا الأنبوب مسبقًا دائمًا، حتى عندما يكون للـ Work أنبوب خاص به. لا يزال بإمكانك التبديل إلى أنبوب آخر يدويًا في النموذج.",
-                    "saveFailed": "فشل في حفظ الافتراضي للأنبوب"
+                    "enforceDescription": "تحديد خط الأنابيب هذا مسبقًا دائمًا، حتى عندما يكون للـ Work خط أنابيب خاص به. لا يزال بإمكانك التبديل إلى خط أنابيب آخر يدويًا في النموذج.",
+                    "saveFailed": "فشل في حفظ خط الأنابيب الافتراضي"
                 },
                 "voiceDefault": {
                     "title": "مزوّد الصوت",
@@ -5687,10 +5687,10 @@
                     "sendFailed": "فشل في إرسال بريد التحقق. يرجى المحاولة مرة أخرى."
                 },
                 "committer": {
-                    "title": "مُلتزم Git",
-                    "description": "تجاوز الاسم والبريد الإلكتروني المستخدم في التزامات git. اتركه فارغًا لاستخدام اسم حسابك ({defaultName}) والبريد الإلكتروني ({defaultEmail}).",
-                    "nameLabel": "اسم المُلتزم",
-                    "emailLabel": "بريد المُلتزم"
+                    "title": "صاحب الإيداع في Git",
+                    "description": "عيّن اسمًا وبريدًا إلكترونيًا مختلفين لإيداعات git. اتركهما فارغين لاستخدام اسم حسابك ({defaultName}) وبريدك الإلكتروني ({defaultEmail}).",
+                    "nameLabel": "اسم صاحب الإيداع",
+                    "emailLabel": "بريد صاحب الإيداع"
                 },
                 "timeZone": {
                     "title": "المنطقة الزمنية",
@@ -6778,7 +6778,7 @@
                     "customServer": "خادم MCP مخصّص",
                     "ever-pinler": "Ever Pinler",
                     "external-seo": "بحث SEO خارجي",
-                    "providerHelp": "فعّل الملحق المطابق في الـ Work الخاص بك، ثم أدخل نقطة نهاية MCP للخادم وبيانات اعتماد Bearer.",
+                    "providerHelp": "فعّل الإضافة المطابقة في الـ Work الخاص بك، ثم أدخل نقطة نهاية MCP للخادم وبيانات اعتماد Bearer.",
                     "name": "الاسم",
                     "nameHelp": "أحرف صغيرة وأرقام وشرطات. يصبح البادئة mcp__'<'name>__'<'tool>.",
                     "transport": "طريقة النقل",
@@ -7947,7 +7947,7 @@
                         "maxFailures": "حد الأخطاء",
                         "maxFailuresHelp": "الإيقاف التلقائي بعد حدوث هذا العدد من الأخطاء.",
                         "createPullRequest": "إنشاء طلبات السحب",
-                        "createPullRequestHelp": "عند التفعيل، ينشئ التحديثات المجدولة طلب سحب بدلاً من الالتزام المباشر.",
+                        "createPullRequestHelp": "عند التفعيل، تنشئ التحديثات المجدولة طلب سحب بدلاً من الإيداع المباشر.",
                         "pipeline": "خط الأنابيب",
                         "pipelineHelp": "تجاوز خط الأنابيب الذي يعمل في الجدولة. اتركه افتراضيًا لاستخدام نفس خط الأنابيب في آخر توليد يدوي."
                     },
@@ -8438,7 +8438,7 @@
                     "markdownPlaceholder": "# العنوان\n\nوصف مفصل. يدعم Markdown بأسلوب GitHub.",
                     "markdownHelp": "الجسم المفصل لصفحة تفاصيل العنصر. عند تركه فارغًا، يتم استخدام بُنية مُهملة مبنية من الاسم + الوصف + عنوان URL المصدر. يدعم Markdown بأسلوب GitHub.",
                     "updateWithPR": "إنشاء طلب سحب",
-                    "updateWithPRHelp": "إرسال التغييرات كطلب سحب بدلاً من الالتزام المباشر",
+                    "updateWithPRHelp": "إرسال التغييرات كطلب سحب بدلاً من الإيداع المباشر",
                     "cancel": "إلغاء",
                     "adding": "جارٍ الإضافة...",
                     "addItem": "إضافة العنصر",
@@ -8466,7 +8466,7 @@
                 "deleteDialogTitle": "حذف العنصر",
                 "deleteDialogDescription": "سيؤدي هذا إلى إزالة {name} من المستودع.",
                 "createPRLabel": "إنشاء طلب سحب",
-                "createPRHelp": "إذا تم تمكينه، يتم اقتراح التغييرات عبر طلب سحب بدلاً من الالتزام المباشر.",
+                "createPRHelp": "إذا تم تمكينه، تُقترح التغييرات عبر طلب سحب بدلاً من الإيداع المباشر.",
                 "captureScreenshot": "التقاط لقطة شاشة",
                 "screenshot": {
                     "noSourceUrl": "لا يوجد رابط مصدر متاح لهذا العنصر",
@@ -8734,7 +8734,7 @@
                         "createOrUpdate": "العناصر التي سيتم إنشاؤها أو تحديثها: <value>{count}</value>",
                         "invalidRows": "الصفوف غير الصالحة التي سيتم تخطيها: <value>{count}</value>",
                         "duplicateRows": "الصفوف المكررة التي سيتم تخطيها: <value>{count}</value>",
-                        "commitNote": "سيُضاف commit واحد إلى مستودع البيانات. إذا كانت الموافقة التلقائية متوقفة، فسيُفتح طلب سحب بدلاً من ذلك."
+                        "commitNote": "سيُضاف إيداع واحد إلى مستودع البيانات. إذا كانت الموافقة التلقائية متوقفة، فسيُفتح طلب سحب بدلاً من ذلك."
                     },
                     "results": {
                         "completed": "اكتمل الاستيراد.",
@@ -8820,7 +8820,7 @@
                 "methodCreateUpdate": "إنشاء أو تحديث",
                 "methodRecreate": "إعادة إنشاء (استبدال الكل)",
                 "updateWithPullRequest": "تحديث بطلب سحب",
-                "updateWithPullRequestDescription": "إنشاء طلب سحب بدلاً من الالتزامات المباشرة",
+                "updateWithPullRequestDescription": "إنشاء طلب سحب بدلاً من الإيداعات المباشرة",
                 "enableBadgeEvaluation": "تمكين تقييم الشارات",
                 "enableBadgeEvaluationDescription": "تقييم وإضافة شارات الجودة إلى العناصر",
                 "captureScreenshots": "التقاط لقطات شاشة للعناصر",
@@ -8870,9 +8870,9 @@
                 "generateTagsDescription": "إنشاء وسوم لتسمية العناصر بمرونة",
                 "generateBrands": "توليد العلامات التجارية",
                 "generateBrandsDescription": "استخراج وإنشاء كيانات العلامات التجارية من العناصر",
-                "pipelineMode": "وضع الأنبوب",
-                "standardPipeline": "أنبوب قياسي",
-                "standardPipelineDescription": "استخدام الأنبوب خطوة بخطوة مع اختيار مقدمي الخدمة الفرديين",
+                "pipelineMode": "وضع خط الأنابيب",
+                "standardPipeline": "خط أنابيب قياسي",
+                "standardPipelineDescription": "استخدام خط الأنابيب خطوة بخطوة مع اختيار مقدمي الخدمة الفرديين",
                 "providerSelection": "اختيار المزود",
                 "providerSelectionDescription": "اختيار المزودين لكل قدرة",
                 "searchProvider": "مزود البحث",
@@ -8937,7 +8937,7 @@
                     "blocked": "رفض GitHub: لا يمكن لحسابك فتح طلبات سحب على {upstream}.",
                     "networkMismatch": "لم تعد هذه النسخة المتفرعة متصلة على GitHub مع {upstream}.",
                     "aiNotAccepted": "{upstream} يطلب من المساهمين عدم إرسال تغييرات مولّدة بالذكاء الاصطناعي.",
-                    "dcoRequired": "{upstream} يشترط أن توقّع بنفسك (sign-off) كل commit. لا يضيف Ever Works هذا التوقيع نيابةً عنك أبدًا.",
+                    "dcoRequired": "يشترط {upstream} أن توقّع بنفسك (sign-off) كل إيداع. لا يضيف Ever Works هذا التوقيع نيابةً عنك أبدًا.",
                     "tooLarge": "هذا التغيير أكبر من أن يُقترح على المصدر الأصلي (الأسطر المتغيّرة: {lines}، الحد: {limit}). قسّمه أولًا إلى مهام أصغر.",
                     "rateLimited": "يمكنك فتح {count, plural, zero {# طلب سحب} one {طلب سحب واحد} two {طلبَي سحب} few {# طلبات سحب} many {# طلب سحب} other {# طلب سحب}} يوميًا على {upstream}. الطلب التالي متاح في {time}.",
                     "doesNotPort": "يعتمد هذا التغيير على تخصيصات في نسختك المتفرعة لا توجد في {upstream}.",
@@ -8950,7 +8950,7 @@
                     "sourceNotMerged": "يجب دمج هذا التغيير في نسختك المتفرعة قبل أن يمكن اقتراحه على المصدر الأصلي.",
                     "excludedPath": "يمسّ هذا التغيير {path}، وهو ما يطلب {upstream} من المساهمين عدم تغييره.",
                     "secretDetected": "يبدو أن في هذا التغيير سرًّا. أزِله قبل اقتراح التغيير على المصدر الأصلي.",
-                    "notSingleCommit": "يتطلب الاقتراح على المصدر الأصلي commit واحدًا فقط، وفي هذا التغيير: {count, plural, zero {# commit} one {# commit} two {# commits} few {# commits} many {# commit} other {# commit}}.",
+                    "notSingleCommit": "يتطلب الاقتراح على المصدر الأصلي إيداعًا واحدًا فقط، وفي هذا التغيير: {count, plural, zero {# إيداع} one {إيداع واحد} two {إيداعان} few {# إيداعات} many {# إيداعًا} other {# إيداع}}.",
                     "fingerprintMismatch": "لم يعد هذا هو التغيير الذي تمت الموافقة عليه. راجعه ووافق عليه من جديد.",
                     "approvalExpired": "انتهت صلاحية الموافقة قبل فتح طلب السحب. وافق عليه من جديد.",
                     "timedOut": "استغرق التحضير وقتًا أطول مما ينبغي.",
@@ -9075,10 +9075,10 @@
                 },
                 "appSpec": {
                     "statusValid": "مواصفات التطبيق صالحة.",
-                    "statusMeta": "التزام {sha} · تم التحقق {ago}",
+                    "statusMeta": "الإيداع {sha} · تم التحقق {ago}",
                     "statusWarnings": "مواصفات التطبيق صالحة، مع {count, plural, zero {# تحذير} one {تحذير واحد} two {تحذيرين} few {# تحذيرات} many {# تحذيرًا} other {# تحذير}}.",
                     "statusInvalid": "تحتوي مواصفات التطبيق على {branch} على {count, plural, zero {# خطأ} one {خطأ واحد} two {خطأين} few {# أخطاء} many {# خطأً} other {# خطأ}}.",
-                    "statusInvalidRunning": "لا يزال يتم تشغيل آخر مواصفات صالحة من التزام {sha}. لن يتم بناء أو نشر أي شيء جديد حتى يتم إصلاح الأخطاء.",
+                    "statusInvalidRunning": "لا يزال يتم تشغيل آخر مواصفات صالحة من الإيداع {sha}. لن يتم بناء أو نشر أي شيء جديد حتى يتم إصلاح الأخطاء.",
                     "statusInvalidNothing": "لا يمكن بناء أو نشر أي شيء حتى يتم إصلاح الأخطاء.",
                     "statusMissing": "لا توجد مواصفات تطبيق بعد.",
                     "statusMissingBody": "قم بتطبيق مخطط أو دع موفر التطبيق يكتب واحدًا.",
@@ -9182,7 +9182,7 @@
                         "sourceOfferMissing": "مستودع خاص يحتاج عنوان عرض مصدر لهذا الترخيص.",
                         "sourceRelationMismatch": "المواصفات تُعلن `source.relation: {declared}` لكن هذا App Work أُنشئ كـ `{recorded}`.",
                         "blueprintUnknown": "كتالوج التطبيقات لا يسرد المخطط `{id}`.",
-                        "buildStrategyUnavailable": "لا يوجد ملحق بناء مفعل يدعم استراتيجية `{strategy}`.",
+                        "buildStrategyUnavailable": "لا توجد إضافة بناء مفعّلة تدعم استراتيجية `{strategy}`.",
                         "dependencyUnavailable": "لا يوجد مزود {kind} متاح.",
                         "trackedBranchMissing": "الفرع المتتبع غير موجود.",
                         "overrideNotAllowed": "لا يمكن تغيير `{name}` هنا. ما يمكن تغييره: {allowed}.",
@@ -9701,7 +9701,7 @@
                 },
                 "defaultAgent": {
                     "title": "الوكيل الافتراضي",
-                    "subtitle": "الوكيل الذي يشغّل مهام هذا الـ Work الجديدة عندما لا يختار أحد وكيلًا: يجرّبه أولًا كلٌّ من «تشغيل» ومهام الـ Mission والتكرار الأول للهدف وتغييرات التطبيق.",
+                    "subtitle": "الوكيل الذي يشغّل مهام هذا الـ Work الجديدة عندما لا يختار أحد وكيلًا: يجرّبه أولًا كلٌّ من «تشغيل» ومهام المبادرة والتكرار الأول للهدف وتغييرات التطبيق.",
                     "label": "الوكيل الافتراضي",
                     "description": "استخدمه لوكيل يخدم عدة Works. بدون وكيل افتراضي، يشغّل الوكيل الوحيد في الـ Work مهامه. يتم تخطي الوكيل الذي تؤرشفه لاحقًا.",
                     "none": "بلا وكيل افتراضي (استخدام الوكيل الوحيد في الـ Work)",
@@ -10584,7 +10584,7 @@
                     },
                     "history": {
                         "title": "سجل Git للمستند",
-                        "placeholder": "لا توجد التزامات لهذا المستند بعد.",
+                        "placeholder": "لا توجد إيداعات لهذا المستند بعد.",
                         "placeholderDescription": "ستملأ مهمة النسخ إلى Git في الخلفية هذه القائمة بعد وصول التعديل التالي. إذا استمر ذلك، فقد تكون نقطة النهاية في الخادم لا تزال قيد الطرح. تابع ذلك في EW-732.",
                         "restore": "استعادة",
                         "restored": "تمت الاستعادة",
@@ -10761,7 +10761,7 @@
                     "works_yml_unparseable": "الملف .works/works.yml في الفرع الافتراضي ليس YAML صالحًا. أصلح الملف أو احذفه، ثم حاول مرة أخرى.",
                     "works_yml_not_writable": "تعذّر على Ever Works تحديث الملف .works/works.yml دون إعادة كتابته بالكامل، لذا تركه كما هو. يذكر النشاط في هذا الـ Work التغيير الذي يجب إجراؤه يدويًا: أجرِه في الملف، ثم حاول مرة أخرى.",
                     "works_yml_other_kind": "يُعلن الملف .works/works.yml بالفعل عن نوع مختلف من الـ Works. اضبط kind: app أو احذف الملف، ثم حاول مرة أخرى.",
-                    "push_rejected": "واصل GitHub رفض الـcommit الذي يضيف .works/works.yml.",
+                    "push_rejected": "واصل GitHub رفض الإيداع الذي يضيف .works/works.yml.",
                     "provider_unsupported": "لا يمكن إعداد مزوّد Git الخاص بهذا المستودع تلقائيًا.",
                     "too_large_for_private_copy": "المستودع كبير جدًا على النسخة الخاصة. أنشئ نسخة متفرعة بدلًا من ذلك.",
                     "uses_lfs": "يستخدم المستودع Git LFS، الذي لا يمكن للنسخة الخاصة نقله. أنشئ نسخة متفرعة بدلًا من ذلك.",
@@ -10870,7 +10870,7 @@
                     "notSucceeded": "لم ينجح البناء",
                     "pullRequest": "مبني من طلب سحب",
                     "verification": "مبني للتحقق",
-                    "specInvalid": "تحتوي مواصفات التطبيق في هذا الـcommit على أخطاء",
+                    "specInvalid": "تحتوي مواصفات التطبيق في هذا الإيداع على أخطاء",
                     "staleInputs": "مبني بقيم بناء أقدم",
                     "secretCheckFailed": "لم ينجح فحص الأسرار",
                     "digestUnconfirmed": "تعذّر تأكيد الصورة المدفوعة",
@@ -10888,7 +10888,7 @@
                     "buildValueTooLarge": "{name} كبير جدًا لتمريره إلى عملية بناء (الحد الأقصى 48 KB).",
                     "secretLimitReached": "لا توجد مساحة في المستودع لمزيد من الأسرار.",
                     "strategyNotSupported": "لا تستطيع المشغّلات المستضافة لدى GitHub البناء باستراتيجية «{strategy}». أضف ملف Dockerfile واضبط build.strategy على dockerfile.",
-                    "specInvalid": "تحتوي مواصفات التطبيق في هذا الـcommit على أخطاء.",
+                    "specInvalid": "تحتوي مواصفات التطبيق في هذا الإيداع على أخطاء.",
                     "gitConnectionMissing": "لا يستطيع Ever Works الوصول إلى هذا المستودع عبر اتصال GitHub الخاص بك.",
                     "repositoryUnavailable": "{repository} مؤرشف أو محذوف أو لم يعد متاحًا لاتصال GitHub الخاص بك.",
                     "managedConcurrencyLimit": "بانتظار عمليات بناء أخرى: يُشغَّل في الوقت نفسه {perWork} كحد أقصى لكل تطبيق و{perAccount} لكل حساب.",
@@ -10977,7 +10977,7 @@
                     "close": "إغلاق",
                     "trigger": "المُشغِّل",
                     "triggeredBy": "{trigger} — بواسطة {name}",
-                    "commit": "الـcommit",
+                    "commit": "الإيداع",
                     "commitValue": "{sha} ({branch})",
                     "runner": "المشغّل",
                     "duration": "المدة",
@@ -10995,7 +10995,7 @@
                     "copied": "نُسخ مرجع الصورة.",
                     "copyFailed": "تعذّر نسخ مرجع الصورة.",
                     "viewLogs": "عرض السجلات على GitHub",
-                    "rebuildThisCommit": "إعادة بناء هذا الـcommit",
+                    "rebuildThisCommit": "إعادة بناء هذا الإيداع",
                     "notAvailable": "—"
                 },
                 "receipt": {
@@ -11019,7 +11019,7 @@
                 "errors": {
                     "loadFailed": "تعذّر تحميل عمليات البناء. جرّب تحديث الصفحة.",
                     "rebuildRateLimited": "بدأت عددًا كبيرًا جدًا من عمليات البناء خلال هذه الساعة. حاول مرة أخرى بعد {minutes, plural, zero {# دقيقة} =1 {دقيقة واحدة} two {دقيقتين} few {# دقائق} many {# دقيقة} other {# دقيقة}}.",
-                    "commitNotReachable": "هذا الـcommit غير موجود في الفرع المتتبَّع.",
+                    "commitNotReachable": "هذا الإيداع غير موجود في الفرع المتتبَّع.",
                     "nothingToBuild": "يشغّل هذا الـ App Work صورة حاوية منشورة، لذا لا يوجد ما يُبنى.",
                     "notCancellable": "انتهى هذا البناء بالفعل، لذا لا يمكن إلغاؤه.",
                     "providerUnavailable": "لا يتوفر مزوّد بناء حاليًا. حاول مرة أخرى لاحقًا.",
@@ -11029,7 +11029,7 @@
                 },
                 "toasts": {
                     "started": "أُضيف البناء إلى قائمة الانتظار.",
-                    "deduped": "يوجد بالفعل بناء لهذا الـcommit في قائمة الانتظار.",
+                    "deduped": "يوجد بالفعل بناء لهذا الإيداع في قائمة الانتظار.",
                     "cancelled": "أُلغي البناء."
                 },
                 "pullToken": {
@@ -11055,7 +11055,7 @@
                 "overview": {
                     "title": "أحدث بناء",
                     "line": "{status} · {branch} · {sha} · {duration}",
-                    "deployableSame": "البناء القابل للنشر: هذا الـcommit",
+                    "deployableSame": "البناء القابل للنشر: هذا الإيداع",
                     "deployableOther": "البناء القابل للنشر: {sha}",
                     "noDeployable": "لا يوجد بناء قابل للنشر بعد",
                     "open": "فتح عمليات البناء"
@@ -11232,7 +11232,7 @@
                     "envRequiredUnset": "بعض قيم البيئة المطلوبة لم تُعيَّن بعد.",
                     "dependencyNotReady": "تبعية يحتاجها التطبيق ليست جاهزة بعد.",
                     "noGreenBuild": "لا يوجد بناء ناجح للنشر بعد. ابدأ بناءً أولًا.",
-                    "noGreenBuildForHead": "لم يُبنَ آخر commit في فرع النشر بنجاح بعد.",
+                    "noGreenBuildForHead": "لم يُبنَ آخر إيداع في فرع النشر بنجاح بعد.",
                     "buildImageMissing": "لا يحتوي البناء على صورة للنشر.",
                     "nothingToDeploy": "لا يوجد ما يُنشر بعد: لا بناء ولا صورة منشورة.",
                     "imageNotPinned": "يُشار إلى هذه الصورة بوسم. ثبّتها بالـdigest لكي تشغّل كل عملية نشر الصورة نفسها.",
@@ -11295,7 +11295,7 @@
                     "dialogBody": "يقيّد {spdx} طريقة استضافة هذا البرنامج. Ever Works Apps غير متاح له. لتشغيله على مجموعتك الخاصة، أكّد ما يلي:",
                     "noText": "لا يحتوي سجل التراخيص على بيان لهذا الترخيص.",
                     "checkbox": "أؤكد البيان أعلاه.",
-                    "footer": "نسجّل من أكّد، ومتى، ولأي ترخيص وأي commit.",
+                    "footer": "نسجّل من أكّد، ومتى، ولأي ترخيص وأي إيداع.",
                     "cancel": "إلغاء",
                     "confirm": "تأكيد",
                     "refusals": {
@@ -11683,7 +11683,7 @@
                     },
                     "current": "current",
                     "triggers": {
-                        "manual": "Deploy",
+                        "manual": "نشر",
                         "build": "Build",
                         "rollback": "Rollback",
                         "specApplied": "App spec change",
@@ -12391,7 +12391,7 @@
                     "not_found": "لم نعثر على هذا المستودع، أو أن حسابك على GitHub لا يستطيع قراءته.",
                     "sso_authorization_required": "تتطلب {owner} أن تفوّض Ever Works لمؤسستها على GitHub.",
                     "oauth_app_restricted": "تقيّد {owner} وصول الجهات الخارجية. اطلب من أحد مالكي {owner} الموافقة على Ever Works، أو اختر حسابًا آخر.",
-                    "empty_repository": "لا يحتوي هذا المستودع على أي commits بعد.",
+                    "empty_repository": "لا يحتوي هذا المستودع على أي إيداعات بعد.",
                     "no_push_access": "لا يمكنك الدفع إلى هذا المستودع.",
                     "archived": "المستودعات المؤرشفة للقراءة فقط.",
                     "forking_disabled": "لا يسمح مالك هذا المستودع بالنسخ المتفرعة أو النسخ.",
@@ -13121,7 +13121,7 @@
                 "checkGitConnection": "جارٍ التحقق من Git",
                 "checkDeployConnection": "جارٍ التحقق من اتصال النشر",
                 "listGitProviders": "جارٍ التحقق من المزودين",
-                "listAvailablePipelines": "جارٍ تحميل خطوط المعالجة",
+                "listAvailablePipelines": "جارٍ تحميل خطوط الأنابيب",
                 "createWorkManual": "جارٍ إنشاء الـ Work",
                 "createWorkWithAI": "جارٍ إنشاء الـ Work بالذكاء الاصطناعي",
                 "importWork": "جارٍ استيراد الـ Work",
@@ -13310,14 +13310,14 @@
             }
         },
         "plugins": {
-            "title": "الملحقات",
-            "subtitle": "إدارة الملحقات والتكاملات المثبتة لديك",
-            "empty": "لا توجد ملحقات متاحة",
+            "title": "الإضافات",
+            "subtitle": "إدارة الإضافات والتكاملات المثبتة لديك",
+            "empty": "لا توجد إضافات متاحة",
             "noDescription": "لم يتم توفير وصف",
             "enabled": "مُفعّل",
             "disabled": "مُعَطَّل",
             "enable": "تفعيل",
-            "enableDescription": "قم بتكوين كيفية تفعيل هذه الملحقة عبر الـ Works الخاصة بك.",
+            "enableDescription": "قم بتكوين كيفية تفعيل هذه الإضافة عبر الـ Works الخاصة بك.",
             "disable": "إلغاء التفعيل",
             "settings": "الإعدادات",
             "saveSettings": "حفظ الإعدادات",
@@ -13326,23 +13326,23 @@
             "verifyClusterHeader": "متصل بالكتلة «{name}» ({version}).",
             "verifySuccessHeader": "تم التحقق من الاتصال.",
             "verifyNoIngressClasses": "لم يتم العثور على IngressClass في هذه الكتلة. قم بتثبيت ingress-nginx أو Traefik ثم أعد الحفظ لتحديثها.",
-            "settingsTitle": "إعدادات الملحقة",
+            "settingsTitle": "إعدادات الإضافة",
             "settingsSaved": "تم حفظ الإعدادات بنجاح",
-            "noSettings": "هذه الملحقة ليس لديها إعدادات قابلة للتكوين",
+            "noSettings": "هذه الإضافة ليس لديها إعدادات قابلة للتكوين",
             "builtIn": "مدمج",
             "system": "نظامي",
             "docs": "الوثائق",
             "author": "المؤلف",
             "documentation": "الوثائق",
             "about": "حول",
-            "backToPlugins": "العودة إلى الملحقات",
+            "backToPlugins": "العودة إلى الإضافات",
             "filters": {
                 "all": "الكل",
                 "enabledOnly": "المُفعّلة فقط",
-                "search": "البحث في الملحقات...",
+                "search": "البحث في الإضافات...",
                 "clearSearch": "مسح البحث"
             },
-            "searchEmpty": "لا توجد ملحقات تطابق \"{query}\"",
+            "searchEmpty": "لا توجد إضافات تطابق \"{query}\"",
             "categories": {
                 "git": "جيت",
                 "deployment": "النشر",
@@ -13354,17 +13354,17 @@
                 "pipeline": "خط الأنابيب"
             },
             "alwaysEnabled": "مُفعّل دائمًا",
-            "disableWarning": "إلغاء تفعيل هذه الملحقة سيؤدي أيضًا إلى إلغاء تفعيلها في جميع الـ Works الخاصة بك",
-            "cannotDisableSystem": "لا يمكن إلغاء تفعيل الملحقات النظامية",
-            "disableFailed": "فشل في إلغاء تفعيل الملحقة",
+            "disableWarning": "إلغاء تفعيل هذه الإضافة سيؤدي أيضًا إلى إلغاء تفعيلها في جميع الـ Works الخاصة بك",
+            "cannotDisableSystem": "لا يمكن إلغاء تفعيل الإضافات النظامية",
+            "disableFailed": "فشل في إلغاء تفعيل الإضافة",
             "autoEnableForWorks": "التفعيل أيضًا لجميع الـ Works",
-            "autoEnableForWorksDescription": "ستكون هذه الملحقة نشطة تلقائيًا في جميع الـ Works الخاصة بك. لا يزال بإمكانك إلغاء تفعيلها في كل Work على حدة.",
+            "autoEnableForWorksDescription": "ستكون هذه الإضافة نشطة تلقائيًا في جميع الـ Works الخاصة بك. لا يزال بإمكانك إلغاء تفعيلها في كل Work على حدة.",
             "confirmDisable": "تأكيد إلغاء التفعيل",
             "cancel": "إلغاء",
             "missingRequiredFields": "حقول مطلوبة مفقودة: {fields}",
             "saveError": "فشل في حفظ الإعدادات. يرجى المحاولة مرة أخرى.",
-            "enableFirstToSave": "فعّل هذه الملحقة أولاً، ثم احفظ إعداداتها.",
-            "goToPluginSettings": "الذهاب إلى إعدادات الملحقة",
+            "enableFirstToSave": "فعّل هذه الإضافة أولاً، ثم احفظ إعداداتها.",
+            "goToPluginSettings": "الذهاب إلى إعدادات الإضافة",
             "userLevelRequiredError": "يجب تكوين الإعدادات المطلوبة على مستوى المستخدم أولاً",
             "modelSelect": {
                 "placeholder": "اختر نموذجًا...",
@@ -13604,7 +13604,7 @@
                 "titleIterate": "تخصيص {name} مرة أخرى",
                 "titleStatus": "حالة التخصيص — {name}",
                 "description": "ننسخ قالبًا أساسيًا إلى مستودع جديد في حسابك على GitHub، ثم نشغّل عليه وكيل الذكاء الاصطناعي الذي اخترته لتطبيق تغييرات على واجهة المستخدم فقط. تبقى وظائف القالب كما هي.",
-                "descriptionIterate": "تشغيل جولة أخرى من تعديلات الوكيل في نفس المستودع. يتم إدخال التزام (commit) جديد في كل مرة.",
+                "descriptionIterate": "تشغيل جولة أخرى من تعديلات الوكيل في نفس المستودع. يُدفَع إيداع جديد في كل مرة.",
                 "descriptionStatus": "حالة مباشرة لأحدث تشغيل تخصيص لهذا القالب.",
                 "templateLabel": "القالب",
                 "templateIterateHelp": "إعادة التشغيل على مستودع هذا القالب المخصص الموجود.",
@@ -13708,27 +13708,27 @@
             "noBlueprintsForKind": "لا توجد Blueprints لهذا النوع من الـ Works بعد."
         },
         "workPlugins": {
-            "title": "ملحقات الـ Work",
-            "subtitle": "تكوين الملحقات لهذا الـ Work",
+            "title": "إضافات الـ Work",
+            "subtitle": "تكوين الإضافات لهذا الـ Work",
             "active": "نشط",
             "enable": "تفعيل",
             "disable": "إلغاء التفعيل",
             "enableForWork": "التفعيل لهذا الـ Work",
             "disableForWork": "إلغاء التفعيل لهذا الـ Work",
-            "enableAtUserLevelFirst": "فعّل هذه الملحقة في إعداداتك أولاً",
+            "enableAtUserLevelFirst": "فعّل هذه الإضافة في إعداداتك أولاً",
             "disabledByUser": "مُعَطَّل على مستوى المستخدم",
-            "systemAlwaysEnabled": "ملحقة نظامية - مُفعّلة دائمًا",
+            "systemAlwaysEnabled": "إضافة نظامية - مُفعّلة دائمًا",
             "showSettings": "عرض الإعدادات",
             "hideSettings": "إخفاء الإعدادات",
             "workSettingsInfo": "قم بتكوين الإعدادات الخاصة بالـ Work هنا",
             "save": "حفظ",
             "saved": "تم الحفظ",
             "showInstalledOnly": "عرض المثبتة فقط",
-            "noInstalledPlugins": "لا توجد ملحقات مثبتة. قم بزيارة إعدادات الملحقات لتثبيت الملحقات.",
-            "noPlugins": "لا توجد ملحقات متاحة",
-            "showAllPlugins": "عرض جميع الملحقات",
+            "noInstalledPlugins": "لا توجد إضافات مثبتة. قم بزيارة إعدادات الإضافات لتثبيت الإضافات.",
+            "noPlugins": "لا توجد إضافات متاحة",
+            "showAllPlugins": "عرض جميع الإضافات",
             "capabilityProviders": "مزودو القدرات",
-            "capabilityProvidersDescription": "اختر الملحقة التي توفّر كل قدرة من القدرات لهذا الـ Work",
+            "capabilityProvidersDescription": "اختر الإضافة التي توفّر كل قدرة من القدرات لهذا الـ Work",
             "noProvidersAvailable": "لا توجد مزودات متاحة",
             "categories": {
                 "git": "جيت",
@@ -13757,9 +13757,9 @@
             "clickToConfigure": "انقر للتكوين",
             "changeModels": "تغيير",
             "autoEnabledByUser": "مُفعّل تلقائيًا عبر إعدادات المستخدم",
-            "toggleError": "فشل في تبديل الملحقة",
+            "toggleError": "فشل في تبديل الإضافة",
             "system": "نظامي",
-            "goToPluginSettings": "الذهاب إلى إعدادات الملحقة"
+            "goToPluginSettings": "الذهاب إلى إعدادات الإضافة"
         },
         "teamsPage": {
             "title": "الفرق",
@@ -15417,7 +15417,7 @@
             "selectLabel": "المؤسسة",
             "visionLabel": "الرؤية",
             "visionPlaceholder": "مثال: أن نصبح المنصة الأولى التي تطلق فيها الفرق الصغيرة شركات يديرها الذكاء الاصطناعي وتنمّيها.",
-            "visionHelp": "تُشارَك مع كل وكيل ذكاء اصطناعي يعمل في هذه المؤسسة: إنشاء الأفكار وتشغيلات الـ Missions ومهام الوكلاء تتلقاها كلها كسياق.",
+            "visionHelp": "تُشارَك مع كل وكيل ذكاء اصطناعي يعمل في هذه المؤسسة: إنشاء الأفكار وتشغيلات المبادرات ومهام الوكلاء تتلقاها كلها كسياق.",
             "lastUpdated": "آخر تحديث للرؤية",
             "save": "حفظ",
             "saved": "تم الحفظ",
@@ -15478,7 +15478,7 @@
             "visionToggle": "إضافة رؤية الشركة (اختياري)",
             "visionLabel": "الرؤية",
             "visionPlaceholder": "مثال: أن نصبح المنصة الأولى التي تطلق فيها الفرق الصغيرة شركات يديرها الذكاء الاصطناعي وتنمّيها.",
-            "visionHelp": "اختياري. توجّه الرؤية جميع الوكلاء العاملين في هذه المؤسسة: إنشاء الأفكار وتشغيلات الـ Missions ومهام الوكلاء تتلقاها كسياق. يمكنك إضافتها أو تعديلها لاحقًا في الإعدادات.",
+            "visionHelp": "اختياري. توجّه الرؤية جميع الوكلاء العاملين في هذه المؤسسة: إنشاء الأفكار وتشغيلات المبادرات ومهام الوكلاء تتلقاها كسياق. يمكنك إضافتها أو تعديلها لاحقًا في الإعدادات.",
             "title": "إنشاء مؤسسة",
             "description": "امنح مؤسستك اسمًا. سنخصّص معرّفًا مختصرًا (slug) فريدًا لعنوان URL الخاص بها.",
             "nameLabel": "الاسم",
@@ -15509,7 +15509,7 @@
             "title": "هل تريد نقل عناصرك الحالية؟",
             "description": "يمكنك نقل ما أنجزته حتى الآن إلى هذه المؤسسة، أو البدء بها فارغة.",
             "upgradeOption": "نقل العناصر الحالية",
-            "upgradeHelp": "موصى به. تنتقل الـ Missions والأفكار والـ Works الخاصة بك إلى هذه المؤسسة.",
+            "upgradeHelp": "موصى به. تنتقل المبادرات والأفكار والـ Works الخاصة بك إلى هذه المؤسسة.",
             "emptyOption": "البدء بمؤسسة فارغة",
             "emptyHelp": "احتفظ بعناصرك الحالية في حسابك الشخصي. تبدأ هذه المؤسسة من الصفر.",
             "confirm": "متابعة",
@@ -15521,7 +15521,7 @@
         },
         "registerCompany": {
             "title": "تسجيل شركة",
-            "description": "سجّل كيانًا قانونيًا جديدًا. سننشئ مؤسسة في حسابك لتتمكن من تشغيل الـ Missions والأفكار والـ Works ضمنها.",
+            "description": "سجّل كيانًا قانونيًا جديدًا. سننشئ مؤسسة في حسابك لتتمكن من تشغيل المبادرات والأفكار والـ Works ضمنها.",
             "nameLabel": "اسم الشركة",
             "namePlaceholder": "Acme Inc.",
             "countryCodeLabel": "البلد (ISO 3166-1)",
