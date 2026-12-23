@@ -251,6 +251,65 @@ describe('PluginInstallerService (EW-693)', () => {
         });
     });
 
+    describe('the requested package', () => {
+        const PACKAGE = '@ever-works/tavily-plugin';
+
+        it.each(['1.2.0', 'v1.2.0', '^1.2.0', '>=1.0.0 <2', '1.x || 2.x', 'latest', 'beta_1'])(
+            'install() asks the registry for %j',
+            async (version) => {
+                const manifest = { version: '1.2.0', _integrity: 'sha512-x' };
+                const pacote = makePacoteStub({ [PACKAGE]: manifest });
+                const installer = makeInstaller({ pacote });
+
+                await installer.install({ pluginId: 'tavily', version });
+
+                expect(pacote.manifestCalls).toEqual([`${PACKAGE}@${version}`]);
+            },
+        );
+
+        it.each([undefined, ''])('install() takes the latest version for %j', async (version) => {
+            const manifest = { version: '1.2.0', _integrity: 'sha512-x' };
+            const pacote = makePacoteStub({ [PACKAGE]: manifest });
+            const installer = makeInstaller({ pacote });
+
+            await installer.install({ pluginId: 'tavily', version });
+
+            expect(pacote.manifestCalls).toEqual([`${PACKAGE}@latest`]);
+        });
+
+        it.each([
+            ['the version', { pluginId: 'tavily', version: 'file:../demo' }],
+            ['the version', { pluginId: 'tavily', version: 'two words' }],
+            ['the plugin ID', { pluginId: 'tavily@file:../demo' }],
+            ['the plugin ID', { pluginId: 'two words' }],
+            ['the package name', { pluginId: 'tavily', packageName: '@ever-works/demo@1.2.0' }],
+        ])('install() answers 400 when %s is not valid, and changes nothing', async (_, input) => {
+            const pluginRepo = makePluginRepo();
+            const pacote = makePacoteStub();
+            const installer = makeInstaller({ pluginRepo, pacote });
+
+            await expect(installer.install(input)).rejects.toMatchObject({ status: 400 });
+
+            expect(pacote.manifestCalls).toEqual([]);
+            expect(pluginRepo.updateInstallState).not.toHaveBeenCalled();
+        });
+
+        it('warmupFromDb() goes on after a row with a version that is not valid', async () => {
+            const row = { installState: 'installed', source: 'registry' } as const;
+            const pluginRepo = makePluginRepo({
+                demo: { ...row, pluginId: 'demo', installedVersion: 'two words' },
+                tavily: { ...row, pluginId: 'tavily', installedVersion: '1.2.0' },
+            });
+            const manifest = { version: '1.2.0', _integrity: 'sha512-x' };
+            const pacote = makePacoteStub({ [PACKAGE]: manifest });
+            const installer = makeInstaller({ pluginRepo, pacote });
+
+            const result = await installer.warmupFromDb();
+
+            expect(result).toEqual({ attempted: 2, succeeded: 1, failed: 1 });
+        });
+    });
+
     describe('integrity (FR-10)', () => {
         it('refuses with 424 when caller-supplied integrity does not match registry', async () => {
             const pacote = makePacoteStub({
