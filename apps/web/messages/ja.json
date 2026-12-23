@@ -2068,8 +2068,8 @@
                 "noIdeas": "アイデアはまだありません。追加すると、ここでエージェントのスコープに指定できます。",
                 "templateStepTitle": "テンプレートから始める（任意）",
                 "startFromScratch": "ゼロから始める",
-                "pickParentHint": "続けるには、上で {scope} を選択するか、スコープに「テナント」を選んでください。",
-                "nextDisabledReason": "続けるには、所属先を選択するか、スコープに「テナント」を選んでください。"
+                "pickParentHint": "続けるには、上で {scope} を選択するか、スコープに「ワークスペース」を選んでください。",
+                "nextDisabledReason": "続けるには、所属先を選択するか、スコープに「ワークスペース」を選んでください。"
             },
             "settings": {
                 "identity": {
