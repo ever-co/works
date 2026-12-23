@@ -6533,7 +6533,7 @@
             },
             "jobRuntime": {
                 "title": "ジョブ実行環境",
-                "subtitle": "プラットフォームのデフォルトのジョブ実行環境プロバイダーを、独自の認証情報で上書きします。継承モードではプラットフォームのデフォルトを使い、BYO モードでは同じプロバイダーのままテナントの認証情報を使い、上書きモードではプロバイダーと認証情報の両方を切り替えます。",
+                "subtitle": "プラットフォームのデフォルトのジョブ実行環境プロバイダーを、独自の認証情報で上書きします。継承モードではプラットフォームのデフォルトを使い、自分の認証情報を使う場合はプロバイダーは変わらず、上書きモードではプロバイダーと認証情報の両方を切り替えます。",
                 "mode": {
                     "inherit": "継承 (プラットフォームのデフォルト)",
                     "byo": "自分の認証情報を使う",
@@ -6583,15 +6583,15 @@
                     "banner": {
                         "inherit": "プラットフォームで共有の Trigger.dev プロジェクトを使用します。テナントの認証情報は不要です。ジョブは運用者のデフォルトのプロジェクトを通じてディスパッチされます。",
                         "byo": "自分の Trigger.dev アカウントとプロジェクトを使用します。Trigger.dev ダッシュボードから PAT、プロジェクトのシークレットキー、プロジェクト参照を貼り付けてください。",
-                        "override": "プラットフォームのデフォルトを自分の Trigger.dev プロジェクトで上書きします。認証情報の形式は BYO と同じです。プラットフォームのデフォルトを補うのではなく、明示的に使わないことにする場合に選択してください。"
+                        "override": "プラットフォームのデフォルトを自分の Trigger.dev プロジェクトで上書きします。必要な認証情報は、自分の認証情報を使う場合と同じです。プラットフォームのデフォルトを補うのではなく、明示的に使わないことにする場合に選択してください。"
                     },
                     "fields": {
                         "accessTokenLabel": "個人アクセストークン (PAT)",
-                        "accessTokenHelper": "Trigger.dev アカウントで発行した管理用 PAT (tr_pat_…)。BYO / 上書きでは必須で、継承モードでは使用しません。",
+                        "accessTokenHelper": "Trigger.dev アカウントで発行した管理用 PAT (tr_pat_…)。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須で、継承モードでは使用しません。",
                         "secretKeyLabel": "プロジェクトのシークレットキー",
-                        "secretKeyHelper": "SDK が tasks.trigger 呼び出しの認証に使う、プロジェクト単位のサーバーシークレット (tr_dev_… または tr_prod_…)。BYO / 上書きでは必須です。",
+                        "secretKeyHelper": "SDK が tasks.trigger 呼び出しの認証に使う、プロジェクト単位のサーバーシークレット (tr_dev_… または tr_prod_…)。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須です。",
                         "projectRefLabel": "プロジェクト参照",
-                        "projectRefHelper": "Trigger.dev のプロジェクト参照 (例: proj_abc123)。BYO / 上書きでは必須です。",
+                        "projectRefHelper": "Trigger.dev のプロジェクト参照 (例: proj_abc123)。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須です。",
                         "apiUrlLabel": "API URL (セルフホストのみ)",
                         "apiUrlHelper": "セルフホストインスタンス用に Trigger.dev の API エンドポイントを上書きします。https://api.trigger.dev を使う場合は空欄のままにしてください。"
                     }
@@ -6599,7 +6599,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "BullMQ の Redis 接続文字列です。BYO / 上書きでは必須です。",
+                        "redisUrlHelper": "BullMQ の Redis 接続文字列です。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須です。",
                         "queuePrefixLabel": "キューのプレフィックス",
                         "queuePrefixHelper": "このテナントのキューを分ける Redis キーのプレフィックスです。空欄にすると、テナントから導いた既定値を使います。"
                     }
@@ -6607,7 +6607,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres 接続文字列",
-                        "connectionStringHelper": "pg-boss の接続文字列です。BYO / 上書きでは必須です。",
+                        "connectionStringHelper": "pg-boss の接続文字列です。自分の認証情報を使う場合とプロバイダーを上書きする場合は必須です。",
                         "schemaLabel": "pg-boss スキーマ",
                         "schemaHelper": "このテナントのキューを分ける Postgres スキーマです。空欄にすると、インスタンスの既定のスキーマを使います。"
                     }

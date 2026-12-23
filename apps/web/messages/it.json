@@ -6533,7 +6533,7 @@
             },
             "jobRuntime": {
                 "title": "Runtime dei job",
-                "subtitle": "Usa le tue credenziali al posto del provider di runtime dei job predefinito della piattaforma. Eredita torna al predefinito della piattaforma; BYO mantiene lo stesso provider con le credenziali del tenant; Sostituisci cambia sia il provider sia le credenziali.",
+                "subtitle": "Usa le tue credenziali al posto del provider di runtime dei job predefinito della piattaforma. Eredita torna al predefinito della piattaforma; portando le tue credenziali il provider resta lo stesso; Sostituisci cambia sia il provider sia le credenziali.",
                 "mode": {
                     "inherit": "Eredita (predefinito della piattaforma)",
                     "byo": "Porta le tue credenziali",
@@ -6583,15 +6583,15 @@
                     "banner": {
                         "inherit": "Viene usato il progetto Trigger.dev condiviso della piattaforma. Non servono credenziali del tenant: i job passano dal progetto predefinito dell’operatore.",
                         "byo": "Porta il tuo account e progetto Trigger.dev. Incolla il PAT, la chiave segreta del progetto e il riferimento del progetto dal tuo dashboard Trigger.dev.",
-                        "override": "Sostituisci il predefinito della piattaforma con il tuo progetto Trigger.dev. Stesse credenziali di BYO: scegli questa opzione quando vuoi rinunciare esplicitamente al predefinito della piattaforma invece di integrarlo."
+                        "override": "Sostituisci il predefinito della piattaforma con il tuo progetto Trigger.dev. Stesse credenziali di quando porti le tue: scegli questa opzione quando vuoi rinunciare esplicitamente al predefinito della piattaforma invece di integrarlo."
                     },
                     "fields": {
                         "accessTokenLabel": "Token di accesso personale (PAT)",
-                        "accessTokenHelper": "PAT di gestione di Trigger.dev (tr_pat_…) dal tuo account Trigger.dev. Obbligatorio per BYO / Sostituisci; non usato in modalità Eredita.",
+                        "accessTokenHelper": "PAT di gestione di Trigger.dev (tr_pat_…) dal tuo account Trigger.dev. Obbligatorio se porti le tue credenziali o sostituisci il provider; non usato in modalità Eredita.",
                         "secretKeyLabel": "Chiave segreta del progetto",
-                        "secretKeyHelper": "Segreto server a livello di progetto (tr_dev_… o tr_prod_…) usato dall’SDK per autenticare le chiamate tasks.trigger. Obbligatorio per BYO / Sostituisci.",
+                        "secretKeyHelper": "Segreto server a livello di progetto (tr_dev_… o tr_prod_…) usato dall’SDK per autenticare le chiamate tasks.trigger. Obbligatorio se porti le tue credenziali o sostituisci il provider.",
                         "projectRefLabel": "Riferimento del progetto",
-                        "projectRefHelper": "Riferimento del progetto Trigger.dev (ad es. proj_abc123). Obbligatorio per BYO / Sostituisci.",
+                        "projectRefHelper": "Riferimento del progetto Trigger.dev (ad es. proj_abc123). Obbligatorio se porti le tue credenziali o sostituisci il provider.",
                         "apiUrlLabel": "URL dell’API (solo self-hosted)",
                         "apiUrlHelper": "Sostituisce l’endpoint dell’API di Trigger.dev per un’istanza self-hosted. Lascia vuoto per usare https://api.trigger.dev."
                     }
@@ -6599,7 +6599,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Stringa di connessione Redis per BullMQ. Obbligatoria per BYO / Sostituisci.",
+                        "redisUrlHelper": "Stringa di connessione Redis per BullMQ. Obbligatoria se porti le tue credenziali o sostituisci il provider.",
                         "queuePrefixLabel": "Prefisso delle code",
                         "queuePrefixHelper": "Prefisso delle chiavi Redis che separa le code di questo tenant. Lascia vuoto per usare un valore predefinito ricavato dal tenant."
                     }
@@ -6607,7 +6607,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Stringa di connessione Postgres",
-                        "connectionStringHelper": "Stringa di connessione di pg-boss. Obbligatoria per BYO / Sostituisci.",
+                        "connectionStringHelper": "Stringa di connessione di pg-boss. Obbligatoria se porti le tue credenziali o sostituisci il provider.",
                         "schemaLabel": "Schema pg-boss",
                         "schemaHelper": "Schema Postgres che separa le code di questo tenant. Lascia vuoto per usare lo schema predefinito dell’istanza."
                     }

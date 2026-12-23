@@ -6533,7 +6533,7 @@
             },
             "jobRuntime": {
                 "title": "작업 런타임",
-                "subtitle": "플랫폼 기본 작업 런타임 제공자를 자체 자격 증명으로 재정의합니다. 상속 모드는 플랫폼 기본값을 사용하고, BYO 모드는 같은 제공자를 유지하면서 테넌트 자격 증명을 사용하며, 재정의 모드는 제공자와 자격 증명을 모두 바꿉니다.",
+                "subtitle": "플랫폼 기본 작업 런타임 제공자를 자체 자격 증명으로 재정의합니다. 상속 모드는 플랫폼 기본값을 사용하고, 자체 자격 증명을 사용하면 같은 제공자가 유지되며, 재정의 모드는 제공자와 자격 증명을 모두 바꿉니다.",
                 "mode": {
                     "inherit": "상속(플랫폼 기본값)",
                     "byo": "자체 자격 증명 사용",
@@ -6583,15 +6583,15 @@
                     "banner": {
                         "inherit": "플랫폼의 공유 Trigger.dev 프로젝트를 사용합니다. 테넌트 자격 증명은 필요하지 않으며, 작업은 운영자 기본 프로젝트를 통해 디스패치됩니다.",
                         "byo": "자체 Trigger.dev 계정과 프로젝트를 사용합니다. Trigger.dev 대시보드에서 PAT, 프로젝트 시크릿 키, 프로젝트 참조를 붙여넣으세요.",
-                        "override": "플랫폼 기본값을 자체 Trigger.dev 프로젝트로 재정의합니다. 자격 증명 형식은 BYO와 같습니다. 플랫폼 기본값을 보완하지 않고 명시적으로 사용하지 않으려는 경우에 선택하세요."
+                        "override": "플랫폼 기본값을 자체 Trigger.dev 프로젝트로 재정의합니다. 필요한 자격 증명은 자체 자격 증명을 사용할 때와 같습니다. 플랫폼 기본값을 보완하지 않고 명시적으로 사용하지 않으려는 경우에 선택하세요."
                     },
                     "fields": {
                         "accessTokenLabel": "개인 액세스 토큰(PAT)",
-                        "accessTokenHelper": "Trigger.dev 계정에서 발급한 관리용 PAT(tr_pat_…)입니다. BYO / 재정의 모드에서는 필수이며 상속 모드에서는 사용하지 않습니다.",
+                        "accessTokenHelper": "Trigger.dev 계정에서 발급한 관리용 PAT(tr_pat_…)입니다. 자체 자격 증명을 사용하거나 제공자를 재정의할 때 필수이며 상속 모드에서는 사용하지 않습니다.",
                         "secretKeyLabel": "프로젝트 시크릿 키",
-                        "secretKeyHelper": "SDK가 tasks.trigger 호출을 인증할 때 사용하는 프로젝트 범위 서버 시크릿(tr_dev_… 또는 tr_prod_…)입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "secretKeyHelper": "SDK가 tasks.trigger 호출을 인증할 때 사용하는 프로젝트 범위 서버 시크릿(tr_dev_… 또는 tr_prod_…)입니다. 자체 자격 증명을 사용하거나 제공자를 재정의할 때 필수입니다.",
                         "projectRefLabel": "프로젝트 참조",
-                        "projectRefHelper": "Trigger.dev 프로젝트 참조(예: proj_abc123)입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "projectRefHelper": "Trigger.dev 프로젝트 참조(예: proj_abc123)입니다. 자체 자격 증명을 사용하거나 제공자를 재정의할 때 필수입니다.",
                         "apiUrlLabel": "API URL(셀프 호스팅 전용)",
                         "apiUrlHelper": "셀프 호스팅 인스턴스용 Trigger.dev API 엔드포인트를 재정의합니다. https://api.trigger.dev를 사용하려면 비워 두세요."
                     }
@@ -6599,7 +6599,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "BullMQ용 Redis 연결 문자열입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "redisUrlHelper": "BullMQ용 Redis 연결 문자열입니다. 자체 자격 증명을 사용하거나 제공자를 재정의할 때 필수입니다.",
                         "queuePrefixLabel": "큐 접두사",
                         "queuePrefixHelper": "이 테넌트의 큐를 분리하는 Redis 키 접두사입니다. 비워 두면 테넌트에서 만든 기본값을 사용합니다."
                     }
@@ -6607,7 +6607,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres 연결 문자열",
-                        "connectionStringHelper": "pg-boss 연결 문자열입니다. BYO / 재정의 모드에서는 필수입니다.",
+                        "connectionStringHelper": "pg-boss 연결 문자열입니다. 자체 자격 증명을 사용하거나 제공자를 재정의할 때 필수입니다.",
                         "schemaLabel": "pg-boss 스키마",
                         "schemaHelper": "이 테넌트의 큐를 분리하는 Postgres 스키마입니다. 비워 두면 인스턴스 기본 스키마를 사용합니다."
                     }

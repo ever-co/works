@@ -6533,7 +6533,7 @@
             },
             "jobRuntime": {
                 "title": "作业运行时",
-                "subtitle": "使用您自己的凭据覆盖平台默认的作业运行时提供商。继承模式回退到平台默认设置；BYO 模式保留同一提供商并使用租户凭据；覆盖模式同时切换提供商和凭据。",
+                "subtitle": "使用您自己的凭据覆盖平台默认的作业运行时提供商。继承模式回退到平台默认设置；使用您自己的凭据时保留同一提供商；覆盖模式同时切换提供商和凭据。",
                 "mode": {
                     "inherit": "继承（平台默认）",
                     "byo": "使用您自己的凭据",
@@ -6583,15 +6583,15 @@
                     "banner": {
                         "inherit": "使用平台共享的 Trigger.dev 项目。无需租户凭据，作业通过运维人员默认的项目调度。",
                         "byo": "使用您自己的 Trigger.dev 账户和项目。请从 Trigger.dev 仪表板粘贴 PAT、项目密钥和项目引用。",
-                        "override": "用您自己的 Trigger.dev 项目覆盖平台默认设置。凭据结构与 BYO 相同；如果您明确要停用平台默认设置，而不是对其进行补充，请选择此项。"
+                        "override": "用您自己的 Trigger.dev 项目覆盖平台默认设置。所需凭据与使用您自己的凭据时相同；如果您明确要停用平台默认设置，而不是对其进行补充，请选择此项。"
                     },
                     "fields": {
                         "accessTokenLabel": "个人访问令牌（PAT）",
-                        "accessTokenHelper": "来自您 Trigger.dev 账户的管理 PAT（tr_pat_…）。BYO / 覆盖模式下必填；继承模式下不使用。",
+                        "accessTokenHelper": "来自您 Trigger.dev 账户的管理 PAT（tr_pat_…）。使用您自己的凭据或覆盖提供商时必填；继承模式下不使用。",
                         "secretKeyLabel": "项目密钥",
-                        "secretKeyHelper": "项目级服务器密钥（tr_dev_… 或 tr_prod_…），SDK 用它来验证 tasks.trigger 调用。BYO / 覆盖模式下必填。",
+                        "secretKeyHelper": "项目级服务器密钥（tr_dev_… 或 tr_prod_…），SDK 用它来验证 tasks.trigger 调用。使用您自己的凭据或覆盖提供商时必填。",
                         "projectRefLabel": "项目引用",
-                        "projectRefHelper": "Trigger.dev 项目引用（例如 proj_abc123）。BYO / 覆盖模式下必填。",
+                        "projectRefHelper": "Trigger.dev 项目引用（例如 proj_abc123）。使用您自己的凭据或覆盖提供商时必填。",
                         "apiUrlLabel": "API URL（仅限自托管）",
                         "apiUrlHelper": "为自托管实例覆盖 Trigger.dev API 端点。留空则使用 https://api.trigger.dev。"
                     }
@@ -6599,7 +6599,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "BullMQ 的 Redis 连接字符串。BYO / 覆盖模式下必填。",
+                        "redisUrlHelper": "BullMQ 的 Redis 连接字符串。使用您自己的凭据或覆盖提供商时必填。",
                         "queuePrefixLabel": "队列前缀",
                         "queuePrefixHelper": "用于隔离此租户队列的 Redis 键前缀。留空则使用根据租户生成的默认值。"
                     }
@@ -6607,7 +6607,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Postgres 连接字符串",
-                        "connectionStringHelper": "pg-boss 的连接字符串。BYO / 覆盖模式下必填。",
+                        "connectionStringHelper": "pg-boss 的连接字符串。使用您自己的凭据或覆盖提供商时必填。",
                         "schemaLabel": "pg-boss 模式",
                         "schemaHelper": "用于隔离此租户队列的 Postgres 模式。留空则使用实例的默认模式。"
                     }

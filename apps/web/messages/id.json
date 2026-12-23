@@ -6533,7 +6533,7 @@
             },
             "jobRuntime": {
                 "title": "Runtime Job",
-                "subtitle": "Timpa penyedia runtime job bawaan platform dengan kredensial Anda sendiri. Warisi kembali ke bawaan platform; BYO mempertahankan penyedia yang sama dengan kredensial tenant; Timpa mengganti penyedia sekaligus kredensial.",
+                "subtitle": "Timpa penyedia runtime job bawaan platform dengan kredensial Anda sendiri. Warisi kembali ke bawaan platform; dengan kredensial Anda sendiri, penyedianya tetap sama; Timpa mengganti penyedia sekaligus kredensial.",
                 "mode": {
                     "inherit": "Warisi (bawaan platform)",
                     "byo": "Bawa kredensial Anda sendiri",
@@ -6583,15 +6583,15 @@
                     "banner": {
                         "inherit": "Menggunakan proyek Trigger.dev bersama milik platform. Kredensial tenant tidak diperlukan: job dikirim melalui proyek bawaan operator.",
                         "byo": "Bawa akun dan proyek Trigger.dev Anda sendiri. Tempelkan PAT, kunci rahasia proyek, dan ref proyek dari dasbor Trigger.dev Anda.",
-                        "override": "Timpa bawaan platform dengan proyek Trigger.dev Anda sendiri. Struktur kredensialnya sama dengan BYO: pilih ini jika Anda secara tegas memilih keluar dari bawaan platform, bukan melengkapinya."
+                        "override": "Timpa bawaan platform dengan proyek Trigger.dev Anda sendiri. Kredensialnya sama seperti saat Anda membawa kredensial sendiri: pilih ini jika Anda secara tegas memilih keluar dari bawaan platform, bukan melengkapinya."
                     },
                     "fields": {
                         "accessTokenLabel": "Token Akses Pribadi (PAT)",
-                        "accessTokenHelper": "PAT manajemen Trigger.dev (tr_pat_…) dari akun Trigger.dev Anda. Wajib untuk BYO / Timpa; tidak digunakan dalam mode Warisi.",
+                        "accessTokenHelper": "PAT manajemen Trigger.dev (tr_pat_…) dari akun Trigger.dev Anda. Wajib saat Anda membawa kredensial sendiri atau menimpa penyedia; tidak digunakan dalam mode Warisi.",
                         "secretKeyLabel": "Kunci Rahasia Proyek",
-                        "secretKeyHelper": "Rahasia server tingkat proyek (tr_dev_… atau tr_prod_…) yang digunakan SDK untuk mengautentikasi panggilan tasks.trigger. Wajib untuk BYO / Timpa.",
+                        "secretKeyHelper": "Rahasia server tingkat proyek (tr_dev_… atau tr_prod_…) yang digunakan SDK untuk mengautentikasi panggilan tasks.trigger. Wajib saat Anda membawa kredensial sendiri atau menimpa penyedia.",
                         "projectRefLabel": "Ref Proyek",
-                        "projectRefHelper": "Referensi proyek Trigger.dev (mis. proj_abc123). Wajib untuk BYO / Timpa.",
+                        "projectRefHelper": "Referensi proyek Trigger.dev (mis. proj_abc123). Wajib saat Anda membawa kredensial sendiri atau menimpa penyedia.",
                         "apiUrlLabel": "URL API (khusus self-hosted)",
                         "apiUrlHelper": "Timpa endpoint API Trigger.dev untuk instans self-hosted. Kosongkan untuk menggunakan https://api.trigger.dev."
                     }
@@ -6599,7 +6599,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "String koneksi Redis untuk BullMQ. Wajib untuk BYO / Timpa.",
+                        "redisUrlHelper": "String koneksi Redis untuk BullMQ. Wajib saat Anda membawa kredensial sendiri atau menimpa penyedia.",
                         "queuePrefixLabel": "Prefiks antrean",
                         "queuePrefixHelper": "Prefiks kunci Redis yang memisahkan antrean tenant ini. Biarkan kosong untuk memakai nilai bawaan yang diturunkan dari tenant."
                     }
@@ -6607,7 +6607,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "String koneksi Postgres",
-                        "connectionStringHelper": "String koneksi pg-boss. Wajib untuk BYO / Timpa.",
+                        "connectionStringHelper": "String koneksi pg-boss. Wajib saat Anda membawa kredensial sendiri atau menimpa penyedia.",
                         "schemaLabel": "Skema pg-boss",
                         "schemaHelper": "Skema Postgres yang memisahkan antrean tenant ini. Biarkan kosong untuk memakai skema bawaan instans."
                     }

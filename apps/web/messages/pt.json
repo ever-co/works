@@ -6533,7 +6533,7 @@
             },
             "jobRuntime": {
                 "title": "Ambiente de execução de jobs",
-                "subtitle": "Use suas próprias credenciais no lugar do provedor de execução de jobs padrão da plataforma. Herdar volta ao padrão da plataforma; BYO mantém o mesmo provedor com credenciais do tenant; Substituir troca tanto o provedor quanto as credenciais.",
+                "subtitle": "Use suas próprias credenciais no lugar do provedor de execução de jobs padrão da plataforma. Herdar volta ao padrão da plataforma; trazendo suas próprias credenciais, o provedor continua o mesmo; Substituir troca tanto o provedor quanto as credenciais.",
                 "mode": {
                     "inherit": "Herdar (padrão da plataforma)",
                     "byo": "Traga suas próprias credenciais",
@@ -6583,15 +6583,15 @@
                     "banner": {
                         "inherit": "Usando o projeto compartilhado do Trigger.dev da plataforma. Nenhuma credencial do tenant é necessária: os jobs são despachados pelo projeto padrão do operador.",
                         "byo": "Traga sua própria conta e projeto do Trigger.dev. Cole o PAT, a chave secreta do projeto e a referência do projeto do seu painel do Trigger.dev.",
-                        "override": "Substitua o padrão da plataforma pelo seu próprio projeto do Trigger.dev. Mesmas credenciais do BYO: escolha esta opção quando quiser abrir mão explicitamente do padrão da plataforma em vez de complementá-lo."
+                        "override": "Substitua o padrão da plataforma pelo seu próprio projeto do Trigger.dev. Mesmas credenciais de quando você traz as suas: escolha esta opção quando quiser abrir mão explicitamente do padrão da plataforma em vez de complementá-lo."
                     },
                     "fields": {
                         "accessTokenLabel": "Token de acesso pessoal (PAT)",
-                        "accessTokenHelper": "PAT de gerenciamento do Trigger.dev (tr_pat_…) da sua conta do Trigger.dev. Obrigatório para BYO / Substituir; não usado no modo Herdar.",
+                        "accessTokenHelper": "PAT de gerenciamento do Trigger.dev (tr_pat_…) da sua conta do Trigger.dev. Obrigatório quando você traz suas próprias credenciais ou substitui o provedor; não usado no modo Herdar.",
                         "secretKeyLabel": "Chave secreta do projeto",
-                        "secretKeyHelper": "Segredo de servidor do projeto (tr_dev_… ou tr_prod_…) usado pelo SDK para autenticar as chamadas tasks.trigger. Obrigatório para BYO / Substituir.",
+                        "secretKeyHelper": "Segredo de servidor do projeto (tr_dev_… ou tr_prod_…) usado pelo SDK para autenticar as chamadas tasks.trigger. Obrigatório quando você traz suas próprias credenciais ou substitui o provedor.",
                         "projectRefLabel": "Referência do projeto",
-                        "projectRefHelper": "Referência do projeto do Trigger.dev (ex.: proj_abc123). Obrigatória para BYO / Substituir.",
+                        "projectRefHelper": "Referência do projeto do Trigger.dev (ex.: proj_abc123). Obrigatória quando você traz suas próprias credenciais ou substitui o provedor.",
                         "apiUrlLabel": "URL da API (somente auto-hospedado)",
                         "apiUrlHelper": "Substitui o endpoint da API do Trigger.dev para uma instância auto-hospedada. Deixe em branco para usar https://api.trigger.dev."
                     }
@@ -6599,7 +6599,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "String de conexão do Redis para o BullMQ. Obrigatória para BYO / Substituir.",
+                        "redisUrlHelper": "String de conexão do Redis para o BullMQ. Obrigatória quando você traz suas próprias credenciais ou substitui o provedor.",
                         "queuePrefixLabel": "Prefixo das filas",
                         "queuePrefixHelper": "Prefixo das chaves do Redis que separa as filas deste tenant. Deixe em branco para usar um padrão derivado do tenant."
                     }
@@ -6607,7 +6607,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "String de conexão do Postgres",
-                        "connectionStringHelper": "String de conexão do pg-boss. Obrigatória para BYO / Substituir.",
+                        "connectionStringHelper": "String de conexão do pg-boss. Obrigatória quando você traz suas próprias credenciais ou substitui o provedor.",
                         "schemaLabel": "Schema do pg-boss",
                         "schemaHelper": "Schema do Postgres que separa as filas deste tenant. Deixe em branco para usar o schema padrão da instância."
                     }

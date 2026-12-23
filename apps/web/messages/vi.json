@@ -6533,7 +6533,7 @@
             },
             "jobRuntime": {
                 "title": "Môi trường chạy tác vụ nền",
-                "subtitle": "Ghi đè nhà cung cấp môi trường chạy tác vụ nền mặc định của nền tảng bằng thông tin xác thực của riêng bạn. Kế thừa quay về mặc định của nền tảng; BYO giữ nguyên nhà cung cấp nhưng dùng thông tin xác thực của tenant; Ghi đè thay đổi cả nhà cung cấp lẫn thông tin xác thực.",
+                "subtitle": "Ghi đè nhà cung cấp môi trường chạy tác vụ nền mặc định của nền tảng bằng thông tin xác thực của riêng bạn. Kế thừa quay về mặc định của nền tảng; dùng thông tin xác thực của riêng bạn thì giữ nguyên nhà cung cấp; Ghi đè thay đổi cả nhà cung cấp lẫn thông tin xác thực.",
                 "mode": {
                     "inherit": "Kế thừa (mặc định của nền tảng)",
                     "byo": "Dùng thông tin xác thực của riêng bạn",
@@ -6583,15 +6583,15 @@
                     "banner": {
                         "inherit": "Dùng dự án Trigger.dev dùng chung của nền tảng. Không cần thông tin xác thực của tenant, các tác vụ được điều phối qua dự án mặc định của người vận hành.",
                         "byo": "Dùng tài khoản và dự án Trigger.dev của riêng bạn. Dán PAT, khóa bí mật của dự án và mã tham chiếu dự án từ bảng điều khiển Trigger.dev của bạn.",
-                        "override": "Ghi đè mặc định của nền tảng bằng dự án Trigger.dev của riêng bạn. Thông tin xác thực có cùng cấu trúc như BYO; hãy chọn chế độ này khi bạn chủ động không dùng mặc định của nền tảng thay vì bổ sung cho nó."
+                        "override": "Ghi đè mặc định của nền tảng bằng dự án Trigger.dev của riêng bạn. Thông tin xác thực giống như khi dùng thông tin xác thực của riêng bạn; hãy chọn chế độ này khi bạn chủ động không dùng mặc định của nền tảng thay vì bổ sung cho nó."
                     },
                     "fields": {
                         "accessTokenLabel": "Token truy cập cá nhân (PAT)",
-                        "accessTokenHelper": "PAT quản lý của Trigger.dev (tr_pat_…) từ tài khoản Trigger.dev của bạn. Bắt buộc với BYO / Ghi đè; không dùng ở chế độ Kế thừa.",
+                        "accessTokenHelper": "PAT quản lý của Trigger.dev (tr_pat_…) từ tài khoản Trigger.dev của bạn. Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp; không dùng ở chế độ Kế thừa.",
                         "secretKeyLabel": "Khóa bí mật của dự án",
-                        "secretKeyHelper": "Khóa bí mật máy chủ theo phạm vi dự án (tr_dev_… hoặc tr_prod_…) mà SDK dùng để xác thực các lệnh gọi tasks.trigger. Bắt buộc với BYO / Ghi đè.",
+                        "secretKeyHelper": "Khóa bí mật máy chủ theo phạm vi dự án (tr_dev_… hoặc tr_prod_…) mà SDK dùng để xác thực các lệnh gọi tasks.trigger. Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp.",
                         "projectRefLabel": "Mã tham chiếu dự án",
-                        "projectRefHelper": "Mã tham chiếu dự án Trigger.dev (ví dụ proj_abc123). Bắt buộc với BYO / Ghi đè.",
+                        "projectRefHelper": "Mã tham chiếu dự án Trigger.dev (ví dụ proj_abc123). Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp.",
                         "apiUrlLabel": "URL API (chỉ khi tự lưu trữ)",
                         "apiUrlHelper": "Ghi đè điểm cuối API của Trigger.dev cho một bản cài đặt tự lưu trữ. Để trống để dùng https://api.trigger.dev."
                     }
@@ -6599,7 +6599,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Chuỗi kết nối Redis cho BullMQ. Bắt buộc với BYO / Ghi đè.",
+                        "redisUrlHelper": "Chuỗi kết nối Redis cho BullMQ. Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp.",
                         "queuePrefixLabel": "Tiền tố hàng đợi",
                         "queuePrefixHelper": "Tiền tố khóa Redis giúp tách riêng các hàng đợi của tenant này. Để trống để dùng giá trị mặc định suy ra từ tenant."
                     }
@@ -6607,7 +6607,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Chuỗi kết nối Postgres",
-                        "connectionStringHelper": "Chuỗi kết nối pg-boss. Bắt buộc với BYO / Ghi đè.",
+                        "connectionStringHelper": "Chuỗi kết nối pg-boss. Bắt buộc khi dùng thông tin xác thực của riêng bạn hoặc ghi đè nhà cung cấp.",
                         "schemaLabel": "Schema của pg-boss",
                         "schemaHelper": "Schema Postgres giúp tách riêng các hàng đợi của tenant này. Để trống để dùng schema mặc định của instance."
                     }

@@ -6774,7 +6774,7 @@
             },
             "jobRuntime": {
                 "title": "Entorno de ejecución de jobs",
-                "subtitle": "Usa tus propias credenciales en lugar del proveedor de ejecución de jobs predeterminado de la plataforma. Heredar vuelve al predeterminado de la plataforma; BYO mantiene el mismo proveedor con credenciales del inquilino; Sustituir cambia tanto el proveedor como las credenciales.",
+                "subtitle": "Usa tus propias credenciales en lugar del proveedor de ejecución de jobs predeterminado de la plataforma. Heredar vuelve al predeterminado de la plataforma; con tus propias credenciales se mantiene el mismo proveedor; Sustituir cambia tanto el proveedor como las credenciales.",
                 "mode": {
                     "inherit": "Heredar (predeterminado de la plataforma)",
                     "byo": "Trae tus propias credenciales",
@@ -6824,15 +6824,15 @@
                     "banner": {
                         "inherit": "Se usa el proyecto compartido de Trigger.dev de la plataforma. No se necesitan credenciales del inquilino: los jobs se despachan a través del proyecto predeterminado del operador.",
                         "byo": "Trae tu propia cuenta y proyecto de Trigger.dev. Pega el PAT, la clave secreta del proyecto y la referencia del proyecto desde tu panel de Trigger.dev.",
-                        "override": "Sustituye el predeterminado de la plataforma por tu propio proyecto de Trigger.dev. Mismas credenciales que en BYO: elige esta opción cuando quieras prescindir explícitamente del predeterminado de la plataforma en lugar de complementarlo."
+                        "override": "Sustituye el predeterminado de la plataforma por tu propio proyecto de Trigger.dev. Mismas credenciales que cuando traes las tuyas: elige esta opción cuando quieras prescindir explícitamente del predeterminado de la plataforma en lugar de complementarlo."
                     },
                     "fields": {
                         "accessTokenLabel": "Token de acceso personal (PAT)",
-                        "accessTokenHelper": "PAT de gestión de Trigger.dev (tr_pat_…) de tu cuenta de Trigger.dev. Obligatorio para BYO / Sustituir; no se usa en el modo Heredar.",
+                        "accessTokenHelper": "PAT de gestión de Trigger.dev (tr_pat_…) de tu cuenta de Trigger.dev. Obligatorio si traes tus propias credenciales o sustituyes el proveedor; no se usa en el modo Heredar.",
                         "secretKeyLabel": "Clave secreta del proyecto",
-                        "secretKeyHelper": "Secreto de servidor del proyecto (tr_dev_… o tr_prod_…) que usa el SDK para autenticar las llamadas a tasks.trigger. Obligatorio para BYO / Sustituir.",
+                        "secretKeyHelper": "Secreto de servidor del proyecto (tr_dev_… o tr_prod_…) que usa el SDK para autenticar las llamadas a tasks.trigger. Obligatorio si traes tus propias credenciales o sustituyes el proveedor.",
                         "projectRefLabel": "Referencia del proyecto",
-                        "projectRefHelper": "Referencia del proyecto de Trigger.dev (p. ej., proj_abc123). Obligatoria para BYO / Sustituir.",
+                        "projectRefHelper": "Referencia del proyecto de Trigger.dev (p. ej., proj_abc123). Obligatoria si traes tus propias credenciales o sustituyes el proveedor.",
                         "apiUrlLabel": "URL de la API (solo autoalojado)",
                         "apiUrlHelper": "Sustituye el endpoint de la API de Trigger.dev para una instancia autoalojada. Déjalo vacío para usar https://api.trigger.dev."
                     }
@@ -6840,7 +6840,7 @@
                 "bullmq": {
                     "fields": {
                         "redisUrlLabel": "Redis URL",
-                        "redisUrlHelper": "Cadena de conexión de Redis para BullMQ. Obligatoria para BYO / Sustituir.",
+                        "redisUrlHelper": "Cadena de conexión de Redis para BullMQ. Obligatoria si traes tus propias credenciales o sustituyes el proveedor.",
                         "queuePrefixLabel": "Prefijo de las colas",
                         "queuePrefixHelper": "Prefijo de las claves de Redis que separa las colas de este inquilino. Déjalo vacío para usar un valor predeterminado derivado del inquilino."
                     }
@@ -6848,7 +6848,7 @@
                 "pgboss": {
                     "fields": {
                         "connectionStringLabel": "Cadena de conexión de Postgres",
-                        "connectionStringHelper": "Cadena de conexión de pg-boss. Obligatoria para BYO / Sustituir.",
+                        "connectionStringHelper": "Cadena de conexión de pg-boss. Obligatoria si traes tus propias credenciales o sustituyes el proveedor.",
                         "schemaLabel": "Esquema de pg-boss",
                         "schemaHelper": "Esquema de Postgres que separa las colas de este inquilino. Déjalo vacío para usar el esquema predeterminado de la instancia."
                     }
