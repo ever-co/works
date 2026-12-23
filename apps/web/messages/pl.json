@@ -11833,7 +11833,100 @@
                     "cta": "Importuj teraz"
                 }
             },
-            "submitTitle": "Utwórz"
+            "submitTitle": "Utwórz",
+            "exampleHint": "np. „{example}”",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Wybierać najlepszych asystentów AI do programowania i co tydzień aktualizować listę",
+                    "climateTech": "Prowadzić katalog firm z branży climate tech, które pozwalają pracować zdalnie",
+                    "mcpServers": "Śledzić nowe serwery MCP wydawane co tydzień i oznaczać te najciekawsze",
+                    "observability": "Co miesiąc publikować aktualne porównanie narzędzi open source do obserwowalności dla inwestorów",
+                    "eslintRules": "Utrzymywać listę awesome z regułami ESLint dla TypeScriptu zgodną z najnowszymi wydaniami"
+                },
+                "idea": {
+                    "aiCodingAgents": "Wybrana lista najlepszych agentów AI do programowania wydanych w tym roku",
+                    "reactState": "Lista awesome: najlepsze biblioteki do zarządzania stanem w React z benchmarkami",
+                    "mcpDirectory": "Katalog serwerów MCP: możliwości, język, polecenie instalacji, repozytorium źródłowe",
+                    "sdkKnowledgeBase": "Baza wiedzy dla naszego SDK open source z wyszukiwaniem i wersjami",
+                    "indieGameBlog": "Blog o tworzeniu gier niezależnych z kategoriami na postmortemy i narzędzia"
+                },
+                "agent": {
+                    "safetyPapers": "Asystent badawczy, który pobiera artykuły o bezpieczeństwie AI i co tydzień je streszcza",
+                    "directoryEditor": "Redaktor, który przepisuje opisy w naszym katalogu w jednolitym tonie",
+                    "releaseNotes": "Autor informacji o wydaniach, który śledzi repozytorium i proponuje szkice",
+                    "pullRequestTriage": "Agent, który oznacza etykietami nowe pull requesty społeczności i proponuje recenzentów"
+                },
+                "task": {
+                    "missionBacklog": "Przejrzeć backlog misji i oznaczyć nieaktualne pozycje",
+                    "weeklyRefresh": "Uruchomić cotygodniowe odświeżenie danych w katalogu narzędzi AI",
+                    "launchChecklist": "Przygotować listę kontrolną uruchomienia nowego szablonu strony",
+                    "pricingSync": "Dopasować teksty na stronie do najnowszych zmian cen"
+                },
+                "website": {
+                    "designStudio": "Nowoczesna strona małego studia projektowego, z realizacjami i formularzem kontaktowym",
+                    "saasMarketing": "Strona marketingowa B2B SaaS, z cennikiem, integracjami i dokumentacją",
+                    "photographer": "Portfolio niezależnej fotografki, z galeriami według gatunku i opiniami",
+                    "dentist": "Pięciostronicowa witryna mojego gabinetu dentystycznego: usługi, zespół i rezerwacja online",
+                    "nonProfit": "Strona organizacji charytatywnej z darowiznami, programami, wynikami i zapisami wolontariuszy"
+                },
+                "landing-page": {
+                    "waitlist": "Strona z listą oczekujących dla copilota AI do obsługi klienta, z demo i FAQ",
+                    "earbuds": "Strona premiery słuchawek z redukcją szumów: parametry, wideo i zamówienie przedpremierowe",
+                    "pricingBenchmark": "Strona z bezpłatnym raportem porównującym ceny SaaS",
+                    "webinar": "Strona zapisów na webinar, z prelegentami, programem i odliczaniem",
+                    "comparison": "Strona porównawcza: my i '<konkurent>', z tabelą funkcji i przewodnikiem migracji"
+                },
+                "blog": {
+                    "indieGames": "Osobisty blog o tworzeniu gier niezależnych, z podsumowaniami i tagami narzędzi",
+                    "engineering": "Blog techniczny z RSS, kolorowaniem kodu, stronami autorów i podglądem linków",
+                    "aiResearch": "Blog o badaniach nad AI: codziennie jeden artykuł w 200 słowach, ze źródłami",
+                    "founderJournal": "Dziennik założycielki: cotygodniowe postępy z tagami przychody, rekrutacja, produkt",
+                    "recipes": "Blog kulinarny z danymi strukturalnymi, przelicznikiem składników i filtrami kategorii"
+                },
+                "directory": {
+                    "codingAssistants": "Katalog asystentów AI do programowania z opiniami, cenami i obsługiwanymi edytorami",
+                    "agentSkills": "Katalog umiejętności agentów dla Claude Code: kategorie, instalacja, dema",
+                    "remoteCompanies": "Katalog firm pracujących zdalnie, ze strefami czasowymi, benefitami i technologiami",
+                    "climateTech": "Katalog startupów klimatycznych według branży, z etapem finansowania i wielkością zespołu",
+                    "mcpServers": "Katalog serwerów MCP: możliwości, język, polecenie instalacji, repozytorium"
+                },
+                "awesome-repo": {
+                    "reactState": "Lista awesome bibliotek React do zarządzania stanem, z benchmarkami i kompromisami",
+                    "eslintRules": "Lista awesome reguł ESLint dla TypeScriptu, z przykładami i wskazówkami, kiedy je wyłączyć",
+                    "selfHostable": "Lista awesome alternatyw open source dla SaaS do samodzielnego hostowania, z kategoriami i Dockerem",
+                    "agentFrameworks": "Lista awesome frameworków agentów (LangChain, AutoGen, CrewAI…) z zaletami i wadami",
+                    "designResources": "Lista awesome darmowych zasobów projektowych dla niezależnych założycieli: ikony, ilustracje, fonty"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Centrum pomocy aplikacji do zarządzania projektami: pierwsze kroki, rozliczenia, integracje, rozwiązywanie problemów",
+                    "sdk": "Baza wiedzy dla naszego SDK open source: instalacja, konfiguracja, opis API, FAQ",
+                    "smartThermostat": "Artykuły pomocy dla inteligentnego termostatu: konfiguracja, Wi-Fi, harmonogramy, kody błędów",
+                    "remoteTeam": "Podręcznik zespołu zdalnego: wdrożenie, narzędzia, wydatki, dyżury"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — monorepo platformy",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — szablon katalogu",
+                    "service": "https://github.com/my-org/my-service — repozytorium usługi, w którym mają pracować agenci",
+                    "anyRepository": "https://github.com/my-org/.github — dowolne repozytorium GitHub, do którego masz dostęp"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — aplikacja open source, której chcesz mieć własną kopię",
+                    "scheduling": "https://github.com/calcom/cal.com — rezerwacje, które chcę uruchomić na własnym klastrze",
+                    "analytics": "https://github.com/umami-software/umami — analityka, którą chcę hostować i rozwijać"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — organizacja dla naszej firmy doradczej",
+                    "productLines": "Globex Holdings — podmiot nadrzędny naszych linii produktów",
+                    "research": "Soylent Labs — jednostka badawcza do eksperymentów z AI",
+                    "billing": "Initech LLC — jednostka rozliczeniowa dla naszych klientów SaaS"
+                },
+                "store": {
+                    "ceramics": "Katalog ręcznie robionych ceramicznych kubków, misek i talerzy, z cenami i pielęgnacją",
+                    "coffee": "Kawa specialty według pochodzenia i palenia, z nutami smakowymi i cenami",
+                    "refurbishedLaptops": "Odnowione laptopy z parametrami, stanem i cenami",
+                    "bakery": "Chleby, wypieki i ciasta z osiedlowej piekarni, z cenami i alergenami"
+                }
+            }
         },
         "workCreation": {
             "title": "Utwórz nowy Work",

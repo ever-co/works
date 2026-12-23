@@ -27,6 +27,11 @@ export interface AreaStrings {
      * leaf under it, and a name ending in `*` every leaf whose name starts with the rest.
      */
     leftOut?: readonly string[];
+    /**
+     * Leaves whose quoted words in angle brackets are a gap the person fills in, such as
+     * `'<competitor>'`: the word is translated, where a tag keeps its English name.
+     */
+    gapsToFillIn?: readonly string[];
     /** How many leaves the check reads, so a leaf that moves out of the group fails it. */
     leafCount?: number;
     /** Values of the placeholders that are formatted as numbers or select a plural form, in English or in a translation. */
@@ -192,6 +197,7 @@ export function describeAreaStrings(area: AreaStrings): void {
     const sameAsEnglishIn = area.sameAsEnglishIn ?? {};
     const notRendered = area.notRendered ?? [];
     const leftOut = area.leftOut ?? [];
+    const gapsToFillIn = area.gapsToFillIn ?? [];
 
     const en = readLocaleBundle('en') as Tree;
     const roots = area.groups?.map((group) => `${area.root}.${group}`) ?? [area.root];
@@ -207,6 +213,14 @@ export function describeAreaStrings(area: AreaStrings): void {
     const englishMarkup = createTranslator({ locale: 'en', messages: localeMessages('en') })
         .markup as unknown as Markup;
 
+    const tagsToKeep = (path: string): string[] => {
+        const english = at(en, path) as string;
+        if (gapsToFillIn.includes(relative(path))) {
+            return tags(withoutQuotedText(english));
+        }
+        return tags(english);
+    };
+
     const mayMatchEnglish = (path: string, locale: string): boolean => {
         const key = relative(path);
         if (sameInEveryLocale.includes(key) || isOnlyTheProductWord(at(en, path) as string)) {
@@ -219,7 +233,12 @@ export function describeAreaStrings(area: AreaStrings): void {
         it(`reads the ${area.name} leaves from en.json`, () => {
             expect(localeNames()).toHaveLength(21);
             expect(paths).not.toHaveLength(0);
-            const listed = [...sameInEveryLocale, ...Object.keys(sameAsEnglishIn), ...notRendered];
+            const listed = [
+                ...sameInEveryLocale,
+                ...Object.keys(sameAsEnglishIn),
+                ...notRendered,
+                ...gapsToFillIn,
+            ];
             for (const key of listed) {
                 expect(allPaths, key).toContain(`${area.root}.${key}`);
             }
@@ -303,7 +322,7 @@ export function describeAreaStrings(area: AreaStrings): void {
                 for (const token of tokensIn(englishMarkup(path, values))) {
                     expect(rendered, `${locale}: ${path} drops ${token}`).toContain(token);
                 }
-                for (const tag of tags(english)) {
+                for (const tag of tagsToKeep(path)) {
                     expect(rendered, `${locale}: ${path} drops <${tag}>`).toContain(`<${tag}>`);
                 }
                 if (icuArguments(text).length === 0) {

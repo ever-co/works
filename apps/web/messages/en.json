@@ -12426,6 +12426,99 @@
                     "subtitle": "Bring in a Work you already have — repo, items, and provider settings.",
                     "cta": "Import now"
                 }
+            },
+            "exampleHint": "e.g. \"{example}\"",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Curate the best AI coding assistants and refresh the list weekly",
+                    "climateTech": "Maintain a directory of remote-friendly climate-tech companies",
+                    "mcpServers": "Track new MCP servers shipped each week and tag the standout ones",
+                    "observability": "Publish a fresh investor-targeted comparison of OSS observability tools monthly",
+                    "eslintRules": "Keep an awesome-list of TypeScript ESLint rules in sync with the latest releases"
+                },
+                "idea": {
+                    "aiCodingAgents": "A curated list of the best AI coding agents released this year",
+                    "reactState": "Awesome list: best React state-management libraries with benchmarks",
+                    "mcpDirectory": "Directory of MCP servers — capabilities, language, install command, source repo",
+                    "sdkKnowledgeBase": "Knowledge base for our open-source SDK with search and versioning",
+                    "indieGameBlog": "Blog about indie game development with categories for postmortems and tooling"
+                },
+                "agent": {
+                    "safetyPapers": "Research assistant that fetches AI safety papers and summarizes them weekly",
+                    "directoryEditor": "Content editor that rewrites our directory descriptions in a consistent voice",
+                    "releaseNotes": "Release-notes drafter that watches a repo and proposes draft notes",
+                    "pullRequestTriage": "PR triage agent that labels new community PRs and suggests reviewers"
+                },
+                "task": {
+                    "missionBacklog": "Audit the Mission backlog and tag stale items for review",
+                    "weeklyRefresh": "Run the weekly data refresh for the AI tools directory",
+                    "launchChecklist": "Draft the launch checklist for the new website template",
+                    "pricingSync": "Sync website copy with the latest pricing changes"
+                },
+                "website": {
+                    "designStudio": "Modern website for a boutique design studio with case studies and a contact form",
+                    "saasMarketing": "Marketing site for a B2B SaaS with pricing, integrations, and a documentation hub",
+                    "photographer": "Portfolio for a freelance photographer with galleries by genre and testimonials",
+                    "dentist": "Five-page site for my dentist practice with services, team, and online booking",
+                    "nonProfit": "Non-profit site with donation flow, programs, impact stats, and volunteer signup"
+                },
+                "landing-page": {
+                    "waitlist": "Waitlist landing page for an AI customer-support copilot with a hero demo and FAQ",
+                    "earbuds": "Product launch page for noise-cancelling earbuds with specs, video, and pre-order CTA",
+                    "pricingBenchmark": "Lead-magnet landing page for a free SaaS pricing benchmark report",
+                    "webinar": "Webinar registration page with speaker bios, agenda, and a countdown timer",
+                    "comparison": "Comparison landing page: us vs. '<competitor>' with feature matrix and migration guide"
+                },
+                "blog": {
+                    "indieGames": "Personal blog about indie game development with postmortems and tooling tags",
+                    "engineering": "Engineering blog with RSS, code-highlighting, author pages, and OG previews",
+                    "aiResearch": "AI research summaries blog — daily 200-word paper rundowns with citations",
+                    "founderJournal": "Founder journal — weekly progress logs tagged for revenue, hiring, product",
+                    "recipes": "Recipe blog with structured data, ingredient scaler, and category filters"
+                },
+                "directory": {
+                    "codingAssistants": "Directory of AI coding assistants with reviews, pricing tiers, and editor compatibility",
+                    "agentSkills": "Directory of agent skills for Claude Code — categories, install instructions, demos",
+                    "remoteCompanies": "Directory of remote-first companies with timezone overlap, perks, and stack tags",
+                    "climateTech": "Directory of climate-tech startups by sub-sector with funding stage and team size",
+                    "mcpServers": "Directory of MCP servers — capabilities, language, install command, source repo"
+                },
+                "awesome-repo": {
+                    "reactState": "Awesome list of React state-management libraries with benchmarks and trade-offs",
+                    "eslintRules": "Awesome list of TypeScript ESLint rules with examples and when-to-disable guidance",
+                    "selfHostable": "Awesome list of self-hostable open-source SaaS alternatives — categorized + docker-ready",
+                    "agentFrameworks": "Awesome list of agent frameworks (LangChain, AutoGen, CrewAI…) with pros/cons",
+                    "designResources": "Awesome list of free design resources for indie founders — icons, illustrations, fonts"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Help centre for a project-management app — getting started, billing, integrations, troubleshooting",
+                    "sdk": "Knowledge base for our open-source SDK — installation, configuration, API reference, FAQ",
+                    "smartThermostat": "Support articles for a smart thermostat — setup, Wi-Fi pairing, schedules, error codes",
+                    "remoteTeam": "Handbook for a remote team — onboarding, tools, expenses, on-call"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — the platform monorepo",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — the directory template",
+                    "service": "https://github.com/my-org/my-service — a service repo agents should work in",
+                    "anyRepository": "https://github.com/my-org/.github — any GitHub repository you can access"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — an open-source app you want your own copy of",
+                    "scheduling": "https://github.com/calcom/cal.com — scheduling I want to run on my own cluster",
+                    "analytics": "https://github.com/umami-software/umami — analytics I want to host and evolve"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — an Org for our consultancy",
+                    "productLines": "Globex Holdings — the umbrella entity for our product lines",
+                    "research": "Soylent Labs — research entity for AI experimentation",
+                    "billing": "Initech LLC — billing entity for our SaaS clients"
+                },
+                "store": {
+                    "ceramics": "Catalog of handmade ceramic mugs, bowls, and plates with prices and care notes",
+                    "coffee": "Specialty coffee beans by origin and roast, with tasting notes and prices",
+                    "refurbishedLaptops": "Refurbished laptops with specs, condition grades, and prices",
+                    "bakery": "Breads, pastries, and cakes from a neighbourhood bakery, with prices and allergens"
+                }
             }
         },
         "workCreation": {
