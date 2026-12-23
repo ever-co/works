@@ -13204,12 +13204,12 @@
             "changeAnywayLink": "שנה בכל מקרה",
             "typeLabel": "סוג תבנית",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "אתר אינטרנט",
+                "landing": "דף נחיתה",
+                "blog": "בלוג",
+                "directory": "מדריך",
+                "store": "חנות",
+                "company": "חברה",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "חיפוש תבניות…",
@@ -13226,13 +13226,13 @@
                 "customUrl": "כתובת URL מותאמת"
             },
             "state": {
-                "defaultBadge": "ברירת מחדל מורשת",
+                "defaultBadge": "ברירת מחדל בירושה",
                 "inheritedTitle": "משתמש בתבנית ברירת המחדל",
                 "inheritedDescription": "העבודה הזו תעקוב אחר תבנית ברירת המחדל הנוכחית שלך עד שתצמיד תבנית ספציפית.",
                 "pinnedTitle": "תבנית מוצמדת",
                 "pinnedDescription": "העבודה הזו תמשיך להשתמש בתבנית זו גם אם ברירת המחדל שלך תשתנה בהמשך."
             },
-            "noBlueprintsForKind": "עדיין אין שרטוטים לסוג עבודה זה."
+            "noBlueprintsForKind": "עדיין אין Blueprints לסוג Work זה."
         },
         "workPlugins": {
             "title": "תוספי עבודה",

@@ -12965,12 +12965,12 @@
             "changeAnywayLink": "เปลี่ยนแปลงอยู่ดี",
             "typeLabel": "ประเภทเทมเพลต",
             "chipType": {
-                "website": "Website",
+                "website": "เว็บไซต์",
                 "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "blog": "บล็อก",
+                "directory": "ไดเรกทอรี",
+                "store": "ร้านค้า",
+                "company": "บริษัท",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "ค้นหาเทมเพลต…",
@@ -12989,11 +12989,11 @@
             "state": {
                 "defaultBadge": "ค่าเริ่มต้นที่สืบทอด",
                 "inheritedTitle": "กำลังใช้เทมเพลตเริ่มต้น",
-                "inheritedDescription": "งานนี้จะปฏิบัติตามเทมเพลตเริ่มต้นปัจจุบันของคุณจนกว่าคุณจะยึดติดกับเทมเพลตที่เฉพาะเจาะจง",
-                "pinnedTitle": "เทมเพลตที่ยึดติด",
+                "inheritedDescription": "Work นี้จะใช้เทมเพลตเริ่มต้นปัจจุบันของคุณ จนกว่าคุณจะปักหมุดเทมเพลตที่ต้องการ",
+                "pinnedTitle": "เทมเพลตที่ปักหมุดไว้",
                 "pinnedDescription": "งานนี้จะยังคงใช้เทมเพลตนี้ต่อไปแม้ว่าเทมเพลตเริ่มต้นของคุณจะเปลี่ยนแปลงในภายหลัง"
             },
-            "noBlueprintsForKind": "ยังไม่มีบลูปริ้นท์สำหรับงานประเภทนี้"
+            "noBlueprintsForKind": "ยังไม่มี Blueprint สำหรับ Work ประเภทนี้"
         },
         "workPlugins": {
             "title": "ส่วนเสริมงาน",

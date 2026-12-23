@@ -13204,12 +13204,12 @@
             "changeAnywayLink": "Cambiar de todas formas",
             "typeLabel": "Tipo de plantilla",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
+                "website": "Sitio web",
+                "landing": "Página de aterrizaje",
                 "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "directory": "Directorio",
+                "store": "Tienda",
+                "company": "Empresa",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Buscar plantillas…",

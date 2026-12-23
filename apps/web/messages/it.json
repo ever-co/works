@@ -12965,18 +12965,18 @@
             "changeAnywayLink": "Cambia comunque",
             "typeLabel": "Tipo di modello",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
+                "website": "Sito web",
+                "landing": "Landing page",
                 "blog": "Blog",
                 "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "store": "Negozio",
+                "company": "Azienda",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Cerca modelli…",
             "searchAriaLabel": "Cerca modelli",
             "groupYourTemplates": "I tuoi modelli",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "Blueprint",
             "featuredBadge": "In evidenza",
             "defaultBadge": "Predefinito",
             "empty": "Nessun modello corrisponde alla tua ricerca.",
@@ -12989,11 +12989,11 @@
             "state": {
                 "defaultBadge": "Predefinito ereditato",
                 "inheritedTitle": "Utilizzo del modello predefinito",
-                "inheritedDescription": "Questo lavoro seguirà il tuo modello predefinito corrente finché non fissi uno specifico.",
+                "inheritedDescription": "Questo Work seguirà il tuo modello predefinito attuale finché non ne fissi uno specifico.",
                 "pinnedTitle": "Modello fissato",
-                "pinnedDescription": "Questo lavoro continuerà a utilizzare questo modello anche se il tuo predefinito cambia in seguito."
+                "pinnedDescription": "Questo Work continuerà a utilizzare questo modello anche se il tuo predefinito cambia in seguito."
             },
-            "noBlueprintsForKind": "Non esistono ancora blueprint per questo tipo di lavoro."
+            "noBlueprintsForKind": "Non esistono ancora blueprint per questo tipo di Work."
         },
         "workPlugins": {
             "title": "Plugin lavori",

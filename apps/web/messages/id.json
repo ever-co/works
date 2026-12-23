@@ -12962,38 +12962,38 @@
             "defaultOptionWithName": "Gunakan default ({name})",
             "optionLabel": "{name}",
             "optionDefaultLabel": "{name} (default)",
-            "changeAnywayLink": "Ubah tetap saja",
+            "changeAnywayLink": "Tetap ubah",
             "typeLabel": "Jenis template",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
+                "website": "Situs Web",
+                "landing": "Halaman Landing",
                 "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "directory": "Direktori",
+                "store": "Toko",
+                "company": "Perusahaan",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Cari template…",
             "searchAriaLabel": "Cari template",
             "groupYourTemplates": "Template Anda",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "Blueprint",
             "featuredBadge": "Unggulan",
             "defaultBadge": "Default",
             "empty": "Tidak ada template yang cocok dengan pencarian Anda.",
             "resultCount": "{count, plural, =0 {Tidak ada template} other {# template}}",
             "origin": {
                 "standard": "Standar",
-                "forked": "Forked",
+                "forked": "Di-fork",
                 "customUrl": "URL Kustom"
             },
             "state": {
                 "defaultBadge": "Default yang diwarisi",
                 "inheritedTitle": "Menggunakan template default",
-                "inheritedDescription": "Kerja ini akan mengikuti template default Anda saat ini hingga Anda menempelkan satu yang spesifik.",
-                "pinnedTitle": "Template yang ditempelkan",
-                "pinnedDescription": "Kerja ini akan terus menggunakan template ini meski default Anda berubah nanti."
+                "inheritedDescription": "Work ini akan mengikuti template default Anda saat ini hingga Anda menyematkan template tertentu.",
+                "pinnedTitle": "Template yang disematkan",
+                "pinnedDescription": "Work ini akan terus menggunakan template ini meskipun default Anda berubah nanti."
             },
-            "noBlueprintsForKind": "Belum ada blueprint untuk jenis Karya ini."
+            "noBlueprintsForKind": "Belum ada Blueprint untuk jenis Work ini."
         },
         "workPlugins": {
             "title": "Plugin Karya",

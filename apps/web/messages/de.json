@@ -13205,11 +13205,11 @@
             "typeLabel": "Vorlagentyp",
             "chipType": {
                 "website": "Website",
-                "landing": "Landing",
+                "landing": "Landingpage",
                 "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "directory": "Verzeichnis",
+                "store": "Shop",
+                "company": "Unternehmen",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Vorlagen suchen…",
@@ -13228,9 +13228,9 @@
             "state": {
                 "defaultBadge": "Geerbter Standard",
                 "inheritedTitle": "Standardvorlage wird verwendet",
-                "inheritedDescription": "Diese Arbeit wird Ihrer aktuellen Standardvorlage folgen, bis Sie eine bestimmte festlegen.",
+                "inheritedDescription": "Dieses Work folgt Ihrer aktuellen Standardvorlage, bis Sie eine bestimmte festlegen.",
                 "pinnedTitle": "Fixierte Vorlage",
-                "pinnedDescription": "Diese Arbeit wird diese Vorlage weiterhin verwenden, auch wenn Ihre Standardvorlage später geändert wird."
+                "pinnedDescription": "Dieses Work verwendet diese Vorlage weiterhin, auch wenn sich Ihre Standardvorlage später ändert."
             },
             "noBlueprintsForKind": "Für diese Art von Werk gibt es noch keine Blueprints."
         },

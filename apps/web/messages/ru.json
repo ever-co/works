@@ -12965,18 +12965,18 @@
             "changeAnywayLink": "Изменить всё равно",
             "typeLabel": "Тип шаблона",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "Сайт",
+                "landing": "Лендинг",
+                "blog": "Блог",
+                "directory": "Каталог",
+                "store": "Магазин",
+                "company": "Компания",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Поиск шаблонов…",
             "searchAriaLabel": "Поиск шаблонов",
             "groupYourTemplates": "Ваши шаблоны",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "Blueprint",
             "featuredBadge": "Рекомендуемый",
             "defaultBadge": "По умолчанию",
             "empty": "Нет шаблонов, соответствующих вашему запросу.",
@@ -12991,9 +12991,9 @@
                 "inheritedTitle": "Используется шаблон по умолчанию",
                 "inheritedDescription": "Эта работа будет следовать вашему текущему шаблону по умолчанию, пока вы не закрепите конкретный.",
                 "pinnedTitle": "Закреплённый шаблон",
-                "pinnedDescription": "Эта работа будет продолжать использовать этот шаблон даже если ваше значение по умолчанию изменится позже."
+                "pinnedDescription": "Этот Work будет и дальше использовать этот шаблон, даже если ваше значение по умолчанию позже изменится."
             },
-            "noBlueprintsForKind": "Для этого вида работы заготовок пока нет."
+            "noBlueprintsForKind": "Для этого вида Work пока нет Blueprint."
         },
         "workPlugins": {
             "title": "Плагины работы",

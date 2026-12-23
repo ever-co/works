@@ -12962,15 +12962,15 @@
             "defaultOptionWithName": "Sử dụng mặc định ({name})",
             "optionLabel": "{name}",
             "optionDefaultLabel": "{name} (Mặc định)",
-            "changeAnywayLink": "Thay đổi ngay comunque",
+            "changeAnywayLink": "Vẫn thay đổi",
             "typeLabel": "Loại mẫu",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
+                "website": "Trang web",
+                "landing": "Trang đích",
                 "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "directory": "Danh bạ",
+                "store": "Cửa hàng",
+                "company": "Công ty",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Tìm kiếm mẫu…",
@@ -12989,11 +12989,11 @@
             "state": {
                 "defaultBadge": "Mặc định được thừa kế",
                 "inheritedTitle": "Đang sử dụng mẫu mặc định",
-                "inheritedDescription": "Công việc này sẽ tuân theo mẫu mặc định hiện tại của bạn cho đến khi bạn ghim một mẫu cụ thể.",
+                "inheritedDescription": "Work này sẽ tuân theo mẫu mặc định hiện tại của bạn cho đến khi bạn ghim một mẫu cụ thể.",
                 "pinnedTitle": "Mẫu đã ghim",
-                "pinnedDescription": "Công việc này sẽ tiếp tục sử dụng mẫu này ngay cả khi mặc định của bạn thay đổi sau này."
+                "pinnedDescription": "Work này sẽ tiếp tục sử dụng mẫu này ngay cả khi mặc định của bạn thay đổi sau này."
             },
-            "noBlueprintsForKind": "Chưa có blueprint nào cho loại Công việc này."
+            "noBlueprintsForKind": "Chưa có blueprint nào cho loại Work này."
         },
         "workPlugins": {
             "title": "Plugin công việc",

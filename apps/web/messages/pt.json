@@ -12965,12 +12965,12 @@
             "changeAnywayLink": "Alterar de qualquer forma",
             "typeLabel": "Tipo de modelo",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
+                "website": "Site",
+                "landing": "Página de destino",
                 "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "directory": "Diretório",
+                "store": "Loja",
+                "company": "Empresa",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Pesquisar modelos…",

@@ -13204,12 +13204,12 @@
             "changeAnywayLink": "Changer quand même",
             "typeLabel": "Type de modèle",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
+                "website": "Site web",
+                "landing": "Page de destination",
                 "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "directory": "Annuaire",
+                "store": "Boutique",
+                "company": "Entreprise",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Rechercher des modèles…",

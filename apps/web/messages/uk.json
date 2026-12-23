@@ -12965,12 +12965,12 @@
             "changeAnywayLink": "Змінити в будь‑якому випадку",
             "typeLabel": "Тип шаблону",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "Вебсайт",
+                "landing": "Лендинг",
+                "blog": "Блог",
+                "directory": "Каталог",
+                "store": "Магазин",
+                "company": "Компанія",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Пошук шаблонів…",
@@ -12980,7 +12980,7 @@
             "featuredBadge": "Рекомендований",
             "defaultBadge": "За замовчуванням",
             "empty": "Немає шаблонів, що відповідають вашому запиту.",
-            "resultCount": "{count, plural, =0 {Немає шаблонів} one {# шаблон} few {# шаблони} many {# шаблонів} other {# шаблона}}",
+            "resultCount": "{count, plural, =0 {Немає шаблонів} one {# шаблон} few {# шаблони} many {# шаблонів} other {# шаблону}}",
             "origin": {
                 "standard": "Стандартний",
                 "forked": "Форканий",
@@ -12988,12 +12988,12 @@
             },
             "state": {
                 "defaultBadge": "Успадкований за замовчуванням",
-                "inheritedTitle": "Використовується за замовчуванням шаблон",
-                "inheritedDescription": "Ця робота буде дотримуватися вашого поточного за замовчуванням шаблону, поки ви не закріпите конкретний.",
+                "inheritedTitle": "Використовується шаблон за замовчуванням",
+                "inheritedDescription": "Цей Work використовуватиме ваш поточний шаблон за замовчуванням, доки ви не закріпите конкретний.",
                 "pinnedTitle": "Закріплений шаблон",
-                "pinnedDescription": "Ця робота буде й далі використовувати цей шаблон, навіть якщо ваш за замовчуванням шаблон зміниться."
+                "pinnedDescription": "Цей Work і далі використовуватиме цей шаблон, навіть якщо ваш шаблон за замовчуванням згодом зміниться."
             },
-            "noBlueprintsForKind": "Для цього виду Роботи ще немає заготовок."
+            "noBlueprintsForKind": "Для цього виду Work ще немає Blueprints."
         },
         "workPlugins": {
             "title": "Плагіни роботи",

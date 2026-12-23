@@ -12965,18 +12965,18 @@
             "changeAnywayLink": "それでも変更する",
             "typeLabel": "テンプレートの種類",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "ウェブサイト",
+                "landing": "ランディング",
+                "blog": "ブログ",
+                "directory": "ディレクトリ",
+                "store": "ストア",
+                "company": "会社",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "テンプレートを検索…",
             "searchAriaLabel": "テンプレートを検索",
             "groupYourTemplates": "あなたのテンプレート",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "ブループリント",
             "featuredBadge": "注目",
             "defaultBadge": "デフォルト",
             "empty": "検索に一致するテンプレートはありません。",
@@ -12989,11 +12989,11 @@
             "state": {
                 "defaultBadge": "継承されたデフォルト",
                 "inheritedTitle": "デフォルトテンプレートを使用中",
-                "inheritedDescription": "特定のテンプレートをピン止めするまで、このワークは現在のデフォルトテンプレートに従います。",
+                "inheritedDescription": "特定のテンプレートをピン止めするまで、この Work は現在のデフォルトテンプレートに従います。",
                 "pinnedTitle": "ピン止めされたテンプレート",
-                "pinnedDescription": "デフォルトが後で変更されても、このワークはこのテンプレートを使い続けます。"
+                "pinnedDescription": "デフォルトが後で変更されても、この Work はこのテンプレートを使い続けます。"
             },
-            "noBlueprintsForKind": "この種類のワークにはまだブループリントがありません。"
+            "noBlueprintsForKind": "この種類の Work にはまだブループリントがありません。"
         },
         "workPlugins": {
             "title": "ワークプラグイン",

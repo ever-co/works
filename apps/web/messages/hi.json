@@ -12965,18 +12965,18 @@
             "changeAnywayLink": "फिर भी बदलें",
             "typeLabel": "टेम्प्लेट प्रकार",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "वेबसाइट",
+                "landing": "लैंडिंग पेज",
+                "blog": "ब्लॉग",
+                "directory": "डायरेक्टरी",
+                "store": "स्टोर",
+                "company": "कंपनी",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "टेम्प्लेट खोजें…",
             "searchAriaLabel": "टेम्प्लेट खोजें",
             "groupYourTemplates": "आपके टेम्प्लेट",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "ब्लूप्रिंट",
             "featuredBadge": "विशेष",
             "defaultBadge": "डिफ़ॉल्ट",
             "empty": "आपकी खोज से कोई टेम्प्लेट मेल नहीं खाता।",
@@ -12987,13 +12987,13 @@
                 "customUrl": "कस्टम URL"
             },
             "state": {
-                "defaultBadge": "वरासत में मिला डिफ़ॉल्ट",
+                "defaultBadge": "विरासत में मिला डिफ़ॉल्ट",
                 "inheritedTitle": "डिफ़ॉल्ट टेम्प्लेट का उपयोग हो रहा है",
-                "inheritedDescription": "यह कार्य आपके वर्तमान डिफ़ॉल्ट टेम्प्लेट का पालन करेगा जब तक आप किसी विशिष्ट टेम्प्लेट को पिन नहीं करते।",
-                "pinnedTitle": "पinned टेम्प्लेट",
-                "pinnedDescription": "यह कार्य इस टेम्प्लेट का उपयोग जारी रखेगा भले ही बाद में आपका डिफ़ॉल्ट बदल जाए।"
+                "inheritedDescription": "यह Work आपके मौजूदा डिफ़ॉल्ट टेम्प्लेट का पालन करेगा, जब तक आप कोई खास टेम्प्लेट पिन नहीं करते।",
+                "pinnedTitle": "पिन किया गया टेम्प्लेट",
+                "pinnedDescription": "यह Work इस टेम्प्लेट का उपयोग जारी रखेगा, भले ही बाद में आपका डिफ़ॉल्ट बदल जाए।"
             },
-            "noBlueprintsForKind": "इस प्रकार के कार्य के लिए अभी कोई ब्लूप्रिंट नहीं है।"
+            "noBlueprintsForKind": "इस प्रकार के Work के लिए अभी कोई ब्लूप्रिंट नहीं है।"
         },
         "workPlugins": {
             "title": "कार्य प्लगइन्स",

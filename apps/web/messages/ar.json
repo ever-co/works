@@ -13204,25 +13204,25 @@
             "changeAnywayLink": "غير مع ذلك",
             "typeLabel": "نوع القالب",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "موقع ويب",
+                "landing": "صفحة هبوط",
+                "blog": "مدونة",
+                "directory": "دليل",
+                "store": "متجر",
+                "company": "شركة",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "البحث في القوالب…",
             "searchAriaLabel": "البحث في القوالب",
             "groupYourTemplates": "قوالبك",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "المخططات",
             "featuredBadge": "مميز",
             "defaultBadge": "افتراضي",
             "empty": "لا توجد قوالب تطابق بحثك.",
             "resultCount": "{count, plural, =0 {لا قوالب} one {قالب واحد} two {قالبان} few {# قوالب} many {# قالبًا} other {# قالب}}",
             "origin": {
                 "standard": "قياسي",
-                "forked": "مُشَتّت",
+                "forked": "نسخة متفرعة",
                 "customUrl": "عنوان URL مخصص"
             },
             "state": {

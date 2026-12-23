@@ -12966,11 +12966,11 @@
             "typeLabel": "Sjabloontype",
             "chipType": {
                 "website": "Website",
-                "landing": "Landing",
+                "landing": "Landingspagina",
                 "blog": "Blog",
                 "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "store": "Winkel",
+                "company": "Bedrijf",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Sjablonen zoeken…",
@@ -12983,17 +12983,17 @@
             "resultCount": "{count, plural, =0 {Geen sjablonen} one {# sjabloon} other {# sjablonen}}",
             "origin": {
                 "standard": "Standaard",
-                "forked": "Forked",
+                "forked": "Geforkt",
                 "customUrl": "Aangepaste URL"
             },
             "state": {
                 "defaultBadge": "Geërfde standaard",
-                "inheritedTitle": "Standaardsjabloon gebruiken",
-                "inheritedDescription": "Dit werk volgt je huidige standaardsjabloon totdat je een specifieke sjabloon vastzet.",
+                "inheritedTitle": "Standaardsjabloon in gebruik",
+                "inheritedDescription": "Dit Work volgt je huidige standaardsjabloon totdat je een specifieke sjabloon vastzet.",
                 "pinnedTitle": "Vastgezette sjabloon",
-                "pinnedDescription": "Dit werk blijft deze sjabloon gebruiken, zelfs als je standaard later verandert."
+                "pinnedDescription": "Dit Work blijft deze sjabloon gebruiken, zelfs als je standaard later verandert."
             },
-            "noBlueprintsForKind": "Er zijn nog geen blueprints voor dit soort Work."
+            "noBlueprintsForKind": "Er zijn nog geen Blueprints voor dit soort Work."
         },
         "workPlugins": {
             "title": "Werkplug-ins",

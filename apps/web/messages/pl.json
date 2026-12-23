@@ -12965,33 +12965,33 @@
             "changeAnywayLink": "Mimo to zmień",
             "typeLabel": "Typ szablonu",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
+                "website": "Strona internetowa",
+                "landing": "Strona docelowa",
                 "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "directory": "Katalog",
+                "store": "Sklep",
+                "company": "Firma",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Szukaj szablonów…",
             "searchAriaLabel": "Szukaj szablonów",
             "groupYourTemplates": "Twoje szablony",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "Blueprinty",
             "featuredBadge": "Polecany",
             "defaultBadge": "Domyślny",
             "empty": "Żaden szablon nie pasuje do wyszukiwania.",
             "resultCount": "{count, plural, =0 {Brak szablonów} one {# szablon} few {# szablony} many {# szablonów} other {# szablonu}}",
             "origin": {
-                "standard": "Standard",
+                "standard": "Standardowy",
                 "forked": "Rozgałęziony",
                 "customUrl": "Niestandardowy URL"
             },
             "state": {
                 "defaultBadge": "Dziedziczony domyślny",
                 "inheritedTitle": "Używanie domyślnego szablonu",
-                "inheritedDescription": "Ta praca będzie podążać za bieżącym domyślnym szablonem, aż nie przypniesz konkretnego.",
+                "inheritedDescription": "Ten Work będzie podążać za bieżącym domyślnym szablonem, dopóki nie przypniesz konkretnego.",
                 "pinnedTitle": "Przypięty szablon",
-                "pinnedDescription": "Ta praca będzie nadal używać tego szablonu nawet jeśli Twój domyślny zmieni się później."
+                "pinnedDescription": "Ten Work będzie nadal używać tego szablonu, nawet jeśli Twój domyślny zmieni się później."
             },
             "noBlueprintsForKind": "Dla tego rodzaju Pracy nie ma jeszcze blueprintów."
         },

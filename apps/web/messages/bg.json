@@ -13197,27 +13197,27 @@
         },
         "templateSelector": {
             "label": "Шаблон",
-            "defaultOption": "Използвайте подразбиране",
-            "defaultOptionWithName": "Използвайте подразбиране ({name})",
+            "defaultOption": "Използвай шаблона по подразбиране",
+            "defaultOptionWithName": "Използвай шаблона по подразбиране ({name})",
             "optionLabel": "{name}",
-            "optionDefaultLabel": "{name} (Подразбиране)",
+            "optionDefaultLabel": "{name} (по подразбиране)",
             "changeAnywayLink": "Променете все пак",
             "typeLabel": "Тип шаблон",
             "chipType": {
-                "website": "Website",
-                "landing": "Landing",
-                "blog": "Blog",
-                "directory": "Directory",
-                "store": "Store",
-                "company": "Company",
+                "website": "Уебсайт",
+                "landing": "Landing страница",
+                "blog": "Блог",
+                "directory": "Директория",
+                "store": "Магазин",
+                "company": "Компания",
                 "awesome": "Awesome"
             },
             "searchPlaceholder": "Търсене на шаблони…",
             "searchAriaLabel": "Търсене на шаблони",
             "groupYourTemplates": "Вашите шаблони",
-            "groupBlueprints": "Blueprints",
+            "groupBlueprints": "Blueprint-и",
             "featuredBadge": "Популярен",
-            "defaultBadge": "Подразбиране",
+            "defaultBadge": "По подразбиране",
             "empty": "Няма шаблони, съответстващи на търсенето ви.",
             "resultCount": "{count, plural, =0 {Няма шаблони} one {# шаблон} other {# шаблона}}",
             "origin": {
@@ -13226,13 +13226,13 @@
                 "customUrl": "Персонализиран URL"
             },
             "state": {
-                "defaultBadge": "Наследен подразбиране",
-                "inheritedTitle": "Използване на подразбиращ шаблон",
-                "inheritedDescription": "Тази работа ще следва вашия текущ подразбиращ шаблон, докато не закрепите конкретен.",
+                "defaultBadge": "Наследен по подразбиране",
+                "inheritedTitle": "Използва се шаблонът по подразбиране",
+                "inheritedDescription": "Този Work ще следва текущия ви шаблон по подразбиране, докато не закрепите конкретен.",
                 "pinnedTitle": "Закрепен шаблон",
-                "pinnedDescription": "Тази работа ще продължава да използва този шаблон, дори ако вашият подразбиращ шаблон се промени по-късно."
+                "pinnedDescription": "Този Work ще продължи да използва този шаблон, дори ако шаблонът ви по подразбиране се промени по-късно."
             },
-            "noBlueprintsForKind": "Все още няма заготовки за този вид работа."
+            "noBlueprintsForKind": "Все още няма Blueprint-и за този вид Work."
         },
         "workPlugins": {
             "title": "Плъгини на работа",
