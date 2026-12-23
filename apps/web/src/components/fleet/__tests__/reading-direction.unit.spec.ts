@@ -59,6 +59,17 @@ describe('Sides of the Fleet pages', () => {
         expect(oneSided).toEqual([]);
     });
 
+    it('turns the arrows that point along the line around', () => {
+        const sideways = sources.flatMap(({ name, text }) =>
+            [...text.matchAll(/<(?:Arrow|Chevron)(?:Left|Right|UpLeft|UpRight)\b[^>]*>/g)].map(
+                (match) => ({ name, arrow: match[0] }),
+            ),
+        );
+
+        expect(sideways.length).toBeGreaterThan(5);
+        expect(sideways.filter(({ arrow }) => !arrow.includes('rtl:'))).toEqual([]);
+    });
+
     it('keeps the headings of a table over the start of their column', () => {
         // The browser centers a heading cell when its row only says "start", the initial value.
         const centered = sources.flatMap(({ name, text }) =>
