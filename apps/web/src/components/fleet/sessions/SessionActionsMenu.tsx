@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ChevronDown } from 'lucide-react';
 import {
@@ -23,6 +23,19 @@ import {
     menuActions,
     sessionGitErrorTitleKey,
 } from './session-git.shared';
+
+/** The menu's width on a wide screen, `sm:w-80`. */
+const MENU_WIDTH = 320;
+
+/** Whether a menu that starts at its button ends inside the row of buttons, which a docked chat narrows. */
+function hasRoomForMenu(container: HTMLElement): boolean {
+    const row = container.parentElement?.getBoundingClientRect();
+    if (!row) return true;
+    const button = container.getBoundingClientRect();
+    const isRightToLeft = getComputedStyle(container).direction === 'rtl';
+    const room = isRightToLeft ? button.right - row.left : row.right - button.left;
+    return room >= MENU_WIDTH;
+}
 
 /**
  * Session git & actions (FL-06, spec FR-12 … FR-18, S3 … S9, U1 … U8, §5.2)
@@ -56,6 +69,7 @@ export function SessionActionsMenu({
     const [picked, setPicked] = useState<FleetSessionActionAvailability | null>(null);
     const [prDialog, setPrDialog] = useState(false);
     const [hiddenNote, setHiddenNote] = useState<string | null>(null);
+    const [opensAtButton, setOpensAtButton] = useState(true);
     const containerRef = useRef<HTMLDivElement | null>(null);
 
     const load = useCallback(async () => {
@@ -69,6 +83,10 @@ export function SessionActionsMenu({
             );
         }
     }, [session.id, tErrors]);
+
+    useLayoutEffect(() => {
+        if (open && containerRef.current) setOpensAtButton(hasRoomForMenu(containerRef.current));
+    }, [open]);
 
     useEffect(() => {
         if (open) void load();
@@ -154,8 +172,8 @@ export function SessionActionsMenu({
             : t(`labels.${actionLabelKey(id, null)}` as Parameters<typeof t>[0]);
 
     return (
-        // Not `relative` on a phone: the menu then takes the width of the whole row of buttons.
-        <div className="sm:relative" ref={containerRef}>
+        // Not `relative` without room: the menu then takes the width of the whole row of buttons.
+        <div className={cn(opensAtButton && 'sm:relative')} ref={containerRef}>
             <Button
                 size="sm"
                 variant="secondary"
@@ -170,7 +188,10 @@ export function SessionActionsMenu({
             {open ? (
                 <div
                     role="menu"
-                    className="absolute inset-x-0 sm:end-auto sm:w-80 z-40 mt-1 rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark p-1 shadow-lg"
+                    className={cn(
+                        'absolute inset-x-0 z-40 mt-1 rounded-lg border border-border dark:border-border-dark bg-surface dark:bg-surface-dark p-1 shadow-lg',
+                        opensAtButton && 'sm:end-auto sm:w-80',
+                    )}
                     data-testid="fleet-session-actions-menu"
                 >
                     {loadError ? (
@@ -235,7 +256,10 @@ export function SessionActionsMenu({
             ) : null}
             {hiddenNote ? (
                 <p
-                    className="absolute inset-x-0 sm:end-auto sm:w-80 mt-1 text-xs text-text-muted dark:text-text-muted-dark"
+                    className={cn(
+                        'absolute inset-x-0 mt-1 text-xs text-text-muted dark:text-text-muted-dark',
+                        opensAtButton && 'sm:end-auto sm:w-80',
+                    )}
                     role="status"
                 >
                     {hiddenNote}
