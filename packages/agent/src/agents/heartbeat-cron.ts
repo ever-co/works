@@ -5,6 +5,30 @@ import {
     type ParsedCron,
 } from '../missions/cron-matcher';
 
+/** How far the search looks by default: about 13 months. */
+const DEFAULT_LOOKAHEAD_MINUTES = 60 * 24 * 400;
+
+/**
+ * How far it looks for a rule on 29 February: the longest wait between two,
+ * eight years, across a century year that has none (2096 to 2104).
+ */
+const LEAP_DAY_LOOKAHEAD_MINUTES = 60 * 24 * 366 * 8;
+
+/**
+ * The default window for `parsed`. Only a rule whose day and month ask for
+ * 29 February gets the long one, so a rule that never comes still ends after
+ * about 400 days of cheap day checks.
+ */
+function defaultLookaheadMinutes(parsed: ParsedCron): number {
+    const inFebruary = parsed.month.has(2);
+    const onThe29th = parsed.domRestricted && parsed.dayOfMonth.has(29);
+    const asksForLeapDay = inFebruary && onThe29th;
+    if (asksForLeapDay) {
+        return LEAP_DAY_LOOKAHEAD_MINUTES;
+    }
+    return DEFAULT_LOOKAHEAD_MINUTES;
+}
+
 /**
  * Agents/Skills/Tasks PR #1017 — Phase 6.
  *
@@ -25,7 +49,7 @@ import {
  * midnight from any day whose date cannot match. This is intentionally
  * simple, so we don't pull in a heavyweight cron-parser dependency. The cap
  * defaults to ~13 months which covers anything a sane Agent cadence would
- * express.
+ * express, and to eight years for a rule on 29 February.
  *
  * Returns `null` if no match is found in the lookahead window, OR
  * if the cron expression fails to parse — callers must handle null:
@@ -37,7 +61,7 @@ import {
 export function computeNextHeartbeat(
     cadence: string | null,
     from: Date = new Date(),
-    maxLookaheadMinutes = 60 * 24 * 400,
+    maxLookaheadMinutes?: number,
 ): Date | null {
     if (!cadence) return null;
     if (cadence === 'manual') return null;
@@ -53,7 +77,8 @@ export function computeNextHeartbeat(
     // return a value at or before `from` because the dispatcher's
     // `findDueForHeartbeat` would re-pick the row on the same tick.
     const cursor = new Date(Math.floor(from.getTime() / 60_000) * 60_000 + 60_000);
-    const end = cursor.getTime() + maxLookaheadMinutes * 60_000;
+    const lookaheadMinutes = maxLookaheadMinutes ?? defaultLookaheadMinutes(parsed);
+    const end = cursor.getTime() + lookaheadMinutes * 60_000;
 
     while (cursor.getTime() < end) {
         const dayCanMatch = matchesParsedCronDay(parsed, cursor);

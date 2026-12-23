@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { englishTexts, renderInEnglish as render } from '@/lib/__tests__/english-texts';
 import userEvent from '@testing-library/user-event';
 
 vi.mock('@/i18n/navigation', () => ({
@@ -18,8 +19,14 @@ vi.mock('@/i18n/navigation', () => ({
 }));
 
 import { GenerationConsole } from './GenerationConsole';
-import { INITIAL_CONSOLE_STATE, consoleReducer, type ConsoleState } from './generation-console';
+import {
+    INITIAL_CONSOLE_STATE,
+    createConsoleReducer,
+    type ConsoleState,
+} from './generation-console';
 import type { GenerateStatus } from '@/lib/api/types-only';
+
+const consoleReducer = createConsoleReducer(englishTexts('onboarding.setup.console'));
 
 const T0 = '2026-11-21T10:00:00.000Z';
 const WORK = { id: 'w-1', slug: 'ai-robots', name: 'AI robots directory' };
@@ -46,6 +53,12 @@ describe('GenerationConsole', () => {
         expect(log.textContent).toMatch(/creating your work/i);
         expect(screen.getByTestId('onboarding-console-elapsed').textContent).toBe('0:04');
         expect(screen.getByTestId('onboarding-console-status').textContent).toMatch(/creating/i);
+    });
+
+    it('shows the whole status, also where it needs two lines', () => {
+        render(<GenerationConsole state={starting()} elapsedMs={4_000} />);
+
+        expect(screen.getByTestId('onboarding-console-status')).not.toHaveClass('truncate');
     });
 
     it('shows the current step and progress while generating', () => {

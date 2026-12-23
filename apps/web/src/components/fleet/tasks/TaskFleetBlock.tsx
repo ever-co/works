@@ -108,7 +108,7 @@ export function TaskFleetBlock({
                             {endedAgo ? t('endedAgo', { ago: endedAgo }) : t('ended')}
                         </span>
                     )}
-                    <span className="ml-auto flex items-center gap-2">
+                    <span className="ms-auto flex items-center gap-2">
                         <Link
                             href={ROUTES.DASHBOARD_FLEET_SESSION(current.id)}
                             className="text-xs text-primary hover:underline"
@@ -141,13 +141,14 @@ export function TaskFleetBlock({
                         {checkout ? (
                             <Link
                                 href={ROUTES.DASHBOARD_FLEET_COMPUTER(checkout.nodeId, 'checkouts')}
+                                dir="ltr"
                                 className="truncate font-mono hover:underline"
                                 title={checkout.path}
                             >
                                 {checkout.path}
                             </Link>
                         ) : (
-                            <span className="truncate font-mono" title={current.cwd}>
+                            <span dir="ltr" className="truncate font-mono" title={current.cwd}>
                                 {current.cwd}
                             </span>
                         )}

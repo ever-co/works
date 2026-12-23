@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, screen, waitFor } from '@testing-library/react';
+import { renderInEnglish as render } from '@/lib/__tests__/english-texts';
 import userEvent from '@testing-library/user-event';
 import { ONBOARDING_DEFAULT_STATE } from '@ever-works/contracts/api';
 import type { OnboardingCatalogResponse, OnboardingStateResponse } from '@ever-works/contracts/api';
@@ -21,9 +22,6 @@ const {
     turnstile: { ready: true },
 }));
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string) => key,
-}));
 vi.mock('@/i18n/navigation', () => ({
     Link: ({
         href,
@@ -421,6 +419,18 @@ describe('EverWorksOnboardingWizard — starts the generation by itself for a vi
 
         await waitFor(() => expect(quickCreateWorkAction).toHaveBeenCalledTimes(2));
         expect(await screen.findByTestId('onboarding-console-open-work')).toBeInTheDocument();
+    });
+
+    it('gives the advice for a demo limit when its message is in another language', async () => {
+        quickCreateWorkAction.mockResolvedValueOnce({
+            success: false,
+            error: 'Das kostenlose Kontingent ist für heute aufgebraucht',
+            code: 'DEMO_AI_QUOTA',
+        });
+        render(wizard());
+
+        expect(await screen.findByText(/this is a demo with limits/i)).toBeInTheDocument();
+        expect(screen.queryByTestId('onboarding-console-retry')).not.toBeInTheDocument();
     });
 
     it('starts nothing for a visitor who came without a prompt', async () => {

@@ -6,6 +6,7 @@
  */
 import { RRule } from 'rrule';
 import { parseCron } from '../missions/cron-matcher';
+import { computeNextHeartbeat } from '../agents/heartbeat-cron';
 import { WorkScheduleCadence } from '../entities/types';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -140,58 +141,17 @@ export function describeIntervalMinutes(minutes: number | null | undefined): str
     return `Every ${minutes} minutes`;
 }
 
-type ParsedCron = ReturnType<typeof parseCron>;
-
-function matchesParsed(parsed: ParsedCron, date: Date): boolean {
-    const minute = date.getUTCMinutes();
-    const hour = date.getUTCHours();
-    const dom = date.getUTCDate();
-    const month = date.getUTCMonth() + 1;
-    const dow = date.getUTCDay();
-    if (!parsed.minute.has(minute)) return false;
-    if (!parsed.hour.has(hour)) return false;
-    if (!parsed.month.has(month)) return false;
-    // Vixie-cron OR semantics when both DOM and DOW are restricted.
-    const domMatch = parsed.dayOfMonth.has(dom);
-    const dowMatch = parsed.dayOfWeek.has(dow);
-    if (parsed.domRestricted && parsed.dowRestricted) {
-        return domMatch || dowMatch;
-    }
-    return domMatch && dowMatch;
-}
-
-// Bounded forward-walk horizon. This is called per Mission (up to 500) on
-// the request thread, so the walk is hard-capped at 31 days (44,640
-// minute-steps) to keep the aggregation cheap. Every normal cadence
-// (minutely→monthly) fires well within this window; a rarer yearly/Feb-29
-// expression that doesn't match returns null — the Schedules UI tolerates a
-// null nextRunAt and renders '—'.
-const MAX_LOOKAHEAD_MINUTES = 31 * 24 * 60;
-
 /**
  * Compute the next UTC fire time strictly after `from` for a 5-field cron
- * expression, by walking forward minute-by-minute (reusing the Mission
- * tick worker's `parseCron` so the semantics match exactly). Returns an
- * ISO string, or null when the expression is invalid or does not fire
- * within the bounded look-ahead horizon (31 days).
+ * expression, with the search Agent schedules use (built on the Mission tick
+ * worker's `parseCron`, so the semantics match exactly). It looks as far
+ * ahead as an Agent schedule does and skips a day that cannot match in one
+ * step, so a yearly Mission shows its next run. Returns an ISO string, or
+ * null when the expression is invalid or does not fire in that window.
  */
 export function computeNextCronFire(expr: string | null | undefined, from: Date): string | null {
     if (!expr) return null;
-    let parsed: ParsedCron;
-    try {
-        parsed = parseCron(expr);
-    } catch {
-        return null;
-    }
-    let cursor = new Date(from);
-    cursor.setUTCSeconds(0, 0);
-    cursor.setUTCMilliseconds(0);
-    cursor.setUTCMinutes(cursor.getUTCMinutes() + 1);
-    for (let i = 0; i < MAX_LOOKAHEAD_MINUTES; i++) {
-        if (matchesParsed(parsed, cursor)) {
-            return cursor.toISOString();
-        }
-        cursor.setUTCMinutes(cursor.getUTCMinutes() + 1);
-    }
-    return null;
+    const next = computeNextHeartbeat(expr, from);
+    if (!next) return null;
+    return next.toISOString();
 }

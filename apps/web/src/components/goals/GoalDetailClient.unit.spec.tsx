@@ -10,11 +10,16 @@ import type { Goal } from '@/lib/api/goals';
  * section would stay live; these assertions are what notices.
  */
 
-vi.mock('next-intl', () => ({
-    useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
-        vars ? `${key}:${JSON.stringify(vars)}` : key,
-    useLocale: () => 'en',
-}));
+vi.mock('next-intl', async (importOriginal) => {
+    const { createFormatter } = await importOriginal<typeof import('next-intl')>();
+    const format = createFormatter({ locale: 'en' });
+    return {
+        useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
+            vars ? `${key}:${JSON.stringify(vars)}` : key,
+        useLocale: () => 'en',
+        useFormatter: () => format,
+    };
+});
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
@@ -114,6 +119,14 @@ describe('GoalDetailClient — a Goal shared with the viewer is read-only', () =
         expect(screen.queryByTestId('goal-edit-button')).toBeNull();
         expect(screen.queryByText('loop.actions.start')).toBeNull();
         expect(screen.queryByText('actions.edit')).toBeNull();
+    });
+
+    it('lets the owner buttons take a second line instead of widening a narrow page', () => {
+        renderPage();
+        const buttons = screen.getByTestId('goal-edit-button').parentElement;
+        expect(buttons).toHaveClass('flex-wrap');
+        expect(buttons).not.toHaveClass('shrink-0');
+        expect(buttons?.closest('.wrap-break-word')).not.toBeNull();
     });
 
     it('disables the Definition of Done controls', () => {

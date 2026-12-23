@@ -835,6 +835,322 @@
             "guardrailNotice": "None of them acts on its own. They propose; you approve.",
             "openAgents": "Open Agents",
             "gotIt": "Got it"
+        },
+        "setup": {
+            "badge": "Setup",
+            "title": "Get started with Ever Works",
+            "subtitle": "A guided multi-step walkthrough. You can change any choice later from Settings.",
+            "closeWizard": "Close wizard",
+            "saveFailed": "Failed to save your onboarding progress",
+            "footer": {
+                "back": "Back",
+                "next": "Next",
+                "finish": "Finish",
+                "finishLater": "Finish later",
+                "skipStep": "Skip step",
+                "skipForNow": "Skip — set up later",
+                "refresh": "Refresh",
+                "refreshStatus": "Refresh status",
+                "progress": "Step {current} of {total}"
+            },
+            "steps": {
+                "welcome": "Welcome",
+                "ai-choice": "Your AI choice",
+                "ai-config": "Configure AI",
+                "storage-choice": "Your Git Storage",
+                "storage-config": "Configure storage",
+                "db-choice": "Your DB Storage",
+                "deploy-choice": "Your deployment",
+                "deploy-config": "Configure deployment",
+                "desktop-choice": "Where it runs",
+                "profile": "What do you do",
+                "roster": "Your agents",
+                "communication": "Communication",
+                "plugins-catalog": "Plugins & Integrations",
+                "create-work": "Create your first Work"
+            },
+            "choices": {
+                "ai": {
+                    "description": "Pick the AI provider that powers content generation.",
+                    "configDescription": "Paste your credentials below. Skip to come back later."
+                },
+                "storage": {
+                    "description": "Where do you want your Work repos to live?",
+                    "configTitle": "Connect your GitHub",
+                    "configDescription": "Sign in with GitHub so we can create your Work repos."
+                },
+                "db": {
+                    "description": "Where should your Work's database live? Ever Works DB is fully managed; with Custom DB you enter connection details on the Deploy page after your Work is created.",
+                    "configDescription": "Choose where your Works store data — the managed Ever Works DB (a database is provisioned per Work) or your own Postgres server."
+                },
+                "deploy": {
+                    "description": "Where do you want your Works to be deployed?",
+                    "configDescription": "Add deployment credentials. You can change this later."
+                },
+                "desktop": {
+                    "title": "Where Ever Works runs",
+                    "description": "This one is not about a provider — it decides what we point you at once the wizard is done."
+                },
+                "configure": "Configure {name}",
+                "notInstalled": "This integration isn't installed on this environment. You can pick a different option or skip and configure it later from Settings → Plugins."
+            },
+            "badges": {
+                "default": "Default",
+                "byok": "BYOK",
+                "planned": "Coming soon"
+            },
+            "cards": {
+                "ai": {
+                    "ever-works": {
+                        "description": "Use the AI provider configured by Ever Works. No setup needed."
+                    },
+                    "openrouter": {
+                        "description": "Route AI calls through OpenRouter with your own API key."
+                    },
+                    "claude-code": {
+                        "description": "Use Anthropic Claude via the Claude Code CLI. OAuth Token taps your Pro/Max subscription with no per-token cost."
+                    },
+                    "codex": {
+                        "description": "OpenAI Codex CLI via device-auth flow."
+                    },
+                    "gemini": {
+                        "description": "Google Gemini via your AI Studio API key."
+                    },
+                    "grok": {
+                        "description": "xAI Grok via your xAI API key."
+                    }
+                },
+                "storage": {
+                    "ever-works-git": {
+                        "description": "Push your work repos to a managed Ever Works GitHub org.",
+                        "planned": "Coming soon — a managed Ever Works GitHub org for your work repos."
+                    },
+                    "user-github": {
+                        "title": "Your GitHub",
+                        "description": "Push work repos to your own GitHub account or org."
+                    },
+                    "user-gitlab": {
+                        "title": "Your GitLab",
+                        "planned": "Coming soon — bring your own GitLab."
+                    },
+                    "user-git": {
+                        "title": "Your Git",
+                        "planned": "Coming soon — use a self-hosted Git server."
+                    }
+                },
+                "db": {
+                    "ever-works-db": {
+                        "description": "A managed database, provisioned automatically for your Work. No setup needed.",
+                        "planned": "Coming soon — a managed database, provisioned automatically for your Work."
+                    },
+                    "custom": {
+                        "title": "Custom DB",
+                        "description": "Bring your own database — enter the connection string during setup (used for all your Works; a database is created per Work)."
+                    }
+                },
+                "deploy": {
+                    "ever-works": {
+                        "description": "Deploy to the Ever Works tenant cluster ({limit, plural, one {up to # active work} other {up to # active works}} per account).",
+                        "planned": "Coming soon — managed deploys on the Ever Works tenant cluster."
+                    },
+                    "vercel": {
+                        "description": "Deploy to your own Vercel team using your API token."
+                    },
+                    "k8s": {
+                        "description": "Deploy to your own Kubernetes cluster — paste a kubeconfig."
+                    }
+                },
+                "desktop": {
+                    "cloud": {
+                        "title": "The hosted platform",
+                        "description": "Everything runs on Ever Works. Nothing to install."
+                    },
+                    "desktop": {
+                        "title": "On my machine",
+                        "description": "Ever Works Desktop runs the API and web app locally and supervises them for you."
+                    },
+                    "own-nodes": {
+                        "title": "On my own machines",
+                        "description": "The platform runs wherever you like, but your machines execute the work — enroll them as Fleet nodes."
+                    }
+                }
+            },
+            "welcome": {
+                "title": "Welcome to Ever Works",
+                "description": "Ever Works is an open agentic runtime for building content-rich web apps and Git repositories, then publishing them as live sites. Spin up directories, websites, landing pages, blogs and awesome-lists — or go further with Missions, Agents, Tasks and Companies — all AI-generated, Git-backed and one-click deployed. This short setup captures a few defaults (AI, Storage, Deployment); you can change any of them later from Settings.",
+                "buildTitle": "Build almost anything",
+                "buildDescription": "Directories, websites, landing pages, blogs and awesome-lists — plus Missions, Agents, Tasks and Companies.",
+                "generatedTitle": "AI-generated & Git-backed",
+                "generatedDescription": "Content, items, tags and categories are generated for you and versioned in a real Git repository.",
+                "deployTitle": "One-click deployment",
+                "deployDescription": "Publish to a managed Ever Works cluster or bring your own — every project ships as a live site.",
+                "next": "Here's what's next"
+            },
+            "connect": {
+                "title": "Connect to Ever Platform",
+                "optional": "(optional)",
+                "description": "Work with other organizations, get a public profile and handle, free credits and Ever ID sign-in, and keep licences and members in one place. Ever Works works in full without it, and you can connect later from Settings.",
+                "operator": "Connecting is switched on by this installation's operator. Settings shows how.",
+                "connect": "Connect",
+                "notNow": "Not now"
+            },
+            "integrations": {
+                "title": "Power-user integrations",
+                "description": "Most people skip this. You can wire any of these later from <link>Settings → Plugins</link>. Click a card if you want a peek now.",
+                "empty": "No additional integrations available right now.",
+                "configure": "Configure",
+                "close": "Close"
+            },
+            "quickStart": {
+                "badge": "Quick start",
+                "title": "Build from your idea",
+                "description": "You started with a prompt, so your Work is set up with the defaults below. You can change any of them later in Settings.",
+                "progress": "Quick start progress",
+                "done": "done",
+                "idea": "Your idea",
+                "generate": "Generate",
+                "generating": "Generating",
+                "open": "Open your Work",
+                "ai": "AI",
+                "storage": "Git storage",
+                "hosting": "Hosting",
+                "customize": "Customize setup instead ({count, plural, one {# step} other {# steps}})",
+                "close": "Close",
+                "intro": "Review or tweak your prompt, then generate. We create the Work with the setup on the left and build its content — you can follow every step below."
+            },
+            "kinds": {
+                "website": "Website",
+                "landing-page": "Landing page",
+                "blog": "Blog",
+                "directory": "Directory website",
+                "awesome-repo": "Awesome repo",
+                "knowledge-base": "Knowledge base",
+                "store": "Store"
+            },
+            "create": {
+                "headings": {
+                    "first": "Create your first Work",
+                    "idle": "Ready to generate",
+                    "running": "Building your Work",
+                    "start-failed": "We could not start the generation",
+                    "generated": "Your Work is ready",
+                    "stopped": "The generation stopped",
+                    "lost": "Stopped following the generation"
+                },
+                "first": "You're all set. Hit the button below to start building — your choices above are saved and any new Work will pick them up.",
+                "review": "We saved your wizard choices. Review or tweak the prompt below, then generate — repos, items, and deploy all in one go.",
+                "starting": "Creating your Work and its repository, then starting the generation. Follow along below.",
+                "generating": "Your Work exists and its content is being generated. Follow along below, or open the Work — the generation keeps running either way.",
+                "generated": "All done. Opening your Work…",
+                "failed": "Your Work exists, but its generation stopped. The log below says where.",
+                "cancelled": "The generation was cancelled.",
+                "lost": "This page stopped following the generation. The note below says why and what to do.",
+                "prompt": "Prompt",
+                "kind": "Type: {kind}",
+                "generateNow": "Generate now",
+                "createFirst": "Create your first Work",
+                "nextSteps": {
+                    "desktop": {
+                        "title": "Finish your desktop setup",
+                        "description": "Ever Works Desktop supervises the API and web app on this machine. Check the services are healthy, then pick the job runtime you want them to use."
+                    },
+                    "own-nodes": {
+                        "title": "Add your first node",
+                        "description": "Enroll the machines that should execute your work. Issue an enrollment token here, then run the Desktop Node app or the headless node on each machine."
+                    }
+                }
+            },
+            "console": {
+                "label": "Generation console",
+                "elapsed": "Elapsed time",
+                "progress": "Generation progress",
+                "log": "Generation log",
+                "items": "{count, plural, one {# item generated} other {# items generated}}",
+                "step": "Step {current} of {total}: {name}",
+                "phases": {
+                    "idle": "Ready",
+                    "starting": "Creating your Work…",
+                    "start-failed": "Could not start",
+                    "generating": "Generating…",
+                    "generated": "Done",
+                    "failed": "Generation failed",
+                    "cancelled": "Cancelled",
+                    "lost": "Stopped following"
+                },
+                "noStep": {
+                    "done": "All steps done",
+                    "stopped": "Stopped before the first step",
+                    "lost": "No step reported yet",
+                    "waiting": "Waiting for the first step…"
+                },
+                "lines": {
+                    "retry": "Trying again…",
+                    "check": "Checking your prompt and your setup",
+                    "create": "Creating your Work and its Git repository — this can take up to a minute",
+                    "created": "Work \"{name}\" created",
+                    "started": "Generation started",
+                    "waiting": "Waiting for the generator to pick up the job…",
+                    "unreachable": "Can't reach the server right now — still trying. Your Work keeps generating either way.",
+                    "done": "Done — your Work is generated. Opening it now…",
+                    "failed": "Generation failed: {error}",
+                    "cancelled": "Generation was cancelled."
+                },
+                "stopped": {
+                    "unauthenticated": "Your session has ended, so this page can no longer read the progress. The generation itself keeps running.",
+                    "not-found": "This Work can no longer be found — it may have been deleted.",
+                    "unreachable": "Stopped following: the server has not answered for a while. The generation keeps running on the server."
+                },
+                "providers": {
+                    "pipeline": "Pipeline",
+                    "ai": "AI provider",
+                    "search": "Search",
+                    "contentExtractor": "Content extractor",
+                    "screenshot": "Screenshot",
+                    "line": "{provider}: {message}"
+                },
+                "errors": {
+                    "start": "Generation failed to start. Please try again.",
+                    "generation": "The generation stopped with an error."
+                },
+                "hints": {
+                    "signIn": "Sign in again to follow your Work on its page. If you were trying Ever Works without an account, sign up to keep the Works you make.",
+                    "missing": "Open the dashboard to see your Works.",
+                    "running": "The generation keeps running. Open the Work to see where it is, or check your connection.",
+                    "failed": "Your Work was created, but its generation stopped. Open the Work to read the full log and start the generation again from its Worker tab — or try again here.",
+                    "cancelled": "The generation was cancelled. Open the Work to start it again from its Worker tab.",
+                    "demoBusy": "The demo AI is under load. Wait a few seconds, then press Try again.",
+                    "demoLimit": "This is a demo with limits, and the message above names the one you reached. Sign up for your own account to go further, or open the dashboard to keep exploring.",
+                    "providers": "A provider this Work needs is not set up yet. Set it up in Settings → Plugins, then press Try again — your prompt stays here.",
+                    "quota": "You have reached the number of active Works your account allows. Open the dashboard to remove a Work you no longer need, then try again.",
+                    "captcha": "We could not verify this browser. Press Try again — it runs the check again. If it keeps failing, allow this site in your content blocker and try once more.",
+                    "throttled": "Too many attempts in a short time. Wait a minute, then try again.",
+                    "generic": "Nothing is lost — your prompt is still here. Try again; if it keeps failing, open the dashboard and create the Work from there."
+                },
+                "openWork": "Open your Work",
+                "retry": "Try again",
+                "openPlugins": "Open Plugins settings",
+                "signIn": "Sign in",
+                "openDashboard": "Go to the dashboard",
+                "openHint": "You can open your Work now — the generation keeps running there and in the background."
+            },
+            "leaving": {
+                "workTitle": "Opening {name}…",
+                "workDescription": "Your Work is being generated — its progress and log continue on the Work page. The first load can take a few seconds.",
+                "dashboardTitle": "Opening your dashboard…",
+                "dashboardDescription": "Loading your account. The first load can take a few seconds."
+            },
+            "guest": {
+                "starting": "Setting up your workspace…",
+                "title": "Let’s get you started",
+                "retry": "Try again",
+                "signUp": "Sign up",
+                "errors": {
+                    "attempted": "We couldn’t start a guest session. Please sign up to continue.",
+                    "throttled": "Too many attempts — please try again shortly.",
+                    "captcha": "We couldn’t verify your browser. Please sign up to continue.",
+                    "error": "Could not start a guest session. Please sign up to continue."
+                }
+            }
         }
     },
     "dashboard": {
@@ -4354,7 +4670,9 @@
                 "empty": "No new notifications",
                 "fetchFailed": "Failed to load notifications",
                 "dismissFailed": "Failed to dismiss notification",
-                "settingsLink": "Notification settings →"
+                "settingsLink": "Notification settings →",
+                "unreadCount": "({count} unread)",
+                "markAllRead": "Mark all as read"
             },
             "help": {
                 "title": "Help & Resources",
@@ -9426,7 +9744,7 @@
                 "deleteAppTargetEverWorksApps": "Ever Works Apps",
                 "deleteAppPreviewTitle": "What happens to the running App",
                 "deleteAppPreviewLoading": "Checking what is running…",
-                "deleteAppPreviewUnavailable": "What is running could not be checked right now. Deleting still removes the App from where it runs first; if that cannot be done, nothing is deleted.",
+                "deleteAppPreviewUnavailable": "What is running could not be checked right now. If removing the App cannot be started, nothing is deleted. If the removal starts but fails, the Work is still deleted and the App may keep running.",
                 "deleteAppPreviewNothingDeployed": "Nothing is deployed, so there is nothing to remove from a cluster.",
                 "deleteAppPreviewDeleting": "A deletion is already in progress. Deleting again re-checks it.",
                 "deleteAppPreviewDeployInProgress": "A Deployment is running. Cancel it from the Deploy tab, or wait for it to finish, before deleting.",
@@ -10146,6 +10464,30 @@
                     "currentValue": "Set: {masked}",
                     "notSet": "Not set",
                     "hint": "Applied on the next deploy. Stored encrypted; values are never shown back in full."
+                },
+                "runtimeEnv": {
+                    "title": "Database & environment",
+                    "loading": "Loading…",
+                    "loadFailed": "Failed to load the runtime environment",
+                    "switchedToShared": "Switched to the Ever Works DB. Redeploy to apply it to the live site.",
+                    "saved": "DATABASE_URL saved. Redeploy to apply it to the live site.",
+                    "saveFailed": "Failed to save database settings",
+                    "testSucceeded": "Connection succeeded.",
+                    "testFailed": "Connection failed.",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "Managed for you",
+                    "customTitle": "Custom DB",
+                    "customSubtitle": "Bring your own",
+                    "sharedActive": "You are using the Ever Works DB",
+                    "sharedNote": "A managed database is provisioned automatically for this Work, so no connection details are needed. Switch to “{custom}” above to use your own.",
+                    "useShared": "Use Ever Works DB",
+                    "valueUnavailable": "Current value unavailable. Retry to view or change it.",
+                    "notConfigured": "Not configured. Features that need a database (logins, submissions, favorites) are unavailable on this site until it is set.",
+                    "testButton": "Test",
+                    "saveButton": "Save",
+                    "hint": "Applied on the next deploy. Stored encrypted; shown masked.",
+                    "managedTitle": "Managed by Ever Works",
+                    "managedNote": "Auto-generated by the platform and not editable."
                 }
             },
             "kb": {
@@ -13516,7 +13858,7 @@
             "saveSettings": "Save Settings",
             "saveAndVerify": "Save & verify",
             "verifiesOnSaveHint": "Saving this plugin tests the connection and reports back cluster/account info.",
-            "verifyClusterHeader": "Connected to cluster '{name}' ({version}).",
+            "verifyClusterHeader": "Connected to cluster “{name}” ({version}).",
             "verifySuccessHeader": "Connection verified.",
             "verifyNoIngressClasses": "No IngressClass found on this cluster. Install ingress-nginx or Traefik, then re-save to refresh.",
             "settingsTitle": "Plugin Settings",
@@ -14852,7 +15194,8 @@
             "help": "Help",
             "schedules": "Schedules",
             "deleteAccount": "Delete your account",
-            "about": "About"
+            "about": "About",
+            "onboarding": "Get started"
         }
     },
     "api": {
@@ -15049,7 +15392,9 @@
             "build": "Build",
             "web": "Web",
             "api": "API",
-            "about": "About"
+            "about": "About",
+            "copyright": "© {year}-Present, <link>{company}</link> By {owner} All rights reserved.",
+            "visit": "Visit {company} website"
         },
         "markdown": {
             "showMore": "Show more",
@@ -17795,6 +18140,7 @@
             "removeUnusedCount": "Remove unused ({count} · {size})",
             "logs": "Logs",
             "working": "working…",
+            "internalPort": "(internal {port})",
             "ownerOnly": "Only the owner of {name} can change its containers and images.",
             "notInstalled": "Docker is not installed on {name}.",
             "installLink": "How to install Docker",
@@ -19077,5 +19423,63 @@
             "stateChanged": "Someone else just accepted or revoked this invitation.",
             "claimFailed": "We could not complete the claim. Please try again."
         }
+    },
+    "orgInvite": {
+        "metaTitle": "Organization invitation",
+        "page": {
+            "title": "You've been invited to {organizationName}",
+            "sentTo": "This invitation was sent to <address>{email}</address>. Sign in with that address to accept it.",
+            "expires": "Expires {date}"
+        },
+        "unavailable": {
+            "expired": {
+                "title": "This invitation has expired",
+                "body": "Invitations are valid for a limited time. Ask whoever invited you to send a new one."
+            },
+            "revoked": {
+                "title": "This invitation was cancelled",
+                "body": "The organization withdrew this invitation. If you think that is a mistake, contact them directly."
+            },
+            "alreadyAccepted": {
+                "title": "This invitation has already been used",
+                "body": "Each invitation can be accepted once. If you already joined, simply sign in."
+            },
+            "notFound": {
+                "title": "We could not find this invitation",
+                "body": "The link may be incomplete. Copy it from your email again, making sure you got the whole address."
+            },
+            "other": {
+                "title": "This invitation is unavailable",
+                "body": "Something went wrong loading it. Try the link again in a moment."
+            }
+        },
+        "form": {
+            "joined": "You've joined {organizationName}",
+            "alreadyMember": "You're already a member of {organizationName}",
+            "goToDashboard": "Go to dashboard",
+            "accept": "Accept invitation",
+            "signIn": "Sign in",
+            "or": "or",
+            "createAccount": "create an account"
+        },
+        "failures": {
+            "emailMismatch": "This invitation is for {email}. You're signed in as a different account. Sign out, then sign in with that address.",
+            "otherOrganization": "Your account already belongs to another organization. Accounts cannot be moved between organizations; ask the sender to invite an address that is not in use yet.",
+            "noEmail": "Your account has no email address, so an email-bound invitation cannot be matched to it.",
+            "expired": "This invitation has expired. Ask whoever invited you to send a new one.",
+            "revoked": "This invitation was cancelled by the organization.",
+            "alreadyAccepted": "This invitation has already been used. If that was you, just sign in.",
+            "notFound": "We could not find this invitation. Copy the link from your email again.",
+            "other": "We could not accept this invitation. If you are not signed in yet, use one of the options below."
+        }
+    },
+    "emailAddressVerify": {
+        "metaTitle": "Confirm email address",
+        "title": "Confirm this email address",
+        "intro": "This address was added for AI agents to send email from. Confirm it only if you expected this.",
+        "confirm": "Confirm this address",
+        "confirming": "Confirming…",
+        "confirmed": "Address confirmed. Agents can now send email from it.",
+        "invalid": "This link is invalid or has expired (links work for 24 hours). Send a new one from {settings} → {integrations} → {emails}."
     }
 }

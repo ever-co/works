@@ -20,6 +20,7 @@ import {
     type AppBuildsList as AppBuildsListData,
     type AppBuildsListState,
 } from '@/lib/works/app-builds.shared';
+import { useDurationUnitText } from '@/lib/hooks/use-duration-unit-text';
 import { AppBuildStatusChip } from './AppBuildStatusChip';
 import { AppBuildBlockedNotice } from './AppBuildBlockedNotice';
 import { AppBuildDrawer } from './AppBuildDrawer';
@@ -45,6 +46,7 @@ export interface AppBuildsListProps {
 
 export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListProps) {
     const t = useTranslations('dashboard.workDetail.builds');
+    const unitText = useDurationUnitText();
     const [state, setState] = useState<AppBuildsListState>(initialState);
     const [tick, setTick] = useState(0);
     const [openBuild, setOpenBuild] = useState<AppBuildSummary | null>(null);
@@ -295,7 +297,10 @@ export function AppBuildsList({ workId, initialState, canEdit }: AppBuildsListPr
                                         </code>
                                         {build.durationSeconds !== null && (
                                             <span className="text-xs text-text-muted dark:text-text-muted-dark">
-                                                {formatAppBuildDuration(build.durationSeconds)}
+                                                {formatAppBuildDuration(
+                                                    build.durationSeconds,
+                                                    unitText,
+                                                )}
                                             </span>
                                         )}
                                         {build.status === 'succeeded' && build.imageDigest && (

@@ -51,6 +51,35 @@ function textsThatDoNotCompile(locale: string): Leaf[] {
     });
 }
 
+function placeholderNames(text: string): string[] {
+    const matches = text.matchAll(/\{\s*([A-Za-z0-9_]+)\s*\}/g);
+    const names = [...matches].map((match) => match[1]);
+    return [...new Set(names)];
+}
+
+/** Placeholders a text still shows as typed when it is given a value for each of them. */
+function placeholdersShownAsTyped(locale: string): Leaf[] {
+    const bundle = readLocaleBundle(locale);
+    const t = createTranslator({
+        locale,
+        messages: bundle,
+        onError: () => undefined,
+        getMessageFallback: () => '',
+    }) as unknown as (key: string, values: Record<string, string>) => string;
+
+    return leavesOf(bundle).flatMap(({ path, text }) => {
+        const names = placeholderNames(text);
+        if (names.length === 0) {
+            return [];
+        }
+        const values = Object.fromEntries(names.map((name) => [name, `[${name}]`]));
+        const shown = t(path, values);
+        return names
+            .filter((name) => shown.includes(`{${name}}`))
+            .map((name) => ({ path, text: `{${name}}` }));
+    });
+}
+
 function escaped(text: string): string {
     return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -85,4 +114,16 @@ describe('message syntax', () => {
 
         expect(broken).toEqual([]);
     });
+
+    /** An apostrophe right before `{name}` starts a quote, so the page shows `{name}` instead of the value. */
+    it.each(localeNames())(
+        'fills every placeholder the code passes a value for in %s',
+        (locale) => {
+            const unfilled = placeholdersShownAsTyped(locale)
+                .filter(({ path }) => isReadWithValues(path, sources))
+                .map(({ path, text }) => `${path}: ${text}`);
+
+            expect(unfilled).toEqual([]);
+        },
+    );
 });

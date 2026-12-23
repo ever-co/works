@@ -91,4 +91,13 @@ describe('computeNextCronFire', () => {
         expect(computeNextCronFire('bogus', new Date())).toBeNull();
         expect(computeNextCronFire(null, new Date())).toBeNull();
     });
+
+    it('finds the next run of a yearly schedule', () => {
+        const from = new Date('2026-12-23T03:00:00.000Z');
+        expect(computeNextCronFire('0 9 1 6 *', from)).toBe('2027-06-01T09:00:00.000Z');
+    });
+
+    it('returns null for a schedule that never comes', () => {
+        expect(computeNextCronFire('0 9 30 2 *', new Date('2026-12-23T03:00:00.000Z'))).toBeNull();
+    });
 });

@@ -47,6 +47,7 @@
  * absent (plan §2.2:144).
  */
 
+import { RE2JS } from 're2js';
 import {
     APP_ENV_ALPHABETS,
     APP_ENV_KEYPAIR_RAW_TYPES,
@@ -876,12 +877,36 @@ export function rule8LiteralSecretValue(
     return findings;
 }
 
+/**
+ * How large the patterns of one spec may be together, in steps of the compiled
+ * program, for R9 to try them on samples. `^[A-Za-z0-9]{32}$` has 36.
+ */
+const APP_SPEC_SAMPLE_PATTERN_SIZE = 10_000;
+
+/** Text with one meaning to RE2 and another to an ECMAScript editor: `\A`, `\pL`, `[:alpha:]`, `[]a]`. */
+const READ_IN_TWO_WAYS = /\\[ACEQazpP]|\\x\{|\[:|\[\^?\]/;
+
+/**
+ * The engine a value is checked with later (`app-env/validation.ts`), for the
+ * samples of R9. `null` for a pattern it cannot compile or an editor may have
+ * read in another way: R9 does not judge those.
+ */
+function samplePatternEngine(pattern: string): RE2JS | null {
+    if (READ_IN_TWO_WAYS.test(pattern)) return null;
+    try {
+        return RE2JS.compile(pattern);
+    } catch {
+        return null;
+    }
+}
+
 /** R9 — `generate` and `validate` agree (§12:254, §12:308-311). */
 export function rule9GenerateValidate(
     spec: AppSpec,
     ctx: AppSpecRuleContext = {},
 ): readonly AppSpecRuleFinding[] {
     const findings: AppSpecRuleFinding[] = [];
+    let patternSizeLeft = APP_SPEC_SAMPLE_PATTERN_SIZE;
 
     envEntriesOf(spec).forEach((entry, index) => {
         const validate = entry.validate;
@@ -983,8 +1008,12 @@ export function rule9GenerateValidate(
         if (!isRe2Pattern(pattern)) return; // `pattern_unsupported` reports it; do not judge samples with it
         const samples = generateSamples(entry, 3);
         if (samples.length === 0) return;
-        const regex = new RegExp(pattern);
-        if (samples.every((sample) => regex.test(sample))) return;
+        if (patternSizeLeft <= 0) return;
+        const engine = samplePatternEngine(pattern);
+        if (engine === null) return;
+        patternSizeLeft -= engine.programSize();
+        if (patternSizeLeft < 0) return;
+        if (samples.every((sample) => engine.matcher(sample).find())) return;
         findings.push(
             issue(
                 spec,
@@ -1384,6 +1413,13 @@ export const APP_SPEC_SCHEDULE_REFERENCE_INSTANT = '2026-01-05T00:00:00.000Z';
 /** The shortest gap `upstreamSync.schedule` may have between fires — 60 minutes (§19:398). */
 export const APP_SPEC_SCHEDULE_MIN_GAP_MINUTES = 60;
 
+/**
+ * How far after the reference instant R21 measures a first fire: 31 days, the
+ * window the search had when the rule was written. A schedule whose first fire
+ * is later was never measured, and a spec that carries one stays accepted.
+ */
+const APP_SPEC_SCHEDULE_MEASURE_WINDOW_MS = 31 * 24 * 60 * 60_000;
+
 /** R21 — `upstreamSync.schedule` fires at most once per 60 minutes (§19:398). */
 export function rule21ScheduleTooFrequent(
     spec: AppSpec,
@@ -1396,6 +1432,8 @@ export function rule21ScheduleTooFrequent(
     const from = new Date(APP_SPEC_SCHEDULE_REFERENCE_INSTANT);
     const first = computeNextCronFire(schedule, from);
     if (first === null) return []; // fires too rarely to measure — never guessed
+    const firstWaitMs = Date.parse(first) - from.getTime();
+    if (firstWaitMs > APP_SPEC_SCHEDULE_MEASURE_WINDOW_MS) return [];
     const second = computeNextCronFire(schedule, new Date(first));
     if (second === null) return [];
 
