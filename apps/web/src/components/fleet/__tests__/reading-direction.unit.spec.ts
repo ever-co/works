@@ -37,6 +37,17 @@ describe('Reading direction of machine text on the Fleet pages', () => {
 
         expect(undirected).toEqual([]);
     });
+
+    it('names the direction of a field whose example is a path', () => {
+        const pathFields = sources.flatMap(({ name, text }) =>
+            [...text.matchAll(/^( *)<input\b[\s\S]*?^\1\/>/gm)]
+                .map((match) => ({ name, field: match[0] }))
+                .filter(({ field }) => /placeholder="[/~.]/.test(field)),
+        );
+
+        expect(pathFields.length).toBeGreaterThan(1);
+        expect(pathFields.filter(({ field }) => !field.includes('dir='))).toEqual([]);
+    });
 });
 
 /**
