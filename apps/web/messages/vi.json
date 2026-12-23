@@ -9550,6 +9550,30 @@
                     "currentValue": "Đã đặt: {masked}",
                     "notSet": "Chưa đặt",
                     "hint": "Được áp dụng trong lần triển khai tiếp theo. Được lưu trữ dưới dạng mã hóa; giá trị không bao giờ được hiển thị lại đầy đủ."
+                },
+                "runtimeEnv": {
+                    "title": "Cơ sở dữ liệu và môi trường",
+                    "loading": "Đang tải…",
+                    "loadFailed": "Không thể tải môi trường chạy",
+                    "switchedToShared": "Đã chuyển sang Ever Works DB. Hãy triển khai lại để áp dụng cho trang web đang hoạt động.",
+                    "saved": "Đã lưu DATABASE_URL. Hãy triển khai lại để áp dụng cho trang web đang hoạt động.",
+                    "saveFailed": "Không thể lưu cài đặt cơ sở dữ liệu",
+                    "testSucceeded": "Kết nối thành công.",
+                    "testFailed": "Kết nối không thành công.",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "Được quản lý cho bạn",
+                    "customTitle": "CSDL tùy chỉnh",
+                    "customSubtitle": "Dùng của riêng bạn",
+                    "sharedActive": "Bạn đang dùng Ever Works DB",
+                    "sharedNote": "Một cơ sở dữ liệu được quản lý sẽ tự động được tạo cho Work này nên không cần thông tin kết nối. Hãy chuyển sang “{custom}” ở trên để dùng của riêng bạn.",
+                    "useShared": "Dùng Ever Works DB",
+                    "valueUnavailable": "Không có giá trị hiện tại. Hãy thử lại để xem hoặc thay đổi.",
+                    "notConfigured": "Chưa được cấu hình. Các tính năng cần cơ sở dữ liệu (đăng nhập, bài gửi, mục yêu thích) không dùng được trên trang web này cho đến khi được đặt.",
+                    "testButton": "Kiểm tra",
+                    "saveButton": "Lưu",
+                    "hint": "Được áp dụng trong lần triển khai tiếp theo. Lưu trữ mã hóa, hiển thị dạng che.",
+                    "managedTitle": "Do Ever Works quản lý",
+                    "managedNote": "Do nền tảng tự động tạo và không thể chỉnh sửa."
                 }
             },
             "kb": {

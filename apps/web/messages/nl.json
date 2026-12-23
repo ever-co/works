@@ -9550,6 +9550,30 @@
                     "currentValue": "Ingesteld: {masked}",
                     "notSet": "Niet ingesteld",
                     "hint": "Wordt bij de volgende uitrol toegepast. Versleuteld opgeslagen; waarden worden nooit meer volledig getoond."
+                },
+                "runtimeEnv": {
+                    "title": "Database en omgeving",
+                    "loading": "Laden…",
+                    "loadFailed": "De runtime-omgeving kon niet worden geladen",
+                    "switchedToShared": "Overgeschakeld naar Ever Works DB. Implementeer opnieuw om het op de live site toe te passen.",
+                    "saved": "DATABASE_URL opgeslagen. Implementeer opnieuw om het op de live site toe te passen.",
+                    "saveFailed": "De database-instellingen konden niet worden opgeslagen",
+                    "testSucceeded": "Verbinding gelukt.",
+                    "testFailed": "Verbinding mislukt.",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "Beheerd voor u",
+                    "customTitle": "Eigen DB",
+                    "customSubtitle": "Gebruik uw eigen",
+                    "sharedActive": "U gebruikt Ever Works DB",
+                    "sharedNote": "Voor dit Work wordt automatisch een beheerde database aangemaakt, dus er zijn geen verbindingsgegevens nodig. Schakel hierboven over naar “{custom}” om uw eigen te gebruiken.",
+                    "useShared": "Ever Works DB gebruiken",
+                    "valueUnavailable": "Huidige waarde niet beschikbaar. Probeer het opnieuw om de waarde te bekijken of te wijzigen.",
+                    "notConfigured": "Niet geconfigureerd. Functies die een database nodig hebben (inloggen, inzendingen, favorieten) zijn op deze site niet beschikbaar totdat deze is ingesteld.",
+                    "testButton": "Testen",
+                    "saveButton": "Opslaan",
+                    "hint": "Wordt toegepast bij de volgende implementatie. Versleuteld opgeslagen, gemaskeerd getoond.",
+                    "managedTitle": "Beheerd door Ever Works",
+                    "managedNote": "Automatisch gegenereerd door het platform en niet bewerkbaar."
                 }
             },
             "kb": {

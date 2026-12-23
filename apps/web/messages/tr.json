@@ -9550,6 +9550,30 @@
                     "currentValue": "Ayarlandı: {masked}",
                     "notSet": "Ayarlanmadı",
                     "hint": "Bir sonraki dağıtımda uygulanır. Şifrelenmiş olarak saklanır; değerler bir daha asla tam olarak gösterilmez."
+                },
+                "runtimeEnv": {
+                    "title": "Veritabanı ve ortam",
+                    "loading": "Yükleniyor…",
+                    "loadFailed": "Çalışma zamanı ortamı yüklenemedi",
+                    "switchedToShared": "Ever Works DB kullanımına geçildi. Canlı siteye uygulamak için yeniden dağıtın.",
+                    "saved": "DATABASE_URL kaydedildi. Canlı siteye uygulamak için yeniden dağıtın.",
+                    "saveFailed": "Veritabanı ayarları kaydedilemedi",
+                    "testSucceeded": "Bağlantı başarılı.",
+                    "testFailed": "Bağlantı başarısız.",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "Sizin için yönetilir",
+                    "customTitle": "Özel veritabanı",
+                    "customSubtitle": "Kendinizinkini kullanın",
+                    "sharedActive": "Ever Works DB kullanıyorsunuz",
+                    "sharedNote": "Bu Work için yönetilen bir veritabanı otomatik olarak hazırlanır, bağlantı bilgisi gerekmez. Kendinizinkini kullanmak için yukarıdan “{custom}” seçeneğine geçin.",
+                    "useShared": "Ever Works DB kullan",
+                    "valueUnavailable": "Geçerli değer kullanılamıyor. Görmek veya değiştirmek için yeniden deneyin.",
+                    "notConfigured": "Yapılandırılmadı. Veritabanı gerektiren özellikler (girişler, gönderiler, favoriler) ayarlanana kadar bu sitede kullanılamaz.",
+                    "testButton": "Test et",
+                    "saveButton": "Kaydet",
+                    "hint": "Bir sonraki dağıtımda uygulanır. Şifrelenmiş olarak saklanır, maskelenmiş olarak gösterilir.",
+                    "managedTitle": "Ever Works tarafından yönetilir",
+                    "managedNote": "Platform tarafından otomatik oluşturulur ve düzenlenemez."
                 }
             },
             "kb": {

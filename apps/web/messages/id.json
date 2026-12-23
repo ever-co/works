@@ -9550,6 +9550,30 @@
                     "currentValue": "Sudah diatur: {masked}",
                     "notSet": "Belum diatur",
                     "hint": "Diterapkan pada penyebaran berikutnya. Disimpan terenkripsi; nilai tidak pernah ditampilkan lagi secara lengkap."
+                },
+                "runtimeEnv": {
+                    "title": "Database & lingkungan",
+                    "loading": "Memuat…",
+                    "loadFailed": "Lingkungan runtime tidak dapat dimuat",
+                    "switchedToShared": "Beralih ke Ever Works DB. Deploy ulang untuk menerapkannya ke situs aktif.",
+                    "saved": "DATABASE_URL disimpan. Deploy ulang untuk menerapkannya ke situs aktif.",
+                    "saveFailed": "Pengaturan database tidak dapat disimpan",
+                    "testSucceeded": "Koneksi berhasil.",
+                    "testFailed": "Koneksi gagal.",
+                    "sharedTitle": "Ever Works DB",
+                    "sharedSubtitle": "Dikelola untuk Anda",
+                    "customTitle": "DB sendiri",
+                    "customSubtitle": "Gunakan milik Anda",
+                    "sharedActive": "Anda menggunakan Ever Works DB",
+                    "sharedNote": "Database terkelola dibuat otomatis untuk Work ini, jadi detail koneksi tidak diperlukan. Beralih ke “{custom}” di atas untuk menggunakan milik Anda.",
+                    "useShared": "Gunakan Ever Works DB",
+                    "valueUnavailable": "Nilai saat ini tidak tersedia. Coba lagi untuk melihat atau mengubahnya.",
+                    "notConfigured": "Belum dikonfigurasi. Fitur yang membutuhkan database (login, kiriman, favorit) tidak tersedia di situs ini sampai nilainya ditetapkan.",
+                    "testButton": "Uji",
+                    "saveButton": "Simpan",
+                    "hint": "Diterapkan pada deploy berikutnya. Disimpan terenkripsi, ditampilkan tersamar.",
+                    "managedTitle": "Dikelola oleh Ever Works",
+                    "managedNote": "Dibuat otomatis oleh platform dan tidak dapat diedit."
                 }
             },
             "kb": {
