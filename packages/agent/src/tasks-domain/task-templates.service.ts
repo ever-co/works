@@ -24,6 +24,7 @@ import { RepoConnectionRepository } from '../database/repositories/repo-connecti
 import { DomainEventPublisher } from '../domain-events/domain-event-publisher.service';
 import { WorkProposalRepository } from '../user-research/work-proposal.repository';
 import { normalizeTaskExtraRepos } from './task-extra-repos';
+import { withTaskTitle } from './task-activity-details';
 import { ActivityLogService } from '../activity-log/activity-log.service';
 import { ActivityActionType, ActivityStatus } from '../entities/activity-log.types';
 import { invalidGitBranchNameReason, protectedTaskBranchReason } from './task-isolation';
@@ -763,13 +764,16 @@ export class TaskTemplatesService {
                 actionType: ActivityActionType.TASK_CREATED,
                 status: ActivityStatus.COMPLETED,
                 summary: `Task ${result.parentTask.id} — instantiated from template ${template.slug} (${result.subtasks.length} steps)`,
-                details: {
-                    resourceType: 'task',
-                    resourceId: result.parentTask.id,
-                    templateId: template.id,
-                    templateSlug: template.slug,
-                    subtaskCount: result.subtasks.length,
-                },
+                details: withTaskTitle(
+                    {
+                        resourceType: 'task',
+                        resourceId: result.parentTask.id,
+                        templateId: template.id,
+                        templateSlug: template.slug,
+                        subtaskCount: result.subtasks.length,
+                    },
+                    result.parentTask.title,
+                ),
             });
         } catch (err) {
             this.logger.warn(`Failed to log template instantiation: ${err}`);

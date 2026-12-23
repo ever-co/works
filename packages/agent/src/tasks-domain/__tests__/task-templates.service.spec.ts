@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { DEFAULT_TEMPLATE_SLUG, TaskTemplatesService } from '../task-templates.service';
+import { ActivityActionType } from '../../entities/activity-log.types';
 import { Task, TaskStatus } from '../../entities/task.entity';
 import { TaskAssignee } from '../../entities/task-assignee.entity';
 import { TaskApprover } from '../../entities/task-approver.entity';
@@ -289,6 +290,32 @@ describe('TaskTemplatesService', () => {
 
             expect(result.parentTask.id).toBe(parent.id);
             expect(result.subtasks).toHaveLength(2);
+        });
+
+        it('names the new Task on the activity row of its creation', async () => {
+            arm();
+            const activityLog = { log: jest.fn().mockResolvedValue(undefined) };
+            const logged = new TaskTemplatesService(
+                templates as never,
+                counter,
+                agents,
+                works,
+                activityLog as never,
+                missions,
+                ideas,
+            );
+
+            await logged.instantiateTemplate('u1', 'tpl-1', { title: 'Ship feature X' });
+
+            expect(activityLog.log).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    actionType: ActivityActionType.TASK_CREATED,
+                    details: expect.objectContaining({
+                        templateSlug: 'flow',
+                        title: 'Ship feature X',
+                    }),
+                }),
+            );
         });
 
         it('appends the per-step prompt under a "## Agent prompt" heading', async () => {
