@@ -146,6 +146,12 @@ file arrived with the `glob` 9 rewrite. `glob` 7 compiles each `ignore` entry as
 medium, below the CI audit gate, so it is not listed in `ignoreGhsas`. Re-check when a `glob` 7 consumer is
 replaced: one on `glob` 9 to 13 is already moved to 14 by the override.
 
+**`parse5` 7 → 8, together with `hast-util-raw` (added 2026-12-23).** `cheerio` (1.2.0 is the newest) and its two
+`parse5` 7 adapters do not ask for `parse5` 8 yet. They only use `parse`, `parseFragment`, `serializeOuter`, `Parser` and
+`html`, which work the same in 8, and Node 26 loads the ES module through `require`. `hast-util-raw` 9.1.0 is another
+case: it drives the tokenizer of `parse5` 7 by internal state numbers, so the second override moves it to 9.2.2, the
+release written for `parse5` 8. Never raise one of the two without the other.
+
 ### When there is no patched version at all
 
 An override can only move a dependency to a version that exists. Some
