@@ -29,6 +29,16 @@ describeAreaStrings({
     leafCount: 12,
 });
 
+describeAreaStrings({
+    name: 'Task board columns',
+    root: 'dashboard.tasksPage.status',
+    sameAsEnglishIn: {
+        backlog: ['de', 'it', 'nl', 'pl', 'pt'],
+        in_review: ['nl'],
+    },
+    leafCount: 7,
+});
+
 const COLUMNS = [
     'backlog',
     'todo',
