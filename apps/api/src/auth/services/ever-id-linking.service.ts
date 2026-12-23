@@ -554,8 +554,10 @@ export class EverIdLinkingService {
     // Helpers
     // ------------------------------------------------------------------
 
-    /** Record a sign-in through an identity on both rows FR-31/FR-32 keep. */
-    /** `locale`: the language of the web page the sign-in came from, kept like at every web sign-in. */
+    /**
+     * Record a sign-in through an identity on both rows FR-31/FR-32 keep. `locale`: the
+     * language of the web page the sign-in came from, kept like at every web sign-in.
+     */
     async recordSignIn(
         identityId: string,
         userId: string,
