@@ -11841,6 +11841,99 @@
                     "subtitle": "Trae un Work que ya tengas: repositorio, elementos y configuración del proveedor.",
                     "cta": "Importar ahora"
                 }
+            },
+            "exampleHint": "p. ej. «{example}»",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Seleccionar los mejores asistentes de programación con IA y actualizar la lista cada semana",
+                    "climateTech": "Mantener un directorio de empresas de tecnología climática que permiten el trabajo remoto",
+                    "mcpServers": "Seguir los nuevos servidores MCP que salen cada semana y etiquetar los más destacados",
+                    "observability": "Publicar cada mes una comparativa actualizada de herramientas de observabilidad de código abierto pensada para inversores",
+                    "eslintRules": "Mantener una lista awesome de reglas de ESLint para TypeScript al día con las últimas versiones"
+                },
+                "idea": {
+                    "aiCodingAgents": "Una lista seleccionada de los mejores agentes de programación con IA lanzados este año",
+                    "reactState": "Lista awesome: las mejores bibliotecas de gestión de estado para React, con benchmarks",
+                    "mcpDirectory": "Directorio de servidores MCP: capacidades, lenguaje, comando de instalación y repositorio",
+                    "sdkKnowledgeBase": "Base de conocimiento para nuestro SDK de código abierto, con búsqueda y versiones",
+                    "indieGameBlog": "Blog sobre desarrollo de videojuegos indie con categorías para postmortems y herramientas"
+                },
+                "agent": {
+                    "safetyPapers": "Asistente de investigación que busca artículos sobre seguridad de la IA y los resume cada semana",
+                    "directoryEditor": "Editor que reescribe las descripciones de nuestro directorio con un tono uniforme",
+                    "releaseNotes": "Redactor de notas de versión que sigue un repositorio y propone borradores",
+                    "pullRequestTriage": "Agente que etiqueta los nuevos pull requests de la comunidad y sugiere revisores"
+                },
+                "task": {
+                    "missionBacklog": "Revisar el backlog de la Misión y marcar los elementos obsoletos",
+                    "weeklyRefresh": "Ejecutar la actualización semanal de datos del directorio de herramientas de IA",
+                    "launchChecklist": "Redactar la lista de comprobación para lanzar la nueva plantilla de sitio web",
+                    "pricingSync": "Ajustar los textos del sitio web a los últimos cambios de precios"
+                },
+                "website": {
+                    "designStudio": "Sitio web moderno para un pequeño estudio de diseño, con casos de estudio y formulario de contacto",
+                    "saasMarketing": "Sitio de marketing para un SaaS B2B, con precios, integraciones y documentación",
+                    "photographer": "Portafolio de una fotógrafa independiente, con galerías por género y testimonios",
+                    "dentist": "Sitio de cinco páginas para mi clínica dental, con servicios, equipo y citas en línea",
+                    "nonProfit": "Sitio de una ONG con donaciones, programas, cifras de impacto y registro de voluntarios"
+                },
+                "landing-page": {
+                    "waitlist": "Página con lista de espera para un copiloto de IA de atención al cliente, con demo y preguntas frecuentes",
+                    "earbuds": "Página de lanzamiento de auriculares con cancelación de ruido: datos, vídeo y reserva",
+                    "pricingBenchmark": "Página para descargar un informe gratuito sobre precios de SaaS",
+                    "webinar": "Página de inscripción a un webinar, con ponentes, agenda y cuenta atrás",
+                    "comparison": "Página comparativa: nosotros y '<competidor>', con tabla de funciones y guía de migración"
+                },
+                "blog": {
+                    "indieGames": "Blog personal sobre desarrollo de juegos independientes, con balances y etiquetas de herramientas",
+                    "engineering": "Blog de ingeniería con RSS, resaltado de código, páginas de autor y vistas previas de enlaces",
+                    "aiResearch": "Blog de investigación en IA: un artículo al día en 200 palabras, con fuentes",
+                    "founderJournal": "Diario de una fundadora: avances semanales con etiquetas de ingresos, contratación y producto",
+                    "recipes": "Blog de recetas con datos estructurados, cálculo de cantidades y filtros por categoría"
+                },
+                "directory": {
+                    "codingAssistants": "Directorio de asistentes de programación con IA, con reseñas, precios y editores compatibles",
+                    "agentSkills": "Directorio de skills de agentes para Claude Code: categorías, instalación, demos",
+                    "remoteCompanies": "Directorio de empresas en remoto, con zonas horarias, ventajas y tecnologías",
+                    "climateTech": "Directorio de startups de tecnología climática por sector, con fase de financiación y tamaño del equipo",
+                    "mcpServers": "Directorio de servidores MCP: funciones, lenguaje, comando de instalación, repositorio"
+                },
+                "awesome-repo": {
+                    "reactState": "Lista awesome de bibliotecas de gestión de estado para React, con benchmarks y ventajas e inconvenientes",
+                    "eslintRules": "Lista awesome de reglas de ESLint para TypeScript, con ejemplos y cuándo desactivarlas",
+                    "selfHostable": "Lista awesome de alternativas de código abierto a SaaS para alojar uno mismo, por categorías y con Docker",
+                    "agentFrameworks": "Lista awesome de frameworks de agentes (LangChain, AutoGen, CrewAI…) con pros y contras",
+                    "designResources": "Lista awesome de recursos de diseño gratuitos para fundadores independientes: iconos, ilustraciones, tipografías"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Centro de ayuda para una app de gestión de proyectos: primeros pasos, facturación, integraciones, problemas",
+                    "sdk": "Base de conocimiento para nuestro SDK de código abierto: instalación, configuración, referencia de API, preguntas frecuentes",
+                    "smartThermostat": "Artículos de ayuda para un termostato inteligente: instalación, Wi-Fi, horarios, códigos de error",
+                    "remoteTeam": "Manual para un equipo remoto: incorporación, herramientas, gastos, guardias"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — el monorepo de la plataforma",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — la plantilla de directorio",
+                    "service": "https://github.com/my-org/my-service — un repositorio de servicio en el que deben trabajar los agentes",
+                    "anyRepository": "https://github.com/my-org/.github — cualquier repositorio de GitHub al que tengas acceso"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — una app de código abierto de la que quieres tu propia copia",
+                    "scheduling": "https://github.com/calcom/cal.com — reservas que quiero ejecutar en mi propio clúster",
+                    "analytics": "https://github.com/umami-software/umami — analítica que quiero alojar y mejorar"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — una organización para nuestra consultora",
+                    "productLines": "Globex Holdings — la entidad matriz de nuestras líneas de producto",
+                    "research": "Soylent Labs — entidad de investigación para experimentos de IA",
+                    "billing": "Initech LLC — entidad de facturación para nuestros clientes de SaaS"
+                },
+                "store": {
+                    "ceramics": "Catálogo de tazas, cuencos y platos de cerámica hechos a mano, con precios y cuidados",
+                    "coffee": "Café de especialidad por origen y tueste, con notas de cata y precios",
+                    "refurbishedLaptops": "Portátiles reacondicionados con datos, estado y precios",
+                    "bakery": "Panes, bollería y tartas de una panadería de barrio, con precios y alérgenos"
+                }
             }
         },
         "workCreation": {

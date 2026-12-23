@@ -11601,7 +11601,100 @@
                     "cta": "立即导入"
                 }
             },
-            "submitTitle": "创建"
+            "submitTitle": "创建",
+            "exampleHint": "例如“{example}”",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "精选最好的 AI 编程助手，并每周更新列表",
+                    "climateTech": "维护一个支持远程办公的气候科技公司目录",
+                    "mcpServers": "追踪每周发布的新 MCP 服务器，并为其中的佼佼者打上标签",
+                    "observability": "每月发布一份面向投资者的开源可观测性工具最新对比",
+                    "eslintRules": "让 TypeScript ESLint 规则的 awesome 列表与最新版本保持同步"
+                },
+                "idea": {
+                    "aiCodingAgents": "精选今年发布的最佳 AI 编程代理",
+                    "reactState": "Awesome 列表：附带基准测试的最佳 React 状态管理库",
+                    "mcpDirectory": "MCP 服务器目录：功能、语言、安装命令、源码仓库",
+                    "sdkKnowledgeBase": "为我们的开源 SDK 打造的知识库，支持搜索和版本管理",
+                    "indieGameBlog": "关于独立游戏开发的博客，设有复盘和工具分类"
+                },
+                "agent": {
+                    "safetyPapers": "收集 AI 安全论文并每周总结的研究助手",
+                    "directoryEditor": "以统一语气改写我们目录描述的编辑",
+                    "releaseNotes": "关注代码仓库并提出发布说明草稿的撰写者",
+                    "pullRequestTriage": "为社区新拉取请求添加标签并推荐审阅者的智能体"
+                },
+                "task": {
+                    "missionBacklog": "检查使命的待办事项并标记过时的条目",
+                    "weeklyRefresh": "运行 AI 工具目录的每周数据刷新",
+                    "launchChecklist": "起草新网站模板的上线检查清单",
+                    "pricingSync": "根据最新价格调整网站文案"
+                },
+                "website": {
+                    "designStudio": "小型设计工作室的现代网站，包含案例和联系表单",
+                    "saasMarketing": "B2B SaaS 营销网站，包含定价、集成和文档",
+                    "photographer": "自由摄影师的作品集，包含按类型划分的图库和客户评价",
+                    "dentist": "我的牙科诊所的五页网站：服务、团队和在线预约",
+                    "nonProfit": "公益组织网站，包含捐款、项目、成效数据和志愿者报名"
+                },
+                "landing-page": {
+                    "waitlist": "AI 客服助手的候补名单页面，包含演示和常见问题",
+                    "earbuds": "降噪耳机发布页面：规格、视频和预订",
+                    "pricingBenchmark": "免费 SaaS 定价报告的下载页面",
+                    "webinar": "网络研讨会报名页面，包含讲者、议程和倒计时",
+                    "comparison": "对比页面：我们与'<竞争对手>'，包含功能表和迁移指南"
+                },
+                "blog": {
+                    "indieGames": "关于独立游戏开发的个人博客，包含复盘和工具标签",
+                    "engineering": "工程博客，支持 RSS、代码高亮、作者页面和链接预览",
+                    "aiResearch": "AI 研究博客：每天用 200 字介绍一篇论文，并注明来源",
+                    "founderJournal": "创始人日志：每周进展，带有收入、招聘和产品标签",
+                    "recipes": "食谱博客，包含结构化数据、分量换算和分类筛选"
+                },
+                "directory": {
+                    "codingAssistants": "AI 编程助手目录，包含评测、价格和支持的编辑器",
+                    "agentSkills": "Claude Code 智能体技能目录：分类、安装方法、演示",
+                    "remoteCompanies": "远程公司目录，包含时区、福利和技术栈",
+                    "climateTech": "按领域划分的气候科技初创公司目录，包含融资阶段和团队规模",
+                    "mcpServers": "MCP 服务器目录：功能、语言、安装命令、源代码仓库"
+                },
+                "awesome-repo": {
+                    "reactState": "React 状态管理库 awesome 列表，附基准测试和取舍",
+                    "eslintRules": "TypeScript ESLint 规则 awesome 列表，附示例和何时关闭",
+                    "selfHostable": "可自行托管的开源 SaaS 替代品 awesome 列表，已分类并支持 Docker",
+                    "agentFrameworks": "智能体框架 awesome 列表（LangChain、AutoGen、CrewAI…），附优缺点",
+                    "designResources": "面向独立创始人的免费设计资源 awesome 列表：图标、插图、字体"
+                },
+                "knowledge-base": {
+                    "helpCentre": "项目管理应用的帮助中心：入门、账单、集成、故障排除",
+                    "sdk": "我们开源 SDK 的知识库：安装、配置、API 参考、常见问题",
+                    "smartThermostat": "智能恒温器的支持文章：设置、Wi-Fi、日程、错误代码",
+                    "remoteTeam": "远程团队手册：入职、工具、报销、值班"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — 平台的单体仓库",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — 目录模板",
+                    "service": "https://github.com/my-org/my-service — 智能体要在其中工作的服务仓库",
+                    "anyRepository": "https://github.com/my-org/.github — 您有权访问的任何 GitHub 仓库"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — 您想拥有自己副本的开源应用",
+                    "scheduling": "https://github.com/calcom/cal.com — 我想在自己的集群上运行的日程预约",
+                    "analytics": "https://github.com/umami-software/umami — 我想自行托管并持续改进的分析工具"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — 我们咨询公司的组织",
+                    "productLines": "Globex Holdings — 我们产品线的母公司",
+                    "research": "Soylent Labs — 用于 AI 实验的研究实体",
+                    "billing": "Initech LLC — 面向我们 SaaS 客户的开票实体"
+                },
+                "store": {
+                    "ceramics": "手工陶瓷杯、碗和盘子目录，附价格和保养说明",
+                    "coffee": "按产地和烘焙度分类的精品咖啡，附风味描述和价格",
+                    "refurbishedLaptops": "翻新笔记本电脑，附规格、成色和价格",
+                    "bakery": "社区面包店的面包、糕点和蛋糕，附价格和过敏原"
+                }
+            }
         },
         "workCreation": {
             "title": "新建 Work",

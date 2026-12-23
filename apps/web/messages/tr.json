@@ -11601,7 +11601,100 @@
                     "cta": "Şimdi içe aktar"
                 }
             },
-            "submitTitle": "Oluştur"
+            "submitTitle": "Oluştur",
+            "exampleHint": "örn. “{example}”",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "En iyi yapay zekâ kodlama asistanlarını seç ve listeyi her hafta güncelle",
+                    "climateTech": "Uzaktan çalışmaya uygun iklim teknolojisi şirketlerinden oluşan bir dizin tut",
+                    "mcpServers": "Her hafta çıkan yeni MCP sunucularını takip et ve öne çıkanları işaretle",
+                    "observability": "Her ay yatırımcılara yönelik, açık kaynak gözlemlenebilirlik araçlarının güncel bir karşılaştırmasını yayınla",
+                    "eslintRules": "TypeScript ESLint kurallarından oluşan bir awesome listesini en son sürümlerle güncel tut"
+                },
+                "idea": {
+                    "aiCodingAgents": "Bu yıl çıkan en iyi yapay zekâ kodlama ajanlarının seçilmiş listesi",
+                    "reactState": "Awesome listesi: kıyaslamalarıyla birlikte en iyi React durum yönetimi kütüphaneleri",
+                    "mcpDirectory": "MCP sunucuları dizini: yetenekler, dil, kurulum komutu, kaynak deposu",
+                    "sdkKnowledgeBase": "Açık kaynak SDK’mız için arama ve sürümleme içeren bir bilgi bankası",
+                    "indieGameBlog": "Bağımsız oyun geliştirme üzerine, postmortem ve araç kategorileri olan bir blog"
+                },
+                "agent": {
+                    "safetyPapers": "Yapay zekâ güvenliği makalelerini bulup her hafta özetleyen araştırma asistanı",
+                    "directoryEditor": "Dizinimizdeki açıklamaları tek bir üslupla yeniden yazan editör",
+                    "releaseNotes": "Bir depoyu izleyip taslak öneren sürüm notu yazarı",
+                    "pullRequestTriage": "Topluluktan gelen yeni pull request’leri etiketleyip inceleyen öneren ajan"
+                },
+                "task": {
+                    "missionBacklog": "Misyonun iş listesini gözden geçir ve eskimiş öğeleri işaretle",
+                    "weeklyRefresh": "Yapay zekâ araçları dizininin haftalık veri yenilemesini çalıştır",
+                    "launchChecklist": "Yeni web sitesi şablonu için yayın kontrol listesini hazırla",
+                    "pricingSync": "Site metinlerini son fiyat değişikliklerine uyarla"
+                },
+                "website": {
+                    "designStudio": "Küçük bir tasarım stüdyosu için örnek işler ve iletişim formu içeren modern web sitesi",
+                    "saasMarketing": "Fiyatlar, entegrasyonlar ve belgeler içeren bir B2B SaaS tanıtım sitesi",
+                    "photographer": "Serbest çalışan bir fotoğrafçı için türe göre galeriler ve yorumlar içeren portfolyo",
+                    "dentist": "Diş kliniğim için hizmetler, ekip ve çevrimiçi randevu içeren beş sayfalık site",
+                    "nonProfit": "Bağış, programlar, etki verileri ve gönüllü kaydı içeren bir dernek sitesi"
+                },
+                "landing-page": {
+                    "waitlist": "Yapay zekâ destekli müşteri hizmetleri asistanı için demo ve SSS içeren bekleme listesi sayfası",
+                    "earbuds": "Gürültü engelleyen kulaklık için özellikler, video ve ön sipariş içeren tanıtım sayfası",
+                    "pricingBenchmark": "Ücretsiz SaaS fiyat raporu için indirme sayfası",
+                    "webinar": "Konuşmacılar, program ve geri sayım içeren webinar kayıt sayfası",
+                    "comparison": "Karşılaştırma sayfası: biz ve '<rakip>', özellik tablosu ve geçiş rehberiyle"
+                },
+                "blog": {
+                    "indieGames": "Bağımsız oyun geliştirme üzerine, değerlendirmeler ve araç etiketleri içeren kişisel blog",
+                    "engineering": "RSS, kod renklendirme, yazar sayfaları ve bağlantı önizlemeleri olan mühendislik blogu",
+                    "aiResearch": "Yapay zekâ araştırmaları blogu: her gün 200 kelimede bir makale, kaynaklarıyla",
+                    "founderJournal": "Kurucu günlüğü: gelir, işe alım ve ürün etiketleriyle haftalık ilerleme",
+                    "recipes": "Yapılandırılmış veri, porsiyon hesaplama ve kategori filtreleri olan tarif blogu"
+                },
+                "directory": {
+                    "codingAssistants": "Yorumlar, fiyatlar ve uyumlu düzenleyicilerle yapay zekâ kodlama asistanları dizini",
+                    "agentSkills": "Claude Code için ajan yetenekleri dizini: kategoriler, kurulum, demolar",
+                    "remoteCompanies": "Saat dilimleri, yan haklar ve teknolojilerle uzaktan çalışan şirketler dizini",
+                    "climateTech": "Yatırım aşaması ve ekip büyüklüğüyle, alana göre iklim girişimleri dizini",
+                    "mcpServers": "MCP sunucuları dizini: yetenekler, dil, kurulum komutu, kaynak depo"
+                },
+                "awesome-repo": {
+                    "reactState": "Ölçümler ve artı eksileriyle React durum yönetimi kitaplıkları awesome listesi",
+                    "eslintRules": "Örnekler ve ne zaman kapatılacağı bilgisiyle TypeScript ESLint kuralları awesome listesi",
+                    "selfHostable": "Kendi sunucunuzda çalışan açık kaynak SaaS alternatifleri awesome listesi: kategorili ve Docker’a hazır",
+                    "agentFrameworks": "Artıları ve eksileriyle ajan çatıları awesome listesi (LangChain, AutoGen, CrewAI…)",
+                    "designResources": "Bağımsız kurucular için ücretsiz tasarım kaynakları awesome listesi: simgeler, çizimler, yazı tipleri"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Proje yönetimi uygulaması için yardım merkezi: başlangıç, faturalama, entegrasyonlar, sorun giderme",
+                    "sdk": "Açık kaynak SDK’mız için bilgi bankası: kurulum, yapılandırma, API başvurusu, SSS",
+                    "smartThermostat": "Akıllı termostat için destek yazıları: kurulum, Wi-Fi, programlar, hata kodları",
+                    "remoteTeam": "Uzaktan çalışan ekip için el kitabı: işe alışma, araçlar, masraflar, nöbet"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — platformun monorepo’su",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — dizin şablonu",
+                    "service": "https://github.com/my-org/my-service — ajanların çalışması gereken bir hizmet deposu",
+                    "anyRepository": "https://github.com/my-org/.github — erişebildiğiniz herhangi bir GitHub deposu"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — kendi kopyanızı istediğiniz bir açık kaynak uygulama",
+                    "scheduling": "https://github.com/calcom/cal.com — kendi kümemde çalıştırmak istediğim randevu planlama",
+                    "analytics": "https://github.com/umami-software/umami — barındırıp geliştirmek istediğim analiz aracı"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — danışmanlık şirketimiz için bir kuruluş",
+                    "productLines": "Globex Holdings — ürün gruplarımızın çatı kuruluşu",
+                    "research": "Soylent Labs — yapay zekâ deneyleri için araştırma kuruluşu",
+                    "billing": "Initech LLC — SaaS müşterilerimiz için faturalama kuruluşu"
+                },
+                "store": {
+                    "ceramics": "El yapımı seramik kupa, kâse ve tabak kataloğu, fiyatlar ve bakım notlarıyla",
+                    "coffee": "Kökene ve kavurmaya göre nitelikli kahveler, tadım notları ve fiyatlarla",
+                    "refurbishedLaptops": "Yenilenmiş dizüstü bilgisayarlar: özellikler, durum ve fiyatlar",
+                    "bakery": "Mahalle fırınından ekmek, hamur işi ve pastalar, fiyatlar ve alerjenlerle"
+                }
+            }
         },
         "workCreation": {
             "title": "Yeni Work",

@@ -11841,6 +11841,99 @@
                     "subtitle": "Übernehmen Sie ein Work, das Sie bereits haben: Repository, Einträge und Anbietereinstellungen.",
                     "cta": "Jetzt importieren"
                 }
+            },
+            "exampleHint": "z. B. „{example}“",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Die besten KI-Coding-Assistenten auswählen und die Liste jede Woche aktualisieren",
+                    "climateTech": "Ein Verzeichnis von Klimatech-Unternehmen pflegen, die Remote-Arbeit ermöglichen",
+                    "mcpServers": "Jede Woche neue MCP-Server erfassen und die herausragenden markieren",
+                    "observability": "Jeden Monat einen neuen Vergleich von Open-Source-Observability-Tools für Investoren veröffentlichen",
+                    "eslintRules": "Eine Awesome-Liste mit TypeScript-ESLint-Regeln auf dem Stand der neuesten Releases halten"
+                },
+                "idea": {
+                    "aiCodingAgents": "Eine kuratierte Liste der besten KI-Coding-Agenten, die dieses Jahr erschienen sind",
+                    "reactState": "Awesome-Liste: die besten State-Management-Bibliotheken für React mit Benchmarks",
+                    "mcpDirectory": "Verzeichnis von MCP-Servern: Funktionen, Sprache, Installationsbefehl, Quell-Repository",
+                    "sdkKnowledgeBase": "Wissensdatenbank für unser Open-Source-SDK mit Suche und Versionierung",
+                    "indieGameBlog": "Blog über Indie-Spieleentwicklung mit Kategorien für Postmortems und Tools"
+                },
+                "agent": {
+                    "safetyPapers": "Recherche-Assistent, der Paper zur KI-Sicherheit abruft und jede Woche zusammenfasst",
+                    "directoryEditor": "Redakteur, der unsere Verzeichnisbeschreibungen in einem einheitlichen Ton umschreibt",
+                    "releaseNotes": "Verfasser für Release Notes, der ein Repository beobachtet und Entwürfe vorschlägt",
+                    "pullRequestTriage": "Agent, der neue Pull Requests aus der Community mit Labels versieht und Reviewer vorschlägt"
+                },
+                "task": {
+                    "missionBacklog": "Den Missions-Backlog prüfen und veraltete Einträge zur Durchsicht markieren",
+                    "weeklyRefresh": "Die wöchentliche Datenaktualisierung für das KI-Tools-Verzeichnis ausführen",
+                    "launchChecklist": "Die Checkliste für den Start der neuen Website-Vorlage entwerfen",
+                    "pricingSync": "Die Website-Texte an die neuesten Preisänderungen anpassen"
+                },
+                "website": {
+                    "designStudio": "Moderne Website für ein kleines Designstudio mit Fallstudien und Kontaktformular",
+                    "saasMarketing": "Marketing-Website für ein B2B-SaaS mit Preisen, Integrationen und Dokumentation",
+                    "photographer": "Portfolio für eine freie Fotografin mit Galerien nach Genre und Kundenstimmen",
+                    "dentist": "Website mit fünf Seiten für meine Zahnarztpraxis mit Leistungen, Team und Online-Terminen",
+                    "nonProfit": "Website für einen Verein mit Spenden, Projekten, Wirkungszahlen und Anmeldung für Freiwillige"
+                },
+                "landing-page": {
+                    "waitlist": "Landingpage mit Warteliste für einen KI-Copiloten im Kundensupport, mit Demo und FAQ",
+                    "earbuds": "Produktseite zum Start von Ohrhörern mit Geräuschunterdrückung: Daten, Video und Vorbestellung",
+                    "pricingBenchmark": "Landingpage für einen kostenlosen Benchmark-Bericht zu SaaS-Preisen",
+                    "webinar": "Anmeldeseite für ein Webinar mit Kurzbiografien, Agenda und Countdown",
+                    "comparison": "Vergleichsseite: wir gegen '<Mitbewerber>' mit Funktionsübersicht und Umzugsanleitung"
+                },
+                "blog": {
+                    "indieGames": "Persönlicher Blog über Indie-Spieleentwicklung mit Rückblicken und Tags für Werkzeuge",
+                    "engineering": "Engineering-Blog mit RSS, Code-Hervorhebung, Autorenseiten und Link-Vorschauen",
+                    "aiResearch": "Blog mit KI-Forschung: täglich ein Paper in 200 Wörtern, mit Quellenangaben",
+                    "founderJournal": "Gründertagebuch: wöchentliche Fortschritte mit Tags für Umsatz, Personal und Produkt",
+                    "recipes": "Rezeptblog mit strukturierten Daten, Mengenrechner und Kategoriefiltern"
+                },
+                "directory": {
+                    "codingAssistants": "Verzeichnis von KI-Coding-Assistenten mit Bewertungen, Preisstufen und unterstützten Editoren",
+                    "agentSkills": "Verzeichnis von Agent-Skills für Claude Code: Kategorien, Installation, Demos",
+                    "remoteCompanies": "Verzeichnis von Remote-First-Unternehmen mit Zeitzonen, Vorteilen und Tech-Stack",
+                    "climateTech": "Verzeichnis von Climate-Tech-Start-ups nach Bereich, mit Finanzierungsphase und Teamgröße",
+                    "mcpServers": "Verzeichnis von MCP-Servern: Funktionen, Sprache, Installationsbefehl, Quell-Repository"
+                },
+                "awesome-repo": {
+                    "reactState": "Awesome-Liste von React-Bibliotheken für State-Management mit Benchmarks und Vor- und Nachteilen",
+                    "eslintRules": "Awesome-Liste von TypeScript-ESLint-Regeln mit Beispielen und Hinweisen zum Abschalten",
+                    "selfHostable": "Awesome-Liste selbst hostbarer Open-Source-Alternativen zu SaaS, nach Kategorien und mit Docker",
+                    "agentFrameworks": "Awesome-Liste von Agent-Frameworks (LangChain, AutoGen, CrewAI…) mit Vor- und Nachteilen",
+                    "designResources": "Awesome-Liste kostenloser Design-Ressourcen für Indie-Gründer: Icons, Illustrationen, Schriften"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Hilfezentrum für eine Projektmanagement-App: erste Schritte, Abrechnung, Integrationen, Fehlerbehebung",
+                    "sdk": "Wissensdatenbank für unser Open-Source-SDK: Installation, Konfiguration, API-Referenz, FAQ",
+                    "smartThermostat": "Support-Artikel für ein smartes Thermostat: Einrichtung, WLAN, Zeitpläne, Fehlercodes",
+                    "remoteTeam": "Handbuch für ein Remote-Team: Einarbeitung, Werkzeuge, Spesen, Bereitschaft"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — das Monorepo der Plattform",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — die Verzeichnis-Vorlage",
+                    "service": "https://github.com/my-org/my-service — ein Service-Repository, in dem Agenten arbeiten sollen",
+                    "anyRepository": "https://github.com/my-org/.github — jedes GitHub-Repository, auf das Sie Zugriff haben"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — eine Open-Source-App, von der Sie eine eigene Kopie möchten",
+                    "scheduling": "https://github.com/calcom/cal.com — Terminplanung, die ich auf meinem eigenen Cluster betreiben will",
+                    "analytics": "https://github.com/umami-software/umami — Analysen, die ich selbst hosten und weiterentwickeln will"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — eine Organisation für unsere Beratung",
+                    "productLines": "Globex Holdings — die Dachgesellschaft für unsere Produktlinien",
+                    "research": "Soylent Labs — Forschungseinheit für KI-Experimente",
+                    "billing": "Initech LLC — Rechnungseinheit für unsere SaaS-Kunden"
+                },
+                "store": {
+                    "ceramics": "Katalog handgemachter Keramik: Tassen, Schalen und Teller mit Preisen und Pflegehinweisen",
+                    "coffee": "Spezialitätenkaffee nach Herkunft und Röstung, mit Geschmacksnotizen und Preisen",
+                    "refurbishedLaptops": "Generalüberholte Laptops mit Daten, Zustand und Preisen",
+                    "bakery": "Brot, Gebäck und Kuchen aus der Bäckerei nebenan, mit Preisen und Allergenen"
+                }
             }
         },
         "workCreation": {

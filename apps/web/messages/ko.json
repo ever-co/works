@@ -11601,7 +11601,100 @@
                     "cta": "지금 가져오기"
                 }
             },
-            "submitTitle": "만들기"
+            "submitTitle": "만들기",
+            "exampleHint": "예: \"{example}\"",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "최고의 AI 코딩 어시스턴트를 선별하고 매주 목록 업데이트하기",
+                    "climateTech": "원격 근무가 가능한 기후테크 기업 디렉터리 운영하기",
+                    "mcpServers": "매주 출시되는 새 MCP 서버를 추적하고 눈에 띄는 서버에 태그 달기",
+                    "observability": "투자자를 위한 오픈 소스 관측성 도구 비교를 매달 새로 발행하기",
+                    "eslintRules": "TypeScript ESLint 규칙 awesome 리스트를 최신 릴리스에 맞춰 유지하기"
+                },
+                "idea": {
+                    "aiCodingAgents": "올해 출시된 최고의 AI 코딩 에이전트를 엄선한 목록",
+                    "reactState": "Awesome 리스트: 벤치마크를 곁들인 React 상태 관리 라이브러리 추천",
+                    "mcpDirectory": "MCP 서버 디렉터리: 기능, 언어, 설치 명령, 소스 저장소",
+                    "sdkKnowledgeBase": "검색과 버전 관리를 갖춘 우리 오픈 소스 SDK 지식 베이스",
+                    "indieGameBlog": "포스트모템과 도구 카테고리가 있는 인디 게임 개발 블로그"
+                },
+                "agent": {
+                    "safetyPapers": "AI 안전 논문을 모아 매주 요약하는 리서치 어시스턴트",
+                    "directoryEditor": "디렉터리 설명을 일관된 어조로 다시 쓰는 편집자",
+                    "releaseNotes": "저장소를 지켜보며 릴리스 노트 초안을 제안하는 작성자",
+                    "pullRequestTriage": "커뮤니티의 새 풀 리퀘스트에 라벨을 붙이고 리뷰어를 제안하는 에이전트"
+                },
+                "task": {
+                    "missionBacklog": "미션 백로그를 점검하고 오래된 항목 표시하기",
+                    "weeklyRefresh": "AI 도구 디렉터리의 주간 데이터 새로 고침 실행하기",
+                    "launchChecklist": "새 웹사이트 템플릿의 출시 체크리스트 작성하기",
+                    "pricingSync": "웹사이트 문구를 최신 가격 변경에 맞추기"
+                },
+                "website": {
+                    "designStudio": "작업 사례와 문의 양식이 있는 작은 디자인 스튜디오의 현대적인 웹사이트",
+                    "saasMarketing": "가격, 연동, 문서를 갖춘 B2B SaaS 마케팅 사이트",
+                    "photographer": "장르별 갤러리와 추천글이 있는 프리랜서 사진가 포트폴리오",
+                    "dentist": "진료 항목, 의료진, 온라인 예약이 있는 우리 치과의 5페이지 사이트",
+                    "nonProfit": "기부, 프로그램, 성과 수치, 자원봉사 신청이 있는 비영리 단체 사이트"
+                },
+                "landing-page": {
+                    "waitlist": "데모와 FAQ가 있는 AI 고객 지원 어시스턴트 대기자 명단 페이지",
+                    "earbuds": "노이즈 캔슬링 이어폰 출시 페이지: 사양, 영상, 사전 주문",
+                    "pricingBenchmark": "무료 SaaS 가격 보고서를 위한 페이지",
+                    "webinar": "연사, 일정, 카운트다운이 있는 웨비나 등록 페이지",
+                    "comparison": "비교 페이지: 우리와 '<경쟁사>', 기능 표와 이전 가이드 포함"
+                },
+                "blog": {
+                    "indieGames": "회고와 도구 태그가 있는 인디 게임 개발 개인 블로그",
+                    "engineering": "RSS, 코드 강조, 작성자 페이지, 링크 미리보기를 갖춘 기술 블로그",
+                    "aiResearch": "AI 연구 블로그: 매일 논문 한 편을 출처와 함께 200단어로 요약",
+                    "founderJournal": "창업자 일지: 매출, 채용, 제품 태그를 붙인 주간 진행 상황",
+                    "recipes": "구조화된 데이터, 분량 계산, 카테고리 필터가 있는 레시피 블로그"
+                },
+                "directory": {
+                    "codingAssistants": "리뷰, 가격, 지원 편집기를 담은 AI 코딩 어시스턴트 디렉터리",
+                    "agentSkills": "Claude Code용 에이전트 스킬 디렉터리: 카테고리, 설치 방법, 데모",
+                    "remoteCompanies": "시간대, 복지, 기술을 담은 원격 근무 기업 디렉터리",
+                    "climateTech": "투자 단계와 팀 규모를 담은 분야별 기후 스타트업 디렉터리",
+                    "mcpServers": "MCP 서버 디렉터리: 기능, 언어, 설치 명령, 소스 저장소"
+                },
+                "awesome-repo": {
+                    "reactState": "벤치마크와 장단점을 담은 React 상태 관리 라이브러리 awesome 목록",
+                    "eslintRules": "예시와 끄는 기준을 담은 TypeScript ESLint 규칙 awesome 목록",
+                    "selfHostable": "직접 호스팅하는 오픈 소스 SaaS 대안 awesome 목록: 카테고리별, Docker 지원",
+                    "agentFrameworks": "장단점을 담은 에이전트 프레임워크 awesome 목록 (LangChain, AutoGen, CrewAI…)",
+                    "designResources": "인디 창업자를 위한 무료 디자인 자료 awesome 목록: 아이콘, 일러스트, 글꼴"
+                },
+                "knowledge-base": {
+                    "helpCentre": "프로젝트 관리 앱 도움말 센터: 시작하기, 결제, 연동, 문제 해결",
+                    "sdk": "오픈 소스 SDK 지식 베이스: 설치, 구성, API 참조, FAQ",
+                    "smartThermostat": "스마트 온도 조절기 지원 문서: 설정, Wi-Fi, 일정, 오류 코드",
+                    "remoteTeam": "원격 팀 핸드북: 온보딩, 도구, 경비, 당직"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — 플랫폼 모노레포",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — 디렉터리 템플릿",
+                    "service": "https://github.com/my-org/my-service — 에이전트가 작업할 서비스 저장소",
+                    "anyRepository": "https://github.com/my-org/.github — 액세스할 수 있는 모든 GitHub 저장소"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — 나만의 사본을 갖고 싶은 오픈 소스 앱",
+                    "scheduling": "https://github.com/calcom/cal.com — 내 클러스터에서 실행하고 싶은 일정 예약",
+                    "analytics": "https://github.com/umami-software/umami — 직접 호스팅하고 발전시키고 싶은 분석 도구"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — 우리 컨설팅 회사를 위한 조직",
+                    "productLines": "Globex Holdings — 우리 제품 라인의 모회사",
+                    "research": "Soylent Labs — AI 실험을 위한 연구 조직",
+                    "billing": "Initech LLC — SaaS 고객을 위한 청구 조직"
+                },
+                "store": {
+                    "ceramics": "수제 도자기 머그, 그릇, 접시 카탈로그. 가격과 관리 방법 포함",
+                    "coffee": "원산지와 로스팅별 스페셜티 커피. 테이스팅 노트와 가격 포함",
+                    "refurbishedLaptops": "사양, 상태 등급, 가격을 담은 리퍼비시 노트북",
+                    "bakery": "동네 빵집의 빵, 페이스트리, 케이크. 가격과 알레르기 정보 포함"
+                }
+            }
         },
         "workCreation": {
             "title": "새 Work",

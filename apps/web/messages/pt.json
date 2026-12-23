@@ -11601,7 +11601,100 @@
                     "cta": "Importar agora"
                 }
             },
-            "submitTitle": "Criar"
+            "submitTitle": "Criar",
+            "exampleHint": "ex.: “{example}”",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "Selecionar os melhores assistentes de programação com IA e atualizar a lista toda semana",
+                    "climateTech": "Manter um diretório de empresas de tecnologia climática que aceitam trabalho remoto",
+                    "mcpServers": "Acompanhar os novos servidores MCP lançados a cada semana e marcar os que se destacam",
+                    "observability": "Publicar todo mês uma comparação atualizada de ferramentas de observabilidade open source voltada a investidores",
+                    "eslintRules": "Manter uma awesome list de regras do ESLint para TypeScript em dia com as versões mais recentes"
+                },
+                "idea": {
+                    "aiCodingAgents": "Uma lista selecionada dos melhores agentes de programação com IA lançados este ano",
+                    "reactState": "Awesome list: as melhores bibliotecas de gerenciamento de estado para React, com benchmarks",
+                    "mcpDirectory": "Diretório de servidores MCP: recursos, linguagem, comando de instalação, repositório de origem",
+                    "sdkKnowledgeBase": "Base de conhecimento para o nosso SDK open source, com busca e versionamento",
+                    "indieGameBlog": "Blog sobre desenvolvimento de jogos indie com categorias para postmortems e ferramentas"
+                },
+                "agent": {
+                    "safetyPapers": "Assistente de pesquisa que busca artigos sobre segurança de IA e os resume toda semana",
+                    "directoryEditor": "Editor que reescreve as descrições do nosso diretório em um tom uniforme",
+                    "releaseNotes": "Redator de notas de versão que acompanha um repositório e propõe rascunhos",
+                    "pullRequestTriage": "Agente que etiqueta os novos pull requests da comunidade e sugere revisores"
+                },
+                "task": {
+                    "missionBacklog": "Revisar o backlog da Missão e marcar os itens desatualizados",
+                    "weeklyRefresh": "Executar a atualização semanal de dados do diretório de ferramentas de IA",
+                    "launchChecklist": "Elaborar a lista de verificação para lançar o novo modelo de site",
+                    "pricingSync": "Ajustar os textos do site às últimas mudanças de preço"
+                },
+                "website": {
+                    "designStudio": "Site moderno para um pequeno estúdio de design, com estudos de caso e formulário de contato",
+                    "saasMarketing": "Site de marketing para um SaaS B2B, com preços, integrações e documentação",
+                    "photographer": "Portfólio de uma fotógrafa independente, com galerias por gênero e depoimentos",
+                    "dentist": "Site de cinco páginas para o meu consultório odontológico, com serviços, equipe e agendamento online",
+                    "nonProfit": "Site de uma ONG com doações, programas, números de impacto e inscrição de voluntários"
+                },
+                "landing-page": {
+                    "waitlist": "Página com lista de espera para um copiloto de IA de suporte ao cliente, com demo e perguntas frequentes",
+                    "earbuds": "Página de lançamento de fones com cancelamento de ruído: dados, vídeo e pré-venda",
+                    "pricingBenchmark": "Página para baixar um relatório gratuito sobre preços de SaaS",
+                    "webinar": "Página de inscrição em um webinar, com palestrantes, agenda e contagem regressiva",
+                    "comparison": "Página de comparação: nós e '<concorrente>', com tabela de recursos e guia de migração"
+                },
+                "blog": {
+                    "indieGames": "Blog pessoal sobre desenvolvimento de jogos independentes, com balanços e tags de ferramentas",
+                    "engineering": "Blog de engenharia com RSS, realce de código, páginas de autor e prévias de links",
+                    "aiResearch": "Blog de pesquisa em IA: um artigo por dia em 200 palavras, com fontes",
+                    "founderJournal": "Diário de uma fundadora: progresso semanal com tags de receita, contratação e produto",
+                    "recipes": "Blog de receitas com dados estruturados, cálculo de porções e filtros por categoria"
+                },
+                "directory": {
+                    "codingAssistants": "Diretório de assistentes de programação com IA, com avaliações, preços e editores compatíveis",
+                    "agentSkills": "Diretório de habilidades de agentes para Claude Code: categorias, instalação, demos",
+                    "remoteCompanies": "Diretório de empresas remotas, com fusos horários, benefícios e tecnologias",
+                    "climateTech": "Diretório de startups de tecnologia climática por setor, com fase de investimento e tamanho da equipe",
+                    "mcpServers": "Diretório de servidores MCP: recursos, linguagem, comando de instalação, repositório"
+                },
+                "awesome-repo": {
+                    "reactState": "Lista awesome de bibliotecas de gerenciamento de estado para React, com benchmarks e prós e contras",
+                    "eslintRules": "Lista awesome de regras ESLint para TypeScript, com exemplos e quando desativá-las",
+                    "selfHostable": "Lista awesome de alternativas de código aberto a SaaS para hospedar por conta própria, por categoria e com Docker",
+                    "agentFrameworks": "Lista awesome de frameworks de agentes (LangChain, AutoGen, CrewAI…) com prós e contras",
+                    "designResources": "Lista awesome de recursos de design gratuitos para fundadores independentes: ícones, ilustrações, fontes"
+                },
+                "knowledge-base": {
+                    "helpCentre": "Central de ajuda para um app de gestão de projetos: primeiros passos, cobrança, integrações, problemas",
+                    "sdk": "Base de conhecimento para o nosso SDK de código aberto: instalação, configuração, referência de API, perguntas frequentes",
+                    "smartThermostat": "Artigos de suporte para um termostato inteligente: instalação, Wi-Fi, horários, códigos de erro",
+                    "remoteTeam": "Manual para uma equipe remota: integração, ferramentas, despesas, plantão"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — o monorepo da plataforma",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — o modelo de diretório",
+                    "service": "https://github.com/my-org/my-service — um repositório de serviço em que os agentes devem trabalhar",
+                    "anyRepository": "https://github.com/my-org/.github — qualquer repositório do GitHub ao qual você tenha acesso"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — um app de código aberto do qual você quer a sua própria cópia",
+                    "scheduling": "https://github.com/calcom/cal.com — agendamento que quero executar no meu próprio cluster",
+                    "analytics": "https://github.com/umami-software/umami — análises que quero hospedar e evoluir"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — uma organização para a nossa consultoria",
+                    "productLines": "Globex Holdings — a entidade controladora das nossas linhas de produtos",
+                    "research": "Soylent Labs — entidade de pesquisa para experimentos de IA",
+                    "billing": "Initech LLC — entidade de cobrança para os nossos clientes de SaaS"
+                },
+                "store": {
+                    "ceramics": "Catálogo de canecas, tigelas e pratos de cerâmica feitos à mão, com preços e cuidados",
+                    "coffee": "Cafés especiais por origem e torra, com notas de degustação e preços",
+                    "refurbishedLaptops": "Notebooks recondicionados com dados, estado e preços",
+                    "bakery": "Pães, doces e bolos de uma padaria de bairro, com preços e alergênicos"
+                }
+            }
         },
         "workCreation": {
             "title": "Criar Novo Work",

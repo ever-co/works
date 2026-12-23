@@ -11601,7 +11601,100 @@
                     "cta": "今すぐインポート"
                 }
             },
-            "submitTitle": "作成"
+            "submitTitle": "作成",
+            "exampleHint": "例: 「{example}」",
+            "examples": {
+                "mission": {
+                    "aiCodingAssistants": "最高のAIコーディングアシスタントを厳選し、毎週リストを更新する",
+                    "climateTech": "リモートワークができる気候テック企業のディレクトリを管理する",
+                    "mcpServers": "毎週リリースされる新しいMCPサーバーを追跡し、注目のものにタグを付ける",
+                    "observability": "投資家向けに、オープンソースのオブザーバビリティツールの最新比較を毎月公開する",
+                    "eslintRules": "TypeScript向けESLintルールのawesomeリストを最新リリースに合わせて更新し続ける"
+                },
+                "idea": {
+                    "aiCodingAgents": "今年リリースされた最高のAIコーディングエージェントを厳選したリスト",
+                    "reactState": "Awesomeリスト：ベンチマーク付きのReact状態管理ライブラリのおすすめ",
+                    "mcpDirectory": "MCPサーバーのディレクトリ：機能、言語、インストールコマンド、ソースリポジトリ",
+                    "sdkKnowledgeBase": "検索とバージョン管理を備えた、オープンソースSDKのナレッジベース",
+                    "indieGameBlog": "ポストモーテムとツールのカテゴリを設けたインディーゲーム開発のブログ"
+                },
+                "agent": {
+                    "safetyPapers": "AI の安全性に関する論文を集め、毎週要約するリサーチアシスタント",
+                    "directoryEditor": "ディレクトリの説明文を統一した文体に書き直す編集者",
+                    "releaseNotes": "リポジトリを監視してリリースノートの下書きを提案するライター",
+                    "pullRequestTriage": "コミュニティの新しいプルリクエストにラベルを付け、レビュアーを提案するエージェント"
+                },
+                "task": {
+                    "missionBacklog": "ミッションのバックログを確認し、古い項目に印を付ける",
+                    "weeklyRefresh": "AI ツールディレクトリの週次データ更新を実行する",
+                    "launchChecklist": "新しいウェブサイトテンプレートの公開チェックリストを作成する",
+                    "pricingSync": "サイトの文章を最新の価格変更に合わせる"
+                },
+                "website": {
+                    "designStudio": "制作事例と問い合わせフォームのある、小さなデザインスタジオのモダンなウェブサイト",
+                    "saasMarketing": "料金、連携、ドキュメントを備えた B2B SaaS のマーケティングサイト",
+                    "photographer": "ジャンル別ギャラリーとお客様の声があるフリーランス写真家のポートフォリオ",
+                    "dentist": "診療内容、スタッフ、オンライン予約を載せた歯科医院の 5 ページのサイト",
+                    "nonProfit": "寄付、活動、成果の数字、ボランティア登録がある非営利団体のサイト"
+                },
+                "landing-page": {
+                    "waitlist": "デモと FAQ のある、カスタマーサポート向け AI アシスタントの事前登録ページ",
+                    "earbuds": "ノイズキャンセリングイヤホンの発売ページ: 仕様、動画、予約注文",
+                    "pricingBenchmark": "SaaS 料金の無料レポートを配布するページ",
+                    "webinar": "登壇者、プログラム、カウントダウンのあるウェビナー申し込みページ",
+                    "comparison": "比較ページ: 当社と'<競合他社>'、機能表と移行ガイド付き"
+                },
+                "blog": {
+                    "indieGames": "振り返りとツールのタグがある、インディーゲーム開発の個人ブログ",
+                    "engineering": "RSS、コードハイライト、著者ページ、リンクプレビューを備えた技術ブログ",
+                    "aiResearch": "AI 研究ブログ: 毎日 1 本の論文を出典付きで 200 語に要約",
+                    "founderJournal": "創業日記: 売上、採用、プロダクトのタグを付けた毎週の進捗",
+                    "recipes": "構造化データ、分量計算、カテゴリ絞り込みのあるレシピブログ"
+                },
+                "directory": {
+                    "codingAssistants": "レビュー、料金、対応エディターを載せた AI コーディングアシスタントのディレクトリ",
+                    "agentSkills": "Claude Code 向けエージェントスキルのディレクトリ: カテゴリ、導入方法、デモ",
+                    "remoteCompanies": "タイムゾーン、福利厚生、技術を載せたリモート企業のディレクトリ",
+                    "climateTech": "資金調達の段階とチーム規模を載せた、分野別の気候テック企業ディレクトリ",
+                    "mcpServers": "MCP サーバーのディレクトリ: 機能、言語、インストールコマンド、ソースリポジトリ"
+                },
+                "awesome-repo": {
+                    "reactState": "ベンチマークと長所短所を載せた React 状態管理ライブラリの awesome リスト",
+                    "eslintRules": "例と無効にする目安を載せた TypeScript ESLint ルールの awesome リスト",
+                    "selfHostable": "自分でホストできるオープンソース SaaS 代替の awesome リスト。カテゴリ別、Docker 対応",
+                    "agentFrameworks": "長所と短所を載せたエージェントフレームワークの awesome リスト (LangChain、AutoGen、CrewAI…)",
+                    "designResources": "インディー創業者向けの無料デザイン素材の awesome リスト: アイコン、イラスト、フォント"
+                },
+                "knowledge-base": {
+                    "helpCentre": "プロジェクト管理アプリのヘルプセンター: はじめに、請求、連携、トラブル対応",
+                    "sdk": "自社オープンソース SDK のナレッジベース: インストール、設定、API リファレンス、FAQ",
+                    "smartThermostat": "スマートサーモスタットのサポート記事: 設定、Wi-Fi、スケジュール、エラーコード",
+                    "remoteTeam": "リモートチームのハンドブック: 入社手続き、ツール、経費、当番"
+                },
+                "repo": {
+                    "platform": "https://github.com/ever-co/works — プラットフォームのモノレポ",
+                    "directoryTemplate": "https://github.com/ever-works/directory-web-template — ディレクトリのテンプレート",
+                    "service": "https://github.com/my-org/my-service — エージェントに作業させたいサービスのリポジトリ",
+                    "anyRepository": "https://github.com/my-org/.github — アクセスできる任意の GitHub リポジトリ"
+                },
+                "app": {
+                    "ownCopy": "https://github.com/owner/repo — 自分専用のコピーが欲しいオープンソースアプリ",
+                    "scheduling": "https://github.com/calcom/cal.com — 自分のクラスターで動かしたい予約管理",
+                    "analytics": "https://github.com/umami-software/umami — 自分でホストして育てたいアナリティクス"
+                },
+                "company": {
+                    "consultancy": "Acme Inc. — 私たちのコンサルティング会社の組織",
+                    "productLines": "Globex Holdings — 製品ラインをまとめる親会社",
+                    "research": "Soylent Labs — AI 実験のための研究組織",
+                    "billing": "Initech LLC — SaaS 顧客への請求を行う組織"
+                },
+                "store": {
+                    "ceramics": "手作りの陶器のマグ、ボウル、皿のカタログ。価格とお手入れ方法付き",
+                    "coffee": "産地と焙煎別のスペシャルティコーヒー。味の説明と価格付き",
+                    "refurbishedLaptops": "仕様、状態、価格を載せた整備済みノートパソコン",
+                    "bakery": "近所のベーカリーのパン、焼き菓子、ケーキ。価格とアレルゲン付き"
+                }
+            }
         },
         "workCreation": {
             "title": "新しい Work",
