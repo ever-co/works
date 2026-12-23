@@ -5359,7 +5359,7 @@
             },
             "everGauzy": {
                 "title": "Ever Gauzy",
-                "subtitle": "Conecte este espaço de trabalho ao Ever Gauzy para que tarefas, equipes, metas e muito mais fiquem sincronizados nos dois sentidos.",
+                "subtitle": "Conecte este espaço de trabalho ao Ever Gauzy para que tarefas, equipes, objetivos e muito mais fiquem sincronizados nos dois sentidos.",
                 "howTitle": "Como conectar",
                 "steps": {
                     "one": "Crie uma chave de integração com a predefinição Ever Gauzy e vincule-a às organizações que serão sincronizadas.",

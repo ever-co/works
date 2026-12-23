@@ -5359,7 +5359,7 @@
             },
             "everGauzy": {
                 "title": "Ever Gauzy",
-                "subtitle": "このワークスペースを Ever Gauzy に接続すると、タスク、チーム、目標などが双方向で同期されます。",
+                "subtitle": "このワークスペースを Ever Gauzy に接続すると、タスク、チーム、ゴールなどが双方向で同期されます。",
                 "howTitle": "接続方法",
                 "steps": {
                     "one": "Ever Gauzy プリセットで統合キーを作成し、同期する組織に固定します。",

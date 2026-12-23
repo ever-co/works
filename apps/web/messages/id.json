@@ -6104,7 +6104,7 @@
             },
             "digest": {
                 "title": "Ringkasan",
-                "subtitle": "Ringkasan aktivitas terjadwal: eksekusi agen, pergerakan tugas, pull request, peristiwa dari sumber yang terhubung, dan kemajuan tujuan, dikirim sesuai frekuensi pilihan Anda. Ringkasan pribadi Anda dan ringkasan organisasi Anda adalah pengaturan terpisah: mengaktifkan salah satunya tidak pernah mengubah yang lain.",
+                "subtitle": "Ringkasan aktivitas terjadwal: eksekusi agen, pergerakan tugas, pull request, peristiwa dari sumber yang terhubung, dan kemajuan sasaran, dikirim sesuai frekuensi pilihan Anda. Ringkasan pribadi Anda dan ringkasan organisasi Anda adalah pengaturan terpisah: mengaktifkan salah satunya tidak pernah mengubah yang lain.",
                 "scopes": {
                     "personal": "Pribadi",
                     "organization": "Organisasi"
