@@ -1703,11 +1703,10 @@ export function BillingSettings({
                                                 {t(`ledger.kinds.${entry.kind}`)}
                                             </span>
                                         </td>
-                                        <td
-                                            dir="auto"
-                                            className="py-2 pe-4 text-text dark:text-text-dark max-w-64 truncate"
-                                        >
-                                            {entry.description ?? '—'}
+                                        <td className="py-2 pe-4 text-text dark:text-text-dark max-w-64">
+                                            <span dir="auto" className="block truncate">
+                                                {entry.description ?? '—'}
+                                            </span>
                                         </td>
                                         <td
                                             className={cn(
