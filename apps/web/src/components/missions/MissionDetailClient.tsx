@@ -805,6 +805,7 @@ export function MissionDetailClient({
                                             {t('fields.schedule')}
                                         </span>
                                         <Textarea
+                                            dir="ltr"
                                             value={scheduleDraft}
                                             onChange={(e) => setScheduleDraft(e.target.value)}
                                             rows={1}

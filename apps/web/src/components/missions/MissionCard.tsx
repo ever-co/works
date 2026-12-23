@@ -92,7 +92,9 @@ export function MissionCard({ mission }: { mission: Mission }) {
                             <span className="font-medium text-text-secondary dark:text-text-secondary-dark">
                                 {t('schedulePrefix')}
                             </span>{' '}
-                            <code className="font-mono">{mission.schedule}</code>
+                            <code dir="ltr" className="font-mono">
+                                {mission.schedule}
+                            </code>
                         </div>
                     )}
                     <div>

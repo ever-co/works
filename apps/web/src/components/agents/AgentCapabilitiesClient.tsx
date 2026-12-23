@@ -961,6 +961,7 @@ export function AgentCapabilitiesClient({
                 </div>
                 <div className="p-4 space-y-2">
                     <textarea
+                        dir="ltr"
                         value={script}
                         onChange={(event) => setScript(event.target.value)}
                         placeholder={t('initScript.placeholder')}
