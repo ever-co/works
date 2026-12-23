@@ -42,17 +42,32 @@ describe('Reading direction of machine text on the Fleet pages', () => {
 /**
  * Space, borders and round corners of one side follow the reading direction:
  * `ms-1` between a word and its count stays between them on a Hebrew page,
- * `ml-1` does not. A line that names its right-to-left variant is exempt.
+ * `ml-1` does not. A class is exempt when its line also says what the same
+ * property does from right to left: `text-left rtl:text-right`.
  */
 const ONE_SIDED =
-    /(?<![\w:-])(?:[\w-]+:)*(?:-?m[lr]-|p[lr]-|text-(?:left|right)\b|rounded-[lr]\b|border-[lr]\b)/;
+    /(?<![\w:-])(?:[\w-]+:)*-?(?:(m)[lr]-|(p)[lr]-|(text)-(?:left|right)\b|(rounded)-[lr]\b|(border)-[lr]\b)/g;
+
+function isOneSided(line: string): boolean {
+    return [...line.matchAll(ONE_SIDED)].some((match) => {
+        const property = match.slice(1).find(Boolean);
+        return !new RegExp(`rtl:(?:[\\w-]+:)*-?${property}`).test(line);
+    });
+}
 
 describe('Sides of the Fleet pages', () => {
+    it('tells a mirrored class from one that keeps its side', () => {
+        expect(isOneSided('className="ml-1"')).toBe(true);
+        expect(isOneSided('className="ml-1 rtl:rotate-180"')).toBe(true);
+        expect(isOneSided('className="text-left rtl:text-right"')).toBe(false);
+        expect(isOneSided('className="ms-1 text-start"')).toBe(false);
+    });
+
     it('names the start or the end instead of the left or the right', () => {
         const oneSided = sources.flatMap(({ name, text }) =>
             text
                 .split('\n')
-                .filter((line) => ONE_SIDED.test(line) && !line.includes('rtl:'))
+                .filter(isOneSided)
                 .map((line) => `${name}: ${line.trim()}`),
         );
 
