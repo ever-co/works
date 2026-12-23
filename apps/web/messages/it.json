@@ -16584,6 +16584,7 @@
             "organizationHint": "Tutti i membri dell'organizzazione.",
             "saving": "Salvataggio…",
             "error": "Impossibile modificare la visibilità.",
+            "loading": "Caricamento della visibilità…",
             "loadError": "Impossibile caricare la visibilità."
         },
         "teams": {

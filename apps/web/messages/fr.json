@@ -16583,6 +16583,7 @@
             "organizationHint": "Tous les membres de l'organisation.",
             "saving": "Enregistrement…",
             "error": "Impossible de modifier la visibilité.",
+            "loading": "Chargement de la visibilité…",
             "loadError": "Impossible de charger la visibilité."
         },
         "teams": {

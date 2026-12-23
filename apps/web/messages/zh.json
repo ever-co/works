@@ -16584,6 +16584,7 @@
             "organizationHint": "组织中的所有人可见。",
             "saving": "保存中…",
             "error": "无法更改可见范围。",
+            "loading": "正在加载可见范围…",
             "loadError": "无法加载可见范围。"
         },
         "teams": {

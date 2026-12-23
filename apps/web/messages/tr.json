@@ -16584,6 +16584,7 @@
             "organizationHint": "Kuruluştaki herkes.",
             "saving": "Kaydediliyor…",
             "error": "Görünürlük değiştirilemedi.",
+            "loading": "Görünürlük yükleniyor…",
             "loadError": "Görünürlük yüklenemedi."
         },
         "teams": {

@@ -16584,6 +16584,7 @@
             "organizationHint": "Iedereen in de organisatie.",
             "saving": "Opslaan…",
             "error": "De zichtbaarheid kon niet worden gewijzigd.",
+            "loading": "Zichtbaarheid laden…",
             "loadError": "De zichtbaarheid kon niet worden geladen."
         },
         "teams": {

@@ -16584,6 +16584,7 @@
             "organizationHint": "Wszyscy w organizacji.",
             "saving": "Zapisywanie…",
             "error": "Nie udało się zmienić widoczności.",
+            "loading": "Wczytywanie widoczności…",
             "loadError": "Nie udało się wczytać widoczności."
         },
         "teams": {
