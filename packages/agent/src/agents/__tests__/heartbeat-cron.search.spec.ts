@@ -127,6 +127,26 @@ describe('computeNextHeartbeat: the next run of a schedule', () => {
         expect(found?.toISOString()).toBe('2028-02-29T00:00:00.000Z');
     });
 
+    it('finds 29 February more than 400 days away', () => {
+        const found = computeNextHeartbeat('0 9 29 2 *', new Date('2026-12-23T03:00:00.000Z'));
+
+        expect(found?.toISOString()).toBe('2028-02-29T09:00:00.000Z');
+    });
+
+    it('finds 29 February across a century year that has none', () => {
+        const found = computeNextHeartbeat('0 0 29 2 *', new Date('2096-03-01T00:00:00.000Z'));
+
+        expect(found?.toISOString()).toBe('2104-02-29T00:00:00.000Z');
+    });
+
+    it('keeps a window the caller gives, for 29 February too', () => {
+        const window = 60 * 24 * 400;
+
+        expect(
+            computeNextHeartbeat('0 9 29 2 *', new Date('2026-12-23T03:00:00.000Z'), window),
+        ).toBeNull();
+    });
+
     it.each(['0 0 30 2 *', '0 0 31 2 *', '0 0 31 4,6,9,11 *'])(
         'answers no next run for %s, which never comes',
         (cadence) => {
@@ -168,6 +188,14 @@ describe('computeNextHeartbeat: the next run of a schedule', () => {
             expect(minuteChecks).not.toHaveBeenCalled();
             expect(dayChecks.mock.calls.length).toBeGreaterThan(0);
             expect(dayChecks.mock.calls.length).toBeLessThanOrEqual(401);
+        });
+
+        it('looks at each day once on the way to a 29 February eight years away', () => {
+            const dayChecks = jest.spyOn(cronMatcher, 'matchesParsedCronDay');
+
+            computeNextHeartbeat('0 0 29 2 *', new Date('2096-03-01T00:00:00.000Z'));
+
+            expect(dayChecks.mock.calls.length).toBeLessThanOrEqual(366 * 8 + 1);
         });
     });
 });
