@@ -13002,6 +13002,7 @@
                 "objectiveLabel": "Objective",
                 "objectivePlaceholder": "Book 25 qualified demos with platform engineering teams",
                 "targetLabel": "Target (optional)",
+                "targetInvalid": "Enter a whole number of 1 or more, or leave it blank.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demos",
                 "channelsLabel": "Channels (optional)",

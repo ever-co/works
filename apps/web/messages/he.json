@@ -12649,6 +12649,7 @@
                 "objectiveLabel": "מטרה",
                 "objectivePlaceholder": "לקבוע 25 הדגמות איכותיות עם צוותי הנדסת פלטפורמה",
                 "targetLabel": "ערך יעד (לא חובה)",
+                "targetInvalid": "הזן מספר שלם של 1 ומעלה, או השאר את השדה ריק.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "הדגמות",
                 "channelsLabel": "ערוצים (לא חובה)",

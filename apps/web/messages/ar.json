@@ -12649,6 +12649,7 @@
                 "objectiveLabel": "الغاية",
                 "objectivePlaceholder": "حجز 25 عرضًا توضيحيًا مؤهلًا مع فرق هندسة المنصات",
                 "targetLabel": "القيمة المستهدفة (اختياري)",
+                "targetInvalid": "أدخل عددًا صحيحًا يساوي 1 أو أكثر، أو اترك الحقل فارغًا.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "عروض توضيحية",
                 "channelsLabel": "القنوات (اختياري)",

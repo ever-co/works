@@ -12409,6 +12409,7 @@
                 "objectiveLabel": "Resultado esperado",
                 "objectivePlaceholder": "Agendar 25 demonstrações qualificadas com equipes de engenharia de plataforma",
                 "targetLabel": "Meta (opcional)",
+                "targetInvalid": "Digite um número inteiro igual ou maior que 1 ou deixe em branco.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demonstrações",
                 "channelsLabel": "Canais (opcional)",

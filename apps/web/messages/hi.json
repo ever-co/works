@@ -12409,6 +12409,7 @@
                 "objectiveLabel": "उद्देश्य",
                 "objectivePlaceholder": "प्लेटफ़ॉर्म इंजीनियरिंग टीमों के साथ 25 योग्य डेमो बुक करना",
                 "targetLabel": "लक्ष्य मान (वैकल्पिक)",
+                "targetInvalid": "1 या उससे अधिक की पूर्ण संख्या दर्ज करें, या खाली छोड़ें।",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "डेमो",
                 "channelsLabel": "चैनल (वैकल्पिक)",

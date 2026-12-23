@@ -12649,6 +12649,7 @@
                 "objectiveLabel": "Propósito",
                 "objectivePlaceholder": "Conseguir 25 demos cualificadas con equipos de ingeniería de plataformas",
                 "targetLabel": "Meta (opcional)",
+                "targetInvalid": "Introduce un número entero igual o mayor que 1, o deja el campo vacío.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demos",
                 "channelsLabel": "Canales (opcional)",

@@ -12649,6 +12649,7 @@
                 "objectiveLabel": "Vorhaben",
                 "objectivePlaceholder": "25 qualifizierte Demos mit Platform-Engineering-Teams buchen",
                 "targetLabel": "Zielwert (optional)",
+                "targetInvalid": "Geben Sie eine ganze Zahl ab 1 ein oder lassen Sie das Feld leer.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "Demos",
                 "channelsLabel": "Kanäle (optional)",

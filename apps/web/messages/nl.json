@@ -12409,6 +12409,7 @@
                 "objectiveLabel": "Doelstelling",
                 "objectivePlaceholder": "25 gekwalificeerde demo’s boeken met platformengineeringteams",
                 "targetLabel": "Streefwaarde (optioneel)",
+                "targetInvalid": "Voer een geheel getal van 1 of meer in, of laat het veld leeg.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demo’s",
                 "channelsLabel": "Kanalen (optioneel)",
