@@ -87,10 +87,10 @@ export function PluginCard({ plugin }: PluginCardProps) {
                         <p className="text-[11px] text-text-muted dark:text-text-muted-dark mt-0.5">
                             v{plugin.version}
                             {plugin.systemPlugin && (
-                                <span className="ml-1 text-primary">&middot; {t('system')}</span>
+                                <span className="ms-1 text-primary">&middot; {t('system')}</span>
                             )}
                             {plugin.builtIn && !plugin.systemPlugin && (
-                                <span className="ml-1">&middot; {t('builtIn')}</span>
+                                <span className="ms-1">&middot; {t('builtIn')}</span>
                             )}
                         </p>
                     </div>
@@ -156,7 +156,7 @@ export function PluginCard({ plugin }: PluginCardProps) {
                             disabled={isPending}
                             loading={isPending}
                             className={cn(
-                                'ml-auto shrink-0 px-2.5 py-1 text-xs rounded-md gap-1',
+                                'ms-auto shrink-0 px-2.5 py-1 text-xs rounded-md gap-1',
                                 optimisticEnabled &&
                                     'text-danger hover:text-danger hover:bg-danger/10',
                             )}

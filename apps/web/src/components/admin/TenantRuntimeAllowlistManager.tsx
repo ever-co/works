@@ -214,7 +214,7 @@ export function TenantRuntimeAllowlistManager({
                         {saved.providerIds.map((providerId) => (
                             <li
                                 key={providerId}
-                                className="inline-flex items-center gap-1.5 rounded-full border border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 pl-3 pr-1.5 py-1 text-xs text-text dark:text-text-dark"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-border dark:border-border-dark bg-surface-secondary/40 dark:bg-surface-secondary-dark/40 ps-3 pe-1.5 py-1 text-xs text-text dark:text-text-dark"
                             >
                                 <span>{PROVIDER_LABELS[providerId] ?? providerId}</span>
                                 <button
