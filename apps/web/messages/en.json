@@ -8619,6 +8619,18 @@
                         "parse_error": "Redeploy the directory site so it returns the expected activity payload."
                     }
                 },
+                "sync": {
+                    "success": "Sync complete",
+                    "skipped": "Sync skipped",
+                    "failed": "Sync failed",
+                    "source": {
+                        "webhook": "webhook",
+                        "poll": "poll",
+                        "manual": "manual"
+                    },
+                    "files": "{count, plural, one {# file} other {# files}}",
+                    "reason": "Reason: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# added} other {# added}} {updated, plural, =0 {} one {# updated} other {# updated}}"
                 }

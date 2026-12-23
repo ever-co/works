@@ -8362,6 +8362,18 @@
                         "parse_error": "הפעל מחדש את אתר התיקיה כך שהוא יחזיר את מטען הפעילות הצפוי."
                     }
                 },
+                "sync": {
+                    "success": "הסנכרון הושלם",
+                    "skipped": "הסנכרון דולג",
+                    "failed": "הסנכרון נכשל",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "בדיקה תקופתית",
+                        "manual": "ידני"
+                    },
+                    "files": "{count, plural, one {קובץ אחד} two {# קבצים} other {# קבצים}}",
+                    "reason": "סיבה: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {נוסף פריט אחד} two {נוספו שני פריטים} other {נוספו # פריטים}} {updated, plural, =0 {} one {עודכן פריט אחד} two {עודכנו שני פריטים} other {עודכנו # פריטים}}"
                 }

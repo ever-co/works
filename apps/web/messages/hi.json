@@ -8121,6 +8121,18 @@
                         "parse_error": "डायरेक्टरी साइट को फिर से तैनात करें ताकि वह अपेक्षित गतिविधि डेटा लौटाए।"
                     }
                 },
+                "sync": {
+                    "success": "सिंक पूरा हुआ",
+                    "skipped": "सिंक छोड़ा गया",
+                    "failed": "सिंक विफल",
+                    "source": {
+                        "webhook": "वेबहुक",
+                        "poll": "नियमित जाँच",
+                        "manual": "मैन्युअल"
+                    },
+                    "files": "{count, plural, one {# फ़ाइल} other {# फ़ाइलें}}",
+                    "reason": "कारण: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# आइटम जोड़ा गया} other {# आइटम जोड़े गए}} {updated, plural, =0 {} one {# आइटम अपडेट किया गया} other {# आइटम अपडेट किए गए}}"
                 }

@@ -8362,6 +8362,18 @@
                         "parse_error": "Redéployez le site du répertoire pour qu'il renvoie la charge utile d'activité attendue."
                     }
                 },
+                "sync": {
+                    "success": "Synchronisation terminée",
+                    "skipped": "Synchronisation ignorée",
+                    "failed": "Échec de la synchronisation",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Vérification périodique",
+                        "manual": "Manuelle"
+                    },
+                    "files": "{count, plural, one {# fichier} other {# fichiers}}",
+                    "reason": "Motif : <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# ajouté} other {# ajoutés}} {updated, plural, =0 {} one {# mis à jour} other {# mis à jour}}"
                 }

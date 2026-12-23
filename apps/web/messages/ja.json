@@ -8121,6 +8121,18 @@
                         "parse_error": "想定どおりのアクティビティのペイロードを返すように、ディレクトリサイトを再デプロイしてください。"
                     }
                 },
+                "sync": {
+                    "success": "同期完了",
+                    "skipped": "同期スキップ",
+                    "failed": "同期失敗",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "定期チェック",
+                        "manual": "手動"
+                    },
+                    "files": "{count, plural, other {# 件のファイル}}",
+                    "reason": "理由: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} other {# 件追加}} {updated, plural, =0 {} other {# 件更新}}"
                 }

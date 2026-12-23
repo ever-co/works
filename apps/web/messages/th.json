@@ -8121,6 +8121,18 @@
                         "parse_error": "ปรับใช้เว็บไซต์ไดเรกทอรีใหม่เพื่อให้ส่งคืนข้อมูลกิจกรรมตามที่คาดไว้"
                     }
                 },
+                "sync": {
+                    "success": "ซิงค์เสร็จแล้ว",
+                    "skipped": "ข้ามการซิงค์แล้ว",
+                    "failed": "ซิงค์ไม่สำเร็จ",
+                    "source": {
+                        "webhook": "เว็บฮุก",
+                        "poll": "ตรวจสอบเป็นระยะ",
+                        "manual": "ด้วยตนเอง"
+                    },
+                    "files": "{count, plural, other {# ไฟล์}}",
+                    "reason": "เหตุผล: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} other {เพิ่ม # รายการ}} {updated, plural, =0 {} other {อัปเดต # รายการ}}"
                 }

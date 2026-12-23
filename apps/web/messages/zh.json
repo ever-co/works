@@ -8121,6 +8121,18 @@
                         "parse_error": "请重新部署目录站点，使其返回预期的活动数据。"
                     }
                 },
+                "sync": {
+                    "success": "同步完成",
+                    "skipped": "同步已跳过",
+                    "failed": "同步失败",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "定期检查",
+                        "manual": "手动"
+                    },
+                    "files": "{count, plural, other {# 个文件}}",
+                    "reason": "原因：<code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} other {新增 # 个}} {updated, plural, =0 {} other {更新 # 个}}"
                 }

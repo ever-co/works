@@ -8121,6 +8121,18 @@
                         "parse_error": "Deploy ulang situs direktori agar mengembalikan data aktivitas yang diharapkan."
                     }
                 },
+                "sync": {
+                    "success": "Sinkronisasi selesai",
+                    "skipped": "Sinkronisasi dilewati",
+                    "failed": "Sinkronisasi gagal",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Pemeriksaan berkala",
+                        "manual": "Manual"
+                    },
+                    "files": "{count, plural, other {# berkas}}",
+                    "reason": "Alasan: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} other {# ditambahkan}} {updated, plural, =0 {} other {# diperbarui}}"
                 }

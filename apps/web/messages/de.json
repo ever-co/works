@@ -8362,6 +8362,18 @@
                         "parse_error": "Die Verzeichnis-Website erneut bereitstellen, damit sie die erwarteten Aktivitätsdaten zurückgibt."
                     }
                 },
+                "sync": {
+                    "success": "Synchronisierung abgeschlossen",
+                    "skipped": "Synchronisierung übersprungen",
+                    "failed": "Synchronisierung fehlgeschlagen",
+                    "source": {
+                        "webhook": "Webhook",
+                        "poll": "Regelmäßige Prüfung",
+                        "manual": "Manuell"
+                    },
+                    "files": "{count, plural, one {# Datei} other {# Dateien}}",
+                    "reason": "Grund: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# hinzugefügt} other {# hinzugefügt}} {updated, plural, =0 {} one {# aktualisiert} other {# aktualisiert}}"
                 }

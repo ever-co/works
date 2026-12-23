@@ -8362,6 +8362,18 @@
                         "parse_error": "Преизградете директорията на сайта, така че да връща очаквания активен товар."
                     }
                 },
+                "sync": {
+                    "success": "Синхронизацията завърши",
+                    "skipped": "Синхронизацията е пропусната",
+                    "failed": "Синхронизацията не успя",
+                    "source": {
+                        "webhook": "Уебхук",
+                        "poll": "Периодична проверка",
+                        "manual": "Ръчно"
+                    },
+                    "files": "{count, plural, one {# файл} other {# файла}}",
+                    "reason": "Причина: <code>{reason}</code>"
+                },
                 "entry": {
                     "itemsSummary": "{added, plural, =0 {} one {# добавен} other {# добавени}} {updated, plural, =0 {} one {# обновен} other {# обновени}}"
                 }
