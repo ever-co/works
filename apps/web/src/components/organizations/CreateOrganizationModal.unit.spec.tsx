@@ -176,6 +176,7 @@ describe('CreateOrganizationModal — EW-661 Phase 9', () => {
 
         expect(toastInfoMock).toHaveBeenCalledWith(
             `organizations.switcher.switching name=${newOrg.displayName}`,
+            expect.any(Object),
         );
 
         // POST request body carried the trimmed name.

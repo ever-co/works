@@ -231,6 +231,7 @@ describe('RegisterCompanyDialog — EW-662 Phase 10', () => {
 
         expect(toastInfoMock).toHaveBeenCalledWith(
             `organizations.switcher.switching name=${newOrg.displayName}`,
+            expect.any(Object),
         );
         expect(routerPushMock).not.toHaveBeenCalled();
         expect(events).toEqual(['register', 'persist', 'navigate']);

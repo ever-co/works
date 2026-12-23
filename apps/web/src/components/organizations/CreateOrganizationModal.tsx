@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
-import { toast } from 'sonner';
 import type {
     CheckSlugAvailabilityResponse,
     OrganizationResponse,
@@ -26,6 +25,7 @@ import {
     navigateToWorkspaceDashboard,
     persistActiveOrganization,
 } from '@/lib/workspace-navigation';
+import { showWorkspaceSwitch } from '@/lib/workspace-switch-notice';
 
 /**
  * Mirror of `User.deriveSlugIfMissing` (and the server-side
@@ -324,7 +324,7 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
                         if (/^[a-z0-9-]+$/.test(org.slug)) {
                             await persistActiveOrganization(org.slug);
                             onOpenChange(false);
-                            toast.info(
+                            showWorkspaceSwitch(
                                 tSwitcher('switching', { name: org.displayName ?? org.slug }),
                             );
                             navigateToWorkspaceDashboard({
@@ -368,7 +368,9 @@ export function CreateOrganizationModal({ open, onOpenChange }: CreateOrganizati
             setShowUpgradeDialog(false);
             setCreatedOrg(null);
             onOpenChange(false);
-            toast.info(tSwitcher('switching', { name: target.displayName ?? target.slug }));
+            showWorkspaceSwitch(
+                tSwitcher('switching', { name: target.displayName ?? target.slug }),
+            );
             navigateToWorkspaceDashboard({ kind: 'organization', slug: target.slug });
             // Pull the freshly-upgraded org list (tenantId is now set on
             // the user, so subsequent fetches reflect that).

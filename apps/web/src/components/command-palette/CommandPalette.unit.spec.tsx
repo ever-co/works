@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
     organizations: [] as { slug: string; displayName: string }[],
     persist: vi.fn(),
     toastInfo: vi.fn(),
+    toastError: vi.fn(),
 }));
 
 vi.mock('next-intl', async () => {
@@ -61,7 +62,7 @@ vi.mock('@/lib/api/browser-api', () => ({
     browserApiFetch: (input: string, init: RequestInit) => mocks.fetch(input, init),
 }));
 vi.mock('sonner', () => ({
-    toast: { success: vi.fn(), error: vi.fn(), info: mocks.toastInfo },
+    toast: { success: vi.fn(), error: mocks.toastError, info: mocks.toastInfo },
 }));
 
 import {
@@ -441,7 +442,28 @@ describe('CommandPalette', () => {
         fireEvent.click(await screen.findByText('Switch workspace → Globex LLC'));
 
         expect(mocks.persist).toHaveBeenCalledWith('globex');
-        expect(mocks.toastInfo).toHaveBeenCalledWith('Switching to Globex LLC…');
+        const [notice, options] = mocks.toastInfo.mock.lastCall ?? [];
+        expect(notice).toBe('Switching to Globex LLC…');
+        // The page waits up to five seconds for its saves before it goes.
+        expect(options.duration).toBeGreaterThan(5000);
+        mocks.organizations = [];
+    });
+
+    it('replaces the notice when the switch fails', async () => {
+        mocks.organizations = [{ slug: 'globex', displayName: 'Globex LLC' }];
+        mocks.persist.mockRejectedValue(new Error('refused'));
+        renderShell();
+        pressCtrlK();
+        await screen.findByTestId('command-palette');
+
+        fireEvent.change(screen.getByRole('combobox'), { target: { value: 'globex' } });
+        fireEvent.click(await screen.findByText('Switch workspace → Globex LLC'));
+
+        await waitFor(() => expect(mocks.toastError).toHaveBeenCalled());
+        const [, notice] = mocks.toastInfo.mock.lastCall ?? [];
+        const [failure, replaced] = mocks.toastError.mock.lastCall ?? [];
+        expect(failure).toBe("Couldn't switch workspace. Please try again.");
+        expect(replaced.id).toBe(notice.id);
         mocks.organizations = [];
     });
 

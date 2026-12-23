@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { toast } from 'sonner';
 import type { OrganizationResponse } from '@ever-works/contracts/api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -21,6 +20,7 @@ import {
     navigateToWorkspaceDashboard,
     persistActiveOrganization,
 } from '@/lib/workspace-navigation';
+import { showWorkspaceSwitch } from '@/lib/workspace-switch-notice';
 import { UpgradeOrCreateDialog } from './UpgradeOrCreateDialog';
 
 const MAX_NAME_LENGTH = 200;
@@ -172,7 +172,7 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
             } else {
                 await persistActiveOrganization(org.slug);
                 onOpenChange(false);
-                toast.info(tSwitcher('switching', { name: org.displayName ?? org.slug }));
+                showWorkspaceSwitch(tSwitcher('switching', { name: org.displayName ?? org.slug }));
                 navigateToWorkspaceDashboard({ kind: 'organization', slug: org.slug });
             }
         } catch (err) {
@@ -203,7 +203,9 @@ export function RegisterCompanyDialog({ open, onOpenChange }: RegisterCompanyDia
             setShowUpgradeDialog(false);
             setCreatedOrg(null);
             onOpenChange(false);
-            toast.info(tSwitcher('switching', { name: target.displayName ?? target.slug }));
+            showWorkspaceSwitch(
+                tSwitcher('switching', { name: target.displayName ?? target.slug }),
+            );
             navigateToWorkspaceDashboard({ kind: 'organization', slug: target.slug });
             if (didUpgrade) void mutate();
         },

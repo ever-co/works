@@ -31,6 +31,7 @@ import {
     navigateToWorkspaceDashboard,
     persistActiveOrganization,
 } from '@/lib/workspace-navigation';
+import { showWorkspaceSwitch, showWorkspaceSwitchFailed } from '@/lib/workspace-switch-notice';
 import { parseWorkspacePath, serializeWorkspaceScope } from '@/lib/workspace-scope';
 import { useCommandPalette } from './CommandPaletteProvider';
 import { useAppLauncher } from '@/components/app-launcher/AppLauncherProvider';
@@ -236,10 +237,14 @@ export function CommandPalette({
             switchOrganization: (slug) => {
                 const target = organizations.find((org) => org.slug === slug);
                 const name = target?.displayName ?? slug;
-                toast.info(t('organizations.switcher.switching', { name }));
+                showWorkspaceSwitch(t('organizations.switcher.switching', { name }));
                 persistActiveOrganization(slug)
                     .then(() => navigateToWorkspaceDashboard({ kind: 'organization', slug }))
-                    .catch(() => toast.error(t('dashboard.commandPalette.switchWorkspaceFailed')));
+                    .catch(() =>
+                        showWorkspaceSwitchFailed(
+                            t('dashboard.commandPalette.switchWorkspaceFailed'),
+                        ),
+                    );
             },
             organizations: organizations.map((org) => ({
                 slug: org.slug,
