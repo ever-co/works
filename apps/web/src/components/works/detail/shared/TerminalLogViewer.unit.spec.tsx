@@ -14,6 +14,8 @@ describe('TerminalLogViewer', () => {
                 <TerminalLogViewer
                     logs={[
                         {
+                            timestamp: '2026-12-01T09:00:00.000Z',
+                            event: 'step_completed',
                             source: 'pipeline',
                             level: 'info',
                             message: 'Collected 12 items',
