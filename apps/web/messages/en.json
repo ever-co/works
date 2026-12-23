@@ -2785,22 +2785,12 @@
                 "confirmCancel": "Cancel",
                 "confirmSubmit": "Remove",
                 "confirmPending": "Removing…",
-                "title": "Tasks",
                 "columns": {
                     "slug": "Slug",
                     "title": "Title",
                     "status": "Status",
                     "priority": "Priority",
                     "updated": "Updated"
-                },
-                "doneOf": "<count>{done}</count> / {total} done",
-                "openTasks": "{count, plural, one {# open task} other {# open tasks}}",
-                "noTasks": "No tasks yet",
-                "allComplete": "All tasks complete",
-                "scope": {
-                    "work": "Work-scoped",
-                    "mission": "Mission-scoped",
-                    "idea": "Idea-scoped"
                 }
             },
             "runChip": {

@@ -2539,22 +2539,12 @@
                 "confirmCancel": "Cancelar",
                 "confirmSubmit": "Remover",
                 "confirmPending": "Removendo…",
-                "title": "Tarefas",
                 "columns": {
                     "slug": "Slug",
                     "title": "Título",
                     "status": "Status",
                     "priority": "Prioridade",
                     "updated": "Atualizado"
-                },
-                "doneOf": "<count>{done}</count> / {total} concluídas",
-                "openTasks": "{count, plural, one {# tarefa aberta} other {# tarefas abertas}}",
-                "noTasks": "Ainda não há tarefas",
-                "allComplete": "Todas as tarefas estão concluídas",
-                "scope": {
-                    "work": "neste Work",
-                    "mission": "nesta Missão",
-                    "idea": "nesta Ideia"
                 }
             },
             "list": {

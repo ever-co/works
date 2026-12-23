@@ -2539,22 +2539,12 @@
                 "confirmCancel": "रद्द करें",
                 "confirmSubmit": "हटाएँ",
                 "confirmPending": "हटाया जा रहा है…",
-                "title": "टास्क",
                 "columns": {
                     "slug": "स्लग",
                     "title": "शीर्षक",
                     "status": "स्थिति",
                     "priority": "प्राथमिकता",
                     "updated": "अपडेट किया गया"
-                },
-                "doneOf": "<count>{done}</count> / {total} पूरे",
-                "openTasks": "{count, plural, one {# खुला टास्क} other {# खुले टास्क}}",
-                "noTasks": "अभी तक कोई टास्क नहीं",
-                "allComplete": "सभी टास्क पूरे हो गए",
-                "scope": {
-                    "work": "इस Work में",
-                    "mission": "इस मिशन में",
-                    "idea": "इस आइडिया में"
                 }
             },
             "list": {

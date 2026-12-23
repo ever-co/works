@@ -2570,22 +2570,12 @@
                 "confirmCancel": "إلغاء",
                 "confirmSubmit": "إزالة",
                 "confirmPending": "جارٍ الإزالة…",
-                "title": "المهام",
                 "columns": {
                     "slug": "المعرف",
                     "title": "العنوان",
                     "status": "الحالة",
                     "priority": "الأولوية",
                     "updated": "آخر تحديث"
-                },
-                "doneOf": "اكتمل <count>{done}</count> / {total}",
-                "openTasks": "{count, plural, zero {لا مهام مفتوحة} one {مهمة واحدة مفتوحة} two {مهمتان مفتوحتان} few {# مهام مفتوحة} many {# مهمة مفتوحة} other {# مهمة مفتوحة}}",
-                "noTasks": "لا توجد مهام بعد",
-                "allComplete": "اكتملت كل المهام",
-                "scope": {
-                    "work": "في هذا الـ Work",
-                    "mission": "في هذه المبادرة",
-                    "idea": "في هذه الفكرة"
                 }
             },
             "list": {

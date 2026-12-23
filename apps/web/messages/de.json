@@ -2570,22 +2570,12 @@
                 "confirmCancel": "Abbrechen",
                 "confirmSubmit": "Entfernen",
                 "confirmPending": "Wird entfernt…",
-                "title": "Aufgaben",
                 "columns": {
                     "slug": "Slug",
                     "title": "Titel",
                     "status": "Status",
                     "priority": "Priorität",
                     "updated": "Aktualisiert"
-                },
-                "doneOf": "<count>{done}</count> / {total} erledigt",
-                "openTasks": "{count, plural, one {# offene Aufgabe} other {# offene Aufgaben}}",
-                "noTasks": "Noch keine Aufgaben",
-                "allComplete": "Alle Aufgaben abgeschlossen",
-                "scope": {
-                    "work": "in diesem Work",
-                    "mission": "in dieser Mission",
-                    "idea": "in dieser Idee"
                 }
             },
             "list": {

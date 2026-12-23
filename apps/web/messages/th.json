@@ -2539,22 +2539,12 @@
                 "confirmCancel": "ยกเลิก",
                 "confirmSubmit": "นำออก",
                 "confirmPending": "กำลังนำออก…",
-                "title": "งาน",
                 "columns": {
                     "slug": "สลัก",
                     "title": "ชื่อ",
                     "status": "สถานะ",
                     "priority": "ความสำคัญ",
                     "updated": "อัปเดตเมื่อ"
-                },
-                "doneOf": "เสร็จแล้ว <count>{done}</count> / {total}",
-                "openTasks": "{count, plural, other {งานที่ยังไม่เสร็จ # งาน}}",
-                "noTasks": "ยังไม่มีงาน",
-                "allComplete": "งานทั้งหมดเสร็จแล้ว",
-                "scope": {
-                    "work": "ใน Work นี้",
-                    "mission": "ในภารกิจนี้",
-                    "idea": "ในไอเดียนี้"
                 }
             },
             "list": {

@@ -2539,22 +2539,12 @@
                 "confirmCancel": "Annulla",
                 "confirmSubmit": "Rimuovi",
                 "confirmPending": "Rimozione…",
-                "title": "Task",
                 "columns": {
                     "slug": "Slug",
                     "title": "Titolo",
                     "status": "Stato",
                     "priority": "Priorità",
                     "updated": "Aggiornato"
-                },
-                "doneOf": "<count>{done}</count> / {total} completati",
-                "openTasks": "{count, plural, one {# task aperto} other {# task aperti}}",
-                "noTasks": "Ancora nessun task",
-                "allComplete": "Tutti i task sono completati",
-                "scope": {
-                    "work": "in questo Work",
-                    "mission": "in questa Missione",
-                    "idea": "in questa Idea"
                 }
             },
             "list": {

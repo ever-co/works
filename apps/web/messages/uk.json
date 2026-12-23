@@ -2539,22 +2539,12 @@
                 "confirmCancel": "Скасувати",
                 "confirmSubmit": "Прибрати",
                 "confirmPending": "Прибираємо…",
-                "title": "Завдання",
                 "columns": {
                     "slug": "Слаг",
                     "title": "Назва",
                     "status": "Статус",
                     "priority": "Пріоритет",
                     "updated": "Оновлено"
-                },
-                "doneOf": "<count>{done}</count> / {total} виконано",
-                "openTasks": "{count, plural, one {# відкрите завдання} few {# відкриті завдання} many {# відкритих завдань} other {# відкритого завдання}}",
-                "noTasks": "Завдань поки немає",
-                "allComplete": "Усі завдання виконано",
-                "scope": {
-                    "work": "у цьому Work",
-                    "mission": "у цій Місії",
-                    "idea": "у цій Ідеї"
                 }
             },
             "list": {

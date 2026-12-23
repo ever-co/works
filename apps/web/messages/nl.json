@@ -2539,22 +2539,12 @@
                 "confirmCancel": "Annuleren",
                 "confirmSubmit": "Verwijderen",
                 "confirmPending": "Verwijderen…",
-                "title": "Taken",
                 "columns": {
                     "slug": "Slug",
                     "title": "Titel",
                     "status": "Status",
                     "priority": "Prioriteit",
                     "updated": "Bijgewerkt"
-                },
-                "doneOf": "<count>{done}</count> / {total} klaar",
-                "openTasks": "{count, plural, one {# openstaande taak} other {# openstaande taken}}",
-                "noTasks": "Nog geen taken",
-                "allComplete": "Alle taken zijn afgerond",
-                "scope": {
-                    "work": "in dit Work",
-                    "mission": "in deze Missie",
-                    "idea": "in dit Idee"
                 }
             },
             "list": {

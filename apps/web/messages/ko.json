@@ -2539,22 +2539,12 @@
                 "confirmCancel": "취소",
                 "confirmSubmit": "제거",
                 "confirmPending": "제거 중…",
-                "title": "작업",
                 "columns": {
                     "slug": "슬러그",
                     "title": "제목",
                     "status": "상태",
                     "priority": "우선순위",
                     "updated": "수정일"
-                },
-                "doneOf": "<count>{done}</count> / {total} 완료",
-                "openTasks": "{count, plural, other {미완료 작업 #개}}",
-                "noTasks": "아직 작업이 없습니다",
-                "allComplete": "모든 작업이 완료되었습니다",
-                "scope": {
-                    "work": "이 Work 내",
-                    "mission": "이 미션 내",
-                    "idea": "이 아이디어 내"
                 }
             },
             "list": {

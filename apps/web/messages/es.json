@@ -2570,22 +2570,12 @@
                 "confirmCancel": "Cancelar",
                 "confirmSubmit": "Quitar",
                 "confirmPending": "Quitando…",
-                "title": "Tareas",
                 "columns": {
                     "slug": "Slug",
                     "title": "Título",
                     "status": "Estado",
                     "priority": "Prioridad",
                     "updated": "Actualizado"
-                },
-                "doneOf": "<count>{done}</count> / {total} hechas",
-                "openTasks": "{count, plural, one {# tarea abierta} other {# tareas abiertas}}",
-                "noTasks": "Aún no hay tareas",
-                "allComplete": "Todas las tareas están completas",
-                "scope": {
-                    "work": "en este Work",
-                    "mission": "en esta Misión",
-                    "idea": "en esta Idea"
                 }
             },
             "list": {

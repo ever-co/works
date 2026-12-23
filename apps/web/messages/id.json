@@ -2539,22 +2539,12 @@
                 "confirmCancel": "Batal",
                 "confirmSubmit": "Keluarkan",
                 "confirmPending": "Mengeluarkan…",
-                "title": "Tugas",
                 "columns": {
                     "slug": "Slug",
                     "title": "Judul",
                     "status": "Status",
                     "priority": "Prioritas",
                     "updated": "Diperbarui"
-                },
-                "doneOf": "<count>{done}</count> / {total} selesai",
-                "openTasks": "{count, plural, other {# tugas terbuka}}",
-                "noTasks": "Belum ada tugas",
-                "allComplete": "Semua tugas selesai",
-                "scope": {
-                    "work": "di Work ini",
-                    "mission": "di Misi ini",
-                    "idea": "di Ide ini"
                 }
             },
             "list": {

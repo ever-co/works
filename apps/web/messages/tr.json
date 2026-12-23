@@ -2539,22 +2539,12 @@
                 "confirmCancel": "İptal",
                 "confirmSubmit": "Kaldır",
                 "confirmPending": "Kaldırılıyor…",
-                "title": "Görevler",
                 "columns": {
                     "slug": "Slug",
                     "title": "Başlık",
                     "status": "Durum",
                     "priority": "Öncelik",
                     "updated": "Güncellenme"
-                },
-                "doneOf": "<count>{done}</count> / {total} tamamlandı",
-                "openTasks": "{count, plural, one {# açık görev} other {# açık görev}}",
-                "noTasks": "Henüz görev yok",
-                "allComplete": "Tüm görevler tamamlandı",
-                "scope": {
-                    "work": "bu Work içinde",
-                    "mission": "bu Misyonda",
-                    "idea": "bu Fikirde"
                 }
             },
             "list": {

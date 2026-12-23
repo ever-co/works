@@ -18,8 +18,6 @@ import { TasksList } from './TasksList';
  * CTA (the New Task page is the same /tasks/new — the scope arg is
  * pre-filled via query param hint, wired in a follow-up sub-tick).
  */
-const SCOPES = { Work: 'work', Mission: 'mission', Idea: 'idea' } as const;
-
 export function TasksScopedSection({
     tasks,
     scopeLabel,
@@ -46,10 +44,6 @@ export function TasksScopedSection({
     const doneCount = tasks.filter((task) => task.status === 'done').length;
     const openCount = tasks.filter((task) => !['done', 'cancelled'].includes(task.status)).length;
     const progressPct = tasks.length > 0 ? Math.round((doneCount / tasks.length) * 100) : 0;
-    const scope = SCOPES[scopeLabel];
-    let summary = t('allComplete');
-    if (tasks.length === 0) summary = t('noTasks');
-    if (openCount > 0) summary = t('openTasks', { count: openCount });
     const scopeParam: TaskScopeKey =
         scopeLabel === 'Work' ? 'workId' : scopeLabel === 'Mission' ? 'missionId' : 'ideaId';
     const newTaskHref = `${ROUTES.DASHBOARD_TASK_NEW}?${scopeParam}=${encodeURIComponent(scopeId)}`;
@@ -65,28 +59,25 @@ export function TasksScopedSection({
                     <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                             <h2 className="text-base font-semibold text-text dark:text-text-dark">
-                                {t('title')}
+                                Tasks
                             </h2>
                             {tasks.length > 0 && (
                                 <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full border border-border dark:border-border-dark text-text-muted dark:text-text-muted-dark bg-surface-secondary dark:bg-surface-secondary-dark">
-                                    <span>
-                                        {t.rich('doneOf', {
-                                            done: doneCount,
-                                            total: tasks.length,
-                                            count: (chunks) => (
-                                                <span className="text-success font-semibold">
-                                                    {chunks}
-                                                </span>
-                                            ),
-                                        })}
-                                    </span>
+                                    <span className="text-success font-semibold">{doneCount}</span>
+                                    <span>/</span>
+                                    <span>{tasks.length}</span>
+                                    <span>done</span>
                                 </span>
                             )}
                             {/* Wave 4 M4 — per-Work fleet summary chips. */}
                             {runsSummary && <WorkRunsSummaryBadges summary={runsSummary} />}
                         </div>
                         <p className="text-xs text-text-secondary dark:text-text-secondary-dark mt-0.5">
-                            {summary} · {t(`scope.${scope}`)}
+                            {openCount > 0
+                                ? `${openCount} open task${openCount !== 1 ? 's' : ''} · ${scopeLabel}-scoped`
+                                : tasks.length === 0
+                                  ? `No tasks yet · ${scopeLabel}-scoped`
+                                  : `All tasks complete · ${scopeLabel}-scoped`}
                         </p>
                     </div>
                 </div>
