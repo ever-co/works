@@ -89,10 +89,7 @@ const PLACES: Array<[string, () => ReactElement]> = [
         'a file in the chat',
         () => <ChatAttachmentChips items={[UPLOADING_FILE]} onRemove={vi.fn()} />,
     ],
-    [
-        'a file in a prompt',
-        () => strip(UPLOADING_FILE),
-    ],
+    ['a file in a prompt', () => strip(UPLOADING_FILE)],
     [
         'a folder in a prompt',
         () => strip({ ...UPLOADING_FILE, kind: 'folder-file', displayName: 'docs/a.md' }),
