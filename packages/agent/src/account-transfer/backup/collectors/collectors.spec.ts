@@ -1,6 +1,11 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { BACKUP_DOMAINS, BACKUP_TRIM_POLICIES } from '@ever-works/contracts';
+import {
+    BACKUP_DOMAINS,
+    BACKUP_TRIM_POLICIES,
+    type BackupExclusionCode,
+} from '@ever-works/contracts';
+import { ENTITIES } from '../../../database/_entities-inventory';
 import { AGENT_ENTITY_NAMES } from '../../../database/_entity-names';
 import { BACKUP_DROPPED_ENTITIES, shouldDropEntirely } from '../redaction';
 import { BACKUP_COLLECTORS, getBackupCollector, missingCollectorKeys } from './index';
@@ -134,6 +139,98 @@ describe('the collector registry', () => {
 
     it('has no collector for a key the format does not publish', () => {
         expect(getBackupCollector('nope' as never)).toBeUndefined();
+    });
+});
+
+/**
+ * Tables no collector writes, under the entry of the archive's own list that
+ * tells the reader so. `installation` is for tables that hold nothing of one
+ * workspace or one person, which an archive has no reason to mention.
+ */
+const TABLES_WITHOUT_COLLECTOR: Readonly<
+    Partial<Record<BackupExclusionCode | 'installation', readonly string[]>>
+> = {
+    auth_tokens: ['AuthVerification'],
+    vector_embeddings: ['VectorNamespaceChunk'],
+    internal_caches: ['GitHubAppInstallationRepository', 'SkillTag', 'UserTaskCounter'],
+    chat_messages: ['ConversationMessage', 'ConversationParticipant'],
+    working_records: [
+        'FleetActionsRunner',
+        'FleetAudit',
+        'FleetCheckout',
+        'FleetCommand',
+        'FleetCommandRun',
+        'FleetNodeHealthSample',
+        'FleetPortTunnel',
+        'FleetSession',
+        'FleetUsageSample',
+        'IngestedEvent',
+        'KnowledgeDocumentReaderState',
+        'MemoryFact',
+        'OnboardingChecklist',
+        'ProductChangelogRead',
+        'RailRefusal',
+        'TaskAgentReview',
+        'TaskCiAutoResumeAttempt',
+        'WorkProposalAttachment',
+        'WorkSiFeedback',
+        'WorkSiProposal',
+        'WorkSiRelease',
+        'WorkSiTraining',
+        'WorkspaceBackup',
+    ],
+    workspace_settings: [
+        'AgentPluginPackage',
+        'AutonomyGrant',
+        'FleetCostPolicy',
+        'ModelAccount',
+        'ModelPolicy',
+        'SharedView',
+        'Template',
+        'TemplateCustomization',
+        'TenantJobRuntimeAudit',
+        'TenantJobRuntimeConfig',
+        'UserSyncConfig',
+        'WorkspacePause',
+    ],
+    installation: [
+        'AgentPluginPackageAllowlist',
+        'DemoGithubRepo',
+        'DemoUsageCounter',
+        'FleetKillSwitch',
+        'NotificationEventType',
+        'PlanEntitlement',
+        'PluginAllowlistEntity',
+        'PluginEntity',
+        'StripeRelayDeadLetter',
+        'SubscriptionPlan',
+        'Tenant',
+        'TenantRuntimeProviderAllowlist',
+    ],
+};
+
+describe('every table is exported or accounted for', () => {
+    const registered = ENTITIES.map((entity) => (entity as { name: string }).name);
+    const withoutCollector = Object.values(TABLES_WITHOUT_COLLECTOR).flat();
+
+    // A failure here means a new table is in no archive and nobody says so. Give
+    // it a collector, or name it above under the entry that tells the reader.
+    it('leaves no table out in silence', () => {
+        const accounted = new Set([
+            ...referencedEntities(),
+            ...BACKUP_DROPPED_ENTITIES,
+            ...withoutCollector,
+        ]);
+        expect(registered.filter((entity) => !accounted.has(entity))).toEqual([]);
+    });
+
+    it('does not call a table missing once a collector writes it', () => {
+        const exported = new Set(referencedEntities());
+        expect(withoutCollector.filter((entity) => exported.has(entity))).toEqual([]);
+    });
+
+    it('names only tables this build registers', () => {
+        expect(withoutCollector.filter((entity) => !registered.includes(entity))).toEqual([]);
     });
 });
 
