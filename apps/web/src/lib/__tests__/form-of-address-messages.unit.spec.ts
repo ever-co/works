@@ -148,3 +148,137 @@ describe('the German form of address', () => {
         expect(informal).toEqual([]);
     });
 });
+
+// "/u" and "3 u" give an hour.
+const DUTCH_FORMAL_PRONOUN = /(?<![\d}] )(?<![\p{L}'’/}-])(u|uw|uzelf)(?![\p{L}'’-])/iu;
+
+function isFormalDutch(text: string): boolean {
+    return DUTCH_FORMAL_PRONOUN.test(text);
+}
+
+describe('the Dutch form of address', () => {
+    it.each(['Controleer uw e-mailadres.', 'U bent afgemeld.', 'Hebt u geen account?'])(
+        'refuses "%s"',
+        (text) => {
+            expect(isFormalDutch(text)).toBe(true);
+        },
+    );
+
+    it.each([
+        'Controleer je e-mailadres.',
+        '{month}/mnd ({hour}/u)',
+        '{hours} u {minutes} min',
+        'Foto’s en menu’s',
+    ])('accepts "%s"', (text) => {
+        expect(isFormalDutch(text)).toBe(false);
+    });
+
+    it('is je in every text the product says to a person', () => {
+        const formal = readTexts('nl')
+            .filter(([, text]) => isFormalDutch(text))
+            .map(([path, text]) => `${path}: ${text}`);
+
+        expect(formal).toEqual([]);
+    });
+});
+
+const SPANISH_FORMAL_PRONOUN = /(?<!\p{L})(usted|ustedes)(?!\p{L})/iu;
+
+const SPANISH_FORMAL_REQUESTS = [
+    'actualice',
+    'administre',
+    'agregue',
+    'añada',
+    'archive',
+    'compruebe',
+    'conecte',
+    'configure',
+    'controle',
+    'cree',
+    'elija',
+    'explore',
+    'genere',
+    'guarde',
+    'haga',
+    'ingrese',
+    'inicie',
+    'inspeccione',
+    'instale',
+    'intente',
+    'introduzca',
+    'permanezca',
+    'pulse',
+    'ramifique',
+    'revise',
+    'seleccione',
+    'use',
+    'utilice',
+    'verifique',
+    'vuelva',
+];
+
+const SPANISH_FORMAL_REQUEST = new RegExp(
+    `(?:^|[.!?:;—] |\\()(${SPANISH_FORMAL_REQUESTS.flatMap((verb) => [verb, capitalized(verb)]).join('|')})(?!\\p{L})`,
+    'u',
+);
+
+const SPANISH_OF_YOU_OR_THEM = /(?<!\p{L})sus?(?!\p{L})/iu;
+const SPANISH_INFORMAL = /(?<!\p{L})(tus?|tú|te|ti|tuy[oa]s?)(?!\p{L})/iu;
+const ENGLISH_YOUR = /\byour\b/i;
+const ENGLISH_OF_THEM = /\b(its|their|his|her)\b/i;
+
+/** "su" also means "its" and "their", so the English text decides. */
+function saysYourAsSu(text: string, english: string): boolean {
+    if (!SPANISH_OF_YOU_OR_THEM.test(text)) {
+        return false;
+    }
+    if (SPANISH_INFORMAL.test(text)) {
+        return false;
+    }
+    return ENGLISH_YOUR.test(english) && !ENGLISH_OF_THEM.test(english);
+}
+
+function isFormalSpanish(text: string, english = ''): boolean {
+    if (SPANISH_FORMAL_PRONOUN.test(text)) {
+        return true;
+    }
+    if (SPANISH_FORMAL_REQUEST.test(text)) {
+        return true;
+    }
+    return saysYourAsSu(text, english);
+}
+
+describe('the Spanish form of address', () => {
+    it.each([
+        'Seleccione una cuenta de GitHub.',
+        'El repositorio cambió. Revise la pull request.',
+        '{prompt} (elija las que quiera: {options})',
+        'Esto depende de usted.',
+    ])('refuses "%s"', (text) => {
+        expect(isFormalSpanish(text)).toBe(true);
+    });
+
+    it.each([
+        'Selecciona una cuenta de GitHub.',
+        'Pide a un agente que revise el documento.',
+        'El agente actúa por su cuenta.',
+    ])('accepts "%s"', (text) => {
+        expect(isFormalSpanish(text)).toBe(false);
+    });
+
+    it('takes su for your only where the English text says so', () => {
+        expect(isFormalSpanish('Sus plantillas', 'Your templates')).toBe(true);
+        expect(isFormalSpanish('Sus plantillas', 'Their templates')).toBe(false);
+        expect(isFormalSpanish('Tus plantillas', 'Your templates')).toBe(false);
+    });
+
+    it('is tú in every text the product says to a person', () => {
+        const english = new Map(readTexts('en'));
+        const formal = readTexts('es')
+            .filter(([path, text]) => text !== english.get(path))
+            .filter(([path, text]) => isFormalSpanish(text, english.get(path)))
+            .map(([path, text]) => `${path}: ${text}`);
+
+        expect(formal).toEqual([]);
+    });
+});
