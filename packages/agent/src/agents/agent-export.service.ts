@@ -836,9 +836,12 @@ export class AgentExportService {
         if (writeSchedule) {
             patch.heartbeatCadence = envelope.runtime.heartbeatCadence;
             // As on a save: an active Agent given a new schedule runs at its
-            // next time, not at the time the old schedule had set.
-            const scheduleChanged =
+            // next time, not at the time the old schedule had set. A file
+            // without the field leaves the schedule as it was.
+            const fileHasSchedule = envelope.runtime.heartbeatCadence !== undefined;
+            const differsFromAgent =
                 envelope.runtime.heartbeatCadence !== (target.heartbeatCadence ?? null);
+            const scheduleChanged = fileHasSchedule && differsFromAgent;
             const runsOnSchedule = target.status === AgentStatus.ACTIVE;
             if (scheduleChanged && runsOnSchedule) {
                 patch.nextHeartbeatAt = nextRunOf(envelope.runtime.heartbeatCadence);

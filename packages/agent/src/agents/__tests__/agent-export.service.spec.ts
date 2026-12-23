@@ -418,6 +418,26 @@ describe('AgentExportService', () => {
                 expect(next.getUTCMinutes() % 15).toBe(0);
             });
 
+            it('leaves the schedule alone when the file carries none', async () => {
+                const existing = makeAgent({
+                    id: 'existing-ceo',
+                    heartbeatCadence: '0 * * * *',
+                    nextHeartbeatAt: new Date(Date.now() + 30 * 60_000),
+                });
+                agents.findByUserIdAndSlug.mockResolvedValueOnce(existing);
+                agents.findByIdAndUser.mockResolvedValueOnce(existing);
+                const env = baseEnvelope();
+                const runtime: Partial<typeof env.runtime> = env.runtime;
+                delete runtime.heartbeatCadence;
+
+                const res = await svc.importOne('u1', env, { onConflict: 'overwrite' });
+
+                const patch = agents.updateById.mock.calls[0][1];
+                expect(patch.heartbeatCadence).toBeUndefined();
+                expect('nextHeartbeatAt' in patch).toBe(false);
+                expect(res.warnings).toEqual([]);
+            });
+
             it('clears the next time when the new schedule is manual', async () => {
                 await overwriteWith('manual');
 
