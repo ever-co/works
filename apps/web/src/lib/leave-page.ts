@@ -1,4 +1,5 @@
 import { reachQueueEnd } from '@/app/actions/queue-end';
+import { opensInThisTab } from './opens-in-this-tab';
 
 /** Room for a few slow saves. Leaving must not hang on a server that does not answer. */
 const LONGEST_WAIT_MS = 5000;
@@ -19,16 +20,36 @@ export async function waitForEarlierActions(): Promise<void> {
     clearTimeout(timer);
 }
 
+/** Calls back when the person clicks a link to another address, until the returned function is called. */
+function onOtherLink(href: string, callback: () => void): () => void {
+    const ownAddress = new URL(href, window.location.href).href;
+    const listener = (event: MouseEvent) => {
+        if (!(event.target instanceof Element)) return;
+        const link = event.target.closest<HTMLAnchorElement>('a[href]');
+        if (link === null || link.href === ownAddress) return;
+        if (opensInThisTab(event, link)) callback();
+    };
+    document.addEventListener('click', listener, true);
+    return () => document.removeEventListener('click', listener, true);
+}
+
 /**
  * Opens an address as a new document, after the saves made on this page.
  *
- * Whoever opens another page during the wait stays there. The answer says whether the address opens.
+ * Whoever goes to another page during the wait stays there. The answer says whether the address opens.
+ * The click counts by itself, because the browser shows the address of the other page only later. A
+ * page change alone does not say who made it: a save that is done may open a page of its own.
  */
 export async function openDocument(href: string): Promise<boolean> {
     const { pathname } = window.location;
+    let hasChosenOtherLink = false;
+    const stopListening = onOtherLink(href, () => {
+        hasChosenOtherLink = true;
+    });
     await waitForEarlierActions();
-    const hasGoneElsewhere = window.location.pathname !== pathname;
-    if (hasGoneElsewhere) return false;
+    stopListening();
+    const isOnOtherPage = window.location.pathname !== pathname;
+    if (hasChosenOtherLink || isOnOtherPage) return false;
     window.location.assign(href);
     return true;
 }

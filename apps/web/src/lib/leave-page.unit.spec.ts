@@ -43,7 +43,11 @@ describe('waitForEarlierActions', () => {
 
 describe('openDocument', () => {
     const TASK = '/org/acme/tasks/1';
-    const location = { pathname: '/activity', assign: vi.fn() };
+    const location = {
+        href: 'http://localhost:3000/activity',
+        pathname: '/activity',
+        assign: vi.fn(),
+    };
     let answer = () => {};
 
     beforeEach(() => {
@@ -52,7 +56,21 @@ describe('openDocument', () => {
         vi.stubGlobal('window', { location });
         reachQueueEnd.mockReturnValue(new Promise<void>((resolve) => (answer = resolve)));
     });
-    afterEach(() => vi.unstubAllGlobals());
+    afterEach(() => {
+        vi.unstubAllGlobals();
+        document.body.replaceChildren();
+    });
+
+    function clickLink(href: string, click: MouseEventInit = {}): void {
+        const link = document.createElement('a');
+        link.href = href;
+        link.innerHTML = '<span>Open</span>';
+        link.addEventListener('click', (event) => event.preventDefault());
+        document.body.append(link);
+        link.firstElementChild?.dispatchEvent(
+            new MouseEvent('click', { bubbles: true, cancelable: true, ...click }),
+        );
+    }
 
     it('opens the address once the actions called before are answered', async () => {
         const opening = openDocument(TASK);
@@ -71,5 +89,23 @@ describe('openDocument', () => {
         answer();
         await expect(opening).resolves.toBe(false);
         expect(location.assign).not.toHaveBeenCalled();
+    });
+
+    it('gives way to a link clicked during the wait, before the browser shows its address', async () => {
+        const opening = openDocument(TASK);
+        clickLink('/settings');
+
+        answer();
+        await expect(opening).resolves.toBe(false);
+        expect(location.assign).not.toHaveBeenCalled();
+    });
+
+    it('goes on after a second click on the same address, or a click for a new tab', async () => {
+        const opening = openDocument(TASK);
+        clickLink(TASK);
+        clickLink('/settings', { ctrlKey: true });
+
+        answer();
+        await expect(opening).resolves.toBe(true);
     });
 });
