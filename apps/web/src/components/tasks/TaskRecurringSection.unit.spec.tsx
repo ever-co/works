@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { hiddenServerError } from '@/lib/__tests__/hidden-server-error';
 
 vi.mock('next-intl', () => ({
     useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
@@ -27,7 +28,7 @@ vi.mock('@/app/actions/tasks', () => ({
 
 import { TaskRecurringSection } from './TaskRecurringSection';
 import type { Task } from '@/lib/api/tasks';
-import { setTaskRecurringAction } from '@/app/actions/tasks';
+import { clearTaskRecurringAction, setTaskRecurringAction } from '@/app/actions/tasks';
 
 function makeTask(overrides: Partial<Task> = {}): Task {
     return {
@@ -84,6 +85,24 @@ describe('TaskRecurringSection', () => {
         expect(screen.getByText('FREQ=WEEKLY;BYDAY=MO')).toBeTruthy();
         expect(screen.getByText('Europe/Berlin')).toBeTruthy();
         expect(screen.getByTestId('task-recurring-demote')).toBeTruthy();
+    });
+
+    it("shows the panel's own text when a production build hides the refusal to stop", async () => {
+        const user = userEvent.setup();
+        const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(true);
+        vi.mocked(clearTaskRecurringAction).mockRejectedValueOnce(hiddenServerError());
+        render(
+            <TaskRecurringSection
+                task={makeTask({ isRecurring: true, recurrenceRule: 'FREQ=WEEKLY;BYDAY=MO' })}
+            />,
+        );
+
+        await user.click(screen.getByTestId('task-recurring-demote'));
+
+        expect((await screen.findByRole('alert')).textContent).toBe(
+            'dashboard.tasksPage.recurring.stopError',
+        );
+        confirmSpy.mockRestore();
     });
 
     it('refuses a Daily schedule with no time of day instead of saving a time-less rule', async () => {
