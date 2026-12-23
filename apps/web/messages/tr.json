@@ -5640,6 +5640,7 @@
                     },
                     "rotate": {
                         "action": "Değiştir",
+                        "actionFor": "{name} anahtarını değiştir",
                         "title": "Entegrasyon anahtarını değiştir",
                         "description": "Yeni bir gizli anahtar, \"{name}\" için mevcut olanın yerini alır. Mevcut gizli anahtar ek süre boyunca çalışmaya devam eder, böylece diğer sistemi kesinti olmadan güncelleyebilirsiniz.",
                         "graceLabel": "Ek süre",
@@ -5659,7 +5660,8 @@
                         "title": "Entegrasyon anahtarını iptal et",
                         "description": "\"{name}\" iptal edilsin mi? Onu kullanan tüm sistemlerin bağlantısı hemen kesilir. Bu işlem geri alınamaz.",
                         "cancel": "İptal",
-                        "confirm": "İptal et"
+                        "confirm": "İptal et",
+                        "confirmFor": "{name} anahtarını iptal et"
                     },
                     "messages": {
                         "nameRequired": "Lütfen anahtar için bir ad girin",
@@ -12209,6 +12211,7 @@
                 "connected": "Bağlandı",
                 "connecting": "Bağlanıyor...",
                 "connect": "Bağla",
+                "connectProvider": "{provider} hesabını bağla",
                 "connectError": "Bağlanmada hata oluştu",
                 "managed": {
                     "title": "Ever Works Git",

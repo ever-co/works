@@ -5881,6 +5881,7 @@
                     },
                     "rotate": {
                         "action": "Renouveler",
+                        "actionFor": "Renouveler {name}",
                         "title": "Renouveler la clé d’intégration",
                         "description": "Un nouveau secret remplace le secret actuel de « {name} ». Le secret actuel continue de fonctionner pendant le délai de grâce : vous pouvez ainsi mettre à jour l’autre système sans interruption de service.",
                         "graceLabel": "Délai de grâce",
@@ -5900,7 +5901,8 @@
                         "title": "Révoquer la clé d’intégration",
                         "description": "Révoquer « {name} » ? Tous les systèmes qui l’utilisent sont immédiatement déconnectés. Cette action est irréversible.",
                         "cancel": "Annuler",
-                        "confirm": "Révoquer"
+                        "confirm": "Révoquer",
+                        "confirmFor": "Révoquer {name}"
                     },
                     "messages": {
                         "nameRequired": "Veuillez entrer un nom pour la clé",
@@ -12449,6 +12451,7 @@
                 "connected": "Connecté",
                 "connecting": "Connexion en cours...",
                 "connect": "Connecter",
+                "connectProvider": "Connecter {provider}",
                 "connectError": "Échec de la connexion",
                 "managed": {
                     "title": "Ever Works Git",

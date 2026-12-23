@@ -41,7 +41,7 @@ describeAreaStrings({
     name: 'Git account choice',
     root: 'dashboard.gitProvider',
     sameInEveryLocale: ['selector.managed.title'],
-    leafCount: 35,
+    leafCount: 36,
     numericValues: { count: 3 },
     requirePluralForms: true,
 });

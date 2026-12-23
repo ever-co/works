@@ -5640,6 +5640,7 @@
                     },
                     "rotate": {
                         "action": "轮换",
+                        "actionFor": "轮换 {name}",
                         "title": "轮换集成密钥",
                         "description": "新密钥将替换 \"{name}\" 的当前密钥。当前密钥在宽限期内仍可使用，因此您可以在不中断服务的情况下更新其他系统。",
                         "graceLabel": "宽限期",
@@ -5659,7 +5660,8 @@
                         "title": "撤销集成密钥",
                         "description": "撤销 \"{name}\"？所有使用它的系统将立即断开连接。此操作无法撤销。",
                         "cancel": "取消",
-                        "confirm": "撤销"
+                        "confirm": "撤销",
+                        "confirmFor": "撤销 {name}"
                     },
                     "messages": {
                         "nameRequired": "请输入密钥的名称",
@@ -12209,6 +12211,7 @@
                 "connected": "已连接",
                 "connecting": "连接中...",
                 "connect": "连接",
+                "connectProvider": "连接 {provider}",
                 "connectError": "连接失败",
                 "managed": {
                     "title": "Ever Works Git",

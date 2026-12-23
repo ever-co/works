@@ -5640,6 +5640,7 @@
                     },
                     "rotate": {
                         "action": "Rotacionar",
+                        "actionFor": "Rotacionar {name}",
                         "title": "Rotacionar chave de integração",
                         "description": "Um novo segredo substitui o atual de \"{name}\". O segredo atual continua funcionando durante o período de carência, para que você possa atualizar o outro sistema sem interrupção.",
                         "graceLabel": "Período de carência",
@@ -5659,7 +5660,8 @@
                         "title": "Revogar chave de integração",
                         "description": "Revogar \"{name}\"? Todos os sistemas que a usam são desconectados imediatamente. Esta ação não pode ser desfeita.",
                         "cancel": "Cancelar",
-                        "confirm": "Revogar"
+                        "confirm": "Revogar",
+                        "confirmFor": "Revogar {name}"
                     },
                     "messages": {
                         "nameRequired": "Por favor, digite um nome para a chave",
@@ -12209,6 +12211,7 @@
                 "connected": "Conectado",
                 "connecting": "Conectando...",
                 "connect": "Conectar",
+                "connectProvider": "Conectar {provider}",
                 "connectError": "Falha ao conectar",
                 "managed": {
                     "title": "Ever Works Git",

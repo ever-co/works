@@ -5881,6 +5881,7 @@
                     },
                     "rotate": {
                         "action": "החלף",
+                        "actionFor": "החלף את {name}",
                         "title": "החלפת מפתח אינטגרציה",
                         "description": "סוד חדש מחליף את הסוד הנוכחי של \"{name}\". הסוד הנוכחי ממשיך לפעול במהלך תקופת החסד, כך שתוכל לעדכן את המערכת האחרת ללא השבתה.",
                         "graceLabel": "תקופת חסד",
@@ -5900,7 +5901,8 @@
                         "title": "ביטול תוקף של מפתח אינטגרציה",
                         "description": "לבטל את התוקף של \"{name}\"? כל מערכת שמשתמשת בו תנותק מיד. פעולה זו אינה הפיכה.",
                         "cancel": "ביטול",
-                        "confirm": "בטל תוקף"
+                        "confirm": "בטל תוקף",
+                        "confirmFor": "בטל את התוקף של {name}"
                     },
                     "messages": {
                         "nameRequired": "אנא הזן שם למפתח",
@@ -12449,6 +12451,7 @@
                 "connected": "מחובר",
                 "connecting": "מתחבר...",
                 "connect": "חבר",
+                "connectProvider": "חבר את {provider}",
                 "connectError": "נכשל בחיבור",
                 "managed": {
                     "title": "Ever Works Git",

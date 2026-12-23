@@ -5640,6 +5640,7 @@
                     },
                     "rotate": {
                         "action": "Roteren",
+                        "actionFor": "{name} roteren",
                         "title": "Integratiesleutel roteren",
                         "description": "Een nieuw geheim vervangt het huidige voor \"{name}\". Het huidige geheim blijft werken tijdens de overgangsperiode, zodat je het andere systeem zonder onderbreking kunt bijwerken.",
                         "graceLabel": "Overgangsperiode",
@@ -5659,7 +5660,8 @@
                         "title": "Integratiesleutel intrekken",
                         "description": "\"{name}\" intrekken? Elk systeem dat deze sleutel gebruikt, wordt direct ontkoppeld. Dit kan niet ongedaan worden gemaakt.",
                         "cancel": "Annuleren",
-                        "confirm": "Intrekken"
+                        "confirm": "Intrekken",
+                        "confirmFor": "{name} intrekken"
                     },
                     "messages": {
                         "nameRequired": "Voer een naam in voor de sleutel",
@@ -12209,6 +12211,7 @@
                 "connected": "Verbonden",
                 "connecting": "Verbinden...",
                 "connect": "Verbinden",
+                "connectProvider": "{provider} verbinden",
                 "connectError": "Verbinding mislukt",
                 "managed": {
                     "title": "Ever Works Git",

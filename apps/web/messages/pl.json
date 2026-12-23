@@ -5640,6 +5640,7 @@
                     },
                     "rotate": {
                         "action": "Zmień",
+                        "actionFor": "Zmień {name}",
                         "title": "Zmień klucz integracji",
                         "description": "Nowy sekret zastąpi obecny dla \"{name}\". Obecny sekret działa nadal przez okres przejściowy, więc możesz zaktualizować drugi system bez przerwy w działaniu.",
                         "graceLabel": "Okres przejściowy",
@@ -5659,7 +5660,8 @@
                         "title": "Unieważnij klucz integracji",
                         "description": "Unieważnić \"{name}\"? Każdy system, który go używa, zostanie natychmiast odłączony. Tej czynności nie można cofnąć.",
                         "cancel": "Anuluj",
-                        "confirm": "Unieważnij"
+                        "confirm": "Unieważnij",
+                        "confirmFor": "Unieważnij {name}"
                     },
                     "messages": {
                         "nameRequired": "Wprowadź nazwę klucza",
@@ -12209,6 +12211,7 @@
                 "connected": "Podłączony",
                 "connecting": "Łączenie...",
                 "connect": "Podłącz",
+                "connectProvider": "Podłącz {provider}",
                 "connectError": "Nie udało się podłączyć",
                 "managed": {
                     "title": "Ever Works Git",
