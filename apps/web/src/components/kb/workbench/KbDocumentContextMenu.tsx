@@ -489,11 +489,11 @@ export function KbDocumentContextMenu({
                     await navigator.clipboard.writeText(text);
                 }
                 closeMenu();
-            } catch (err) {
-                setError(err instanceof Error ? err.message : 'Clipboard failed');
+            } catch {
+                setError(tMenu('copyFailed'));
             }
         },
-        [clipboardWrite, closeMenu],
+        [clipboardWrite, closeMenu, tMenu],
     );
 
     const onCopyPath = useCallback(() => {

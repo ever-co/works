@@ -324,6 +324,24 @@ describe('KbDocumentContextMenu', () => {
         });
     });
 
+    it("shows the page's own text when the browser refuses to copy", async () => {
+        render(
+            <KbDocumentContextMenu
+                renameEnabled
+                workId="work-1"
+                document={doc()}
+                clipboardWrite={() => Promise.reject(new Error('Write permission denied.'))}
+            >
+                <a data-testid="row">row</a>
+            </KbDocumentContextMenu>,
+        );
+        openMenu();
+        fireEvent.click(screen.getByTestId('kb-workbench-context-copy-path'));
+        expect((await screen.findByTestId('kb-workbench-context-menu-error')).textContent).toBe(
+            'copyFailed',
+        );
+    });
+
     it('copies a wikilink to the clipboard', async () => {
         const writes: string[] = [];
         render(

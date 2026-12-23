@@ -413,11 +413,11 @@ function uploadOne(args: {
             updateEntry(entryId, { status: 'uploading', progress });
         });
         xhr.addEventListener('error', () => {
-            updateEntry(entryId, { status: 'failed', error: 'Network error' });
+            updateEntry(entryId, { status: 'failed' });
             resolve();
         });
         xhr.addEventListener('abort', () => {
-            updateEntry(entryId, { status: 'failed', error: 'Upload aborted' });
+            updateEntry(entryId, { status: 'failed' });
             resolve();
         });
         xhr.addEventListener('load', () => {

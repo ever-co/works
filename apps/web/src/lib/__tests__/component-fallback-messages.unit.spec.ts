@@ -12,6 +12,7 @@ const FALLBACK_TEXTS = [
     'dashboard.tasksPage.board.transitionFailed',
     'dashboard.tasksPage.detail.postFailed',
     'dashboard.workCreation.import.repositorySelector.noDescription',
+    'dashboard.workDetail.kb.workbench.contextMenu.copyFailed',
     'dashboard.workDetail.kb.workbench.contextMenu.duplicateFailed',
     'dashboard.workDetail.kb.workbench.contextMenu.updateFailed',
     'dashboard.workDetail.kb.workbench.history.failed',

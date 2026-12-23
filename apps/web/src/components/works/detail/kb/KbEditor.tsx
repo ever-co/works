@@ -201,7 +201,7 @@ export function KbEditor({
                 setStatus('saved');
             } else {
                 setStatus('error');
-                setError(result.error ?? 'Failed to save');
+                setError(result.error ?? t('workbench.contextMenu.updateFailed'));
             }
         });
     }, [editor, doc.id, workId]);
