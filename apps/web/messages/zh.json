@@ -7899,6 +7899,7 @@
                         "emailPlaceholder": "留空以手动发送"
                     },
                     "errors": {
+                        "notPermitted": "你在此 Work 中的角色无法创建此邀请。请让该 Work 的所有者发送。",
                         "emailRequired": "电子邮件地址为必填项。",
                         "providerUsernameRequired": "所有者认领邀请需要填写提供商用户名。",
                         "failed": "邀请成员失败。请重试。"
@@ -16115,6 +16116,8 @@
                     "user_already_a_member": "此人已是该组织的成员。",
                     "invalid_email": "这看起来不是有效的电子邮件地址。",
                     "organization_has_no_tenant": "此组织尚未完成设置，因此还不能接受成员。",
+                    "seat_limit_reached": "您套餐中的所有席位都已占用。请在账单中添加席位，或移除一名成员、归档一个代理以空出席位，然后重新发送邀请。",
+                    "forbidden": "只有此组织的管理员可以邀请他人。请联系管理员发送邀请。",
                     "unknown": "无法发送邀请。请重试。",
                     "removeFailed": "无法移除该成员。请重试。",
                     "revokeFailed": "无法撤销该邀请。请重试。"

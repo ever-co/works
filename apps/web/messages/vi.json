@@ -7899,6 +7899,7 @@
                         "emailPlaceholder": "để trống để tự gửi"
                     },
                     "errors": {
+                        "notPermitted": "Vai trò của bạn trong Work này không cho phép tạo lời mời này. Hãy nhờ một chủ sở hữu của Work gửi lời mời.",
                         "emailRequired": "Địa chỉ email là bắt buộc.",
                         "providerUsernameRequired": "Lời mời nhận quyền sở hữu cần tên người dùng tại nhà cung cấp.",
                         "failed": "Không thể mời thành viên. Vui lòng thử lại."
@@ -16115,6 +16116,8 @@
                     "user_already_a_member": "Người đó đã là thành viên của tổ chức này.",
                     "invalid_email": "Đó có vẻ không phải là địa chỉ email hợp lệ.",
                     "organization_has_no_tenant": "Tổ chức này chưa được thiết lập xong nên chưa thể nhận thành viên.",
+                    "seat_limit_reached": "Tất cả chỗ trong gói của bạn đều đang được dùng. Thêm chỗ trong Thanh toán, hoặc giải phóng một chỗ bằng cách xóa một thành viên hay lưu trữ một agent, rồi gửi lại lời mời.",
+                    "forbidden": "Chỉ quản trị viên của tổ chức này mới có thể mời người khác. Hãy nhờ một quản trị viên gửi lời mời.",
                     "unknown": "Không thể gửi lời mời. Vui lòng thử lại.",
                     "removeFailed": "Không thể gỡ thành viên đó. Vui lòng thử lại.",
                     "revokeFailed": "Không thể thu hồi lời mời đó. Vui lòng thử lại."

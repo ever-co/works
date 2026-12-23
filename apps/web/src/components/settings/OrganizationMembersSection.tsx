@@ -243,5 +243,7 @@ export const INVITE_ERROR_CODES: InviteErrorCode[] = [
     'user_already_a_member',
     'invalid_email',
     'organization_has_no_tenant',
+    'seat_limit_reached',
+    'forbidden',
     'unknown',
 ];

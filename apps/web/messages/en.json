@@ -8397,6 +8397,7 @@
                         "emailPlaceholder": "leave blank to deliver manually"
                     },
                     "errors": {
+                        "notPermitted": "Your role on this Work does not let you create this invite. Ask an owner of the Work to send it.",
                         "emailRequired": "Email address is required.",
                         "providerUsernameRequired": "Provider username is required for owner-claim invitations.",
                         "failed": "Failed to invite member. Please try again."
@@ -16293,6 +16294,8 @@
                     "user_already_a_member": "That person is already a member of this organization.",
                     "invalid_email": "That does not look like a valid email address.",
                     "organization_has_no_tenant": "This organization is not fully set up yet, so it cannot accept members.",
+                    "seat_limit_reached": "Every seat on your plan is in use. Add seats in Billing, or free one by removing a member or archiving an agent, then send the invitation again.",
+                    "forbidden": "Only an admin of this organization can invite people. Ask an admin to send the invitation.",
                     "unknown": "Could not send the invitation. Please try again.",
                     "removeFailed": "Could not remove that member. Please try again.",
                     "revokeFailed": "Could not revoke that invitation. Please try again."

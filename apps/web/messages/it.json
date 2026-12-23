@@ -7899,6 +7899,7 @@
                         "emailPlaceholder": "lascia vuoto per consegna manuale"
                     },
                     "errors": {
+                        "notPermitted": "Il tuo ruolo in questo Work non ti consente di creare questo invito. Chiedi a un proprietario del Work di inviarlo.",
                         "emailRequired": "L'indirizzo email è obbligatorio.",
                         "providerUsernameRequired": "Il nome utente presso il fornitore è obbligatorio per gli inviti di rivendicazione della proprietà.",
                         "failed": "Impossibile invitare il membro. Riprova."
@@ -16115,6 +16116,8 @@
                     "user_already_a_member": "Questa persona è già membro di questa organizzazione.",
                     "invalid_email": "Non sembra un indirizzo email valido.",
                     "organization_has_no_tenant": "Questa organizzazione non è ancora configurata del tutto, quindi non può accettare membri.",
+                    "seat_limit_reached": "Tutti i posti del tuo piano sono occupati. Aggiungi posti in Fatturazione, oppure liberane uno rimuovendo un membro o archiviando un agente, poi invia di nuovo l'invito.",
+                    "forbidden": "Solo un amministratore di questa organizzazione può invitare persone. Chiedi a un amministratore di inviare l'invito.",
                     "unknown": "Impossibile inviare l'invito. Riprova.",
                     "removeFailed": "Impossibile rimuovere il membro. Riprova.",
                     "revokeFailed": "Impossibile revocare l'invito. Riprova."

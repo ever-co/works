@@ -8140,6 +8140,7 @@
                         "emailPlaceholder": "leer lassen für manuelle Übergabe"
                     },
                     "errors": {
+                        "notPermitted": "Ihre Rolle in diesem Work erlaubt diese Einladung nicht. Bitten Sie einen Eigentümer des Works, sie zu senden.",
                         "emailRequired": "E-Mail-Adresse ist erforderlich.",
                         "providerUsernameRequired": "Für Einladungen zur Eigentümerübernahme ist der Benutzername beim Anbieter erforderlich.",
                         "failed": "Fehler beim Einladen des Mitglieds. Bitte versuchen Sie es erneut."
@@ -16114,6 +16115,8 @@
                     "user_already_a_member": "Diese Person ist bereits Mitglied dieser Organisation.",
                     "invalid_email": "Das sieht nicht nach einer gültigen E-Mail-Adresse aus.",
                     "organization_has_no_tenant": "Diese Organisation ist noch nicht vollständig eingerichtet und kann daher keine Mitglieder aufnehmen.",
+                    "seat_limit_reached": "Alle Plätze Ihres Plans sind belegt. Fügen Sie unter Abrechnung Plätze hinzu oder geben Sie einen frei, indem Sie ein Mitglied entfernen oder einen Agenten archivieren, und senden Sie die Einladung dann erneut.",
+                    "forbidden": "Nur ein Admin dieser Organisation kann Personen einladen. Bitten Sie einen Admin, die Einladung zu senden.",
                     "unknown": "Die Einladung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
                     "removeFailed": "Das Mitglied konnte nicht entfernt werden. Bitte versuchen Sie es erneut.",
                     "revokeFailed": "Die Einladung konnte nicht widerrufen werden. Bitte versuchen Sie es erneut."

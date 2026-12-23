@@ -8140,6 +8140,7 @@
                         "emailPlaceholder": "laisser vide pour remise manuelle"
                     },
                     "errors": {
+                        "notPermitted": "Votre rôle dans ce Work ne vous permet pas de créer cette invitation. Demandez à un propriétaire du Work de l'envoyer.",
                         "emailRequired": "L'adresse e-mail est requise.",
                         "providerUsernameRequired": "Le nom d'utilisateur chez le fournisseur est requis pour les invitations de réclamation de propriété.",
                         "failed": "Échec de l'invitation du membre. Veuillez réessayer."
@@ -16114,6 +16115,8 @@
                     "user_already_a_member": "Cette personne est déjà membre de cette organisation.",
                     "invalid_email": "Cette adresse e-mail ne semble pas valide.",
                     "organization_has_no_tenant": "Cette organisation n'est pas encore entièrement configurée ; elle ne peut donc pas accueillir de membres.",
+                    "seat_limit_reached": "Tous les sièges de votre plan sont utilisés. Ajoutez des sièges dans Facturation, ou libérez-en un en retirant un membre ou en archivant un agent, puis renvoyez l'invitation.",
+                    "forbidden": "Seul un administrateur de cette organisation peut inviter des personnes. Demandez à un administrateur d'envoyer l'invitation.",
                     "unknown": "Impossible d'envoyer l'invitation. Veuillez réessayer.",
                     "removeFailed": "Impossible de retirer ce membre. Veuillez réessayer.",
                     "revokeFailed": "Impossible de révoquer cette invitation. Veuillez réessayer."
