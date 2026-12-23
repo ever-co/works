@@ -12,18 +12,6 @@ import { useCallback, useRef } from 'react';
  * a different chip.
  */
 
-/**
- * Turns a typewriter placeholder example (`e.g. "Directory of …"`) into
- * submittable prompt text. Seeding from the placeholder lists keeps the
- * example and the seed from drifting apart.
- */
-export function seedFromExample(example: string): string {
-    return example
-        .replace(/^\s*e\.g\.\s*/i, '')
-        .replace(/^"|"$/g, '')
-        .trim();
-}
-
 export interface PromptSeedOptions {
     /** Current composer value (the surface owns the state). */
     readonly value: string;

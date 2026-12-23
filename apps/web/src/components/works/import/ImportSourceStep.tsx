@@ -144,7 +144,7 @@ export function ImportSourceStep({
                     size="lg"
                     fullWidth
                 >
-                    <ArrowRight className="w-5 h-5" />
+                    <ArrowRight className="w-5 h-5 rtl:rotate-180" />
                     {t('analyzeButton')}
                 </Button>
                 <Button

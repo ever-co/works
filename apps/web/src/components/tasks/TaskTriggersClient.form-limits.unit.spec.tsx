@@ -105,3 +105,13 @@ describe('TaskTriggersClient: the head on a narrow screen', () => {
         expect(buttons?.parentElement).toHaveClass('flex-wrap');
     });
 });
+
+describe('TaskTriggersClient without a Trigger', () => {
+    it('keeps the text off the border of its box', () => {
+        render(
+            <TaskTriggersClient initialTriggers={[]} agents={[]} apiBaseUrl="https://api.test" />,
+        );
+
+        expect(screen.getByText('empty')).toHaveClass('border-dashed', 'px-4');
+    });
+});

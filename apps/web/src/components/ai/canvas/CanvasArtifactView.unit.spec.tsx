@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render as renderPlain, screen } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import { localeMessages } from '@/lib/__tests__/locale-messages';
 
 // Avoid pulling ChatMarkdown's markdown stack into the test.
 vi.mock('../ChatMarkdown', () => ({
@@ -14,6 +16,14 @@ import type {
     KanbanArtifact,
     ComponentArtifact,
 } from './types';
+
+function render(card: React.ReactNode, locale = 'en') {
+    return renderPlain(
+        <NextIntlClientProvider locale={locale} messages={localeMessages(locale)}>
+            {card}
+        </NextIntlClientProvider>,
+    );
+}
 
 describe('CanvasArtifactView', () => {
     it('renders a table with headers and cells', () => {
@@ -247,7 +257,7 @@ describe('CanvasArtifactView', () => {
 
         it('degrades visibly on a malformed question payload instead of crashing', () => {
             render(<CanvasArtifactView artifact={hitl('hitl_question', { kind: 'nope' })} />);
-            expect(screen.getByText('Unreadable question payload')).toBeTruthy();
+            expect(screen.getByText('This question cannot be shown')).toBeTruthy();
         });
 
         it('renders an approval answer with its note', () => {
@@ -281,7 +291,50 @@ describe('CanvasArtifactView', () => {
 
         it('degrades visibly on a malformed answer payload', () => {
             render(<CanvasArtifactView artifact={hitl('hitl_answer', { kind: 'confirm' })} />);
-            expect(screen.getByText('Unreadable answer payload')).toBeTruthy();
+            expect(screen.getByText('This answer cannot be shown')).toBeTruthy();
+        });
+    });
+
+    describe('in the language of the page', () => {
+        const table: TableArtifact = {
+            id: 't',
+            kind: 'table',
+            title: 'T',
+            columns: [{ key: 'ok', label: 'OK' }],
+            rows: [{ ok: true }, { ok: false }],
+        };
+        const component = (key: ComponentArtifact['component'], props = {}): ComponentArtifact => ({
+            id: 'c',
+            kind: 'component',
+            title: 'C',
+            component: key,
+            props,
+        });
+
+        it('writes yes and no', () => {
+            render(<CanvasArtifactView artifact={table} />, 'de');
+            expect(screen.getByText('Ja')).toBeTruthy();
+            expect(screen.getByText('Nein')).toBeTruthy();
+        });
+
+        it('says when there is nothing to show', () => {
+            render(<CanvasArtifactView artifact={{ ...table, rows: [] }} />, 'de');
+            expect(screen.getByText('Keine Zeilen')).toBeTruthy();
+            render(<CanvasArtifactView artifact={component('gallery')} />, 'de');
+            expect(screen.getByText('Keine Bilder')).toBeTruthy();
+        });
+
+        it('explains how a question can be answered and keeps the words of the agent', () => {
+            const question = { id: 'q1', kind: 'confirm', prompt: 'Force-push the branch?' };
+            render(<CanvasArtifactView artifact={component('hitl_question', question)} />, 'de');
+            expect(screen.getByText('Ja')).toBeTruthy();
+            expect(screen.getByText('Force-push the branch? (Ja/Nein)')).toBeTruthy();
+        });
+
+        it('names the decision in an answer', () => {
+            const answer = { questionId: 'q3', kind: 'approval', decision: 'approved' };
+            render(<CanvasArtifactView artifact={component('hitl_answer', answer)} />, 'de');
+            expect(screen.getByText('Genehmigt')).toBeTruthy();
         });
     });
 });

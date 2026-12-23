@@ -290,7 +290,7 @@ export function ScheduleRowMenu({
                         <DropdownMenuSeparator />
                         <DropdownMenuItem asChild className="gap-2 text-xs">
                             <Link href={schedule.ownerLink} data-testid="schedule-owner-entry">
-                                <ArrowUpRight className="h-3.5 w-3.5" />
+                                <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
                                 {t(`actions.${ownerEntryKey(schedule)}`)}
                             </Link>
                         </DropdownMenuItem>

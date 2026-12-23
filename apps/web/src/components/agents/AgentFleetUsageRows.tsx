@@ -7,7 +7,7 @@ import { getFleetUsageAction } from '@/app/actions/fleet/usage';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { UsagePayerNote } from '@/components/fleet/usage/UsagePayerNote';
-import { usageMoney } from '@/components/fleet/usage/usage.shared';
+import { usageCount, usageMoney } from '@/components/fleet/usage/usage.shared';
 
 /**
  * Usage & cost on the fleet (FL-20 P2, spec FR-14, FR-15, §5.5) — the Agent
@@ -83,7 +83,7 @@ export function AgentFleetUsageRows({ agentId }: { agentId: string }) {
                             <span>
                                 {t('row', {
                                     cost: usageMoney(line.costCents, locale) ?? t('tokensOnly'),
-                                    requests: line.requests,
+                                    requests: usageCount(line.requests, locale),
                                 })}
                             </span>
                         </li>

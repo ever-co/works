@@ -791,7 +791,7 @@ export function ComparisonsPageClient({
 
             {/* Comparisons list */}
             {comparisons.length === 0 ? (
-                <div className="text-center py-12 rounded-lg border border-dashed border-border dark:border-border-dark">
+                <div className="text-center px-4 py-12 rounded-lg border border-dashed border-border dark:border-border-dark">
                     <svg
                         className="mx-auto h-12 w-12 text-text-secondary dark:text-text-secondary-dark"
                         fill="none"
@@ -933,7 +933,7 @@ export function ComparisonsPageClient({
                             onClick={() => setCurrentPage((p) => p - 1)}
                             disabled={currentPage <= 1}
                         >
-                            <ChevronLeft className="w-4 h-4" />
+                            <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
                         </Button>
                         <span className="text-sm text-text-secondary dark:text-text-secondary-dark">
                             <bdi dir="ltr">
@@ -946,7 +946,7 @@ export function ComparisonsPageClient({
                             onClick={() => setCurrentPage((p) => p + 1)}
                             disabled={currentPage >= totalPages}
                         >
-                            <ChevronRight className="w-4 h-4" />
+                            <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                         </Button>
                     </div>
                 </div>

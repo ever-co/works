@@ -2,6 +2,9 @@ import 'server-only';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { tool } from 'ai';
+import { hasLocale, type Locale } from 'next-intl';
+import { getMessages } from 'next-intl/server';
+import { LOCALES } from '@/lib/constants';
 import { callApi } from './generated/api-call';
 import {
     toArray,
@@ -11,6 +14,12 @@ import {
     boardArtifact,
     countStat,
 } from './reports-aggregate';
+import {
+    createReportTexts,
+    type ReportLabel,
+    type ReportSubject,
+    type ReportTexts,
+} from './report-texts';
 import type { CanvasArtifact } from '@/components/ai/canvas/types';
 
 /**
@@ -28,18 +37,71 @@ type ReportResult = { artifact: CanvasArtifact } | { error: string };
 
 interface ReportDef {
     id: string;
+    /** English, for the model that picks the report. The card takes its words from `texts`. */
     title: string;
     description: string;
     needsWorkId?: boolean;
-    run: (args: { workId?: string }) => Promise<ReportResult>;
+    run: (args: { workId?: string; texts: ReportTexts }) => Promise<ReportResult>;
 }
+
+/** The lists a report can read, with what each of them holds. */
+const SUBJECTS = {
+    '/api/tasks': 'tasks',
+    '/api/agents': 'agents',
+    '/api/me/missions': 'missions',
+    '/api/me/work-proposals': 'ideas',
+    '/api/works': 'works',
+    '/api/skills': 'skills',
+    '/api/skills/catalog': 'catalogSkills',
+    '/api/notifications': 'notifications',
+    '/api/notification-channels': 'channels',
+    '/api/webhooks': 'webhooks',
+    '/api/webhooks/deliveries': 'deliveries',
+    '/api/plugins': 'plugins',
+    '/api/organizations': 'organizations',
+    '/api/templates': 'templates',
+    '/api/conversations': 'conversations',
+    '/api/activity-log': 'activity',
+    '/api/auth/api-keys': 'apiKeys',
+    '/api/email/addresses': 'emailAddresses',
+    '/api/email/messages': 'emailMessages',
+    '/api/works/{workId}/members': 'members',
+    '/api/works/{id}/items': 'items',
+    '/api/works/{id}/comparisons': 'comparisons',
+    '/api/works/{id}/kb/documents': 'kbDocuments',
+    '/api/works/{id}/kb/tags': 'kbTags',
+    '/api/deploy/works/{id}/domains': 'domains',
+    '/api/deploy/works/{id}/deployments': 'deployments',
+} as const satisfies Record<string, ReportSubject>;
+
+type ReportPath = keyof typeof SUBJECTS;
+
+/** Figures of the API that have a name of their own on the cards. */
+const FIGURE_LABELS: Record<string, ReportLabel> = {
+    items: 'items',
+    categories: 'categories',
+    tags: 'tags',
+    comparisons: 'comparisons',
+    currentSpendCents: 'currentSpend',
+    capCents: 'cap',
+    percentUsed: 'percentUsed',
+    currency: 'currency',
+    periodStart: 'periodStart',
+    periodEnd: 'periodEnd',
+};
 
 // ── helpers ──────────────────────────────────────────────────────
 // Pure aggregation helpers live in ./reports-aggregate (unit-tested).
 // fetchArray is the one helper that does I/O, so it stays here.
 
+function figureLabel(texts: ReportTexts, key: string): string {
+    if (Object.hasOwn(FIGURE_LABELS, key)) return texts.label(FIGURE_LABELS[key]);
+    return labelize(key.replace(/cents/i, ''));
+}
+
 async function fetchArray(
-    path: string,
+    texts: ReportTexts,
+    path: ReportPath,
     workId?: string,
 ): Promise<Record<string, unknown>[] | { error: string }> {
     const res = await callApi({
@@ -47,7 +109,7 @@ async function fetchArray(
         path,
         pathParams: workId ? { workId } : undefined,
     });
-    if (!res.success) return { error: res.error ?? 'Request failed' };
+    if (!res.success) return { error: res.error ?? texts.problem('failed') };
     return toArray(res.data);
 }
 
@@ -58,50 +120,50 @@ const REPORTS: ReportDef[] = [
         id: 'tasks_by_status',
         title: 'Tasks by status',
         description: 'Bar chart of your tasks grouped by status.',
-        run: async () => {
-            const rows = await fetchArray('/api/tasks');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/tasks');
             if ('error' in rows) return rows;
-            return { artifact: groupCountChart('Tasks by status', rows, 'status', 'bar') };
+            return { artifact: groupCountChart(texts, 'tasks', rows, 'status', 'bar') };
         },
     },
     {
         id: 'tasks_by_priority',
         title: 'Tasks by priority',
         description: 'Pie chart of your tasks grouped by priority.',
-        run: async () => {
-            const rows = await fetchArray('/api/tasks');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/tasks');
             if ('error' in rows) return rows;
-            return { artifact: groupCountChart('Tasks by priority', rows, 'priority', 'pie') };
+            return { artifact: groupCountChart(texts, 'tasks', rows, 'priority', 'pie') };
         },
     },
     {
         id: 'tasks_board',
         title: 'Tasks kanban board',
         description: 'Kanban board of your tasks grouped into status columns.',
-        run: async () => {
-            const rows = await fetchArray('/api/tasks');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/tasks');
             if ('error' in rows) return rows;
-            return { artifact: boardArtifact('Tasks board', rows, 'status') };
+            return { artifact: boardArtifact(texts, 'tasks', rows, 'status') };
         },
     },
     {
         id: 'agents_by_status',
         title: 'Agents by status',
         description: 'Bar chart of your agents grouped by status.',
-        run: async () => {
-            const rows = await fetchArray('/api/agents');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/agents');
             if ('error' in rows) return rows;
-            return { artifact: groupCountChart('Agents by status', rows, 'status', 'bar') };
+            return { artifact: groupCountChart(texts, 'agents', rows, 'status', 'bar') };
         },
     },
     {
         id: 'missions_by_status',
         title: 'Missions by status',
         description: 'Bar chart of your missions grouped by status.',
-        run: async () => {
-            const rows = await fetchArray('/api/me/missions');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/me/missions');
             if ('error' in rows) return rows;
-            return { artifact: groupCountChart('Missions by status', rows, 'status', 'bar') };
+            return { artifact: groupCountChart(texts, 'missions', rows, 'status', 'bar') };
         },
     },
     {
@@ -109,24 +171,24 @@ const REPORTS: ReportDef[] = [
         title: 'Work spend over time',
         description: 'Daily spend trend for a work (area chart). Needs a workId.',
         needsWorkId: true,
-        run: async ({ workId }) => {
+        run: async ({ workId, texts }) => {
             const res = await callApi({
                 method: 'GET',
                 path: '/api/works/{workId}/usage/trend',
                 pathParams: { workId: workId! },
                 query: { granularity: 'day' },
             });
-            if (!res.success) return { error: res.error ?? 'Request failed' };
+            if (!res.success) return { error: res.error ?? texts.problem('failed') };
             const buckets = ((res.data as { buckets?: Array<{ day: string; costCents: number }> })
                 ?.buckets ?? []) as Array<{ day: string; costCents: number }>;
             return {
                 artifact: {
                     id: randomUUID(),
                     kind: 'chart',
-                    title: 'Spend over time',
+                    title: texts.title('spend', 'overTime'),
                     chartType: 'area',
                     xKey: 'day',
-                    series: [{ key: 'spend', label: 'Spend ($)' }],
+                    series: [{ key: 'spend', label: texts.label('spend') }],
                     data: buckets.map((b) => ({ day: b.day, spend: money(b.costCents) })),
                 },
             };
@@ -137,13 +199,13 @@ const REPORTS: ReportDef[] = [
         title: 'Work spend by plugin',
         description: 'Bar chart of a work’s spend per plugin. Needs a workId.',
         needsWorkId: true,
-        run: async ({ workId }) => {
+        run: async ({ workId, texts }) => {
             const res = await callApi({
                 method: 'GET',
                 path: '/api/works/{workId}/usage/summary',
                 pathParams: { workId: workId! },
             });
-            if (!res.success) return { error: res.error ?? 'Request failed' };
+            if (!res.success) return { error: res.error ?? texts.problem('failed') };
             const perPlugin = ((
                 res.data as { perPlugin?: Array<{ pluginId: string; costCents: number }> }
             )?.perPlugin ?? []) as Array<{ pluginId: string; costCents: number }>;
@@ -151,10 +213,10 @@ const REPORTS: ReportDef[] = [
                 artifact: {
                     id: randomUUID(),
                     kind: 'chart',
-                    title: 'Spend by plugin',
+                    title: texts.titleBy('spend', 'plugin'),
                     chartType: 'bar',
                     xKey: 'plugin',
-                    series: [{ key: 'spend', label: 'Spend ($)' }],
+                    series: [{ key: 'spend', label: texts.label('spend') }],
                     data: perPlugin.map((p) => ({ plugin: p.pluginId, spend: money(p.costCents) })),
                 },
             };
@@ -165,35 +227,38 @@ const REPORTS: ReportDef[] = [
         title: 'Work usage overview',
         description: 'Stat tiles summarising a work’s current-period spend. Needs a workId.',
         needsWorkId: true,
-        run: async ({ workId }) => {
+        run: async ({ workId, texts }) => {
             const res = await callApi({
                 method: 'GET',
                 path: '/api/works/{workId}/usage/summary',
                 pathParams: { workId: workId! },
             });
-            if (!res.success) return { error: res.error ?? 'Request failed' };
+            if (!res.success) return { error: res.error ?? texts.problem('failed') };
             const s = res.data as {
                 totalSpendCents?: number;
-                periodLabel?: string;
+                periodStart?: string;
                 perPlugin?: unknown[];
                 globalBudget?: { percentUsed?: number } | null;
             };
             const stats: Array<{ label: string; value: string | number; hint?: string }> = [
-                { label: 'Total spend', value: `$${money(s.totalSpendCents).toFixed(2)}` },
-                { label: 'Period', value: s.periodLabel ?? '—' },
                 {
-                    label: 'Plugins billed',
+                    label: texts.label('totalSpend'),
+                    value: `$${money(s.totalSpendCents).toFixed(2)}`,
+                },
+                { label: texts.label('period'), value: texts.month(s.periodStart) },
+                {
+                    label: texts.label('pluginsBilled'),
                     value: Array.isArray(s.perPlugin) ? s.perPlugin.length : 0,
                 },
             ];
             if (s.globalBudget && typeof s.globalBudget.percentUsed === 'number') {
                 stats.push({
-                    label: 'Budget used',
+                    label: texts.label('budgetUsed'),
                     value: `${Math.round(s.globalBudget.percentUsed)}%`,
                 });
             }
             return {
-                artifact: { id: randomUUID(), kind: 'stat', title: 'Usage overview', stats },
+                artifact: { id: randomUUID(), kind: 'stat', title: texts.usageOverview, stats },
             };
         },
     },
@@ -201,28 +266,28 @@ const REPORTS: ReportDef[] = [
         id: 'account_spend_overview',
         title: 'Account spend overview',
         description: 'Stat tiles summarising your total spend and cap across all works.',
-        run: async () => {
+        run: async ({ texts }) => {
             const res = await callApi({ method: 'GET', path: '/api/me/usage/account-wide' });
-            if (!res.success) return { error: res.error ?? 'Request failed' };
+            if (!res.success) return { error: res.error ?? texts.problem('failed') };
             const obj = (res.data ?? {}) as Record<string, unknown>;
             const stats: Array<{ label: string; value: string | number; hint?: string }> = [];
             for (const [key, value] of Object.entries(obj)) {
                 if (typeof value === 'number') {
                     const isCents = /cents/i.test(key);
                     stats.push({
-                        label: labelize(key.replace(/cents/i, '')),
+                        label: figureLabel(texts, key),
                         value: isCents ? `$${money(value).toFixed(2)}` : value,
                     });
                 } else if (typeof value === 'string' && value.length < 40) {
-                    stats.push({ label: labelize(key), value });
+                    stats.push({ label: figureLabel(texts, key), value });
                 }
             }
-            if (!stats.length) return { error: 'No account usage figures available.' };
+            if (!stats.length) return { error: texts.problem('noData') };
             return {
                 artifact: {
                     id: randomUUID(),
                     kind: 'stat',
-                    title: 'Account spend',
+                    title: texts.accountSpend,
                     stats: stats.slice(0, 6),
                 },
             };
@@ -234,61 +299,61 @@ const REPORTS: ReportDef[] = [
         id: 'works_by_status',
         title: 'Works by status',
         description: 'Bar chart of your works grouped by status.',
-        run: async () => {
-            const rows = await fetchArray('/api/works');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/works');
             if ('error' in rows) return rows;
-            return { artifact: groupCountChart('Works by status', rows, 'status', 'bar') };
+            return { artifact: groupCountChart(texts, 'works', rows, 'status', 'bar') };
         },
     },
     {
         id: 'ideas_by_status',
         title: 'Ideas by status',
         description: 'Bar chart of your ideas (work proposals) grouped by status.',
-        run: async () => {
-            const rows = await fetchArray('/api/me/work-proposals');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/me/work-proposals');
             if ('error' in rows) return rows;
-            return { artifact: groupCountChart('Ideas by status', rows, 'status', 'bar') };
+            return { artifact: groupCountChart(texts, 'ideas', rows, 'status', 'bar') };
         },
     },
     {
         id: 'agents_board',
         title: 'Agents kanban board',
         description: 'Kanban board of your agents grouped into status columns.',
-        run: async () => {
-            const rows = await fetchArray('/api/agents');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/agents');
             if ('error' in rows) return rows;
-            return { artifact: boardArtifact('Agents board', rows, 'status') };
+            return { artifact: boardArtifact(texts, 'agents', rows, 'status') };
         },
     },
     {
         id: 'missions_board',
         title: 'Missions kanban board',
         description: 'Kanban board of your missions grouped into status columns.',
-        run: async () => {
-            const rows = await fetchArray('/api/me/missions');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/me/missions');
             if ('error' in rows) return rows;
-            return { artifact: boardArtifact('Missions board', rows, 'status') };
+            return { artifact: boardArtifact(texts, 'missions', rows, 'status') };
         },
     },
     {
         id: 'notifications_by_type',
         title: 'Notifications by type',
         description: 'Bar chart of your notifications grouped by type.',
-        run: async () => {
-            const rows = await fetchArray('/api/notifications');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/notifications');
             if ('error' in rows) return rows;
-            return { artifact: groupCountChart('Notifications by type', rows, 'type', 'bar') };
+            return { artifact: groupCountChart(texts, 'notifications', rows, 'type', 'bar') };
         },
     },
     {
         id: 'webhook_deliveries_by_status',
         title: 'Webhook deliveries by status',
         description: 'Bar chart of recent webhook deliveries grouped by status.',
-        run: async () => {
-            const rows = await fetchArray('/api/webhooks/deliveries');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/webhooks/deliveries');
             if ('error' in rows) return rows;
             return {
-                artifact: groupCountChart('Webhook deliveries by status', rows, 'status', 'bar'),
+                artifact: groupCountChart(texts, 'deliveries', rows, 'status', 'bar'),
             };
         },
     },
@@ -296,20 +361,20 @@ const REPORTS: ReportDef[] = [
         id: 'skills_count',
         title: 'Skills total',
         description: 'How many skills you have.',
-        run: async () => {
-            const rows = await fetchArray('/api/skills');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/skills');
             if ('error' in rows) return rows;
-            return { artifact: countStat('Skills', rows, 'Skills') };
+            return { artifact: countStat(texts, 'skills', rows) };
         },
     },
     {
         id: 'api_keys_count',
         title: 'API keys total',
         description: 'How many API keys you have.',
-        run: async () => {
-            const rows = await fetchArray('/api/auth/api-keys');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/auth/api-keys');
             if ('error' in rows) return rows;
-            return { artifact: countStat('API keys', rows, 'API keys') };
+            return { artifact: countStat(texts, 'apiKeys', rows) };
         },
     },
     {
@@ -317,10 +382,10 @@ const REPORTS: ReportDef[] = [
         title: 'Work members by role',
         description: 'Bar chart of a work’s members grouped by role. Needs a workId.',
         needsWorkId: true,
-        run: async ({ workId }) => {
-            const rows = await fetchArray('/api/works/{workId}/members', workId);
+        run: async ({ workId, texts }) => {
+            const rows = await fetchArray(texts, '/api/works/{workId}/members', workId);
             if ('error' in rows) return rows;
-            return { artifact: groupCountChart('Members by role', rows, 'role', 'bar') };
+            return { artifact: groupCountChart(texts, 'members', rows, 'role', 'bar') };
         },
     },
     {
@@ -329,13 +394,13 @@ const REPORTS: ReportDef[] = [
         description:
             'Line chart of new items generated per day for a work, from its generation history. Needs a workId.',
         needsWorkId: true,
-        run: async ({ workId }) => {
+        run: async ({ workId, texts }) => {
             const res = await callApi({
                 method: 'GET',
                 path: '/api/works/{id}/history',
                 pathParams: { id: workId! },
             });
-            if (!res.success) return { error: res.error ?? 'Request failed' };
+            if (!res.success) return { error: res.error ?? texts.problem('failed') };
             const history = toArray(res.data) as Array<{
                 createdAt?: string;
                 newItemsCount?: number;
@@ -349,17 +414,17 @@ const REPORTS: ReportDef[] = [
             const data = [...perDay.entries()]
                 .sort((a, b) => a[0].localeCompare(b[0]))
                 .map(([day, items]) => ({ day, items }));
-            if (!data.length) return { error: 'No generation history yet for this work.' };
+            if (!data.length) return { error: texts.problem('noData') };
             return {
                 artifact: {
                     id: randomUUID(),
                     kind: 'chart',
-                    title: 'Items generated per day',
+                    title: texts.title('items', 'generatedPerDay'),
                     chartType: 'line',
                     xKey: 'day',
-                    series: [{ key: 'items', label: 'New items' }],
+                    series: [{ key: 'items', label: texts.label('newItems') }],
                     data,
-                    description: `${history.length} generation run(s).`,
+                    description: texts.runs(history.length),
                 },
             };
         },
@@ -368,8 +433,8 @@ const REPORTS: ReportDef[] = [
         id: 'activity_per_day',
         title: 'Activity per day',
         description: 'Line chart of how many activity-log events occurred per day (recent).',
-        run: async () => {
-            const rows = await fetchArray('/api/activity-log');
+        run: async ({ texts }) => {
+            const rows = await fetchArray(texts, '/api/activity-log');
             if ('error' in rows) return rows;
             const perDay = new Map<string, number>();
             for (const row of rows) {
@@ -383,15 +448,15 @@ const REPORTS: ReportDef[] = [
             const data = [...perDay.entries()]
                 .sort((a, b) => a[0].localeCompare(b[0]))
                 .map(([day, count]) => ({ day, count }));
-            if (!data.length) return { error: 'No activity to chart.' };
+            if (!data.length) return { error: texts.problem('noData') };
             return {
                 artifact: {
                     id: randomUUID(),
                     kind: 'chart',
-                    title: 'Activity per day',
+                    title: texts.title('activity', 'perDay'),
                     chartType: 'line',
                     xKey: 'day',
-                    series: [{ key: 'count', label: 'Events' }],
+                    series: [{ key: 'count', label: texts.label('events') }],
                     data,
                 },
             };
@@ -402,24 +467,25 @@ const REPORTS: ReportDef[] = [
         title: 'Work item overview',
         description: 'Stat tiles summarising a work’s item counts by status. Needs a workId.',
         needsWorkId: true,
-        run: async ({ workId }) => {
+        run: async ({ workId, texts }) => {
             const res = await callApi({
                 method: 'GET',
                 path: '/api/works/{id}/count',
                 pathParams: { id: workId! },
             });
-            if (!res.success) return { error: res.error ?? 'Request failed' };
+            if (!res.success) return { error: res.error ?? texts.problem('failed') };
             const obj = (res.data ?? {}) as Record<string, unknown>;
             const stats: Array<{ label: string; value: string | number }> = [];
             for (const [key, value] of Object.entries(obj)) {
-                if (typeof value === 'number') stats.push({ label: labelize(key), value });
+                if (typeof value === 'number')
+                    stats.push({ label: figureLabel(texts, key), value });
             }
-            if (!stats.length) return { error: 'No item counts available for this work.' };
+            if (!stats.length) return { error: texts.problem('noData') };
             return {
                 artifact: {
                     id: randomUUID(),
                     kind: 'stat',
-                    title: 'Work items',
+                    title: texts.title('items', 'total'),
                     stats: stats.slice(0, 6),
                 },
             };
@@ -437,7 +503,7 @@ function groupReport(
     id: string,
     title: string,
     description: string,
-    path: string,
+    path: ReportPath,
     field: string,
     viz: 'bar' | 'pie',
     scope?: ReportScope,
@@ -447,14 +513,16 @@ function groupReport(
         title,
         description,
         needsWorkId: !!scope,
-        run: async ({ workId }) => {
+        run: async ({ workId, texts }) => {
             const res = await callApi({
                 method: 'GET',
                 path,
                 pathParams: scope ? { [scope]: workId! } : undefined,
             });
-            if (!res.success) return { error: res.error ?? 'Request failed' };
-            return { artifact: groupCountChart(title, toArray(res.data), field, viz) };
+            if (!res.success) return { error: res.error ?? texts.problem('failed') };
+            return {
+                artifact: groupCountChart(texts, SUBJECTS[path], toArray(res.data), field, viz),
+            };
         },
     };
 }
@@ -463,8 +531,7 @@ function countReport(
     id: string,
     title: string,
     description: string,
-    path: string,
-    label: string,
+    path: ReportPath,
     scope?: ReportScope,
 ): ReportDef {
     return {
@@ -472,25 +539,25 @@ function countReport(
         title,
         description,
         needsWorkId: !!scope,
-        run: async ({ workId }) => {
+        run: async ({ workId, texts }) => {
             const res = await callApi({
                 method: 'GET',
                 path,
                 pathParams: scope ? { [scope]: workId! } : undefined,
             });
-            if (!res.success) return { error: res.error ?? 'Request failed' };
-            return { artifact: countStat(title, toArray(res.data), label) };
+            if (!res.success) return { error: res.error ?? texts.problem('failed') };
+            return { artifact: countStat(texts, SUBJECTS[path], toArray(res.data)) };
         },
     };
 }
 
-/** Per-day count trend (line chart) from a list endpoint's date field. */
+/** Per-day count trend (line chart) of the rows a list endpoint created. */
 function timeseriesReport(
     id: string,
     title: string,
     description: string,
-    path: string,
-    dateField: string,
+    path: ReportPath,
+    how: 'perDay' | 'createdPerDay',
     scope?: ReportScope,
 ): ReportDef {
     return {
@@ -498,31 +565,31 @@ function timeseriesReport(
         title,
         description,
         needsWorkId: !!scope,
-        run: async ({ workId }) => {
+        run: async ({ workId, texts }) => {
             const res = await callApi({
                 method: 'GET',
                 path,
                 pathParams: scope ? { [scope]: workId! } : undefined,
             });
-            if (!res.success) return { error: res.error ?? 'Request failed' };
+            if (!res.success) return { error: res.error ?? texts.problem('failed') };
             const perDay = new Map<string, number>();
             for (const row of toArray(res.data)) {
-                const day = String(row[dateField] ?? '').slice(0, 10);
+                const day = String(row.createdAt ?? '').slice(0, 10);
                 if (!day) continue;
                 perDay.set(day, (perDay.get(day) ?? 0) + 1);
             }
             const data = [...perDay.entries()]
                 .sort((a, b) => a[0].localeCompare(b[0]))
                 .map(([day, count]) => ({ day, count }));
-            if (!data.length) return { error: 'No dated records to chart.' };
+            if (!data.length) return { error: texts.problem('noData') };
             return {
                 artifact: {
                     id: randomUUID(),
                     kind: 'chart',
-                    title,
+                    title: texts.title(SUBJECTS[path], how),
                     chartType: 'line',
                     xKey: 'day',
-                    series: [{ key: 'count', label: 'Count' }],
+                    series: [{ key: 'count', label: texts.label('count') }],
                     data,
                 },
             };
@@ -674,62 +741,44 @@ REPORTS.push(
         'id',
     ),
     // count stats
-    countReport('tasks_count', 'Tasks total', 'How many tasks you have.', '/api/tasks', 'Tasks'),
-    countReport(
-        'agents_count',
-        'Agents total',
-        'How many agents you have.',
-        '/api/agents',
-        'Agents',
-    ),
+    countReport('tasks_count', 'Tasks total', 'How many tasks you have.', '/api/tasks'),
+    countReport('agents_count', 'Agents total', 'How many agents you have.', '/api/agents'),
     countReport(
         'missions_count',
         'Missions total',
         'How many missions you have.',
         '/api/me/missions',
-        'Missions',
     ),
     countReport(
         'ideas_count',
         'Ideas total',
         'How many ideas (work proposals) you have.',
         '/api/me/work-proposals',
-        'Ideas',
     ),
-    countReport(
-        'webhooks_count',
-        'Webhooks total',
-        'How many webhooks you have.',
-        '/api/webhooks',
-        'Webhooks',
-    ),
+    countReport('webhooks_count', 'Webhooks total', 'How many webhooks you have.', '/api/webhooks'),
     countReport(
         'organizations_count',
         'Organizations total',
         'How many organizations you have.',
         '/api/organizations',
-        'Organizations',
     ),
     countReport(
         'notification_channels_count',
         'Notification channels total',
         'How many notification channels you have.',
         '/api/notification-channels',
-        'Channels',
     ),
     countReport(
         'templates_count',
         'Templates total',
         'How many website templates are available.',
         '/api/templates',
-        'Templates',
     ),
     countReport(
         'comparisons_count',
         'Comparisons total',
         'How many comparisons a work has. Needs a workId.',
         '/api/works/{id}/comparisons',
-        'Comparisons',
         'id',
     ),
     countReport(
@@ -737,7 +786,6 @@ REPORTS.push(
         'Deployments total',
         'How many deployments a work has. Needs a workId.',
         '/api/deploy/works/{id}/deployments',
-        'Deployments',
         'id',
     ),
     countReport(
@@ -745,7 +793,6 @@ REPORTS.push(
         'KB documents total',
         'How many KB documents a work has. Needs a workId.',
         '/api/works/{id}/kb/documents',
-        'Documents',
         'id',
     ),
     countReport(
@@ -753,7 +800,6 @@ REPORTS.push(
         'KB tags total',
         'How many KB tags a work has. Needs a workId.',
         '/api/works/{id}/kb/tags',
-        'Tags',
         'id',
     ),
     countReport(
@@ -761,7 +807,6 @@ REPORTS.push(
         'Members total',
         'How many members a work has. Needs a workId.',
         '/api/works/{workId}/members',
-        'Members',
         'workId',
     ),
 );
@@ -839,35 +884,30 @@ REPORTS.push(
         'Conversations total',
         'How many chat conversations you have.',
         '/api/conversations',
-        'Conversations',
     ),
     countReport(
         'email_addresses_count',
         'Email addresses total',
         'How many email addresses you have configured.',
         '/api/email/addresses',
-        'Addresses',
     ),
     countReport(
         'email_messages_count',
         'Email messages total',
         'How many email messages you have.',
         '/api/email/messages',
-        'Messages',
     ),
     countReport(
         'skill_catalog_count',
         'Skill catalog size',
         'How many skills are in the catalog.',
         '/api/skills/catalog',
-        'Catalog skills',
     ),
     countReport(
         'work_items_count',
         'Work items total',
         'How many items a work has. Needs a workId.',
         '/api/works/{id}/items',
-        'Items',
         'id',
     ),
     // per-day trends
@@ -876,63 +916,63 @@ REPORTS.push(
         'Notifications per day',
         'How many notifications arrived per day.',
         '/api/notifications',
-        'createdAt',
+        'perDay',
     ),
     timeseriesReport(
         'organizations_per_day',
         'Organizations created per day',
         'New organizations created per day.',
         '/api/organizations',
-        'createdAt',
+        'createdPerDay',
     ),
     timeseriesReport(
         'tasks_per_day',
         'Tasks created per day',
         'New tasks created per day.',
         '/api/tasks',
-        'createdAt',
+        'createdPerDay',
     ),
     timeseriesReport(
         'agents_per_day',
         'Agents created per day',
         'New agents created per day.',
         '/api/agents',
-        'createdAt',
+        'createdPerDay',
     ),
     timeseriesReport(
         'missions_per_day',
         'Missions created per day',
         'New missions created per day.',
         '/api/me/missions',
-        'createdAt',
+        'createdPerDay',
     ),
     timeseriesReport(
         'ideas_per_day',
         'Ideas created per day',
         'New ideas (proposals) created per day.',
         '/api/me/work-proposals',
-        'createdAt',
+        'createdPerDay',
     ),
     timeseriesReport(
         'email_messages_per_day',
         'Email messages per day',
         'Email message volume per day.',
         '/api/email/messages',
-        'createdAt',
+        'perDay',
     ),
     timeseriesReport(
         'webhook_deliveries_per_day',
         'Webhook deliveries per day',
         'Webhook delivery volume per day.',
         '/api/webhooks/deliveries',
-        'createdAt',
+        'perDay',
     ),
     timeseriesReport(
         'kb_documents_per_day',
         'KB documents created per day',
         'New KB documents per day for a work. Needs a workId.',
         '/api/works/{id}/kb/documents',
-        'createdAt',
+        'createdPerDay',
         'id',
     ),
     timeseriesReport(
@@ -940,7 +980,7 @@ REPORTS.push(
         'Comparisons created per day',
         'New comparisons per day for a work. Needs a workId.',
         '/api/works/{id}/comparisons',
-        'createdAt',
+        'createdPerDay',
         'id',
     ),
 );
@@ -1007,58 +1047,65 @@ REPORTS.push(
         'Plugins total',
         'How many plugins are available.',
         '/api/plugins',
-        'Plugins',
     ),
     countReport(
         'activity_count',
         'Activity entries total',
         'How many recent activity-log entries there are.',
         '/api/activity-log',
-        'Activity entries',
     ),
     timeseriesReport(
         'deployments_per_day',
         'Deployments per day',
         'Deployment volume per day for a work. Needs a workId.',
         '/api/deploy/works/{id}/deployments',
-        'createdAt',
+        'perDay',
         'id',
     ),
 );
 
 const REPORT_IDS = REPORTS.map((r) => r.id);
 
-export const runReport = tool({
-    description:
-        'Run a built-in report: fetches data as the logged-in user, aggregates it, and renders a ' +
-        'chart / stat tiles / kanban in the canvas. Pass `workId` for work-scoped reports. ' +
-        'After calling, give a one-line summary. Available reports — ' +
-        REPORTS.map((r) => `${r.id}: ${r.title}${r.needsWorkId ? ' (needs workId)' : ''}`).join(
-            '; ',
-        ) +
-        '.',
-    inputSchema: z.object({
-        reportId: z
-            .enum(REPORT_IDS as [string, ...string[]])
-            .describe('Which built-in report to run'),
-        workId: z.string().optional().describe('Required for work-scoped reports'),
-    }),
-    execute: async ({ reportId, workId }) => {
-        const report = REPORTS.find((r) => r.id === reportId);
-        if (!report) return { success: false, error: `Unknown report "${reportId}".` };
-        if (report.needsWorkId && !workId) {
-            return {
-                success: false,
-                error: `The "${report.title}" report needs a workId — ask the user which work to report on.`,
-            };
-        }
-        const result = await report.run({ workId });
-        if ('error' in result) return { success: false, error: result.error };
-        return { __canvas: true, artifact: result.artifact };
-    },
-});
+/** `error` is shown in the chat. `hint` tells the model what to do and is not shown. */
+function needsWork(texts: ReportTexts) {
+    return {
+        success: false,
+        error: texts.problem('needsWork'),
+        hint: 'This report needs a workId. Ask the user which Work it should cover.',
+    };
+}
 
-export const listReports = tool({
+type LoadTexts = () => Promise<ReportTexts>;
+
+const createRunReport = (loadTexts: LoadTexts) =>
+    tool({
+        description:
+            'Run a built-in report: fetches data as the logged-in user, aggregates it, and renders a ' +
+            'chart / stat tiles / kanban in the canvas. Pass `workId` for work-scoped reports. ' +
+            'After calling, give a one-line summary. Available reports — ' +
+            REPORTS.map((r) => `${r.id}: ${r.title}${r.needsWorkId ? ' (needs workId)' : ''}`).join(
+                '; ',
+            ) +
+            '.',
+        inputSchema: z.object({
+            reportId: z
+                .enum(REPORT_IDS as [string, ...string[]])
+                .describe('Which built-in report to run'),
+            workId: z.string().optional().describe('Required for work-scoped reports'),
+        }),
+        execute: async ({ reportId, workId }) => {
+            const report = REPORTS.find((r) => r.id === reportId);
+            if (!report) return { success: false, error: `Unknown report "${reportId}".` };
+            if (report.needsWorkId && !workId) {
+                return needsWork(await loadTexts());
+            }
+            const result = await report.run({ workId, texts: await loadTexts() });
+            if ('error' in result) return { success: false, error: result.error };
+            return { __canvas: true, artifact: result.artifact };
+        },
+    });
+
+const listReports = tool({
     description: 'List the built-in reports available to run via run_report.',
     inputSchema: z.object({}),
     execute: async () => ({
@@ -1077,94 +1124,101 @@ export const listReports = tool({
  * picks a known-safe list source + a field. Path params are resolved from the
  * source's declared scope (id vs workId).
  */
-const REPORT_SOURCES: Record<
-    string,
-    { path: string; scopeParam?: 'id' | 'workId'; label: string }
-> = {
-    tasks: { path: '/api/tasks', label: 'tasks' },
-    agents: { path: '/api/agents', label: 'agents' },
-    missions: { path: '/api/me/missions', label: 'missions' },
-    ideas: { path: '/api/me/work-proposals', label: 'ideas' },
-    works: { path: '/api/works', label: 'works' },
-    skills: { path: '/api/skills', label: 'skills' },
-    notifications: { path: '/api/notifications', label: 'notifications' },
-    webhook_deliveries: { path: '/api/webhooks/deliveries', label: 'webhook deliveries' },
+const REPORT_SOURCES: Record<string, { path: ReportPath; scopeParam?: ReportScope }> = {
+    tasks: { path: '/api/tasks' },
+    agents: { path: '/api/agents' },
+    missions: { path: '/api/me/missions' },
+    ideas: { path: '/api/me/work-proposals' },
+    works: { path: '/api/works' },
+    skills: { path: '/api/skills' },
+    notifications: { path: '/api/notifications' },
+    webhook_deliveries: { path: '/api/webhooks/deliveries' },
     work_members: {
         path: '/api/works/{workId}/members',
         scopeParam: 'workId',
-        label: 'work members',
     },
-    work_items: { path: '/api/works/{id}/items', scopeParam: 'id', label: 'work items' },
+    work_items: { path: '/api/works/{id}/items', scopeParam: 'id' },
     kb_documents: {
         path: '/api/works/{id}/kb/documents',
         scopeParam: 'id',
-        label: 'knowledge-base documents',
     },
-    plugins: { path: '/api/plugins', label: 'plugins' },
-    organizations: { path: '/api/organizations', label: 'organizations' },
-    notification_channels: { path: '/api/notification-channels', label: 'notification channels' },
-    webhooks: { path: '/api/webhooks', label: 'webhooks' },
-    api_keys: { path: '/api/auth/api-keys', label: 'API keys' },
-    templates: { path: '/api/templates', label: 'templates' },
-    comparisons: { path: '/api/works/{id}/comparisons', scopeParam: 'id', label: 'comparisons' },
+    plugins: { path: '/api/plugins' },
+    organizations: { path: '/api/organizations' },
+    notification_channels: { path: '/api/notification-channels' },
+    webhooks: { path: '/api/webhooks' },
+    api_keys: { path: '/api/auth/api-keys' },
+    templates: { path: '/api/templates' },
+    comparisons: { path: '/api/works/{id}/comparisons', scopeParam: 'id' },
     deployments: {
         path: '/api/deploy/works/{id}/deployments',
         scopeParam: 'id',
-        label: 'deployments',
     },
 };
 const SOURCE_KEYS = Object.keys(REPORT_SOURCES);
 
-export const buildReport = tool({
-    description:
-        'Build an ad-hoc report by grouping a list of your entities by a field and rendering a ' +
-        'bar/pie chart in the canvas. Use when no built-in run_report fits. ' +
-        `Sources: ${SOURCE_KEYS.join(', ')}. Work-scoped sources (work_members, work_items, ` +
-        'kb_documents) need workId. groupBy is the field to count by (e.g. status, priority, role, ' +
-        'category, type). After calling, give a one-line summary.',
-    inputSchema: z.object({
-        source: z
-            .enum(SOURCE_KEYS as [string, ...string[]])
-            .describe('Which list of entities to group'),
-        // Security: reject prototype-polluting keys, abnormally long inputs, and non-identifier characters
-        groupBy: z
-            .string()
-            .max(64)
-            .regex(
-                /^[a-zA-Z_][a-zA-Z0-9_.]*$/,
-                'groupBy must be a valid field name (letters, digits, underscores, dots)',
-            )
-            .describe('Field name to group/count by (e.g. status, priority, role)'),
-        chartType: z.enum(['bar', 'pie']).optional(),
-        workId: z.string().optional().describe('Required for work-scoped sources'),
-    }),
-    execute: async ({ source, groupBy, chartType, workId }) => {
-        const src = REPORT_SOURCES[source];
-        if (!src) return { success: false, error: `Unknown source "${source}".` };
-        if (src.scopeParam && !workId) {
-            return {
-                success: false,
-                error: `Source "${source}" needs a workId — ask the user which work.`,
-            };
-        }
-        const res = await callApi({
-            method: 'GET',
-            path: src.path,
-            pathParams: src.scopeParam ? { [src.scopeParam]: workId! } : undefined,
-        });
-        if (!res.success) return { success: false, error: res.error ?? 'Request failed' };
-        const rows = toArray(res.data);
-        if (!rows.length) return { success: false, error: `No ${src.label} found.` };
-        const artifact = groupCountChart(
-            `${labelize(src.label)} by ${labelize(groupBy)}`,
-            rows,
-            groupBy,
-            chartType ?? 'bar',
-        );
-        return { __canvas: true, artifact };
-    },
-});
+const createBuildReport = (loadTexts: LoadTexts) =>
+    tool({
+        description:
+            'Build an ad-hoc report by grouping a list of your entities by a field and rendering a ' +
+            'bar/pie chart in the canvas. Use when no built-in run_report fits. ' +
+            `Sources: ${SOURCE_KEYS.join(', ')}. Work-scoped sources (work_members, work_items, ` +
+            'kb_documents) need workId. groupBy is the field to count by (e.g. status, priority, role, ' +
+            'category, type). After calling, give a one-line summary.',
+        inputSchema: z.object({
+            source: z
+                .enum(SOURCE_KEYS as [string, ...string[]])
+                .describe('Which list of entities to group'),
+            // Security: reject prototype-polluting keys, abnormally long inputs, and non-identifier characters
+            groupBy: z
+                .string()
+                .max(64)
+                .regex(
+                    /^[a-zA-Z_][a-zA-Z0-9_.]*$/,
+                    'groupBy must be a valid field name (letters, digits, underscores, dots)',
+                )
+                .describe('Field name to group/count by (e.g. status, priority, role)'),
+            chartType: z.enum(['bar', 'pie']).optional(),
+            workId: z.string().optional().describe('Required for work-scoped sources'),
+        }),
+        execute: async ({ source, groupBy, chartType, workId }) => {
+            const src = REPORT_SOURCES[source];
+            if (!src) return { success: false, error: `Unknown source "${source}".` };
+            if (src.scopeParam && !workId) {
+                return needsWork(await loadTexts());
+            }
+            const texts = await loadTexts();
+            const res = await callApi({
+                method: 'GET',
+                path: src.path,
+                pathParams: src.scopeParam ? { [src.scopeParam]: workId! } : undefined,
+            });
+            if (!res.success)
+                return { success: false, error: res.error ?? texts.problem('failed') };
+            const rows = toArray(res.data);
+            if (!rows.length) return { success: false, error: texts.problem('noData') };
+            const artifact = groupCountChart(
+                texts,
+                SUBJECTS[src.path],
+                rows,
+                groupBy,
+                chartType ?? 'bar',
+            );
+            return { __canvas: true, artifact };
+        },
+    });
 
-export function buildReportTools() {
-    return { runReport, listReports, buildReport };
+function cardLocale(pageLocale: string | undefined): Locale {
+    if (hasLocale(LOCALES, pageLocale)) return pageLocale;
+    return 'en';
+}
+
+/** `pageLocale` is the language the page is shown in. Without one we know, the cards are English. */
+export function buildReportTools(pageLocale?: string) {
+    const locale = cardLocale(pageLocale);
+    const loadTexts = async () => createReportTexts(locale, await getMessages({ locale }));
+    return {
+        runReport: createRunReport(loadTexts),
+        listReports,
+        buildReport: createBuildReport(loadTexts),
+    };
 }

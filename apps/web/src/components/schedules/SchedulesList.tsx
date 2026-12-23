@@ -282,7 +282,7 @@ function ScheduleRow({ schedule }: { schedule: ScheduleEntry }) {
                         <span dir="auto" className="truncate">
                             {schedule.ownerName}
                         </span>
-                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100 rtl:-scale-x-100" />
                     </Link>
                     <p className="text-xs text-text-muted dark:text-text-muted-dark">
                         {t(`sourceTypes.${meta.labelKey}`)}

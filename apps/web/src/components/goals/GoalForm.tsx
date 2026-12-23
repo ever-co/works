@@ -193,7 +193,7 @@ export function GoalForm() {
                     href="/goals"
                     className="inline-flex items-center gap-1 text-xs text-text-muted dark:text-text-muted-dark hover:text-text dark:hover:text-text-dark transition-colors"
                 >
-                    <ChevronLeft className="w-3.5 h-3.5" />
+                    <ChevronLeft className="w-3.5 h-3.5 rtl:rotate-180" />
                     {t('backToGoals')}
                 </Link>
                 <div className="mt-3 flex items-start gap-3">

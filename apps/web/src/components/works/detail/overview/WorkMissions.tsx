@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils/cn';
-import { StatusPill } from '@/components/work-agent';
+import { MissionStatusPill } from '@/components/missions/MissionStatusPill';
 import type { WorkMissionRelationDto } from '@/lib/api/missions';
 
 /**
@@ -63,7 +63,7 @@ export function WorkMissions({ relations }: WorkMissionsProps) {
                         <span className="shrink-0 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
                             {t(`relations.${r.relation}`)}
                         </span>
-                        {r.missionStatus && <StatusPill status={r.missionStatus} />}
+                        {r.missionStatus && <MissionStatusPill status={r.missionStatus} />}
                     </li>
                 ))}
             </ul>

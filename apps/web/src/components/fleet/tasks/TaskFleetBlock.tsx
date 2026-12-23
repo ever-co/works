@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Folder, Laptop } from 'lucide-react';
 import {
     isFleetSessionLive,
@@ -47,6 +47,7 @@ export function TaskFleetBlock({
 }) {
     const t = useTranslations('fleet.taskHandoff.block');
     const tStates = useTranslations('fleet.sessions.states');
+    const locale = useLocale();
     const router = useRouter();
     const now = useNow(30_000);
     const [ending, setEnding] = useState(false);
@@ -57,9 +58,9 @@ export function TaskFleetBlock({
 
     const renderSession = (current: FleetSessionView) => {
         const glyph = sessionStateGlyph(current.state);
-        const elapsed = sessionElapsed(current, new Date(now));
-        const endedAgo = current.endedAt ? taskComputerAgo(current.endedAt, now) : null;
-        const lastSeenAgo = nodeLastSeenAt ? taskComputerAgo(nodeLastSeenAt, now) : null;
+        const elapsed = sessionElapsed(current, new Date(now), locale);
+        const endedAgo = current.endedAt ? taskComputerAgo(current.endedAt, now, locale) : null;
+        const lastSeenAgo = nodeLastSeenAt ? taskComputerAgo(nodeLastSeenAt, now, locale) : null;
         return (
             <div className="space-y-2 text-sm">
                 <div
