@@ -175,5 +175,33 @@
     },
     "defaults": {
         "inviter": "Bir ekip arkadaşınız"
+    },
+    "budget-alert": {
+        "subject": "[{appName}] {workName} için bütçe %{threshold} seviyesinde",
+        "subjectCapReached": "[{appName}] {workName} için bütçe limitine ulaşıldı",
+        "title": "{appName} uygulamasında {workName} için bütçe uyarısı",
+        "byline": "Bütçe uyarısı",
+        "progress": "Kullanılan: {spentLabel} / {capLabel} ({percentLabel})",
+        "workLabel": "Work:",
+        "scopeLabel": "Kapsam:",
+        "periodLabel": "Dönem:",
+        "pluginLabel": "Eklenti:",
+        "capabilityLabel": "Yetenek:",
+        "button": "Bütçeler ve Kullanım bölümünü aç",
+        "footer": "&copy; {currentYear} {companyOwner}. Bütçe uyarısı e-postalarını profil ayarlarınızdan kapatabilirsiniz."
+    },
+    "budget-alert-states": {
+        "heading75": "Bütçe limitinize yaklaşıyorsunuz",
+        "heading90": "Bütçe limitinize ulaşmak üzeresiniz",
+        "heading100": "Bütçe limitine ulaşıldı",
+        "headingOverage": "Bütçe limiti aşılıyor",
+        "subtitle75": "Bu dönemin limitinin %75'i kullanıldı.",
+        "subtitle90": "Bu dönemin limitinin %90'ı kullanıldı.",
+        "subtitle100": "Limit aşımına izin verilmedikçe yeni eklenti çağrıları bir sonraki döneme kadar engellenecek.",
+        "subtitleOverage": "Limit aşımına izin verildiği için çağrılar limitin ötesinde devam ediyor.",
+        "guidance": "Limiti yükseltin veya kullanımın sıfırlanması için bir sonraki dönemi bekleyin.",
+        "guidanceCapReached": "Devam etmek için limiti yükseltin veya Bütçeler ve Kullanım bölümünde “Limit aşımına izin ver” seçeneğini açın.",
+        "scopeWork": "Tüm Work",
+        "scopePlugin": "'{pluginId}' eklentisi"
     }
 }

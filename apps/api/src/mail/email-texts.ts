@@ -2,7 +2,12 @@ import * as fs from 'fs';
 import * as path from 'path';
 import Handlebars from 'handlebars';
 import { TEMPLATES_DIR } from './templates';
-import { DEFAULT_EMAIL_LOCALE, isRightToLeft, type EmailLocale } from './email-locale';
+import {
+    DEFAULT_EMAIL_LOCALE,
+    intlLocaleOf,
+    isRightToLeft,
+    type EmailLocale,
+} from './email-locale';
 
 /** The e-mails whose sentences live in `templates/texts/<locale>.json`. */
 export const TRANSLATED_EMAIL_TEMPLATES = [
@@ -17,6 +22,7 @@ export const TRANSLATED_EMAIL_TEMPLATES = [
     'member-invitation',
     'work-invitation-claim',
     'organization-invitation',
+    'budget-alert',
 ] as const;
 
 export type TranslatedEmailTemplate = (typeof TRANSLATED_EMAIL_TEMPLATES)[number];
@@ -25,7 +31,7 @@ export type TranslatedEmailTemplate = (typeof TRANSLATED_EMAIL_TEMPLATES)[number
  * Sentences the code picks and hands to a template as a value, which the template
  * escapes like any other value: the names of roles, the states of a budget alert.
  */
-export const EMAIL_PHRASE_SECTIONS = ['roles', 'defaults'] as const;
+export const EMAIL_PHRASE_SECTIONS = ['roles', 'defaults', 'budget-alert-states'] as const;
 
 export type EmailPhraseSection = (typeof EMAIL_PHRASE_SECTIONS)[number];
 
@@ -244,6 +250,18 @@ export function lengthOfTime(locale: EmailLocale, english: string, minutes: numb
         return english;
     }
     return formatDuration(locale, minutes);
+}
+
+/** A share of a whole: English keeps "75%", another language writes it its own way ("75 %", "%75"). */
+export function formatPercent(locale: EmailLocale, percent: number): string {
+    if (locale === DEFAULT_EMAIL_LOCALE) {
+        return `${percent}%`;
+    }
+    const format = new Intl.NumberFormat(intlLocaleOf(locale), {
+        style: 'percent',
+        maximumFractionDigits: 0,
+    });
+    return format.format(percent / 100);
 }
 
 /** "1 Stunde", "15 دقيقة": a length of time written the way the language writes it. */

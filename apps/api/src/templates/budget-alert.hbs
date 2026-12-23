@@ -1,8 +1,8 @@
-<html lang='en'>
+<html lang='{{lang}}'{{#if rtl}} dir='rtl'{{/if}}>
     <head>
         <meta charset='UTF-8' />
         <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-        <title>Budget alert for {{workName}} on {{appName}}</title>
+        <title>{{{text.title}}}</title>
         <style>
             body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f8fafc; line-height: 1.6; }
             .container { max-width: 600px; margin: 0 auto; }
@@ -27,10 +27,10 @@
         </style>
     </head>
     <body>
-        <div class='container'>
+        <div class='container'{{#if rtl}} dir='rtl'{{/if}}>
             <div class='logo-section'>
                 <h1 class='logo-title'>{{appName}}</h1>
-                <p class='logo-subtitle'>Budget alert</p>
+                <p class='logo-subtitle'>{{{text.byline}}}</p>
             </div>
             <div class='main-card'>
                 <div class='icon'>{{thresholdIcon}}</div>
@@ -41,18 +41,18 @@
                         class='progress-bar'
                         style='width: {{progressWidth}};'
                     ></div></div>
-                <p class='progress-label'>{{spentLabel}} of {{capLabel}} used ({{percentLabel}})</p>
+                <p class='progress-label'>{{{text.progress}}}</p>
 
                 <div class='details-box'>
                     <p class='details-text'>
-                        <strong>Work:</strong>
+                        <strong>{{{text.workLabel}}}</strong>
                         {{workName}}<br />
-                        <strong>Scope:</strong>
+                        <strong>{{{text.scopeLabel}}}</strong>
                         {{scopeLabel}}<br />
-                        <strong>Period:</strong>
+                        <strong>{{{text.periodLabel}}}</strong>
                         {{periodLabel}}<br />
-                        {{#if pluginId}}<strong>Plugin:</strong> {{pluginId}}<br />{{/if}}
-                        <strong>Capability:</strong>
+                        {{#if pluginId}}<strong>{{{text.pluginLabel}}}</strong> {{pluginId}}<br />{{/if}}
+                        <strong>{{{text.capabilityLabel}}}</strong>
                         {{capability}}
                     </p>
                 </div>
@@ -62,13 +62,11 @@
                 </p>
 
                 <div class='button-container'>
-                    <a href='{{settingsUrl}}' class='button'>Open Budgets &amp; Usage</a>
+                    <a href='{{settingsUrl}}' class='button'>{{{text.button}}}</a>
                 </div>
             </div>
             <div class='footer'>
-                &copy;
-                {{currentYear}}
-                {{companyOwner}}. You can disable budget-alert emails in your profile settings.
+                {{{text.footer}}}
             </div>
         </div>
     </body>

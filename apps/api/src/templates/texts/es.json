@@ -175,5 +175,33 @@
     },
     "defaults": {
         "inviter": "Alguien de tu equipo"
+    },
+    "budget-alert": {
+        "subject": "[{appName}] Presupuesto al {threshold}% en {workName}",
+        "subjectCapReached": "[{appName}] Se alcanzó el límite de presupuesto en {workName}",
+        "title": "Alerta de presupuesto de {workName} en {appName}",
+        "byline": "Alerta de presupuesto",
+        "progress": "{spentLabel} de {capLabel} usados ({percentLabel})",
+        "workLabel": "Work:",
+        "scopeLabel": "Ámbito:",
+        "periodLabel": "Período:",
+        "pluginLabel": "Plugin:",
+        "capabilityLabel": "Capacidad:",
+        "button": "Abrir Presupuestos y Uso",
+        "footer": "&copy; {currentYear} {companyOwner}. Puedes desactivar los correos de alerta de presupuesto en la configuración de tu perfil."
+    },
+    "budget-alert-states": {
+        "heading75": "Te estás acercando a tu límite de presupuesto",
+        "heading90": "Estás a punto de alcanzar tu límite de presupuesto",
+        "heading100": "Se alcanzó el límite de presupuesto",
+        "headingOverage": "Se está superando el presupuesto",
+        "subtitle75": "Ya se usó el 75% del límite de este período.",
+        "subtitle90": "Ya se usó el 90% del límite de este período.",
+        "subtitle100": "Las nuevas llamadas de plugin se bloquearán hasta el próximo período, a menos que se permita superar el límite.",
+        "subtitleOverage": "Las llamadas continúan por encima del límite porque se permite superarlo.",
+        "guidance": "Aumenta el límite o espera al próximo período, cuando el uso se reinicia.",
+        "guidanceCapReached": "Para continuar, aumenta el límite o activa «Permitir sobrecarga» en Presupuestos y Uso.",
+        "scopeWork": "Todo el Work",
+        "scopePlugin": "plugin «{pluginId}»"
     }
 }

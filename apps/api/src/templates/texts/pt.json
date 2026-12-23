@@ -175,5 +175,33 @@
     },
     "defaults": {
         "inviter": "Um colega de equipe"
+    },
+    "budget-alert": {
+        "subject": "[{appName}] Orçamento de {workName} em {threshold}%",
+        "subjectCapReached": "[{appName}] Limite de orçamento de {workName} atingido",
+        "title": "Alerta de orçamento de {workName} no {appName}",
+        "byline": "Alerta de orçamento",
+        "progress": "{spentLabel} de {capLabel} usados ({percentLabel})",
+        "workLabel": "Work:",
+        "scopeLabel": "Escopo:",
+        "periodLabel": "Período:",
+        "pluginLabel": "Plugin:",
+        "capabilityLabel": "Capacidade:",
+        "button": "Abrir Orçamentos e uso",
+        "footer": "&copy; {currentYear} {companyOwner}. Você pode desativar os e-mails de alerta de orçamento nas configurações do seu perfil."
+    },
+    "budget-alert-states": {
+        "heading75": "Você está se aproximando do limite do orçamento",
+        "heading90": "Você está prestes a atingir o limite do orçamento",
+        "heading100": "Limite do orçamento atingido",
+        "headingOverage": "Orçamento em excedente",
+        "subtitle75": "75% do limite deste período já foram usados.",
+        "subtitle90": "90% do limite deste período já foram usados.",
+        "subtitle100": "Novas chamadas de plugin serão bloqueadas até o próximo período, a menos que o excedente esteja ativado.",
+        "subtitleOverage": "As chamadas continuam além do limite porque o excedente está ativado.",
+        "guidance": "Aumente o limite ou aguarde o próximo período, quando o uso é zerado.",
+        "guidanceCapReached": "Para continuar, aumente o limite ou ative “Permitir excedente” em Orçamentos e uso.",
+        "scopeWork": "Todo o Work",
+        "scopePlugin": "plugin '{pluginId}'"
     }
 }

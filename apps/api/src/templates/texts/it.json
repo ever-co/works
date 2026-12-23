@@ -175,5 +175,33 @@
     },
     "defaults": {
         "inviter": "Un membro del team"
+    },
+    "budget-alert": {
+        "subject": "[{appName}] Budget al {threshold}% per {workName}",
+        "subjectCapReached": "[{appName}] Limite di budget raggiunto per {workName}",
+        "title": "Avviso sul budget per {workName} su {appName}",
+        "byline": "Avviso sul budget",
+        "progress": "{spentLabel} di {capLabel} usati ({percentLabel})",
+        "workLabel": "Work:",
+        "scopeLabel": "Ambito:",
+        "periodLabel": "Periodo:",
+        "pluginLabel": "Plugin:",
+        "capabilityLabel": "Capacità:",
+        "button": "Apri Budget e utilizzo",
+        "footer": "&copy; {currentYear} {companyOwner}. Puoi disattivare le email di avviso sul budget nelle impostazioni del tuo profilo."
+    },
+    "budget-alert-states": {
+        "heading75": "Ti stai avvicinando al limite di budget",
+        "heading90": "Stai per raggiungere il limite di budget",
+        "heading100": "Limite di budget raggiunto",
+        "headingOverage": "Sforamento del budget in corso",
+        "subtitle75": "Il 75% del limite di questo periodo è già stato usato.",
+        "subtitle90": "Il 90% del limite di questo periodo è già stato usato.",
+        "subtitle100": "Le nuove chiamate ai plugin saranno bloccate fino al prossimo periodo, a meno che lo sforamento non sia consentito.",
+        "subtitleOverage": "Le chiamate proseguono oltre il limite perché lo sforamento è consentito.",
+        "guidance": "Aumenta il limite, oppure attendi il prossimo periodo, quando l'utilizzo si azzera.",
+        "guidanceCapReached": "Per continuare, aumenta il limite o attiva «Consenti lo sforamento» in Budget e utilizzo.",
+        "scopeWork": "Tutto il Work",
+        "scopePlugin": "plugin «{pluginId}»"
     }
 }

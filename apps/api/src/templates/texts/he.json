@@ -175,5 +175,33 @@
     },
     "defaults": {
         "inviter": "אחד מחברי הצוות"
+    },
+    "budget-alert": {
+        "subject": "[{appName}] התקציב של {workName} הגיע ל-{threshold}%",
+        "subjectCapReached": "[{appName}] התקציב של {workName} הגיע למגבלה",
+        "title": "התראת תקציב עבור {workName} ב-{appName}",
+        "byline": "התראת תקציב",
+        "progress": "נוצלו {spentLabel} מתוך {capLabel} ({percentLabel})",
+        "workLabel": "Work:",
+        "scopeLabel": "היקף:",
+        "periodLabel": "תקופה:",
+        "pluginLabel": "תוסף:",
+        "capabilityLabel": "יכולת:",
+        "button": "פתיחת תקציבים ושימוש",
+        "footer": "&copy; {currentYear} {companyOwner}. אפשר להשבית את התראות התקציב באימייל בהגדרות הפרופיל שלכם."
+    },
+    "budget-alert-states": {
+        "heading75": "אתם מתקרבים למגבלת התקציב",
+        "heading90": "אתם עומדים להגיע למגבלת התקציב",
+        "heading100": "הגעתם למגבלת התקציב",
+        "headingOverage": "יש כרגע חריגה מהתקציב",
+        "subtitle75": "75% מהמגבלה של התקופה הזו כבר נוצלו.",
+        "subtitle90": "90% מהמגבלה של התקופה הזו כבר נוצלו.",
+        "subtitle100": "קריאות חדשות לתוספים ייחסמו עד התקופה הבאה, אלא אם החריגה מותרת.",
+        "subtitleOverage": "הקריאות ממשיכות מעבר למגבלה, כי החריגה מותרת.",
+        "guidance": "הגדילו את המגבלה, או המתינו לתקופה הבאה כדי שהשימוש יתאפס.",
+        "guidanceCapReached": "כדי להמשיך, הגדילו את המגבלה או הפעילו את \"אפשר חריגה\" בדף תקציבים ושימוש.",
+        "scopeWork": "כל ה-Work",
+        "scopePlugin": "התוסף '{pluginId}'"
     }
 }

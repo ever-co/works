@@ -22,6 +22,7 @@ import {
 } from './email-locale';
 import {
     emailPhrase,
+    formatPercent,
     hasEmailPhrase,
     lengthOfTime,
     writtenEmail,
@@ -35,6 +36,22 @@ const OWNER_CLAIM_ROLE = 'owner-claim';
 
 /** The account e-mails keep the person's address out of every log line. */
 const PERSONAL_MAIL = { redactRecipient: true };
+
+type BudgetThreshold = '75' | '90' | '100' | 'overage';
+
+/** The budget-alert-states sentences that say how far the spending went. */
+const BUDGET_HEADINGS: Record<BudgetThreshold, string> = {
+    '75': 'heading75',
+    '90': 'heading90',
+    '100': 'heading100',
+    overage: 'headingOverage',
+};
+const BUDGET_SUBTITLES: Record<BudgetThreshold, string> = {
+    '75': 'subtitle75',
+    '90': 'subtitle90',
+    '100': 'subtitle100',
+    overage: 'subtitleOverage',
+};
 
 /** How long a link lasts when the event does not say it in minutes, as in the English default. */
 const PASSWORD_RESET_DEFAULT_MINUTES = 60;
@@ -537,6 +554,8 @@ export class MailService {
             currency: string;
             periodLabel: string;
             settingsUrl: string;
+            /** The language stored for the recipient's account; none means English. */
+            locale?: string | null;
         },
     ): Promise<void> {
         try {
@@ -545,7 +564,7 @@ export class MailService {
                 return;
             }
 
-            const appName = config.branding.appName();
+            const locale = pickEmailLocale(context.locale);
             const percent =
                 context.capCents > 0
                     ? Math.min(
@@ -555,61 +574,55 @@ export class MailService {
                     : 0;
             const isError = context.threshold === '100' || context.threshold === 'overage';
             const thresholdIcon = isError ? '⛔' : '⚠️';
-            const titleByThreshold: Record<typeof context.threshold, string> = {
-                '75': 'You are approaching your budget cap',
-                '90': 'You are about to hit your budget cap',
-                '100': 'Budget cap reached',
-                overage: 'Budget overage in progress',
-            };
-            const subtitleByThreshold: Record<typeof context.threshold, string> = {
-                '75': '75% of this period’s cap is now used.',
-                '90': '90% of this period’s cap is now used.',
-                '100': 'New plugin calls will be blocked until next period unless overage is enabled.',
-                overage: 'Calls are continuing past the cap because overage is enabled.',
-            };
-            const actionGuidance = isError
-                ? 'Raise the cap or toggle "Allow overage" in Budgets & Usage to continue.'
-                : 'Raise the cap, or wait for next period to reset usage.';
+            let guidance = 'guidance';
+            let subject = 'subject';
+            if (isError) {
+                guidance = 'guidanceCapReached';
+                subject = 'subjectCapReached';
+            }
             const progressColor =
                 percent >= 100 ? '#ef4444' : percent >= 90 ? '#f59e0b' : '#3b82f6';
             const formatCents = (cents: number): string => {
                 const dollars = cents / 100;
-                return new Intl.NumberFormat('en-US', {
+                return new Intl.NumberFormat(intlLocaleOf(locale), {
                     style: 'currency',
                     currency: context.currency.toUpperCase(),
                     maximumFractionDigits: 2,
                 }).format(dollars);
             };
 
-            const subject =
-                context.threshold === '100' || context.threshold === 'overage'
-                    ? `[${appName}] Budget cap reached for ${context.workName}`
-                    : `[${appName}] Budget at ${context.threshold}% for ${context.workName}`;
-
+            const heading = BUDGET_HEADINGS[context.threshold];
+            const subtitle = BUDGET_SUBTITLES[context.threshold];
+            const written = this.writtenIn(
+                'budget-alert',
+                locale,
+                {
+                    firstName: recipientName,
+                    workName: context.workName,
+                    threshold: context.threshold,
+                    scopeLabel: context.scopeLabel,
+                    pluginId: context.pluginId,
+                    capability: context.capability,
+                    thresholdIcon,
+                    thresholdTitle: emailPhrase('budget-alert-states', heading, locale),
+                    thresholdSubtitle: emailPhrase('budget-alert-states', subtitle, locale),
+                    spentLabel: formatCents(context.currentSpendCents),
+                    capLabel: formatCents(context.capCents),
+                    percentLabel: formatPercent(locale, percent),
+                    progressWidth: `${Math.min(100, percent)}%`,
+                    progressColor,
+                    periodLabel: context.periodLabel,
+                    actionGuidance: emailPhrase('budget-alert-states', guidance, locale),
+                    settingsUrl: context.settingsUrl,
+                },
+                { subject },
+            );
             await this.mailerService.sendMail(
                 {
                     to: recipient,
-                    subject,
+                    subject: written.subject,
                     template: 'budget-alert',
-                    context: {
-                        ...this.getBrandingContext(),
-                        firstName: recipientName,
-                        workName: context.workName,
-                        scopeLabel: context.scopeLabel,
-                        pluginId: context.pluginId,
-                        capability: context.capability,
-                        thresholdIcon,
-                        thresholdTitle: titleByThreshold[context.threshold],
-                        thresholdSubtitle: subtitleByThreshold[context.threshold],
-                        spentLabel: formatCents(context.currentSpendCents),
-                        capLabel: formatCents(context.capCents),
-                        percentLabel: `${percent}%`,
-                        progressWidth: `${Math.min(100, percent)}%`,
-                        progressColor,
-                        periodLabel: context.periodLabel,
-                        actionGuidance,
-                        settingsUrl: context.settingsUrl,
-                    },
+                    context: written.context,
                 },
                 PERSONAL_MAIL,
             );

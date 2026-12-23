@@ -175,5 +175,33 @@
     },
     "defaults": {
         "inviter": "Một thành viên trong nhóm"
+    },
+    "budget-alert": {
+        "subject": "[{appName}] Ngân sách của {workName} đã đạt {threshold}%",
+        "subjectCapReached": "[{appName}] Đã chạm hạn mức ngân sách của {workName}",
+        "title": "Cảnh báo ngân sách cho {workName} trên {appName}",
+        "byline": "Cảnh báo ngân sách",
+        "progress": "Đã dùng {spentLabel} trên {capLabel} ({percentLabel})",
+        "workLabel": "Work:",
+        "scopeLabel": "Phạm vi:",
+        "periodLabel": "Kỳ:",
+        "pluginLabel": "Plugin:",
+        "capabilityLabel": "Khả năng:",
+        "button": "Mở Ngân sách và mức sử dụng",
+        "footer": "&copy; {currentYear} {companyOwner}. Bạn có thể tắt email cảnh báo ngân sách trong phần cài đặt hồ sơ."
+    },
+    "budget-alert-states": {
+        "heading75": "Bạn đang tiến gần đến hạn mức ngân sách",
+        "heading90": "Bạn sắp chạm hạn mức ngân sách",
+        "heading100": "Đã chạm hạn mức ngân sách",
+        "headingOverage": "Đang vượt hạn mức ngân sách",
+        "subtitle75": "75% hạn mức của kỳ này đã được sử dụng.",
+        "subtitle90": "90% hạn mức của kỳ này đã được sử dụng.",
+        "subtitle100": "Các lệnh gọi plugin mới sẽ bị chặn cho đến kỳ sau, trừ khi cho phép vượt hạn mức.",
+        "subtitleOverage": "Các lệnh gọi vẫn tiếp tục dù đã vượt hạn mức, vì đang cho phép vượt hạn mức.",
+        "guidance": "Hãy tăng hạn mức, hoặc chờ kỳ sau để mức sử dụng được đặt lại.",
+        "guidanceCapReached": "Để tiếp tục, hãy tăng hạn mức hoặc bật “Cho phép vượt hạn mức” trong Ngân sách và mức sử dụng.",
+        "scopeWork": "Toàn bộ Work",
+        "scopePlugin": "plugin '{pluginId}'"
     }
 }

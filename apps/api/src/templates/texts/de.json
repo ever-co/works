@@ -175,5 +175,33 @@
     },
     "defaults": {
         "inviter": "Ein Teammitglied"
+    },
+    "budget-alert": {
+        "subject": "[{appName}] Budget für {workName} bei {threshold}%",
+        "subjectCapReached": "[{appName}] Budgetlimit für {workName} erreicht",
+        "title": "Budgetwarnung für {workName} bei {appName}",
+        "byline": "Budgetwarnung",
+        "progress": "{spentLabel} von {capLabel} verbraucht ({percentLabel})",
+        "workLabel": "Work:",
+        "scopeLabel": "Bereich:",
+        "periodLabel": "Zeitraum:",
+        "pluginLabel": "Plugin:",
+        "capabilityLabel": "Fähigkeit:",
+        "button": "Budgets &amp; Nutzung öffnen",
+        "footer": "&copy; {currentYear} {companyOwner}. Sie können E-Mail-Benachrichtigungen für Budgets in Ihren Profil-Einstellungen deaktivieren."
+    },
+    "budget-alert-states": {
+        "heading75": "Sie nähern sich Ihrem Budgetlimit",
+        "heading90": "Ihr Budgetlimit ist fast erreicht",
+        "heading100": "Budgetlimit erreicht",
+        "headingOverage": "Das Budget wird überzogen",
+        "subtitle75": "75 % des Limits für diesen Zeitraum sind verbraucht.",
+        "subtitle90": "90 % des Limits für diesen Zeitraum sind verbraucht.",
+        "subtitle100": "Neue Plugin-Aufrufe werden bis zum nächsten Zeitraum blockiert, sofern keine Überziehung erlaubt ist.",
+        "subtitleOverage": "Aufrufe laufen über das Limit hinaus weiter, weil Überziehung erlaubt ist.",
+        "guidance": "Erhöhen Sie das Limit oder warten Sie auf den nächsten Zeitraum, in dem die Nutzung zurückgesetzt wird.",
+        "guidanceCapReached": "Um fortzufahren, erhöhen Sie das Limit oder aktivieren Sie „Überziehung erlauben“ unter Budgets & Nutzung.",
+        "scopeWork": "Gesamtes Work",
+        "scopePlugin": "Plugin „{pluginId}“"
     }
 }

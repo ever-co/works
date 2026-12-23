@@ -218,6 +218,27 @@ describe('MailService: the account e-mails in the language of the person', () =>
         expect(html).not.toContain('A teammate');
     });
 
+    it('writes a budget alert in the language of the account, amounts included', async () => {
+        await service.sendBudgetAlertEmail('mara.lind@example.com', 'Mara Lind', {
+            workName: 'Harbor Notes',
+            scopeLabel: 'Gesamtes Work',
+            capability: 'ai-provider',
+            threshold: '100',
+            currentSpendCents: 10100,
+            capCents: 10000,
+            currency: 'usd',
+            periodLabel: 'Dezember 2026',
+            settingsUrl: LINK,
+            locale: 'de',
+        });
+
+        const mail = sent();
+        expect(mail.subject).toBe('[Ever Works] Budgetlimit für Harbor Notes erreicht');
+        expect(mail.context?.thresholdTitle).toBe('Budgetlimit erreicht');
+        expect(mail.context?.percentLabel).toBe('101\u00a0%');
+        expect(render(mail)).toContain('101,00');
+    });
+
     it('writes an Arabic e-mail from right to left', async () => {
         await service.sendWelcomeEmail(new UserConfirmedEvent(person('ar'), LINK));
 

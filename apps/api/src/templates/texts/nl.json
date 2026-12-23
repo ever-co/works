@@ -175,5 +175,33 @@
     },
     "defaults": {
         "inviter": "Een teamgenoot"
+    },
+    "budget-alert": {
+        "subject": "[{appName}] Budget voor {workName} op {threshold}%",
+        "subjectCapReached": "[{appName}] Budgetlimiet bereikt voor {workName}",
+        "title": "Budgetmelding voor {workName} op {appName}",
+        "byline": "Budgetmelding",
+        "progress": "{spentLabel} van {capLabel} gebruikt ({percentLabel})",
+        "workLabel": "Work:",
+        "scopeLabel": "Bereik:",
+        "periodLabel": "Periode:",
+        "pluginLabel": "Plug-in:",
+        "capabilityLabel": "Mogelijkheid:",
+        "button": "Budgetten en gebruik openen",
+        "footer": "&copy; {currentYear} {companyOwner}. Je kunt e-mails met budgetmeldingen uitzetten in je profielinstellingen."
+    },
+    "budget-alert-states": {
+        "heading75": "Je nadert je budgetlimiet",
+        "heading90": "Je budgetlimiet is bijna bereikt",
+        "heading100": "Budgetlimiet bereikt",
+        "headingOverage": "Het budget wordt overschreden",
+        "subtitle75": "75% van de limiet voor deze periode is nu gebruikt.",
+        "subtitle90": "90% van de limiet voor deze periode is nu gebruikt.",
+        "subtitle100": "Nieuwe plug-inaanroepen worden tot de volgende periode geblokkeerd, tenzij overschrijding is toegestaan.",
+        "subtitleOverage": "Aanroepen gaan door boven de limiet, omdat overschrijding is toegestaan.",
+        "guidance": "Verhoog de limiet of wacht op de volgende periode, waarin het gebruik weer op nul begint.",
+        "guidanceCapReached": "Verhoog de limiet of zet “Overschrijding toestaan” aan in Budgetten en gebruik om door te gaan.",
+        "scopeWork": "Hele Work",
+        "scopePlugin": "plug-in ‘{pluginId}’"
     }
 }

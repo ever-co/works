@@ -175,5 +175,33 @@
     },
     "defaults": {
         "inviter": "أحد زملائك في الفريق"
+    },
+    "budget-alert": {
+        "subject": "[{appName}] بلغت الميزانية {threshold}% في {workName}",
+        "subjectCapReached": "[{appName}] تم بلوغ حد الميزانية في {workName}",
+        "title": "تنبيه الميزانية لـ {workName} على {appName}",
+        "byline": "تنبيه الميزانية",
+        "progress": "تم استخدام {spentLabel} من {capLabel} ({percentLabel})",
+        "workLabel": "Work:",
+        "scopeLabel": "النطاق:",
+        "periodLabel": "الفترة:",
+        "pluginLabel": "الإضافة:",
+        "capabilityLabel": "القدرة:",
+        "button": "فتح الميزانيات والاستخدام",
+        "footer": "&copy; {currentYear} {companyOwner}. يمكنك إيقاف رسائل تنبيهات الميزانية من إعدادات ملفك الشخصي."
+    },
+    "budget-alert-states": {
+        "heading75": "أنت تقترب من حد ميزانيتك",
+        "heading90": "أنت على وشك بلوغ حد ميزانيتك",
+        "heading100": "تم بلوغ حد الميزانية",
+        "headingOverage": "الإنفاق يتجاوز الميزانية حاليًا",
+        "subtitle75": "تم استخدام 75% من حد هذه الفترة.",
+        "subtitle90": "تم استخدام 90% من حد هذه الفترة.",
+        "subtitle100": "ستُحظر استدعاءات الإضافات الجديدة حتى الفترة التالية ما لم يُسمح بالإنفاق الزائد.",
+        "subtitleOverage": "تستمر الاستدعاءات بعد تجاوز الحد لأن الإنفاق الزائد مسموح به.",
+        "guidance": "ارفع الحد، أو انتظر الفترة التالية ليُعاد ضبط الاستخدام.",
+        "guidanceCapReached": "للمتابعة، ارفع الحد أو فعّل «السماح بالإنفاق الزائد» في قسم الميزانيات والاستخدام.",
+        "scopeWork": "الـ Work بالكامل",
+        "scopePlugin": "الإضافة «{pluginId}»"
     }
 }

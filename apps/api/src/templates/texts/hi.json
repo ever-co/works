@@ -175,5 +175,33 @@
     },
     "defaults": {
         "inviter": "एक टीम सदस्य"
+    },
+    "budget-alert": {
+        "subject": "[{appName}] {workName} का बजट {threshold}% पर पहुँचा",
+        "subjectCapReached": "[{appName}] {workName} की बजट सीमा पूरी हो गई",
+        "title": "{appName} पर {workName} के लिए बजट अलर्ट",
+        "byline": "बजट अलर्ट",
+        "progress": "{capLabel} में से {spentLabel} इस्तेमाल हुआ ({percentLabel})",
+        "workLabel": "Work:",
+        "scopeLabel": "दायरा:",
+        "periodLabel": "अवधि:",
+        "pluginLabel": "प्लगइन:",
+        "capabilityLabel": "क्षमता:",
+        "button": "बजट और उपयोग खोलें",
+        "footer": "&copy; {currentYear} {companyOwner}। आप अपनी प्रोफ़ाइल सेटिंग्स में बजट अलर्ट ईमेल बंद कर सकते हैं।"
+    },
+    "budget-alert-states": {
+        "heading75": "आपका खर्च बजट सीमा के करीब पहुँच रहा है",
+        "heading90": "आपका खर्च जल्द ही बजट सीमा तक पहुँचने वाला है",
+        "heading100": "बजट सीमा पूरी हो गई",
+        "headingOverage": "बजट सीमा से अधिक खर्च जारी है",
+        "subtitle75": "इस अवधि की सीमा का 75% इस्तेमाल हो चुका है।",
+        "subtitle90": "इस अवधि की सीमा का 90% इस्तेमाल हो चुका है।",
+        "subtitle100": "जब तक सीमा से अधिक खर्च सक्षम न हो, नए प्लगइन कॉल अगली अवधि तक रोक दिए जाएँगे।",
+        "subtitleOverage": "सीमा से अधिक खर्च सक्षम है, इसलिए सीमा पार होने के बाद भी कॉल जारी हैं।",
+        "guidance": "सीमा बढ़ाएँ, या उपयोग रीसेट होने के लिए अगली अवधि का इंतज़ार करें।",
+        "guidanceCapReached": "जारी रखने के लिए सीमा बढ़ाएँ या “बजट और उपयोग” में “सीमा से अधिक खर्च की अनुमति दें” चालू करें।",
+        "scopeWork": "पूरा Work",
+        "scopePlugin": "प्लगइन '{pluginId}'"
     }
 }

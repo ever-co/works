@@ -9,6 +9,7 @@ import {
     hasEmailPhrase,
     emailText,
     formatDuration,
+    formatPercent,
     writeSentences,
 } from './email-texts';
 import { TEMPLATES_DIR } from './templates';
@@ -230,6 +231,14 @@ describe('e-mail texts', () => {
             expect(hasEmailPhrase('roles', 'viewer')).toBe(true);
             expect(hasEmailPhrase('roles', 'admin')).toBe(false);
             expect(hasEmailPhrase('roles', 'constructor')).toBe(false);
+        });
+    });
+
+    describe('formatPercent', () => {
+        it('keeps the English share as it was, and writes it the way another language does', () => {
+            expect(formatPercent('en', 75)).toBe('75%');
+            expect(formatPercent('de', 75)).toBe('75\u00a0%');
+            expect(formatPercent('tr', 120)).toBe('%120');
         });
     });
 

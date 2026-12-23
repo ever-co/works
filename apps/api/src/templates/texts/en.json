@@ -175,5 +175,33 @@
     },
     "defaults": {
         "inviter": "A teammate"
+    },
+    "budget-alert": {
+        "subject": "[{appName}] Budget at {threshold}% for {workName}",
+        "subjectCapReached": "[{appName}] Budget cap reached for {workName}",
+        "title": "Budget alert for {workName} on {appName}",
+        "byline": "Budget alert",
+        "progress": "{spentLabel} of {capLabel} used ({percentLabel})",
+        "workLabel": "Work:",
+        "scopeLabel": "Scope:",
+        "periodLabel": "Period:",
+        "pluginLabel": "Plugin:",
+        "capabilityLabel": "Capability:",
+        "button": "Open Budgets &amp; Usage",
+        "footer": "&copy;\n                {currentYear}\n                {companyOwner}. You can disable budget-alert emails in your profile settings."
+    },
+    "budget-alert-states": {
+        "heading75": "You are approaching your budget cap",
+        "heading90": "You are about to hit your budget cap",
+        "heading100": "Budget cap reached",
+        "headingOverage": "Budget overage in progress",
+        "subtitle75": "75% of this period’s cap is now used.",
+        "subtitle90": "90% of this period’s cap is now used.",
+        "subtitle100": "New plugin calls will be blocked until next period unless overage is enabled.",
+        "subtitleOverage": "Calls are continuing past the cap because overage is enabled.",
+        "guidance": "Raise the cap, or wait for next period to reset usage.",
+        "guidanceCapReached": "Raise the cap or toggle \"Allow overage\" in Budgets & Usage to continue.",
+        "scopeWork": "Work-wide",
+        "scopePlugin": "plugin '{pluginId}'"
     }
 }

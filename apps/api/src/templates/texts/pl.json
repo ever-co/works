@@ -175,5 +175,33 @@
     },
     "defaults": {
         "inviter": "Osoba z zespołu"
+    },
+    "budget-alert": {
+        "subject": "[{appName}] Wykorzystano {threshold}% budżetu Work {workName}",
+        "subjectCapReached": "[{appName}] Osiągnięto limit budżetu Work {workName}",
+        "title": "Alert budżetowy dla Work {workName} w {appName}",
+        "byline": "Alert budżetowy",
+        "progress": "Wykorzystano {spentLabel} z {capLabel} ({percentLabel})",
+        "workLabel": "Work:",
+        "scopeLabel": "Zasięg:",
+        "periodLabel": "Okres:",
+        "pluginLabel": "Wtyczka:",
+        "capabilityLabel": "Możliwość:",
+        "button": "Otwórz Budżety i użycie",
+        "footer": "&copy; {currentYear} {companyOwner}. E-maile z alertami budżetowymi możesz wyłączyć w ustawieniach profilu."
+    },
+    "budget-alert-states": {
+        "heading75": "Zbliżasz się do limitu budżetu",
+        "heading90": "Limit budżetu jest prawie wyczerpany",
+        "heading100": "Osiągnięto limit budżetu",
+        "headingOverage": "Trwa przekroczenie budżetu",
+        "subtitle75": "75% limitu na ten okres zostało już wykorzystane.",
+        "subtitle90": "90% limitu na ten okres zostało już wykorzystane.",
+        "subtitle100": "Nowe wywołania wtyczek będą blokowane do następnego okresu, chyba że przekroczenie jest dozwolone.",
+        "subtitleOverage": "Wywołania trwają mimo przekroczenia limitu, ponieważ przekroczenie jest dozwolone.",
+        "guidance": "Podnieś limit albo poczekaj na następny okres, w którym użycie zostanie wyzerowane.",
+        "guidanceCapReached": "Aby kontynuować, podnieś limit albo włącz „Zezwalaj na przekroczenie” w sekcji Budżety i użycie.",
+        "scopeWork": "Cały Work",
+        "scopePlugin": "wtyczka „{pluginId}”"
     }
 }

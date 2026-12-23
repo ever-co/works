@@ -81,6 +81,7 @@ function budgetAlert(threshold: '75' | '90' | '100' | 'overage', pluginId: strin
             currency: 'usd',
             periodLabel: 'December 2026',
             settingsUrl: OTHER_URL,
+            locale: user.locale,
         });
 }
 
