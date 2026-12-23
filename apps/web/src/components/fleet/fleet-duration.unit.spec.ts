@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatSince } from './cloud/cloud.shared';
+import { formatCommandDuration } from './commands/commands.shared';
 import { fleetDuration } from './fleet-duration.shared';
 import { formatRuntime } from './machine/machine-actions.shared';
 
@@ -15,6 +16,7 @@ function before(ms: number): string {
 function everyDuration(locale: string): Record<string, string | null> {
     return {
         cloudComputer: formatSince(before(3 * DAY + 7 * HOUR), locale, NOW),
+        command: formatCommandDuration(1_250, locale),
         process: formatRuntime(2 * 3600, locale),
     };
 }
@@ -23,6 +25,7 @@ describe('durations on the Fleet pages', () => {
     it('keep the international symbols in English', () => {
         expect(everyDuration('en')).toEqual({
             cloudComputer: '3 d 7 h',
+            command: '1.3 s',
             process: '2 h',
         });
     });
@@ -30,6 +33,7 @@ describe('durations on the Fleet pages', () => {
     it('use the units of the language of the page', () => {
         expect(everyDuration('ru')).toEqual({
             cloudComputer: '3 дн. 7 ч',
+            command: '1,3 с',
             process: '2 ч',
         });
     });
