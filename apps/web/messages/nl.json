@@ -13217,7 +13217,8 @@
                 "weekday": "{day, select, sun {Elke zondag} mon {Elke maandag} tue {Elke dinsdag} wed {Elke woensdag} thu {Elke donderdag} fri {Elke vrijdag} other {Elke zaterdag}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "Elke maand op dag {day}",
-                "whenAt": "{when} om {time}"
+                "whenAt": "{when} om {time}",
+                "whenAtMinute": "{when}, op minuut {minute}"
             },
             "statuses": {
                 "active": "Actief",

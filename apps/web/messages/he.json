@@ -4361,7 +4361,8 @@
                 "weekday": "{day, select, sun {כל יום ראשון} mon {כל יום שני} tue {כל יום שלישי} wed {כל יום רביעי} thu {כל יום חמישי} fri {כל יום שישי} other {כל יום שבת}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "כל חודש ביום {day}",
-                "whenAt": "{when} ב-{time}"
+                "whenAt": "{when} ב-{time}",
+                "whenAtMinute": "{when}, בדקה {minute}"
             },
             "statuses": {
                 "active": "פעיל",

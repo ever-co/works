@@ -13217,7 +13217,8 @@
                 "weekday": "{day, select, sun {Ogni domenica} mon {Ogni lunedì} tue {Ogni martedì} wed {Ogni mercoledì} thu {Ogni giovedì} fri {Ogni venerdì} other {Ogni sabato}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "Il giorno {day} di ogni mese",
-                "whenAt": "{when} alle {time}"
+                "whenAt": "{when} alle {time}",
+                "whenAtMinute": "{when}, al minuto {minute}"
             },
             "statuses": {
                 "active": "Attivo",

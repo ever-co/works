@@ -13217,7 +13217,8 @@
                 "weekday": "{day, select, sun {Chủ Nhật hàng tuần} mon {Thứ Hai hàng tuần} tue {Thứ Ba hàng tuần} wed {Thứ Tư hàng tuần} thu {Thứ Năm hàng tuần} fri {Thứ Sáu hàng tuần} other {Thứ Bảy hàng tuần}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "Ngày {day} hàng tháng",
-                "whenAt": "{when} lúc {time}"
+                "whenAt": "{when} lúc {time}",
+                "whenAtMinute": "{when}, vào phút thứ {minute}"
             },
             "statuses": {
                 "active": "Hoạt động",

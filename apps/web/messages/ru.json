@@ -13217,7 +13217,8 @@
                 "weekday": "{day, select, sun {Каждое воскресенье} mon {Каждый понедельник} tue {Каждый вторник} wed {Каждую среду} thu {Каждый четверг} fri {Каждую пятницу} other {Каждую субботу}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "Каждый месяц {day}-го числа",
-                "whenAt": "{when} в {time}"
+                "whenAt": "{when} в {time}",
+                "whenAtMinute": "{when}, на {minute}-й минуте"
             },
             "statuses": {
                 "active": "Активный",

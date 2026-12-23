@@ -13217,7 +13217,8 @@
                 "weekday": "{day, select, sun {Setiap hari Minggu} mon {Setiap hari Senin} tue {Setiap hari Selasa} wed {Setiap hari Rabu} thu {Setiap hari Kamis} fri {Setiap hari Jumat} other {Setiap hari Sabtu}}",
                 "weeksOn": "{weeks}: {days}",
                 "monthDay": "Setiap bulan tanggal {day}",
-                "whenAt": "{when} pukul {time}"
+                "whenAt": "{when} pukul {time}",
+                "whenAtMinute": "{when}, pada menit ke-{minute}"
             },
             "statuses": {
                 "active": "Aktif",

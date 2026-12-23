@@ -13217,7 +13217,8 @@
                 "weekday": "{day, select, sun {每周日} mon {每周一} tue {每周二} wed {每周三} thu {每周四} fri {每周五} other {每周六}}",
                 "weeksOn": "{weeks}（{days}）",
                 "monthDay": "每月 {day} 日",
-                "whenAt": "{when} {time}"
+                "whenAt": "{when} {time}",
+                "whenAtMinute": "{when}，第 {minute} 分钟"
             },
             "statuses": {
                 "active": "活跃",
