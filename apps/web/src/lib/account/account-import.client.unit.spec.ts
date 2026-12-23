@@ -50,6 +50,19 @@ describe('applyAccountImport', () => {
         });
     });
 
+    it("marks the CDN's page for a server that gave up or broke off as no answer", async () => {
+        for (const status of [520, 524]) {
+            browserApiFetch.mockResolvedValue(htmlPage(status));
+
+            expect(await applyAccountImport(payload, [])).toEqual({
+                success: false,
+                data: null,
+                error: `HTTP ${status}`,
+                unanswered: true,
+            });
+        }
+    });
+
     it('keeps a page that refused the request as a plain failure', async () => {
         browserApiFetch.mockResolvedValue(htmlPage(413));
 

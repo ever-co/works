@@ -45,8 +45,12 @@ export type AccountImportAnswer<T> =
     | { success: true; data: T; error: null }
     | { success: false; data: null; error: string; unanswered?: true };
 
-/** The gateway errors a proxy answers with when the server behind it gave no answer in time. */
-const GATEWAY_STATUSES = new Set([502, 503, 504]);
+/**
+ * The errors a proxy answers with when the server behind it gave no answer in time, or broke
+ * off: 502, 503 and 504, and the CDN's 520 and 524, which come after the request reached the
+ * server.
+ */
+const GATEWAY_STATUSES = new Set([502, 503, 504, 520, 524]);
 
 /** A status that says no answer came back from the server behind a proxy. */
 export function isGatewayStatus(status: unknown): boolean {
