@@ -99,5 +99,24 @@
         "keepButton": "Manter minha conta",
         "ignore": "Se não foi você que fez este pedido, ignore este e-mail.",
         "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
+    },
+    "account-deleted": {
+        "subject": "Sua conta do {appName} foi excluída",
+        "title": "Sua conta foi excluída",
+        "byline": "por {companyOwner}",
+        "heading": "Sua conta foi excluída",
+        "intro": "Sua conta do {appName} e os dados pessoais ligados a ela foram excluídos em {deletedAt}.",
+        "workspaceLabel": "Espaço de trabalho:",
+        "workspaceDeleted": "excluído junto com as organizações e os Works que ele continha.",
+        "workspaceTransferred": "transferido para outro membro, que fica com o conteúdo.",
+        "worksDeletedLabel": "Works excluídos:",
+        "membershipsRemovedLabel": "Participações em organizações removidas:",
+        "sessionsLabel": "Sessões e chaves de API:",
+        "sessionsRevoked": "revogadas",
+        "subscriptionLabel": "Assinatura:",
+        "subscriptionCanceled": "cancelada (sem novas cobranças)",
+        "kept": "Guardamos apenas o que a lei ou nosso provedor de pagamentos exige: faturas e registros de pagamento, além de um registro desta exclusão que não contém nome nem endereço de e-mail em texto simples. Os backups criptografados são substituídos por outros mais recentes e deixam de existir dentro do período de retenção. Os repositórios Git na sua própria conta do GitHub não foram alterados.",
+        "notYou": "Se não foi você que pediu isso, responda a este e-mail imediatamente.",
+        "copyright": "© {currentYear} {companyOwner} Todos os direitos reservados."
     }
 }

@@ -99,5 +99,24 @@
         "keepButton": "Pertahankan akun saya",
         "ignore": "Jika Anda tidak meminta ini, abaikan saja email ini.",
         "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
+    },
+    "account-deleted": {
+        "subject": "Akun {appName} Anda telah dihapus",
+        "title": "Akun Anda telah dihapus",
+        "byline": "oleh {companyOwner}",
+        "heading": "Akun Anda telah dihapus",
+        "intro": "Akun {appName} Anda beserta data pribadi yang terkait dengannya telah dihapus pada {deletedAt}.",
+        "workspaceLabel": "Ruang kerja:",
+        "workspaceDeleted": "dihapus beserta organisasi dan Work di dalamnya.",
+        "workspaceTransferred": "diserahkan kepada anggota lain, yang tetap menyimpan isinya.",
+        "worksDeletedLabel": "Work yang dihapus:",
+        "membershipsRemovedLabel": "Keanggotaan organisasi yang dihapus:",
+        "sessionsLabel": "Sesi dan kunci API:",
+        "sessionsRevoked": "dicabut",
+        "subscriptionLabel": "Langganan:",
+        "subscriptionCanceled": "dibatalkan (tidak ada tagihan lagi)",
+        "kept": "Kami hanya menyimpan apa yang diwajibkan oleh hukum atau penyedia pembayaran kami: faktur dan catatan pembayaran, serta catatan penghapusan ini yang tidak memuat nama atau alamat email dalam teks biasa. Cadangan terenkripsi digantikan secara berkala oleh cadangan yang lebih baru dan hilang dalam masa penyimpanannya. Repositori Git di akun GitHub Anda sendiri tidak disentuh.",
+        "notYou": "Jika Anda tidak meminta ini, segera balas email ini.",
+        "copyright": "© {currentYear} {companyOwner} Hak cipta dilindungi undang-undang."
     }
 }

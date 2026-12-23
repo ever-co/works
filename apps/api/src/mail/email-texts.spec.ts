@@ -81,7 +81,8 @@ describe('e-mail texts', () => {
                         where,
                         dash: false,
                     });
-                    const englishNamesWork = english[template][key].includes('Work');
+                    // "Work" the product, not the "Workspace" of an account.
+                    const englishNamesWork = /\bWorks?\b/.test(english[template][key]);
                     if (englishNamesWork) {
                         expect({ where, work: sentence.includes('Work') }).toEqual({
                             where,

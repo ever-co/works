@@ -99,5 +99,24 @@
         "keepButton": "Conserver mon compte",
         "ignore": "Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail.",
         "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
+    },
+    "account-deleted": {
+        "subject": "Votre compte {appName} a été supprimé",
+        "title": "Votre compte a été supprimé",
+        "byline": "par {companyOwner}",
+        "heading": "Votre compte a été supprimé",
+        "intro": "Votre compte {appName} et les données personnelles qui y étaient liées ont été supprimés le {deletedAt}.",
+        "workspaceLabel": "Espace de travail :",
+        "workspaceDeleted": "supprimé avec ses organisations et ses Works.",
+        "workspaceTransferred": "transféré à un autre membre, qui en conserve le contenu.",
+        "worksDeletedLabel": "Works supprimés :",
+        "membershipsRemovedLabel": "Adhésions aux organisations retirées :",
+        "sessionsLabel": "Sessions et clés API :",
+        "sessionsRevoked": "révoquées",
+        "subscriptionLabel": "Abonnement :",
+        "subscriptionCanceled": "annulé (plus aucun prélèvement)",
+        "kept": "Nous ne conservons que ce que la loi ou notre prestataire de paiement exige : les factures et les justificatifs de paiement, ainsi qu’une trace de cette suppression qui ne contient ni nom ni adresse e-mail en clair. Les sauvegardes chiffrées sont renouvelées par rotation et disparaissent au plus tard à la fin de leur durée de conservation. Les dépôts Git de votre propre compte GitHub n’ont pas été touchés.",
+        "notYou": "Si vous n’avez pas demandé cette suppression, répondez immédiatement à cet e-mail.",
+        "copyright": "© {currentYear} {companyOwner} Tous droits réservés."
     }
 }

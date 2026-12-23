@@ -99,5 +99,24 @@
         "keepButton": "Giữ lại tài khoản của tôi",
         "ignore": "Nếu bạn không yêu cầu việc này, vui lòng bỏ qua email này.",
         "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
+    },
+    "account-deleted": {
+        "subject": "Tài khoản {appName} của bạn đã bị xóa",
+        "title": "Tài khoản của bạn đã bị xóa",
+        "byline": "của {companyOwner}",
+        "heading": "Tài khoản của bạn đã bị xóa",
+        "intro": "Tài khoản {appName} của bạn và dữ liệu cá nhân gắn với tài khoản này đã bị xóa vào {deletedAt}.",
+        "workspaceLabel": "Không gian làm việc:",
+        "workspaceDeleted": "đã bị xóa cùng với các tổ chức và Work trong đó.",
+        "workspaceTransferred": "đã được chuyển giao cho một thành viên khác, người này giữ lại nội dung.",
+        "worksDeletedLabel": "Work đã bị xóa:",
+        "membershipsRemovedLabel": "Tư cách thành viên tổ chức đã bị gỡ:",
+        "sessionsLabel": "Phiên và khóa API:",
+        "sessionsRevoked": "đã bị thu hồi",
+        "subscriptionLabel": "Gói đăng ký:",
+        "subscriptionCanceled": "đã hủy (không phát sinh thêm phí)",
+        "kept": "Chúng tôi chỉ giữ lại những gì pháp luật hoặc nhà cung cấp dịch vụ thanh toán của chúng tôi yêu cầu: hóa đơn và hồ sơ thanh toán, cùng một bản ghi về lần xóa này không chứa tên hay địa chỉ email ở dạng văn bản đọc được. Các bản sao lưu được mã hóa được thay thế theo chu kỳ và biến mất trong thời hạn lưu giữ của chúng. Các kho mã Git trong tài khoản GitHub của riêng bạn không bị động đến.",
+        "notYou": "Nếu bạn không yêu cầu việc này, hãy trả lời email này ngay.",
+        "copyright": "© {currentYear} {companyOwner} Bảo lưu mọi quyền."
     }
 }

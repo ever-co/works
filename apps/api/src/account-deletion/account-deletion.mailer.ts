@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { config } from '../config/constants';
 import { MailerService } from '../mail/providers/mailer.service';
-import { pickEmailLocale } from '../mail/email-locale';
+import { DEFAULT_EMAIL_LOCALE, pickEmailLocale, type EmailLocale } from '../mail/email-locale';
 import { lengthOfTime, writtenEmail } from '../mail/email-texts';
 import type { AccountDeletionSummary } from '@ever-works/agent/entities';
 
@@ -51,21 +51,27 @@ export class AccountDeletionMailer {
         to: string;
         deletedAt: Date;
         summary: AccountDeletionSummary;
+        /** The language the account had before it was deleted; none means English. */
+        locale?: string | null;
     }): Promise<boolean> {
         try {
+            const locale = pickEmailLocale(input.locale);
+            const written = writtenEmail('account-deleted', locale, {
+                ...this.branding(),
+                deletedAt: deletionDate(input.deletedAt, locale),
+                worksDeleted: input.summary.worksDeleted ?? 0,
+                membershipsRemoved: input.summary.membershipsRemoved ?? 0,
+                subscriptionsCanceled: input.summary.subscriptionsCanceled ?? 0,
+            });
             await this.mailer.sendMail(
                 {
                     to: input.to,
-                    subject: `Your ${config.branding.appName()} account was deleted`,
+                    subject: written.subject,
                     template: 'account-deleted',
                     context: {
-                        ...this.branding(),
-                        deletedAt: input.deletedAt.toUTCString(),
+                        ...written.context,
                         workspaceDeleted: input.summary.workspaceDeleted === true,
                         workspaceTransferred: input.summary.workspaceTransferred === true,
-                        worksDeleted: input.summary.worksDeleted ?? 0,
-                        membershipsRemoved: input.summary.membershipsRemoved ?? 0,
-                        subscriptionsCanceled: input.summary.subscriptionsCanceled ?? 0,
                     },
                 },
                 { redactRecipient: true },
@@ -89,4 +95,20 @@ export class AccountDeletionMailer {
             currentYear: new Date().getFullYear(),
         };
     }
+}
+
+/** English keeps the date line it always had; another language writes the moment its own way, in UTC. */
+function deletionDate(date: Date, locale: EmailLocale): string {
+    if (locale === DEFAULT_EMAIL_LOCALE) {
+        return date.toUTCString();
+    }
+    return new Intl.DateTimeFormat(locale, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'UTC',
+        timeZoneName: 'short',
+    }).format(date);
 }

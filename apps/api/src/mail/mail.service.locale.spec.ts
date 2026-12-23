@@ -139,6 +139,23 @@ describe('MailService: the account e-mails in the language of the person', () =>
         expect(mail.context?.expiresIn).toBe('24 Stunden');
     });
 
+    it('writes the deleted-account receipt in the language the account had, its date too', async () => {
+        const mailer = new AccountDeletionMailer({ sendMail } as unknown as MailerService);
+        await mailer.sendDeletedConfirmation({
+            to: 'mara.lind@example.com',
+            deletedAt: new Date('2026-12-23T09:30:00.000Z'),
+            summary: { workspaceDeleted: true, worksDeleted: 2 },
+            locale: 'de',
+        });
+
+        const mail = sent();
+        expect(mail.subject).toBe('Ihr Ever Works-Konto wurde gelöscht');
+        expect(mail.context?.deletedAt).toBe('23. Dezember 2026 um 09:30 UTC');
+        const html = render(mail);
+        expect(html).toContain('<html lang="de">');
+        expect(html).not.toContain('Workspace:');
+    });
+
     it('writes an Arabic e-mail from right to left', async () => {
         await service.sendWelcomeEmail(new UserConfirmedEvent(person('ar'), LINK));
 

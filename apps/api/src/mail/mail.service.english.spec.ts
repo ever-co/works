@@ -191,6 +191,7 @@ const EMAILS: Record<string, EnglishEmail> = {
                     membershipsRemoved: 2,
                     subscriptionsCanceled: 1,
                 },
+                locale: user.locale,
             }),
     },
     'account-deleted-transferred': {
@@ -200,6 +201,7 @@ const EMAILS: Record<string, EnglishEmail> = {
                 to: user.email as string,
                 deletedAt: AT,
                 summary: { workspaceTransferred: true },
+                locale: user.locale,
             }),
     },
     'member-invitation': {

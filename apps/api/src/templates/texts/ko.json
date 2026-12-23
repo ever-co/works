@@ -99,5 +99,24 @@
         "keepButton": "계정 유지하기",
         "ignore": "요청한 적이 없다면 이 이메일은 무시해 주세요.",
         "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
+    },
+    "account-deleted": {
+        "subject": "{appName} 계정이 삭제되었습니다",
+        "title": "계정이 삭제되었습니다",
+        "byline": "{companyOwner} 제공",
+        "heading": "계정이 삭제되었습니다",
+        "intro": "{appName} 계정과 계정에 연결된 개인 데이터가 {deletedAt}에 삭제되었습니다.",
+        "workspaceLabel": "워크스페이스:",
+        "workspaceDeleted": "소속 조직 및 Work와 함께 삭제되었습니다.",
+        "workspaceTransferred": "다른 멤버에게 이전되었으며, 해당 멤버가 콘텐츠를 그대로 유지합니다.",
+        "worksDeletedLabel": "삭제된 Works:",
+        "membershipsRemovedLabel": "해제된 조직 멤버십:",
+        "sessionsLabel": "세션 및 API 키:",
+        "sessionsRevoked": "무효화됨",
+        "subscriptionLabel": "구독:",
+        "subscriptionCanceled": "취소됨(추가 요금 없음)",
+        "kept": "저희는 법률 또는 결제 대행사가 요구하는 정보만 보관합니다. 청구서와 결제 기록, 그리고 이름이나 이메일 주소를 평문으로 담지 않은 이번 삭제 기록이 여기에 해당합니다. 암호화된 백업은 주기적으로 교체되어 보관 기간 안에 사라집니다. 회원님 본인의 GitHub 계정에 있는 Git 저장소는 건드리지 않았습니다.",
+        "notYou": "본인이 요청하지 않았다면 즉시 이 이메일에 회신해 주세요.",
+        "copyright": "© {currentYear} {companyOwner} 모든 권리 보유."
     }
 }

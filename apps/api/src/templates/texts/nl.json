@@ -99,5 +99,24 @@
         "keepButton": "Mijn account behouden",
         "ignore": "Heb je dit niet aangevraagd? Negeer deze e-mail dan.",
         "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
+    },
+    "account-deleted": {
+        "subject": "Je {appName}-account is verwijderd",
+        "title": "Je account is verwijderd",
+        "byline": "door {companyOwner}",
+        "heading": "Je account is verwijderd",
+        "intro": "Je {appName}-account en de persoonsgegevens die eraan gekoppeld waren, zijn op {deletedAt} verwijderd.",
+        "workspaceLabel": "Werkruimte:",
+        "workspaceDeleted": "verwijderd, samen met de organisaties en Works erin.",
+        "workspaceTransferred": "overgedragen aan een ander lid, dat de inhoud behoudt.",
+        "worksDeletedLabel": "Verwijderde Works:",
+        "membershipsRemovedLabel": "Verwijderde lidmaatschappen van organisaties:",
+        "sessionsLabel": "Sessies en API-sleutels:",
+        "sessionsRevoked": "ingetrokken",
+        "subscriptionLabel": "Abonnement:",
+        "subscriptionCanceled": "opgezegd (er wordt niets meer afgeschreven)",
+        "kept": "We bewaren alleen wat de wet of onze betalingsprovider vereist: facturen en betalingsgegevens, en een registratie van deze verwijdering waarin geen naam of e-mailadres onversleuteld staat. Versleutelde back-ups worden doorlopend overschreven en zijn uiterlijk na hun bewaartermijn verdwenen. Git-repository's in je eigen GitHub-account zijn niet aangeraakt.",
+        "notYou": "Heb je hier niet om gevraagd? Beantwoord deze e-mail dan meteen.",
+        "copyright": "© {currentYear} {companyOwner} Alle rechten voorbehouden."
     }
 }

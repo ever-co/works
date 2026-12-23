@@ -99,5 +99,24 @@
         "keepButton": "アカウントを残す",
         "ignore": "お心当たりがない場合は、このメールを無視してください。",
         "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
+    },
+    "account-deleted": {
+        "subject": "{appName} アカウントは削除されました",
+        "title": "アカウントは削除されました",
+        "byline": "提供：{companyOwner}",
+        "heading": "アカウントは削除されました",
+        "intro": "{appName} アカウントと、それに関連する個人データは {deletedAt} に削除されました。",
+        "workspaceLabel": "ワークスペース：",
+        "workspaceDeleted": "含まれる組織と Work もあわせて削除されました。",
+        "workspaceTransferred": "別のメンバーに引き継がれました。内容はそのメンバーのもとに残ります。",
+        "worksDeletedLabel": "削除された Works：",
+        "membershipsRemovedLabel": "解除された組織メンバーシップ：",
+        "sessionsLabel": "セッションと API キー：",
+        "sessionsRevoked": "無効化済み",
+        "subscriptionLabel": "サブスクリプション：",
+        "subscriptionCanceled": "キャンセル済み（今後の請求はありません）",
+        "kept": "当社が保持するのは、法律または決済事業者が求める情報のみです。具体的には、請求書と支払い記録、そして氏名やメールアドレスを平文で含まない今回の削除の記録です。暗号化されたバックアップは順次置き換えられ、保持期間の終了までに消去されます。ご自身の GitHub アカウントにある Git リポジトリには手を加えていません。",
+        "notYou": "この削除をご依頼でない場合は、すぐにこのメールに返信してください。",
+        "copyright": "© {currentYear} {companyOwner} 無断転載を禁じます。"
     }
 }

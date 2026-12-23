@@ -13,6 +13,7 @@ export const TRANSLATED_EMAIL_TEMPLATES = [
     'password-changed',
     'new-device-login',
     'account-deletion',
+    'account-deleted',
 ] as const;
 
 export type TranslatedEmailTemplate = (typeof TRANSLATED_EMAIL_TEMPLATES)[number];

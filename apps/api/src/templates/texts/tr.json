@@ -99,5 +99,24 @@
         "keepButton": "Hesabımı koru",
         "ignore": "Bu isteği siz yapmadıysanız lütfen bu e-postayı yok sayın.",
         "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
+    },
+    "account-deleted": {
+        "subject": "{appName} hesabınız silindi",
+        "title": "Hesabınız silindi",
+        "byline": "{companyOwner} tarafından",
+        "heading": "Hesabınız silindi",
+        "intro": "{appName} hesabınız ve hesabınıza bağlı kişisel veriler {deletedAt} tarihinde silindi.",
+        "workspaceLabel": "Çalışma alanı:",
+        "workspaceDeleted": "kuruluşları ve Work'leriyle birlikte silindi.",
+        "workspaceTransferred": "içeriğini koruyacak başka bir üyeye devredildi.",
+        "worksDeletedLabel": "Silinen Work'ler:",
+        "membershipsRemovedLabel": "Kaldırılan kuruluş üyelikleri:",
+        "sessionsLabel": "Oturumlar ve API anahtarları:",
+        "sessionsRevoked": "iptal edildi",
+        "subscriptionLabel": "Abonelik:",
+        "subscriptionCanceled": "iptal edildi (başka ücret alınmayacak)",
+        "kept": "Yalnızca yasanın veya ödeme sağlayıcımızın zorunlu kıldığı bilgileri saklıyoruz: faturalar ve ödeme kayıtları ile bu silme işleminin, açık metin olarak ad veya e-posta adresi içermeyen bir kaydı. Şifrelenmiş yedekler dönüşümlü olarak yenilenir ve saklama süreleri içinde ortadan kalkar. Kendi GitHub hesabınızdaki Git depolarına dokunulmadı.",
+        "notYou": "Bunu siz istemediyseniz hemen bu e-postayı yanıtlayın.",
+        "copyright": "© {currentYear} {companyOwner} Tüm hakları saklıdır."
     }
 }

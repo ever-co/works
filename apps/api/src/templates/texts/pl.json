@@ -99,5 +99,24 @@
         "keepButton": "Zachowaj moje konto",
         "ignore": "Jeśli ta prośba nie pochodzi od Ciebie, zignoruj tę wiadomość.",
         "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
+    },
+    "account-deleted": {
+        "subject": "Twoje konto w {appName} zostało usunięte",
+        "title": "Twoje konto zostało usunięte",
+        "byline": "od {companyOwner}",
+        "heading": "Twoje konto zostało usunięte",
+        "intro": "Twoje konto w {appName} i powiązane z nim dane osobowe zostały usunięte. Data usunięcia: {deletedAt}.",
+        "workspaceLabel": "Obszar roboczy:",
+        "workspaceDeleted": "usunięty razem z organizacjami i Works, które zawierał.",
+        "workspaceTransferred": "przekazany innej osobie z zespołu, która zachowuje jego zawartość.",
+        "worksDeletedLabel": "Usunięte Works:",
+        "membershipsRemovedLabel": "Usunięte członkostwa w organizacjach:",
+        "sessionsLabel": "Sesje i klucze API:",
+        "sessionsRevoked": "unieważnione",
+        "subscriptionLabel": "Subskrypcja:",
+        "subscriptionCanceled": "anulowana (bez kolejnych opłat)",
+        "kept": "Zachowujemy tylko to, czego wymaga prawo lub nasz operator płatności: faktury i dokumenty płatności oraz zapis tego usunięcia, który nie zawiera imienia ani adresu e-mail w postaci jawnej. Zaszyfrowane kopie zapasowe są cyklicznie nadpisywane i znikają najpóźniej po upływie okresu przechowywania. Repozytoria Git na Twoim własnym koncie GitHub pozostały nietknięte.",
+        "notYou": "Jeśli ta prośba nie pochodziła od Ciebie, natychmiast odpowiedz na tę wiadomość.",
+        "copyright": "© {currentYear} {companyOwner} Wszelkie prawa zastrzeżone."
     }
 }

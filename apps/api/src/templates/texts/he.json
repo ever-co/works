@@ -99,5 +99,24 @@
         "keepButton": "להשאיר את החשבון שלי",
         "ignore": "אם לא ביקשתם זאת, התעלמו מהאימייל הזה.",
         "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
+    },
+    "account-deleted": {
+        "subject": "החשבון שלכם ב-{appName} נמחק",
+        "title": "החשבון שלכם נמחק",
+        "byline": "מאת {companyOwner}",
+        "heading": "החשבון שלכם נמחק",
+        "intro": "החשבון שלכם ב-{appName} והנתונים האישיים הקשורים אליו נמחקו בתאריך {deletedAt}.",
+        "workspaceLabel": "סביבת עבודה:",
+        "workspaceDeleted": "נמחקה יחד עם הארגונים וה-Works שלה.",
+        "workspaceTransferred": "הועברה לחבר אחר, והתוכן שלה נשאר אצלו.",
+        "worksDeletedLabel": "Works שנמחקו:",
+        "membershipsRemovedLabel": "חברויות בארגונים שהוסרו:",
+        "sessionsLabel": "הפעלות ומפתחות API:",
+        "sessionsRevoked": "בוטלו",
+        "subscriptionLabel": "מנוי:",
+        "subscriptionCanceled": "בוטל (לא יהיו חיובים נוספים)",
+        "kept": "אנחנו שומרים רק את מה שהחוק או ספק התשלומים שלנו מחייבים: חשבוניות ורישומי תשלום, ורשומה של המחיקה הזו שאין בה שם או כתובת אימייל בטקסט גלוי. גיבויים מוצפנים מוחלפים במחזוריות ונעלמים עד תום תקופת השמירה שלהם. במאגרי Git שבחשבון GitHub שלכם לא נגענו.",
+        "notYou": "אם לא ביקשתם זאת, השיבו לאימייל הזה מיד.",
+        "copyright": "© {currentYear} {companyOwner} כל הזכויות שמורות."
     }
 }

@@ -99,5 +99,24 @@
         "keepButton": "Mantieni il mio account",
         "ignore": "Se non l'hai richiesto tu, ignora questa email.",
         "copyright": "© {currentYear} {companyOwner} Tutti i diritti riservati."
+    },
+    "account-deleted": {
+        "subject": "Il tuo account {appName} è stato eliminato",
+        "title": "Il tuo account è stato eliminato",
+        "byline": "di {companyOwner}",
+        "heading": "Il tuo account è stato eliminato",
+        "intro": "Il tuo account {appName} e i dati personali collegati sono stati eliminati il {deletedAt}.",
+        "workspaceLabel": "Spazio di lavoro:",
+        "workspaceDeleted": "eliminato insieme alle sue organizzazioni e ai suoi Works.",
+        "workspaceTransferred": "trasferito a un altro membro, che ne conserva il contenuto.",
+        "worksDeletedLabel": "Works eliminati:",
+        "membershipsRemovedLabel": "Appartenenze a organizzazioni rimosse:",
+        "sessionsLabel": "Sessioni e chiavi API:",
+        "sessionsRevoked": "revocate",
+        "subscriptionLabel": "Abbonamento:",
+        "subscriptionCanceled": "annullato (nessun altro addebito)",
+        "kept": "Conserviamo solo ciò che richiedono la legge o il nostro fornitore di pagamenti: fatture e registrazioni dei pagamenti, e una registrazione di questa eliminazione che non contiene nomi né indirizzi email in chiaro. I backup crittografati vengono sostituiti a rotazione e scompaiono entro la fine del loro periodo di conservazione. I repository Git nel tuo account GitHub personale non sono stati toccati.",
+        "notYou": "Se non l'hai richiesto tu, rispondi subito a questa email.",
+        "copyright": "© {currentYear} {companyOwner} Tutti i diritti riservati."
     }
 }

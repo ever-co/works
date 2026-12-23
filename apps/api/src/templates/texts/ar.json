@@ -99,5 +99,24 @@
         "keepButton": "الإبقاء على حسابي",
         "ignore": "إذا لم تطلب ذلك، يرجى تجاهل هذه الرسالة.",
         "copyright": "© {currentYear} {companyOwner} جميع الحقوق محفوظة."
+    },
+    "account-deleted": {
+        "subject": "تم حذف حسابك في {appName}",
+        "title": "تم حذف حسابك",
+        "byline": "من {companyOwner}",
+        "heading": "تم حذف حسابك",
+        "intro": "تم حذف حسابك في {appName} والبيانات الشخصية المرتبطة به بتاريخ {deletedAt}.",
+        "workspaceLabel": "مساحة العمل:",
+        "workspaceDeleted": "حُذفت مع المؤسسات والـ Works التابعة لها.",
+        "workspaceTransferred": "نُقلت إلى عضو آخر يحتفظ بمحتواها.",
+        "worksDeletedLabel": "الـ Works المحذوفة:",
+        "membershipsRemovedLabel": "عضويات المؤسسات المُزالة:",
+        "sessionsLabel": "الجلسات ومفاتيح API:",
+        "sessionsRevoked": "أُلغيت",
+        "subscriptionLabel": "الاشتراك:",
+        "subscriptionCanceled": "أُلغي (لن تُحتسب أي رسوم أخرى)",
+        "kept": "لا نحتفظ إلا بما يفرضه القانون أو مزوّد الدفع لدينا: الفواتير وسجلات الدفع، وسجلّ لعملية الحذف هذه لا يتضمن أي اسم أو عنوان بريد إلكتروني بنص غير مشفّر. أما النسخ الاحتياطية المشفّرة فتُستبدل بالتناوب وتختفي في غضون مدة الاحتفاظ بها. ولم نمسّ مستودعات Git الموجودة في حسابك الخاص على GitHub.",
+        "notYou": "إذا لم تطلب ذلك، فرُدّ على هذه الرسالة فورًا.",
+        "copyright": "© {currentYear} {companyOwner} جميع الحقوق محفوظة."
     }
 }

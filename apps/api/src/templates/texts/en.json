@@ -99,5 +99,24 @@
         "keepButton": "Keep my account",
         "ignore": "If you didn't request this, please ignore this email.",
         "copyright": "© {currentYear} {companyOwner} All rights reserved."
+    },
+    "account-deleted": {
+        "subject": "Your {appName} account was deleted",
+        "title": "Your account was deleted",
+        "byline": "by {companyOwner}",
+        "heading": "Your account was deleted",
+        "intro": "Your {appName} account and the personal data tied to it were deleted on {deletedAt}.",
+        "workspaceLabel": "Workspace:",
+        "workspaceDeleted": "deleted with its organizations and works.",
+        "workspaceTransferred": "handed over to another member, who keeps its content.",
+        "worksDeletedLabel": "Works deleted:",
+        "membershipsRemovedLabel": "Organization memberships removed:",
+        "sessionsLabel": "Sessions and API keys:",
+        "sessionsRevoked": "revoked",
+        "subscriptionLabel": "Subscription:",
+        "subscriptionCanceled": "canceled (no further charges)",
+        "kept": "We keep only what the law or our payment provider requires: invoices and payment records,\n                and a record of this deletion that holds no name or email address in clear text. Encrypted\n                backups roll over and are gone within their retention period. Git repositories in your own\n                GitHub account were not touched.",
+        "notYou": "If you did not ask for this, reply to this email right away.",
+        "copyright": "© {currentYear} {companyOwner} All rights reserved."
     }
 }

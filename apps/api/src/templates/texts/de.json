@@ -99,5 +99,24 @@
         "keepButton": "Mein Konto behalten",
         "ignore": "Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail bitte.",
         "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
+    },
+    "account-deleted": {
+        "subject": "Ihr {appName}-Konto wurde gelöscht",
+        "title": "Ihr Konto wurde gelöscht",
+        "byline": "von {companyOwner}",
+        "heading": "Ihr Konto wurde gelöscht",
+        "intro": "Ihr {appName}-Konto und die damit verbundenen personenbezogenen Daten wurden am {deletedAt} gelöscht.",
+        "workspaceLabel": "Arbeitsbereich:",
+        "workspaceDeleted": "zusammen mit seinen Organisationen und Works gelöscht.",
+        "workspaceTransferred": "an ein anderes Mitglied übergeben, das die Inhalte behält.",
+        "worksDeletedLabel": "Gelöschte Works:",
+        "membershipsRemovedLabel": "Entfernte Mitgliedschaften in Organisationen:",
+        "sessionsLabel": "Sitzungen und API-Schlüssel:",
+        "sessionsRevoked": "widerrufen",
+        "subscriptionLabel": "Abonnement:",
+        "subscriptionCanceled": "gekündigt (keine weiteren Abbuchungen)",
+        "kept": "Wir bewahren nur auf, was das Gesetz oder unser Zahlungsanbieter verlangt: Rechnungen und Zahlungsbelege sowie einen Nachweis dieser Löschung, der weder Namen noch E-Mail-Adresse im Klartext enthält. Verschlüsselte Backups werden laufend überschrieben und sind spätestens nach Ablauf ihrer Aufbewahrungsfrist gelöscht. Git-Repositorys in Ihrem eigenen GitHub-Konto blieben unberührt.",
+        "notYou": "Wenn Sie das nicht veranlasst haben, antworten Sie bitte umgehend auf diese E-Mail.",
+        "copyright": "© {currentYear} {companyOwner} Alle Rechte vorbehalten."
     }
 }

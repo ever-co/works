@@ -99,5 +99,24 @@
         "keepButton": "保留我的账户",
         "ignore": "如果您没有发起此请求，请忽略此邮件。",
         "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
+    },
+    "account-deleted": {
+        "subject": "您的 {appName} 账户已删除",
+        "title": "您的账户已删除",
+        "byline": "由 {companyOwner} 提供",
+        "heading": "您的账户已删除",
+        "intro": "您的 {appName} 账户及其关联的个人数据已于 {deletedAt} 删除。",
+        "workspaceLabel": "工作区：",
+        "workspaceDeleted": "已连同其中的组织和 Work 一并删除。",
+        "workspaceTransferred": "已移交给另一位成员，其内容由该成员保留。",
+        "worksDeletedLabel": "已删除的 Works：",
+        "membershipsRemovedLabel": "已移除的组织成员身份：",
+        "sessionsLabel": "会话和 API 密钥：",
+        "sessionsRevoked": "已撤销",
+        "subscriptionLabel": "订阅：",
+        "subscriptionCanceled": "已取消（不会再产生费用）",
+        "kept": "我们只保留法律或支付服务商要求保留的内容：发票和付款记录，以及一条不含明文姓名或电子邮件地址的本次删除记录。加密备份会定期轮换，并在保留期结束前清除。您自己 GitHub 账户中的 Git 仓库未受任何影响。",
+        "notYou": "如果这不是您本人发起的，请立即回复此邮件。",
+        "copyright": "© {currentYear} {companyOwner} 保留所有权利。"
     }
 }
