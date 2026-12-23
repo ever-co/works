@@ -62,7 +62,10 @@ an overwritten Agent keeps the one it had.
 ## Notes
 
 - Status transitions are guarded by the state-machine in
-  `AgentsService.transition()`. Disallowed moves return 400. An
+  `AgentsService.transition()`. Disallowed moves return 400, and a
+  status that changes during the request returns 409. Pausing an Agent
+  that is already paused changes nothing and answers 200 with
+  `alreadyPaused: true`; the reason and note of the first pause stay. An
   Agent resumed while the run it was paused in still works answers
   `running`, not `active`: that run releases it when it ends.
 - Activity-log rows, for the person who acted: `AGENT_CREATED`,
