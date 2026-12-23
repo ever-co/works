@@ -124,6 +124,18 @@ describe('GoalLimitsDialog — the spend cap', () => {
         expect(spendCap()).toHaveDisplayValue('12,5');
     });
 
+    it('keeps the two step buttons, which count in the language of the page', () => {
+        page.locale = 'de';
+        open({ goal: goal({ spendCapCents: 1250 }) });
+        const field = spendCap().parentElement as HTMLElement;
+
+        fireEvent.mouseDown(within(field).getByRole('button', { name: 'increment' }));
+        expect(spendCap()).toHaveDisplayValue('12,51');
+
+        fireEvent.mouseDown(within(field).getByRole('button', { name: 'decrement' }));
+        expect(spendCap()).toHaveDisplayValue('12,5');
+    });
+
     it('refuses a negative cap', () => {
         open({ goal: goal() });
         typeSpendCap('-5');
