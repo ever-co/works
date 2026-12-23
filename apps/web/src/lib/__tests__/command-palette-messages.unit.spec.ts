@@ -11,10 +11,8 @@ describeAreaStrings({
     sameAsEnglishIn: {
         'groups.recent': ['nl'],
         'groups.missions': ['fr'],
-        'groups.tasks': ['vi'],
-        'groups.agents': ['fr', 'vi'],
+        'groups.agents': ['fr'],
         'groups.ideas': ['es'],
-        'groups.skills': ['vi'],
         'groups.teams': ['de', 'nl'],
         'groups.runs': ['nl'],
         'groups.meetings': ['de'],

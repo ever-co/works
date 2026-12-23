@@ -26,7 +26,7 @@ const SAME_AS_ENGLISH_IN: Record<string, readonly string[]> = {
     'dashboard.aiChat.conversations.contextTypes.mission': ['de', 'fr'],
     'dashboard.aiChat.conversations.contextTypes.task': ['it', 'vi'],
     'dashboard.aiChat.conversations.contextTypes.idea': ['es', 'it'],
-    'dashboard.aiChat.conversations.contextTypes.agent': ['de', 'fr', 'nl', 'pl'],
+    'dashboard.aiChat.conversations.contextTypes.agent': ['de', 'fr', 'nl', 'pl', 'vi'],
     'dashboard.aiChat.panel.agents': ['fr', 'nl'],
 };
 

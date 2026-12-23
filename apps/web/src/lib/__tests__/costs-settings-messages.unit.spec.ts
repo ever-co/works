@@ -15,9 +15,9 @@ describeAreaStrings({
     root: 'dashboard.settings.costs',
     /** Locales whose own word is spelled like the English one. */
     sameAsEnglishIn: {
-        'byAgent.colAgent': ['de', 'fr', 'nl', 'pl'],
+        'byAgent.colAgent': ['de', 'fr', 'nl', 'pl', 'vi'],
         'byAgent.colRuns': ['nl'],
-        'topRuns.colAgent': ['de', 'fr', 'nl', 'pl'],
+        'topRuns.colAgent': ['de', 'fr', 'nl', 'pl', 'vi'],
         'topRuns.colModel': ['id', 'nl', 'pl', 'tr'],
         'topRuns.colStatus': ['de', 'id', 'nl', 'pl', 'pt'],
         'topRuns.colTask': ['it', 'vi'],
