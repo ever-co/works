@@ -7,6 +7,7 @@ import {
     emailText,
     formatDuration,
 } from './email-texts';
+import { TEMPLATES_DIR } from './templates';
 
 type TextsFile = Record<string, Record<string, string>>;
 
@@ -88,6 +89,18 @@ describe('e-mail texts', () => {
                     }
                 }
             }
+        },
+    );
+
+    it.each(TRANSLATED_EMAIL_TEMPLATES)(
+        '%s template uses only sentences that exist, and every one of them',
+        (template) => {
+            const source = fs.readFileSync(path.join(TEMPLATES_DIR, `${template}.hbs`), 'utf8');
+            const used = [...source.matchAll(/\{\{\{text\.(\w+)\}\}\}/g)].map((match) => match[1]);
+            const sentences = Object.keys(english[template]).filter(
+                (key) => !key.endsWith('NoName') && key !== 'subject',
+            );
+            expect([...new Set(used)].sort()).toEqual([...sentences, 'title'].sort());
         },
     );
 

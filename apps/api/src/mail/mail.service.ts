@@ -14,11 +14,27 @@ import {
     WorkInvitationIssuedEvent,
 } from '../events';
 import { stripHtmlTags as stripTagsToText } from '../common/strip-html-tags';
+import { DEFAULT_EMAIL_LOCALE, pickEmailLocale, type EmailLocale } from './email-locale';
+import {
+    emailText,
+    formatDuration,
+    type TextValues,
+    type TranslatedEmailTemplate,
+} from './email-texts';
 
 const OWNER_CLAIM_ROLE = 'owner-claim';
 
 /** The account e-mails keep the person's address out of every log line. */
 const PERSONAL_MAIL = { redactRecipient: true };
+
+/** How long a link lasts when the event does not say it in minutes, as in the English default. */
+const PASSWORD_RESET_DEFAULT_MINUTES = 60;
+const MAGIC_LINK_DEFAULT_MINUTES = 15;
+
+interface WrittenEmail {
+    subject: string;
+    context: Record<string, unknown>;
+}
 
 @Injectable()
 export class MailService {
@@ -107,28 +123,50 @@ export class MailService {
         };
     }
 
+    /** The subject and the template values of an e-mail whose sentences are translated. */
+    private writtenIn(
+        template: TranslatedEmailTemplate,
+        locale: EmailLocale,
+        values: TextValues,
+    ): WrittenEmail {
+        const context = { ...this.getBrandingContext(), ...values };
+        const written = emailText(template, locale, context);
+        return {
+            subject: written.subject,
+            context: { ...context, text: written.text, lang: written.lang, rtl: written.rtl },
+        };
+    }
+
+    /** English keeps the words it always used; another language writes the same length its own way. */
+    private lengthOfTime(locale: EmailLocale, english: string, minutes: number): string {
+        if (locale === DEFAULT_EMAIL_LOCALE) {
+            return english;
+        }
+        return formatDuration(locale, minutes);
+    }
+
     /**
      * Send signup confirmation email
      */
     @OnEvent(UserCreatedEvent.EVENT_NAME)
     async sendSignupConfirmation(data: UserCreatedEvent): Promise<void> {
         try {
-            const appName = config.branding.appName();
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
+            const locale = pickEmailLocale(data.user.locale);
+            const written = this.writtenIn('signup-confirmation', locale, {
+                firstName: data.user.username,
+                confirmationUrl: data.confirmationUrl,
+                confirmationToken: data.confirmationToken,
+            });
             await this.mailerService.sendMail(
                 {
                     to: recipient,
-                    subject: `Confirm your ${appName} account`,
+                    subject: written.subject,
                     template: 'signup-confirmation',
-                    context: {
-                        ...this.getBrandingContext(),
-                        firstName: data.user.username,
-                        confirmationUrl: data.confirmationUrl,
-                        confirmationToken: data.confirmationToken,
-                    },
+                    context: written.context,
                 },
                 PERSONAL_MAIL,
             );
@@ -146,25 +184,30 @@ export class MailService {
     @OnEvent(UserForgotPasswordEvent.EVENT_NAME)
     async sendForgotPassword(data: UserForgotPasswordEvent): Promise<void> {
         try {
-            const resetUrl = data.resetUrl;
-            const appName = config.branding.appName();
-
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
+            // Someone who lost their password may have no language stored yet: the page
+            // they asked from decides then.
+            const locale = pickEmailLocale(data.user.locale, data.requestLocale);
+            const expiresIn = this.lengthOfTime(
+                locale,
+                data.expiresIn || '1 hour',
+                data.expiresInMinutes ?? PASSWORD_RESET_DEFAULT_MINUTES,
+            );
+            const written = this.writtenIn('forgot-password', locale, {
+                firstName: data.user.username,
+                resetUrl: data.resetUrl,
+                resetToken: data.resetToken,
+                expiresIn,
+            });
             await this.mailerService.sendMail(
                 {
                     to: recipient,
-                    subject: `Reset your ${appName} password`,
+                    subject: written.subject,
                     template: 'forgot-password',
-                    context: {
-                        ...this.getBrandingContext(),
-                        firstName: data.user.username,
-                        resetUrl,
-                        resetToken: data.resetToken,
-                        expiresIn: data.expiresIn || '1 hour',
-                    },
+                    context: written.context,
                 },
                 PERSONAL_MAIL,
             );
@@ -187,22 +230,27 @@ export class MailService {
     @OnEvent(UserMagicLinkRequestedEvent.EVENT_NAME)
     async sendMagicLink(data: UserMagicLinkRequestedEvent): Promise<void> {
         try {
-            const appName = config.branding.appName();
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
+            const locale = pickEmailLocale(data.user.locale, data.requestLocale);
+            const expiresIn = this.lengthOfTime(
+                locale,
+                data.expiresIn || '15 minutes',
+                data.expiresInMinutes ?? MAGIC_LINK_DEFAULT_MINUTES,
+            );
+            const written = this.writtenIn('magic-link', locale, {
+                firstName: data.user.username,
+                magicLinkUrl: data.magicLinkUrl,
+                expiresIn,
+            });
             await this.mailerService.sendMail(
                 {
                     to: recipient,
-                    subject: `Sign in to ${appName}`,
+                    subject: written.subject,
                     template: 'magic-link',
-                    context: {
-                        ...this.getBrandingContext(),
-                        firstName: data.user.username,
-                        magicLinkUrl: data.magicLinkUrl,
-                        expiresIn: data.expiresIn || '15 minutes',
-                    },
+                    context: written.context,
                 },
                 PERSONAL_MAIL,
             );
@@ -259,22 +307,22 @@ export class MailService {
     async sendWelcomeEmail(data: UserConfirmedEvent): Promise<void> {
         try {
             const dashboardUrl = data.dashboardUrl || `${config.webAppUrl()}/works/new`;
-            const appName = config.branding.appName();
 
             const recipient = this.requireEmail(data.user.email, 'mail to user');
             if (!recipient) {
                 return;
             }
+            const locale = pickEmailLocale(data.user.locale);
+            const written = this.writtenIn('welcome', locale, {
+                firstName: data.user.username,
+                dashboardUrl,
+            });
             await this.mailerService.sendMail(
                 {
                     to: recipient,
-                    subject: `Welcome to ${appName}!`,
+                    subject: written.subject,
                     template: 'welcome',
-                    context: {
-                        ...this.getBrandingContext(),
-                        firstName: data.user.username,
-                        dashboardUrl,
-                    },
+                    context: written.context,
                 },
                 PERSONAL_MAIL,
             );
