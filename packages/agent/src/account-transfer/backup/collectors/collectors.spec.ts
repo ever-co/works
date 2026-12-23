@@ -144,15 +144,20 @@ describe('the collector registry', () => {
 
 /**
  * Tables no collector writes, under the entry of the archive's own list that
- * tells the reader so. `installation` is for tables that hold nothing of one
- * workspace or one person, which an archive has no reason to mention.
+ * tells the reader so. `installation` is for tables that only the operator
+ * keeps, or that hold nothing of one workspace or one person.
  */
 const TABLES_WITHOUT_COLLECTOR: Readonly<
     Partial<Record<BackupExclusionCode | 'installation', readonly string[]>>
 > = {
     auth_tokens: ['AuthVerification'],
     vector_embeddings: ['VectorNamespaceChunk'],
-    internal_caches: ['GitHubAppInstallationRepository', 'SkillTag', 'UserTaskCounter'],
+    internal_caches: [
+        'GitHubAppInstallationRepository',
+        'SkillTag',
+        'StripeRelayDeadLetter',
+        'UserTaskCounter',
+    ],
     chat_messages: ['ConversationMessage', 'ConversationParticipant'],
     working_records: [
         'FleetActionsRunner',
@@ -190,6 +195,7 @@ const TABLES_WITHOUT_COLLECTOR: Readonly<
         'TemplateCustomization',
         'TenantJobRuntimeAudit',
         'TenantJobRuntimeConfig',
+        'TenantRuntimeProviderAllowlist',
         'UserSyncConfig',
         'WorkspacePause',
     ],
@@ -202,10 +208,8 @@ const TABLES_WITHOUT_COLLECTOR: Readonly<
         'PlanEntitlement',
         'PluginAllowlistEntity',
         'PluginEntity',
-        'StripeRelayDeadLetter',
         'SubscriptionPlan',
         'Tenant',
-        'TenantRuntimeProviderAllowlist',
     ],
 };
 
