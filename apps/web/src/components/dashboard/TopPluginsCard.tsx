@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils/cn';
 import { TrendingUp } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatMoneyCents } from '@/lib/utils/money';
+import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import type { PerPluginSpend } from '@/lib/api/types-only';
 
 interface TopPluginsCardProps {
@@ -26,6 +27,7 @@ function capabilityBadge(capability: PerPluginSpend['capability']): string {
 
 export function TopPluginsCard({ perPlugin, currency }: TopPluginsCardProps) {
     const t = useTranslations('dashboard.budgets');
+    const { usageName } = usePluginNames();
     const locale = useLocale();
     const top = perPlugin.slice(0, 5);
 
@@ -70,7 +72,7 @@ export function TopPluginsCard({ perPlugin, currency }: TopPluginsCardProps) {
                                             capabilityBadge(p.capability),
                                         )}
                                     >
-                                        {p.capability}
+                                        {usageName(p.capability)}
                                     </span>
                                     <span className="truncate text-text dark:text-text-dark">
                                         {p.pluginId}
