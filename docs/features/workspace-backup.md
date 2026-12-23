@@ -196,6 +196,9 @@ values in force from the API rather than repeating these numbers.
 | Download link lifetime                      | 15 minutes                |
 | Time a backup may run                       | 60 minutes                |
 
+A file past either size limit is listed in the manifest with the reason `size_limit`. Its metadata row
+is still in the archive, so you can fetch the file individually.
+
 Only one backup of a workspace runs at a time: starting a second adopts the first rather than
 doubling the work. The record is kept after the bytes are deleted so the history list stays
 legible — you can still see when a backup was taken and what it covered after its archive has
