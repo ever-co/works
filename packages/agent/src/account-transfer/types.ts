@@ -301,6 +301,13 @@ export interface AccountExportPayload {
         skills?: import('./agents-skills-tasks-types').ExportedSkill[];
         tasks?: import('./agents-skills-tasks-types').ExportedTask[];
     };
+    /**
+     * The parts this export could not read and left empty, one line each, such as
+     * "Task T-5: exported without its chat messages, which could not be read". Absent
+     * when every read worked, and in files written before it existed. An import reads
+     * the file the same with or without it.
+     */
+    notRead?: string[];
 }
 
 // ─── Import Types ────────────────────────────────────────────────
