@@ -12468,6 +12468,7 @@
                 "objectiveLabel": "目的",
                 "objectivePlaceholder": "プラットフォームエンジニアリングチームとの有望なデモを 25 件予約する",
                 "targetLabel": "目標値 (任意)",
+                "targetInvalid": "1 以上の整数を入力するか、空欄のままにしてください。",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "デモ",
                 "channelsLabel": "チャネル (任意)",

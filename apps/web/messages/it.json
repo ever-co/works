@@ -12468,6 +12468,7 @@
                 "objectiveLabel": "Scopo",
                 "objectivePlaceholder": "Fissare 25 demo qualificate con team di platform engineering",
                 "targetLabel": "Traguardo (facoltativo)",
+                "targetInvalid": "Inserisci un numero intero pari o superiore a 1, oppure lascia il campo vuoto.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demo",
                 "channelsLabel": "Canali (facoltativo)",

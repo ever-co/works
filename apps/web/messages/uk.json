@@ -12468,6 +12468,7 @@
                 "objectiveLabel": "Бажаний результат",
                 "objectivePlaceholder": "Призначити 25 кваліфікованих демонстрацій із командами платформної розробки",
                 "targetLabel": "Цільове значення (необов’язково)",
+                "targetInvalid": "Введіть ціле число від 1 або залиште поле порожнім.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "демонстрації",
                 "channelsLabel": "Канали (необов’язково)",

@@ -12468,6 +12468,7 @@
                 "objectiveLabel": "Желаемый результат",
                 "objectivePlaceholder": "Назначить 25 квалифицированных демонстраций с командами платформенной разработки",
                 "targetLabel": "Целевое значение (необязательно)",
+                "targetInvalid": "Введите целое число от 1 или оставьте поле пустым.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "демонстрации",
                 "channelsLabel": "Каналы (необязательно)",

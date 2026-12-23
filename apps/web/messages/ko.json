@@ -12468,6 +12468,7 @@
                 "objectiveLabel": "목적",
                 "objectivePlaceholder": "플랫폼 엔지니어링 팀과 유망한 데모 25건 예약하기",
                 "targetLabel": "목푯값(선택 사항)",
+                "targetInvalid": "1 이상의 정수를 입력하거나 비워 두세요.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "데모",
                 "channelsLabel": "채널(선택 사항)",

@@ -12708,6 +12708,7 @@
                 "objectiveLabel": "Желан резултат",
                 "objectivePlaceholder": "Уговаряне на 25 квалифицирани демонстрации с екипи по платформено инженерство",
                 "targetLabel": "Целева стойност (по избор)",
+                "targetInvalid": "Въведете цяло число 1 или повече или оставете полето празно.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "демонстрации",
                 "channelsLabel": "Канали (по избор)",

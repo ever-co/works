@@ -12468,6 +12468,7 @@
                 "objectiveLabel": "目的",
                 "objectivePlaceholder": "与平台工程团队预约 25 场高质量演示",
                 "targetLabel": "目标值（可选）",
+                "targetInvalid": "请输入 1 或更大的整数，或留空。",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "演示",
                 "channelsLabel": "渠道（可选）",

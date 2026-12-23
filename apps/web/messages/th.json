@@ -12468,6 +12468,7 @@
                 "objectiveLabel": "วัตถุประสงค์",
                 "objectivePlaceholder": "นัดเดโมที่มีคุณภาพ 25 ครั้งกับทีมวิศวกรรมแพลตฟอร์ม",
                 "targetLabel": "ค่าเป้าหมาย (ไม่บังคับ)",
+                "targetInvalid": "ป้อนจำนวนเต็มตั้งแต่ 1 ขึ้นไป หรือเว้นว่างไว้",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "เดโม",
                 "channelsLabel": "ช่องทาง (ไม่บังคับ)",

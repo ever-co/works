@@ -1,10 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+
+const page = vi.hoisted(() => ({ locale: 'en' }));
 
 vi.mock('next-intl', () => ({
     useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
         vars ? `${key}:${JSON.stringify(vars)}` : key,
+    useLocale: () => page.locale,
 }));
 
 const toastSuccess = vi.fn();
@@ -51,6 +54,7 @@ describe('CampaignFormClient', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         createCampaignWork.mockResolvedValue(OK);
+        page.locale = 'en';
     });
 
     it('lists what activation provisions so the brief is not a black box', () => {
@@ -96,6 +100,59 @@ describe('CampaignFormClient', () => {
         });
         expect(toastSuccess).toHaveBeenCalledWith('success:{"name":"Q3 launch"}');
         expect(push).toHaveBeenCalledWith('/works/w1');
+    });
+
+    describe('the target value', () => {
+        const submitTarget = async (locale: string, typed: string) => {
+            page.locale = locale;
+            const user = userEvent.setup();
+            render(<CampaignFormClient />);
+            await user.type(screen.getByLabelText('nameLabel'), 'Q3 launch');
+            await user.type(screen.getByLabelText('objectiveLabel'), 'Book demos');
+            await user.type(screen.getByLabelText('targetLabel'), typed);
+            await user.click(screen.getByTestId('campaign-submit'));
+            return user;
+        };
+
+        it.each([
+            ['en', '25', 25],
+            ['en', '1,234', 1234],
+            ['de', '1.234', 1234],
+            ['de', '1.234,00', 1234],
+            ['fr', '1 234', 1234],
+        ])('is read on a %s page typed as %s', async (locale, typed, value) => {
+            await submitTarget(locale, typed);
+            expect(createCampaignWork).toHaveBeenCalledWith(
+                expect.objectContaining({ target: { value } }),
+            );
+        });
+
+        it.each([
+            ['de', '12,5'],
+            ['en', '1.234'],
+            ['en', '0'],
+            ['en', '-3'],
+            ['en', '12k'],
+        ])('is refused on a %s page typed as %s, with a message', async (locale, typed) => {
+            const user = await submitTarget(locale, typed);
+            const field = screen.getByLabelText('targetLabel');
+            expect(createCampaignWork).not.toHaveBeenCalled();
+            expect(screen.getByRole('alert')).toHaveTextContent('targetInvalid');
+            expect(field).toHaveFocus();
+            expect(field).toHaveAccessibleDescription('targetInvalid');
+
+            await user.clear(field);
+            expect(screen.queryByRole('alert')).toBeNull();
+        });
+
+        it('counts by one and stays at 1', () => {
+            render(<CampaignFormClient />);
+            const field = screen.getByLabelText('targetLabel');
+            fireEvent.keyDown(field, { key: 'ArrowUp' });
+            expect(field).toHaveDisplayValue('1');
+            fireEvent.keyDown(field, { key: 'ArrowDown' });
+            expect(field).toHaveDisplayValue('1');
+        });
     });
 
     it('omits the target entirely when no positive value was entered', async () => {

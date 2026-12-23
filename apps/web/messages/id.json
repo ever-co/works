@@ -12468,6 +12468,7 @@
                 "objectiveLabel": "Tujuan",
                 "objectivePlaceholder": "Menjadwalkan 25 demo berkualitas dengan tim platform engineering",
                 "targetLabel": "Target (opsional)",
+                "targetInvalid": "Masukkan bilangan bulat 1 atau lebih, atau biarkan kosong.",
                 "targetValuePlaceholder": "25",
                 "targetUnitPlaceholder": "demo",
                 "channelsLabel": "Saluran (opsional)",
