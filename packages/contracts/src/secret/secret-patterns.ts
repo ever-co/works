@@ -184,8 +184,11 @@ function normalizeForScan(s: string): string {
 	// Every format character (`\p{Cf}`), not only the common joiners: U+2062
 	// (invisible times), U+180E (Mongolian vowel separator) and the tag
 	// characters U+E0000 to U+E007F split a token just as well and render as
-	// nothing (review of #3145).
-	return s.normalize('NFKC').replace(/\p{Cf}/gu, '');
+	// nothing (review of #3145). So does NUL, which storage drops as well.
+	return s
+		.normalize('NFKC')
+		.replace(/\p{Cf}/gu, '')
+		.replaceAll('\u0000', '');
 }
 
 /**
@@ -226,6 +229,8 @@ export function containsSecret(body: string): boolean {
  */
 export function redactSecrets(body: string): { cleaned: string; redactions: number } {
 	if (!body) return { cleaned: body, redactions: 0 };
+	// Storage drops the NUL character: the text is redacted as it is stored.
+	body = body.replaceAll('\u0000', '');
 	// redactSecrets runs on generated/synced CONTENT (data-generator,
 	// markdown-generator, github-sync), not just logs, so it MUST NOT mutate
 	// legitimate non-secret text — NFKC folding / zero-width stripping would

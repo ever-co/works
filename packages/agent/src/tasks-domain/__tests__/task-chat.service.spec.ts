@@ -108,6 +108,31 @@ describe('TaskChatService', () => {
             ).rejects.toThrow(BadRequestException);
         });
 
+        it('rejects a body made only of the NUL character', async () => {
+            tasks.findByIdAndUser.mockResolvedValueOnce({ id: 't1' });
+            await expect(
+                svc.post('u1', {
+                    taskId: 't1',
+                    authorType: 'user',
+                    authorId: 'u1',
+                    body: '\u0000',
+                }),
+            ).rejects.toThrow(BadRequestException);
+        });
+
+        it('checks and stores the body without the NUL character', async () => {
+            tasks.findByIdAndUser.mockResolvedValueOnce({ id: 't1' });
+            messages.create.mockImplementationOnce((d: any) => Promise.resolve({ id: 'm1', ...d }));
+            await svc.post(
+                'u1',
+                { taskId: 't1', authorType: 'user', authorId: 'u1', body: 'hey @c\u0000eo, look' },
+                { ownedAgentSlugs: new Map([['ceo', 'agent-a1']]) },
+            );
+            const createArg = messages.create.mock.calls[0][0];
+            expect(createArg.body).toBe('hey @ceo, look');
+            expect(createArg.mentions).toEqual([{ type: 'agent', id: 'agent-a1', slug: 'ceo' }]);
+        });
+
         it('rejects secret-bearing body', async () => {
             tasks.findByIdAndUser.mockResolvedValueOnce({ id: 't1' });
             await expect(
@@ -536,6 +561,27 @@ describe('TaskChatService', () => {
             // a mention mid-edit. Passing `null` for empty mention sets.
             expect(messages.updateBodyAndMentions).toHaveBeenCalledWith('m1', 'new', null);
             expect(out.body).toBe('new');
+        });
+
+        it('checks and stores an edited body without the NUL character', async () => {
+            const ownMessage = {
+                id: 'm1',
+                taskId: 't1',
+                authorType: 'user',
+                authorId: 'u1',
+                createdAt: new Date(Date.now() - 30_000),
+            };
+            messages.findById
+                .mockResolvedValueOnce(ownMessage)
+                .mockResolvedValueOnce(ownMessage)
+                .mockResolvedValueOnce({ id: 'm1', body: 'new', editedAt: new Date() });
+            tasks.findByIdAndUser.mockResolvedValue({ id: 't1' });
+
+            await expect(svc.edit('u1', 'm1', '\u0000')).rejects.toThrow(BadRequestException);
+            await svc.edit('u1', 'm1', 'n\u0000ew');
+
+            expect(messages.updateBodyAndMentions).toHaveBeenCalledTimes(1);
+            expect(messages.updateBodyAndMentions).toHaveBeenCalledWith('m1', 'new', null);
         });
 
         it('persists re-parsed mention records on edit + re-materializes KB mentions', async () => {

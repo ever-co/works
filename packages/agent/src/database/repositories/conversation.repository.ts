@@ -24,6 +24,7 @@ import {
 import { ConversationParticipant } from '../../entities/conversation-participant.entity';
 import { readPositionMovesForward } from './conversation-participant.repository';
 import { ownershipWhere, type OwnershipScope } from '../ownership-scope';
+import { withoutNulCharacters } from '../../utils/sanitize.util';
 
 export interface CreateConversationInput {
     userId: string;
@@ -161,6 +162,11 @@ function withLegacyAuthor(
     return { ...input, authorType: conversationAuthorTypeForRole(input.role) };
 }
 
+/** The message as it is stored: PostgreSQL refuses a NUL character in its text. */
+function withStorableContent<T extends AppendMessageInput>(input: T): T {
+    return { ...input, content: withoutNulCharacters(input.content) };
+}
+
 @Injectable()
 export class ConversationRepository {
     constructor(
@@ -234,7 +240,7 @@ export class ConversationRepository {
 
     async appendMessage(input: AppendMessageInput): Promise<ConversationMessage> {
         if (hasDisplayOnlyContext(input)) throw new BadRequestException();
-        const message = this.messageRepo.create(withLegacyAuthor(input));
+        const message = this.messageRepo.create(withLegacyAuthor(withStorableContent(input)));
         const saved = await this.messageRepo.save(message);
 
         // Touch the conversation's updatedAt — and its last activity, which
@@ -259,7 +265,7 @@ export class ConversationRepository {
         const baseTime = Date.now();
         for (let i = 0; i < messages.length; i++) {
             const entity = this.messageRepo.create({
-                ...withLegacyAuthor(messages[i]),
+                ...withLegacyAuthor(withStorableContent(messages[i])),
                 createdAt: new Date(baseTime + i),
             });
             saved.push(await this.messageRepo.save(entity));
@@ -715,7 +721,11 @@ export class ConversationRepository {
         // a reply before the message it answers and blur the unread boundary.
         const now = new Date();
         const saved = await this.messageRepo.save(
-            this.messageRepo.create({ ...input, status: input.status ?? 'sent', createdAt: now }),
+            this.messageRepo.create({
+                ...withStorableContent(input),
+                status: input.status ?? 'sent',
+                createdAt: now,
+            }),
         );
         await this.touchLastMessageAt(input.conversationId, now);
         return saved;
