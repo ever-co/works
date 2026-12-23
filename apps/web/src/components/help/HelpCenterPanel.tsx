@@ -266,7 +266,10 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                         {article.title}
                     </span>
                     {withSummary && (
-                        <span className="mt-0.5 block text-xs text-text-secondary dark:text-text-secondary-dark">
+                        <span
+                            dir="auto"
+                            className="mt-0.5 block text-xs text-text-secondary dark:text-text-secondary-dark"
+                        >
                             {article.summary}
                         </span>
                     )}
@@ -397,7 +400,10 @@ export function HelpCenterPanel({ initialTarget, lead, onClose }: HelpCenterPane
                                                             <TextArrow /> {result.heading.text}
                                                         </span>
                                                     ) : (
-                                                        <span className="mt-0.5 block text-xs text-text-secondary dark:text-text-secondary-dark">
+                                                        <span
+                                                            dir="auto"
+                                                            className="mt-0.5 block text-xs text-text-secondary dark:text-text-secondary-dark"
+                                                        >
                                                             {result.article.summary}
                                                         </span>
                                                     )}

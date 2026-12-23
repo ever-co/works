@@ -162,7 +162,10 @@ export function ChangelogEntryCard({
             >
                 {entry.title}
             </h3>
-            <p className="mt-1 whitespace-pre-line text-sm text-text-secondary dark:text-text-secondary-dark">
+            <p
+                dir="auto"
+                className="mt-1 whitespace-pre-line text-sm text-text-secondary dark:text-text-secondary-dark"
+            >
                 {entry.body}
             </p>
 

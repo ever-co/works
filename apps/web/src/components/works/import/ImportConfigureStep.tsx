@@ -245,7 +245,10 @@ export function ImportConfigureStep({
                                 {analysisResult.owner}/{analysisResult.repo}
                             </p>
                             {analysisResult.worksConfig?.initialPrompt && (
-                                <p className="mt-2 text-sm text-text-secondary dark:text-text-secondary-dark line-clamp-2">
+                                <p
+                                    dir="auto"
+                                    className="mt-2 text-sm text-text-secondary dark:text-text-secondary-dark line-clamp-2"
+                                >
                                     {analysisResult.worksConfig.initialPrompt}
                                 </p>
                             )}

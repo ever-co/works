@@ -109,6 +109,8 @@ export interface UpdateProfileDto {
     committerEmail?: string | null;
     /** EW-602: opt-in/out for budget threshold alert emails. */
     emailBudgetAlerts?: boolean;
+    /** The language the e-mails to this account are written in, one of the web app's. */
+    locale?: string;
 }
 
 // DTOs - Email Verification
@@ -343,6 +345,16 @@ export const authAPI = {
             data,
             method: 'PUT',
             wrapInData: false,
+        });
+    },
+
+    /** Stores the person's language on their own account, whatever workspace the page shows. */
+    updateLanguage: async (locale: string, signal: AbortSignal) => {
+        return serverFetch<AuthResponse['user']>('/auth/profile', {
+            method: 'PUT',
+            body: JSON.stringify({ locale }),
+            publicRouteScope: 'personal',
+            signal,
         });
     },
 

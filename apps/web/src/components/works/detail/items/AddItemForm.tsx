@@ -619,7 +619,9 @@ const ImagesField = memo(function ImagesField({
                                 'text-text dark:text-text-dark',
                             )}
                         >
-                            <span className="truncate">{url}</span>
+                            <span dir="auto" className="truncate">
+                                {url}
+                            </span>
                             <button
                                 type="button"
                                 onClick={() => onRemoveImage(url)}

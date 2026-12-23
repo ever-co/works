@@ -301,7 +301,7 @@ export function KbSearchPalette({
                                                             : 'text-text-secondary hover:bg-card-hover dark:text-text-secondary-dark/80 dark:hover:bg-card-primary-dark/40',
                                                     )}
                                                 >
-                                                    <span className="grow truncate">
+                                                    <span dir="auto" className="grow truncate">
                                                         {doc.title || doc.path}
                                                     </span>
                                                     <span

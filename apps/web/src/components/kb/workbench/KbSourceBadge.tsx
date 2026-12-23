@@ -8,6 +8,7 @@ import {
     type KbDocumentDto,
     type KbMemorySourceBadge,
 } from '@ever-works/contracts';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -80,7 +81,11 @@ export function KbSourceBadge({ document, compact, className, testId }: KbSource
             )}
         >
             <Icon className="h-3 w-3" aria-hidden="true" />
-            {compact ? null : <span className="max-w-[8rem] truncate">{label}</span>}
+            {compact ? null : (
+                <span dir={directionOfText(label)} className="max-w-[8rem] truncate">
+                    {label}
+                </span>
+            )}
         </span>
     );
 }

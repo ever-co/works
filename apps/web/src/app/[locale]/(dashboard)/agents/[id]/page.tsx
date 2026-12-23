@@ -128,7 +128,10 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                     </div>
                     <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                            <h2 className="text-lg font-semibold text-text dark:text-text-dark truncate">
+                            <h2
+                                dir="auto"
+                                className="text-lg font-semibold text-text dark:text-text-dark truncate"
+                            >
                                 {agent.name}
                             </h2>
                             <span
@@ -143,7 +146,10 @@ export default async function AgentDashboardPage({ params }: { params: Promise<{
                                 className="ml-auto"
                             />
                         </div>
-                        <p className="mt-0.5 text-sm text-text-muted dark:text-text-muted-dark truncate">
+                        <p
+                            dir="auto"
+                            className="mt-0.5 text-sm text-text-muted dark:text-text-muted-dark truncate"
+                        >
                             {agent.title ?? t('noTitle')}
                         </p>
                         <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">

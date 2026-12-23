@@ -387,7 +387,7 @@ export default function DockerTab({ node }: FleetComputerTabProps) {
                                                 {portsText(container.ports, internalPort)}
                                             </td>
                                             <td className="px-3 py-1.5 text-end tabular-nums">
-                                                {formatPercent(container.cpuPercent)}
+                                                {formatPercent(container.cpuPercent, locale)}
                                             </td>
                                             <td className="px-3 py-1.5 text-end tabular-nums">
                                                 {formatBytes(container.memBytes, locale)}

@@ -100,7 +100,7 @@ export function ComputerHeader({
                                 data-testid="fleet-computer-favourite"
                             />
                         )}
-                        <span className="truncate" data-testid="fleet-computer-name">
+                        <span dir="auto" className="truncate" data-testid="fleet-computer-name">
                             {node.name}
                         </span>
                         {shared && (

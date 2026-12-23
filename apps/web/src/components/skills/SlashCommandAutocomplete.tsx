@@ -232,7 +232,10 @@ export function SlashCommandPopup({
                     <span className="font-mono text-primary shrink-0">
                         /{option.invocationSlug}
                     </span>
-                    <span className="truncate text-text-muted dark:text-text-muted-dark text-xs">
+                    <span
+                        dir="auto"
+                        className="truncate text-text-muted dark:text-text-muted-dark text-xs"
+                    >
                         {option.title}
                     </span>
                 </button>

@@ -113,6 +113,7 @@ export function ChatHistory({ onClose }: ChatHistoryProps) {
                                 >
                                     <div className="flex-1 min-w-0">
                                         <p
+                                            dir="auto"
                                             className={cn(
                                                 'text-xs font-medium truncate',
                                                 isActive

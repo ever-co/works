@@ -223,7 +223,7 @@ export function ParticipantSwitcher() {
                                         addressable ? 'bg-success' : 'border border-text-muted',
                                     )}
                                 />
-                                <span className="min-w-0 flex-1 truncate text-sm">
+                                <span dir="auto" className="min-w-0 flex-1 truncate text-sm">
                                     {agent.name}
                                 </span>
                                 {agent.unread > 0 && (

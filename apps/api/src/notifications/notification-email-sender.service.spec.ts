@@ -48,6 +48,22 @@ describe('NotificationEmailSenderService', () => {
         else process.env.MAILER_PROVIDER = ORIGINAL_PROVIDER;
     });
 
+    it('passes the language stored for the account, for the e-mail around the message', async () => {
+        users.findById.mockResolvedValueOnce({
+            id: 'user-1',
+            email: 'owner@example.com',
+            emailVerified: true,
+            username: 'owner',
+            locale: 'ko',
+        });
+        await service.deliver(input);
+        expect(mail.sendNotificationEmail).toHaveBeenCalledWith(
+            'owner@example.com',
+            'owner',
+            expect.objectContaining({ locale: 'ko' }),
+        );
+    });
+
     it('emails the account address with the deep link, the matrix link and the event the reason names', async () => {
         await expect(service.deliver(input)).resolves.toEqual({ status: 'delivered' });
         expect(mail.sendNotificationEmail).toHaveBeenCalledWith('owner@example.com', 'owner', {

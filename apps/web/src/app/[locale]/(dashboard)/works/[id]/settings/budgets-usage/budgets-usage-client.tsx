@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils/cn';
 import { formatMoneyCents } from '@/lib/utils/money';
 import { createBudget, updateBudget, deleteBudget } from '@/app/actions/dashboard/budgets';
 import { formatPeriodMonth } from '@/lib/api/credits.shared';
+import { usePluginNames } from '@/components/plugins/use-plugin-names';
 import type { UsageSummary, WorkBudget, PerPluginSpend } from '@/lib/api/types-only';
 
 export interface BudgetEligiblePlugin {
@@ -48,6 +49,7 @@ export function BudgetsUsageClient({
     const tPlugin = useTranslations('dashboard.workDetail.settings.budgets.pluginCaps');
     const tBreakdown = useTranslations('dashboard.workDetail.settings.budgets.spendByPlugin');
     const tExport = useTranslations('dashboard.workDetail.settings.budgets.export');
+    const { usageName } = usePluginNames();
     const locale = useLocale();
     const [isPending, startTransition] = useTransition();
     const [isExporting, setIsExporting] = useState(false);
@@ -297,7 +299,7 @@ export function BudgetsUsageClient({
                                                 {row.pluginId}
                                             </td>
                                             <td className="py-2 text-text-muted dark:text-text-muted-dark uppercase text-xs">
-                                                {row.capability}
+                                                {usageName(row.capability)}
                                             </td>
                                             <td className="py-2 text-right text-text dark:text-text-dark">
                                                 {row.units.toLocaleString(locale)}
@@ -506,7 +508,9 @@ function PluginBudgetRow({
     return (
         <li className="py-3 flex flex-wrap items-center gap-3">
             <div className="flex-1 min-w-0">
-                <p className="text-sm text-text dark:text-text-dark truncate">{budget.pluginId}</p>
+                <p dir="auto" className="text-sm text-text dark:text-text-dark truncate">
+                    {budget.pluginId}
+                </p>
                 <p className="text-xs text-text-muted dark:text-text-muted-dark">
                     {tPlugin('rowSpend', {
                         spent: formatMoneyCents(spendCents, currency, locale),
@@ -739,10 +743,16 @@ function PluginBudgetForm({
                                                     {({ selected }) => (
                                                         <>
                                                             <div className="min-w-0 flex-1">
-                                                                <div className="truncate font-medium">
+                                                                <div
+                                                                    dir="auto"
+                                                                    className="truncate font-medium"
+                                                                >
                                                                     {p.name}
                                                                 </div>
-                                                                <div className="truncate text-xs text-text-muted dark:text-text-muted-dark">
+                                                                <div
+                                                                    dir="auto"
+                                                                    className="truncate text-xs text-text-muted dark:text-text-muted-dark"
+                                                                >
                                                                     {p.pluginId}
                                                                 </div>
                                                             </div>

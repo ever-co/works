@@ -33,8 +33,8 @@ describe('TopPluginsCard', () => {
         );
         expect(screen.getByText('openai')).toBeTruthy();
         expect(screen.getByText('tavily')).toBeTruthy();
-        expect(screen.getByText('ai')).toBeTruthy();
-        expect(screen.getByText('search')).toBeTruthy();
+        expect(screen.getByText('categories.ai')).toBeTruthy();
+        expect(screen.getByText('capabilities.search')).toBeTruthy();
         expect(screen.getByText('$15.00')).toBeTruthy();
         expect(screen.getByText('$8.00')).toBeTruthy();
     });
@@ -67,10 +67,10 @@ describe('TopPluginsCard', () => {
                 currency="usd"
             />,
         );
-        expect(screen.getByText('ai')).toBeTruthy();
-        expect(screen.getByText('search')).toBeTruthy();
-        expect(screen.getByText('screenshot')).toBeTruthy();
-        expect(screen.getByText('extractor')).toBeTruthy();
+        expect(screen.getByText('categories.ai')).toBeTruthy();
+        expect(screen.getByText('capabilities.search')).toBeTruthy();
+        expect(screen.getByText('capabilities.screenshot')).toBeTruthy();
+        expect(screen.getByText('categories.content')).toBeTruthy();
     });
 
     it('respects non-USD currency in cost formatting', () => {

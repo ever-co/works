@@ -149,6 +149,7 @@ export async function KbSidePanel({ doc }: KbSidePanelProps) {
             <Section title={t('sidePanel.sections.description')}>
                 {doc.description ? (
                     <p
+                        dir="auto"
                         data-testid="kb-side-panel-description"
                         className="text-xs text-text-secondary dark:text-text-secondary-dark/80 leading-relaxed"
                     >

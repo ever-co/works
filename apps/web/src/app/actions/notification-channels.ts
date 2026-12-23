@@ -50,6 +50,12 @@ export interface ChannelTestResult {
     error?: string;
 }
 
+/** What the API said went wrong. Left out when it said nothing: the page then shows its own text. */
+function apiErrorText(error: unknown): string | undefined {
+    if (error instanceof Error) return error.message;
+    return undefined;
+}
+
 /** Create a notification channel (Add-channel wizard submit). */
 export async function createNotificationChannel(
     input: CreateChannelDto,
@@ -62,7 +68,7 @@ export async function createNotificationChannel(
     } catch (error) {
         return {
             success: false,
-            error: error instanceof Error ? error.message : 'Failed to create channel',
+            error: apiErrorText(error),
         };
     }
 }
@@ -84,7 +90,7 @@ export async function sendNotificationChannelTest(id: string): Promise<ChannelTe
     } catch (error) {
         return {
             success: false,
-            error: error instanceof Error ? error.message : 'Test failed',
+            error: apiErrorText(error),
         };
     }
 }
@@ -99,7 +105,7 @@ export async function deleteNotificationChannel(id: string): Promise<ChannelMuta
     } catch (error) {
         return {
             success: false,
-            error: error instanceof Error ? error.message : 'Failed to delete channel',
+            error: apiErrorText(error),
         };
     }
 }

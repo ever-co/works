@@ -383,11 +383,17 @@ export function WorkSwitcher() {
                                                 <div className="min-w-0 flex-1">
                                                     <div className="flex min-w-0 items-center gap-2">
                                                         <FolderOpen className="h-4 w-4 shrink-0 text-text-muted dark:text-text-muted-dark" />
-                                                        <span className="truncate font-medium">
+                                                        <span
+                                                            dir="auto"
+                                                            className="truncate font-medium"
+                                                        >
                                                             {work.name}
                                                         </span>
                                                     </div>
-                                                    <div className="truncate pl-6 text-xs text-text-muted dark:text-text-muted-dark">
+                                                    <div
+                                                        dir="auto"
+                                                        className="truncate pl-6 text-xs text-text-muted dark:text-text-muted-dark"
+                                                    >
                                                         {work.slug}
                                                     </div>
                                                 </div>

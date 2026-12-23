@@ -82,7 +82,9 @@ export function LogSourceTree({
                         data-source={source.id}
                         aria-disabled="true"
                     >
-                        <span className="truncate">{source.label}</span>
+                        <span dir="auto" className="truncate">
+                            {source.label}
+                        </span>
                         {reason && (
                             <span className="inline-flex items-center gap-1 shrink-0">
                                 <Lock className="w-3 h-3" aria-hidden="true" />

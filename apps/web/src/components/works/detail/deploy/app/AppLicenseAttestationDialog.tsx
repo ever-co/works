@@ -112,6 +112,7 @@ export function AppLicenseAttestationDialog({
 
                     {license.attestationText ? (
                         <blockquote
+                            dir="auto"
                             className="border-l-4 border-amber-400 pl-3 text-sm italic text-text dark:text-text-dark"
                             data-testid="app-license-attest-text"
                             data-text-id={license.attestationText.textId}

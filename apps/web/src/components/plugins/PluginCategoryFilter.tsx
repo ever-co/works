@@ -3,7 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { PluginCategory } from '@/lib/api/plugins';
 import { cn } from '@/lib/utils/cn';
-import { getCategoryLabel, compareCategoryOrder } from '@/lib/utils/plugin-category-icons';
+import { compareCategoryOrder } from '@/lib/utils/plugin-category-icons';
+import { usePluginNames } from './use-plugin-names';
 
 interface PluginCategoryFilterProps {
     categories: PluginCategory[];
@@ -21,6 +22,7 @@ export function PluginCategoryFilter({
     onToggleEnabledOnly,
 }: PluginCategoryFilterProps) {
     const t = useTranslations('dashboard.plugins.filters');
+    const { categoryName } = usePluginNames();
 
     return (
         <div className="flex flex-wrap gap-4 items-center">
@@ -47,7 +49,7 @@ export function PluginCategoryFilter({
                                 : 'bg-surface-secondary dark:bg-white/9 text-text-secondary dark:text-text-secondary-dark hover:bg-surface-tertiary dark:hover:bg-white/20',
                         )}
                     >
-                        {getCategoryLabel(category)}
+                        {categoryName(category)}
                     </button>
                 ))}
             </div>

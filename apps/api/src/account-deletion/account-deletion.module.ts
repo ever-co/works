@@ -77,11 +77,22 @@ const afterResponse: DeletionScheduler = (task) => {
                     const user = await dataSource
                         .getRepository(User)
                         .createQueryBuilder('user')
-                        .select(['user.id', 'user.email', 'user.username', 'user.isAnonymous'])
+                        .select([
+                            'user.id',
+                            'user.email',
+                            'user.username',
+                            'user.isAnonymous',
+                            'user.locale',
+                        ])
                         .where('LOWER(user.email) = :email', { email: normalisedEmail })
                         .getOne();
                     if (!user || !user.email || user.isAnonymous) return null;
-                    return { id: user.id, email: user.email, username: user.username ?? null };
+                    return {
+                        id: user.id,
+                        email: user.email,
+                        username: user.username ?? null,
+                        locale: user.locale ?? null,
+                    };
                 },
             }),
             inject: [getDataSourceToken()],

@@ -1,9 +1,10 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { parseHitlAnswer, parseHitlQuestion } from '@ever-works/contracts';
 import type { HitlAnswer, HitlChoiceOption, HitlQuestion } from '@ever-works/contracts';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import { ChatMarkdown } from '../ChatMarkdown';
 import type { CanvasNotice, CanvasTranslator } from './canvas-texts';
 import type { CanvasComponentKey } from './types';
@@ -32,6 +33,7 @@ function asArray(value: unknown): Record<string, unknown>[] {
 
 /** props: { bars: [{ label, percent, caption? }] } */
 function ProgressBars({ props }: { props: Record<string, unknown> }) {
+    const locale = useLocale();
     const bars = asArray(props.bars);
     if (!bars.length) return <Empty text="empty.values" />;
     return (
@@ -45,7 +47,7 @@ function ProgressBars({ props }: { props: Record<string, unknown> }) {
                         <div className="mb-1 flex items-center justify-between text-[11px]">
                             <span className="text-text dark:text-text-dark">{str(bar.label)}</span>
                             <span className="text-text-muted dark:text-text-muted-dark">
-                                {percent}%
+                                {percentText(percent, locale)}
                             </span>
                         </div>
                         <div className="h-2 w-full overflow-hidden rounded-full bg-surface-secondary dark:bg-white/[0.06]">
@@ -96,6 +98,7 @@ function Timeline({ props }: { props: Record<string, unknown> }) {
 
 /** props: { label, percent, caption? } — a single large percentage dial. */
 function Gauge({ props }: { props: Record<string, unknown> }) {
+    const locale = useLocale();
     const percent = Math.max(0, Math.min(100, num(props.percent)));
     const tone = percent >= 90 ? 'text-danger' : percent >= 70 ? 'text-warning' : 'text-primary';
     const ring =
@@ -126,7 +129,9 @@ function Gauge({ props }: { props: Record<string, unknown> }) {
                     />
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center">
-                    <span className={cn('text-2xl font-semibold', tone)}>{percent}%</span>
+                    <span className={cn('text-2xl font-semibold', tone)}>
+                        {percentText(percent, locale)}
+                    </span>
                 </div>
             </div>
             <p className="text-xs font-medium text-text dark:text-text-dark">{str(props.label)}</p>
@@ -214,7 +219,10 @@ function Gallery({ props }: { props: Record<string, unknown> }) {
                         className="h-28 w-full object-cover"
                     />
                     {img.caption ? (
-                        <figcaption className="truncate px-2 py-1 text-[10px] text-text-muted dark:text-text-muted-dark">
+                        <figcaption
+                            dir="auto"
+                            className="truncate px-2 py-1 text-[10px] text-text-muted dark:text-text-muted-dark"
+                        >
                             {img.caption}
                         </figcaption>
                     ) : null}
@@ -226,6 +234,7 @@ function Gallery({ props }: { props: Record<string, unknown> }) {
 
 /** props: { stages: [{ label, value }] } — funnel where each bar is sized vs the first stage. */
 function Funnel({ props }: { props: Record<string, unknown> }) {
+    const locale = useLocale();
     const stages = asArray(props.stages).map((s) => ({ label: str(s.label), value: num(s.value) }));
     if (!stages.length) return <Empty text="empty.stages" />;
     const top = Math.max(stages[0].value, 1);
@@ -239,7 +248,7 @@ function Funnel({ props }: { props: Record<string, unknown> }) {
                         <div className="mb-0.5 flex items-center justify-between text-[11px]">
                             <span className="text-text dark:text-text-dark">{stage.label}</span>
                             <span className="text-text-muted dark:text-text-muted-dark">
-                                {stage.value} · {conv}%
+                                {stage.value} · {percentText(conv, locale)}
                             </span>
                         </div>
                         <div
@@ -390,7 +399,10 @@ function Bars({ props }: { props: Record<string, unknown> }) {
         <div className="space-y-1.5">
             {items.map((it, i) => (
                 <div key={i} className="flex items-center gap-2 text-[11px]">
-                    <span className="w-28 shrink-0 truncate text-text dark:text-text-dark">
+                    <span
+                        dir="auto"
+                        className="w-28 shrink-0 truncate text-text dark:text-text-dark"
+                    >
                         {it.label}
                     </span>
                     <div className="h-3 flex-1 overflow-hidden rounded bg-surface-secondary dark:bg-white/[0.06]">
@@ -656,7 +668,7 @@ function HitlQuestionView({ props }: { props: Record<string, unknown> }) {
     return (
         <div className="space-y-3">
             <div>
-                <p className="text-xs font-medium text-text dark:text-text-dark">
+                <p dir="auto" className="text-xs font-medium text-text dark:text-text-dark">
                     {question.prompt}
                 </p>
                 {question.context ? (
@@ -709,7 +721,10 @@ function HitlOptionList({
                             {option.label}
                         </span>
                         {option.description ? (
-                            <span className="block text-[10px] text-text-muted dark:text-text-muted-dark">
+                            <span
+                                dir="auto"
+                                className="block text-[10px] text-text-muted dark:text-text-muted-dark"
+                            >
                                 {option.description}
                             </span>
                         ) : null}
@@ -818,7 +833,7 @@ function HitlAnswerView({ props }: { props: Record<string, unknown> }) {
                 </p>
             </div>
             {answer.kind === 'approval' && answer.note ? (
-                <p className="text-[11px] text-text-muted dark:text-text-muted-dark">
+                <p dir="auto" className="text-[11px] text-text-muted dark:text-text-muted-dark">
                     {answer.note}
                 </p>
             ) : null}

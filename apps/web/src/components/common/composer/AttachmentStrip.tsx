@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
+import { percentText } from '@/lib/utils/number-text';
 import {
     fileIconKind,
     fileTypeLabel,
@@ -161,6 +162,7 @@ function RetryButton({
 
 function TileFace({ attachment }: { readonly attachment: ComposerFileAttachment }) {
     const t = useTranslations('common.promptComposer');
+    const locale = useLocale();
     const { displayName, uploading, progress, error, file } = attachment;
     const kind = fileIconKind(displayName, file.type);
     const Icon = KIND_ICONS[kind];
@@ -189,7 +191,7 @@ function TileFace({ attachment }: { readonly attachment: ComposerFileAttachment 
                         className="text-[10px] font-medium tabular-nums"
                         aria-label={t('uploadingPercent', { progress })}
                     >
-                        {progress}%
+                        {percentText(progress, locale)}
                     </span>
                 </span>
             ) : null}
@@ -224,7 +226,7 @@ function FileTile({
     const meta = error
         ? error
         : uploading
-          ? `${progress}% · ${label}`
+          ? `${percentText(progress, locale)} · ${label}`
           : `${label} · ${formatBytes(file.size, locale)}`;
     const tileClass = cn(TILE_BASE, error ? TILE_ERROR : TILE_QUIET, onOpen && TILE_INTERACTIVE);
     // Only once the upload resolves — before that there is no URL to point at.
@@ -329,6 +331,7 @@ function FolderTile({
     readonly testId?: string;
 }) {
     const t = useTranslations('common.promptComposer.folder');
+    const locale = useLocale();
     const { name, files, uploadingCount, failedCount, progress } = group;
     const count = files.length;
     const meta = useFolderMeta(group);
@@ -366,7 +369,9 @@ function FolderTile({
                 {uploadingCount > 0 ? (
                     <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/45 text-white">
                         <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-                        <span className="text-[10px] font-medium tabular-nums">{progress}%</span>
+                        <span className="text-[10px] font-medium tabular-nums">
+                            {percentText(progress, locale)}
+                        </span>
                     </span>
                 ) : failedCount > 0 ? (
                     <span className="absolute inset-0 flex items-center justify-center bg-danger/25 text-danger">

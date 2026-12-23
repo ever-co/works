@@ -1,10 +1,11 @@
 import { ListChecks, Plus } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
 import type { Task } from '@/lib/api/tasks';
 import type { TaskScopeKey } from '@/lib/api/tasks.shared';
 import type { WorkRunsSummary } from '@/lib/api/types-only';
+import { percentText } from '@/lib/utils/number-text';
 import { WorkRunsSummaryBadges } from '@/components/works/detail/WorkRunsSummaryBadges';
 import { AddExistingTaskButton } from './AddExistingTaskButton';
 import { TasksList } from './TasksList';
@@ -54,6 +55,7 @@ export function TasksScopedSection({
     // two CTAs sit side by side, so they have to speak the same language.
     const t = useTranslations('dashboard.tasksPage.scopedSection');
     const tTasks = useTranslations('dashboard.tasksPage');
+    const locale = useLocale();
     const doneCount = tasks.filter((task) => task.status === 'done').length;
     const openCount = tasks.filter((task) => !['done', 'cancelled'].includes(task.status)).length;
     const progressPct = tasks.length > 0 ? Math.round((doneCount / tasks.length) * 100) : 0;
@@ -127,7 +129,7 @@ export function TasksScopedSection({
                         />
                     </div>
                     <span className="text-[11px] font-medium tabular-nums text-text-muted dark:text-text-muted-dark shrink-0">
-                        {progressPct}%
+                        {percentText(progressPct, locale)}
                     </span>
                 </div>
             )}

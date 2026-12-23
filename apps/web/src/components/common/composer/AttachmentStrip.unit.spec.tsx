@@ -119,7 +119,7 @@ describe('AttachmentStrip in the page language', () => {
             folderFile('docs/e.md', uploading),
         ]);
 
-        expect(screen.getByText('40% · 5 файлов')).toBeInTheDocument();
+        expect(screen.getByText('40 % · 5 файлов')).toBeInTheDocument();
     });
 
     it('says one file, not one files, while a one-file folder uploads', () => {

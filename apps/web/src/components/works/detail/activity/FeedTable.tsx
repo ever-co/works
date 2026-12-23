@@ -156,6 +156,7 @@ export function FeedTable({ entries, workId }: FeedTableProps) {
                                                 {clickable ? (
                                                     external ? (
                                                         <a
+                                                            dir="auto"
                                                             href={href}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
@@ -166,6 +167,7 @@ export function FeedTable({ entries, workId }: FeedTableProps) {
                                                         </a>
                                                     ) : (
                                                         <Link
+                                                            dir="auto"
                                                             href={href}
                                                             className="line-clamp-3 break-words hover:underline"
                                                             onClick={(e) => e.stopPropagation()}
@@ -174,7 +176,10 @@ export function FeedTable({ entries, workId }: FeedTableProps) {
                                                         </Link>
                                                     )
                                                 ) : (
-                                                    <span className="line-clamp-3 break-words">
+                                                    <span
+                                                        dir="auto"
+                                                        className="line-clamp-3 break-words"
+                                                    >
                                                         {entry.summary}
                                                     </span>
                                                 )}

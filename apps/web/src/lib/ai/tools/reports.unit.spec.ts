@@ -60,8 +60,8 @@ describe('the report tools', () => {
         expect((await run(tools, 'webhook_deliveries_per_day')).artifact?.title).toMatch(
             / pro Tag$/,
         );
-        expect((await build(tools, 'webhooks', 'enabled')).artifact).toMatchObject({
-            title: 'Webhooks nach Aktivierung',
+        expect((await build(tools, 'plugins', 'enabled')).artifact).toMatchObject({
+            title: 'Plugins nach Aktivierung',
             data: [{ label: 'Ja', count: 1 }],
         });
     });
@@ -109,6 +109,19 @@ describe('the report tools', () => {
             stats: expect.arrayContaining([{ label: 'Zeitraum', value: 'Dezember 2026' }]),
         });
     });
+
+    it.each(['priority', 'constructor'])(
+        'tell the model which fields a list has when it asks for %s',
+        async (field) => {
+            answerWith([{ id: 'n-1', userId: 'u-1', isRead: true, category: 'task' }]);
+            const answer = await build(buildReportTools('de'), 'notifications', field);
+            expect(answer.artifact).toBeUndefined();
+            expect(answer.error).toBe('Anfrage fehlgeschlagen');
+            expect(answer.hint).toBe(
+                `The list has no "${field}". Group by one of: isRead, category.`,
+            );
+        },
+    );
 
     it('count by day, oldest first, when the field is a time', async () => {
         answerWith([

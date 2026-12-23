@@ -121,6 +121,7 @@ export function MemoryFilePreview({ row, onClose }: MemoryFilePreviewProps) {
             >
                 <div className="flex items-center justify-between gap-3">
                     <span
+                        dir="auto"
                         className="truncate text-sm font-semibold text-text dark:text-text-dark"
                         title={row.filename}
                     >

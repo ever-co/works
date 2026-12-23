@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -125,7 +126,10 @@ export function PageHeader({
                     <Icon className={cn('w-4 h-4', t.text)} />
                 </div>
                 <div className="min-w-0">
-                    <Heading className="text-2xl font-semibold text-text dark:text-text-dark truncate">
+                    <Heading
+                        dir={directionOfText(title)}
+                        className="text-2xl font-semibold text-text dark:text-text-dark truncate"
+                    >
                         {title}
                     </Heading>
                     {subtitle ? (

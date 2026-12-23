@@ -56,6 +56,7 @@ export function CostsByModelList({
                     >
                         <div className="flex items-baseline justify-between gap-3">
                             <span
+                                dir="auto"
                                 className="truncate text-sm text-text dark:text-text-dark"
                                 title={row.modelId ?? noModelLabel}
                             >

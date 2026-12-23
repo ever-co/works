@@ -614,6 +614,7 @@ export function ComparisonsPageClient({
                                                     {({ selected }) => (
                                                         <>
                                                             <span
+                                                                dir="auto"
                                                                 className={cn(
                                                                     'block truncate',
                                                                     selected && 'font-medium',
@@ -624,7 +625,10 @@ export function ComparisonsPageClient({
                                                             {(Array.isArray(item.category)
                                                                 ? item.category.length > 0
                                                                 : item.category) && (
-                                                                <span className="block truncate text-xs text-text-secondary dark:text-text-secondary-dark">
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="block truncate text-xs text-text-secondary dark:text-text-secondary-dark"
+                                                                >
                                                                     {Array.isArray(item.category)
                                                                         ? item.category.join(', ')
                                                                         : item.category}
@@ -724,6 +728,7 @@ export function ComparisonsPageClient({
                                                     {({ selected }) => (
                                                         <>
                                                             <span
+                                                                dir="auto"
                                                                 className={cn(
                                                                     'block truncate',
                                                                     selected && 'font-medium',
@@ -734,7 +739,10 @@ export function ComparisonsPageClient({
                                                             {(Array.isArray(item.category)
                                                                 ? item.category.length > 0
                                                                 : item.category) && (
-                                                                <span className="block truncate text-xs text-text-secondary dark:text-text-secondary-dark">
+                                                                <span
+                                                                    dir="auto"
+                                                                    className="block truncate text-xs text-text-secondary dark:text-text-secondary-dark"
+                                                                >
                                                                     {Array.isArray(item.category)
                                                                         ? item.category.join(', ')
                                                                         : item.category}
@@ -838,7 +846,10 @@ export function ComparisonsPageClient({
                             >
                                 <div className={viewMode === 'grid' ? '' : 'flex-1 min-w-0'}>
                                     <div className="flex items-start justify-between">
-                                        <h3 className="font-medium text-text dark:text-text-dark truncate">
+                                        <h3
+                                            dir="auto"
+                                            className="font-medium text-text dark:text-text-dark truncate"
+                                        >
                                             {comparison.title}
                                         </h3>
                                         <div className="relative z-10 ml-2 flex shrink-0 items-center gap-1">
@@ -892,7 +903,10 @@ export function ComparisonsPageClient({
                                             {formatComparisonDate(comparison.generated_at, locale)}
                                         </span>
                                     </div>
-                                    <p className="mt-2 text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2 leading-relaxed">
+                                    <p
+                                        dir="auto"
+                                        className="mt-2 text-xs text-text-secondary dark:text-text-secondary-dark line-clamp-2 leading-relaxed"
+                                    >
                                         {comparison.summary}
                                     </p>
                                     {comparison.verdict_winner && (

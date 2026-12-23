@@ -557,6 +557,7 @@ function ResultRow({ hit, onSelect }: ResultRowProps) {
             </div>
             {hit.snippet ? (
                 <p
+                    dir="auto"
                     data-testid="kb-workbench-search-palette-result-snippet"
                     className="line-clamp-2 text-xs text-text-muted"
                 >

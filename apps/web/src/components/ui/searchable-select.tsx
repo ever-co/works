@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, ChevronDown, Search } from 'lucide-react';
+import { directionOfText } from '@/lib/utils/bidi';
 import { cn } from '@/lib/utils/cn';
 
 export interface SearchableSelectOption {
@@ -153,6 +154,7 @@ export function SearchableSelect({
                     )}
                 >
                     <span
+                        dir={directionOfText(display)}
                         className={cn(
                             'truncate',
                             !value && 'text-text-muted dark:text-text-muted-dark',
@@ -216,11 +218,17 @@ export function SearchableSelect({
                                     className="w-full px-3 py-2 text-left hover:bg-surface-secondary dark:hover:bg-surface-secondary-dark/40 flex items-start justify-between gap-2"
                                 >
                                     <span className="min-w-0">
-                                        <span className="block text-sm text-text dark:text-text-dark truncate">
+                                        <span
+                                            dir={directionOfText(option.label)}
+                                            className="block text-sm text-text dark:text-text-dark truncate"
+                                        >
                                             {option.label}
                                         </span>
                                         {option.description && (
-                                            <span className="block text-xs text-text-muted dark:text-text-muted-dark truncate">
+                                            <span
+                                                dir={directionOfText(option.description)}
+                                                className="block text-xs text-text-muted dark:text-text-muted-dark truncate"
+                                            >
                                                 {option.description}
                                             </span>
                                         )}

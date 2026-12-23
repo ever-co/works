@@ -83,7 +83,7 @@ describeAreaStrings({
     leafCount: 199,
 });
 
-/** A Goal without a limit shows "No limit" in place of the amount: "$3.20 out of no limit". */
-it.each(['ko', 'th', 'vi'])('reads right for a Goal without a limit in %s', (locale) => {
+/** A Goal without a limit shows "No limit" in place of the amount: "Spent $3.20 of No limit". */
+it.each(['en', 'ko', 'th', 'vi'])('reads right for a Goal without a limit in %s', (locale) => {
     expect(rawText(locale, 'dashboard.goalDetail.loop.spent')).toContain('{spent} / {cap}');
 });
