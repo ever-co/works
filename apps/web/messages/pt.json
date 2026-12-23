@@ -6118,7 +6118,7 @@
                         "leaseTtlSecondsLabel": "Duração da reserva (segundos)",
                         "leaseTtlSecondsHelper": "Por quanto tempo um nó segura um job antes de precisar renovar a reserva. Se um nó parar no meio de um job, o job é oferecido de novo depois desse tempo.",
                         "requiredCapabilitiesLabel": "Tags de capacidade obrigatórias",
-                        "requiredCapabilitiesHelper": "Tags separadas por vírgulas que um nó precisa ter para assumir este trabalho, por exemplo workspace,git. Deixe em branco para permitir qualquer nó inscrito."
+                        "requiredCapabilitiesHelper": "Tags separadas por vírgulas que um nó precisa ter para assumir este trabalho, por exemplo workspace,git. Deixe em branco para permitir qualquer nó registrado."
                     }
                 },
                 "actions": {

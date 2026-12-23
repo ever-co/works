@@ -6117,7 +6117,7 @@
                         "apiUrlHelper": "Địa chỉ mà các node hỏi việc, ví dụ https://api.ever.works. Các node chỉ kết nối ra ngoài: không mở cổng nào trên máy.",
                         "leaseTtlSecondsLabel": "Thời gian giữ việc (giây)",
                         "leaseTtlSecondsHelper": "Thời gian một node giữ một tác vụ trước khi phải gia hạn. Nếu một node dừng giữa chừng, tác vụ được giao lại sau khoảng thời gian này.",
-                        "requiredCapabilitiesLabel": "Thẻ năng lực bắt buộc",
+                        "requiredCapabilitiesLabel": "Thẻ khả năng bắt buộc",
                         "requiredCapabilitiesHelper": "Các thẻ cách nhau bằng dấu phẩy mà một node phải có để nhận việc này, ví dụ workspace,git. Để trống để cho phép mọi node đã đăng ký."
                     }
                 },

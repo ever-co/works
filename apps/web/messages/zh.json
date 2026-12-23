@@ -6051,8 +6051,8 @@
                     "jsonPlaceholder": "{\n    \"token\": \"...\"\n}",
                     "jsonHelper": "按提供商区分、基于 schema 的表单将在后续子故事中推出。目前请粘贴 providers.md 中的 JSON 结构，作为自由格式的参考。",
                     "noTenantCredentialsTitle": "没有租户提供的凭据",
-                    "noTenantCredentialsDescription": "此提供方只由运维人员配置，不接受租户的凭据。",
-                    "noSchema": "提供方 <code>{provider}</code> 没有已知的凭据字段。可能只有运维人员能配置它。",
+                    "noTenantCredentialsDescription": "此提供商只由运维人员配置，不接受租户的凭据。",
+                    "noSchema": "提供商 <code>{provider}</code> 没有已知的凭据字段。可能只有运维人员能配置它。",
                     "required": "必填",
                     "revealSecret": "显示密钥",
                     "hideSecret": "隐藏密钥"
@@ -6118,7 +6118,7 @@
                         "leaseTtlSecondsLabel": "租约时长（秒）",
                         "leaseTtlSecondsHelper": "节点持有一个作业、必须续约之前的时长。节点在作业中途停止时，作业会在这段时间后重新分配。",
                         "requiredCapabilitiesLabel": "必需的能力标签",
-                        "requiredCapabilitiesHelper": "节点承接此工作必须具备的标签，用逗号分隔，例如 workspace,git。留空则允许任何已登记的节点。"
+                        "requiredCapabilitiesHelper": "节点承接此工作必须具备的标签，用逗号分隔，例如 workspace,git。留空则允许任何已注册的节点。"
                     }
                 },
                 "actions": {

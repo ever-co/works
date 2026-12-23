@@ -6052,7 +6052,7 @@
                     "jsonHelper": "제공자별 스키마 기반 양식은 후속 하위 스토리에서 추가됩니다. 지금은 providers.md의 JSON 형식을 자유 형식 참고 자료로 붙여넣으세요.",
                     "noTenantCredentialsTitle": "테넌트가 제공한 자격 증명이 없습니다",
                     "noTenantCredentialsDescription": "이 제공자는 운영자만 설정합니다. 테넌트의 자격 증명은 받지 않습니다.",
-                    "noSchema": "제공자 <code>{provider}</code>에 대해 알려진 자격 증명 필드가 없습니다. 운영자만 설정할 수 있을 수 있습니다.",
+                    "noSchema": "제공자 <code>{provider}</code>에 대해 알려진 자격 증명 필드가 없습니다. 운영자만 설정할 수 있는 제공자일 수 있습니다.",
                     "required": "필수",
                     "revealSecret": "시크릿 표시",
                     "hideSecret": "시크릿 숨기기"

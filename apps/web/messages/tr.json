@@ -6117,7 +6117,7 @@
                         "apiUrlHelper": "Düğümlerin iş istediği adres, örneğin https://api.ever.works. Düğümler yalnızca dışarı bağlanır: makinede hiçbir bağlantı noktası açılmaz.",
                         "leaseTtlSecondsLabel": "Rezervasyon süresi (saniye)",
                         "leaseTtlSecondsHelper": "Bir düğümün, rezervasyonunu yenilemesi gerekmeden önce bir işi ne kadar tuttuğu. Bir düğüm işin ortasında durursa iş bu süreden sonra yeniden sunulur.",
-                        "requiredCapabilitiesLabel": "Gerekli yetenek etiketleri",
+                        "requiredCapabilitiesLabel": "Gerekli yetkinlik etiketleri",
                         "requiredCapabilitiesHelper": "Bir düğümün bu işi alması için sahip olması gereken, virgülle ayrılmış etiketler, örneğin workspace,git. Kayıtlı her düğüme izin vermek için boş bırakın."
                     }
                 },

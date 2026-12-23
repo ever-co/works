@@ -6358,7 +6358,7 @@
                         "apiUrlHelper": "Adresse, bei der die Nodes Arbeit abfragen, zum Beispiel https://api.ever.works. Nodes verbinden sich nur nach außen: Auf dem Rechner wird kein Port geöffnet.",
                         "leaseTtlSecondsLabel": "Reservierungsdauer (Sekunden)",
                         "leaseTtlSecondsHelper": "Wie lange ein Node einen Job hält, bevor er seine Reservierung erneuern muss. Hält ein Node mitten in einem Job an, wird der Job nach dieser Zeit erneut angeboten.",
-                        "requiredCapabilitiesLabel": "Erforderliche Fähigkeits-Tags",
+                        "requiredCapabilitiesLabel": "Erforderliche Funktions-Tags",
                         "requiredCapabilitiesHelper": "Durch Kommas getrennte Tags, die ein Node haben muss, um diese Arbeit zu übernehmen, zum Beispiel workspace,git. Leer lassen, um jeden registrierten Node zuzulassen."
                     }
                 },

@@ -6117,8 +6117,8 @@
                         "apiUrlHelper": "Adres waar de nodes werk ophalen, bijvoorbeeld https://api.ever.works. Nodes maken alleen uitgaande verbindingen: er wordt geen poort op de machine geopend.",
                         "leaseTtlSecondsLabel": "Reserveringsduur (seconden)",
                         "leaseTtlSecondsHelper": "Hoelang een node een job vasthoudt voordat hij zijn reservering moet verlengen. Stopt een node midden in een job, dan wordt de job na deze tijd opnieuw aangeboden.",
-                        "requiredCapabilitiesLabel": "Verplichte capaciteitstags",
-                        "requiredCapabilitiesHelper": "Door komma's gescheiden tags die een node moet hebben om dit werk op te pakken, bijvoorbeeld workspace,git. Laat leeg om elke ingeschreven node toe te laten."
+                        "requiredCapabilitiesLabel": "Verplichte mogelijkheidstags",
+                        "requiredCapabilitiesHelper": "Door komma's gescheiden tags die een node moet hebben om dit werk op te pakken, bijvoorbeeld workspace,git. Laat leeg om elke geregistreerde node toe te laten."
                     }
                 },
                 "actions": {
