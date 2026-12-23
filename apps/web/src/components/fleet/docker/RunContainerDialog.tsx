@@ -174,6 +174,7 @@ export function RunContainerDialog({
                             <div key={index} className="flex items-center gap-2">
                                 <input
                                     className={FIELD}
+                                    dir="ltr"
                                     aria-label={t('envName')}
                                     value={variable.name}
                                     spellCheck={false}
@@ -189,6 +190,7 @@ export function RunContainerDialog({
                                 />
                                 <input
                                     className={FIELD}
+                                    dir="ltr"
                                     type="password"
                                     autoComplete="off"
                                     aria-label={t('envValue')}
