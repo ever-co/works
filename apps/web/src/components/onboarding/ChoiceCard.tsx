@@ -16,8 +16,7 @@ export interface ChoiceCardProps {
 }
 
 const BADGE_CLASSES: Record<OnboardingCardBadge, string> = {
-    default:
-        'bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-foreground border-primary/30',
+    default: 'bg-primary/10 text-primary dark:bg-primary/20 border-primary/30',
     byok: 'bg-surface-secondary dark:bg-surface-secondary-dark text-text-secondary dark:text-text-secondary-dark border-border dark:border-border-dark',
     planned: 'bg-warning/10 text-warning border-warning/30 dark:bg-warning/20',
 };

@@ -85,4 +85,21 @@ describe('ChoiceCard', () => {
         expect(btn).toHaveAttribute('aria-pressed', 'true');
         expect(screen.getByText('Default')).toBeInTheDocument();
     });
+
+    it('keeps the default badge readable in dark mode', () => {
+        render(
+            <ChoiceCard
+                title="OpenRouter"
+                description="d"
+                selected
+                available
+                badges={['default']}
+                onSelect={() => undefined}
+            />,
+        );
+        const badge = screen.getByText('Default');
+
+        expect(badge).toHaveClass('text-primary');
+        expect(badge).not.toHaveClass('dark:text-primary-foreground');
+    });
 });
