@@ -87,12 +87,12 @@ describe('Activity rows of a Task', () => {
         );
     });
 
-    it('does not link a Task the row records as deleted', () => {
+    it('names a deleted Task by the slug its row keeps, without a link', () => {
         inGerman(<ActivityTable activities={[deleted]} loading={false} />);
 
         const row = onlyActivityRow();
-        expect(row).toHaveTextContent('Eine Aufgabe: Gelöscht');
-        expect(within(row).getByText('Eine Aufgabe').closest('a')).toBeNull();
+        expect(row).toHaveTextContent('fix-login: Gelöscht');
+        expect(within(row).getByText('fix-login').closest('a')).toBeNull();
     });
 
     it('keeps the stored summary of a Task kind it has no sentence for', () => {

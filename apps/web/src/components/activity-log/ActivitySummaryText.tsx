@@ -4,7 +4,7 @@ import type { MouseEvent, ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ROUTES } from '@/lib/constants';
-import { taskIdOf, taskTitleOf, type TaskActivityRowInput } from './task-activity-text';
+import { taskIdOf, taskNameOf, type TaskActivityRowInput } from './task-activity-text';
 import { useTaskActivityText } from './use-task-activity-text';
 
 function stopRowToggle(event: MouseEvent) {
@@ -36,7 +36,7 @@ export function ActivitySummaryText({
         return <>{fallback}</>;
     }
 
-    const name = taskTitleOf(activity) ?? t('unnamedTask');
+    const name = taskNameOf(activity) ?? t('unnamedTask');
     const taskStillExists = activity.actionType !== 'task_deleted';
     const opensTask = linkTask && taskStillExists;
 

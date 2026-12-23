@@ -246,3 +246,22 @@ export function taskTitleOf(row: TaskActivityRowInput): string | null {
     return null;
 }
 
+/**
+ * The name a row gives its Task: the title when the row stores one, else the slug a created or a
+ * deleted row keeps. A row with neither names no Task.
+ */
+export function taskNameOf(row: TaskActivityRowInput): string | null {
+    const title = taskTitleOf(row);
+    if (title) {
+        return title;
+    }
+    const details = row.details;
+    if (!isRecord(details)) {
+        return null;
+    }
+    const slug = details.slug;
+    if (typeof slug === 'string' && slug.trim().length > 0) {
+        return slug;
+    }
+    return null;
+}

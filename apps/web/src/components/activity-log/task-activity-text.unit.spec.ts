@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { taskActivityPhrase, taskIdOf, taskTitleOf } from './task-activity-text';
+import { taskActivityPhrase, taskIdOf, taskNameOf, taskTitleOf } from './task-activity-text';
 
 const TASK_ID = 'f895f243-8c1d-4b7e-9a51-2d0c6e4b7a10';
 
@@ -231,5 +231,13 @@ describe('Task activity rows', () => {
         expect(taskTitleOf(renamed)).toBe('Fix the login page');
         expect(taskTitleOf(taskRow('task_deleted', { slug: 'fix-login' }))).toBeNull();
         expect(taskTitleOf(taskRow('task_created', { title: '  ' }))).toBeNull();
+    });
+
+    it('names the Task by its title, else by the slug the row keeps', () => {
+        expect(taskNameOf(taskRow('task_created', { slug: 'fix-login', title: 'Fix login' }))).toBe(
+            'Fix login',
+        );
+        expect(taskNameOf(taskRow('task_deleted', { slug: 'fix-login' }))).toBe('fix-login');
+        expect(taskNameOf(taskRow('task_commented', { messageId: 'm1', mentions: [] }))).toBeNull();
     });
 });
